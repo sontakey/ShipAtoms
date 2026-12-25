@@ -32,7 +32,15 @@ PROJECTS = load_projects()
 def url(path):  # path like "projects/ruvnet--ruview" -> "/projects/ruvnet--ruview/"
     return "/" + path.strip("/") + "/" if path.strip("/") else "/"
 
+def asset_version():
+    import hashlib
+    h = hashlib.sha256()
+    for f in ("style.css", "app.js", "hero.js"):
+        h.update(open(os.path.join(ROOT, "assets", f), "rb").read())
+    return h.hexdigest()[:10]
+
 def page(title, desc, body, path="", jsonld=None, extra_head=""):
+    v = asset_version()
     ld = ""
     if jsonld:
         ld = '<script type="application/ld+json">' + json.dumps(jsonld, indent=1) + '</script>'
@@ -45,7 +53,7 @@ def page(title, desc, body, path="", jsonld=None, extra_head=""):
 <meta property="og:url" content="{BASE}{url(path)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
-<link rel="stylesheet" href="/assets/style.css">{ld}{extra_head}
+<link rel="stylesheet" href="/assets/style.css?v={v}"><script>window.__SA_V="{v}"</script>{ld}{extra_head}
 </head><body>
 <div class="announce">Build Recipes + the monthly Prompt-to-Physical Benchmark — <a href="/benchmarks/">see the method</a></div>
 <header class="site"><div class="wrap nav">
@@ -66,7 +74,7 @@ def page(title, desc, body, path="", jsonld=None, extra_head=""):
 <li><a href="/faq/">FAQ</a></li>
 </ul>
 <div class="navright">
-<button class="searchbtn" onclick="openSearch()">⌕ Search <kbd style="border:1px solid var(--line2);border-radius:4px;padding:0 5px">⌘K</kbd></button>
+<button class="searchbtn" onclick="openSearch()">⌕ <span class="search-label">Search</span> <kbd>⌘K</kbd></button>
 <a class="btn primary small" href="/submit/">Submit a build</a>
 <button class="hamb" id="hamb" aria-label="Menu">☰</button>
 </div></div></header>
@@ -79,7 +87,7 @@ def page(title, desc, body, path="", jsonld=None, extra_head=""):
 </div><p class="dim mono" style="font-size:12px;margin-top:34px">© 2026 ShipAtoms · Dataset updated {DATASET['updated']} · Stars/licenses as recorded in the source dataset, not re-verified on GitHub.</p>
 </div></footer>
 <div class="overlay" id="searchOverlay"><div class="dialog"><input id="searchInput" type="search" placeholder="Search projects, recipes, tools, glossary…" aria-label="Site search"><div class="results" id="searchResults"></div></div></div>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v={v}" defer></script>
 </body></html>"""
 
 def write(rel, content):
@@ -108,12 +116,18 @@ def main():
     top12 = "".join(card_proj(p) for p in PROJECTS[:12])
     cats = "".join(f'<a class="card" href="/library/?cat={s}"><span class="tag">{n} projects</span><h3>{esc(label)}</h3><p>{n} projects · {stars:,} combined stars in the full 224-project dataset.</p></a>' for s, label, n, stars in CATEGORIES)
     body = f"""
-<div class="hero"><canvas id="atomField" aria-hidden="true"></canvas><div class="wrap">
+<div class="hero"><canvas id="atomField" aria-hidden="true"></canvas><div class="wrap"><div class="hero-grid">
+<div>
 <div class="eyebrow">The library for vibe manufacturing</div>
 <h1>Building blocks for <em>physical</em> products.</h1>
 <p class="lede">Recipes, benchmarks and tools that take a plain-English idea to an assembled board in a box — printed, flashed, assembled, with the receipts to prove it.</p>
-<div class="herobtns"><a class="btn primary" href="/library/">Browse the ESP32 Library</a><a class="btn ghost" href="/recipes/">See a Build Recipe</a><a class="btn ghost" href="/tools/">Free tools →</a></div>
+<div class="herobtns"><a class="btn primary" href="/library/">Browse the ESP32 Library</a><a class="btn ghost" href="/recipes/">See a Build Recipe</a></div>
 <div class="searchbar" onclick="openSearch()"><span>⌕ Search {DATASET['total_projects']} ESP32 projects, recipes, tools and glossary…</span><kbd>⌘K</kbd></div>
+</div>
+<div class="terminal" id="workload" aria-label="Example build log"><div class="t-head">shipatoms build — esp32-s3 desk display · fab-gate: checks first</div>
+<div id="workloadLines">$ shipatoms build --recipe desk-display<br><span class="cy">→ parametric CAD generated</span> · <span class="ok">DRC pass</span> · <span class="ok">ERC pass</span><br><span class="cy">→ 3MF exported</span> · print profile: PETG, 0.2 mm<br><span class="cy">→ firmware flashed</span> via browser flasher<br><span class="ok">✓ assembled — receipts recorded</span> <span class="cursor"></span></div>
+<p style="margin-top:12px;font-size:12px;color:var(--dim)">Example log. Real builds publish verified cost, measured time and failure photos.</p></div>
+</div>
 <div class="stats">
 <div class="stat"><b>{DATASET['total_projects']}</b><span>ESP32 projects indexed</span></div>
 <div class="stat"><b>{DATASET['combined_stars']:,}</b><span>Combined stars</span></div>
@@ -121,10 +135,6 @@ def main():
 <div class="stat"><b>Monthly</b><span>Prompt-to-Physical benchmark</span></div>
 </div></div></div>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span><b>224</b> ESP32 projects</span><span><b>581,488</b> combined stars</span><span><b>8</b> categories</span><span><b>3</b> free micro-tools</span><span>Monthly <b>Prompt-to-Physical</b></span><span>Build Recipes with <b>physical receipts</b></span><span><b>224</b> ESP32 projects</span><span><b>581,488</b> combined stars</span><span><b>8</b> categories</span><span><b>3</b> free micro-tools</span><span>Monthly <b>Prompt-to-Physical</b></span><span>Build Recipes with <b>physical receipts</b></span></div></div>
-<section><div class="wrap"><div class="eyebrow">Watch a build run</div><h2>From prompt to flashed, in the open.</h2>
-<div class="terminal" id="workload" aria-label="Example build log"><div class="t-head">shipatoms build — esp32-s3 desk display · fab-gate: checks first</div>
-<div id="workloadLines">$ shipatoms build --recipe desk-display<br><span class="cy">→ parametric CAD generated</span> · <span class="ok">DRC pass</span> · <span class="ok">ERC pass</span><br><span class="cy">→ 3MF exported</span> · print profile: PETG, 0.2 mm<br><span class="cy">→ firmware flashed</span> via browser flasher<br><span class="ok">✓ assembled — receipts recorded</span> <span class="cursor"></span></div></div>
-<p class="mut" style="font-size:13px;margin-top:12px">Example log. Real builds publish verified cost, measured time and failure photos — not terminal theatre.</p></div></section>
 <section><div class="wrap"><div class="eyebrow">Featured from the library</div><h2>Most-starred ESP32 builds, right now.</h2>
 <p class="mut" style="max-width:680px">From the {DATASET['updated']} dataset snapshot — stars and licenses as recorded, not re-verified on GitHub. <a href="/library/" style="color:var(--amber)">See all {len(PROJECTS)} indexed projects →</a></p>
 <div class="grid3">{top12}</div></div></section>
@@ -146,7 +156,7 @@ def main():
 """
     write("index.html", page("ShipAtoms — The Library for Vibe Manufacturing", "Recipes, benchmarks and tools that take a plain-English idea to an assembled board in a box. Searchable ESP32 library, Build Recipes, Prompt-to-Physical benchmark.", body, "",
         {"@context": "https://schema.org", "@type": "WebSite", "name": "ShipAtoms", "url": BASE + "/", "description": "The resource library for vibe manufacturing."},
-        extra_head='<script src="/assets/hero.js" defer></script>'))
+        extra_head=f'<script src="/assets/hero.js?v={asset_version()}" defer></script>'))
     urls.append("/"); search_index.append({"title": "ShipAtoms — Home", "kind": "home", "url": "/", "kw": "vibe manufacturing recipes benchmark esp32"})
 
     # ---------- LIBRARY ----------

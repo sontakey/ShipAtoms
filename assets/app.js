@@ -1,5 +1,5 @@
 // ShipAtoms — search overlay (⌘K / Ctrl+K), library filters, working micro-tools.
-const INDEX_URL = "/assets/search-index.json";
+const INDEX_URL = "/assets/search-index.json?v=" + (window.__SA_V || "");
 let INDEX = [];
 async function loadIndex() {
   if (INDEX.length) return INDEX;
