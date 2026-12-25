@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shipatoms.com/sitemap.xml

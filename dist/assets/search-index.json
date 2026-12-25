@@ -1,0 +1,338 @@
+[
+ {
+  "title": "ShipAtoms \u2014 Home",
+  "kind": "home",
+  "url": "/",
+  "kw": "vibe manufacturing recipes benchmark esp32"
+ },
+ {
+  "title": "ESP32 Library",
+  "kind": "library",
+  "url": "/library/",
+  "kw": "esp32 projects index search"
+ },
+ {
+  "title": "RuView",
+  "kind": "ESP32 project",
+  "url": "/projects/ruvnet--ruview/",
+  "kw": "ruvnet/RuView AI Agents, Voice Assistants & Edge AI AI Agents & Voice Assistants ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "xiaozhi-esp32",
+  "kind": "ESP32 project",
+  "url": "/projects/78--xiaozhi-esp32/",
+  "kw": "78/xiaozhi-esp32 AI Agents, Voice Assistants & Edge AI AI Agents & Voice Assistants ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "Tasmota",
+  "kind": "ESP32 project",
+  "url": "/projects/arendst--tasmota/",
+  "kw": "arendst/Tasmota E-Ink, Displays, Desk Gadgets & Smart Home Smart Home, LEDs & Desk Displays ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "smartknob",
+  "kind": "ESP32 project",
+  "url": "/projects/scottbez1--smartknob/",
+  "kw": "scottbez1/smartknob Retro Gaming, Emulators, Keyboards & Input Devices Keyboards, Macropads, Haptic Knobs & HID ESP32 Custom PCB + CAD"
+ },
+ {
+  "title": "WLED",
+  "kind": "ESP32 project",
+  "url": "/projects/wled--wled/",
+  "kw": "wled/WLED E-Ink, Displays, Desk Gadgets & Smart Home Smart Home, LEDs & Desk Displays ESP32 Dev Board + 3D CAD"
+ },
+ {
+  "title": "Dummy-Robot",
+  "kind": "ESP32 project",
+  "url": "/projects/peng-zhihui--dummy-robot/",
+  "kw": "peng-zhihui/Dummy-Robot Robotics, Drones, Cameras & Audio/Synths/MIDI Robotics, Quads & Drones ESP32 Custom PCB + CAD"
+ },
+ {
+  "title": "omi",
+  "kind": "ESP32 project",
+  "url": "/projects/basedhardware--omi/",
+  "kw": "BasedHardware/omi Wearables, Smartwatches, Badges & Health/Bio Sensors Wearables, Smartwatches, Badges & Bio-Sensors ESP32-S3 Custom PCB"
+ },
+ {
+  "title": "ESP32Marauder",
+  "kind": "ESP32 project",
+  "url": "/projects/justcallmekoko--esp32marauder/",
+  "kw": "justcallmekoko/ESP32Marauder AI Agents, Voice Assistants & Edge AI AI Agents & Voice Assistants ESP32 ESP32-S2 Custom PCB + CAD"
+ },
+ {
+  "title": "esphome",
+  "kind": "ESP32 project",
+  "url": "/projects/esphome--esphome/",
+  "kw": "esphome/esphome E-Ink, Displays, Desk Gadgets & Smart Home Smart Home, LEDs & Desk Displays ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "xiaozhi-esp32-server",
+  "kind": "ESP32 project",
+  "url": "/projects/xinnan-tech--xiaozhi-esp32-server/",
+  "kw": "xinnan-tech/xiaozhi-esp32-server AI Agents, Voice Assistants & Edge AI AI Agents & Voice Assistants ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "NoModem",
+  "kind": "ESP32 project",
+  "url": "/projects/jonathanmuller--nomodem/",
+  "kw": "jonathanmuller/NoModem Wireless, Mesh, LoRa, RF & Security Tools Wireless Mesh, LoRa & Off-Grid Comms ESP32-S3 Dev Board / Firmware"
+ },
+ {
+  "title": "espectre",
+  "kind": "ESP32 project",
+  "url": "/projects/francescopace--espectre/",
+  "kw": "francescopace/espectre Robotics, Drones, Cameras & Audio/Synths/MIDI Cameras, Computer Vision & Radar ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "ElectronBot",
+  "kind": "ESP32 project",
+  "url": "/projects/peng-zhihui--electronbot/",
+  "kw": "peng-zhihui/ElectronBot Robotics, Drones, Cameras & Audio/Synths/MIDI Robotics, Quads & Drones ESP32 Custom PCB + CAD"
+ },
+ {
+  "title": "crosspoint-reader",
+  "kind": "ESP32 project",
+  "url": "/projects/crosspoint-reader--crosspoint-reader/",
+  "kw": "crosspoint-reader/crosspoint-reader E-Ink, Displays, Desk Gadgets & Smart Home E-Ink Displays & E-Readers ESP32-C3 Dev Board / Firmware"
+ },
+ {
+  "title": "firmware",
+  "kind": "ESP32 project",
+  "url": "/projects/meshtastic--firmware/",
+  "kw": "meshtastic/firmware Wireless, Mesh, LoRa, RF & Security Tools Wireless Mesh, LoRa & Off-Grid Comms ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "firmware",
+  "kind": "ESP32 project",
+  "url": "/projects/brucedevices--firmware/",
+  "kw": "BruceDevices/firmware Wireless, Mesh, LoRa, RF & Security Tools RF, Wi-Fi/BLE Analyzers & Security Multitools ESP32 ESP32-S3 Custom PCB + CAD"
+ },
+ {
+  "title": "L-ink_Card",
+  "kind": "ESP32 project",
+  "url": "/projects/peng-zhihui--l-ink-card/",
+  "kw": "peng-zhihui/L-ink_Card E-Ink, Displays, Desk Gadgets & Smart Home E-Ink Displays & E-Readers ESP32 Custom PCB + CAD"
+ },
+ {
+  "title": "HoloCubic",
+  "kind": "ESP32 project",
+  "url": "/projects/peng-zhihui--holocubic/",
+  "kw": "peng-zhihui/HoloCubic E-Ink, Displays, Desk Gadgets & Smart Home Smart Home, LEDs & Desk Displays ESP32 Custom PCB"
+ },
+ {
+  "title": "ESP32-Bit-Pirate",
+  "kind": "ESP32 project",
+  "url": "/projects/geo-tp--esp32-bit-pirate/",
+  "kw": "geo-tp/ESP32-Bit-Pirate Wireless, Mesh, LoRa, RF & Security Tools RF, Wi-Fi/BLE Analyzers & Security Multitools ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "esp32-iphone-agent",
+  "kind": "ESP32 project",
+  "url": "/projects/onehumanbeing--esp32-iphone-agent/",
+  "kw": "onehumanbeing/esp32-iphone-agent AI Agents, Voice Assistants & Edge AI AI Agents & Voice Assistants ESP32-S3 Custom PCB + CAD"
+ },
+ {
+  "title": "esp32-weather-epd",
+  "kind": "ESP32 project",
+  "url": "/projects/lmarzen--esp32-weather-epd/",
+  "kw": "lmarzen/esp32-weather-epd E-Ink, Displays, Desk Gadgets & Smart Home E-Ink Displays & E-Readers ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "ExpressLRS",
+  "kind": "ESP32 project",
+  "url": "/projects/expresslrs--expresslrs/",
+  "kw": "ExpressLRS/ExpressLRS Wireless, Mesh, LoRa, RF & Security Tools Wireless Mesh, LoRa & Off-Grid Comms ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "sesame-robot",
+  "kind": "ESP32 project",
+  "url": "/projects/dorianborian--sesame-robot/",
+  "kw": "dorianborian/sesame-robot Robotics, Drones, Cameras & Audio/Synths/MIDI Robotics, Quads & Drones ESP32 Custom PCB + CAD"
+ },
+ {
+  "title": "01",
+  "kind": "ESP32 project",
+  "url": "/projects/openinterpreter--01/",
+  "kw": "openinterpreter/01 AI Agents, Voice Assistants & Edge AI AI Agents & Voice Assistants ESP32 Dev Board + 3D CAD"
+ },
+ {
+  "title": "ESP32-Cheap-Yellow-Display",
+  "kind": "ESP32 project",
+  "url": "/projects/witnessmenow--esp32-cheap-yellow-display/",
+  "kw": "witnessmenow/ESP32-Cheap-Yellow-Display E-Ink, Displays, Desk Gadgets & Smart Home Smart Home, LEDs & Desk Displays ESP32 Custom PCB + CAD"
+ },
+ {
+  "title": "ESP32-DIV",
+  "kind": "ESP32 project",
+  "url": "/projects/cifertech--esp32-div/",
+  "kw": "cifertech/ESP32-DIV Wireless, Mesh, LoRa, RF & Security Tools RF, Wi-Fi/BLE Analyzers & Security Multitools ESP32 ESP32-S3 Custom PCB"
+ },
+ {
+  "title": "MeshCore",
+  "kind": "ESP32 project",
+  "url": "/projects/meshcore-dev--meshcore/",
+  "kw": "meshcore-dev/MeshCore Wireless, Mesh, LoRa, RF & Security Tools Wireless Mesh, LoRa & Off-Grid Comms ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "OpenMQTTGateway",
+  "kind": "ESP32 project",
+  "url": "/projects/1technophile--openmqttgateway/",
+  "kw": "1technophile/OpenMQTTGateway E-Ink, Displays, Desk Gadgets & Smart Home Smart Home, LEDs & Desk Displays ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "ESPEasy",
+  "kind": "ESP32 project",
+  "url": "/projects/letscontrolit--espeasy/",
+  "kw": "letscontrolit/ESPEasy E-Ink, Displays, Desk Gadgets & Smart Home Smart Home, LEDs & Desk Displays ESP32 Dev Board / Firmware"
+ },
+ {
+  "title": "py-xiaozhi",
+  "kind": "ESP32 project",
+  "url": "/projects/huangjunsen0406--py-xiaozhi/",
+  "kw": "huangjunsen0406/py-xiaozhi AI Agents, Voice Assistants & Edge AI AI Agents & Voice Assistants ESP32 ESP32-S3 Dev Board / Firmware"
+ },
+ {
+  "title": "Build Recipes",
+  "kind": "recipes",
+  "url": "/recipes/",
+  "kw": "build recipe weekend 3mf flasher"
+ },
+ {
+  "title": "Prompt-to-Physical Benchmark",
+  "kind": "benchmark",
+  "url": "/benchmarks/",
+  "kw": "ai cad benchmark prompt physical print score"
+ },
+ {
+  "title": "Tools",
+  "kind": "tools",
+  "url": "/tools/",
+  "kw": "calculator insert filament fab quotes"
+ },
+ {
+  "title": "Tolerance & Heat-Set Insert Calculator",
+  "kind": "tool",
+  "url": "/tools/tolerance-insert/",
+  "kw": "tolerance insert Size a heat-set insert hole by material, insert size and wall thickness. Runs in your browser."
+ },
+ {
+  "title": "Filament / Material Picker",
+  "kind": "tool",
+  "url": "/tools/filament-picker/",
+  "kw": "filament picker Pick by the job the part has to do, not by habit. Five common cases, answered honestly."
+ },
+ {
+  "title": "Multi-Fab Quote Comparator",
+  "kind": "tool",
+  "url": "/tools/fab-quotes/",
+  "kw": "fab quotes Compare indicative estimates across print shops and fabs for the same job. Transparent, and labelled as estimates \u2014 not live quotes."
+ },
+ {
+  "title": "Glossary",
+  "kind": "glossary",
+  "url": "/glossary/",
+  "kw": "definitions vibe manufacturing glossary"
+ },
+ {
+  "title": "Vibe manufacturing",
+  "kind": "glossary term",
+  "url": "/glossary/vibe-manufacturing/",
+  "kw": "Building physical products from a plain-English idea with AI agents and code-first tools \u2014 design in code, factories as "
+ },
+ {
+  "title": "Prompt-to-Physical Benchmark",
+  "kind": "glossary term",
+  "url": "/glossary/prompt-to-physical/",
+  "kw": "A monthly benchmark that gives every AI CAD tool the same prompt for 5\u201310 real parts, prints and assembles every output,"
+ },
+ {
+  "title": "Build Recipe",
+  "kind": "glossary term",
+  "url": "/glossary/build-recipe/",
+  "kw": "The ShipAtoms unit of content: one page per build a hobbyist can finish in a weekend. A recipe carries a 3MF print file "
+ },
+ {
+  "title": "3MF",
+  "kind": "glossary term",
+  "url": "/glossary/3mf/",
+  "kw": "The 3D Manufacturing Format \u2014 the default download format for ShipAtoms recipes. 3MF preserves units, colours and print "
+ },
+ {
+  "title": "Heat-set insert",
+  "kind": "glossary term",
+  "url": "/glossary/heat-set-insert/",
+  "kw": "A metal threaded insert pressed into a 3D-printed part with a soldering iron or insert tool, giving a durable thread in "
+ },
+ {
+  "title": "Tolerance stack-up",
+  "kind": "glossary term",
+  "url": "/glossary/tolerance-stack-up/",
+  "kw": "How the tolerances of several parts add up in an assembly. A case that fits on screen can fail in the hand if each print"
+ },
+ {
+  "title": "Fab gate",
+  "kind": "glossary term",
+  "url": "/glossary/fab-gate/",
+  "kw": "A pre-order checkpoint in the vibe-manufacturing pipeline: deterministic geometric, ERC, DRC and physics checks plus hum"
+ },
+ {
+  "title": "Part passport",
+  "kind": "glossary term",
+  "url": "/glossary/part-passport/",
+  "kw": "A ShipAtoms concept for a part's provenance record: what it was designed with, which benchmark or recipe it came from, i"
+ },
+ {
+  "title": "Parametric CAD",
+  "kind": "glossary term",
+  "url": "/glossary/parametric-cad/",
+  "kw": "CAD driven by parameters \u2014 hole diameter, wall thickness, grid size \u2014 instead of fixed geometry. ShipAtoms prefers param"
+ },
+ {
+  "title": "DRC (Design Rules Check)",
+  "kind": "glossary term",
+  "url": "/glossary/drc/",
+  "kw": "Automated PCB checks for clearances, widths, annular rings and other manufacturing rules. A passing DRC is mandatory bef"
+ },
+ {
+  "title": "ERC (Electrical Rules Check)",
+  "kind": "glossary term",
+  "url": "/glossary/erc/",
+  "kw": "Automated schematic checks for unconnected pins, power issues and logic errors. ERC runs before DRC \u2014 a board that is el"
+ },
+ {
+  "title": "Gridfinity",
+  "kind": "glossary term",
+  "url": "/glossary/gridfinity/",
+  "kw": "An open grid-based storage system for bins and cases. ShipAtoms compatibility pages target it: an ESP32 case that fits G"
+ },
+ {
+  "title": "Browser flasher",
+  "kind": "glossary term",
+  "url": "/glossary/browser-flasher/",
+  "kw": "A web page that flashes firmware to a device (e.g. ESP32) directly from the browser over Web Serial \u2014 no installer, no t"
+ },
+ {
+  "title": "Prompt-to-Board Benchmark",
+  "kind": "glossary term",
+  "url": "/glossary/prompt-to-board/",
+  "kw": "The circuit-board sibling of Prompt-to-Physical: AI tools are given the same board prompt, and the outputs are checked, "
+ },
+ {
+  "title": "Method",
+  "kind": "method",
+  "url": "/method/",
+  "kw": "fab gate verification drc erc method"
+ },
+ {
+  "title": "FAQ",
+  "kind": "faq",
+  "url": "/faq/",
+  "kw": "questions submit store data"
+ },
+ {
+  "title": "Submit a build",
+  "kind": "submit",
+  "url": "/submit/",
+  "kw": "submit recipe build"
+ }
+]

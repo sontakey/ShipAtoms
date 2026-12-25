@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""ShipAtoms static-site generator (stdlib only). Output: dist/ — indexable HTML, sitemap, llms.txt."""
+import html, json, os, shutil
+from data import PROJECTS, CATEGORIES, DATASET, GLOSSARY, FAQS
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, "dist")
+BASE = "https://shipatoms.com"
+esc = html.escape
+
+def url(path):  # path like "projects/ruvnet--ruview" -> "/projects/ruvnet--ruview/"
+    return "/" + path.strip("/") + "/" if path.strip("/") else "/"
+
+def page(title, desc, body, path="", jsonld=None, extra_head=""):
+    ld = ""
+    if jsonld:
+        ld = '<script type="application/ld+json">' + json.dumps(jsonld, indent=1) + '</script>'
+    return f"""<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{BASE}{url(path)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShipAtoms">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{BASE}{url(path)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
+<link rel="stylesheet" href="/assets/style.css">{ld}{extra_head}
+</head><body>
+<div class="announce">Build Recipes + the monthly Prompt-to-Physical Benchmark — <a href="/benchmarks/">see the method</a></div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/">SHIP<b>ATOMS</b>.</a>
+<ul class="navlinks" id="navlinks">
+<li><a href="/library/">Library ▾</a><div class="mega">
+<a href="/library/"><b>ESP32 Library</b><span>224 projects, indexed and searchable</span></a>
+<a href="/recipes/"><b>Build Recipes</b><span>Weekend builds with verified cost &amp; time</span></a>
+<a href="/benchmarks/"><b>Prompt-to-Physical</b><span>AI CAD tools, printed and scored monthly</span></a>
+<a href="/glossary/"><b>Glossary</b><span>Vibe manufacturing, defined</span></a></div></li>
+<li><a href="/tools/">Tools ▾</a><div class="mega">
+<a href="/tools/tolerance-insert/"><b>Tolerance &amp; Insert Calculator</b><span>Heat-set inserts, sized by material</span></a>
+<a href="/tools/filament-picker/"><b>Filament / Material Picker</b><span>Pick by job, not by habit</span></a>
+<a href="/tools/fab-quotes/"><b>Multi-Fab Quote Comparator</b><span>Compare print &amp; fab estimates</span></a>
+<a href="/tools/"><b>All tools</b><span>Free, no account, runs in your browser</span></a></div></li>
+<li><a href="/benchmarks/">Benchmarks</a></li>
+<li><a href="/method/">Method</a></li>
+<li><a href="/faq/">FAQ</a></li>
+</ul>
+<div class="navright">
+<button class="searchbtn" onclick="openSearch()">⌕ Search <kbd style="border:1px solid var(--line2);border-radius:4px;padding:0 5px">⌘K</kbd></button>
+<a class="btn primary small" href="/submit/">Submit a build</a>
+<button class="hamb" id="hamb" aria-label="Menu">☰</button>
+</div></div></header>
+<main>{body}</main>
+<footer class="site"><div class="wrap"><div class="footgrid">
+<div><a class="logo" href="/">SHIP<b>ATOMS</b>.</a><p class="mut" style="max-width:320px;font-size:14px">The resource library for vibe manufacturing — recipes, benchmarks and tools that take an idea to an assembled board in a box, with receipts.</p></div>
+<div><h4>Library</h4><ul><li><a href="/library/">ESP32 Library</a></li><li><a href="/recipes/">Build Recipes</a></li><li><a href="/glossary/">Glossary</a></li></ul></div>
+<div><h4>Tools</h4><ul><li><a href="/tools/tolerance-insert/">Insert Calculator</a></li><li><a href="/tools/filament-picker/">Filament Picker</a></li><li><a href="/tools/fab-quotes/">Fab Quotes</a></li></ul></div>
+<div><h4>ShipAtoms</h4><ul><li><a href="/method/">Method</a></li><li><a href="/benchmarks/">Benchmarks</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/submit/">Submit a build</a></li></ul></div>
+</div><p class="dim mono" style="font-size:12px;margin-top:34px">© 2026 ShipAtoms · Dataset updated {DATASET['updated']} · Stars/licenses as recorded in the source dataset, not re-verified on GitHub.</p>
+</div></footer>
+<div class="overlay" id="searchOverlay"><div class="dialog"><input id="searchInput" type="search" placeholder="Search projects, recipes, tools, glossary…" aria-label="Site search"><div class="results" id="searchResults"></div></div></div>
+<script src="/assets/app.js" defer></script>
+</body></html>"""
+
+def write(rel, content):
+    p = os.path.join(DIST, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f: f.write(content)
+
+def card_proj(p):
+    return (f'<a class="card" href="{url("projects/"+p[1])}"><span class="tag">{esc(p[7])}</span>'
+            f'<h3>{esc(p[0])}</h3><p class="mono" style="font-size:12.5px">{esc(p[2])}</p>'
+            f'<p>{esc(p[12]) if len(p) > 12 else esc(p[6])}</p>'
+            f'<div class="meta"><span>★ {p[4]:,}</span><span>{esc(", ".join(p[8]))}</span><span>{esc(p[9])}</span><span>{esc(p[10])}</span></div></a>')
+
+def main():
+    if os.path.exists(DIST): shutil.rmtree(DIST)
+    os.makedirs(DIST)
+    shutil.copy(os.path.join(ROOT, "assets/style.css"), os.path.join(DIST, "assets/style.css")) if False else None
+    os.makedirs(os.path.join(DIST, "assets"), exist_ok=True)
+    for f in ("style.css", "app.js", "hero.js"):
+        shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(DIST, "assets", f))
+
+    search_index = []
+    urls = []
+
+    # ---------- HOME ----------
+    top12 = "".join(card_proj(p) for p in PROJECTS[:12])
+    cats = "".join(f'<a class="card" href="/library/?cat={s}"><span class="tag">{n} projects</span><h3>{esc(label)}</h3><p>{n} projects · {stars:,} combined stars in the full 224-project dataset.</p></a>' for s, label, n, stars in CATEGORIES)
+    body = f"""
+<div class="hero"><canvas id="atomField" aria-hidden="true"></canvas><div class="wrap">
+<div class="eyebrow">The library for vibe manufacturing</div>
+<h1>Building blocks for <em>physical</em> products.</h1>
+<p class="lede">Recipes, benchmarks and tools that take a plain-English idea to an assembled board in a box — printed, flashed, assembled, with the receipts to prove it.</p>
+<div class="herobtns"><a class="btn primary" href="/library/">Browse the ESP32 Library</a><a class="btn ghost" href="/recipes/">See a Build Recipe</a><a class="btn ghost" href="/tools/">Free tools →</a></div>
+<div class="searchbar" onclick="openSearch()"><span>⌕ Search {DATASET['total_projects']} ESP32 projects, recipes, tools and glossary…</span><kbd>⌘K</kbd></div>
+<div class="stats">
+<div class="stat"><b>{DATASET['total_projects']}</b><span>ESP32 projects indexed</span></div>
+<div class="stat"><b>{DATASET['combined_stars']:,}</b><span>Combined stars</span></div>
+<div class="stat"><b>3</b><span>Free micro-tools</span></div>
+<div class="stat"><b>Monthly</b><span>Prompt-to-Physical benchmark</span></div>
+</div></div></div>
+<section><div class="wrap"><div class="eyebrow">Featured from the library</div><h2>Most-starred ESP32 builds, right now.</h2>
+<p class="mut" style="max-width:680px">From the {DATASET['updated']} dataset snapshot — stars and licenses as recorded, not re-verified on GitHub. <a href="/library/" style="color:var(--amber)">See all 30 in this release →</a></p>
+<div class="grid3">{top12}</div></div></section>
+<section><div class="wrap"><div class="eyebrow">Browse by problem</div><h2>Eight categories, one searchable index.</h2>
+<div class="grid3">{cats}</div></div></section>
+<section><div class="wrap"><div class="eyebrow">The ShipAtoms wedge</div><h2>Three things that make a build <span class="amber">real</span>.</h2>
+<div class="grid3">
+<a class="card" href="/recipes/"><span class="tag">01 · Build Recipes</span><h3>One page. One weekend.</h3><p>3MF + print profile, parts lists, one-click browser flasher, verified cost and measured build time — photos including failed attempts.</p></a>
+<a class="card" href="/benchmarks/"><span class="tag">02 · Prompt-to-Physical</span><h3>Printed, not just rendered.</h3><p>Every AI CAD tool gets the same prompt for 5–10 real parts. Every output is printed, assembled and scored. Failures published.</p></a>
+<a class="card" href="/tools/"><span class="tag">03 · Free micro-tools</span><h3>Answers in seconds.</h3><p>Tolerance &amp; heat-set insert calculator, filament picker, and a multi-fab quote comparator. No account, no tracking.</p></a>
+</div></div></section>
+<section><div class="wrap"><div class="eyebrow">What counts as vibe manufacturing?</div><h2>Defined, not vibes.</h2>
+<p class="prose" style="color:#d8d9d2">Vibe manufacturing is building physical products from a plain-English idea with AI agents and code-first tools — design turned into code, factories turned into APIs, smart got cheap, every home got a factory. The catch, and the whole point: <b>deterministic geometric, ERC, DRC and physics checks are mandatory</b>, and ordering is the least automated step. A render is not a result.</p>
+<div class="callout"><p><b>The ShipAtoms rule:</b> physical receipts are the differentiator. If it hasn't been printed, flashed and assembled, it isn't published as done.</p></div>
+<a class="btn ghost" href="/method/">Read the method →</a></div></section>
+<section><div class="wrap"><div class="eyebrow">Glossary</div><h2>Start here if the jargon is new.</h2>
+<div class="grid3">{''.join(f'<a class="card" href="{url("glossary/"+s)}"><span class="tag">Glossary</span><h3>{esc(t)}</h3><p>{esc(d[:150])}…</p></a>' for s, t, d in GLOSSARY[:6])}</div>
+<p style="margin-top:18px"><a href="/glossary/" style="color:var(--amber)">All {len(GLOSSARY)} definitions →</a></p></div></section>
+"""
+    write("index.html", page("ShipAtoms — The Library for Vibe Manufacturing", "Recipes, benchmarks and tools that take a plain-English idea to an assembled board in a box. Searchable ESP32 library, Build Recipes, Prompt-to-Physical benchmark.", body, "",
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "ShipAtoms", "url": BASE + "/", "description": "The resource library for vibe manufacturing."},
+        extra_head='<script src="/assets/hero.js" defer></script>'))
+    urls.append("/"); search_index.append({"title": "ShipAtoms — Home", "kind": "home", "url": "/", "kw": "vibe manufacturing recipes benchmark esp32"})
+
+    # ---------- LIBRARY ----------
+    rows = "".join(f'<tr data-cat="{esc(p[5])}" data-chips="{esc(" ".join(p[8]))}" data-search="{esc((p[0]+" "+p[2]+" "+p[6]+" "+p[7]+" "+" ".join(p[8])+" "+p[9]).lower())}">'
+                   f'<td><a href="{url("projects/"+p[1])}">{esc(p[0])}</a><br><span class="dim mono" style="font-size:12px">{esc(p[2])}</span></td>'
+                   f'<td>★ {p[4]:,}</td><td>{esc(p[7])}</td><td>{esc(", ".join(p[8]))}</td><td>{esc(p[9])}</td><td>{esc(p[10])}</td><td>{esc(p[11])}</td></tr>' for p in PROJECTS)
+    cat_opts = "".join(f'<option value="{s}">{esc(l)} ({n})</option>' for s, l, n, _ in CATEGORIES)
+    body = f"""
+<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / Library</div>
+<div class="eyebrow">ESP32 Library · dataset {DATASET['updated']}</div>
+<h2>Top 30 of {DATASET['total_projects']} indexed projects.</h2>
+<p class="mut" style="max-width:700px">Showing the 30 most-starred records from the full 224-project dataset ({DATASET['combined_stars']:,} combined stars). The remaining 194 arrive with the next dataset import — the filters and pages below are built to take them. Stars, licenses and push dates are as recorded in the source dataset, not re-verified on GitHub.</p>
+<div class="filters"><input id="libQ" type="search" placeholder="Filter by name, repo, category…" aria-label="Filter projects">
+<select id="libCat" aria-label="Category"><option value="">All categories</option>{cat_opts}</select>
+<select id="libChip" aria-label="Chip"><option value="">All chips</option><option>ESP32</option><option>ESP32-S3</option><option>ESP32-S2</option><option>ESP32-C3</option></select></div>
+<div style="overflow-x:auto"><table id="libTable"><thead><tr><th>Project</th><th>Stars</th><th>Product type</th><th>Chips</th><th>Hardware</th><th>License</th><th>Last push</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="dim" style="font-size:13px;margin-top:14px">Note: ESP32Marauder is filed under AI Agents &amp; Voice in the source dataset (likely a miscategorisation); its recorded value is shown unchanged.</p>
+</div></section>"""
+    write("library/index.html", page("ESP32 Library — Top 30 of 224 Projects | ShipAtoms", "Searchable ESP32 project library: the top 30 most-starred of 224 indexed projects, with category, chip, hardware and license filters.", body, "library"))
+    urls.append("/library/"); search_index.append({"title": "ESP32 Library", "kind": "library", "url": "/library/", "kw": "esp32 projects index search"})
+
+    # ---------- PROJECT PAGES ----------
+    for p in PROJECTS:
+        facts = "".join(f'<div class="fact"><span>{k}</span><b>{esc(str(v))}</b></div>' for k, v in
+                        [("Stars (as recorded)", f"{p[4]:,}"), ("Chips", ", ".join(p[8])), ("Hardware", p[9]), ("License", p[10]), ("Category", p[6]), ("Product type", p[7]), ("Last push", p[11]), ("Repo", p[2])])
+        body = f"""
+<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / <a href="/library/">Library</a> / {esc(p[0])}</div>
+<div class="eyebrow">{esc(p[7])}</div><h2 style="font-size:clamp(34px,5vw,52px)">{esc(p[0])}</h2>
+<p class="mut" style="max-width:700px">{esc(p[12]) if len(p) > 12 else f"A {esc(p[7].lower())} project in the ShipAtoms ESP32 Library, indexed from the {DATASET['updated']} dataset snapshot. The editorial summary for this entry is pending review — the facts below are exactly as recorded in the source dataset."}</p>
+<p style="margin-top:16px"><a class="btn primary" href="{esc(p[3])}" rel="noopener">View on GitHub →</a> <a class="btn ghost" href="/library/">← Back to library</a></p>
+<div class="factgrid">{facts}</div>
+<div class="callout"><p><b>Provenance.</b> Record <span class="mono">{esc(p[1])}</span> from <span class="mono">{DATASET['source']}</span>. Stars, license and push date are shown as recorded and have not been re-verified on GitHub. “Unknown” and “Custom/Other” licenses are literal dataset values — do not treat those entries as open source without checking the repo.</p></div>
+<h3>What belongs in a full entry</h3><p class="prose" style="color:#d8d9d2">When this entry is editorially completed it will carry a Build Recipe (3MF, parts, flasher), a verified cost and build time, and print photos including failures. Submit a verified build via the <a href="/submit/" style="color:var(--amber)">submit page</a>.</p>
+</div></section>"""
+        write(f"projects/{p[1]}/index.html", page(f"{p[0]} — {p[2]} | ShipAtoms ESP32 Library", f"{p[0]} ({p[2]}): ★{p[4]:,} as recorded, {', '.join(p[8])}, {p[9]}, {p[10]}. Indexed in the ShipAtoms ESP32 Library.", body, f"projects/{p[1]}",
+            {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": p[0], "codeRepository": p[3], "license": p[10], "dateModified": p[11], "keywords": [p[7], *p[8]]}))
+        urls.append(url(f"projects/{p[1]}")); search_index.append({"title": p[0], "kind": "ESP32 project", "url": url(f"projects/{p[1]}"), "kw": f"{p[2]} {p[6]} {p[7]} {' '.join(p[8])} {p[9]}"})
+
+    # ---------- RECIPES ----------
+    body = """<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / Build Recipes</div>
+<div class="eyebrow">The ShipAtoms standard</div><h2>One page per build. One weekend.</h2>
+<p class="mut" style="max-width:720px">A Build Recipe is publishable only when it carries everything a hobbyist needs to finish it in a weekend — and evidence it was actually finished. No renders-only posts.</p>
+<div class="grid3">
+<div class="card"><span class="tag">Required</span><h3>Print file &amp; profile</h3><p>3MF as the default download (units, colours and settings preserved), plus the print profile used. Tag every recipe with the printers it was tested on.</p></div>
+<div class="card"><span class="tag">Required</span><h3>Parts, flasher, receipts</h3><p>Hardware and electronics parts lists, a one-click browser flasher, verified total cost and measured build time.</p></div>
+<div class="card"><span class="tag">Required</span><h3>Photos — including failures</h3><p>Assembled photos and the failed attempts. The failures are what make the success believable.</p></div>
+</div>
+<h3 style="margin-top:36px;font-size:22px">Recipe candidates from the library</h3>
+<p class="mut">These are indexed projects that fit the recipe format. They are <b>not</b> published recipes yet — each needs print verification before it carries a Build Recipe badge.</p>
+<div class="grid3">"""
+    for p in [x for x in PROJECTS if x[0] in ("smartknob", "WLED", "ESP32-Cheap-Yellow-Display")]:
+        body += card_proj(p)
+    body += """</div><p style="margin-top:26px"><a class="btn primary" href="/submit/">Submit a verified build →</a> <a class="btn ghost" href="/tools/tolerance-insert/">Size a heat-set insert</a></p>
+</div></section>"""
+    write("recipes/index.html", page("Build Recipes — One Weekend, Verified | ShipAtoms", "The ShipAtoms Build Recipe standard: 3MF, parts lists, browser flasher, verified cost and build time, photos including failures.", body, "recipes"))
+    urls.append("/recipes/"); search_index.append({"title": "Build Recipes", "kind": "recipes", "url": "/recipes/", "kw": "build recipe weekend 3mf flasher"})
+
+    # ---------- BENCHMARKS ----------
+    body = """<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / Benchmarks</div>
+<div class="eyebrow">Monthly · Prompt-to-Physical</div><h2>AI CAD tools, judged by what prints.</h2>
+<p class="mut" style="max-width:720px">Give every AI CAD tool the same prompt for 5–10 real parts. Print and assemble every output. Score and publish the results — including failures. Physical receipts are the differentiator: most AI-CAD demos stop at a render.</p>
+<div class="grid3">
+<div class="card"><span class="tag">Step 1</span><h3>Same prompt, every tool</h3><p>One prompt per part, frozen before any tool runs. No per-tool tuning, no cherry-picked outputs.</p></div>
+<div class="card"><span class="tag">Step 2</span><h3>Print &amp; assemble everything</h3><p>Every output goes through the same printer, filament and assembly process. Failed prints are scored, not deleted.</p></div>
+<div class="card"><span class="tag">Step 3</span><h3>Publish the receipts</h3><p>Scores, photos, print times and failure modes — monthly, in the open, so next month's tools can be compared like-for-like.</p></div>
+</div>
+<div class="callout"><p><b>Status:</b> methodology published; first scored round has not been published yet. This page will carry results as they land — no benchmark scores exist to quote today, and none are invented here.</p></div>
+<h3 style="margin-top:30px;font-size:22px">Scoring rubric (draft)</h3>
+<p class="prose" style="color:#d8d9d2">Printability without edits · dimensional accuracy · assembly fit · time from prompt to assembled part · failure mode severity. Deterministic geometric checks run before any human scoring — a model never grades its own design.</p>
+<p style="margin-top:20px"><a class="btn ghost" href="/glossary/prompt-to-physical/">What is Prompt-to-Physical? →</a> <a class="btn ghost" href="/glossary/prompt-to-board/">vs. Prompt-to-Board</a></p>
+</div></section>"""
+    write("benchmarks/index.html", page("Prompt-to-Physical Benchmark — AI CAD, Printed & Scored | ShipAtoms", "Monthly benchmark: every AI CAD tool gets the same prompt for real parts. Outputs are printed, assembled and scored — failures published.", body, "benchmarks"))
+    urls.append("/benchmarks/"); search_index.append({"title": "Prompt-to-Physical Benchmark", "kind": "benchmark", "url": "/benchmarks/", "kw": "ai cad benchmark prompt physical print score"})
+
+    # ---------- TOOLS ----------
+    tools = [
+        ("tolerance-insert", "Tolerance & Heat-Set Insert Calculator", "Size a heat-set insert hole by material, insert size and wall thickness. Runs in your browser.",
+         """<form class="toolform" id="insertCalc">
+<div><div class="field"><label>Print material</label><select id="tMat"><option>PLA</option><option selected>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option></select></div>
+<div class="field" style="margin-top:14px"><label>Insert size (M)</label><select id="tSize"><option value="2">M2</option><option value="3">M3</option><option value="4" selected>M4</option><option value="5">M5</option></select></div>
+<div class="field" style="margin-top:14px"><label>Wall thickness (mm)</label><input id="tWall" type="number" value="3" min="1" max="12" step="0.1"></div>
+<button class="btn primary" type="submit" style="margin-top:18px">Calculate hole size</button></div>
+<div class="result" id="insertResult"><b>Result appears here.</b><p>Estimates use typical shrinkage per material and a 2.2 mm minimum wall for inserts. Always verify with a test coupon — printed plastic varies.</p></div></form>"""),
+        ("filament-picker", "Filament / Material Picker", "Pick by the job the part has to do, not by habit. Five common cases, answered honestly.",
+         """<form class="toolform" id="filCalc">
+<div><div class="field"><label>What is the part for?</label><select id="fUse"><option value="outdoor">Outdoor / sun / heat</option><option value="mechanical" selected>Moving mechanical part</option><option value="precision">Precision fit, indoor</option><option value="flexible">Flexible / sealing</option><option value="budget">Cheapest that works</option></select></div>
+<button class="btn primary" type="submit" style="margin-top:18px">Recommend a filament</button></div>
+<div class="result" id="filResult"><b>Pick your job first.</b><p>PLA is not a default — it softens near 60 °C and creeps outdoors. The right answer depends on load, temperature and tolerance.</p></div></form>"""),
+        ("fab-quotes", "Multi-Fab Quote Comparator", "Compare indicative estimates across print shops and fabs for the same job. Transparent, and labelled as estimates — not live quotes.",
+         """<form class="toolform" id="fabCalc">
+<div><div class="field"><label>Quantity</label><input id="fabQty" type="number" value="5" min="1" max="1000"></div>
+<div class="field" style="margin-top:14px"><label>Layers (approx.)</label><input id="fabLayers" type="number" value="40" min="5" max="500"></div>
+<div class="field" style="margin-top:14px"><label>Material</label><select id="fabMat"><option selected>PETG</option><option>PLA</option><option>ABS</option><option>ASA</option><option>Nylon</option><option>Metal (SLM)</option></select></div>
+<button class="btn primary" type="submit" style="margin-top:18px">Compare estimates</button></div>
+<div class="result" id="fabResult"><b>Estimates appear here.</b><p>Rates are indicative and deliberately labelled. Live Slant 3D quoting via MCP is on the roadmap — and fab-gate approval is still required before any order.</p></div></form>"""),
+    ]
+    body = """<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / Tools</div>
+<div class="eyebrow">Free micro-tools · no account</div><h2>Answers in seconds, in your browser.</h2>
+<p class="mut" style="max-width:700px">The three free micro-tools from the ShipAtoms blueprint. Everything below runs client-side — nothing you calculate leaves the page.</p>
+<div class="grid3">"""
+    for slug, t, d, _ in tools:
+        body += f'<a class="card" href="{url("tools/"+slug)}"><span class="tag">Micro-tool</span><h3>{esc(t)}</h3><p>{esc(d)}</p></a>'
+    body += """</div></div></section>"""
+    write("tools/index.html", page("Free Micro-Tools | ShipAtoms", "Free, no-account micro-tools for vibe manufacturing: tolerance & heat-set insert calculator, filament picker, multi-fab quote comparator.", body, "tools"))
+    urls.append("/tools/"); search_index.append({"title": "Tools", "kind": "tools", "url": "/tools/", "kw": "calculator insert filament fab quotes"})
+    for slug, t, d, form in tools:
+        write(f"tools/{slug}/index.html", page(f"{t} | ShipAtoms", d, f"""<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / {esc(t)}</div>
+<div class="eyebrow">Free micro-tool</div><h2>{esc(t)}</h2><p class="mut" style="max-width:680px">{esc(d)}</p>{form}</div></section>""", f"tools/{slug}"))
+        urls.append(url(f"tools/{slug}")); search_index.append({"title": t, "kind": "tool", "url": url(f"tools/{slug}"), "kw": slug.replace("-", " ") + " " + d})
+
+    # ---------- GLOSSARY ----------
+    body = """<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / Glossary</div>
+<div class="eyebrow">Defined, not vibes</div><h2>Vibe manufacturing, in plain language.</h2>
+<p class="mut" style="max-width:700px">Every term used across ShipAtoms recipes, benchmarks and tools — one page each, so search engines and AI answers can quote a single source.</p>
+<div class="grid3">"""
+    for s, t, d in GLOSSARY:
+        body += f'<a class="card" href="{url("glossary/"+s)}"><span class="tag">Glossary</span><h3>{esc(t)}</h3><p>{esc(d[:160])}…</p></a>'
+    body += "</div></div></section>"
+    write("glossary/index.html", page("Vibe Manufacturing Glossary | ShipAtoms", "Plain-language definitions: vibe manufacturing, Build Recipe, Prompt-to-Physical, fab gate, 3MF, heat-set inserts, DRC, ERC and more.", body, "glossary"))
+    urls.append("/glossary/"); search_index.append({"title": "Glossary", "kind": "glossary", "url": "/glossary/", "kw": "definitions vibe manufacturing glossary"})
+    for s, t, d in GLOSSARY:
+        write(f"glossary/{s}/index.html", page(f"{t} — Definition | ShipAtoms", d[:160], f"""<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / <a href="/glossary/">Glossary</a> / {esc(t)}</div>
+<div class="eyebrow">Glossary</div><h2>{esc(t)}</h2><p class="prose" style="color:#d8d9d2;font-size:17px">{esc(d)}</p>
+<p style="margin-top:22px"><a class="btn ghost" href="/glossary/">← All definitions</a> <a class="btn primary" href="/library/">Browse the library</a></p></div></section>""", f"glossary/{s}",
+            {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t, "description": d, "inDefinedTermSet": BASE + "/glossary/"}))
+        urls.append(url(f"glossary/{s}")); search_index.append({"title": t, "kind": "glossary term", "url": url(f"glossary/{s}"), "kw": d[:120]})
+
+    # ---------- METHOD / FAQ / SUBMIT ----------
+    write("method/index.html", page("Method — How ShipAtoms Verifies Builds | ShipAtoms", "Deterministic checks before ordering, print verification before publishing, failures in the open. How ShipAtoms keeps vibe manufacturing honest.", """<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / Method</div><div class="eyebrow">Method</div><h2>Deterministic checks first. Vibe second.</h2>
+<div class="prose"><h3>1 · Idea → design in code</h3><p>Prompts become parametric CAD, KiCad schematics and firmware — reviewable, diffable, regenerable.</p>
+<h3>2 · Fab gate</h3><p>Geometric, ERC, DRC and physics checks run automatically, then a human approves. Ordering is still the least automated step, deliberately. <b>Nothing has been ordered by the pipeline yet</b> — that is a feature until the gates prove themselves.</p>
+<h3>3 · Print, flash, assemble — with receipts</h3><p>Recipes publish only with a 3MF, parts lists, a browser flasher, verified cost, measured build time and photos including failed attempts.</p>
+<h3>4 · Benchmark in the open</h3><p>Prompt-to-Physical scores AI CAD tools on printed, assembled parts. Failures are published, not deleted.</p></div>
+<p style="margin-top:24px"><a class="btn ghost" href="/benchmarks/">Benchmark method →</a> <a class="btn ghost" href="/glossary/fab-gate/">What is a fab gate?</a></p></div></section>""", "method"))
+    urls.append("/method/"); search_index.append({"title": "Method", "kind": "method", "url": "/method/", "kw": "fab gate verification drc erc method"})
+
+    faq_body = "<div class='prose'>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in FAQS) + "</div>"
+    write("faq/index.html", page("FAQ | ShipAtoms", "What is vibe manufacturing? Is ShipAtoms a store? Where does the ESP32 data come from? How do I submit a build?", f"""<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / FAQ</div><div class="eyebrow">FAQ</div><h2>Asked before you ask.</h2>{faq_body}</div></section>""", "faq",
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}))
+    urls.append("/faq/"); search_index.append({"title": "FAQ", "kind": "faq", "url": "/faq/", "kw": "questions submit store data"})
+
+    write("submit/index.html", page("Submit a Build | ShipAtoms", "Submit a verified build as a ShipAtoms Build Recipe: 3MF, parts list, measured cost and build time, photos including failures.", """<section style="border:none"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / Submit</div><div class="eyebrow">Submit</div><h2>Ship a build with receipts.</h2>
+<p class="mut" style="max-width:680px">A submission is publishable as a Build Recipe only when it includes a printable 3MF, a parts list, measured cost and build time, and photos including failed attempts. This form is a front-end stub — it validates and hands off to email; there is no backend yet.</p>
+<form class="toolform" onsubmit="event.preventDefault();this.querySelector('.result').innerHTML='<b>Check your details, then send.</b><p>Use the button below — this demo form does not store anything.</p>';window.location.href='mailto:hello@shipatoms.com?subject='+encodeURIComponent('Build Recipe submission: '+document.getElementById('sbTitle').value)">
+<div><div class="field"><label>Build title</label><input id="sbTitle" required placeholder="e.g. Gridfinity ESP32-S3 weather desk"></div>
+<div class="field" style="margin-top:14px"><label>3MF link (GitHub / file host)</label><input required type="url" placeholder="https://…"></div>
+<div class="field" style="margin-top:14px"><label>Verified total cost (USD)</label><input required type="number" min="0" step="0.01" placeholder="38.40"></div></div>
+<div class="result"><b>What editors check</b><p>Prints on a stated printer · parts list complete · flasher works · cost &amp; time measured, not estimated · failure photos included.</p>
+<button class="btn primary" type="submit" style="margin-top:16px">Compose submission email →</button></div></form>
+</div></section>""", "submit"))
+    urls.append("/submit/"); search_index.append({"title": "Submit a build", "kind": "submit", "url": "/submit/", "kw": "submit recipe build"})
+
+    # ---------- SEO / GEO artefacts ----------
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          "".join(f'<url><loc>{BASE}{u}</loc><lastmod>{DATASET["updated"]}</lastmod><changefreq>weekly</changefreq></url>\n' for u in sorted(urls)) + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    write("assets/search-index.json", json.dumps(search_index, indent=1))
+    write("llms.txt", f"""# ShipAtoms
+
+> The resource library for vibe manufacturing: Build Recipes, the monthly Prompt-to-Physical Benchmark, free micro-tools, and a searchable ESP32 project library. From a plain-English idea to an assembled board in a box — with physical receipts.
+
+## Key facts
+- Vibe manufacturing: building physical products from a plain-English idea with AI agents and code-first tools. Deterministic geometric, ERC, DRC and physics checks are mandatory; ordering is the least automated step.
+- ESP32 Library: {DATASET['total_projects']} projects indexed, {DATASET['combined_stars']:,} combined stars (dataset updated {DATASET['updated']}). Stars/licenses as recorded, not re-verified on GitHub.
+- Build Recipe: one page per weekend build — 3MF + print profile, parts lists, one-click browser flasher, verified total cost and measured build time, photos including failed attempts.
+- Prompt-to-Physical Benchmark: every AI CAD tool gets the same prompt for 5-10 real parts; outputs are printed, assembled and scored, failures published. First scored round not yet published.
+- Tools (free, browser-only): Tolerance & Heat-Set Insert Calculator; Filament / Material Picker; Multi-Fab Quote Comparator (estimates, labelled).
+
+## Pages
+""" + "".join(f"- [{u.lstrip('/') or 'Home'}]({BASE}{u})\n" for u in sorted(urls)))
+    print(f"Built {len(urls)} pages + sitemap + llms.txt + search index ({len(search_index)} entries) -> {DIST}")
+
+if __name__ == "__main__":
+    main()

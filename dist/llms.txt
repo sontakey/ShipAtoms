@@ -1,0 +1,68 @@
+# ShipAtoms
+
+> The resource library for vibe manufacturing: Build Recipes, the monthly Prompt-to-Physical Benchmark, free micro-tools, and a searchable ESP32 project library. From a plain-English idea to an assembled board in a box — with physical receipts.
+
+## Key facts
+- Vibe manufacturing: building physical products from a plain-English idea with AI agents and code-first tools. Deterministic geometric, ERC, DRC and physics checks are mandatory; ordering is the least automated step.
+- ESP32 Library: 224 projects indexed, 581,488 combined stars (dataset updated 2026-12-25). Stars/licenses as recorded, not re-verified on GitHub.
+- Build Recipe: one page per weekend build — 3MF + print profile, parts lists, one-click browser flasher, verified total cost and measured build time, photos including failed attempts.
+- Prompt-to-Physical Benchmark: every AI CAD tool gets the same prompt for 5-10 real parts; outputs are printed, assembled and scored, failures published. First scored round not yet published.
+- Tools (free, browser-only): Tolerance & Heat-Set Insert Calculator; Filament / Material Picker; Multi-Fab Quote Comparator (estimates, labelled).
+
+## Pages
+- [Home](https://shipatoms.com/)
+- [benchmarks/](https://shipatoms.com/benchmarks/)
+- [faq/](https://shipatoms.com/faq/)
+- [glossary/](https://shipatoms.com/glossary/)
+- [glossary/3mf/](https://shipatoms.com/glossary/3mf/)
+- [glossary/browser-flasher/](https://shipatoms.com/glossary/browser-flasher/)
+- [glossary/build-recipe/](https://shipatoms.com/glossary/build-recipe/)
+- [glossary/drc/](https://shipatoms.com/glossary/drc/)
+- [glossary/erc/](https://shipatoms.com/glossary/erc/)
+- [glossary/fab-gate/](https://shipatoms.com/glossary/fab-gate/)
+- [glossary/gridfinity/](https://shipatoms.com/glossary/gridfinity/)
+- [glossary/heat-set-insert/](https://shipatoms.com/glossary/heat-set-insert/)
+- [glossary/parametric-cad/](https://shipatoms.com/glossary/parametric-cad/)
+- [glossary/part-passport/](https://shipatoms.com/glossary/part-passport/)
+- [glossary/prompt-to-board/](https://shipatoms.com/glossary/prompt-to-board/)
+- [glossary/prompt-to-physical/](https://shipatoms.com/glossary/prompt-to-physical/)
+- [glossary/tolerance-stack-up/](https://shipatoms.com/glossary/tolerance-stack-up/)
+- [glossary/vibe-manufacturing/](https://shipatoms.com/glossary/vibe-manufacturing/)
+- [library/](https://shipatoms.com/library/)
+- [method/](https://shipatoms.com/method/)
+- [projects/1technophile--openmqttgateway/](https://shipatoms.com/projects/1technophile--openmqttgateway/)
+- [projects/78--xiaozhi-esp32/](https://shipatoms.com/projects/78--xiaozhi-esp32/)
+- [projects/arendst--tasmota/](https://shipatoms.com/projects/arendst--tasmota/)
+- [projects/basedhardware--omi/](https://shipatoms.com/projects/basedhardware--omi/)
+- [projects/brucedevices--firmware/](https://shipatoms.com/projects/brucedevices--firmware/)
+- [projects/cifertech--esp32-div/](https://shipatoms.com/projects/cifertech--esp32-div/)
+- [projects/crosspoint-reader--crosspoint-reader/](https://shipatoms.com/projects/crosspoint-reader--crosspoint-reader/)
+- [projects/dorianborian--sesame-robot/](https://shipatoms.com/projects/dorianborian--sesame-robot/)
+- [projects/esphome--esphome/](https://shipatoms.com/projects/esphome--esphome/)
+- [projects/expresslrs--expresslrs/](https://shipatoms.com/projects/expresslrs--expresslrs/)
+- [projects/francescopace--espectre/](https://shipatoms.com/projects/francescopace--espectre/)
+- [projects/geo-tp--esp32-bit-pirate/](https://shipatoms.com/projects/geo-tp--esp32-bit-pirate/)
+- [projects/huangjunsen0406--py-xiaozhi/](https://shipatoms.com/projects/huangjunsen0406--py-xiaozhi/)
+- [projects/jonathanmuller--nomodem/](https://shipatoms.com/projects/jonathanmuller--nomodem/)
+- [projects/justcallmekoko--esp32marauder/](https://shipatoms.com/projects/justcallmekoko--esp32marauder/)
+- [projects/letscontrolit--espeasy/](https://shipatoms.com/projects/letscontrolit--espeasy/)
+- [projects/lmarzen--esp32-weather-epd/](https://shipatoms.com/projects/lmarzen--esp32-weather-epd/)
+- [projects/meshcore-dev--meshcore/](https://shipatoms.com/projects/meshcore-dev--meshcore/)
+- [projects/meshtastic--firmware/](https://shipatoms.com/projects/meshtastic--firmware/)
+- [projects/onehumanbeing--esp32-iphone-agent/](https://shipatoms.com/projects/onehumanbeing--esp32-iphone-agent/)
+- [projects/openinterpreter--01/](https://shipatoms.com/projects/openinterpreter--01/)
+- [projects/peng-zhihui--dummy-robot/](https://shipatoms.com/projects/peng-zhihui--dummy-robot/)
+- [projects/peng-zhihui--electronbot/](https://shipatoms.com/projects/peng-zhihui--electronbot/)
+- [projects/peng-zhihui--holocubic/](https://shipatoms.com/projects/peng-zhihui--holocubic/)
+- [projects/peng-zhihui--l-ink-card/](https://shipatoms.com/projects/peng-zhihui--l-ink-card/)
+- [projects/ruvnet--ruview/](https://shipatoms.com/projects/ruvnet--ruview/)
+- [projects/scottbez1--smartknob/](https://shipatoms.com/projects/scottbez1--smartknob/)
+- [projects/witnessmenow--esp32-cheap-yellow-display/](https://shipatoms.com/projects/witnessmenow--esp32-cheap-yellow-display/)
+- [projects/wled--wled/](https://shipatoms.com/projects/wled--wled/)
+- [projects/xinnan-tech--xiaozhi-esp32-server/](https://shipatoms.com/projects/xinnan-tech--xiaozhi-esp32-server/)
+- [recipes/](https://shipatoms.com/recipes/)
+- [submit/](https://shipatoms.com/submit/)
+- [tools/](https://shipatoms.com/tools/)
+- [tools/fab-quotes/](https://shipatoms.com/tools/fab-quotes/)
+- [tools/filament-picker/](https://shipatoms.com/tools/filament-picker/)
+- [tools/tolerance-insert/](https://shipatoms.com/tools/tolerance-insert/)

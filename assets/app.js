@@ -1,0 +1,90 @@
+// ShipAtoms — search overlay (⌘K / Ctrl+K), library filters, working micro-tools.
+const INDEX_URL = "/assets/search-index.json";
+let INDEX = [];
+async function loadIndex() {
+  if (INDEX.length) return INDEX;
+  try { INDEX = await (await fetch(INDEX_URL)).json(); } catch (e) { INDEX = []; }
+  return INDEX;
+}
+function openSearch() {
+  const ov = document.getElementById("searchOverlay"); if (!ov) return;
+  ov.classList.add("open"); const inp = document.getElementById("searchInput"); inp.value = ""; renderResults("");
+  setTimeout(() => inp.focus(), 30);
+}
+function closeSearch() { const ov = document.getElementById("searchOverlay"); if (ov) ov.classList.remove("open"); }
+async function renderResults(q) {
+  const box = document.getElementById("searchResults"); if (!box) return;
+  const idx = await loadIndex(); q = (q || "").trim().toLowerCase();
+  const hits = (q ? idx.filter(e => (e.title + " " + e.kind + " " + (e.kw || "")).toLowerCase().includes(q)) : idx.slice(0, 8)).slice(0, 12);
+  box.innerHTML = hits.length
+    ? hits.map(e => `<a href="${e.url}"><b>${e.title}</b><span>${e.kind} · ${e.url}</span></a>`).join("")
+    : `<a href="#" onclick="return false"><b>No matches</b><span>Try “esp32”, “tolerance”, “benchmark” or “3mf”</span></a>`;
+}
+document.addEventListener("keydown", async e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+  if (e.key === "Escape") closeSearch();
+});
+document.addEventListener("DOMContentLoaded", () => {
+  const inp = document.getElementById("searchInput"); if (inp) inp.addEventListener("input", () => renderResults(inp.value));
+  const ov = document.getElementById("searchOverlay"); if (ov) ov.addEventListener("click", e => { if (e.target === ov) closeSearch(); });
+  const hamb = document.getElementById("hamb"); if (hamb) hamb.addEventListener("click", () => document.getElementById("navlinks").classList.toggle("open"));
+  // Library filters
+  const table = document.getElementById("libTable");
+  if (table) {
+    const q = document.getElementById("libQ"), cat = document.getElementById("libCat"), chip = document.getElementById("libChip");
+    const apply = () => {
+      [...table.querySelectorAll("tbody tr")].forEach(r => {
+        const ok = (!q.value || r.dataset.search.includes(q.value.toLowerCase())) &&
+                   (!cat.value || r.dataset.cat === cat.value) &&
+                   (!chip.value || r.dataset.chips.includes(chip.value));
+        r.style.display = ok ? "" : "none";
+      });
+    };
+    [q, cat, chip].forEach(el => el.addEventListener("input", apply));
+  }
+  // Tool 1: tolerance / heat-set insert
+  const t = document.getElementById("insertCalc");
+  if (t) t.addEventListener("submit", e => {
+    e.preventDefault();
+    const mat = document.getElementById("tMat").value, size = +document.getElementById("tSize").value, wall = +document.getElementById("tWall").value;
+    const shrink = { PLA: 0.004, PETG: 0.006, ABS: 0.007, ASA: 0.007, TPU: 0.012 }[mat] || 0.006;
+    const nominal = { 2: 4.0, 3: 5.0, 4: 6.0, 5: 7.0 }[size];
+    const hole = +(nominal * (1 - shrink)).toFixed(2);
+    const ok = wall >= 2.2;
+    document.getElementById("insertResult").innerHTML =
+      `<b>Ø ${hole} mm hole</b> for M${size} in ${mat} (shrinkage ${shrink * 100}% compensated).<br>` +
+      `Wall ${wall} mm — ${ok ? "✅ adequate (≥ 2.2 mm recommended)" : "⚠️ too thin — inserts will pull through; go ≥ 2.2 mm"}.<br>` +
+      `<span style="color:var(--dim)">Print the hole 0.1–0.2 mm undersize, press with a soldering iron at 200–220 °C. Estimate only — verify with a test coupon.</span>`;
+  });
+  // Tool 2: filament picker
+  const f = document.getElementById("filCalc");
+  if (f) f.addEventListener("submit", e => {
+    e.preventDefault();
+    const use = document.getElementById("fUse").value, out = document.getElementById("filResult");
+    const pick = {
+      outdoor: ["ASA", "UV-stable, heat-resistant, layer adhesion strong. Avoid PLA outdoors — it creeps and yellows."],
+      mechanical: ["PETG", "Tough and impact-resistant for moving parts. Anneal for strength-critical gears."],
+      precision: ["PLA", "Tightest tolerances and easiest finish. Keep indoors — softens near 60 °C."],
+      flexible: ["TPU 95A", "Flexible gaskets, mounts and grips. Print slow (15–25 mm/s) and 100% infill."],
+      budget: ["PLA", "Cheapest and most forgiving. Upgrade to PETG the moment parts carry load."],
+    }[use] || ["PLA", ""];
+    out.innerHTML = `<b>${pick[0]}</b><p>${pick[1]}</p><p style="color:var(--dim)">First layer 60 °C bed for PLA/PETG, 100–110 °C for ASA, 40–60 °C for TPU. Always print a calibration cube first.</p>`;
+  });
+  // Tool 3: multi-fab quote comparator (transparent estimates, not live quotes)
+  const m = document.getElementById("fabCalc");
+  if (m) m.addEventListener("submit", e => {
+    e.preventDefault();
+    const qty = +document.getElementById("fabQty").value, layers = +document.getElementById("fabLayers").value, mat = document.getElementById("fabMat").value;
+    const rate = { PLA: 0.9, PETG: 1.1, ABS: 1.0, ASA: 1.4, Nylon: 2.2, "Metal (SLM)": 18 }[mat] || 1.1;
+    const rows = [
+      ["Local FDM print shop", (rate * layers * 0.9 + 6).toFixed(2), "1–3 days", "Best for 1–5 pieces"],
+      ["Slant 3D (MCP quote)", (rate * layers * 1.15 + 9).toFixed(2), "3–7 days", "Automated quote, multi-material"],
+      ["JLCPCB 3D (LCSC)", (rate * layers * 0.8 + 12).toFixed(2), "7–14 days", "Cheapest at volume ≥ 10"],
+      ["PCBWay 3D", (rate * layers * 0.85 + 11).toFixed(2), "7–12 days", "Good balance of price and speed"],
+    ];
+    document.getElementById("fabResult").innerHTML =
+      `<p class="mono" style="margin-bottom:10px">ESTIMATE · ${qty} × ${mat} · ${layers} layers — not a live quote. Verify at the fab before ordering.</p>` +
+      rows.map(r => `<p style="display:flex;gap:10px;flex-wrap:wrap"><b style="min-width:220px">${r[0]}</b><b style="color:var(--amber)">$${r[1]}</b><span class="mut">${r[2]} · ${r[3]}</span></p>`).join("") +
+      `<p style="color:var(--dim)">ShipAtoms publishes estimates only. Live Slant 3D quoting via MCP is on the roadmap; fab-gate approval is still required before ordering.</p>`;
+  });
+});
