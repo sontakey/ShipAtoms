@@ -1,12 +1,33 @@
 #!/usr/bin/env python3
 """ShipAtoms static-site generator (stdlib only). Output: dist/ — indexable HTML, sitemap, llms.txt."""
 import html, json, os, shutil
-from data import PROJECTS, CATEGORIES, DATASET, GLOSSARY, FAQS
+from data import CATEGORIES, DATASET, GLOSSARY, FAQS
+try:
+    from data import PROJECTS as _SEED_PROJECTS
+except ImportError:
+    _SEED_PROJECTS = []
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 BASE = "https://shipatoms.com"
 esc = html.escape
+
+def load_projects():
+    """Prefer the full 224-record dataset; fall back to the top-30 seed in data.py."""
+    full = os.path.join(ROOT, "esp32-projects-full.json")
+    if os.path.exists(full):
+        with open(full, encoding="utf-8") as f:
+            recs = sorted(json.load(f), key=lambda r: -r["stars"])
+        out = []
+        for r in recs:
+            out.append((r["name"], r["slug"], r["repo"], r["url"], r["stars"],
+                        r["category_slug"], r["category"], r["product_type_label"],
+                        r["chips"], r["hardware_type"], r["license"], r["pushed"],
+                        r.get("summary") or None, r))
+        return out
+    return [(t + (None,)) if len(t) == 13 else t for t in _SEED_PROJECTS]
+
+PROJECTS = load_projects()
 
 def url(path):  # path like "projects/ruvnet--ruview" -> "/projects/ruvnet--ruview/"
     return "/" + path.strip("/") + "/" if path.strip("/") else "/"
@@ -100,7 +121,7 @@ def main():
 <div class="stat"><b>Monthly</b><span>Prompt-to-Physical benchmark</span></div>
 </div></div></div>
 <section><div class="wrap"><div class="eyebrow">Featured from the library</div><h2>Most-starred ESP32 builds, right now.</h2>
-<p class="mut" style="max-width:680px">From the {DATASET['updated']} dataset snapshot — stars and licenses as recorded, not re-verified on GitHub. <a href="/library/" style="color:var(--amber)">See all 30 in this release →</a></p>
+<p class="mut" style="max-width:680px">From the {DATASET['updated']} dataset snapshot — stars and licenses as recorded, not re-verified on GitHub. <a href="/library/" style="color:var(--amber)">See all {len(PROJECTS)} indexed projects →</a></p>
 <div class="grid3">{top12}</div></div></section>
 <section><div class="wrap"><div class="eyebrow">Browse by problem</div><h2>Eight categories, one searchable index.</h2>
 <div class="grid3">{cats}</div></div></section>
@@ -132,11 +153,11 @@ def main():
 <section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / Library</div>
 <div class="eyebrow">ESP32 Library · dataset {DATASET['updated']}</div>
-<h2>Top 30 of {DATASET['total_projects']} indexed projects.</h2>
-<p class="mut" style="max-width:700px">Showing the 30 most-starred records from the full 224-project dataset ({DATASET['combined_stars']:,} combined stars). The remaining 194 arrive with the next dataset import — the filters and pages below are built to take them. Stars, licenses and push dates are as recorded in the source dataset, not re-verified on GitHub.</p>
+<h2>All {DATASET['total_projects']} indexed projects.</h2>
+<p class="mut" style="max-width:700px">The complete 224-project dataset ({DATASET['combined_stars']:,} combined stars), updated {DATASET['updated']}. Every row links to its own page with the recorded facts. Stars, licenses and push dates are as recorded in the source dataset, not re-verified on GitHub.</p>
 <div class="filters"><input id="libQ" type="search" placeholder="Filter by name, repo, category…" aria-label="Filter projects">
 <select id="libCat" aria-label="Category"><option value="">All categories</option>{cat_opts}</select>
-<select id="libChip" aria-label="Chip"><option value="">All chips</option><option>ESP32</option><option>ESP32-S3</option><option>ESP32-S2</option><option>ESP32-C3</option></select></div>
+<select id="libChip" aria-label="Chip"><option value="">All chips</option><option>ESP32</option><option>ESP32-S3</option><option>ESP32-S2</option><option>ESP32-C3</option><option>ESP32-C6</option><option>ESP32-P4</option></select></div>
 <div style="overflow-x:auto"><table id="libTable"><thead><tr><th>Project</th><th>Stars</th><th>Product type</th><th>Chips</th><th>Hardware</th><th>License</th><th>Last push</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="dim" style="font-size:13px;margin-top:14px">Note: ESP32Marauder is filed under AI Agents &amp; Voice in the source dataset (likely a miscategorisation); its recorded value is shown unchanged.</p>
 </div></section>"""
@@ -145,15 +166,26 @@ def main():
 
     # ---------- PROJECT PAGES ----------
     for p in PROJECTS:
+        rec = p[13] if len(p) > 13 and isinstance(p[13], dict) else {}
+        extra = []
+        if rec:
+            extra = [("Custom PCB", "Yes" if rec.get("has_pcb") else "No"),
+                     ("CAD files", "Yes" if rec.get("has_cad") else "No"),
+                     ("KiCad", "Yes" if rec.get("has_kicad") else "No"),
+                     ("Star tier", rec.get("star_tier", "—")),
+                     ("New in dataset", "Yes" if rec.get("is_new") else "No")]
         facts = "".join(f'<div class="fact"><span>{k}</span><b>{esc(str(v))}</b></div>' for k, v in
-                        [("Stars (as recorded)", f"{p[4]:,}"), ("Chips", ", ".join(p[8])), ("Hardware", p[9]), ("License", p[10]), ("Category", p[6]), ("Product type", p[7]), ("Last push", p[11]), ("Repo", p[2])])
+                        [("Stars (as recorded)", f"{p[4]:,}"), ("Chips", ", ".join(p[8])), ("Hardware", p[9]), ("License", p[10]), ("Category", p[6]), ("Product type", p[7]), ("Last push", p[11]), ("Repo", p[2])] + extra)
+        caps = ""
+        if rec.get("capabilities"):
+            caps = '<p style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">' + "".join(f'<span class="pill">{esc(c.replace("cap-", "").replace("-", " "))}</span>' for c in rec["capabilities"]) + "</p>"
         body = f"""
 <section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / <a href="/library/">Library</a> / {esc(p[0])}</div>
 <div class="eyebrow">{esc(p[7])}</div><h2 style="font-size:clamp(34px,5vw,52px)">{esc(p[0])}</h2>
 <p class="mut" style="max-width:700px">{esc(p[12]) if len(p) > 12 else f"A {esc(p[7].lower())} project in the ShipAtoms ESP32 Library, indexed from the {DATASET['updated']} dataset snapshot. The editorial summary for this entry is pending review — the facts below are exactly as recorded in the source dataset."}</p>
 <p style="margin-top:16px"><a class="btn primary" href="{esc(p[3])}" rel="noopener">View on GitHub →</a> <a class="btn ghost" href="/library/">← Back to library</a></p>
-<div class="factgrid">{facts}</div>
+<div class="factgrid">{facts}</div>{caps}
 <div class="callout"><p><b>Provenance.</b> Record <span class="mono">{esc(p[1])}</span> from <span class="mono">{DATASET['source']}</span>. Stars, license and push date are shown as recorded and have not been re-verified on GitHub. “Unknown” and “Custom/Other” licenses are literal dataset values — do not treat those entries as open source without checking the repo.</p></div>
 <h3>What belongs in a full entry</h3><p class="prose" style="color:#d8d9d2">When this entry is editorially completed it will carry a Build Recipe (3MF, parts, flasher), a verified cost and build time, and print photos including failures. Submit a verified build via the <a href="/submit/" style="color:var(--amber)">submit page</a>.</p>
 </div></section>"""

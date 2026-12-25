@@ -13,21 +13,23 @@ python3 build.py          # generates dist/ (stdlib only, no dependencies)
 python3 -m http.server 8411 --directory dist
 ```
 
-`build.py` renders 56 static pages from `data.py` + `assets/` (style, search,
-hero pixel animation, micro-tools). Generated: sitemap, `robots.txt`,
-`llms.txt` (GEO), `search-index.json`, per-page JSON-LD.
+`build.py` renders 250 static pages from `esp32-projects-full.json` +
+`data.py` + `assets/` (style, search, hero pixel animation, micro-tools).
+Generated: sitemap, `robots.txt`, `llms.txt` (GEO), `search-index.json`,
+per-page JSON-LD. If the full dataset file is absent, it falls back to the
+top-30 seed in `data.py`.
 
 ## Data provenance
 
-`data.py` holds the top 30 of 224 records transcribed 2026-12-25 from
+`esp32-projects-full.json` is the full 224-record `projects` array (all 21
+keys, verbatim) from
 `vibe-manufacturing-wiki/07-pipelines-and-experiments/esp32-projects.json`
-on anton-server (581,488 combined stars). Stars, licenses and push dates are
-as recorded there, not re-verified on GitHub. Import the remaining 194 records
-into `data.py` when regenerating.
+on anton-server, updated 2026-12-25 (581,488 combined stars). Stars, licenses
+and push dates are as recorded there, not re-verified on GitHub.
 
 ## Status
 
-- ✅ ESP32 Library (top 30), 14 glossary definitions, 3 working micro-tools
-- ✅ Search (⌘K), sitemap, `llms.txt`, JSON-LD, pixel hero animation
-- ⏳ Remaining 194 dataset records, published Build Recipes, first scored
-  Prompt-to-Physical round — no scores exist yet and none are invented.
+- ✅ ESP32 Library — all 224 projects, one page each, with PCB/CAD/KiCad/capability facts
+- ✅ 14 glossary definitions, 3 working micro-tools, ⌘K search, sitemap, `llms.txt`, JSON-LD
+- ⏳ Published Build Recipes, first scored Prompt-to-Physical round — no
+  scores exist yet and none are invented.
