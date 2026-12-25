@@ -50,7 +50,7 @@ def page(title, desc, body, path="", jsonld=None, extra_head=""):
 <div class="announce">Build Recipes + the monthly Prompt-to-Physical Benchmark — <a href="/benchmarks/">see the method</a></div>
 <header class="site"><div class="wrap nav">
 <a class="logo" href="/">SHIP<b>ATOMS</b>.</a>
-<ul class="navlinks" id="navlinks">
+<ul class="navlinks dim-siblings" id="navlinks">
 <li><a href="/library/">Library ▾</a><div class="mega">
 <a href="/library/"><b>ESP32 Library</b><span>224 projects, indexed and searchable</span></a>
 <a href="/recipes/"><b>Build Recipes</b><span>Weekend builds with verified cost &amp; time</span></a>
@@ -120,6 +120,11 @@ def main():
 <div class="stat"><b>3</b><span>Free micro-tools</span></div>
 <div class="stat"><b>Monthly</b><span>Prompt-to-Physical benchmark</span></div>
 </div></div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span><b>224</b> ESP32 projects</span><span><b>581,488</b> combined stars</span><span><b>8</b> categories</span><span><b>3</b> free micro-tools</span><span>Monthly <b>Prompt-to-Physical</b></span><span>Build Recipes with <b>physical receipts</b></span><span><b>224</b> ESP32 projects</span><span><b>581,488</b> combined stars</span><span><b>8</b> categories</span><span><b>3</b> free micro-tools</span><span>Monthly <b>Prompt-to-Physical</b></span><span>Build Recipes with <b>physical receipts</b></span></div></div>
+<section><div class="wrap"><div class="eyebrow">Watch a build run</div><h2>From prompt to flashed, in the open.</h2>
+<div class="terminal" id="workload" aria-label="Example build log"><div class="t-head">shipatoms build — esp32-s3 desk display · fab-gate: checks first</div>
+<div id="workloadLines">$ shipatoms build --recipe desk-display<br><span class="cy">→ parametric CAD generated</span> · <span class="ok">DRC pass</span> · <span class="ok">ERC pass</span><br><span class="cy">→ 3MF exported</span> · print profile: PETG, 0.2 mm<br><span class="cy">→ firmware flashed</span> via browser flasher<br><span class="ok">✓ assembled — receipts recorded</span> <span class="cursor"></span></div></div>
+<p class="mut" style="font-size:13px;margin-top:12px">Example log. Real builds publish verified cost, measured time and failure photos — not terminal theatre.</p></div></section>
 <section><div class="wrap"><div class="eyebrow">Featured from the library</div><h2>Most-starred ESP32 builds, right now.</h2>
 <p class="mut" style="max-width:680px">From the {DATASET['updated']} dataset snapshot — stars and licenses as recorded, not re-verified on GitHub. <a href="/library/" style="color:var(--amber)">See all {len(PROJECTS)} indexed projects →</a></p>
 <div class="grid3">{top12}</div></div></section>

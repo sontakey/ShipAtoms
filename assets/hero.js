@@ -23,10 +23,10 @@
       const glow = cycle < .55 ? 1 : Math.max(0, 1 - (cycle - .55) / .45);
       p.on = glow > .15 && Math.sin(t / 700 * p.v + p.p) > -.55;
       if (!p.on) continue;
-      ctx.fillStyle = `rgba(255,178,36,${(.12 + .5 * glow)})`;
+      ctx.fillStyle = `rgba(127,238,100,${(.12 + .5 * glow)})`;
       ctx.fillRect(p.x + dx - 2.5, p.y + dy - 2.5, 5, 5);
       if (glow > .6 && Math.random() < .002) { // occasional trace spark
-        ctx.strokeStyle = "rgba(64,200,255,.55)"; ctx.beginPath();
+        ctx.strokeStyle = "rgba(86,216,255,.55)"; ctx.beginPath();
         ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 40, p.y); ctx.stroke();
       }
     }

@@ -25,6 +25,13 @@ document.addEventListener("keydown", async e => {
   if (e.key === "Escape") closeSearch();
 });
 document.addEventListener("DOMContentLoaded", () => {
+  // Modal-style fade-in on scroll (v2-fade-in / out-quart), reduced-motion safe.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const els = document.querySelectorAll(".card");
+    els.forEach(el => el.classList.add("reveal"));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
+    els.forEach(el => io.observe(el));
+  }
   const inp = document.getElementById("searchInput"); if (inp) inp.addEventListener("input", () => renderResults(inp.value));
   const ov = document.getElementById("searchOverlay"); if (ov) ov.addEventListener("click", e => { if (e.target === ov) closeSearch(); });
   const hamb = document.getElementById("hamb"); if (hamb) hamb.addEventListener("click", () => document.getElementById("navlinks").classList.toggle("open"));
