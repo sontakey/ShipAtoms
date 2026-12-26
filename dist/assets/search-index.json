@@ -1377,19 +1377,19 @@
   "title": "Tolerance & Heat-Set Insert Calculator",
   "kind": "tool",
   "url": "/tools/tolerance-insert/",
-  "kw": "tolerance insert Size a heat-set insert hole by material, insert size and wall thickness. Runs in your browser."
+  "kw": "tolerance insert Size a heat-set insert hole by material, insert size and wall thickness. Live \u2014 every change recalculates. Runs in your browser."
  },
  {
   "title": "Filament / Material Picker",
   "kind": "tool",
   "url": "/tools/filament-picker/",
-  "kw": "filament picker Pick by the job the part has to do, not by habit. Five common cases, answered honestly."
+  "kw": "filament picker Six materials scored against your environment, load, precision, flexibility and budget. Ranked, with reasons \u2014 not a single guess."
  },
  {
   "title": "Multi-Fab Quote Comparator",
   "kind": "tool",
   "url": "/tools/fab-quotes/",
-  "kw": "fab quotes Compare indicative estimates across print shops and fabs for the same job. Transparent, and labelled as estimates \u2014 not live quotes."
+  "kw": "fab quotes Indicative estimates across four print shops and fabs for the same job \u2014 quantity, layers and weight included. Labelled as estimates, never live quotes."
  },
  {
   "title": "Glossary",
@@ -1401,85 +1401,85 @@
   "title": "Vibe manufacturing",
   "kind": "glossary term",
   "url": "/glossary/vibe-manufacturing/",
-  "kw": "Building physical products from a plain-English idea with AI agents and code-first tools \u2014 design in code, factories as "
+  "kw": "Plain-English idea in, assembled board in a box out \u2014 with checks before anything is ordered. Building physical products from a plain-English idea with AI agents and code-first tools \u2014 design in code, factories as "
  },
  {
   "title": "Prompt-to-Physical Benchmark",
   "kind": "glossary term",
   "url": "/glossary/prompt-to-physical/",
-  "kw": "A monthly benchmark that gives every AI CAD tool the same prompt for 5\u201310 real parts, prints and assembles every output,"
+  "kw": "AI CAD tools get the same prompt; every output is printed, assembled and scored \u2014 failures included. A monthly benchmark that gives every AI CAD tool the same prompt for 5\u201310 real parts, prints and assembles every output,"
  },
  {
   "title": "Build Recipe",
   "kind": "glossary term",
   "url": "/glossary/build-recipe/",
-  "kw": "The ShipAtoms unit of content: one page per build a hobbyist can finish in a weekend. A recipe carries a 3MF print file "
+  "kw": "One page per weekend build: 3MF, parts list, browser flasher, verified cost and build time. The ShipAtoms unit of content: one page per build a hobbyist can finish in a weekend. A recipe carries a 3MF print file "
  },
  {
   "title": "3MF",
   "kind": "glossary term",
   "url": "/glossary/3mf/",
-  "kw": "The 3D Manufacturing Format \u2014 the default download format for ShipAtoms recipes. 3MF preserves units, colours and print "
+  "kw": "The print file format that keeps units, colours and print settings \u2014 STL drops them. The 3D Manufacturing Format \u2014 the default download format for ShipAtoms recipes. 3MF preserves units, colours and print "
  },
  {
   "title": "Heat-set insert",
   "kind": "glossary term",
   "url": "/glossary/heat-set-insert/",
-  "kw": "A metal threaded insert pressed into a 3D-printed part with a soldering iron or insert tool, giving a durable thread in "
+  "kw": "A metal thread pressed into printed plastic with heat \u2014 screws you can actually reuse. A metal threaded insert pressed into a 3D-printed part with a soldering iron or insert tool, giving a durable thread in "
  },
  {
   "title": "Tolerance stack-up",
   "kind": "glossary term",
   "url": "/glossary/tolerance-stack-up/",
-  "kw": "How the tolerances of several parts add up in an assembly. A case that fits on screen can fail in the hand if each print"
+  "kw": "Small errors in each part add up until an assembly that fits on screen fails in the hand. How the tolerances of several parts add up in an assembly. A case that fits on screen can fail in the hand if each print"
  },
  {
   "title": "Fab gate",
   "kind": "glossary term",
   "url": "/glossary/fab-gate/",
-  "kw": "A pre-order checkpoint in the vibe-manufacturing pipeline: deterministic geometric, ERC, DRC and physics checks plus hum"
+  "kw": "The pre-order checkpoint: deterministic checks plus a human yes, before any money is spent. A pre-order checkpoint in the vibe-manufacturing pipeline: deterministic geometric, ERC, DRC and physics checks plus hum"
  },
  {
   "title": "Part passport",
   "kind": "glossary term",
   "url": "/glossary/part-passport/",
-  "kw": "A ShipAtoms concept for a part's provenance record: what it was designed with, which benchmark or recipe it came from, i"
+  "kw": "A part's receipts, travelling with it: how it was made, what it cost, whether it printed. A ShipAtoms concept for a part's provenance record: what it was designed with, which benchmark or recipe it came from, i"
  },
  {
   "title": "Parametric CAD",
   "kind": "glossary term",
   "url": "/glossary/parametric-cad/",
-  "kw": "CAD driven by parameters \u2014 hole diameter, wall thickness, grid size \u2014 instead of fixed geometry. ShipAtoms prefers param"
+  "kw": "CAD driven by numbers \u2014 hole size, wall, grid \u2014 so one design adapts to your printer and parts. CAD driven by parameters \u2014 hole diameter, wall thickness, grid size \u2014 instead of fixed geometry. ShipAtoms prefers param"
  },
  {
   "title": "DRC (Design Rules Check)",
   "kind": "glossary term",
   "url": "/glossary/drc/",
-  "kw": "Automated PCB checks for clearances, widths, annular rings and other manufacturing rules. A passing DRC is mandatory bef"
+  "kw": "Automated PCB checks \u2014 clearances, widths, annular rings \u2014 before a board is fabricated. Automated PCB checks for clearances, widths, annular rings and other manufacturing rules. A passing DRC is mandatory bef"
  },
  {
   "title": "ERC (Electrical Rules Check)",
   "kind": "glossary term",
   "url": "/glossary/erc/",
-  "kw": "Automated schematic checks for unconnected pins, power issues and logic errors. ERC runs before DRC \u2014 a board that is el"
+  "kw": "Automated schematic checks \u2014 unconnected pins, power, logic \u2014 run before DRC. Automated schematic checks for unconnected pins, power issues and logic errors. ERC runs before DRC \u2014 a board that is el"
  },
  {
   "title": "Gridfinity",
   "kind": "glossary term",
   "url": "/glossary/gridfinity/",
-  "kw": "An open grid-based storage system for bins and cases. ShipAtoms compatibility pages target it: an ESP32 case that fits G"
+  "kw": "An open grid system for bins and cases \u2014 a case that fits it is a case people keep. An open grid-based storage system for bins and cases. ShipAtoms compatibility pages target it: an ESP32 case that fits G"
  },
  {
   "title": "Browser flasher",
   "kind": "glossary term",
   "url": "/glossary/browser-flasher/",
-  "kw": "A web page that flashes firmware to a device (e.g. ESP32) directly from the browser over Web Serial \u2014 no installer, no t"
+  "kw": "Flash firmware from a web page over Web Serial \u2014 no installer, no toolchain. A web page that flashes firmware to a device (e.g. ESP32) directly from the browser over Web Serial \u2014 no installer, no t"
  },
  {
   "title": "Prompt-to-Board Benchmark",
   "kind": "glossary term",
   "url": "/glossary/prompt-to-board/",
-  "kw": "The circuit-board sibling of Prompt-to-Physical: AI tools are given the same board prompt, and the outputs are checked, "
+  "kw": "The PCB sibling of Prompt-to-Physical: same board prompt, checked, fabricated and scored. The circuit-board sibling of Prompt-to-Physical: AI tools are given the same board prompt, and the outputs are checked, "
  },
  {
   "title": "Method",

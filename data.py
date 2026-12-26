@@ -76,6 +76,109 @@ GLOSSARY = [
     ("prompt-to-board", "Prompt-to-Board Benchmark", "The circuit-board sibling of Prompt-to-Physical: AI tools are given the same board prompt, and the outputs are checked, fabricated and scored. Distinct from the print-and-assemble benchmark — boards and parts are scored separately."),
 ]
 
+# Rich glossary metadata, keyed by slug. `group` drives hub grouping;
+# `fits` are (label, href) cross-links into the site; `related` are slugs.
+GLOSSARY_EXTRA = {
+    "vibe-manufacturing": {
+        "group": "Process & gates", "aka": "AI-assisted hardware",
+        "oneliner": "Plain-English idea in, assembled board in a box out — with checks before anything is ordered.",
+        "why": "Most AI hardware demos stop at a render. Vibe manufacturing is only real when a physical thing exists and its receipts — cost, build time, print photos — are published. ShipAtoms exists to make that the default, not the exception.",
+        "fits": [("How ShipAtoms works", "/method/"), ("The benchmark", "/benchmarks/"), ("Submit a build", "/submit/")],
+        "related": ["prompt-to-physical", "fab-gate", "build-recipe"],
+    },
+    "prompt-to-physical": {
+        "group": "Process & gates", 
+        "oneliner": "AI CAD tools get the same prompt; every output is printed, assembled and scored — failures included.",
+        "why": "A render proves nothing about printability. Printing every output on the same printer and filament makes tools comparable like-for-like, and publishing failures stops the same mistakes being sold twice.",
+        "fits": [("Benchmark method", "/benchmarks/"), ("How ShipAtoms works", "/method/")],
+        "related": ["prompt-to-board", "fab-gate", "parametric-cad"],
+    },
+    "build-recipe": {
+        "group": "Process & gates", "aka": "Recipe",
+        "oneliner": "One page per weekend build: 3MF, parts list, browser flasher, verified cost and build time.",
+        "why": "Recipes are how a build becomes repeatable. Without a flasher, a parts list and measured cost, a project is a photo — with them, anyone can reproduce it and ShipAtoms can prove it worked.",
+        "fits": [("Browse recipes", "/recipes/"), ("Submit a build", "/submit/"), ("Browse the library", "/library/")],
+        "related": ["3mf", "browser-flasher", "part-passport"],
+    },
+    "3mf": {
+        "group": "Print & files", "aka": "3D Manufacturing Format",
+        "oneliner": "The print file format that keeps units, colours and print settings — STL drops them.",
+        "why": "STL stores triangles and nothing else. 3MF carries the settings that make a part print the same way on your printer as it did on the author's, which is what makes a Build Recipe reproducible.",
+        "fits": [("Browse recipes", "/recipes/"), ("Submit a build", "/submit/")],
+        "related": ["build-recipe", "parametric-cad", "tolerance-stack-up"],
+    },
+    "heat-set-insert": {
+        "group": "Print & files", "aka": "Heat-set / brass insert",
+        "oneliner": "A metal thread pressed into printed plastic with heat — screws you can actually reuse.",
+        "why": "Tapping plastic threads strips fast. Inserts give a durable, reusable thread, but only if the hole is sized for the material's shrinkage and the wall is thick enough to hold it.",
+        "fits": [("Size an insert", "/tools/tolerance-insert/"), ("Filament picker", "/tools/filament-picker/")],
+        "related": ["tolerance-stack-up", "parametric-cad"],
+    },
+    "tolerance-stack-up": {
+        "group": "Print & files", "aka": "Stack-up",
+        "oneliner": "Small errors in each part add up until an assembly that fits on screen fails in the hand.",
+        "why": "Printers are consistent enough to be predictable and loose enough to break fits. Checking how wall, hole and lid tolerances accumulate catches failures before filament is spent.",
+        "fits": [("Insert calculator", "/tools/tolerance-insert/"), ("Filament picker", "/tools/filament-picker/")],
+        "related": ["heat-set-insert", "parametric-cad", "fab-gate"],
+    },
+    "fab-gate": {
+        "group": "Process & gates", 
+        "oneliner": "The pre-order checkpoint: deterministic checks plus a human yes, before any money is spent.",
+        "why": "Ordering is the least automated step in vibe manufacturing, and the most expensive mistake. A model can be confidently wrong; geometry, ERC, DRC and physics checks cannot be argued with.",
+        "fits": [("How ShipAtoms works", "/method/"), ("Fab quote comparator", "/tools/fab-quotes/")],
+        "related": ["drc", "erc", "vibe-manufacturing"],
+    },
+    "part-passport": {
+        "group": "Concepts & standards", "aka": "Provenance record",
+        "oneliner": "A part's receipts, travelling with it: how it was made, what it cost, whether it printed.",
+        "why": "Physical things outlive the chat log that designed them. A passport lets the next person trust — or debug — a part without asking who made it or how.",
+        "fits": [("Submit a build", "/submit/"), ("How ShipAtoms works", "/method/")],
+        "related": ["build-recipe", "prompt-to-physical"],
+    },
+    "parametric-cad": {
+        "group": "Print & files", "aka": "Parametric design",
+        "oneliner": "CAD driven by numbers — hole size, wall, grid — so one design adapts to your printer and parts.",
+        "why": "A static STL fits one setup. Parameters let a case change insert size or wall thickness in one edit, and they are what AI agents can actually generate and verify reliably.",
+        "fits": [("Benchmark method", "/benchmarks/"), ("Insert calculator", "/tools/tolerance-insert/")],
+        "related": ["3mf", "heat-set-insert", "tolerance-stack-up"],
+    },
+    "drc": {
+        "group": "Hardware checks", "aka": "Design Rules Check",
+        "oneliner": "Automated PCB checks — clearances, widths, annular rings — before a board is fabricated.",
+        "why": "A board that fails DRC costs a fab run to learn about. Running it first is free, and in the ShipAtoms pipeline a passing DRC is mandatory before ordering.",
+        "fits": [("What is a fab gate?", "/glossary/fab-gate/"), ("How ShipAtoms works", "/method/")],
+        "related": ["erc", "fab-gate"],
+    },
+    "erc": {
+        "group": "Hardware checks", "aka": "Electrical Rules Check",
+        "oneliner": "Automated schematic checks — unconnected pins, power, logic — run before DRC.",
+        "why": "DRC checks whether a board can be made; ERC checks whether it should be. A board that is electrically wrong is wrong at any clearance, so ERC always runs first.",
+        "fits": [("What is a fab gate?", "/glossary/fab-gate/"), ("How ShipAtoms works", "/method/")],
+        "related": ["drc", "fab-gate"],
+    },
+    "gridfinity": {
+        "group": "Concepts & standards", "aka": "Gridfinity storage system",
+        "oneliner": "An open grid system for bins and cases — a case that fits it is a case people keep.",
+        "why": "Compatibility is a feature. Parts that snap into a shared grid get reused, shared and photographed, which is how a single build becomes a system.",
+        "fits": [("Browse the library", "/library/"), ("Submit a build", "/submit/")],
+        "related": ["parametric-cad", "build-recipe"],
+    },
+    "browser-flasher": {
+        "group": "Hardware checks", "aka": "Web flasher",
+        "oneliner": "Flash firmware from a web page over Web Serial — no installer, no toolchain.",
+        "why": "Every toolchain install is a reason a build never gets tried. A browser flasher turns 'clone the repo and fight PlatformIO' into one click, and it is required for every Build Recipe.",
+        "fits": [("Browse recipes", "/recipes/"), ("Browse the library", "/library/")],
+        "related": ["build-recipe", "vibe-manufacturing"],
+    },
+    "prompt-to-board": {
+        "group": "Process & gates", 
+        "oneliner": "The PCB sibling of Prompt-to-Physical: same board prompt, checked, fabricated and scored.",
+        "why": "Printed parts and circuit boards fail in different ways, so they are scored separately. A tool that wins on plastic may still draw a board that fails ERC.",
+        "fits": [("Benchmark method", "/benchmarks/")],
+        "related": ["prompt-to-physical", "erc", "drc"],
+    },
+}
+
 FAQS = [
     ("What is vibe manufacturing?", "Vibe manufacturing is building physical products from a plain-English idea with AI agents and code-first tools: CAD as code, factories as APIs, and deterministic checks before anything is ordered. ShipAtoms is the resource library for it — recipes, benchmarks and tools, not demos that stop at a render."),
     ("Is ShipAtoms a store?", "No. ShipAtoms is a resource library: Build Recipes, the Prompt-to-Physical Benchmark and free micro-tools. The micro-tools can compare fab quotes, but ShipAtoms does not sell parts."),

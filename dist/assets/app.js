@@ -133,49 +133,94 @@ document.addEventListener("DOMContentLoaded", () => {
     const panel = document.getElementById("pipePanel");
     if (panel) panel.innerHTML = `<b style="font-size:17px">${btn.dataset.title}</b><p class="mut" style="margin-top:6px">${btn.dataset.detail}</p><p class="mono" style="font-size:12px;color:var(--amber);margin-top:10px">Gate: ${btn.dataset.gate}</p>`;
   }));
-  // Tool 1: tolerance / heat-set insert
+  // Tool 1: tolerance / heat-set insert — live.
   const t = document.getElementById("insertCalc");
-  if (t) t.addEventListener("submit", e => {
-    e.preventDefault();
-    const mat = document.getElementById("tMat").value, size = +document.getElementById("tSize").value, wall = +document.getElementById("tWall").value;
-    const shrink = { PLA: 0.004, PETG: 0.006, ABS: 0.007, ASA: 0.007, TPU: 0.012 }[mat] || 0.006;
-    const nominal = { 2: 4.0, 3: 5.0, 4: 6.0, 5: 7.0 }[size];
-    const hole = +(nominal * (1 - shrink)).toFixed(2);
-    const ok = wall >= 2.2;
-    document.getElementById("insertResult").innerHTML =
-      `<b>Ø ${hole} mm hole</b> for M${size} in ${mat} (shrinkage ${shrink * 100}% compensated).<br>` +
-      `Wall ${wall} mm — ${ok ? "✅ adequate (≥ 2.2 mm recommended)" : "⚠️ too thin — inserts will pull through; go ≥ 2.2 mm"}.<br>` +
-      `<span style="color:var(--dim)">Print the hole 0.1–0.2 mm undersize, press with a soldering iron at 200–220 °C. Estimate only — verify with a test coupon.</span>`;
-  });
-  // Tool 2: filament picker
+  if (t) {
+    const INSERTS = { 2: { hole: 4.0, depth: 4.5 }, 3: { hole: 5.0, depth: 5.5 }, 4: { hole: 6.0, depth: 6.5 }, 5: { hole: 7.0, depth: 7.5 } };
+    const SHRINK = { PLA: 0.004, PETG: 0.006, ABS: 0.007, ASA: 0.007, TPU: 0.012 };
+    const renderInsert = () => {
+      const mat = document.getElementById("tMat").value, size = +document.getElementById("tSize").value;
+      const wall = +document.getElementById("tWall").value || 0, shrink = SHRINK[mat] || 0.006;
+      const hole = INSERTS[size].hole * (1 - shrink);
+      const ok = wall >= 2.2;
+      document.getElementById("insertResult").innerHTML =
+        `<b>Ø ${hole.toFixed(2)} mm</b> <span style="font-size:15px;color:var(--mut)">hole for M${size} in ${mat} — nominal Ø ${INSERTS[size].hole.toFixed(1)} mm, ${(shrink * 100).toFixed(1)}% shrinkage compensated. Depth ${INSERTS[size].depth} mm.</span><br>` +
+        `Wall ${wall} mm — ${ok ? "✅ adequate (≥ 2.2 mm recommended)" : "⚠️ too thin — inserts will pull through; go ≥ 2.2 mm"}.<br>` +
+        `<span style="color:var(--dim)">Print 0.1–0.2 mm undersize, press with a soldering iron at 200–220 °C. Estimate only — verify with a test coupon.</span>`;
+      document.getElementById("insertTable").innerHTML =
+        `<table><thead><tr><th>Insert</th><th>Nominal hole</th><th>Hole in ${mat}</th><th>Depth</th><th>Min wall</th></tr></thead><tbody>` +
+        Object.entries(INSERTS).map(([s, v]) => `<tr${+s === size ? ' style="background:var(--panel2)"' : ""}><td><b>M${s}</b></td><td>Ø ${v.hole.toFixed(1)} mm</td><td>Ø ${(v.hole * (1 - shrink)).toFixed(2)} mm</td><td>${v.depth} mm</td><td>2.2 mm</td></tr>`).join("") +
+        `</tbody></table>`;
+    };
+    t.addEventListener("input", renderInsert); t.addEventListener("change", renderInsert); renderInsert();
+  }
+  // Tool 2: filament picker — weighted scoring across six materials.
   const f = document.getElementById("filCalc");
-  if (f) f.addEventListener("submit", e => {
-    e.preventDefault();
-    const use = document.getElementById("fUse").value, out = document.getElementById("filResult");
-    const pick = {
-      outdoor: ["ASA", "UV-stable, heat-resistant, layer adhesion strong. Avoid PLA outdoors — it creeps and yellows."],
-      mechanical: ["PETG", "Tough and impact-resistant for moving parts. Anneal for strength-critical gears."],
-      precision: ["PLA", "Tightest tolerances and easiest finish. Keep indoors — softens near 60 °C."],
-      flexible: ["TPU 95A", "Flexible gaskets, mounts and grips. Print slow (15–25 mm/s) and 100% infill."],
-      budget: ["PLA", "Cheapest and most forgiving. Upgrade to PETG the moment parts carry load."],
-    }[use] || ["PLA", ""];
-    out.innerHTML = `<b>${pick[0]}</b><p>${pick[1]}</p><p style="color:var(--dim)">First layer 60 °C bed for PLA/PETG, 100–110 °C for ASA, 40–60 °C for TPU. Always print a calibration cube first.</p>`;
-  });
-  // Tool 3: multi-fab quote comparator (transparent estimates, not live quotes)
-  const m = document.getElementById("fabCalc");
-  if (m) m.addEventListener("submit", e => {
-    e.preventDefault();
-    const qty = +document.getElementById("fabQty").value, layers = +document.getElementById("fabLayers").value, mat = document.getElementById("fabMat").value;
-    const rate = { PLA: 0.9, PETG: 1.1, ABS: 1.0, ASA: 1.4, Nylon: 2.2, "Metal (SLM)": 18 }[mat] || 1.1;
-    const rows = [
-      ["Local FDM print shop", (rate * layers * 0.9 + 6).toFixed(2), "1–3 days", "Best for 1–5 pieces"],
-      ["Slant 3D (MCP quote)", (rate * layers * 1.15 + 9).toFixed(2), "3–7 days", "Automated quote, multi-material"],
-      ["JLCPCB 3D (LCSC)", (rate * layers * 0.8 + 12).toFixed(2), "7–14 days", "Cheapest at volume ≥ 10"],
-      ["PCBWay 3D", (rate * layers * 0.85 + 11).toFixed(2), "7–12 days", "Good balance of price and speed"],
+  if (f) {
+    const MATS = [
+      { n: "PLA", env: { indoor: 5, outdoor: 1, heat: 0 }, load: { light: 5, mechanical: 2, structural: 1 }, prec: { standard: 5, tight: 5 }, flex: { rigid: 5, flexible: 1 }, budget: { any: 5, cheapest: 5 }, why: "Tightest tolerances, easiest finish — but softens near 60 °C and creeps outdoors.", set: "200–220 °C nozzle · 50–60 °C bed" },
+      { n: "PETG", env: { indoor: 5, outdoor: 3, heat: 3 }, load: { light: 5, mechanical: 5, structural: 3 }, prec: { standard: 5, tight: 4 }, flex: { rigid: 5, flexible: 2 }, budget: { any: 5, cheapest: 4 }, why: "Tough, impact-resistant, good layer adhesion — the workhorse for moving parts.", set: "235–250 °C nozzle · 70–85 °C bed" },
+      { n: "ABS", env: { indoor: 5, outdoor: 3, heat: 4 }, load: { light: 5, mechanical: 4, structural: 4 }, prec: { standard: 5, tight: 3 }, flex: { rigid: 5, flexible: 1 }, budget: { any: 5, cheapest: 4 }, why: "Heat-resistant and strong, but warps without an enclosure.", set: "240–260 °C nozzle · 90–110 °C bed" },
+      { n: "ASA", env: { indoor: 4, outdoor: 5, heat: 5 }, load: { light: 5, mechanical: 4, structural: 4 }, prec: { standard: 5, tight: 3 }, flex: { rigid: 5, flexible: 1 }, budget: { any: 5, cheapest: 3 }, why: "UV-stable and heat-resistant — the outdoor answer, ABS toughness without the yellowing.", set: "250–270 °C nozzle · 100–110 °C bed" },
+      { n: "TPU 95A", env: { indoor: 4, outdoor: 3, heat: 2 }, load: { light: 5, mechanical: 5, structural: 2 }, prec: { standard: 4, tight: 2 }, flex: { rigid: 1, flexible: 5 }, budget: { any: 5, cheapest: 3 }, why: "Flexible gaskets, mounts and grips. Print slow (15–25 mm/s) at 100% infill.", set: "220–240 °C nozzle · 40–60 °C bed" },
+      { n: "Nylon (PA)", env: { indoor: 5, outdoor: 4, heat: 5 }, load: { light: 5, mechanical: 5, structural: 5 }, prec: { standard: 5, tight: 3 }, flex: { rigid: 5, flexible: 2 }, budget: { any: 5, cheapest: 1 }, why: "The strongest printed option for load-bearing parts — needs dry filament and a heated chamber.", set: "260–290 °C nozzle · 80–110 °C bed" },
     ];
-    document.getElementById("fabResult").innerHTML =
-      `<p class="mono" style="margin-bottom:10px">ESTIMATE · ${qty} × ${mat} · ${layers} layers — not a live quote. Verify at the fab before ordering.</p>` +
-      rows.map(r => `<p style="display:flex;gap:10px;flex-wrap:wrap"><b style="min-width:220px">${r[0]}</b><b style="color:var(--amber)">$${r[1]}</b><span class="mut">${r[2]} · ${r[3]}</span></p>`).join("") +
-      `<p style="color:var(--dim)">ShipAtoms publishes estimates only. Live Slant 3D quoting via MCP is on the roadmap; fab-gate approval is still required before ordering.</p>`;
-  });
+    const renderFil = () => {
+      const v = id => document.getElementById(id).value;
+      const scored = MATS.map(m => ({ ...m, score: 2 * m.env[v("fEnv")] + 2 * m.load[v("fLoad")] + m.prec[v("fPrec")] + 2 * m.flex[v("fFlex")] + m.budget[v("fBudget")] }))
+        .sort((a, b) => b.score - a.score);
+      const top = scored[0];
+      document.getElementById("filResult").innerHTML =
+        `<b>${top.n}</b> <span style="font-size:15px;color:var(--mut)">— ${top.score}/40. ${top.why}</span>` +
+        `<table style="margin-top:14px"><thead><tr><th>#</th><th>Material</th><th>Score</th><th style="width:32%"></th><th>Print settings</th></tr></thead><tbody>` +
+        scored.map((m, i) => `<tr${i === 0 ? ' style="background:var(--panel2)"' : ""}><td>${i + 1}</td><td><b>${m.n}</b>${i === 0 ? ' <span class="pill">pick</span>' : ""}${i === scored.length - 1 ? ' <span class="pill">avoid</span>' : ""}</td><td><b>${m.score}</b><span class="dim">/40</span></td><td><span class="scorebar"><span style="width:${m.score / 40 * 100}%"></span></span></td><td class="mut">${m.set}</td></tr>`).join("") +
+        `</tbody></table><p style="color:var(--dim)">Environment, load and flexibility weigh double. Scores are typical values for guidance, not lab data — always print a calibration cube first.</p>`;
+    };
+    f.addEventListener("input", renderFil); f.addEventListener("change", renderFil); renderFil();
+  }
+  // Tool 3: multi-fab quote comparator — quantity-aware estimates, formulas disclosed.
+  const m = document.getElementById("fabCalc");
+  if (m) {
+    const RATES = { PLA: [0.9, 22], PETG: [1.1, 26], ABS: [1.0, 24], ASA: [1.4, 30], Nylon: [2.2, 55], "Metal (SLM)": [18, 240] };
+    const VENDORS = [
+      ["Local FDM print shop", 0.9, 6, "1–3 days", "Best for 1–5 pieces"],
+      ["Slant 3D (MCP quote)", 1.15, 9, "3–7 days", "Automated quote, multi-material"],
+      ["JLCPCB 3D (LCSC)", 0.8, 12, "7–14 days", "Cheapest at volume ≥ 10"],
+      ["PCBWay 3D", 0.85, 11, "7–12 days", "Good balance of price and speed"],
+    ];
+    const renderFab = () => {
+      const qty = Math.max(1, +document.getElementById("fabQty").value || 1);
+      const layers = Math.max(1, +document.getElementById("fabLayers").value || 1);
+      const weight = Math.max(1, +document.getElementById("fabWeight").value || 1);
+      const mat = document.getElementById("fabMat").value, [layerRate, kgRate] = RATES[mat] || RATES.PETG;
+      const vol = 0.55 + 0.45 / Math.sqrt(qty);
+      const rows = VENDORS.map(([name, mult, fee, lead, note]) => {
+        const total = qty * (layerRate * layers + (weight / 1000) * kgRate) * mult * vol + fee;
+        return { name, lead, note, total, perUnit: total / qty };
+      }).sort((a, b) => a.total - b.total);
+      const max = rows[rows.length - 1].total, best = rows[0];
+      document.getElementById("fabResult").innerHTML =
+        `<p class="mono" style="margin-bottom:14px">ESTIMATE · ${qty} × ${mat} · ${layers} layers · ${weight} g — not a live quote.</p>` +
+        rows.map((r, i) => `<div style="margin:12px 0"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline"><b style="min-width:210px">${i + 1}. ${r.name}${i === 0 ? ' <span class="pill">cheapest</span>' : ""}</b><b style="color:var(--amber)">$${r.total.toFixed(2)}</b><span class="mut">$${r.perUnit.toFixed(2)} each · ${r.lead} · ${r.note}</span></div><span class="scorebar"><span style="width:${r.total / max * 100}%"></span></span></div>`).join("") +
+        `<p style="color:var(--dim)">${best.name} saves $${(max - best.total).toFixed(2)} against the most expensive option on this job. Indicative rates only — verify at the fab and pass the fab gate before ordering.</p>`;
+    };
+    m.addEventListener("input", renderFab); m.addEventListener("change", renderFab); renderFab();
+  }
+  // Glossary hub: search + group filter.
+  const gq = document.getElementById("glossQ");
+  if (gq) {
+    const cards = [...document.querySelectorAll("#glossGrid .card")];
+    const applyG = () => {
+      const q = gq.value.toLowerCase(), grp = document.querySelector('[data-ggroup].on')?.dataset.ggroup || "";
+      let n = 0;
+      cards.forEach(c => { const show = (!q || c.dataset.search.includes(q)) && (!grp || c.dataset.ggroup === grp); c.style.display = show ? "" : "none"; if (show) n++; });
+      document.getElementById("glossCount").textContent = n + (n === 1 ? " term" : " terms");
+      document.getElementById("glossEmpty").style.display = n ? "none" : "";
+    };
+    gq.addEventListener("input", applyG);
+    document.querySelectorAll("[data-ggroup]").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-ggroup]").forEach(x => x.classList.remove("on"));
+      b.classList.add("on"); applyG();
+    }));
+  }
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ShipAtoms static-site generator (stdlib only). Output: dist/ — indexable HTML, sitemap, llms.txt."""
 import html, json, os, shutil
-from data import CATEGORIES, DATASET, GLOSSARY, FAQS
+from data import CATEGORIES, DATASET, GLOSSARY, GLOSSARY_EXTRA, FAQS
 try:
     from data import PROJECTS as _SEED_PROJECTS
 except ImportError:
@@ -349,34 +349,52 @@ def main():
 
     # ---------- TOOLS ----------
     tools = [
-        ("tolerance-insert", "Tolerance & Heat-Set Insert Calculator", "Size a heat-set insert hole by material, insert size and wall thickness. Runs in your browser.",
-         """<form class="toolform" id="insertCalc">
-<div><div class="field"><label>Print material</label><select id="tMat"><option>PLA</option><option selected>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option></select></div>
+        ("tolerance-insert", "Tolerance & Heat-Set Insert Calculator", "Size a heat-set insert hole by material, insert size and wall thickness. Live — every change recalculates. Runs in your browser.",
+         """<form class="toolform" id="insertCalc" onsubmit="return false">
+<div>
+<div class="field"><label>Print material</label><select id="tMat"><option>PLA</option><option selected>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option></select></div>
 <div class="field" style="margin-top:14px"><label>Insert size (M)</label><select id="tSize"><option value="2">M2</option><option value="3">M3</option><option value="4" selected>M4</option><option value="5">M5</option></select></div>
 <div class="field" style="margin-top:14px"><label>Wall thickness (mm)</label><input id="tWall" type="number" value="3" min="1" max="12" step="0.1"></div>
-<button class="btn primary" type="submit" style="margin-top:18px">Calculate hole size</button></div>
-<div class="result" id="insertResult"><b>Result appears here.</b><p>Estimates use typical shrinkage per material and a 2.2 mm minimum wall for inserts. Always verify with a test coupon — printed plastic varies.</p></div></form>"""),
-        ("filament-picker", "Filament / Material Picker", "Pick by the job the part has to do, not by habit. Five common cases, answered honestly.",
-         """<form class="toolform" id="filCalc">
-<div><div class="field"><label>What is the part for?</label><select id="fUse"><option value="outdoor">Outdoor / sun / heat</option><option value="mechanical" selected>Moving mechanical part</option><option value="precision">Precision fit, indoor</option><option value="flexible">Flexible / sealing</option><option value="budget">Cheapest that works</option></select></div>
-<button class="btn primary" type="submit" style="margin-top:18px">Recommend a filament</button></div>
-<div class="result" id="filResult"><b>Pick your job first.</b><p>PLA is not a default — it softens near 60 °C and creeps outdoors. The right answer depends on load, temperature and tolerance.</p></div></form>"""),
-        ("fab-quotes", "Multi-Fab Quote Comparator", "Compare indicative estimates across print shops and fabs for the same job. Transparent, and labelled as estimates — not live quotes.",
-         """<form class="toolform" id="fabCalc">
+<p class="mut" style="font-size:13px;margin-top:16px">Live calculation. Shrinkage is compensated per material; the reference table below covers every M2–M5 insert for the selected material.</p></div>
+<div class="result" id="insertResult"><b>Calculating…</b></div></form>
+<div id="insertTable" style="margin-top:16px"></div>"""),
+        ("filament-picker", "Filament / Material Picker", "Six materials scored against your environment, load, precision, flexibility and budget. Ranked, with reasons — not a single guess.",
+         """<form class="toolform" id="filCalc" onsubmit="return false">
+<div>
+<div class="field"><label>Environment</label><select id="fEnv"><option value="indoor" selected>Indoor, room temperature</option><option value="outdoor">Outdoor / sun / UV</option><option value="heat">Hot — above 70 °C</option></select></div>
+<div class="field" style="margin-top:14px"><label>Load on the part</label><select id="fLoad"><option value="light">Light — holds its own weight</option><option value="mechanical" selected>Moving mechanical part</option><option value="structural">Structural — carries load</option></select></div>
+<div class="field" style="margin-top:14px"><label>Fit precision</label><select id="fPrec"><option value="standard" selected>Standard fit</option><option value="tight">Tight fit / tolerances matter</option></select></div></div>
+<div>
+<div class="field"><label>Flexibility</label><select id="fFlex"><option value="rigid" selected>Rigid</option><option value="flexible">Flexible / sealing</option></select></div>
+<div class="field" style="margin-top:14px"><label>Budget</label><select id="fBudget"><option value="any" selected>Any price</option><option value="cheapest">Cheapest that works</option></select></div>
+<p class="mut" style="font-size:13px;margin-top:16px">Scoring is transparent: environment, load and flexibility weigh double, precision and budget single. Scores are typical values, not lab data — print a calibration cube first.</p></div>
+<div class="result" id="filResult" style="grid-column:1/-1"><b>Scoring…</b></div></form>"""),
+        ("fab-quotes", "Multi-Fab Quote Comparator", "Indicative estimates across four print shops and fabs for the same job — quantity, layers and weight included. Labelled as estimates, never live quotes.",
+         """<form class="toolform" id="fabCalc" onsubmit="return false">
 <div><div class="field"><label>Quantity</label><input id="fabQty" type="number" value="5" min="1" max="1000"></div>
-<div class="field" style="margin-top:14px"><label>Layers (approx.)</label><input id="fabLayers" type="number" value="40" min="5" max="500"></div>
-<div class="field" style="margin-top:14px"><label>Material</label><select id="fabMat"><option selected>PETG</option><option>PLA</option><option>ABS</option><option>ASA</option><option>Nylon</option><option>Metal (SLM)</option></select></div>
-<button class="btn primary" type="submit" style="margin-top:18px">Compare estimates</button></div>
-<div class="result" id="fabResult"><b>Estimates appear here.</b><p>Rates are indicative and deliberately labelled. Live Slant 3D quoting via MCP is on the roadmap — and fab-gate approval is still required before any order.</p></div></form>"""),
+<div class="field" style="margin-top:14px"><label>Layers (approx.)</label><input id="fabLayers" type="number" value="40" min="5" max="500"></div></div>
+<div><div class="field"><label>Material</label><select id="fabMat"><option selected>PETG</option><option>PLA</option><option>ABS</option><option>ASA</option><option>Nylon</option><option>Metal (SLM)</option></select></div>
+<div class="field" style="margin-top:14px"><label>Part weight (g)</label><input id="fabWeight" type="number" value="30" min="1" max="5000"></div></div>
+<div class="result" id="fabResult" style="grid-column:1/-1"><b>Estimating…</b></div></form>
+<p class="mut" style="font-size:13px;margin-top:14px">Formula (disclosed, so you can audit it): <span class="mono">total = quantity × (layer rate × layers + material rate × weight) × vendor factor × (0.55 + 0.45 / √quantity) + one-off setup fee</span>. The setup fee is per order, so volume favours the low-factor fabs. Rates are indicative placeholders — verify at the fab before ordering, and pass the fab gate first.</p>"""),
     ]
     body = """<section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / Tools</div>
 <div class="eyebrow">Free micro-tools · no account</div><h2>Answers in seconds, in your browser.</h2>
 <p class="mut" style="max-width:700px">The three free micro-tools from the ShipAtoms blueprint. Everything below runs client-side — nothing you calculate leaves the page.</p>
+<div class="stats">
+<div class="stat"><b>3</b><span>Micro-tools</span></div>
+<div class="stat"><b>0</b><span>Accounts required</span></div>
+<div class="stat"><b>0</b><span>Data leaves your browser</span></div>
+<div class="stat"><b>100%</b><span>Formulas disclosed</span></div>
+</div>
 <div class="grid3">"""
     for slug, t, d, _ in tools:
-        body += f'<a class="card" href="{url("tools/"+slug)}"><span class="tag">Micro-tool</span><h3>{esc(t)}</h3><p>{esc(d)}</p></a>'
-    body += """</div></div></section>"""
+        meta = {"tolerance-insert": "Inputs: material · M2–M5 · wall", "filament-picker": "Inputs: environment · load · precision · flex · budget", "fab-quotes": "Inputs: quantity · layers · material · weight"}[slug]
+        body += f'<a class="card" href="{url("tools/"+slug)}"><span class="tag">Micro-tool</span><h3>{esc(t)}</h3><p>{esc(d)}</p><div class="meta"><span>{meta}</span><span>Live →</span></div></a>'
+    body += """</div>
+<div class="callout"><p><b>Estimates, labelled as such.</b> The calculators use published typical values and disclosed formulas — they size, rank and compare, they do not quote. Live Slant 3D quoting via MCP is on the roadmap; fab-gate approval is still required before any order.</p></div>
+</div></section>"""
     write("tools/index.html", page("Free Micro-Tools | ShipAtoms", "Free, no-account micro-tools for vibe manufacturing: tolerance & heat-set insert calculator, filament picker, multi-fab quote comparator.", body, "tools"))
     urls.append("/tools/"); search_index.append({"title": "Tools", "kind": "tools", "url": "/tools/", "kw": "calculator insert filament fab quotes"})
     for slug, t, d, form in tools:
@@ -386,23 +404,64 @@ def main():
         urls.append(url(f"tools/{slug}")); search_index.append({"title": t, "kind": "tool", "url": url(f"tools/{slug}"), "kw": slug.replace("-", " ") + " " + d})
 
     # ---------- GLOSSARY ----------
+    _by_slug = {s: (t, d) for s, t, d in GLOSSARY}
+    _groups = []
+    for s, _t, _d in GLOSSARY:
+        g = GLOSSARY_EXTRA.get(s, {}).get("group", "Concepts & standards")
+        if g not in _groups: _groups.append(g)
     body = """<section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / Glossary</div>
 <div class="eyebrow">Defined, not vibes</div><h2>Vibe manufacturing, in plain language.</h2>
-<p class="mut" style="max-width:700px">Every term used across ShipAtoms recipes, benchmarks and tools — one page each, so search engines and AI answers can quote a single source.</p>
-<div class="grid3">"""
+<p class="mut" style="max-width:700px">Every term used across ShipAtoms recipes, benchmarks and tools — one page each, so search engines and AI answers can quote a single source. Each term carries a one-line definition, why it matters, and where it fits.</p>
+<div class="stats">
+<div class="stat"><b>14</b><span>Terms defined</span></div>
+<div class="stat"><b>4</b><span>Groups</span></div>
+<div class="stat"><b>1</b><span>Source of truth per term</span></div>
+<div class="stat"><b>0</b><span>Vague hand-waving</span></div>
+</div>
+<div class="libdeck" id="glossDeck">
+<div class="row1"><input type="search" id="glossQ" placeholder="Search definitions…" aria-label="Search glossary">
+<span id="glossCount" class="mono" style="color:var(--amber);font-size:13px">14 terms</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="chip-btn on" data-ggroup="">All terms</button>"""
+    for g in _groups:
+        body += f'<button class="chip-btn" data-ggroup="{esc(g)}">{esc(g)}</button>'
+    body += """</div></div>
+<div class="grid3" id="glossGrid">"""
     for s, t, d in GLOSSARY:
-        body += f'<a class="card" href="{url("glossary/"+s)}"><span class="tag">Glossary</span><h3>{esc(t)}</h3><p>{esc(d[:160])}…</p></a>'
-    body += "</div></div></section>"
+        x = GLOSSARY_EXTRA.get(s, {})
+        body += (f'<a class="card" href="{url("glossary/"+s)}" data-ggroup="{esc(x.get("group", ""))}" '
+                 f'data-search="{esc((t + " " + x.get("oneliner", "") + " " + d).lower())}">'
+                 f'<span class="tag">{esc(x.get("group", "Glossary"))}</span><h3>{esc(t)}</h3>'
+                 f'<p>{esc(x.get("oneliner", d[:160]))}</p>'
+                 f'<div class="meta"><span>Read →</span>{f"<span>{esc(x["aka"])}</span>" if x.get("aka") else ""}</div></a>')
+    body += """</div><p class="mut" id="glossEmpty" style="display:none;margin-top:20px">No term matches — try a shorter word.</p></div></section>"""
     write("glossary/index.html", page("Vibe Manufacturing Glossary | ShipAtoms", "Plain-language definitions: vibe manufacturing, Build Recipe, Prompt-to-Physical, fab gate, 3MF, heat-set inserts, DRC, ERC and more.", body, "glossary"))
     urls.append("/glossary/"); search_index.append({"title": "Glossary", "kind": "glossary", "url": "/glossary/", "kw": "definitions vibe manufacturing glossary"})
-    for s, t, d in GLOSSARY:
+    for idx, (s, t, d) in enumerate(GLOSSARY):
+        x = GLOSSARY_EXTRA.get(s, {})
+        rel = "".join(f'<a class="pill" href="{url("glossary/"+r)}">{esc(_by_slug[r][0])}</a>' for r in x.get("related", []) if r in _by_slug)
+        fits = "".join(f'<li><a href="{esc(h)}">{esc(l)}</a></li>' for l, h in x.get("fits", []))
+        prev_t = GLOSSARY[idx - 1] if idx > 0 else None
+        next_t = GLOSSARY[idx + 1] if idx + 1 < len(GLOSSARY) else None
+        nav = ""
+        if prev_t: nav += f'<a href="{url("glossary/"+prev_t[0])}">← {esc(prev_t[1])}</a>'
+        nav += '<span class="mut mono" style="font-size:12px">Term ' + str(idx + 1) + " of " + str(len(GLOSSARY)) + "</span>"
+        if next_t: nav += f'<a href="{url("glossary/"+next_t[0])}">{esc(next_t[1])} →</a>'
+        ld = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t,
+              "description": d, "inDefinedTermSet": BASE + "/glossary/", "url": BASE + url(f"glossary/{s}")}
+        if x.get("aka"): ld["alternateName"] = x["aka"]
         write(f"glossary/{s}/index.html", page(f"{t} — Definition | ShipAtoms", d[:160], f"""<section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / <a href="/glossary/">Glossary</a> / {esc(t)}</div>
-<div class="eyebrow">Glossary</div><h2>{esc(t)}</h2><p class="prose" style="color:#d8d9d2;font-size:17px">{esc(d)}</p>
-<p style="margin-top:22px"><a class="btn ghost" href="/glossary/">← All definitions</a> <a class="btn primary" href="/library/">Browse the library</a></p></div></section>""", f"glossary/{s}",
-            {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t, "description": d, "inDefinedTermSet": BASE + "/glossary/"}))
-        urls.append(url(f"glossary/{s}")); search_index.append({"title": t, "kind": "glossary term", "url": url(f"glossary/{s}"), "kw": d[:120]})
+<div class="rankbar"><span>{esc(x.get("group", "Glossary"))}</span>{f'<span>Also called <b>{esc(x["aka"])}</b></span>' if x.get("aka") else ""}</div>
+<h2>{esc(t)}</h2>
+<div class="callout"><p><b>In one line.</b> {esc(x.get("oneliner", ""))}</p></div>
+<p class="prose" style="color:#d8d9d2;font-size:17px">{esc(d)}</p>
+{"<h3 style='margin:28px 0 8px;font-size:20px;letter-spacing:-.02em'>Why it matters</h3><p class='prose' style='color:#d8d9d2'>" + esc(x["why"]) + "</p>" if x.get("why") else ""}
+{"<h3 style='margin:28px 0 8px;font-size:20px;letter-spacing:-.02em'>Where it fits</h3><ul class='prose' style='color:#d8d9d2'>" + fits + "</ul>" if fits else ""}
+{"<h3 style='margin:28px 0 8px;font-size:20px;letter-spacing:-.02em'>Related terms</h3><p style='display:flex;gap:8px;flex-wrap:wrap'>" + rel + "</p>" if rel else ""}
+<div class="termnav" style="margin-top:34px">{nav}</div>
+<p style="margin-top:22px"><a class="btn ghost" href="/glossary/">← All definitions</a> <a class="btn primary" href="/library/">Browse the library</a></p></div></section>""", f"glossary/{s}", ld))
+        urls.append(url(f"glossary/{s}")); search_index.append({"title": t, "kind": "glossary term", "url": url(f"glossary/{s}"), "kw": (x.get("oneliner", "") + " " + d[:120])})
 
     # ---------- METHOD / FAQ / SUBMIT ----------
     write("method/index.html", page("Method — How ShipAtoms Verifies Builds | ShipAtoms", "Deterministic checks before ordering, print verification before publishing, failures in the open. How ShipAtoms keeps vibe manufacturing honest.", """<section style="border:none"><div class="wrap">

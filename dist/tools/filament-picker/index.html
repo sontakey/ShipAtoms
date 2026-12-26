@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Filament / Material Picker | ShipAtoms</title><meta name="description" content="Pick by the job the part has to do, not by habit. Five common cases, answered honestly.">
+<title>Filament / Material Picker | ShipAtoms</title><meta name="description" content="Six materials scored against your environment, load, precision, flexibility and budget. Ranked, with reasons — not a single guess.">
 <link rel="canonical" href="https://shipatoms.com/tools/filament-picker/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ShipAtoms">
-<meta property="og:title" content="Filament / Material Picker | ShipAtoms"><meta property="og:description" content="Pick by the job the part has to do, not by habit. Five common cases, answered honestly.">
+<meta property="og:title" content="Filament / Material Picker | ShipAtoms"><meta property="og:description" content="Six materials scored against your environment, load, precision, flexibility and budget. Ranked, with reasons — not a single guess.">
 <meta property="og:url" content="https://shipatoms.com/tools/filament-picker/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Filament / Material Picker | ShipAtoms"><meta name="twitter:description" content="Pick by the job the part has to do, not by habit. Five common cases, answered honestly.">
-<link rel="stylesheet" href="/assets/style.css?v=f4fca24898"><script>window.__SA_V="f4fca24898"</script>
+<meta name="twitter:title" content="Filament / Material Picker | ShipAtoms"><meta name="twitter:description" content="Six materials scored against your environment, load, precision, flexibility and budget. Ranked, with reasons — not a single guess.">
+<link rel="stylesheet" href="/assets/style.css?v=370c6ee68a"><script>window.__SA_V="370c6ee68a"</script>
 </head><body>
 <div class="announce">Build Recipes + the monthly Prompt-to-Physical Benchmark — <a href="/benchmarks/">see the method</a></div>
 <header class="site"><div class="wrap nav">
@@ -36,10 +36,16 @@
 </div></div></header>
 <main><section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Filament / Material Picker</div>
-<div class="eyebrow">Free micro-tool</div><h2>Filament / Material Picker</h2><p class="mut" style="max-width:680px">Pick by the job the part has to do, not by habit. Five common cases, answered honestly.</p><form class="toolform" id="filCalc">
-<div><div class="field"><label>What is the part for?</label><select id="fUse"><option value="outdoor">Outdoor / sun / heat</option><option value="mechanical" selected>Moving mechanical part</option><option value="precision">Precision fit, indoor</option><option value="flexible">Flexible / sealing</option><option value="budget">Cheapest that works</option></select></div>
-<button class="btn primary" type="submit" style="margin-top:18px">Recommend a filament</button></div>
-<div class="result" id="filResult"><b>Pick your job first.</b><p>PLA is not a default — it softens near 60 °C and creeps outdoors. The right answer depends on load, temperature and tolerance.</p></div></form></div></section></main>
+<div class="eyebrow">Free micro-tool</div><h2>Filament / Material Picker</h2><p class="mut" style="max-width:680px">Six materials scored against your environment, load, precision, flexibility and budget. Ranked, with reasons — not a single guess.</p><form class="toolform" id="filCalc" onsubmit="return false">
+<div>
+<div class="field"><label>Environment</label><select id="fEnv"><option value="indoor" selected>Indoor, room temperature</option><option value="outdoor">Outdoor / sun / UV</option><option value="heat">Hot — above 70 °C</option></select></div>
+<div class="field" style="margin-top:14px"><label>Load on the part</label><select id="fLoad"><option value="light">Light — holds its own weight</option><option value="mechanical" selected>Moving mechanical part</option><option value="structural">Structural — carries load</option></select></div>
+<div class="field" style="margin-top:14px"><label>Fit precision</label><select id="fPrec"><option value="standard" selected>Standard fit</option><option value="tight">Tight fit / tolerances matter</option></select></div></div>
+<div>
+<div class="field"><label>Flexibility</label><select id="fFlex"><option value="rigid" selected>Rigid</option><option value="flexible">Flexible / sealing</option></select></div>
+<div class="field" style="margin-top:14px"><label>Budget</label><select id="fBudget"><option value="any" selected>Any price</option><option value="cheapest">Cheapest that works</option></select></div>
+<p class="mut" style="font-size:13px;margin-top:16px">Scoring is transparent: environment, load and flexibility weigh double, precision and budget single. Scores are typical values, not lab data — print a calibration cube first.</p></div>
+<div class="result" id="filResult" style="grid-column:1/-1"><b>Scoring…</b></div></form></div></section></main>
 <footer class="site"><div class="wrap"><div class="footgrid">
 <div><a class="logo" href="/">SHIP<b>ATOMS</b>.</a><p class="mut" style="max-width:320px;font-size:14px">The resource library for vibe manufacturing — recipes, benchmarks and tools that take an idea to an assembled board in a box, with receipts.</p></div>
 <div><h4>Library</h4><ul><li><a href="/library/">ESP32 Library</a></li><li><a href="/recipes/">Build Recipes</a></li><li><a href="/glossary/">Glossary</a></li></ul></div>
@@ -48,5 +54,5 @@
 </div><p class="dim mono" style="font-size:12px;margin-top:34px">© 2026 ShipAtoms · Dataset updated 2026-12-25 · Stars/licenses as recorded in the source dataset, not re-verified on GitHub. · <a href="/llms.txt" style="color:var(--dim)">llms.txt</a> · <a href="/sitemap.xml" style="color:var(--dim)">sitemap</a></p>
 </div></footer>
 <div class="overlay" id="searchOverlay"><div class="dialog"><input id="searchInput" type="search" placeholder="Search projects, recipes, tools, glossary…" aria-label="Site search"><div class="results" id="searchResults"></div></div></div>
-<script src="/assets/app.js?v=f4fca24898" defer></script>
+<script src="/assets/app.js?v=370c6ee68a" defer></script>
 </body></html>

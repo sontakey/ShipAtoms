@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tolerance &amp; Heat-Set Insert Calculator | ShipAtoms</title><meta name="description" content="Size a heat-set insert hole by material, insert size and wall thickness. Runs in your browser.">
+<title>Tolerance &amp; Heat-Set Insert Calculator | ShipAtoms</title><meta name="description" content="Size a heat-set insert hole by material, insert size and wall thickness. Live — every change recalculates. Runs in your browser.">
 <link rel="canonical" href="https://shipatoms.com/tools/tolerance-insert/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ShipAtoms">
-<meta property="og:title" content="Tolerance &amp; Heat-Set Insert Calculator | ShipAtoms"><meta property="og:description" content="Size a heat-set insert hole by material, insert size and wall thickness. Runs in your browser.">
+<meta property="og:title" content="Tolerance &amp; Heat-Set Insert Calculator | ShipAtoms"><meta property="og:description" content="Size a heat-set insert hole by material, insert size and wall thickness. Live — every change recalculates. Runs in your browser.">
 <meta property="og:url" content="https://shipatoms.com/tools/tolerance-insert/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tolerance &amp; Heat-Set Insert Calculator | ShipAtoms"><meta name="twitter:description" content="Size a heat-set insert hole by material, insert size and wall thickness. Runs in your browser.">
-<link rel="stylesheet" href="/assets/style.css?v=f4fca24898"><script>window.__SA_V="f4fca24898"</script>
+<meta name="twitter:title" content="Tolerance &amp; Heat-Set Insert Calculator | ShipAtoms"><meta name="twitter:description" content="Size a heat-set insert hole by material, insert size and wall thickness. Live — every change recalculates. Runs in your browser.">
+<link rel="stylesheet" href="/assets/style.css?v=370c6ee68a"><script>window.__SA_V="370c6ee68a"</script>
 </head><body>
 <div class="announce">Build Recipes + the monthly Prompt-to-Physical Benchmark — <a href="/benchmarks/">see the method</a></div>
 <header class="site"><div class="wrap nav">
@@ -36,12 +36,14 @@
 </div></div></header>
 <main><section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Tolerance &amp; Heat-Set Insert Calculator</div>
-<div class="eyebrow">Free micro-tool</div><h2>Tolerance &amp; Heat-Set Insert Calculator</h2><p class="mut" style="max-width:680px">Size a heat-set insert hole by material, insert size and wall thickness. Runs in your browser.</p><form class="toolform" id="insertCalc">
-<div><div class="field"><label>Print material</label><select id="tMat"><option>PLA</option><option selected>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option></select></div>
+<div class="eyebrow">Free micro-tool</div><h2>Tolerance &amp; Heat-Set Insert Calculator</h2><p class="mut" style="max-width:680px">Size a heat-set insert hole by material, insert size and wall thickness. Live — every change recalculates. Runs in your browser.</p><form class="toolform" id="insertCalc" onsubmit="return false">
+<div>
+<div class="field"><label>Print material</label><select id="tMat"><option>PLA</option><option selected>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option></select></div>
 <div class="field" style="margin-top:14px"><label>Insert size (M)</label><select id="tSize"><option value="2">M2</option><option value="3">M3</option><option value="4" selected>M4</option><option value="5">M5</option></select></div>
 <div class="field" style="margin-top:14px"><label>Wall thickness (mm)</label><input id="tWall" type="number" value="3" min="1" max="12" step="0.1"></div>
-<button class="btn primary" type="submit" style="margin-top:18px">Calculate hole size</button></div>
-<div class="result" id="insertResult"><b>Result appears here.</b><p>Estimates use typical shrinkage per material and a 2.2 mm minimum wall for inserts. Always verify with a test coupon — printed plastic varies.</p></div></form></div></section></main>
+<p class="mut" style="font-size:13px;margin-top:16px">Live calculation. Shrinkage is compensated per material; the reference table below covers every M2–M5 insert for the selected material.</p></div>
+<div class="result" id="insertResult"><b>Calculating…</b></div></form>
+<div id="insertTable" style="margin-top:16px"></div></div></section></main>
 <footer class="site"><div class="wrap"><div class="footgrid">
 <div><a class="logo" href="/">SHIP<b>ATOMS</b>.</a><p class="mut" style="max-width:320px;font-size:14px">The resource library for vibe manufacturing — recipes, benchmarks and tools that take an idea to an assembled board in a box, with receipts.</p></div>
 <div><h4>Library</h4><ul><li><a href="/library/">ESP32 Library</a></li><li><a href="/recipes/">Build Recipes</a></li><li><a href="/glossary/">Glossary</a></li></ul></div>
@@ -50,5 +52,5 @@
 </div><p class="dim mono" style="font-size:12px;margin-top:34px">© 2026 ShipAtoms · Dataset updated 2026-12-25 · Stars/licenses as recorded in the source dataset, not re-verified on GitHub. · <a href="/llms.txt" style="color:var(--dim)">llms.txt</a> · <a href="/sitemap.xml" style="color:var(--dim)">sitemap</a></p>
 </div></footer>
 <div class="overlay" id="searchOverlay"><div class="dialog"><input id="searchInput" type="search" placeholder="Search projects, recipes, tools, glossary…" aria-label="Site search"><div class="results" id="searchResults"></div></div></div>
-<script src="/assets/app.js?v=f4fca24898" defer></script>
+<script src="/assets/app.js?v=370c6ee68a" defer></script>
 </body></html>
