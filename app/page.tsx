@@ -82,6 +82,8 @@ export default function Home() {
               </div>
             </div>
             <img
+              width={1120}
+              height={660}
               loading="lazy"
               alt="Phosphor circuit layers"
               src="/layers.webp"

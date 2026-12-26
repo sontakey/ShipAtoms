@@ -21,6 +21,37 @@ export const metadata = {
   metadataBase: new URL("https://shipatoms.com"),
   twitter: { card: "summary_large_image" },
 };
+// Queue the page view and early interactions immediately. Load each vendor once
+// after load, or sooner if the visitor is already leaving the page.
+const analytics = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments)}
+gtag('js', new Date());
+gtag('config', 'G-TY7HHWE8EP');
+(function () {
+  let started = false;
+  function load(src, key) {
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.fetchPriority = 'low';
+    tag.src = src;
+    if (key) tag.dataset.key = key;
+    document.head.appendChild(tag);
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    removeEventListener('pagehide', start);
+    load('https://www.googletagmanager.com/gtag/js?id=G-TY7HHWE8EP');
+    load('https://analytics.ahrefs.com/analytics.js', 'cO8vWL/pKU+nSSDuT4ozqw');
+  }
+  addEventListener('pagehide', start, {once: true});
+  addEventListener('load', function () {
+    if (window.requestIdleCallback) requestIdleCallback(start, {timeout: 1000});
+    else setTimeout(start, 0);
+  }, {once: true});
+})();`;
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -31,21 +62,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               "try{if(localStorage.getItem('shipatoms-theme')==='light')document.documentElement.dataset.theme='light'}catch{}",
           }}
         />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-TY7HHWE8EP"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TY7HHWE8EP');",
-          }}
-        />
-        <script
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key="cO8vWL/pKU+nSSDuT4ozqw"
-          async
-        />
+        <script dangerouslySetInnerHTML={{ __html: analytics }} />
       </head>
       <body className={switzer.className}>
         <Navigation />

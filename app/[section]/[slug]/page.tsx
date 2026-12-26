@@ -94,7 +94,7 @@ export default async function Page({ params }: Props) {
             }
           />
         )}
-        <Finder items={items} />
+        <Finder items={items} priorityRow={section !== "directory"} />
         <Related
           hrefs={[
             ...furtherReading(path),

@@ -90,7 +90,13 @@ const descriptions: Record<string, string> = {
   "/tools/fab-estimator":
     "Check the narrowest trace and gap in your layout against published fab limits.",
 };
-export function Features({ tools = false }: { tools?: boolean }) {
+export function Features({
+  tools = false,
+  priorityRow = false,
+}: {
+  tools?: boolean;
+  priorityRow?: boolean;
+}) {
   const items = tools
     ? [
         ...resourceCards.filter((c) => c.tag === "tools"),
@@ -116,13 +122,23 @@ export function Features({ tools = false }: { tools?: boolean }) {
             {c.href === "/charts" ? (
               <DimensionPlot />
             ) : (
-              <img loading="lazy" src={c.img} alt="" />
+              <img
+                loading={priorityRow && i < 2 ? "eager" : "lazy"}
+                fetchPriority={priorityRow && i < 2 ? "high" : undefined}
+                width={tools ? 510 : 1000}
+                height={tools ? 200 : 653}
+                src={c.img}
+                alt=""
+              />
             )}
             {!tools && (
               <>
                 <Emblem i={i} />
                 <span>
                   <img
+                    width={52}
+                    height={22}
+                    loading="lazy"
                     alt={pillars[i][2]}
                     src={"/logos/" + pillars[i][2] + ".svg"}
                   />

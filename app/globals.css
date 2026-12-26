@@ -532,6 +532,7 @@ h3 {
   margin-top: 16px;
 }
 .logo {
+  width: auto;
   max-width: 65px;
   height: 19px;
   object-fit: contain;
@@ -1474,9 +1475,14 @@ input::placeholder {
   padding-right: 18px;
   color: var(--text);
 }
+.pillars picture {
+  display: block;
+  width: 46%;
+  min-width: 0;
+}
 .pillars img {
   height: 84px;
-  width: 46%;
+  width: 100%;
   object-fit: cover;
   background: #050505;
 }
@@ -1491,6 +1497,7 @@ input::placeholder {
   margin-bottom: 26px;
 }
 .schematic img {
+  width: auto;
   height: 238px;
   max-width: 100%;
   margin: auto;
@@ -1742,7 +1749,7 @@ input::placeholder {
     text-align: center;
     padding: 0 0 10px;
   }
-  .pillars img {
+  .pillars picture {
     width: 100%;
   }
   .pillars a:last-child {

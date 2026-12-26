@@ -1,4 +1,5 @@
 "use client";
+import { Logo } from "@/components/Logo";
 import { Arrow } from "@/components/Arrow";
 import { Allowance } from "./Allowance";
 import { useState } from "react";
@@ -346,14 +347,17 @@ function Fab() {
         </h3>
         {fabs.map((f) => (
           <div key={f.name}>
-            <img
-              src={
-                f.logo === "oshpark"
-                  ? "/snapshots/oshpark.webp"
-                  : "/logos/" + f.logo + ".svg"
-              }
-              alt=""
-            />
+            {f.logo === "oshpark" ? (
+              <img
+                width={1000}
+                height={653}
+                loading="lazy"
+                src="/snapshots/oshpark.webp"
+                alt=""
+              />
+            ) : (
+              <Logo name={f.logo} />
+            )}
             <a href={f.url}>
               {f.name} <Arrow />
             </a>

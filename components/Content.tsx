@@ -1,3 +1,5 @@
+import { Photo } from "@/components/Photo";
+import { Logo } from "@/components/Logo";
 import { furtherReading } from "@/lib";
 import { Arrow } from "@/components/Arrow";
 import { Library, Outline } from "./Rails";
@@ -263,23 +265,21 @@ export function Article({ r }: { r: Resource }) {
                 {r.slug.startsWith("esp32-") ? (
                   <img
                     className="boardpair"
+                    loading="eager"
+                    fetchPriority="high"
                     alt={boards[i + 1].name}
                     src={"/board-" + (i + 1) + ".webp"}
                   />
                 ) : (
                   <img
+                    loading="eager"
+                    fetchPriority="high"
                     alt={x + " website"}
                     src={item?.img || "/silicon.webp"}
                   />
                 )}
                 <span>
-                  {item?.logo && (
-                    <img
-                      className="logo"
-                      src={"/logos/" + item.logo + ".svg"}
-                      alt=""
-                    />
-                  )}
+                  {item?.logo && <Logo className="logo" name={item.logo} />}
                   {r.headers[i + 1]} <Arrow />
                 </span>
               </a>
@@ -295,7 +295,14 @@ export function Article({ r }: { r: Resource }) {
               type="image/avif"
               srcSet={"/" + r.art + ".avif"}
             />
-            <img alt="" src={"/" + r.art + ".webp"} />
+            <img
+              width={1120}
+              height={660}
+              loading="eager"
+              fetchPriority="high"
+              alt=""
+              src={"/" + r.art + ".webp"}
+            />
           </picture>
           <small>FIG. 01 / {r.slug.replaceAll("-", " ")}</small>
         </div>
@@ -467,7 +474,7 @@ export function Project({ slug }: { slug: string }) {
             View repository <Arrow />
           </a>
         </div>
-        <img src={card.img} alt={p.name + " repository preview"} />
+        <Photo priority src={card.img} alt={p.name + " repository preview"} />
       </div>
       {proof && (
         <section className="key" id="atom-ready">

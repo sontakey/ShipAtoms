@@ -1,3 +1,5 @@
+import { Photo } from "@/components/Photo";
+import { Logo } from "@/components/Logo";
 import { base, pageInfo } from "@/lib";
 import { posts, byline, date, linkPattern, rows, type Post } from "@/lib/blog";
 import { downloads } from "@/lib/blog/downloads";
@@ -118,9 +120,9 @@ function Evidence({ p }: { p: Post }) {
   const { photo } = p;
   return (
     <figure className="journal-photo">
-      <img src={photo.src} alt={p.caption} loading="lazy" />
+      <Photo src={photo.src} alt={p.caption} />
       <figcaption>
-        {photo.logo && <img src={"/logos/" + photo.logo + ".svg"} alt="" />}
+        {photo.logo && <Logo name={photo.logo} />}
         <span>
           {p.caption}. <a href={photo.url}>{photo.source}</a> · {photo.kind}
         </span>

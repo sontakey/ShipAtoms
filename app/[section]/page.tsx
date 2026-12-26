@@ -85,17 +85,26 @@ export default async function Page({ params }: Props) {
         <Intro path={path} />
         {s === "directory" && (
           <div className="pillars">
-            {topics.map((t, i) => (
-              <a key={t} href={"/directory/" + t}>
-                <img
-                  src={"/" + ["silicon", "body", "layers"][i] + ".webp"}
-                  alt=""
-                />
-                <span>
-                  {t} <Arrow />
-                </span>
-              </a>
-            ))}
+            {topics.map((t, i) => {
+              const art = ["silicon", "body", "layers"][i];
+              return (
+                <a key={t} href={"/directory/" + t}>
+                  <picture>
+                    <source type="image/avif" srcSet={"/" + art + ".avif"} />
+                    <img
+                      width={1120}
+                      height={660}
+                      fetchPriority="low"
+                      src={"/" + art + ".webp"}
+                      alt=""
+                    />
+                  </picture>
+                  <span>
+                    {t} <Arrow />
+                  </span>
+                </a>
+              );
+            })}
             <a href="#data">Download data ↓</a>
           </div>
         )}
@@ -161,11 +170,11 @@ export default async function Page({ params }: Props) {
           </>
         )}
         {items ? (
-          <Finder items={items} />
+          <Finder items={items} priorityRow={s !== "vibe-manufacturing"} />
         ) : s === "tools" ? (
-          <Features tools />
+          <Features tools priorityRow />
         ) : (
-          <Cards items={resourceCards.filter((c) => c.tag === s)} />
+          <Cards priorityRow items={resourceCards.filter((c) => c.tag === s)} />
         )}
         {s === "directory" && (
           <section className="related" id="data">

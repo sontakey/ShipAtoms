@@ -1,8 +1,14 @@
 "use client";
 import type { Card } from "@/lib/catalog";
 import { Cards } from "./Cards";
-import { useEffect, useState } from "react";
-export default function Finder({ items }: { items: Card[] }) {
+import { useEffect, useMemo, useState } from "react";
+export default function Finder({
+  items,
+  priorityRow = true,
+}: {
+  items: Card[];
+  priorityRow?: boolean;
+}) {
   const [q, query] = useState(""),
     [tag, set] = useState(""),
     [chip, select] = useState(""),
@@ -13,27 +19,44 @@ export default function Finder({ items }: { items: Card[] }) {
     query(new URLSearchParams(location.search).get("q") || "");
     if (location.hash === "#search") document.getElementById("search")?.focus();
   }, []);
-  const unique = (v: (string | undefined)[]) =>
-    [...new Set(v.filter(Boolean) as string[])].sort();
-  const tags = unique(items.flatMap((x) => x.facets || []));
-  const list = items.filter(
-    (c) =>
-      (!tag || c.facets?.includes(tag)) &&
-      (!license || c.license === license) &&
-      (!chip || c.facets?.includes(chip)) &&
-      q
-        .toLowerCase()
-        .trim()
-        .split(/\s+/)
-        .every((t) =>
-          [c.meta, c.name, c.tag, c.summary, c.license, c.facets?.join(" ")]
-            .join(" ")
-            .toLowerCase()
-            .includes(t),
-        ),
-  );
-  if (sort === "Stars") list.sort((a, b) => (b.stars || 0) - (a.stars || 0));
-  if (sort === "A–Z") list.sort((a, b) => a.name.localeCompare(b.name));
+  const { tags, hardware, licenses } = useMemo(() => {
+    const unique = (values: (string | undefined)[]) =>
+      [...new Set(values.filter(Boolean) as string[])].sort();
+    const tags = unique(items.flatMap((x) => x.facets || []));
+    return {
+      tags,
+      hardware: tags.filter((t) => /^(ESP|PCB|CAD|KiCad|Atom-Ready)/.test(t)),
+      licenses: unique(items.map((x) => x.license)),
+    };
+  }, [items]);
+
+  // Keep the default render on the server's ordering without building a search index.
+  const terms = q.trim().toLowerCase();
+  const list = useMemo(() => {
+    if (!terms && !tag && !license && !chip && !sort) return items;
+    const words = terms.split(/\s+/);
+    const matches = items.filter((c) => {
+      if (tag && !c.facets?.includes(tag)) return false;
+      if (license && c.license !== license) return false;
+      if (chip && !c.facets?.includes(chip)) return false;
+      if (!terms) return true;
+      const text = [
+        c.meta,
+        c.name,
+        c.tag,
+        c.summary,
+        c.license,
+        c.facets?.join(" "),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return words.every((word) => text.includes(word));
+    });
+    if (sort === "Stars")
+      matches.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    if (sort === "A–Z") matches.sort((a, b) => a.name.localeCompare(b.name));
+    return matches;
+  }, [items, terms, tag, license, chip, sort]);
   function filter(
     label: string,
     values: string[],
@@ -71,18 +94,8 @@ export default function Finder({ items }: { items: Card[] }) {
           }}
         />
         {filter("All filters", tags, tag, set)}
-        {filter(
-          "Hardware",
-          tags.filter((t) => /^(ESP|PCB|CAD|KiCad|Atom-Ready)/.test(t)),
-          chip,
-          select,
-        )}
-        {filter(
-          "Licenses",
-          unique(items.map((x) => x.license)),
-          license,
-          legal,
-        )}
+        {filter("Hardware", hardware, chip, select)}
+        {filter("Licenses", licenses, license, legal)}
         {filter("Featured", ["Stars", "A–Z"], sort, order)}
       </div>
       <div className="row results">
@@ -100,7 +113,7 @@ export default function Finder({ items }: { items: Card[] }) {
           Reset filters
         </button>
       </div>
-      <Cards items={list.slice(0, n)} />
+      <Cards items={list.slice(0, n)} priorityRow={priorityRow} />
       {n < list.length && (
         <button className="btn mt-8" onClick={() => more(n + 24)}>
           Show more ↓
