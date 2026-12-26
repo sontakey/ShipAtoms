@@ -35,21 +35,60 @@ document.addEventListener("DOMContentLoaded", () => {
   const inp = document.getElementById("searchInput"); if (inp) inp.addEventListener("input", () => renderResults(inp.value));
   const ov = document.getElementById("searchOverlay"); if (ov) ov.addEventListener("click", e => { if (e.target === ov) closeSearch(); });
   const hamb = document.getElementById("hamb"); if (hamb) hamb.addEventListener("click", () => document.getElementById("navlinks").classList.toggle("open"));
-  // Library filters
+  // Library instrument: search, facets, toggles, sort, table/cards.
   const table = document.getElementById("libTable");
   if (table) {
-    const q = document.getElementById("libQ"), cat = document.getElementById("libCat"), chip = document.getElementById("libChip");
-    const apply = () => {
-      let n = 0;
-      [...table.querySelectorAll("tbody tr")].forEach(r => {
-        const ok = (!q.value || r.dataset.search.includes(q.value.toLowerCase())) &&
-                   (!cat.value || r.dataset.cat === cat.value) &&
-                   (!chip.value || r.dataset.chips.includes(chip.value));
-        r.style.display = ok ? "" : "none"; if (ok) n++;
-      });
-      const cnt = document.getElementById("libCount"); if (cnt) cnt.textContent = n;
+    const $ = id => document.getElementById(id);
+    const q = $("libQ"), cat = $("libCat"), chip = $("libChip"), hw = $("libHw"), lic = $("libLic"), sort = $("libSort");
+    const onlyNew = $("onlyNew"), onlyPcb = $("onlyPcb"), onlyCad = $("onlyCad"), onlyKicad = $("onlyKicad");
+    const tbody = table.querySelector("tbody"), grid = $("libGrid"), deck = $("libDeck");
+    function visible(r) {
+      return (!q.value || r.dataset.search.includes(q.value.toLowerCase())) &&
+        (!cat.value || r.dataset.cat === cat.value) &&
+        (!chip.value || r.dataset.chips.includes(chip.value)) &&
+        (!hw.value || r.dataset.hw === hw.value) &&
+        (!lic.value || r.dataset.license === lic.value) &&
+        (!onlyNew.checked || r.dataset.new === "1") &&
+        (!onlyPcb.checked || r.dataset.pcb === "1") &&
+        (!onlyCad.checked || r.dataset.cad === "1") &&
+        (!onlyKicad.checked || r.dataset.kicad === "1");
+    }
+    function cardFromRow(r) {
+      const a = r.querySelector("td a"), name = a.textContent.trim(), repo = r.querySelector("td .mono").textContent.trim();
+      const cells = [...r.querySelectorAll("td")];
+      return `<a class="card" href="${a.getAttribute("href")}"><span class="tag">${cells[2].textContent.trim()}</span><h3>${name}</h3><p class="mono" style="font-size:12.5px">${repo}</p><p>${r.dataset.summary || ""}</p><div class="meta"><span>${cells[1].textContent.trim().split("\n")[0]}</span><span>${cells[3].textContent.trim()}</span><span>${cells[4].textContent.trim()}</span></div></a>`;
+    }
+    function apply() {
+      const rows = [...tbody.querySelectorAll("tr")].filter(visible);
+      const by = sort.value;
+      rows.sort((x, y) => by === "stars" ? +y.dataset.stars - +x.dataset.stars
+        : by === "newest" ? y.dataset.pushed.localeCompare(x.dataset.pushed)
+        : by === "oldest" ? x.dataset.pushed.localeCompare(y.dataset.pushed)
+        : x.querySelector("td a").textContent.localeCompare(y.querySelector("td a").textContent));
+      tbody.querySelectorAll("tr").forEach(r => r.style.display = "none");
+      rows.forEach(r => { r.style.display = ""; tbody.appendChild(r); });
+      if (grid && document.body.classList.contains("gridview")) grid.innerHTML = rows.map(cardFromRow).join("") || '<p class="mut">No projects match — loosen a filter.</p>';
+      const cnt = $("libCount"); if (cnt) cnt.textContent = rows.length;
+    }
+    [q, cat, chip, hw, lic, sort].forEach(el => el.addEventListener("input", apply));
+    [onlyNew, onlyPcb, onlyCad, onlyKicad].forEach(el => el.addEventListener("change", apply));
+    document.querySelectorAll("[data-cat-chip]").forEach(b => b.addEventListener("click", () => {
+      const wasOn = b.classList.contains("on") && b.dataset.catChip !== "";
+      document.querySelectorAll("[data-cat-chip]").forEach(x => x.classList.remove("on"));
+      if (wasOn) { cat.value = ""; document.querySelector('[data-cat-chip=""]').classList.add("on"); }
+      else { b.classList.add("on"); cat.value = b.dataset.catChip; }
+      apply();
+    }));
+    const setView = v => {
+      document.body.classList.toggle("gridview", v === "grid");
+      $("viewTable").classList.toggle("on", v === "table"); $("viewGrid").classList.toggle("on", v === "grid");
+      if (v === "grid") apply();
     };
-    [q, cat, chip].forEach(el => el.addEventListener("input", apply));
+    $("viewTable").addEventListener("click", () => setView("table"));
+    $("viewGrid").addEventListener("click", () => setView("grid"));
+    // Deep link: /library/?cat=<slug> preselects the category.
+    const preset = new URLSearchParams(location.search).get("cat");
+    if (preset && [...cat.options].some(o => o.value === preset)) { cat.value = preset; apply(); }
   }
   // Spotlight cards (React Bits pattern): light follows the pointer.
   document.addEventListener("pointermove", e => {

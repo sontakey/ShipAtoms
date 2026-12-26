@@ -184,57 +184,129 @@ def main():
     urls.append("/"); search_index.append({"title": "ShipAtoms — Home", "kind": "home", "url": "/", "kw": "vibe manufacturing recipes benchmark esp32"})
 
     # ---------- LIBRARY ----------
-    rows = "".join(f'<tr data-cat="{esc(p[5])}" data-chips="{esc(" ".join(p[8]))}" data-search="{esc((p[0]+" "+p[2]+" "+p[6]+" "+p[7]+" "+" ".join(p[8])+" "+p[9]).lower())}">'
-                   f'<td><a href="{url("projects/"+p[1])}">{esc(p[0])}</a><br><span class="dim mono" style="font-size:12px">{esc(p[2])}</span></td>'
-                   f'<td>★ {p[4]:,}</td><td>{esc(p[7])}</td><td>{esc(", ".join(p[8]))}</td><td>{esc(p[9])}</td><td>{esc(p[10])}</td><td>{esc(p[11])}</td></tr>' for p in PROJECTS)
+    from datetime import date as _date
+    _base = _date.fromisoformat(DATASET["updated"])
+    def _fresh(pushed):
+        try: days = (_base - _date.fromisoformat(pushed)).days
+        except ValueError: return ("", "")
+        return (("hot", "Fresh") if days <= 7 else ("warm", "Active") if days <= 90 else ("cold", "Dormant"), f"{days}d ago")
+    def _row(i, p):
+        rec = p[13] if len(p) > 13 and isinstance(p[13], dict) else {}
+        fc, rel = _fresh(p[11])
+        badges = (('<span class="hw-badge">PCB</span>' if rec.get("has_pcb") else "") + ('<span class="hw-badge">CAD</span>' if rec.get("has_cad") else "") + ('<span class="hw-badge">KiCad</span>' if rec.get("has_kicad") else ""))
+        return (f'<tr data-cat="{esc(p[5])}" data-chips="{esc(" ".join(p[8]))}" data-license="{esc(p[10])}" data-hw="{esc(p[9])}" '
+                f'data-stars="{p[4]}" data-pushed="{esc(p[11])}" data-new="{1 if rec.get("is_new") else 0}" data-pcb="{1 if rec.get("has_pcb") else 0}" data-cad="{1 if rec.get("has_cad") else 0}" data-kicad="{1 if rec.get("has_kicad") else 0}" '
+                f'data-summary="{esc(p[12] or "")}" data-search="{esc((p[0]+" "+p[2]+" "+p[6]+" "+p[7]+" "+" ".join(p[8])+" "+p[9]+" "+p[10]).lower())}">'
+                f'<td><span class="dim mono" style="font-size:12px">#{i+1}</span> <a href="{url("projects/"+p[1])}">{esc(p[0])}</a><br><span class="dim mono" style="font-size:12px">{esc(p[2])}</span></td>'
+                f'<td>★ {p[4]:,}<br><span class="dim mono" style="font-size:11px">{esc(rec.get("star_tier",""))}</span></td>'
+                f'<td>{esc(p[7])}</td><td>{esc(", ".join(p[8]))}</td><td>{esc(p[9])}{badges}</td><td>{esc(p[10])}</td>'
+                f'<td>{esc(p[11])}<br><span class="fresh {fc}">{rel}</span></td></tr>')
+    rows = "".join(_row(i, p) for i, p in enumerate(PROJECTS))
     cat_opts = "".join(f'<option value="{s}">{esc(l)} ({n})</option>' for s, l, n, _ in CATEGORIES)
+    cat_chips = '<button class="chip-btn on" data-cat-chip="">All 224</button>' + "".join(f'<button class="chip-btn" data-cat-chip="{s}">{esc(l.split(",")[0])} · {n}</button>' for s, l, n, _ in CATEGORIES)
+    hw_opts = "".join(f'<option>{esc(h)}</option>' for h in sorted({p[9] for p in PROJECTS}))
+    lic_opts = "".join(f'<option>{esc(l)}</option>' for l in sorted({p[10] for p in PROJECTS}))
+    n_pcb = sum(1 for p in PROJECTS if len(p) > 13 and isinstance(p[13], dict) and p[13].get("has_pcb"))
+    n_cad = sum(1 for p in PROJECTS if len(p) > 13 and isinstance(p[13], dict) and p[13].get("has_cad"))
+    n_kicad = sum(1 for p in PROJECTS if len(p) > 13 and isinstance(p[13], dict) and p[13].get("has_kicad"))
+    n_new = sum(1 for p in PROJECTS if len(p) > 13 and isinstance(p[13], dict) and p[13].get("is_new"))
+    top6 = "".join(card_proj(p) for p in PROJECTS[:6])
+    newest6 = "".join(card_proj(p) for p in sorted(PROJECTS, key=lambda q: q[11], reverse=True)[:6])
     body = f"""
 <section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / Library</div>
 <div class="eyebrow">ESP32 Library · dataset {DATASET['updated']}</div>
-<h2>All {DATASET['total_projects']} indexed projects.</h2>
+<h2 style="font-size:clamp(34px,5vw,52px)">All {DATASET['total_projects']} indexed projects.</h2>
 <p class="mut" style="max-width:700px">The complete 224-project dataset ({DATASET['combined_stars']:,} combined stars), updated {DATASET['updated']}. Every row links to its own page with the recorded facts. Stars, licenses and push dates are as recorded in the source dataset, not re-verified on GitHub.</p>
-<div class="filters"><input id="libQ" type="search" placeholder="Filter by name, repo, category…" aria-label="Filter projects">
+<div class="libstats"><span><b>{DATASET['total_projects']}</b> projects</span><span><b>{DATASET['combined_stars']:,}</b> combined stars</span><span><b>{n_new}</b> new in dataset</span><span><b>{n_pcb}</b> custom PCB</span><span><b>{n_cad}</b> with CAD</span><span><b>{n_kicad}</b> with KiCad</span><span><b>8</b> categories</span></div>
+<h3 style="margin-top:32px;font-size:20px">Most starred</h3><div class="grid3">{top6}</div>
+<h3 style="margin-top:32px;font-size:20px">Recently pushed</h3><div class="grid3">{newest6}</div>
+<div class="libdeck" id="libDeck">
+<div class="row1"><input id="libQ" type="search" placeholder="Filter by name, repo, category, license…" aria-label="Filter projects">
 <select id="libCat" aria-label="Category"><option value="">All categories</option>{cat_opts}</select>
-<select id="libChip" aria-label="Chip"><option value="">All chips</option><option>ESP32</option><option>ESP32-S3</option><option>ESP32-S2</option><option>ESP32-C3</option><option>ESP32-C6</option><option>ESP32-P4</option></select><span class="libcount" id="libCount">224</span> <span class="dim" style="font-size:13px">showing</span></div>
-<div style="overflow-x:auto"><table id="libTable"><thead><tr><th>Project</th><th>Stars</th><th>Product type</th><th>Chips</th><th>Hardware</th><th>License</th><th>Last push</th></tr></thead><tbody>{rows}</tbody></table></div>
+<select id="libChip" aria-label="Chip"><option value="">All chips</option><option>ESP32</option><option>ESP32-S3</option><option>ESP32-S2</option><option>ESP32-C3</option><option>ESP32-C6</option><option>ESP32-P4</option></select>
+<select id="libHw" aria-label="Hardware"><option value="">All hardware</option>{hw_opts}</select>
+<select id="libLic" aria-label="License"><option value="">All licenses</option>{lic_opts}</select>
+<select id="libSort" aria-label="Sort"><option value="stars">Sort: Most starred</option><option value="newest">Sort: Recently pushed</option><option value="oldest">Sort: Oldest push</option><option value="name">Sort: Name A–Z</option></select>
+<span class="viewtoggle"><button id="viewTable" class="on">Table</button><button id="viewGrid">Cards</button></span></div>
+<div class="chips-row">{cat_chips}</div>
+<div class="toggles">
+<label><input type="checkbox" id="onlyNew"> New in dataset</label>
+<label><input type="checkbox" id="onlyPcb"> Has custom PCB</label>
+<label><input type="checkbox" id="onlyCad"> Has CAD</label>
+<label><input type="checkbox" id="onlyKicad"> Has KiCad</label>
+<span style="margin-left:auto"><span class="libcount" id="libCount">224</span> <span class="dim">showing</span></span></div>
+</div>
+<div id="libTableWrap" style="overflow-x:auto"><table id="libTable"><thead><tr><th>Project</th><th>Stars</th><th>Product type</th><th>Chips</th><th>Hardware</th><th>License</th><th>Last push</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div id="libGrid" class="grid3"></div>
 <p class="dim" style="font-size:13px;margin-top:14px">Note: ESP32Marauder is filed under AI Agents &amp; Voice in the source dataset (likely a miscategorisation); its recorded value is shown unchanged.</p>
 </div></section>"""
-    write("library/index.html", page("ESP32 Library — Top 30 of 224 Projects | ShipAtoms", "Searchable ESP32 project library: the top 30 most-starred of 224 indexed projects, with category, chip, hardware and license filters.", body, "library"))
+    write("library/index.html", page("ESP32 Library — All 224 Indexed Projects | ShipAtoms", "Searchable ESP32 project library: all 224 indexed projects with category, chip, hardware, license, PCB/CAD/KiCad and freshness filters, sorted by stars or recency.", body, "library"))
     urls.append("/library/"); search_index.append({"title": "ESP32 Library", "kind": "library", "url": "/library/", "kw": "esp32 projects index search"})
 
     # ---------- PROJECT PAGES ----------
-    for p in PROJECTS:
+    from datetime import date as _date2
+    _base2 = _date2.fromisoformat(DATASET["updated"])
+    _hw_blurb = {
+        "Dev Board / Firmware": "Firmware that runs on an off-the-shelf dev board. No custom hardware — clone, flash, go.",
+        "Dev Board + 3D CAD": "Dev-board firmware plus 3D-printable enclosures or mounts in the repo.",
+        "Custom PCB": "Ships its own PCB. Check the KiCad flag below before ordering a board.",
+        "Custom PCB + CAD": "Custom PCB plus CAD for the enclosure. The closest thing here to a finished product.",
+    }
+    for _idx, p in enumerate(PROJECTS):
         rec = p[13] if len(p) > 13 and isinstance(p[13], dict) else {}
+        rank = _idx + 1
+        cat_members = [q for q in PROJECTS if q[5] == p[5]]
+        cat_rank = cat_members.index(p) + 1 if p in cat_members else "—"
+        try: _days = (_base2 - _date2.fromisoformat(p[11])).days
+        except ValueError: _days = None
+        _rel = f"{_days}d ago" if _days is not None else ""
+        _share = f"{p[4] / DATASET['combined_stars'] * 100:.2f}% of dataset stars" if DATASET.get("combined_stars") else ""
         extra = []
         if rec:
-            extra = [("Custom PCB", "Yes" if rec.get("has_pcb") else "No"),
-                     ("CAD files", "Yes" if rec.get("has_cad") else "No"),
-                     ("KiCad", "Yes" if rec.get("has_kicad") else "No"),
-                     ("Star tier", rec.get("star_tier", "—")),
-                     ("New in dataset", "Yes" if rec.get("is_new") else "No")]
+            extra = [("Star tier", rec.get("star_tier", "—")), ("New in dataset", "Yes" if rec.get("is_new") else "No")]
         facts = "".join(f'<div class="fact"><span>{k}</span><b>{esc(str(v))}</b></div>' for k, v in
-                        [("Stars (as recorded)", f"{p[4]:,}"), ("Chips", ", ".join(p[8])), ("Hardware", p[9]), ("License", p[10]), ("Category", p[6]), ("Product type", p[7]), ("Last push", p[11]), ("Repo", p[2])] + extra)
+                        [("Category", p[6]), ("Product type", p[7]), ("License", p[10]), ("Repo", p[2])] + extra)
+        deliverable = "".join(f'<div class="fact"><span>{k}</span><b class="{"yes" if v else "no"}">{ "✓ Yes" if v else "— No"}</b></div>'
+                              for k, v in [("Custom PCB", bool(rec.get("has_pcb"))), ("CAD files", bool(rec.get("has_cad"))), ("KiCad", bool(rec.get("has_kicad")))])
         caps = ""
         if rec.get("capabilities"):
             caps = '<p style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">' + "".join(f'<span class="pill">{esc(c.replace("cap-", "").replace("-", " "))}</span>' for c in rec["capabilities"]) + "</p>"
-        related = [q for q in PROJECTS if q[5] == p[5] and q[1] != p[1]][:3]
+        related = [q for q in cat_members if q[1] != p[1]][:6]
         related_html = ""
         if related:
-            related_html = '<h3 style="margin-top:34px;font-size:22px">More in ' + esc(p[7]) + '</h3><div class="grid3">' + "".join(card_proj(q) for q in related) + "</div>"
+            related_html = '<h3 style="margin-top:34px;font-size:22px">More in ' + esc(p[7]) + f' <span class="dim mono" style="font-size:12px">· #{cat_rank} of {len(cat_members)} by stars</span></h3><div class="grid3">' + "".join(card_proj(q) for q in related) + "</div>"
+        prev_p = PROJECTS[_idx - 1] if _idx > 0 else None
+        next_p = PROJECTS[_idx + 1] if _idx + 1 < len(PROJECTS) else None
+        pn = ""
+        if prev_p or next_p:
+            pn = '<div class="prevnext">' + (
+                f'<a href="{url("projects/"+prev_p[1])}"><span>← # {rank-1} · more starred</span><b>{esc(prev_p[0])}</b></a>' if prev_p else '<a href="/library/"><span>← Library</span><b>All 224 projects</b></a>') + (
+                f'<a href="{url("projects/"+next_p[1])}" style="text-align:right"><span># {rank+1} · next →</span><b>{esc(next_p[0])}</b></a>' if next_p else '<a href="/library/"><span>Library →</span><b>All 224 projects</b></a>') + '</div>'
         body = f"""
 <section style="border:none"><div class="wrap">
-<div class="crumb"><a href="/">Home</a> / <a href="/library/">Library</a> / {esc(p[0])}</div>
-<div class="eyebrow">{esc(p[7])}</div><h2 style="font-size:clamp(34px,5vw,52px)">{esc(p[0])}</h2>
-<p class="mut" style="max-width:700px">{esc(p[12]) if len(p) > 12 else f"A {esc(p[7].lower())} project in the ShipAtoms ESP32 Library, indexed from the {DATASET['updated']} dataset snapshot. The editorial summary for this entry is pending review — the facts below are exactly as recorded in the source dataset."}</p>
-<p style="margin-top:16px"><a class="btn primary" href="{esc(p[3])}" rel="noopener">View on GitHub →</a> <a class="btn ghost" href="/library/">← Back to library</a></p>
-<div class="factgrid">{facts}</div>{caps}
+<div class="crumb"><a href="/">Home</a> / <a href="/library/">Library</a> / <a href="/library/?cat={esc(p[5])}">{esc(p[6])}</a> / {esc(p[0])}</div>
+<div class="rankbar"><span><b>#{rank}</b> of {len(PROJECTS)} by stars</span><span>Star tier <b>{esc(rec.get("star_tier","—"))}</b></span><span>#{cat_rank} in category</span>{'<span><b>NEW</b> in dataset</span>' if rec.get("is_new") else ''}<span>{esc(_share)}</span></div>
+<h2 style="font-size:clamp(38px,5.5vw,60px);letter-spacing:-.04em">{esc(p[0])}</h2>
+<p class="mono" style="color:var(--dim);font-size:14px">{esc(p[2])}</p>
+<p class="mut" style="max-width:720px;font-size:17px">{esc(p[12]) if p[12] else f"A {esc(p[7].lower())} project in the ShipAtoms ESP32 Library, indexed from the {DATASET['updated']} dataset snapshot."}</p>
+<p style="margin-top:18px"><a class="btn primary" href="{esc(p[3])}" rel="noopener">View on GitHub →</a> <button class="btn ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Link copied ✓'">Copy link</button> <a class="btn ghost" href="/library/">← Back to library</a></p>
+<div class="kpis">
+<div class="kpi"><span>Stars (as recorded)</span><b data-count="{p[4]}">0</b><small>{esc(rec.get("star_tier",""))} tier · dataset {DATASET['updated']}</small></div>
+<div class="kpi"><span>Last push</span><b style="font-size:20px;padding-top:6px">{esc(p[11])}</b><small>{esc(_rel)} · as recorded</small></div>
+<div class="kpi"><span>Chips</span><b style="font-size:20px;padding-top:6px">{esc(", ".join(p[8]))}</b><small>Hardware target</small></div>
+<div class="kpi"><span>Hardware</span><b style="font-size:20px;padding-top:6px">{esc(p[9])}</b><small>Deliverable type</small></div>
+</div>
+<h3 style="font-size:20px">Deliverable</h3>
+<p class="prose" style="color:#d8d9d2">{esc(_hw_blurb.get(p[9], "Hardware deliverable as recorded in the dataset."))}</p>
+<div class="factgrid">{deliverable}{facts}</div>{caps}
 <div class="callout"><p><b>Provenance.</b> Record <span class="mono">{esc(p[1])}</span> from <span class="mono">{DATASET['source']}</span>. Stars, license and push date are shown as recorded and have not been re-verified on GitHub. “Unknown” and “Custom/Other” licenses are literal dataset values — do not treat those entries as open source without checking the repo.</p></div>
-<h3>What belongs in a full entry</h3><p class="prose" style="color:#d8d9d2">When this entry is editorially completed it will carry a Build Recipe (3MF, parts, flasher), a verified cost and build time, and print photos including failures. Submit a verified build via the <a href="/submit/" style="color:var(--amber)">submit page</a>.</p>
+<h3 style="font-size:20px">Turn this into a Build Recipe</h3><p class="prose" style="color:#d8d9d2">A published recipe needs a 3MF, parts list, browser flasher, verified cost and measured build time, and print photos including failures. Submit a verified build via the <a href="/submit/" style="color:var(--amber)">submit page</a>.</p>
 {related_html}
+{pn}
 </div></section>"""
         write(f"projects/{p[1]}/index.html", page(f"{p[0]} — {p[2]} | ShipAtoms ESP32 Library", f"{p[0]} ({p[2]}): ★{p[4]:,} as recorded, {', '.join(p[8])}, {p[9]}, {p[10]}. Indexed in the ShipAtoms ESP32 Library.", body, f"projects/{p[1]}",
-            {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": p[0], "codeRepository": p[3], "license": p[10], "dateModified": p[11], "keywords": [p[7], *p[8]]}))
+            {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": p[0], "description": p[12] or "", "codeRepository": p[3], "license": p[10], "dateModified": p[11], "keywords": [p[7], *p[8]]}))
         urls.append(url(f"projects/{p[1]}")); search_index.append({"title": p[0], "kind": "ESP32 project", "url": url(f"projects/{p[1]}"), "kw": f"{p[2]} {p[6]} {p[7]} {' '.join(p[8])} {p[9]}"})
 
     # ---------- RECIPES ----------
