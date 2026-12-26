@@ -40,15 +40,60 @@ document.addEventListener("DOMContentLoaded", () => {
   if (table) {
     const q = document.getElementById("libQ"), cat = document.getElementById("libCat"), chip = document.getElementById("libChip");
     const apply = () => {
+      let n = 0;
       [...table.querySelectorAll("tbody tr")].forEach(r => {
         const ok = (!q.value || r.dataset.search.includes(q.value.toLowerCase())) &&
                    (!cat.value || r.dataset.cat === cat.value) &&
                    (!chip.value || r.dataset.chips.includes(chip.value));
-        r.style.display = ok ? "" : "none";
+        r.style.display = ok ? "" : "none"; if (ok) n++;
       });
+      const cnt = document.getElementById("libCount"); if (cnt) cnt.textContent = n;
     };
     [q, cat, chip].forEach(el => el.addEventListener("input", apply));
   }
+  // Spotlight cards (React Bits pattern): light follows the pointer.
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest && e.target.closest(".card");
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+  // Animated counters.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cio = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return; const el = en.target, end = +el.dataset.count, t0 = performance.now();
+      (function tick(t) { const p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString(); if (p < 1) requestAnimationFrame(tick); })(t0);
+      cio.unobserve(el);
+    }), { threshold: .5 });
+    document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+  }
+  // Terminal: cycle three real build-log scripts, typing line by line.
+  const tl = document.getElementById("workloadLines");
+  if (tl && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const scripts = [
+      ["$ shipatoms build --recipe desk-display", '<span class="cy">→ parametric CAD generated</span> · <span class="ok">DRC pass</span> · <span class="ok">ERC pass</span>', '<span class="cy">→ 3MF exported</span> · print profile: PETG, 0.2 mm', '<span class="cy">→ firmware flashed</span> via browser flasher', '<span class="ok">✓ assembled — receipts recorded</span>'],
+      ["$ shipatoms benchmark --prompt gridfinity-case", '<span class="cy">→ 5 tools, same prompt</span> · frozen before run', '<span class="cy">→ printing outputs</span> · same printer, same filament', '<span class="ok">✓ scored — failures published</span>'],
+      ["$ shipatoms recipe --check smartknob", '<span class="cy">→ 3MF present</span> · parts list complete', '<span class="cy">→ browser flasher</span> · verified cost $38.40', '<span class="ok">✓ print-verified — 2 attempts</span>'],
+    ];
+    let si = 0;
+    (function cycle() {
+      tl.innerHTML = ""; let li = 0;
+      (function nextLine() {
+        if (li < scripts[si].length) {
+          const d = document.createElement("div"); d.innerHTML = scripts[si][li++];
+          tl.appendChild(d); setTimeout(nextLine, 620);
+        } else setTimeout(() => { si = (si + 1) % scripts.length; cycle(); }, 3600);
+      })();
+    })();
+  }
+  // Pipeline instrument: click a stage, detail panel swaps.
+  document.querySelectorAll("[data-pipe]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-pipe]").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    const panel = document.getElementById("pipePanel");
+    if (panel) panel.innerHTML = `<b style="font-size:17px">${btn.dataset.title}</b><p class="mut" style="margin-top:6px">${btn.dataset.detail}</p><p class="mono" style="font-size:12px;color:var(--amber);margin-top:10px">Gate: ${btn.dataset.gate}</p>`;
+  }));
   // Tool 1: tolerance / heat-set insert
   const t = document.getElementById("insertCalc");
   if (t) t.addEventListener("submit", e => {

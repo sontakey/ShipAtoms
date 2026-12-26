@@ -60,6 +60,7 @@ def page(title, desc, body, path="", jsonld=None, extra_head=""):
 <a class="logo" href="/">SHIP<b>ATOMS</b>.</a>
 <ul class="navlinks dim-siblings" id="navlinks">
 <li><a href="/library/">Library ▾</a><div class="mega">
+<div class="feat"><b>224 projects</b><span>581,488 combined stars · dataset {DATASET['updated']} · every row a crawlable page</span></div>
 <a href="/library/"><b>ESP32 Library</b><span>224 projects, indexed and searchable</span></a>
 <a href="/recipes/"><b>Build Recipes</b><span>Weekend builds with verified cost &amp; time</span></a>
 <a href="/benchmarks/"><b>Prompt-to-Physical</b><span>AI CAD tools, printed and scored monthly</span></a>
@@ -74,6 +75,7 @@ def page(title, desc, body, path="", jsonld=None, extra_head=""):
 <li><a href="/faq/">FAQ</a></li>
 </ul>
 <div class="navright">
+<span class="statusdot"><i></i> 224 projects · Dec 25</span>
 <button class="searchbtn" onclick="openSearch()">⌕ <span class="search-label">Search</span> <kbd>⌘K</kbd></button>
 <a class="btn primary small" href="/submit/">Submit a build</a>
 <button class="hamb" id="hamb" aria-label="Menu">☰</button>
@@ -84,7 +86,7 @@ def page(title, desc, body, path="", jsonld=None, extra_head=""):
 <div><h4>Library</h4><ul><li><a href="/library/">ESP32 Library</a></li><li><a href="/recipes/">Build Recipes</a></li><li><a href="/glossary/">Glossary</a></li></ul></div>
 <div><h4>Tools</h4><ul><li><a href="/tools/tolerance-insert/">Insert Calculator</a></li><li><a href="/tools/filament-picker/">Filament Picker</a></li><li><a href="/tools/fab-quotes/">Fab Quotes</a></li></ul></div>
 <div><h4>ShipAtoms</h4><ul><li><a href="/method/">Method</a></li><li><a href="/benchmarks/">Benchmarks</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/submit/">Submit a build</a></li></ul></div>
-</div><p class="dim mono" style="font-size:12px;margin-top:34px">© 2026 ShipAtoms · Dataset updated {DATASET['updated']} · Stars/licenses as recorded in the source dataset, not re-verified on GitHub.</p>
+</div><p class="dim mono" style="font-size:12px;margin-top:34px">© 2026 ShipAtoms · Dataset updated {DATASET['updated']} · Stars/licenses as recorded in the source dataset, not re-verified on GitHub. · <a href="/llms.txt" style="color:var(--dim)">llms.txt</a> · <a href="/sitemap.xml" style="color:var(--dim)">sitemap</a></p>
 </div></footer>
 <div class="overlay" id="searchOverlay"><div class="dialog"><input id="searchInput" type="search" placeholder="Search projects, recipes, tools, glossary…" aria-label="Site search"><div class="results" id="searchResults"></div></div></div>
 <script src="/assets/app.js?v={v}" defer></script>
@@ -125,16 +127,38 @@ def main():
 <div class="searchbar" onclick="openSearch()"><span>⌕ Search {DATASET['total_projects']} ESP32 projects, recipes, tools and glossary…</span><kbd>⌘K</kbd></div>
 </div>
 <div class="terminal" id="workload" aria-label="Example build log"><div class="t-head">shipatoms build — esp32-s3 desk display · fab-gate: checks first</div>
-<div id="workloadLines">$ shipatoms build --recipe desk-display<br><span class="cy">→ parametric CAD generated</span> · <span class="ok">DRC pass</span> · <span class="ok">ERC pass</span><br><span class="cy">→ 3MF exported</span> · print profile: PETG, 0.2 mm<br><span class="cy">→ firmware flashed</span> via browser flasher<br><span class="ok">✓ assembled — receipts recorded</span> <span class="cursor"></span></div>
+<div id="workloadLines"><span style="color:var(--dim)">$ shipatoms build --recipe desk-display</span><br><span class="cursor"></span></div>
 <p style="margin-top:12px;font-size:12px;color:var(--dim)">Example log. Real builds publish verified cost, measured time and failure photos.</p></div>
 </div>
 <div class="stats">
-<div class="stat"><b>{DATASET['total_projects']}</b><span>ESP32 projects indexed</span></div>
-<div class="stat"><b>{DATASET['combined_stars']:,}</b><span>Combined stars</span></div>
-<div class="stat"><b>3</b><span>Free micro-tools</span></div>
+<div class="stat"><b data-count="{DATASET['total_projects']}">0</b><span>ESP32 projects indexed</span></div>
+<div class="stat"><b data-count="{DATASET['combined_stars']}">0</b><span>Combined stars</span></div>
+<div class="stat"><b data-count="3">0</b><span>Free micro-tools</span></div>
 <div class="stat"><b>Monthly</b><span>Prompt-to-Physical benchmark</span></div>
 </div></div></div>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span><b>224</b> ESP32 projects</span><span><b>581,488</b> combined stars</span><span><b>8</b> categories</span><span><b>3</b> free micro-tools</span><span>Monthly <b>Prompt-to-Physical</b></span><span>Build Recipes with <b>physical receipts</b></span><span><b>224</b> ESP32 projects</span><span><b>581,488</b> combined stars</span><span><b>8</b> categories</span><span><b>3</b> free micro-tools</span><span>Monthly <b>Prompt-to-Physical</b></span><span>Build Recipes with <b>physical receipts</b></span></div></div>
+<section><div class="wrap"><div class="eyebrow">The pipeline · click a stage</div><h2>Prompt to physical. Every stage gated.</h2>
+<div class="pipe">
+<button class="on" data-pipe="1" data-title="01 · Prompt" data-detail="A plain-English brief, frozen before any tool runs. Same prompt for every AI CAD tool in the benchmark — no per-tool tuning." data-gate="Brief reviewed by a human">01<b>Prompt</b><span>brief frozen</span></button>
+<button data-pipe="2" data-title="02 · CAD" data-detail="Parametric CAD generated from the brief. Parameters, not fixed geometry — hole diameter, wall, grid size adapt to your printer." data-gate="Geometric checks pass">02<b>CAD</b><span>parametric</span></button>
+<button data-pipe="3" data-title="03 · Print" data-detail="3MF + print profile, tested on a named printer. Print time and filament use come from the slicer, not a guess." data-gate="Test coupon prints">03<b>Print</b><span>3MF + profile</span></button>
+<button data-pipe="4" data-title="04 · Flash" data-detail="Firmware via one-click browser flasher — no installer, no toolchain. Web Serial, straight from the recipe page." data-gate="Flasher verified in browser">04<b>Flash</b><span>browser flasher</span></button>
+<button data-pipe="5" data-title="05 · Assemble" data-detail="Parts list, tolerance stack-up, heat-set inserts sized by material. The build is assembled — not just rendered." data-gate="Fits in the hand">05<b>Assemble</b><span>stack-up checked</span></button>
+<button data-pipe="6" data-title="06 · Receipts" data-detail="Verified cost, measured build time, photos including failed attempts. No receipts, no publication." data-gate="Receipts published">06<b>Receipts</b><span>cost + time + photos</span></button>
+</div><div class="pipe-panel" id="pipePanel"><b style="font-size:17px">01 · Prompt</b><p class="mut" style="margin-top:6px">A plain-English brief, frozen before any tool runs. Same prompt for every AI CAD tool in the benchmark — no per-tool tuning.</p><p class="mono" style="font-size:12px;color:var(--amber);margin-top:10px">Gate: Brief reviewed by a human</p></div>
+<div class="grid2" style="margin-top:24px">
+<div><div class="eyebrow">Prompt-to-Physical · scoring rubric</div><h2 style="font-size:26px">Judged by what prints.</h2><p class="mut">First scored round not published yet. The rubric is public now, so the first results can be checked against it.</p>
+<div class="rubric">
+<div><span>Printability without edits</span><span class="bar"><i style="width:30%"></i></span><b>30</b></div>
+<div><span>Dimensional accuracy</span><span class="bar"><i style="width:25%"></i></span><b>25</b></div>
+<div><span>Assembly fit</span><span class="bar"><i style="width:20%"></i></span><b>20</b></div>
+<div><span>Prompt → assembled time</span><span class="bar"><i style="width:15%"></i></span><b>15</b></div>
+<div><span>Failure mode severity</span><span class="bar"><i style="width:10%"></i></span><b>10</b></div>
+</div></div>
+<div class="receipt-dk"><div class="mono" style="font-size:12px;color:var(--amber)">BUILD RECIPE · № 041 · FORMAT EXAMPLE</div>
+<table><tr><td>3MF + print profile</td><td>included</td></tr><tr><td>Parts list</td><td>complete</td></tr><tr><td>Browser flasher</td><td>verified</td></tr><tr><td>Verified cost</td><td>$38.40</td></tr><tr><td>Measured build time</td><td>6 h 12 m</td></tr><tr><td>Failure photos</td><td>2 attempts</td></tr></table>
+<p class="mut" style="font-size:13px;margin-top:12px">Format example only — no recipe is published until it has been printed and assembled. <a href="/recipes/" style="color:var(--amber)">The standard →</a></p></div>
+</div></div></section>
 <section><div class="wrap"><div class="eyebrow">Featured from the library</div><h2>Most-starred ESP32 builds, right now.</h2>
 <p class="mut" style="max-width:680px">From the {DATASET['updated']} dataset snapshot — stars and licenses as recorded, not re-verified on GitHub. <a href="/library/" style="color:var(--amber)">See all {len(PROJECTS)} indexed projects →</a></p>
 <div class="grid3">{top12}</div></div></section>
@@ -172,7 +196,7 @@ def main():
 <p class="mut" style="max-width:700px">The complete 224-project dataset ({DATASET['combined_stars']:,} combined stars), updated {DATASET['updated']}. Every row links to its own page with the recorded facts. Stars, licenses and push dates are as recorded in the source dataset, not re-verified on GitHub.</p>
 <div class="filters"><input id="libQ" type="search" placeholder="Filter by name, repo, category…" aria-label="Filter projects">
 <select id="libCat" aria-label="Category"><option value="">All categories</option>{cat_opts}</select>
-<select id="libChip" aria-label="Chip"><option value="">All chips</option><option>ESP32</option><option>ESP32-S3</option><option>ESP32-S2</option><option>ESP32-C3</option><option>ESP32-C6</option><option>ESP32-P4</option></select></div>
+<select id="libChip" aria-label="Chip"><option value="">All chips</option><option>ESP32</option><option>ESP32-S3</option><option>ESP32-S2</option><option>ESP32-C3</option><option>ESP32-C6</option><option>ESP32-P4</option></select><span class="libcount" id="libCount">224</span> <span class="dim" style="font-size:13px">showing</span></div>
 <div style="overflow-x:auto"><table id="libTable"><thead><tr><th>Project</th><th>Stars</th><th>Product type</th><th>Chips</th><th>Hardware</th><th>License</th><th>Last push</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="dim" style="font-size:13px;margin-top:14px">Note: ESP32Marauder is filed under AI Agents &amp; Voice in the source dataset (likely a miscategorisation); its recorded value is shown unchanged.</p>
 </div></section>"""
@@ -194,6 +218,10 @@ def main():
         caps = ""
         if rec.get("capabilities"):
             caps = '<p style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">' + "".join(f'<span class="pill">{esc(c.replace("cap-", "").replace("-", " "))}</span>' for c in rec["capabilities"]) + "</p>"
+        related = [q for q in PROJECTS if q[5] == p[5] and q[1] != p[1]][:3]
+        related_html = ""
+        if related:
+            related_html = '<h3 style="margin-top:34px;font-size:22px">More in ' + esc(p[7]) + '</h3><div class="grid3">' + "".join(card_proj(q) for q in related) + "</div>"
         body = f"""
 <section style="border:none"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / <a href="/library/">Library</a> / {esc(p[0])}</div>
@@ -203,6 +231,7 @@ def main():
 <div class="factgrid">{facts}</div>{caps}
 <div class="callout"><p><b>Provenance.</b> Record <span class="mono">{esc(p[1])}</span> from <span class="mono">{DATASET['source']}</span>. Stars, license and push date are shown as recorded and have not been re-verified on GitHub. “Unknown” and “Custom/Other” licenses are literal dataset values — do not treat those entries as open source without checking the repo.</p></div>
 <h3>What belongs in a full entry</h3><p class="prose" style="color:#d8d9d2">When this entry is editorially completed it will carry a Build Recipe (3MF, parts, flasher), a verified cost and build time, and print photos including failures. Submit a verified build via the <a href="/submit/" style="color:var(--amber)">submit page</a>.</p>
+{related_html}
 </div></section>"""
         write(f"projects/{p[1]}/index.html", page(f"{p[0]} — {p[2]} | ShipAtoms ESP32 Library", f"{p[0]} ({p[2]}): ★{p[4]:,} as recorded, {', '.join(p[8])}, {p[9]}, {p[10]}. Indexed in the ShipAtoms ESP32 Library.", body, f"projects/{p[1]}",
             {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": p[0], "codeRepository": p[3], "license": p[10], "dateModified": p[11], "keywords": [p[7], *p[8]]}))
