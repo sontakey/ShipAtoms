@@ -1,0 +1,219 @@
+"use client";
+import { useState, useEffect, useRef } from "react";
+import { Command, openSearch } from "./Command";
+const nav: Record<string, string[][]> = {
+  Board: [
+    [
+      "ESP32 projects",
+      "Boards, firmware and connected devices",
+      "esp32-projects",
+    ],
+    ["Board directory", "Schematics, components and layout", "directory/board"],
+    ["ESP32 pinout", "Check your header before wiring", "tools/esp32-pinout"],
+  ],
+  Body: [
+    [
+      "Additive manufacturing",
+      "Printers, slicers and printed mechanisms",
+      "additive-manufacturing",
+    ],
+    ["Body directory", "Parametric CAD and enclosures", "directory/body"],
+    [
+      "Heat-set inserts",
+      "Calculate a pocket and wall thickness",
+      "tools/heat-set-insert-calculator",
+    ],
+  ],
+  Fab: [
+    ["Fab MCPs", "Connect design tools to parts catalogs", "fab-mcps"],
+    ["Fab directory", "Factory APIs and assembly", "directory/fab"],
+    ["Fab estimator", "Compare track and gap rules", "tools/fab-estimator"],
+  ],
+  Resources: [
+    ["Blog", "Field notes from the hardware bench", "blog"],
+    [
+      "Vibe manufacturing",
+      "From a prompt to a physical part",
+      "vibe-manufacturing",
+    ],
+    ["Charts", "Printable engineering references", "charts"],
+    ["Compare", "Board and tool tradeoffs", "compare"],
+    ["Guides", "Walk through a build decision", "guides"],
+    ["Glossary", "Look up a term", "glossary"],
+    ["About", "Who makes ShipAtoms", "about"],
+  ],
+};
+export function Brand() {
+  return (
+    <a className="brand" href="/">
+      <img
+        className="inkbrand"
+        src="/brand/shipatoms-ink.svg"
+        width="175"
+        height="38"
+        alt="ShipAtoms"
+      />
+      <img
+        className="darkbrand"
+        src="/brand/shipatoms-lockup.svg"
+        width="175"
+        height="38"
+        alt="ShipAtoms"
+      />
+    </a>
+  );
+}
+export default function Navigation() {
+  const [open, set] = useState(""),
+    [mobile, toggle] = useState(false);
+  const el = useRef<HTMLElement>(null);
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        set("");
+        toggle(false);
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        set("");
+        toggle(false);
+        openSearch();
+      }
+    }
+    function close(e: Event) {
+      if (!el.current?.contains(e.target as Node)) {
+        set("");
+        toggle(false);
+      }
+    }
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", close);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", close);
+    };
+  }, []);
+  return (
+    <header ref={el}>
+      <div className="wrap row">
+        <Brand />
+        <nav className={mobile ? "expanded" : ""}>
+          {Object.keys(nav).map((k) => (
+            <div key={k}>
+              <button
+                aria-expanded={open === k}
+                onClick={() => set(open === k ? "" : k)}
+              >
+                {k}
+                <svg
+                  width="13"
+                  height="13"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  viewBox="0 0 16 16"
+                >
+                  <path d="m3 6 5 5 5-5" />
+                </svg>
+              </button>
+              {open === k && (
+                <div className="dropdown">
+                  {nav[k].map(([title, desc, url]) => (
+                    <a href={"/" + url} key={url}>
+                      {title}
+                      <p>{desc}</p>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+          <a href="/tools">Tools</a>
+        </nav>
+        <div className="row gap-3">
+          <a
+            className="search"
+            onClick={(e) => {
+              e.preventDefault();
+              toggle(false);
+              set("");
+              openSearch();
+            }}
+            href="/directory#search"
+            aria-label="Search directory"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              fill="none"
+              strokeWidth="1.8"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <span>Search</span>
+            <kbd>⌘ K</kbd>
+          </a>
+          <button
+            className="theme"
+            aria-label="Toggle light and dark theme"
+            onClick={() => {
+              const html = document.documentElement;
+              const theme = html.dataset.theme === "light" ? "dark" : "light";
+              html.dataset.theme = theme;
+              try {
+                localStorage.setItem("shipatoms-theme", theme);
+              } catch {}
+            }}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden
+            >
+              <g className="darkbrand">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+              </g>
+              <path
+                className="inkbrand"
+                d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"
+              />
+            </svg>
+            <span>
+              <span className="darkbrand">Light</span>
+              <span className="inkbrand">Dark</span> mode
+            </span>
+          </button>
+          <button
+            className="burger"
+            aria-label="Menu"
+            aria-expanded={mobile}
+            onClick={() => toggle(!mobile)}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden
+            >
+              <path
+                d={mobile ? "M4 4l14 14M4 18L18 4" : "M2 5h18M2 11h18M2 17h18"}
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <Command />
+    </header>
+  );
+}

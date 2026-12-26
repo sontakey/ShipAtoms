@@ -1,0 +1,46 @@
+{
+  "name": "shipatoms-v2",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "ingest": "python3 -B scripts/ingest.py",
+    "assets": "node scripts/assets.mjs",
+    "snapshots": "node scripts/capture.mjs",
+    "verify": "node scripts/verify.mjs",
+    "audit": "node scripts/audit.mjs",
+    "access": "node scripts/access.mjs",
+    "metrics": "node scripts/metrics.mjs",
+    "check": "tsc --noEmit",
+    "unicode": "node scripts/unicode.mjs",
+    "gpu": "node scripts/gpu.mjs",
+    "blog:verify": "node scripts/blog-verify.mjs",
+    "blog:art": "node scripts/blog-art.mjs",
+    "perf": "node scripts/lighthouse.mjs",
+    "responsive": "node scripts/responsive.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "simple-icons": "^16.41.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}

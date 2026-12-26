@@ -1,35 +1,35 @@
-# ShipAtoms
+# ShipAtoms v2
 
-The resource library for **vibe manufacturing** — Build Recipes, the monthly
-Prompt-to-Physical Benchmark, free micro-tools, and a searchable ESP32 project
-library. From a plain-English idea to an assembled board in a box, with receipts.
+Open the [local review build](http://127.0.0.1:3328) or the [verification guide](verification/REVIEW.md). This is a standalone Next.js App Router project. Use this directory as the Vercel project root. No deployment is configured.
 
-Direction: **A · Modal catalog** — dark, dense, library-first.
+## Run
 
-## Build
+Use a current supported Node.js release, npm and the local lockfile. Run `npm ci`, `npm run build`, then `npm start -- -H 127.0.0.1 -p 3328`. For editing use `npm run dev`. The production build uses local data and assets. No vault, account, network fetch or API key is needed for rendering.
 
-```bash
-python3 build.py          # generates dist/ (stdlib only, no dependencies)
-python3 -m http.server 8411 --directory dist
-```
+The default theme is dark. The navbar switch persists the choice under `shipatoms-theme`. The head script sets it before first paint. The homepage loads Three.js on demand when each viewport approaches the screen. The hero and assembly stage use the same instanced TSL shader with WebGPU, WebGL2 or a static interactive Canvas 2D projection. Each GPU viewport draws its cloud in one call. Motion stops offscreen and in hidden documents. Reduced motion starts paused. The three topic emblems use CSS 3D transforms without additional graphics contexts.
 
-`build.py` renders 250 static pages from `esp32-projects-full.json` +
-`data.py` + `assets/` (style, search, hero pixel animation, micro-tools).
-Generated: sitemap, `robots.txt`, `llms.txt` (GEO), `search-index.json`,
-per-page JSON-LD. If the full dataset file is absent, it falls back to the
-top-30 seed in `data.py`.
+The global search shortcut opens a dialog. It fetches the static page and tool index from `/api/search` only on first use. Use the arrow keys to select a result, Enter to open it and Escape to close.
 
-## Data provenance
+## Data and provenance
 
-`esp32-projects-full.json` is the full 224-record `projects` array (all 21
-keys, verbatim) from
-`vibe-manufacturing-wiki/07-pipelines-and-experiments/esp32-projects.json`
-on anton-server, updated 2026-12-25 (581,488 combined stars). Stars, licenses
-and push dates are as recorded there, not re-verified on GitHub.
+- [Project records](data/projects.json) come from the read-only ESP32 JSON and Markdown catalog, the additive manufacturing index and its five linked pillar notes, and the open-source tools and MCP inventory. The vault contains six Markdown files in the additive folder, including the index. A repository can belong to multiple collections.
+- [Site descriptions](data/sites.json) and [resource definitions](lib/resources.ts) are curated from the PCB, CAD, factory, BOM and business research with public references. [Pin tables](data/pins.json) follow the exact Espressif board revisions. [Calculation constants](lib/spec.ts) include source URLs. The catalog snapshot is dated December 25, 2026. The reference check was December 26, 2026.
+- `npm run ingest` rebuilds the project data on the research Mac. `python3 -B scripts/check-data.py` checks all ESP32 metadata, the additive URL set and selected summaries. Editorial changes live in [edits.json](data/edits.json). Counts are derived from memberships.
+- [Badge evidence](data/evidence.json) links a license and a project-specific CAD or print file at a pinned commit. Review candidate paths and license terms manually after refreshing using [evidence.py](scripts/evidence.py). A missing badge means the site has no reviewed file pair. A badge does not guarantee manufacturing success.
+- [Asset sources](public/SOURCES.md), [logo provenance](public/logos/SOURCES.md), [capture results](data/captures.json) and [repository image URLs](data/images.json) record asset origins. Run `npm run assets` to fill the local cache. Set `REFRESH=1` to replace existing previews. Run `sh scripts/run npm run snapshots` with local Chrome for site captures. Check blocked sites and review screenshots before adding a site to the published list.
+- Render the custom images with `sh scripts/run blender -b --factory-startup -P scripts/studio.py`, then `node scripts/phosphor.mjs` and `sh scripts/run node scripts/og.mjs`. These are editorial illustrations.
+- [The shared page index](lib/index.ts) drives static generation, sections, metadata and internal links. [Export helpers](lib/exports.ts) produce the sitemaps and both Markdown catalogs.
 
-## Status
+## Verification
 
-- ✅ ESP32 Library — all 224 projects, one page each, with PCB/CAD/KiCad/capability facts
-- ✅ 14 glossary definitions, 3 working micro-tools, ⌘K search, sitemap, `llms.txt`, JSON-LD
-- ⏳ Published Build Recipes, first scored Prompt-to-Physical round — no
-  scores exist yet and none are invented.
+Run `npm run check` and `npm run build`. With the production server on port 3328, run `sh scripts/run npm run audit`, `sh scripts/run npm run verify`, `sh scripts/run npm run access` and `sh scripts/run npm run metrics`. Run `sh scripts/run npm run gpu` separately from other browser jobs to sample actual render calls without competing tests. Run `npm run unicode` after building to check the project text, generated pages, response bodies and client chunks for emoji. Use SVG icons or plain text for interface elements. Metrics use a local browser and simulated touch. Run the metrics check only with subscriptions off. Playwright checks block external traffic. Lighthouse loads the normal page with analytics enabled.
+
+## Optional updates
+
+No webhook is configured. To open signups in a future build, set the server-only HTTPS variable `SUBSCRIBE_WEBHOOK_URL` and rebuild. The handler validates email addresses and posts JSON containing only the email field. It treats only a successful upstream response as acceptance. Keep credentials out of source. The app contains no purchasing or quote submission integration.
+
+## Field notes
+
+The [blog index](http://127.0.0.1:3328/blog) uses the same [metadata](lib/blog/meta.json) as search and [post pages](app/blog/[slug]/page.tsx). The [parser](lib/blog/index.ts) resolves links against the [source list](lib/blog/sources.json). Preserve the stable heading IDs when changing a title. Update the editorial date before public release. Markdown versions, [checklists and statistics](lib/blog/downloads.ts), RSS, sitemap sections and the LLM digest are generated with the site. Private research and plans stay under the internal directory.
+
+Use `sh scripts/run npm run blog:art` to regenerate the ten illustrations with the [shared bitmap alphabet](lib/glyphs.mjs). WebGPU can use an OffscreenCanvas worker. Rendering falls back to the main thread where required. Use `npm run blog:verify` for metadata, structured data, feeds, downloads and article layouts. Use `npm run responsive` for both themes. Run `sh scripts/run npm run perf` on its own to save the local Lighthouse reports. Then run `sh scripts/run node scripts/performance-report.mjs` to rebuild the [report index](verification/performance/REVIEW.md). The [blog review](verification/blog/REVIEW.md) links to the screenshots.

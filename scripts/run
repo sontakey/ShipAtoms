@@ -1,0 +1,3 @@
+mkdir -p "$PWD/.cache"
+export TMPDIR="$PWD/.cache" XDG_CACHE_HOME="$PWD/.cache" npm_config_cache="$PWD/.cache/npm" NEXT_TELEMETRY_DISABLED=1
+exec "$@"

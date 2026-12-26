@@ -1,0 +1,53 @@
+{
+ "updated": "2026-12-25",
+ "categories": [
+  {
+   "name": "AI Agents, Voice Assistants & Edge AI",
+   "slug": "ai-agents-voice",
+   "count": 33,
+   "combined_stars": 216797
+  },
+  {
+   "name": "Wearables, Smartwatches, Badges & Health/Bio Sensors",
+   "slug": "wearables-health",
+   "count": 18,
+   "combined_stars": 25808
+  },
+  {
+   "name": "E-Ink, Displays, Desk Gadgets & Smart Home",
+   "slug": "eink-displays-smarthome",
+   "count": 46,
+   "combined_stars": 129707
+  },
+  {
+   "name": "Wireless, Mesh, LoRa, RF & Security Tools",
+   "slug": "wireless-mesh-rf-security",
+   "count": 38,
+   "combined_stars": 77441
+  },
+  {
+   "name": "Robotics, Drones, Cameras & Audio/Synths/MIDI",
+   "slug": "robotics-cameras-audio",
+   "count": 30,
+   "combined_stars": 67353
+  },
+  {
+   "name": "Retro Gaming, Emulators, Keyboards & Input Devices",
+   "slug": "retro-gaming-keyboards",
+   "count": 16,
+   "combined_stars": 32708
+  },
+  {
+   "name": "Energy, Solar, Automotive, CAN-Bus & Industrial/Lab Tools",
+   "slug": "energy-automotive-industrial",
+   "count": 34,
+   "combined_stars": 26231
+  },
+  {
+   "name": "Creative, Viral & Single-Purpose Physical Builds",
+   "slug": "creative-viral",
+   "count": 9,
+   "combined_stars": 5443
+  }
+ ]
+}

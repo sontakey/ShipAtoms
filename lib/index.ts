@@ -1,0 +1,222 @@
+import meta from "./blog/meta.json";
+import { resources } from "./resources";
+import { all, group, projects, sitesList, tools } from "./catalog";
+import catalog from "@/data/catalog.json";
+export const base = "https://shipatoms.com";
+export const sections: Record<string, [string, string]> = {
+  directory: [
+    "Hardware directory",
+    "Search hardware repositories and manufacturing tools by chip, license or build files.",
+  ],
+  "esp32-projects": [
+    "ESP32 projects",
+    "Explore " +
+      group("ESP32").length +
+      " ESP32 repositories by chip, license and project type. Look for Wi-Fi builds, Home Assistant displays or robotics with downloadable board files.",
+  ],
+  "additive-manufacturing": [
+    "Additive manufacturing",
+    "Find printer firmware, slicers and printable mechanisms across " +
+      group("Additive").length +
+      " repositories.",
+  ],
+  "fab-mcps": [
+    "Fab MCPs",
+    "Explore Model Context Protocol servers for design files, parts lookup and fabrication workflows. Check permissions before connecting an account.",
+  ],
+  "vibe-manufacturing": [
+    "Vibe manufacturing",
+    "Vibe manufacturing turns a plain-language change into reviewable design files. Check the board and enclosure together before sending either to a factory.",
+  ],
+  tools: [
+    "Hardware tools",
+    "Size an insert, map a dev kit or check copper spacing before you send files to a fab.",
+  ],
+  charts: [
+    "Reference charts",
+    "Printable tables for board layouts and printed parts. Each chart includes the source and calculation.",
+  ],
+  guides: [
+    "Build guides",
+    "Follow a circuit from the first constraint to a package a factory can read.",
+  ],
+  compare: [
+    "Hardware comparisons",
+    "Compare the files, constraints and tradeoffs that matter for your build.",
+  ],
+  glossary: [
+    "Hardware glossary",
+    "Plain-English answers for the terms you’ll see in a board review or factory upload.",
+  ],
+  about: [
+    "About ShipAtoms",
+    "Sameer Sontakey builds and publishes ShipAtoms, a field guide to taking hardware from bits to atoms.",
+  ],
+  "sitemap-html": [
+    "Site map",
+    "Browse the reference library and every indexed repository.",
+  ],
+};
+export const categories = catalog.categories;
+export const updated = catalog.updated;
+export const topics = ["board", "body", "fab"];
+export const resourceCards = resources.map((r) => ({
+  href: "/" + r.section + "/" + r.slug,
+  name: r.title,
+  tag: r.section,
+  summary: r.answer,
+  img:
+    r.slug === "esp32-s3-vs-esp32-c3"
+      ? "/board-1.webp"
+      : r.pair
+        ? "/snapshots/" + r.pair[0] + ".webp"
+        : "/" + r.art + ".webp",
+  facets: ["Hardware tools", r.section],
+}));
+export const directory = [
+  ...all,
+  ...sitesList,
+  ...resourceCards.filter((r) => r.tag === "tools"),
+];
+export function scoped(slug: string) {
+  const byGroup =
+    slug === "board"
+      ? ["ESP32", "PCB design", "Firmware & robotics"]
+      : slug === "body"
+        ? ["Additive", "Mechanical CAD"]
+        : ["Parts & fabrication", "MCP"];
+  return [
+    ...sitesList.filter((x) => x.tag.toLowerCase() === slug),
+    ...all.filter((x) => byGroup.some((g) => x.facets?.includes(g))),
+  ];
+}
+const reading: Record<string, string[]> = {
+  "/glossary/gerbers": ["order", "fixture"],
+  "/compare/kicad-vs-altium-monkey": ["ai", "agent"],
+  "/compare/jlcpcb-vs-pcbway": ["order"],
+  "/charts/pcb-trace-width-current-chart": ["fixture"],
+  "/directory": ["idea", "first"],
+  "/esp32-projects": ["first", "home"],
+  "/additive-manufacturing": ["print", "shell", "cad"],
+  "/tools": ["first", "shell", "order"],
+  "/guides": ["fixture", "agent"],
+  "/charts": ["shell", "print"],
+  "/compare": ["ai", "cad"],
+  "/glossary": ["idea"],
+  "/vibe-manufacturing": ["idea", "ai"],
+  "/fab-mcps": ["agent", "order"],
+  "/guides/prompt-to-pcb": ["fixture"],
+  "/guides/fab-mcps-and-apis": ["agent"],
+  "/charts/heat-set-insert-dimensions": ["shell"],
+};
+export function furtherReading(path: string) {
+  return meta
+    .filter((p) => p.cta === path || reading[path]?.includes(p.id))
+    .map((p) => "/blog/" + p.slug);
+}
+export const pageSize = 60;
+export const pages = [
+  {
+    href: "/",
+    name: "ShipAtoms",
+    summary:
+      "A field guide to vibe manufacturing, from circuit code to physical hardware.",
+    section: "static",
+  },
+  ...Object.entries(sections).map(([s, [name, summary]]) => ({
+    name,
+    summary,
+    href: "/" + s,
+    section: s === "additive-manufacturing" ? "additive" : "static",
+  })),
+  {
+    href: "/blog",
+    name: "Vibe manufacturing field notes",
+    summary:
+      "Practical hardware tutorials for software builders, from the first ESP32 input to an enclosure that fits.",
+    section: "blog",
+  },
+  ...meta.map((p) => ({
+    name: p.title,
+    summary: p.description,
+    href: "/blog/" + p.slug,
+    section: "blog",
+  })),
+  ...categories.map((c) => ({
+    name: c.name,
+    summary:
+      projects.filter((p) => p.category_slug === c.slug).length +
+      " ESP32 repositories with project files and license records.",
+    href: "/esp32-projects/" + c.slug,
+    section: "esp32",
+  })),
+  ...topics.map((s) => ({
+    name: s[0].toUpperCase() + s.slice(1) + " directory",
+    summary: (
+      {
+        board: "Schematics, firmware and board tools.",
+        body: "Mechanical CAD, enclosures and printing.",
+        fab: "Factory APIs, parts search and assembly.",
+      } as Record<string, string>
+    )[s],
+    href: "/directory/" + s,
+    section: "directory",
+  })),
+  ...Array.from({ length: Math.ceil(all.length / pageSize) }, (_, i) => ({
+    name:
+      "Projects " +
+      (i * pageSize + 1) +
+      "–" +
+      Math.min(all.length, (i + 1) * pageSize),
+    summary: "Repository index and recorded project descriptions.",
+    href: "/sitemap-html/" + (i + 1),
+    section: "site-map",
+  })),
+  ...resourceCards.map((r) => ({ ...r, section: r.tag })),
+  ...all.map((r) => ({ ...r, section: "projects" })),
+];
+export const index = new Map(pages.map((x) => [x.href, x]));
+export function pageInfo(path: string) {
+  const p = index.get(path)!;
+  return {
+    title:
+      (path.startsWith("/projects/")
+        ? projects.find((x) => "/projects/" + x.slug === path)?.repo
+        : p.name) + (path === "/" ? " — From bits to atoms" : " | ShipAtoms"),
+    description: p.summary.slice(0, 185),
+    alternates: { canonical: base + path },
+    openGraph: {
+      title: p.name,
+      description: p.summary.slice(0, 185),
+      url: base + path,
+      images: [
+        { url: base + "/opengraph-image.png", width: 1200, height: 630 },
+      ],
+    },
+    robots: !p.summary ? { index: false } : undefined,
+  };
+}
+export const endpoints = ["esp32-projects", "vibe-tools"].flatMap((x) => [
+  x + ".json",
+  x + ".csv",
+]);
+export function exportRows(type: string) {
+  const selected = projects.filter((p) =>
+    type === "esp32-projects"
+      ? p.groups.includes("ESP32")
+      : p.groups.includes("Design tools") || p.groups.includes("MCP"),
+  );
+  return selected.map((p) => ({
+    name: p.name,
+    slug: p.slug,
+    repo: p.repo,
+    url: p.url,
+    category: p.category,
+    license: p.license,
+    stars: p.stars,
+    pushed: p.pushed,
+    chips: p.chips,
+    capabilities: p.capabilities,
+    summary: p.summary,
+  }));
+}

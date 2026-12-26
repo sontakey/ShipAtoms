@@ -1,0 +1,19 @@
+[
+["atopile","atopile","Board","Describe circuits in .ato files and inspect the board in the browser."],
+["tscircuit","tscircuit","Board","Compose a circuit from React components and preview the PCB."],
+["jitx","JITX","Board","Write board generators with layout constraints for high-frequency designs."],
+["quilter","Quilter","Board","Compare automatic placement and routing candidates for an existing design."],
+["flux","Flux","Board","Edit a schematic with teammates and select parts in the browser."],
+["zoo","Zoo / KittyCAD","Body","Model solid parts with KittyCAD Language or the visual editor."],
+["altium-monkey","Altium Monkey","Board","Read Altium projects and export manufacturing files from the command line."],
+["heypcb","HeyPCB","Board","Work on the board and enclosure together, then export to KiCad."],
+["kicad","KiCad","Board","Capture a schematic, route copper and check the board before export."],
+["build123d","build123d","Body","Make a parametric solid in Python and export a STEP model."],
+["jlcpcb","JLCPCB","Fab","Check fabrication limits and parts for PCB assembly."],
+["pcbway","PCBWay","Fab","Source circuit boards and machined parts through one portal."],
+["macrofab","MacroFab","Fab","Upload a board and bill of materials for North American assembly."],
+["oshpark","OSH Park","Fab","Check the shared panel service for small prototype boards."],
+["prusa","Prusa","Body","Look up printers and slicing software for a printed enclosure."],
+["altium","Altium","Board","Design schematics and board layouts in Altium Designer."],
+["espressif","Espressif","Board","Look up ESP32 modules and development boards."]
+]

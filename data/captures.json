@@ -1,0 +1,99 @@
+{
+  "tscircuit": {
+    "url": "https://tscircuit.com",
+    "title": "tscircuit - Code Electronics with React",
+    "checked": "2026-12-26"
+  },
+  "atopile": {
+    "url": "https://atopile.io",
+    "title": "atopile — Hardware as code",
+    "checked": "2026-12-26"
+  },
+  "jitx": {
+    "url": "https://www.jitx.com",
+    "title": "JITX - Software-defined electronics",
+    "checked": "2026-12-26"
+  },
+  "quilter": {
+    "url": "https://www.quilter.ai",
+    "title": "Quilter: Physics-Driven AI for PCB Design and Layout",
+    "checked": "2026-12-26"
+  },
+  "zoo": {
+    "url": "https://zoo.dev",
+    "title": "AI-Native Parametric CAD & Hardware Engineering | Zoo",
+    "checked": "2026-12-26"
+  },
+  "flux": {
+    "url": "https://www.flux.ai",
+    "title": "Flux - The best ideas need hardware",
+    "checked": "2026-12-26"
+  },
+  "altium-monkey": {
+    "url": "https://wavenumber-eng.github.io/altium_monkey/",
+    "title": "Home — altium-monkey",
+    "checked": "2026-12-26"
+  },
+  "heypcb": {
+    "url": "https://heypcb.ai",
+    "title": "HeyPCB — AI PCB Designer | Describe it. Get a board.",
+    "checked": "2026-12-26"
+  },
+  "jlcpcb": {
+    "url": "https://jlcpcb.com",
+    "title": "PCB Prototype & PCB Fabrication Manufacturer - JLCPCB",
+    "checked": "2026-12-26"
+  },
+  "seeed": {
+    "url": "https://www.seeedstudio.com/fusion_pcb.html",
+    "error": "Error: 403 Just a moment..."
+  },
+  "pcbway": {
+    "url": "https://www.pcbway.com",
+    "title": "China PCB Prototype & Fabrication Manufacturer - PCB Prototype the Easy Way",
+    "checked": "2026-12-26"
+  },
+  "oshpark": {
+    "url": "https://oshpark.com",
+    "title": "OSH Park ~",
+    "checked": "2026-12-26"
+  },
+  "kicad": {
+    "url": "https://www.kicad.org",
+    "title": "KiCad - Schematic Capture & PCB Design Software",
+    "checked": "2026-12-26"
+  },
+  "build123d": {
+    "url": "https://build123d.readthedocs.io/en/latest/",
+    "title": "What is build123d? — build123d 0.14.1.dev97+ga57e0e9de documentation",
+    "checked": "2026-12-26"
+  },
+  "altium": {
+    "url": "https://www.altium.com",
+    "title": "Unified Electronics Development for Modern Engineers | Altium",
+    "checked": "2026-12-26"
+  },
+  "lcsc": {
+    "url": "https://www.lcsc.com",
+    "error": "Error: 403 Access Denied"
+  },
+  "mouser": {
+    "url": "https://www.mouser.com",
+    "error": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.mouser.com/\nCall log:\n\u001b[2m  - navigating to \"https://www.mouser.com/\", waiting until \"d"
+  },
+  "prusa": {
+    "url": "https://www.prusa3d.com",
+    "title": "Original Prusa 3D printers directly from Josef Prusa",
+    "checked": "2026-12-26"
+  },
+  "espressif": {
+    "url": "https://www.espressif.com",
+    "title": "Wireless SoCs, Software, Cloud and AIoT Solutions | Espressif Systems",
+    "checked": "2026-12-26"
+  },
+  "macrofab": {
+    "url": "https://www.macrofab.com",
+    "title": "PCB Assembly Manufacturing Platform | MacroFab",
+    "checked": "2026-12-26"
+  }
+}

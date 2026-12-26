@@ -1,0 +1,115 @@
+import { posts, markdown } from "./blog";
+import { downloads } from "./blog/downloads";
+import { pages, base, endpoints } from "./index";
+import { boards } from "./spec";
+import { resources } from "./resources";
+import { projects, tools } from "./catalog";
+export const mapSections = [...new Set(pages.map((p) => p.section))];
+export function xml(tag: string, child: string, paths: string[]) {
+  return new Response(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<' +
+      tag +
+      ' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      paths
+        .map(
+          (p) => "<" + child + "><loc>" + base + p + "</loc></" + child + ">",
+        )
+        .join("\n") +
+      "\n</" +
+      tag +
+      ">",
+    { headers: { "Content-Type": "application/xml" } },
+  );
+}
+export function digest(full: boolean) {
+  const lines = [
+    "# ShipAtoms",
+    "",
+    "> ShipAtoms is a hardware reference by Sameer Sontakey. It connects code-first electronics and mechanical design to fabrication through project records, calculators and manufacturer specifications.",
+    "",
+    "## Start here",
+    "- [Full catalog](" +
+      base +
+      "/llms-full.txt) — Expanded tables and project records.",
+  ];
+  for (const k of mapSections) {
+    if (k === "projects" && !full) continue;
+    if (k !== "static") lines.push("", "## " + k[0].toUpperCase() + k.slice(1));
+    for (const p of pages.filter((p) => p.section === k)) {
+      lines.push(
+        (full ? "\n### " : "- ") +
+          "[" +
+          p.name +
+          "](" +
+          base +
+          p.href +
+          ") · " +
+          p.summary,
+      );
+      if (k === "blog") {
+        const post = posts.find((x) => x.href === p.href);
+        if (post) {
+          lines.push("- [Markdown](" + base + post.md + ")");
+          if (full) lines.push("", markdown(post, base));
+        } else
+          lines.push(
+            "- [RSS feed](" + base + "/blog/rss.xml)",
+            ...downloads.map(
+              (d) =>
+                "- [" + d.name + " (" + d.format + ")](" + base + d.href + ")",
+            ),
+          );
+      }
+      if (!full) continue;
+      const r = resources.find(
+        (x) => "/" + x.section + "/" + x.slug === p.href,
+      );
+      if (r)
+        lines.push(
+          "",
+          r.headers.join(" | "),
+          r.headers.map(() => "---").join(" | "),
+          ...[...r.rows, ...(r.overview || [])].map((row) => row.join(" | ")),
+          "",
+          ...r.notes.map((x) => x.join(" ")),
+          ...(r.steps || []),
+          ...r.faq.map((x) => x.join(" ")),
+          ...r.sources.map(([n, h]) => "- [" + n + "](" + h + ")"),
+        );
+      if (r?.slug === "esp32-pinout")
+        for (const b of boards)
+          lines.push("", b.name, ...b.pins.map((p) => p.join(" | ")));
+      const project = projects.find((x) => "/projects/" + x.slug === p.href);
+      if (project)
+        lines.push(
+          [
+            project.repo,
+            project.license,
+            project.category,
+            project.stars + " stars (snapshot)",
+            project.chips.join(", "),
+            project.url,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        );
+    }
+  }
+  if (full)
+    lines.push(
+      "",
+      "## Manufacturer and design sites",
+      ...tools.map((t) => "- [" + t.name + "](" + t.url + ") · " + t.summary),
+    );
+  lines.push(
+    "",
+    "## Public catalog downloads",
+    ...endpoints.map(
+      (f) =>
+        "- [" + f + "](" + base + "/api/data/" + f + ") · Repository metadata",
+    ),
+  );
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

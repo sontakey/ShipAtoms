@@ -1,0 +1,131 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+export function openSearch() {
+  window.dispatchEvent(new Event("open-search"));
+}
+export function SearchButton() {
+  return (
+    <button className="rail-search" onClick={openSearch}>
+      Search <kbd>⌘ K</kbd>
+    </button>
+  );
+}
+export function Command() {
+  const dialog = useRef<HTMLDialogElement>(null),
+    field = useRef<HTMLInputElement>(null);
+  const [q, query] = useState(""),
+    [items, set] = useState<string[][]>([]),
+    [error, fail] = useState(false),
+    [active, pick] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    function show() {
+      query("");
+      pick(0);
+      dialog.current!.showModal();
+      field.current!.focus();
+      if (!items.length) {
+        fail(false);
+        fetch("/api/search", { signal: controller.signal })
+          .then((r) => r.json())
+          .then(set)
+          .catch(() => {
+            if (!controller.signal.aborted) fail(true);
+          });
+      }
+    }
+    window.addEventListener("open-search", show);
+    return () => {
+      controller.abort();
+      window.removeEventListener("open-search", show);
+    };
+  }, [items]);
+  const term = q.trim().toLowerCase();
+  const results = items
+    .filter((item) =>
+      term.split(/\s+/).every((t) => item.join(" ").toLowerCase().includes(t)),
+    )
+    .sort(
+      (a, b) =>
+        Number(b[0].toLowerCase().includes(term)) -
+        Number(a[0].toLowerCase().includes(term)),
+    )
+    .slice(0, 12);
+  return (
+    <dialog
+      ref={dialog}
+      aria-label="Search ShipAtoms"
+      className="command"
+      onClick={(e) => {
+        if (e.target === dialog.current) dialog.current.close();
+      }}
+    >
+      <div>
+        <div className="row">
+          <input
+            type="search"
+            aria-label="Find a page"
+            ref={field}
+            placeholder="Search the hardware index"
+            value={q}
+            onChange={(e) => {
+              query(e.target.value);
+              pick(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault();
+                dialog.current?.close();
+                return;
+              }
+              if (!results.length) return;
+              if (e.key === "Enter") location.assign(results[active][1]);
+              if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+                e.preventDefault();
+                const next =
+                  (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) %
+                  results.length;
+                pick(next);
+                document
+                  .getElementById("result-" + next)
+                  ?.scrollIntoView({ block: "nearest" });
+              }
+            }}
+          />
+          <button onClick={() => dialog.current?.close()}>Esc</button>
+        </div>
+        <div className="matches">
+          {results.map(([title, url, section], i) => (
+            <a
+              key={url}
+              id={"result-" + i}
+              className={i === active ? "current" : ""}
+              href={url}
+            >
+              {title}
+              <small>{section === "static" ? "index" : section}</small>
+            </a>
+          ))}
+          {!results.length && (
+            <p role="status">
+              {error
+                ? "Search unavailable. Try the directory."
+                : items.length
+                  ? "No matching pages."
+                  : "Loading index…"}
+            </p>
+          )}
+        </div>
+        <a
+          href={
+            q
+              ? "/directory?q=" + encodeURIComponent(q) + "#search"
+              : "/directory#search"
+          }
+        >
+          Filter in directory →
+        </a>
+      </div>
+    </dialog>
+  );
+}

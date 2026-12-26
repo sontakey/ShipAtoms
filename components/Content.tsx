@@ -1,0 +1,547 @@
+import { furtherReading } from "@/lib";
+import { Arrow } from "@/components/Arrow";
+import { Library, Outline } from "./Rails";
+import { type Resource, checked } from "@/lib/resources";
+import { boards } from "@/lib/spec";
+import { index, base, updated } from "@/lib";
+import { projects, projectCard, evidence, sitesList } from "@/lib/catalog";
+import { Badge } from "./Hero";
+import { Cards } from "./Cards";
+import Instruments, { Copy } from "./Instruments";
+import { Chart } from "./Charts";
+import { Schema } from "./Schema";
+import Subscribe from "./Subscribe";
+export function Intro({ path, kind }: { path: string; kind?: string }) {
+  const page = index.get(path)!;
+  const section = path.split("/")[1];
+  return (
+    <div className="intro">
+      <a
+        className="eyebrow"
+        href={path.split("/").length > 2 ? "/" + section : "/"}
+      >
+        <Badge />
+        {kind || "ShipAtoms / " + section.replaceAll("-", " ")}
+      </a>
+      <h1>{page.name}</h1>
+      <p>{page.summary}</p>
+    </div>
+  );
+}
+export function Table({
+  headers,
+  rows,
+  id = "specifications",
+  grouped = false,
+}: {
+  headers: string[];
+  rows: string[][];
+  id?: string;
+  grouped?: boolean;
+}) {
+  return (
+    <div
+      className={grouped ? "tablewrap matrix" : "tablewrap"}
+      tabIndex={grouped ? 0 : undefined}
+      role={grouped ? "region" : undefined}
+      aria-label={grouped ? "Comparison table" : undefined}
+    >
+      <table id={id}>
+        <thead>
+          <tr>
+            {headers.map((h) => (
+              <th key={h} scope="col">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {(grouped ? [rows.slice(0, 3), rows.slice(3)] : [rows]).map(
+          (part, n) => (
+            <tbody
+              key={n}
+              id={grouped ? (n ? "specs" : "decision") : undefined}
+            >
+              {grouped && (
+                <tr className="group-label" id={n ? "source-table" : undefined}>
+                  <th colSpan={headers.length} scope="rowgroup">
+                    {n ? "Specifications and evidence" : "Choosing a workflow"}
+                  </th>
+                </tr>
+              )}
+              {part.map((r, i) => (
+                <tr key={i}>
+                  {r.map((v, j) =>
+                    j ? (
+                      <td key={j}>
+                        {grouped &&
+                          ["MIT", "Best fit", "Start with"].some(
+                            (t) => v === t || r[0] === t,
+                          ) && (
+                            <svg
+                              aria-hidden
+                              className="tick"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                            >
+                              <path d="m2 8 4 4 8-9" />
+                            </svg>
+                          )}
+                        {v}
+                      </td>
+                    ) : (
+                      <th key={j} scope="row">
+                        {v}
+                      </th>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          ),
+        )}
+      </table>
+    </div>
+  );
+}
+export function Related({ hrefs }: { hrefs: string[] }) {
+  return (
+    <section className="related" id="related">
+      <h2>Related reading</h2>
+      {[...new Set(hrefs)].map((h) => (
+        <a key={h} href={h}>
+          {index.get(h)?.name || h}{" "}
+          <span>
+            <Arrow />
+          </span>
+        </a>
+      ))}
+    </section>
+  );
+}
+export function Article({ r }: { r: Resource }) {
+  const path = "/" + r.section + "/" + r.slug,
+    chart = r.section === "charts",
+    tool = r.section === "tools",
+    compare = r.section === "compare",
+    guide = r.section === "guides";
+  const url = base + path;
+  const faq = {
+    "@type": "FAQPage",
+    mainEntity: r.faq.map(([name, text]) => ({
+      "@type": "Question",
+      name,
+      acceptedAnswer: { "@type": "Answer", text },
+    })),
+  };
+  const main = {
+    "@type": chart ? "Dataset" : tool ? "WebApplication" : "TechArticle",
+    name: r.title,
+    headline: r.title,
+    url,
+    description: r.answer,
+    author: {
+      "@type": "Person",
+      name: "Sameer Sontakey",
+      url: base + "/about",
+    },
+    citation: r.sources.map((x) => x[1]),
+    ...(tool
+      ? { applicationCategory: "UtilitiesApplication", operatingSystem: "Web" }
+      : {}),
+    ...(chart ? { variableMeasured: r.headers } : {}),
+  };
+  const schema: object[] = [main, faq];
+  if (r.steps)
+    schema.push({
+      "@type": "HowTo",
+      name: r.title,
+      step: r.steps.map((text, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        text,
+      })),
+    });
+  const cite =
+    "ShipAtoms. “" +
+    r.title +
+    ".” Checked " +
+    checked +
+    ". " +
+    url +
+    "#specifications";
+  const active = process.env.SUBSCRIBE_WEBHOOK_URL?.startsWith("https://");
+  const sub = (
+    <Subscribe
+      active={active}
+      topic={chart ? "chart" : tool ? "tool" : "comparison"}
+    />
+  );
+  const docs = guide || r.section === "glossary";
+  const tableRows = compare
+    ? [r.rows[0], ...r.overview!, ...r.rows.slice(1)]
+    : r.rows;
+  const content = (
+    <article className={docs ? "reading" : "wrap reading"}>
+      <Schema path={path} objects={schema} />
+      <Intro
+        path={path}
+        kind={
+          compare
+            ? "Compare / Quick answer"
+            : guide
+              ? "Guides / TL;DR"
+              : undefined
+        }
+      />
+      <aside className="key" id="key-facts">
+        <small>KEY FACTS</small>
+        <div className="factlines">
+          {(r.slug.includes("heat-set")
+            ? r.rows.slice(2, 4)
+            : r.rows.slice(0, 2)
+          ).map((row) => (
+            <div key={row[0]}>
+              <b>{row[0]}</b>
+              <span>
+                {row
+                  .slice(1)
+                  .map((v, i) =>
+                    row.length === 2
+                      ? v
+                      : r.slug.includes("heat-set")
+                        ? ["Length", "OD", "Bore"][i] + " " + v + " mm"
+                        : r.headers[i + 1] + " " + v,
+                  )
+                  .slice(0, 3)
+                  .join("  ·  ")}
+              </span>
+            </div>
+          ))}
+        </div>
+        <a href="#references">
+          {r.sources[0][0]}
+          {r.sources.length > 1
+            ? " + " + (r.sources.length - 1) + " more"
+            : ""}{" "}
+          ↓
+        </a>
+      </aside>
+      {tool && (
+        <>
+          <Instruments id={r.slug} />
+          {sub}
+        </>
+      )}
+      {chart && (
+        <>
+          <Chart
+            trace={r.slug === "pcb-trace-width-current-chart"}
+            headers={r.headers}
+            rows={r.rows}
+          />
+          {sub}
+        </>
+      )}
+      {r.pair && (
+        <div className="duo">
+          {r.pair.map((x, i) => {
+            const item = sitesList.find(
+              (c) => c.img === "/snapshots/" + x + ".webp",
+            );
+            return (
+              <a
+                key={x}
+                href={
+                  r.slug.startsWith("esp32-")
+                    ? boards[i + 1].url
+                    : item?.href || r.sources[i][1]
+                }
+              >
+                {r.slug.startsWith("esp32-") ? (
+                  <img
+                    className="boardpair"
+                    alt={boards[i + 1].name}
+                    src={"/board-" + (i + 1) + ".webp"}
+                  />
+                ) : (
+                  <img
+                    alt={x + " website"}
+                    src={item?.img || "/silicon.webp"}
+                  />
+                )}
+                <span>
+                  {item?.logo && (
+                    <img
+                      className="logo"
+                      src={"/logos/" + item.logo + ".svg"}
+                      alt=""
+                    />
+                  )}
+                  {r.headers[i + 1]} <Arrow />
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      )}
+      {r.section === "glossary" && (
+        <div className="schematic">
+          <picture className="plate">
+            <source
+              media="(max-width:880px)"
+              type="image/avif"
+              srcSet={"/" + r.art + ".avif"}
+            />
+            <img alt="" src={"/" + r.art + ".webp"} />
+          </picture>
+          <small>FIG. 01 / {r.slug.replaceAll("-", " ")}</small>
+        </div>
+      )}
+      {guide && (
+        <picture className="plate">
+          <source
+            media="(max-width:880px)"
+            type="image/avif"
+            srcSet={"/" + r.art + ".avif"}
+          />
+          <img
+            className="wide"
+            fetchPriority="high"
+            src={"/" + r.art + ".webp"}
+            alt="ShipAtoms circuit board illustration"
+          />
+        </picture>
+      )}
+      <section id="reference">
+        <h2>
+          {compare
+            ? "At a glance"
+            : guide
+              ? "What should I compare?"
+              : "Reference table"}
+        </h2>
+        <Table headers={r.headers} rows={tableRows} grouped={compare} />
+        {(compare || chart || tool) && (
+          <Copy
+            text={[r.headers, ...tableRows].map((x) => x.join("\t")).join("\n")}
+            chart={chart}
+          />
+        )}
+        {compare && (
+          <>
+            <small className="source-note">
+              Source check · {checked} ·{" "}
+              <a href="#references">View evidence ↓</a>
+            </small>
+            {sub}
+          </>
+        )}
+      </section>
+      {r.slug === "esp32-pinout" && (
+        <section id="headers">
+          <h2>Header reference</h2>
+          {boards.map((board, i) => (
+            <details key={board.name}>
+              <summary>{board.name} ↓</summary>
+              <Table
+                headers={["Header", "Label", "Type", "Functions"]}
+                rows={board.pins}
+                id={"header-" + i}
+              />
+            </details>
+          ))}
+        </section>
+      )}
+      {r.steps && (
+        <section id="steps">
+          <h2>How do I release the board?</h2>
+          <ol>
+            {r.steps.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {r.notes.map(([name, txt], i) => (
+        <section key={name} id={"note-" + (i + 1)}>
+          <h2>{name}</h2>
+          <p>{txt}</p>
+        </section>
+      ))}
+      {chart && (
+        <section id="cite">
+          <h2>Cite or reuse this</h2>
+          <p>{cite}</p>
+          <Copy text={cite} label="Copy citation" />
+        </section>
+      )}
+      <section id="faq">
+        <h2>Frequently asked questions</h2>
+        {r.faq.map(([q, a], i) => (
+          <div id={"question-" + i} key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
+      </section>
+      <section id="references">
+        <h2>References</h2>
+        <small>Checked {checked}</small>
+        {r.sources.map(([n, h]) => (
+          <a href={h} key={h}>
+            {n} <Arrow />
+          </a>
+        ))}
+      </section>
+      <Related
+        hrefs={[
+          ...furtherReading(path),
+          r.link,
+          ...[
+            "/glossary/bits-to-atoms",
+            "/guides",
+            "/charts",
+            "/tools",
+            "/compare",
+            "/directory",
+          ].filter((h) => h !== path),
+        ]}
+      />
+    </article>
+  );
+  return docs ? (
+    <div className="wrap docs">
+      <Library path={path} />
+      {content}
+      <Outline r={r} />
+    </div>
+  ) : (
+    content
+  );
+}
+export function Project({ slug }: { slug: string }) {
+  const p = projects.find((p) => p.slug === slug)!,
+    card = projectCard(p),
+    proof = evidence[slug];
+  const path = card.href;
+  const category = p.category_slug
+    ? "/esp32-projects/" + p.category_slug
+    : p.pillar
+      ? "/additive-manufacturing"
+      : p.groups.includes("MCP")
+        ? "/fab-mcps"
+        : "/vibe-manufacturing";
+  const related = projects
+    .filter((q) => q.category === p.category && q.slug !== p.slug)
+    .slice(0, 3);
+  const root = proof ? p.url + "/blob/" + proof.commit + "/" : "";
+  return (
+    <article className="wrap detail">
+      <Schema
+        path={path}
+        objects={[
+          {
+            "@type": "SoftwareSourceCode",
+            name: p.name,
+            description: p.summary,
+            codeRepository: p.url,
+            url: base + path,
+            image: base + card.img,
+            ...(!/unknown|none|no license|other/i.test(p.license)
+              ? { license: p.license }
+              : {}),
+          },
+        ]}
+      />
+      <div className="detailtop">
+        <div>
+          <a className="eyebrow" href={category}>
+            ← {p.category}
+          </a>
+          <h1>{p.name}</h1>
+          <p>{p.summary}</p>
+          <a className="btn primary" href={p.url}>
+            View repository <Arrow />
+          </a>
+        </div>
+        <img src={card.img} alt={p.name + " repository preview"} />
+      </div>
+      {proof && (
+        <section className="key" id="atom-ready">
+          <small>◆ Atom-Ready</small>
+          <p>
+            Design output and a license file were present in the linked
+            revision. Check the file terms and test the fit before fabrication.
+          </p>
+          <div className="flex gap-5 flex-wrap">
+            {[proof.license, ...proof.files].map((x) => (
+              <a
+                key={x}
+                href={root + x.split("/").map(encodeURIComponent).join("/")}
+              >
+                {x.split("/").pop()} <Arrow />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      <section id="record">
+        <h2>Project record</h2>
+        <Table
+          headers={["Field", "Recorded value"]}
+          rows={[
+            ["Repository", p.repo],
+            ["License", p.license],
+            ["Stars", p.stars.toLocaleString("en-US")],
+            ["Collections", p.groups.join(" / ")],
+            ["Last push", p.pushed],
+            ["Chips", p.chips.join(", ")],
+            ["Hardware", p.hardware_type || ""],
+            [
+              "Capabilities",
+              p.capabilities
+                .map((x) => x.slice(4).replaceAll("-", " "))
+                .join(", "),
+            ],
+            [
+              "Files indexed",
+              [
+                p.has_pcb ? "PCB" : "",
+                p.has_cad ? "CAD" : "",
+                p.has_kicad ? "KiCad" : "",
+              ]
+                .filter(Boolean)
+                .join(", "),
+            ],
+          ].filter((x) => x[1])}
+        />
+        <small>
+          Catalog snapshot · {updated} ·{" "}
+          <a href={p.url}>
+            Check current repository <Arrow />
+          </a>
+        </small>
+      </section>
+      {related.length > 0 && (
+        <section id="similar">
+          <h2>In the same category</h2>
+          <Cards items={related.map(projectCard)} />
+        </section>
+      )}
+      <Related
+        hrefs={[
+          category,
+          p.chips.length
+            ? "/tools/esp32-pinout"
+            : "/tools/heat-set-insert-calculator",
+          "/tools/fab-estimator",
+          "/fab-mcps",
+          "/directory",
+        ]}
+      />
+    </article>
+  );
+}
