@@ -53,7 +53,7 @@ export function digest(full: boolean) {
       "/api/context/[slug]",
     ...pages
       .filter(
-        (p) => p.section === "collections" || p.section === "hacker-tools",
+        (p) => p.section === "lessons" || p.section === "collections" || p.section === "hacker-tools",
       )
       .map((p) => "- " + p.name + ": " + base + p.href),
     "- Hardware specifications and comparison: " + base + "/products",

@@ -186,6 +186,18 @@ export const pages = [
     section: "hacker-tools",
   },
   {
+    name: "Interactive hardware lessons", href: "/lessons", section: "lessons",
+    summary: "Move a robot joint or draw a face for an LCD. Each lesson pairs a verified 3D model with a small project you can save.",
+  },
+  {
+    name: "Microduck motion lab", href: "/lessons/microduck", section: "lessons",
+    summary: "Trace the path from hip to ankle, change one servo angle and build a walking sequence.",
+  },
+  {
+    name: "StackChan expression lab", href: "/lessons/stackchan", section: "lessons",
+    summary: "Give StackChan a sideways glance, compare the LCD with the 3D display and export your face as an Arduino sketch.",
+  },
+  {
     name: "Hardware studio",
     href: "/showcase",
     summary: "Inspect ten hardware photos and rotate Pollen Robotics’ Microduck in 3D.",

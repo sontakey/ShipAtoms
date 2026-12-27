@@ -1,0 +1,176 @@
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 42px);
+  align-items: start;
+  margin-block: 24px;
+}
+.lab > * {
+  min-width: 0;
+}
+.lab .lab-preview {
+  position: sticky;
+  top: 12px;
+  background: radial-gradient(ellipse at 50% 32%, var(--tint), var(--panel));
+  border: 1px solid var(--surface-edge);
+  border-radius: 20px;
+  padding: 16px;
+}
+.lab .duck {
+  width: 100%;
+  height: clamp(270px, 42vh, 510px);
+  touch-action: pan-y;
+  cursor: grab;
+}
+.lab .lcd {
+  width: min(100%, 320px);
+  margin: auto;
+  display: block;
+  border: 1px solid var(--line);
+}
+.lab p,
+.lab summary {
+  margin: 12px 0;
+  line-height: 1.55;
+}
+.lab p a,
+.lab .actions a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lab .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block: 14px;
+}
+.lab :is(button, select, input[type="text"], .actions a) {
+  border-radius: 9px;
+  background: var(--panel);
+  color: inherit;
+  padding: 9px 12px;
+  border: 1px solid var(--surface-edge);
+  cursor: pointer;
+  max-width: 100%;
+  font-size: 14px;
+}
+.lab button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lab button[aria-pressed="true"],
+.lab button:enabled:hover,
+.lab .current {
+  border-color: var(--green);
+  background: var(--tint);
+  color: var(--green);
+}
+.lab input {
+  accent-color: var(--green);
+  vertical-align: middle;
+}
+.lab .dial {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  margin: 12px 0;
+}
+.lab output,
+.lab small,
+.lab .map button {
+  font: 13px/1.5 var(--mono);
+}
+.lab input[type="range"] {
+  width: 100%;
+  grid-column: 1/-1;
+  height: 24px;
+  cursor: pointer;
+}
+.lab .map,
+.lab .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+.lab .map button {
+  padding: 8px 2px;
+  overflow-wrap: anywhere;
+}
+.lab fieldset,
+.lab pre {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-block: 14px;
+}
+.lab pre {
+  overflow: auto;
+  font: 13px/1.55 var(--mono);
+}
+.lab .library-panel {
+  margin-bottom: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab button {
+    transition:
+      background 0.16s,
+      border-color 0.16s;
+  }
+}
+@media (max-width: 820px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab .lab-preview {
+    z-index: 2;
+    padding: 8px;
+    top: 0;
+  }
+  .lab .lab-preview:has(.lcd) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .lab .hw-tools {
+    font-size: 10px;
+    gap: 3px;
+  }
+  .lab .hw-tools a {
+    display: none;
+  }
+  .lab .duck {
+    height: 22vh;
+  }
+  .lab .lab-preview .actions {
+    display: inline-flex;
+    margin: 0 4px;
+  }
+  .lab .library-panel {
+    scroll-margin-top: 36vh;
+  }
+  .lab .map button {
+    font-size: 11px;
+  }
+  .lab .hw-stage {
+    height: 19vh;
+  }
+}
+.lab .joint-marker {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #007c54;
+  border: 2px solid white;
+  box-shadow: 0 0 0 5px #16b78055;
+}
+
+@media (max-height: 560px) {
+  .lab .lab-preview {
+    position: relative;
+  }
+}

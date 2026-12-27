@@ -31,7 +31,8 @@ export default function Home() {
       <div className="wrap">
         <section className="shelf" id="projects">
           <a href="/catalog">Explore the unified catalog</a> ·{" "}
-          <a href="/microduck">Play with Microduck in 3D</a>
+          <a href="/microduck">Play with Microduck in 3D</a> ·{" "}
+          <a href="/lessons">Interactive hardware lessons</a>
           <ShelfHeading
             art="featured-projects"
             href="/directory"
