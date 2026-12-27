@@ -27,7 +27,7 @@ try {
         await page.evaluate(async () => {
           await document.fonts.ready;
           await Promise.all(
-            [...document.querySelectorAll("img.nl-art")]
+            [...document.querySelectorAll(".notes img, img.nl-art")]
               .filter((i) => i.offsetWidth)
               .map((i) => {
                 i.loading = "eager";
@@ -50,6 +50,8 @@ try {
       for (const [name, path] of [
         ["newsletter", ""],
         ["archive", "/archive"],
+        ["confirmed", "/confirmed?status=ok"],
+        ["unsubscribed", "/unsubscribed?status=ok"],
         ["issue", "/issues/2026-12-27-field-notes-01"],
       ]) {
         assert.equal(
@@ -65,11 +67,21 @@ try {
       }
       await page.goto(base);
       await page.waitForTimeout(850);
+      await page.evaluate(() => {
+        const a = document.querySelector("header a");
+        a.id = "restore-focus";
+        a.focus({ preventScroll: true });
+      });
       await page.evaluate(() =>
         window.scrollTo(0, document.body.scrollHeight * 0.65),
       );
       await page.locator(".nl-dialog[open]").waitFor({ timeout: 6000 });
       await shot("prompt");
+      assert(await page.locator(".nl-start:focus").count());
+      for (const key of ["Tab", "Shift+Tab", "Tab", "Tab", "Tab", "Tab"]) {
+        await page.keyboard.press(key);
+        assert(await page.locator(".nl-dialog :focus").count(), key);
+      }
       await page.keyboard.press("Escape");
       await page
         .locator(".nl-dialog")
@@ -79,6 +91,10 @@ try {
           () => Number(localStorage.getItem("sa-dismiss")) > Date.now(),
         ),
       );
+      assert(
+        await page.locator("#restore-focus:focus").count(),
+        "focus restoration",
+      );
       await page
         .locator("main .subscribe:visible")
         .first()
@@ -86,6 +102,12 @@ try {
           el.scrollIntoView({ block: "center", behavior: "instant" }),
         );
       await shot("home");
+      await page
+        .locator("footer .subscribe")
+        .evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+      await shot("footer");
       await page.close();
     }
 } finally {

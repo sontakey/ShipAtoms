@@ -1,0 +1,563 @@
+:is(.notes, .nl-page, .subscribe[data-source], .nl-dialog) {
+  --paper: #f1f6ef;
+  --ink: #102e25;
+  --sub: #425e54;
+  --accent: #006345;
+  --edge: #cadcd1;
+  --field: #ffffffde;
+  color: var(--ink);
+}
+[data-theme="dark"] :is(.notes, .nl-page, .subscribe[data-source], .nl-dialog) {
+  --paper: #102620;
+  --ink: #f3faf6;
+  --sub: #b9cec6;
+  --accent: #88ebbf;
+  --edge: #314c43;
+  --field: #081a15;
+}
+.notes.nl-home {
+  max-width: 1200px;
+  padding-block: 32px;
+}
+aside.subscribe[data-source],
+.note-card,
+.nl-page {
+  background:
+    linear-gradient(110deg, var(--field), transparent 78%), var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.subscribe[data-source] {
+  display: grid;
+  grid-template-columns: minmax(125px, 18%) 1fr minmax(310px, 36%);
+  gap: 12px 3%;
+  padding: 32px 4% 32px 0;
+  position: relative;
+  text-align: left;
+}
+.nl-picture {
+  align-self: stretch;
+  position: relative;
+  min-height: 155px;
+}
+.nl-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 10px #163f3226);
+}
+
+:is(.notes, .nl-page, .subscribe[data-source]) small {
+  font: 500 12px/1.5 var(--mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+}
+.subscribe[data-source] small:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #f58a38;
+  box-shadow: 0 0 0 4px #eb8b3021;
+  border-radius: 50%;
+  margin: 0 12px 1px 4px;
+}
+.subscribe[data-source] :is(h2, h3) {
+  font-size: clamp(26px, 2.4vw, 36px);
+  margin: 12px 0;
+  letter-spacing: -0.045em;
+  color: inherit;
+}
+.subscribe[data-source] p,
+.notes .note-card p,
+.notes .nl-benefits p,
+.nl-page p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--sub);
+  margin: 0;
+  max-width: 50ch;
+}
+.nl-time {
+  font: 13px var(--mono);
+  color: var(--accent);
+  margin-top: 14px;
+}
+.nl-fields {
+  min-width: 0;
+}
+.subscribe[data-source] form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.subscribe[data-source] input {
+  flex: 1 1 150px;
+  min-width: 0;
+  width: 100%;
+  background: var(--field);
+  color: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 16px;
+  height: 52px;
+}
+.subscribe[data-source] input::placeholder {
+  color: var(--sub);
+}
+.subscribe[data-source] .btn.primary {
+  flex: auto;
+  min-height: 52px;
+  border-radius: 12px;
+  background: #006746;
+  color: white;
+  border: 0;
+  padding: 0 18px;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.subscribe[data-source] .nl-fields p {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.subscribe[data-source] .nl-fields [role="alert"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.subscribe[data-source="hero"],
+.nl-dialog .subscribe[data-source] {
+  grid-template-columns: 1.12fr 1fr;
+  align-content: center;
+  padding: clamp(36px, 5vw, 76px);
+  gap: 26px 5%;
+  margin: 0;
+}
+.subscribe[data-source="hero"] .nl-picture,
+.nl-dialog .nl-picture {
+  grid-row: 1/3;
+  grid-column: 2;
+  min-height: 340px;
+}
+.subscribe[data-source="hero"] h1 {
+  font-size: clamp(60px, 7.6vw, 108px);
+  margin: 18px 0;
+  letter-spacing: -0.065em;
+}
+.subscribe[data-source="hero"] p[role="status"] {
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.45;
+}
+.subscribe[data-source="hero"] .nl-fields,
+.nl-dialog .nl-fields {
+  grid-column: 1;
+}
+.nl-row,
+.nl-row a,
+.note-card strong,
+.nl-picks a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nl-row {
+  justify-content: space-between;
+  margin: 50px 0 6px;
+}
+.nl-row a,
+.note-card strong,
+.issue section a,
+.nl-page > a:not(.btn) {
+  color: var(--accent);
+  font-weight: 550;
+}
+.note-card {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  align-items: center;
+  margin: 12px 0 18px;
+}
+.nl-cover {
+  background: #fff;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.nl-cover img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  padding: 24px;
+}
+.note-card > div + div {
+  padding: clamp(24px, 3.6vw, 52px);
+}
+.notes .note-card h2 {
+  font-size: clamp(28px, 3vw, 43px);
+  max-width: 24ch;
+}
+.note-card strong {
+  margin-top: 20px;
+}
+.nl-picks,
+.nl-benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 60px;
+}
+.nl-picks a {
+  padding: 14px 22px 14px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  font-size: 18px;
+  gap: 18px;
+}
+.nl-picks small {
+  margin-bottom: 5px;
+}
+.nl-picks img {
+  width: 90px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 9px;
+  background: white;
+}
+.nl-picks svg {
+  margin-left: auto;
+  flex: none;
+}
+.nl-benefits {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  margin-top: 24px;
+}
+.nl-benefits > div {
+  border-top: 1px solid var(--edge);
+  padding-top: 24px;
+}
+.nl-benefits h3 {
+  margin: 14px 0;
+  font-size: 24px;
+}
+.issue .note-card {
+  display: block;
+  margin-top: 30px;
+}
+.notes.issue h1 {
+  font-size: clamp(34px, 4vw, 54px);
+}
+.nl-page {
+  margin-block: 60px;
+  padding: clamp(26px, 5vw, 68px);
+  max-width: 900px;
+}
+.nl-page:before {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 145px;
+  background: url(/images/newsletter/letter-small.webp) center/cover;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+.nl-page h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  margin: 16px 0;
+}
+.nl-page p {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+.nl-page a {
+  margin: 0 8px 18px 0;
+}
+.nl-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(820px, 94vw);
+  max-height: 92dvh;
+  border: 0;
+  border-radius: 26px;
+  background: var(--paper);
+  box-shadow: 0 32px 100px #001d2040;
+}
+.nl-dialog::backdrop {
+  background: #03191388;
+  backdrop-filter: blur(6px);
+}
+html:has(.nl-dialog[open]) {
+  overflow: hidden;
+}
+.nl-dialog aside.subscribe[data-source] {
+  grid-template-columns: 42% 1fr;
+  gap: 18px 5%;
+  padding: 0 5% 0 0;
+  border: 0;
+}
+.nl-dialog .nl-picture {
+  grid-column: 1;
+  background:
+    radial-gradient(ellipse at center, #79dba344, transparent), var(--paper);
+  overflow: hidden;
+}
+.nl-picture:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--edge) 1px, transparent 1.3px) center/18px
+    18px;
+  mask-image: radial-gradient(ellipse, #000 45%, transparent 74%);
+}
+aside.subscribe[data-source="hero"] {
+  background:
+    radial-gradient(ellipse at 82% 66%, #70d69940, transparent 54%),
+    linear-gradient(120deg, var(--field), transparent), var(--paper);
+}
+.subscribe[data-source="hero"] .nl-art {
+  scale: 1.15;
+}
+.nl-dialog .subscribe:not(:has(form)) .nl-copy {
+  padding-bottom: 44px;
+}
+.nl-dialog .nl-picture:before {
+  mask-image: none;
+}
+.nl-dialog .nl-art {
+  width: 94%;
+  margin: auto;
+}
+.nl-dialog .nl-picture {
+  align-self: stretch;
+}
+.nl-dialog .nl-copy {
+  align-self: end;
+}
+.nl-dialog .nl-fields {
+  align-self: start;
+}
+.nl-dialog .nl-copy {
+  padding-top: 54px;
+}
+.nl-dialog .nl-fields {
+  grid-column: 2;
+  padding-bottom: 40px;
+}
+.nl-dialog .subscribe[data-source] h2 {
+  font-size: 38px;
+}
+.nl-dialog .subscribe .nl-fields .nl-bonus {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+.nl-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--field);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+}
+.nl-start {
+  position: absolute;
+  outline: none !important;
+}
+:is(
+  .nl-close,
+  .subscribe[data-source] input,
+  .subscribe[data-source] button,
+  .notes a
+):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  main .subscribe[data-source]:where(:not([data-source="hero"])),
+  footer .subscribe[data-source] {
+    grid-template-columns: 30% 1fr;
+    padding: 28px;
+    gap: 20px;
+  }
+  .subscribe[data-source] .nl-picture {
+    grid-row: 1/3;
+  }
+  .nl-fields {
+    grid-column: 2;
+  }
+  .nl-picks a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .notes.nl-home {
+    padding-block: 18px;
+  }
+  .subscribe[data-source],
+  .subscribe[data-source]:not([data-source="hero"]),
+  [data-theme="dark"] .subscribe[data-source] {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 18px;
+    border-radius: 20px;
+  }
+  .subscribe[data-source] .nl-picture,
+  .subscribe[data-source="hero"] .nl-picture,
+  .nl-dialog .nl-picture {
+    grid-area: auto;
+    height: 145px;
+    min-height: 0;
+  }
+  .subscribe[data-source="hero"] .nl-picture {
+    height: 198px;
+  }
+  .subscribe[data-source="hero"] h1 {
+    font-size: clamp(44px, 14vw, 70px);
+    margin: 12px 0;
+  }
+  .subscribe[data-source] form {
+    flex-direction: column;
+  }
+  .subscribe[data-source] input {
+    flex: none;
+  }
+  .subscribe[data-source] .nl-fields {
+    grid-column: 1;
+    padding: 0;
+  }
+  .nl-row {
+    margin-top: 24px;
+  }
+  .note-card,
+  .nl-picks,
+  .nl-benefits {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .nl-cover img {
+    height: 200px;
+  }
+  .nl-picks,
+  .nl-benefits {
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .nl-picks a {
+    gap: 12px;
+    padding: 12px;
+  }
+  .nl-picks img {
+    width: 64px;
+    height: 60px;
+  }
+  .nl-picks small {
+    font-size: 10px;
+  }
+  .nl-dialog {
+    inset: auto 0 0;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 24px 24px 0 0;
+  }
+  .nl-dialog aside.subscribe[data-source]:not([data-source="hero"]) {
+    grid-template-columns: 1fr;
+    padding: 0 22px max(24px, env(safe-area-inset-bottom));
+    border-radius: 0;
+    gap: 14px;
+  }
+  .nl-dialog .nl-picture {
+    height: 128px;
+    margin-inline: -22px;
+  }
+  .nl-dialog .nl-copy {
+    padding: 0;
+  }
+  .nl-dialog .subscribe[data-source] form {
+    flex-direction: row;
+  }
+  .nl-dialog .subscribe[data-source] input {
+    flex: 1 1 130px;
+  }
+  .nl-dialog .subscribe[data-source] .btn {
+    padding-inline: 12px;
+  }
+  .nl-dialog .subscribe .nl-fields .nl-bonus {
+    display: none;
+  }
+  .nl-dialog .subscribe[data-source] h2 {
+    font-size: 28px;
+    margin: 8px 0;
+  }
+  .nl-dialog .nl-time {
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nl-dialog[open] {
+    animation: notes-in 0.32s cubic-bezier(0.2, 1.18, 0.4, 1);
+  }
+  .nl-dialog[open] .nl-fields {
+    animation: notes-in 0.28s 0.07s both;
+  }
+  .nl-dialog[open].leaving {
+    animation: notes-out 0.16s ease-in forwards;
+  }
+  .nl-art,
+  .note-card,
+  .nl-picks a,
+  .subscribe[data-source] button,
+  .notes .link-arrow {
+    transition:
+      transform 0.28s ease,
+      box-shadow 0.28s,
+      border-color 0.28s;
+  }
+  .subscribe[data-source] button:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) {
+    .subscribe:hover .nl-art {
+      transform: translateY(-3px);
+    }
+    .notes a:hover .link-arrow {
+      transform: translate(2px, -2px);
+    }
+    a.note-card:hover,
+    .nl-picks a:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px #00462b10;
+    }
+  }
+}
+@keyframes notes-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes notes-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}

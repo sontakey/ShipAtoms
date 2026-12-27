@@ -1,34 +1,87 @@
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
+import { issues } from "@/lib/newsletter/issues";
+import { Preview } from "./Preview";
+import { Arrow } from "@/components/Arrow";
 export const metadata = pageInfo("/newsletter");
 export default function Page() {
+  const [latest, ...past] = issues;
   return (
-    <section className="wrap notes">
-      <small>WEEKLY NEWSLETTER / SHIPATOMS</small>
-      <h1>Field Notes</h1>
-      <p>
-        One hardware question each week, a handful of open projects and a test
-        you can run at your bench.
-      </p>
+    <section className="wrap notes nl-home">
       <Subscribe source="hero" />
-      <div className="notes-grid">
+      <div className="nl-row">
+        <h2>Latest issue</h2>
+        <a href="/newsletter/archive">
+          Archive <Arrow />
+        </a>
+      </div>
+      <Preview issue={latest} />
+      {latest.slug === "2026-12-27-field-notes-01" && (
+        <div className="nl-picks">
+          <a href="/projects/openai--openai-live-esp32">
+            <img
+              loading="lazy"
+              src="/projects/openai--openai-live-esp32.webp"
+              alt=""
+              width="90"
+              height="72"
+            />
+            <div>
+              <small>Voice interface</small>OpenAI Live for ESP32
+            </div>
+            <Arrow />
+          </a>
+          <a href="/products/seeed-studio-xiao-esp32s3">
+            <img
+              loading="lazy"
+              src="/products/seeed-studio-xiao-esp32s3.webp"
+              alt=""
+              width="90"
+              height="72"
+            />
+            <div>
+              <small>Development board</small>Seeed Studio XIAO ESP32S3
+            </div>
+            <Arrow />
+          </a>
+        </div>
+      )}
+      {past.length > 0 && (
+        <>
+          <h2>Past issues</h2>
+          {past.map((issue) => (
+            <Preview key={issue.slug} issue={issue} />
+          ))}
+        </>
+      )}
+      <h2>Inside Field Notes</h2>
+      <div className="nl-benefits">
         <div>
-          <h2>In every issue</h2>
+          <small>01 / Projects</small>
+          <h3>See how it works</h3>
           <p>
-            Follow a build from firmware to enclosure. See which board the
-            author used, where the files live and what to check before buying
-            parts.
+            Go straight to the source files, from firmware for a talking robot
+            to the case you can print for it.
           </p>
-          <a href="/newsletter/archive">Read the public archive</a>
         </div>
         <div>
-          <h2>When you confirm</h2>
+          <small>02 / Bench test</small>
+          <h3>Try it yourself</h3>
           <p>
-            Download the project index as a CSV to filter by hardware and
-            license. Save the Markdown tool guide alongside your build notes.
+            Each week brings one practical question. What happens if you cut the
+            Wi-Fi mid-sentence?
+          </p>
+        </div>
+        <div>
+          <small>03 / Downloads</small>
+          <h3>Keep the toolkit</h3>
+          <p>
+            Confirm your email to unlock a CSV project index you can filter by
+            board or license, plus a Markdown tool guide.
           </p>
         </div>
       </div>
+      <Subscribe source="content" />
     </section>
   );
 }

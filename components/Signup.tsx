@@ -81,41 +81,59 @@ export default function Signup({
       if (widget) api()?.remove(widget);
     };
   }, [started, attempt, done, challenge]);
+  const hero = source === "hero";
+  const prompt = ["timer", "scroll", "mobile", "exit"].includes(source);
+  const Heading = hero ? "h1" : prompt ? "h2" : "h3";
   return (
     <aside ref={card} className="subscribe" data-source={source}>
-      <img
-        alt=""
-        className="nl-art"
-        loading={source === "hero" ? "eager" : "lazy"}
-        src={
-          "/images/newsletter/newsletter-bg-" +
-          (source === "hero"
-            ? "hero"
-            : ["content", "article", "footer"].includes(source)
-              ? "banner"
-              : "modal") +
-          ".webp"
-        }
-      />
-      <div>
-        <small>SHIPATOMS / FIELD NOTES</small>
-        <h3>
+      <div className="nl-picture">
+        <img
+          alt=""
+          className="nl-art"
+          width="500"
+          height="460"
+          loading={hero || prompt ? "eager" : "lazy"}
+          src="/images/newsletter/letter.webp"
+          srcSet="/images/newsletter/letter-small.webp 320w, /images/newsletter/letter.webp 500w"
+          sizes={
+            hero
+              ? "(max-width: 760px) 260px, 500px"
+              : prompt
+                ? "320px"
+                : "190px"
+          }
+        />
+      </div>
+      <div className="nl-copy">
+        <small>{hero ? "ShipAtoms weekly" : "ShipAtoms / Field Notes"}</small>
+        <Heading>
           {done
             ? legacy
               ? "Request received"
               : "Check your inbox"
-            : "From sketch to workbench"}
-        </h3>
+            : hero
+              ? "Field Notes"
+              : prompt
+                ? "What will you build next?"
+                : "Find your next build"}
+        </Heading>
         <p role="status">
           {done
             ? legacy
               ? "Thanks for signing up."
               : "Follow the link within 48 hours to get the project index. Already subscribed? You're all set."
-            : "A weekly email on AI-assisted hardware, from routing a PCB to printing a case that fits."}
+            : "Get the week’s top vibe-manufacturing projects, the parts they use and a test to try at your bench."}
         </p>
+        {!done && <div className="nl-time">Mondays around 9 AM CT</div>}
       </div>
       {!done && (
         <div className="nl-fields">
+          {prompt && (
+            <p className="nl-bonus">
+              Confirm your email to get the project index (CSV) and tool guide
+              (Markdown).
+            </p>
+          )}
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -180,7 +198,7 @@ export default function Signup({
               maxLength={254}
               aria-label="Email address"
               autoComplete="email"
-              placeholder="Email address"
+              placeholder={prompt ? "Your email" : "you@example.com"}
               aria-describedby={id}
               onFocus={() => {
                 if (!started) {
@@ -190,14 +208,11 @@ export default function Signup({
               }}
             />
             <button type="submit" className="btn primary" disabled={busy}>
-              {busy ? "Sending..." : "Subscribe"}
+              {busy ? "Sending..." : "Subscribe free"}
             </button>
             {challenge && <div ref={box} style={{ width: "100%" }} />}
           </form>
-          <p id={id}>
-            By subscribing, you agree to receive ShipAtoms Field Notes.
-            Unsubscribe anytime.
-          </p>
+          <p id={id}>Weekly Field Notes. Unsubscribe anytime.</p>
           {error && <p role="alert">{error}</p>}
         </div>
       )}

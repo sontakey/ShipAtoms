@@ -16,7 +16,11 @@ export default function Subscribe({
       <aside className="subscribe">
         <div>
           <small>SHIPATOMS / UPDATES</small>
-          <h3>Follow {topic} updates</h3>
+          {source === "hero" ? (
+            <h1>Field Notes</h1>
+          ) : (
+            <h3>Follow {topic} updates</h3>
+          )}
           <p>Email signups aren’t open yet.</p>
         </div>
         <a className="btn" href="/guides">

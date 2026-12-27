@@ -2,6 +2,7 @@ import "./globals.css";
 import Subscribe from "@/components/Subscribe";
 import "./studio.css";
 import "./build.css";
+import "./newsletter.css";
 import localFont from "next/font/local";
 const plex = localFont({
   src: [
