@@ -177,6 +177,7 @@ export default function Page() {
         ]}
       />
       <Hero />
+      <a href="/build-finder?device=pollen-robotics-microduck">Find Microduck projects and software</a>
       <a href="/lessons/microduck">Inspect all 14 joints and program a gait</a>
       <p>
         3D model and kinematics by <a href={repo}>Pollen Robotics</a> ·{" "}

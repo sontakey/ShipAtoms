@@ -236,6 +236,7 @@ export function ProductPage({ p }: { p: Product }) {
           }
         >
           <div className="pills">
+            <a href={"/build-finder?device=" + p.slug}>Find builds with this device</a>
             {p.slug === "m5stack-stackchan" && <a href="/lessons/stackchan">Edit the face display</a>}
             {p.slug === "pollen-robotics-microduck" && <a href="/lessons/microduck">Program motion</a>}
             {p.collection === "microduck" && (

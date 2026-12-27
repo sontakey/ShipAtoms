@@ -1,7 +1,18 @@
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
 import { pageInfo } from "@/lib";
-import { experiments, groups, leads } from "@/lib/finder-data";
+import {
+  experiments,
+  groups,
+  leads,
+  libraries,
+  aliases,
+  labels,
+  devices,
+  hosts,
+  examples,
+  legacy,
+} from "@/lib/finder-data";
 import Finder from "./Finder";
 import "./finder.css";
 export const metadata = pageInfo("/build-finder");
@@ -14,7 +25,20 @@ export default function Page() {
         <a href="/build-planner">Build planner</a>
         <a href="/esp32-projects">ESP32 projects</a>
       </SectionNav>
-      <Finder {...{ experiments, groups, leads }} />
+      <Finder
+        data={{
+          experiments,
+          groups,
+          leads,
+          libraries,
+          aliases,
+          labels,
+          devices,
+          hosts,
+          examples,
+          legacy,
+        }}
+      />
     </CollectionPage>
   );
 }
