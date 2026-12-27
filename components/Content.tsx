@@ -1,4 +1,5 @@
 import { DailyLinks } from "./DailyTeaser";
+import { BuildPack } from "./BuildPack";
 import { BuildLogs } from "./BuildLogs";
 import { logs } from "@/lib/build-logs";
 import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
@@ -49,7 +50,7 @@ export function Intro({ path, kind }: { path: string; kind?: string }) {
   const section = path.split("/")[1];
   return (
     <div className="intro">
-      {path === "/build-finder" || section === "build-logs" ? <Breadcrumb>{page.name}</Breadcrumb> : section === "trends" ? <Breadcrumb parent={["/trends", "Trends"]}>{page.name}</Breadcrumb> : section === "lessons" ? <Breadcrumb parent={path === "/lessons" ? undefined : ["/lessons", "Lessons"]}>{page.name}</Breadcrumb> : section === "tools" && path !== "/tools" ? <Breadcrumb parent={["/tools", "Tools"]}>{page.name}</Breadcrumb> : <a
+      {path === "/build-packs" || path === "/build-finder" || section === "build-logs" ? <Breadcrumb>{page.name}</Breadcrumb> : section === "trends" ? <Breadcrumb parent={["/trends", "Trends"]}>{page.name}</Breadcrumb> : section === "lessons" ? <Breadcrumb parent={path === "/lessons" ? undefined : ["/lessons", "Lessons"]}>{page.name}</Breadcrumb> : section === "tools" && path !== "/tools" ? <Breadcrumb parent={["/tools", "Tools"]}>{page.name}</Breadcrumb> : <a
         className="eyebrow"
         href={path.split("/").length > 2 ? "/" + section : "/"}
       >
@@ -499,6 +500,7 @@ export function Project({ slug }: { slug: string }) {
           />
         </div>
         <DailyLinks path={card.href} />
+        <BuildPack slug={slug} />
         <BuildLogs project={slug} />
         <SectionHeading>Before you build</SectionHeading>
         <p>
@@ -681,6 +683,7 @@ export function Project({ slug }: { slug: string }) {
           </a>
         </div>
       </aside>
+      <BuildPack slug={slug} />
       {proof && (
         <section className="key" id="atom-ready">
           <small>◆ Atom-Ready</small>
