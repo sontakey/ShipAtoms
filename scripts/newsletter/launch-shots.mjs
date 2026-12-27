@@ -35,7 +35,19 @@ try {
               }),
           );
         });
-        await page.waitForTimeout(450);
+        await page.waitForTimeout(600);
+        await page.evaluate(async () => {
+          await Promise.all(
+            document
+              .getAnimations()
+              .filter(
+                (a) =>
+                  a.timeline === document.timeline &&
+                  Number.isFinite(a.effect?.getComputedTiming().endTime),
+              )
+              .map((a) => a.finished.catch(() => {})),
+          );
+        });
         assert(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,
@@ -73,21 +85,19 @@ try {
             "Hero signup should fit in the first viewport",
           );
           await shot("hero");
-          // Full-page screenshots do not trigger offscreen intersection observers.
-          for (const scene of await page
-            .locator(".nl-benefits .scene:visible")
-            .all()) {
-            await scene.scrollIntoViewIfNeeded();
-            await page.waitForFunction(
-              (el) => el.hasAttribute("data-visible"),
-              await scene.elementHandle(),
-              { timeout: 4000 },
-            );
-          }
-          await page.evaluate(() =>
-            window.scrollTo({ top: 0, behavior: "instant" }),
+        }
+        // Full-page screenshots do not trigger offscreen intersection observers.
+        for (const scene of await page.locator(".notes .scene:visible").all()) {
+          await scene.scrollIntoViewIfNeeded();
+          await page.waitForFunction(
+            (el) => el.hasAttribute("data-visible"),
+            await scene.elementHandle(),
+            { timeout: 4000 },
           );
         }
+        await page.evaluate(() =>
+          window.scrollTo({ top: 0, behavior: "instant" }),
+        );
         await shot(name, true);
       }
       await page.goto(base);

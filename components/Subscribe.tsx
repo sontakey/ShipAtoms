@@ -37,6 +37,7 @@ export default function Subscribe({
   return (
     <>
       <Signup
+        tool={topic === "tool"}
         sharedScene={sharedScene}
         closing={closing}
         source={source}

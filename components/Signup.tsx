@@ -1,4 +1,5 @@
 "use client";
+import NewsletterArt from "./NewsletterArt";
 import { Scene } from "./Scene";
 import { useState, useEffect, useRef, useId, lazy, Suspense } from "react";
 import { eventHit } from "./Instruments";
@@ -21,12 +22,14 @@ export default function Signup({
   source,
   closing = false,
   sharedScene = false,
+  tool = false,
   legacy = false,
   mock = false,
 }: {
   source: string;
   closing?: boolean;
   sharedScene?: boolean;
+  tool?: boolean;
   legacy?: boolean;
   mock?: boolean;
 }) {
@@ -138,10 +141,20 @@ export default function Signup({
         <div className="nl-picture" />
       ) : (
         <div className="nl-picture">
-          {scene.startsWith("feature") && (
-            <Scene
-              variant="backdrop"
-              art={scene === "feature-blog" ? "blog" : "projects"}
+          {!closing && (
+            <NewsletterArt
+              art={
+                prompt
+                  ? "modal"
+                  : footer
+                    ? "inline"
+                    : tool
+                      ? "robots"
+                      : source === "article"
+                        ? "blog"
+                        : "hero"
+              }
+              eager={prompt}
             />
           )}
           <img
