@@ -1,0 +1,30 @@
+import { Connections } from "@/components/Connections";
+import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
+import { Panel } from "@/components/LibraryKit";
+import { pageInfo } from "@/lib";
+export const metadata = pageInfo("/software/esphub");
+export default function Page() {
+  return (
+    <article className="wrap blockpad">
+      <Breadcrumb parent={["/catalog", "Catalog"]}>EspHub</Breadcrumb>
+      <PageHero art="manufacturing" summary={metadata.description}>
+        EspHub
+      </PageHero>
+      <SectionNav label="ESP32 resources">
+        <a href="/catalog?q=ESP32">ESP32 catalog</a>
+        <a href="/esp32-projects">ESP32 projects</a>
+        <a href="/mcp">MCP</a>
+      </SectionNav>
+      <Panel title="Keep a wired recovery path">
+        <p>
+          <a href="https://esphub.ai/">EspHub</a> lists 272 supported ESP32
+          boards and lets coding agents build firmware, deploy over the air and
+          roll back. Check the exact board and partition layout first. Keep a
+          known-good image and USB cable handy. Test rollback on the bench
+          before installing a device remotely.
+        </p>
+      </Panel>
+      <Connections href="/software/esphub" />
+    </article>
+  );
+}

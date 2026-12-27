@@ -1,3 +1,4 @@
+import ShareBar from "@/components/ShareBar";
 import { Purchase } from "@/components/Purchase";
 import { products } from "@/lib/bench";
 import { CollectionPage } from "@/components/Content";
@@ -42,7 +43,7 @@ export default function Lesson({
         <a href="/showcase">Hardware studio</a>
       </SectionNav>
       <Schema path={path} />
-      {children || (
+      {robot && <ShareBar title={robot === "microduck" ? "Microduck lesson" : "StackChan lesson"} />}{children || (
         <div className="lesson-cards">
           <CardGrid
             eagerCount={2}

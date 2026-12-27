@@ -24,7 +24,7 @@ export default function Page() {
         <a href="#results">Results</a>
         <a href="/build-planner">Build planner</a>
         <a href="/esp32-projects">ESP32 projects</a>
-      </SectionNav>
+      <a href="/blueprint">Idea-to-Hardware Blueprint</a></SectionNav>
       <Finder
         data={{
           experiments,

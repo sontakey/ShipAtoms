@@ -43,7 +43,7 @@ export default function Blog() {
           }
         >
           Field notes
-        </PageHero>
+        </PageHero><div className="pills"><a href="/compare/ai-schematic-generators">Compare AI schematic generators</a></div>
       </div>
       <BlogFilter topics={posts.map((p) => p.topic)}>
         {posts.map((p, i) => (

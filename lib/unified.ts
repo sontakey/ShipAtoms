@@ -97,6 +97,7 @@ function make(
   return { href, name, summary, date, score, terms, image, ...f };
 }
 const rows: Item[] = [
+  make("software","esphub","EspHub","Build and roll back ESP32 firmware over the air with an MCP server.",["ESP32","Tools","MCP"],"2026-12-27",0,[],[],["Espressif"],["ESP32"]),
   ...products.map((b) =>
     make(
       "hardware",
@@ -131,7 +132,7 @@ const rows: Item[] = [
       p.slug,
       p.repo,
       p.summary,
-      [p.category, ...(s ? [s.category] : [])],
+      [p.category, ...(s ? [s.category, ...s.topics] : [])],
       p.pushed,
       p.stars,
       devices,
@@ -207,6 +208,11 @@ function connect(a: string, b: string) {
     graph.get(b)!.add(a);
   }
 }
+for (const topic of ["kicad","robotics"]) {
+  const peers = items.filter(x => x.topic.includes(topic) && x.type[0] === "software");
+  for (const a of peers) for (const b of peers) connect(a.href,b.href);
+}
+connect("/software/esphub","/software/espressif--esp-idf");
 for (const x of items)
   for (const d of x.device) connect(x.href, "/products/" + d);
 for (const b of products)

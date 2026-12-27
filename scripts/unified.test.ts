@@ -77,3 +77,38 @@ test("Microduck search, collection and hardware relationships agree", () => {
       );
   }
 });
+
+test("Discovery facets resolve actual catalog pages and reciprocal links", () => {
+  const paths = new Set(pages.map((p) => p.href));
+  const live = "/projects/openai--openai-live-esp32";
+  for (const q of ["StackChan", "Waveshare", "M5Stack", "ESP32-S3"])
+    assert.ok(
+      items.some((x) => x.href === live && match(x, { q })),
+      q,
+    );
+  for (const [topic, slugs] of Object.entries({
+    kicad: [
+      "ssbullock--kicad-pilot",
+      "fabplane--fabdesk",
+      "tokitoai--tokito-mcp",
+      "cfscewed--kicad-agent",
+    ],
+    robotics: [
+      "nelsenew--rost2",
+      "robotis-git--ai_sapiens",
+      "rattusking--themind",
+    ],
+    cad: ["kaizensx--form-studio"],
+    esp32: ["esphub"],
+  }))
+    for (const slug of slugs) {
+      const href = "/software/" + slug;
+      assert.ok(paths.has(href), href);
+      assert.ok(
+        items.some((x) => x.href === href && match(x, { topic })),
+        topic,
+      );
+      for (const peer of related(href))
+        assert.ok(related(peer.href).some((x) => x.href === href));
+    }
+});

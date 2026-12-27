@@ -1,3 +1,4 @@
+import ShareBar from "@/components/ShareBar";
 import { SectionHeading } from "@/components/LibraryKit";
 import { DetailIntro } from "@/components/PageKit";
 import { Scene } from "@/components/Scene";
@@ -329,7 +330,7 @@ export default async function Page({ params }: Props) {
             />
           </div>
         </div>
-      </article>
+      <ShareBar title={p.title} /></article>
       <Connections href={"/blog/" + p.slug} />
       <section className="journal-related" id="related">
         <SectionHeading id="further-reading">Related field notes</SectionHeading>

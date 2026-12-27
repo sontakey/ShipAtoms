@@ -32,6 +32,7 @@ const groups = [
       ["Firmware flashers", "/flash"],
       ["Build packs", "/build-packs"],
       ["Build finder", "/build-finder"],
+      ["Hardware blueprint", "/blueprint"], ["Creator badges", "/badges"],
       ["Hardware build planner", "/build-planner"],
       ["All tools", "/tools"],
       ["ESP32 build planner", "/esp32-build-planner"],

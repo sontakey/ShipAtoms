@@ -1,3 +1,6 @@
+import { Copy } from "@/components/Copy";
+import { Breadcrumb, SectionNav } from "@/components/PageKit";
+import "@/components/growth.css";
 import { DetailLayout, Panel, LearningCTA } from "@/components/LibraryKit";
 import { PageHero } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
@@ -18,7 +21,7 @@ export default function Badges() {
           },
         ]}
       />
-      <small>Maintainer resources</small>
+      <Breadcrumb>Badges</Breadcrumb>
       <PageHero
         art="projects"
         summary={
@@ -31,8 +34,44 @@ export default function Badges() {
           </>
         }
       >
-        Project badges
+        Maintainer &amp; creator badges
       </PageHero>
+      <SectionNav label="Project resources">
+        <a href="/catalog">Find your listing</a>
+        <a href="/blueprint">Plan a build</a>
+      </SectionNav>
+      <div className="workbench">
+        {["Listed on", "Built with"].map((label, i) => {
+          const alt = label + " ShipAtoms",
+            src = base + "/badges/" + (i ? "built" : "listed") + ".svg";
+          return (
+            <Panel key={label} title={alt}>
+              <img
+                src={src.slice(base.length)}
+                alt={alt}
+                width="215"
+                height="32"
+              />
+              {Object.entries({
+                Markdown: "[![" + alt + "](" + src + ")](" + base + ")",
+                HTML:
+                  '<a href="' +
+                  base +
+                  '"><img src="' +
+                  src +
+                  '" alt="' +
+                  alt +
+                  '"></a>',
+              }).map(([k, v]) => (
+                <div key={k}>
+                  <code>{v}</code>
+                  <Copy label={"Copy " + k} value={v} />
+                </div>
+              ))}
+            </Panel>
+          );
+        })}
+      </div>
       <DetailLayout
         aside={
           <>

@@ -1,0 +1,88 @@
+.shareTools,
+.workbench .filter-bar,
+.workbench .filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+.shareTools :is(a, button),
+.workbench :is(select, input, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 14px var(--mono);
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 13px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.workbench input {
+  flex: 1 1 290px;
+  min-width: 0;
+  cursor: text;
+}
+.shareTools :is(button, a):hover,
+.workbench button[aria-pressed="true"],
+.workbench button:hover {
+  color: var(--green);
+  border-color: currentColor;
+}
+.workbench {
+  overflow-wrap: anywhere;
+  padding-bottom: 48px;
+}
+.workbench .tablewrap {
+  overflow: auto;
+  max-width: 100%;
+  margin-block: 18px;
+}
+.workbench td,
+.workbench th {
+  min-width: 135px;
+  vertical-align: top;
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.workbench td:last-child {
+  min-width: 205px;
+}
+.workbench p,
+.workbench li {
+  line-height: 1.65;
+  margin-block: 12px;
+}
+.workbench :is(p, li) a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.workbench code {
+  display: block;
+  padding: 12px;
+  background: var(--void);
+  white-space: pre-wrap;
+}
+.workbench .planSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shareTools .confirmed {
+    animation: saCheck 0.3s ease-out;
+  }
+  .workbench tbody tr {
+    animation: saCheck 0.2s ease-out;
+  }
+  @keyframes saCheck {
+    from {
+      opacity: 0.4;
+      transform: translateY(3px);
+    }
+  }
+}

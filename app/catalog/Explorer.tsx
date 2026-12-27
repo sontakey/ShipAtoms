@@ -70,7 +70,7 @@ export default function Explorer({
             {h.name}
           </a>
         ))}
-      </SectionNav>
+      <a href="/compare/ai-schematic-generators">AI schematic generators</a><a href="/badges">Creator badges</a></SectionNav>
       <div className="uBar">
         <SearchField
           placeholder="Search devices, projects, repositories and articles"

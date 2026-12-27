@@ -56,7 +56,7 @@ export default function Page() {
       >
         Plan a hardware build
       </PageHero>
-      <SectionNav label="Project discovery"><a href="/build-finder">Find builds for hardware you own</a></SectionNav>
+      <SectionNav label="Project discovery"><a href="/build-finder">Find builds for hardware you own</a><a href="/blueprint">Idea-to-Hardware Blueprint</a></SectionNav>
       <Planner options={options} />
     </div>
   );

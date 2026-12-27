@@ -9283,7 +9283,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Connect a Waveshare ESP32-S3 to the OpenAI Live API for spoken replies and on-screen captions. Experimental and not officially supported by OpenAI."
+  "summary": "Experimental ESP32-S3 voice SDK with examples for Waveshare, M5Stack CoreS3 LITE and StackChan. Check board revisions before flashing. No official support."
  },
  {
   "repo": "slvDev/esp32-ai",

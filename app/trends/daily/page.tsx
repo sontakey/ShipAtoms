@@ -1,3 +1,4 @@
+import ShareBar from "@/components/ShareBar";
 import FilteredArchive from "./Archive";
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
@@ -16,7 +17,7 @@ export default function Archive() {
         <a href="/trends">All trends</a>
         <a href="/newsletter">Field Notes</a>
       </SectionNav>
-      <SectionHeading id="archive">Edition archive</SectionHeading>
+      <ShareBar title={"ShipAtoms Daily Five"} /><SectionHeading id="archive">Edition archive</SectionHeading>
       <FilteredArchive
         editions={editions.map(({ date, items }) => ({
           date,
