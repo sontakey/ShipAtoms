@@ -1,4 +1,5 @@
 "use client";
+import { exhibitIndex } from "@/lib/showcases";
 import { useState, useEffect } from "react";
 import {
   norm,
@@ -56,6 +57,7 @@ export default function Explorer({
   return (
     <div className="wrap unified">
       <div className="uLinks">
+        <a href="/showcase">3D showcase</a>
         <a href="/collections">Collections</a>
         {hubs.map((h) => (
           <a key={h.slug} href={"/collections/" + h.slug}>
@@ -141,7 +143,7 @@ export default function Explorer({
                     : ""}
                 </small>
                 {x.image && <img loading="lazy" src={x.image} alt="" />}
-                <h2>{x.name}</h2>
+                <h2>{x.name}{x.href.startsWith("/products/") && exhibitIndex(x.href.slice(10)) >= 0 && <small> · 3D</small>}</h2>
                 <p>{x.summary}</p>
               </a>
             ))}

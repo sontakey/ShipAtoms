@@ -1,3 +1,4 @@
+import { exhibits } from "@/lib/showcases";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { hubs } from "@/lib/filters";
@@ -9,6 +10,14 @@ export default function Collections() {
       <div className="wrap unified">
         <a href="/catalog">Unified catalog</a>
         <h1>Device collections</h1>
+        <a href="/showcase">3D showcase · 10 devices</a>
+        <div className="uLinks">
+          {exhibits.map((e) => (
+            <a key={e.slug} href={"/products/" + e.slug}>
+              {e.name} · 3D
+            </a>
+          ))}
+        </div>
         {hubs.map((h) => (
           <section key={h.slug}>
             <h2>

@@ -164,6 +164,12 @@ export const pages = [
     section: "hacker-tools",
   },
   {
+    name: "Interactive 3D hardware showcase",
+    href: "/showcase",
+    summary: "Explore ten hacker platforms in 3D, from StackChan and Flipper Zero to Jetson Orin Nano Super.",
+    section: "products",
+  },
+  {
     name: "Hardware products",
     href: "/products",
     summary:

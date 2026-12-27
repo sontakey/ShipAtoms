@@ -1,4 +1,5 @@
 "use client";
+import { exhibitIndex } from "@/lib/showcases";
 import { useEffect, useState } from "react";
 import { Arrow } from "./Arrow";
 type Card = {
@@ -36,7 +37,7 @@ export function BenchCard({
           height={i.height}
         />
       )}
-      <small>{i.tag}</small>
+      <small>{i.tag}{i.slug && exhibitIndex(i.slug) >= 0 && " · 3D"}</small>
       <h3>
         {i.name} <Arrow />
       </h3>
