@@ -1,3 +1,4 @@
+import { Purchase } from "./Purchase";
 import { base, index, pageInfo } from "@/lib";
 import {
   products,
@@ -235,6 +236,7 @@ export function ProductPage({ p }: { p: Product }) {
           </figcaption>
         </figure>
       </div>
+      <Purchase boards={[p]} />
       <h2>Specifications</h2>
       <p>
         {p.referenceNote ||
@@ -376,6 +378,7 @@ export function RepoPage({ s }: { s: Repo }) {
         title="Compatible hardware and host workflows"
         items={boards.map(boardCard)}
       />
+      <Purchase compact boards={boards} />
       <Cards
         title="Related software"
         items={related.slice(0, 4).map(repoCard)}
