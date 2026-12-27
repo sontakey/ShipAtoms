@@ -487,6 +487,9 @@ export function RepoPage({ s }: { s: Repo }) {
             </>
           )}
         </Panel>
+        <LearningCTA title="Build finder" href="/build-finder" art="projects">
+          Explore experiments for the hardware you own.
+        </LearningCTA>
         <LearningCTA
           title="Plan a build"
           href="/build-planner"
