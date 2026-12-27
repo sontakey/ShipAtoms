@@ -18,15 +18,20 @@
     "blog:verify": "node scripts/blog-verify.mjs",
     "blog:art": "node scripts/blog-art.mjs",
     "perf": "node scripts/lighthouse.mjs",
-    "responsive": "node scripts/responsive.mjs"
+    "responsive": "node scripts/responsive.mjs",
+    "mcp": "node --import tsx scripts/planner-mcp.ts",
+    "test": "node --import tsx --test scripts/planner.test.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "fflate": "^0.8.4",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -41,6 +46,7 @@
     "prettier": "^3.10.3",
     "simple-icons": "^16.41.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
 }

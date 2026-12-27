@@ -601,6 +601,16 @@ export function Project({ slug }: { slug: string }) {
               <Icon kind="map" />
               Author Map
             </a>
+            {p.groups.includes("ESP32") && (
+              <a
+                href={"/esp32-build-planner?repo=" + encodeURIComponent(p.repo)}
+              >
+                Plan this build <Arrow />
+              </a>
+            )}
+            {p.groups.includes("ESP32") && (
+              <a href="/blog/agent-native-hardware">Design for agents</a>
+            )}
           </div>
         </div>
         <Photo priority src={card.img} alt={p.name + " repository preview"} />

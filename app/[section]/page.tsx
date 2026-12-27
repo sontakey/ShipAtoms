@@ -125,6 +125,7 @@ export default async function Page({ params }: Props) {
         )}
         {s === "esp32-projects" && (
           <div className="pills">
+            <a href="/esp32-build-planner">Plan an ESP32 build <Arrow /></a>
             <a href="/tools/esp32-pinout">
               Identify your ESP32 pins <Arrow />
             </a>

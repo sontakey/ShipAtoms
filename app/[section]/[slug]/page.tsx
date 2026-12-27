@@ -81,6 +81,11 @@ export default async function Page({ params }: Props) {
           ]}
         />
         <Intro path={path} />
+        {section === "esp32-projects" && (
+          <div className="pills">
+            <a href="/esp32-build-planner">Plan an ESP32 build</a>
+          </div>
+        )}
         {section === "directory" && (
           <img
             className="wide"

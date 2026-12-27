@@ -136,6 +136,12 @@ export const pages = [
     section: s === "additive-manufacturing" ? "additive" : "static",
   })),
   {
+    href: "/esp32-build-planner",
+    name: "ESP32 build planner",
+    summary: "Check parts and manufacturing files from public GitHub projects and download a free build package.",
+    section: "static",
+  },
+  {
     href: "/blog",
     name: "Vibe manufacturing field notes",
     summary:

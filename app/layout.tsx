@@ -77,6 +77,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Brand />
             <div className="flex gap-5 flex-wrap">
               <a href="/blog">Blog</a>
+              <a href="/esp32-build-planner">ESP32 build planner</a>
               <a href="/authors">Author Map</a>
               <a href="/about">About</a>
               <a href="/directory">Directory</a>

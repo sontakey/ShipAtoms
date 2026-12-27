@@ -2,6 +2,8 @@
 
 Open the [local review build](http://127.0.0.1:3328) or the [verification guide](verification/REVIEW.md). This is a standalone Next.js App Router project. Use this directory as the Vercel project root. No deployment is configured.
 
+See the [ESP32 build planner and read-only MCP guide](PLANNER.md) for local setup, reviewed projects and import limits.
+
 ## Run
 
 Use a current supported Node.js release, npm and the local lockfile. Run `npm ci`, `npm run build`, then `npm start -- -H 127.0.0.1 -p 3328`. For editing use `npm run dev`. The production build uses local data and assets. No vault, account, network fetch or API key is needed for rendering.
@@ -22,7 +24,7 @@ The global search shortcut opens a dialog. It fetches the static page and tool i
 
 ## Verification
 
-Run `npm run check` and `npm run build`. With the production server on port 3328, run `sh scripts/run npm run audit`, `sh scripts/run npm run verify`, `sh scripts/run npm run access` and `sh scripts/run npm run metrics`. Run `sh scripts/run npm run gpu` separately from other browser jobs to sample actual render calls without competing tests. Run `npm run unicode` after building to check the project text, generated pages, response bodies and client chunks for emoji. Use SVG icons or plain text for interface elements. Metrics use a local browser and simulated touch. Run the metrics check only with subscriptions off. Playwright checks block external traffic. Lighthouse loads the normal page with analytics enabled.
+Run `npm run check` and `npm run build`. With the production server on port 3328, run `sh scripts/run npm run audit`, `sh scripts/run npm run verify`, `sh scripts/run npm run access` and `sh scripts/run npm run metrics`. Run `sh scripts/run npm run gpu` separately from other browser jobs to sample actual render calls without competing tests. Run `npm run unicode` after building to check the project text, generated pages, response bodies and client chunks for emoji. Use SVG icons or plain text for interface elements. Metrics use a local browser and simulated touch. Run the metrics check only with subscriptions off. Playwright checks block external traffic. Loopback hosts skip external analytics, including during local Lighthouse runs.
 
 ## Optional updates
 
