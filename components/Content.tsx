@@ -183,10 +183,9 @@ export function Article({ r }: { r: Resource }) {
     ". " +
     url +
     "#specifications";
-  const active = process.env.SUBSCRIBE_WEBHOOK_URL?.startsWith("https://");
   const sub = (
     <Subscribe
-      active={active}
+      source="content"
       topic={chart ? "chart" : tool ? "tool" : "comparison"}
     />
   );

@@ -39,6 +39,7 @@ const nav: Record<string, string[][]> = {
     ["Fab estimator", "Compare track and gap rules", "tools/fab-estimator"],
   ],
   Resources: [
+    ["Field Notes", "Weekly hardware projects and bench tests", "newsletter"],
     [
       "Hardware research",
       "Papers, benchmarks, datasets and models for PCB design, analog circuits and editable CAD.",

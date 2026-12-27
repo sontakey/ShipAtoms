@@ -1,0 +1,93 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const base = "http://127.0.0.1:3348",
+  dir = process.argv[2] || "verification/field-notes";
+fs.mkdirSync(dir, { recursive: true });
+const browser = await chromium.launch({
+  channel: "chrome",
+  args: ["--enable-unsafe-swiftshader"],
+});
+try {
+  for (const width of [390, 1440])
+    for (const theme of ["light", "dark"]) {
+      const page = await browser.newPage({
+        viewport: { width, height: width === 390 ? 844 : 960 },
+        isMobile: width === 390,
+        hasTouch: width === 390,
+      });
+      await page.route("**/*", (r) =>
+        r.request().url().startsWith(base) ? r.continue() : r.abort(),
+      );
+      await page.addInitScript(
+        (t) => localStorage.setItem("shipatoms-theme-v2", t),
+        theme,
+      );
+      const shot = async (name, fullPage = false) => {
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await Promise.all(
+            [...document.querySelectorAll("img.nl-art")]
+              .filter((i) => i.offsetWidth)
+              .map((i) => {
+                i.loading = "eager";
+                return i.decode();
+              }),
+          );
+        });
+        await page.waitForTimeout(450);
+        assert(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        );
+        await page.screenshot({
+          path: dir + "/" + width + "-" + theme + "-" + name + ".png",
+          fullPage,
+        });
+        console.log(width, theme, name);
+      };
+      for (const [name, path] of [
+        ["newsletter", ""],
+        ["archive", "/archive"],
+        ["issue", "/issues/2026-12-27-field-notes-01"],
+      ]) {
+        assert.equal(
+          (await page.goto(base + "/newsletter" + path)).status(),
+          200,
+        );
+        if (name === "issue")
+          for (const href of await page
+            .locator(".issue section a")
+            .evaluateAll((as) => as.map((a) => a.href)))
+            assert.equal((await page.request.get(href)).status(), 200, href);
+        await shot(name, true);
+      }
+      await page.goto(base);
+      await page.waitForTimeout(850);
+      await page.evaluate(() =>
+        window.scrollTo(0, document.body.scrollHeight * 0.65),
+      );
+      await page.locator(".nl-dialog[open]").waitFor({ timeout: 6000 });
+      await shot("prompt");
+      await page.keyboard.press("Escape");
+      await page
+        .locator(".nl-dialog")
+        .waitFor({ state: "detached", timeout: 3000 });
+      assert(
+        await page.evaluate(
+          () => Number(localStorage.getItem("sa-dismiss")) > Date.now(),
+        ),
+      );
+      await page
+        .locator("main .subscribe:visible")
+        .first()
+        .evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+      await shot("home");
+      await page.close();
+    }
+} finally {
+  await browser.close();
+}
