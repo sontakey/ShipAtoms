@@ -16,13 +16,15 @@ export default function Prompt({
     const d = ref.current!;
     const previous = document.activeElement;
     const mobile = source === "mobile";
+    const start = d.querySelector<HTMLElement>(".nl-start")!;
+    start.autofocus = true;
     if (mobile) {
       d.show();
       if (previous instanceof HTMLElement)
         previous.focus({ preventScroll: true });
     } else {
       d.showModal();
-      d.querySelector<HTMLElement>(".nl-start")?.focus({ preventScroll: true });
+      start.focus({ preventScroll: true });
     }
     const handleKey = (e: KeyboardEvent) => {
       if (!mobile && e.key === "Tab") {

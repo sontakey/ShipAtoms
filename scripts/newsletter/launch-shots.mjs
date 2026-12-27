@@ -73,6 +73,20 @@ try {
             "Hero signup should fit in the first viewport",
           );
           await shot("hero");
+          // Full-page screenshots do not trigger offscreen intersection observers.
+          for (const scene of await page
+            .locator(".nl-benefits .scene:visible")
+            .all()) {
+            await scene.scrollIntoViewIfNeeded();
+            await page.waitForFunction(
+              (el) => el.hasAttribute("data-visible"),
+              await scene.elementHandle(),
+              { timeout: 4000 },
+            );
+          }
+          await page.evaluate(() =>
+            window.scrollTo({ top: 0, behavior: "instant" }),
+          );
         }
         await shot(name, true);
       }

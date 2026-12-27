@@ -788,7 +788,8 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
   transform-origin: 77% 54%;
 }
 [data-theme="dark"] .subscribe[data-scene="inline"] .nl-picture {
-  background: #0e241d;
+  background: #87c3ad;
+  isolation: isolate;
 }
 @container (max-width:740px) {
   [data-theme="dark"] .subscribe[data-scene="inline"] .nl-picture img {
@@ -825,31 +826,22 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
   display: none;
 }
 [data-theme="dark"] .nl-benefits .scene::before {
-  background-size: auto 142%;
-  background-position: 95% 84%;
+  background-size: auto 123%;
+  background-position: right bottom;
 }
 [data-theme="dark"] .nl-picture:not(.nl-shared) .scene::before {
   background-size: auto 115%;
   background-position: right 94%;
 }
 [data-theme="dark"] .subscribe[data-scene="inline"] .nl-picture img {
-  mask-image: radial-gradient(
-    ellipse 52% 66% at 69% 55%,
-    black 32%,
-    #0003 91%,
-    transparent
-  );
   opacity: 1;
-  filter: brightness(0.85) saturate(1.45);
+  filter: contrast(1.32) saturate(1.4) brightness(0.89);
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] .nl-picture .scene {
+  background: #030504;
 }
 @container (max-width:740px) {
-  [data-theme="dark"] .subscribe[data-scene="inline"] .nl-picture img {
-    mask-image: radial-gradient(
-      ellipse 29% 60% at 75% 54%,
-      black 40%,
-      transparent
-    );
-  }
   [data-theme="dark"]
     .subscribe:is([data-scene="inline"], [data-scene^="feature"])
     .nl-picture {
