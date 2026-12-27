@@ -2,6 +2,14 @@ import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
+// Opening yaw, pitch and fraction of the viewport available to the bounds.
+const framing: Record<string, [number, number, number]> = {
+  "/models/showcase/flipper-zero.glb": [24, 16, 0.92],
+  "/models/showcase/espressif-esp32-s3-box-3.glb": [28, 17, 0.9],
+  "/models/showcase/m5stack-m5dial.glb": [26, 19, 0.94],
+  "/models/showcase/seeed-studio-xiao-esp32s3-sense.glb": [31, 23, 0.93],
+};
+
 export function mount(
   canvas: HTMLCanvasElement,
   url: string,
@@ -21,8 +29,9 @@ export function mount(
   key.position.set(4, 6, 5);
   rim.position.set(-3, 4, -4);
   scene.add(new T.HemisphereLight(0xffffff, 0xbccbd5, 2), key, rim);
-  const openingYaw = T.MathUtils.degToRad(32),
-    openingPitch = T.MathUtils.degToRad(22),
+  const [azimuth, elevation, fill] = framing[url] ?? [32, 22, 0.89];
+  const openingYaw = T.MathUtils.degToRad(azimuth),
+    openingPitch = T.MathUtils.degToRad(elevation),
     corners: T.Vector3[] = [],
     view = new T.Vector3();
   let dead = false,
@@ -49,7 +58,7 @@ export function mount(
       camera.lookAt(0, 0, 0);
       // Fit all eight bounds corners inside the frustum, including near edges.
       const inverse = camera.quaternion.clone().invert();
-      const halfHeight = Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * 0.89;
+      const halfHeight = Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * fill;
       let distance = 0;
       for (const corner of corners) {
         view.copy(corner).applyQuaternion(inverse);

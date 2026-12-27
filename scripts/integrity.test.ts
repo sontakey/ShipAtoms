@@ -56,17 +56,13 @@ test("rejects shopping language, navigation and nested prices", () => {
 
 import { showPhotoCaption } from "../lib/hardwareModels";
 
-test("photo captions stay on static products and off all five model pages", () => {
+test("photo captions stay on static products and off all nine model pages", () => {
   const products = registry.filter((m) => m.kind === "product");
-  assert.equal(products.length, 5);
+  assert.equal(products.length, 9);
   for (const model of products) assert.equal(showPhotoCaption(model.slug), false);
   for (const slug of [
     "raspberry-pi-pico-2-w",
-    "m5stack-m5dial",
-    "seeed-studio-xiao-esp32s3-sense",
     "xgo-duck",
-    "flipper-zero",
-    "espressif-esp32-s3-box-3",
   ]) assert.equal(showPhotoCaption(slug), true, slug);
 });
 

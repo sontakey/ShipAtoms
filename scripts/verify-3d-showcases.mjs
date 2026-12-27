@@ -11,8 +11,6 @@ const hardware = [
   "m5stack-m5dial",
   "nvidia-jetson-orin-nano-super-developer-kit",
   "seeed-studio-xiao-esp32s3-sense",
-  "xgo-duck",
-  "raspberry-pi-pico-2-w",
   "espressif-esp32-s3-box-3",
 ];
 const dir = "verification-shots";

@@ -23,3 +23,29 @@ The fan and heatsink sit above the carrier board and stacked edge connectors. We
 
 M5Stack MIT notice: M5Stack-MIT.txt
 Apache-2.0: LICENSE.txt
+
+Flipper Zero — GPL-3.0
+Flipper Devices Inc. (flipperzero-3d-models body STEP and flipperzero-firmware dolphin frame L1_Furippa1_128x64/frame_0.png, both GPL-3.0)
+https://github.com/flipperdevices/flipperzero-3d-models/blob/master/flipper-zero/body-3d/flipper-zero-body-3d.stp
+https://flipperzero.one/
+https://github.com/flipperdevices/flipperzero-firmware/blob/dev/assets/dolphin/external/L1_Furippa1_128x64/frame_0.png
+Converted and shaded the body STEP with estimated IR finish and approximate bevel lettering. Enlarged the official firmware dolphin frame 8x and colored it for the orange LCD.
+GPL-3.0 license in Flipper-GPL-3.0.txt
+
+Espressif ESP32-S3-BOX-3 standalone unit — Apache-2.0
+Espressif Systems (esp-box official ESP32-S3-BOX-3 STEP CAD, assembled and shaded by ShipAtoms)
+https://github.com/espressif/esp-box/tree/master/hardware/esp32_s3_box_3_shell
+https://github.com/espressif/esp-box
+Assembled and shaded both case halves. Added beveled front glass, an inactive display and home symbol. No internal electronics or dock.
+
+M5Stack Dial v1.1 (K130-V11) — MIT
+M5Stack (M5_Hardware K130-V11 Dial v1.1 STL, shaded by ShipAtoms)
+https://github.com/m5stack/M5_Hardware/blob/master/Products/K130-V11_Dial_v1.1/Structures/Dial_v1.1.stl
+https://docs.m5stack.com/en/core/Dial
+Kept eight assembled shells, omitted the offset exploded view and shaded each shell. Added front glass and a circular display with an approximate M5Stack graphic.
+
+Seeed Studio XIAO ESP32S3 Sense — Manufacturer reference CAD from Seeed Studio. No explicit redistribution license identified in the archive.
+Seeed Studio (Official XIAO ESP32S3 Sense 3D STEP CAD, converted and shaded by ShipAtoms)
+https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip
+Converted and shaded the STEP assembly, separating the camera lens from the ribbon and terminal for orange ribbon coloring.

@@ -152,5 +152,126 @@
       "jetson-orin-nano-wendy.glb"
     ],
     "modifications": "Removed helper meshes from the Wendy Labs visualization, centered and scaled the board and exported GLB."
+  },
+  {
+    "slug": "flipper-zero",
+    "name": "Flipper Zero",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/flipperdevices/flipperzero-3d-models/blob/master/flipper-zero/body-3d/flipper-zero-body-3d.stp",
+      "https://flipperzero.one/",
+      "https://github.com/flipperdevices/flipperzero-firmware/blob/dev/assets/dolphin/external/L1_Furippa1_128x64/frame_0.png"
+    ],
+    "license": "GPL-3.0",
+    "attribution": "Flipper Devices Inc. (flipperzero-3d-models body STEP and flipperzero-firmware dolphin frame L1_Furippa1_128x64/frame_0.png, both GPL-3.0)",
+    "assetPath": "public/models/showcase/flipper-zero.glb",
+    "sha256": "172231bc5bc31f683a1da8fc7f0bcad2dc409de403155a57693be5da5815458d",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/flipper-zero.webp",
+      "referenceSha256": "7fd915f1feaff59739d8a05d38aa8a9d0e5ca7431e0d5169d5a040b2e2caf0f2",
+      "comparisonNotes": "The display and directional pad align with the product photo. The dolphin screen omits status icons."
+    },
+    "exactProductMatch": true,
+    "sourceProductVariant": "Flipper Zero",
+    "sourceArtifacts": [
+      "flipper-zero-body-3d.stp",
+      "L1_Furippa1_128x64/frame_0.png",
+      "lcd4.png"
+    ],
+    "modifications": "Converted and shaded the body STEP with estimated IR finish and approximate bevel lettering. Enlarged the official firmware dolphin frame 8x and colored it for the orange LCD."
+  },
+  {
+    "slug": "espressif-esp32-s3-box-3",
+    "name": "ESP32-S3-BOX-3",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/espressif/esp-box/tree/master/hardware/esp32_s3_box_3_shell",
+      "https://github.com/espressif/esp-box"
+    ],
+    "license": "Apache-2.0",
+    "attribution": "Espressif Systems (esp-box official ESP32-S3-BOX-3 STEP CAD, assembled and shaded by ShipAtoms)",
+    "assetPath": "public/models/showcase/espressif-esp32-s3-box-3.glb",
+    "sha256": "505a453fe9bf32734bfb9a026eaa43de8ea00b502c05cda66795f963d0d9e8e1",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/espressif-esp32-s3-box-3.webp",
+      "referenceSha256": "ed01aa5e2c160bc85da2de93df1227e3f65352b93c2e22e4ca2503d0749511fe",
+      "comparisonNotes": "Rounded enclosure and USB opening follow the case CAD. Front glass and display details are approximations."
+    },
+    "exactProductMatch": true,
+    "sourceProductVariant": "Espressif ESP32-S3-BOX-3 standalone unit",
+    "sourceArtifacts": [
+      "ESP32-S3-BOX-3_top_case.STEP",
+      "ESP32-S3-BOX-3_bottom_case.STEP"
+    ],
+    "modifications": "Assembled and shaded both case halves. Added beveled front glass, an inactive display and home symbol. No internal electronics or dock."
+  },
+  {
+    "slug": "m5stack-m5dial",
+    "name": "M5Dial",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/m5stack/M5_Hardware/blob/master/Products/K130-V11_Dial_v1.1/Structures/Dial_v1.1.stl",
+      "https://docs.m5stack.com/en/core/Dial"
+    ],
+    "license": "MIT",
+    "attribution": "M5Stack (M5_Hardware K130-V11 Dial v1.1 STL, shaded by ShipAtoms)",
+    "assetPath": "public/models/showcase/m5stack-m5dial.glb",
+    "sha256": "af871123ed17c2759e3d5e90501b3952795c48186ac80a84a35f37fb54d92e62",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/m5stack-m5dial.webp",
+      "referenceSha256": "748b1754a141afd64c0400ba9c88c497baa2c514b4022f1321fb97db93359f47",
+      "comparisonNotes": "The grip and rear ring match the assembled dial profile. Screen artwork approximates the reference photo."
+    },
+    "exactProductMatch": true,
+    "sourceProductVariant": "M5Stack Dial v1.1 (K130-V11)",
+    "sourceArtifacts": [
+      "Dial_v1.1.stl",
+      "m5dial_screen.png"
+    ],
+    "modifications": "Kept eight assembled shells, omitted the offset exploded view and shaded each shell. Added front glass and a circular display with an approximate M5Stack graphic."
+  },
+  {
+    "slug": "seeed-studio-xiao-esp32s3-sense",
+    "name": "XIAO ESP32S3 Sense",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+      "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip"
+    ],
+    "license": "Manufacturer reference CAD from Seeed Studio. No explicit redistribution license identified in the archive.",
+    "attribution": "Seeed Studio (Official XIAO ESP32S3 Sense 3D STEP CAD, converted and shaded by ShipAtoms)",
+    "assetPath": "public/models/showcase/seeed-studio-xiao-esp32s3-sense.glb",
+    "sha256": "10a757fc6dfd7e49b41eff76b914ff47d5b18925cc0d42969e4176014c7337ab",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/seeed-studio-xiao-esp32s3-sense.webp",
+      "referenceSha256": "596086db09de511dfd0ee134b84f57c16af95ef31287f0bb3be7e15772f6a7ab",
+      "comparisonNotes": "The stacked boards and camera follow the CAD. Small components and connector details differ from the photo and silkscreen is omitted."
+    },
+    "exactProductMatch": true,
+    "sourceProductVariant": "Seeed Studio XIAO ESP32S3 Sense",
+    "sourceArtifacts": [
+      "Seeed Studio XIAO-ESP32-S3-Sense.step"
+    ],
+    "modifications": "Converted and shaded the STEP assembly, separating the camera lens from the ribbon and terminal for orange ribbon coloring."
   }
 ]
