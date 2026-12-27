@@ -121,7 +121,23 @@ export default function Navigation() {
     <header ref={el}>
       <div className="wrap row">
         <Brand />
-        <nav className={mobile ? "expanded" : ""}>
+        <nav
+          className={mobile ? "expanded" : ""}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape") return;
+            event.stopPropagation();
+            const trigger =
+              event.currentTarget.querySelector<HTMLButtonElement>(
+                'button[aria-expanded="true"]',
+              );
+            set("");
+            if (trigger) trigger.focus();
+            else if (mobile) {
+              toggle(false);
+              el.current?.querySelector<HTMLButtonElement>(".burger")?.focus();
+            }
+          }}
+        >
           {Object.keys(nav).map((k) => (
             <div key={k}>
               <button
@@ -188,10 +204,15 @@ export default function Navigation() {
               const html = document.documentElement;
               const theme = html.dataset.theme === "light" ? "dark" : "light";
               html.dataset.theme = theme;
-              document.querySelector('meta[name="theme-color"]')?.setAttribute(
-                "content", theme === "light" ? "#f8faf8" : "#050505",
-              );
-              document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme);
+              document
+                .querySelector('meta[name="theme-color"]')
+                ?.setAttribute(
+                  "content",
+                  theme === "light" ? "#f8faf8" : "#050505",
+                );
+              document
+                .querySelector('meta[name="color-scheme"]')
+                ?.setAttribute("content", theme);
               try {
                 localStorage.setItem("shipatoms-theme-v2", theme);
               } catch {

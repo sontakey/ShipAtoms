@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { base, pageInfo } from "@/lib";
 import { fields, files, rows, verified } from "@/lib/public-catalog";
 import { projects } from "@/lib/catalog";
@@ -27,7 +28,7 @@ export default function Data() {
         ]}
       />
       <small>Catalog snapshot / {verified}</small>
-      <h1>Hardware catalog data</h1>
+      <h1><Scene eager variant="banner" art="devices-alt">Hardware catalog data</Scene></h1>
       <p>
         {rows.length} of {projects.length} projects have matching public
         repository revisions and original ShipAtoms profiles. For{" "}

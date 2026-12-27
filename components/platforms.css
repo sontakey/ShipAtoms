@@ -50,8 +50,10 @@
   overflow: hidden;
   min-width: 0;
 }
+@media (hover: hover) and (pointer: fine) {
 .pf-grid > a:hover {
   border-color: var(--green);
+}
 }
 .pf-grid img {
   max-width: none;

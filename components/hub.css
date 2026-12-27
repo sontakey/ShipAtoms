@@ -72,9 +72,11 @@
   font: 500 12px/1.6 var(--mono);
   letter-spacing: 0.04em;
 }
+@media (hover: hover) and (pointer: fine) {
 .hub a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
 }
 .hub :is(button, select, .controls a) {
   border: 1px solid var(--ui, var(--dim));
@@ -85,12 +87,18 @@
   max-width: 100%;
   min-width: 0;
 }
-.hub button:hover,
 .hub button[aria-pressed="true"],
 .hub .primaryAction {
   background: var(--green);
   color: var(--void);
   border-color: var(--green);
+}
+@media (hover: hover) and (pointer: fine) {
+.hub button:hover {
+  background: var(--green);
+  color: var(--void);
+  border-color: var(--green);
+}
 }
 .hub .controls {
   margin: 14px 0;

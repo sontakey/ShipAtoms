@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { base, pageInfo } from "@/lib";
 import { posts } from "@/lib/blog";
 import { downloads } from "@/lib/blog/downloads";
@@ -35,7 +36,7 @@ export default function Blog() {
         <div className="eyebrow">
           ShipAtoms / Blog <a href="/blog/rss.xml">RSS feed</a>
         </div>
-        <h1>Field notes</h1>
+        <h1><Scene eager variant="banner" art="featured-blog">Field notes</Scene></h1>
         <p>Vibe manufacturing, from a first circuit to a part that fits.</p>
       </div>
       <BlogFilter topics={posts.map((p) => p.topic)}>

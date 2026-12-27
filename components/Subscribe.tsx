@@ -1,4 +1,5 @@
 "use client";
+import { Scene } from "@/components/Scene";
 import { Arrow } from "@/components/Arrow";
 import { useState } from "react";
 import { eventHit } from "./Instruments";
@@ -13,6 +14,7 @@ export default function Subscribe({
     [busy, wait] = useState(false);
   return (
     <aside className="subscribe">
+      <Scene variant="capture" art="newsletter" />
       <div>
         <small>SHIPATOMS / UPDATES</small>
         <h3>Follow {topic} updates</h3>

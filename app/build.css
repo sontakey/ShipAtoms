@@ -24,7 +24,6 @@
   padding-top: 32px;
   color: var(--dim);
 }
-.trail a:hover,
 .contents span,
 .actions a,
 .bench a,
@@ -34,6 +33,11 @@
 .registry div a:first-child,
 .bench h3 svg {
   color: var(--green);
+}
+@media (hover: hover) and (pointer: fine) {
+.trail a:hover {
+  color: var(--green);
+}
 }
 .detail .detailtop {
   padding: 44px 0 52px;
@@ -62,12 +66,14 @@
 .detail .contents + section {
   border-top: 0;
 }
+@media (hover: hover) and (pointer: fine) {
 .contents a:hover,
 .actions a:hover,
 .registry a:hover,
 .bench a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
 }
 .bench,
 .tiles,
@@ -118,10 +124,12 @@
   font-size: 19px;
   margin: 8px 0;
 }
+@media (hover: hover) and (pointer: fine) {
 .tiles > a:hover,
 .fileline:hover {
   border-color: var(--green);
   color: var(--green);
+}
 }
 .fileline {
   display: grid;
@@ -303,16 +311,25 @@
 }
 .profileText li::marker,
 .profileText a,
-.byline .accountLabel a:hover,
 .tiles > div a,
 .inspector a:not(.btn) {
   color: var(--green);
 }
-.profileText a,
+@media (hover: hover) and (pointer: fine) {
+.byline .accountLabel a:hover {
+  color: var(--green);
+}
+}
+.profileText a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
 .inspector a:hover,
 .tiles > div a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
 }
 .detail #faq h3,
 .tiles > div {
@@ -378,11 +395,16 @@
   padding: 9px 10px;
   cursor: pointer;
 }
-.fieldChips button[aria-pressed="true"],
+.fieldChips button[aria-pressed="true"] {
+  color: var(--green);
+  border-color: var(--green);
+}
+@media (hover: hover) and (pointer: fine) {
 .mapButtons button:hover,
 .fieldChips button:hover {
   color: var(--green);
   border-color: var(--green);
+}
 }
 .fieldChips i {
   width: 9px;
@@ -444,10 +466,15 @@
 .constellation g[role="button"] {
   cursor: pointer;
 }
-.constellation g[role="button"]:hover .dot,
 .constellation g[role="button"]:focus .dot {
   stroke: currentColor;
   stroke-width: 3;
+}
+@media (hover: hover) and (pointer: fine) {
+.constellation g[role="button"]:hover .dot {
+  stroke: currentColor;
+  stroke-width: 3;
+}
 }
 [data-theme="light"] .constellation .dot {
   stroke: #183729;

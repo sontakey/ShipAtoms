@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { base, pageInfo } from "@/lib";
 import { Schema } from "@/components/Schema";
 import { Featured } from "@/components/Featured";
@@ -17,7 +18,7 @@ export default function Badges() {
         ]}
       />
       <small>Maintainer resources</small>
-      <h1>Project badges</h1>
+      <h1><Scene eager variant="banner" art="projects">Project badges</Scene></h1>
       <p>
         Find your build in the <a href="/directory">hardware directory</a>. Open
         “Featured on ShipAtoms” near the end of its project page and choose a

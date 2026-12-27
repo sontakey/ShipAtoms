@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { Groups } from "@/components/Connections";
@@ -20,7 +21,15 @@ export default async function Collection({ params }: Props) {
       <Schema path={"/collections/" + slug} />
       <div className="wrap unified">
         <a href="/collections">All collections</a>
-        <h1>{h.name}</h1>
+        <h1>
+          <Scene
+            eager
+            variant="banner"
+            art={slug === "stackchan" ? "featured-robots" : "collections"}
+          >
+            {h.name}
+          </Scene>
+        </h1>
         <p>{h.summary}</p>
         <h2>Where to start</h2>
         <p>{h.guide}</p>

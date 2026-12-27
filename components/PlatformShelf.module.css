@@ -50,9 +50,11 @@
 .plan svg {
   display: inline-block;
 }
+@media (hover: hover) and (pointer: fine) {
 .item:hover,
 .plan:hover {
   border-color: var(--green);
+}
 }
 @media (max-width: 980px) {
   .grid {

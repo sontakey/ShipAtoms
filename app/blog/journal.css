@@ -27,10 +27,17 @@
   border: 1px solid var(--line);
   border-radius: 30px;
 }
+.journal-filters button:is([aria-pressed="true"]) {
+  background: var(--selected);
+  border-color: var(--green);
+  color: var(--green);
+}
+@media (hover: hover) and (pointer: fine) {
 .journal-filters button:is([aria-pressed="true"], :hover) {
   background: var(--selected);
   border-color: var(--green);
   color: var(--green);
+}
 }
 .journal-filters span,
 .journal-byline {
@@ -46,7 +53,7 @@
   gap: 24px;
 }
 .journal-card,
-.journal-lead > picture img,
+.journal-lead > .scene img,
 .journal-photo,
 .journal-download {
   border: 1px solid var(--line);
@@ -58,12 +65,13 @@
   display: block;
   transition: border-color 0.17s;
 }
-.journal picture.plate {
+.journal .scene picture.plate {
+  height:100%;
   display: block;
   min-width: 0;
 }
-.journal-card > picture img,
-.journal-lead > picture img {
+.journal-card > .scene img,
+.journal-lead > .scene img {
   aspect-ratio: 1200/630;
   background: #050505;
   width: 100%;
@@ -72,11 +80,15 @@
 .journal-card > div {
   padding: 26px;
 }
+@media (hover: hover) and (pointer: fine) {
 .journal-card:hover {
   border-color: var(--green);
 }
-.journal-card:hover > picture img {
+}
+@media (hover: hover) and (pointer: fine) {
+.journal-card:hover > .scene img {
   filter: brightness(1.18);
+}
 }
 .journal-card .eyebrow {
   justify-content: space-between;
@@ -99,11 +111,11 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   align-items: center;
 }
-.featured > .journal-card:first-child > picture {
+.featured > .journal-card:first-child > .scene {
   order: 2;
   align-self: stretch;
 }
-.featured > .journal-card:first-child > picture img {
+.featured > .journal-card:first-child > .scene img {
   height: 100%;
   object-fit: contain;
 }
@@ -160,8 +172,10 @@
   line-height: 1.45;
   color: var(--dim);
 }
+@media (hover: hover) and (pointer: fine) {
 .journal-body li a:hover {
   color: var(--green);
+}
 }
 .journal-mobile {
   display: none;
@@ -290,10 +304,10 @@
     flex-direction: column;
     align-items: stretch;
   }
-  .featured > .journal-card:first-child > picture {
+  .featured > .journal-card:first-child > .scene {
     order: 0;
   }
-  .featured > .journal-card:first-child > picture img {
+  .featured > .journal-card:first-child > .scene img {
     height: auto;
   }
   .journal-rail {

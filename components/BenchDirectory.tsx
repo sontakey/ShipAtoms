@@ -1,4 +1,6 @@
 "use client";
+import { sceneFor } from "@/lib/sceneFor";
+import { Scene } from "@/components/Scene";
 import { useEffect, useState } from "react";
 import { Arrow } from "./Arrow";
 type Card = {
@@ -20,22 +22,30 @@ type Entry = Card & {
 };
 export function BenchCard({
   item: i,
+  position,
   priority = false,
 }: {
   item: Card;
+  position: number;
   priority?: boolean;
 }) {
   return (
     <a className="bc-link" href={i.href}>
-      {i.slug && (
-        <img
-          src={"/products/" + i.slug + ".webp"}
-          alt={i.alt}
-          loading={priority ? "eager" : "lazy"}
-          width={i.width}
-          height={i.height}
-        />
-      )}
+      <Scene
+        eager={priority}
+        variant={i.slug ? "frame" : "tile"}
+        art={sceneFor(i.href + " " + i.tag, position)}
+      >
+        {i.slug && (
+          <img
+            src={"/products/" + i.slug + ".webp"}
+            alt={i.alt}
+            loading={priority ? "eager" : "lazy"}
+            width={i.width}
+            height={i.height}
+          />
+        )}
+      </Scene>
       <small>{i.tag}</small>
       <h3>
         {i.name} <Arrow />
@@ -201,7 +211,7 @@ export default function Directory({
       <div className="bc-grid">
         {results.map((r, i) => (
           <article key={r.href}>
-            <BenchCard item={r} priority={i < 4} />
+            <BenchCard item={r} position={i} priority={i < 4} />
             {r.slug && (
               <button
                 aria-pressed={ids.includes(r.slug)}
