@@ -9,10 +9,32 @@ type Program = {
 };
 const programs: Record<string, Program> = {
   Waveshare: { manufacturerOnly: true, affiliate: null },
-  "Seeed Studio": { affiliate: null },
+  "Seeed Studio": {
+    affiliate(_, store) {
+      if (
+        store.origin !== "https://www.seeedstudio.com" ||
+        !/^\/[^/]+-p-\d+\.html$/.test(store.pathname)
+      )
+        return null;
+      store.searchParams.set("sensecap_affiliate", "laBHQ5v");
+      store.searchParams.set("referring_service", "link");
+      return store;
+    },
+  },
   M5Stack: { affiliate: null },
   Pimoroni: { affiliate: null },
-  SparkFun: { affiliate: null },
+  SparkFun: {
+    affiliate(_, store) {
+      // Only the verified SparkFun Original SKUs qualify.
+      if (
+        store.origin !== "https://www.sparkfun.com" ||
+        !["/products/17745", "/products/24870"].includes(store.pathname)
+      )
+        return null;
+      store.searchParams.set("affiliate_code", "elQKL74XBb");
+      return store;
+    },
+  },
   LILYGO: { affiliate: null },
 };
 const tag = "shvetasonta0d-20";
@@ -52,12 +74,11 @@ export function purchase(p: Product) {
     ? p.name
     : p.brand + " " + p.name;
   const asin = exact[p.slug];
-  const amazon =
-    direct || program?.manufacturerOnly
-      ? null
-      : asin
-        ? "https://www.amazon.com/dp/" + asin + "?tag=" + tag
-        : "https://www.amazon.com/s?" + new URLSearchParams({ k: model, tag });
+  const amazon = program?.manufacturerOnly
+    ? null
+    : asin
+      ? "https://www.amazon.com/dp/" + asin + "?tag=" + tag
+      : "https://www.amazon.com/s?" + new URLSearchParams({ k: model, tag });
   return {
     model,
     store: direct?.href ?? official,

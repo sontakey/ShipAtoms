@@ -23,7 +23,7 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts"
+    "test": "node --import tsx --test scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.0",
