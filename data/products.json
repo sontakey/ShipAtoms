@@ -8758,5 +8758,90 @@
   "schematicUrl": null,
   "setupUrl": null,
   "referenceNote": null
+ },
+ {
+  "slug": "m5stack-stackchan",
+  "name": "StackChan",
+  "brand": "M5Stack",
+  "platformSlug": "m5stack",
+  "category": "Desktop robot",
+  "chip": "ESP32-S3",
+  "cpu": "2 x Xtensa LX7, up to 240 MHz",
+  "ram": "512 KB SRAM",
+  "flash": "16 MB",
+  "psram": "8 MB Quad PSRAM",
+  "wireless": "2.4 GHz Wi-Fi (802.11 b/g/n), Bluetooth 5 LE, ESP-NOW remote control",
+  "usb": "USB-C power and data, USB CDC and full-speed OTG",
+  "gpioAndInterfaces": "Three Grove ports, GPIO, UART, I2C, microSD, infrared transmitter and receiver, ST25R3916 NFC and 12 WS2812C RGB LEDs",
+  "display": "2-inch 320 x 240 IPS LCD, ILI9342C or ILI9342E, FT6336U capacitive multi-touch",
+  "camera": "GC0308, 640 x 480 (0.3 MP)",
+  "audio": "Dual microphones through ES7210, AW88298 I2S amplifier and 1 W speaker",
+  "sensors": "LTR-553ALS-WA proximity and ambient light, BMI270 accelerometer and gyroscope, BMM150 magnetometer, Si12T three-zone touch panel",
+  "powerAndBattery": "USB-C, 550 mAh battery, AXP2101 power management and BM8563 real-time clock",
+  "dimensions": "61.5 x 70.5 x 54.0 mm, 187.2 g",
+  "frameworks": [
+   "ESP-IDF",
+   "Arduino",
+   "UiFlow2"
+  ],
+  "variants": "K151 assembled robot. Joystick remote optional.",
+  "officialUrl": "https://shop.m5stack.com/products/stackchan-kawaii-co-created-open-source-ai-desktop-robot",
+  "docsUrl": "https://docs.m5stack.com/en/StackChan",
+  "summary": "StackChan turns a CoreS3 into a desktop voice robot. Two feedback servos let the face pan continuously through 360 degrees and tilt through 90 degrees. The base can sense a tap even while the screen is busy drawing an expression.",
+  "vibeCodingNotes": "Start with a silent greeting. Read the proximity sensor, blink when a hand approaches and wait for it to leave before blinking again. Then add a short nod and play a recorded greeting through the speaker.",
+  "knownGotchas": "Keep the head clear during startup. Forcing a powered servo by hand can damage it. Keep magnets away from the compass when testing orientation.",
+  "compatibleSoftware": [
+   "espressif--esp-idf",
+   "m5stack--m5unified",
+   "m5stack--stackchan",
+   "m5stack--stackchan-bsp",
+   "stack-chan--stack-chan"
+  ],
+  "relatedProducts": [
+   "m5stack-cores3",
+   "m5stack-atom-echo",
+   "m5stack-cardputer",
+   "m5stack-atoms3"
+  ],
+  "relatedProjects": [
+   "m5stack--stackchan",
+   "stack-chan--stack-chan",
+   "78--xiaozhi-esp32",
+   "xinnan-tech--xiaozhi-esp32-server",
+   "esphome--home-assistant-voice-pe"
+  ],
+  "faqs": [
+   {
+    "question": "Is this the original DIY Stack-chan?",
+    "answer": "M5Stack ships the K151 assembled. Shinya Ishikawa’s community project publishes case designs, schematics and alternative firmware. Its current CoreS3 target also supports this retail robot. Check the controller and servos separately for a home-built unit."
+   },
+   {
+    "question": "How do I build and flash the M5Stack robot firmware?",
+    "answer": "Clone m5stack/StackChan and open the firmware directory in an ESP-IDF 6.1 shell. Run python3 ./fetch_repos.py, then idf.py build. Connect the robot with a USB-C data cable and run idf.py flash. The remote directory builds software for the joystick. Public builds have limited StackChan World support."
+   },
+   {
+    "question": "Can I try JavaScript MODs and return to the factory software?",
+    "answer": "Open the community web installer in Chrome or Edge and select M5StackChan CoreS3. This replaces the factory firmware. To go back, follow the M5Stack documentation for restoring StackChan with M5Burner."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_04.webp",
+   "author": "M5Stack / EDY",
+   "license": "Reuse terms unspecified, background removed",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-27",
+   "width": 757,
+   "height": 846,
+   "alt": "M5Stack StackChan K151 showing the CoreS3 face and pivoting base",
+   "path": "/products/m5stack-stackchan.webp",
+   "sha256": "e5552cee1134e34b20692c57905a5bfcdf50192446d1d0fe08346b739834b58f"
+  },
+  "pinSource": null,
+  "buildTarget": "ESP-IDF 6.1, esp32s3, m5stack/StackChan firmware directory",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://stack-chan.github.io/stack-chan/web/flash/",
+  "referenceNote": "These specifications cover the assembled K151. The related voice projects illustrate other ways to handle speech and require their own hardware or integration work."
  }
 ]
