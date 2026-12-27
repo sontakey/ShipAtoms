@@ -1,3 +1,5 @@
+import Studio from "./Studio";
+import { exhibits, exhibitIndex } from "@/lib/showcases";
 import { Purchase } from "./Purchase";
 import { base, index, pageInfo } from "@/lib";
 import {
@@ -83,6 +85,11 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
         <a href="/">Home</a> / {title}
       </nav>
       <h1>{title}</h1>
+      {hardware && (
+        <>
+          <a href="/showcase">Explore the 3D showcase</a> ·{" "}
+        </>
+      )}
       <a href="/catalog">Search the unified catalog</a>
       {hardware ? (
         <p>
@@ -143,6 +150,8 @@ function Links({ ids }: { ids: string[] }) {
   );
 }
 export function ProductPage({ p }: { p: Product }) {
+  const model = exhibitIndex(p.slug),
+    exhibit = exhibits[model];
   const path = productPath(p),
     src = p.image.path,
     im = p.image,
@@ -185,7 +194,13 @@ export function ProductPage({ p }: { p: Product }) {
         <a href="/">Home</a> / <a href="/products">Products</a> / {p.name}
       </nav>
       <div
-        className={p.collection === "microduck" ? "bc-hero duckArt" : "bc-hero"}
+        className={
+          p.collection === "microduck"
+            ? "bc-hero duckArt"
+            : exhibit
+              ? "bc-hero sa-product"
+              : "bc-hero"
+        }
       >
         <div>
           <small>
@@ -231,13 +246,17 @@ export function ProductPage({ p }: { p: Product }) {
           </div>
         </div>
         <figure>
-          <img
-            src={src}
-            width={im.width}
-            height={im.height}
-            alt={im.alt}
-            fetchPriority="high"
-          />
+          {exhibit ? (
+            <Studio product={model} />
+          ) : (
+            <img
+              src={src}
+              width={im.width}
+              height={im.height}
+              alt={im.alt}
+              fetchPriority="high"
+            />
+          )}
           <figcaption>
             <a
               href={p.collection === "microduck" ? "/microduck" : im.sourceUrl}
@@ -254,6 +273,66 @@ export function ProductPage({ p }: { p: Product }) {
           </figcaption>
         </figure>
       </div>
+      {exhibit && (
+        <>
+          <div className="sa-facts">
+            <strong>{p.chip}</strong>
+            <span>{p.flash}</span>
+            <span>{p.wireless}</span>
+          </div>
+          <h2>Why hackers love it</h2>
+          <p>{exhibit.story}</p>
+          <div className="pills">
+            <a href="/showcase">3D showcase</a>
+            <a href={"/catalog?q=" + encodeURIComponent(exhibit.name)}>
+              Search catalog
+            </a>
+            <a
+              href={
+                "/collections" +
+                (model === 0
+                  ? "/stackchan"
+                  : model === 2
+                    ? "/cardputer"
+                    : p.chip.includes("ESP32-S3")
+                      ? "/esp32-s3"
+                      : "")
+              }
+            >
+              Device collections
+            </a>
+          </div>
+        </>
+      )}
+      {exhibit && (
+        <div className="sa-starters">
+          <h2>Starter builds</h2>
+          <div className="pills">
+            {p.relatedProjects
+              .slice(0, 3)
+              .map((slug) => projects.find((r) => r.slug === slug))
+              .map(
+                (r) =>
+                  r && (
+                    <a key={r.slug} href={"/projects/" + r.slug}>
+                      {r.repo}
+                    </a>
+                  ),
+              )}
+            {p.compatibleSoftware
+              .slice(0, 2)
+              .map((slug) => software.find((r) => r.slug === slug))
+              .map(
+                (r) =>
+                  r && (
+                    <a key={r.slug} href={repoPath(r)}>
+                      {r.repo}
+                    </a>
+                  ),
+              )}
+          </div>
+        </div>
+      )}
       {p.collection === "microduck" ? (
         p.slug === "pollen-robotics-microduck" && (
           <div className="pills">

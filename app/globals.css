@@ -1890,3 +1890,27 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
   a.duckArt { transition: transform .21s ease-out, box-shadow .21s; }
   a.duckArt:hover { transform: translateY(-2px); box-shadow: 0 5px 20px #15803d20; }
 }
+.sa-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(22px, 4vw, 64px);
+  gap: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(90deg, #101a17f7, #101a1799), url(/showcase/backdrops/studio-hero.webp) center/cover;
+}
+[data-theme="light"] .sa-callout {
+  background-image: linear-gradient(90deg, #f7faf4fa, #f7faf488), url(/showcase/backdrops/studio-hero.webp);
+}
+.sa-callout h2 {
+  font-size: clamp(30px, 4vw, 64px);
+  margin: 16px 0;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .sa-callout, .sa-callout img {
+    transition: transform 360ms cubic-bezier(.2, 1.4, .45, 1), border-color 200ms;
+  }
+  .sa-callout:hover { transform: translateY(-2px); border-color: #15803d; }
+  .sa-callout:hover img { transform: translateY(-4px) rotate(-2deg); }
+}

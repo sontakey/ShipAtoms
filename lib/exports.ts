@@ -1,3 +1,4 @@
+import { exhibits } from "./showcases";
 import {
   products,
   software,
@@ -44,6 +45,8 @@ export function digest(full: boolean) {
     "> ShipAtoms is a hardware reference by Sameer Sontakey. It connects code-first electronics and mechanical design to fabrication through project records, calculators and manufacturer specifications.",
     "",
     "## Start here",
+    "- Interactive 3D hardware showcase: " + base + "/showcase",
+    ...exhibits.map(e => "- " + e.name + " in 3D: " + base + "/products/" + e.slug),
     "- Read-only MCP (POST JSON-RPC, GET discovery): " + base + "/api/mcp",
     "- Board AGENTS.md (replace [slug] with product slug): " +
       base +
