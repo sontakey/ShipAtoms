@@ -46,7 +46,7 @@ function flat(canvas: HTMLCanvasElement) {
         cb = Math.cos(f.pitch);
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#76ff71";
+      ctx.fillStyle = f.light ? "#057e57" : "#76ff71";
 
       if (f.hero) {
         const { weights, x, y, strength, wave } = f.hero;
@@ -99,6 +99,7 @@ function flat(canvas: HTMLCanvasElement) {
           );
         }
       }
+      if (f.light) return;
       ctx.globalCompositeOperation = "source-atop";
       ctx.fillStyle = mask;
       ctx.globalAlpha = 1;
@@ -214,7 +215,7 @@ async function create(
     const canvas = surface();
     if (
       forceWebGL &&
-      !canvas.getContext("webgl2", { alpha: true, antialias: false })
+      !canvas.getContext("webgl2", { alpha: true, antialias: true })
     )
       continue;
     try {
@@ -301,6 +302,7 @@ export async function mount(
     id = 0;
     if (!visible || document.visibilityState === "hidden" || signal.aborted)
       return;
+    f.light = document.documentElement.dataset.theme === "light";
     const fallback = canvas.dataset.renderer === "Canvas2D";
     if (fallback && f.hero && last && now - last < 40) {
       draw();
@@ -311,7 +313,7 @@ export async function mount(
     const still = s.pause || s.drag || (pipeline && fallback);
     if (!still) angle += dt * 0.00027;
     f.yaw = s.yaw + Math.sin(angle) * 0.32;
-    f.pitch = s.pitch;
+    f.pitch = s.pitch - (f.light && f.hero ? 0.095 : 0);
     if (f.hero) {
       if (!still) elapsed = (elapsed + dt) % 20000;
       // Hold for three seconds, then ease for two, including fab back to PCB.
@@ -389,12 +391,18 @@ export async function mount(
     draw();
   });
   s.draw = draw;
+  const theme = new MutationObserver(draw);
+  theme.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
   visibility.observe(host);
   size.observe(host);
   document.addEventListener("visibilitychange", resume, { signal });
   signal.addEventListener(
     "abort",
     () => {
+      theme.disconnect();
       visibility.disconnect();
       size.disconnect();
       cancelAnimationFrame(id);

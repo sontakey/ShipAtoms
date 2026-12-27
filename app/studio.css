@@ -752,14 +752,21 @@ html[data-theme] .calculator .fabrows .caution,
 }
 
 [data-theme="light"] main .viewer {
-  background: #fff;
-  border-color: var(--line);
+  background: radial-gradient(ellipse at 50% 30%, #fff, #eef4f1);
+  border-color: #dce6e0;
 }
 [data-theme="light"] main .viewer .figure,
 [data-theme="light"] main .viewer .hint {
   color: #374151;
 }
-/* Darken the transparent phosphor layer without rebuilding the GPU scene. */
-[data-theme="light"] main .viewer canvas {
-  filter: brightness(0.38);
+[data-theme="light"] main .viewer:before {
+  inset: 0;
+  background: radial-gradient(
+    ellipse min(42%, 240px) 10% at 50% 87%,
+    #153b3040,
+    transparent
+  );
+}
+[data-theme="light"] main .viewer:after {
+  opacity: 0.38;
 }

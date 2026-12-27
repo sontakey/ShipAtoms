@@ -179,7 +179,7 @@ async function run(theme) {
         if (await menu.isVisible()) {
           await menu.tap();
           await page.locator("nav button").last().tap();
-          await page.locator('nav a[href="/blog"]').waitFor();
+          await page.locator('nav.expanded a[href="/blog"]').waitFor();
           if (
             (await page.evaluate(() => document.documentElement.scrollWidth)) >
             width
