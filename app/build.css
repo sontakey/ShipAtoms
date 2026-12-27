@@ -245,6 +245,13 @@
   gap: 22px;
   overflow-wrap: anywhere;
 }
+.accountLabel {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
 .byline {
   padding: 24px 0;
   border-top: 1px solid var(--line);
@@ -296,7 +303,7 @@
 }
 .profileText li::marker,
 .profileText a,
-.byline h3 a:hover,
+.byline .accountLabel a:hover,
 .tiles > div a,
 .inspector a:not(.btn) {
   color: var(--green);
@@ -497,7 +504,10 @@
   .makers .mapTitle {
     display: block;
   }
-  .mapTitle p {
+  .makers .mapTitle p {
+    /* Avoid a font swap rewrapping the narrow intro and moving the entire map. */
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
     margin-top: 12px;
   }
   .mapControls input {
@@ -511,6 +521,7 @@
     overflow: auto;
   }
   .fieldChips button {
+    line-height: 1.25;
     white-space: nowrap;
   }
   .atlas {

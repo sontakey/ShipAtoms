@@ -609,11 +609,11 @@ export function Project({ slug }: { slug: string }) {
         <Avatar name={account.name} url={account.avatar_url} />
         <div>
           <small>{account.field}</small>
-          <h3>
+          <div className="accountLabel">
             <a href={account.href}>
               {account.name} · @{account.login}
             </a>
-          </h3>
+          </div>
           {account.bio && <p>{account.bio}</p>}
         </div>
         <div className="actions">

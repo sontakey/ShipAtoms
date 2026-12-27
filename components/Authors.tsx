@@ -48,7 +48,7 @@ export function Authors({ slug }: { slug?: string }) {
               {a.org ? "Organization" : "Individual"} · {a.field}
             </small>
             <h1>{a.name}</h1>
-            <h3>@{a.login}</h3>
+            <div className="accountLabel">@{a.login}</div>
             {a.bio && <p>{a.bio}</p>}
             <p>{[a.location, a.company].filter(Boolean).join(" · ")}</p>
             <div className="actions">
