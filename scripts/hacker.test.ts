@@ -156,6 +156,9 @@ test("Every project has a sourced pack and partial packs omit commands", async (
     assert.equal(response.status, 200);
     const body = await response.text();
     assert.ok(body.includes(p.url));
+    assert.ok(body.includes("https://shipatoms.com/projects/" + p.slug));
+    assert.ok(body.includes("Catalog license: " + p.license));
+    assert.ok(body.includes(p.summary));
     if (body.includes("Automatically generated")) {
       assert.doesNotMatch(body, /```|GPIO\s*\d/);
       assert.match(body, /unknown/);
@@ -168,9 +171,10 @@ test("Read-only project discovery and Markdown agree with HTTP", async () => {
     (await (await request("tools/call", { name, arguments: args })).json())
       .result;
   const rows = JSON.parse(
-    (await call("search_projects", { checkedOnly: true })).content[0].text,
+    (await call("search_projects", { checkedOnly: true, limit: 50 })).content[0]
+      .text,
   );
-  assert.ok(rows.length >= 5);
+  assert.ok(rows.length >= 24);
   for (const [slug, signal] of [
     ["m5stack--stackchan", "TX 6, RX 7"],
     ["pollen-robotics--microduck", "8 = TX, 10 = RX"],
@@ -187,4 +191,34 @@ test("Read-only project discovery and Markdown agree with HTTP", async () => {
     (await call("get_project_context", { slug: "missing" })).isError,
     true,
   );
+});
+test("Project variants and approval boundaries stay separate", async () => {
+  const body = async (slug: string) => (await readPack(slug)).text();
+  const duck = await body("pollen-robotics--microduck");
+  for (const token of [
+    "scripts/duck-sim status",
+    "uvx duckctl --name NAME info",
+    "robotctl health",
+    "Blank prototype only",
+  ])
+    assert.ok(duck.includes(token));
+  assert.match(
+    await body("m5stack--stackchan"),
+    /explicit user approval.*idf.py flash/,
+  );
+  const community = await body("stack-chan--stack-chan");
+  assert.match(community, /replaces M5Stack factory firmware/);
+  assert.doesNotMatch(community, /idf.py flash/);
+  assert.match(
+    await body("pollen-robotics--microduck_rl"),
+    /software\/pollen-robotics--microduck_rl/,
+  );
+  const partial = await body("ruvnet--ruview");
+  for (const label of [
+    "Hardware requirements",
+    "Prerequisites",
+    "Setup notes",
+    "Limitations",
+  ])
+    assert.ok(partial.includes(label));
 });

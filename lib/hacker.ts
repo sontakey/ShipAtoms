@@ -1,5 +1,8 @@
-import projects from "@/data/projects.json";
-import { projectContext, projectInfo } from "./buildPacks";
+import {
+  packProjects as projects,
+  projectContext,
+  projectInfo,
+} from "./buildPacks";
 import products from "@/data/products.json";
 import software from "@/data/software.json";
 import trends from "@/data/trends.json";

@@ -5,6 +5,7 @@ export const metadata = pageInfo("/flash");
 export default function Page() {
   return (
     <Hub path="/flash">
+      <a href="/build-packs">Browse project build packs</a>
       <Flash />
     </Hub>
   );

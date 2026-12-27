@@ -7,6 +7,7 @@ import {
   CardGrid,
   SectionHeading,
 } from "@/components/LibraryKit";
+import { BuildPack } from "./BuildPack";
 import { ContextBar } from "./Copy";
 import { DetailIntro, PageHero, Breadcrumb } from "@/components/PageKit";
 import HardwareModelViewer from "./HardwareModelViewer";
@@ -352,6 +353,7 @@ export function ProductPage({ p }: { p: Product }) {
               <p>{p.knownGotchas}</p>
             </Panel>
             <ContextBar slug={p.slug} />
+            {p.slug === "m5stack-stackchan" && <a href="/build-packs?q=stack">Compare StackChan build packs</a>}
           </>
         }
       >
@@ -440,6 +442,7 @@ export function RepoPage({ s }: { s: Repo }) {
           <a href={s.homepage}>Project site</a>
         )}
       </div>
+      {s.slug === "pollen-robotics--microduck_rl" && <BuildPack slug={s.slug} />}
       <DetailLayout
         aside={
           <Panel title="Repository snapshot">

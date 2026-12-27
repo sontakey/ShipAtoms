@@ -207,6 +207,12 @@ export const pages = [
     section: "platforms",
   })),
   {
+    name: "Project build packs",
+    href: "/build-packs",
+    summary: "Find a project, inspect its wiring notes and copy a prompt for Cursor or Claude. Device filters use catalog links. Checked packs cite upstream documentation. Partial packs need further verification.",
+    section: "static",
+  },
+  {
     name: "What can I build with what I own?",
     href: "/build-finder",
     summary: "Pick the boards and sensors on your bench. Find a first experiment, check the wiring and see what you can try with one more part.",
