@@ -76,11 +76,11 @@ A local report and a supplier quote can look identical in a chat transcript. Ins
 
 The PrusaSlicer beta release notes say the server starts disabled, accepts local connections only and requires an API key by default. Check the notes for your version before relying on those defaults. Keep credentials out of project notes. Use a separate test profile and inspect the slice preview before you consider any physical run.
 
-A [fab MCP](/glossary/fab-mcp) can put an external service one decision away from a local design. Review the [factory interface guide](/guides/fab-mcps-and-apis) before choosing a server from the [fab MCP directory](/fab-mcps). Ask who receives the geometry and whether you have permission to share it. A cart is already further along than an estimate on paper. Keep payment details outside the agent’s workspace.
+A [fab MCP](/glossary/fab-mcp) can put an external service one decision away from a local design. Review the [factory interface guide](/guides/fab-mcps-and-apis) before choosing a server from the [fab MCP directory](/fab-mcps). Ask who receives the geometry and whether you have permission to share it. A cart is already further along than an estimate on paper. Keep payment details outside the agent’s workspace. For [a device an agent can operate](/blog/agent-native-hardware#permissions), set a separate limit on the physical action itself.
 
 ## handoff | What should a hardware agent leave for the next person?
 
-Keep a small handoff note beside the review reports. Include the source revision, the last netlist export and the exact operations you approved. Name the remaining disagreement in plain language. “J2 pin one appears on the wrong end when viewed from the cable side” tells the reviewer where to look.
+Keep a small handoff note beside the review reports. Include the source revision, the last netlist export and the exact operations you approved. If several tools share the job, assign [a separate output to each design role](/blog/ai-agents-for-hardware-design#roles). Name the remaining disagreement in plain language. “J2 pin one appears on the wrong end when viewed from the cable side” tells the reviewer where to look.
 
 For a first trial, judge the tool by how quickly another person can reproduce the answer after closing the chat. If they can open the same drawing, follow a named net and spot the swapped pair, you have a useful review aid. If the only surviving evidence is a confident paragraph, repeat the exercise with a narrower question.
 

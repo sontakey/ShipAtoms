@@ -59,7 +59,7 @@ For a discontinued plastic cover, measure the intact mating object first. Use th
 
 Put the scan and the rebuilt solid in one coordinate system. Align them using the mounting interface rather than a visual best fit across every surface. Inspect a section through each feature that has to mate. If most of the decorative surface agrees but the screw hole is displaced, preserve the screw location and investigate the decoration separately.
 
-Keep this exercise to noncritical parts. A scan of a cracked structural piece does not establish the original material, loading conditions or fatigue life. A visual match is insufficient evidence for a safety-related replacement.
+Keep this exercise to noncritical parts. A scan of a cracked structural piece does not establish the original material, loading conditions or fatigue life. A visual match is insufficient evidence for a safety-related replacement. Use the [replacement part scorecard](/blog/3d-printed-replacement-parts#score) to decide whether to pursue a missing piece at all.
 
 ## assembly | How can I catch a correct part in the wrong place?
 
@@ -73,7 +73,7 @@ Print a narrow slice around the cable entry before committing to a whole shell. 
 
 Keep the editable source and the parameter values that generated this variant. Store the delivered STEP or mesh alongside a short note identifying the rail and cable you checked. Include the measurement that failed on the preceding version. That note tells the next person which constraint is easiest to break.
 
-For repeat orders, assign each variant a stable identifier. A filename such as wide-final leaves no reliable way to decide whether an earlier customer received a revised mounting offset. Try rebuilding an old variant after changing the defaults. If it changes silently, your archive still lacks a dependency.
+For repeat orders, assign each variant a stable identifier. A filename such as wide-final leaves no reliable way to decide whether an earlier customer received a revised mounting offset. Try rebuilding an old variant after changing the defaults. If it changes silently, your archive still lacks a dependency. Run the [custom order rehearsal](/blog/print-on-demand-3d-printing#repeats) before accepting a batch. For a [startup selling the finished part](/blog/ai-hardware-startup-after-cheap-design#reuse), record which supplier changes would invalidate a previous fit check.
 
 ## faq | Frequently asked questions
 

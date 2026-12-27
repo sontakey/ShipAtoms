@@ -77,7 +77,7 @@ Keep this first project informational. Switching a lamp wired to mains or moving
 
 ## next | Which ESP32 project ideas use the same button circuit?
 
-Try displaying a single word in another room. Look at the [Cheap Yellow Display project](/projects/witnessmenow--esp32-cheap-yellow-display) and its [community documentation](@screen) before choosing a board. The display, touch controller and backlight introduce separate checks. Draw a fixed label first. Only connect it to live data after the label is readable.
+Try displaying a single word in another room. Look at the [Cheap Yellow Display project](/projects/witnessmenow--esp32-cheap-yellow-display) and its [community documentation](@screen) before choosing a board. The display, touch controller and backlight introduce separate checks. Draw a fixed label first. Only connect it to live data after the label is readable. If an assistant will read the button, decide [how it should report a stale observation](/blog/agent-native-hardware#time) before connecting it.
 
 For a different route, try an [ESPHome Bluetooth proxy](/blog/esp32-home-assistant-projects). It changes the radio path without requiring a new display. Keep the original desk node intact while testing the proxy if you need it as a control.
 

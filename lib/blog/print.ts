@@ -65,11 +65,11 @@ Let the part cool and remove it according to the printer instructions. Check whe
 
 Use the [3D printing tolerance chart](/charts/3d-print-tolerance-chart) to understand the difference between a percentage and a minimum allowance. Under the cited desktop FDM example, a hypothetical 40 mm feature gives 0.2 mm when multiplied by 0.5%. The published lower limit is larger, so the reference band is ±0.5 mm. That arithmetic does not predict which direction your particular hole will shift.
 
-If the tray has to slide into a shelf, print the mating edge as a short sample. Keep the orientation and wall settings consistent with the final design. Mark the revision directly on a bag or label. Try the actual shelf rather than treating a nominal drawing as proof of a sliding fit.
+If the tray has to slide into a shelf, print the mating edge as a short sample. Keep the orientation and wall settings consistent with the final design. Mark the revision directly on a bag or label. Try the actual shelf rather than treating a nominal drawing as proof of a sliding fit. With [a replacement part](/blog/3d-printed-replacement-parts#clearance), also try the loosest mating edge you intend to support.
 
 ## next | What is a good second print?
 
-Change the most annoying thing about the first tray. A finger scoop may be more useful than a bigger tray. Keep the base fixed while you change the scoop and compare both parts with the same handful of screws. A repeatable little improvement is a good introduction to [parametric design](/blog/text-to-cad).
+Change the most annoying thing about the first tray. A finger scoop may be more useful than a bigger tray. Keep the base fixed while you change the scoop and compare both parts with the same handful of screws. A repeatable little improvement is a good introduction to [parametric design](/blog/text-to-cad). If you offer [custom trays on demand](/blog/print-on-demand-3d-printing), check how many compartments still fit at the smallest width.
 
 For a more demanding project, browse the [additive manufacturing library](/additive-manufacturing). The [BoxTurtle repository](/projects/armoredturtle--boxturtle) shows how printed parts become components of a larger mechanism. Read its assembly material before choosing an individual part to study. You can practice interpreting the files without committing to an entire machine.
 

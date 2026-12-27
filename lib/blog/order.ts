@@ -23,7 +23,7 @@ Check [JLCPCB’s Gerber preparation guide](@gerber). Save the board revision an
 
 A [Gerber file](/glossary/gerbers) describes an image for a manufacturing layer. Your CAD project contains additional information that a plot may leave behind. Keep the original project in your archive. Give the manufacturer a deliberately assembled fabrication package, without earlier exports or unrelated drafts.
 
-Read [JLCPCB’s ordering instructions](@instructions) before relying on a note in the ZIP. The company says that if both native PCB files and Gerbers appear in the archive it follows the Gerbers. It also warns that attached descriptions and other documents can be disregarded. Fix the manufacturing data itself and verify any special handling through the applicable ordering option.
+Read [JLCPCB’s ordering instructions](@instructions) before relying on a note in the ZIP. The company says that if both native PCB files and Gerbers appear in the archive it follows the Gerbers. It also warns that attached descriptions and other documents can be disregarded. Fix the manufacturing data itself and verify any special handling through the applicable ordering option. For [agent-prepared manufacturing files](/blog/ai-agents-for-hardware-design#handoff), tie approval to the exact archive the reviewer opened.
 
 Open the exported package in a separate viewer. Hide the copper and inspect the outline first. Can you see the intended internal cutouts? Turn on the drill data. Do the mounting holes align with the outline? Add one copper layer at a time and inspect the smallest pads. Check the mask openings around connector pads. Finally read the legend from the side where it should appear.
 
@@ -61,7 +61,7 @@ Inspect the [assembly preview](@jprod) with the original part drawings open. Sta
 
 Open the saved line item again. Compare the file revision, selected options and quantity with the release note. For assembly, check component substitutions and parts marked unavailable. If you change a footprint, regenerate the entire package and repeat the comparison. Do not keep a convenient old placement file.
 
-Compare the actual delivered cost for your destination, including the quoted shipping option and any charges you will bear. Keep fabrication time distinct from transit. The [JLCPCB and PCBWay comparison](/compare/jlcpcb-vs-pcbway) gives you a second set of questions if a different process matters more than the initial quote.
+Compare the actual delivered cost for your destination, including the quoted shipping option and any charges you will bear. Keep fabrication time distinct from transit. If a custom case ships separately, check [who inspects the printed order](/blog/print-on-demand-3d-printing#supplier) before promising a date for the complete kit. The [JLCPCB and PCBWay comparison](/compare/jlcpcb-vs-pcbway) gives you a second set of questions if a different process matters more than the initial quote.
 
 To compare offers, freeze the file revision and the assembly list. Copy the same order quantity and shipping destination into your comparison notes. Check whether either proposal covers bare boards only. A missing assembly line can look like a large saving until you include the parts and the time to fit them.
 

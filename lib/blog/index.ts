@@ -12,8 +12,38 @@ import cad from "./cad";
 import print from "./print";
 import shell from "./shell";
 import agent from "./agent";
+import proof from "./proof";
+import demand from "./demand";
+import repair from "./repair";
+import release from "./release";
+import device from "./device";
+import directory from "./entities.json";
+
+type Entity = {
+  name: string;
+  category: string;
+  type: string;
+  officialUrl: string;
+  repositoryUrl?: string;
+  projectSlug?: string;
+  siteSlug?: string;
+};
+const entities: Record<string, Entity> = directory.entities;
+const roles: Record<string, Record<string, string>> = directory.posts;
+function references(slug: string) {
+  return Object.entries(roles[slug] ?? {}).map(([id, role]) => {
+    const entity = entities[id];
+    if (!entity) throw Error("Unknown blog entity " + id);
+    return { ...entity, id, role };
+  });
+}
 
 const drafts: Record<string, string> = {
+  proof,
+  demand,
+  repair,
+  release,
+  device,
   idea,
   first,
   home,
@@ -89,6 +119,7 @@ export const posts = meta.map((p) => {
   return {
     ...p,
     ...parse(drafts[p.id]),
+    entities: references(p.slug),
     href: "/blog/" + p.slug,
     hero: "/blog/" + p.slug + ".webp",
     md: "/blog/markdown/" + p.slug + ".md",
@@ -139,6 +170,31 @@ export function markdown(p: Post, base: string) {
         );
       } else lines.push(block);
     }
+  }
+  if (p.entities.length) {
+    lines.push(
+      "## Tools and sources",
+      p.entities
+        .map((item) => {
+          const links = [];
+          if (item.repositoryUrl && item.repositoryUrl !== item.officialUrl)
+            links.push("[Repository](" + item.repositoryUrl + ")");
+          if (item.projectSlug)
+            links.push("[Project](/projects/" + item.projectSlug + ")");
+          return [
+            "- [" +
+              item.name +
+              "](" +
+              item.officialUrl +
+              ") (" +
+              item.category +
+              ")",
+            item.role,
+            ...links,
+          ].join(" ");
+        })
+        .join("\n"),
+    );
   }
   lines.push(
     "[" + p.label + "](" + p.cta + ")",

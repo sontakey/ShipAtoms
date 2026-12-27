@@ -80,7 +80,7 @@ Export the correct revision’s [Gerber layers](/glossary/gerbers) and drill fil
 
 If you eventually obtain an unpowered bare board, use a meter in continuity mode according to its instructions. First check that touching the probes together gives the expected response. For each J1 contact, test every J2 contact, including the ones that should be isolated. The proposed map gives four rows of four tests, with one expected connection per row. Also check for shorts within each row of contacts.
 
-A good handoff is a folder another person can review without your chat history. Include the original map, the reports, the footprint evidence and the result of the negative control. If the connector is still provisional, label it a practice project. That is a successful end to a first board exercise.
+A good handoff is a folder another person can review without your chat history. Include the original map, the reports, the footprint evidence and the result of the negative control. When [an agent drafts a revision](/blog/ai-agents-for-hardware-design#authority), give it a read-only copy of the map so a patch cannot change both sides of the comparison. If the connector is still provisional, label it a practice project. That is a successful end to a first board exercise.
 
 ## faq | Frequently asked questions
 

@@ -7,7 +7,13 @@ const site = "https://shipatoms.com";
 const dir = "verification/blog/";
 const json = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const meta = json("lib/blog/meta.json");
-assert.equal(meta.length, 10);
+assert.equal(meta.length, 15);
+assert.equal(new Set(meta.map((p) => p.slug)).size, meta.length);
+fs.mkdirSync(dir, { recursive: true });
+const directory = json("lib/blog/entities.json");
+const additions = Object.keys(directory.posts);
+assert.equal(additions.length, 5);
+for (const slug of additions) assert.ok(meta.some((p) => p.slug === slug));
 const result = {
   pages: [],
   metrics: [],
@@ -36,9 +42,39 @@ for (const data of [feed, map, html, index, full, search])
     data,
     /growth-plan-3-months|blog-keyword-map|\/Users\/anton|\.cache\/blog/,
   );
+assert.deepEqual(
+  JSON.parse(await get("/blog/downloads/article-entities.json")),
+  directory,
+);
+const snapshot = JSON.parse(
+  await get("/blog/downloads/catalog-2026-12-25.json"),
+);
+const ids = new Set(snapshot.repositories);
+assert.equal(ids.size, 357);
+assert.equal(new Set(snapshot.designTools).size, 46);
+assert.ok(snapshot.designTools.every((id) => ids.has(id)));
+const formats = { step: 0, stl: 0, both: 0 };
+for (const [id, record] of Object.entries(snapshot.evidence)) {
+  assert.ok(ids.has(id) && record.commit && record.license);
+  const step = record.files.some((f) => /\.ste?p$/i.test(f));
+  const stl = record.files.some((f) => /\.stl$/i.test(f));
+  assert.ok(step || stl);
+  formats[step && stl ? "both" : step ? "step" : "stl"]++;
+}
+assert.deepEqual(formats, { step: 3, stl: 5, both: 5 });
 const stats = JSON.parse(await get("/blog/downloads/catalog-stats.json"));
 const repos = json("data/projects.json"),
   evidence = json("data/evidence.json");
+const sites = json("data/sites.json");
+for (const item of Object.values(directory.entities)) {
+  if (item.siteSlug) assert.ok(sites.some(([slug]) => slug === item.siteSlug));
+  if (item.projectSlug)
+    assert.equal(
+      repos.find((r) => r.slug === item.projectSlug)?.url.toLowerCase(),
+      item.repositoryUrl.toLowerCase(),
+      item.name,
+    );
+}
 assert.equal(stats.stats[0].value, repos.length);
 assert.equal(
   stats.stats
@@ -80,9 +116,9 @@ const browser = await chromium.launch({
 });
 async function run(width, theme) {
   const page = await browser.newPage({
-    viewport: { width, height: width === 390 ? 844 : 960 },
-    isMobile: width === 390,
-    hasTouch: width === 390,
+    viewport: { width, height: width <= 390 ? 844 : 960 },
+    isMobile: width <= 390,
+    hasTouch: width <= 390,
     deviceScaleFactor: 1,
   });
   page.setDefaultTimeout(8000);
@@ -183,6 +219,10 @@ async function run(width, theme) {
         assert.ok(article[field]);
       assert.equal(article.headline, row.h1);
       assert.equal(row.title, p.title);
+      assert.equal(
+        await page.locator('link[rel="canonical"]').getAttribute("href"),
+        site + path,
+      );
       assert.equal(row.description, p.description);
       assert.equal(row.hero, site + path + ".webp");
       assert.ok(faq.mainEntity.length >= 3 && faq.mainEntity.length <= 6);
@@ -191,6 +231,41 @@ async function run(width, theme) {
         JSON.stringify(row),
       );
       assert.ok(await page.locator(".journal-photo img").count());
+      for (const q of faq.mainEntity) {
+        const visible = page
+          .locator("#faq-section")
+          .getByRole("heading", { name: q.name, exact: true });
+        assert.equal(
+          await visible.locator("..").locator("p").textContent(),
+          q.acceptedAnswer.text,
+        );
+      }
+      if (additions.includes(p.slug)) {
+        assert.ok(row.words >= 1200 && row.words <= 1800, path);
+        const roles = directory.posts[p.slug];
+        assert.equal(
+          await page.locator(".journal-sources dt").count(),
+          Object.keys(roles).length,
+        );
+        for (const [id, role] of Object.entries(roles)) {
+          const entry = page.locator("#entity-" + id);
+          assert.equal(
+            await entry.locator("dt a").getAttribute("href"),
+            directory.entities[id].officialUrl,
+          );
+          assert.ok((await entry.textContent()).includes(role));
+        }
+        const overflow = await page
+          .locator(
+            "article .tablewrap, .journal-sources, article picture, .journal-photo",
+          )
+          .evaluateAll((items) =>
+            items
+              .filter((e) => e.scrollWidth > e.clientWidth + 1)
+              .map((e) => e.className),
+          );
+        assert.deepEqual(overflow, [], path);
+      }
       if (width === 1440 && theme === "dark")
         result.metrics.push({ path, ...row, faqs: faq.mainEntity.length });
     }
@@ -199,9 +274,12 @@ async function run(width, theme) {
       await page.screenshot({ path: dir + file, animations: "disabled" });
       result.screens.push(file);
     };
-    if (["index", "idea", "first", "order", "shell", "agent"].includes(p.id)) {
+    if (
+      additions.includes(p.slug) ||
+      ["index", "idea", "first", "order", "shell", "agent"].includes(p.id)
+    ) {
       await shot(p.id);
-      if (width === 1440 || p.id === "idea") {
+      if (width === 1440 || p.id === "idea" || additions.includes(p.slug)) {
         await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
         const violations = await page.evaluate(async () =>
           (
@@ -250,6 +328,20 @@ async function run(width, theme) {
       ]);
       result.events.push(...recorded);
     }
+    if (additions.includes(p.slug)) {
+      for (const [name, selector] of [
+        ["table", ".tablewrap"],
+        ["sources", "#tools-and-sources"],
+      ]) {
+        await page
+          .locator(selector)
+          .first()
+          .evaluate((e) =>
+            e.scrollIntoView({ block: "start", behavior: "instant" }),
+          );
+        await shot(p.id + "-" + name);
+      }
+    }
     if (p.id === "idea" || p.id === "order") {
       const el = page
         .locator(
@@ -285,7 +377,7 @@ async function run(width, theme) {
 }
 try {
   for (const theme of ["dark", "light"])
-    await Promise.all([run(390, theme), run(1440, theme)]);
+    await Promise.all([run(375, theme), run(390, theme), run(1440, theme)]);
 } finally {
   await browser.close();
   fs.writeFileSync(dir + "checks.json", JSON.stringify(result, null, 2));

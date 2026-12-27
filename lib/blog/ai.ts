@@ -58,7 +58,7 @@ Place the board in its intended orientation. Show the component bodies, the mati
 
 Now look at the installation path. Can a technician slide the board onto its posts with the connector already fitted? Is there room for the plug to travel before it seats? Can someone reach the latch to remove it? A final-position picture can hide an impossible assembly sequence.
 
-[Seve’s note on assembly review](@sev) is worth taking literally here. Iterate on the assembled object. If you lack the mating model, make an explicitly conservative envelope from the part drawing and mark that approximation for a physical check. The [enclosure workflow](/blog/3d-printed-enclosure) shows how to test just that interface.
+[Seve’s note on assembly review](@sev) is worth taking literally here. Iterate on the assembled object. If you lack the mating model, make an explicitly conservative envelope from the part drawing and mark that approximation for a physical check. The [enclosure workflow](/blog/3d-printed-enclosure) shows how to test just that interface. A [switch substitution](/blog/ai-agents-for-hardware-design#travel) can leave the copper untouched and put the stem out of reach of the key.
 
 ## ownership | Which AI PCB design tools can I try for free?
 

@@ -52,7 +52,7 @@ Try the second cable you keep in a drawer. If that fails, decide whether the cas
 
 For a case you expect to open while developing firmware, start with a removable cover. A screw lets you separate the question of alignment from the question of retention. Design a ledge to position the cover and let the fastener hold it down. Try taking it apart with everything else on the desk still connected.
 
-A snap fit earns its place when access without a driver matters. A cantilever clip acts like a small spring. It needs room to bend during insertion and a way to release afterward. [Protolabs Network’s snap joint guide](@snap) recommends rounding the root and choosing a favorable print direction. Print the hook and mating edge together as a sample. Write down how often the case needs opening and test that cycle on the sample. Watch for permanent bending and cracks at the root.
+A snap fit earns its place when access without a driver matters. A cantilever clip acts like a small spring. It needs room to bend during insertion and a way to release afterward. [Protolabs Network’s snap joint guide](@snap) recommends rounding the root and choosing a favorable print direction. Print the hook and mating edge together as a sample. Write down how often the case needs opening and test that cycle on the sample. Watch for permanent bending and cracks at the root. Before copying a broken catch, [check what caused it to fail](/blog/3d-printed-replacement-parts#trial).
 
 The [ESPHome touch display mount](@mount) is a useful comparison because the same electronics can sit on a desk or against a wall. Read the [mount project record](/projects/akuehlewind--esphome-touch-display-mount), then sketch how you would free a hidden latch once the back is inaccessible. If you have to pry beside the screen, reconsider the release direction.
 
@@ -66,7 +66,7 @@ Check those values in the [insert dimensions chart](/charts/heat-set-insert-dime
 
 ## release | What should you save before sharing the enclosure?
 
-Save the measured board sketch, editable source and the orientation that passed the fit test. Include a picture of the plug seated and another with the lid open. For a customizable case, save the exact parameter values with each unit. A later change to the default board offset should never erase the dimensions of a replacement lid someone already owns.
+Save the measured board sketch, editable source and the orientation that passed the fit test. Include a picture of the plug seated and another with the lid open. For a customizable case, save the exact parameter values with each unit. A later change to the default board offset should never erase the dimensions of a replacement lid someone already owns. The [print-on-demand handoff](/blog/print-on-demand-3d-printing#release) ties those settings to the inspected part.
 
 A 3D printed electrical enclosure for a powered installation has requirements beyond this desktop fit exercise. Keep the claims narrow. A successful fit check on a desk says nothing about ingress protection, heat under sustained load or suitability for mains wiring. Leave those questions to a separate engineering review. For this exercise the finish line is straightforward. You can disconnect the cable, open the case and lift the board out without forcing a part.
 

@@ -1,3 +1,5 @@
+import snapshot from "./catalog-2026-12-25.json";
+import directory from "./entities.json";
 import { projects, evidence } from "../catalog";
 import { updated } from "@/data/catalog.json";
 const total = projects.length;
@@ -78,6 +80,18 @@ const enclosure =
     .join("\n\n")
     .replaceAll("|\n\n|", "|\n|") + "\n";
 export const downloads = [
+  {
+    key: "snapshot",
+    file: "catalog-2026-12-25.json",
+    name: "Repository and file evidence, 25 Dec 2026",
+    body: JSON.stringify(snapshot, null, 2) + "\n",
+  },
+  {
+    key: "entities",
+    file: "article-entities.json",
+    name: "Field note tools and sources by article",
+    body: JSON.stringify(directory, null, 2) + "\n",
+  },
   {
     key: "pre-order",
     file: "pre-order.md",

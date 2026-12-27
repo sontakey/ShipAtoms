@@ -86,7 +86,7 @@ Write an outage test while the setup is still on the bench. Interrupt only the t
 
 Check both [Wi-Fi recovery settings](@ewifi) and [native API timeout behavior](@api). A device can remain connected to the access point while the controller is down. Record the reset reason and uptime before diagnosing an unexplained reboot as a power problem.
 
-If you later give an assistant access, expose what can be read and when it was measured. Keep physical control available without the network. Decide on a safe local default for each output and test restart behavior independently. Use a harmless indicator for experiments. A garage lock or heater deserves an entirely separate safety review.
+If you later give an assistant access, expose what can be read and when it was measured. Keep physical control available without the network. Decide on a safe local default for each output and test restart behavior independently. Use a harmless indicator for experiments. Try the [lost reply test](/blog/agent-native-hardware#outage) to see whether a retry lights it a second time. A garage lock or heater deserves an entirely separate safety review.
 
 ## faq | Frequently asked questions
 

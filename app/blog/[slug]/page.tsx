@@ -130,6 +130,49 @@ function Evidence({ p }: { p: Post }) {
     </figure>
   );
 }
+function References({ p }: { p: Post }) {
+  if (!p.entities.length) return null;
+  return (
+    <section aria-labelledby="tools-and-sources">
+      <h2 id="tools-and-sources">Tools and sources</h2>
+      <dl className="journal-sources">
+        {p.entities.map((item) => (
+          <div key={item.id} id={"entity-" + item.id}>
+            <dt>
+              <span>{item.category}</span>
+              <a href={item.officialUrl}>{item.name}</a>
+            </dt>
+            <dd>
+              {item.role}
+              <div>
+                {item.repositoryUrl &&
+                  item.repositoryUrl !== item.officialUrl && (
+                    <a
+                      href={item.repositoryUrl}
+                      aria-label={item.name + " repository"}
+                    >
+                      Repository
+                    </a>
+                  )}
+                {item.projectSlug && (
+                  <a
+                    href={"/projects/" + item.projectSlug}
+                    aria-label={item.name + " project on ShipAtoms"}
+                  >
+                    Project on ShipAtoms
+                  </a>
+                )}
+              </div>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <a href="/blog/downloads/article-entities.json" download>
+        Download sources by article (JSON)
+      </a>
+    </section>
+  );
+}
 export default async function Page({ params }: Props) {
   const p = await article(params);
   const url = base + p.href;
@@ -170,6 +213,11 @@ export default async function Page({ params }: Props) {
           <a href={"#" + id}>{title}</a>
         </li>
       ))}
+      {p.entities.length > 0 && (
+        <li>
+          <a href="#tools-and-sources">Tools and sources</a>
+        </li>
+      )}
     </ol>
   );
   return (
@@ -264,6 +312,7 @@ export default async function Page({ params }: Props) {
                 )}
               </section>
             ))}
+            <References p={p} />
             <a
               className="btn primary"
               href={p.cta}

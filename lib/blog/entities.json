@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "cadquery": {
+      "name": "CadQuery",
+      "type": "Open-source tool",
+      "category": "Parametric CAD",
+      "officialUrl": "https://cadquery.readthedocs.io/en/latest/",
+      "repositoryUrl": "https://github.com/CadQuery/cadquery",
+      "projectSlug": "cadquery--cadquery"
+    },
+    "kicad": {
+      "name": "KiCad",
+      "type": "Open-source tool",
+      "category": "Circuit design",
+      "officialUrl": "https://www.kicad.org/",
+      "repositoryUrl": "https://gitlab.com/kicad/code/kicad",
+      "siteSlug": "kicad"
+    },
+    "atopile": {
+      "name": "atopile",
+      "type": "Open-source tool",
+      "category": "Code-first electronics",
+      "officialUrl": "https://atopile.io/",
+      "repositoryUrl": "https://github.com/atopile/atopile",
+      "projectSlug": "atopile--atopile",
+      "siteSlug": "atopile"
+    },
+    "esphome": {
+      "name": "ESPHome",
+      "type": "Open-source tool",
+      "category": "Firmware",
+      "officialUrl": "https://esphome.io/",
+      "repositoryUrl": "https://github.com/esphome/esphome",
+      "projectSlug": "esphome--esphome"
+    },
+    "armoredturtle--boxturtle": {
+      "name": "BoxTurtle",
+      "type": "GitHub repository",
+      "category": "Filament handling",
+      "officialUrl": "https://github.com/ArmoredTurtle/BoxTurtle",
+      "repositoryUrl": "https://github.com/ArmoredTurtle/BoxTurtle",
+      "projectSlug": "armoredturtle--boxturtle"
+    },
+    "openscad": {
+      "name": "OpenSCAD",
+      "type": "Open-source tool",
+      "category": "Parametric CAD",
+      "officialUrl": "https://openscad.org/",
+      "repositoryUrl": "https://github.com/openscad/openscad",
+      "projectSlug": "openscad--openscad"
+    },
+    "kennetek--gridfinity-rebuilt-openscad": {
+      "name": "Gridfinity Rebuilt",
+      "type": "GitHub repository",
+      "category": "Modular storage",
+      "officialUrl": "https://github.com/kennetek/Gridfinity-rebuilt-openscad",
+      "repositoryUrl": "https://github.com/kennetek/Gridfinity-rebuilt-openscad",
+      "projectSlug": "kennetek--gridfinity-rebuilt-openscad"
+    },
+    "prusaslicer": {
+      "name": "PrusaSlicer",
+      "type": "Open-source tool",
+      "category": "Print preparation",
+      "officialUrl": "https://www.prusa3d.com/p/prusaslicer/",
+      "repositoryUrl": "https://github.com/prusa3d/PrusaSlicer",
+      "projectSlug": "prusa3d--prusaslicer"
+    },
+    "slant-3d": {
+      "name": "Slant 3D",
+      "type": "Company",
+      "category": "Print farms",
+      "officialUrl": "https://www.slant3d.com/"
+    },
+    "protolabs": {
+      "name": "Protolabs",
+      "type": "Company",
+      "category": "Industrial printing",
+      "officialUrl": "https://www.protolabs.com/services/3d-printing/"
+    },
+    "prusa-research": {
+      "name": "Prusa Research",
+      "type": "Company",
+      "category": "Desktop printing",
+      "officialUrl": "https://www.prusa3d.com/",
+      "siteSlug": "prusa"
+    },
+    "protolabs-snap-fits": {
+      "name": "Protolabs Network snap-fit guide",
+      "type": "Resource",
+      "category": "Mechanical design",
+      "officialUrl": "https://www.hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing/"
+    },
+    "cc-by-nc-4": {
+      "name": "CC BY-NC 4.0",
+      "type": "Resource",
+      "category": "Licensing",
+      "officialUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "cpsc-recalls": {
+      "name": "US CPSC recall search",
+      "type": "Resource",
+      "category": "Product safety",
+      "officialUrl": "https://www.cpsc.gov/Recalls"
+    },
+    "szymswiat--cq-enclosure": {
+      "name": "cq-enclosure",
+      "type": "GitHub repository",
+      "category": "Enclosures",
+      "officialUrl": "https://github.com/szymswiat/cq-enclosure",
+      "repositoryUrl": "https://github.com/szymswiat/cq-enclosure",
+      "projectSlug": "szymswiat--cq-enclosure"
+    },
+    "jlcpcb": {
+      "name": "JLCPCB",
+      "type": "Company",
+      "category": "Board assembly",
+      "officialUrl": "https://jlcpcb.com/",
+      "siteSlug": "jlcpcb"
+    },
+    "home-assistant": {
+      "name": "Home Assistant",
+      "type": "Open-source tool",
+      "category": "Home automation",
+      "officialUrl": "https://www.home-assistant.io/",
+      "repositoryUrl": "https://github.com/home-assistant/core"
+    },
+    "mcp-tools-2025-06-18": {
+      "name": "MCP tools specification",
+      "type": "Resource",
+      "category": "Agent interfaces",
+      "officialUrl": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+    },
+    "g6ejd--esp32-e-paper-weather-display": {
+      "name": "ESP32 e-paper weather display",
+      "type": "GitHub repository",
+      "category": "Displays",
+      "officialUrl": "https://github.com/G6EJD/ESP32-e-Paper-Weather-Display",
+      "repositoryUrl": "https://github.com/G6EJD/ESP32-e-Paper-Weather-Display",
+      "projectSlug": "g6ejd--esp32-e-paper-weather-display"
+    },
+    "isenberg-vibe-manufacturing": {
+      "name": "Vibe Manufacturing Is Here",
+      "type": "Resource",
+      "category": "Essay by Greg Isenberg",
+      "officialUrl": "https://x.com/gregisenberg/status/2106737353431581132"
+    },
+    "espressif": {
+      "name": "Espressif Systems",
+      "type": "Company",
+      "category": "Microcontrollers",
+      "officialUrl": "https://www.espressif.com/",
+      "siteSlug": "espressif"
+    },
+    "zoo-design-studio": {
+      "name": "Zoo Design Studio",
+      "type": "Design software",
+      "category": "AI-assisted CAD",
+      "officialUrl": "https://zoo.dev/research/zookeeper",
+      "repositoryUrl": "https://github.com/KittyCAD/modeling-app",
+      "projectSlug": "kittycad--modeling-app",
+      "siteSlug": "zoo"
+    },
+    "sendcutsend": {
+      "name": "SendCutSend",
+      "type": "Company",
+      "category": "Sheet metal fabrication",
+      "officialUrl": "https://sendcutsend.com/"
+    },
+    "ifixit": {
+      "name": "iFixit",
+      "type": "Resource",
+      "category": "Repair guides",
+      "officialUrl": "https://www.ifixit.com/Guide"
+    },
+    "shopify": {
+      "name": "Shopify",
+      "type": "Company",
+      "category": "Online stores",
+      "officialUrl": "https://help.shopify.com/en/manual/products/variants"
+    },
+    "bambulab--bambustudio": {
+      "name": "Bambu Studio",
+      "type": "Open-source tool",
+      "category": "Print preparation",
+      "officialUrl": "https://github.com/bambulab/BambuStudio",
+      "repositoryUrl": "https://github.com/bambulab/BambuStudio",
+      "projectSlug": "bambulab--bambustudio"
+    },
+    "jlc3dp": {
+      "name": "JLC3DP",
+      "type": "Company",
+      "category": "On-demand manufacturing",
+      "officialUrl": "https://jlc3dp.com/"
+    },
+    "pcbway": {
+      "name": "PCBWay",
+      "type": "Company",
+      "category": "Industrial printing",
+      "officialUrl": "https://www.pcbway.com/rapid-prototyping/3d-printing/",
+      "siteSlug": "pcbway"
+    },
+    "polycam": {
+      "name": "Polycam",
+      "type": "Design software",
+      "category": "Photogrammetry",
+      "officialUrl": "https://poly.cam/tools/photogrammetry"
+    },
+    "meshlab": {
+      "name": "MeshLab",
+      "type": "Open-source tool",
+      "category": "Mesh inspection",
+      "officialUrl": "https://www.meshlab.net/",
+      "repositoryUrl": "https://github.com/cnr-isti-vclab/meshlab"
+    },
+    "backflip": {
+      "name": "Backflip",
+      "type": "Company",
+      "category": "Scan to CAD",
+      "officialUrl": "https://www.backflip.ai/"
+    },
+    "freecad": {
+      "name": "FreeCAD",
+      "type": "Open-source tool",
+      "category": "Parametric CAD",
+      "officialUrl": "https://www.freecad.org/features/",
+      "repositoryUrl": "https://github.com/FreeCAD/FreeCAD"
+    },
+    "seeed-studio--kicad-mcp-server": {
+      "name": "Seeed Studio KiCad MCP Server",
+      "type": "GitHub repository",
+      "category": "Circuit inspection",
+      "officialUrl": "https://github.com/Seeed-Studio/kicad-mcp-server",
+      "repositoryUrl": "https://github.com/Seeed-Studio/kicad-mcp-server",
+      "projectSlug": "seeed-studio--kicad-mcp-server"
+    },
+    "build123d": {
+      "name": "build123d",
+      "type": "Open-source tool",
+      "category": "Parametric CAD",
+      "officialUrl": "https://build123d.readthedocs.io/en/latest/",
+      "repositoryUrl": "https://github.com/build123d/build123d",
+      "projectSlug": "build123d--build123d",
+      "siteSlug": "build123d"
+    },
+    "tscircuit": {
+      "name": "tscircuit",
+      "type": "Open-source tool",
+      "category": "Code-first electronics",
+      "officialUrl": "https://tscircuit.com/",
+      "repositoryUrl": "https://github.com/tscircuit/tscircuit",
+      "projectSlug": "tscircuit--tscircuit",
+      "siteSlug": "tscircuit"
+    },
+    "lcsc": {
+      "name": "LCSC Electronics",
+      "type": "Company",
+      "category": "Component sourcing",
+      "officialUrl": "https://www.lcsc.com/"
+    },
+    "inti-cmnb--kibot": {
+      "name": "KiBot",
+      "type": "Open-source tool",
+      "category": "Board fabrication files",
+      "officialUrl": "https://github.com/INTI-CMNB/KiBot",
+      "repositoryUrl": "https://github.com/INTI-CMNB/KiBot",
+      "projectSlug": "inti-cmnb--kibot"
+    },
+    "espressif--esp-sr": {
+      "name": "ESP-SR",
+      "type": "GitHub repository",
+      "category": "Speech recognition",
+      "officialUrl": "https://github.com/espressif/esp-sr",
+      "repositoryUrl": "https://github.com/espressif/esp-sr",
+      "projectSlug": "espressif--esp-sr"
+    },
+    "espressif--esp-claw": {
+      "name": "ESP-Claw",
+      "type": "GitHub repository",
+      "category": "Embedded agents",
+      "officialUrl": "https://github.com/espressif/esp-claw",
+      "repositoryUrl": "https://github.com/espressif/esp-claw",
+      "projectSlug": "espressif--esp-claw"
+    },
+    "whisper": {
+      "name": "Whisper",
+      "type": "Open-source tool",
+      "category": "Speech recognition",
+      "officialUrl": "https://github.com/openai/whisper",
+      "repositoryUrl": "https://github.com/openai/whisper"
+    },
+    "ollama": {
+      "name": "Ollama",
+      "type": "Open-source tool",
+      "category": "Local model serving",
+      "officialUrl": "https://ollama.com/",
+      "repositoryUrl": "https://github.com/ollama/ollama"
+    },
+    "home-assistant-local-voice": {
+      "name": "Local Assist guide",
+      "type": "Resource",
+      "category": "Voice control",
+      "officialUrl": "https://www.home-assistant.io/voice_control/voice_remote_local_assistant/"
+    }
+  },
+  "posts": {
+    "ai-hardware-startup-after-cheap-design": {
+      "zoo-design-studio": "Check inferred dimensions against the imported part.",
+      "slant-3d": "Check which quantities share one design.",
+      "ifixit": "Find an identifying feature before quoting a spare.",
+      "cpsc-recalls": "Look for an existing remedy before selling repairs.",
+      "home-assistant": "Distinguish a reported value from a physical observation.",
+      "sendcutsend": "Agree on a measurement after bending.",
+      "atopile": "Keep circuit edits in code.",
+      "cadquery": "Keep mechanical dimensions editable.",
+      "esphome": "Track firmware settings by revision.",
+      "kicad": "Review electrical and layout checks.",
+      "armoredturtle--boxturtle": "Match printable parts to source designs.",
+      "isenberg-vibe-manufacturing": "The starting point for six business opportunities."
+    },
+    "print-on-demand-3d-printing": {
+      "openscad": "Reject impossible sizes before export.",
+      "kennetek--gridfinity-rebuilt-openscad": "Study bins with a shared base.",
+      "shopify": "Offer tested combinations as store variants.",
+      "prusaslicer": "Inspect the divider groove layer by layer.",
+      "bambulab--bambustudio": "Check for settings specific to one object.",
+      "slant-3d": "Compare quotes for one file at different quantities.",
+      "jlc3dp": "Identify the nylon process to quote.",
+      "pcbway": "Check for the same process at a second shop.",
+      "protolabs": "Compare like-for-like groove inspection requirements.",
+      "isenberg-vibe-manufacturing": "The made-to-measure shelf behind this example."
+    },
+    "3d-printed-replacement-parts": {
+      "cpsc-recalls": "Check for a recall first.",
+      "ifixit": "Look for hidden connections in disassembly photos.",
+      "polycam": "Reconstruct curved surfaces from photos.",
+      "meshlab": "Inspect the scan for missing surfaces.",
+      "backflip": "Convert a scan to editable features.",
+      "freecad": "Sketch a measured section by hand.",
+      "cadquery": "Describe the groove in code.",
+      "szymswiat--cq-enclosure": "Study how matching features fit together.",
+      "prusa-research": "Plan clearance and print orientation.",
+      "protolabs-snap-fits": "Consider how a clip wears.",
+      "cc-by-nc-4": "Check restrictions on commercial use.",
+      "isenberg-vibe-manufacturing": "The case for reviving unavailable spares."
+    },
+    "ai-agents-for-hardware-design": {
+      "seeed-studio--kicad-mcp-server": "Trace the switch connection for review.",
+      "atopile": "Inspect proposed circuit changes in code.",
+      "tscircuit": "Compare circuit code with the board preview.",
+      "cadquery": "Export the case for a fit review.",
+      "build123d": "Vary stem height while holding the lid fixed.",
+      "kicad": "Check a deliberately faulty board.",
+      "lcsc": "Look up candidate tactile switches.",
+      "jlcpcb": "Match part labels to placement records.",
+      "inti-cmnb--kibot": "Regenerate board files from the approved design.",
+      "isenberg-vibe-manufacturing": "The six roles adapted for independent review."
+    },
+    "agent-native-hardware": {
+      "espressif": "Check the board’s pin layout.",
+      "g6ejd--esp32-e-paper-weather-display": "Study a compact display of several readings.",
+      "esphome": "Test timeouts after silence.",
+      "espressif--esp-sr": "Recognize a short list of commands.",
+      "espressif--esp-claw": "Check where the device sends model requests.",
+      "home-assistant-local-voice": "Plan local speech processing.",
+      "whisper": "Transcribe an open-ended request.",
+      "ollama": "Run a model on a workshop computer.",
+      "home-assistant": "Inspect tool permissions and timestamps.",
+      "mcp-tools-2025-06-18": "Review human approval of tool calls.",
+      "isenberg-vibe-manufacturing": "The mailbox example behind the observation test."
+    }
+  }
+}

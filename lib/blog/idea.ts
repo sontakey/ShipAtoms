@@ -49,7 +49,7 @@ The [Gridfinity OpenSCAD project](/projects/kennetek--gridfinity-rebuilt-opensca
 
 Treat the move from [bits to atoms](/glossary/bits-to-atoms) as a decision with evidence. On a circuit, run the editor’s [electrical and layout checks](/glossary/erc-drc) with the right rules. On the dock, measure the opening in the exported solid and check the cable path. Place the plug in its installed position, then move it through the path your fingers will use.
 
-A second prompt to the same assistant can help find questions. It shares the first prompt’s assumptions. If neither prompt mentions the rubber sleeve, both answers can agree perfectly. A ruler across the sleeve, an independent clearance calculation and a physical test attack the problem from different directions.
+A second prompt to the same assistant can help find questions. It shares the first prompt’s assumptions. If neither prompt mentions the rubber sleeve, both answers can agree perfectly. A ruler across the sleeve, an independent clearance calculation and a physical test attack the problem from different directions. The same principle applies when [agents divide the design work](/blog/ai-agents-for-hardware-design). Keep the acceptance test outside the files they can edit.
 
 [BenchCAD’s assembly analysis](@bench) makes the distinction concrete. For three models the authors examined, 83–96% of part types that scored zero had the right shape in the wrong place. That percentage describes a subset of failed part types. It says nothing about how often your printer produces a reject. A model can draw a cable channel correctly and put it on the wall facing the shelf.
 
@@ -61,7 +61,7 @@ Consider three hypothetical audiences. A retired scanner needs one dock. A repai
 
 Look at two-star reviews of an existing accessory. “Too tight with the case on” suggests a measurement. “Broke after a week” suggests a test, but tells you very little about the cause. Write the complaint beside a proposed test and ask an owner to demonstrate the motion. A review is a lead. Repetition in a reviews feed does not measure market size.
 
-A missing knob on discontinued gear, a cable guide for an expensive camera and a label holder for a particular shop cart can all reward narrow knowledge. The advantage is knowing where owners gather and which detail bothers them enough to pay for a fix. Find a way to reach that person before designing the packaging.
+A missing knob on discontinued gear, a cable guide for an expensive camera and a label holder for a particular shop cart can all reward narrow knowledge. The advantage is knowing where owners gather and which detail bothers them enough to pay for a fix. Find a way to reach that person before designing the packaging. A useful [test for a hardware startup](/blog/ai-hardware-startup-after-cheap-design#reorder) is to ask what that buyer would still need from you if a competitor had the drawing.
 
 ## money | How do you price a custom part before prototyping?
 
@@ -75,7 +75,7 @@ Draw a second line for cash. Mark the date you pay for tooling, when material be
 
 At production scale the question becomes whether another operator can reproduce the good unit. Ask a prospective shop how it defines a defect, which dimensions it inspects and what population its reported reject rate covers. Ask for a sample inspection record. An average across unrelated jobs cannot answer whether your narrow slot stays in tolerance.
 
-Give each custom unit an identifier tied to an immutable record of the model revision, parameter file, material batch and measured fit. Archive the export and the approved drawing. If a replacement arrives months later, you need to know which geometry the customer received, even if the default model has changed.
+Give each custom unit an identifier tied to an immutable record of the model revision, parameter file, material batch and measured fit. Archive the export and the approved drawing. If a replacement arrives months later, you need to know which geometry the customer received, even if the default model has changed. For [print-on-demand orders](/blog/print-on-demand-3d-printing#arithmetic), check combinations of dimensions before accepting them. A narrow tray may fit the shelf and leave too little room for its dividers.
 
 For a connected version, publish the supported actions and the current measured state separately. Keep a physical override and define the behavior when Wi-Fi disappears. A missing message must never count as proof that a physical action succeeded. The [Home Assistant examples](/blog/esp32-home-assistant-projects) start with observation so you can practice handling stale data without controlling a lock.
 
