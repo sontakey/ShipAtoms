@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import projects from "../data/projects.json" with { type: "json" };
 import { chromium } from "playwright";
 
 const base = process.env.BASE || "http://127.0.0.1:34871";
@@ -43,7 +44,7 @@ try {
     assert.equal(original.length, 3);
     assert.equal(
       await page.locator('.registry a[href^="/projects/"]').count(),
-      357,
+      projects.length,
     );
     fonts.resolve();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));

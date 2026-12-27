@@ -52,6 +52,14 @@
 .groups svg {
   color: inherit;
 }
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
 .reading {
   display: block;
   border-top: 1px solid var(--line);

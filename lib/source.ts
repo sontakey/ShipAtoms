@@ -19,6 +19,7 @@ type Source = {
   limited: string;
   video: string | null;
   license: string | null;
+  licenseReview?: {note:string;references:Record<string,string>};
 };
 export const sources: Record<string, Source> = raw;
 export function owner(p: Project) {

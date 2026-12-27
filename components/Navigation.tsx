@@ -32,6 +32,21 @@ const nav: Record<string, string[][]> = {
     ["Fab estimator", "Compare track and gap rules", "tools/fab-estimator"],
   ],
   Resources: [
+    [
+      "Hardware research",
+      "Papers, benchmarks, datasets and models for PCB design, analog circuits and editable CAD.",
+      "research",
+    ],
+    [
+      "Project badges",
+      "Copy a Featured on ShipAtoms badge for a project README or website.",
+      "badges",
+    ],
+    [
+      "Catalog data",
+      "Download verified hardware records in JSON or CSV with license evidence and checksums.",
+      "data",
+    ],
     ["Blog", "Field notes from the hardware bench", "blog"],
     [
       "Vibe manufacturing",

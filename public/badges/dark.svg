@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="36" viewBox="0 0 210 36" role="img" aria-label="Featured on ShipAtoms">
+  <rect x=".5" y=".5" width="209" height="35" rx="6" fill="#080a08" stroke="#7cff6b"/>
+  <path d="M13 18l4 4 8-9" stroke="#7cff6b" stroke-width="2" fill="none"/>
+  <text x="34" y="23" font-family="Arial, sans-serif" font-size="14" fill="#fff">Featured on <tspan fill="#7cff6b" font-weight="bold">ShipAtoms</tspan></text>
+</svg>

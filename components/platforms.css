@@ -107,8 +107,23 @@
   flex-direction: column;
 }
 .pf-device dl {
-  margin-top: auto;
+  margin-top: 0;
   margin-bottom: 16px;
+}
+@supports (grid-template-rows: subgrid) {
+  .pf-device {
+    display: grid;
+    grid-row: span 9;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .pf-device > p { grid-row: 3; }
+  .pf-device dl {
+    grid-row: 4 / span 5;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+  .pf-device > a { grid-row: 9; }
 }
 .pf-device dl div {
   display: grid;

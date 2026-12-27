@@ -1,4 +1,5 @@
 import { platforms } from "./platforms";
+import research from "@/data/research.json";
 import { profiles } from "./profiles";
 import { authors } from "./source";
 import meta from "./blog/meta.json";
@@ -142,6 +143,33 @@ export const pages = [
     summary:
       "Pair a board with a project, check the documentation and save a bench checklist with revision links.",
     section: "static",
+  },
+  {
+    href: "/data",
+    name: "Catalog data",
+    summary:
+      "Download verified hardware records in JSON or CSV with license evidence and checksums.",
+    section: "data",
+  },
+  {
+    href: "/badges",
+    name: "Project badges",
+    summary:
+      "Copy a Featured on ShipAtoms badge for a project README or website.",
+    section: "badges",
+  },
+  ...research.map((r) => ({
+    href: "/research/" + r.slug,
+    name: r.name + " · " + r.topic + " " + r.kind,
+    summary: r.summary,
+    section: "research",
+  })),
+  {
+    href: "/research",
+    name: "Hardware research",
+    summary:
+      "Papers, benchmarks, datasets and models for PCB design, analog circuits and editable CAD.",
+    section: "research",
   },
   {
     href: "/",

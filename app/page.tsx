@@ -12,6 +12,13 @@ export const metadata = pageInfo("/");
 export default function Home() {
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 740px)"
+        href={all[0].img}
+        fetchPriority="high"
+      />
       <Schema path="/" />
       <Hero />
       <div className="wrap">

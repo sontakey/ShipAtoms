@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import research from "../data/research.json";
+import { rows, files, fields, studies } from "../lib/public-catalog";
+import { projects } from "../lib/catalog";
+import { index } from "../lib/index";
+test("research records point to indexed tools and identify sources", () => {
+  assert.equal(new Set(research.map((r) => r.slug)).size, research.length);
+  assert.equal(new Set(research.map((r) => r.kind)).size, 4);
+  for (const r of research) {
+    assert(index.has("/research/" + r.slug));
+    assert(r.authors.length && r.paperLicense && r.date);
+    assert.equal(Boolean(r.code), Boolean(r.codeLicense));
+    assert.equal(Boolean(r.dataset), Boolean(r.dataLicense));
+    for (const slug of r.projects) assert(index.has("/projects/" + slug));
+  }
+});
+test("catalog downloads use the reviewed schema and stable checksums", () => {
+  assert.deepEqual(
+    rows.map((row) => row.repository),
+    projects.map((p) => p.url),
+  );
+  for (const p of projects.filter((p) => p.license.includes("mixed"))) {
+    assert.equal(rows.find((r) => r.repository === p.url)?.license, p.license);
+  }
+  assert.equal(
+    rows.find((r) => r.repository === "https://github.com/resnbl/YAFC")
+      ?.license,
+    "Not stated",
+  );
+  assert.equal(rows.filter((r) => r.designChecked).length, 13);
+  for (const r of rows) assert.deepEqual(Object.keys(r), Object.keys(fields));
+  for (const f of files) {
+    assert.equal(createHash("sha256").update(f.body).digest("hex"), f.sha);
+    if (f.file.endsWith("json"))
+      assert.deepEqual(
+        JSON.parse(f.body),
+        f.file.startsWith("research") ? studies : rows,
+      );
+    else assert.equal(f.body.trim().split("\r\n").length, f.count + 1);
+  }
+});
+test("featured assets contain no external resources or scripts", () => {
+  for (const variant of ["dark", "light"]) {
+    const svg = readFileSync("public/badges/" + variant + ".svg", "utf8");
+    assert.match(svg, /Featured on ShipAtoms/);
+    assert.doesNotMatch(svg, /script|href|image|foreignObject|url\(/i);
+  }
+});

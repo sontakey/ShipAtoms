@@ -3,6 +3,7 @@ import { builds } from "./planner/platform-builds";
 import specs from "@/data/board-guides.json";
 import { platformsFor } from "./membership";
 import { platforms } from "./platforms";
+import research from "@/data/research.json";
 import { profiles } from "./profiles";
 import { sources, owner, authors } from "./source";
 import { posts, markdown } from "./blog";
@@ -127,6 +128,24 @@ export function digest(full: boolean) {
           ),
         );
       if (!full) continue;
+      if (k === "research") {
+        const entry = research.find((r) => "/research/" + r.slug === p.href);
+        if (entry)
+          lines.push(
+            entry.authors.join(", "),
+            entry.date,
+            "https://arxiv.org/abs/" + entry.paper,
+            entry.method,
+            entry.limits,
+            entry.check,
+            entry.exercise,
+            entry.code,
+            entry.codeLicense,
+            entry.dataset,
+            entry.dataLicense,
+            "Paper license: " + entry.paperLicense,
+          );
+      }
       const r = resources.find(
         (x) => "/" + x.section + "/" + x.slug === p.href,
       );
@@ -174,6 +193,13 @@ export function digest(full: boolean) {
             ...Object.values(sources[project.slug].files),
             sources[project.slug].limited,
             project.license,
+            sources[project.slug].licenseReview?.note,
+            ...Object.values(
+              sources[project.slug].licenseReview?.references || {},
+            ).map(
+              (path) =>
+                project.url + "/blob/" + sources[project.slug].sha + "/" + path,
+            ),
             project.category,
             project.stars + " stars (snapshot)",
             project.chips.join(", "),

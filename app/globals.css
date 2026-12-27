@@ -1721,3 +1721,81 @@ small a {
     height: 148px;
   }
 }
+
+.study {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.study-page {
+  width: min(92%, 66rem);
+  margin: 0 auto;
+  padding: clamp(6rem, 10vw, 10rem) 0;
+}
+.study h1 {
+  font-size: clamp(2.65rem, 7vw, 6rem);
+  margin: 1rem 0;
+}
+.study h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  margin: 0 0 1.25rem;
+}
+.study h3 {
+  font-size: 1.7rem;
+  margin: 0.6rem 0;
+}
+.study p {
+  max-width: 65ch;
+  margin: 1rem 0;
+  font-size: 1.12rem;
+}
+.study section {
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  margin-top: 2.5rem;
+  scroll-margin-top: 5rem;
+}
+.study small {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.study a,
+.study button {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.study .study-card {
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding: 1.35rem;
+  background: var(--panel);
+}
+.study-card:hover,
+.study-card:focus-visible {
+  border-color: var(--green);
+}
+.study-card h3 {
+  color: var(--green);
+}
+.study-control {
+  min-width: 0;
+  padding: 1rem;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--dim);
+  font-size: 1rem;
+}
+.study-page:is(article) {
+  max-width: 48rem;
+}
+.study-page:is(article) p {
+  line-height: 1.72;
+}
+@media (min-width: 1151px) {
+  .dropdown {
+    max-height: calc(100dvh - 92px);
+    overflow-y: auto;
+  }
+}

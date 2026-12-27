@@ -13700,7 +13700,14 @@
     "folders": [],
     "limited": "",
     "video": null,
-    "license": null
+    "license": "MIT-style Pi driver · mixed",
+    "licenseReview": {
+      "note": "The Raspberry Pi IT8951 driver carries an MIT-style grant with notice requirements. STM32 support includes files under the MCD-ST Liberty software license. The driver header does not establish terms for the entire repository.",
+      "references": {
+        "Pi driver header": "Raspberry/lib/e-Paper/EPD_IT8951.c",
+        "STM32 header": "STM32/Libraries/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h"
+      }
+    }
   },
   "waveshareteam--ugv_rpi": {
     "features": {},
@@ -13768,7 +13775,15 @@
     ],
     "limited": "",
     "video": null,
-    "license": null
+    "license": "MIT examples · mixed",
+    "licenseReview": {
+      "note": "Both Xiaozhi example trees include the MIT license. The codec board component uses Espressif’s modified MIT terms. Check the separate notices before reusing bundled components or media.",
+      "references": {
+        "Original example": "01_Example/xiaozhi-esp32/LICENSE",
+        "IDF 6.1 example": "01_Example/xiaozhi-esp32-IDF6.1/LICENSE",
+        "Codec terms": "01_Example/xiaozhi-esp32-IDF6.1/components/codec_board/LICENSE"
+      }
+    }
   },
   "raspberrypi--pico-examples": {
     "features": {},
@@ -14180,7 +14195,15 @@
     ],
     "limited": "",
     "video": null,
-    "license": null
+    "license": "LGPL-2.1-or-later (Arduino.h) · mixed",
+    "licenseReview": {
+      "note": "Arduino.h permits LGPL 2.1 or later. The STK500v2 bootloader includes the GPL v2 text, and the WiFi shield firmware carries separate H&D Wireless terms. Check each component before distribution.",
+      "references": {
+        "Arduino.h": "cores/arduino/Arduino.h",
+        "Bootloader license": "bootloaders/stk500v2/License.txt",
+        "WiFi firmware terms": "firmwares/wifishield/wifiHD/src/license.txt"
+      }
+    }
   },
   "arduino--arduinocore-renesas": {
     "features": {},
@@ -14237,7 +14260,15 @@
     ],
     "limited": "",
     "video": null,
-    "license": null
+    "license": "LGPL-2.1-or-later (Arduino.h) · mixed",
+    "licenseReview": {
+      "note": "Arduino.h permits LGPL 2.1 or later. The USB implementation identifies Apache 2.0, while the RPC library includes MPL 2.0. Other bundled libraries have their own terms.",
+      "references": {
+        "Arduino.h": "cores/arduino/Arduino.h",
+        "USB implementation": "cores/arduino/USB/PluggableUSBDevice.cpp",
+        "RPC license": "libraries/RPC/LICENSE"
+      }
+    }
   },
   "m5stack--m5unified": {
     "features": {},
@@ -14369,7 +14400,15 @@
     ],
     "limited": "",
     "video": null,
-    "license": null
+    "license": "MIT example · mixed",
+    "licenseReview": {
+      "note": "The T3S3Factory sketch identifies MIT. The bundled GxEPD library includes GPL v3 and Adafruit Sensor includes Apache 2.0. No single license was confirmed for the whole collection.",
+      "references": {
+        "Factory sketch": "examples/T3S3Factory/T3S3Factory.ino",
+        "GxEPD terms": "lib/GxEPD/LICENSE",
+        "Sensor terms": "lib/Adafruit_Sensor/LICENSE.txt"
+      }
+    }
   },
   "mendhak--waveshare-epaper-display": {
     "features": {},

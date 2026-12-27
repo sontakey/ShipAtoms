@@ -1,6 +1,10 @@
+import projects from "../data/projects.json" with { type: "json" };
 import { chromium } from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
+const authorCount = new Set(
+  projects.map((p) => p.repo.split("/")[0].toLowerCase()),
+).size;
 const base = process.env.BASE || "http://127.0.0.1:34871";
 const dir = "verification/screenshots";
 fs.mkdirSync(dir, { recursive: true });
@@ -69,10 +73,10 @@ try {
             inspector = page.locator(".inspector");
           const box = await map.boundingBox();
           const count = () => page.locator("[data-node]").count();
-          assert.equal(await count(), 290);
+          assert.equal(await count(), authorCount);
           assert.equal(
             await page.locator(".registry a[href^='/projects/']").count(),
-            357,
+            projects.length,
           );
           await page.locator('[data-node="78"]').click();
           assert.ok((await inspector.innerText()).includes("@78"));
@@ -80,7 +84,7 @@ try {
           assert.ok(!(await inspector.innerText()).includes("@78 ·"));
           await page.getByText("Reset view", { exact: true }).click();
           await page.locator(".mapControls input").fill("HoloCubic");
-          assert.ok((await count()) >= 2 && (await count()) < 290);
+          assert.ok((await count()) >= 2 && (await count()) < authorCount);
           await page.locator(".mapControls input").fill("");
           await page
             .locator(".mapControls select")
@@ -90,7 +94,7 @@ try {
             .locator(".mapControls select")
             .selectOption({ label: "All" });
           await page.locator(".fieldChips button").nth(1).click();
-          assert.ok((await count()) > 0 && (await count()) < 290);
+          assert.ok((await count()) > 0 && (await count()) < authorCount);
           await page.locator(".fieldChips button").first().click();
           const transform = () =>
             map.locator(":scope > g").getAttribute("transform");

@@ -1,3 +1,4 @@
+import { platforms } from "@/lib/platforms";
 import { Brand } from "./Navigation";
 import { Icon } from "./Icon";
 import Subscribe from "./Subscribe";
@@ -46,6 +47,9 @@ const groups = [
     icon: "map",
     links: [
       ["About", "/about"],
+      ["Hardware research", "/research"],
+      ["Project badges", "/badges"],
+      ["Catalog data", "/data"],
       ["Blog", "/blog"],
       ["Author Map", "/authors"],
       ["GitHub", "https://github.com/sontakey/ShipAtoms"],
@@ -127,6 +131,13 @@ export default function Footer() {
           ))}
         </nav>
       </div>
+      <nav className={styles.platforms} aria-label="Hardware platforms">
+        {platforms.map((p) => (
+          <a key={p.slug} href={"/platforms/" + p.slug}>
+            {p.name}
+          </a>
+        ))}
+      </nav>
       <nav className={styles.reading} aria-labelledby="footer-reading">
         <h2 id="footer-reading">Guides & references</h2>
         <div className={styles.topics}>
@@ -145,7 +156,7 @@ export default function Footer() {
         </div>
       </nav>
       <div className={styles.meta}>
-        <span>Copyright ShipAtoms</span>
+        <span>© ShipAtoms</span>
         <a href="/sitemap-html">Site map</a>
         <a href="/sitemap.xml">Sitemap XML</a>
         <a href="/llms.txt">llms.txt</a>

@@ -398,13 +398,23 @@ export function Build({ p }: { p: Project }) {
         <p>
           {s.archived ? "GitHub marks this repository as archived. " : ""}
           {s.limited && s.limited + ". Setup details may be incomplete. "}
-          {s.license && s.license !== "NOASSERTION"
-            ? "The repository lists " +
-              s.license +
-              ". Check the terms for hardware and software separately."
-            : "No standard license identified by GitHub. Confirm permission before redistributing files."}
+          {s.licenseReview
+            ? s.licenseReview.note
+            : s.license && s.license !== "NOASSERTION"
+              ? "The repository lists " +
+                s.license +
+                ". Check the terms for hardware and software separately."
+              : "No standard license identified by GitHub. Confirm permission before redistributing files."}
         </p>
         <div className="actions">
+          {Object.entries(s.licenseReview?.references || {}).map(
+            ([name, path]) => (
+              <a href={url(path)} key={path}>
+                <Icon kind="license" />
+                {name}
+              </a>
+            ),
+          )}
           {f.License && (
             <a href={url(f.License)}>
               <Icon kind="license" />

@@ -1,0 +1,650 @@
+[
+  {
+    "slug": "hwe-bench",
+    "name": "HWE-Bench",
+    "kind": "Benchmark",
+    "topic": "Board",
+    "summary": "Can a model wire a board from a brief and a stack of datasheets? HWE-Bench turns that question into 300 schematic tasks.",
+    "check": "Compare the electrical rule check with the simulation verdict. A legal connection can still leave a controller stuck in reset. Trace the boot pins before you trust the first power cycle.",
+    "paper": "2603.18102",
+    "title": "HWE-Bench: Can Language Models Perform Board-level Schematic Designs?",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "https://github.com/EDI-Systems/HWE-Bench",
+    "verified": "2026-12-26",
+    "authors": [
+      "Weibo Qiu",
+      "Yinhao Xiao",
+      "Runyu Pan"
+    ],
+    "date": "2026-03-18",
+    "projects": [
+      "atopile--atopile",
+      "tscircuit--tscircuit"
+    ],
+    "method": "A pin marked EN can take a board down even when the rest of the design looks right. Its threshold, polarity and default state may live in three different tables. This benchmark asks whether a model can find those details and apply them together across a board. Tasks come from public hardware designs on GitHub and OSHWLab and span eight application areas. The accompanying reference library contains 2,914 integrated circuit datasheets.",
+    "limits": "The authors use electrical rules and simulation to catch different classes of mistakes. Their best overall pass rate was 8.15%. That number belongs to the full task and its particular checks. It tells you little about the odds of getting a single familiar regulator right. Simulation also depends on the behavior captured in the available models.",
+    "exercise": "Write the enable and reset requirements as named connections in atopile or tscircuit. Leave the pull resistor out of one copy on purpose. If both copies pass your checks, you have found a blind spot in the test itself.",
+    "code": "https://github.com/EDI-Systems/HWE-Bench",
+    "codeLicense": "Not stated",
+    "dataLicense": "Not stated"
+  },
+  {
+    "slug": "schetch",
+    "name": "SCHetch",
+    "kind": "Benchmark",
+    "topic": "Board",
+    "summary": "SCHetch asks a vision model to recover editable schematics from 2,171 images. The hard part is telling which strokes actually share a net.",
+    "check": "Pick a busy crossing near the display connector. Compare pin pairs in the recovered netlist against the original, then count missing connections separately from accidental shorts.",
+    "paper": "2612.19037",
+    "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+    "paperLicense": "CC BY 4.0",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Qinpei Luo",
+      "Ruichun Ma",
+      "Xinyu Zhang",
+      "Lili Qiu"
+    ],
+    "date": "2026-12-11",
+    "projects": [
+      "seeed-studio--kicad-mcp-server",
+      "mixelpixx--kicad-mcp-server"
+    ],
+    "method": "A scan of an old board drawing may be the only surviving record of a design. Recovering the labels gets you partway there. A repeated label can join wires at opposite ends of the page, and a tiny junction dot can change the meaning of an entire bus. The researchers ask 13 vision-language models to turn those visual decisions into Python that builds a native KiCad design.",
+    "limits": "The best mean netlist Jaccard score in retrieval mode was 51.9%. This measure compares the overlap of two sets with their union. It gives partial credit, so reading that figure as the percentage of working boards would be a serious mistake. A single lost ground connection can matter more than many correctly copied signal names.",
+    "exercise": "With a KiCad bridge, list every terminal on the original supply rail. Compare it against the reconstructed rail before reviewing symbol placement. Keep a separate list of labels the scan makes impossible to read.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "pcbschemagen",
+    "name": "PCBSchemaGen",
+    "kind": "Paper",
+    "topic": "Board",
+    "summary": "PCBSchemaGen gives a fixed language model structured feedback on the schematic code it writes. Package and pin constraints give the repair step something concrete to act on.",
+    "check": "Try swapping two package variants in a test design. Check whether the verifier catches a moved supply pin and whether the repair leaves the other nets alone.",
+    "paper": "2602.00510",
+    "title": "PCBSchemaGen: Reward-Guided LLM Code Synthesis for Printed Circuit Boards (PCB) Schematic Design with Structured Verification",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Huanghaohe Zou",
+      "Peng Han",
+      "Emad Nazerian",
+      "Mafu Zhang",
+      "Zhicheng Guo",
+      "Alex Q. Huang"
+    ],
+    "date": "2026-01-31",
+    "projects": [
+      "atopile--atopile",
+      "seeed-studio--kicad-mcp-server"
+    ],
+    "method": "For a fresh schematic there may be dozens of valid solutions and no reference board. The researchers extract a vocabulary of parts and connections from datasheets, then score proposals with a five-layer verifier. A failure points back to individual pins. A search strategy called Thompson sampling helps allocate further attempts among competing candidates instead of spending every retry on the first design.",
+    "limits": "Two benchmarks cover 227 tasks across 22 circuit domains. The paper reports an average pass rate of 81.3% for Gemma-4-31B on PCBBench. The second suite uses public schematics and keeps the verifier and prompts frozen. A good score still depends on which physical constraints made it into the rules. Thermal margins and component availability deserve independent review.",
+    "exercise": "Turn a common support circuit into a reusable atopile module. Compare the errors you can express in the module with those you have to inspect in KiCad. Keep a failing example for each rule.",
+    "code": "https://github.com/HZou9/PCBSchemaGen_v2",
+    "codeLicense": "MITNC-1.1 except symbol libraries, which retain individual terms",
+    "dataLicense": ""
+  },
+  {
+    "slug": "schgen",
+    "name": "SchGen",
+    "kind": "Model",
+    "topic": "Board",
+    "summary": "SchGen translates a hardware request into editable schematic code. Its representation ties the symbols a model writes to the electrical roles of the parts.",
+    "check": "Ask for a display with a switchable backlight. Follow the enable signal from the controller to the driver and check which state turns the light on at boot.",
+    "paper": "2605.30345",
+    "title": "SchGen: PCB Schematic Generation with Semantic-Grounded Code Representations",
+    "paperLicense": "CC BY 4.0",
+    "dataset": "https://huggingface.co/datasets/microsoft/SchGen_dataset",
+    "verified": "2026-12-26",
+    "authors": [
+      "Qinpei Luo",
+      "Ruichun Ma",
+      "Xinyu Zhang",
+      "Lili Qiu"
+    ],
+    "date": "2026-05-28",
+    "projects": [
+      "tscircuit--tscircuit",
+      "atopile--atopile"
+    ],
+    "method": "Native schematic files carry a great deal of information about lines, coordinates and page layout. A designer asking for an I2C sensor usually cares first about the names of the pins and which nets join them. SchGen uses relative placement and named terminals to bring those decisions closer to the language of the request. People and agents turn existing hardware designs into paired prompts and examples.",
+    "limits": "The authors compare different encodings and general-purpose models on wire connectivity and functional correctness. Their reported gains support testing the representation itself when a generator struggles. Pin names still depend on the symbol library. Two parts can expose a pin with the same name and have different voltage limits or startup behavior.",
+    "exercise": "Express one bus twice, once with a reusable component and once with raw pin numbers. Swap the sensor package in both designs. Count the connections that need hand edits and inspect how clearly the compiler reports an unknown name.",
+    "code": "https://github.com/microsoft/SchGen",
+    "codeLicense": "MIT",
+    "dataLicense": "MIT card, check underlying SparkFun CC BY-SA terms separately"
+  },
+  {
+    "slug": "pcbgpt",
+    "name": "pcbGPT",
+    "kind": "Paper",
+    "topic": "Board",
+    "summary": "pcbGPT uses component information to turn a written specification into a KiCad schematic. The editable sheet gives reviewers a place to inspect the supporting circuitry.",
+    "check": "Write down supply limits and expected peak current before generation. Walk the regulator, bypass capacitors and motor supply against that list before starting layout.",
+    "paper": "2606.01188",
+    "title": "pcbGPT: Automatic PCB Schematic Synthesis from Natural Language Requirements",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Tobias King",
+      "Steven Kehrberg",
+      "Michael Beigl",
+      "Tobias Röddiger"
+    ],
+    "date": "2026-05-31",
+    "projects": [
+      "mixelpixx--kicad-mcp-server",
+      "claynicholson--copper-kicad-mcp"
+    ],
+    "method": "A request for a battery-powered controller leaves many small decisions open. Someone has to match a connector to the library, find a valid supply circuit and expose the right interfaces. The system searches component libraries and consults design information from datasheets. It runs the resulting Python circuit description and checks structure and meaning before synchronizing the result with an editable KiCad project.",
+    "limits": "The paper compares designs with reference implementations on 20 embedded tasks. The strongest model scored 0.90 on the first attempt overall and 0.72 on hard tasks. Allowing five attempts raised the overall score to 1.00. A builder still needs a way to recognize the successful candidate, and the small task set leaves plenty of room for unfamiliar parts to cause trouble.",
+    "exercise": "Use a KiCad tool to extract the actual part numbers from the proposed sheet. Look up the exact regulator suffix and compare its output voltage with the module rating. Save the corrected sheet as a distinct revision.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "guard",
+    "name": "GUARD",
+    "kind": "Paper",
+    "topic": "Analog",
+    "summary": "GUARD starts with an analog netlist and chooses how to draw it. The drawing engine recovers connections from its own output so it can compare them with the input.",
+    "check": "Use a repeated measurement channel as a stress test. Check that the redrawn sheet keeps the channels separate even when the symbols and values look identical.",
+    "paper": "2612.40264",
+    "title": "From Netlist to Schematic: A CDK with AI Reasoning and AI-Native Tools",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Nova-Silicon Team"
+    ],
+    "date": "2026-12-24",
+    "projects": [
+      "gtnoble--ngspice-mcp",
+      "clanker-lover--spicebridge"
+    ],
+    "method": "A simulator accepts a list of connected terminals. A person reviewing a differential pair wants the devices aligned, the bias network easy to follow and the signal path visible. GUARD separates these jobs. A model can choose among constrained drawing options while a deterministic engine places devices and routes wires. It reads the drawing back and checks the recovered circuit against the original.",
+    "limits": "All 152 examples passed the reported connectivity and geometry tests. The comparison of bends and crossings uses a smaller group of 85 circuits where both systems succeeded and drew eligible wires explicitly. Cleaner routing says nothing about gain or stability. The paper describes SVG and Virtuoso output, so a KiCad import would require its own round trip.",
+    "exercise": "Use the original SPICE file as a baseline. Rename nodes consistently and compare the device terminals before comparing voltages. A symmetric input pair is a good place to look for an accidental reversal.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "analogtriage",
+    "name": "AnalogTriage",
+    "kind": "Paper",
+    "topic": "Analog",
+    "summary": "AnalogTriage studies how an agent chooses its next repair after an analog circuit fails a simulator check. Changing transistor sizes and changing connections solve different problems.",
+    "check": "Save the operating point for each failed run. If the amplifier is pinned to a supply rail, inspect its bias path before asking for another gain adjustment.",
+    "paper": "2612.23942",
+    "title": "AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Yundeng Li",
+      "Yuxin Zhao",
+      "Zhiqin Zhang",
+      "Zhuoyi Lin",
+      "Zhiguang Cao"
+    ],
+    "date": "2026-12-15",
+    "projects": [
+      "clanker-lover--spicebridge",
+      "gtnoble--ngspice-mcp"
+    ],
+    "method": "When a simulator returns a failing grade, the next useful action depends on how close the circuit came. AnalogTriage first tries to change continuous device values while keeping the wiring fixed. For supported circuit families it also builds probes from the checker rules. Together with the operating point, those readings help the agent choose between a local edit and a larger change to the bias network or topology.",
+    "limits": "A proposed numerical fix has to survive a fresh run of the official checker on the actual circuit. The authors report 100% first-attempt success on their strict PhyChip evaluation against 81.3% for the direct comparison. The result depends heavily on access to the checker. A custom sensor front end may lack equivalent probes or even a complete specification.",
+    "exercise": "Capture the input common-mode range and output swing with ngspice. Label each failed sweep point by which limit it crosses. Only change the topology if the available component values cannot cover the required range.",
+    "code": "https://github.com/jellyfish-caption/AnalogTriage",
+    "codeLicense": "Review snapshot, no redistribution grant",
+    "dataLicense": ""
+  },
+  {
+    "slug": "analogcoder-pro",
+    "name": "AnalogCoder-Pro",
+    "kind": "Model",
+    "topic": "Analog",
+    "summary": "AnalogCoder-Pro feeds waveform images and simulator messages back into circuit generation. A trace can reveal clipping even when the solver finishes normally.",
+    "check": "Drive a candidate input stage with a step. Record overshoot and settling time alongside gain so the next change has a measurable target.",
+    "paper": "2508.02518",
+    "title": "AnalogCoder-Pro: Unifying Analog Circuit Generation and Optimization via Multi-modal LLMs",
+    "paperLicense": "CC BY-NC-SA 4.0",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Yao Lai",
+      "Souradip Poddar",
+      "Sungyoung Lee",
+      "Guojin Chen",
+      "Mengkang Hu",
+      "Bei Yu",
+      "Ping Luo",
+      "David Z. Pan"
+    ],
+    "date": "2025-08-04",
+    "projects": [
+      "cognitohazard--ltspice-mcp",
+      "gtnoble--ngspice-mcp"
+    ],
+    "method": "A circuit can run to completion and still produce a useless signal. Here the agent gets to inspect the plotted response as well as the text emitted by the simulator. It builds a library of successful subcircuits and draws on those blocks for more complicated requests. Once it has a candidate topology, Bayesian optimization searches device sizes using performance measurements from previous runs.",
+    "limits": "The study covers 13 circuit types and reports 28 successful circuit designs. The distinction matters because several designs can exercise the same underlying idea. A waveform depends on the chosen input and the time window. A slow recovery can disappear beyond the edge of the graph, and a narrow spike can vanish between samples.",
+    "exercise": "Run a transient test at two different time steps. Measure the peak directly from the saved samples, then compare it with the value a reader would estimate from the plot. Include a second load to check the reused block in context.",
+    "code": "https://github.com/laiyao1/AnalogCoderPro",
+    "codeLicense": "Not stated",
+    "dataLicense": ""
+  },
+  {
+    "slug": "analogcoder",
+    "name": "AnalogCoder",
+    "kind": "Paper",
+    "topic": "Analog",
+    "summary": "AnalogCoder writes analog circuits as Python programs and uses feedback to revise them without a new training run. That makes each proposed change inspectable.",
+    "check": "Keep a fixed test circuit around the generated block. Sweep the input across its intended range and save the first voltage at which the response bends.",
+    "paper": "2405.14918",
+    "title": "AnalogCoder: Analog Circuit Design via Training-Free Code Generation",
+    "paperLicense": "CC BY-NC-SA 4.0",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Yao Lai",
+      "Sungyoung Lee",
+      "Guojin Chen",
+      "Souradip Poddar",
+      "Mengkang Hu",
+      "David Z. Pan",
+      "Ping Luo"
+    ],
+    "date": "2024-05-23",
+    "projects": [
+      "gtnoble--ngspice-mcp",
+      "clanker-lover--spicebridge"
+    ],
+    "method": "The authors treat a circuit as a short program that builds devices and joins their terminals. A language model writes Python, receives feedback and revises the design. Specialized prompts guide the work without retraining the underlying model. A library stores working subcircuits so a later request can reuse an amplifier stage instead of generating every transistor connection again.",
+    "limits": "The paper reports 20 successful circuits, five more than the standard GPT-4o comparison. That count measures success against a specific collection of tasks. The library can make a familiar stage easier to assemble while hiding assumptions about its source resistance, bias current or load. A block that passed alone can move out of range when connected to the next stage.",
+    "exercise": "Build a buffer around a known source impedance in ngspice. Test it alone and then connect a realistic input load. Compare the resting voltage and the gain at both points before saving the block for reuse.",
+    "code": "https://github.com/laiyao1/AnalogCoder",
+    "codeLicense": "MIT",
+    "dataLicense": ""
+  },
+  {
+    "slug": "cadflow",
+    "name": "CADFlow",
+    "kind": "Dataset",
+    "topic": "CAD",
+    "summary": "CADFlow collects 130 assignments that ask agents to deliver editable FreeCAD or KiCad projects. Its 5,173 review criteria combine software checks with inspection.",
+    "check": "Open the delivered assembly and move a mounting point. See which dependent features follow it. Keep a separate score for whether the project reopens with all references intact.",
+    "paper": "2612.41332",
+    "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "https://huggingface.co/datasets/YuchiWang/CADFlow_Bench",
+    "verified": "2026-12-26",
+    "authors": [
+      "Yuchi Wang",
+      "Xinyu Fang",
+      "Rongyao Fang",
+      "Tiancheng Gu",
+      "Weihao Yu",
+      "Xilin Wei",
+      "Yizhou Wang",
+      "Dayiheng Liu",
+      "Hongsheng Li",
+      "Shuai Bai"
+    ],
+    "date": "2026-12-24",
+    "projects": [
+      "contextform--freecad-mcp",
+      "mixelpixx--kicad-mcp-server"
+    ],
+    "method": "A professional handoff often includes an existing file, drawings and a list of changes. The agent has to preserve enough of that context for another person to keep working. CADFlow spans five domains, including mechanical design, architecture and electronics. The deliverable stays in the native application, which lets reviewers query the model and inspect details that a screenshot would hide.",
+    "limits": "The researchers evaluated twelve systems. The highest reported score was 71.93 out of 100 and most fell below 50. Scores aggregate many criteria across different jobs. A high average can coexist with a missing assembly constraint that makes one particular design unusable. Read the criteria for the workflow closest to yours before comparing systems.",
+    "exercise": "Try a two-file handoff between KiCad and FreeCAD. Shift a board connector, reopen the enclosure and check the port opening against the new position. Give the files to a second reviewer without your local libraries and record which references break.",
+    "code": "https://github.com/wangyuchi369/CADFlow_Bench",
+    "codeLicense": "MIT",
+    "dataLicense": "CC BY 4.0"
+  },
+  {
+    "slug": "physcad",
+    "name": "PhysCAD",
+    "kind": "Benchmark",
+    "topic": "CAD",
+    "summary": "PhysCAD takes generated geometry into structural simulation. A bracket that renders correctly can still fail during meshing or bend too far under load.",
+    "check": "Specify the fixed faces and load direction before comparing variants. Move the force to the end of the arm and check how the predicted displacement changes.",
+    "paper": "2612.35089",
+    "title": "PhysCAD: physics-grounded text-to-CAD benchmarking and preference optimization",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Zhijing Yang",
+      "Jiahan Chen",
+      "Jiasheng Xue",
+      "Fence Yuan",
+      "Yin Li",
+      "Tianshui Chen"
+    ],
+    "date": "2026-12-21",
+    "projects": [
+      "cadquery--cadquery",
+      "build123d--build123d"
+    ],
+    "method": "A rendered hook gives few clues about the stress where its arm meets the base. PhysCAD executes a CadQuery program, builds a volume mesh and runs a static finite-element calculation. The researchers use the same sequence offline to rank candidate programs for training. This gives the generator a reason to prefer shapes that can survive the analysis as well as resemble a reference.",
+    "limits": "The study reports an increase from 35.0% to 50.8% in outputs meeting both static and geometric criteria. The static test includes solver completion, safety factors and a displacement bound. All depend on boundary conditions. A single static load leaves fatigue, impact and the weaker direction between printed layers unresolved.",
+    "exercise": "Model the same hook with two root radii. Hold the material assumptions and loading area fixed, refine the mesh near the corner and compare the change in tip displacement. If the result moves with every refinement, investigate the analysis before choosing a design.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "cadeau",
+    "name": "CADeau",
+    "kind": "Model",
+    "topic": "CAD",
+    "summary": "CADeau combines written instructions and multiple views of a part to generate CadQuery programs. Each view supplies clues about features hidden in another.",
+    "check": "Photograph a shell from the front and back. Give the model a measured wall thickness, then section the result to see whether it preserved the inner lip.",
+    "paper": "2612.10754",
+    "title": "CADeau: Multimodal Generation of CAD Models from Text and Images",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Husam Jubran",
+      "Jürg Alexander Schiffmann"
+    ],
+    "date": "2026-12-07",
+    "projects": [
+      "cadquery--cadquery",
+      "rishigundakaram--cadquery-mcp-server"
+    ],
+    "method": "A photograph can establish the shape of a housing while a sentence supplies a dimension or names a hidden feature. CADeau turns that combination into executable CadQuery. For training, the team rendered 136,132 mechanical components and recorded color views, depth, masks and camera information. Predicting depth gives the model an extra way to learn geometry during training. At inference it takes ordinary color images and text.",
+    "limits": "The evaluation includes realistic renders, CAD screenshots and photographs of 45 physical objects. Human reviewers picked its reconstruction in 53.6% of comparisons against five alternatives. A preferred reconstruction can still be dimensionally wrong. Hidden bosses, reflections and missing scale references are especially worth checking when the input comes from a phone.",
+    "exercise": "Put a ruler in the plane of the opening and photograph the housing square on. Rebuild the CadQuery result with one wall thickened. Verify that the outer envelope stays fixed and the new inner surface clears the board.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "ra-cad",
+    "name": "RA-CAD",
+    "kind": "Paper",
+    "topic": "CAD",
+    "summary": "RA-CAD studies how a generator learns to critique a CAD program after it runs. The next edit depends on what the previous attempt actually built.",
+    "check": "Save each intermediate solid. When a lug moves into place, compare the hole axes too. A repair can fix the silhouette while breaking the joint.",
+    "paper": "2608.05714",
+    "title": "RA-CAD: Learning Post-Execution Critique for State-Aware Text-to-CAD Generation",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Shuhao Yan",
+      "Changhao He",
+      "Peng Hu",
+      "Xi Peng"
+    ],
+    "date": "2026-08-06",
+    "projects": [
+      "rishigundakaram--cadquery-mcp-server",
+      "pzfreo--build123d-mcp"
+    ],
+    "method": "A CAD agent can spend several retries producing different versions of the same mistake. RA-CAD gives the critique step the current program, the instruction and the outcome of execution. A rewrite follows that diagnosis, then the environment runs the new program. The research question is whether the agent can learn which criticism will lead to a better next attempt.",
+    "limits": "The authors evaluate execution validity and geometric quality on CADFusion and Text2CAD. Those measures separate a program that crashes from one that builds the wrong part. A successful rewrite can still replace a useful dimension with a fixed coordinate. The final shape alone will rarely reveal that loss of design intent.",
+    "exercise": "Keep a short revision log with the failed operation and the requested change. Ask for one repair at a time. After the script runs, alter the main length by ten percent and check that the support and its bolt pattern move together.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "unicad",
+    "name": "UniCAD",
+    "kind": "Model",
+    "topic": "CAD",
+    "summary": "UniCAD puts several CAD tasks in one model, including reconstruction from points and generation from sketches, images and text.",
+    "check": "Describe one chassis three ways and measure the same mounting pattern in every output. That comparison exposes which inputs preserve scale and which lose it.",
+    "paper": "2606.05058",
+    "title": "UniCAD: A Unified Benchmark and Universal Model for Multi-Modal Multi-Task CAD",
+    "paperLicense": "CC BY 4.0",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Haopeng Sun",
+      "Sheng Jin",
+      "Wentao Liu",
+      "Chen Qian"
+    ],
+    "date": "2026-06-03",
+    "projects": [
+      "contextform--freecad-mcp",
+      "cadquery--cadquery"
+    ],
+    "method": "Most CAD demonstrations start with a single kind of input. A repair job might begin with a scan, continue with a hand sketch and end with a question about an assembly. UniCAD brings point reconstruction, generation, question answering and assembly into a shared evaluation. Its companion model also accepts boundary representations, which describe a solid through its faces and their connections.",
+    "limits": "The paper compares the unified model with specialized systems on UniCAD and Fusion360. Different tasks demand different evidence. A correct answer about the number of holes gives little assurance that the reconstructed holes have the right spacing. A scan may contain no clue about the constraints that should govern the next edit.",
+    "exercise": "Choose a small flange with an asymmetric bolt circle. Record the bore size and the angle of the first hole. Use the same reference frame in FreeCAD for every reconstruction so an alignment step cannot quietly hide a rotated pattern.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "brepcoder",
+    "name": "BrepCoder",
+    "kind": "Model",
+    "topic": "CAD",
+    "summary": "BrepCoder works with boundary representations, the faces and edges that describe a solid. It studies how a model can reason about existing geometry through code.",
+    "check": "Choose a pivot bore and ask which surfaces touch its rim. Check the answer against a section view before using it to select faces for a fillet.",
+    "paper": "2602.22284",
+    "title": "BrepCoder: A Unified Multimodal Large Language Model for Multi-task B-rep Reasoning",
+    "paperLicense": "CC BY-NC-ND 4.0",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Mingi Kim",
+      "Yongjun Kim",
+      "Jungwoo Kang",
+      "Hyungki Kim"
+    ],
+    "date": "2026-02-25",
+    "projects": [
+      "build123d--build123d",
+      "cadquery--cadquery"
+    ],
+    "method": "A supplier may send a finished solid without the feature tree that produced it. A boundary representation preserves surfaces and adjacency, while the steps that created them remain open to interpretation. BrepCoder pairs that boundary information with Python-like descriptions of modeling sequences. The first training stage learns to reconstruct operations. A second stage adapts the model to tasks including completion, correction and questions about geometry.",
+    "limits": "Several construction histories can yield exactly the same solid. A drilled hole and a circle removed from an initial sketch may leave identical faces. Recovering a plausible sequence therefore cannot establish what the original designer planned to vary. Face identifiers can also change when a feature is rebuilt.",
+    "exercise": "Load a STEP part and find the bore by radius and axis. Increase the surrounding wall thickness and repeat the query. Compare the selected faces with the original by geometric properties before trusting a generated edit that depends on their order.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "cad-coder",
+    "name": "CAD-Coder",
+    "kind": "Model",
+    "topic": "CAD",
+    "summary": "CAD-Coder learns to write CadQuery scripts from text. After training on examples, it uses geometric feedback to reward programs that build the requested shape.",
+    "check": "Try two mirrored versions of a cover. Both can have the right volume. Subtract the reference solid from each to expose a connector opening on the wrong side.",
+    "paper": "2505.19713",
+    "title": "CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Yandong Guan",
+      "Xilin Wang",
+      "Ximing Xing",
+      "Jing Zhang",
+      "Dong Xu",
+      "Qian Yu"
+    ],
+    "date": "2025-05-26",
+    "projects": [
+      "cadquery--cadquery",
+      "rishigundakaram--cadquery-mcp-server"
+    ],
+    "method": "A script can be perfectly valid Python and still build a useless part. CAD-Coder first learns from paired descriptions and CadQuery scripts. It then scores groups of candidate answers with a combination of formatting checks and Chamfer distance, a measure of separation between sampled surfaces. The training resources include 110,000 text, code and shape examples plus 1,500 examples of intermediate planning.",
+    "limits": "Surface distance helps distinguish gross shape errors, but a tiny feature contributes few samples. Missing a narrow keyway may barely change the average while preventing assembly altogether. A script can also place every feature correctly for one size and fail when a dimension changes. Both cases deserve tests outside the training reward.",
+    "exercise": "Add a section through the smallest opening and measure its minimum width. Then vary the overall length and rerun the script. Use a separate check for the distance between fasteners so a good overall surface match cannot mask a shifted hole.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "cad-recode",
+    "name": "CAD-Recode",
+    "kind": "Model",
+    "topic": "CAD",
+    "summary": "CAD-Recode reconstructs a sequence of modeling operations from sampled surface points. It produces Python code that a designer can inspect and change.",
+    "check": "Scan a knob and compare the reconstructed shaft socket with caliper readings. Sparse points inside the recess can hide the flat that keeps the shaft from slipping.",
+    "paper": "2412.14042",
+    "title": "CAD-Recode: Reverse Engineering CAD Code from Point Clouds",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "https://huggingface.co/datasets/filapro/cad-recode",
+    "verified": "2026-12-26",
+    "authors": [
+      "Danila Rukhovich",
+      "Elona Dupont",
+      "Dimitrios Mallis",
+      "Kseniya Cherenkova",
+      "Anis Kacem",
+      "Djamila Aouada"
+    ],
+    "date": "2024-12-18",
+    "projects": [
+      "cadquery--cadquery",
+      "rishigundakaram--cadquery-mcp-server"
+    ],
+    "method": "Surface samples record where material ends. They leave out which sketch came first and which features share a dimension. CAD-Recode projects point samples into a form a compact language model can read. Its decoder uses prior experience with Python to write a sequence of sketches and extrusions. The researchers train it on a million procedurally generated sequences and evaluate on DeepCAD, Fusion360 and real scans from CC3D.",
+    "limits": "A reconstructed program is one explanation of the points. Thin walls may disappear when very few samples land on them. An unseen pocket might be indistinguishable from a solid back face. Even a close surface match offers limited evidence about the original constraints or the tolerances needed for a replacement.",
+    "exercise": "Use CadQuery to cut sections through the reconstructed shaft at several depths. Mark which dimensions come from actual measured points. Refit the socket using those measurements and print a short test sleeve before committing to the full part.",
+    "code": "https://github.com/filapro/cad-recode",
+    "codeLicense": "CC BY-NC 4.0",
+    "dataLicense": "CC BY-NC 4.0"
+  },
+  {
+    "slug": "flexcad",
+    "name": "FlexCAD",
+    "kind": "Model",
+    "topic": "CAD",
+    "summary": "FlexCAD lets a designer control generation at different levels of a CAD history, from a single curve to an entire extrusion.",
+    "check": "Change the outer curve of a linkage while holding both pivot centers fixed. Regenerate the part and compare center distance before fitting it to the arm.",
+    "paper": "2411.05823",
+    "title": "FlexCAD: Unified and Versatile Controllable CAD Generation with Fine-tuned Large Language Models",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-26",
+    "authors": [
+      "Zhanwei Zhang",
+      "Shizhao Sun",
+      "Wenxiao Wang",
+      "Deng Cai",
+      "Jiang Bian"
+    ],
+    "date": "2024-11-05",
+    "projects": [
+      "build123d--build123d",
+      "cadquery--cadquery"
+    ],
+    "method": "When a hinge leaf changes shape, most of its construction history ought to stay put. FlexCAD encodes that history as structured text. The training process hides a meaningful unit, such as a curve, loop, face or extrusion, and asks the model to fill the gap. At edit time the chosen mask tells the model how much freedom it has.",
+    "limits": "A small mask narrows the allowed change but can exclude a dependency that needs to move. A wider mask can produce a valid solution that alters a mating surface. The paper studies generation and control on public CAD examples. In an assembly, control also depends on dimensions and relationships that may live outside the part file.",
+    "exercise": "Make two versions of a hinge edit, one restricted to the outline and one that replaces the full extrusion. In build123d compare both solids with the original around the pin bore. Sweep the hinge through its travel and inspect the first point of contact.",
+    "code": "https://github.com/microsoft/FlexCAD",
+    "codeLicense": "MIT",
+    "dataLicense": ""
+  },
+  {
+    "slug": "text2cad",
+    "name": "Text2CAD",
+    "kind": "Paper",
+    "topic": "CAD",
+    "summary": "Text2CAD pairs descriptions at different levels of detail with sequences of CAD operations. It builds on DeepCAD to study how much instruction a generator needs.",
+    "check": "Start with a plain request for a case, then add the board outline and boss spacing. Track the first prompt that produces a usable mounting pattern.",
+    "paper": "2409.17106",
+    "title": "Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts",
+    "paperLicense": "CC BY 4.0",
+    "dataset": "https://huggingface.co/datasets/SadilKhan/Text2CAD",
+    "verified": "2026-12-26",
+    "authors": [
+      "Mohammad Sadil Khan",
+      "Sankalp Sinha",
+      "Talha Uddin Sheikh",
+      "Didier Stricker",
+      "Sk Aziz Ali",
+      "Muhammad Zeshan Afzal"
+    ],
+    "date": "2024-09-25",
+    "projects": [
+      "cadquery--cadquery",
+      "build123d--build123d"
+    ],
+    "method": "A beginner might ask for a stepped cylinder while a machinist supplies radii, coordinates and an extrusion depth. Text2CAD builds several descriptions of the same underlying construction history using Mistral and LLaVA-NeXT. The collection contains roughly 170,000 models and 660,000 annotations derived from DeepCAD. A transformer learns to generate a sequence of operations from those instructions.",
+    "limits": "The paper examines visual quality, parameter precision and geometric accuracy separately. Multiple descriptions of one part are related observations. If you create your own evaluation split, keep every description of a given model together. Otherwise a detailed instruction in training could give away the answer to a short test prompt.",
+    "exercise": "Write the shortest description a colleague could follow. Add dimensions one by one and compare the resulting operation sequences with a hand-built reference. Mark a choice as ambiguous when two distinct parts both satisfy the wording. That distinction makes prompt revisions much easier.",
+    "code": "https://github.com/SadilKhan/Text2CAD",
+    "codeLicense": "Text2CAD Community License Agreement",
+    "dataLicense": "CC BY-NC-SA 4.0"
+  },
+  {
+    "slug": "deepcad",
+    "name": "DeepCAD",
+    "kind": "Dataset",
+    "topic": "CAD",
+    "summary": "DeepCAD represents parts as ordered modeling operations. The accompanying collection lets researchers study how a sketch becomes a solid through a series of edits.",
+    "check": "Replay a part one operation at a time. Find the sketch that controls a bore and change its diameter. Check whether later cuts still meet the intended face.",
+    "paper": "2105.09492",
+    "title": "DeepCAD: A Deep Generative Network for Computer-Aided Design Models",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "https://github.com/rundiwu/DeepCAD#data",
+    "verified": "2026-12-26",
+    "authors": [
+      "Rundi Wu",
+      "Chang Xiao",
+      "Changxi Zheng"
+    ],
+    "date": "2021-05-20",
+    "projects": [
+      "cadquery--cadquery",
+      "build123d--build123d"
+    ],
+    "method": "A mesh stores the finished surface of a part. DeepCAD records a path to that surface in 178,238 examples with construction sequences. The authors collected histories from public Onshape documents linked through the ABC dataset. Their release provides parsed JSON and a vector representation for learning. A transformer learns to encode and reconstruct histories and to sample new shapes.",
+    "limits": "The sketch and extrusion vocabulary works well for many simple machined parts. A casting with complex blends or a swept cable path can demand operations outside that vocabulary. Treat the collection as a sample of representable histories. A model that reconstructs the available examples may struggle with features filtered out before training.",
+    "exercise": "Take one history and draw its profile on paper. Record the plane, extrusion direction and Boolean operation before rebuilding it in CadQuery. Compare the volume after each operation. An early difference usually tells you more about a coordinate convention than a final render does.",
+    "code": "https://github.com/rundiwu/DeepCAD",
+    "codeLicense": "MIT",
+    "dataLicense": "Not stated"
+  },
+  {
+    "slug": "zero-to-cad",
+    "name": "Zero-to-CAD",
+    "kind": "Dataset",
+    "topic": "CAD",
+    "summary": "Zero-to-CAD uses a working CAD environment to synthesize editable programs at scale. It offers a way to study construction history without collecting private design files.",
+    "check": "Pick a family of parts that share a machining operation. Compare the range of features the generator uses with the operations you would choose for a physical prototype.",
+    "paper": "2604.24479",
+    "title": "Zero-to-CAD: Agentic Synthesis of Interpretable CAD Programs at Million-Scale Without Real Data",
+    "paperLicense": "CC BY 4.0",
+    "dataset": "https://huggingface.co/datasets/ADSKAILab/Zero-To-CAD-1m",
+    "verified": "2026-12-26",
+    "authors": [
+      "Mohammadmehdi Ataei",
+      "Farzaneh Askari",
+      "Kamal Rahimi Malekshan",
+      "Pradeep Kumar Jayaraman"
+    ],
+    "date": "2026-04-27",
+    "projects": [
+      "cadquery--cadquery",
+      "rishigundakaram--cadquery-mcp-server"
+    ],
+    "method": "Most downloadable parts arrive as finished geometry. Zero-to-CAD makes the history itself the product. An agent looks up documentation, writes code, runs it and revises failures inside a CAD environment. The release contains roughly a million synthetic sequences and the researchers also select 100,000 examples for geometric diversity. The vocabulary extends beyond sketches and straight extrusions.",
+    "limits": "The authors use these examples to train a vision-language model to reconstruct programs from multiple views. This tests whether synthetic histories teach a useful inverse mapping. The generator still chooses which operations to attempt. Diversity among successful programs can miss features that regularly caused the underlying geometry engine to fail.",
+    "exercise": "Sample a handful of programs by operation type. Inspect them before execution in an isolated environment. Change a named dimension in each and record whether the solid remains valid, whether the intended feature moves and whether unrelated faces shift. A script that runs once may be a poor template for a family of parts.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": "Apache-2.0"
+  }
+]

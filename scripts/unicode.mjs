@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-// The font license and bundled polyfill contain plain copyright notices. A variation selector still fails.
+// The footer, font license and bundled polyfill contain plain copyright notices. A variation selector still fails.
 const forbidden =
   /[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u20E3]/gu;
 const report = { source: 0, html: 0, exports: 0, chunks: 0, hits: [] };
@@ -23,7 +23,9 @@ function scan(file, kind) {
           "Copyright 2014-2024 Denis Pushkarev",
         )
       : decoded;
-  for (const match of text.matchAll(forbidden))
+  for (const match of text
+    .replace(/\u00a9 ShipAtoms/g, "Copyright ShipAtoms")
+    .matchAll(forbidden))
     report.hits.push({ file, point: match[0].codePointAt(0).toString(16) });
   report[kind]++;
 }
