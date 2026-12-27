@@ -1,28 +1,39 @@
 import editions from "@/data/daily/editions.json";
 import { ShelfHeading } from "./PageKit";
-import { CardGrid } from "./LibraryKit";
+import { DailyCover } from "./DailyCover";
 export function DailyTeaser() {
   const { date, items } = editions[0];
   return (
     <section className="shelf">
-      <ShelfHeading
-        href={"/trends/daily/" + date}
-        action="Read all five"
-        art="trends"
-      >
-        Daily five <small>{date}</small>
+      <ShelfHeading href="/trends/daily" action="Edition archive">
+        Daily five <small>AI hardware</small>
       </ShelfHeading>
-      <CardGrid
-        items={items
-          .slice(0, 3)
-          .map((i, k) => ({
-            href: "/trends/daily/" + date + "#pick-" + (k + 1),
-            title: i.name,
-            description: i.what,
-            image: "/products/" + i.device + ".webp",
-            meta: "0" + (k + 1) + " / AI hardware",
-          }))}
-      />
+      <DailyCover date={date} items={items} />
     </section>
   );
+}
+export function DailyLinks({ path }: { path: string }) {
+  const appearances = editions.flatMap(({ date, items }) =>
+    items.flatMap((i, k) =>
+      i.related === path || (i.project && path === "/projects/" + i.project)
+        ? [
+            <a
+              href={"/trends/daily/" + date + "#pick-" + (k + 1)}
+              key={date + k}
+            >
+              {i.name} · {date}
+            </a>,
+          ]
+        : [],
+    ),
+  );
+  return appearances.length ? (
+    <section>
+      <h2>Featured in Daily five</h2>
+      <div className="pills">
+        {appearances.slice(0, 5)}
+        <a href="/trends/daily">All editions</a>
+      </div>
+    </section>
+  ) : null;
 }

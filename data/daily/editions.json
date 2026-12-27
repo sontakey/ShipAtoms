@@ -1,153 +1,490 @@
 [
   {
     "date": "2026-12-27",
+    "cutoff": "2026-12-27T19:36:06.251Z",
     "items": [
+      {
+        "repo": "tangency-labs/solidcraft",
+        "name": "SolidCraft",
+        "category": "CAD",
+        "device": "raspberry-pi-pi-4-model-b",
+        "what": "SolidCraft lets you sketch a part, give its dimensions names and ask an AI assistant to change the design. Its Raspberry Pi 4 case demo shows why that matters. Raising the lid should leave the mounting holes exactly where they were. An editable sequence of operations gives you somewhere to look when it doesn’t.",
+        "hack": "Open the case example and increase just the height. Compare the hole centers and port openings before and after the change.",
+        "related": "/products/raspberry-pi-pi-4-model-b",
+        "project": null,
+        "evidence": [
+          {
+            "source": "X",
+            "url": "https://x.com/AKhomssi/status/2136235723552702520",
+            "at": "2026-12-27T19:18:59.824Z",
+            "detail": "39 likes",
+            "points": 2,
+            "publishedAt": "2026-12-24T23:01:00.000Z"
+          },
+          {
+            "source": "Product Hunt",
+            "url": "https://www.producthunt.com/products/solidcraft",
+            "at": "2026-12-27T19:31:00.191Z",
+            "detail": "Listing · no count provided",
+            "points": 2,
+            "publishedAt": "2026-12-24T20:18:39-08:00"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://github.com/tangency-labs/solidcraft/commit/7890bc78d88d9aefbde9d1b6100b305dc807a370",
+            "at": "2026-12-27T19:36:08.123Z",
+            "detail": "Default branch commit",
+            "points": 1,
+            "publishedAt": "2026-12-27T18:27:38Z"
+          }
+        ],
+        "repeat": false,
+        "score": 5
+      },
       {
         "repo": "pollen-robotics/microduck",
         "name": "Microduck",
+        "category": "Robotics",
         "device": "pollen-robotics-microduck",
-        "project": "pollen-robotics--microduck",
-        "what": "A tiny two-legged robot walks using a controller trained by trial and error.",
+        "what": "A tiny two-legged robot walks using a controller trained by trial and error. Its training code and physical design give you both sides of the problem. A controller can balance in simulation and still stumble if the printed leg moves differently.",
         "hack": "Compare the training model with the joint diagram. Predict which joint would have to compensate if one foot landed early.",
-        "stars": 80,
-        "url": "https://api.github.com/repos/pollen-robotics/microduck/events?per_page=100",
-        "at": "2026-12-27T19:20:39.684Z",
-        "mentions": []
-      },
-      {
-        "repo": "ruvnet/RuView",
-        "name": "RuView",
-        "device": "espressif-esp32-s3-devkitc-1-n8r8",
-        "project": "ruvnet--ruview",
-        "what": "RuView uses changes in Wi-Fi signals to sense motion without a camera.",
-        "hack": "Compare an empty room with a fan off and on. A moving fan is a useful test for false detections.",
-        "stars": 79,
-        "url": "https://api.github.com/repos/ruvnet/RuView/events?per_page=100",
-        "at": "2026-12-27T19:20:45.199Z",
-        "mentions": []
-      },
-      {
-        "repo": "78/xiaozhi-esp32",
-        "name": "XiaoZhi",
-        "device": "espressif-esp32-s3-devkitc-1-n8r8",
-        "project": "78--xiaozhi-esp32",
-        "what": "A voice assistant streams audio from a small board to a conversational service.",
-        "hack": "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play.",
-        "stars": 68,
-        "url": "https://api.github.com/repos/78/xiaozhi-esp32/events?per_page=100",
-        "at": "2026-12-27T19:20:37.174Z",
-        "mentions": [
+        "related": "/products/pollen-robotics-microduck",
+        "project": "pollen-robotics--microduck",
+        "evidence": [
           {
-            "source": "X (supplied)",
-            "url": "https://x.com/Marco_Ramilli/status/2136856218710810741",
-            "at": "2026-12-27T19:18:59.824Z",
-            "detail": "1 like"
+            "source": "X",
+            "url": "https://x.com/RemiFabreRobot/status/2135678328048603295",
+            "at": "2026-12-27T19:29:23.402Z",
+            "detail": "66 likes",
+            "points": 3,
+            "publishedAt": "2026-12-23T10:06:07.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://github.com/pollen-robotics/microduck/commit/40f02ee9a4d21d5dd97a4194ff83a688341cf137",
+            "at": "2026-12-27T19:36:06.852Z",
+            "detail": "Default branch commit",
+            "points": 1,
+            "publishedAt": "2026-12-21T11:46:59Z"
           }
-        ]
+        ],
+        "repeat": false,
+        "score": 4
       },
       {
-        "repo": "apirrone/Open_Duck_Mini",
-        "name": "Open Duck Mini",
-        "device": "open-duck-mini",
-        "project": "apirrone--open_duck_mini",
-        "what": "This printable walking robot has a miniature chassis for experimenting with learned movement.",
-        "hack": "Follow one leg from its printed links to the simulation. Check that the virtual knee bends around the same axis.",
-        "stars": 38,
-        "url": "https://api.github.com/repos/apirrone/Open_Duck_Mini/events?per_page=100",
-        "at": "2026-12-27T19:20:42.024Z",
-        "mentions": []
+        "repo": "zynthian/zynthian-ui",
+        "name": "Zynthian",
+        "category": "Audio",
+        "device": "raspberry-pi-5",
+        "what": "Zynthian turns a Raspberry Pi into a playable synthesizer and effects unit. Its developers have published a guide to using coding assistants to extend the instrument. The interesting part is the connection between a physical knob and the software that changes the sound.",
+        "hack": "Sketch a single control for an echo effect. Define its minimum and maximum delay, then check how an assistant maps the knob position into that range.",
+        "guide": "https://blog.zynthian.org/2026/12/zynthian-speaks-ai-build-and-enhace-your-instrument-with-ai-tools/",
+        "related": "/products/raspberry-pi-5",
+        "project": null,
+        "evidence": [
+          {
+            "source": "X",
+            "url": "https://x.com/DidoofficialM/status/2136183159138197868",
+            "at": "2026-12-27T19:29:23.402Z",
+            "detail": "281 likes",
+            "points": 3,
+            "publishedAt": "2026-12-24T19:32:08.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://github.com/zynthian/zynthian-ui/commit/1df0d5b9b45e9f5e6c5ac13c2698f05a0d5be9da",
+            "at": "2026-12-27T19:36:08.707Z",
+            "detail": "Default branch commit",
+            "points": 1,
+            "publishedAt": "2026-12-22T17:17:32Z"
+          }
+        ],
+        "repeat": false,
+        "score": 4
       },
       {
-        "repo": "pollen-robotics/reachy_mini",
-        "name": "Reachy Mini",
-        "device": "pollen-robotics-reachy-mini",
-        "project": "pollen-robotics--reachy_mini",
-        "what": "This desktop robot pairs conversation with head and antenna motions.",
-        "hack": "Script two greetings with identical words. Start the nod before speech in one and after it in the other.",
-        "stars": 22,
-        "url": "https://api.github.com/repos/pollen-robotics/reachy_mini/events?per_page=100",
-        "at": "2026-12-27T19:20:40.967Z",
-        "mentions": []
+        "repo": "Nexa-Language/SLIM-ARC",
+        "name": "SLIM-ARC",
+        "category": "Edge AI",
+        "device": "raspberry-pi-5",
+        "what": "This runtime runs language models that are much larger than the memory on a small computer. It keeps frequently needed parts in memory and reads others from storage. Its Raspberry Pi 5 experiments show why reading fewer bytes and producing words faster are different measurements.",
+        "hack": "Compare two rows in the Pi benchmark. Track storage reads and words generated per second separately. Which improves more?",
+        "related": "/products/raspberry-pi-5",
+        "project": null,
+        "evidence": [
+          {
+            "source": "X",
+            "url": "https://x.com/crazyMLguy/status/2136695633331568980",
+            "at": "2026-12-27T19:29:23.402Z",
+            "detail": "85 likes",
+            "points": 3,
+            "publishedAt": "2026-12-26T05:28:31.000Z"
+          }
+        ],
+        "repeat": false,
+        "score": 3
+      },
+      {
+        "repo": "thingsapart/pcbdc",
+        "name": "PCB/DC",
+        "category": "PCB",
+        "device": null,
+        "what": "PCB/DC turns a circuit described in Python into an editable KiCad board. Its example boards were generated by coding agents and haven’t been tested in hardware. You can review each change as a line of code, then check the exported layout independently before trusting the result.",
+        "hack": "Change a supply requirement in a sample design and see which check catches the mismatch. Compare that with the physical layout checks in KiCad.",
+        "related": "/directory/board",
+        "project": null,
+        "evidence": [
+          {
+            "source": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=51018192",
+            "at": "2026-12-27T19:30:57.453Z",
+            "detail": "2 points",
+            "points": 1,
+            "publishedAt": "2026-12-23T04:00:49Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://github.com/thingsapart/pcbdc/commit/44fe8b2da800c3f21a802beb4856ae0165815f31",
+            "at": "2026-12-27T19:36:09.000Z",
+            "detail": "Default branch commit",
+            "points": 1,
+            "publishedAt": "2026-12-23T04:24:12Z"
+          }
+        ],
+        "repeat": false,
+        "score": 2
       }
     ],
     "checks": [
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/78/xiaozhi-esp32/events?per_page=100",
-        "status": "78/xiaozhi-esp32 · 68 star events in 100 sampled events",
-        "at": "2026-12-27T19:20:37.174Z"
+        "source": "Catalog",
+        "url": "https://shipatoms.com/directory",
+        "status": "419 projects screened",
+        "at": "2026-12-27T19:30:47.737Z"
       },
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/stack-chan/stack-chan/events?per_page=100",
-        "status": "stack-chan/stack-chan · 3 star events in 100 sampled events",
-        "at": "2026-12-27T19:20:38.511Z"
+        "source": "GitHub daily",
+        "url": "https://github.com/trending?since=daily",
+        "status": "13 leads",
+        "at": "2026-12-27T19:30:48.156Z"
       },
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/pollen-robotics/microduck/events?per_page=100",
-        "status": "pollen-robotics/microduck · 80 star events in 95 sampled events",
-        "at": "2026-12-27T19:20:39.684Z"
+        "source": "GitHub weekly",
+        "url": "https://github.com/trending?since=weekly",
+        "status": "14 leads",
+        "at": "2026-12-27T19:30:48.200Z"
       },
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/pollen-robotics/reachy_mini/events?per_page=100",
-        "status": "pollen-robotics/reachy_mini · 22 star events in 100 sampled events",
-        "at": "2026-12-27T19:20:40.967Z"
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1797795047&query=robotics",
+        "status": "33 leads",
+        "at": "2026-12-27T19:30:49.807Z"
       },
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/apirrone/Open_Duck_Mini/events?per_page=100",
-        "status": "apirrone/Open_Duck_Mini · 38 star events in 100 sampled events",
-        "at": "2026-12-27T19:20:42.025Z"
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1797795047&query=ESP32",
+        "status": "7 leads",
+        "at": "2026-12-27T19:30:52.581Z"
       },
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/espressif/esp-claw/events?per_page=100",
-        "status": "espressif/esp-claw · 15 star events in 100 sampled events",
-        "at": "2026-12-27T19:20:43.428Z"
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1797795047&query=Raspberry%20Pi",
+        "status": "10 leads",
+        "at": "2026-12-27T19:30:54.291Z"
       },
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/espressif/esp-dl/events?per_page=100",
-        "status": "espressif/esp-dl · 10 star events in 59 sampled events",
-        "at": "2026-12-27T19:20:44.175Z"
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1797795047&query=CAD",
+        "status": "100 leads",
+        "at": "2026-12-27T19:30:55.369Z"
       },
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/ruvnet/RuView/events?per_page=100",
-        "status": "ruvnet/RuView · 79 star events in 100 sampled events",
-        "at": "2026-12-27T19:20:45.199Z"
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1797795047&query=PCB",
+        "status": "100 leads",
+        "at": "2026-12-27T19:30:57.453Z"
       },
       {
-        "source": "GitHub",
-        "url": "https://api.github.com/repos/espressif/esp-sr/events?per_page=100",
-        "status": "espressif/esp-sr · 18 star events in 99 sampled events",
-        "at": "2026-12-27T19:20:46.634Z"
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1797795047&query=edge%20AI",
+        "status": "10 leads",
+        "at": "2026-12-27T19:30:58.669Z"
       },
       {
-        "source": "X (supplied)",
-        "url": "https://x.com/",
-        "status": "36 supplied observations reviewed",
-        "at": "2026-12-27T19:20:46.635Z"
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1797795047&query=Jetson",
+        "status": "0 leads",
+        "at": "2026-12-27T19:30:59.889Z"
       },
       {
         "source": "Product Hunt",
         "url": "https://www.producthunt.com/feed",
-        "status": "50 feed entries · no vote counts. KineForge Walker, SolidCraft",
-        "at": "2026-12-27T19:20:46.796Z"
-      },
-      {
-        "source": "Hacker News",
-        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=ESP32&hitsPerPage=100",
-        "status": "7 ESP32 stories in the past week",
-        "at": "2026-12-27T19:20:48.634Z"
+        "status": "40 leads",
+        "at": "2026-12-27T19:31:00.191Z"
       },
       {
         "source": "Reddit",
-        "url": "https://www.reddit.com/r/esp32/top.json?t=week&limit=100",
-        "status": "Unavailable: HTTP 403",
-        "at": "2026-12-27T19:20:48.911Z"
+        "url": "https://www.reddit.com/r/esp32/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-27T19:31:00.405Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/esp32/top/.rss?t=week",
+        "status": "Unavailable · HTTP 404",
+        "at": "2026-12-27T19:31:00.509Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/robotics/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-27T19:31:00.681Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/robotics/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2026-12-27T19:31:00.731Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/raspberry_pi/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-27T19:31:01.068Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/raspberry_pi/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2026-12-27T19:31:01.118Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/PrintedCircuitBoard/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-27T19:31:01.583Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/PrintedCircuitBoard/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2026-12-27T19:31:01.640Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/LocalLLaMA/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-27T19:31:01.851Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2026-12-27T19:31:01.911Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=ESP32%20AI%20pushed%3A%3E%3D2026-12-20",
+        "status": "30 leads",
+        "at": "2026-12-27T19:31:02.817Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=robotics%20AI%20pushed%3A%3E%3D2026-12-20",
+        "status": "30 leads",
+        "at": "2026-12-27T19:31:03.535Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=edge%20inference%20pushed%3A%3E%3D2026-12-20",
+        "status": "30 leads",
+        "at": "2026-12-27T19:31:04.350Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=CAD%20agent%20pushed%3A%3E%3D2026-12-20",
+        "status": "30 leads",
+        "at": "2026-12-27T19:31:04.975Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=PCB%20AI%20pushed%3A%3E%3D2026-12-20",
+        "status": "30 leads",
+        "at": "2026-12-27T19:31:05.735Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=Raspberry%20Pi%20AI%20pushed%3A%3E%3D2026-12-20",
+        "status": "30 leads",
+        "at": "2026-12-27T19:31:06.467Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=Jetson%20vision%20pushed%3A%3E%3D2026-12-20",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-27T19:31:06.507Z"
+      },
+      {
+        "source": "X",
+        "url": "https://x.com/",
+        "status": "85 supplied leads",
+        "at": "2026-12-27T19:31:06.508Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/78/xiaozhi-esp32/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "XiaoZhi · recent commit",
+        "at": "2026-12-27T19:36:06.532Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/stack-chan/stack-chan/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "Stack-chan · recent commit",
+        "at": "2026-12-27T19:36:06.698Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/pollen-robotics/microduck/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "Microduck · recent commit",
+        "at": "2026-12-27T19:36:06.852Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/pollen-robotics/reachy_mini/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "Reachy Mini · no recent commit",
+        "at": "2026-12-27T19:36:07.000Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/apirrone/Open_Duck_Mini/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "Open Duck Mini · no recent commit",
+        "at": "2026-12-27T19:36:07.307Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/espressif/esp-claw/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "ESP-Claw · recent commit",
+        "at": "2026-12-27T19:36:07.458Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/espressif/esp-dl/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "ESP-DL · recent commit",
+        "at": "2026-12-27T19:36:07.609Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/ruvnet/RuView/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "RuView · recent commit",
+        "at": "2026-12-27T19:36:07.801Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/espressif/esp-sr/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "ESP-SR · recent commit",
+        "at": "2026-12-27T19:36:07.945Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/tangency-labs/solidcraft/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "SolidCraft · recent commit",
+        "at": "2026-12-27T19:36:08.123Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/Pan-Chera/Multi-Agent-CAD/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "Multi-Agent CAD · no recent commit",
+        "at": "2026-12-27T19:36:08.255Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/Open-Power-Electronics/OpenPE/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "OpenPE · recent commit",
+        "at": "2026-12-27T19:36:08.410Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/Nexa-Language/SLIM-ARC/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "SLIM-ARC · no recent commit",
+        "at": "2026-12-27T19:36:08.558Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/zynthian/zynthian-ui/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "Zynthian · recent commit",
+        "at": "2026-12-27T19:36:08.707Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/raullenchai/esp32-thinks/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "ESP32-Thinks · no recent commit",
+        "at": "2026-12-27T19:36:08.842Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/thingsapart/pcbdc/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "PCB/DC · recent commit",
+        "at": "2026-12-27T19:36:09.000Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/jamro/tiny-engineer/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "tiny-engineer · recent commit",
+        "at": "2026-12-27T19:36:09.129Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/Ampixa/sanoTTS/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "sanoTTS · recent commit",
+        "at": "2026-12-27T19:36:09.262Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/wangzongming/esp-ai/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "esp-ai · no recent commit",
+        "at": "2026-12-27T19:36:09.410Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/OwlAIProject/Owl/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "Owl · no recent commit",
+        "at": "2026-12-27T19:36:09.536Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/atomic14/diy-alexa/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "diy-alexa · no recent commit",
+        "at": "2026-12-27T19:36:09.683Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/lfpoulain/Cornelius/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "Cornelius · no recent commit",
+        "at": "2026-12-27T19:36:09.804Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/puritysb/AgentDeck/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "AgentDeck · recent commit",
+        "at": "2026-12-27T19:36:09.977Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/tracefinity/tracefinity/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "tracefinity · no recent commit",
+        "at": "2026-12-27T19:36:10.122Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/DMontgomery40/bambu-printer-mcp/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "bambu-printer-mcp · recent commit",
+        "at": "2026-12-27T19:36:10.275Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/Charleslotto/klipper-mcp/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
+        "status": "klipper-mcp · no recent commit",
+        "at": "2026-12-27T19:36:10.432Z"
       }
     ]
   }

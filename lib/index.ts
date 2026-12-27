@@ -1,3 +1,4 @@
+import { readableDay } from "./daily";
 import {issues,issuePath} from "./newsletter/issues";
 import editions from "@/data/daily/editions.json";
 import trendData from "@/data/trends.json";
@@ -145,7 +146,7 @@ export const pages = [
     section: "hacker-tools",
   },
   ...editions.map(({ date, items }) => ({
-    name: "Daily five · " + date,
+    name: "Daily five · " + readableDay(date),
     href: "/trends/daily/" + date,
     summary: "AI hardware to explore today: " + items.map(i => i.name).join(", ") + ".",
     section: "daily",

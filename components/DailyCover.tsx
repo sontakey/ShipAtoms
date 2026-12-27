@@ -1,0 +1,77 @@
+import { Scene } from "./Scene";
+import { Arrow } from "./Arrow";
+import { readableDay, type PickPreview } from "@/lib/daily";
+import "./daily-cover.css";
+export function DailyArt({
+  item,
+  lead = false,
+}: {
+  item: PickPreview;
+  lead?: boolean;
+}) {
+  return (
+    <span className="daily-art">
+      <Scene
+        variant="backdrop"
+        art={
+          item.category === "CAD"
+            ? "manufacturing"
+            : item.category === "Robotics"
+              ? "featured-robots"
+              : "devices"
+        }
+        eager={lead}
+      />
+      {item.device && (
+        <img
+          src={"/products/" + item.device + ".webp"}
+          width="480"
+          height="330"
+          alt=""
+          loading={lead ? "eager" : "lazy"}
+        />
+      )}
+    </span>
+  );
+}
+export function DailyCover({
+  date,
+  items,
+}: {
+  date: string;
+  items: PickPreview[];
+}) {
+  const href = "/trends/daily/" + date,
+    first = items[0];
+  return (
+    <div className="daily-cover">
+      <a className="daily-lead" href={href}>
+        <DailyArt item={first} />
+        <div>
+          <span className="daily-kicker">
+            01 / {first.category} · {readableDay(date)}
+          </span>
+          <strong>{first.name}</strong>
+          <p>{first.what.split(". ")[0]}.</p>
+          <span className="daily-action">
+            Explore all five <Arrow />
+          </span>
+        </div>
+      </a>
+      <div className="daily-lineup">
+        {items.slice(1).map((item, k) => (
+          <a key={item.name} href={href + "#pick-" + (k + 2)}>
+            <DailyArt item={item} />
+            <div>
+              <span className="daily-kicker">
+                0{k + 2} / {item.category}
+              </span>
+              <strong>{item.name}</strong>
+            </div>
+            <Arrow />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}

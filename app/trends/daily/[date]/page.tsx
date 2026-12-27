@@ -1,7 +1,9 @@
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
 import { Panel } from "@/components/LibraryKit";
+import { DailyArt } from "@/components/DailyCover";
 import { pageInfo } from "@/lib";
+import { observed, readableDay } from "@/lib/daily";
 import editions from "@/data/daily/editions.json";
 import products from "@/data/products.json";
 import { notFound } from "next/navigation";
@@ -12,93 +14,141 @@ export const generateStaticParams = () =>
   editions.map(({ date }) => ({ date }));
 const path = "/trends/daily/";
 export async function generateMetadata({ params }: Props) {
-  return pageInfo(path + (await params).date);
+  return {
+    ...pageInfo(path + (await params).date),
+    alternates: {
+      canonical: path + (await params).date,
+      types: { "application/rss+xml": path + "feed.xml" },
+    },
+  };
 }
 export default async function Edition({ params }: Props) {
   const { date } = await params;
-  const edition = editions.find((e) => e.date === date) ?? notFound();
+  const index = editions.findIndex((e) => e.date === date);
+  const edition = editions[index] ?? notFound();
+  const older = editions[index + 1],
+    newer = editions[index - 1];
   return (
     <CollectionPage path={path + date}>
       <SectionNav label="Daily five">
         <a href="/trends/daily">Archive</a>
+        {older && (
+          <a href={path + older.date}>Previous · {readableDay(older.date)}</a>
+        )}
+        {newer && (
+          <a href={path + newer.date}>Next · {readableDay(newer.date)}</a>
+        )}
         <a href="#pick-1">Five projects</a>
         <a href="#method">How we chose</a>
         <a href="/trends">All trends</a>
+        <a href={path + "feed.xml"}>RSS feed</a>
         <a href="/newsletter">Field Notes</a>
       </SectionNav>
       <div className="daily-list">
         {edition.items.map((i, k) => {
-          const board = products.find((p) => p.slug === i.device)!;
+          const board = products.find((p) => p.slug === i.device);
           return (
             <article key={i.repo} id={"pick-" + (k + 1)}>
-              <a className="daily-photo" href={"/products/" + i.device}>
-                <img
-                  src={board.image.path}
-                  alt={board.image.alt}
-                  width="220"
-                  height="180"
-                  loading={k ? "lazy" : "eager"}
-                />
-                <span>Hardware reference · {board.name}</span>
+              <a className="daily-photo" href={i.related}>
+                <DailyArt item={i} lead={!k} />
+                <span>
+                  {board
+                    ? "Hardware reference · " + board.name
+                    : "Explore " + i.category + " projects"}
+                </span>
               </a>
               <div>
-                <small className="mono">
-                  0{k + 1} / {i.stars} sampled star events
-                </small>
+                <span className="daily-kicker">
+                  0{k + 1} / {i.category} ·{" "}
+                  {i.evidence.map((e) => e.source).join(" + ")}
+                </span>
                 <h2>{i.name}</h2>
                 <p>{i.what}</p>
-                <p>
-                  <strong>Try this</strong> · {i.hack}
-                </p>
-                <div className="pills">
-                  <a href={"/projects/" + i.project}>Project guide</a>
-                  <a href={"/products/" + i.device}>Device specs</a>
-                  <a href={"https://github.com/" + i.repo}>Original source</a>
+                <div className="daily-hack">
+                  <strong>Try this</strong>
+                  <p>{i.hack}</p>
                 </div>
-                <small>
-                  <a href={i.url}>GitHub events</a> · {i.at}
-                </small>
-                {i.mentions.map((m) => (
-                  <small key={m.url}>
-                    <a href={m.url}>
-                      {m.source} · {m.detail}
-                    </a>{" "}
-                    · {m.at}
-                  </small>
-                ))}
+                <div className="pills">
+                  {i.project && (
+                    <a href={"/projects/" + i.project}>Project guide</a>
+                  )}
+                  <a href={i.related}>
+                    {board ? "Device specs" : "Related projects"}
+                  </a>
+                  <a href={"https://github.com/" + i.repo}>Original source</a>
+                  {"guide" in i && <a href={i.guide}>Developer guide</a>}
+                </div>
+                <details>
+                  <summary>
+                    Evidence · {i.score} points
+                    {i.repeat ? " · repeat adjustment" : ""}
+                  </summary>
+                  {i.evidence.map((e) => (
+                    <p key={e.url}>
+                      <a href={e.url}>
+                        {e.source} · {e.detail}
+                      </a>{" "}
+                      (+{e.points})
+                      <small>
+                        Observed {observed(e.at)}
+                        {e.source === "X" ? " · supplied snapshot" : ""}
+                      </small>
+                    </p>
+                  ))}
+                </details>
               </div>
             </article>
           );
         })}
-        <Panel id="method" title="How we chose">
+        <Panel id="method" title="How we chose" art="research">
           <p>
-            We start with a curated list of AI builds that have a device
-            reference, source code and an experiment you can try. A reference
-            board may need extra parts. We haven’t bench-tested these builds.
+            We reviewed AI hardware and design tools from the catalog and public
+            feeds. Each pick needs an original repository and a practical
+            experiment. The photos show related hardware. We haven’t
+            bench-tested these projects.
           </p>
           <p>
-            We count star events from the past seven days in each repository’s
-            latest 100 public GitHub events. Busy projects can hit the cap
-            quickly. These samples measure attention, not net growth or lifetime
-            stars.
+            We counted signals from the seven days ending{" "}
+            {observed(edition.cutoff)}. Each platform contributes once per
+            project. An X post, Hacker News story, Reddit post or Product Hunt
+            listing earns one point, two at 10 likes, points or votes, and three
+            at 50. A listing without a reported count earns two points for
+            visibility alone. X likes apply to the whole supplied post, which
+            can mention several projects.
           </p>
           <p>
-            We require at least one star event, halve the count for picks in
-            either of the previous two editions, then add three points for a
-            matching community observation with a recorded metric. Ties go in
-            repository name order. The top five come from this shortlist.
-            Edition dates follow Chicago time. Observations use UTC.
+            GitHub earns one point for a default branch commit or three for a
+            weekly Trending appearance. Daily Trending and search results help
+            us discover projects. These scores reflect editorial priorities, not
+            sales or star growth.
+          </p>
+          <p>
+            We halve scores for picks in either of the last two editions and
+            take at most two per category. After two repeats we prefer fresh
+            projects when possible. The fifth slot favors a new source within
+            one point of the next pick. Ties favor more sources, then repository
+            name. Times are local to Chicago.
           </p>
           <details>
-            <summary>
-              Source checks and availability ({edition.checks.length})
-            </summary>
-            {edition.checks.map((c) => (
-              <p key={c.url}>
-                <a href={c.url}>{c.source}</a> · {c.status}
-                <small>{c.at}</small>
-              </p>
-            ))}
+            <summary>Source coverage and unavailable feeds</summary>
+            {Array.from(new Set(edition.checks.map((c) => c.source))).map(
+              (source) => (
+                <details key={source}>
+                  <summary>
+                    {source} ·{" "}
+                    {edition.checks.filter((c) => c.source === source).length}{" "}
+                    checks
+                  </summary>
+                  {edition.checks
+                    .filter((c) => c.source === source)
+                    .map((c) => (
+                      <p key={c.url}>
+                        <a href={c.url}>{c.status}</a> · {observed(c.at)}
+                      </p>
+                    ))}
+                </details>
+              ),
+            )}
           </details>
         </Panel>
       </div>

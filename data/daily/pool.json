@@ -1,65 +1,164 @@
 [
-  [
-    "78/xiaozhi-esp32",
-    "XiaoZhi",
-    "espressif-esp32-s3-devkitc-1-n8r8",
-    "A voice assistant streams audio from a small board to a conversational service.",
-    "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play."
-  ],
-  [
-    "stack-chan/stack-chan",
-    "Stack-chan",
-    "m5stack-cores3",
-    "This desktop robot runs JavaScript apps that coordinate a screen face and moving head.",
-    "In the simulator, delay the head turn until after the eyes shift. See how timing changes where the robot seems to look."
-  ],
-  [
-    "pollen-robotics/microduck",
-    "Microduck",
-    "pollen-robotics-microduck",
-    "A tiny two-legged robot walks using a controller trained by trial and error.",
-    "Compare the training model with the joint diagram. Predict which joint would have to compensate if one foot landed early."
-  ],
-  [
-    "pollen-robotics/reachy_mini",
-    "Reachy Mini",
-    "pollen-robotics-reachy-mini",
-    "This desktop robot pairs conversation with head and antenna motions.",
-    "Script two greetings with identical words. Start the nod before speech in one and after it in the other."
-  ],
-  [
-    "apirrone/Open_Duck_Mini",
-    "Open Duck Mini",
-    "open-duck-mini",
-    "This printable walking robot has a miniature chassis for experimenting with learned movement.",
-    "Follow one leg from its printed links to the simulation. Check that the virtual knee bends around the same axis."
-  ],
-  [
-    "espressif/esp-claw",
-    "ESP-Claw",
-    "m5stack-cores3",
-    "A small board lets an AI assistant use tools connected to physical sensors.",
-    "Trace a sensor request back to the pin map. Try replacing the sensor reading with a constant to isolate wiring errors."
-  ],
-  [
-    "espressif/esp-dl",
-    "ESP-DL",
-    "espressif-esp32-s3-eye",
-    "This library runs trained neural networks on microcontrollers.",
-    "Pick an image model and check its layers against the supported operations before trying to fit it into camera memory."
-  ],
-  [
-    "ruvnet/RuView",
-    "RuView",
-    "espressif-esp32-s3-devkitc-1-n8r8",
-    "RuView uses changes in Wi-Fi signals to sense motion without a camera.",
-    "Compare an empty room with a fan off and on. A moving fan is a useful test for false detections."
-  ],
-  [
-    "espressif/esp-sr",
-    "ESP-SR",
-    "espressif-esp32-s3-box-3",
-    "This speech toolkit lets a board listen for a wake word and recognize short commands.",
-    "Repeat the same command at three distances. Count missed wake words separately from misunderstood commands."
-  ]
+  {
+    "repo": "78/xiaozhi-esp32",
+    "name": "XiaoZhi",
+    "category": "Voice",
+    "device": "espressif-esp32-s3-devkitc-1-n8r8",
+    "what": "A voice assistant streams audio from a small board to a conversational service. The board captures sound while a remote service handles conversation. That split makes the gap between asking a question and hearing a reply easier to investigate.",
+    "hack": "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play.",
+    "aliases": ["xiaozhi-esp32"],
+    "related": "/products/espressif-esp32-s3-devkitc-1-n8r8"
+  },
+  {
+    "repo": "stack-chan/stack-chan",
+    "name": "Stack-chan",
+    "category": "Robotics",
+    "device": "m5stack-cores3",
+    "what": "This desktop robot runs JavaScript apps that coordinate a screen face and moving head. The same expression can look curious or distracted depending on which motor moves first. You can explore that timing without printing a case.",
+    "hack": "In the simulator, delay the head turn until after the eyes shift. See how timing changes where the robot seems to look.",
+    "aliases": ["Stack-chan"],
+    "related": "/products/m5stack-cores3"
+  },
+  {
+    "repo": "pollen-robotics/microduck",
+    "name": "Microduck",
+    "category": "Robotics",
+    "device": "pollen-robotics-microduck",
+    "what": "A tiny two-legged robot walks using a controller trained by trial and error. Its training code and physical design give you both sides of the problem. A controller can balance in simulation and still stumble if the printed leg moves differently.",
+    "hack": "Compare the training model with the joint diagram. Predict which joint would have to compensate if one foot landed early.",
+    "aliases": ["Microduck"],
+    "related": "/products/pollen-robotics-microduck"
+  },
+  {
+    "repo": "pollen-robotics/reachy_mini",
+    "name": "Reachy Mini",
+    "category": "Robotics",
+    "device": "pollen-robotics-reachy-mini",
+    "what": "This desktop robot pairs conversation with head and antenna motions. The robot can acknowledge a speaker with a small movement while a reply is still being prepared. You can study turn-taking without changing the language model.",
+    "hack": "Script two greetings with identical words. Start the nod before speech in one and after it in the other.",
+    "aliases": ["Reachy Mini"],
+    "related": "/products/pollen-robotics-reachy-mini"
+  },
+  {
+    "repo": "apirrone/Open_Duck_Mini",
+    "name": "Open Duck Mini",
+    "category": "Robotics",
+    "device": "open-duck-mini",
+    "what": "This printable walking robot has a miniature chassis for experimenting with learned movement. The mechanical files make a useful companion to the walking code. A reversed motor axis can turn a sensible simulated step into a fall.",
+    "hack": "Follow one leg from its printed links to the simulation. Check that the virtual knee bends around the same axis.",
+    "aliases": ["Open Duck Mini"],
+    "related": "/products/open-duck-mini"
+  },
+  {
+    "repo": "espressif/esp-claw",
+    "name": "ESP-Claw",
+    "category": "Edge AI",
+    "device": "m5stack-cores3",
+    "what": "A small board lets an AI assistant use tools connected to physical sensors. The tool definition is a useful boundary between the model and the electronics. It lets you inspect what the assistant can read before connecting a sensor.",
+    "hack": "Trace a sensor request back to the pin map. Try replacing the sensor reading with a constant to isolate wiring errors.",
+    "aliases": ["ESP-Claw"],
+    "related": "/products/m5stack-cores3"
+  },
+  {
+    "repo": "espressif/esp-dl",
+    "name": "ESP-DL",
+    "category": "Edge AI",
+    "device": "espressif-esp32-s3-eye",
+    "what": "This library runs trained neural networks on microcontrollers. A network that works on a laptop may use a layer the board cannot execute. Inspecting that gap can save a long debugging session.",
+    "hack": "Pick an image model and check its layers against the supported operations before trying to fit it into camera memory.",
+    "aliases": ["ESP-DL"],
+    "related": "/products/espressif-esp32-s3-eye"
+  },
+  {
+    "repo": "ruvnet/RuView",
+    "name": "RuView",
+    "category": "Sensing",
+    "device": "espressif-esp32-s3-devkitc-1-n8r8",
+    "what": "RuView uses changes in Wi-Fi signals to sense motion without a camera. A receiver records how radio signals arrive along different paths. Movement changes that pattern, but the signal alone cannot tell you what moved.",
+    "hack": "Compare an empty room with a fan off and on. A moving fan is a useful test for false detections.",
+    "aliases": ["RuView"],
+    "related": "/products/espressif-esp32-s3-devkitc-1-n8r8"
+  },
+  {
+    "repo": "espressif/esp-sr",
+    "name": "ESP-SR",
+    "category": "Voice",
+    "device": "espressif-esp32-s3-box-3",
+    "what": "This speech toolkit lets a board listen for a wake word and recognize short commands. Listening for a trigger and deciding what the speaker meant are separate jobs. Separating their errors helps you decide which part needs tuning.",
+    "hack": "Repeat the same command at three distances. Count missed wake words separately from misunderstood commands.",
+    "aliases": ["ESP-SR"],
+    "related": "/products/espressif-esp32-s3-box-3"
+  },
+  {
+    "repo": "tangency-labs/solidcraft",
+    "name": "SolidCraft",
+    "category": "CAD",
+    "device": "raspberry-pi-pi-4-model-b",
+    "what": "SolidCraft lets you sketch a part, give its dimensions names and ask an AI assistant to change the design. Its Raspberry Pi 4 case demo shows why that matters. Raising the lid should leave the mounting holes exactly where they were. An editable sequence of operations gives you somewhere to look when it doesn’t.",
+    "hack": "Open the case example and increase just the height. Compare the hole centers and port openings before and after the change.",
+    "aliases": ["SolidCraft"],
+    "productHunt": "solidcraft",
+    "related": "/products/raspberry-pi-pi-4-model-b"
+  },
+  {
+    "repo": "Pan-Chera/Multi-Agent-CAD",
+    "name": "Multi-Agent CAD",
+    "category": "CAD",
+    "device": null,
+    "what": "A team of software agents turns a written part description into code that draws the part. One plans the shape, another builds it and a checker looks for mistakes. The editable code lets you see which dimensions came from the brief and which the model guessed.",
+    "hack": "Describe a two-hole bracket twice, first with and then without the hole spacing. Compare the generated dimensions before printing either part.",
+    "aliases": ["Multi-Agent CAD"],
+    "related": "/directory/body"
+  },
+  {
+    "repo": "Open-Power-Electronics/OpenPE",
+    "name": "OpenPE",
+    "category": "PCB",
+    "device": null,
+    "what": "OpenPE opens a circuit board design alongside an assistant that can propose edits. Review mode puts a human between the suggestion and the board file. That makes it possible to study which connections an apparently small edit changes.",
+    "hack": "Open a copy of a sample board. Ask for a component move and inspect the affected traces and clearance checks before accepting it.",
+    "aliases": ["OpenPE"],
+    "related": "/directory/board"
+  },
+  {
+    "repo": "Nexa-Language/SLIM-ARC",
+    "name": "SLIM-ARC",
+    "category": "Edge AI",
+    "device": "raspberry-pi-5",
+    "what": "This runtime runs language models that are much larger than the memory on a small computer. It keeps frequently needed parts in memory and reads others from storage. Its Raspberry Pi 5 experiments show why reading fewer bytes and producing words faster are different measurements.",
+    "hack": "Compare two rows in the Pi benchmark. Track storage reads and words generated per second separately. Which improves more?",
+    "aliases": ["SLIM-ARC"],
+    "related": "/products/raspberry-pi-5"
+  },
+  {
+    "repo": "zynthian/zynthian-ui",
+    "name": "Zynthian",
+    "category": "Audio",
+    "device": "raspberry-pi-5",
+    "what": "Zynthian turns a Raspberry Pi into a playable synthesizer and effects unit. Its developers have published a guide to using coding assistants to extend the instrument. The interesting part is the connection between a physical knob and the software that changes the sound.",
+    "hack": "Sketch a single control for an echo effect. Define its minimum and maximum delay, then check how an assistant maps the knob position into that range.",
+    "aliases": ["Zynthian"],
+    "guide": "https://blog.zynthian.org/2026/12/zynthian-speaks-ai-build-and-enhace-your-instrument-with-ai-tools/",
+    "related": "/products/raspberry-pi-5"
+  },
+  {
+    "repo": "raullenchai/esp32-thinks",
+    "name": "ESP32-Thinks",
+    "category": "Voice",
+    "device": null,
+    "what": "This voice assistant can start listening when you say a wake word or press a knob. It sends speech recognition, conversation and playback requests to separate services. You can change one service at a time and hear what each contributes.",
+    "hack": "Draw the path of a question from the microphone to the speaker. Mark which steps still work if the network disappears.",
+    "aliases": ["ESP32-Thinks"],
+    "related": "/esp32-projects"
+  },
+  {
+    "repo": "thingsapart/pcbdc",
+    "name": "PCB/DC",
+    "category": "PCB",
+    "device": null,
+    "what": "PCB/DC turns a circuit described in Python into an editable KiCad board. Its example boards were generated by coding agents and haven’t been tested in hardware. You can review each change as a line of code, then check the exported layout independently before trusting the result.",
+    "hack": "Change a supply requirement in a sample design and see which check catches the mismatch. Compare that with the physical layout checks in KiCad.",
+    "aliases": ["PCB/DC"],
+    "related": "/directory/board"
+  }
 ]

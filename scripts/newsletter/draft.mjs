@@ -1,3 +1,4 @@
+import { weekly } from "../daily-rank.mjs";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { mail } from "../../lib/newsletter/mail.mjs";
@@ -59,16 +60,12 @@ if (process.argv.includes("--daily")) {
     new Intl.DateTimeFormat("en-CA", {
       timeZone: "America/Chicago",
     }).format(new Date());
-  const seen = new Set();
-  for (const { date, items } of read("data/daily/editions.json")) {
-    const age = (Date.parse(end) - Date.parse(date)) / 86400000;
-    if (!(age >= 0 && age < 7)) continue;
-    const index = items.findIndex((i) => !seen.has(i.repo));
-    if (index < 0) continue;
-    const item = items[index];
-    seen.add(item.repo);
+  for (const { date, item, index } of weekly(
+    read("data/daily/editions.json"),
+    end,
+  )) {
     roundup.push([
-      "DAILY FIVE " + date,
+      item.category.toUpperCase() + " · " + date,
       item.name,
       "/trends/daily/" + date + "#pick-" + (index + 1),
       item.what + " " + item.hack,
@@ -78,19 +75,23 @@ if (process.argv.includes("--daily")) {
 }
 const links = [
   ...roundup,
-  ["READ", post.title, "/blog/" + post.slug, post.description],
-  [
-    "DIRECTORY",
-    project.name,
-    "/projects/" + project.slug,
-    project.category + " / Updated " + project.pushed,
-  ],
-  [
-    "SOURCE",
-    repo.repo,
-    repo.url,
-    "Explore the repository and check its license before adapting the design.",
-  ],
+  ...(roundup.length
+    ? []
+    : [
+        ["READ", post.title, "/blog/" + post.slug, post.description],
+        [
+          "DIRECTORY",
+          project.name,
+          "/projects/" + project.slug,
+          project.category + " / Updated " + project.pushed,
+        ],
+        [
+          "SOURCE",
+          repo.repo,
+          repo.url,
+          "Explore the repository and check its license before adapting the design.",
+        ],
+      ]),
   ["BENCH TOOL", tool, "/tools/" + path, note],
 ].map(([label, title, path, detail]) => {
   const url = new URL(path, "https://shipatoms.com");
@@ -103,9 +104,17 @@ const links = [
   return [label, title, url.href, detail];
 });
 const issue = mail(
-  "Field Notes / " + post.title,
-  "A build to study and a tool to try this week.",
-  "What would you test before ordering ten boards? Pick one risky detail, like the clearance around an ESP32 antenna, and check it on the bench first.",
+  roundup.length
+    ? "Field Notes / This week in AI hardware"
+    : "Field Notes / " + post.title,
+  roundup.length
+    ? roundup.map((r) => r[1]).join(", ")
+    : "A build to study and a tool to try this week.",
+  roundup.length
+    ? "This week’s highest-scoring builds span " +
+        [...new Set(roundup.map((r) => r[0].split(" · ")[0]))].join(", ") +
+        ". Each project appears once, with an experiment you can try and a link to the evidence."
+    : "What would you test before ordering ten boards? Pick one risky detail, like the clearance around an ESP32 antenna, and check it on the bench first.",
   links,
   "{{{RESEND_UNSUBSCRIBE_URL}}}",
 );

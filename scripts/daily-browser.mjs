@@ -2,7 +2,9 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 const baseURL = process.env.BASE || "http://127.0.0.1:3792";
-const { date } = JSON.parse(fs.readFileSync("data/daily/editions.json"))[0];
+const { date, items } = JSON.parse(
+  fs.readFileSync("data/daily/editions.json"),
+)[0];
 const path = "/trends/daily/" + date;
 const browser = await chromium.launch({
   channel: "chrome",
@@ -48,6 +50,12 @@ try {
           await image.evaluate((i) => i.decode());
         }
       }
+      if (label === "archive") {
+        const chips = page.locator(".filter-chips button");
+        await chips.nth(1).click();
+        assert.equal(await chips.nth(1).getAttribute("aria-pressed"), "true");
+        await chips.first().click();
+      }
       if (process.env.DAILY_SHOTS) {
         const target =
           label === "edition"
@@ -58,7 +66,7 @@ try {
                   .locator("section.shelf")
                   .filter({ hasText: "Daily five" })
                   .first();
-        for (const image of await target.locator("img.resource-photo").all()) {
+        for (const image of await target.locator(".daily-art img").all()) {
           await image.scrollIntoViewIfNeeded();
           await image.evaluate((i) => i.decode());
         }
@@ -68,6 +76,18 @@ try {
         });
       }
       console.log(width, label);
+    }
+    for (const link of new Set(
+      items.flatMap((i) => [
+        ...(i.device ? [i.related] : []),
+        ...(i.project ? ["/projects/" + i.project] : []),
+      ]),
+    )) {
+      await page.goto(link);
+      assert(
+        await page.locator('main a[href^="' + path + '#pick-"]').count(),
+        link,
+      );
     }
     assert.deepEqual(errors, []);
     await page.close();

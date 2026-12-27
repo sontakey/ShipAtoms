@@ -1,3 +1,4 @@
+import { DailyLinks } from "./DailyTeaser";
 import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
 import { Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
 import { Purchase } from "./Purchase";
@@ -708,6 +709,8 @@ export function Project({ slug }: { slug: string }) {
           <a href="/software">Browse software and firmware</a>
         </section>
       )}
+
+      <DailyLinks path={path} />
       <Featured url={base + path} />
       {research.some((r) => r.projects.includes(slug)) && (
         <section className="study">

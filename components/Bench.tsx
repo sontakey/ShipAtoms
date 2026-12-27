@@ -1,3 +1,4 @@
+import { DailyLinks } from "./DailyTeaser";
 import {
   DetailLayout,
   Panel,
@@ -369,6 +370,8 @@ export function ProductPage({ p }: { p: Product }) {
           />
         </Panel>
       </DetailLayout>
+      <DailyLinks path={path} />
+
       <Cards
         title={
           p.collection === "microduck"
