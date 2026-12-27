@@ -30,6 +30,11 @@ async function image(url) {
   }
 }
 for (const p of projects) {
+  if (fs.existsSync("public/platforms/" + p.slug + ".svg")) {
+    (audit.images.platform ??= []).push(p.slug);
+    await image("/platforms/" + p.slug + ".svg");
+    continue;
+  }
   const img = images[p.slug];
   (audit.images[img.kind] ??= []).push(p.slug);
   await image(

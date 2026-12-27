@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const base = process.env.BASE || "http://127.0.0.1:3487";
+const base = process.env.BASE || "http://127.0.0.1:3492";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const width of [1440, 390]) {
@@ -16,7 +16,7 @@ try {
       if (m.type() === "error") errors.push(m.text());
     });
     await p.goto(base + "/catalog", { waitUntil: "networkidle" });
-    const input = p.getByRole("searchbox"),
+    const input = p.getByRole("searchbox", { name: "Search catalog" }),
       cards = p.locator(".uCard");
     let expected;
     for (const q of ["StackChan", "stack-chan", "stack chan"]) {
@@ -42,7 +42,7 @@ try {
     await p.getByText("Clear all", { exact: true }).click();
     if (mobile) await p.locator(".uToggle").click();
     await p
-      .getByLabel("Device", { exact: true })
+      .getByRole("combobox", { name: "Device", exact: true })
       .selectOption("m5stack-stackchan");
     assert.deepEqual(
       await cards.evaluateAll((a) => a.map((x) => x.pathname)),
@@ -53,6 +53,7 @@ try {
       0,
     );
     await p.goBack();
+    await p.waitForFunction(() => !location.search);
     assert.equal(await input.inputValue(), "");
     await p.goto(base + "/catalog?q=StackChan", { waitUntil: "networkidle" });
     await p.evaluate(() => document.fonts.ready);

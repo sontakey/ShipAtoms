@@ -1,3 +1,4 @@
+import { date as articleDate } from "./blog";
 import { projectCard } from "./catalog";
 import projects from "@/data/projects.json";
 import studies from "@/data/research.json";
@@ -83,6 +84,7 @@ function make(
       summary,
       ...extra,
       ...boards.map((b) => b.name),
+      ...(device.includes(stack) ? ["K151", "M5StackChan"] : []),
       ...Object.values(f).flat(),
     ].join(" "),
   );
@@ -153,7 +155,7 @@ const rows: Item[] = [
         s.stars,
         [
           ...s.compatibleHardware,
-          ...(s.topics.includes("stackchan") ? [stack] : []),
+          ...(s.topics.some((topic) => topic === "stackchan") ? [stack] : []),
         ],
         [s.language || ""],
         [],
@@ -178,7 +180,16 @@ const rows: Item[] = [
     ),
   ),
   ...posts.map((p) => ({
-    ...make("research", p.slug, p.title, p.description, [p.topic], "", 0, []),
+    ...make(
+      "research",
+      p.slug,
+      p.title,
+      p.description,
+      [p.topic],
+      articleDate,
+      0,
+      [],
+    ),
     href: "/blog/" + p.slug,
   })),
 ];
@@ -201,7 +212,7 @@ for (const s of software)
   for (const b of products)
     if (s.compatibleHardware.includes(b.slug))
       for (const p of b.relatedProjects) connect(repoPath(s), "/projects/" + p);
-for (const h of hubs.slice(0, 2)) {
+for (const h of hubs.filter((h) => h.filter.device)) {
   const cluster = items.filter((x) => match(x, h.filter));
   for (const x of cluster)
     for (const y of cluster)

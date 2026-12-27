@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import {
+  norm,
   keys,
   facets,
   hubs,
@@ -41,6 +42,15 @@ export default function Explorer({
     show(36);
   }
   const rows = items.filter((x) => match(x, s));
+  // Keep direct device matches ahead of widely used dependencies.
+  const term = norm(
+    s.q || items.find((x) => x.href === "/products/" + s.device)?.name || "",
+  );
+  if (!s.sort && term) {
+    const relevance = (x: Item) =>
+      Number(norm(x.name).includes(term)) + Number(norm(x.name) === term);
+    rows.sort((a, b) => relevance(b) - relevance(a));
+  }
   if (s.sort === "az") rows.sort((a, b) => a.name.localeCompare(b.name));
   if (s.sort === "newest") rows.sort((a, b) => b.date.localeCompare(a.date));
   return (

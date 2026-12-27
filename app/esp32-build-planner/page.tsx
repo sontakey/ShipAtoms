@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import Planner from "./Planner";
 import "./planner.css";
 export const metadata = {
@@ -9,6 +10,7 @@ export const metadata = {
 export default function Page() {
   return (
     <div className="wrap planner">
+      <Schema path="/esp32-build-planner" />
       <a className="eyebrow" href="/esp32-projects">
         ← ESP32 projects
       </a>

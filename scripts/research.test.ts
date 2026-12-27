@@ -41,7 +41,10 @@ test("catalog downloads use the reviewed schema and stable checksums", () => {
       assert.equal(records.length, items.length);
       for (const [i, item] of items.entries()) {
         assert.equal(records[i].url, base + item.href);
-        assert.deepEqual(records[i].related, related(item.href).map(r => base + r.href));
+        assert.deepEqual(
+          records[i].related,
+          related(item.href).map((r) => base + r.href),
+        );
       }
     } else if (f.file.endsWith("json"))
       assert.deepEqual(
