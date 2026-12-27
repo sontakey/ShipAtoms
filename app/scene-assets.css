@@ -31,6 +31,10 @@
   --night960: url(/scenes/dark-editorial-dbe3b39e-960.webp);
   --night1600: url(/scenes/dark-editorial-dbe3b39e-1600.webp);
 }
+:root { --art-collections: image-set(url(/scenes/collections-fd66d74d-480.webp) 1x, url(/scenes/collections-fd66d74d-960.webp) 2x); }
+@media (min-width: 700px) { :root { --art-collections: image-set(url(/scenes/collections-fd66d74d-960.webp) 1x, url(/scenes/collections-fd66d74d-1600.webp) 2x); } }
+[data-theme="dark"] { --art-collections: image-set(url(/scenes/dark-editorial-dbe3b39e-480.webp) 1x, url(/scenes/dark-editorial-dbe3b39e-960.webp) 2x); }
+@media (min-width: 700px) { [data-theme="dark"] { --art-collections: image-set(url(/scenes/dark-editorial-dbe3b39e-960.webp) 1x, url(/scenes/dark-editorial-dbe3b39e-1600.webp) 2x); } }
 .scene[data-art="devices-alt"] {
   --day480: url(/scenes/devices-alt-f7f362cf-480.webp);
   --day960: url(/scenes/devices-alt-f7f362cf-960.webp);
@@ -39,6 +43,10 @@
   --night960: url(/scenes/dark-devices-3ef5fdb0-960.webp);
   --night1600: url(/scenes/dark-devices-3ef5fdb0-1600.webp);
 }
+:root { --art-devices-alt: image-set(url(/scenes/devices-alt-f7f362cf-480.webp) 1x, url(/scenes/devices-alt-f7f362cf-960.webp) 2x); }
+@media (min-width: 700px) { :root { --art-devices-alt: image-set(url(/scenes/devices-alt-f7f362cf-960.webp) 1x, url(/scenes/devices-alt-f7f362cf-1600.webp) 2x); } }
+[data-theme="dark"] { --art-devices-alt: image-set(url(/scenes/dark-devices-3ef5fdb0-480.webp) 1x, url(/scenes/dark-devices-3ef5fdb0-960.webp) 2x); }
+@media (min-width: 700px) { [data-theme="dark"] { --art-devices-alt: image-set(url(/scenes/dark-devices-3ef5fdb0-960.webp) 1x, url(/scenes/dark-devices-3ef5fdb0-1600.webp) 2x); } }
 .scene[data-art="devices"] {
   --day480: url(/scenes/devices-bbd209f7-480.webp);
   --day960: url(/scenes/devices-bbd209f7-960.webp);
@@ -47,6 +55,10 @@
   --night960: url(/scenes/dark-devices-3ef5fdb0-960.webp);
   --night1600: url(/scenes/dark-devices-3ef5fdb0-1600.webp);
 }
+:root { --art-devices: image-set(url(/scenes/devices-bbd209f7-480.webp) 1x, url(/scenes/devices-bbd209f7-960.webp) 2x); }
+@media (min-width: 700px) { :root { --art-devices: image-set(url(/scenes/devices-bbd209f7-960.webp) 1x, url(/scenes/devices-bbd209f7-1600.webp) 2x); } }
+[data-theme="dark"] { --art-devices: image-set(url(/scenes/dark-devices-3ef5fdb0-480.webp) 1x, url(/scenes/dark-devices-3ef5fdb0-960.webp) 2x); }
+@media (min-width: 700px) { [data-theme="dark"] { --art-devices: image-set(url(/scenes/dark-devices-3ef5fdb0-960.webp) 1x, url(/scenes/dark-devices-3ef5fdb0-1600.webp) 2x); } }
 .scene[data-art="featured-blog"] {
   --day480: url(/scenes/featured-blog-f5d982fc-480.webp);
   --day960: url(/scenes/featured-blog-f5d982fc-960.webp);
@@ -111,6 +123,10 @@
   --night960: url(/scenes/dark-editorial-dbe3b39e-960.webp);
   --night1600: url(/scenes/dark-editorial-dbe3b39e-1600.webp);
 }
+:root { --art-newsletter: image-set(url(/scenes/newsletter-3a9b0eed-480.webp) 1x, url(/scenes/newsletter-3a9b0eed-960.webp) 2x); }
+@media (min-width: 700px) { :root { --art-newsletter: image-set(url(/scenes/newsletter-3a9b0eed-960.webp) 1x, url(/scenes/newsletter-3a9b0eed-1600.webp) 2x); } }
+[data-theme="dark"] { --art-newsletter: image-set(url(/scenes/dark-editorial-dbe3b39e-480.webp) 1x, url(/scenes/dark-editorial-dbe3b39e-960.webp) 2x); }
+@media (min-width: 700px) { [data-theme="dark"] { --art-newsletter: image-set(url(/scenes/dark-editorial-dbe3b39e-960.webp) 1x, url(/scenes/dark-editorial-dbe3b39e-1600.webp) 2x); } }
 .scene[data-art="platforms"] {
   --day480: url(/scenes/platforms-9dd9b015-480.webp);
   --day960: url(/scenes/platforms-9dd9b015-960.webp);
@@ -119,6 +135,10 @@
   --night960: url(/scenes/dark-devices-3ef5fdb0-960.webp);
   --night1600: url(/scenes/dark-devices-3ef5fdb0-1600.webp);
 }
+:root { --art-platforms: image-set(url(/scenes/platforms-9dd9b015-480.webp) 1x, url(/scenes/platforms-9dd9b015-960.webp) 2x); }
+@media (min-width: 700px) { :root { --art-platforms: image-set(url(/scenes/platforms-9dd9b015-960.webp) 1x, url(/scenes/platforms-9dd9b015-1600.webp) 2x); } }
+[data-theme="dark"] { --art-platforms: image-set(url(/scenes/dark-devices-3ef5fdb0-480.webp) 1x, url(/scenes/dark-devices-3ef5fdb0-960.webp) 2x); }
+@media (min-width: 700px) { [data-theme="dark"] { --art-platforms: image-set(url(/scenes/dark-devices-3ef5fdb0-960.webp) 1x, url(/scenes/dark-devices-3ef5fdb0-1600.webp) 2x); } }
 .scene[data-art="projects-alt"] {
   --day480: url(/scenes/projects-alt-1a15556a-480.webp);
   --day960: url(/scenes/projects-alt-1a15556a-960.webp);
@@ -135,6 +155,10 @@
   --night960: url(/scenes/dark-projects-288ccea4-960.webp);
   --night1600: url(/scenes/dark-projects-288ccea4-1600.webp);
 }
+:root { --art-projects: image-set(url(/scenes/projects-f394a81f-480.webp) 1x, url(/scenes/projects-f394a81f-960.webp) 2x); }
+@media (min-width: 700px) { :root { --art-projects: image-set(url(/scenes/projects-f394a81f-960.webp) 1x, url(/scenes/projects-f394a81f-1600.webp) 2x); } }
+[data-theme="dark"] { --art-projects: image-set(url(/scenes/dark-projects-288ccea4-480.webp) 1x, url(/scenes/dark-projects-288ccea4-960.webp) 2x); }
+@media (min-width: 700px) { [data-theme="dark"] { --art-projects: image-set(url(/scenes/dark-projects-288ccea4-960.webp) 1x, url(/scenes/dark-projects-288ccea4-1600.webp) 2x); } }
 .scene[data-art="research"] {
   --day480: url(/scenes/research-c39c7cbf-480.webp);
   --day960: url(/scenes/research-c39c7cbf-960.webp);
@@ -143,6 +167,10 @@
   --night960: url(/scenes/dark-editorial-dbe3b39e-960.webp);
   --night1600: url(/scenes/dark-editorial-dbe3b39e-1600.webp);
 }
+:root { --art-research: image-set(url(/scenes/research-c39c7cbf-480.webp) 1x, url(/scenes/research-c39c7cbf-960.webp) 2x); }
+@media (min-width: 700px) { :root { --art-research: image-set(url(/scenes/research-c39c7cbf-960.webp) 1x, url(/scenes/research-c39c7cbf-1600.webp) 2x); } }
+[data-theme="dark"] { --art-research: image-set(url(/scenes/dark-editorial-dbe3b39e-480.webp) 1x, url(/scenes/dark-editorial-dbe3b39e-960.webp) 2x); }
+@media (min-width: 700px) { [data-theme="dark"] { --art-research: image-set(url(/scenes/dark-editorial-dbe3b39e-960.webp) 1x, url(/scenes/dark-editorial-dbe3b39e-1600.webp) 2x); } }
 .scene[data-art="robots"] {
   --day480: url(/scenes/robots-e5565df1-480.webp);
   --day960: url(/scenes/robots-e5565df1-960.webp);
@@ -167,6 +195,10 @@
   --night960: url(/scenes/dark-projects-288ccea4-960.webp);
   --night1600: url(/scenes/dark-projects-288ccea4-1600.webp);
 }
+:root { --art-software: image-set(url(/scenes/software-bd56c079-480.webp) 1x, url(/scenes/software-bd56c079-960.webp) 2x); }
+@media (min-width: 700px) { :root { --art-software: image-set(url(/scenes/software-bd56c079-960.webp) 1x, url(/scenes/software-bd56c079-1600.webp) 2x); } }
+[data-theme="dark"] { --art-software: image-set(url(/scenes/dark-projects-288ccea4-480.webp) 1x, url(/scenes/dark-projects-288ccea4-960.webp) 2x); }
+@media (min-width: 700px) { [data-theme="dark"] { --art-software: image-set(url(/scenes/dark-projects-288ccea4-960.webp) 1x, url(/scenes/dark-projects-288ccea4-1600.webp) 2x); } }
 .scene[data-art="trends"] {
   --day480: url(/scenes/trends-57c78c0b-480.webp);
   --day960: url(/scenes/trends-57c78c0b-960.webp);

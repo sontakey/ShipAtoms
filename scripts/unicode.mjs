@@ -45,12 +45,13 @@ function walk(dir, built = false) {
       if (file.endsWith(".html")) scan(file, "html");
       if (file.endsWith(".body")) scan(file, "exports");
     } else if (
-      !/\.(png|webp|avif|jpe?g|woff2?|ttf|tsbuildinfo|ico|pyc)$/.test(file) &&
+      !/\.(glb|png|webp|avif|jpe?g|woff2?|ttf|tsbuildinfo|ico|pyc)$/.test(file) &&
       !entry.name.startsWith(".env")
     )
       scan(file, "source");
   }
 }
+fs.mkdirSync("verification", { recursive: true });
 walk(".");
 walk(".next/server/app", true);
 walk(".next/static/chunks", true);

@@ -1,342 +1,270 @@
+// Adapted from Pollen Robotics duck.js and constants.js, Apache-2.0.
+// See public/models/microduck/ATTRIBUTION.txt. Motions are illustrative.
 import * as T from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-
-export function mount(
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { VARIANTS, meshMaterialsFor } from "./variants";
+type XYZ = [number, number, number];
+type Transform = { pos: XYZ; quat: [number, number, number, number] };
+type Body = Transform & {
+  name: string;
+  parent: string | null;
+  joint?: { name: string; axis: XYZ; range: [number, number] };
+  geoms: (Transform & { mesh: string })[];
+};
+function place(o: T.Object3D, { pos, quat: [w, x, y, z] }: Transform) {
+  o.position.set(...pos);
+  o.quaternion.set(x, y, z, w);
+}
+const stand: Record<string, number> = {
+  left_hip_yaw: 0,
+  left_hip_roll: -Math.PI / 36,
+  left_hip_pitch: -0.457924,
+  left_knee: -0.00494,
+  left_ankle: 0.452984,
+  neck_pitch: Math.PI / 9,
+  head_pitch: Math.PI / 9,
+  head_yaw: 0,
+  head_roll: 0,
+  right_hip_yaw: 0,
+  right_hip_roll: Math.PI / 36,
+  right_hip_pitch: 0.457924,
+  right_knee: 0.00494,
+  right_ankle: -0.452984,
+};
+async function load() {
+  const dir = "/models/microduck/";
+  const [glb, k] = await Promise.all([
+    new GLTFLoader().loadAsync(dir + "microduck.glb"),
+    fetch(dir + "kinematics.json").then(
+      (r) => r.json() as Promise<{ bodies: Body[] }>,
+    ),
+  ]);
+  const shapes = new Map<string, T.BufferGeometry>();
+  glb.scene.traverse((o) => {
+    if (!(o instanceof T.Mesh)) return;
+    const g = o.geometry;
+    g.deleteAttribute("normal");
+    shapes.set(
+      o.userData.meshFile || o.name,
+      toCreasedNormals(g.scale(1000, 1000, 1000), Math.PI / 5).scale(
+        0.001,
+        0.001,
+        0.001,
+      ),
+    );
+  });
+  return { shapes, bodies: k.bodies };
+}
+let data: ReturnType<typeof load> | undefined;
+export async function mount(
   canvas: HTMLCanvasElement,
-  kind: number,
   state: { color: string; pose: number },
 ) {
+  const { shapes, bodies } = await (data ??= load().catch((e) => {
+    data = undefined;
+    throw e;
+  }));
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(32, 1, 0.01, 5),
+    root = new T.Group();
+  scene.add(root);
+  root.rotation.x = -Math.PI / 2;
+  const groups = new Map(bodies.map((b) => [b.name, new T.Group()]));
+  const materials = new Map<string, T.MeshStandardMaterial>();
+  const joints: ((pose: Record<string, number>, blend: number) => void)[] = [];
+  const soles: T.Mesh[] = [];
+  for (const b of bodies) {
+    const group = groups.get(b.name)!;
+    place(group, b);
+    (b.parent ? groups.get(b.parent)! : root).add(group);
+    if (b.joint) {
+      const { name, axis, range } = b.joint,
+        base = group.quaternion.clone(),
+        rot = new T.Quaternion(),
+        dir = new T.Vector3(...axis).normalize();
+      joints.push((pose, blend) =>
+        group.quaternion.slerp(
+          rot
+            .setFromAxisAngle(dir, T.MathUtils.clamp(pose[name], ...range))
+            .premultiply(base),
+          blend,
+        ),
+      );
+    }
+    const seen = new Set<string>();
+    for (const g of b.geoms) {
+      const key = JSON.stringify(g);
+      if (!g.mesh || seen.has(key)) continue;
+      seen.add(key);
+      const geometry = shapes.get(g.mesh);
+      if (!geometry) throw Error(g.mesh);
+      if (!materials.has(g.mesh))
+        materials.set(g.mesh, new T.MeshStandardMaterial());
+      const mesh = new T.Mesh(geometry, materials.get(g.mesh));
+      place(mesh, g);
+      group.add(mesh);
+      if (g.mesh.startsWith("sole_")) soles.push(mesh);
+    }
+  }
+  joints.forEach((f) => f(stand, 1));
+  const box = new T.Box3().setFromObject(root),
+    center = box.getCenter(new T.Vector3());
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
     antialias: true,
   });
-  const scene = new T.Scene(),
-    camera = new T.OrthographicCamera(-3, 3, 3, -3, 0.1, 50);
-  camera.position.set(0, 4, 14);
-  camera.lookAt(0, 2, 0);
-  const group = (parent: T.Object3D, x = 0, y = 0, z = 0) => {
-    const o = new T.Group();
-    parent.add(o);
-    o.position.set(x, y, z);
-    return o;
-  };
-  const root = group(scene),
-    body = group(root, 0, 1.95),
-    head = group(body, 0, 0.72, 0.07);
-  const mat = (color: string, metalness = 0.06) =>
-    new T.MeshStandardMaterial({ color, metalness, roughness: 0.4 });
-  const shell = mat(["#f7e6cb", "#eef3f5", "#fcfaf5", "#ffb423"][kind]),
-    trim = mat(kind === 1 ? "#63d2bc" : "#ff7819"),
-    ink = mat("#20242a"),
-    steel = mat("#818995", 0.65),
-    glass = mat("#101825", 0.25),
-    white = mat("#fafafa"),
-    led = new T.MeshBasicMaterial({ color: 0x66ffbf });
-  function mesh(
-    p: T.Object3D,
-    g: T.BufferGeometry,
-    m: T.Material,
-    x: number,
-    y: number,
-    z: number,
-  ) {
-    const o = new T.Mesh(g, m);
-    p.add(o);
-    o.position.set(x, y, z);
-    return o;
-  }
-  function box(
-    p: T.Object3D,
-    m: T.Material,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    r = 0.06,
-  ) {
-    return mesh(p, new RoundedBoxGeometry(w, h, d, 3, r), m, x, y, z);
-  }
-  function disc(
-    p: T.Object3D,
-    m: T.Material,
-    x: number,
-    y: number,
-    z: number,
-    r: number,
-    d: number,
-    side = false,
-  ) {
-    const o = mesh(p, new T.CylinderGeometry(r, r, d, 32), m, x, y, z);
-    if (side) o.rotation.z = Math.PI / 2;
-    else o.rotation.x = Math.PI / 2;
-    return o;
-  }
-  scene.add(new T.HemisphereLight(0xfffaff, 0xbfc5d4, 1.85));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  scene.add(new T.HemisphereLight(0xffffff, 0xffefd8, 1.55));
   for (const [x, y, z, i] of [
-    [-4, 7, 4, 2.1],
-    [4, 3, -3, 2.4],
-    [3, 1, 4, 0.46],
+    [2, 4, 3, 2.1],
+    [-3, 2, -3, 2.4],
   ]) {
-    const l = new T.DirectionalLight(0xfff7ec, i);
-    l.position.set(x, y, z);
-    scene.add(l);
+    const light = new T.DirectionalLight(0xfff8ef, i);
+    light.position.set(x, y, z);
+    scene.add(light);
   }
-  const reach = kind === 2,
-    mini = kind === 1;
-  box(body, ink, 0, 0, 0, 1.49, 1, 1.11, 0.3);
-  box(body, shell, 0, 0.06, 0.06, 1.57, 0.94, 1.17, 0.29);
-  box(body, ink, 0, -0.07, -0.6, 1.1, 0.82, 0.48, 0.12);
-  box(body, ink, 0, 0.07, 0.64, 0.63, 0.19, 0.07);
-  for (const s of [-1, 0, 1])
-    box(body, led, s * 0.15, 0.07, 0.682, 0.085, 0.045, 0.02);
-  box(body, steel, 0, 0.64, 0, 0.52, 0.58, 0.53);
-  box(head, shell, 0, 0.58, 0, mini ? 2.39 : 2.12, 1.33, 1.46, 0.35);
-  box(head, ink, 0, 0.55, 0.61, 1.94, 1.09, 0.39, 0.26);
-  box(head, glass, 0, 0.57, 0.73, 1.82, 0.94, 0.19, 0.21);
-  for (const s of [-1, 1]) {
-    const x = s * (mini ? 0.65 : 0.49);
-    disc(head, steel, x, 0.62, 0.83, 0.31, 0.07);
-    disc(head, ink, x, 0.62, 0.88, 0.275, 0.09);
-    disc(head, mini ? led : mat("#344764"), x, 0.62, 0.935, 0.196, 0.04);
-    disc(head, glass, x, 0.62, 0.96, 0.15, 0.035);
-    disc(head, white, x - 0.055, 0.702, 0.984, 0.057, 0.012);
-    disc(head, white, x + 0.07, 0.58, 0.984, 0.023, 0.012);
-    disc(head, ink, s * 1.04, 0.56, 0, 0.34, 0.12, true);
-    disc(head, trim, s * 1.112, 0.56, 0, 0.263, 0.05, true);
-    disc(head, shell, s * 1.148, 0.56, 0, 0.18, 0.04, true);
-    if (reach || mini) {
-      let a = group(head, s * 0.78, 1, 0);
-      a.rotation.z = -s * 0.3;
-      box(a, ink, 0, 0.42, 0, 0.055, 0.85, 0.055);
-      box(a, reach ? white : trim, 0, 0.85, 0, 0.15, 0.29, 0.15);
-    }
-    for (let i = 0; i < 4; i++)
-      box(head, ink, s * 1.055, 0.44 + i * 0.085, -0.43, 0.022, 0.035, 0.15);
-  }
-  const jaw = group(head, 0, 0.045, 0.76);
-  if (!mini && !reach) {
-    box(head, trim, 0, 0.185, 1, 0.92, 0.22, 0.82, 0.11);
-    box(jaw, trim, 0, -0.015, 0.24, 0.81, 0.14, 0.72, 0.07);
-    for (const s of [-1, 1])
-      disc(head, ink, s * 0.22, 0.22, 1.405, 0.035, 0.016);
-    const rec = disc(
-      head,
-      new T.MeshBasicMaterial({ color: 0xff283e }),
-      0,
-      0.877,
-      0.84,
-      0.051,
-      0.03,
-    );
-    const glow = new T.Sprite(
-      new T.SpriteMaterial({
-        map: halo(),
-        transparent: true,
-        depthWrite: false,
-      }),
-    );
-    glow.scale.setScalar(0.37);
-    rec.add(glow);
-    const grid = new T.InstancedMesh(
-      new T.BoxGeometry(0.018, 0.018, 0.014),
-      steel,
-      64,
-    );
-    head.add(grid);
-    for (let i = 0; i < 64; i++)
-      grid.setMatrixAt(
-        i,
-        new T.Matrix4().makeTranslation(
-          ((i % 8) - 3.5) * 0.029,
-          0.49 + Math.floor(i / 8) * 0.029,
-          0.832,
-        ),
-      );
-  }
-  const legs = [-1, 1].map((s) => {
-    const hip = group(body, s * 0.54, -0.31, 0),
-      knee = group(hip, 0, -0.68, 0),
-      foot = group(knee, 0, -0.68, 0),
-      wheels = group(foot);
-    for (const joint of [hip, knee, foot]) {
-      if (joint !== foot) {
-        box(joint, ink, 0, -0.34, 0, 0.42, 0.69, 0.45, 0.1);
-        box(joint, shell, s * 0.07, -0.34, 0, 0.48, 0.51, 0.51, 0.11);
-      }
-      disc(joint, ink, 0, 0, 0, 0.276, 0.59, true);
-      disc(joint, trim, s * 0.3, 0, 0, 0.216, 0.045, true);
-      disc(joint, steel, s * 0.33, 0, 0, 0.139, 0.04, true);
-      disc(joint, ink, s * 0.355, 0, 0, 0.057, 0.018, true);
-    }
-    box(foot, trim, 0, -0.15, 0.17, 0.87, 0.245, 1.24, 0.12);
-    box(foot, ink, 0, -0.275, 0.17, 0.85, 0.085, 1.21, 0.04);
-    for (const z of [-0.21, 0.56])
-      for (const x of [-0.32, 0.32]) {
-        disc(wheels, ink, x, -0.41, z, 0.192, 0.19, true);
-        disc(wheels, trim, x * 1.32, -0.41, z, 0.115, 0.032, true);
-      }
-    return { hip, knee, foot, wheels, s };
-  });
-  if (reach) {
-    legs.forEach((l) => (l.hip.visible = false));
-    body.position.y = 1.3;
-    mesh(body, new T.CylinderGeometry(0.65, 1.04, 1.3, 48), shell, 0, -0.61, 0);
-    mesh(body, new T.CylinderGeometry(1.05, 1.05, 0.12, 48), ink, 0, -1.2, 0);
-  }
-  if (kind === 3) {
-    box(body, ink, 0, 0.05, 0.69, 1, 0.56, 0.09);
-    for (let i = -3; i <= 3; i++)
-      box(body, steel, i * 0.115, 0.05, 0.745, 0.05, 0.34, 0.025);
-    head.scale.set(0.92, 0.92, 0.95);
-  }
-  let yaw = -0.48,
-    target = yaw,
-    x = 0,
-    y = 0,
-    start = 0,
-    drag = false,
-    frame = 0,
-    last = 0;
-  canvas.onpointerdown = (e) => {
-    start = e.clientX;
-    drag = true;
-    canvas.setPointerCapture(e.pointerId);
-  };
-  canvas.onpointermove = (e) => {
-    const b = canvas.getBoundingClientRect();
-    x = (e.clientX - b.left) / b.width - 0.5;
-    y = (e.clientY - b.top) / b.height - 0.5;
-    if (drag) {
-      target += (e.clientX - start) * 0.014;
-      start = e.clientX;
-    }
-  };
-  canvas.onpointerup = canvas.onpointercancel = () => {
-    drag = false;
-  };
-  canvas.onclick = (e) => {
-    if (e.pointerType === "touch") {
-      x = e.offsetX / canvas.clientWidth - 0.5;
-      y = e.offsetY / canvas.clientHeight - 0.5;
-    }
-  };
-  canvas.onpointerleave = () => {
-    if (!drag) x = y = 0;
-  };
-  canvas.onkeydown = (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      target += e.key === "ArrowLeft" ? -0.4 : 0.4;
-    }
-  };
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const resize = new ResizeObserver(() => {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
-    const v = Math.max(mini ? 2.95 : 2.54, (1.94 * h) / w);
-    camera.top = v;
-    camera.bottom = -v;
-    camera.right = (v * w) / h;
-    camera.left = -camera.right;
-    camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
   });
   resize.observe(canvas);
-  const paint = new T.Color(),
-    accent = new T.Color();
-  let previous = "";
-  function draw(ms: number) {
-    frame = requestAnimationFrame(draw);
-    const dt = Math.min(0.08, (ms - last) / 1000);
-    last = ms;
-    const t = reduced.matches ? 0 : ms * 0.002,
-      a = reduced.matches ? 1 : 1 - Math.exp(-dt * 9),
-      p = state.pose;
-    if (reduced.matches) {
-      const key = [
-        state.color,
-        p,
-        target,
-        x,
-        y,
-        canvas.width,
-        canvas.height,
-      ].join();
-      if (key === previous) return;
-      previous = key;
-    } else previous = "";
-    if (!kind) {
-      paint.set(state.color);
-      accent.set(
-        ["#6c6a68", "#bfa9cf"].includes(state.color) ? "#ffc326" : "#ff7819",
+  const events = new AbortController(),
+    opt = { signal: events.signal };
+  let angle = 0.64,
+    orbit = angle,
+    x = 0,
+    y = 0,
+    last = 0,
+    previous = NaN,
+    start = 0,
+    color = "",
+    drag = 0;
+  canvas.addEventListener(
+    "pointerdown",
+    (e) => {
+      drag = e.clientX;
+      canvas.setPointerCapture(e.pointerId);
+    },
+    opt,
+  );
+  canvas.addEventListener(
+    "pointermove",
+    (e) => {
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        orbit += (e.clientX - drag) * 0.012;
+        drag = e.clientX;
+        return;
+      }
+      const r = canvas.getBoundingClientRect();
+      x = (e.clientX - r.left) / r.width - 0.5;
+      y = (e.clientY - r.top) / r.height - 0.5;
+    },
+    opt,
+  );
+  canvas.addEventListener(
+    "pointerleave",
+    () => {
+      x = y = 0;
+    },
+    opt,
+  );
+  canvas.addEventListener(
+    "keydown",
+    (e) => {
+      if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+        e.preventDefault();
+        orbit += e.key === "ArrowLeft" ? -0.3 : 0.3;
+      }
+    },
+    opt,
+  );
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const floor = new T.Box3();
+  renderer.setAnimationLoop((now) => {
+    if (now - last < 1000 / 45) return;
+    const blend = 1 - Math.exp(-0.012 * (now - last));
+    last = now;
+    if (color !== state.color) {
+      color = state.color;
+      const palette = meshMaterialsFor(
+        color === "#6c6a68"
+          ? VARIANTS.charcoal
+          : color === "#bfa9cf"
+            ? VARIANTS.purple
+            : color === "#a9dbe8"
+              ? VARIANTS.blue
+              : VARIANTS.classic,
       );
-      const mix = reduced.matches ? 1 : 1 - Math.exp(-dt * 21);
-      shell.color.lerp(paint, mix);
-      trim.color.lerp(accent, mix);
+      materials.forEach((m, n) => {
+        const s = palette[n] ?? VARIANTS.classic.mechGray;
+        m.color.fromArray(s.color);
+        m.roughness = s.roughness;
+        m.metalness = s.metalness;
+      });
     }
-    const wave = reduced.matches ? 1 : (1 + Math.cos(t * 1.6)) / 2,
-      skate = p === 4,
-      bend = 0.24 + (p === 1 ? 0.95 * wave : skate ? 0.31 : 0);
-    yaw += (target + x * 0.38 - yaw) * a;
-    root.rotation.y = yaw;
-    head.rotation.y += (x * 0.94 - head.rotation.y) * a;
-    head.rotation.x += (y * 0.65 + (p === 2 ? 0.35 : 0) - head.rotation.x) * a;
-    jaw.rotation.x = p === 2 ? 0.65 * wave : 0.04;
-    body.rotation.z = Math.sin(t) * (skate ? 0.14 : 0.037);
-    body.position.x = skate ? 0.22 * Math.sin(t) : 0;
-    body.position.y = reach
-      ? 1.3
-      : 0.63 + 1.36 * Math.cos(bend) + (skate ? 0.28 : 0);
-    const fall = p === 5 ? wave * 1.47 : 0;
-    body.rotation.x = -fall;
-    body.position.y -= 0.95 * (1 - Math.cos(fall));
-    for (const { hip, knee, foot, wheels, s } of legs) {
-      const kick = p === 3 && s === 1 ? wave * 1.37 : 0,
-        stride = skate
-          ? s * 0.4 * Math.sin(t * 2)
-          : p === 0 && !reach
-            ? s * 0.105 * Math.sin(t)
-            : 0;
-      hip.rotation.x = -bend - kick + stride;
-      knee.rotation.x = 2 * bend;
-      foot.rotation.x = -bend - stride;
-      wheels.visible = skate;
-      hip.rotation.z = s * 0.052;
+    const mode = state.pose;
+    if (mode !== previous) {
+      previous = mode;
+      start = now;
+      if (mode < 0) {
+        orbit = 0.64;
+        x = y = 0;
+      }
     }
+    const t = (now - start) * 0.003,
+      w = mode === 0 && !reduced.matches ? Math.sin(t) : 0,
+      cycle = (1 - Math.cos(t)) / 2,
+      sit = mode === 1 ? cycle : 0,
+      kick = mode === 3 ? cycle ** 3 : 0,
+      peck = mode === 4 ? cycle ** 2 : 0;
+    const p = { ...stand };
+    p.head_yaw =
+      x * Math.cos(angle) * 1.4 + (mode === 2 ? Math.sin(t) * 0.95 : 0);
+    p.head_roll = 0.12 * w - 0.22 * x;
+    p.neck_pitch += 0.15 * y - 0.7 * peck;
+    p.head_pitch += 0.45 * y + 0.55 * peck;
+    for (const side of ["left", "right"]) {
+      const sign = side === "left" ? 1 : -1,
+        step = Math.max(0, w * sign),
+        lift = side === "left" ? kick : 0;
+      const bend = 0.48 * sit + 0.11 * step + 0.18 * peck;
+      p[side + "_hip_yaw"] += sign * 0.07 * w;
+      p[side + "_hip_roll"] += 0.08 * w;
+      p[side + "_hip_pitch"] += sign * (bend - 0.8 * lift);
+      p[side + "_knee"] += sign * 2 * bend;
+      p[side + "_ankle"] += sign * (bend + 0.25 * lift);
+    }
+    joints.forEach((f) => f(p, blend));
+    root.position.y = 0;
+    root.updateMatrixWorld();
+    floor.makeEmpty();
+    soles.forEach((m) => floor.expandByObject(m));
+    root.position.y = box.min.y - floor.min.y;
+    angle += (orbit - angle) * blend;
+    const distance =
+      ((box.max.y - box.min.y) * 2.17) / Math.min(1, camera.aspect * 1.18);
+    camera.position
+      .set(
+        Math.cos(angle) * distance,
+        distance * 0.16,
+        Math.sin(angle) * distance,
+      )
+      .add(center);
+    camera.lookAt(center);
     renderer.render(scene, camera);
-    if (!canvas.style.opacity) canvas.style.opacity = "1";
-  }
-  draw(performance.now());
+  });
   return () => {
-    cancelAnimationFrame(frame);
+    events.abort();
     resize.disconnect();
-    scene.traverse((o) => {
-      if (o instanceof T.Mesh) {
-        o.geometry.dispose();
-        o.material.dispose();
-        if (o instanceof T.InstancedMesh) o.dispose();
-      }
-      if (o instanceof T.Sprite) {
-        o.material.map?.dispose();
-        o.material.dispose();
-      }
-    });
+    renderer.setAnimationLoop(null);
+    materials.forEach((m) => m.dispose());
     renderer.dispose();
   };
-}
-function halo() {
-  const c = document.createElement("canvas");
-  c.width = c.height = 64;
-  const ctx = c.getContext("2d")!,
-    g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  g.addColorStop(0, "#ff3729");
-  g.addColorStop(1, "#ff372900");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 64, 64);
-  return new T.CanvasTexture(c);
 }

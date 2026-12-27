@@ -1923,7 +1923,7 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: url(/images/microduck/microduck-ecosystem-bg.webp) center / cover;
+  background: var(--art-collections) center / cover;
   opacity: .095;
   pointer-events: none;
 }
@@ -1933,7 +1933,7 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
   border: 1px solid var(--line);
 }
 .bc-hero.duckArt::before {
-  background-image: url(/images/microduck/microduck-hero-bg.webp);
+  background-image: var(--art-devices);
   opacity: .14;
 }
 .duckArt img { filter: drop-shadow(0 8px 6px #1435221f); }
@@ -1949,10 +1949,10 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
   gap: 20px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: linear-gradient(90deg, #101a17f7, #101a1799), url(/showcase/backdrops/studio-hero.webp) center/cover;
+  background: linear-gradient(90deg, #101a17f7, #101a1799), var(--art-platforms) right bottom/cover;
 }
 [data-theme="light"] .sa-callout {
-  background-image: linear-gradient(90deg, #f7faf4fa, #f7faf488), url(/showcase/backdrops/studio-hero.webp);
+  background-image: linear-gradient(90deg, #f7faf4fa, #f7faf488), var(--art-platforms);
 }
 .sa-callout h2 {
   font-size: clamp(30px, 4vw, 64px);
@@ -2134,9 +2134,9 @@ main:has(.nl-page,.notes) + footer #newsletter,
 .note-card,.subscribe[data-source]{--veil:249 253 250;display:block;position:relative;isolation:isolate;background:rgb(var(--veil));color:#101e19;border:1px solid #afcabb;border-radius:16px;padding:clamp(20px,3vw,42px);margin:32px 0;transition:transform .2s,border-color .2s,box-shadow .2s}
 .subscribe[data-source]{display:flex}
 [data-theme=dark] :is(.note-card,.subscribe[data-source]){--veil:8 24 24;color:#f2fff8;border-color:#31534a}
-.note-card:before,.nl-art{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover;pointer-events:none;z-index:-1;opacity:.32;mask-image:linear-gradient(105deg,#0002,#0005 56%,#000)}
-.note-card:before{content:"";background:url(/images/newsletter/newsletter-bg-banner.webp) center/cover}
-.subscribe[data-source] .nl-art{opacity:.23}
+.note-card:before,.subscribe[data-source]>.scene-backdrop{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover;pointer-events:none;z-index:-1;opacity:.32;mask-image:linear-gradient(105deg,#0002,#0005 56%,#000)}
+.note-card:before{content:"";background:var(--art-newsletter) right bottom/cover}
+.subscribe[data-source]>.scene-backdrop{opacity:.68}
 .subscribe[data-source] p,.note-card p:not(.subscribe p){color:inherit}
 .subscribe[data-source] small,.note-card small{color:#124b32}
 [data-theme=dark] :is(.subscribe[data-source],.note-card) small{color:#a4fec7}

@@ -23,7 +23,7 @@
 .mdHub section {
   scroll-margin-top: 95px;
   margin-top: 78px;
-  --scene: url(/images/microduck/microduck-specs-bg.webp);
+  --scene: var(--art-platforms);
 }
 .mdHub h1 {
   font-size: clamp(56px, 7.6vw, 115px);
@@ -78,23 +78,25 @@
   background: transparent;
   overflow: hidden;
 }
+.mdHero:before,
 .mdBanner:before,
 .mdGrid > *:before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--scene) center/cover;
+  background: var(--scene) right bottom/cover;
   pointer-events: none;
   border-radius: inherit;
 }
-.mdHero > .scene-backdrop {
-  z-index: -1;
-  mask-image: radial-gradient(ellipse 50% 50%, #000 35%, transparent 100%);
-}
-.mdHero > .scene-backdrop[data-visible]::before {
-  background-position: right bottom;
-  opacity: 0.85;
+.mdHero:before {
+  --scene: var(--art-devices);
+  opacity: 0.82;
+  mask-image: radial-gradient(
+    ellipse 50% 50% at center,
+    #000 15%,
+    transparent
+  );
 }
 .mdIntro p {
   font-size: clamp(18px, 1.55vw, 24px);
@@ -111,7 +113,7 @@
   flex-wrap: wrap;
   margin: 22px 0;
 }
-.mdHub .mdBuy,
+.mdHub .mdStart,
 .mdHub button {
   display: inline-flex;
   align-items: center;
@@ -131,7 +133,7 @@
     background-color 0.2s,
     box-shadow 0.2s;
 }
-.mdHub .mdBuy,
+.mdHub .mdStart,
 .mdHub button[aria-pressed="true"] {
   background: var(--accent);
   color: var(--paper);
@@ -225,13 +227,13 @@
   font-weight: 500;
 }
 .mdHub #arena {
-  --scene: url(/images/microduck/microduck-arena-bg.webp);
+  --scene: var(--art-projects);
 }
 .mdHub #directory {
-  --scene: url(/images/microduck/microduck-ecosystem-bg.webp);
+  --scene: var(--art-software);
 }
 .mdHub #compare {
-  --scene: url(/images/microduck/microduck-compare-bg.webp);
+  --scene: var(--art-collections);
 }
 .mdBanner,
 .mdGrid > * {
@@ -244,9 +246,12 @@
   margin-bottom: 24px;
 }
 .mdBanner:before {
-  background:
-    linear-gradient(95deg, var(--wash) 10%, var(--soft) 60%, transparent),
-    var(--scene) right 52% / cover;
+  left: auto;
+  height: 100%;
+  aspect-ratio: 1.5;
+  max-width: 100%;
+  background: var(--scene) right bottom / auto 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 65%);
   opacity: 0.76;
 }
 .mdBanner h2 {
@@ -267,7 +272,7 @@
     box-shadow 0.2s;
 }
 .mdGrid > *:before {
-  opacity: 0.085;
+  opacity: 0.25;
 }
 .mdGrid h3 {
   margin: 8px 0 12px;
@@ -276,14 +281,14 @@
   margin-bottom: 0;
 }
 .mdGrid a:after,
-.mdBuy:after {
+.mdStart:after {
   display: inline-block;
   content: "→";
   margin-left: 7px;
   transition: transform var(--spring);
 }
 .mdGrid > *:hover a:after,
-.mdBuy:hover:after {
+.mdStart:hover:after {
   transform: translateX(3px);
 }
 .mdHub aside,
@@ -339,13 +344,11 @@
   font-size: 20px;
   font-weight: 500;
 }
-.mdHub #store .mdGrid {
-  grid-template-columns: repeat(4, 1fr);
-}
+
 @media (hover: hover) {
   .mdGrid > *:hover,
   .mdHub button:hover,
-  .mdHub .mdBuy:hover {
+  .mdHub .mdStart:hover {
     transform: translateY(-2px);
     border-color: var(--accent);
     box-shadow: 0 8px 24px #15803d17;
@@ -355,12 +358,11 @@
   }
 }
 .mdHub button:active,
-.mdHub .mdBuy:active {
+.mdHub .mdStart:active {
   transform: scale(0.96);
 }
 @media (max-width: 950px) {
-  .mdGrid,
-  .mdHub #store .mdGrid {
+  .mdGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mdTricks button {
@@ -390,7 +392,7 @@
     gap: 14px;
     font-size: 14px;
   }
-  .mdHub .mdBuy {
+  .mdHub .mdStart {
     font-size: 14px;
     padding: 8px 11px;
   }
@@ -423,7 +425,6 @@
     padding: 6px 1px;
   }
   .mdGrid,
-  .mdHub #store .mdGrid,
   .mdSplit {
     grid-template-columns: 100%;
   }

@@ -71,5 +71,46 @@ for (const [name, id] of Object.entries(scenes)) {
       );
   }
   rules.push("}");
+  // Existing CSS surfaces use the same source and theme as Scene.
+  if (
+    [
+      "devices",
+      "devices-alt",
+      "collections",
+      "newsletter",
+      "platforms",
+      "projects",
+      "software",
+      "research",
+    ].includes(name)
+  ) {
+    for (const [selector, key] of [
+      [":root", id],
+      ['[data-theme="dark"]', dark],
+    ]) {
+      const image = (width) => "url(/scenes/" + key + "-" + width + ".webp)";
+      rules.push(
+        selector +
+          " { --art-" +
+          name +
+          ": image-set(" +
+          image(480) +
+          " 1x, " +
+          image(960) +
+          " 2x); }",
+      );
+      rules.push(
+        "@media (min-width: 700px) { " +
+          selector +
+          " { --art-" +
+          name +
+          ": image-set(" +
+          image(960) +
+          " 1x, " +
+          image(1600) +
+          " 2x); } }",
+      );
+    }
+  }
 }
 await writeFile("app/scene-assets.css", rules.join("\n") + "\n");
