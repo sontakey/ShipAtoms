@@ -1,4 +1,4 @@
-import { Scene } from "@/components/Scene";
+import NewsletterArt from "@/components/NewsletterArt";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
 import { issues } from "@/lib/newsletter/issues";
@@ -21,7 +21,7 @@ const benefits = [
     "Two downloads to keep",
     "Confirm your email for a CSV project index you can filter by hardware or license, plus a Markdown tool guide.",
   ],
-];
+] as const;
 export default function Page() {
   const [latest] = issues;
   return (
@@ -34,7 +34,7 @@ export default function Page() {
       <div className="nl-benefits">
         {benefits.map(([art, title, body]) => (
           <div key={art}>
-            <Scene variant="tile" art={art === "software" ? "devices" : art} />
+            <NewsletterArt art={art} tile />
             <img
               loading="lazy"
               alt=""

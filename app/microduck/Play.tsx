@@ -1,5 +1,7 @@
 "use client";
 import { FilterChips, NoMatches } from "@/components/Filters";
+import { hardwareModel } from "@/lib/hardwareModels";
+import HardwareModelViewer from "@/components/HardwareModelViewer";
 import { useState, useEffect, useRef } from "react";
 const colors = {
   Cream: "#f7e6cb",
@@ -165,12 +167,16 @@ export function Family() {
     <div className="mdGrid">
       {names.slice(1).map((name, i) => (
         <article key={name} className="mdRobot">
-          <img
-            src={"/products/" + ids[i + 1] + ".webp"}
-            alt=""
-            loading="lazy"
-            style={{ width: "100%", height: 200, objectFit: "contain" }}
-          />
+          {hardwareModel(ids[i + 1]) ? (
+            <HardwareModelViewer slug={ids[i + 1]} compact />
+          ) : (
+            <img
+              src={"/products/" + ids[i + 1] + ".webp"}
+              alt={name}
+              loading="lazy"
+              style={{ width: "100%", height: 230, objectFit: "contain" }}
+            />
+          )}
           <h3>
             <a href={"/products/" + ids[i + 1]}>{name}</a>
           </h3>

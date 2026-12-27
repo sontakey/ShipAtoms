@@ -9,6 +9,8 @@ import {
 } from "@/components/LibraryKit";
 import { ContextBar } from "./Copy";
 import { DetailIntro, PageHero, Breadcrumb } from "@/components/PageKit";
+import HardwareModelViewer from "./HardwareModelViewer";
+import { hardwareModel } from "@/lib/hardwareModels";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import Studio from "./Studio";
@@ -253,6 +255,8 @@ export function ProductPage({ p }: { p: Product }) {
         <figure>
           {exhibit ? (
             <Studio product={model} />
+          ) : hardwareModel(p.slug) ? (
+            <HardwareModelViewer slug={p.slug}/>
           ) : (
             <Scene eager variant="frame" art={sceneFor("/products/" + p.slug)}>
               <img

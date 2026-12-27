@@ -73,8 +73,3 @@ export const exhibits = [
 }));
 export const exhibitIndex = (slug: string) =>
   exhibits.findIndex((e) => e.slug === slug);
-
-export function backdrop(i: number) {
-  const art = i < 0 ? "platforms" : i % 2 ? "devices-alt" : "devices";
-  return { backgroundImage: "var(--art-" + art + ")" };
-}

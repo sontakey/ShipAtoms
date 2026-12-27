@@ -1,15 +1,23 @@
+import NewsletterArt from "@/components/NewsletterArt";
 import { issues, issuePath } from "@/lib/newsletter/issues";
 import { Arrow } from "@/components/Arrow";
 
 const first = "2026-12-27-field-notes-01";
 export function Cover({ slug }: { slug: string }) {
   return (
-    <div className="nl-cover">
+    <div
+      className="nl-cover"
+      role={slug === first ? "img" : undefined}
+      aria-label={
+        slug === first
+          ? "M5Stack StackChan on a miniature display stage"
+          : undefined
+      }
+    >
+      {slug === first && <NewsletterArt art="cover" />}
       <img
         loading="lazy"
-        alt={
-          slug === first ? "M5Stack StackChan on a miniature display stage" : ""
-        }
+        alt=""
         width="1200"
         height="900"
         src={`/images/newsletter/${slug === first ? "cover" : "stage"}.webp`}
@@ -39,13 +47,16 @@ export function Picks({ slug }: { slug: string }) {
   return (
     <div className="nl-picks">
       <a href="/projects/openai--openai-live-esp32">
-        <img
-          loading="lazy"
-          src="/images/newsletter/feature-robots.webp"
-          width="400"
-          height="400"
-          alt=""
-        />
+        <span className="nl-robot">
+          <NewsletterArt art="robots" />
+          <img
+            loading="lazy"
+            src="/images/newsletter/feature-robots.webp"
+            width="400"
+            height="400"
+            alt=""
+          />
+        </span>
         <div>
           <small>Voice interface</small>
           <h3>OpenAI Live for ESP32</h3>

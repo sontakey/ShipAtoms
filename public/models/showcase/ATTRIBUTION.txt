@@ -1,0 +1,10 @@
+Open Duck Mini and Reachy Mini by Pollen Robotics. Apache License 2.0.
+https://shipatoms.com/models/showcase/LICENSE.txt
+
+Open Duck Mini
+https://github.com/pollen-robotics/Open_Duck_Blender
+Exported from Blender to GLB and optimized with Draco and WebP.
+
+Reachy Mini
+https://github.com/pollen-robotics/reachy-mini-desktop-app/blob/main/src/assets/robot-3d/reachy_mini_viz.glb
+Removed the Icosphere outlier, oriented upright and optimized with Draco and WebP.

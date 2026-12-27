@@ -29,5 +29,49 @@
     "modulePath": "lib/daylight.ts",
     "rendererPath": "lib/renderer.ts",
     "description": "Exploded circuit board and enclosure illustration. Does not depict a real commercial product."
+  },
+  {
+    "slug": "open-duck-mini",
+    "name": "Open Duck Mini",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/pollen-robotics/Open_Duck_Blender"
+    ],
+    "license": "Apache-2.0",
+    "attribution": "Pollen Robotics · Blender export",
+    "assetPath": "public/models/showcase/open-duck-mini.glb",
+    "sha256": "a2273ea5c07ae8f67f659cbabad8489f34ebf87a406c791acd872907b9689234",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 2,
+      "referenceImagePath": "public/products/open-duck-mini.webp",
+      "referenceSha256": "76462e9f828360f82aa59c8c727121ea51021b4538d00b9b059911194c0d2083",
+      "comparisonNotes": "Open Duck Mini head, legs and feet compared with the official product photo from front and three-quarter views."
+    }
+  },
+  {
+    "slug": "pollen-robotics-reachy-mini",
+    "name": "Reachy Mini",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/pollen-robotics/reachy-mini-desktop-app/blob/main/src/assets/robot-3d/reachy_mini_viz.glb"
+    ],
+    "license": "Apache-2.0",
+    "attribution": "Pollen Robotics · upright, outlier removed",
+    "assetPath": "public/models/showcase/pollen-robotics-reachy-mini.glb",
+    "sha256": "09f405bc462560e21687a05374a36650a18c2a46bb4999b9c87d8c904a33ea5e",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 2,
+      "referenceImagePath": "public/products/pollen-robotics-reachy-mini.webp",
+      "referenceSha256": "cc1799184dc16e76445ae47f6372bbf151871700765c81f8a890307cc7a2f587",
+      "comparisonNotes": "Reachy Mini eyes, antennae and desktop base compared with the official product photo from front and three-quarter views."
+    }
   }
 ]

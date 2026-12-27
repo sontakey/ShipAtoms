@@ -11,7 +11,7 @@ export function sceneFor(key: string, position?: number) {
   // Generic robot illustrations belong only on broad robotics indexes.
   if (/^\/(robots|robotics)$/.test(key)) return "featured-robots";
   if (/robot|stack-?chan|microduck|rover|humanoid|^\/products\//i.test(key))
-    return alternate ? "devices-alt" : "devices";
+    return "abstract";
   if (/manufactur|print|fabricat|machin|cad\b/i.test(key))
     return "manufacturing";
   if (/software|firmware|library|sdk/i.test(key))

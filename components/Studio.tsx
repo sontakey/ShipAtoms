@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
-import { exhibits, backdrop } from "@/lib/showcases";
+import { exhibits } from "@/lib/showcases";
 import { Viewer } from "@/app/microduck/Play";
 import "./studio.css";
 
@@ -12,11 +12,7 @@ export default function Studio({ product }: { product?: number }) {
     hub = product === undefined,
     duck = item.slug === "pollen-robotics-microduck";
   const stage = (
-    <div
-      ref={stageRef}
-      className="sa-studio"
-      style={backdrop(hub ? -1 : index)}
-    >
+    <div ref={stageRef} className="sa-studio">
       <div className="sa-toolbar">
         <strong>
           {duck ? "Official 3D model" : "Official hardware reference"}
@@ -94,7 +90,7 @@ export default function Studio({ product }: { product?: number }) {
             {exhibits.map((e, j) => (
               <button
                 key={e.slug}
-                style={{ ...backdrop(j), animationDelay: j * 32 + "ms" }}
+                style={{ animationDelay: j * 32 + "ms" }}
                 data-exhibit={j}
                 aria-pressed={j === index}
                 onClick={() => {

@@ -1,5 +1,7 @@
 import { LearningCTA } from "@/components/LibraryKit";
 import { PageHero, Breadcrumb } from "@/components/PageKit";
+import { Family } from "@/app/microduck/Play";
+import "@/app/microduck/duck.css";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { Groups } from "@/components/Connections";
@@ -24,7 +26,7 @@ export default async function Collection({ params }: Props) {
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
         </Breadcrumb>
-        <PageHero art={"collections"} summary={h.summary}>
+        <PageHero art={slug === "microduck" ? "abstract" : "collections"} summary={h.summary}>
           {h.name}
         </PageHero>
         <LearningCTA
@@ -36,6 +38,11 @@ export default async function Collection({ params }: Props) {
         </LearningCTA>
         {slug === "microduck" && (
           <a href="/microduck">Play with Microduck in 3D</a>
+        )}
+        {slug === "microduck" && (
+          <div className="mdHub">
+            <Family />
+          </div>
         )}
         <Groups rows={rows} />
       </div>
