@@ -24,7 +24,7 @@ const faq: [string, string][] = [
 ];
 export default function Page() {
   return (
-    <article className="wrap blockpad workbench">
+    <article className="wrap blockpad illustrated workbench">
       <Schema
         path={path}
         objects={[
@@ -45,7 +45,7 @@ export default function Page() {
         ]}
       />
       <Breadcrumb>Comparisons</Breadcrumb>
-      <PageHero art="manufacturing" summary={metadata.description}>
+      <PageHero art="featured-software" summary={metadata.description}>
         {title}
       </PageHero>
       <SectionNav label="Guide sections">

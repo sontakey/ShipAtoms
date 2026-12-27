@@ -1,6 +1,12 @@
+import shareImages from "./data/share-images.json";
 import type { NextConfig } from "next";
 const config: NextConfig = {
   async redirects() {
+    const legacyPreview = {
+      source: "/blueprint/opengraph-image",
+      destination: shareImages["/blueprint"],
+      permanent: false,
+    };
     return Object.entries({
       "/library": "/esp32-projects",
       "/projects": "/directory",
@@ -32,7 +38,7 @@ const config: NextConfig = {
       source,
       destination,
       permanent: true,
-    }));
+    })).concat(legacyPreview);
   },
   poweredByHeader: false,
   devIndicators: false,

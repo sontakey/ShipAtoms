@@ -5,9 +5,9 @@ import { pageInfo } from "@/lib";
 export const metadata = pageInfo("/software/esphub");
 export default function Page() {
   return (
-    <article className="wrap blockpad">
+    <article className="wrap blockpad illustrated">
       <Breadcrumb parent={["/catalog", "Catalog"]}>EspHub</Breadcrumb>
-      <PageHero art="manufacturing" summary={metadata.description}>
+      <PageHero art="featured-hero" summary={metadata.description}>
         EspHub
       </PageHero>
       <SectionNav label="ESP32 resources">

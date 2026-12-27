@@ -1,3 +1,4 @@
+import shareImages from "@/data/share-images.json";
 import { readableDay } from "./daily";
 import { logPages } from "./build-logs";
 import {issues,issuePath} from "./newsletter/issues";
@@ -375,7 +376,8 @@ href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware project
 export const index = new Map(pages.map((x) => [x.href, x]));
 export function pageInfo(path: string) {
   const p = index.get(path)!;
-  const photo = [
+  const card = (shareImages as Record<string, string>)[path];
+  const photo = card ? base + card : [
     "/products/open-duck-mini",
     "/products/flipper-zero",
     "/products/m5stack-m5dial",
@@ -394,7 +396,7 @@ export function pageInfo(path: string) {
       description: p.summary.slice(0, 185),
       url: base + path,
       images: [
-        photo ? { url: photo, alt: p.name } : { url: base + "/opengraph-image.png", width: 1200, height: 630 },
+        photo ? { url: photo, alt: p.name, ...(card && { width: 1200, height: 630 }) } : { url: base + "/opengraph-image.png", width: 1200, height: 630 },
       ],
     },
     robots: !p.summary ? { index: false } : undefined,

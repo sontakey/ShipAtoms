@@ -1,9 +1,9 @@
 "use client";
+import { Copy } from "./Copy";
 import { useState } from "react";
 import { recordEvent, privacyOptOut } from "./Events";
 export function Featured({ url }: { url: string }) {
-  const [theme, setTheme] = useState("dark"),
-    [message, setMessage] = useState("");
+  const [theme, setTheme] = useState("dark");
   url += "?ref=badge";
   const src = "https://shipatoms.com/badges/" + theme + ".svg";
   function track(action: string, variant: string, format: string) {
@@ -22,12 +22,11 @@ export function Featured({ url }: { url: string }) {
         {["dark", "light"].map((t) => (
           <button
             type="button"
-            className="p-2 aria-pressed:outline"
+            className="badge-option"
             key={t}
             aria-pressed={theme === t}
             onClick={() => {
               setTheme(t);
-              setMessage("");
               track("badge_select", t, "svg");
             }}
           >
@@ -49,7 +48,7 @@ export function Featured({ url }: { url: string }) {
           src +
           '" alt="Featured on ShipAtoms" width="210" height="36"></a>',
       }).map(([format, value]) => (
-        <div key={format} className="mt-4">
+        <div key={theme + format} className="snippet">
           <textarea
             aria-label={format + " snippet"}
             readOnly
@@ -58,23 +57,13 @@ export function Featured({ url }: { url: string }) {
             className="w-full font-mono text-sm p-2 border border-[var(--line)]"
             value={value}
           />
-          <button
-            type="button"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(value);
-                setMessage(format + " copied");
-                track("badge_copy", theme, format);
-              } catch {
-                setMessage("Select the snippet above and copy it manually.");
-              }
-            }}
-          >
-            Copy {format}
-          </button>
+          <Copy
+            label={"Copy " + format}
+            value={value}
+            onCopied={() => track("badge_copy", theme, format)}
+          />
         </div>
       ))}
-      <div role="status">{message}</div>
     </details>
   );
 }

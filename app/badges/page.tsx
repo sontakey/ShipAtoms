@@ -9,7 +9,7 @@ import { Featured } from "@/components/Featured";
 export const metadata = pageInfo("/badges");
 export default function Badges() {
   return (
-    <div className="study study-page">
+    <div className="study study-page illustrated">
       <Schema
         path="/badges"
         objects={[
@@ -23,7 +23,7 @@ export default function Badges() {
       />
       <Breadcrumb>Badges</Breadcrumb>
       <PageHero
-        art="projects"
+        art="featured-collections"
         summary={
           <>
             {" "}
@@ -40,18 +40,20 @@ export default function Badges() {
         <a href="/catalog">Find your listing</a>
         <a href="/blueprint">Plan a build</a>
       </SectionNav>
-      <div className="workbench">
+      <div className="workbench badge-grid">
         {["Listed on", "Built with"].map((label, i) => {
           const alt = label + " ShipAtoms",
             src = base + "/badges/" + (i ? "built" : "listed") + ".svg";
           return (
             <Panel key={label} title={alt}>
-              <img
-                src={src.slice(base.length)}
-                alt={alt}
-                width="215"
-                height="32"
-              />
+              <div className="badge-stage">
+                <img
+                  src={src.slice(base.length)}
+                  alt={alt}
+                  width="215"
+                  height="32"
+                />
+              </div>
               {Object.entries({
                 Markdown: "[![" + alt + "](" + src + ")](" + base + ")",
                 HTML:
@@ -63,7 +65,7 @@ export default function Badges() {
                   alt +
                   '"></a>',
               }).map(([k, v]) => (
-                <div key={k}>
+                <div key={k} className="snippet">
                   <code>{v}</code>
                   <Copy label={"Copy " + k} value={v} />
                 </div>

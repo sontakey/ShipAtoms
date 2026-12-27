@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { FilterBar, FilterSelect, FilterChips } from "@/components/Filters";
+import { FilterBar, FilterSelect } from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
 import { Panel } from "@/components/LibraryKit";
 import ShareBar from "@/components/ShareBar";
@@ -140,17 +140,15 @@ export default function Builder({ plans }: { plans: Plan[] }) {
           value={focus}
           onSelect={(focus) => update({ focus })}
         />
+        <FilterSelect
+          placeholder="Choose a preset"
+          label="Goal presets"
+          options={plans.map((x) => x.goal)}
+          value={plans.some((plan) => plan.goal === q) ? q : ""}
+          onSelect={(q) => update({ q, focus: "" })}
+        />
       </FilterBar>
-      <FilterChips
-        label="Goal presets"
-        options={plans.map((x) => x.goal)}
-        value={q}
-        onSelect={(q) => update({ q, focus: "" })}
-      />
-      <p>
-        Matches update locally. Focus takes priority. Shared links include your
-        description, so leave out secrets.
-      </p>
+      <p className="plan-note">Focus overrides keywords. Links include your text.</p>
       <div id="plan">
         <small>
           {!Math.max(...scores)

@@ -3,20 +3,7 @@ import Subscribe from "@/components/Subscribe";
 import { products, software, productPath, repoPath } from "@/lib/bench";
 import { pageInfo } from "@/lib";
 import Builder from "./Builder";
-const info = pageInfo("/blueprint");
-export const metadata = {
-  ...info,
-  openGraph: {
-    ...info.openGraph,
-    images: [
-      {
-        url: "https://shipatoms.com/blueprint/opengraph-image",
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-};
+export const metadata = pageInfo("/blueprint");
 const dev = "espressif-esp32-s3-devkitc-1-n8r8",
   idf = "espressif--esp-idf",
   live = "openai--openai-live-esp32";
@@ -96,10 +83,13 @@ export default function Page() {
     };
   });
   return (
-    <article className="wrap blockpad workbench">
+    <article className="wrap blockpad illustrated workbench">
       <Breadcrumb>Blueprint</Breadcrumb>
-      <PageHero art="manufacturing" summary={metadata.description}>
-        Idea-to-Hardware Blueprint
+      <PageHero
+        art="featured-projects"
+        summary="Pick a build or describe your idea for board specs, firmware and bench tests."
+      >
+        Hardware blueprint
       </PageHero>
       <SectionNav label="Build resources">
         <a href="#plan">Blueprint</a>
