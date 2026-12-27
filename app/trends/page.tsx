@@ -1,3 +1,4 @@
+import { DailyTeaser } from "@/components/DailyTeaser";
 import Feed from "./Feed";
 import { Hub } from "@/components/Hub";
 import Trends from "./Trends";
@@ -6,6 +7,7 @@ export const metadata = pageInfo("/trends");
 export default function Page() {
   return (
     <Hub path="/trends">
+      <DailyTeaser />
       <Trends />
       <Feed />
     </Hub>

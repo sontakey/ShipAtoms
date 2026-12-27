@@ -25,6 +25,7 @@ const groups = [
     icon: "chip",
     links: [
       ["AI hardware trends", "/trends"],
+      ["Daily five", "/trends/daily"],
       ["ShipAtoms MCP", "/mcp"],
       ["Pinouts & wiring", "/pinouts"],
       ["Firmware flashers", "/flash"],

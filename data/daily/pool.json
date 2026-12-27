@@ -1,0 +1,65 @@
+[
+  [
+    "78/xiaozhi-esp32",
+    "XiaoZhi",
+    "espressif-esp32-s3-devkitc-1-n8r8",
+    "A voice assistant streams audio from a small board to a conversational service.",
+    "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play."
+  ],
+  [
+    "stack-chan/stack-chan",
+    "Stack-chan",
+    "m5stack-cores3",
+    "This desktop robot runs JavaScript apps that coordinate a screen face and moving head.",
+    "In the simulator, delay the head turn until after the eyes shift. See how timing changes where the robot seems to look."
+  ],
+  [
+    "pollen-robotics/microduck",
+    "Microduck",
+    "pollen-robotics-microduck",
+    "A tiny two-legged robot walks using a controller trained by trial and error.",
+    "Compare the training model with the joint diagram. Predict which joint would have to compensate if one foot landed early."
+  ],
+  [
+    "pollen-robotics/reachy_mini",
+    "Reachy Mini",
+    "pollen-robotics-reachy-mini",
+    "This desktop robot pairs conversation with head and antenna motions.",
+    "Script two greetings with identical words. Start the nod before speech in one and after it in the other."
+  ],
+  [
+    "apirrone/Open_Duck_Mini",
+    "Open Duck Mini",
+    "open-duck-mini",
+    "This printable walking robot has a miniature chassis for experimenting with learned movement.",
+    "Follow one leg from its printed links to the simulation. Check that the virtual knee bends around the same axis."
+  ],
+  [
+    "espressif/esp-claw",
+    "ESP-Claw",
+    "m5stack-cores3",
+    "A small board lets an AI assistant use tools connected to physical sensors.",
+    "Trace a sensor request back to the pin map. Try replacing the sensor reading with a constant to isolate wiring errors."
+  ],
+  [
+    "espressif/esp-dl",
+    "ESP-DL",
+    "espressif-esp32-s3-eye",
+    "This library runs trained neural networks on microcontrollers.",
+    "Pick an image model and check its layers against the supported operations before trying to fit it into camera memory."
+  ],
+  [
+    "ruvnet/RuView",
+    "RuView",
+    "espressif-esp32-s3-devkitc-1-n8r8",
+    "RuView uses changes in Wi-Fi signals to sense motion without a camera.",
+    "Compare an empty room with a fan off and on. A moving fan is a useful test for false detections."
+  ],
+  [
+    "espressif/esp-sr",
+    "ESP-SR",
+    "espressif-esp32-s3-box-3",
+    "This speech toolkit lets a board listen for a wake word and recognize short commands.",
+    "Repeat the same command at three distances. Count missed wake words separately from misunderstood commands."
+  ]
+]

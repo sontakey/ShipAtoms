@@ -46,7 +46,7 @@ export function Intro({ path, kind }: { path: string; kind?: string }) {
   const section = path.split("/")[1];
   return (
     <div className="intro">
-      {section === "tools" && path !== "/tools" ? <Breadcrumb parent={["/tools", "Tools"]}>{page.name}</Breadcrumb> : <a
+      {section === "trends" ? <Breadcrumb parent={["/trends", "Trends"]}>{page.name}</Breadcrumb> : section === "tools" && path !== "/tools" ? <Breadcrumb parent={["/tools", "Tools"]}>{page.name}</Breadcrumb> : <a
         className="eyebrow"
         href={path.split("/").length > 2 ? "/" + section : "/"}
       >

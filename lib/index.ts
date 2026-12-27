@@ -1,4 +1,5 @@
 import {issues,issuePath} from "./newsletter/issues";
+import editions from "@/data/daily/editions.json";
 import trendData from "@/data/trends.json";
 import { hardwarePages, softwarePages } from "./bench";
 import { platforms } from "./platforms";
@@ -137,6 +138,18 @@ export const pageSize = 60;
 import {catalogPages} from "./unified"
 export const pages = [
  ...catalogPages,
+  {
+    name: "Daily five",
+    href: "/trends/daily",
+    summary: "Five AI hardware projects to study each day. Browse past picks, try a bench experiment and inspect the evidence behind each selection.",
+    section: "hacker-tools",
+  },
+  ...editions.map(({ date, items }) => ({
+    name: "Daily five · " + date,
+    href: "/trends/daily/" + date,
+    summary: "AI hardware to explore today: " + items.map(i => i.name).join(", ") + ".",
+    section: "daily",
+  })),
   {
     name: "AI hardware trends",
     href: "/trends",

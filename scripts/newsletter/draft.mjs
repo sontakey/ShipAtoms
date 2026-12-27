@@ -51,7 +51,33 @@ const tools = [
   ],
 ];
 const [tool, path, note] = tools[index % tools.length];
+// Optional seven Chicago calendar days ending on the requested edition.
+const roundup = [];
+if (process.argv.includes("--daily")) {
+  const end =
+    process.env.DAILY_END ||
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Chicago",
+    }).format(new Date());
+  const seen = new Set();
+  for (const { date, items } of read("data/daily/editions.json")) {
+    const age = (Date.parse(end) - Date.parse(date)) / 86400000;
+    if (!(age >= 0 && age < 7)) continue;
+    const index = items.findIndex((i) => !seen.has(i.repo));
+    if (index < 0) continue;
+    const item = items[index];
+    seen.add(item.repo);
+    roundup.push([
+      "DAILY FIVE " + date,
+      item.name,
+      "/trends/daily/" + date + "#pick-" + (index + 1),
+      item.what + " " + item.hack,
+    ]);
+  }
+  if (!roundup.length) throw Error("No daily editions in the requested week");
+}
 const links = [
+  ...roundup,
   ["READ", post.title, "/blog/" + post.slug, post.description],
   [
     "DIRECTORY",

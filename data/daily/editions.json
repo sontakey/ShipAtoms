@@ -1,0 +1,154 @@
+[
+  {
+    "date": "2026-12-27",
+    "items": [
+      {
+        "repo": "pollen-robotics/microduck",
+        "name": "Microduck",
+        "device": "pollen-robotics-microduck",
+        "project": "pollen-robotics--microduck",
+        "what": "A tiny two-legged robot walks using a controller trained by trial and error.",
+        "hack": "Compare the training model with the joint diagram. Predict which joint would have to compensate if one foot landed early.",
+        "stars": 80,
+        "url": "https://api.github.com/repos/pollen-robotics/microduck/events?per_page=100",
+        "at": "2026-12-27T19:20:39.684Z",
+        "mentions": []
+      },
+      {
+        "repo": "ruvnet/RuView",
+        "name": "RuView",
+        "device": "espressif-esp32-s3-devkitc-1-n8r8",
+        "project": "ruvnet--ruview",
+        "what": "RuView uses changes in Wi-Fi signals to sense motion without a camera.",
+        "hack": "Compare an empty room with a fan off and on. A moving fan is a useful test for false detections.",
+        "stars": 79,
+        "url": "https://api.github.com/repos/ruvnet/RuView/events?per_page=100",
+        "at": "2026-12-27T19:20:45.199Z",
+        "mentions": []
+      },
+      {
+        "repo": "78/xiaozhi-esp32",
+        "name": "XiaoZhi",
+        "device": "espressif-esp32-s3-devkitc-1-n8r8",
+        "project": "78--xiaozhi-esp32",
+        "what": "A voice assistant streams audio from a small board to a conversational service.",
+        "hack": "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play.",
+        "stars": 68,
+        "url": "https://api.github.com/repos/78/xiaozhi-esp32/events?per_page=100",
+        "at": "2026-12-27T19:20:37.174Z",
+        "mentions": [
+          {
+            "source": "X (supplied)",
+            "url": "https://x.com/Marco_Ramilli/status/2136856218710810741",
+            "at": "2026-12-27T19:18:59.824Z",
+            "detail": "1 like"
+          }
+        ]
+      },
+      {
+        "repo": "apirrone/Open_Duck_Mini",
+        "name": "Open Duck Mini",
+        "device": "open-duck-mini",
+        "project": "apirrone--open_duck_mini",
+        "what": "This printable walking robot has a miniature chassis for experimenting with learned movement.",
+        "hack": "Follow one leg from its printed links to the simulation. Check that the virtual knee bends around the same axis.",
+        "stars": 38,
+        "url": "https://api.github.com/repos/apirrone/Open_Duck_Mini/events?per_page=100",
+        "at": "2026-12-27T19:20:42.024Z",
+        "mentions": []
+      },
+      {
+        "repo": "pollen-robotics/reachy_mini",
+        "name": "Reachy Mini",
+        "device": "pollen-robotics-reachy-mini",
+        "project": "pollen-robotics--reachy_mini",
+        "what": "This desktop robot pairs conversation with head and antenna motions.",
+        "hack": "Script two greetings with identical words. Start the nod before speech in one and after it in the other.",
+        "stars": 22,
+        "url": "https://api.github.com/repos/pollen-robotics/reachy_mini/events?per_page=100",
+        "at": "2026-12-27T19:20:40.967Z",
+        "mentions": []
+      }
+    ],
+    "checks": [
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/78/xiaozhi-esp32/events?per_page=100",
+        "status": "78/xiaozhi-esp32 · 68 star events in 100 sampled events",
+        "at": "2026-12-27T19:20:37.174Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/stack-chan/stack-chan/events?per_page=100",
+        "status": "stack-chan/stack-chan · 3 star events in 100 sampled events",
+        "at": "2026-12-27T19:20:38.511Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/pollen-robotics/microduck/events?per_page=100",
+        "status": "pollen-robotics/microduck · 80 star events in 95 sampled events",
+        "at": "2026-12-27T19:20:39.684Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/pollen-robotics/reachy_mini/events?per_page=100",
+        "status": "pollen-robotics/reachy_mini · 22 star events in 100 sampled events",
+        "at": "2026-12-27T19:20:40.967Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/apirrone/Open_Duck_Mini/events?per_page=100",
+        "status": "apirrone/Open_Duck_Mini · 38 star events in 100 sampled events",
+        "at": "2026-12-27T19:20:42.025Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/espressif/esp-claw/events?per_page=100",
+        "status": "espressif/esp-claw · 15 star events in 100 sampled events",
+        "at": "2026-12-27T19:20:43.428Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/espressif/esp-dl/events?per_page=100",
+        "status": "espressif/esp-dl · 10 star events in 59 sampled events",
+        "at": "2026-12-27T19:20:44.175Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/ruvnet/RuView/events?per_page=100",
+        "status": "ruvnet/RuView · 79 star events in 100 sampled events",
+        "at": "2026-12-27T19:20:45.199Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://api.github.com/repos/espressif/esp-sr/events?per_page=100",
+        "status": "espressif/esp-sr · 18 star events in 99 sampled events",
+        "at": "2026-12-27T19:20:46.634Z"
+      },
+      {
+        "source": "X (supplied)",
+        "url": "https://x.com/",
+        "status": "36 supplied observations reviewed",
+        "at": "2026-12-27T19:20:46.635Z"
+      },
+      {
+        "source": "Product Hunt",
+        "url": "https://www.producthunt.com/feed",
+        "status": "50 feed entries · no vote counts. KineForge Walker, SolidCraft",
+        "at": "2026-12-27T19:20:46.796Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=ESP32&hitsPerPage=100",
+        "status": "7 ESP32 stories in the past week",
+        "at": "2026-12-27T19:20:48.634Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/esp32/top.json?t=week&limit=100",
+        "status": "Unavailable: HTTP 403",
+        "at": "2026-12-27T19:20:48.911Z"
+      }
+    ]
+  }
+]

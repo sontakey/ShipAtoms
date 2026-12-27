@@ -48,3 +48,7 @@ BASE=http://127.0.0.1:3348 npm run verify
 npm run unicode
 node scripts/newsletter/launch-shots.mjs
 ```
+
+## Daily five draft
+
+Run `node scripts/newsletter/draft.mjs --daily` locally without credentials. This overwrites the ignored draft.json and draft.html in .newsletter-issues. It adds the highest-ranked previously unused project from each available edition in the last seven Chicago calendar days, newest first, with a link to its experiment. Days with no remaining projects are skipped. Set DAILY_END=YYYY-MM-DD for a specific window. The issue slug still uses the current UTC Monday. Review coverage, claims and links before editing. This command only writes local files. See [Daily five](daily.md).
