@@ -27,13 +27,16 @@ export default function Lab() {
     <div className="lab">
       <div className="lab-preview">
         <HardwareModelViewer slug="m5stack-stackchan" display={lcd} />
-        <canvas
-          className="lcd"
-          width={320}
-          height={240}
-          ref={lcd}
-          aria-label="CoreS3 face preview"
-        />
+        <figure>
+          <canvas
+            className="lcd"
+            width={320}
+            height={240}
+            ref={lcd}
+            aria-label="CoreS3 face preview"
+          />
+          <figcaption>LCD preview</figcaption>
+        </figure>
       </div>
       <div>
         <Panel title="Face editor" id="face">

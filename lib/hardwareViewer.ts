@@ -28,7 +28,7 @@ export function mount(
   rim.position.set(-3, 4, -4);
   scene.add(new T.HemisphereLight(0xffffff, 0xbccbd5, 2), key, rim);
   const [azimuth, elevation, fill] = display
-    ? [12, 8, 0.96]
+    ? [5, 3, 0.98]
     : (framing[url] ?? [32, 22, 0.89]);
   const openingYaw = T.MathUtils.degToRad(azimuth),
     openingPitch = T.MathUtils.degToRad(elevation),
@@ -113,7 +113,10 @@ export function mount(
             toneMapped: false,
           });
           refresh = () => {
-            ctx.drawImage(display, 54, 85, 533, 413);
+            // Extend the background into the narrow margins of the model's
+            // 533 × 413 LCD, keeping the editor's 4:3 pixels undistorted.
+            ctx.drawImage(display, 0, 0, 1, 1, 54, 85, 533, 413);
+            ctx.drawImage(display, 54, 91.5, 533, 400);
             texture.needsUpdate = true;
             draw();
           };

@@ -16,6 +16,9 @@ const roles: Record<string, string> = {
   head_roll: "Tilts the head sideways",
 };
 export const joints = bodies.flatMap((b) => (b.joint ? [b.joint] : []));
+function jointLabel(name: string) {
+  return name[0].toUpperCase() + name.slice(1).replaceAll("_", " ");
+}
 const deg = (r: number) => Math.round((r * 180) / Math.PI);
 function Settings({
   step: s,
@@ -33,7 +36,7 @@ function Settings({
       {s.move === "Custom pose" && (
         <>
           <Range
-            label="Yaw (°)"
+            label="Head yaw (°)"
             min={-170}
             max={170}
             step={1}
@@ -41,7 +44,7 @@ function Settings({
             change={(yaw) => edit({ yaw })}
           />
           <Range
-            label="Pitch (°)"
+            label="Head pitch (°)"
             min={-90}
             max={90}
             step={1}
@@ -185,21 +188,23 @@ export default function Lab() {
             aria-label="Microduck. Drag or use arrows to rotate. Select a limb to inspect its joint."
           />
         )}
-        <small aria-live="polite">
-          {active < 0
-            ? "Inspecting " + joint.name
-            : active === 0
-              ? gait.move
-              : "Step " +
-                active +
-                " / " +
-                steps.length +
-                " · " +
-                steps[active - 1].move}
-        </small>
-        <div className="actions">
-          {active >= 0 && <button onClick={() => stop()}>Pause</button>}
-          <button onClick={() => stop(stand)}>Reset pose</button>
+        <div className="pose-tools">
+          <small aria-live="polite">
+            {active < 0
+              ? "Inspecting " + jointLabel(joint.name)
+              : active === 0
+                ? gait.move
+                : "Step " +
+                  active +
+                  " / " +
+                  steps.length +
+                  " · " +
+                  steps[active - 1].move}
+          </small>
+          <div className="actions">
+            {active >= 0 && <button onClick={() => stop()}>Pause</button>}
+            <button onClick={() => stop(stand)}>Reset pose</button>
+          </div>
         </div>
       </div>
       <div>
@@ -215,7 +220,7 @@ export default function Lab() {
             Try the left hip pitch, then the knee. Notice which parts travel
             with each joint.
           </p>
-          <strong>{joint.name}</strong>
+          <strong>{jointLabel(joint.name)}</strong>
           <p>
             {roles[joint.name.replace(/^(left|right)_/, "")]}. Local axis [
             {joint.axis.join(", ")}]. Model limits{" "}
@@ -224,7 +229,7 @@ export default function Lab() {
             limits do not guarantee collision-free hardware motion.
           </p>
           <Range
-            label="Manual angle (°)"
+            label={jointLabel(joint.name) + " angle (°)"}
             min={deg(joint.range[0])}
             max={deg(joint.range[1])}
             step={1}
@@ -244,7 +249,7 @@ export default function Lab() {
                 aria-pressed={j === joint}
                 onClick={() => rig.pick(j.name)}
               >
-                {j.name}
+                {jointLabel(j.name)}
               </button>
             ))}
           </div>

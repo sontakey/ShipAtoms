@@ -40,19 +40,22 @@ export default function Lesson({
       </SectionNav>
       <Schema path={path} />
       {children || (
-        <CardGrid
-          items={Object.entries(robots).map(([key, slug]) => {
-            const href = "/lessons/" + key,
-              page = index.get(href)!;
-            return {
-              href,
-              title: page.name,
-              description: page.summary,
-              image: "/products/" + slug + ".webp",
-              meta: "Official hardware reference",
-            };
-          })}
-        />
+        <div className="lesson-cards">
+          <CardGrid
+            eagerCount={2}
+            items={Object.entries(robots).map(([key, slug]) => {
+              const href = "/lessons/" + key,
+                page = index.get(href)!;
+              return {
+                href,
+                title: page.name,
+                description: page.summary,
+                image: "/products/" + slug + ".webp",
+                meta: "Official hardware reference",
+              };
+            })}
+          />
+        </div>
       )}
     </CollectionPage>
   );

@@ -1,4 +1,7 @@
 export function sceneFor(key: string, position?: number) {
+  if (key === "/lessons") return "featured-robots";
+  if (key === "/lessons/microduck") return "featured-projects";
+  if (key === "/lessons/stackchan") return "software";
   const alternate =
     (position ?? [...key].reduce((sum, c) => sum + c.charCodeAt(0), 0)) % 2;
   if (/^\/(charts|glossary|guides)\//.test(key)) {
