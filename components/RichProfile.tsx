@@ -1,0 +1,119 @@
+import { projects } from "@/lib/catalog";
+import type { ProjectProfile } from "@/lib/profiles";
+const names = new Map<string, string | null>();
+for (const p of projects) {
+  for (const key of [p.repo, p.name]) {
+    const name = key.toLowerCase();
+    names.set(name, names.has(name) ? null : p.slug);
+  }
+}
+const pattern = new RegExp(
+  "(?<![\\w/-])(" +
+    [...names.keys()]
+      .filter(
+        (k) =>
+          names.get(k) &&
+          k.length >= 3 &&
+          !/^(home|watch|matter|open|print|platform|firmware|display|python|arduino|esp32|robot|marlin firmware)$/i.test(
+            k,
+          ),
+      )
+      .sort((a, b) => b.length - a.length)
+      .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|") +
+    ")(?![\\w/-])",
+  "gi",
+);
+function context(text: string, slug: string) {
+  const linked = new Set([slug]);
+  return text.split(pattern).map((part, i) => {
+    const target = i % 2 ? names.get(part.toLowerCase()) : null;
+    if (!target || linked.has(target)) return part;
+    linked.add(target);
+    return (
+      <a key={i} href={"/projects/" + target}>
+        {part}
+      </a>
+    );
+  });
+}
+function list(items: string[]) {
+  return (
+    <ul>
+      {items.map((text, i) => (
+        <li key={i}>{text}</li>
+      ))}
+    </ul>
+  );
+}
+export function RichProfile({
+  profile: r,
+  slug,
+}: {
+  profile: ProjectProfile;
+  slug: string;
+}) {
+  const h = r.hardwareAndRequirements;
+  return (
+    <div className="profileText">
+      <section id="bench">
+        <small>01 / Overview</small>
+        <h2>What it does</h2>
+        {r.overview.map((t, i) => (
+          <p key={i}>{t}</p>
+        ))}
+      </section>
+      <section id="features">
+        <h2>Key features</h2>
+        <div className="bench">
+          {r.features.map(({ title, detail }, i) => (
+            <div key={i}>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section id="architecture">
+        <h2>How it works</h2>
+        {r.howItWorks.map((t, i) => (
+          <p key={i}>{t}</p>
+        ))}
+      </section>
+      <section id="requirements">
+        <h2>Hardware & prerequisites</h2>
+        <div className="bench">
+          <div>
+            <h3>Supported hardware & tools</h3>
+            {list(h.supportedHardware)}
+          </div>
+          <div>
+            <h3>Before you start</h3>
+            {list(h.prerequisites)}
+          </div>
+        </div>
+        <p>{h.notes}</p>
+      </section>
+      <section id="setup">
+        <h2>Setup & usage</h2>
+        <ol>
+          {r.setupAndUsage.map((t, i) => (
+            <li key={i}>{t}</li>
+          ))}
+        </ol>
+      </section>
+      <section id="uses">
+        <h2>Use cases</h2>
+        {list(r.useCases)}
+      </section>
+      <section id="alternatives">
+        <h2>Alternatives & ecosystem</h2>
+        <p>{context(r.alternatives, slug)}</p>
+      </section>
+      <section id="limitations">
+        <h2>Limitations & tradeoffs</h2>
+        {list(r.limitations)}
+      </section>
+    </div>
+  );
+}

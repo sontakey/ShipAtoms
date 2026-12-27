@@ -1,3 +1,4 @@
+import { profiles } from "./profiles";
 import { authors } from "./source";
 import meta from "./blog/meta.json";
 import { resources } from "./resources";
@@ -178,15 +179,16 @@ export const pages = [
     section: "site-map",
   })),
   ...resourceCards.map((r) => ({ ...r, section: r.tag })),
-  ...authors.map(({ name, href, summary }) => ({
-    name,
+  ...authors.map(({ name, login, href, description }) => ({
+    name: name + " @" + login,
     href,
-    summary,
+    summary: "@" + login + " · " + description,
     section: "authors",
   })),
   ...all.map((r) => ({
     ...r,
-    summary: r.meta + " — " + r.summary,
+    summary:
+      r.meta + " — " + (profiles[r.href.slice(10)]?.tagline || r.summary),
     section: "projects",
   })),
 ];

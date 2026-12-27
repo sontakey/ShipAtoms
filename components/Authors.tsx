@@ -1,9 +1,28 @@
-import { authors, identity, neighbors } from "@/lib/source";
+import { authors, identity, neighbors, owner, sources } from "@/lib/source";
 import { projects, projectCard } from "@/lib/catalog";
 import { Schema } from "./Schema";
 import { Cards } from "./Cards";
 import AuthorMap from "./AuthorMap";
-import { Icon, Connections } from "./Build";
+import { Icon } from "./Icon";
+import { profiles } from "@/lib/profiles";
+import { Avatar } from "./Avatar";
+import { Trail } from "./Build";
+
+type Author = (typeof authors)[number];
+function peers(a: Author) {
+  const seen = new Set<string>();
+  return a.works
+    .flatMap((p) => neighbors(p, true))
+    .sort((a, b) => b.score - a.score)
+    .filter(({ q }) => {
+      const id = owner(q);
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    })
+    .slice(0, 4)
+    .map(({ q, why }) => ({ id: owner(q), repo: q.repo, slug: q.slug, why }));
+}
 export function Authors({ slug }: { slug?: string }) {
   const a = authors.find((x) => x.slug === slug);
   if (a)
@@ -21,39 +40,91 @@ export function Authors({ slug }: { slug?: string }) {
             },
           ]}
         />
-        <nav className="trail">
-          <a href="/">Home</a> / <a href="/authors">Author Map</a> / {a.name}
-        </nav>
-        <div className="intro">
-          <small>
-            {a.org ? "Organization" : "GitHub user"} · {a.works.length} indexed
-          </small>
-          <h1>{a.name}</h1>
-          <p>{a.summary}</p>
-          <a className="btn" href={"https://github.com/" + a.name}>
-            <Icon kind="github" />
-            GitHub profile
-          </a>
+        <Trail name={a.login} section="authors" />
+        <div className="intro creator">
+          <Avatar name={a.name} url={a.avatar_url} />
+          <div>
+            <small>
+              {a.org ? "Organization" : "Individual"} · {a.field}
+            </small>
+            <h1>{a.name}</h1>
+            <h3>@{a.login}</h3>
+            {a.bio && <p>{a.bio}</p>}
+            <p>{[a.location, a.company].filter(Boolean).join(" · ")}</p>
+            <div className="actions">
+              <a href={a.html_url}>
+                <Icon kind="github" />
+                GitHub
+              </a>
+              {a.website && (
+                <a href={a.website}>
+                  <Icon kind="website" />
+                  {new URL(a.website).hostname}
+                </a>
+              )}
+              {a.twitter_username && (
+                <a href={"https://x.com/" + a.twitter_username}>
+                  <Icon kind="twitter" />@{a.twitter_username}
+                </a>
+              )}
+              <a href={"/authors#owner-" + a.slug}>
+                <Icon kind="map" />
+                Show on map
+              </a>
+            </div>
+            <small>
+              {a.public_repos} public repositories ·{" "}
+              {a.followers.toLocaleString("en-US")} followers
+            </small>
+          </div>
         </div>
         <section>
           <h2>Projects</h2>
+          <p>{a.summary}</p>
           <Cards items={a.works.map(projectCard)} />
         </section>
-        <Connections p={a.works[0]} other />
+        <section>
+          <h2>Connected authors</h2>
+          <div className="tiles">
+            {peers(a).map((x) => (
+              <div key={x.id}>
+                <a href={"/authors/" + x.id}>@{x.repo.split("/")[0]}</a>
+                <strong>
+                  <a href={"/projects/" + x.slug}>{x.repo.split("/")[1]}</a>
+                </strong>
+                {x.why}
+              </div>
+            ))}
+          </div>
+        </section>
       </article>
     );
-  const nodes = authors.flatMap((a) =>
-    a.works.map((p) => ({
-      owner: a.name,
-      name: p.name,
-      slug: p.slug,
-      peers: neighbors(p, true).map(({ q, why }): [string, string, string] => [
-        q.slug,
-        q.repo,
-        why,
-      ]),
-    })),
-  );
+  const nodes = authors.map((a) => ({
+    id: a.slug,
+    name: a.name,
+    handle: a.login,
+    avatar: a.avatar_url,
+    bio: a.bio || a.summary,
+    field: a.field,
+    org: a.org,
+    location: a.location,
+    website: a.website,
+    works: a.works.map((p) => ({ name: p.name, slug: p.slug })),
+    peers: peers(a),
+    keywords: [
+      ...new Set(
+        a.works.flatMap((p) => [
+          ...p.chips,
+          ...(profiles[p.slug]?.hardwareAndRequirements.supportedHardware ||
+            []),
+          ...sources[p.slug].mentions,
+          ...sources[p.slug].boards,
+          p.hardware_type || "",
+          p.category,
+        ]),
+      ),
+    ].join(" "),
+  }));
   return (
     <article className="wrap detail makers">
       <Schema
@@ -69,15 +140,11 @@ export function Authors({ slug }: { slug?: string }) {
       <nav className="trail">
         <a href="/">Home</a> / Author Map
       </nav>
-      <div className="intro">
-        <small>
-          {authors.length} owners · {projects.length} projects
-        </small>
+      <div className="intro mapTitle">
         <h1>Author Map</h1>
         <p>
-          Follow a build to its GitHub owner and see which other projects share
-          its hardware, tools or field. Ownership reflects the repository
-          account. Contributors are credited upstream.
+          Explore {authors.length} GitHub accounts behind {projects.length}{" "}
+          projects. Select a node to trace shared hardware and tools.
         </p>
       </div>
       <AuthorMap nodes={nodes} />
@@ -86,7 +153,10 @@ export function Authors({ slug }: { slug?: string }) {
         <div className="registry">
           {authors.map((a) => (
             <div key={a.slug}>
-              <a href={a.href}>{a.name}</a>
+              <a href={a.href}>
+                {a.name} · @{a.login}
+              </a>
+              <p>{a.bio || a.summary}</p>
               {a.works.map((p) => (
                 <a href={"/projects/" + p.slug} key={p.slug}>
                   {p.name}

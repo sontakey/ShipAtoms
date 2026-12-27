@@ -1,36 +1,10 @@
-import { siGithub } from "simple-icons";
+import { Icon } from "./Icon";
+import { profiles } from "@/lib/profiles";
+import { RichProfile } from "./RichProfile";
 import { projects } from "@/lib/catalog";
 import { sources, neighbors, owner } from "@/lib/source";
 import { index } from "@/lib";
 type Project = (typeof projects)[number];
-const paths = {
-  chip: "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
-  docs: "M4 2h11l5 5v15H4zM14 2v6h6M8 12h8m-8 5h6",
-  video: "M3 5h18v14H3zM10 9l5 3-5 3z",
-  model: "M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10",
-  license: "M12 3v17m-6 1h12M3 6h18M6 6l-4 9q4 4 8 0zm12 0-4 9q4 4 8 0z",
-  download: "M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5",
-  fab: "M3 21V10l6-4v5l6-4v5h3V3h3v18zM7 16v1m5-1v1m5-1v1",
-  map: "M9 3H3v6h6zM21 15h-6v6h6zM9 6h9v9M6 9v9h9",
-  external: "M14 3h7v7M21 3 10 14M10 5H3v16h16v-7",
-};
-export function Icon({ kind }: { kind: keyof typeof paths | "github" }) {
-  return (
-    <svg
-      width="19"
-      height="19"
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill={kind === "github" ? "currentColor" : "none"}
-      stroke={kind === "github" ? "none" : "currentColor"}
-      strokeWidth="1.65"
-      strokeLinejoin="round"
-      strokeLinecap="round"
-    >
-      <path d={kind === "github" ? siGithub.path : paths[kind]} />
-    </svg>
-  );
-}
 export function Trail({ section, name }: { section: string; name: string }) {
   return (
     <nav className="trail" aria-label="Breadcrumb">
@@ -43,7 +17,7 @@ export function Contents({ items }: { items: string[][] }) {
     <nav className="contents" aria-label="Table of contents">
       {items.map(([id, label], i) => (
         <a href={"#" + id} key={id}>
-          <span>0{i + 1}</span>
+          <span>{String(i + 1).padStart(2, "0")}</span>
           {label}
         </a>
       ))}
@@ -149,13 +123,19 @@ const notes: Record<string, [string, string, string, string]> = {
     "The web installer works without it. The older manual procedure uses a data upload tool that requires Arduino IDE 1.x.",
   ],
   "mixelpixx--kicad-mcp-server": [
-    "This server connects an MCP client to KiCad through Python and TypeScript. The board fixture and blank schematic in the source tree are useful for testing an integration.",
+    "This server connects an MCP client to KiCad through Python and TypeScript.",
     "Check your KiCad version against the compatibility table. Review both package manifests and the platform guide before pointing the client at a copy of your design.",
     "Is this the native Konnect-EDA plugin?",
     "No. This repository contains the MIT-licensed MCP server for KiCad 9 and 10. The README compares it with the separate native plugin.",
   ],
 };
 export function faqFor(p: Project) {
+  const profile = profiles[p.slug];
+  if (profile) return profile.faqs;
+  const pair = sourceQuestion(p);
+  return pair ? [{ q: pair[0], a: pair[1] }] : [];
+}
+function sourceQuestion(p: Project) {
   const n = notes[p.slug],
     s = sources[p.slug];
   if (n) return [n[2], n[3]];
@@ -208,6 +188,7 @@ function guides(p: Project) {
 export function Build({ p }: { p: Project }) {
   const s = sources[p.slug],
     n = notes[p.slug],
+    profile = profiles[p.slug],
     faq = faqFor(p),
     f = s.files;
   const url = (path: string, kind = "blob") =>
@@ -245,127 +226,142 @@ export function Build({ p }: { p: Project }) {
     <>
       <Contents
         items={[
-          ["bench", "Build notes"],
+          ["bench", profile ? "Overview" : "Build notes"],
+          ...(profile
+            ? [
+                ["features", "Features"],
+                ["architecture", "Architecture"],
+                ["requirements", "Requirements"],
+                ["setup", "Setup"],
+                ["uses", "Use cases"],
+                ["alternatives", "Alternatives"],
+                ["limitations", "Limitations"],
+              ]
+            : []),
           ["files", "Source files"],
           ["record", "License & record"],
-          ...(faq ? [["faq", "FAQ"]] : []),
+          ...(faq.length ? [["faq", "FAQ"]] : []),
           ["similar", "Related builds"],
         ]}
       />
-      <section id="bench">
-        <small>01 / On the bench</small>
-        <h2>Working with {p.name}</h2>
-        <p>
-          {workflow
-            ? "For builders " + workflow + ". "
-            : "For builders exploring " + p.category.toLowerCase() + ". "}
-          {n?.[0] || firstCheck(p)}
-        </p>
-        {Object.keys(s.features).length > 0 && (
-          <div className="topicList">
-            <h3>Features discussed in the README</h3>
-            {Object.entries(s.features).map(([label, values]) => (
-              <div key={label}>
-                <b>{label}</b>
-                <span>{values.join(" · ")}</span>
-              </div>
-            ))}
-          </div>
-        )}
-        <div className="bench">
-          <div>
-            <h3>
-              <Icon kind="chip" />
-              Hardware & software
-            </h3>
-            {p.chips.length > 0 && (
-              <p>Catalog targets · {p.chips.join(", ")}</p>
-            )}
-            {!s.language && !p.chips.length && !s.mentions.length && (
-              <p>
-                No software stack identified. Check the upstream files for
-                version and part requirements.
-              </p>
-            )}
-            {s.language && <p>Primary language · {s.language}</p>}
-            {s.boards.length > 0 && (
-              <p>PlatformIO boards · {s.boards.join(", ")}</p>
-            )}
-            {s.mentions.length > 0 && (
-              <>
-                <small>
-                  README mentions · check version and optional dependencies
-                </small>
-                <div className="tags">
-                  {s.mentions.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
+      {profile ? (
+        <RichProfile profile={profile} slug={p.slug} />
+      ) : (
+        <section id="bench">
+          <small>01 / On the bench</small>
+          <h2>Working with {p.name}</h2>
+          <p>
+            {workflow
+              ? "For builders " + workflow + ". "
+              : "For builders exploring " + p.category.toLowerCase() + ". "}
+            {n?.[0] || firstCheck(p)}
+          </p>
+          {Object.keys(s.features).length > 0 && (
+            <div className="topicList">
+              <h3>Features discussed in the README</h3>
+              {Object.entries(s.features).map(([label, values]) => (
+                <div key={label}>
+                  <b>{label}</b>
+                  <span>{values.join(" · ")}</span>
                 </div>
-              </>
-            )}
-          </div>
-          <div>
-            <h3>
-              <Icon kind="docs" />
-              Getting started
-            </h3>
-            <p className="entry">
-              {n?.[1] ||
-                (entry
-                  ? "Start with "
-                  : "Open the pinned revision and check the upstream instructions before choosing parts or installing dependencies.")}
-              {!n && entry && (
+              ))}
+            </div>
+          )}
+          <div className="bench">
+            <div>
+              <h3>
+                <Icon kind="chip" />
+                Hardware & software
+              </h3>
+              {p.chips.length > 0 && (
+                <p>Catalog targets · {p.chips.join(", ")}</p>
+              )}
+              {!s.language && !p.chips.length && !s.mentions.length && (
+                <p>
+                  No software stack identified. Check the upstream files for
+                  version and part requirements.
+                </p>
+              )}
+              {s.language && <p>Primary language · {s.language}</p>}
+              {s.boards.length > 0 && (
+                <p>PlatformIO boards · {s.boards.join(", ")}</p>
+              )}
+              {s.mentions.length > 0 && (
                 <>
-                  <a href={url(entry)}>{entry}</a>.{" "}
-                  {entry === f.PlatformIO
-                    ? "Match the build environment to your board and check the upload port before flashing."
-                    : entry === f["Arduino sketch"]
-                      ? "Check the sketch includes and pin assignments against your wiring before compiling."
-                      : entry === f["Setup guide"]
-                        ? "Follow the setup sequence for this revision."
-                        : entry === f["KiCad board"]
-                          ? "Open the layout in KiCad and check the board outline and design rules."
-                          : entry === f.STEP || entry === f.STL
-                            ? "Measure the mating surfaces in your CAD viewer before making a part."
-                            : "Check the version constraints and dependencies for this revision."}
+                  <small>
+                    README mentions · check version and optional dependencies
+                  </small>
+                  <div className="tags">
+                    {s.mentions.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
                 </>
               )}
-            </p>
-            <div className="actions">
-              {s.readme && (
-                <a href={url(s.readme)}>
-                  <Icon kind="docs" />
-                  README
+            </div>
+            <div>
+              <h3>
+                <Icon kind="docs" />
+                Getting started
+              </h3>
+              <p className="entry">
+                {n?.[1] ||
+                  (entry
+                    ? "Start with "
+                    : "Open the pinned revision and check the upstream instructions before choosing parts or installing dependencies.")}
+                {!n && entry && (
+                  <>
+                    <a href={url(entry)}>{entry}</a>.{" "}
+                    {entry === f.PlatformIO
+                      ? "Match the build environment to your board and check the upload port before flashing."
+                      : entry === f["Arduino sketch"]
+                        ? "Check the sketch includes and pin assignments against your wiring before compiling."
+                        : entry === f["Setup guide"]
+                          ? "Follow the setup sequence for this revision."
+                          : entry === f["KiCad board"]
+                            ? "Open the layout in KiCad and check the board outline and design rules."
+                            : entry === f.STEP || entry === f.STL
+                              ? "Measure the mating surfaces in your CAD viewer before making a part."
+                              : "Check the version constraints and dependencies for this revision."}
+                  </>
+                )}
+              </p>
+              <div className="actions">
+                {s.readme && (
+                  <a href={url(s.readme)}>
+                    <Icon kind="docs" />
+                    README
+                  </a>
+                )}
+                <a href={p.url + "/tree/" + s.sha}>
+                  <Icon kind="github" />
+                  {s.sha.slice(0, 7)}
                 </a>
-              )}
-              {s.demo && (
-                <a href={s.demo}>
-                  <Icon kind="external" />
-                  Demo
-                </a>
-              )}
-              {s.video && (
-                <a href={s.video}>
-                  <Icon kind="video" />
-                  Video
-                </a>
-              )}
-              <a href={p.url + "/tree/" + s.sha}>
-                <Icon kind="github" />
-                {s.sha.slice(0, 7)}
-              </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
       <section id="files">
         <h2>Design & source files</h2>
         <p>
           {files.length
-            ? "One example per file type from this revision. Check the path for test fixtures, library examples and variant names before using a file."
+            ? "One path per file type from this revision. Check that the board and enclosure variants match before ordering."
             : "No matching design or build files were identified by the file scan."}
         </p>
         <div className="actions">
+          {profile && s.readme && (
+            <a href={url(s.readme)}>
+              <Icon kind="docs" />
+              README
+            </a>
+          )}
+          {profile && (
+            <a href={p.url + "/tree/" + s.sha}>
+              <Icon kind="github" />
+              {s.sha.slice(0, 7)}
+            </a>
+          )}
           {s.folders.map((d) => (
             <a key={d} href={url(d, "tree")}>
               <Icon kind="external" />
@@ -377,10 +373,10 @@ export function Build({ p }: { p: Project }) {
           <a className="fileline" href={url(file)} key={type}>
             <Icon
               kind={
-                /STL|STEP|3MF|CAD/.test(type)
+                /STL|STEP|3MF|CAD|Fusion/.test(type)
                   ? "model"
-                  : /board|Gerber|Placement/.test(type)
-                    ? "fab"
+                  : /board|Gerber|Placement|KiCad|Schematic|EasyEDA/.test(type)
+                    ? "pcb"
                     : "docs"
               }
             />
@@ -424,10 +420,15 @@ export function Build({ p }: { p: Project }) {
           · {p.groups.join(" / ")}
         </small>
       </section>
-      {faq && (
+      {faq.length > 0 && (
         <section id="faq">
-          <h2>{faq[0]}</h2>
-          <p>{faq[1]}</p>
+          <h2>Frequently asked questions</h2>
+          {faq.map(({ q, a }, i) => (
+            <div key={i}>
+              <h3>{q}</h3>
+              <p>{a}</p>
+            </div>
+          ))}
         </section>
       )}
       <Connections p={p} />

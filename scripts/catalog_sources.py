@@ -4,7 +4,16 @@ import re
 
 from enrich import P, cache, json, projects
 
+excluded = re.compile(
+    r"test|fixture|mock|example|template|(?:^|/)(?:lib|__tests__|__mocks__|tests?|fixtures?|mocks?|specs?|testdata|testing|unit[_-]?tests?|examples?|samples?|demos?|templates?|ci|automation|\.github|\.gitlab|\.vscode|\.circleci|vendor|node_modules|third.party|\.pio|dependencies|libraries|__MACOSX)(?:/|$)",
+    re.IGNORECASE,
+)
 formats = {
+    "KiCad project": r"\.kicad_pro$",
+    "Fusion": r"\.f3d$",
+    "FreeCAD": r"\.fcstd$",
+    "Kconfig": r"(^|/)Kconfig$",
+    "Build guide": r"(^|/)(build|usage|hardware|getting_started|quickstart|wiring|fabrication)\.(md|rst|pdf)$",
     "KiCad board": r"\.kicad_pcb$",
     "Schematic": r"\.(kicad_sch|sch|schdoc)$",
     "Altium board": r"\.pcbdoc$",
@@ -19,9 +28,9 @@ formats = {
     "PlatformIO": r"(^|/)platformio\.ini$",
     "Arduino sketch": r"\.ino$",
     "ESP-IDF config": r"(^|/)sdkconfig(\.defaults)?$",
-    "Python package": r"(^|/)pyproject.toml$",
-    "Node package": r"(^|/)package.json$",
-    "Rust package": r"(^|/)Cargo.toml$",
+    "Python package": r"(^|/)pyproject\.toml$",
+    "Node package": r"^package\.json$",
+    "Rust package": r"(^|/)Cargo\.toml$",
     "Build rules": r"(^|/)(CMakeLists.txt|Makefile)$",
     "Setup guide": r"(^|/)(install(ation)?|getting.started|quick.start|building|assembly|setup)\.(md|rst|txt|pdf)$",
     "License": r"^(license|copying|licence)(\.[a-z]+)?$",
@@ -39,13 +48,23 @@ def extract(p):
             x["path"]
             for x in tree["tree"]
             if x["type"] == "blob"
+            and not excluded.search(x["path"])
             and not re.search(
-                r"[^\x20-\x7e]|(^|/)(vendor|node_modules|third.party|\.pio|dependencies)/",
+                r"[^\x20-\x7e]|(?:^|/)(?:test|mock|fixture)[_.-]",
                 x["path"],
                 re.IGNORECASE,
             )
         ],
-        key=lambda s: (s.count("/"), len(s), s),
+        key=lambda s: (
+            bool(
+                re.search(
+                    r"(^|/)(docs?|archive|old|backup|deprecated)/", s, re.IGNORECASE
+                )
+            ),
+            s.count("/"),
+            len(s),
+            s,
+        ),
     )
     files = {}
     for label, pattern in formats.items():
@@ -53,7 +72,11 @@ def extract(p):
             (
                 s
                 for s in paths
-                if re.search(
+                if (
+                    label in {"Build guide", "Setup guide"}
+                    or not re.search(r"(^|/)docs?/", s, re.IGNORECASE)
+                )
+                and re.search(
                     pattern,
                     s.replace("_", " ") if label in ("Parts list", "Placement") else s,
                     re.IGNORECASE,
@@ -85,8 +108,9 @@ def extract(p):
         if x["type"] == "tree"
         and "/" not in x["path"]
         and x["path"].isascii()
+        and not excluded.search(x["path"])
         and re.search(
-            "docs?|hardware|pcb|cad|firmware|examples|mechanical|assembly|schematic",
+            r"docs?\b|hardware|pcb|cad|firmware|mechanical|assembly|schematic",
             x["path"],
             re.IGNORECASE,
         )
@@ -102,7 +126,10 @@ def extract(p):
         dict.fromkeys(
             re.findall(
                 r"(?im)^board[ \t]*=[ \t]*([a-z0-9_.-]+)[ \t]*(?:;.*)?$",
-                extra.get("PlatformIO", ""),
+                extra.get("PlatformIO", "")
+                if files.get("PlatformIO")
+                and extra.get("_platformio") == files["PlatformIO"]
+                else "",
             )
         )
     )[:5]

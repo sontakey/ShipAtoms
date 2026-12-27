@@ -8,8 +8,11 @@ import { boards } from "@/lib/spec";
 import { index, base } from "@/lib";
 import { projects, projectCard, evidence, sitesList } from "@/lib/catalog";
 import { Badge } from "./Hero";
-import { Build, Icon, Trail, Contents, faqFor } from "./Build";
-import { sources, identity, owner } from "@/lib/source";
+import { Build, Trail, Contents, faqFor } from "./Build";
+import { Icon } from "./Icon";
+import { Avatar } from "./Avatar";
+import { profiles } from "@/lib/profiles";
+import { sources, identity, owner, accountsBySlug } from "@/lib/source";
 import Instruments, { Copy } from "./Instruments";
 import { Chart } from "./Charts";
 import { Schema } from "./Schema";
@@ -501,6 +504,27 @@ export function Project({ slug }: { slug: string }) {
         : "/vibe-manufacturing";
   const s = sources[slug],
     faq = faqFor(p);
+  const account = accountsBySlug.get(owner(p))!;
+  const profile = profiles[slug],
+    summary = profile?.tagline || p.summary;
+  const labels = {
+    docs: "Official docs",
+    demo: "Live demo",
+    video: "Video",
+    manufacturer: "Manufacturer / Buy",
+  };
+  const links = new Map<string, keyof typeof labels>();
+  for (const group of [profile?.links, { demo: s.demo, video: s.video }]) {
+    for (const [key, url] of Object.entries(group || {})) {
+      if (
+        typeof url === "string" &&
+        /^https?:\/\//i.test(url) &&
+        Object.hasOwn(labels, key) &&
+        !links.has(url)
+      )
+        links.set(url, key as keyof typeof labels);
+    }
+  }
   const root = proof ? p.url + "/blob/" + proof.commit + "/" : "";
   return (
     <article className="wrap detail">
@@ -510,7 +534,7 @@ export function Project({ slug }: { slug: string }) {
           {
             "@type": "SoftwareSourceCode",
             name: p.name,
-            description: p.summary,
+            description: summary,
             codeRepository: p.url,
             url: base + path,
             image: base + card.img,
@@ -520,17 +544,36 @@ export function Project({ slug }: { slug: string }) {
               ? p.url + "/blob/" + s.sha + "/" + s.files.License
               : undefined,
           },
-          ...(faq
+          ...(profile
+            ? [
+                {
+                  "@type": "TechArticle",
+                  headline: p.name + " build guide",
+                  description: summary,
+                  url: base + path,
+                  author: { "@type": "Organization", name: "ShipAtoms" },
+                  about: {
+                    "@type": "SoftwareSourceCode",
+                    name: p.name,
+                    codeRepository: p.url,
+                  },
+                  citation: p.url + "/tree/" + s.sha,
+                  articleBody: [
+                    ...profile.overview,
+                    ...profile.howItWorks,
+                  ].join(" "),
+                },
+              ]
+            : []),
+          ...(faq.length
             ? [
                 {
                   "@type": "FAQPage",
-                  mainEntity: [
-                    {
-                      "@type": "Question",
-                      name: faq[0],
-                      acceptedAnswer: { "@type": "Answer", text: faq[1] },
-                    },
-                  ],
+                  mainEntity: faq.map(({ q, a }) => ({
+                    "@type": "Question",
+                    name: q,
+                    acceptedAnswer: { "@type": "Answer", text: a },
+                  })),
                 },
               ]
             : []),
@@ -543,12 +586,17 @@ export function Project({ slug }: { slug: string }) {
             ← {p.category}
           </a>
           <h1>{p.name}</h1>
-          <p>{p.summary}</p>
+          <p>{summary}</p>
           <a className="btn primary" href={p.url}>
-            <Icon kind="github" /> View repository <Arrow />
+            <Icon kind="github" /> View on GitHub <Arrow />
           </a>
           <div className="actions">
-            <a href={"/authors/" + owner(p)}>{s.owner}</a>
+            {[...links].map(([url, k]) => (
+              <a href={url} key={url}>
+                <Icon kind={k === "manufacturer" ? "buy" : k} />
+                {labels[k]}
+              </a>
+            ))}
             <a href="/authors">
               <Icon kind="map" />
               Author Map
@@ -557,6 +605,28 @@ export function Project({ slug }: { slug: string }) {
         </div>
         <Photo priority src={card.img} alt={p.name + " repository preview"} />
       </div>
+      <aside className="byline">
+        <Avatar name={account.name} url={account.avatar_url} />
+        <div>
+          <small>{account.field}</small>
+          <h3>
+            <a href={account.href}>
+              {account.name} · @{account.login}
+            </a>
+          </h3>
+          {account.bio && <p>{account.bio}</p>}
+        </div>
+        <div className="actions">
+          <a href={account.href}>
+            <Icon kind="author" />
+            Author profile
+          </a>
+          <a href={account.html_url}>
+            <Icon kind="github" />
+            GitHub
+          </a>
+        </div>
+      </aside>
       {proof && (
         <section className="key" id="atom-ready">
           <small>◆ Atom-Ready</small>

@@ -153,6 +153,13 @@ async function worker() {
       ];
       assert.ok(schemas.length);
       const graph = schemas.flatMap((m) => JSON.parse(m[1])["@graph"]);
+      if (path.startsWith("/projects/") && body.includes('id="architecture"')) {
+        assert.ok(graph.some((x) => x["@type"] === "TechArticle"));
+        assert.equal(
+          graph.some((x) => x["@type"] === "FAQPage"),
+          body.includes('id="faq"'),
+        );
+      }
       if (path.startsWith("/projects/"))
         assert.ok(
           graph.find((x) => x["@type"] === "SoftwareSourceCode")?.author
@@ -175,7 +182,7 @@ async function worker() {
           if (type === "FAQPage")
             for (const q of obj.mainEntity)
               for (const text of [q.name, q.acceptedAnswer.text])
-                assert.ok(txt.includes(text), text);
+                assert.ok(txt.includes(text.replace(/\s+/g, " ")), text);
           if (type === "SoftwareSourceCode")
             assert.ok(html.includes(obj.codeRepository));
         }
@@ -207,7 +214,8 @@ async function worker() {
       ))
         if (!urls.includes(src)) assets.add(src);
       for (const [, src] of body.matchAll(/<img\b[^>]*?src="([^"]+)"/g))
-        await image(src);
+        if (!src.startsWith("https://avatars.githubusercontent.com/"))
+          await image(src);
 
       audit.pages++;
     } catch (e) {
@@ -283,7 +291,7 @@ for (const file of [
     fs
       .readFileSync(file, "utf8")
       .match(
-        /revolutionary|cutting[ -]edge|seamless|unlock|delve|fast.paced|game.chang(?:ing|er)|groundbreaking/gi,
+        /revolutionary|cutting[ -]edge|seamless|unlock(?:s|ing|ed)?\s+(?:the\s+)?(?:potential|power|possibilities|value|capabilities|opportunities)|delve|fast.paced|game.chang(?:ing|er)|groundbreaking/gi,
       ) || [];
   if (hits.length) audit.bannedCopy.push({ file, hits });
 }

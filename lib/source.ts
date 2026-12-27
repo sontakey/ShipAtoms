@@ -1,3 +1,4 @@
+import accounts from "@/data/authors.json";
 import raw from "@/data/sources.json";
 import { projects } from "./catalog";
 type Project = (typeof projects)[number];
@@ -27,33 +28,46 @@ export const authors = Array.from(new Set(projects.map(owner)))
   .sort()
   .map((slug) => {
     const works = projects.filter((p) => owner(p) === slug);
-    const { owner: name, org } = sources[works[0].slug];
+    const account = accounts[slug as keyof typeof accounts];
+    const name = account.name || account.login;
+    let website = "";
+    if (account.blog)
+      try {
+        const u = new URL(
+          /^https?:\/\//i.test(account.blog)
+            ? account.blog
+            : "https://" + account.blog,
+        );
+        if (u.hostname.includes(".") && !u.username && !u.password)
+          website = u.href;
+      } catch {
+        /* Invalid free-form website field. */
+      }
     return {
+      ...account,
       slug,
-      name,
       works,
-      org,
+      website,
+      name,
+      org: account.type === "Organization",
       href: "/authors/" + slug,
-      summary:
-        name +
-        " owns " +
-        works
-          .slice(0, 3)
-          .map((p) => p.name)
-          .join(", ") +
-        (works.length > 3
-          ? " and " + (works.length - 3) + " more projects"
-          : "") +
-        " on GitHub. Explore source files and related builds.",
     };
   });
+export const accountsBySlug = new Map(authors.map((a) => [a.slug, a]));
 export function identity(p: Project) {
-  const s = sources[p.slug];
+  const a = accountsBySlug.get(owner(p))!;
   return {
-    "@type": s.org ? "Organization" : "Person",
-    name: s.owner,
-    url: "https://shipatoms.com/authors/" + owner(p),
-    sameAs: "https://github.com/" + s.owner,
+    "@type": a.org ? "Organization" : "Person",
+    name: a.name,
+    alternateName: a.login,
+    image: a.avatar_url,
+    description: a.description,
+    url: "https://shipatoms.com" + a.href,
+    sameAs: [
+      a.html_url,
+      a.website,
+      a.twitter_username && "https://x.com/" + a.twitter_username,
+    ].filter(Boolean),
   };
 }
 export function neighbors(p: Project, other = false) {
@@ -84,7 +98,23 @@ export function neighbors(p: Project, other = false) {
       );
       const arms =
         robotics && [p, q].every((item) => /\barms?\b/i.test(item.summary));
+      const sharedBoard = a.boards.find((id) => b.boards.includes(id));
+      const sharedFeature = Object.values(a.features)
+        .flat()
+        .find(
+          (t) =>
+            ![
+              "Wi-Fi",
+              "Bluetooth",
+              "SPI",
+              "UART",
+              "OTA",
+              "web interface",
+            ].includes(t) && Object.values(b.features).flat().includes(t),
+        );
       const why = [
+        sharedBoard ? "PlatformIO · " + sharedBoard : "",
+        sharedFeature && !common.includes(sharedFeature) ? sharedFeature : "",
         arms
           ? "Robot arm mechanics"
           : robotics
@@ -105,6 +135,8 @@ export function neighbors(p: Project, other = false) {
               why: why.join(" · "),
               score:
                 Number(match) * 50 +
+                Number(!!sharedBoard) * 10 +
+                Number(!!sharedFeature) * 3 +
                 Number(arms) * 15 +
                 Number(robotics) * 5 +
                 Number(same) * 20 +

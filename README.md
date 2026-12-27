@@ -51,7 +51,11 @@ The first pass pins public metadata, a recursive file tree and README in the ign
 
 Review the diff against the pinned README, configuration and license. Feature labels come from terms discussed upstream and can include alternatives. A file may be a fixture, example or one variant. The scan skips non-ASCII filenames and some dependency paths. A missing match does not establish absence. Check hardware licensing independently before manufacture. Short means fewer than 350 non-whitespace characters after stripping URLs and HTML. Owner pages reflect GitHub account types and make no claim of sole authorship.
 
-Add reviewed build instructions and FAQs to the notes in `components/Build.tsx`. Keep the summary concise and identify prerequisites explicitly only when documented. Check relationships in `lib/source.ts`. The server renders the entire linked author directory. The project selector updates an inline SVG diagram without a canvas dependency or animation.
+Run `python3 -B scripts/fetch_authors.py` and then `node scripts/authors.mjs` to rebuild the public profile snapshot. Pass `--refresh` to the Python command for fresh account metadata. The second step strips pictographs, assigns the most frequent indexed field and synthesizes descriptions from catalog and repository evidence. Locations, bios and company names are self-reported. Avatar requests go directly to GitHub with a fixed-size initials fallback.
+
+The TypeScript loader in `lib/profiles.ts` reads the six numbered JSON objects under `data/profiles/` at build time. Each slug maps to a ProjectProfile. Missing or empty batches leave the existing source-backed pages available. Rebuild after a batch changes. The full profile supplies the article, external resources, visible FAQs, structured data and machine-readable export. Review the generated alternatives links and related projects in `components/RichProfile.tsx` and `lib/source.ts`.
+
+The Author Map renders all owners in eight deterministic clusters and keeps a separate HTML directory below the diagram. Larger nodes indicate more indexed projects. A square center marks an organization. Use the arrow keys on the selected node or choose an account from the list. Search and filters affect the diagram only.
 
 For local verification run `npm ci`, `npm run build` and `npm run start -- -H 127.0.0.1 -p 34871`. In a second shell run the following with Chrome installed.
 

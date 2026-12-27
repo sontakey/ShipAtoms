@@ -1,3 +1,4 @@
+import { profiles } from "./profiles";
 import { sources, owner, authors } from "./source";
 import { posts, markdown } from "./blog";
 import { downloads } from "./blog/downloads";
@@ -92,6 +93,21 @@ export function digest(full: boolean) {
         for (const b of boards)
           lines.push("", b.name, ...b.pins.map((p) => p.join(" | ")));
       const project = projects.find((x) => "/projects/" + x.slug === p.href);
+      const profile = project && profiles[project.slug];
+      if (profile)
+        lines.push(
+          ...profile.overview,
+          ...profile.features.map((f) => f.title + " — " + f.detail),
+          ...profile.howItWorks,
+          ...profile.hardwareAndRequirements.supportedHardware,
+          ...profile.hardwareAndRequirements.prerequisites,
+          profile.hardwareAndRequirements.notes,
+          ...profile.setupAndUsage.map((step, i) => i + 1 + ". " + step),
+          ...profile.useCases,
+          profile.alternatives,
+          ...profile.limitations,
+          ...profile.faqs.map((f) => f.q + " " + f.a),
+        );
       if (project)
         lines.push(
           [

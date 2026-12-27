@@ -16,8 +16,13 @@ try {
         reducedMotion: "reduce",
         isMobile: device === "mobile",
       });
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
       await page.route("**/*", (r) =>
-        r.request().url().startsWith(base) ? r.continue() : r.abort(),
+        r.request().url().startsWith(base) ||
+        r.request().url().startsWith("https://avatars.githubusercontent.com/")
+          ? r.continue()
+          : r.abort(),
       );
       await page.addInitScript(
         (t) => localStorage.setItem("shipatoms-theme", t),
@@ -26,6 +31,7 @@ try {
       for (const [name, path] of Object.entries({
         "project-1": "projects/peng-zhihui--holocubic",
         "project-2": "projects/mixelpixx--kicad-mcp-server",
+        enriched: "projects/78--xiaozhi-esp32",
         author: "authors/peng-zhihui",
         map: "authors",
       })) {
@@ -35,31 +41,73 @@ try {
           await Promise.all(
             [...document.images]
               .filter((i) => i.loading !== "lazy")
-              .map((i) => i.decode()),
+              .map((i) =>
+                i.decode().catch((e) => {
+                  if (!i.closest(".portrait")) throw e;
+                }),
+              ),
           );
         });
         await page.waitForTimeout(250);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - innerWidth,
         );
+        assert.deepEqual(errors, []);
+        assert.equal(
+          await page.evaluate(
+            () => document.documentElement.dataset.theme || "dark",
+          ),
+          theme,
+        );
         console.log(name, device, theme, overflow);
+        assert.equal(overflow, 0);
         await page.screenshot({
           path: dir + "/" + name + "-" + device + "-" + theme + ".png",
         });
         if (name === "map") {
-          const select = page.locator(".atlas select"),
-            hub = page.locator(".hub");
-          const old = await hub.innerText(),
-            box = await hub.boundingBox();
-          await select.focus();
-          await page.keyboard.press("d");
-          await page.keyboard.press("Enter");
-          await page.waitForFunction(
-            (old) => document.querySelector(".hub").innerText !== old,
-            old,
-            { timeout: 3000 },
+          const map = page.locator(".constellation"),
+            inspector = page.locator(".inspector");
+          const box = await map.boundingBox();
+          const count = () => page.locator("[data-node]").count();
+          assert.equal(await count(), 290);
+          assert.equal(
+            await page.locator(".registry a[href^='/projects/']").count(),
+            357,
           );
-          assert.deepEqual(await hub.boundingBox(), box);
+          await page.locator('[data-node="78"]').click();
+          assert.ok((await inspector.innerText()).includes("@78"));
+          await page.keyboard.press("ArrowRight");
+          assert.ok(!(await inspector.innerText()).includes("@78 ·"));
+          await page.getByText("Reset view", { exact: true }).click();
+          await page.locator(".mapControls input").fill("HoloCubic");
+          assert.ok((await count()) >= 2 && (await count()) < 290);
+          await page.locator(".mapControls input").fill("");
+          await page
+            .locator(".mapControls select")
+            .selectOption({ label: "Organizations" });
+          assert.equal(await count(), 91);
+          await page
+            .locator(".mapControls select")
+            .selectOption({ label: "All" });
+          await page.locator(".fieldChips button").nth(1).click();
+          assert.ok((await count()) > 0 && (await count()) < 290);
+          await page.locator(".fieldChips button").first().click();
+          const transform = () =>
+            map.locator(":scope > g").getAttribute("transform");
+          const start = await transform();
+          await page.getByLabel("Zoom in", { exact: true }).click();
+          assert.notEqual(await transform(), start);
+          await page.getByText("Reset view", { exact: true }).click();
+          await map.hover();
+          await page.mouse.wheel(0, -180);
+          await page.waitForTimeout(150);
+          const zoomed = await transform();
+          assert.notEqual(zoomed, start);
+          await page.mouse.down();
+          await page.mouse.move(box.x + 30, box.y + 50, { steps: 5 });
+          await page.mouse.up();
+          assert.notEqual(await transform(), zoomed);
+          assert.equal((await map.boundingBox()).height, box.height);
         }
       }
       await page.close();

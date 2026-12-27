@@ -8,9 +8,11 @@ from enrich import P, base64, cache, concurrent, get, json
 def review(item):
     key, s = item
     dest = cache / (key + ".review")
-    if dest.exists():
+    if dest.exists() and json.loads(dest.read_text()).get("_platformio") == s[
+        "files"
+    ].get("PlatformIO"):
         return
-    out = {}
+    out = {"_platformio": s["files"].get("PlatformIO")}
     for label in [
         "Setup guide",
         "License",

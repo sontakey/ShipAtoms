@@ -16,7 +16,6 @@
 .tags,
 .fileline span,
 .atlas label,
-.network,
 .registry {
   font: 500 13px/1.55 var(--mono);
   overflow-wrap: anywhere;
@@ -24,7 +23,6 @@
 .trail {
   padding-top: 32px;
   color: var(--dim);
-  text-transform: capitalize;
 }
 .trail a:hover,
 .contents span,
@@ -33,7 +31,6 @@
 .fileline svg,
 .makers .intro small,
 .atlas label,
-.hub a:first-child,
 .registry div a:first-child,
 .bench h3 svg {
   color: var(--green);
@@ -82,9 +79,7 @@
 }
 .bench > div,
 .tiles > a,
-.atlas,
-.hub,
-.branches a {
+.atlas {
   border: 1px solid var(--line);
   background: var(--panel);
   border-radius: 12px;
@@ -97,9 +92,7 @@
 }
 .bench small,
 .tiles strong,
-.registry a,
-.network a,
-.network small {
+.registry a {
   display: block;
 }
 .bench small {
@@ -126,7 +119,6 @@
   margin: 8px 0;
 }
 .tiles > a:hover,
-.network a:hover,
 .fileline:hover {
   border-color: var(--green);
   color: var(--green);
@@ -137,8 +129,7 @@
   border-bottom: 1px solid var(--line);
   padding: 16px 0;
 }
-.fileline span,
-.network small {
+.fileline span {
   color: var(--dim);
 }
 .makers .intro {
@@ -164,71 +155,16 @@
     var(--panel);
   margin-bottom: 32px;
 }
-.atlas select {
-  max-width: 100%;
-  width: 440px;
-  padding: 10px;
-  text-overflow: ellipsis;
-}
-.network {
-  display: grid;
-  grid-template-columns: 35% 15% 50%;
-  align-items: center;
-  margin: 24px auto 0;
-  max-width: 920px;
-}
-.network svg {
-  width: 100%;
-  height: 300px;
-  color: var(--green);
-}
-.hub {
-  border-color: var(--green);
-  font-size: 18px;
-}
-.hub a,
-.branches a,
-.network small {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-.branches {
-  display: grid;
-  grid-template-rows: repeat(3, 100px);
-  align-items: center;
-  min-width: 0;
-}
-.branches a {
-  padding: 16px;
-  min-width: 0;
-}
-.network small {
-  margin-top: 4px;
-  font-size: 12px;
-}
 @media (max-width: 740px) {
   .bench,
   .tiles,
-  .registry,
-  .network {
+  .registry {
     grid-template-columns: minmax(0, 1fr);
   }
-  .network svg {
-    height: 26px;
-    width: 1px;
-    background: var(--green);
-    margin: auto;
-  }
   .atlas,
-  .hub,
-  .branches a,
   .bench > div,
   .tiles > a {
     padding: 14px;
-  }
-  .branches {
-    grid-template-rows: repeat(3, 86px);
   }
   .fileline {
     grid-template-columns: 24px 1fr;
@@ -279,5 +215,327 @@
   .atlas * {
     transition: none;
     animation: none;
+  }
+}
+.portrait {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font: 500 22px var(--mono);
+  color: var(--green);
+  overflow: hidden;
+  position: relative;
+}
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.byline,
+.creator {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  overflow-wrap: anywhere;
+}
+.byline {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.byline > div:nth-child(2) {
+  flex: 1;
+}
+.detail .byline p,
+.detail .registry p,
+.detail .inspector p {
+  line-height: 1.5;
+  font-family: inherit;
+  font-size: 16px;
+  margin: 8px 0;
+}
+.creator .portrait {
+  width: 125px;
+  height: 125px;
+}
+.creator h1 {
+  margin: 12px 0;
+}
+.creator p,
+.profileText p + p,
+.profileText .bench + p,
+.makers section .cards {
+  margin-top: 18px;
+}
+.profileText,
+.inspector,
+.byline,
+.registry,
+.tiles > div {
+  overflow-wrap: anywhere;
+}
+.profileText ul,
+.profileText ol {
+  padding-left: 22px;
+  max-width: 800px;
+  list-style: disc;
+}
+.profileText ol {
+  list-style: decimal;
+}
+.profileText li {
+  padding: 6px 0 6px 6px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.profileText li::marker,
+.profileText a,
+.byline h3 a:hover,
+.tiles > div a,
+.inspector a:not(.btn) {
+  color: var(--green);
+}
+.profileText a,
+.inspector a:hover,
+.tiles > div a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail #faq h3,
+.tiles > div {
+  margin: 22px 0 8px;
+  font-size: 20px;
+}
+.tiles > div {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  font-size: 15px;
+}
+.makers .mapTitle {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  padding: 24px 0;
+}
+.makers .mapTitle h1 {
+  font-size: clamp(38px, 5vw, 68px);
+  margin: 0;
+}
+.mapTitle p {
+  flex: 1;
+}
+.atlas {
+  padding: 16px;
+  background: var(--panel);
+}
+.mapControls,
+.fieldChips,
+.mapButtons,
+.mapFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 500 12px var(--mono);
+}
+.mapControls input {
+  flex: 1;
+  min-width: 0;
+}
+.mapControls select,
+.mapControls input,
+.mapFooter select {
+  max-width: 100%;
+  padding: 8px 12px;
+  font: 14px var(--mono);
+}
+.mapControls output {
+  padding: 0 12px;
+  color: var(--green);
+}
+.fieldChips {
+  padding: 16px 0;
+}
+.fieldChips button,
+.mapButtons button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--void);
+  padding: 9px 10px;
+  cursor: pointer;
+}
+.fieldChips button[aria-pressed="true"],
+.mapButtons button:hover,
+.fieldChips button:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+.fieldChips i {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border: 1px solid #0004;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+.mapGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+}
+.chartArea,
+.inspector {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  height: 570px;
+  background: var(--void);
+}
+.chartArea {
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr) 62px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+        color-mix(in srgb, var(--green) 15%, transparent) 1px,
+        transparent 1px
+      )
+      0 0/13px 13px,
+    var(--void);
+}
+.mapButtons,
+.mapFooter {
+  padding: 0 12px;
+}
+.mapButtons button {
+  min-width: 40px;
+  font-size: 14px;
+}
+.mapFooter {
+  justify-content: space-between;
+}
+.mapFooter select {
+  width: 210px;
+  min-height: 40px;
+}
+.constellation {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.constellation:active {
+  cursor: grabbing;
+}
+.constellation g[role="button"] {
+  cursor: pointer;
+}
+.constellation g[role="button"]:hover .dot,
+.constellation g[role="button"]:focus .dot {
+  stroke: currentColor;
+  stroke-width: 3;
+}
+[data-theme="light"] .constellation .dot {
+  stroke: #183729;
+  stroke-width: 1.5;
+}
+.inspector {
+  padding: 20px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.inspector .portrait {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+}
+.detail .inspector h2 {
+  font-size: 26px;
+  margin: 6px 0;
+}
+.inspector h3 {
+  margin: 24px 0 10px;
+  font-weight: 600;
+}
+.inspector small,
+.inspector > a:not(.btn) {
+  display: block;
+  margin: 6px 0;
+}
+.inspector .actions {
+  margin: 12px 0;
+}
+.makers .inspector .btn {
+  margin: 0;
+}
+@media (max-width: 970px) {
+  .mapGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inspector {
+    height: 380px;
+  }
+  .chartArea {
+    height: 480px;
+  }
+  .byline,
+  .creator {
+    flex-wrap: wrap;
+  }
+  .byline > div:nth-child(2) {
+    min-width: 55%;
+  }
+}
+@media (max-width: 640px) {
+  .makers .mapTitle {
+    display: block;
+  }
+  .mapTitle p {
+    margin-top: 12px;
+  }
+  .mapControls input {
+    flex-basis: 100%;
+  }
+  .mapControls output {
+    padding: 0;
+  }
+  .fieldChips {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .fieldChips button {
+    white-space: nowrap;
+  }
+  .atlas {
+    padding: 8px;
+  }
+  .chartArea {
+    height: clamp(640px, 210vw, 850px);
+  }
+  .mapFooter span {
+    display: none;
+  }
+  .mapFooter select {
+    width: 100%;
+  }
+  .creator .portrait {
+    width: 86px;
+    height: 86px;
+  }
+  .byline .actions {
+    margin: 0;
+  }
+  .byline {
+    gap: 12px;
+  }
+  .inspector {
+    height: 400px;
   }
 }

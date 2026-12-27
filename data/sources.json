@@ -40,18 +40,16 @@
       "MCP"
     ],
     "files": {
+      "Build guide": "wifi-veil/firmware/nexmon/BUILD.md",
       "ESP-IDF config": "firmware/esp32-hello-world/sdkconfig",
       "Python package": "pyproject.toml",
-      "Node package": "dashboard/package.json",
       "Rust package": "v2/Cargo.toml",
       "Build rules": "Makefile",
-      "Setup guide": "docs/edge-modules/building.md",
+      "Setup guide": ".claude/commands/hooks/setup.md",
       "License": "LICENSE"
     },
     "folders": [
-      "docker",
       "docs",
-      "examples",
       "firmware"
     ],
     "limited": "",
@@ -98,7 +96,6 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docker",
       "docs"
     ],
     "limited": "",
@@ -161,15 +158,10 @@
     "files": {
       "PlatformIO": "platformio.ini",
       "Arduino sketch": "tasmota/tasmota.ino",
-      "ESP-IDF config": "lib/libesp32_div/esp-nimble-cpp/examples/Bluetooth_5/NimBLE_extended_client/sdkconfig.defaults",
-      "Node package": "lib/libesp32/berry_animation/tools/tasmota.animation-dsl-1.2.1/package.json",
       "Build rules": "tasmota/CMakeLists.txt",
-      "Setup guide": "lib/libesp32/berry_animation/animation_docs/Quick_Start.md",
       "License": "LICENSE.txt"
     },
-    "folders": [
-      ".doc_for_ai"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "GPL-3.0"
@@ -219,11 +211,10 @@
       "Fusion 360"
     ],
     "files": {
+      "KiCad project": "electronics/view_base/view_base.kicad_pro",
       "KiCad board": "electronics/view_base/view_base.kicad_pcb",
       "Schematic": "electronics/view_base/view_base.kicad_sch",
-      "STEP": "electronics/lib/Molex.3dshapes/532610371.stp",
       "PlatformIO": "platformio.ini",
-      "Node package": "software/js/package.json",
       "License": "LICENSE.txt"
     },
     "folders": [
@@ -353,6 +344,9 @@
       "MCP"
     ],
     "files": {
+      "Fusion": "omi/hardware/circle/super.f3d",
+      "Kconfig": "omi/firmware/omi/Kconfig",
+      "Build guide": "plugins/omi-github-app/QUICKSTART.md",
       "Gerber": "omi/hardware/consumer/electrical/fpc-board/gerbers/omi2-fpc-v1.0-gerbers.zip",
       "STEP": "omi/hardware/omi-wristband/omi_wristband.step",
       "STL": "omiGlass/hardware/front.step.stl",
@@ -395,6 +389,7 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "KiCad project": "PCBs/FlipperZero/WiFi-Devboard-Pro/WiFi-Devboard-Pro.kicad_pro",
       "KiCad board": "PCBs/FlipperZero/WiFi-Devboard-Pro/WiFi-Devboard-Pro.kicad_pcb",
       "Schematic": "PCBs/FlipperZero/WiFi-Devboard-Pro/WiFi-Devboard-Pro.kicad_sch",
       "Gerber": "PCBs/FlipperZero/WiFi-Devboard-Pro/Manufacturing/WiFi-Devboard-Pro-Gerber.zip",
@@ -402,7 +397,7 @@
       "STL": "mechanical/V7/Back.stl",
       "Parts list": "PCBs/FlipperZero/WiFi-Devboard-Pro/BOM.ods",
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "TestFile/TestFile.ino",
+      "Arduino sketch": "MarauderOTA/MarauderOTA.ino",
       "License": "LICENSE"
     },
     "folders": [
@@ -438,12 +433,9 @@
       "PlatformIO": "platformio.ini",
       "ESP-IDF config": "sdkconfig.defaults",
       "Python package": "pyproject.toml",
-      "Node package": ".github/scripts/auto-label-pr/package.json",
       "License": "LICENSE"
     },
-    "folders": [
-      "docker"
-    ],
+    "folders": [],
     "limited": "Short README",
     "video": null,
     "license": "NOASSERTION"
@@ -475,7 +467,6 @@
     ],
     "files": {
       "Python package": "main/xiaozhi-server/pyproject.toml",
-      "Node package": "main/manager-web/package.json",
       "Build rules": "Makefile",
       "License": "LICENSE"
     },
@@ -506,6 +497,7 @@
       "ESP-IDF"
     ],
     "files": {
+      "Kconfig": "components/common/amr/Kconfig",
       "ESP-IDF config": "apps/nr_cell/sdkconfig.defaults",
       "Build rules": "apps/nr_cell/CMakeLists.txt",
       "Setup guide": "docs/getting-started.md",
@@ -551,9 +543,7 @@
       "Python"
     ],
     "files": {
-      "Arduino sketch": "src/cpp/frontend/arduino/examples/Diagnostics/Diagnostics.ino",
-      "ESP-IDF config": "src/cpp/examples/wifi_diagnostics/sdkconfig.defaults",
-      "Node package": "docs/web/package.json",
+      "ESP-IDF config": "src/cpp/frontend/matter/app/sdkconfig.defaults",
       "Build rules": "src/cpp/CMakeLists.txt",
       "Setup guide": "docs/SETUP.md",
       "License": "LICENSE"
@@ -654,7 +644,6 @@
     ],
     "files": {
       "PlatformIO": "platformio.ini",
-      "Build rules": "test/CMakeLists.txt",
       "Setup guide": "docs/contributing/getting-started.md",
       "License": "LICENSE"
     },
@@ -730,12 +719,9 @@
       "Gerber": "pcbs/M5Stick_Intermidiate_ultramarines/Gerber_m5module_PCB_m5module_2024-11-18.zip",
       "Parts list": "pcbs/StickCPlus_PCB_Pirata/BOM of Pirata Board.xlsx",
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "lib/TFT_eSPI_QRcode/examples/wifi/wifi.ino",
-      "Build rules": "lib/TFT_eSPI/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docker",
       "pcbs"
     ],
     "limited": "",
@@ -814,7 +800,6 @@
       "STEP": "4.3D Model/Metal Version/part1.stp",
       "STL": "4.3D Model/Ironman Version/part1.stl",
       "PlatformIO": "2.Firmware/HoloCubic-fw/platformio.ini",
-      "Arduino sketch": "2.Firmware/Libraries/FastLED/examples/Blink/Blink.ino",
       "Build rules": "2.Firmware/HoloCubic-fw/CMakeLists.txt",
       "License": "LICENSE"
     },
@@ -871,7 +856,6 @@
     ],
     "files": {
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "lib/RF24/examples/scanner/scanner.ino",
       "License": "LICENSE"
     },
     "folders": [],
@@ -914,8 +898,6 @@
       "3MF": "hardware/case/manina-xiao-esp32s3-case.3mf",
       "Arduino sketch": "hardware/hid_bridge/hid_bridge.ino",
       "Python package": "server/pyproject.toml",
-      "Node package": "cli/npm/package.json",
-      "Build rules": "hardware/tests/Makefile",
       "License": "LICENSE"
     },
     "folders": [
@@ -995,7 +977,6 @@
     ],
     "files": {
       "PlatformIO": "src/platformio.ini",
-      "Node package": "src/html/package.json",
       "License": "LICENSE"
     },
     "folders": [],
@@ -1096,9 +1077,7 @@
       ]
     },
     "demo": null,
-    "boards": [
-      "esp32dev"
-    ],
+    "boards": [],
     "owner": "witnessmenow",
     "org": false,
     "repo": "witnessmenow/ESP32-Cheap-Yellow-Display",
@@ -1110,22 +1089,16 @@
       "ESPHome"
     ],
     "files": {
+      "Fusion": "3dModels/Havenview_CYD_CAD/Cheap Yellow Display v16.f3d",
       "Gerber": "Hardware/SDtoNFC/Gerber_Sd to NFC Board_2023-12-06.zip",
       "STEP": "3dModels/Havenview_CYD_CAD/Cheap Yellow Display v16.step",
       "STL": "3dModels/Mechaelas_CYD_Snap_Case/CYD Case Top.stl",
       "3MF": "3dModels/Markus_CYD_Simple_Case/Markus CYD Box.3mf",
-      "PlatformIO": "Examples/LVGL9/platformio.ini",
-      "Arduino sketch": "Examples/Basics/5-LDRTest/5-LDRTest.ino",
-      "ESP-IDF config": "Examples/ESP-IDF/LVGL9/sdkconfig.defaults",
-      "Rust package": "Examples/Rust/1-HelloWorld/Cargo.toml",
-      "Build rules": "Examples/ESP-IDF/LCD/Makefile",
       "Setup guide": "SETUP.md",
       "License": "LICENSE"
     },
     "folders": [
-      "Examples",
-      "Hardware",
-      "OriginalDocumentation"
+      "Hardware"
     ],
     "limited": "",
     "video": null,
@@ -1210,8 +1183,7 @@
       "License": "license.txt"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=iaFltojJrAc",
@@ -1248,16 +1220,13 @@
     ],
     "files": {
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/LoraWaterCounter/OpenGatewaySensorCounter.ino",
       "ESP-IDF config": "sdkconfig.defaults",
       "Node package": "package.json",
       "Setup guide": "docs/getting-started.md",
       "License": "LICENSE.txt"
     },
     "folders": [
-      "docs",
-      "docsgen",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=nUwMt9p2U7o",
@@ -1299,12 +1268,9 @@
       "PlatformIO"
     ],
     "files": {
-      "STEP": "lib/RadSens/extras/3D-models/RadSens_1v7.step",
-      "STL": "lib/RadSens/extras/3D-models/RadSensor/RadSensor_case.stl",
+      "Build guide": "docs/source/Hardware/Hardware.rst",
       "PlatformIO": "platformio.ini",
       "Arduino sketch": "src/ESPEasy.ino",
-      "Build rules": "docs/Makefile",
-      "Setup guide": "lib/AnyRtttl/INSTALL.md",
       "License": "License.txt"
     },
     "folders": [
@@ -1345,13 +1311,9 @@
     ],
     "files": {
       "Python package": "pyproject.toml",
-      "Node package": "documents/package.json",
       "License": "LICENSE"
     },
-    "folders": [
-      "documents",
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": "https://www.bilibili.com/video/BV1HmPjeSED2",
     "license": "MIT"
@@ -1379,6 +1341,7 @@
       "Python"
     ],
     "files": {
+      "Kconfig": "main/Kconfig",
       "ESP-IDF config": "sdkconfig.defaults",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
@@ -1475,7 +1438,6 @@
     "mentions": [],
     "files": {
       "PlatformIO": "platformio.ini",
-      "Build rules": "test/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [],
@@ -1500,12 +1462,9 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "Arduino sketch": "examples/WatchFaces/DOS/DOS.ino",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "Short README",
     "video": null,
     "license": "MIT"
@@ -1538,13 +1497,11 @@
       "Arduino IDE"
     ],
     "files": {
-      "ESP-IDF config": "examples/camera_example/sdkconfig.defaults",
+      "Kconfig": "Kconfig",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "Apache-2.0"
@@ -1586,8 +1543,6 @@
     "files": {
       "STL": "3d_files/NerdMinerv2_CAJA.stl",
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "lib/TFT_eSPI/examples/Sprite/Orrery/Orrery.ino",
-      "Build rules": "lib/TFT_eSPI/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [],
@@ -1622,6 +1577,7 @@
       "Python"
     ],
     "files": {
+      "Build guide": "docs/en/rst/hardware.rst",
       "Gerber": "hardware/ESP32_S2_Drone_Flow_Deck/src/Gerber_ESP32_S2_Drone_Flow_Deck.zip",
       "Parts list": "hardware/ESP32_S2_Drone_Flow_Deck/Bom/BOM_200616.xlsx",
       "ESP-IDF config": "sdkconfig.defaults",
@@ -1670,13 +1626,10 @@
     "files": {
       "PlatformIO": "platformio.ini",
       "ESP-IDF config": "FluidNC/sdkconfig.defaults",
-      "Node package": "embedded/package.json",
       "Build rules": "FluidNC/CMakeLists.txt",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "NOASSERTION"
@@ -1698,9 +1651,10 @@
       "MCP"
     ],
     "files": {
-      "ESP-IDF config": "tools/test_app/sdkconfig.defaults",
+      "Kconfig": "components/ui/system_ui/Kconfig",
+      "Build guide": "agent-framework/crates/claw-core/resources/tools/memory/usage.md",
+      "ESP-IDF config": "application/edge_agent/sdkconfig.defaults",
       "Python package": "agent-framework/pyproject.toml",
-      "Node package": "docs/package.json",
       "Rust package": "agent-framework/Cargo.toml",
       "Build rules": "agent-framework/CMakeLists.txt",
       "Setup guide": "agent-framework/docs/installation.md",
@@ -1730,13 +1684,11 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "Arduino sketch": "tests-cmake/codec/mts/mts.ino",
       "Build rules": "CMakeLists.txt",
       "License": "License.txt"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -1856,15 +1808,13 @@
       "Python"
     ],
     "files": {
-      "PlatformIO": "components/spotify/cspot/bell/external/nanopb/examples/platformio/platformio.ini",
+      "Kconfig": "components/esp_http_server/Kconfig",
+      "Build guide": "components/spotify/cspot/bell/external/fmt/doc/usage.rst",
       "ESP-IDF config": "sdkconfig",
       "Python package": "components/spotify/cspot/bell/external/nanopb/extra/poetry/pyproject.toml",
-      "Node package": "components/wifi-manager/webapp/package.json",
       "Build rules": "Makefile"
     },
-    "folders": [
-      "docker"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": null
@@ -1936,8 +1886,6 @@
     ],
     "files": {
       "PlatformIO": "platformio.ini",
-      "Node package": "webapp/package.json",
-      "Build rules": "lib/Frozen/frozen/CMakeLists.txt",
       "License": "COPYING"
     },
     "folders": [
@@ -1967,14 +1915,12 @@
       "LVGL"
     ],
     "files": {
-      "STL": "docs/_static/get-started/ESP32-S3-EYE_3dpcase_btm.STL",
-      "ESP-IDF config": "examples/object_tracking/sdkconfig.defaults",
-      "Build rules": "examples/pp_ocr_v6/CMakeLists.txt",
+      "Kconfig": "components/who_task/Kconfig",
+      "Build rules": "components/who_task/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -2010,7 +1956,6 @@
     "files": {
       "PlatformIO": "firmware-arduino/platformio.ini",
       "Python package": "server/fastapi/pyproject.toml",
-      "Node package": "frontend-nextjs/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -2057,14 +2002,13 @@
       "Python"
     ],
     "files": {
+      "KiCad project": "Resources/PCB/V3.5/einkPDA_screen/einkPDA_screen.kicad_pro",
       "KiCad board": "Resources/PCB/V3.5/einkPDA_screen/einkPDA_screen.kicad_pcb",
       "Schematic": "Resources/PCB/V3.5/einkPDA_screen/einkPDA_screen.kicad_sch",
       "STEP": "Resources/PCB/V3.5/einkPDA_keyboard.step",
       "Parts list": "Resources/PCB/V3.5/einkPDA_screen/production/bom.csv",
       "PlatformIO": "Code/PocketMageOS/platformio.ini",
-      "Arduino sketch": "Resources/Subsystem Tests/SD_Test/SD_Test.ino",
       "ESP-IDF config": "Code/PocketMageOS/sdkconfig.defaults",
-      "Node package": "Docs/package.json",
       "Build rules": "Code/PocketMageOS/components/arduino_tinyusb/CMakeLists.txt",
       "License": "LICENSE"
     },
@@ -2108,13 +2052,10 @@
     "files": {
       "PlatformIO": "platformio.ini",
       "Arduino sketch": "esp3d/esp3d.ino",
-      "Node package": "embedded/package.json",
-      "Build rules": "libraries/lvgl-8.2.0/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "lua_script_examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -2139,9 +2080,7 @@
       ]
     },
     "demo": null,
-    "boards": [
-      "esp32dev"
-    ],
+    "boards": [],
     "owner": "vroland",
     "org": false,
     "repo": "vroland/epdiy",
@@ -2156,16 +2095,13 @@
       "Arduino IDE"
     ],
     "files": {
-      "PlatformIO": "examples/lilygo-t5-47-epd-platformio/platformio.ini",
-      "Arduino sketch": "examples/demo/main/main.ino",
-      "ESP-IDF config": "examples/demo/sdkconfig.defaults",
+      "Build guide": "doc/source/getting_started.rst",
       "Build rules": "Makefile",
       "Setup guide": "doc/source/getting_started.rst",
       "License": "LICENSE"
     },
     "folders": [
-      "doc",
-      "examples"
+      "doc"
     ],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=r7AcNQsSZUw",
@@ -2196,14 +2132,14 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "Kconfig": "src/Kconfig",
       "ESP-IDF config": "boards/T5AI/NICEMCU_T5_2_8IPS/sdkconfig.defaults",
       "Python package": "pyproject.toml",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -2248,7 +2184,6 @@
     "files": {
       "PlatformIO": "platformio.ini",
       "Arduino sketch": "Grbl_Esp32/Grbl_Esp32.ino",
-      "Node package": "embedded/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -2281,12 +2216,12 @@
       "ESP-IDF"
     ],
     "files": {
+      "KiCad project": "schematics/m5-pantilt/m5-pantilt.kicad_pro",
       "KiCad board": "schematics/m5-pantilt/m5-pantilt.kicad_pcb",
       "Schematic": "schematics/m5-pantilt/m5-pantilt.kicad_sch",
       "STEP": "case/v1/horn.step",
       "STL": "case/v1/horn.stl",
       "ESP-IDF config": "firmware/host/modules/audio/platforms/m5stackchan-cores3/sdkconfig/sdkconfig.defaults",
-      "Node package": "web/package.json",
       "Build rules": "firmware/host/modules/voice/gemini-native/CMakeLists.txt",
       "Setup guide": "firmware/docs/setup/getting-started.md",
       "License": "LICENSE"
@@ -2362,11 +2297,11 @@
       "LVGL"
     ],
     "files": {
+      "Kconfig": "3.Software/Simulator/LVGL.Simulator/lvgl/Kconfig",
       "Schematic": "1.Hardware/Peak/Main.SchDoc",
       "Altium board": "1.Hardware/Peak/Peak.PcbDoc",
       "PlatformIO": "2.Firmware/PlatformIO/Peak-ESP32-fw/platformio.ini",
-      "Arduino sketch": "2.Firmware/Libraries/SD/examples/SD_Test/SD_Test.ino",
-      "Build rules": "2.Firmware/Libraries/lvgl/CMakeLists.txt"
+      "Build rules": "2.Firmware/PlatformIO/Peak-ESP32-fw/CMakeLists.txt"
     },
     "folders": [
       "1.Hardware",
@@ -2485,13 +2420,11 @@
       "SSD1306"
     ],
     "files": {
-      "Arduino sketch": "examples/VGA/Audio/Audio.ino",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=F2f0_9_TJmM",
@@ -2568,12 +2501,10 @@
       "Docker"
     ],
     "files": {
-      "Node package": "web/package.json",
       "Build rules": "chips/indicator-rp2040/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docker",
       "docs"
     ],
     "limited": "",
@@ -2604,7 +2535,6 @@
     ],
     "files": {
       "ESP-IDF config": "sdkconfig.defaults",
-      "Node package": "ui/package.json",
       "Build rules": "CMakeLists.txt",
       "Setup guide": "BUILDING.md",
       "License": "LICENSE"
@@ -2641,7 +2571,6 @@
       "ESP32-C6"
     ],
     "files": {
-      "ESP-IDF config": "test_apps/esp-tts/sdkconfig.defaults",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
@@ -2769,7 +2698,6 @@
     "files": {
       "PlatformIO": "platformio.ini",
       "Arduino sketch": "tinyGS/tinyGS.ino",
-      "Build rules": "lib/ArduinoJson/CMakeLists.txt",
       "License": "LICENSE.txt"
     },
     "folders": [
@@ -2891,16 +2819,15 @@
       "Python"
     ],
     "files": {
+      "Build guide": "docs/getting_started.md",
       "Gerber": "hardware/esp32_s3_box_lite_MB_V1.1/gerber/Gerber.zip",
       "Parts list": "hardware/esp32_s3_box_v2.5/bom/BOM_ESP32-S3-BOX_V2.5_20211011.xlsx",
-      "ESP-IDF config": "examples/lv_demos/sdkconfig.defaults",
       "Build rules": "components/bsp/CMakeLists.txt",
       "Setup guide": "docs/getting_started.md",
       "License": "LICENSE"
     },
     "folders": [
       "docs",
-      "examples",
       "hardware"
     ],
     "limited": "",
@@ -2970,6 +2897,9 @@
       "KiCad"
     ],
     "files": {
+      "KiCad project": "hardware/boards/ptt-mic-board/ptt-mic-board.kicad_pro",
+      "Fusion": "3d_models/cad/TinyEngineer.f3d",
+      "Build guide": "docs/hardware/wiring.md",
       "KiCad board": "hardware/boards/ptt-mic-board/ptt-mic-board.kicad_pcb",
       "Schematic": "hardware/boards/ptt-mic-board/ptt-mic-board.kicad_sch",
       "STEP": "3d_models/parts/sg90/step/Hat.step",
@@ -2978,12 +2908,11 @@
       "Parts list": ".cursor/skills/verify-jlcpcb-bom/SKILL.md",
       "PlatformIO": "platformio.ini",
       "Node package": "package.json",
-      "Setup guide": "docs/getting-started.md",
+      "Setup guide": "mods/bell_button/assembly.md",
       "License": "LICENSE"
     },
     "folders": [
       "docs",
-      "examples",
       "hardware"
     ],
     "limited": "",
@@ -3016,9 +2945,7 @@
       ]
     },
     "demo": null,
-    "boards": [
-      "esp32dev"
-    ],
+    "boards": [],
     "owner": "GhostESP-Revival",
     "org": true,
     "repo": "GhostESP-Revival/GhostESP",
@@ -3041,11 +2968,10 @@
       "LVGL"
     ],
     "files": {
-      "PlatformIO": "components/M5GFX/examples/PlatformIO_SDL/platformio.ini",
-      "Arduino sketch": "components/M5GFX/examples/Basic/VlwFont/VlwFont.ino",
+      "Kconfig": "components/lvgl/Kconfig",
+      "Build guide": "docs/hugo docs/content/v2.2/lora/hardware.md",
       "ESP-IDF config": "ota_updater/sdkconfig.defaults",
       "Python package": "plugins/tools/ghostbt/pyproject.toml",
-      "Node package": "webui/package.json",
       "Rust package": "scripts/Audio Visualizers/rave_tray/Cargo.toml",
       "Build rules": "CMakeLists.txt",
       "Setup guide": "docs/hugo docs/content/v2.2/lora/getting-started.md",
@@ -3053,7 +2979,6 @@
     },
     "folders": [
       "docs",
-      "examples",
       "firmware"
     ],
     "limited": "",
@@ -3081,9 +3006,6 @@
       "ESPHome"
     ],
     "files": {
-      "STEP": "docs/static/cases/Home_Assistant_Glow.step",
-      "STL": "docs/static/cases/ESP32S/ESP32_top_side_v1.stl",
-      "Node package": "docs/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -3143,9 +3065,7 @@
       "Arduino sketch": "yoRadio/yoRadio.ino",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "GPL-3.0"
@@ -3166,13 +3086,12 @@
       "ESP-IDF"
     ],
     "files": {
-      "ESP-IDF config": "examples/doanet/sdkconfig.defaults",
+      "Kconfig": "esp-dl/Kconfig",
       "Build rules": "esp-dl/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -3229,13 +3148,9 @@
       "STEP": "dimensions/t-display-s3-pcb.stp",
       "STL": "dimensions/t-display-s3-full.stl",
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/sd/sd.ino",
-      "ESP-IDF config": "lib/SensorLib/examples/ESP_IDF_TouchDrv_Example/sdkconfig.defaults",
-      "Build rules": "lib/lvgl/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "examples",
       "firmware",
       "schematic"
     ],
@@ -3281,6 +3196,7 @@
       "PlatformIO"
     ],
     "files": {
+      "Kconfig": "components/esp-serial-flasher/Kconfig",
       "PlatformIO": "platformio.ini",
       "ESP-IDF config": "sdkconfigs/sdkconfig.defaults",
       "Build rules": "CMakeLists.txt",
@@ -3388,13 +3304,7 @@
       ]
     },
     "demo": null,
-    "boards": [
-      "esp32dev",
-      "esp32-s3-devkitc-1",
-      "esp32-c3-devkitc-02",
-      "esp32-c6-devkitc-1",
-      "esp32-h2-devkitm-1"
-    ],
+    "boards": [],
     "owner": "ricardoquesada",
     "org": false,
     "repo": "ricardoquesada/bluepad32",
@@ -3412,15 +3322,15 @@
       "Arduino IDE"
     ],
     "files": {
-      "PlatformIO": "examples/esp32/platformio.ini",
+      "Kconfig": "src/components/bluepad32/Kconfig",
+      "Build guide": "docs/getting_started.md",
       "ESP-IDF config": "src/sdkconfig.defaults",
       "Build rules": "src/CMakeLists.txt",
       "Setup guide": "docs/getting_started.md",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": "https://youtu.be/0jnY-XXiD8Q",
@@ -3446,13 +3356,10 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "PlatformIO": "examples/M5_CoreInk/platformio.ini",
       "Arduino sketch": "Waveshare_2_9_v4.ino",
       "License": "Licence.txt"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "NOASSERTION"
@@ -3481,10 +3388,8 @@
       "Python"
     ],
     "files": {
-      "Arduino sketch": "arduino/examples/TinyVoice/TinyVoice.ino",
       "ESP-IDF config": "mcu/ports/esp32c3/app/sdkconfig.defaults",
       "Python package": "pyproject.toml",
-      "Node package": "npmpkg/package.json",
       "Build rules": "Makefile",
       "License": "LICENSE"
     },
@@ -3498,9 +3403,7 @@
   "spooks4576--ghost_esp": {
     "features": {},
     "demo": null,
-    "boards": [
-      "esp32dev"
-    ],
+    "boards": [],
     "owner": "Spooks4576",
     "org": false,
     "repo": "Spooks4576/Ghost_ESP",
@@ -3510,8 +3413,7 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "PlatformIO": "components/M5GFX/examples/PlatformIO_SDL/platformio.ini",
-      "Arduino sketch": "components/M5GFX/examples/Basic/VlwFont/VlwFont.ino",
+      "Kconfig": "components/lvgl/Kconfig",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
@@ -3597,6 +3499,7 @@
       "Docker"
     ],
     "files": {
+      "Build guide": "docs/firmware/getting_started.md",
       "PlatformIO": "platformio.ini",
       "Build rules": "CMakeLists.txt",
       "Setup guide": "docs/firmware/getting_started.md",
@@ -3752,9 +3655,7 @@
       "LVGL"
     ],
     "files": {
-      "STEP": "lib/cst816t/extras/3d_model_p169h002.stp",
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "lib/GxTFT/src/myTFTs/myTFTs.ino",
       "License": "LICENSE"
     },
     "folders": [],
@@ -3844,7 +3745,6 @@
     ],
     "files": {
       "ESP-IDF config": "sdkconfig.defaults",
-      "Node package": "main/http_server/axe-os/package.json",
       "Build rules": "Makefile",
       "License": "LICENSE"
     },
@@ -3878,13 +3778,11 @@
       "ESP-IDF"
     ],
     "files": {
-      "ESP-IDF config": "examples/sdkconfig.defaults",
-      "Build rules": "test/vad/CMakeLists.txt",
+      "Build rules": "components/player/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -3913,6 +3811,7 @@
       "MQTT"
     ],
     "files": {
+      "Build guide": "manual/Getting_Started.md",
       "Schematic": "tools/pcb/nRF24L01_ESP.sch",
       "Gerber": "tools/pcb-nokia5110/JLCPCB_Gerber_PCB_ahoy-dtu_2022-10-31.zip",
       "STL": "tools/cases/DollaTek_NRF24L01_Case/case.stl",
@@ -4038,8 +3937,9 @@
       "Python"
     ],
     "files": {
+      "Kconfig": "components/debug_logs/Kconfig",
+      "Build guide": "docs/content/7.MQTT/Usage.md",
       "ESP-IDF config": "sdkconfig",
-      "Node package": "docs/package.json",
       "Rust package": "tools/wican-log-viewer/Cargo.toml",
       "Build rules": "CMakeLists.txt",
       "Setup guide": "docs/content/1.Home Assistant/Integration/setup.md",
@@ -4120,12 +4020,12 @@
       "Node.js"
     ],
     "files": {
+      "Kconfig": "client-idf/VoiceInteractionFramework/managed_components/espressif__jsmn/Kconfig",
       "Gerber": "pcb/common/1.0.2/Gerber_PCB_ESP_AI_2024-12-05.zip",
       "Parts list": "pcb/common/1.0.2/BOM_Board_ESP_AI_PCB_ESP_AI_2025-01-02.xlsx",
-      "Arduino sketch": "client/esp-ai/examples/on-event/on-event.ino",
-      "ESP-IDF config": "client-idf/Demo/sdkconfig",
+      "ESP-IDF config": "client-idf/VoiceInteractionFramework/sdkconfig",
       "Node package": "package.json",
-      "Build rules": "client-idf/Demo/Makefile",
+      "Build rules": "client-idf/VoiceInteractionFramework/Makefile",
       "License": "LICENSE"
     },
     "folders": [
@@ -4177,6 +4077,7 @@
       "Python"
     ],
     "files": {
+      "Kconfig": "components/espressif__esp32_display_panel/Kconfig",
       "PlatformIO": "platformio.ini",
       "ESP-IDF config": "sdkconfig.defaults",
       "Build rules": "CMakeLists.txt",
@@ -4230,6 +4131,8 @@
       "MCP"
     ],
     "files": {
+      "Kconfig": "components/fatfs/Kconfig",
+      "Build guide": "docs/wiring.md",
       "ESP-IDF config": "sdkconfig.defaults",
       "Build rules": "CMakeLists.txt",
       "Setup guide": "docs/SETUP.md",
@@ -4282,13 +4185,9 @@
     ],
     "files": {
       "Gerber": "Schematics/RejsaCAN v2.x (ESP32 based board)/RejsaCAN v2.5 - Gerber.zip",
-      "Parts list": "Schematics/RejsaCAN v2.x (ESP32 based board)/RejsaCAN v2.5 - BOM.csv",
-      "Arduino sketch": "Code Examples/RejsaCAN v2.x - Emulate a car/main.ino",
-      "ESP-IDF config": "Code Examples/RejsaCAN v6.x - ESP32-C6 - dual CAN - Self tester/sdkconfig",
-      "Build rules": "Code Examples/RejsaCAN v6.x - ESP32-C6 - dual CAN - Self tester/CMakeLists.txt"
+      "Parts list": "Schematics/RejsaCAN v2.x (ESP32 based board)/RejsaCAN v2.5 - BOM.csv"
     },
     "folders": [
-      "Code Examples",
       "Schematics"
     ],
     "limited": "",
@@ -4315,6 +4214,7 @@
       "ESPHome"
     ],
     "files": {
+      "KiCad project": "hardware/KiCad/Home Assistant Voice PE.kicad_pro",
       "KiCad board": "hardware/KiCad/Home Assistant Voice PE.kicad_pcb",
       "Schematic": "hardware/KiCad/DAC.kicad_sch",
       "License": "LICENSE"
@@ -4398,9 +4298,7 @@
       "Build rules": "Makefile",
       "License": "LICENSE"
     },
-    "folders": [
-      "Documentation"
-    ],
+    "folders": [],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=_znz-3f_66Q",
     "license": "GPL-3.0"
@@ -4422,6 +4320,8 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "Kconfig": "Tools/esp-idf/Kconfig",
+      "Build guide": "USAGE.md",
       "ESP-IDF config": "Launchers/gogo/sdkconfig",
       "Build rules": "Launchers/gogo/Makefile",
       "License": "LICENSE.md"
@@ -4454,7 +4354,6 @@
       "STL": "parts/assembly/pin snapper 8 10.stl",
       "PlatformIO": "flipper_companion_apps/applications/external/bt_audio/esp32_firmware/platformio.ini",
       "Arduino sketch": "esp32cam_marauder/NannyCam.ino",
-      "Build rules": "esp32cam_marauder/libraries/ESPAsyncWebServer/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
@@ -4493,9 +4392,7 @@
       "Arduino sketch": "FreeTouchDeck.ino",
       "License": "LICENSE"
     },
-    "folders": [
-      "user_setup.h Examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=s2X4BQ9VmEU",
     "license": "MIT"
@@ -4643,6 +4540,7 @@
       "PlatformIO"
     ],
     "files": {
+      "Build guide": "docs/BUILD.md",
       "STL": "enclosure/waveshare-c5-28/squachwatch_waveshare_c5_lid.stl",
       "OpenSCAD": "enclosure/waveshare-c5-28/squachwatch_waveshare_c5_case.scad",
       "PlatformIO": "platformio.ini",
@@ -4714,6 +4612,7 @@
       "Node.js"
     ],
     "files": {
+      "KiCad project": "hardware/pcb/moto-gps-rev-a.kicad_pro",
       "KiCad board": "hardware/pcb/moto-gps-rev-a.kicad_pcb",
       "Schematic": "hardware/pcb/moto-gps-rev-a.kicad_sch",
       "EasyEDA": "hardware/rev_a/references/C5343228-easyeda.json",
@@ -4723,7 +4622,6 @@
       "Parts list": "hardware/manufacturing/rev-a0-bom-candidates.csv",
       "Placement": "hardware/manufacturing/engineering-candidates/rev-a0-20260903/documents/engineering-cpl-review.csv",
       "ESP-IDF config": "platforms/esp32/sdkconfig.defaults",
-      "Node package": "backend/package.json",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE.md"
     },
@@ -4782,6 +4680,7 @@
       "KiCad"
     ],
     "files": {
+      "KiCad project": "nest-mini-v2-drop-in-pcb.kicad_pro",
       "KiCad board": "nest-mini-v2-drop-in-pcb.kicad_pcb",
       "Schematic": "leds.kicad_sch",
       "STEP": "parts/T3902.step",
@@ -4820,8 +4719,6 @@
       "PlatformIO": "clients/xiao-esp32s3-sense/firmware/platformio.ini",
       "Arduino sketch": "clients/sony_spresense/firmware/spresense/spresense.ino",
       "Python package": "pyproject.toml",
-      "Node package": "clients/web/package.json",
-      "Build rules": "clients/xiao-esp32s3-sense/firmware/lib/espressif_esp_audio_codec_1.0.1/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
@@ -4937,13 +4834,9 @@
     ],
     "files": {
       "STEP": "shell/T-Deck.stp",
-      "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/SD/SD.ino",
-      "ESP-IDF config": "lib/SensorsLib/examples/ESP_IDF_TouchDrv_Example/sdkconfig.defaults",
-      "Build rules": "lib/lvgl/CMakeLists.txt"
+      "PlatformIO": "platformio.ini"
     },
     "folders": [
-      "examples",
       "firmware",
       "schematic"
     ],
@@ -4987,17 +4880,17 @@
       "Python"
     ],
     "files": {
+      "Kconfig": "firmware/esp32/components/tailtiny/Kconfig",
+      "Build guide": "docs/hardware.md",
       "PlatformIO": "firmware/esp32/platformio.ini",
       "ESP-IDF config": "firmware/esp32/sdkconfig.defaults",
       "Python package": "pyproject.toml",
-      "Node package": "site/package.json",
       "Build rules": "firmware/CMakeLists.txt",
       "Setup guide": "docs/getting-started.md",
       "License": "LICENSE"
     },
     "folders": [
       "docs",
-      "examples",
       "firmware"
     ],
     "limited": "",
@@ -5113,9 +5006,11 @@
       "Python"
     ],
     "files": {
+      "KiCad project": "silkscreen_pcb.kicad_pro",
+      "Build guide": "docs/HARDWARE.md",
       "KiCad board": "silkscreen_pcb.kicad_pcb",
       "Schematic": "silkscreen_pcb.kicad_sch",
-      "STEP": "docs/mechanical/silkscreen_pcb.step",
+      "STEP": "KiCad/9.0/3rdparty/Mjtp1117/MJTP1117.stp",
       "Parts list": "fabrication/BOM.md",
       "Placement": "production/other_fabs/nextpcb_centroid.csv",
       "License": "LICENSE"
@@ -5161,6 +5056,7 @@
       "LVGL"
     ],
     "files": {
+      "Build guide": "USAGE.md",
       "PlatformIO": "platformio.ini",
       "License": "LICENSE"
     },
@@ -5200,7 +5096,6 @@
     ],
     "files": {
       "PlatformIO": "firmware/platformio.ini",
-      "Build rules": "firmware/lib/tfmicro/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
@@ -5278,7 +5173,6 @@
     ],
     "files": {
       "Arduino sketch": "OpenCatEsp32.ino",
-      "Node package": "PetoiWebCodingBlocks/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -5314,10 +5208,7 @@
       "Rust package": "Cargo.toml",
       "License": "LICENSE"
     },
-    "folders": [
-      "docker",
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": "https://youtu.be/Zy-rLT4EgZQ",
     "license": "GPL-3.0"
@@ -5369,14 +5260,10 @@
     ],
     "files": {
       "STEP": "3D_files/0-bmq_asm.stp",
-      "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/lvgl_test/lvgl_test.ino",
-      "ESP-IDF config": "docs/ESP32-C5-4MB-AT-V5.0.0.0/ESP32-C5-4MB-AT-V5.0.0.0/sdkconfig",
-      "Build rules": "lib/lvgl/CMakeLists.txt"
+      "PlatformIO": "platformio.ini"
     },
     "folders": [
       "docs",
-      "examples",
       "firmware",
       "hardware"
     ],
@@ -5427,13 +5314,11 @@
       "STEP": "shell/style2/full.stp",
       "STL": "shell/style1/a.stl",
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/demo/demo.ino",
-      "Build rules": "docs/Makefile",
+      "Build rules": "src/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
       "docs",
-      "examples",
       "firmware",
       "schematic"
     ],
@@ -5528,13 +5413,8 @@
     "archived": false,
     "readme": "README.md",
     "mentions": [],
-    "files": {
-      "Arduino sketch": "examples/1BitMode/1BitMode.ino"
-    },
-    "folders": [
-      "Documentation",
-      "examples"
-    ],
+    "files": {},
+    "folders": [],
     "limited": "",
     "video": null,
     "license": null
@@ -5569,7 +5449,6 @@
       "STL": "case_model.stl",
       "PlatformIO": "firmware/platformio.ini",
       "Python package": "backend/pyproject.toml",
-      "Node package": "frontend/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -5612,14 +5491,10 @@
     ],
     "files": {
       "STL": "3D_File/1.stl",
-      "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/Arduino_SMS/Arduino_SMS.ino",
-      "Node package": "lib/ArduinoHttpClient/examples/node_test_server/package.json",
-      "Build rules": "lib/Adafruit BusIO/CMakeLists.txt"
+      "PlatformIO": "platformio.ini"
     },
     "folders": [
       "doc",
-      "examples",
       "schematic"
     ],
     "limited": "",
@@ -5742,6 +5617,7 @@
       "LVGL"
     ],
     "files": {
+      "Kconfig": "firmware_c5/components/Service/muse_port/Kconfig",
       "ESP-IDF config": "firmware_c5/sdkconfig.defaults",
       "Node package": "package.json",
       "Build rules": "firmware_c5/CMakeLists.txt",
@@ -5882,7 +5758,6 @@
     "files": {
       "PlatformIO": "platformio.ini",
       "Python package": "pyproject.toml",
-      "Node package": "scripts/package.json",
       "Build rules": "Makefile",
       "License": "LICENSE"
     },
@@ -5920,8 +5795,6 @@
     "mentions": [],
     "files": {
       "PlatformIO": "platformio.ini",
-      "Node package": "webapp/package.json",
-      "Build rules": "test/Makefile",
       "License": "COPYING"
     },
     "folders": [
@@ -6078,6 +5951,7 @@
       "ESP-IDF"
     ],
     "files": {
+      "Kconfig": "firmware/i2c-s3/esp_driver_i2c/Kconfig",
       "ESP-IDF config": "firmware/sdkconfig.defaults",
       "Build rules": "sim/Makefile",
       "License": "LICENSE"
@@ -6118,10 +5992,9 @@
       "FreeCAD"
     ],
     "files": {
+      "FreeCAD": "assets/3d/QPaper Smartwatch.FCStd",
       "STL": "assets/3d/QPaper Smartwatch-Shell.stl",
-      "PlatformIO": "platformio.ini",
-      "Arduino sketch": "lib/ESP32Time/examples/esp32_time/esp32_time.ino",
-      "Build rules": "lib/Adafruit-GFX/fontconvert/Makefile"
+      "PlatformIO": "platformio.ini"
     },
     "folders": [],
     "limited": "",
@@ -6199,12 +6072,12 @@
       "KiCad"
     ],
     "files": {
+      "KiCad project": "hardware/BioAmp-EXG-Pill.kicad_pro",
       "KiCad board": "hardware/BioAmp-EXG-Pill.kicad_pcb",
       "Schematic": "hardware/BioAmp-EXG-Pill.sch",
       "STEP": "graphics/3d/BioAmp-EXG-Pill-v1.0a.stp",
       "STL": "software/ClawController/3D-Claw/Base.stl",
       "Arduino sketch": "software/OLED_BPM/OLED_BPM.ino",
-      "Build rules": "docs/sphinx/Makefile",
       "License": "LICENSE.md"
     },
     "folders": [
@@ -6233,14 +6106,10 @@
     "mentions": [],
     "files": {
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/lcd/lcd.ino",
-      "Python package": "lib/FastLED/pyproject.toml",
-      "Build rules": "lib/lvgl/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
       "docs",
-      "examples",
       "firmware",
       "schematic"
     ],
@@ -6287,8 +6156,7 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -6385,9 +6253,9 @@
       "FreeRTOS"
     ],
     "files": {
+      "FreeCAD": "assembly/spotmicroesp32_assembled_quick_and_dirty.FCStd",
       "STEP": "parts/SpotMicroESP32_parts_v1_0_0/mods/metaldisc_servohorn_mod/Outer_Shoulder_circle_horn.step",
       "STL": "parts/SpotMicroESP32_parts_v1_0_0/stl/Wrist.stl",
-      "Arduino sketch": "code/test_lcd/test_lcd.ino",
       "License": "LICENSE"
     },
     "folders": [
@@ -6478,6 +6346,7 @@
       "Fusion 360"
     ],
     "files": {
+      "Fusion": "3d_print/ILI9341-only-display/touch-display.f3d",
       "STL": "3d_print/ESP32-2432S028/inner-body.stl",
       "3MF": "3d_print/ESP32-2432S028/touch-display.3mf",
       "Setup guide": "3d_print/ESP32-2432S028/ASSEMBLY.md",
@@ -6501,12 +6370,9 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "Arduino sketch": "examples/UI/REPL/REPL.ino",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "Short README",
     "video": null,
     "license": "MIT"
@@ -6539,6 +6405,7 @@
       "BLE"
     ],
     "files": {
+      "KiCad project": "HARDWARE/ESP32-PoE-hardware-revision-M/ESP32-PoE_Rev_M.kicad_pro",
       "KiCad board": "HARDWARE/ESP32-PoE-hardware-revision-C/ESP32-PoE_Rev_C.kicad_pcb",
       "Schematic": "HARDWARE/ESP32-PoE-hardware-revision-C/ESP32-PoE_Rev_C.sch",
       "Gerber": "HARDWARE/ESP32-PoE-hardware-revision-D/Gerbers/ESP32-PoE_Rev_D-B_Cu.gbr",
@@ -6553,7 +6420,6 @@
       "License": "LICENSE"
     },
     "folders": [
-      "DOCUMENTS",
       "HARDWARE"
     ],
     "limited": "",
@@ -6583,12 +6449,9 @@
       "Arduino IDE"
     ],
     "files": {
-      "Arduino sketch": "examples/App/OttoNinja_APP/OttoNinja_APP.ino",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "MIT"
@@ -6721,13 +6584,10 @@
     "files": {
       "Gerber": "hardware/Add-Ons/MicroSd-board/Gerber_PCB_SD Card GY521_2021-07-08.zip",
       "Parts list": "hardware/ESP32Trinity/V1.2/BOM_ESP32_TRINITY_V1_2_2021-07-05.csv",
-      "Arduino sketch": "examples/BoardTest/BoardTest.ino",
       "Setup guide": "setup.md",
       "License": "license.md"
     },
     "folders": [
-      "documentation",
-      "examples",
       "hardware"
     ],
     "limited": "",
@@ -6758,6 +6618,7 @@
       "Home Assistant"
     ],
     "files": {
+      "Build guide": "docs/de/quickstart.md",
       "STL": "BSB_LAN/3D printer files/BSB-LAN NodeMCU Complete.stl",
       "Arduino sketch": "BSB_LAN/BSB_LAN.ino",
       "Setup guide": "docs/de/install.md"
@@ -6897,12 +6758,9 @@
       "FreeRTOS"
     ],
     "files": {
-      "Arduino sketch": "examples/First Steps/02_ArpAndBassline/02_ArpAndBassline.ino",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "MIT"
@@ -7123,6 +6981,7 @@
       "FreeRTOS"
     ],
     "files": {
+      "Build guide": "hardware.md",
       "PlatformIO": "platformio.ini",
       "Setup guide": "setup.md",
       "License": "LICENSE"
@@ -7163,6 +7022,7 @@
       "ESP-IDF"
     ],
     "files": {
+      "Kconfig": "components/bsp_extra/Kconfig",
       "STL": "game-firmware/enclosure/print/rear.stl",
       "OpenSCAD": "game-firmware/enclosure/handheld.scad",
       "ESP-IDF config": "sdkconfig.defaults",
@@ -7210,12 +7070,10 @@
     ],
     "files": {
       "Python package": "pyproject.toml",
-      "Build rules": "tests/fixtures/lvgl_lz4/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -7318,6 +7176,7 @@
       "Python"
     ],
     "files": {
+      "Kconfig": "components/esp32-wifi-manager/Kconfig",
       "Schematic": "pcbs/[03] ESP32.SchDoc",
       "Altium board": "pcbs/Alles.PcbDoc",
       "Gerber": "pcbs/2020-11-23_Alles_RevA Gerber.zip",
@@ -7329,7 +7188,6 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docker",
       "pcbs"
     ],
     "limited": "",
@@ -7368,13 +7226,11 @@
     ],
     "files": {
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/SimpleMesh/SimpleMesh.ino",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -7397,7 +7253,7 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "Arduino sketch": "Sample_test/Sample_test.ino",
+      "Arduino sketch": "ESP32_FFT_VU/ESP32_FFT_VU.ino",
       "License": "LICENSE"
     },
     "folders": [],
@@ -7462,11 +7318,9 @@
       "Gerber": "hardware/CP2104_Adapter/GERBER.zip",
       "STEP": "3D/badgy_v1_03.step",
       "Parts list": "hardware/BOM.csv",
-      "Arduino sketch": "examples/badgy.ino",
       "License": "LICENSE"
     },
     "folders": [
-      "examples",
       "hardware"
     ],
     "limited": "",
@@ -7551,7 +7405,7 @@
       "PlatformIO": "esp32/platformio.ini",
       "Node package": "package.json",
       "Rust package": "shared/glance-raster/Cargo.toml",
-      "Setup guide": "docs/install.md",
+      "Setup guide": "marketplace/ulanzi/GETTING-STARTED.md",
       "License": "LICENSE"
     },
     "folders": [
@@ -7629,7 +7483,6 @@
       "STL": "hardware/community/Axeman72/Case-V1/Main box TOP.stl",
       "PlatformIO": "orcdial/platformio.ini",
       "ESP-IDF config": "orcdial/c6/sdkconfig.defaults",
-      "Node package": "components/orcsdr-web/package.json",
       "Build rules": "orcdial/c6/CMakeLists.txt",
       "Setup guide": "docs/user-guide/getting-started.md",
       "License": "LICENSE"
@@ -7800,6 +7653,7 @@
       "KiCad"
     ],
     "files": {
+      "KiCad project": "PCB Files/Piglet.kicad_pro",
       "KiCad board": "PCB Files/Piglet.kicad_pcb",
       "STL": "Case Files/Piglet Butt.STL",
       "Arduino sketch": "PigletNode/PigletNode.ino",
@@ -7870,6 +7724,7 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "KiCad project": "PCB/miniwall1b6x6/miniwall1b6x6.kicad_pro",
       "KiCad board": "PCB/miniwall1b6x6/miniwall1b6x6.kicad_pcb",
       "Schematic": "PCB/miniwall1b6x6/miniwall1b6x6.kicad_sch",
       "STL": "Models/top1.stl",
@@ -7921,6 +7776,7 @@
       "Python"
     ],
     "files": {
+      "Build guide": "docs/wiring.md",
       "PlatformIO": "firmware/platformio.ini",
       "License": "LICENSE"
     },
@@ -7939,9 +7795,7 @@
       ]
     },
     "demo": null,
-    "boards": [
-      "um_feathers3"
-    ],
+    "boards": [],
     "owner": "UnexpectedMaker",
     "org": false,
     "repo": "UnexpectedMaker/esp32s3",
@@ -7954,10 +7808,10 @@
       "KiCad"
     ],
     "files": {
+      "KiCad project": "kicad/OMGS3 Carrier/OMGS3_Carrier_R1.kicad_pro",
       "KiCad board": "kicad/NanoS3 Carrier/NanoS3_Carrier.kicad_pcb",
       "Schematic": "kicad/NanoS3 Carrier/NanoS3_Carrier.kicad_sch",
-      "STEP": "3d models/OMGS3/OMGS3.step",
-      "PlatformIO": "code/platformio/featherS3_example/platformio.ini"
+      "STEP": "3d models/OMGS3/OMGS3.step"
     },
     "folders": [
       "kicad",
@@ -8006,10 +7860,11 @@
       "Arduino IDE"
     ],
     "files": {
+      "Fusion": "Hardware/energy_meter_solar_box.f3d",
       "Schematic": "Hardware/Single-Phase-Energy-Meter_v1.3-rev2.sch",
       "STL": "Hardware/energy_meter_solar_box_lid.stl",
       "PlatformIO": "Software/EmonESP/platformio.ini",
-      "Arduino sketch": "Software/examples/energy_meter_thingspeak.ino",
+      "Arduino sketch": "Software/EmonESP/src/src.ino",
       "License": "LICENSE"
     },
     "folders": [
@@ -8050,6 +7905,7 @@
       "FreeRTOS"
     ],
     "files": {
+      "Kconfig": "components/bmds_ui/Kconfig",
       "ESP-IDF config": "sdkconfig.defaults",
       "Build rules": "CMakeLists.txt",
       "Setup guide": "docs/BUILDING.md",
@@ -8086,15 +7942,13 @@
       "Arduino IDE"
     ],
     "files": {
+      "KiCad project": "HARDWARE/REV-J/ESP32-EVB_Rev_J.kicad_pro",
       "KiCad board": "HARDWARE/REV-A/ESP32-EVB_Rev_A.kicad_pcb",
       "Schematic": "HARDWARE/REV-A/ESP32-EVB_Rev_A.sch",
       "Gerber": "HARDWARE/REV-A/Gerbers/ESP32-EVB_Rev_A-B.Cu.gbr",
       "STEP": "HARDWARE/BOX-DESIGN/esp32-evbrevk.step",
       "STL": "HARDWARE/BOX-DESIGN/top_v2_textured.stl",
       "Parts list": "HARDWARE/REV-A/ESP32-EVB_Rev_A-BOM.ods",
-      "Arduino sketch": "SOFTWARE/Arduino IDE examples/RELAY/RELAY.ino",
-      "ESP-IDF config": "SOFTWARE/ESP-IDF examples/ESP32-EVB_CAN/sdkconfig",
-      "Build rules": "SOFTWARE/ESP-IDF examples/toggle_relay/Makefile",
       "License": "LICENSE"
     },
     "folders": [
@@ -8144,12 +7998,10 @@
     "files": {
       "PlatformIO": "platformio.ini",
       "ESP-IDF config": "sdkconfig.defaults",
-      "Node package": "tests/e2e/package.json",
       "Build rules": "CMakeLists.txt",
       "Setup guide": "docs/building.md"
     },
     "folders": [
-      "docker",
       "docs"
     ],
     "limited": "",
@@ -8191,6 +8043,7 @@
       "Node.js"
     ],
     "files": {
+      "FreeCAD": "3d-files/esp32-a76xx-gps.FCStd",
       "STEP": "3d-files/esp32-a76xx-gps.step",
       "STL": "3d-files/esp32-a76xx-gps-Case top.stl",
       "PlatformIO": "platformio.ini",
@@ -8281,14 +8134,10 @@
       "STEP": "Shell_file/t-embed_Thin.stp",
       "STL": "Shell_file/0-00_59.stl",
       "PlatformIO": "platformio.ini",
-      "Arduino sketch": "examples/led/led.ino",
-      "ESP-IDF config": "examples/esp-idf-v5.0/sdkconfig",
-      "Build rules": "lib/lvgl/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
       "doc",
-      "examples",
       "firmware",
       "schematic"
     ],
@@ -8404,7 +8253,7 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "Arduino sketch": "managed_components/lvgl__lvgl/examples/arduino/LVGL_Arduino/LVGL_Arduino.ino",
+      "Kconfig": "managed_components/lvgl__lvgl/Kconfig",
       "ESP-IDF config": "sdkconfig",
       "Build rules": "CMakeLists.txt"
     },
@@ -8476,7 +8325,6 @@
       "MCP"
     ],
     "files": {
-      "Node package": "openmuse/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -8549,7 +8397,6 @@
     ],
     "files": {
       "PlatformIO": "SmartEVSE-3/platformio.ini",
-      "Arduino sketch": "SmartEVSE-3/lib/RemoteDebug/examples/RemoteDebug_Basic/RemoteDebug_Basic.ino",
       "Build rules": "SmartEVSE-3/CMakeLists.txt",
       "Setup guide": "docs/installation.md",
       "License": "LICENSE"
@@ -8666,6 +8513,7 @@
       "PlatformIO"
     ],
     "files": {
+      "Kconfig": "components/tamp/Kconfig",
       "PlatformIO": "platformio.ini",
       "Rust package": "components/rusty/inkrusty/Cargo.toml",
       "Build rules": "CMakeLists.txt",
@@ -8702,8 +8550,7 @@
     ],
     "files": {
       "STL": "3D-designs/01 - Case.stl",
-      "PlatformIO": "src-esp32/platformio.ini",
-      "Node package": "src-app/package.json"
+      "PlatformIO": "src-esp32/platformio.ini"
     },
     "folders": [
       "docs"
@@ -8747,15 +8594,14 @@
       "PlatformIO"
     ],
     "files": {
+      "Build guide": "docs/src/content/docs/features/usage.md",
       "STL": "case/SmallTV flat case_v1.stl",
       "PlatformIO": "platformio.ini",
-      "Node package": "docs/package.json",
       "Setup guide": "docs/src/content/docs/manual/quick-start.md",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -8843,7 +8689,6 @@
     ],
     "files": {
       "Python package": "visionstate/backend/pyproject.toml",
-      "Node package": "visionstate/frontend/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -8935,10 +8780,10 @@
       "PlatformIO"
     ],
     "files": {
+      "Fusion": "hardware/case/3d_models/Case ESP32-NUT.f3d",
       "3MF": "hardware/case/3d_models/Case esp32-nut back.3mf",
       "PlatformIO": "platformio.ini",
       "Node package": "package.json",
-      "Build rules": "lib/usb_host_cdc_acm/CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
@@ -9013,6 +8858,7 @@
       "Arduino IDE"
     ],
     "files": {
+      "Fusion": "3D printable case/Original case/Inkplate_6_Case_v1_5.f3d",
       "KiCad board": "3D printable case/Guy's case/Electronics/KiCAD/inkplate-buttons.kicad_pcb",
       "Schematic": "3D printable case/Guy's case/Electronics/KiCAD/inkplate-buttons.sch",
       "Gerber": "Schematics, Gerber, BOM/v1.0/Inkplate 6 gerber files v1.0.zip",
@@ -9093,12 +8939,13 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "KiCad project": "hardware/kicad/Yatchy/Yatchy.kicad_pro",
+      "FreeCAD": "3D/cases/Michal-gameboy/3D/michal-gameboy.FCStd",
       "KiCad board": "hardware/kicad/Yatchy/Yatchy.kicad_pcb",
       "Schematic": "hardware/kicad/Yatchy/Yatchy.kicad_sch",
       "STEP": "3D/pcb/Yatchy_pcb.step",
       "STL": "3D/cases/patches/1/better_strap_dot.stl",
-      "3MF": "3D/cases/glowy-thicc/3D/yatchycase.3mf",
-      "Rust package": "hardware/create-your-own/test-program/Cargo.toml"
+      "3MF": "3D/cases/glowy-thicc/3D/yatchycase.3mf"
     },
     "folders": [
       "hardware"
@@ -9123,7 +8970,6 @@
     ],
     "files": {
       "ESP-IDF config": "sdkconfig.defaults",
-      "Node package": "web/package.json",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
@@ -9192,11 +9038,9 @@
     ],
     "files": {
       "STEP": "hardware/CodeCell C3/CodeCell.step",
-      "Arduino sketch": "examples/101_GettingStarted/101_GettingStarted.ino",
       "License": "LICENSE"
     },
     "folders": [
-      "examples",
       "hardware"
     ],
     "limited": "",
@@ -9222,6 +9066,8 @@
       "ESP32-S3"
     ],
     "files": {
+      "KiCad project": "esp32-s3-spectrum.kicad_pro",
+      "FreeCAD": "3dmodels/screen.FCStd",
       "KiCad board": "esp32-s3-spectrum.kicad_pcb",
       "Schematic": "esp32-s3-spectrum.kicad_sch",
       "Gerber": "gerbers/esp32-s3-spectrum-B_Cu.gbr",
@@ -9256,12 +9102,11 @@
     ],
     "files": {
       "STL": "STL/YAPP_ArduinoClone_v30.stl",
-      "OpenSCAD": "YAPP_Template_v3.scad",
+      "OpenSCAD": "YAPPgenerator_v3.scad",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -9384,9 +9229,7 @@
       "OpenSCAD",
       "Python"
     ],
-    "files": {
-      "Node package": "validate/package.json"
-    },
+    "files": {},
     "folders": [],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=ra_9zU-mnl8",
@@ -9420,9 +9263,7 @@
     "files": {
       "License": "LICENSE.md"
     },
-    "folders": [
-      "documentation"
-    ],
+    "folders": [],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=ra_9zU-mnl8",
     "license": "NOASSERTION"
@@ -9476,7 +9317,6 @@
     ],
     "files": {
       "Python package": "pyproject.toml",
-      "Node package": "frontend/package.json",
       "Build rules": "Makefile",
       "Setup guide": "docs/usage/getting-started.md",
       "License": "LICENSE"
@@ -9518,7 +9358,6 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docker",
       "docs"
     ],
     "limited": "",
@@ -9557,9 +9396,7 @@
       "Build rules": "Makefile",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": "https://youtu.be/ra_9zU-mnl8",
     "license": "MIT"
@@ -9757,14 +9594,13 @@
       "Python"
     ],
     "files": {
-      "STEP": "tests/testdata/red_cube_blue_cylinder.step",
+      "Build guide": "doc/quickstart.rst",
       "Setup guide": "doc/installation.rst",
       "License": "LICENSE"
     },
     "folders": [
       "cadquery",
-      "doc",
-      "examples"
+      "doc"
     ],
     "limited": "",
     "video": null,
@@ -9793,16 +9629,12 @@
       "Python"
     ],
     "files": {
-      "STEP": "docs/tutorials/M6-1x12-countersunk-screw.step",
-      "STL": "tests/cyl_w_rect_hole.stl",
       "Python package": "pyproject.toml",
-      "Build rules": "docs/Makefile",
       "Setup guide": "docs/getting_started/installation.rst",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -9826,9 +9658,7 @@
       "OpenSCAD": "std.scad",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "BSD-2-Clause"
@@ -9855,9 +9685,7 @@
       "OpenSCAD": "hingebox_code.scad",
       "License": "LICENSE"
     },
-    "folders": [
-      "docpix"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "GPL-3.0"
@@ -9892,19 +9720,10 @@
       "Python"
     ],
     "files": {
-      "KiCad board": "examples/pocket-beacon/hw/pcb/main/main.kicad_pcb",
-      "Schematic": "examples/pocket-beacon/hw/pcb/main/main.kicad_sch",
-      "Gerber": "examples/pocket-beacon/hw/pcb/fab/main/main_gerbers.zip",
-      "STEP": "examples/pocket-beacon/hw/mech/cad/pocket-beacon_door.step",
-      "STL": "examples/pocket-beacon/hw/mech/cad/pocket-beacon_door.stl",
-      "Parts list": "examples/pocket-beacon/hw/bom.csv",
-      "Placement": "examples/pocket-beacon/hw/pcb/fab/main/main_cpl.csv",
-      "Setup guide": "examples/pocket-beacon/hw/validation/assembly.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -9944,14 +9763,11 @@
       "Python"
     ],
     "files": {
-      "ESP-IDF config": "examples/pager-buddy/firmware/sdkconfig.defaults",
-      "Build rules": "examples/pager-buddy/firmware/CMakeLists.txt",
       "Setup guide": "docs/getting-started.md",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -9980,9 +9796,7 @@
       "Python package": "pyproject.toml",
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "MIT"
@@ -10000,14 +9814,11 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "STL": "SDK/Examples/Files/Helix.stl",
       "3MF": "outProduction.3mf",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
-    "folders": [
-      "Documentation"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "BSD-2-Clause"
@@ -10025,6 +9836,7 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "Fusion": "CAD/Voron_2.4r2_Assembly.f3d",
       "STEP": "Drawing_DXFs/Build_Plate/MIC6_Bed_V2_250.step",
       "STL": "STLs/Tools/pulley_jig.stl",
       "License": "LICENSE"
@@ -10054,6 +9866,7 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "Fusion": "CAD/Trident_Assembly.f3d",
       "STEP": "Drawings_DXFs/Build_Plate/MIC6_Bed_250.step",
       "STL": "STLs/Tools/ptfe_jig_35mm.stl",
       "License": "LICENSE"
@@ -10086,6 +9899,7 @@
       "Klipper"
     ],
     "files": {
+      "Fusion": "CAD/V0.2R1_Master_Assembly.f3d",
       "STEP": "CAD/Bowden Toolhead/MiniSB_Bowden.step",
       "STL": "STLs/X_Carriage_x1.stl",
       "License": "LICENSE"
@@ -10111,6 +9925,7 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "Fusion": "Superseded_Parts/CAD/Bowden_Module/Bowden_Module.f3d",
       "STEP": "CAD/Stealthburner_CW2.5_Assembly.step",
       "STL": "STLs/Clockwork2.5/cable_cover.stl",
       "License": "LICENSE"
@@ -10142,6 +9957,7 @@
       "Klipper"
     ],
     "files": {
+      "KiCad project": "OptoTap/Tap_Photosensor_PCB_v1/Tap_Photosensor_PCB.kicad_pro",
       "KiCad board": "OptoTap/Tap_Photosensor_PCB_v1/Tap_Photosensor_PCB.kicad_pcb",
       "Schematic": "OptoTap/Tap_Photosensor_PCB_v1/Tap_Photosensor_PCB.kicad_sch",
       "Gerber": "OptoTap/Tap_Photosensor_PCB_v1/jlcpcb/gerber/Tap_Photosensor_PCB-CuTop.gbr",
@@ -10175,7 +9991,6 @@
       "Docker"
     ],
     "files": {
-      "Node package": "site/package.json",
       "Setup guide": "site/versioned_docs/version-1.2.x/installation.md",
       "License": "LICENSE"
     },
@@ -10217,9 +10032,10 @@
       "Klipper"
     ],
     "files": {
+      "Fusion": "Printed Parts & CAD Models/CAD Files/PositronV3.2.2_2026-01-26.f3d",
       "STEP": "Printer Mods/Swiveling Cable Chain/Extruder Swiveling Drag Chain v15.step",
-      "STL": "Printed Parts & CAD Models/Calibration/calibration_test_200x30mm.stl",
-      "3MF": "Software & Calibration/CalibrationTests/PosiXY_cube.3mf"
+      "STL": "Printer Mods/Swiveling Cable Chain/Extruder Swiveling Drag Chain v15.stl",
+      "3MF": "Printer Mods/Cable Chain Mod/Toolboard Cover - Cable Chain Mod V0.1.3mf"
     },
     "folders": [
       "Printed Parts & CAD Models"
@@ -10252,12 +10068,9 @@
       "Python"
     ],
     "files": {
-      "Arduino sketch": "lib/TMCStepper/examples/Simple/Simple.ino",
-      "ESP-IDF config": "lib/tinyusb/examples/device/board_test/sdkconfig.defaults",
       "Python package": "pyproject.toml",
       "Rust package": "utils/bgcode-mangle/Cargo.toml",
       "Build rules": "CMakeLists.txt",
-      "Setup guide": "lib/libbgcode/doc/building.md",
       "License": "LICENSE.md"
     },
     "folders": [
@@ -10351,7 +10164,6 @@
     ],
     "files": {
       "Python package": "pyproject.toml",
-      "Build rules": "docs/Makefile",
       "License": "LICENSE"
     },
     "folders": [
@@ -10408,7 +10220,6 @@
     ],
     "files": {
       "Python package": "pyproject.toml",
-      "Node package": "frontend/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -10480,9 +10291,7 @@
     "files": {
       "License": "LICENSE.md"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "No readable README",
     "video": null,
     "license": "GFDL-1.3"
@@ -10536,8 +10345,6 @@
       "MCP"
     ],
     "files": {
-      "STL": "test/sample_cube.stl",
-      "3MF": "tests/fixtures/studio-02.08.02.61/paused-output.3mf",
       "Node package": "package.json",
       "Setup guide": "docs/SETUP.md",
       "License": "LICENSE"
@@ -10584,13 +10391,11 @@
       "MCP"
     ],
     "files": {
-      "Node package": "tests/browser/package.json",
       "License": "LICENSE"
     },
     "folders": [
       "cad_lib",
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=E5ONTXHS2mM",
@@ -10657,7 +10462,6 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docker",
       "docs"
     ],
     "limited": "",
@@ -10679,8 +10483,7 @@
       "Klipper"
     ],
     "files": {
-      "STL": "docs/prints/square.stl",
-      "OpenSCAD": "docs/prints/square.scad",
+      "Kconfig": "src/Kconfig",
       "Build rules": "Makefile",
       "Setup guide": "docs/Installation.md",
       "License": "COPYING"
@@ -10722,8 +10525,7 @@
       "Python"
     ],
     "files": {
-      "STL": "docs/prints/square.stl",
-      "OpenSCAD": "docs/prints/square.scad",
+      "Kconfig": "src/Kconfig",
       "Python package": "pyproject.toml",
       "Build rules": "Makefile",
       "Setup guide": "docs/Installation.md",
@@ -10796,7 +10598,6 @@
       "License": "LICENSE"
     },
     "folders": [
-      ".docker",
       "agent_docs"
     ],
     "limited": "",
@@ -11079,15 +10880,14 @@
       "Python"
     ],
     "files": {
+      "Fusion": "usermods/Reprack_CP_Spool_Mount/ERCF Reprack Mount.f3d",
       "STEP": "Carrot_Patch/CAD/Carrot_Patch_V1.1.step",
-      "STL": "Test prints/MM Test print 9 colors.stl",
+      "STL": "usermods/MagFeet/MagBase.stl",
       "3MF": "usermods/Mounting Frame/STL/ERCF Frame Mount 2x.3mf",
       "OpenSCAD": "usermods/Upside_Down_ERCP/CAD/Upside_Down_ERCP_Base.scad",
       "License": "LICENSE"
     },
-    "folders": [
-      "Documentation"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "GPL-3.0"
@@ -11118,13 +10918,13 @@
       "Klipper"
     ],
     "files": {
+      "Fusion": "CAD/ERCF_V2_b14.f3d",
       "STEP": "_Errata/Motor_Arm_NEMA14_GS-6pins.step",
-      "STL": "Test_Prints/[mm]_Test_Print_9_Colors.stl",
+      "STL": "Stls/Tools/PTFE_Tool.stl",
       "License": "LICENSE"
     },
     "folders": [
-      "CAD",
-      "Documentation"
+      "CAD"
     ],
     "limited": "",
     "video": "https://www.youtube.com/watch?v=U2QwvPacIUk",
@@ -11156,15 +10956,15 @@
       "Klipper"
     ],
     "files": {
+      "Fusion": "CAD/ERCF_V3_v89.f3d",
       "Gerber": "PCBs/Carrot_on_a_Twig/Carrot on a Twig-B_Cu.gbr",
       "STEP": "CAD/ERCF_V3.0_v90.step",
       "STL": "STLs/0._Tools/M5_Tap_Guide.stl",
-      "3MF": "STLs/Test_Prints/test_spiral v1.3mf",
+      "3MF": "STLs/9._LEDs/[mm]_COAS_Lens_Bracket_0-3.3mf",
       "License": "LICENSE"
     },
     "folders": [
       "CAD",
-      "Documentation",
       "PCBs"
     ],
     "limited": "",
@@ -11228,6 +11028,7 @@
       "Klipper"
     ],
     "files": {
+      "Kconfig": "installer/Kconfig",
       "Build rules": "Makefile",
       "License": "LICENSE"
     },
@@ -11253,6 +11054,8 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
+      "KiCad project": "UserMods/N3MI-DG/SC_Barf/Source/Voron/SC_Logo_LED.kicad_pro",
+      "Fusion": "UserMods/MugenMicko/A4T CHCB-V Cowl/A4T Cowling - CHCB-V [xol-carriage].f3d",
       "KiCad board": "UserMods/N3MI-DG/SC_Barf/Source/Voron/SC_Logo_LED.kicad_pcb",
       "Schematic": "UserMods/N3MI-DG/SC_Barf/Source/Voron/SC_Logo_LED.kicad_sch",
       "Gerber": "UserMods/dudewithan02/A4T-Xol-Fan-Splitter-PCB/Xol_fan_splitter_v1_0_gerber.zip",
@@ -11293,6 +11096,7 @@
       "Klipper"
     ],
     "files": {
+      "Fusion": "TopHat/TopHat CAD.f3d",
       "Schematic": "Umbilical/Old stuff/electronics/Distribution_Board.sch",
       "STEP": "TopHat/TopHat.step",
       "STL": "TopHat/x4 Pillar.stl",
@@ -11300,9 +11104,7 @@
       "Setup guide": "setup.md",
       "License": "LICENSE"
     },
-    "folders": [
-      "Dock"
-    ],
+    "folders": [],
     "limited": "",
     "video": "https://youtu.be/mGRXtK9F408",
     "license": "GPL-3.0"
@@ -11328,9 +11130,7 @@
     "files": {
       "License": "LICENSE"
     },
-    "folders": [
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "GPL-3.0"
@@ -11395,7 +11195,7 @@
       "PrusaSlicer"
     ],
     "files": {
-      "STEP": "tests/data/utf8_part_names.step",
+      "STEP": "scripts/CAD/mate-glyph/bear.step",
       "STL": "resources/profiles/hotend.stl",
       "3MF": "resources/handy_models/OrcaBadge.3mf",
       "Build rules": "CMakeLists.txt",
@@ -11424,9 +11224,8 @@
       "PrusaSlicer"
     ],
     "files": {
-      "STEP": "src/slic3r-shared/test/data/test_step/test.step",
-      "STL": "tests/data/test_3mf/Prusa.stl",
-      "3MF": "tests/data/seam_test_object.3mf",
+      "Build guide": "doc/Build.md",
+      "STL": "resources/lua/com.prusa3d.slicer.calibration/temp_tower-base.stl",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
@@ -11490,16 +11289,13 @@
       "PrusaSlicer"
     ],
     "files": {
-      "STEP": "resources/calib/volumetric_speed/SpeedTestStructure.step",
       "STL": "resources/model/Disc.stl",
       "3MF": "resources/calib/pressure_advance/pa_pattern.3mf",
-      "Node package": "tests/web-e2e/package.json",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
     "folders": [
-      "doc",
-      "docker"
+      "doc"
     ],
     "limited": "",
     "video": null,
@@ -11563,7 +11359,7 @@
       "Marlin"
     ],
     "files": {
-      "STL": "src/test/inputs/20mmbox.stl",
+      "STL": "xs/t/models/stl/spikey_top.stl",
       "3MF": "xs/t/models/3mf/box.3mf",
       "OpenSCAD": "utils/modifier_helpers/solid_layers.scad",
       "Build rules": "src/CMakeLists.txt",
@@ -11591,7 +11387,6 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "STL": "tests/testModel.stl",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE"
     },
@@ -11624,10 +11419,8 @@
       "PrusaSlicer"
     ],
     "files": {
-      "STEP": "resources/calib/volumetric_speed/SpeedTestStructure.stp",
       "STL": "resources/profiles/hotend.stl",
       "3MF": "resources/handy_models/3DBenchy.3mf",
-      "Node package": "resources/web/guide/swiper/package.json",
       "Build rules": "CMakeLists.txt",
       "License": "LICENSE.txt"
     },
@@ -11698,7 +11491,7 @@
       "MCP"
     ],
     "files": {
-      "STEP": "tests/data/utf8_part_names.step",
+      "STEP": "scripts/CAD/mate-glyph/bear.step",
       "STL": "resources/profiles/hotend.stl",
       "3MF": "resources/handy_models/OrcaBadge.3mf",
       "Build rules": "CMakeLists.txt",
@@ -11788,8 +11581,6 @@
       "MCP"
     ],
     "files": {
-      "STL": "test/sample_cube.stl",
-      "3MF": "src/test/3DBenchy.3mf",
       "Node package": "package.json",
       "Setup guide": "docs/SETUP.md",
       "License": "LICENSE"
@@ -11833,17 +11624,12 @@
       "MCP"
     ],
     "files": {
-      "STEP": "kiln/tests/real_exports/nist_ftc_07.step",
-      "STL": "kiln/tests/real_exports/donut_m.stl",
-      "3MF": "kiln/tests/data/other_programs/prusaslicer_saved_box.3mf",
       "OpenSCAD": "kiln/src/kiln/generation/scad_library/gears.scad",
       "Python package": "kiln/pyproject.toml",
-      "Node package": "npm-launcher/package.json",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -11886,7 +11672,6 @@
     ],
     "files": {
       "Python package": "pyproject.toml",
-      "Node package": "packages/print3d-mcp/package.json",
       "License": "LICENSE"
     },
     "folders": [
@@ -11916,7 +11701,6 @@
       "Python"
     ],
     "files": {
-      "3MF": "lab/fullcontrol/controlcode_formats/FC_bambulab_template.3mf",
       "Python package": "pyproject.toml",
       "License": "license"
     },
@@ -11954,10 +11738,8 @@
       "Docker"
     ],
     "files": {
-      "STEP": "engine/tests/data/utf8_part_names.step",
       "STL": "engine/resources/profiles/hotend.stl",
       "3MF": "engine/resources/handy_models/OrcaBadge.3mf",
-      "Node package": "web/package.json",
       "Build rules": "engine/CMakeLists.txt",
       "License": "LICENSE"
     },
@@ -12048,8 +11830,7 @@
       "PrusaSlicer"
     ],
     "files": {
-      "STL": "tests/models/angle-test-v1.3-A.stl",
-      "3MF": "test-prints/Nonplanar vs Standard Comparison v1.0.3mf",
+      "Build guide": "BUILD.md",
       "License": "LICENSE"
     },
     "folders": [],
@@ -12111,7 +11892,7 @@
       "PrusaSlicer"
     ],
     "files": {
-      "STEP": "tests/data/utf8_part_names.step",
+      "STEP": "scripts/CAD/mate-glyph/bear.step",
       "STL": "resources/profiles/hotend.stl",
       "3MF": "resources/handy_models/OrcaBadge.3mf",
       "Build rules": "CMakeLists.txt",
@@ -12174,9 +11955,7 @@
       "Python"
     ],
     "files": {
-      "STL": "tests/filemanager/_files/bp_case.stl",
       "Python package": "pyproject.toml",
-      "Node package": "tests/playwright/package.json",
       "License": "LICENSE.txt"
     },
     "folders": [
@@ -12213,7 +11992,6 @@
       "Docker"
     ],
     "files": {
-      "Node package": "website/package.json",
       "Setup guide": "website/docs/server-guides/install.md",
       "License": "LICENSE"
     },
@@ -12261,8 +12039,8 @@
       "MCP"
     ],
     "files": {
+      "Build guide": "docs/hardware.md",
       "Python package": "pyproject.toml",
-      "Node package": "web/package.json",
       "License": "LICENSE.md"
     },
     "folders": [
@@ -12301,9 +12079,7 @@
       "Node package": "package.json",
       "License": "LICENSE"
     },
-    "folders": [
-      "docker_octoeverywhere"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "AGPL-3.0"
@@ -12363,7 +12139,6 @@
     "readme": "README.md",
     "mentions": [],
     "files": {
-      "KiCad board": "tests/features/kicad/assets/arduino-leonardo.kicad_pcb",
       "Node package": "package.json",
       "License": "LICENSE"
     },
@@ -12390,16 +12165,14 @@
       "Python"
     ],
     "files": {
+      "KiCad project": "crates/pcb-layout/src/sync/empty.kicad_pro",
       "KiCad board": "crates/pcb-layout/src/sync/empty.kicad_pcb",
-      "Schematic": "crates/pcb-sch/test/kicad-bom/layout.kicad_sch",
-      "STEP": "crates/pcb-gltf/tests/fixtures/authored-materials.step",
       "Python package": "pyproject.toml",
       "Rust package": "Cargo.toml",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -12418,9 +12191,7 @@
       ]
     },
     "demo": null,
-    "boards": [
-      "esp32-c3-devkitm-1"
-    ],
+    "boards": [],
     "owner": "atopile",
     "org": true,
     "repo": "atopile/atopile",
@@ -12432,21 +12203,11 @@
       "KiCad"
     ],
     "files": {
-      "KiCad board": "examples/layout_reuse/layout/sub/sub.kicad_pcb",
-      "Schematic": "test/common/resources/fileformats/kicad/v8/sch/test.kicad_sch",
-      "Gerber": "examples/i2c/manufacturing/default/default.gerber.zip",
-      "STEP": "examples/equations/parts/UNI_ROYAL_0603WAF1003T5E/R0603.STEP",
-      "Parts list": "examples/i2c/manufacturing/default/default.bom.csv",
-      "PlatformIO": "examples/led_badge/firmware/platformio.ini",
       "Python package": "pyproject.toml",
-      "Node package": "src/ui-server/package.json",
       "Build rules": "src/faebryk/core/CMakeLists.txt",
       "License": "LICENSE"
     },
-    "folders": [
-      "dockerfiles",
-      "examples"
-    ],
+    "folders": [],
     "limited": "",
     "video": null,
     "license": "MIT"
@@ -12481,8 +12242,6 @@
       "MCP"
     ],
     "files": {
-      "KiCad board": "tests/fixtures/tool_contracts.kicad_pcb",
-      "Schematic": "python/templates/blank.kicad_sch",
       "Python package": "pyproject.toml",
       "Node package": "package.json",
       "License": "LICENSE"
@@ -12527,8 +12286,6 @@
       "MCP"
     ],
     "files": {
-      "KiCad board": "tests/fixtures/example_pcb.kicad_pcb",
-      "Schematic": "tests/fixtures/example_schematic.kicad_sch",
       "Python package": "pyproject.toml",
       "Setup guide": "docs/INSTALLATION.md"
     },
@@ -12575,8 +12332,7 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -12611,8 +12367,7 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -12654,10 +12409,10 @@
       "MCP"
     ],
     "files": {
+      "KiCad project": "bench/route/corpus/ecc83/ecc83.kicad_pro",
       "KiCad board": "bench/route/corpus/ecc83/ecc83.kicad_pcb",
       "Schematic": "bench/sch/corpus/opamp-afe/opamp-afe.kicad_sch",
       "Python package": "pyproject.toml",
-      "Node package": "npm/package.json",
       "Setup guide": "docs/INSTALL.md",
       "License": "LICENSE"
     },
@@ -12747,14 +12502,11 @@
       "MCP"
     ],
     "files": {
-      "KiCad board": "examples/ldo/ldo.kicad_pcb",
-      "Schematic": "examples/esp32c3-devboard/esp32c3.kicad_sch",
       "Python package": "pyproject.toml",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -12792,7 +12544,6 @@
       "MCP"
     ],
     "files": {
-      "Schematic": "tests/fixtures/mini.sch",
       "Python package": "pyproject.toml",
       "License": "LICENSE"
     },
@@ -12839,8 +12590,10 @@
       "Python"
     ],
     "files": {
-      "KiCad board": "tests/kicad/simple_resistor/simple_resistor.kicad_pcb",
-      "Schematic": "Property_Hide_Test/Property_Hide_Test.kicad_sch",
+      "KiCad project": "src/circuit_synth/kicad/sch_gen/kicad_blank_project/kicad_blank_project.kicad_pro",
+      "Build guide": "docs/quickstart.rst",
+      "KiCad board": "src/circuit_synth/kicad/sch_gen/kicad_blank_project/kicad_blank_project.kicad_pcb",
+      "Schematic": "src/circuit_synth/kicad/sch_gen/kicad_blank_project/kicad_blank_project.kicad_sch",
       "Parts list": "BOM_AUDIT_DEV_LOG.md",
       "Python package": "pyproject.toml",
       "Build rules": "Makefile",
@@ -12881,15 +12634,12 @@
       "Python"
     ],
     "files": {
-      "KiCad board": "tests/examples/stm32_usb_buck/stm32/stm32.kicad_pcb",
-      "Schematic": "tests/examples/netlist_to_skidl/kicad_project/usb.kicad_sch",
       "Python package": "pyproject.toml",
       "Build rules": "Makefile",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "docsrc"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -12924,17 +12674,11 @@
       "MCP"
     ],
     "files": {
-      "KiCad board": "fixtures/PCBench-ESP-12-breakout.kicad_pcb",
-      "Schematic": "fixtures/Issue180-Test/Test.kicad_sch",
-      "Gerber": "fixtures/Issue180-Test/Gerbers/Test-B_Cu.gbr",
-      "STEP": "fixtures/Issue191-processor.Z80/plcc44.stp",
       "Python package": "pyproject.toml",
-      "Node package": "integrations/mcp-server/package.json",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -12960,12 +12704,6 @@
       "Python"
     ],
     "files": {
-      "KiCad board": "docs/resources/conn.kicad_pcb",
-      "Schematic": "test/resources/assembly_project_1_KiCAD6/nested.kicad_sch",
-      "STEP": "docs/resources/jig.step",
-      "3MF": "docs/resources/jig.3mf",
-      "Parts list": "test/resources/assembly_project_1_KiCAD6/bom.csv",
-      "Node package": "kikit/resources/present/templates/default/package.json",
       "Build rules": "Makefile",
       "License": "LICENCE"
     },
@@ -13032,7 +12770,6 @@
       "Python"
     ],
     "files": {
-      "Node package": "web/package.json",
       "License": "LICENSE"
     },
     "folders": [],
@@ -13056,13 +12793,8 @@
       "Python"
     ],
     "files": {
-      "KiCad board": "tests/data/ArduinoLearningKitStarter.kicad_pcb",
-      "Schematic": "tests/data/ArduinoLearningKitStarter.kicad_sch",
-      "EasyEDA": "tests/data/EasyEDA_API_C181094.json",
-      "STEP": "tests/data/R_0805_2012Metric.step",
-      "Parts list": "tests/reference/5_1_7/subparts-bom.csv",
-      "Placement": "tests/reference/5_1_7/light_control_cpl_jlc.csv",
-      "Node package": "kibot/resources/pcbdraw/present/templates/default/package.json",
+      "Build guide": "docs/source/usage.rst",
+      "KiCad board": "experiments/kicad/Print_Layer/layers.kicad_pcb",
       "Build rules": "Makefile",
       "Setup guide": "docs/source/installation.rst",
       "License": "LICENSE"
@@ -13097,20 +12829,13 @@
       "MCP"
     ],
     "files": {
-      "Schematic": "examples/assets/schdoc/blank.SchDoc",
-      "Altium board": "examples/assets/pcbdoc/blank.PcbDoc",
       "EasyEDA": "apps/altium_cruncher/src/py/altium_cruncher/contracts/generated/easyeda_models.schema.json",
-      "Gerber": "examples/assets/projects/goomba/reference_output/no_variant/GERBER/SB0041B.GBL",
-      "STEP": "examples/assets/3d/RESC1608X06N.step",
-      "Parts list": "examples/pcbdoc_bom/README.md",
       "Python package": "pyproject.toml",
-      "Node package": "extensions/agent-monkey/contracts/package.json",
       "Setup guide": "docs/install.md",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -13138,18 +12863,13 @@
       "Python"
     ],
     "files": {
-      "KiCad board": "tests/data/kicad_10_0_8_default_board.kicad_pcb",
-      "Schematic": "examples/fab_virtual_layers/virtual_fab_layers.kicad_sch",
-      "Gerber": "tests/cases/pcb_fab/per_layer_padstack/reference_output/per_layer_padstack-B_Cu.gbl",
-      "Parts list": "docs/cli/commands/bom.md",
       "Python package": "pyproject.toml",
       "Rust package": "Cargo.toml",
       "Setup guide": "docs/install.md",
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -13199,10 +12919,6 @@
       "MCP"
     ],
     "files": {
-      "KiCad board": "test/fixtures/quad4/quad.kicad_pcb",
-      "Schematic": "test/fixtures/altium-lamp/lamp.SchDoc",
-      "Altium board": "test/fixtures/altium-lamp/lamp.PcbDoc",
-      "Gerber": "test/fixtures/altium-lamp/Project Outputs for lamp/lamp.GTL",
       "Node package": "package.json",
       "License": "LICENSE"
     },
@@ -13243,6 +12959,7 @@
       "KiCad"
     ],
     "files": {
+      "KiCad project": "boards/ppg/SensWear-V1R1-PPG.kicad_pro",
       "KiCad board": "boards/ppg/SensWear-V1R1-PPG.kicad_pcb",
       "License": "LICENSE"
     },
@@ -13340,16 +13057,13 @@
       "Node.js"
     ],
     "files": {
-      "STL": "examples/Old/example012.stl",
-      "3MF": "tests/data/3mf/far-out-ring.3mf",
-      "OpenSCAD": "examples/Basics/CSG.scad",
+      "OpenSCAD": "resources/icons/icon-nightly.scad",
       "Python package": "python/ide-shim/pyproject.toml",
       "Build rules": "CMakeLists.txt",
       "License": "COPYING"
     },
     "folders": [
-      "doc",
-      "examples"
+      "doc"
     ],
     "limited": "",
     "video": null,
@@ -13369,7 +13083,7 @@
     "mentions": [],
     "files": {
       "STEP": "rust/kcl-python-bindings/files/cube.step",
-      "STL": "rust/kcl-lib/tests/import_transform/2-5-long-m8-chc-screw.stl",
+      "STL": "rust/kcl-lib/e2e/executor/inputs/2-5-long-m8-chc-screw.stl",
       "Python package": "rust/kcl-python-bindings/pyproject.toml",
       "Node package": "package.json",
       "Rust package": "rust/Cargo.toml",
@@ -13410,8 +13124,7 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
@@ -13477,9 +13190,7 @@
       "Node.js",
       "MCP"
     ],
-    "files": {
-      "Node package": "freecad-mcp-setup/package.json"
-    },
+    "files": {},
     "folders": [
       "freecad-mcp-setup"
     ],
@@ -13573,6 +13284,7 @@
       "MCP"
     ],
     "files": {
+      "Build guide": "docs/USAGE.md",
       "Python package": "pyproject.toml",
       "License": "LICENSE"
     },
@@ -13749,7 +13461,6 @@
       "MCP"
     ],
     "files": {
-      "Parts list": "docs/guides/electronics-bom-mcp.md",
       "Python package": "pyproject.toml",
       "License": "LICENSE"
     },
@@ -13841,9 +13552,7 @@
       "License": "LICENSE"
     },
     "folders": [
-      "docker",
-      "docs",
-      "examples"
+      "docs"
     ],
     "limited": "",
     "video": null,
