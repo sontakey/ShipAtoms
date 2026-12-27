@@ -220,7 +220,8 @@ export default function Lab() {
             Try the left hip pitch, then the knee. Notice which parts travel
             with each joint.
           </p>
-          <strong>{jointLabel(joint.name)}</strong>
+          <strong>{jointLabel(joint.name)}</strong>{" "}
+          <small className="joint-id">{joint.name}</small>
           <p>
             {roles[joint.name.replace(/^(left|right)_/, "")]}. Local axis [
             {joint.axis.join(", ")}]. Model limits{" "}

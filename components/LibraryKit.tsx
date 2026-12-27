@@ -100,6 +100,7 @@ export type Destination = {
   art?: string;
   download?: boolean;
   image?: string;
+  photoArt?: string;
 };
 
 // A single link per destination. Keep secondary links outside this component.
@@ -113,19 +114,22 @@ export function ResourceCard({
   eager?: boolean;
 }) {
   const { href, title, description, meta, art, download, image } = item;
+  const photo = image && (
+    <img
+      loading={eager ? "eager" : "lazy"}
+      className="resource-photo"
+      alt=""
+      width="120"
+      height="120"
+      src={image}
+    />
+  );
   return (
     <a className="resource-link" href={href} download={download}>
-      {image ? (
-        <img
-          loading={eager ? "eager" : "lazy"}
-          className="resource-photo"
-          alt=""
-          width="120"
-          height="120"
-          src={image}
-        />
+      {photo && item.photoArt ? (
+        <Scene eager={eager} art={item.photoArt}>{photo}</Scene>
       ) : (
-        <Scene eager={eager} art={art || illustrationFor(position)} />
+        photo || <Scene eager={eager} art={art || illustrationFor(position)} />
       )}
       <span className="resource-copy">
         {meta && <small>{meta}</small>}

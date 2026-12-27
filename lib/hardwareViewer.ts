@@ -28,7 +28,7 @@ export function mount(
   rim.position.set(-3, 4, -4);
   scene.add(new T.HemisphereLight(0xffffff, 0xbccbd5, 2), key, rim);
   const [azimuth, elevation, fill] = display
-    ? [5, 3, 0.98]
+    ? [12, 8, 0.98]
     : (framing[url] ?? [32, 22, 0.89]);
   const openingYaw = T.MathUtils.degToRad(azimuth),
     openingPitch = T.MathUtils.degToRad(elevation),

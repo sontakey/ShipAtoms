@@ -3,6 +3,7 @@ import { SectionNav } from "@/components/PageKit";
 import { CardGrid } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { index } from "@/lib";
+import { sceneFor } from "@/lib/sceneFor";
 import "./lesson.css";
 const robots = {
   microduck: "pollen-robotics-microduck",
@@ -50,6 +51,7 @@ export default function Lesson({
                 href,
                 title: page.name,
                 description: page.summary,
+                photoArt: sceneFor(href),
                 image: "/products/" + slug + ".webp",
                 meta: "Official hardware reference",
               };

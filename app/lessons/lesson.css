@@ -23,7 +23,7 @@
   cursor: grab;
 }
 .lab .lcd {
-  width: min(100%, clamp(144px, 15vw, 232px));
+  width: min(100%, 320px);
   margin: auto;
   display: block;
   border: 1px solid var(--line);
@@ -133,16 +133,15 @@
     grid-template-columns: 1fr 1fr;
     align-items: center;
   }
-  .lab figure {
-    /* Align the preview with the screen above the base and viewer controls. */
-    padding-bottom: 56px;
-  }
-  .lab .lcd {
-    width: min(100%, clamp(82px, 11.4svh, 119px));
+  .lab .hw-tools button {
+    padding: 5px 10px;
+    font-size: 12px;
+    line-height: 1.4;
   }
   .lab .hw-tools {
     font-size: 10px;
-    gap: 3px;
+    min-height: 36px;
+    justify-content: center;
   }
   .lab .hw-tools a {
     display: none;
@@ -157,7 +156,7 @@
     font-size: 13px;
   }
   .lab .hw-stage {
-    height: clamp(158px, 22svh, 230px);
+    height: clamp(166px, 24svh, 250px);
   }
 }
 .lab .joint-marker {
@@ -177,9 +176,19 @@
     position: relative;
   }
 }
-.lesson-cards .resource-photo {
-  height: clamp(168px, 17vw, 240px);
-  padding: 12px;
+.lab .joint-id {
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+main .lesson-cards .resource-link > .scene {
+  height: clamp(180px, 17vw, 240px);
+}
+.lesson-cards .scene::before {
+  opacity: 0.25;
+}
+main .lesson-cards .scene.scene-tile > .resource-photo {
+  background: transparent;
+  padding: 16px 16px 26px;
 }
 .lab .pose-tools {
   display: flex;
