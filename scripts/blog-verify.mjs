@@ -305,6 +305,8 @@ async function run(width, theme) {
       ["first", "idea"].includes(p.id)
     ) {
       const recorded = await page.evaluate(() => {
+        window.dataLayer = [];
+        window.gtag = (...args) => window.dataLayer.push(args);
         const before = window.dataLayer.length;
         for (const css of [
           ".journal-copy > .btn",

@@ -12,14 +12,7 @@ export function Allowance({ method }: { method: number }) {
       Math.max(target + floor, target / (1 - rate / 100)) * 100 - 1e-8,
     ) / 100;
   return (
-    <details
-      className="allowance"
-      onChange={() =>
-        window.dispatchEvent(
-          new CustomEvent("shipatoms", { detail: "tool_used" }),
-        )
-      }
-    >
+    <details className="allowance">
       <summary>Calculate a sliding clearance +</summary>
       <h3>Printed hole around a measured shaft</h3>
       <p>

@@ -1,4 +1,5 @@
 "use client";
+import { recordEvent } from "./Events";
 import type { Card } from "@/lib/catalog";
 import { Cards } from "./Cards";
 import { useEffect, useMemo, useState } from "react";
@@ -57,6 +58,14 @@ export default function Finder({
     if (sort === "A–Z") matches.sort((a, b) => a.name.localeCompare(b.name));
     return matches;
   }, [items, terms, tag, license, chip, sort]);
+  useEffect(() => {
+    if (!terms) return;
+    const timer = window.setTimeout(
+      () => recordEvent("directory_search", { query_length: terms.length }),
+      650,
+    );
+    return () => window.clearTimeout(timer);
+  }, [terms]);
   function filter(
     label: string,
     values: string[],
@@ -69,6 +78,10 @@ export default function Finder({
         value={value}
         onChange={(e) => {
           fn(e.target.value);
+          recordEvent("directory_filter", {
+            filter_name: label,
+            filter_value: e.target.value || "all",
+          });
           more(12);
         }}
       >
@@ -102,6 +115,8 @@ export default function Finder({
         <small aria-live="polite">{list.length} results</small>
         <button
           onClick={() => {
+            if (tag || chip || license || sort)
+              recordEvent("directory_filter", { filter_name: "reset" });
             query("");
             select("");
             legal("");

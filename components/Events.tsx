@@ -1,28 +1,61 @@
 "use client";
 import { useEffect } from "react";
+export function recordEvent(
+  name: string,
+  fields: Record<string, string | number> = {},
+) {
+  window.dispatchEvent(
+    new CustomEvent("shipatoms", { detail: { name, fields } }),
+  );
+}
 export function Events() {
   useEffect(() => {
-    const track = (name: string, destination?: string) => {
+    const track = (
+      name: string,
+      fields: Record<string, string | number> = {},
+    ) => {
       (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
         "event",
         name,
         {
           page_path: location.pathname,
-          ...(destination ? { link_url: destination } : {}),
+          ...fields,
         },
       );
     };
-    const handle = (e: Event) => track((e as CustomEvent).detail);
+    const handle = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (typeof detail === "string") track(detail);
+      else if (detail?.name) track(detail.name, detail.fields);
+    };
+    // Native change fires when an edit is committed, including range releases.
+    function change(e: Event) {
+      if (
+        e.target instanceof Element &&
+        e.target.closest(".workbench, .trace-width, .allowance")
+      )
+        track("tool_used");
+    }
     function click(e: MouseEvent) {
       const anchor = (e.target as Element)?.closest?.("a");
       const event = anchor?.dataset.blogEvent;
-      if (anchor && event) track(event, anchor.pathname);
-      if ((e.target as Element)?.closest?.('a[href^="https://github.com/"]'))
-        track("outbound_repo_click");
+      if (anchor && event) track(event, { link_url: anchor.pathname });
+      if (anchor?.origin === "https://github.com") {
+        const repo = /^\/([\w-]+)\/([\w.-]+)(?:\/|$)/.exec(anchor.pathname);
+        if (repo)
+          track("outbound_repo_click", {
+            repository: repo[1] + "/" + repo[2],
+            link_url: anchor.origin + "/" + repo[1] + "/" + repo[2],
+          });
+      }
+      if ((e.target as Element)?.closest?.(".workbench button"))
+        track("tool_used");
     }
+    document.addEventListener("change", change);
     document.addEventListener("click", click);
     window.addEventListener("shipatoms", handle);
     return () => {
+      document.removeEventListener("change", change);
       document.removeEventListener("click", click);
       window.removeEventListener("shipatoms", handle);
     };

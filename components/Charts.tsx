@@ -2,7 +2,7 @@
 import { Arrow } from "@/components/Arrow";
 import { useState } from "react";
 import { current } from "@/lib/spec";
-import { Copy, eventHit } from "./Instruments";
+import { Copy } from "./Instruments";
 function TraceWidth() {
   const [amps, set] = useState("1");
   const value = Number(amps);
@@ -20,7 +20,6 @@ function TraceWidth() {
           value={amps}
           onChange={(e) => {
             set(e.target.value);
-            eventHit("tool_used");
           }}
         />
       </label>

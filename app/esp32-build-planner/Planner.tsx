@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { plans, curated } from "@/lib/planner/examples";
 import { source, type Plan } from "@/lib/planner/plan";
 import { Arrow } from "@/components/Arrow";
+import { recordEvent } from "@/components/Events";
 import Device from "./Device";
 
 export default function Planner() {
@@ -31,7 +32,10 @@ export default function Planner() {
       const data = await response.json();
       if (!response.ok)
         setError(data.error || "Unable to inspect this project.");
-      else select(data);
+      else {
+        select(data);
+        recordEvent("tool_used", { action: "import" });
+      }
     } catch {
       setError("Could not load the plan. Check your connection and retry.");
     } finally {
@@ -74,6 +78,8 @@ export default function Planner() {
             disabled={busy}
             aria-pressed={plan?.repo === p.repo}
             onClick={() => {
+              if (plan?.repo !== p.repo)
+                recordEvent("tool_used", { action: "example" });
               select(p);
               setError("");
               setInput("");
@@ -125,6 +131,7 @@ function Report({ plan: p }: { plan: Plan }) {
         p.commit.slice(0, 8) +
         ".zip";
       link.click();
+      recordEvent("tool_used", { action: "download" });
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
       setFailed(false);
     } catch {

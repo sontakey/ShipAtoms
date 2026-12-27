@@ -382,14 +382,7 @@ function Fab() {
 }
 export default function Instruments({ id }: { id: string }) {
   return (
-    <section
-      className="workbench"
-      id="workbench"
-      onChange={() => eventHit("tool_used")}
-      onClick={(e) => {
-        if ((e.target as HTMLElement).closest("button")) eventHit("tool_used");
-      }}
-    >
+    <section className="workbench" id="workbench">
       {id === "esp32-pinout" ? (
         <Pinout />
       ) : id === "fab-estimator" ? (

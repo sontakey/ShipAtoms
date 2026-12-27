@@ -25,10 +25,11 @@ export const metadata = {
 // Queue the page view and early interactions immediately. Load each vendor once
 // after load, or sooner if the visitor is already leaving the page.
 const analytics = `
+if (["shipatoms.com","www.shipatoms.com"].includes(location.hostname)) {
 window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments)}
+window.gtag = function(){dataLayer.push(arguments)};
 gtag('js', new Date());
-gtag('config', 'G-TY7HHWE8EP');
+gtag('config', 'G-TY7HHWE8EP', {page_location: location.origin + location.pathname});
 (function () {
   let started = false;
   function load(src, key) {
@@ -51,7 +52,8 @@ gtag('config', 'G-TY7HHWE8EP');
     if (window.requestIdleCallback) requestIdleCallback(start, {timeout: 1000});
     else setTimeout(start, 0);
   }, {once: true});
-})();`;
+})();
+}`;
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
