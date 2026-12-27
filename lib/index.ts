@@ -207,6 +207,12 @@ export const pages = [
     section: "platforms",
   })),
   {
+    name: "What can I build with what I own?",
+    href: "/build-finder",
+    summary: "Pick the boards and sensors on your bench. Find a first experiment, check the wiring and see what you can try with one more part.",
+    section: "static",
+  },
+  {
     name: "Hardware build planner",
     href: "/build-planner",
     summary:

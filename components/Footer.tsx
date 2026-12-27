@@ -28,6 +28,7 @@ const groups = [
       ["ShipAtoms MCP", "/mcp"],
       ["Pinouts & wiring", "/pinouts"],
       ["Firmware flashers", "/flash"],
+      ["Build finder", "/build-finder"],
       ["Hardware build planner", "/build-planner"],
       ["All tools", "/tools"],
       ["ESP32 build planner", "/esp32-build-planner"],
