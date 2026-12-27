@@ -19,16 +19,18 @@ type Source = {
   limited: string;
   video: string | null;
   license: string | null;
-  licenseReview?: {note:string;references:Record<string,string>};
+  licenseReview?: { note: string; references: Record<string, string> };
 };
 export const sources: Record<string, Source> = raw;
 export function owner(p: Project) {
   return sources[p.slug].owner.toLowerCase();
 }
-export const authors = Array.from(new Set(projects.map(owner)))
+// Only revision-backed projects have author profiles and source evidence.
+const pinned = projects.filter((p) => sources[p.slug]);
+export const authors = Array.from(new Set(pinned.map(owner)))
   .sort()
   .map((slug) => {
-    const works = projects.filter((p) => owner(p) === slug);
+    const works = pinned.filter((p) => owner(p) === slug);
     const account = accounts[slug as keyof typeof accounts];
     const name = account.name || account.login;
     let website = "";
@@ -73,7 +75,7 @@ export function identity(p: Project) {
 }
 export function neighbors(p: Project, other = false) {
   const a = sources[p.slug];
-  return projects
+  return pinned
     .flatMap((q) => {
       if (q === p || (other && owner(q) === owner(p))) return [];
       const b = sources[q.slug],

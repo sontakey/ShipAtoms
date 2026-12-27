@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from "react";
 import { Command, openSearch } from "./Command";
 const nav: Record<string, string[][]> = {
   Board: [
+    ["3D showcase", "Explore ten interactive hardware models", "showcase"],
+    ["Microduck", "Try the 3D robot and explore biped builds", "microduck"],
     [
       "Hardware products",
       "Search specifications and compare boards",
@@ -38,6 +40,7 @@ const nav: Record<string, string[][]> = {
     ["Fab estimator", "Compare track and gap rules", "tools/fab-estimator"],
   ],
   Resources: [
+    ["Field Notes", "Weekly hardware projects and bench tests", "newsletter"],
     [
       "Hardware research",
       "Papers, benchmarks, datasets and models for PCB design, analog circuits and editable CAD.",

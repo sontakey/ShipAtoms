@@ -6508,5 +6508,587 @@
    "stackchan-pet-fw overview"
   ],
   "compatibilityNote": null
+ },
+ {
+  "slug": "pollen-robotics--microduck",
+  "repo": "pollen-robotics/microduck",
+  "url": "https://github.com/pollen-robotics/microduck",
+  "stars": 14724,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": "pollen-robotics--microduck",
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Control the robot with the SDK and inspect the onboard stack.",
+  "topics": [
+   "microduck",
+   "Official"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Control the robot with the SDK and inspect the onboard stack. Check the revision and hardware target in pollen-robotics/microduck before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "pollen-robotics/microduck overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "pollen-robotics--microduck_rl",
+  "repo": "pollen-robotics/microduck_rl",
+  "url": "https://github.com/pollen-robotics/microduck_rl",
+  "stars": 3107,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Train locomotion in MuJoCo with mjlab before transferring policies.",
+  "topics": [
+   "microduck",
+   "Official"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Train locomotion in MuJoCo with mjlab before transferring policies. Check the revision and hardware target in pollen-robotics/microduck_rl before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "pollen-robotics/microduck_rl overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "pollen-robotics--microduck_emotions",
+  "repo": "pollen-robotics/microduck_emotions",
+  "url": "https://github.com/pollen-robotics/microduck_emotions",
+  "stars": 35,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Explore how a head tilt changes an emotional expression.",
+  "topics": [
+   "microduck",
+   "Official"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Explore how a head tilt changes an emotional expression. Check the revision and hardware target in pollen-robotics/microduck_emotions before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "pollen-robotics/microduck_emotions overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "pollen-robotics--microduck-challenges",
+  "repo": "pollen-robotics/microduck-challenges",
+  "url": "https://github.com/pollen-robotics/microduck-challenges",
+  "stars": 12,
+  "license": "See repository",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": 54,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Choose an Arena event and open its training folder.",
+  "topics": [
+   "microduck",
+   "Official"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Choose an Arena event and open its training folder. Check the revision and hardware target in pollen-robotics/microduck-challenges before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "pollen-robotics/microduck-challenges overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "pollen-robotics--duck_detector",
+  "repo": "pollen-robotics/duck_detector",
+  "url": "https://github.com/pollen-robotics/duck_detector",
+  "stars": 3,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Detect ducks in a camera frame.",
+  "topics": [
+   "microduck",
+   "Official"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Detect ducks in a camera frame. Check the revision and hardware target in pollen-robotics/duck_detector before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "pollen-robotics/duck_detector overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "luwudynamics--xgoduck_hardware",
+  "repo": "LuwuDynamics/xgoduck_hardware",
+  "url": "https://github.com/LuwuDynamics/xgoduck_hardware",
+  "stars": 2279,
+  "license": "See repository",
+  "category": "Robotics",
+  "projectSlug": "luwudynamics--xgoduck_hardware",
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Print an Arduino UNO Q biped with 15 servos.",
+  "topics": [
+   "microduck",
+   "DIY"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Print an Arduino UNO Q biped with 15 servos. Check the revision and hardware target in LuwuDynamics/xgoduck_hardware before running it.",
+  "compatibleHardware": [
+   "xgo-duck"
+  ],
+  "guideSections": [
+   "LuwuDynamics/xgoduck_hardware overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "rokbenko--roboglot",
+  "repo": "rokbenko/roboglot",
+  "url": "https://github.com/rokbenko/roboglot",
+  "stars": 304,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Connect language models to Microduck and other robots.",
+  "topics": [
+   "microduck",
+   "Agents"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Connect language models to Microduck and other robots. Check the revision and hardware target in rokbenko/roboglot before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "rokbenko/roboglot overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "vottivott--microduck-playground",
+  "repo": "Vottivott/microduck-playground",
+  "url": "https://github.com/Vottivott/microduck-playground",
+  "stars": 269,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Reproduce training experiments with policies, simulation assets and hardware add-ons.",
+  "topics": [
+   "microduck",
+   "RL"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Reproduce training experiments with policies, simulation assets and hardware add-ons. Check the revision and hardware target in Vottivott/microduck-playground before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "Vottivott/microduck-playground overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "joeynyc--awesome-microduck",
+  "repo": "joeynyc/awesome-microduck",
+  "url": "https://github.com/joeynyc/awesome-microduck",
+  "stars": 252,
+  "license": "CC0-1.0",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Browse a curated index of Microduck resources.",
+  "topics": [
+   "microduck",
+   "Guides"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Browse a curated index of Microduck resources. Check the revision and hardware target in joeynyc/awesome-microduck before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "joeynyc/awesome-microduck overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "jonathanhawkins--microduck-lab",
+  "repo": "jonathanhawkins/microduck-lab",
+  "url": "https://github.com/jonathanhawkins/microduck-lab",
+  "stars": 186,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Train on a Mac without CUDA and watch progress in the browser.",
+  "topics": [
+   "microduck",
+   "RL"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Train on a Mac without CUDA and watch progress in the browser. Check the revision and hardware target in jonathanhawkins/microduck-lab before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "jonathanhawkins/microduck-lab overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "microai-lab--microduck-studio",
+  "repo": "microai-lab/microduck-studio",
+  "url": "https://github.com/microai-lab/microduck-studio",
+  "stars": 55,
+  "license": "MIT",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Debug policy behavior in a local web studio.",
+  "topics": [
+   "microduck",
+   "RL"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Debug policy behavior in a local web studio. Check the revision and hardware target in microai-lab/microduck-studio before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "microai-lab/microduck-studio overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "ironspiderman--microduckmodels",
+  "repo": "IronSpiderMan/MicroDuckModels",
+  "url": "https://github.com/IronSpiderMan/MicroDuckModels",
+  "stars": 52,
+  "license": "See repository",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Inspect joint kinematics in a Three.js and Vite viewer.",
+  "topics": [
+   "microduck",
+   "RL"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Inspect joint kinematics in a Three.js and Vite viewer. Check the revision and hardware target in IronSpiderMan/MicroDuckModels before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "IronSpiderMan/MicroDuckModels overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "puddlesdaily--puddles",
+  "repo": "PuddlesDaily/Puddles",
+  "url": "https://github.com/PuddlesDaily/Puddles",
+  "stars": 51,
+  "license": "See repository",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Follow a community build journal.",
+  "topics": [
+   "microduck",
+   "Guides"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Follow a community build journal. Check the revision and hardware target in PuddlesDaily/Puddles before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "PuddlesDaily/Puddles overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "bsprenger--microduck-rl-torch",
+  "repo": "bsprenger/microduck-rl-torch",
+  "url": "https://github.com/bsprenger/microduck-rl-torch",
+  "stars": 37,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Run portable PyTorch experiments with mujoco-torch.",
+  "topics": [
+   "microduck",
+   "RL"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Run portable PyTorch experiments with mujoco-torch. Check the revision and hardware target in bsprenger/microduck-rl-torch before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-microduck"
+  ],
+  "guideSections": [
+   "bsprenger/microduck-rl-torch overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "apirrone--open_duck_mini",
+  "repo": "apirrone/Open_Duck_Mini",
+  "url": "https://github.com/apirrone/Open_Duck_Mini",
+  "stars": 4952,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": "apirrone--open_duck_mini",
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Build Antoine Pirrone’s open-hardware biped, the ancestor of Microduck.",
+  "topics": [
+   "microduck",
+   "DIY"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Build Antoine Pirrone’s open-hardware biped, the ancestor of Microduck. Check the revision and hardware target in apirrone/Open_Duck_Mini before running it.",
+  "compatibleHardware": [
+   "open-duck-mini"
+  ],
+  "guideSections": [
+   "apirrone/Open_Duck_Mini overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "apirrone--open_duck_playground",
+  "repo": "apirrone/Open_Duck_Playground",
+  "url": "https://github.com/apirrone/Open_Duck_Playground",
+  "stars": 213,
+  "license": "See repository",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Explore the Open Duck training playground.",
+  "topics": [
+   "microduck",
+   "RL"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Explore the Open Duck training playground. Check the revision and hardware target in apirrone/Open_Duck_Playground before running it.",
+  "compatibleHardware": [
+   "open-duck-mini"
+  ],
+  "guideSections": [
+   "apirrone/Open_Duck_Playground overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "apirrone--open_duck_mini_runtime",
+  "repo": "apirrone/Open_Duck_Mini_Runtime",
+  "url": "https://github.com/apirrone/Open_Duck_Mini_Runtime",
+  "stars": 206,
+  "license": "See repository",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Inspect the runtime for Open Duck Mini.",
+  "topics": [
+   "microduck",
+   "RL"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Inspect the runtime for Open Duck Mini. Check the revision and hardware target in apirrone/Open_Duck_Mini_Runtime before running it.",
+  "compatibleHardware": [
+   "open-duck-mini"
+  ],
+  "guideSections": [
+   "apirrone/Open_Duck_Mini_Runtime overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "apirrone--open_duck_reference_motion_generator",
+  "repo": "apirrone/Open_Duck_reference_motion_generator",
+  "url": "https://github.com/apirrone/Open_Duck_reference_motion_generator",
+  "stars": 126,
+  "license": "See repository",
+  "category": "Robotics",
+  "projectSlug": null,
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Generate reference motion for Open Duck.",
+  "topics": [
+   "microduck",
+   "RL"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Generate reference motion for Open Duck. Check the revision and hardware target in apirrone/Open_Duck_reference_motion_generator before running it.",
+  "compatibleHardware": [
+   "open-duck-mini"
+  ],
+  "guideSections": [
+   "apirrone/Open_Duck_reference_motion_generator overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "pollen-robotics--reachy_mini",
+  "repo": "pollen-robotics/reachy_mini",
+  "url": "https://github.com/pollen-robotics/reachy_mini",
+  "stars": 1745,
+  "license": "Apache-2.0",
+  "category": "Robotics",
+  "projectSlug": "pollen-robotics--reachy_mini",
+  "forks": null,
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Program Pollen’s desktop companion with its expressive twin antennas.",
+  "topics": [
+   "microduck",
+   "Official"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Program Pollen’s desktop companion with its expressive twin antennas. Check the revision and hardware target in pollen-robotics/reachy_mini before running it.",
+  "compatibleHardware": [
+   "pollen-robotics-reachy-mini"
+  ],
+  "guideSections": [
+   "pollen-robotics/reachy_mini overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "mangdangroboticsclub--minipupper",
+  "repo": "mangdangroboticsclub/minipupper",
+  "category": "Robotics",
+  "url": "https://github.com/mangdangroboticsclub/minipupper",
+  "projectSlug": null,
+  "stars": 1263,
+  "forks": null,
+  "license": "Apache-2.0",
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "MangDang’s Mini Pupper quadruped robot project.",
+  "topics": [
+   "Quadruped"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Compare support from four feet with a biped’s two-foot stance before adapting a walking exercise.",
+  "compatibleHardware": [],
+  "guideSections": [
+   "mangdangroboticsclub/minipupper overview"
+  ],
+  "compatibilityNote": "A companion robot comparison. Its own hardware is required."
+ },
+ {
+  "slug": "petoicamp--opencat-quadruped-robot",
+  "repo": "PetoiCamp/OpenCat-Quadruped-Robot",
+  "category": "Robotics",
+  "url": "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot",
+  "projectSlug": null,
+  "stars": 5684,
+  "forks": null,
+  "license": "MIT",
+  "language": "Unverified",
+  "pushedAt": "",
+  "description": "Petoi’s OpenCat quadruped robot project for platforms including Bittle.",
+  "topics": [
+   "Quadruped"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Review the target model and servo layout before using a Bittle movement sequence.",
+  "compatibleHardware": [],
+  "guideSections": [
+   "PetoiCamp/OpenCat-Quadruped-Robot overview"
+  ],
+  "compatibilityNote": "A companion robot comparison. Its own hardware is required."
  }
 ]

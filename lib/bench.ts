@@ -56,7 +56,8 @@ export function boardCard(p: Product) {
   return {
     name: p.name,
     href: productPath(p),
-    tag: p.brand + " / " + p.chip,
+    collection: p.collection,
+    tag: p.chip === "Unverified" ? p.brand : p.brand + " / " + p.chip,
     text: p.category,
     slug: p.slug,
     alt: p.image.alt,

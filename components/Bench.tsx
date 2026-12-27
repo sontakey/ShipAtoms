@@ -1,5 +1,7 @@
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
+import Studio from "./Studio";
+import { exhibits, exhibitIndex } from "@/lib/showcases";
 import { Purchase } from "./Purchase";
 import { base, index, pageInfo } from "@/lib";
 import {
@@ -84,7 +86,21 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
       <nav>
         <a href="/">Home</a> / {title}
       </nav>
-      <h1><Scene eager variant="banner" art={hardware ? "devices" : "featured-software"}>{title}</Scene></h1><a href="/catalog">Search the unified catalog</a>
+      <h1>
+        <Scene
+          eager
+          variant="banner"
+          art={hardware ? "devices" : "featured-software"}
+        >
+          {title}
+        </Scene>
+      </h1>
+      {hardware && (
+        <>
+          <a href="/showcase">Explore the 3D showcase</a> ·{" "}
+        </>
+      )}
+      <a href="/catalog">Search the unified catalog</a>
       {hardware ? (
         <p>
           A curated catalog of {products.length} popular hackable boards and
@@ -144,6 +160,8 @@ function Links({ ids }: { ids: string[] }) {
   );
 }
 export function ProductPage({ p }: { p: Product }) {
+  const model = exhibitIndex(p.slug),
+    exhibit = exhibits[model];
   const path = productPath(p),
     src = p.image.path,
     im = p.image,
@@ -185,7 +203,15 @@ export function ProductPage({ p }: { p: Product }) {
       <nav>
         <a href="/">Home</a> / <a href="/products">Products</a> / {p.name}
       </nav>
-      <div className="bc-hero">
+      <div
+        className={
+          p.collection === "microduck"
+            ? "bc-hero duckArt"
+            : exhibit
+              ? "bc-hero sa-product"
+              : "bc-hero"
+        }
+      >
         <div>
           <small>
             {platform ? (
@@ -198,10 +224,15 @@ export function ProductPage({ p }: { p: Product }) {
           <h1>{p.name}</h1>
           <p>{p.summary}</p>
           <div className="pills">
+            {p.collection === "microduck" && (
+              <a href="/microduck">Microduck in 3D</a>
+            )}
             <a href={p.officialUrl}>
               {p.officialUrl.startsWith("https://shop.m5stack.com/")
-                ? "Buy from M5Stack"
-                : "Board reference"}
+                ? "M5Stack reference"
+                : p.collection === "microduck"
+                  ? "Robot reference"
+                  : "Board reference"}
             </a>
             {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
             {p.docsUrl !== p.officialUrl && (
@@ -216,32 +247,115 @@ export function ProductPage({ p }: { p: Product }) {
               <a href={p.schematicUrl}>Schematic</a>
             )}
             {p.memorySource && <a href={p.memorySource}>Memory reference</a>}
-            {p.setupUrl && <a href={p.setupUrl}>Setup reference</a>}
-            <a href={"/products?compare=" + p.slug}>Compare board</a>
+            {p.setupUrl && p.setupUrl !== p.officialUrl && (
+              <a href={p.setupUrl}>Setup reference</a>
+            )}
+            <a href={"/products?compare=" + p.slug}>
+              Compare {p.collection === "microduck" ? "robots" : "board"}
+            </a>
           </div>
         </div>
         <figure>
-          <Scene eager variant="frame" art={sceneFor("/products/"+p.slug)}>
-          <img
-            src={src}
-            width={im.width}
-            height={im.height}
-            alt={im.alt}
-            fetchPriority="high"
-          />
-          </Scene>
+          {exhibit ? (
+            <Studio product={model} />
+          ) : (
+            <Scene eager variant="frame" art={sceneFor("/products/" + p.slug)}>
+              <img
+                src={src}
+                width={im.width}
+                height={im.height}
+                alt={im.alt}
+                fetchPriority="high"
+              />
+            </Scene>
+          )}
           <figcaption>
-            <a href={im.sourceUrl}>{im.author}</a> ·{" "}
+            <a
+              href={p.collection === "microduck" ? "/microduck" : im.sourceUrl}
+            >
+              {im.author}
+            </a>{" "}
+            ·{" "}
             {im.licenseUrl ? (
               <a href={im.licenseUrl}>{im.license}</a>
             ) : (
               im.license
             )}{" "}
-            · WebP conversion
+            {p.collection !== "microduck" && "· WebP conversion"}
           </figcaption>
         </figure>
       </div>
-      <Purchase boards={[p]} />
+      {exhibit && (
+        <>
+          <div className="sa-facts">
+            <strong>{p.chip}</strong>
+            <span>{p.flash}</span>
+            <span>{p.wireless}</span>
+          </div>
+          <h2>Why hackers love it</h2>
+          <p>{exhibit.story}</p>
+          <div className="pills">
+            <a href="/showcase">3D showcase</a>
+            <a href={"/catalog?q=" + encodeURIComponent(exhibit.name)}>
+              Search catalog
+            </a>
+            <a
+              href={
+                "/collections" +
+                (model === 0
+                  ? "/stackchan"
+                  : model === 2
+                    ? "/cardputer"
+                    : p.chip.includes("ESP32-S3")
+                      ? "/esp32-s3"
+                      : "")
+              }
+            >
+              Device collections
+            </a>
+          </div>
+        </>
+      )}
+      {exhibit && (
+        <div className="sa-starters">
+          <h2>Starter builds</h2>
+          <div className="pills">
+            {p.relatedProjects
+              .slice(0, 3)
+              .map((slug) => projects.find((r) => r.slug === slug))
+              .map(
+                (r) =>
+                  r && (
+                    <a key={r.slug} href={"/projects/" + r.slug}>
+                      {r.repo}
+                    </a>
+                  ),
+              )}
+            {p.compatibleSoftware
+              .slice(0, 2)
+              .map((slug) => software.find((r) => r.slug === slug))
+              .map(
+                (r) =>
+                  r && (
+                    <a key={r.slug} href={repoPath(r)}>
+                      {r.repo}
+                    </a>
+                  ),
+              )}
+          </div>
+        </div>
+      )}
+      {p.collection === "microduck" ? (
+        p.slug === "pollen-robotics-microduck" && (
+          <div className="pills">
+            <a href="https://store.pollen-robotics.com/collections/microduck">
+              Pollen Robotics store · $399 introductory price
+            </a>
+          </div>
+        )
+      ) : (
+        <Purchase boards={[p]} />
+      )}
       <h2>Specifications</h2>
       <p>
         {p.referenceNote ||
@@ -249,19 +363,26 @@ export function ProductPage({ p }: { p: Product }) {
       </p>
       <table>
         <tbody>
-          {Object.values(specs).map((k, i) => (
-            <tr key={k}>
-              <th>{k}</th>
-              <td>{values(p)[i]}</td>
-            </tr>
-          ))}
+          {Object.values(specs).map(
+            (k, i) =>
+              values(p)[i] !== "Unverified" && (
+                <tr key={k}>
+                  <th>{k}</th>
+                  <td>{values(p)[i]}</td>
+                </tr>
+              ),
+          )}
         </tbody>
       </table>
       <h2>Vibe coding notes</h2>
       <p>{p.vibeCodingNotes}</p>
       <p>{p.knownGotchas}</p>
       <Cards
-        title="Software and firmware"
+        title={
+          p.collection === "microduck"
+            ? "Related repositories and guides"
+            : "Software and firmware"
+        }
         items={software
           .filter((s) => p.compatibleSoftware.includes(s.slug))
           .map(repoCard)}
@@ -308,8 +429,9 @@ export function RepoPage({ s }: { s: Repo }) {
             name: s.repo,
             codeRepository: s.url,
             description: s.description,
-            programmingLanguage: s.language,
-            dateModified: s.pushedAt,
+            programmingLanguage:
+              s.language === "Unverified" ? undefined : s.language,
+            dateModified: s.pushedAt || undefined,
             ...(!["Not stated", "See repository"].includes(s.license)
               ? { license: "https://spdx.org/licenses/" + s.license + ".html" }
               : {}),
@@ -322,7 +444,11 @@ export function RepoPage({ s }: { s: Repo }) {
       <small>
         {s.category} / {s.archived ? "Archived" : "GitHub"}
       </small>
-      <h1><Scene eager variant="banner" art={sceneFor("/software/"+s.repo)}>{s.repo}</Scene></h1>
+      <h1>
+        <Scene eager variant="banner" art={sceneFor("/software/" + s.repo)}>
+          {s.repo}
+        </Scene>
+      </h1>
       <p>{s.description}</p>
       <div className="pills">
         <a href={s.url}>Source on GitHub</a>
@@ -337,10 +463,10 @@ export function RepoPage({ s }: { s: Repo }) {
         <tbody>
           {Object.entries({
             Stars: s.stars,
-            Forks: s.forks,
+            Forks: s.forks ?? "Unverified",
             Language: s.language,
             License: s.license,
-            "Last push": s.pushedAt.slice(0, 10),
+            "Last push": s.pushedAt.slice(0, 10) || "Unverified",
             Topics: s.topics.join(", ") || "None listed",
           }).map(([k, v]) => (
             <tr key={k}>
@@ -390,13 +516,14 @@ export function RepoPage({ s }: { s: Repo }) {
       />
       {boards.length > 0 && (
         <Links
-          ids={[...new Set([
-            ...Object.keys(sdkByProject).filter((id) => sdkByProject[id] === s.slug),
-            ...boards.flatMap((b) => b.relatedProjects),
-          ])].slice(
-            0,
-            5,
-          )}
+          ids={[
+            ...new Set([
+              ...Object.keys(sdkByProject).filter(
+                (id) => sdkByProject[id] === s.slug,
+              ),
+              ...boards.flatMap((b) => b.relatedProjects),
+            ]),
+          ].slice(0, 5)}
         />
       )}
     </div>

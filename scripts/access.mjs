@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const base = "http://127.0.0.1:3328";
+const base = process.env.BASE || "http://127.0.0.1:3328";
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--disable-webgl", "--disable-background-networking"],

@@ -1200,6 +1200,14 @@
       "recent": true
     },
     {
+      "repo": "pollen-robotics/microduck",
+      "url": "https://github.com/pollen-robotics/microduck",
+      "stars": 14724,
+      "pushed": null,
+      "score": 41,
+      "recent": false
+    },
+    {
       "repo": "klaasnicolaas/home-assistant-glow",
       "url": "https://github.com/klaasnicolaas/home-assistant-glow",
       "stars": 1287,
@@ -1350,6 +1358,14 @@
       "pushed": "2026-12-21",
       "score": 37,
       "recent": true
+    },
+    {
+      "repo": "apirrone/Open_Duck_Mini",
+      "url": "https://github.com/apirrone/Open_Duck_Mini",
+      "stars": 4952,
+      "pushed": null,
+      "score": 36,
+      "recent": false
     },
     {
       "repo": "slvDev/esp32-ai",
@@ -1545,6 +1561,14 @@
       "recent": false
     },
     {
+      "repo": "LuwuDynamics/xgoduck_hardware",
+      "url": "https://github.com/LuwuDynamics/xgoduck_hardware",
+      "stars": 2279,
+      "pushed": null,
+      "score": 33,
+      "recent": false
+    },
+    {
       "repo": "tnm/zclaw",
       "url": "https://github.com/tnm/zclaw",
       "stars": 2248,
@@ -1597,6 +1621,22 @@
       "url": "https://github.com/yaqwsx/KiKit",
       "stars": 2094,
       "pushed": "2026-11-08",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "AI-FanGe/Microduck-build-tutorial",
+      "url": "https://github.com/AI-FanGe/Microduck-build-tutorial",
+      "stars": 2038,
+      "pushed": null,
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "fanhao375/microduck-replica",
+      "url": "https://github.com/fanhao375/microduck-replica",
+      "stars": 2029,
+      "pushed": null,
       "score": 33,
       "recent": false
     },
@@ -1677,6 +1717,14 @@
       "url": "https://github.com/uPesy/easyeda2kicad.py",
       "stars": 1824,
       "pushed": "2026-04-08",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "pollen-robotics/reachy_mini",
+      "url": "https://github.com/pollen-robotics/reachy_mini",
+      "stars": 1745,
+      "pushed": null,
       "score": 32,
       "recent": false
     },
@@ -2093,6 +2141,14 @@
       "url": "https://github.com/h-RAT/Willy_Firmware_V2_ESP32_Flipper_Zero_Alternative",
       "stars": 693,
       "pushed": "2026-08-28",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "kissqy/Microduck-kissqy",
+      "url": "https://github.com/kissqy/Microduck-kissqy",
+      "stars": 687,
+      "pushed": null,
       "score": 28,
       "recent": false
     },
@@ -2625,6 +2681,14 @@
       "recent": false
     },
     {
+      "repo": "fanhao375/microduck-replica-cad",
+      "url": "https://github.com/fanhao375/microduck-replica-cad",
+      "stars": 271,
+      "pushed": null,
+      "score": 24,
+      "recent": false
+    },
+    {
       "repo": "witnessmenow/Spotify-Diy-Thing",
       "url": "https://github.com/witnessmenow/Spotify-Diy-Thing",
       "stars": 271,
@@ -2929,6 +2993,14 @@
       "recent": false
     },
     {
+      "repo": "Animan-AI/DuckBuddy",
+      "url": "https://github.com/Animan-AI/DuckBuddy",
+      "stars": 116,
+      "pushed": null,
+      "score": 20,
+      "recent": false
+    },
+    {
       "repo": "TengerTechnologies/NonPlanarInfill",
       "url": "https://github.com/TengerTechnologies/NonPlanarInfill",
       "stars": 112,
@@ -2961,6 +3033,14 @@
       "recent": false
     },
     {
+      "repo": "7757/fanduck",
+      "url": "https://github.com/7757/fanduck",
+      "stars": 99,
+      "pushed": null,
+      "score": 20,
+      "recent": false
+    },
+    {
       "repo": "Cartographer3D/cartographer-klipper",
       "url": "https://github.com/Cartographer3D/cartographer-klipper",
       "stars": 88,
@@ -2974,6 +3054,14 @@
       "stars": 88,
       "pushed": "2026-06-26",
       "score": 19,
+      "recent": false
+    },
+    {
+      "repo": "CanNyCat17/rdk-x5-microduck",
+      "url": "https://github.com/CanNyCat17/rdk-x5-microduck",
+      "stars": 65,
+      "pushed": null,
+      "score": 18,
       "recent": false
     },
     {
@@ -3066,10 +3154,50 @@
       "recent": false
     },
     {
+      "repo": "axsystemshq/kryakva",
+      "url": "https://github.com/axsystemshq/kryakva",
+      "stars": 42,
+      "pushed": null,
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "jlckfb/easyduck",
+      "url": "https://github.com/jlckfb/easyduck",
+      "stars": 39,
+      "pushed": null,
+      "score": 16,
+      "recent": false
+    },
+    {
       "repo": "bengineer19/digikey_mcp",
       "url": "https://github.com/bengineer19/digikey_mcp",
       "stars": 38,
       "pushed": "2025-06-28",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "zhuoligetu123/microduck-hd1910m",
+      "url": "https://github.com/zhuoligetu123/microduck-hd1910m",
+      "stars": 38,
+      "pushed": null,
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "stars": 37,
+      "pushed": null,
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "SaberOnGo/open-microduck",
+      "url": "https://github.com/SaberOnGo/open-microduck",
+      "stars": 37,
+      "pushed": null,
       "score": 15,
       "recent": false
     },

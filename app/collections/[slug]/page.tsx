@@ -20,13 +20,12 @@ export default async function Collection({ params }: Props) {
     <>
       <Schema path={"/collections/" + slug} />
       <div className="wrap unified">
-        <a href="/collections">All collections</a>
+        <a href="/collections">All collections</a>{" "}
+        {slug === "microduck" && (
+          <a href="/microduck"> · Play with Microduck in 3D</a>
+        )}
         <h1>
-          <Scene
-            eager
-            variant="banner"
-            art={slug === "stackchan" ? "featured-robots" : "collections"}
-          >
+          <Scene eager variant="banner" art={"collections"}>
             {h.name}
           </Scene>
         </h1>

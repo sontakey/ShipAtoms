@@ -356,23 +356,32 @@ dialog .scene-capture {
 .hero > .scene-backdrop {
   z-index: -1;
   bottom: auto;
-  height: clamp(190px, 15vw, 238px);
-  mask-image: linear-gradient(to bottom, black 70%, transparent);
+  height: clamp(190px, 16vw, 265px);
   background: transparent;
   border-radius: 0;
 }
 .hero > .scene-backdrop[data-visible]::before {
   left: auto;
-  height: 100%;
-  aspect-ratio: 16/9;
-  background-size: contain;
-  mask-image: linear-gradient(to left, black 15%, transparent 62%);
-  opacity: 0.78;
+  width: min(33vw, 480px);
+  background-size: cover;
+  background-position: right center;
+  mask-image: radial-gradient(
+    ellipse 34% 49% at 66% 50%,
+    black 32%,
+    transparent 100%
+  );
+  opacity: 0.8;
+}
+[data-theme="dark"] .hero > .scene-backdrop[data-visible]::before {
+  mask-image: radial-gradient(
+    ellipse 36% 50% at 64% 50%,
+    black 15%,
+    transparent 100%
+  );
 }
 @media (max-width: 900px) {
-  .hero > .scene-backdrop[data-visible]::before {
-    opacity: 0.28;
-    right: -74px;
+  .hero > .scene-backdrop {
+    display: none;
   }
 }
 .pf-grid > a > .scene-frame,

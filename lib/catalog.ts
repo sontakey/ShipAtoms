@@ -68,7 +68,7 @@ export function projectCard(p: (typeof projects)[number]): Card {
   return {
     name: p.name,
     href: "/projects/" + p.slug,
-    img: illustrated
+    img: p.robotArt ? "/products/"+p.robotArt+".webp" : illustrated
       ? "/platforms/" + p.slug + ".svg"
       : visual[p.slug]?.kind === "fallback"
         ? "/silicon.webp"

@@ -1,7 +1,10 @@
 export function sceneFor(key: string, position?: number) {
   const alternate =
     (position ?? [...key].reduce((sum, c) => sum + c.charCodeAt(0), 0)) % 2;
-  if (/robot|stack-?chan|rover|humanoid/i.test(key)) return "robots";
+  // Generic robot illustrations belong only on broad robotics indexes.
+  if (/^\/(robots|robotics)$/.test(key)) return "featured-robots";
+  if (/robot|stack-?chan|microduck|rover|humanoid|^\/products\//i.test(key))
+    return alternate ? "devices-alt" : "devices";
   if (/manufactur|print|fabricat|machin|cad\b/i.test(key))
     return "manufacturing";
   if (/software|firmware|library|sdk/i.test(key))

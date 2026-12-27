@@ -1,0 +1,485 @@
+.mdHub {
+  --ink: #10261b;
+  --paper: #fff;
+  --mint: #edf6ef;
+  --edge: #ccdcd1;
+  --accent: #11663a;
+  --wash: #f9fcf9ed;
+  --soft: #ffffffbd;
+  --spring: 210ms cubic-bezier(0.22, 1.35, 0.42, 1);
+  color: var(--ink);
+  padding: 30px 0 90px;
+  line-height: 1.55;
+}
+[data-theme="dark"] .mdHub {
+  --ink: #f1faf5;
+  --paper: #0c1712;
+  --mint: #112a20;
+  --edge: #315044;
+  --accent: #89edb4;
+  --wash: #0c1712f5;
+  --soft: #0c1712d4;
+}
+.mdHub section {
+  scroll-margin-top: 95px;
+  margin-top: 78px;
+  --scene: url(/images/microduck/microduck-specs-bg.webp);
+}
+.mdHub h1 {
+  font-size: clamp(56px, 7.6vw, 115px);
+  letter-spacing: -0.065em;
+  font-weight: 600;
+  line-height: 1;
+  margin: 18px 0;
+}
+.mdHub h2 {
+  font-size: clamp(36px, 4vw, 64px);
+  letter-spacing: -0.052em;
+  margin: 10px 0 22px;
+}
+.mdHub h3 {
+  font-size: 23px;
+  line-height: 1.17;
+  margin: 24px 0 10px;
+  overflow-wrap: anywhere;
+}
+.mdHub small {
+  color: var(--accent);
+  font: 500 12px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.mdHub p {
+  max-width: 74ch;
+  margin: 14px 0 22px;
+  text-wrap: pretty;
+}
+.mdHub a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.mdHub :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.mdHub .mdHero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  align-content: center;
+  margin-top: 0;
+  min-height: clamp(560px, 45vw, 700px);
+  padding: 4.5%;
+  border: none;
+  border-radius: 30px;
+  background: transparent;
+  overflow: hidden;
+}
+.mdBanner:before,
+.mdGrid > *:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--scene) center/cover;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.mdHero > .scene-backdrop {
+  z-index: -1;
+  mask-image: radial-gradient(ellipse 50% 50%, #000 35%, transparent 100%);
+}
+.mdHero > .scene-backdrop[data-visible]::before {
+  background-position: right bottom;
+  opacity: 0.85;
+}
+.mdIntro p {
+  font-size: clamp(18px, 1.55vw, 24px);
+  max-width: 35ch;
+  line-height: 1.38;
+}
+.mdLinks,
+.mdSwatch,
+.mdFilters,
+.mdSearch {
+  display: flex;
+  gap: 12px 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+.mdHub .mdBuy,
+.mdHub button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--soft);
+  padding: 9px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform var(--spring),
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.mdHub .mdBuy,
+.mdHub button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+.mdStage {
+  grid-column: 2;
+  grid-row: 1/3;
+  position: relative;
+  min-height: 460px;
+}
+.mdView {
+  position: relative;
+  isolation: isolate;
+  height: 240px;
+}
+.mdStage .mdView {
+  position: absolute;
+  inset: -5% -6% 3%;
+  height: auto;
+}
+.mdView:before {
+  content: "";
+  position: absolute;
+  bottom: 2%;
+  left: 19%;
+  width: 62%;
+  height: 11%;
+  background: radial-gradient(ellipse, #0a271d42, transparent 68%);
+  filter: blur(5px);
+  z-index: -1;
+}
+.mdView canvas,
+.mdView svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.mdView canvas:active {
+  cursor: grabbing;
+}
+.mdStage small {
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  text-align: center;
+  width: 100%;
+  font-size: 11px;
+}
+.mdDeck {
+  align-self: end;
+  max-width: 480px;
+}
+.mdSwatch {
+  gap: 16px;
+}
+.mdHub .mdSwatch button {
+  padding: 0;
+  width: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  border: 1px solid #10261b40;
+}
+.mdSwatch button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px var(--mint),
+    0 0 0 5px var(--accent);
+  transform: scale(1.05);
+}
+.mdTricks,
+.mdGrid,
+.mdSplit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.mdTricks button {
+  padding: 9px 4px;
+}
+.mdHub > nav {
+  justify-content: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--edge);
+  gap: 14px 32px;
+}
+.mdHub > nav a {
+  text-decoration: none;
+  font-weight: 500;
+}
+.mdHub #arena {
+  --scene: url(/images/microduck/microduck-arena-bg.webp);
+}
+.mdHub #directory {
+  --scene: url(/images/microduck/microduck-ecosystem-bg.webp);
+}
+.mdHub #compare {
+  --scene: url(/images/microduck/microduck-compare-bg.webp);
+}
+.mdBanner,
+.mdGrid > * {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  border-radius: 20px;
+  padding: clamp(22px, 4vw, 60px);
+  margin-bottom: 24px;
+}
+.mdBanner:before {
+  background:
+    linear-gradient(95deg, var(--wash) 10%, var(--soft) 60%, transparent),
+    var(--scene) right 52% / cover;
+  opacity: 0.76;
+}
+.mdBanner h2 {
+  margin: 10px 0 0;
+  max-width: 70%;
+}
+.mdGrid {
+  gap: 16px;
+  margin: 22px 0;
+}
+.mdGrid > * {
+  margin: 0;
+  padding: 24px;
+  overflow-wrap: anywhere;
+  transition:
+    transform var(--spring),
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.mdGrid > *:before {
+  opacity: 0.085;
+}
+.mdGrid h3 {
+  margin: 8px 0 12px;
+}
+.mdGrid p:last-child {
+  margin-bottom: 0;
+}
+.mdGrid a:after,
+.mdBuy:after {
+  display: inline-block;
+  content: "→";
+  margin-left: 7px;
+  transition: transform var(--spring);
+}
+.mdGrid > *:hover a:after,
+.mdBuy:hover:after {
+  transform: translateX(3px);
+}
+.mdHub aside,
+.mdSplit {
+  padding: 26px;
+  background: var(--mint);
+  border-radius: 18px;
+  margin: 22px 0;
+}
+.mdHub aside {
+  border-left: 4px solid var(--accent);
+}
+.mdHub aside h3,
+.mdSplit h3 {
+  margin-top: 0;
+}
+.mdSplit {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 25px;
+}
+.mdSplit pre {
+  padding: 24px;
+  border-radius: 12px;
+  background: #09241a;
+  color: #baffd0;
+  font: 15px/1.9 var(--mono);
+}
+.mdSearch input {
+  width: min(100%, 400px);
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.mdSearch input::placeholder {
+  color: var(--ink);
+  opacity: 0.75;
+}
+.mdHub table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 14px;
+}
+.mdHub :is(th, td, details) {
+  border-bottom: 1px solid var(--edge);
+  padding: 16px 8px;
+  overflow-wrap: anywhere;
+}
+.mdHub summary {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 500;
+}
+.mdHub #store .mdGrid {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (hover: hover) {
+  .mdGrid > *:hover,
+  .mdHub button:hover,
+  .mdHub .mdBuy:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px #15803d17;
+  }
+  .mdHub a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+.mdHub button:active,
+.mdHub .mdBuy:active {
+  transform: scale(0.96);
+}
+@media (max-width: 950px) {
+  .mdGrid,
+  .mdHub #store .mdGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mdTricks button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .mdHub {
+    padding-top: 14px;
+  }
+  .mdHub .mdHero {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 16px;
+    border-radius: 22px;
+  }
+  .mdHub h1 {
+    font-size: clamp(42px, 13.7vw, 76px);
+    margin: 9px 0;
+  }
+  .mdIntro p {
+    font-size: 16px;
+    margin: 8px 0;
+  }
+  .mdIntro .mdLinks {
+    margin: 14px 0 0;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .mdHub .mdBuy {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  .mdStage {
+    min-height: clamp(265px, 36svh, 365px);
+  }
+  .mdStage .mdView {
+    inset: 0 0 5%;
+  }
+  .mdStage small {
+    bottom: 0;
+    font-size: 10px;
+  }
+  .mdDeck {
+    width: 100%;
+    align-self: center;
+  }
+  .mdSwatch {
+    margin: 16px 0 20px;
+    justify-content: center;
+  }
+  .mdSwatch small {
+    width: 72px;
+  }
+  .mdTricks {
+    gap: 6px;
+  }
+  .mdTricks button {
+    font-size: 12px;
+    padding: 6px 1px;
+  }
+  .mdGrid,
+  .mdHub #store .mdGrid,
+  .mdSplit {
+    grid-template-columns: 100%;
+  }
+  .mdHub section {
+    margin-top: 48px;
+  }
+  .mdHub table {
+    font-size: 12px;
+  }
+  .mdHub :is(td, th) {
+    padding: 14px 4px;
+  }
+  .mdBanner h2 {
+    max-width: 100%;
+    font-size: 32px;
+  }
+  .mdBanner:before {
+    opacity: 0.44;
+  }
+  .mdFilters {
+    gap: 7px;
+  }
+  .mdFilters button {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .mdSearch {
+    gap: 8px;
+  }
+  .mdSplit pre {
+    font-size: 13px;
+    padding: 14px;
+  }
+  .mdHub > nav {
+    gap: 10px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mdHub *,
+  .mdHub *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.mdHub .mdView .mdFallback {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  background: var(--mint);
+  font-size: 10px;
+}
+.mdStage:has(.mdFallback) > small {
+  display: none;
+}
+.mdHub .mdGrid h3 a {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,50 @@
+# ShipAtoms Field Notes
+
+## Routes and placements
+
+The public landing page at /newsletter, /newsletter/archive and every /newsletter/issues/[slug] entry share the newsletter sitemap. Add new issues at the top of lib/newsletter/issues.ts. Keep the dated slug stable, check each project against the catalog and test every link before publishing. Confirmed, unsubscribed and preferences pages are excluded from indexing. Confirmation offers the project CSV and Markdown tools guide. These are public downloads.
+
+The main layout adds an inline card after page content unless a dedicated form or status page already exists. This covers home, directory, catalog, project, product, software, collection, platform, device and showcase pages, blog, trends, pinouts, flash and MCP. The footer includes a navigation link and a second form after the guide links outside the newsletter routes.
+
+NEWSLETTER_PROMPTS=1 enables a desktop dialog or nonmodal mobile sheet outside /newsletter. Triggers are 25 focused seconds, scrolling past 55% or leaving the top after scrolling on desktop. The prompt skips crawlers and subscribers, appears once per session and stays dismissed for 30 days. Form and prompt events use eventHit without email addresses or tokens.
+
+## Resend production
+
+Use NEWSLETTER_MODE=production on Vercel production builds and functions. Leave SUPABASE_URL unset for database-free operation. Configure RESEND_API_KEY, NEWSLETTER_FROM, NEWSLETTER_POSTAL_ADDRESS, RESEND_NEWSLETTER_SEGMENT_ID, RESEND_NEWSLETTER_TOPIC_ID, RESEND_WEBHOOK_SECRET and two independent random secrets NEWSLETTER_IP_SECRET and NEWSLETTER_SIGNING_SECRET (32 bytes each encoded as hex). Use a verified sender and a public topic defaulting to opt_out. Only enable Turnstile by configuring both NEXT_PUBLIC_TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY and rebuilding. Previews fail closed.
+
+Only https://shipatoms.com may submit JSON. Rolling limits of 20 per IP and 5 per email per hour use hashed keys in instance memory. Cold starts and separate workers do not share counts. Use upstream rate controls for a global guarantee. The confirmation and unsubscribe URLs contain signed, readable email data. Keep query strings out of logs and analytics. Stateless confirmation links are reusable for 48 hours, including after a later opt-out. Unsubscribe links do not expire. Rotating the signing key invalidates both. For strict one-time links use the optional Supabase migration and service role.
+
+Confirmation creates the contact in the segment or adds an existing contact and explicitly patches the Field Notes topic to opt_in. Global suppression is respected. GET and one-click POST unsubscribe change only this topic. Configure Svix-signed Resend events at /api/resend/webhook for email.sent, email.delivered, email.bounced and email.complained. Bounces and complaints opt recipients out. Monitor Resend for failures and delivery counts.
+
+## Weekly workflow
+
+1. In a secure production environment with the above variables and VERCEL=1, VERCEL_ENV=production and NODE_ENV=production, run node scripts/newsletter/draft.mjs. It proposes a digest from the catalog and blog using the UTC Monday slug.
+2. Edit both html and text in .newsletter-issues/draft.json to match the public issue. Check facts, links, sender, postal address and the literal {{{RESEND_UNSUBSCRIBE_URL}}} in both versions. Run node scripts/newsletter/send.mjs without flags and inspect .newsletter-issues/preview.html. For an offline copy run NEWSLETTER_MODE=mock VERCEL_ENV=preview node scripts/newsletter/send.mjs --test.
+3. Publish the matching archive entry and verify it on shipatoms.com. Check Resend for an existing broadcast by slug. After editorial approval replace YYYY-MM-DD with the reviewed draft date and run the following once.
+
+```sh
+node scripts/newsletter/send.mjs --send --confirm=field-notes-YYYY-MM-DD
+```
+
+The broadcast sends immediately to the configured segment and topic. Stateless mode has no durable duplicate-send lock. Check Resend before retrying any timeout.
+
+## Local verification
+
+Use a clean shell without provider credentials. Start the mock build in one terminal.
+
+```sh
+npm ci
+export NEWSLETTER_MODE=mock NEWSLETTER_PROMPTS=1 RESEND_WEBHOOK_SECRET=whsec_dGVzdC1vbmx5
+npm run check && npm run build
+npm run start -- --hostname 127.0.0.1 --port 3348
+```
+
+In another terminal run the following. Mock messages and state stay in ignored .newsletter-* directories. The failure suite intercepts provider calls.
+
+```sh
+node scripts/newsletter/test.mjs
+node scripts/newsletter/failures.mjs
+BASE=http://127.0.0.1:3348 npm run verify
+npm run unicode
+node scripts/newsletter/launch-shots.mjs
+```

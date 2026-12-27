@@ -1,6 +1,7 @@
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
-import { products, productPath } from "@/lib/bench";
+import "./bench.css";
+import { software, products, productPath } from "@/lib/bench";
 import { platformsFor } from "@/lib/membership";
 import { Featured } from "./Featured";
 import research from "@/data/research.json";
@@ -36,7 +37,7 @@ export function Intro({ path, kind }: { path: string; kind?: string }) {
         <Badge />
         {kind || "ShipAtoms / " + section.replaceAll("-", " ")}
       </a>
-      <h1><Scene eager variant="banner" art={section === "directory" ? "featured-projects" : sceneFor(path) === "robots" ? "featured-robots" : sceneFor(path)}>{page.name}</Scene></h1>
+      <h1><Scene eager variant="banner" art={section === "directory" ? "featured-projects" : sceneFor(path)}>{page.name}</Scene></h1>
       <p>{page.summary}</p>
     </div>
   );
@@ -185,10 +186,9 @@ export function Article({ r }: { r: Resource }) {
     ". " +
     url +
     "#specifications";
-  const active = process.env.SUBSCRIBE_WEBHOOK_URL?.startsWith("https://");
   const sub = (
     <Subscribe
-      active={active}
+      source="content"
       topic={chart ? "chart" : tool ? "tool" : "comparison"}
     />
   );
@@ -437,6 +437,7 @@ export function Article({ r }: { r: Resource }) {
             {projects
               .filter((p) => {
                 const s = sources[p.slug];
+                if (!s) return false;
                 return r.slug === "fab-estimator"
                   ? !!s.files.Gerber
                   : r.slug === "esp32-pinout"
@@ -505,6 +506,37 @@ export function Project({ slug }: { slug: string }) {
   const p = projects.find((p) => p.slug === slug)!,
     card = projectCard(p),
     proof = evidence[slug];
+  if (p.robotArt)
+    return (
+      <article className="wrap hardware-catalog">
+        <div className="bc-hero duckArt">
+          <div>
+            <small>Microduck ecosystem / {p.groups[1]}</small>
+            <h1 style={{ overflowWrap: "anywhere" }}>{p.name}</h1>
+            <p>{p.summary}</p>
+            <p>
+              {p.stars.toLocaleString("en-US")} stars · {p.license} license ·
+              Dec 27, 2026
+            </p>
+            <div className="pills">
+              <a href={p.url}>{p.repo}</a>
+              <a href="/microduck">Explore Microduck</a>
+            </div>
+          </div>
+          <img
+            src={card.img}
+            alt="Related robot illustration"
+            width="420"
+            height="420"
+          />
+        </div>
+        <h2>Before you build</h2>
+        <p>
+          {software.find((s) => s.projectSlug === slug)?.usage ||
+            "Check the repository’s parts list, controller and servo choice before using files from another build. Replica parts may differ from Pollen’s robot."}
+        </p>
+      </article>
+    );
   const reading = posts
     .filter(
       (post) =>

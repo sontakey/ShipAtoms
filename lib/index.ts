@@ -1,3 +1,4 @@
+import {issues,issuePath} from "./newsletter/issues";
 import trendData from "@/data/trends.json";
 import { hardwarePages, softwarePages } from "./bench";
 import { platforms } from "./platforms";
@@ -164,6 +165,12 @@ export const pages = [
     section: "hacker-tools",
   },
   {
+    name: "Interactive 3D hardware showcase",
+    href: "/showcase",
+    summary: "Explore ten hacker platforms in 3D, from StackChan and Flipper Zero to Jetson Orin Nano Super.",
+    section: "products",
+  },
+  {
     name: "Hardware products",
     href: "/products",
     summary:
@@ -247,7 +254,10 @@ export const pages = [
     section: "static",
   },
   {
-    href: "/blog",
+href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware projects, bench tests and starter downloads.",section:"newsletter"},
+{href:"/newsletter/archive",name:"Field Notes archive",summary:"Read every issue of ShipAtoms Field Notes.",section:"newsletter"},
+...issues.map(i=>({href:issuePath(i.slug),name:i.title,summary:i.intro,section:"newsletter"})),
+{    href: "/blog",
     name: "Vibe manufacturing field notes",
     summary:
       "Practical hardware tutorials for software builders, from the first ESP32 input to an enclosure that fits.",

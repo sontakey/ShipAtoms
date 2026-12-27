@@ -1,6 +1,7 @@
 "use client";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
+import { exhibitIndex } from "@/lib/showcases";
 import { useState, useEffect } from "react";
 import {
   norm,
@@ -58,7 +59,9 @@ export default function Explorer({
   return (
     <div className="wrap unified">
       <div className="uLinks">
+        <a href="/showcase">3D showcase</a>
         <a href="/collections">Collections</a>
+        <a href="/microduck">Microduck in 3D</a>
         {hubs.map((h) => (
           <a key={h.slug} href={"/collections/" + h.slug}>
             {h.name}
@@ -135,7 +138,7 @@ export default function Explorer({
           {!rows.length && <p>Try a shorter search or remove a filter.</p>}
           <div className="uGrid">
             {rows.slice(0, limit).map((x, position) => (
-              <a className="uCard" key={x.href} href={x.href}>
+              <a className={x.topic.includes("microduck") ? "uCard duckArt" : "uCard"} key={x.href} href={x.href}>
                 <Scene art={sceneFor(x.href, position)} variant={x.image ? "frame" : "tile"}>
                   {x.image && <img width={460} height={250} loading="lazy" src={x.image} alt="" />}
                 </Scene>
@@ -145,7 +148,7 @@ export default function Explorer({
                     ? " / " + x.score.toLocaleString("en-US") + " stars"
                     : ""}
                 </small>
-                <h2>{x.name}</h2>
+                <h2>{x.name}{x.href.startsWith("/products/") && exhibitIndex(x.href.slice(10)) >= 0 && <small> · 3D</small>}</h2>
                 <p>{x.summary}</p>
               </a>
             ))}

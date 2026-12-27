@@ -1,6 +1,7 @@
 "use client";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
+import { exhibitIndex } from "@/lib/showcases";
 import { useEffect, useState } from "react";
 import { Arrow } from "./Arrow";
 type Card = {
@@ -10,6 +11,7 @@ type Card = {
   text: string;
   slug?: string;
   alt?: string;
+  collection?: string;
   width?: number;
   height?: number;
   meta?: string;
@@ -30,7 +32,10 @@ export function BenchCard({
   priority?: boolean;
 }) {
   return (
-    <a className="bc-link" href={i.href}>
+    <a
+      className={i.collection === "microduck" ? "bc-link duckArt" : "bc-link"}
+      href={i.href}
+    >
       <Scene
         eager={priority}
         variant={i.slug ? "frame" : "tile"}
@@ -46,7 +51,10 @@ export function BenchCard({
           />
         )}
       </Scene>
-      <small>{i.tag}</small>
+      <small>
+        {i.tag}
+        {i.slug && exhibitIndex(i.slug) >= 0 && " · 3D"}
+      </small>
       <h3>
         {i.name} <Arrow />
       </h3>

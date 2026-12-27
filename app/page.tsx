@@ -26,7 +26,7 @@ export default function Home() {
       <Schema path="/" />
       <Hero />
       <div className="wrap">
-        <section className="shelf" id="projects"><a href="/catalog">Explore the unified catalog</a>
+        <section className="shelf" id="projects"><a href="/catalog">Explore the unified catalog</a> · <a href="/microduck">Play with Microduck in 3D</a>
           <div className="shelftop scene-shelf">
             <Scene variant="backdrop" art="featured-projects" />
             <h2>
@@ -63,6 +63,15 @@ export default function Home() {
           </div>
         </section>
         <PlatformShelf />
+        <section className="shelf">
+          <a href="/showcase" className="sa-callout">
+            <div><small className="mono">3D SHOWCASE / 01 — 10</small>
+              <h2>Meet StackChan <Arrow /></h2>
+              <p>Make it nod, turn it around, then explore nine more devices.</p>
+            </div>
+            <img width="240" style={{maxWidth:"34%"}} src="/products/m5stack-stackchan.webp" loading="lazy" alt="StackChan"/>
+          </a>
+        </section>
         <Pipeline steps={pipeline} />
         <section id="pillars" className="shelf">
           <div className="shelftop">

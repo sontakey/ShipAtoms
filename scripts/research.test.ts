@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { products, software } from "../lib/bench";
 import research from "../data/research.json";
 import { rows, files, fields, studies } from "../lib/public-catalog";
+import { sources } from "../lib/source";
 import { projects } from "../lib/catalog";
 import { items, related } from "../lib/unified";
 import { base, index } from "../lib/index";
@@ -22,7 +23,11 @@ test("research records point to indexed tools and identify sources", () => {
 test("catalog downloads use the reviewed schema and stable checksums", () => {
   assert.deepEqual(
     rows.map((row) => row.repository),
-    projects.map((p) => p.url),
+    projects.filter((p) => sources[p.slug]).map((p) => p.url),
+  );
+  assert.deepEqual(
+    projects.filter((p) => !sources[p.slug]),
+    projects.filter((p) => p.robotArt),
   );
   for (const p of projects.filter((p) => p.license.includes("mixed"))) {
     assert.equal(rows.find((r) => r.repository === p.url)?.license, p.license);
