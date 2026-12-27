@@ -1,3 +1,4 @@
+import research from "@/data/research.json";
 import { posts } from "@/lib/blog";
 import { Photo } from "@/components/Photo";
 import { Logo } from "@/components/Logo";
@@ -666,6 +667,18 @@ export function Project({ slug }: { slug: string }) {
         </section>
       )}
       <Build p={p} />
+      {research.some((r) => r.projects.includes(slug)) && (
+        <section className="study">
+          <h2>Related research</h2>
+          {research
+            .filter((r) => r.projects.includes(slug))
+            .map((r) => (
+              <p key={r.slug}>
+                <a href={"/research/" + r.slug}>{r.name}</a> · {r.summary}
+              </p>
+            ))}
+        </section>
+      )}
       {reading.length > 0 && <Related hrefs={reading} />}
     </article>
   );

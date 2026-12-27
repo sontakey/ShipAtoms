@@ -1,0 +1,79 @@
+"use client";
+import { useState } from "react";
+type Row = {
+  name: string;
+  slug: string;
+  kind: string;
+  topic: string;
+  summary: string;
+  date: string;
+  authors: string[];
+};
+export function ResearchIndex({ rows }: { rows: Row[] }) {
+  const [kind, choose] = useState("All"),
+    [topic, pick] = useState("All"),
+    [query, search] = useState("");
+  const found = rows.filter(
+    (r) =>
+      (kind === "All" || r.kind === kind) &&
+      (topic === "All" || r.topic === topic) &&
+      [r.name, r.summary, ...r.authors]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  return (
+    <>
+      <div className="grid gap-3 my-8 md:grid-cols-[2fr_1fr_1fr]">
+        <input
+          className="study-control"
+          aria-label="Search research"
+          placeholder="Title, author or keyword"
+          type="search"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+        {(["kind", "topic"] as const).map((field) => (
+          <select
+            key={field}
+            className="study-control"
+            aria-label={field}
+            value={field === "kind" ? kind : topic}
+            onChange={(e) => (field === "kind" ? choose : pick)(e.target.value)}
+          >
+            <option value="All">
+              {field === "kind" ? "All types" : "All topics"}
+            </option>
+            {[...new Set(rows.map((r) => r[field]))].map((k) => (
+              <option key={k}>{k}</option>
+            ))}
+          </select>
+        ))}
+      </div>
+      <small role="status">
+        {found.length} of {rows.length} records
+      </small>{" "}
+      ·{" "}
+      <button
+        onClick={() => {
+          choose("All");
+          pick("All");
+          search("");
+        }}
+      >
+        Reset filters
+      </button>
+      <div className="grid gap-4 mt-6 md:grid-cols-2">
+        {found.map((r) => (
+          <a className="study-card" key={r.slug} href={"/research/" + r.slug}>
+            <small>
+              {r.kind} / {r.topic} / {r.date}
+            </small>
+            <h3>{r.name} ↗</h3>
+            <span>{r.summary}</span>
+          </a>
+        ))}
+      </div>
+    </>
+  );
+}

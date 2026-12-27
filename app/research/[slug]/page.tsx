@@ -1,0 +1,108 @@
+import records from "@/data/research.json";
+import { base, pageInfo } from "@/lib";
+import { projects } from "@/lib/catalog";
+import { owner } from "@/lib/source";
+import { Schema } from "@/components/Schema";
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return records.map(({ slug }) => ({ slug }));
+}
+export async function generateMetadata({ params }: Props) {
+  return pageInfo("/research/" + (await params).slug);
+}
+export default async function Entry({ params }: Props) {
+  const { slug } = await params,
+    r = records.find((x) => x.slug === slug)!,
+    cad = r.topic === "CAD",
+    path = "/research/" + slug,
+    source = "https://arxiv.org/abs/" + r.paper;
+  return (
+    <article className="study study-page">
+      <Schema
+        path={path}
+        objects={[
+          {
+            "@type": "Article",
+            headline: r.name,
+            description: r.summary,
+            url: base + path,
+            citation: source,
+            about: {
+              "@type": "ScholarlyArticle",
+              name: r.title,
+              url: source,
+              datePublished: r.date,
+              author: r.authors.map((name) => ({ "@type": "Person", name })),
+            },
+          },
+        ]}
+      />
+      <small>
+        <a href="/research">Research</a> / {r.topic} / {r.kind}
+      </small>
+      <h1>{r.name}</h1>
+      <p>{r.summary}</p>
+      <small>First posted on arXiv · {r.date}</small>
+      <p>{r.authors.join(", ")}</p>
+      <section>
+        <h2>How it works</h2>
+        <p>{r.method}</p>
+        <h2>What the evidence covers</h2>
+        <p>{r.limits}</p>
+      </section>
+      <section>
+        <h2>Try it at the bench</h2>
+        <p>{r.check}</p>
+        <p>{r.exercise}</p>
+        <small>Related tools and their maintainers</small>
+        {r.projects.map((slug) => {
+          const p = projects.find((x) => x.slug === slug)!;
+          return (
+            <p key={slug}>
+              <a href={"/projects/" + slug}>{p.name}</a> ·{" "}
+              <a href={"/authors/" + owner(p)}>{owner(p)}</a>
+              <br />
+              {p.summary}
+            </p>
+          );
+        })}
+        {cad ? (
+          <p>
+            <a href="/blog/text-to-cad">Text to CAD guide</a> ·{" "}
+            <a href="/blog/3d-printed-enclosure">Design an enclosure</a>
+          </p>
+        ) : (
+          <p>
+            <a href="/blog/prompt-to-pcb-design">Prompt to PCB guide</a> ·{" "}
+            <a href="/blog/ai-pcb-design-tools">Compare PCB tools</a>
+          </p>
+        )}
+      </section>
+      <section>
+        <small>Sources checked {r.verified}</small>
+        <h2>Sources and reuse</h2>
+        <p>
+          <a href={source}>{r.title}</a>
+        </p>
+        <p>Paper · {r.paperLicense}</p>
+        {r.code && (
+          <p>
+            <a href={r.code}>Code repository</a> · {r.codeLicense}
+          </p>
+        )}
+        {r.dataset && (
+          <p>
+            <a href={r.dataset}>Dataset documentation</a> · {r.dataLicense}
+          </p>
+        )}
+        {!r.code && <p>No separate code release verified for this entry.</p>}
+        <p>
+          The paper license applies to the manuscript. Check separate terms for
+          weights, component libraries and third-party designs before reuse.
+          Missing terms give no permission to redistribute.
+        </p>
+      </section>
+    </article>
+  );
+}

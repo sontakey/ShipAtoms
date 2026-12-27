@@ -1,3 +1,4 @@
+import research from "@/data/research.json";
 import { profiles } from "./profiles";
 import { sources, owner, authors } from "./source";
 import { posts, markdown } from "./blog";
@@ -74,6 +75,24 @@ export function digest(full: boolean) {
           ),
         );
       if (!full) continue;
+      if (k === "research") {
+        const entry = research.find((r) => "/research/" + r.slug === p.href);
+        if (entry)
+          lines.push(
+            entry.authors.join(", "),
+            entry.date,
+            "https://arxiv.org/abs/" + entry.paper,
+            entry.method,
+            entry.limits,
+            entry.check,
+            entry.exercise,
+            entry.code,
+            entry.codeLicense,
+            entry.dataset,
+            entry.dataLicense,
+            "Paper license: " + entry.paperLicense,
+          );
+      }
       const r = resources.find(
         (x) => "/" + x.section + "/" + x.slug === p.href,
       );

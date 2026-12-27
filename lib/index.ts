@@ -1,3 +1,4 @@
+import research from "@/data/research.json";
 import { profiles } from "./profiles";
 import { authors } from "./source";
 import meta from "./blog/meta.json";
@@ -122,6 +123,19 @@ export function furtherReading(path: string) {
 }
 export const pageSize = 60;
 export const pages = [
+  ...research.map((r) => ({
+    href: "/research/" + r.slug,
+    name: r.name + " · " + r.topic + " " + r.kind,
+    summary: r.summary,
+    section: "research",
+  })),
+  {
+    href: "/research",
+    name: "Hardware research",
+    summary:
+      "Papers, benchmarks, datasets and models for PCB design, analog circuits and editable CAD.",
+    section: "research",
+  },
   {
     href: "/",
     name: "ShipAtoms",
@@ -138,7 +152,8 @@ export const pages = [
   {
     href: "/esp32-build-planner",
     name: "ESP32 build planner",
-    summary: "Check parts and manufacturing files from public GitHub projects and download a free build package.",
+    summary:
+      "Check parts and manufacturing files from public GitHub projects and download a free build package.",
     section: "static",
   },
   {

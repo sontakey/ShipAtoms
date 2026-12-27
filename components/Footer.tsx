@@ -44,6 +44,7 @@ const groups = [
     icon: "map",
     links: [
       ["About", "/about"],
+      ["Hardware research", "/research"],
       ["Blog", "/blog"],
       ["Author Map", "/authors"],
       ["GitHub", "https://github.com/sontakey/ShipAtoms"],
