@@ -34,12 +34,9 @@ try {
       .evaluateAll((nodes) =>
         nodes.slice(0, 4).map((e) => e.getAttribute("data-art")),
       );
-    assert.deepEqual(backgrounds, [
-      "devices",
-      "devices-alt",
-      "devices",
-      "devices-alt",
-    ]);
+    // Hardware cards use the neutral wash behind the actual board cutout.
+    assert.deepEqual(backgrounds, Array(4).fill("abstract"));
+    assert.equal(await page.locator(".bc-grid .scene-frame img").first().evaluate(img => img.naturalWidth > 0), true);
     const light = await assets();
     assert(light.some((url) => url.includes("/scenes/devices-")));
     assert(!light.some((url) => url.includes("/scenes/dark-")));
@@ -125,6 +122,10 @@ try {
       "/tools/fab-estimator",
     ]) {
       await page.goto(path);
+      if (path.startsWith("/tools/")) {
+        assert.equal(await page.locator("main nav[aria-label=Breadcrumb]").count(),1);
+        assert.equal(await page.locator(".intro > .eyebrow").count(),0);
+      }
       const panel = await page.locator("#key-facts").evaluate((el) => {
         const style = getComputedStyle(el);
         const luminance = (rgb) => {
@@ -145,6 +146,7 @@ try {
       assert.ok(panel.length && Math.min(...panel) >= 4.5, path + " " + panel);
     }
     assert.equal((await page.goto("/missing-page-for-test")).status(), 404);
+    assert.equal(await page.title(), "Page not found | ShipAtoms");
     await page.locator("main a[href='/guides']").first().waitFor();
     await page.close();
   }

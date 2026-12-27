@@ -401,8 +401,7 @@ export function Article({ r }: { r: Resource }) {
       {tool && (
         <section id="examples">
           <SectionHeading>Apply it to a project</SectionHeading>
-          <div className="tiles">
-            {projects
+          <CardGrid items={projects
               .filter((p) => {
                 const s = sources[p.slug];
                 if (!s) return false;
@@ -414,19 +413,15 @@ export function Article({ r }: { r: Resource }) {
                       /case|enclosure|housing/i.test(s.files.STL);
               })
               .slice(0, 3)
-              .map((p) => (
-                <a key={p.slug} href={"/projects/" + p.slug}>
-                  <strong>{p.repo}</strong>
-                  {r.slug === "fab-estimator"
+              .map((p) => ({href:"/projects/"+p.slug,title:p.repo,
+                  description:r.slug === "fab-estimator"
                     ? "Compare the board limits before quoting " +
                       sources[p.slug].files.Gerber
                     : r.slug === "esp32-pinout"
                       ? "Check the ESP32 header against " +
                         sources[p.slug].files.PlatformIO
-                      : "Check boss clearance in " + sources[p.slug].files.STL}
-                </a>
-              ))}
-          </div>
+                      : "Check boss clearance in " + sources[p.slug].files.STL
+              }))}/>
         </section>
       )}
       <Related

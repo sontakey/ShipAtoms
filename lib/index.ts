@@ -71,10 +71,17 @@ export const sections: Record<string, [string, string]> = {
 export const categories = catalog.categories;
 export const updated = catalog.updated;
 export const topics = ["board", "body", "fab"];
+const rowUnits: Record<string,string> = {
+  "Thread": "Thread sizes", "Dev kit": "Dev kits", "Service": "Fab services",
+  "Process": "Processes", "Width · mil": "Trace widths",
+};
 export const resourceCards = resources.map((r) => ({
   href: "/" + r.section + "/" + r.slug,
   name: r.title,
   tag: r.section,
+  previewLabel: ["tools","charts"].includes(r.section)
+    ? r.rows.length+" "+(rowUnits[r.headers[0]] || "entries")
+    : r.section==="guides" ? r.sources.length+" sources" : undefined,
   summary: r.answer,
   img:
     r.slug === "esp32-s3-vs-esp32-c3"

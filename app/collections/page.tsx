@@ -1,5 +1,6 @@
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { PageHero } from "@/components/PageKit";
+import { products } from "@/lib/bench";
 import { exhibits } from "@/lib/showcases";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
@@ -33,6 +34,7 @@ export default function Collections() {
             href: "/products/" + e.slug,
             title: e.name,
             meta: "Studio",
+            image: products.find(p=>p.slug===e.slug)?.image.path,
           }))}
         />
       </div>

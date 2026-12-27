@@ -29,7 +29,8 @@ function peers(a: Author) {
 }
 export function Authors({ slug }: { slug?: string }) {
   const a = authors.find((x) => x.slug === slug);
-  if (a)
+  if (a) {
+    const connected = peers(a);
     return (
       <article className="wrap detail makers">
         <Schema
@@ -91,11 +92,11 @@ export function Authors({ slug }: { slug?: string }) {
           <p>{a.summary}</p>
           <Cards items={a.works.map(projectCard)} />
         </section>
-        {peers(a).length > 0 && (
+        {connected.length > 0 && (
           <section>
             <SectionHeading>Connected authors</SectionHeading>
             <div className="peer-grid">
-              {peers(a).map((x, i) => (
+              {connected.map((x, i) => (
                 <div key={x.id}>
                   <Scene art={illustrationFor(i)} />
                   <a href={"/authors/" + x.id}>@{x.repo.split("/")[0]}</a>
@@ -110,6 +111,7 @@ export function Authors({ slug }: { slug?: string }) {
         )}
       </article>
     );
+  }
   const nodes = authors.map((a) => ({
     id: a.slug,
     name: a.name,

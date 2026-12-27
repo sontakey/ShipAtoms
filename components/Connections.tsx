@@ -12,7 +12,11 @@ export function Groups({ rows }: { rows: Item[] }) {
             <SectionHeading meta={list.length}>{types[k]}</SectionHeading>
             <CardGrid
               compact
-              items={list.map((r) => ({ href: r.href, title: r.name }))}
+              items={list.map((r) => ({
+                href: r.href,
+                title: r.name,
+                image: k === "hardware" ? r.image : undefined,
+              }))}
             />
           </div>
         ) : null;

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 // Read production output offline so this check cannot send analytics or forms.
@@ -18,6 +18,20 @@ const maps = locations("/sitemap.xml");
 const paths = maps.flatMap(locations);
 assert.ok(paths.length);
 assert.equal(new Set(paths).size, paths.length, "Duplicate sitemap URL");
+// Catch new static pages accidentally omitted from the sitemap and its checks.
+const manifest = JSON.parse(
+  readFileSync(".next/prerender-manifest.json", "utf8"),
+);
+const indexed = new Set(paths);
+for (const path of Object.keys(manifest.routes)) {
+  if (path.startsWith("/_") || path === "/newsletter/preferences") continue;
+  if (existsSync(join(".next/server/app", path + ".html"))) {
+    assert.ok(
+      indexed.has(path),
+      path + " needs sitemap coverage or an explicit exclusion",
+    );
+  }
+}
 const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");

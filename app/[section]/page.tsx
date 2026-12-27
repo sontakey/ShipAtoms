@@ -32,6 +32,37 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   return pageInfo("/" + (await params).section);
 }
+function SiteMap() {
+  const groups = Object.groupBy(pages, (page) => page.section);
+  const sections = Object.keys(groups).filter((key) => key !== "site-map");
+  return (
+    <>
+      <nav className="map-jump" aria-label="Jump to section">
+        {sections.map((key) => (
+          <a key={key} href={"#" + key}>
+            {key.replaceAll("-", " ")}
+          </a>
+        ))}
+      </nav>
+      <div className="map">
+        {sections.map((key) => (
+          <section id={key} key={key}>
+            <SectionHeading meta={groups[key]!.length}>
+              {key.replaceAll("-", " ")}
+            </SectionHeading>
+            {(groups[key === "projects" ? "site-map" : key] || []).map(
+              (page) => (
+                <a key={page.href} href={page.href}>
+                  {page.name} <Arrow />
+                </a>
+              ),
+            )}
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}
 export default async function Page({ params }: Props) {
   const s = (await params).section,
     path = "/" + s;
@@ -212,37 +243,7 @@ export default async function Page({ params }: Props) {
             <LearningCTA title="Explore the source data" href="/data" art="research">Download verified records, read the schema and check reuse terms.</LearningCTA>
           </div>
         )}
-        {s === "sitemap-html" && (
-          <div className="map">
-            {Array.from(
-              new Set(
-                pages
-                  .filter((x) => x.section !== "site-map")
-                  .map((x) => x.section),
-              ),
-            ).map((k) => (
-              <section id={k} key={k}>
-                <SectionHeading meta={pages.filter(x=>x.section===k).length}>{k.replaceAll("-"," ")}</SectionHeading>
-                {k === "projects" &&
-                  pages
-                    .filter((x) => x.href.startsWith("/sitemap-html/"))
-                    .map((p) => (
-                      <a href={p.href} key={p.href}>
-                        {p.name}
-                      </a>
-                    ))}
-                {(k === "projects"
-                  ? []
-                  : pages.filter((x) => x.section === k)
-                ).map((x) => (
-                  <a href={x.href} key={x.href}>
-                    {x.name}
-                  </a>
-                ))}
-              </section>
-            ))}
-          </div>
-        )}
+        {s === "sitemap-html" && <SiteMap />}
         <Related
           hrefs={[
             ...furtherReading(path),

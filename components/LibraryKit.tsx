@@ -99,9 +99,42 @@ export type Destination = {
   meta?: ReactNode;
   art?: string;
   download?: boolean;
+  image?: string;
 };
 
 // A single link per destination. Keep secondary links outside this component.
+export function ResourceCard({
+  item,
+  position,
+}: {
+  item: Destination;
+  position: number;
+}) {
+  const { href, title, description, meta, art, download, image } = item;
+  return (
+    <a className="resource-link" href={href} download={download}>
+      {image ? (
+        <img
+          loading="lazy"
+          className="resource-photo"
+          alt=""
+          width="120"
+          height="120"
+          src={image}
+        />
+      ) : (
+        <Scene art={art || illustrationFor(position)} />
+      )}
+      <span className="resource-copy">
+        {meta && <small>{meta}</small>}
+        <strong>{title}</strong>
+        {description && <span>{description}</span>}
+      </span>
+      <Arrow />
+    </a>
+  );
+}
+
 export function CardGrid({
   items,
   compact = false,
@@ -112,16 +145,8 @@ export function CardGrid({
   if (!items.length) return null;
   return (
     <div className={compact ? "resource-grid compact" : "resource-grid"}>
-      {items.map(({ href, title, description, meta, art, download }, i) => (
-        <a className="resource-link" key={href} href={href} download={download}>
-          <Scene art={art || illustrationFor(i)} />
-          <span className="resource-copy">
-            {meta && <small>{meta}</small>}
-            <strong>{title}</strong>
-            {description && <span>{description}</span>}
-          </span>
-          <Arrow />
-        </a>
+      {items.map((item, i) => (
+        <ResourceCard key={item.href} item={item} position={i} />
       ))}
     </div>
   );
@@ -151,4 +176,8 @@ export function Questions({
       )}
     </div>
   );
+}
+
+export function PreviewLabel({ text }: { text?: string }) {
+  return text ? <small className="preview-label">{text}</small> : null;
 }

@@ -49,6 +49,7 @@ export type Card = {
   license?: string;
   og?: boolean;
   meta?: string;
+  previewLabel?: string;
 };
 // Only exact board matches. Platform membership alone does not identify a board.
 const projectBoards: Record<string, string> = {

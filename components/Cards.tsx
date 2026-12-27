@@ -1,3 +1,4 @@
+import { PreviewLabel } from "./LibraryKit";
 import { illustrationFor, foreground, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { Logo } from "@/components/Logo";
@@ -21,9 +22,10 @@ export function Cards({
             <div className={"media " + (c.og ? "preview" : "")}>
               <Scene
                 variant="backdrop"
-                art={preview ? sceneFor(c.href + " " + c.tag, i) : illustrationFor(i)}
+                art={preview ? sceneFor(c.href + " " + c.tag, i) : illustrationFor(i + (c.tag==="charts"?2:c.tag==="guides"?4:0))}
                 eager={priority}
               />
+              {!preview && <PreviewLabel text={c.previewLabel}/>}
               {preview && (
                 <img
                   width={460}

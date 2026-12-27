@@ -1,4 +1,5 @@
 "use client";
+import { FilterChips } from "@/components/Filters";
 import { SectionHeading } from "@/components/LibraryKit";
 import { useState, useEffect } from "react";
 import { Copy } from "@/components/Copy";
@@ -88,17 +89,7 @@ export default function Agents({
     <>
       <div className="box">
         <small>01 / CONNECT · READ ONLY · NO KEY</small>
-        <div className="controls">
-          {setups.map(([name], i) => (
-            <button
-              key={name}
-              aria-pressed={client === i}
-              onClick={() => setClient(i)}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
+        <FilterChips label="Choose your client" options={setups.map(([name])=>name)} value={setups[client][0]} onSelect={name=>setClient(setups.findIndex(([key])=>key===name))}/>
         <p>
           {
             [

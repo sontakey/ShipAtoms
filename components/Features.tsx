@@ -1,3 +1,4 @@
+import { PreviewLabel } from "./LibraryKit";
 import { Scene } from "./Scene";
 import { insertRows } from "@/lib/spec";
 import { Arrow } from "./Arrow";
@@ -57,7 +58,7 @@ function DimensionPlot() {
           height="5"
           patternUnits="userSpaceOnUse"
         >
-          <circle cx="2" cy="2" r="1.7" fill="#7cff6b" />
+          <circle cx="2" cy="2" r="1.7" fill="var(--green)" />
         </pattern>
       </defs>
       <text x="44" y="27">
@@ -138,6 +139,7 @@ export function Features({
                 alt=""
               />
             )}
+            {tools && "previewLabel" in c && <PreviewLabel text={c.previewLabel}/>}
             {!tools && (
               <>
                 <Emblem i={i} />
