@@ -4,9 +4,13 @@ import { Arrow } from "./Arrow";
 import Signup, { Prompts } from "./Signup";
 export default function Subscribe({
   source,
+  closing = false,
+  sharedScene = false,
   topic = "hardware",
 }: {
   source: string;
+  closing?: boolean;
+  sharedScene?: boolean;
   topic?: string;
 }) {
   const legacy =
@@ -18,7 +22,11 @@ export default function Subscribe({
         <Scene variant="capture" art="newsletter" />
         <div>
           <small>SHIPATOMS / UPDATES</small>
-          <h3>Follow {topic} updates</h3>
+          {source === "hero" ? (
+            <h1>Field Notes</h1>
+          ) : (
+            <h3>Follow {topic} updates</h3>
+          )}
           <p>Email signups aren’t open yet.</p>
         </div>
         <a className="btn" href="/guides">
@@ -28,7 +36,13 @@ export default function Subscribe({
     );
   return (
     <>
-      <Signup source={source} legacy={legacy} mock={local} />
+      <Signup
+        sharedScene={sharedScene}
+        closing={closing}
+        source={source}
+        legacy={legacy}
+        mock={local}
+      />
       {source === "footer" &&
         ready &&
         process.env.NEWSLETTER_PROMPTS === "1" && <Prompts mock={local} />}

@@ -1,3 +1,4 @@
+import { Cover } from "../../Preview";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
 import { issues, issuePath } from "@/lib/newsletter/issues";
@@ -17,11 +18,14 @@ export default async function Page({ params }: Props) {
     <article className="wrap notes issue">
       <a href="/newsletter/archive">Field Notes archive</a>
       <div className="note-card">
-        <small>
-          ISSUE {i.number} / {i.date}
-        </small>
-        <h1>{i.title}</h1>
-        <p>{i.intro}</p>
+        <Cover slug={i.slug} />
+        <div>
+          <small>
+            ISSUE {i.number} / {i.date}
+          </small>
+          <h1>{i.title}</h1>
+          <p>{i.intro}</p>
+        </div>
       </div>
       {i.entries.map(([href, title, body]) => (
         <section key={href}>
@@ -31,7 +35,7 @@ export default async function Page({ params }: Props) {
           <p>{body}</p>
         </section>
       ))}
-      <Subscribe source="article" />
+      <Subscribe source="article" closing />
     </article>
   );
 }

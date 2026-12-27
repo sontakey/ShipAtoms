@@ -4,7 +4,7 @@
 
 The public landing page at /newsletter, /newsletter/archive and every /newsletter/issues/[slug] entry share the newsletter sitemap. Add new issues at the top of lib/newsletter/issues.ts. Keep the dated slug stable, check each project against the catalog and test every link before publishing. Confirmed, unsubscribed and preferences pages are excluded from indexing. Confirmation offers the project CSV and Markdown tools guide. These are public downloads.
 
-The main layout adds an inline card after page content unless a dedicated form or status page already exists. This covers home, directory, catalog, project, product, software, collection, platform, device and showcase pages, blog, trends, pinouts, flash and MCP. The footer includes a navigation link and a second form after the guide links outside the newsletter routes.
+The main layout adds an inline card after page content unless a dedicated form or status page already exists. This covers home, directory, catalog, project, product, software, collection, platform, device and showcase pages, blog, trends, pinouts, flash and MCP. The footer keeps its navigation link and shows a signup above its links when separated from the inline placement by other homepage content.
 
 NEWSLETTER_PROMPTS=1 enables a desktop dialog or nonmodal mobile sheet outside /newsletter. Triggers are 25 focused seconds, scrolling past 55% or leaving the top after scrolling on desktop. The prompt skips crawlers and subscribers, appears once per session and stays dismissed for 30 days. Form and prompt events use eventHit without email addresses or tokens.
 

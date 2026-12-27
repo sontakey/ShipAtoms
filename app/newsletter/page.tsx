@@ -1,35 +1,60 @@
 import { Scene } from "@/components/Scene";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
+import { issues } from "@/lib/newsletter/issues";
+import { Preview, Picks, ArchiveList } from "./Preview";
+import { Arrow } from "@/components/Arrow";
 export const metadata = pageInfo("/newsletter");
+const benefits = [
+  [
+    "projects",
+    "The weekly shortlist",
+    "See what makers are building with AI, from pocket voice assistants to desktop robots.",
+  ],
+  [
+    "software",
+    "Parts and source files",
+    "Check the exact board, open the repository and find the files you need to get started.",
+  ],
+  [
+    "blog",
+    "Two downloads to keep",
+    "Confirm your email for a CSV project index you can filter by hardware or license, plus a Markdown tool guide.",
+  ],
+];
 export default function Page() {
+  const [latest] = issues;
   return (
-    <section className="wrap notes">
-      <small>WEEKLY NEWSLETTER / SHIPATOMS</small>
-      <h1><Scene eager variant="banner" art="newsletter">Field Notes</Scene></h1>
-      <p>
-        One hardware question each week, a handful of open projects and a test
-        you can run at your bench.
-      </p>
+    <section className="wrap notes nl-home">
       <Subscribe source="hero" />
-      <div className="notes-grid">
-        <div>
-          <h2>In every issue</h2>
-          <p>
-            Follow a build from firmware to enclosure. See which board the
-            author used, where the files live and what to check before buying
-            parts.
-          </p>
-          <a href="/newsletter/archive">Read the public archive</a>
-        </div>
-        <div>
-          <h2>When you confirm</h2>
-          <p>
-            Download the project index as a CSV to filter by hardware and
-            license. Save the Markdown tool guide alongside your build notes.
-          </p>
-        </div>
+      <h2>Latest issue</h2>
+      <Preview issue={latest} />
+      <Picks slug={latest.slug} />
+      <h2>Inside Field Notes</h2>
+      <div className="nl-benefits">
+        {benefits.map(([art, title, body]) => (
+          <div key={art}>
+            <Scene variant="tile" art={art === "software" ? "devices" : art} />
+            <img
+              loading="lazy"
+              alt=""
+              width="400"
+              height="260"
+              src={`/images/newsletter/feature-${art}.webp`}
+            />
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </div>
+        ))}
       </div>
+      <div className="nl-row">
+        <h2>{issues.length > 1 ? "Past issues" : "Issue archive"}</h2>
+        <a href="/newsletter/archive">
+          Open archive <Arrow />
+        </a>
+      </div>
+      <ArchiveList />
+      <Subscribe source="content" closing />
     </section>
   );
 }

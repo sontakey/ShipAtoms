@@ -19,10 +19,14 @@ type Widget = {
 };
 export default function Signup({
   source,
+  closing = false,
+  sharedScene = false,
   legacy = false,
   mock = false,
 }: {
   source: string;
+  closing?: boolean;
+  sharedScene?: boolean;
   legacy?: boolean;
   mock?: boolean;
 }) {
@@ -82,25 +86,99 @@ export default function Signup({
       if (widget) api()?.remove(widget);
     };
   }, [started, attempt, done, challenge]);
+  const hero = source === "hero";
+  const prompt = ["timer", "scroll", "mobile", "exit"].includes(source);
+  const Heading = hero ? "h1" : prompt ? "h2" : "h3";
+  const footer = source === "footer";
+  const scene = hero
+    ? "hero"
+    : prompt
+      ? "modal"
+      : closing
+        ? "closing"
+        : footer
+          ? "inline"
+          : source === "article"
+            ? "feature-blog"
+            : "feature-hero";
+  const headline = hero
+    ? "The week’s best vibe-manufacturing projects."
+    : prompt
+      ? "What will you build next?"
+      : closing
+        ? "Start Monday with a new build."
+        : footer
+          ? "A better way to find your next project."
+          : source === "article"
+            ? "From reading to building."
+            : "See what makers are shipping.";
+  const description = hero
+    ? "Find a build worth trying, see which parts you’ll need and go straight to the source files."
+    : prompt
+      ? "Get the week’s top vibe-manufacturing projects in one short email."
+      : closing
+        ? "Join Field Notes for the week’s best builds, from the first line of firmware to the final enclosure."
+        : footer
+          ? "Every Monday, we pick the best vibe-manufacturing projects and show you how to build them."
+          : source === "article"
+            ? "Get a weekly project shortlist with the boards, files and bench tests behind each build."
+            : "Discover the week’s standout hardware projects and the design files you can use in your own build.";
   return (
-    <aside ref={card} className="subscribe" data-source={source}>
-      <Scene variant="backdrop" art="newsletter" eager={source === "hero"} />
-      <div>
-        <small>SHIPATOMS / FIELD NOTES</small>
-        <h3>
-          {done
-            ? legacy
-              ? "Request received"
-              : "Check your inbox"
-            : "From sketch to workbench"}
-        </h3>
+    <aside
+      ref={card}
+      className="subscribe"
+      data-source={source}
+      data-scene={scene}
+    >
+      {sharedScene ? (
+        <div className="nl-picture nl-shared">
+          <Scene variant="backdrop" art="newsletter" />
+        </div>
+      ) : hero ? (
+        <div className="nl-picture" />
+      ) : (
+        <div className="nl-picture">
+          {scene.startsWith("feature") && (
+            <Scene
+              variant="backdrop"
+              art={scene === "feature-blog" ? "blog" : "projects"}
+            />
+          )}
+          <img
+            alt=""
+            className="nl-art"
+            width={prompt ? 3 : 16}
+            height={prompt ? 4 : 9}
+            loading={prompt ? "eager" : "lazy"}
+            src={`/images/newsletter/${scene}.webp`}
+            srcSet={
+              scene.startsWith("feature")
+                ? undefined
+                : `/images/newsletter/${scene}-sm.webp 960w, /images/newsletter/${scene}.webp ${prompt ? 1080 : 2000}w`
+            }
+            sizes={prompt ? "480px" : "(max-width:760px) 760px, 1200px"}
+          />
+        </div>
+      )}
+      <div className="nl-copy">
+        <small>{prompt ? "Field Notes" : "ShipAtoms / Field Notes"}</small>
+        <Heading>
+          {done ? (legacy ? "Request received" : "Check your inbox") : headline}
+        </Heading>
         <p role="status">
           {done
             ? legacy
               ? "Thanks for signing up."
               : "Follow the link within 48 hours to get the project index. Already subscribed? You're all set."
-            : "A weekly email on AI-assisted hardware, from routing a PCB to printing a case that fits."}
+            : description}
         </p>
+        {!done && prompt && (
+          <ul className="nl-list">
+            <li>Parts lists and links to source files</li>
+            <li>One practical test to try at your bench</li>
+            <li>CSV project index and Markdown tool guide</li>
+          </ul>
+        )}
       </div>
       {!done && (
         <div className="nl-fields">
@@ -168,7 +246,7 @@ export default function Signup({
               maxLength={254}
               aria-label="Email address"
               autoComplete="email"
-              placeholder="Email address"
+              placeholder="Your email"
               aria-describedby={id}
               onFocus={() => {
                 if (!started) {
@@ -178,13 +256,13 @@ export default function Signup({
               }}
             />
             <button type="submit" className="btn primary" disabled={busy}>
-              {busy ? "Sending..." : "Subscribe"}
+              {busy ? "Sending..." : "Subscribe free"}
             </button>
             {challenge && <div ref={box} style={{ width: "100%" }} />}
           </form>
           <p id={id}>
-            By subscribing, you agree to receive ShipAtoms Field Notes.
-            Unsubscribe anytime.
+            Subscribe to weekly ShipAtoms Field Notes by email, Mondays around 9
+            AM CT. Unsubscribe anytime.
           </p>
           {error && <p role="alert">{error}</p>}
         </div>

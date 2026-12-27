@@ -1,4 +1,5 @@
 import { Scene } from "@/components/Scene";
+import Subscribe from "@/components/Subscribe";
 import { Spotlight } from "@/components/Spotlight";
 import { HomeLibrary } from "@/components/Rotation";
 import { ranked, sorts } from "@/lib/ranking";
@@ -73,6 +74,7 @@ export default function Home() {
           </a>
         </section>
         <Pipeline steps={pipeline} />
+        <Subscribe source="content" />
         <section id="pillars" className="shelf">
           <div className="shelftop">
             <h2>
