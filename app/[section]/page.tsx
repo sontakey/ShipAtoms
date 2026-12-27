@@ -1,9 +1,9 @@
+import { LinkSection } from "@/components/PageKit";
 import { Scene } from "@/components/Scene";
 import { Spotlight } from "@/components/Spotlight";
 import { furtherReading } from "@/lib";
 import { Features } from "@/components/Features";
 import { Arrow } from "@/components/Arrow";
-import { Library } from "@/components/Rails";
 import { notFound } from "next/navigation";
 import {
   sections,
@@ -17,7 +17,7 @@ import {
   topics,
 } from "@/lib";
 import { group, sitesList, projects, all, evidence } from "@/lib/catalog";
-import { Intro, Table, Related } from "@/components/Content";
+import { CollectionPage, Table, Related } from "@/components/Content";
 import { Cards } from "@/components/Cards";
 import { Authors } from "@/components/Authors";
 import { Schema } from "@/components/Schema";
@@ -78,15 +78,8 @@ export default async function Page({ params }: Props) {
           })),
       });
   return (
-    <div
-      className={
-        s === "directory" ? "wrap blockpad directory-grid" : "wrap blockpad"
-      }
-    >
-      {s === "directory" && <Library path={path} />}
-      <div className="collection">
+    <CollectionPage path={path}>
         <Schema path={path} objects={objects} />
-        <Intro path={path} />
         {s === "directory" && (
           <div className="pills">
             <a href="/platforms">Compare hardware platforms</a>
@@ -184,14 +177,13 @@ export default async function Page({ params }: Props) {
           <Cards priorityRow items={resourceCards.filter((c) => c.tag === s)} />
         )}
         {s === "directory" && (
-          <section className="related" id="data">
-            <h2>Public data</h2>
+          <LinkSection id="data" title="Public data">
             {endpoints.map((f) => (
               <a key={f} href={"/api/data/" + f}>
                 {f} ↓
               </a>
             ))}
-          </section>
+          </LinkSection>
         )}
         {s === "about" && (
           <div className="reading">
@@ -266,7 +258,6 @@ export default async function Page({ params }: Props) {
             "/tools",
           ].filter((h) => h !== path)}
         />
-      </div>
-    </div>
+    </CollectionPage>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { Scene } from "@/components/Scene";
+import { PageHero } from "@/components/PageKit";
 import { useEffect, useState } from "react";
 import { plans, curated } from "@/lib/planner/examples";
 import { source, type Plan } from "@/lib/planner/plan";
@@ -47,8 +47,7 @@ export default function Planner() {
     <>
       <div className="bp-intro">
         <div>
-          <h1><Scene eager variant="banner" art="devices">ESP32 build planner</Scene></h1>
-          <p>Choose a reviewed project or check a public GitHub repository.</p>
+          <PageHero art="devices" summary={<>Choose a reviewed project or check a public GitHub repository.</>}>ESP32 build planner</PageHero>
         </div>
         <form onSubmit={submit}>
           <label htmlFor="repo">Import from GitHub</label>

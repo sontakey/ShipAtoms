@@ -41,10 +41,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
-.hub h1 {
-  font-size: clamp(42px, 5.1vw, 78px);
-  letter-spacing: -0.055em;
-}
 .hub h2 {
   font-size: clamp(26px, 2.6vw, 38px);
   margin: 40px 0 20px;

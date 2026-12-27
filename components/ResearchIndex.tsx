@@ -1,4 +1,5 @@
 "use client";
+import { SearchField, NoMatches } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { Arrow } from "./Arrow";
@@ -28,11 +29,10 @@ export function ResearchIndex({ rows }: { rows: Row[] }) {
   return (
     <>
       <div className="grid gap-3 my-8 md:grid-cols-[2fr_1fr_1fr]">
-        <input
+        <SearchField
           className="study-control"
-          aria-label="Search research"
+          label="Search research"
           placeholder="Title, author or keyword"
-          type="search"
           value={query}
           onChange={(e) => search(e.target.value)}
         />
@@ -66,6 +66,7 @@ export function ResearchIndex({ rows }: { rows: Row[] }) {
       >
         Reset filters
       </button>
+      {!found.length && <NoMatches />}
       <div className="grid gap-4 mt-6 md:grid-cols-2">
         {found.map((r, position) => (
           <a className="study-card" key={r.slug} href={"/research/" + r.slug}>

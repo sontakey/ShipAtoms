@@ -1,3 +1,4 @@
+import { DetailIntro, PageHero, LinkSection, ReadingLink } from "@/components/PageKit";
 import { Purchase } from "./Purchase";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
@@ -26,6 +27,19 @@ import Instruments, { Copy } from "./Instruments";
 import { Chart } from "./Charts";
 import { Schema } from "./Schema";
 import Subscribe from "./Subscribe";
+export function CollectionPage({ path, children }: { path: string; children: React.ReactNode }) {
+  const directory = path.split("/")[1] === "directory";
+  return (
+    <div className={directory ? "wrap blockpad directory-grid" : "wrap blockpad"}>
+      {directory && <Library path={path} />}
+      <div className="collection">
+        <Intro path={path} />
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export function Intro({ path, kind }: { path: string; kind?: string }) {
   const page = index.get(path)!;
   const section = path.split("/")[1];
@@ -38,8 +52,7 @@ export function Intro({ path, kind }: { path: string; kind?: string }) {
         <Badge />
         {kind || "ShipAtoms / " + section.replaceAll("-", " ")}
       </a>
-      <h1><Scene eager variant="banner" art={section === "directory" ? "featured-projects" : sceneFor(path)}>{page.name}</Scene></h1>
-      <p>{page.summary}</p>
+      <PageHero art={section === "directory" ? "featured-projects" : sceneFor(path)} summary={page.summary}>{page.name}</PageHero>
     </div>
   );
 }
@@ -123,17 +136,11 @@ export function Table({
 }
 export function Related({ hrefs }: { hrefs: string[] }) {
   return (
-    <section className="related" id="related">
-      <h2>Related reading</h2>
+    <LinkSection title="Related reading" id="related">
       {[...new Set(hrefs)].map((h) => (
-        <a key={h} href={h}>
-          {index.get(h)?.name || h}{" "}
-          <span>
-            <Arrow />
-          </span>
-        </a>
+        <ReadingLink key={h} href={h}>{index.get(h)?.name || h}</ReadingLink>
       ))}
-    </section>
+    </LinkSection>
   );
 }
 export function Article({ r }: { r: Resource }) {
@@ -476,10 +483,11 @@ export function Project({ slug }: { slug: string }) {
     return (
       <article className="wrap hardware-catalog">
         <div className="bc-hero duckArt">
-          <div>
-            <small>Microduck ecosystem / {p.groups[1]}</small>
-            <h1 style={{ overflowWrap: "anywhere" }}>{p.name}</h1>
-            <p>{p.summary}</p>
+          <DetailIntro
+            context={<small>Microduck ecosystem / {p.groups[1]}</small>}
+            title={p.name}
+            summary={p.summary}
+          >
             <p>
               {p.stars.toLocaleString("en-US")} stars · {p.license} license ·
               Dec 27, 2026
@@ -488,7 +496,7 @@ export function Project({ slug }: { slug: string }) {
               <a href={p.url}>{p.repo}</a>
               <a href="/microduck">Explore Microduck</a>
             </div>
-          </div>
+          </DetailIntro>
           <img
             src={card.img}
             alt="Related robot illustration"
@@ -609,12 +617,9 @@ export function Project({ slug }: { slug: string }) {
       />
       <Trail name={p.name} section="directory" />
       <div className="detailtop">
-        <div>
-          <a className="eyebrow" href={category}>
+        <DetailIntro title={p.name} summary={summary} context={<a className="eyebrow" href={category}>
             ← {p.category}
-          </a>
-          <h1>{p.name}</h1>
-          <p>{summary}</p>
+          </a>}>
           <a className="btn primary" href={p.url}>
             <Icon kind="github" /> View on GitHub <Arrow />
           </a>
@@ -653,7 +658,7 @@ export function Project({ slug }: { slug: string }) {
                 <a href="/blog/agent-native-hardware">Design for agents</a>
               )}
           </div>
-        </div>
+        </DetailIntro>
         <Scene variant="frame" eager art={sceneFor(p.name+" "+p.category)}>
           <Photo priority src={card.img} alt={p.name + " repository preview"} />
         </Scene>

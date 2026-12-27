@@ -211,7 +211,7 @@ export default function Navigation() {
                 .querySelector('meta[name="theme-color"]')
                 ?.setAttribute(
                   "content",
-                  theme === "light" ? "#f8faf8" : "#050505",
+                  theme === "light" ? "#f8faf8" : "#000000",
                 );
               document
                 .querySelector('meta[name="color-scheme"]')

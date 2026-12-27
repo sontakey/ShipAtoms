@@ -1,10 +1,6 @@
 .journal {
   padding-block: clamp(38px, 5vw, 80px) 42px;
 }
-.journal-head h1 {
-  font-size: clamp(54px, 7vw, 100px);
-  margin: 18px 0 12px;
-}
 .journal-head p,
 .journal-lead p {
   font-size: clamp(18px, 1.38vw, 21px);

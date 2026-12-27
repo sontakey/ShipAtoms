@@ -36,12 +36,8 @@
 .scene-banner {
   display: flex;
   align-items: center;
-  padding: clamp(18px, 3vw, 46px) 29% clamp(18px, 3vw, 46px)
-    clamp(18px, 3vw, 46px);
   min-height: clamp(132px, 15vw, 228px);
-  font-size: min(1em, clamp(31px, 5vw, 78px));
   overflow-wrap: anywhere;
-  margin-block: 20px;
   border: 1px solid var(--line);
 }
 .scene-tile,
@@ -345,10 +341,6 @@ dialog .scene-capture {
   .scene-banner[data-visible]::before,
   .scene-shelf .scene-backdrop[data-visible]::before {
     mask-image: linear-gradient(90deg, transparent 0%, #000 66%);
-  }
-  .scene-banner {
-    padding-right: 25%;
-    font-size: min(1em, 9vw);
   }
 }
 

@@ -5,6 +5,7 @@ import "./build.css";
 import "./scene-assets.css";
 import "./scenes.css";
 import "./newsletter.css";
+import "./page-kit.css";
 import localFont from "next/font/local";
 const plex = localFont({
   src: [
@@ -99,7 +100,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('shipatoms-theme-v2')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#050505';document.querySelector('meta[name=color-scheme]').content='dark'}}catch{}",
+              "try{if(localStorage.getItem('shipatoms-theme-v2')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#000000';document.querySelector('meta[name=color-scheme]').content='dark'}}catch{}",
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: analytics }} />

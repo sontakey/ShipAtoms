@@ -1,5 +1,5 @@
+import { PageHero } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
-import { Scene } from "@/components/Scene";
 import { Schema } from "./Schema";
 import { pages, index, base } from "@/lib";
 import "./hub.css";
@@ -38,16 +38,12 @@ export function Hub({
           ))}
       </nav>
       <div className="hubIntro">
-        <h1>
-          <Scene
-            eager
-            variant="banner"
-            art={path === "/trends" ? "trends" : sceneFor(path)}
-          >
-            {p.name}
-          </Scene>
-        </h1>
-        <p>{p.summary}</p>
+        <PageHero
+          art={path === "/trends" ? "trends" : sceneFor(path)}
+          summary={p.summary}
+        >
+          {p.name}
+        </PageHero>
       </div>
       {children}
       <nav aria-label="Explore hardware">

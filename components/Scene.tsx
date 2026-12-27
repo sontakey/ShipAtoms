@@ -16,7 +16,7 @@ export function Scene({
 }: {
   art: string;
   children?: ReactNode;
-  variant?: "tile" | "banner" | "frame" | "capture" | "backdrop";
+  variant?: "tile" | "frame" | "capture" | "backdrop";
   eager?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);

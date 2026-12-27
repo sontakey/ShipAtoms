@@ -1,4 +1,4 @@
-import { Scene } from "@/components/Scene";
+import { PageHero } from "@/components/PageKit";
 import { ResearchIndex } from "@/components/ResearchIndex";
 import records from "@/data/research.json";
 import { base, pageInfo } from "@/lib";
@@ -23,12 +23,20 @@ export default function Research() {
         ]}
       />
       <small>FIELD LIBRARY / {records.length} RECORDS</small>
-      <h1><Scene eager variant="banner" art="research">Hardware research</Scene></h1><a href="/catalog">Search the unified catalog</a>
-      <p>
-        What can a model actually build? Follow a circuit from a prompt to a
-        netlist, or take a CAD model apart one feature at a time. Each entry
-        includes a check to try on a real project.
-      </p>
+      <PageHero
+        art="research"
+        summary={
+          <>
+            {" "}
+            What can a model actually build? Follow a circuit from a prompt to a
+            netlist, or take a CAD model apart one feature at a time. Each entry
+            includes a check to try on a real project.{" "}
+          </>
+        }
+      >
+        Hardware research
+      </PageHero>
+      <a href="/catalog">Search the unified catalog</a>
       <ResearchIndex
         rows={records
           .map(({ name, slug, kind, topic, summary, date, authors }) => ({

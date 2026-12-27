@@ -1,13 +1,18 @@
-import {Connections} from "@/components/Connections"
+import { Connections } from "@/components/Connections";
 import { Spotlight } from "@/components/Spotlight";
 import { Platforms } from "@/components/Platforms";
 import { furtherReading } from "@/lib";
-import { Library } from "@/components/Rails";
 import { notFound } from "next/navigation";
 import { index, pages, pageInfo, scoped, pageSize } from "@/lib";
 import { all, projects, projectCard } from "@/lib/catalog";
 import { resources } from "@/lib/resources";
-import { Article, Project, Intro, Related } from "@/components/Content";
+import {
+  Article,
+  Project,
+  CollectionPage,
+  Intro,
+  Related,
+} from "@/components/Content";
 import Finder from "@/components/Finder";
 import { Authors } from "@/components/Authors";
 import { Schema } from "@/components/Schema";
@@ -17,7 +22,8 @@ export function generateStaticParams() {
   return pages
     .filter(
       (p) =>
-        p.section !== "collections" && p.section !== "blog" &&
+        p.section !== "collections" &&
+        p.section !== "blog" &&
         p.section !== "research" &&
         p.href.split("/").length === 3,
     )
@@ -62,7 +68,13 @@ export default async function Page({ params }: Props) {
     );
   }
   if (section === "authors") return <Authors slug={slug} />;
-  if (section === "projects") return <><Project slug={slug} /><Connections href={"/projects/"+slug}/></>;
+  if (section === "projects")
+    return (
+      <>
+        <Project slug={slug} />
+        <Connections href={"/projects/" + slug} />
+      </>
+    );
   const r = resources.find((r) => r.section === section && r.slug === slug);
   if (r) return <Article r={r} />;
   const items =
@@ -70,46 +82,36 @@ export default async function Page({ params }: Props) {
       ? scoped(slug)
       : projects.filter((p) => p.category_slug === slug).map(projectCard);
   return (
-    <div
-      className={
-        section === "directory"
-          ? "wrap blockpad directory-grid"
-          : "wrap blockpad"
-      }
-    >
-      {section === "directory" && <Library path={path} />}
-      <div className="collection">
-        <Schema
-          path={path}
-          objects={[
-            {
-              "@type": "CollectionPage",
-              name: index.get(path)!.name,
-              description: index.get(path)!.summary,
-            },
-          ]}
-        />
-        <Intro path={path} />
-        {section === "esp32-projects" && (
-          <div className="pills">
-            <a href="/esp32-build-planner">Plan an ESP32 build</a>
-          </div>
-        )}
+    <CollectionPage path={path}>
+      <Schema
+        path={path}
+        objects={[
+          {
+            "@type": "CollectionPage",
+            name: index.get(path)!.name,
+            description: index.get(path)!.summary,
+          },
+        ]}
+      />
+      {section === "esp32-projects" && (
+        <div className="pills">
+          <a href="/esp32-build-planner">Plan an ESP32 build</a>
+        </div>
+      )}
 
-        <>
-          <Spotlight items={items} />
-          <Finder items={items} priorityRow={section !== "directory"} />
-        </>
-        <Related
-          hrefs={[
-            ...furtherReading(path),
-            "/directory",
-            "/esp32-projects",
-            "/tools/esp32-pinout",
-            "/fab-mcps",
-          ]}
-        />
-      </div>
-    </div>
+      <>
+        <Spotlight items={items} />
+        <Finder items={items} priorityRow={section !== "directory"} />
+      </>
+      <Related
+        hrefs={[
+          ...furtherReading(path),
+          "/directory",
+          "/esp32-projects",
+          "/tools/esp32-pinout",
+          "/fab-mcps",
+        ]}
+      />
+    </CollectionPage>
   );
 }

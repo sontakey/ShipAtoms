@@ -2,10 +2,6 @@
   padding-block: clamp(38px, 6vw, 88px);
   overflow-wrap: anywhere;
 }
-.platforms h1 {
-  font-size: clamp(40px, 6vw, 84px);
-  margin: 18px 0;
-}
 .platforms h2 {
   font-size: clamp(28px, 3vw, 42px);
   margin: 42px 0 18px;

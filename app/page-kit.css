@@ -1,0 +1,161 @@
+/* The container can be the whole page, a reading column or a planner pane. */
+main .page-hero {
+  padding: clamp(22px, 3.2vw, 46px);
+  width: 100%;
+  min-width: 0;
+  border-radius: 16px;
+  margin-block: 18px 28px;
+}
+main .page-hero > div {
+  width: 71%;
+  min-width: 0;
+}
+main .page-hero[data-visible]::before {
+  max-width: 47%;
+  mask-image: linear-gradient(90deg, transparent 48%, #000 82%);
+}
+.hero-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2cqw, 28px);
+}
+main .page-hero .hero-identity h1 {
+  margin: 0;
+  min-width: 0;
+  font-size: clamp(32px, 6.1cqw, 74px);
+  line-height: 1.04;
+  letter-spacing: -0.048em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+main .page-hero .portrait {
+  width: clamp(54px, 9cqw, 104px);
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+  border: 3px solid var(--panel);
+}
+main .page-hero > div > p {
+  font-size: clamp(16px, 1.75cqw, 20px);
+  line-height: 1.5;
+  color: var(--dim);
+  margin: 16px 0 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  main .page-hero > div {
+    width: 100%;
+  }
+  .hero-identity {
+    padding-right: 17%;
+  }
+  .hero-identity:has(.portrait) {
+    padding-right: 0;
+  }
+  main .page-hero[data-visible]::before {
+    background-position: right top;
+    background-size: auto 120px;
+    mask-image: linear-gradient(225deg, #0009, transparent 45%);
+  }
+  main .page-hero {
+    padding: 20px;
+    margin-block: 14px 22px;
+  }
+}
+main .intro,
+main .platforms,
+main .hub .hubIntro {
+  padding-top: clamp(22px, 3vw, 42px);
+}
+main .hardware-catalog .trail {
+  padding-top: 0;
+  margin-bottom: 18px;
+}
+main .hub .hubIntro {
+  padding-bottom: 0;
+}
+main .map section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(16px, 2.5vw, 32px);
+  margin-block: 18px;
+  column-rule: 1px solid var(--line);
+  column-gap: 42px;
+}
+main .map section h2 {
+  margin: 0 0 16px;
+}
+main .map section a {
+  padding-block: 9px;
+}
+main .study-card,
+main .facts {
+  border-radius: 12px;
+}
+main .facts th {
+  text-align: left;
+  width: 34%;
+}
+main .facts tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--green) 5%, var(--panel));
+}
+main .no-matches {
+  max-width: none;
+  padding: 24px;
+  border: 1px dashed var(--green);
+  background: var(--panel);
+  border-radius: 12px;
+  margin-block: 24px;
+}
+main .missing-page {
+  max-width: 1060px;
+  padding-bottom: 32px;
+}
+main .missing-page .related {
+  margin-top: 28px;
+}
+main .scene-collection {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  margin-top: 18px;
+}
+main .scene-collection :is(h2, p) {
+  margin-block: 6px;
+}
+main .scene-collection h2 {
+  align-self: end;
+}
+main .scene-collection p {
+  align-self: start;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :is(.scene-collection, .map section a, .study-card) {
+    transition:
+      border-color 0.18s,
+      translate 0.18s;
+  }
+  :is(.scene-collection, .study-card):hover {
+    border-color: var(--green);
+    translate: 0 -2px;
+  }
+  .map section a:hover {
+    translate: 3px 0;
+  }
+}
+
+@media print {
+  main .page-hero {
+    padding: 0;
+    margin-block: 12px;
+  }
+  main .page-hero > div {
+    width: 100%;
+  }
+  main .page-hero::before {
+    display: none;
+  }
+}

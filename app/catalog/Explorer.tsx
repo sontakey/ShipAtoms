@@ -1,4 +1,5 @@
 "use client";
+import { PageHero, SearchField, NoMatches } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
@@ -68,11 +69,9 @@ export default function Explorer({
           </a>
         ))}
       </div>
-      <h1><Scene eager variant="banner" art="featured-collections">Unified catalog</Scene></h1>
+      <PageHero art="featured-collections" summary="Filter by chip, platform or project type to find hardware and the code that runs on it.">Unified catalog</PageHero>
       <div className="uBar">
-        <input
-          type="search"
-          aria-label="Search catalog"
+        <SearchField
           placeholder="Search devices, projects, repositories and articles"
           value={s.q || ""}
           onChange={(e) => update({ ...s, q: e.target.value }, true)}
@@ -135,7 +134,7 @@ export default function Explorer({
             )}
             <button onClick={() => update({})}>Clear all</button>
           </div>
-          {!rows.length && <p>Try a shorter search or remove a filter.</p>}
+          {!rows.length && <NoMatches />}
           <div className="uGrid">
             {rows.slice(0, limit).map((x, position) => (
               <a className={x.topic.includes("microduck") ? "uCard duckArt" : "uCard"} key={x.href} href={x.href}>

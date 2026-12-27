@@ -1,6 +1,13 @@
 export function sceneFor(key: string, position?: number) {
   const alternate =
     (position ?? [...key].reduce((sum, c) => sum + c.charCodeAt(0), 0)) % 2;
+  if (/^\/(charts|glossary|guides)\//.test(key)) {
+    if (/esp32|pinout|gerber/.test(key)) return "devices";
+    if (/insert|tolerance|fabricat|dfm/.test(key)) return "manufacturing";
+    if (/trace|circuit|pcb/.test(key)) return "platforms";
+    if (/code|eda|cad/.test(key)) return "software";
+    return alternate ? "research" : "projects";
+  }
   // Generic robot illustrations belong only on broad robotics indexes.
   if (/^\/(robots|robotics)$/.test(key)) return "featured-robots";
   if (/robot|stack-?chan|microduck|rover|humanoid|^\/products\//i.test(key))

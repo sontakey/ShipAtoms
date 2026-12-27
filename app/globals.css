@@ -2,7 +2,7 @@
 @source "../components";
 @source "./";
 :root {
-  --void: #050505;
+  --void: #000;
   --panel: #080a08;
   --green: #7cff6b;
   --led: #22c55e;
@@ -529,7 +529,6 @@ summary {
 .intro {
   padding: 68px 0 0;
 }
-.intro h1,
 .detail h1 {
   font-size: clamp(48px, 5.4vw, 82px);
   margin: 24px 0;
@@ -1530,7 +1529,7 @@ input::placeholder {
   --line: #e2e8e2;
   --text: #0a0f0a;
   --dim: #374151;
-  --green: #166534;
+  --green: #15803d;
   --lime: #14532d;
   --ui: #79877c;
   --surface: #fff;
@@ -1591,13 +1590,7 @@ input::placeholder {
 @media (hover: hover) and (pointer: fine){
 [data-theme="light"]
   :is(
-    .shelftop h2 small,
-    .ready,
-    .key,
-    thead,
-    .seg [aria-pressed="true"],
     .seg button:hover,
-    .pins button[aria-pressed="true"],
     .dropdown a:hover,
     .pills a:hover
   ) {
@@ -1606,7 +1599,15 @@ input::placeholder {
   border-color: #9ccaaa;
 }
 }
+[data-theme="light"] :is(.shelftop h2 small, .ready, thead, .seg [aria-pressed="true"], .pins button[aria-pressed="true"]) {
+  background: var(--selected);
+  color: var(--green);
+  border-color: #9ccaaa;
+}
 [data-theme="light"] .key {
+  --green: #166534;
+  background: var(--selected);
+  color: var(--text);
   border-color: var(--green);
 }
 @media (hover: hover) and (pointer: fine){
@@ -1780,11 +1781,7 @@ img:is([src^="/products/"], [src^="/platforms/"][src$=".webp"], [src^="/board-"]
 .study-page {
   width: min(92%, 66rem);
   margin: 0 auto;
-  padding: clamp(6rem, 10vw, 10rem) 0;
-}
-.study h1 {
-  font-size: clamp(2.65rem, 7vw, 6rem);
-  margin: 1rem 0;
+  padding: clamp(2rem, 4vw, 4rem) 0;
 }
 .study h2 {
   font-size: clamp(1.6rem, 4vw, 2.6rem);
@@ -1883,7 +1880,6 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
 }
 
 .unified {padding-block:42px 72px;overflow-wrap:anywhere}
-.unified h1{font-size:clamp(36px,5vw,68px);letter-spacing:-.05em;line-height:1.08;margin:22px 0}
 .unified h2,.unified h3{margin:24px 0 12px;font-size:22px;line-height:1.25}
 .unified p{color:var(--dim);line-height:1.55;max-width:75ch;margin-bottom:18px}
 @media (hover: hover) and (pointer: fine){

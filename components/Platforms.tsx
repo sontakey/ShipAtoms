@@ -1,5 +1,5 @@
 import { PlatformArt } from "./PlatformArt";
-import { Scene } from "@/components/Scene";
+import { PageHero } from "@/components/PageKit";
 import { products as devices } from "@/lib/bench";
 import { base } from "@/lib";
 import { projects, projectCard } from "@/lib/catalog";
@@ -283,19 +283,19 @@ export function Platforms({ slug }: { slug?: string }) {
             </a>
             <a href="/software">Software and firmware</a>
           </div>
-          <h1>
-            <Scene eager variant="banner" art="platforms">
-              {item?.name || "Hardware platforms"}
-            </Scene>
-          </h1>
-          <p>
-            {item?.summary ||
+          <PageHero
+            art="platforms"
+            summary={
+              item?.summary ||
               "Compare " +
                 platforms.reduce((n, p) => n + p.boards.length, 0) +
                 " boards and modules across " +
                 platforms.length +
-                " platforms. Start with a task, compare the hardware and find a project you can test on the bench."}
-          </p>
+                " platforms. Start with a task, compare the hardware and find a project you can test on the bench."
+            }
+          >
+            {item?.name || "Hardware platforms"}
+          </PageHero>
           <div className="pills">
             <a href={"/build-planner" + (item ? "?platform=" + item.slug : "")}>
               Plan a build →
@@ -316,7 +316,6 @@ export function Platforms({ slug }: { slug?: string }) {
             )}
           </div>
         </div>
-
       </div>
       {item && guide ? (
         <>

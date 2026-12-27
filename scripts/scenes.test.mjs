@@ -111,6 +111,41 @@ try {
       "passed, results:",
       await page.locator(".uCard").count(),
     );
+    await search.fill("zz-no-matching-entry-zz");
+    await page.locator(".no-matches").waitFor();
+    await page.getByRole("button", { name: "Clear all" }).click();
+    await page.locator(".uCard").first().waitFor();
+    // These colors must also apply on devices without hover.
+    await page.locator("header .theme").click();
+    for (const path of [
+      "/glossary/bits-to-atoms",
+      "/charts/heat-set-insert-dimensions",
+      "/compare/atopile-vs-tscircuit",
+      "/guides/prompt-to-pcb",
+      "/tools/fab-estimator",
+    ]) {
+      await page.goto(path);
+      const panel = await page.locator("#key-facts").evaluate((el) => {
+        const style = getComputedStyle(el);
+        const luminance = (rgb) => {
+          const [r, g, b] = rgb.match(/\d+/g).map((value) => {
+            const c = Number(value) / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const background = luminance(style.backgroundColor);
+        return Array.from(
+          el.querySelectorAll("small,b,span,a"),
+          (node) =>
+            (background + 0.05) /
+            (luminance(getComputedStyle(node).color) + 0.05),
+        );
+      });
+      assert.ok(panel.length && Math.min(...panel) >= 4.5, path + " " + panel);
+    }
+    assert.equal((await page.goto("/missing-page-for-test")).status(), 404);
+    await page.locator("main a[href='/guides']").first().waitFor();
     await page.close();
   }
   const audit = await browser.newPage({ baseURL });
@@ -167,12 +202,12 @@ try {
       await audit.evaluate(() => document.fonts.ready);
       const issues = await audit.evaluate(() => {
         const issues = [];
-        const title = document.querySelector("h1 .scene-banner");
+        const title = document.querySelector(".page-hero");
         if (title) {
           const rect = title.getBoundingClientRect();
           // The background can bleed beyond the frame. Measure the actual text.
           const range = document.createRange();
-          range.selectNodeContents(title);
+          range.selectNodeContents(title.querySelector("h1"));
           const text = range.getBoundingClientRect();
           if (
             rect.width < Math.min(270, innerWidth * 0.7) ||
@@ -192,7 +227,7 @@ try {
           title &&
           intro &&
           intro.getBoundingClientRect().top <
-            title.getBoundingClientRect().bottom
+            title.querySelector("h1").getBoundingClientRect().bottom
         )
           issues.push("intro sits beside title");
         if (

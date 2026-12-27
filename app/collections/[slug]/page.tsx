@@ -1,4 +1,4 @@
-import { Scene } from "@/components/Scene";
+import { PageHero } from "@/components/PageKit";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { Groups } from "@/components/Connections";
@@ -24,12 +24,9 @@ export default async function Collection({ params }: Props) {
         {slug === "microduck" && (
           <a href="/microduck"> · Play with Microduck in 3D</a>
         )}
-        <h1>
-          <Scene eager variant="banner" art={"collections"}>
-            {h.name}
-          </Scene>
-        </h1>
-        <p>{h.summary}</p>
+        <PageHero art={"collections"} summary={h.summary}>
+          {h.name}
+        </PageHero>
         <h2>Where to start</h2>
         <p>{h.guide}</p>
         <div className="uLinks">

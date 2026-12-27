@@ -35,7 +35,7 @@ async function run(width) {
     if (initial) assert.equal(state.first, theme);
     assert.deepEqual(state, {
       first: state.first, theme, scheme: theme, meta: theme,
-      color: theme === "light" ? "#f8faf8" : "#050505", choice: stored,
+      color: theme === "light" ? "#f8faf8" : "#000000", choice: stored,
     });
     console.log(width, page.url(), theme, stored);
   }

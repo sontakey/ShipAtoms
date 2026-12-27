@@ -1,4 +1,5 @@
 "use client";
+import { SearchField, NoMatches } from "@/components/PageKit";
 import { recordEvent } from "./Events";
 import type { Card } from "@/lib/catalog";
 import { ranked, sorts } from "@/lib/ranking";
@@ -100,10 +101,8 @@ export default function Finder({
   return (
     <>
       <div className="filters">
-        <input
+        <SearchField
           id="search"
-          type="search"
-          aria-label="Search catalog"
           placeholder="Search projects, tools, MCPs…"
           value={q}
           onChange={(e) => {
@@ -136,6 +135,7 @@ export default function Finder({
           Reset filters
         </button>
       </div>
+      {!list.length && <NoMatches />}
       <Cards items={list.slice(0, n)} priorityRow={priorityRow} />
       {n < list.length && (
         <button className="btn mt-8" onClick={() => more(n + 24)}>

@@ -1,4 +1,4 @@
-import { Scene } from "@/components/Scene";
+import { ShelfHeading } from "@/components/PageKit";
 import Subscribe from "@/components/Subscribe";
 import { Spotlight } from "@/components/Spotlight";
 import { HomeLibrary } from "@/components/Rotation";
@@ -27,16 +27,16 @@ export default function Home() {
       <Schema path="/" />
       <Hero />
       <div className="wrap">
-        <section className="shelf" id="projects"><a href="/catalog">Explore the unified catalog</a> · <a href="/microduck">Play with Microduck in 3D</a>
-          <div className="shelftop scene-shelf">
-            <Scene variant="backdrop" art="featured-projects" />
-            <h2>
-              Project library <small>{all.length}</small>
-            </h2>
-            <a href="/directory">
-              View directory <Arrow />
-            </a>
-          </div>
+        <section className="shelf" id="projects">
+          <a href="/catalog">Explore the unified catalog</a> ·{" "}
+          <a href="/microduck">Play with Microduck in 3D</a>
+          <ShelfHeading
+            art="featured-projects"
+            href="/directory"
+            action="View directory"
+          >
+            Project library <small>{all.length}</small>
+          </ShelfHeading>
           <Spotlight items={all} />
           <HomeLibrary
             previews={sorts.map((s) => ranked(all, s).slice(0, 3))}
@@ -66,45 +66,46 @@ export default function Home() {
         <PlatformShelf />
         <section className="shelf">
           <a href="/showcase" className="sa-callout">
-            <div><small className="mono">HARDWARE STUDIO / 01 — 11</small>
-              <h2>Meet StackChan <Arrow /></h2>
-              <p>Inspect the servo bracket, plan a build and explore ten more devices.</p>
+            <div>
+              <small className="mono">HARDWARE STUDIO / 01 — 11</small>
+              <h2>
+                Meet StackChan <Arrow />
+              </h2>
+              <p>
+                Inspect the servo bracket, plan a build and explore ten more
+                devices.
+              </p>
             </div>
-            <img width="240" style={{maxWidth:"34%"}} src="/products/m5stack-stackchan.webp" loading="lazy" alt="StackChan"/>
+            <img
+              width="240"
+              style={{ maxWidth: "34%" }}
+              src="/products/m5stack-stackchan.webp"
+              loading="lazy"
+              alt="StackChan"
+            />
           </a>
         </section>
         <Pipeline steps={pipeline} />
         <Subscribe source="content" />
         <section id="pillars" className="shelf">
-          <div className="shelftop">
-            <h2>
-              From a circuit
-              <br />
-              to a finished part
-            </h2>
-            <a href="/directory">
-              Directory <Arrow />
-            </a>
-          </div>
+          <ShelfHeading href="/directory" action="Directory">
+            From a circuit
+            <br />
+            to a finished part
+          </ShelfHeading>
           <p>Start with the part of the build you’re working on.</p>
           <Features />
         </section>
         <section id="tools" className="shelf">
-          <div className="shelftop">
-            <h2>Hardware tools</h2>
-            <a href="/tools">
-              All tools <Arrow />
-            </a>
-          </div>
+          <ShelfHeading href="/tools" action="All tools">
+            Hardware tools
+          </ShelfHeading>
           <Features tools />
         </section>
         <section className="shelf" id="workspaces">
-          <div className="shelftop">
-            <h2>Design workspaces</h2>
-            <a href="/vibe-manufacturing">
-              Explore all <Arrow />
-            </a>
-          </div>
+          <ShelfHeading href="/vibe-manufacturing" action="Explore all">
+            Design workspaces
+          </ShelfHeading>
           <div className="studio-split">
             <div>
               <h3>Start with a design file.</h3>

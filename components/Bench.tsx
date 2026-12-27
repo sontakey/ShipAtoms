@@ -1,3 +1,4 @@
+import { DetailIntro, PageHero, Breadcrumb, Facts } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import Studio from "./Studio";
@@ -19,7 +20,7 @@ import {
 } from "@/lib/bench";
 import projects from "@/data/projects.json";
 import { platforms } from "@/lib/platforms";
-import Directory, { BenchCard } from "./BenchDirectory";
+import Directory, { BenchGrid } from "./BenchDirectory";
 import { Schema } from "./Schema";
 import "./bench.css";
 export type Params = { params: Promise<{ slug: string }> };
@@ -83,39 +84,36 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
           },
         ]}
       />
-      <nav>
-        <a href="/">Home</a> / {title}
-      </nav>
-      <h1>
-        <Scene
-          eager
-          variant="banner"
-          art={hardware ? "devices" : "featured-software"}
-        >
-          {title}
-        </Scene>
-      </h1>
+      <Breadcrumb>{title}</Breadcrumb>
+      <PageHero
+        art={hardware ? "devices" : "featured-software"}
+        summary={
+          hardware ? (
+            <>
+              A curated catalog of {products.length} popular hackable boards and
+              modules verified against published board records. Compare two to
+              four products for vibe coding with hardware. This is a selection,
+              not every SKU ever sold. Explore{" "}
+              <a href="/software">software and firmware</a>.
+            </>
+          ) : (
+            <>
+              {software.length} GitHub repositories for{" "}
+              <a href="/products">hardware products</a>, checked December 26,
+              2026. Includes host tools, libraries and firmware. Existing
+              projects open in the project library.
+            </>
+          )
+        }
+      >
+        {title}
+      </PageHero>
       {hardware && (
         <>
           <a href="/showcase">Explore the hardware studio</a> ·{" "}
         </>
       )}
       <a href="/catalog">Search the unified catalog</a>
-      {hardware ? (
-        <p>
-          A curated catalog of {products.length} popular hackable boards and
-          modules verified against published board records. Compare two to four
-          products for vibe coding with hardware. This is a selection, not every
-          SKU ever sold. Explore <a href="/software">software and firmware</a>.
-        </p>
-      ) : (
-        <p>
-          {software.length} GitHub repositories for{" "}
-          <a href="/products">hardware products</a>, checked December 26, 2026.
-          Includes host tools, libraries and firmware. Existing projects open in
-          the project library.
-        </p>
-      )}
       <Directory
         rows={rows}
         labels={hardware ? Object.values(specs) : undefined}
@@ -133,13 +131,7 @@ function Cards({
   return items.length ? (
     <section>
       <h2>{title}</h2>
-      <div className="bc-grid">
-        {items.map((item, position) => (
-          <article key={item.href}>
-            <BenchCard item={item} position={position} />
-          </article>
-        ))}
-      </div>
+      <BenchGrid items={items} />
     </section>
   ) : null;
 }
@@ -163,6 +155,7 @@ export function ProductPage({ p }: { p: Product }) {
   const model = exhibitIndex(p.slug),
     exhibit = exhibits[model];
   const path = productPath(p),
+    specValues = values(p),
     src = p.image.path,
     im = p.image,
     platform = platforms.find((x) => x.slug === p.platformSlug);
@@ -181,7 +174,7 @@ export function ProductPage({ p }: { p: Product }) {
             additionalProperty: Object.values(specs).map((name, i) => ({
               "@type": "PropertyValue",
               name,
-              value: values(p)[i],
+              value: specValues[i],
             })),
           },
           {
@@ -200,9 +193,7 @@ export function ProductPage({ p }: { p: Product }) {
           },
         ]}
       />
-      <nav>
-        <a href="/">Home</a> / <a href="/products">Products</a> / {p.name}
-      </nav>
+      <Breadcrumb parent={["/products", "Products"]}>{p.name}</Breadcrumb>
       <div
         className={
           p.collection === "microduck"
@@ -212,22 +203,27 @@ export function ProductPage({ p }: { p: Product }) {
               : "bc-hero"
         }
       >
-        <div>
-          <small>
-            {platform ? (
-              <a href={"/platforms/" + p.platformSlug}>{p.brand}</a>
-            ) : (
-              p.brand
-            )}{" "}
-            / {p.category}
-          </small>
-          <h1>{p.name}</h1>
-          <p>{p.summary}</p>
+        <DetailIntro
+          title={p.name}
+          summary={p.summary}
+          context={
+            <small>
+              {platform ? (
+                <a href={"/platforms/" + p.platformSlug}>{p.brand}</a>
+              ) : (
+                p.brand
+              )}{" "}
+              / {p.category}
+            </small>
+          }
+        >
           <div className="pills">
             {p.collection === "microduck" && (
               <a href="/microduck">Microduck in 3D</a>
             )}
-            {p.docsUrl === p.officialUrl && <a href={p.docsUrl}>Technical reference</a>}
+            {p.docsUrl === p.officialUrl && (
+              <a href={p.docsUrl}>Technical reference</a>
+            )}
             {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
             {p.docsUrl !== p.officialUrl && (
               <a href={p.docsUrl}>Documentation</a>
@@ -248,7 +244,7 @@ export function ProductPage({ p }: { p: Product }) {
               Compare {p.collection === "microduck" ? "robots" : "board"}
             </a>
           </div>
-        </div>
+        </DetailIntro>
         <figure>
           {exhibit ? (
             <Studio product={model} />
@@ -264,12 +260,7 @@ export function ProductPage({ p }: { p: Product }) {
             </Scene>
           )}
           <figcaption>
-            <a
-              href={im.sourceUrl}
-            >
-              {im.author}
-            </a>{" "}
-            ·{" "}
+            <a href={im.sourceUrl}>{im.author}</a> ·{" "}
             {im.licenseUrl ? (
               <a href={im.licenseUrl}>{im.license}</a>
             ) : (
@@ -344,19 +335,14 @@ export function ProductPage({ p }: { p: Product }) {
         {p.referenceNote ||
           "Check the model and PCB revision against the linked documentation before wiring."}
       </p>
-      <table>
-        <tbody>
-          {Object.values(specs).map(
-            (k, i) =>
-              values(p)[i] !== "Unverified" && (
-                <tr key={k}>
-                  <th>{k}</th>
-                  <td>{values(p)[i]}</td>
-                </tr>
-              ),
-          )}
-        </tbody>
-      </table>
+      <Facts
+        rows={Object.values(specs).flatMap((key, i) => {
+          const value = specValues[i];
+          return value === "Unverified"
+            ? []
+            : [[key, value] as [string, string]];
+        })}
+      />
       <h2>Vibe coding notes</h2>
       <p>{p.vibeCodingNotes}</p>
       <p>{p.knownGotchas}</p>
@@ -422,18 +408,13 @@ export function RepoPage({ s }: { s: Repo }) {
           },
         ]}
       />
-      <nav>
-        <a href="/">Home</a> / <a href="/software">Software</a> / {s.repo}
-      </nav>
+      <Breadcrumb parent={["/software", "Software"]}>{s.repo}</Breadcrumb>
       <small>
         {s.category} / {s.archived ? "Archived" : "GitHub"}
       </small>
-      <h1>
-        <Scene eager variant="banner" art={sceneFor("/software/" + s.repo)}>
-          {s.repo}
-        </Scene>
-      </h1>
-      <p>{s.description}</p>
+      <PageHero art={sceneFor("/software/" + s.repo)} summary={s.description}>
+        {s.repo}
+      </PageHero>
       <div className="pills">
         <a href={s.url}>Source on GitHub</a>
         <a href={s.url + "#readme"}>Readme</a>
@@ -443,23 +424,16 @@ export function RepoPage({ s }: { s: Repo }) {
       </div>
       <h2>Repository snapshot</h2>
       <small>Checked {s.verifiedDate}</small>
-      <table>
-        <tbody>
-          {Object.entries({
-            Stars: s.stars,
-            Forks: s.forks ?? "Unverified",
-            Language: s.language,
-            License: s.license,
-            "Last push": s.pushedAt.slice(0, 10) || "Unverified",
-            Topics: s.topics.join(", ") || "None listed",
-          }).map(([k, v]) => (
-            <tr key={k}>
-              <th>{k}</th>
-              <td>{v}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Facts
+        rows={Object.entries({
+          Stars: s.stars,
+          Forks: s.forks ?? "Unverified",
+          Language: s.language,
+          License: s.license,
+          "Last push": s.pushedAt.slice(0, 10) || "Unverified",
+          Topics: s.topics.join(", ") || "None listed",
+        })}
+      />
       <h2>Using {s.repo.split("/")[1]}</h2>
       <p>{s.usage}</p>
       {s.compatibilityNote && <p>{s.compatibilityNote}</p>}

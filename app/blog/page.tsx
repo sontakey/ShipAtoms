@@ -1,4 +1,4 @@
-import { Scene } from "@/components/Scene";
+import { PageHero, LinkSection } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
 import { posts } from "@/lib/blog";
 import { downloads } from "@/lib/blog/downloads";
@@ -36,16 +36,25 @@ export default function Blog() {
         <div className="eyebrow">
           ShipAtoms / Blog <a href="/blog/rss.xml">RSS feed</a>
         </div>
-        <h1><Scene eager variant="banner" art="featured-blog">Field notes</Scene></h1>
-        <p>Vibe manufacturing, from a first circuit to a part that fits.</p>
+        <PageHero
+          art="featured-blog"
+          summary={
+            <> Vibe manufacturing, from a first circuit to a part that fits. </>
+          }
+        >
+          Field notes
+        </PageHero>
       </div>
       <BlogFilter topics={posts.map((p) => p.topic)}>
         {posts.map((p, i) => (
           <BlogCard key={p.id} p={p} priority={!i} />
         ))}
       </BlogFilter>
-      <section className="related" id="downloads">
-        <h2 id="workshop-files">Workshop downloads</h2>
+      <LinkSection
+        id="downloads"
+        headingId="workshop-files"
+        title="Workshop downloads"
+      >
         <p>
           Keep a copy with your design files. Catalog downloads include the
           counting method and snapshot date.
@@ -62,7 +71,7 @@ export default function Blog() {
             {d.name} <span>{d.format} ↓</span>
           </a>
         ))}
-      </section>
+      </LinkSection>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/PageKit";
 import { sdkByProject, software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
 import { profiles } from "@/lib/profiles";
@@ -8,9 +9,7 @@ import { index } from "@/lib";
 type Project = (typeof projects)[number];
 export function Trail({ section, name }: { section: string; name: string }) {
   return (
-    <nav className="trail" aria-label="Breadcrumb">
-      <a href="/">Home</a> / <a href={"/" + section}>{section}</a> / {name}
-    </nav>
+    <Breadcrumb parent={["/" + section, section]}>{name}</Breadcrumb>
   );
 }
 export function Contents({ items }: { items: string[][] }) {

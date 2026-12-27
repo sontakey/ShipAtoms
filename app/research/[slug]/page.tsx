@@ -1,5 +1,5 @@
-import { Scene } from "@/components/Scene";
-import {Connections} from "@/components/Connections"
+import { PageHero } from "@/components/PageKit";
+import { Connections } from "@/components/Connections";
 import records from "@/data/research.json";
 import { base, pageInfo } from "@/lib";
 import { projects } from "@/lib/catalog";
@@ -43,8 +43,9 @@ export default async function Entry({ params }: Props) {
       <small>
         <a href="/research">Research</a> / {r.topic} / {r.kind}
       </small>
-      <h1><Scene eager variant="banner" art="research">{r.name}</Scene></h1>
-      <p>{r.summary}</p>
+      <PageHero art="research" summary={r.summary}>
+        {r.name}
+      </PageHero>
       <small>First posted on arXiv · {r.date}</small>
       <p>{r.authors.join(", ")}</p>
       <section>
@@ -135,6 +136,7 @@ export default async function Entry({ params }: Props) {
           Missing terms give no permission to redistribute.
         </p>
       </section>
-    <Connections href={path}/></article>
+      <Connections href={path} />
+    </article>
   );
 }

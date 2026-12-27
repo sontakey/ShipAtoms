@@ -1,4 +1,5 @@
 "use client";
+import { SearchField, NoMatches } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
@@ -63,6 +64,31 @@ export function BenchCard({
     </a>
   );
 }
+export function BenchGrid({
+  items,
+  priority = false,
+  actions,
+}: {
+  items: Card[];
+  priority?: boolean;
+  actions?: (item: Card) => React.ReactNode;
+}) {
+  return (
+    <div className="bc-grid">
+      {items.map((item, position) => (
+        <article key={item.href}>
+          <BenchCard
+            item={item}
+            position={position}
+            priority={priority && position < 4}
+          />
+          {actions?.(item)}
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export default function Directory({
   rows,
   labels,
@@ -120,9 +146,7 @@ export default function Directory({
   return (
     <>
       <div className="bc-filters">
-        <input
-          type="search"
-          aria-label="Search catalog"
+        <SearchField
           placeholder={
             labels ? "Search boards or chips" : "Search repositories"
           }
@@ -216,28 +240,28 @@ export default function Directory({
           <a href="#comparison">View comparison ({ids.length})</a>
         )}
       </div>
-      <div className="bc-grid">
-        {results.map((r, i) => (
-          <article key={r.href}>
-            <BenchCard item={r} position={i} priority={i < 4} />
-            {r.slug && (
-              <button
-                aria-pressed={ids.includes(r.slug)}
-                disabled={ids.length === 4 && !ids.includes(r.slug)}
-                onClick={() =>
-                  update(
-                    ids.includes(r.slug!)
-                      ? ids.filter((x) => x !== r.slug)
-                      : [...ids, r.slug!],
-                  )
-                }
-              >
-                {ids.includes(r.slug) ? "Remove from comparison" : "+ Compare"}
-              </button>
-            )}
-          </article>
-        ))}
-      </div>
+      {!results.length && <NoMatches />}
+      <BenchGrid
+        items={results}
+        priority
+        actions={(r) =>
+          r.slug && (
+            <button
+              aria-pressed={ids.includes(r.slug)}
+              disabled={ids.length === 4 && !ids.includes(r.slug)}
+              onClick={() =>
+                update(
+                  ids.includes(r.slug!)
+                    ? ids.filter((x) => x !== r.slug)
+                    : [...ids, r.slug!],
+                )
+              }
+            >
+              {ids.includes(r.slug) ? "Remove from comparison" : "+ Compare"}
+            </button>
+          )
+        }
+      />
     </>
   );
 }

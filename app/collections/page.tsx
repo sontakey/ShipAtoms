@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibits } from "@/lib/showcases";
@@ -11,11 +12,12 @@ export default function Collections() {
       <Schema path={"/collections"} />
       <div className="wrap unified">
         <a href="/catalog">Unified catalog</a>
-        <h1>
-          <Scene eager variant="banner" art="featured-collections">
-            Device collections
-          </Scene>
-        </h1>
+        <PageHero
+          art="featured-collections"
+          summary="Start with a device, then follow its firmware, examples and community builds."
+        >
+          Device collections
+        </PageHero>
         <a href="/showcase">Hardware studio · 11 devices</a>
         <div className="uLinks">
           {exhibits.map((e) => (

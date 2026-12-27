@@ -1,4 +1,4 @@
-import { Scene } from "@/components/Scene";
+import { PageHero } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
 import { Schema } from "@/components/Schema";
 import { Featured } from "@/components/Featured";
@@ -18,13 +18,20 @@ export default function Badges() {
         ]}
       />
       <small>Maintainer resources</small>
-      <h1><Scene eager variant="banner" art="projects">Project badges</Scene></h1>
-      <p>
-        Find your build in the <a href="/directory">hardware directory</a>. Open
-        “Featured on ShipAtoms” near the end of its project page and choose a
-        background that suits your README. Copy Markdown for GitHub or HTML for
-        your site.
-      </p>
+      <PageHero
+        art="projects"
+        summary={
+          <>
+            {" "}
+            Find your build in the <a href="/directory">hardware directory</a>.
+            Open “Featured on ShipAtoms” near the end of its project page and
+            choose a background that suits your README. Copy Markdown for GitHub
+            or HTML for your site.{" "}
+          </>
+        }
+      >
+        Project badges
+      </PageHero>
       <p>
         Each badge links back to that project’s record. A listing indicates
         inclusion in the catalog. It carries no safety certification or

@@ -1,4 +1,4 @@
-import { Scene } from "@/components/Scene";
+import { PageHero } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
 import { fields, files, rows, verified } from "@/lib/public-catalog";
 import { projects } from "@/lib/catalog";
@@ -28,14 +28,21 @@ export default function Data() {
         ]}
       />
       <small>Catalog snapshot / {verified}</small>
-      <h1><Scene eager variant="banner" art="devices-alt">Hardware catalog data</Scene></h1>
-      <p>
-        {rows.length} of {projects.length} projects have matching public
-        repository revisions and original ShipAtoms profiles. For{" "}
-        {rows.filter((r) => r.designChecked).length} of those projects we also
-        checked a license file and a design file at that revision. “Not stated”
-        gives no permission to reuse a project.
-      </p>
+      <PageHero
+        art="devices-alt"
+        summary={
+          <>
+            {" "}
+            {rows.length} of {projects.length} projects have matching public
+            repository revisions and original ShipAtoms profiles. For{" "}
+            {rows.filter((r) => r.designChecked).length} of those projects we
+            also checked a license file and a design file at that revision. “Not
+            stated” gives no permission to reuse a project.{" "}
+          </>
+        }
+      >
+        Hardware catalog data
+      </PageHero>
       <p>
         Download <a href="/products">products</a> and{" "}
         <a href="/software">software</a> separately. Photo rights remain with

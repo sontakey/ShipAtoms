@@ -1,3 +1,4 @@
+import { ShelfHeading } from "@/components/PageKit";
 import { PlatformArt } from "./PlatformArt";
 import { platforms } from "@/lib/platforms";
 import { platformsFor } from "@/lib/membership";
@@ -16,12 +17,13 @@ const suggestions: Record<string, string> = {
 export function PlatformShelf() {
   return (
     <section className="shelf" aria-labelledby="platform-heading">
-      <div className="shelftop">
-        <h2 id="platform-heading">Build by platform</h2>
-        <a href="/platforms">
-          Compare boards <Arrow />
-        </a>
-      </div>
+      <ShelfHeading
+        id="platform-heading"
+        href="/platforms"
+        action="Compare boards"
+      >
+        Build by platform
+      </ShelfHeading>
       <div className={styles.grid}>
         {platforms.map((p, i) => (
           <a key={p.slug} className={styles.item} href={"/platforms/" + p.slug}>

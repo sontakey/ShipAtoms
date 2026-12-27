@@ -1,5 +1,6 @@
+import { DetailIntro } from "@/components/PageKit";
 import { Scene } from "@/components/Scene";
-import {Connections} from "@/components/Connections"
+import { Connections } from "@/components/Connections";
 import { Photo } from "@/components/Photo";
 import { Logo } from "@/components/Logo";
 import { base, pageInfo } from "@/lib";
@@ -227,12 +228,15 @@ export default async function Page({ params }: Props) {
       <Schema path={p.href} objects={[schema, faq]} />
       <article>
         <div className="journal-lead">
-          <div>
-            <div className="eyebrow">
-              <a href="/blog">Field notes</a> / {p.topic}
-            </div>
-            <h1>{p.title}</h1>
-            <p>{p.intro}</p>
+          <DetailIntro
+            title={p.title}
+            summary={p.intro}
+            context={
+              <div className="eyebrow">
+                <a href="/blog">Field notes</a> / {p.topic}
+              </div>
+            }
+          >
             <div className="journal-byline">
               <a href="/about">{byline}</a> ·{" "}
               <time dateTime={date}>
@@ -245,7 +249,7 @@ export default async function Page({ params }: Props) {
               </time>{" "}
               · <a href={p.md}>Markdown ↓</a>
             </div>
-          </div>
+          </DetailIntro>
           <Scene variant="frame" eager art={p.art} />
         </div>
         <div className="journal-body">
@@ -324,7 +328,8 @@ export default async function Page({ params }: Props) {
             />
           </div>
         </div>
-      </article><Connections href={"/blog/"+p.slug}/>
+      </article>
+      <Connections href={"/blog/" + p.slug} />
       <section className="journal-related" id="related">
         <h2 id="further-reading">Related field notes</h2>
         <div className="journal-grid">

@@ -279,9 +279,6 @@
   width: 125px;
   height: 125px;
 }
-.creator h1 {
-  margin: 12px 0;
-}
 .creator p,
 .profileText p + p,
 .profileText .bench + p,
@@ -345,10 +342,6 @@
 .makers .mapTitle {
   display: block;
   padding: 24px 0;
-}
-.makers .mapTitle h1 {
-  font-size: clamp(38px, 5vw, 68px);
-  margin: 0;
 }
 .creator > div:last-child {
   min-width: 0;
