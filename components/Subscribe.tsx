@@ -3,9 +3,11 @@ import { Arrow } from "./Arrow";
 import Signup, { Prompts } from "./Signup";
 export default function Subscribe({
   source,
+  closing = false,
   topic = "hardware",
 }: {
   source: string;
+  closing?: boolean;
   topic?: string;
 }) {
   const legacy =
@@ -30,7 +32,7 @@ export default function Subscribe({
     );
   return (
     <>
-      <Signup source={source} legacy={legacy} mock={local} />
+      <Signup closing={closing} source={source} legacy={legacy} mock={local} />
       {source === "footer" &&
         ready &&
         process.env.NEWSLETTER_PROMPTS === "1" && <Prompts mock={local} />}

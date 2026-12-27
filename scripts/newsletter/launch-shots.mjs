@@ -63,6 +63,17 @@ try {
             .locator(".issue section a")
             .evaluateAll((as) => as.map((a) => a.href)))
             assert.equal((await page.request.get(href)).status(), 200, href);
+        if (name === "newsletter") {
+          assert(
+            await page
+              .locator('[data-source="hero"] button')
+              .evaluate(
+                (el) => el.getBoundingClientRect().bottom <= innerHeight,
+              ),
+            "Hero signup should fit in the first viewport",
+          );
+          await shot("hero");
+        }
         await shot(name, true);
       }
       await page.goto(base);

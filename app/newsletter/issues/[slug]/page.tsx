@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
           <p>{body}</p>
         </section>
       ))}
-      <Subscribe source="article" />
+      <Subscribe source="article" closing />
     </article>
   );
 }

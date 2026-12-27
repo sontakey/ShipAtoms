@@ -1,19 +1,18 @@
 import { issues, issuePath } from "@/lib/newsletter/issues";
 import { Arrow } from "@/components/Arrow";
 
+const first = "2026-12-27-field-notes-01";
 export function Cover({ slug }: { slug: string }) {
   return (
     <div className="nl-cover">
       <img
         loading="lazy"
-        alt=""
-        width="420"
-        height="300"
-        src={
-          slug === "2026-12-27-field-notes-01"
-            ? "/products/m5stack-stackchan.webp"
-            : "/images/newsletter/newsletter-bg-modal.webp"
+        alt={
+          slug === first ? "M5Stack StackChan on a miniature display stage" : ""
         }
+        width="1200"
+        height="900"
+        src={`/images/newsletter/${slug === first ? "cover" : "stage"}.webp`}
       />
     </div>
   );
@@ -33,5 +32,65 @@ export function Preview({ issue }: { issue: (typeof issues)[number] }) {
         </strong>
       </div>
     </a>
+  );
+}
+export function Picks({ slug }: { slug: string }) {
+  if (slug !== first) return null;
+  return (
+    <div className="nl-picks">
+      <a href="/projects/openai--openai-live-esp32">
+        <img
+          loading="lazy"
+          src="/images/newsletter/feature-robots.webp"
+          width="400"
+          height="400"
+          alt=""
+        />
+        <div>
+          <small>Voice interface</small>
+          <h3>OpenAI Live for ESP32</h3>
+          <p>Pair spoken replies with live captions on a tiny screen.</p>
+          <strong>
+            Explore project <Arrow />
+          </strong>
+        </div>
+      </a>
+      <a href="/products/seeed-studio-xiao-esp32s3">
+        <img
+          loading="lazy"
+          src="/products/seeed-studio-xiao-esp32s3.webp"
+          width="400"
+          height="400"
+          alt=""
+        />
+        <div>
+          <small>Development board</small>
+          <h3>Seeed Studio XIAO ESP32S3</h3>
+          <p>Check the pins and memory before shrinking your case.</p>
+          <strong>
+            View board <Arrow />
+          </strong>
+        </div>
+      </a>
+    </div>
+  );
+}
+export function ArchiveList() {
+  const past = issues.slice(1);
+  return (
+    <div className="nl-index">
+      {(past.length ? past : issues).map((issue) => (
+        <a href={issuePath(issue.slug)} key={issue.slug}>
+          <Cover slug={issue.slug} />
+          <div>
+            <small>
+              Issue {issue.number} / {issue.date}
+            </small>
+            <h3>{issue.title}</h3>
+          </div>
+          <Arrow />
+        </a>
+      ))}
+    </div>
   );
 }

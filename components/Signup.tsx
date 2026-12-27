@@ -18,10 +18,12 @@ type Widget = {
 };
 export default function Signup({
   source,
+  closing = false,
   legacy = false,
   mock = false,
 }: {
   source: string;
+  closing?: boolean;
   legacy?: boolean;
   mock?: boolean;
 }) {
@@ -84,56 +86,89 @@ export default function Signup({
   const hero = source === "hero";
   const prompt = ["timer", "scroll", "mobile", "exit"].includes(source);
   const Heading = hero ? "h1" : prompt ? "h2" : "h3";
+  const footer = source === "footer";
+  const scene = hero
+    ? "hero"
+    : prompt
+      ? "modal"
+      : closing
+        ? "closing"
+        : footer
+          ? "inline"
+          : source === "article"
+            ? "feature-blog"
+            : "feature-hero";
+  const headline = hero
+    ? "The week’s best vibe-manufacturing projects."
+    : prompt
+      ? "What will you build next?"
+      : closing
+        ? "Start Monday with a new build."
+        : footer
+          ? "A better way to find your next project."
+          : source === "article"
+            ? "From reading to building."
+            : "See what makers are shipping.";
+  const description = hero
+    ? "Find a build worth trying, see which parts you’ll need and go straight to the source files."
+    : prompt
+      ? "Get the week’s top vibe-manufacturing projects in one short email."
+      : closing
+        ? "Join Field Notes for the week’s best builds, from the first line of firmware to the final enclosure."
+        : footer
+          ? "Every Monday, we pick the best vibe-manufacturing projects and show you how to build them."
+          : source === "article"
+            ? "Get a weekly project shortlist with the boards, files and bench tests behind each build."
+            : "Discover the week’s standout hardware projects and the design files you can use in your own build.";
   return (
-    <aside ref={card} className="subscribe" data-source={source}>
-      <div className="nl-picture">
-        <img
-          alt=""
-          className="nl-art"
-          width="500"
-          height="460"
-          loading={hero || prompt ? "eager" : "lazy"}
-          src="/images/newsletter/letter.webp"
-          srcSet="/images/newsletter/letter-small.webp 320w, /images/newsletter/letter.webp 500w"
-          sizes={
-            hero
-              ? "(max-width: 760px) 260px, 500px"
-              : prompt
-                ? "320px"
-                : "190px"
-          }
-        />
-      </div>
+    <aside
+      ref={card}
+      className="subscribe"
+      data-source={source}
+      data-scene={scene}
+    >
+      {hero ? (
+        <div className="nl-picture" />
+      ) : (
+        <div className="nl-picture">
+          <img
+            alt=""
+            className="nl-art"
+            width={prompt ? 3 : 16}
+            height={prompt ? 4 : 9}
+            loading={prompt ? "eager" : "lazy"}
+            src={`/images/newsletter/${scene}.webp`}
+            srcSet={
+              scene.startsWith("feature")
+                ? undefined
+                : `/images/newsletter/${scene}-sm.webp 960w, /images/newsletter/${scene}.webp ${prompt ? 1080 : 2000}w`
+            }
+            sizes={prompt ? "480px" : "(max-width:760px) 760px, 1200px"}
+          />
+        </div>
+      )}
       <div className="nl-copy">
-        <small>{hero ? "ShipAtoms weekly" : "ShipAtoms / Field Notes"}</small>
+        <small>ShipAtoms / Field Notes</small>
         <Heading>
-          {done
-            ? legacy
-              ? "Request received"
-              : "Check your inbox"
-            : hero
-              ? "Field Notes"
-              : prompt
-                ? "What will you build next?"
-                : "Find your next build"}
+          {done ? (legacy ? "Request received" : "Check your inbox") : headline}
         </Heading>
         <p role="status">
           {done
             ? legacy
               ? "Thanks for signing up."
               : "Follow the link within 48 hours to get the project index. Already subscribed? You're all set."
-            : "Get the week’s top vibe-manufacturing projects, the parts they use and a test to try at your bench."}
+            : description}
         </p>
-        {!done && <div className="nl-time">Mondays around 9 AM CT</div>}
+        {!done && prompt && (
+          <ul className="nl-list">
+            <li>Parts lists and links to source files</li>
+            <li>One practical test to try at your bench</li>
+            <li>CSV project index and Markdown tool guide</li>
+          </ul>
+        )}
       </div>
       {!done && (
         <div className="nl-fields">
-          {prompt && (
-            <p className="nl-bonus">
-              Confirm your email to get the project index (CSV) and tool guide
-              (Markdown).
-            </p>
-          )}
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -198,7 +233,7 @@ export default function Signup({
               maxLength={254}
               aria-label="Email address"
               autoComplete="email"
-              placeholder={prompt ? "Your email" : "you@example.com"}
+              placeholder="Your email"
               aria-describedby={id}
               onFocus={() => {
                 if (!started) {
@@ -212,7 +247,7 @@ export default function Signup({
             </button>
             {challenge && <div ref={box} style={{ width: "100%" }} />}
           </form>
-          <p id={id}>Weekly Field Notes. Unsubscribe anytime.</p>
+          <p id={id}>Mondays around 9 AM CT. Unsubscribe anytime.</p>
           {error && <p role="alert">{error}</p>}
         </div>
       )}

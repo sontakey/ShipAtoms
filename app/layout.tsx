@@ -1,5 +1,4 @@
 import "./globals.css";
-import Subscribe from "@/components/Subscribe";
 import "./studio.css";
 import "./build.css";
 import "./newsletter.css";
@@ -105,7 +104,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body className={switzer.className + " " + plex.variable}>
         <Navigation />
         <Events />
-        <main>{children}<div className="wrap nl-tail"><Subscribe source="content"/></div></main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

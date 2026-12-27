@@ -1915,7 +1915,7 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
   .sa-callout:hover img { transform: translateY(-4px) rotate(-2deg); }
 }
 /* Field Notes */
-main:has(> :not(.nl-tail) .subscribe, .nl-page) .nl-tail,
+main:has(article .subscribe) + footer #newsletter,
 main:has(.nl-page,.notes) + footer #newsletter,
 .subscribe[data-source]::after {display:none}
 .notes {padding-block:clamp(40px,6vw,90px);max-width:1050px}
