@@ -1,3 +1,4 @@
+import { Featured } from "./Featured";
 import research from "@/data/research.json";
 import { posts } from "@/lib/blog";
 import { Photo } from "@/components/Photo";
@@ -667,6 +668,7 @@ export function Project({ slug }: { slug: string }) {
         </section>
       )}
       <Build p={p} />
+      <Featured url={base + path} />
       {research.some((r) => r.projects.includes(slug)) && (
         <section className="study">
           <h2>Related research</h2>

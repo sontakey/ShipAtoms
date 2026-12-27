@@ -123,6 +123,13 @@ export function furtherReading(path: string) {
 }
 export const pageSize = 60;
 export const pages = [
+  {
+    href: "/badges",
+    name: "Project badges",
+    summary:
+      "Copy a Featured on ShipAtoms badge for a project README or website.",
+    section: "badges",
+  },
   ...research.map((r) => ({
     href: "/research/" + r.slug,
     name: r.name + " · " + r.topic + " " + r.kind,

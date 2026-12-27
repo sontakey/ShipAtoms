@@ -35,6 +35,11 @@ const nav: Record<string, string[][]> = {
       "Papers, benchmarks, datasets and models for PCB design, analog circuits and editable CAD.",
       "research",
     ],
+    [
+      "Project badges",
+      "Copy a Featured on ShipAtoms badge for a project README or website.",
+      "badges",
+    ],
     ["Blog", "Field notes from the hardware bench", "blog"],
     [
       "Vibe manufacturing",
