@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
@@ -36,6 +37,8 @@ try {
     ["showcase-mobile", "/showcase", 390],
     ["stackchan", "/products/m5stack-stackchan", 1440],
     ["microduck", "/products/pollen-robotics-microduck", 1440],
+    ["open-duck-mini", "/products/open-duck-mini", 1440],
+    ["reachy-mini", "/products/pollen-robotics-reachy-mini", 1440],
     ["collection-microduck", "/collections/microduck", 1440],
   ]) {
     const page = await browser.newPage({
@@ -69,6 +72,46 @@ try {
       await page.waitForTimeout(500);
     };
     if (name === "microduck") await ready();
+    if (
+      ["open-duck-mini", "reachy-mini", "collection-microduck"].includes(name)
+    ) {
+      const cards = page.locator(".hw-view");
+      assert.equal(
+        await cards.count(),
+        name === "collection-microduck" ? 2 : 1,
+      );
+      for (const card of await cards.all()) {
+        await card.scrollIntoViewIfNeeded();
+        const reset = card.getByRole("button", { name: "Reset view" });
+        await reset.waitFor();
+        const canvas = card.locator("canvas");
+        await canvas.evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+        const pixels = async () =>
+          sharp(await canvas.screenshot({ animations: "disabled" }))
+            .resize(128, 128)
+            .raw()
+            .toBuffer();
+        await reset.press("Enter");
+        await page.waitForTimeout(500);
+        const initial = await pixels();
+        const difference = async () =>
+          (await pixels()).reduce(
+            (sum, v, i) => sum + Math.abs(v - initial[i]),
+            0,
+          ) / initial.length;
+        await canvas.press("ArrowRight");
+        await canvas.blur();
+        await page.waitForTimeout(300);
+        const rotated = await difference();
+        await reset.press("Enter");
+        await page.waitForTimeout(300);
+        const restored = await difference();
+        console.log(name, { rotated, restored });
+        assert.ok(rotated > 0.5 && restored < rotated * 0.05);
+      }
+    }
     await page.screenshot({
       path: dir + "/" + name + ".png",
       fullPage: true,

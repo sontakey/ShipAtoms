@@ -1922,8 +1922,8 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--art-collections) center / cover;
-  opacity: .095;
+  background: var(--hardware-wash);
+  opacity: .75;
   pointer-events: none;
 }
 .bc-hero.duckArt {
@@ -1932,7 +1932,7 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
   border: 1px solid var(--line);
 }
 .bc-hero.duckArt::before {
-  background-image: var(--art-devices);
+  background-image: var(--hardware-wash);
   opacity: .14;
 }
 .duckArt img { filter: drop-shadow(0 8px 6px #1435221f); }
@@ -1978,3 +1978,6 @@ main:has(.nl-page,.notes) + footer #newsletter,
 .notes h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.03em;line-height:1.15;margin:14px 0}
 .notes p:not(.subscribe p){font-size:clamp(17px,2vw,21px);line-height:1.55;max-width:62ch;color:var(--dim)}
 .notes section{padding:24px 0;border-bottom:1px solid var(--line)}
+
+:root { --hardware-wash: radial-gradient(ellipse at 65% 50%, #36b57726, transparent 72%); }
+.scene[data-art="abstract"][data-visible]::before { background: var(--hardware-wash); }

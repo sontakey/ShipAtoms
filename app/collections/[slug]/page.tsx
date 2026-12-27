@@ -1,3 +1,5 @@
+import { Family } from "@/app/microduck/Play";
+import "@/app/microduck/duck.css";
 import { Scene } from "@/components/Scene";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
@@ -25,7 +27,11 @@ export default async function Collection({ params }: Props) {
           <a href="/microduck"> · Play with Microduck in 3D</a>
         )}
         <h1>
-          <Scene eager variant="banner" art={"collections"}>
+          <Scene
+            eager
+            variant="banner"
+            art={slug === "microduck" ? "abstract" : "collections"}
+          >
             {h.name}
           </Scene>
         </h1>
@@ -37,6 +43,11 @@ export default async function Collection({ params }: Props) {
             Explore all {rows.length} in the catalog
           </a>
         </div>
+        {slug === "microduck" && (
+          <div className="mdHub">
+            <Family />
+          </div>
+        )}
         <Groups rows={rows} />
       </div>
     </>
