@@ -1,0 +1,6 @@
+Microduck Simulator by Pollen Robotics, Apache License 2.0
+https://huggingface.co/spaces/pollen-robotics/microduck-simulator/tree/a0d6bdcb515a73dbcae72ef6b5d281f18cf5da7d
+Unmodified app/public/robot/mjlab/microduck.glb and kinematics.json.
+ShipAtoms adapted app/src/game/variants.js, duck.js and constants.js
+for a TypeScript pose viewer with scripted motion.
+License: https://shipatoms.com/models/microduck/LICENSE.txt
