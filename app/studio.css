@@ -48,6 +48,10 @@ main .viewer .stage,
   height: clamp(350px, 44vh, 530px);
   width: 100%;
 }
+main .main-view .stage {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
 main .viewer canvas {
   position: absolute;
   inset: 0;
@@ -63,40 +67,6 @@ main .viewer .figure {
   display: grid;
   place-items: center;
 }
-main .viewer .controls,
-[data-theme="light"] main .viewer .controls {
-  position: static;
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 12px;
-  padding: 0 20px 22px;
-}
-.viewer .modes {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: min(100%, 790px);
-  background: none;
-  border: none;
-  gap: 10px;
-  padding: 0;
-}
-.viewer .modes button {
-  border-radius: 32px;
-  min-height: 46px;
-  border: 1px solid #323b35;
-  background: #101411;
-  padding: 0 6px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-.viewer .modes button[aria-pressed="true"] {
-  color: #7cff6b;
-  background: #112914;
-  border-color: #467749;
-}
-.viewer .modes button:hover {
-  border-color: #7bd484;
-}
 .hint {
   pointer-events: none;
   position: absolute;
@@ -107,29 +77,6 @@ main .viewer .controls,
   gap: 9px;
   color: #b8c4b8;
   font-size: 12px;
-}
-.callout {
-  position: absolute;
-  top: 30%;
-  left: 76%;
-  border: 1px solid #37463a;
-  border-radius: 8px;
-  background: #0b100dec;
-  padding: 12px 16px;
-  font-size: 12px;
-  pointer-events: none;
-  color: #b8c4b8;
-}
-.callout b {
-  display: block;
-  font-weight: 500;
-  color: #a1ff8a;
-}
-.callout svg {
-  position: absolute;
-  left: 0;
-  top: 32px;
-  overflow: visible;
 }
 .stage small {
   z-index: 2;
@@ -181,18 +128,12 @@ main .viewer .controls,
   bottom: 18px;
 }
 @media (max-width: 960px) {
-  .callout {
-    display: none;
-  }
   #pipeline {
     grid-template-columns: 1fr;
     gap: 24px;
   }
   #pipeline .stage {
     height: 360px;
-  }
-  .main-view .hint {
-    bottom: 140px;
   }
 }
 @media (max-width: 680px) {
@@ -218,30 +159,9 @@ main .viewer .controls,
     right: 8px;
     font-size: 10px;
   }
-  main .viewer .controls,
-  [data-theme="light"] main .viewer .controls {
-    padding: 0 12px 14px;
-    gap: 6px;
-  }
-  .viewer .modes {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-  .viewer .modes button {
-    font-size: 12px;
-  }
-  .viewer .modes svg {
-    display: block;
-  }
-  .main-view .hint {
-    bottom: 162px;
-  }
   .hint {
     left: 14px;
     font-size: 11px;
-  }
-  .controls input {
-    width: 38vw;
   }
   #pipeline h2 {
     margin: 14px 0 20px;
@@ -262,12 +182,6 @@ main .viewer .controls,
   color: var(--green);
   width: 16px;
   margin-right: 8px;
-}
-main .viewer .controls {
-  align-items: center;
-}
-.viewer .modes button {
-  flex-direction: row;
 }
 .command {
   background: var(--panel);
@@ -749,10 +663,6 @@ html[data-theme] .calculator .fabrows .caution,
   }
 }
 
-.viewer .controls,
-[data-theme="light"] main .viewer .controls {
-  width: 100%;
-}
 .burger svg {
   margin: auto;
 }
@@ -775,14 +685,6 @@ html[data-theme] .calculator .fabrows .caution,
     border-radius: 9px;
   }
 }
-@media (max-width: 680px) {
-  .viewer .modes button {
-    gap: 5px;
-  }
-  .viewer .modes svg {
-    width: 14px;
-  }
-}
 
 .dimension-plot {
   font: 14px var(--mono);
@@ -791,11 +693,9 @@ html[data-theme] .calculator .fabrows .caution,
   height: 100%;
   padding: 10px;
 }
-.main-view:has(canvas[data-renderer="Canvas2D"]) .figure button,
 .process-view:has(canvas[data-renderer="Canvas2D"]) .figure button {
   display: none;
 }
-.main-view:has(canvas[data-renderer="Canvas2D"]) .figure,
 .process-view:has(canvas[data-renderer="Canvas2D"]) .figure {
   min-height: 44px;
 }

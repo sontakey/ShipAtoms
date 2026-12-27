@@ -13,7 +13,7 @@ import {
   varying,
   fract,
 } from "three/tsl";
-import { sculpture } from "./sculpture";
+import { sculpture, targets } from "./sculpture";
 
 type Model = ReturnType<typeof sculpture>;
 export type Frame = {
@@ -24,6 +24,13 @@ export type Frame = {
   pitch: number;
   spread: number;
   phase: number;
+  hero?: {
+    weights: number[];
+    x: number;
+    y: number;
+    strength: number;
+    wave: number;
+  };
 };
 function gpu(renderer: T.WebGPURenderer, ratio: number) {
   const scene = new T.Scene(),
@@ -65,6 +72,11 @@ function gpu(renderer: T.WebGPURenderer, ratio: number) {
   const brightness = grain.mul(0.28).add(0.77).mul(dot.z.mul(0.035).add(1));
   const gain = uniform(0.1);
   mat.scaleNode = vec2(radius);
+
+  const weights = uniform(new T.Vector4());
+  const right = uniform(new T.Vector3()),
+    up = uniform(new T.Vector3());
+  const impact = uniform(new T.Vector4());
   const power = varying(mix(0.3, ink.g, resolve).mul(brightness));
   const dist = uv().sub(0.5).length();
   const core = smoothstep(0.045, 0.135, dist).oneMinus();
@@ -76,7 +88,7 @@ function gpu(renderer: T.WebGPURenderer, ratio: number) {
   mat.opacityNode = power.mul(gain).mul(glow);
   let mesh: T.Mesh<T.InstancedBufferGeometry, T.SpriteNodeMaterial> | undefined;
   return {
-    set(model: Model) {
+    set(model: Model | Float32Array[]) {
       if (mesh) {
         scene.remove(mesh);
         mesh.geometry.dispose();
@@ -87,26 +99,51 @@ function gpu(renderer: T.WebGPURenderer, ratio: number) {
       geo.setAttribute("position", quad.attributes.position);
       geo.setAttribute("uv", quad.attributes.uv);
       geo.setAttribute("normal", quad.attributes.normal);
-      geo.setAttribute(
-        "targetXYZ",
-        new T.InstancedBufferAttribute(new Float32Array(model.dots), 3),
-      );
-      geo.setAttribute(
-        "phosphor",
-        new T.InstancedBufferAttribute(new Float32Array(model.colors), 3),
-      );
-      geo.setAttribute(
-        "planeIndex",
-        new T.InstancedBufferAttribute(new Float32Array(model.layers), 1),
-      );
-      geo.setAttribute(
-        "lattice",
-        new T.InstancedBufferAttribute(model.lattice, 3),
-      );
-      geo.instanceCount = model.layers.length;
+      if (Array.isArray(model)) {
+        model.forEach((data, i) =>
+          geo.setAttribute("part" + i, new T.InstancedBufferAttribute(data, 4)),
+        );
+        geo.instanceCount = model[0].length / 4;
+        const point = attribute("part0", "vec4")
+          .mul(weights.x)
+          .add(attribute("part1", "vec4").mul(weights.y))
+          .add(attribute("part2", "vec4").mul(weights.z))
+          .add(attribute("part3", "vec4").mul(weights.w));
+        // Project before scattering so the wave stays under the pointer at any orbit.
+        const screen = vec2(point.xyz.dot(right), point.xyz.dot(up));
+        const delta = screen.sub(impact.xy);
+        const distance = delta.length();
+        const ring = smoothstep(
+          0,
+          1.15,
+          distance.sub(impact.w).abs(),
+        ).oneMinus();
+        const displacement = ring.mul(impact.z).div(distance.add(0.14));
+        mat.positionNode = vec3(screen.add(delta.mul(displacement)), 0);
+        mat.opacityNode = varying(point.w.mul(0.91)).mul(gain).mul(glow);
+      } else {
+        geo.setAttribute(
+          "targetXYZ",
+          new T.InstancedBufferAttribute(new Float32Array(model.dots), 3),
+        );
+        geo.setAttribute(
+          "phosphor",
+          new T.InstancedBufferAttribute(new Float32Array(model.colors), 3),
+        );
+        geo.setAttribute(
+          "planeIndex",
+          new T.InstancedBufferAttribute(new Float32Array(model.layers), 1),
+        );
+        geo.setAttribute(
+          "lattice",
+          new T.InstancedBufferAttribute(model.lattice, 3),
+        );
+        geo.instanceCount = model.layers.length;
+      }
       mesh = new T.Mesh(geo, mat);
       mesh.frustumCulled = false;
       scene.add(mesh);
+      return geo.instanceCount;
     },
     resize(w: number, h: number) {
       renderer.setSize(w, h, false);
@@ -117,7 +154,16 @@ function gpu(renderer: T.WebGPURenderer, ratio: number) {
       camera.top = f.h / (2 * f.scale);
       camera.bottom = -camera.top;
       camera.updateProjectionMatrix();
-      mesh!.rotation.set(f.pitch, f.yaw, 0, "XYZ");
+      if (f.hero) {
+        const { x, y, strength, wave } = f.hero;
+        weights.value.fromArray(f.hero.weights);
+        impact.value.set(x, y, strength, wave);
+        const sa = Math.sin(f.yaw),
+          ca = Math.cos(f.yaw),
+          sb = Math.sin(f.pitch);
+        right.value.set(ca, 0, sa);
+        up.value.set(sa * sb, Math.cos(f.pitch), -ca * sb);
+      } else mesh!.rotation.set(f.pitch, f.yaw, 0, "XYZ");
       phase.value = f.phase;
       spread.value = f.spread;
       radius.value = 12 / f.scale;
@@ -154,7 +200,9 @@ export async function initialize(
   } catch (error) {
     try {
       renderer.dispose();
-    } catch { /* Preserve the initialization error. */ }
+    } catch {
+      /* Preserve the initialization error. */
+    }
     throw error;
   }
 }
@@ -164,9 +212,7 @@ export function layer(driver: ReturnType<typeof gpu>) {
   return {
     draw(f: Frame, next: number) {
       if (next !== mode) {
-        const model = sculpture(next);
-        driver.set(model);
-        instances = model.layers.length;
+        instances = driver.set(f.hero ? targets() : sculpture(next));
         mode = next;
       }
       return { instances, draws: driver.render(f) };

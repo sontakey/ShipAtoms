@@ -5,7 +5,7 @@ const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-unsafe-swiftshader", "--disable-background-networking"],
 });
-const base = "http://127.0.0.1:3328",
+const base = process.env.BASE || "http://127.0.0.1:3328",
   results = [];
 const dir = "verification/studio";
 fs.mkdirSync(dir, { recursive: true });
@@ -90,12 +90,95 @@ try {
       assert.ok(await canvas.evaluate((c) => c.renderedFrames > 0));
       if (variant === "webgl") assert.equal(row.hero.renderer, "WebGL2");
       if (variant === "canvas") assert.equal(row.hero.renderer, "Canvas2D");
+      if (variant === "auto") {
+        assert.ok(row.hero.rendered > 0);
+        await page.evaluate(() => {
+          Object.defineProperty(document, "visibilityState", {
+            configurable: true,
+            value: "hidden",
+          });
+          document.dispatchEvent(new Event("visibilitychange"));
+        });
+        await page.waitForTimeout(150);
+        assert.equal((await sample(canvas, 250)).rendered, 0);
+        await page.evaluate(() => {
+          delete document.visibilityState;
+          document.dispatchEvent(new Event("visibilitychange"));
+        });
+        assert.ok((await sample(canvas, 300)).rendered > 0);
+        if (width === 390) {
+          // Capture a full cycle, starting near the first transition.
+          for (let i = 0; i <= 10; i++) {
+            await page.screenshot({ path: dir + "/cycle-" + i + ".png" });
+            if (i < 10) await page.waitForTimeout(1950);
+          }
+        }
+      }
       if (variant === "reduced") {
         assert.equal(row.hero.rendered, 0);
-        await page
-          .locator(".main-view")
-          .getByRole("button", { name: "Resume orbit" })
-          .waitFor();
+        const {
+          x: left,
+          y: top,
+          width: w,
+          height: h,
+        } = await canvas.boundingBox();
+        const x = left + w / 2,
+          y = top + h / 2;
+        const initial = await canvas.screenshot();
+        const scroll = await page.evaluate(() => scrollY);
+        if (width === 390) {
+          const cdp = await page.context().newCDPSession(page);
+          async function swipe(dx, dy) {
+            for (let i = 0; i <= 10; i++) {
+              await cdp.send("Input.dispatchTouchEvent", {
+                type: i ? "touchMove" : "touchStart",
+                touchPoints: [{ x: x + (dx * i) / 10, y: y + (dy * i) / 10 }],
+              });
+              await page.waitForTimeout(20);
+            }
+            await cdp.send("Input.dispatchTouchEvent", {
+              type: "touchEnd",
+              touchPoints: [],
+            });
+          }
+          await page.touchscreen.tap(x, y);
+          assert.ok((await sample(canvas, 250)).rendered > 1);
+          await page.waitForTimeout(900);
+          assert.ok(
+            initial.equals(await canvas.screenshot()),
+            "tap should settle",
+          );
+          await swipe(90, 0);
+          await page.waitForTimeout(750);
+          assert.equal(await page.evaluate(() => scrollY), scroll);
+          assert.ok(
+            !initial.equals(await canvas.screenshot()),
+            "horizontal drag should orbit",
+          );
+          await swipe(0, -120);
+        } else {
+          await page.mouse.move(x, y);
+          assert.ok((await sample(canvas, 150)).rendered > 1);
+          await page.waitForTimeout(650);
+          assert.ok(
+            initial.equals(await canvas.screenshot()),
+            "hover should settle",
+          );
+          await page.mouse.down();
+          await page.mouse.move(x + 90, y + 25, { steps: 8 });
+          await page.mouse.up();
+          await page.waitForTimeout(750);
+          assert.ok(
+            !initial.equals(await canvas.screenshot()),
+            "mouse drag should orbit",
+          );
+          await page.mouse.wheel(0, 140);
+        }
+        await page.waitForFunction((start) => scrollY > start + 30, scroll);
+        await page.waitForTimeout(350);
+        await page.locator(".main-view .stage").press("ArrowRight");
+        await page.waitForTimeout(200);
+        assert.equal((await sample(canvas, 200)).rendered, 0);
       }
       await page
         .locator("#pipeline")

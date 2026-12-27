@@ -1,20 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-const modes = ["PCB Stack", "Enclosure CAD", "Atom Lattice", "Fab MCP"];
-const icons = [
-  "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5",
-  "M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10",
-  "M12 2C4 2 4 22 12 22S20 2 12 2M2 12C2 4 22 4 22 12S2 20 2 12M11 12h2",
-  "M3 4h18v6H3z M3 14h18v6H3z M6 7h3 M6 17h3",
-];
-
-const specs = [
-  ["PCB Stack", "Copper traces", "Mounting holes"],
-  ["Enclosure CAD", "Vented lid", "Mounting holes"],
-  ["Atom Lattice", "Lattice nodes", "Nearest neighbors"],
-  ["Fab MCP", "Service layers", "Interface ports"],
-];
 export default function Viewer({
   step,
   names,
@@ -23,20 +9,18 @@ export default function Viewer({
   names?: string[];
 }) {
   const pipeline = step !== undefined;
-  const [selected, setMode] = useState(0),
-    mode = pipeline ? 1 : selected,
-    [gap, setGap] = useState(56),
-    [pause, stop] = useState(false);
+  const [pause, stop] = useState(false);
   const ref = useRef<HTMLDivElement>(null),
     tip = useRef<HTMLElement>(null);
   const state = useRef({
     yaw: -0.68,
     pitch: 0.5,
     drag: false,
+    pointer: -1,
     x: 0,
     y: 0,
-    mode,
-    gap,
+    down: 0,
+    effect: (x: number, y: number, ripple: boolean) => {},
     pause,
     step: step ?? 0,
     draw: () => {},
@@ -68,10 +52,10 @@ export default function Viewer({
     };
   }, [pipeline]);
   useEffect(() => {
-    Object.assign(state.current, { gap, pause, mode, step: step ?? 0 });
+    Object.assign(state.current, { pause, step: step ?? 0 });
     state.current.draw();
-  }, [gap, pause, mode, step]);
-  const label = pipeline ? names![step] : modes[mode];
+  }, [pause, step]);
+  const label = pipeline ? names![step] : "Morphing hardware and atom lattice";
   function orbit(dx: number, dy: number) {
     let s = state.current;
     s.yaw += dx * 0.009;
@@ -96,25 +80,59 @@ export default function Viewer({
           }
         }}
         onPointerDown={(e) => {
+          if (!e.isPrimary || e.button !== 0) return;
           e.currentTarget.setPointerCapture(e.pointerId);
           Object.assign(state.current, {
-            drag: true,
+            pointer: e.pointerId,
+            drag: pipeline,
             x: e.clientX,
             y: e.clientY,
+            down: e.timeStamp,
           });
         }}
-        onLostPointerCapture={() => {
-          state.current.drag = false;
-          state.current.draw();
+        onPointerUp={(e) => {
+          const s = state.current;
+          if (
+            !pipeline &&
+            s.pointer === e.pointerId &&
+            !s.drag &&
+            e.timeStamp - s.down < 450 &&
+            Math.hypot(e.clientX - s.x, e.clientY - s.y) < 7
+          ) {
+            const r = e.currentTarget.getBoundingClientRect();
+            s.effect(e.clientX - r.left, e.clientY - r.top, true);
+          }
+        }}
+        onLostPointerCapture={(e) => {
+          const s = state.current;
+          if (s.pointer !== e.pointerId) return;
+          s.pointer = -1;
+          s.drag = false;
+          s.draw();
         }}
         onPointerMove={(e) => {
+          if (!e.isPrimary) return;
           const s = state.current;
-          if (s.drag) {
-            orbit(e.clientX - s.x, e.clientY - s.y);
+          if (s.pointer === e.pointerId) {
+            const dx = e.clientX - s.x,
+              dy = e.clientY - s.y;
+            if (!s.drag) {
+              if (Math.hypot(dx, dy) < 7) return;
+              if (e.pointerType === "touch" && Math.abs(dy) > Math.abs(dx)) {
+                s.pointer = -1;
+                return;
+              }
+              s.drag = true;
+            }
+            orbit(dx, dy);
             s.x = e.clientX;
             s.y = e.clientY;
-          }
+          } else if (e.pointerType === "touch") return;
           const rect = e.currentTarget.getBoundingClientRect();
+          if (!pipeline) {
+            s.effect(e.clientX - rect.left, e.clientY - rect.top, false);
+            return;
+          }
           tip.current!.style.left =
             Math.max(
               0,
@@ -124,92 +142,47 @@ export default function Viewer({
             Math.min(rect.height - 32, e.clientY - rect.top + 12) + "px";
         }}
       >
-        <small ref={tip}>{pipeline ? label : specs[mode][2]}</small>
-        {!pipeline && (
-          <div className="callout mono">
-            <svg width="1" height="1" fill="none" aria-hidden>
-              <path d="M116 5H60L6 59" stroke="#7bd484" />
-              <circle cx="6" cy="59" r="4" fill="#7cff6b" />
-            </svg>
-            <b>{specs[mode][1]}</b>
-            <span>{specs[mode][2]}</span>
-          </div>
-        )}
+        {pipeline && <small ref={tip}>{label}</small>}
       </div>
-      <div className="figure mono">
-        <span>
-          FIG. 0{(step ?? mode) + 1} &nbsp;/&nbsp; {label}
-        </span>
-        <button
-          type="button"
-          aria-label={pause ? "Resume orbit" : "Pause orbit"}
-          onClick={() => stop(!pause)}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            aria-hidden
-          >
-            <path
-              d={pause ? "M4 2L14 8L4 14Z" : "M3 2h3v12H3zM10 2h3v12h-3z"}
-            />
-          </svg>
-        </button>
-      </div>
-      <span className="hint mono">
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden
-        >
-          <path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4M12 2v20m-4-16 4-4 4 4m-8 12 4 4 4-4" />
-        </svg>{" "}
-        Drag to orbit
-      </span>
-      {!pipeline && (
-        <div className="controls">
-          <div className="modes">
-            {modes.map((name, i) => (
-              <button
-                key={name}
-                aria-pressed={i === mode}
-                onClick={() => setMode(i)}
+      {pipeline && (
+        <>
+          <div className="figure mono">
+            <span>
+              FIG. 0{step + 1} &nbsp;/&nbsp; {label}
+            </span>
+            <button
+              type="button"
+              aria-label={pause ? "Resume orbit" : "Pause orbit"}
+              onClick={() => stop(!pause)}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden
               >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                >
-                  <path d={icons[i]} />
-                </svg>
-                {name}
-              </button>
-            ))}
+                <path
+                  d={pause ? "M4 2L14 8L4 14Z" : "M3 2h3v12H3zM10 2h3v12h-3z"}
+                />
+              </svg>
+            </button>
           </div>
-          <label className="mono">
-            Z-STACK
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={gap}
-              onChange={(e) => setGap(+e.target.value)}
-              style={{
-                background: `linear-gradient(to right,var(--green) ${gap}%,#363e37 ${gap}%)`,
-              }}
-            />
-            <output>{gap}%</output>
-          </label>
-        </div>
+          <span className="hint mono">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden
+            >
+              <path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4M12 2v20m-4-16 4-4 4 4m-8 12 4 4 4-4" />
+            </svg>{" "}
+            Drag to orbit
+          </span>
+        </>
       )}
     </div>
   );

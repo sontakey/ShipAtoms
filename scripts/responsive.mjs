@@ -187,8 +187,7 @@ async function run(theme) {
             errors.push("menu " + width);
           await page.keyboard.press("Escape");
         }
-        await page.locator(".modes button").nth(1).tap();
-        await page.locator(".modes button").first().tap();
+        await page.locator(".main-view .stage").tap();
       }
       if (name === "pinout") {
         await page.locator(".pins button").last().tap();

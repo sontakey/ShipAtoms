@@ -1,5 +1,5 @@
 // Coordinates are illustration units. The three planes separate along the board normal.
-export function sculpture(mode: number) {
+export function sculpture(mode: number, assembly = true) {
   const dots: number[] = [],
     colors: number[] = [],
     layers: number[] = [];
@@ -212,6 +212,7 @@ export function sculpture(mode: number) {
         ring(0, 0, l * 0.91 + 0.35, 0.42 + i * 0.1, 0.77, l);
     }
   }
+  if (!assembly) return { dots, colors, layers, lattice: new Float32Array(0) };
   // Each point has both a home in the hardware model and an initial
   // location on a bonded lattice. No CPU geometry updates during the morph.
   const lattice = new Float32Array(dots.length);
@@ -244,4 +245,22 @@ export function sculpture(mode: number) {
     lattice[3 * n + 2] = k * 2.35 + z;
   }
   return { dots, colors, layers, lattice };
+}
+
+// Resample to a common particle budget. Pack xyz and light intensity together.
+// The same index always returns to the same PCB point at the loop boundary.
+export function targets(count = 56000) {
+  return [0, 1, 2, 3].map((mode) => {
+    const { dots, colors, layers } = sculpture(mode, false);
+    const data = new Float32Array(count * 4);
+    const density = layers.length / count;
+    for (let n = 0; n < count; n++) {
+      const k = Math.floor(n * density);
+      data[4 * n] = dots[3 * k];
+      data[4 * n + 1] = dots[3 * k + 1] + layers[k] * 1.12;
+      data[4 * n + 2] = dots[3 * k + 2];
+      data[4 * n + 3] = colors[3 * k + 1] * density;
+    }
+    return data;
+  });
 }

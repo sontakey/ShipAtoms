@@ -1,9 +1,8 @@
 import { glyphs, width, height } from "./glyphs.mjs";
 import type { Frame } from "./renderer";
-import { sculpture } from "./sculpture";
+import { sculpture, targets } from "./sculpture";
 export interface Motion {
-  mode: number;
-  gap: number;
+  effect: (x: number, y: number, ripple: boolean) => void;
   pause: boolean;
   drag: boolean;
   pitch: number;
@@ -25,17 +24,22 @@ function flat(canvas: HTMLCanvasElement) {
   const mask = ctx.createPattern(stamp, "repeat")!;
   mask.setTransform(new DOMMatrix().scale(dpr()));
   let model: Model;
+  let parts: Float32Array[];
   return {
-    set(m: Model) {
-      model = m;
+    set(hero: boolean) {
+      if (hero) {
+        parts = targets(14000);
+        return parts[0].length / 4;
+      }
+      model = sculpture(1);
+      return model.layers.length;
     },
     resize(w: number, h: number) {
       canvas.width = w * dpr();
       canvas.height = h * dpr();
     },
     render(f: Frame) {
-      const { dots, colors, layers } = model,
-        scale = f.scale * dpr(),
+      const scale = f.scale * dpr(),
         sa = Math.sin(f.yaw),
         ca = Math.cos(f.yaw),
         sb = Math.sin(f.pitch),
@@ -44,20 +48,56 @@ function flat(canvas: HTMLCanvasElement) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#76ff71";
 
-      for (let n = 0; n < layers.length; n++) {
-        const i = n * 3,
-          bit = f.phase < 0.5;
-        const x = bit ? model.lattice[i] : dots[i],
-          y = bit ? model.lattice[i + 1] : dots[i + 1] + layers[n] * f.spread,
-          z = bit ? model.lattice[i + 2] : dots[i + 2];
-        const side = scale * (bit ? 0.074 : 0.04);
-        ctx.globalAlpha = Math.min(1, colors[i + 1] * (bit ? 0.2 : 1.15));
-        ctx.fillRect(
-          canvas.width / 2 + (x * ca + z * sa) * scale,
-          canvas.height / 2 - (y * cb - (z * ca - x * sa) * sb) * scale,
-          side,
-          side,
-        );
+      if (f.hero) {
+        const { weights, x, y, strength, wave } = f.hero;
+        const a = weights.findIndex((w) => w > 0),
+          b = weights.findLastIndex((w) => w > 0);
+        const from = parts[a],
+          to = parts[b],
+          t = a === b ? 0 : weights[b];
+        const side = 0.056 * scale;
+        for (let i = 0; i < from.length; i += 4) {
+          const X = from[i] * (1 - t) + to[i] * t,
+            Y = from[i + 1] * (1 - t) + to[i + 1] * t,
+            Z = from[i + 2] * (1 - t) + to[i + 2] * t;
+          let u = X * ca + Z * sa,
+            v = Y * cb - (Z * ca - X * sa) * sb;
+          if (strength) {
+            const d = Math.hypot(u - x, v - y);
+            const kick =
+              (strength * Math.max(0, 1 - Math.abs(d - wave) / 1.15)) /
+              (d + 0.14);
+            u += (u - x) * kick;
+            v += (v - y) * kick;
+          }
+          ctx.globalAlpha = Math.min(
+            1,
+            (from[i + 3] * (1 - t) + to[i + 3] * t) * 0.35,
+          );
+          ctx.fillRect(
+            canvas.width / 2 + u * scale,
+            canvas.height / 2 - v * scale,
+            side,
+            side,
+          );
+        }
+      } else {
+        const { dots, colors, layers } = model;
+        for (let n = 0; n < layers.length; n++) {
+          const i = n * 3,
+            bit = f.phase < 0.5;
+          const x = bit ? model.lattice[i] : dots[i],
+            y = bit ? model.lattice[i + 1] : dots[i + 1] + layers[n] * f.spread,
+            z = bit ? model.lattice[i + 2] : dots[i + 2];
+          const side = scale * (bit ? 0.074 : 0.04);
+          ctx.globalAlpha = Math.min(1, colors[i + 1] * (bit ? 0.2 : 1.15));
+          ctx.fillRect(
+            canvas.width / 2 + (x * ca + z * sa) * scale,
+            canvas.height / 2 - (y * cb - (z * ca - x * sa) * sb) * scale,
+            side,
+            side,
+          );
+        }
       }
       ctx.globalCompositeOperation = "source-atop";
       ctx.fillStyle = mask;
@@ -206,9 +246,7 @@ async function create(
       dispose: ctx.dispose,
       render(f, mode) {
         if (previous !== mode) {
-          const model = sculpture(mode);
-          ctx.set(model);
-          canvas.dataset.instances = String(model.layers.length);
+          canvas.dataset.instances = String(ctx.set(!!f.hero));
           previous = mode;
         }
         ctx.render(f);
@@ -233,9 +271,10 @@ export async function mount(
     id = 0,
     last = 0,
     angle = 0,
-    mode = -1,
     step = 0,
-    assembly = 0;
+    elapsed = 0,
+    impactAge = Infinity,
+    ripple = false;
   const f: Frame = {
     w: 1,
     h: 1,
@@ -245,75 +284,83 @@ export async function mount(
     spread: 0,
     phase: 0,
   };
-
-  // Project a feature on each model into the label’s local SVG coordinates.
-  const leader = host.querySelector<SVGSVGElement>(".callout svg");
-  const path = leader?.querySelector("path"),
-    pin = leader?.querySelector("circle");
-  const anchors = [
-    [3.15, 0, -2.27],
-    [3.15, 0, -2.27],
-    [2.22, 0, -2.22],
-    [2.72, 0, -1.4],
-  ];
-  function label() {
-    if (!path || !pin || f.w < 850) return;
-    const [x, y, z] = anchors[mode],
-      sa = Math.sin(f.yaw),
-      ca = Math.cos(f.yaw);
-    const u = Math.round((x * ca + z * sa) * f.scale - 0.26 * f.w);
-    const v = Math.round(
-      0.2 * f.h -
-        32 -
-        (y * Math.cos(f.pitch) - (z * ca - x * sa) * Math.sin(f.pitch)) *
-          f.scale,
-    );
-    path.setAttribute("d", "M0 0H" + Math.round(u * 0.42) + "L" + u + " " + v);
-    pin.setAttribute("cx", String(u));
-    pin.setAttribute("cy", String(v));
+  if (!pipeline) {
+    f.hero = { weights: [1, 0, 0, 0], x: 0, y: 0, strength: 0, wave: 0 };
+    s.effect = (x, y, tap) => {
+      const hero = f.hero!;
+      if (!tap && ripple && impactAge < 650) return;
+      hero.x = (x - f.w / 2) / f.scale;
+      hero.y = (f.h / 2 - y) / f.scale;
+      ripple = tap;
+      impactAge = 0;
+      if (!id) last = 0;
+      draw();
+    };
   }
   function frame(now: number) {
     id = 0;
     if (!visible || document.visibilityState === "hidden" || signal.aborted)
       return;
-    if (mode !== s.mode) {
-      mode = s.mode;
-      assembly = 0;
+    const fallback = canvas.dataset.renderer === "Canvas2D";
+    if (fallback && f.hero && last && now - last < 40) {
+      draw();
+      return;
     }
-    const dt = last ? Math.min(50, now - last) : 16;
+    const dt = last ? Math.min(80, now - last) : 16;
     last = now;
-    const still = s.pause || s.drag || canvas.dataset.renderer === "Canvas2D";
+    const still = s.pause || s.drag || (pipeline && fallback);
     if (!still) angle += dt * 0.00027;
+    f.yaw = s.yaw + Math.sin(angle) * 0.32;
+    f.pitch = s.pitch;
+    if (f.hero) {
+      if (!still) elapsed = (elapsed + dt) % 20000;
+      // Hold for three seconds, then ease for two, including fab back to PCB.
+      const index = Math.floor(elapsed / 5000);
+      const t = Math.max(0, ((elapsed % 5000) - 3000) / 2000);
+      const blend = t * t * (3 - 2 * t);
+      const h = f.hero;
+      h.weights.fill(0);
+      h.weights[index] = 1 - blend;
+      h.weights[(index + 1) % 4] = blend;
+      f.scale = Math.min(
+        f.w / 9.8,
+        f.h /
+          (8.45 +
+            0.85 * h.weights[2] +
+            Math.max(0, Math.abs(f.pitch) - 0.55) * 1.7),
+      );
+      const duration = ripple ? 900 : 540;
+      const age = Math.min(1, impactAge / duration);
+      h.wave = ripple ? age * 8 : 0;
+      h.strength =
+        (s.pause ? 0.18 : 0.92) *
+        (1 - age) ** 2 *
+        (ripple ? 1 : Math.cos(age * 7));
+      impactAge += dt;
+      driver.render(f, 0);
+      if (!still || age < 1) draw();
+      return;
+    }
     step = still
       ? s.step
       : step +
         Math.sign(s.step - step) * Math.min(Math.abs(s.step - step), dt / 760);
-    assembly = still ? 1 : Math.min(1, assembly + dt / 820);
-    f.phase = pipeline ? Math.min(step, 1) : assembly;
-    f.spread = pipeline ? 1.63 - 1.3 * Math.max(0, step - 1) : s.gap * 0.02;
-    f.yaw = s.yaw + Math.sin(angle) * 0.32;
-    f.pitch = s.pitch;
+    f.phase = Math.min(step, 1);
+    f.spread = 1.63 - 1.3 * Math.max(0, step - 1);
     f.scale = Math.min(
       f.w / 10.25,
       f.h /
-        ((mode === 2 ? 9.3 : 7.8) +
+        (7.8 +
           Math.max(0, f.spread - 1.2) * 1.85 +
           Math.max(0, Math.abs(s.pitch) - 0.6) * 1.5),
     );
-    // Keep the caption and drag hint clear even at maximum stack separation.
     if (f.w < 850) {
-      const vertical =
-        mode === 2 ? 1.28 : mode === 3 ? 1.37 : mode === 1 ? 0.78 : 0.83;
-      const radial = mode === 2 ? 3.14 : mode === 3 ? 3.42 : 4.66;
       const extent =
-        (vertical + f.spread) * Math.cos(f.pitch) +
-        radial * Math.abs(Math.sin(f.pitch)) +
-        (mode === 2 ? 0.63 : 0);
+        (0.78 + f.spread) * Math.cos(f.pitch) +
+        4.66 * Math.abs(Math.sin(f.pitch));
       f.scale = Math.min(f.scale, (f.h - 94) / (2 * extent));
     }
-    driver.render(f, mode);
-    label();
-
+    driver.render(f, 1);
     if (!still) draw();
   }
   function draw() {
@@ -351,7 +398,7 @@ export async function mount(
       visibility.disconnect();
       size.disconnect();
       cancelAnimationFrame(id);
-      s.draw = () => {};
+      s.draw = s.effect = () => {};
       driver.dispose();
       canvas.remove();
     },

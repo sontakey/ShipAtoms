@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const base = "http://127.0.0.1:3328";
+const base = process.env.BASE || "http://127.0.0.1:3328";
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-unsafe-swiftshader", "--disable-background-networking"],
@@ -28,6 +28,7 @@ await page.addInitScript(() => {
 try {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: width > 600 ? 960 : 844 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(base);
     await page.locator(".main-view .stage canvas").waitFor();
     await page.waitForTimeout(1500);
@@ -47,7 +48,7 @@ try {
         cls: window.shifts,
       };
     });
-    await page.getByRole("button", { name: "Pause orbit" }).first().click();
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const el = page.locator(".main-view .stage");
     const rect = await el.boundingBox(),
       x = rect.x + rect.width * 0.4,

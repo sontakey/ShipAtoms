@@ -5,7 +5,7 @@ const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-unsafe-swiftshader", "--disable-background-networking"],
 });
-const base = "http://127.0.0.1:3328";
+const base = process.env.BASE || "http://127.0.0.1:3328";
 const reports = [];
 const paths = {
   hero: "/",
@@ -108,24 +108,18 @@ async function run(width, light = false) {
       );
     if (name === "heat") await shot(save("signup"), "article .subscribe");
     if (name === "hero") {
-      for (const [i, button] of (
-        await page.locator(".modes button").all()
-      ).entries()) {
-        if (mobile) await button.tap();
-        else await button.click();
-        await page.waitForTimeout(920);
-        assert.equal(await button.getAttribute("aria-pressed"), "true");
-        const stats = await page
-          .locator(".main-view canvas")
-          .evaluate((c) => [
-            Number(c.dataset.instances),
-            Number(c.dataset.draws),
-          ]);
-        assert.ok(stats[0] >= 10000 && stats[1] === 1);
-        if (i) await shot(save("mode-" + i), ".main-view");
-      }
-      await page.locator(".controls input").press("ArrowRight");
-      assert.equal(await page.locator(".controls output").innerText(), "57%");
+      assert.equal(
+        await page
+          .locator(".main-view :is(button,input,.hint,.figure)")
+          .count(),
+        0,
+      );
+      const canvas = page.locator(".main-view canvas");
+      await canvas.waitFor();
+      const stats = await canvas.evaluate((c) => ({ ...c.dataset }));
+      assert.ok(+stats.instances >= 10000 && +stats.draws === 1);
+      if (mobile) await canvas.tap();
+      else await canvas.click();
       await page.locator(".main-view .stage").press("ArrowLeft");
       await page
         .locator("#pipeline")
