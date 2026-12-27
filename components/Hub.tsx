@@ -1,5 +1,5 @@
 import { CardGrid } from "@/components/LibraryKit";
-import { PageHero } from "@/components/PageKit";
+import { PageHero, SectionNav } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Schema } from "./Schema";
 import { pages, index, base } from "@/lib";
@@ -25,7 +25,15 @@ export function Hub({
           },
         ]}
       />
-      <nav aria-label="Hardware hacker tools">
+      <div className="hubIntro">
+        <PageHero
+          art={path === "/trends" ? "trends" : sceneFor(path)}
+          summary={p.summary}
+        >
+          {p.name}
+        </PageHero>
+      </div>
+      <SectionNav label="Hardware hacker tools">
         {pages
           .filter((x) => x.section === "hacker-tools")
           .map((x) => (
@@ -37,15 +45,7 @@ export function Hub({
               {x.name}
             </a>
           ))}
-      </nav>
-      <div className="hubIntro">
-        <PageHero
-          art={path === "/trends" ? "trends" : sceneFor(path)}
-          summary={p.summary}
-        >
-          {p.name}
-        </PageHero>
-      </div>
+      </SectionNav>
       {children}
       <nav aria-label="Explore hardware">
         <CardGrid

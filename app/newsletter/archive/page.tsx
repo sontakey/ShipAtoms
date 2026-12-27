@@ -1,3 +1,4 @@
+import { PageHero, Breadcrumb } from "@/components/PageKit";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
 import { Preview, Picks } from "../Preview";
@@ -6,13 +7,13 @@ export const metadata = pageInfo("/newsletter/archive");
 export default function Page() {
   return (
     <section className="wrap notes">
-      <a href="/newsletter">ShipAtoms Field Notes</a>
-      <h1>Field Notes archive</h1>
-      <p>
-        Explore every edition of our weekly guide to vibe-manufacturing
-        projects. Each issue pairs real hardware with a test you can try
-        yourself.
-      </p>
+      <Breadcrumb parent={["/newsletter", "Field Notes"]}>Archive</Breadcrumb>
+      <PageHero
+        art="blog"
+        summary="Explore every edition of our weekly guide to vibe-manufacturing projects. Each issue pairs real hardware with a test you can try yourself."
+      >
+        Field Notes archive
+      </PageHero>
       {issues.map((i) => (
         <Preview key={i.slug} issue={i} />
       ))}

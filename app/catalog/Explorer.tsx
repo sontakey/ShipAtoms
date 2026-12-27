@@ -1,6 +1,6 @@
 "use client";
 import { NoMatches } from "@/components/Filters";
-import { PageHero, SearchField } from "@/components/PageKit";
+import { PageHero, SearchField, SectionNav } from "@/components/PageKit";
 import { illustrationFor, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
@@ -61,7 +61,7 @@ export default function Explorer({
   return (
     <div className="wrap unified">
       <PageHero art="featured-collections" summary="Filter by chip, platform or project type to find hardware and the code that runs on it.">Unified catalog</PageHero>
-      <div className="uLinks">
+      <SectionNav label="Catalog destinations">
         <a href="/showcase">Hardware studio</a>
         <a href="/collections">Collections</a>
         <a href="/microduck">Microduck in 3D</a>
@@ -70,7 +70,7 @@ export default function Explorer({
             {h.name}
           </a>
         ))}
-      </div>
+      </SectionNav>
       <div className="uBar">
         <SearchField
           placeholder="Search devices, projects, repositories and articles"

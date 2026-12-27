@@ -281,11 +281,11 @@ main .resource-copy strong {
 }
 .compact {
   gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
 }
 main .compact .resource-link {
   display: grid;
-  grid-template-columns: 75px minmax(0, 1fr) 18px;
+  grid-template-columns: clamp(52px, 6vw, 74px) minmax(0, 1fr) 18px;
   align-items: center;
   gap: 14px;
   padding: 10px 12px 10px 10px;
@@ -300,6 +300,10 @@ main .compact .resource-copy {
 }
 main .compact strong {
   font-size: 17px;
+  line-height: 1.32;
+  text-wrap: pretty;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 main .compact .link-arrow {
   position: static;
@@ -403,17 +407,6 @@ main .no-matches {
 main .no-matches p {
   margin: 8px 0 18px;
   color: var(--dim);
-}
-main .hub .entry > .scene {
-  opacity: 0.45;
-}
-main .hub .entry > small {
-  background: var(--tint);
-  border: 1px solid var(--surface-edge);
-  border-radius: 9px;
-  padding: 8px;
-  text-align: center;
-  justify-self: start;
 }
 main .hub .box {
   background: linear-gradient(150deg, var(--tint), var(--panel) 54%);

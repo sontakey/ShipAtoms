@@ -1,5 +1,4 @@
 import { SectionHeading, CardGrid, Questions } from "@/components/LibraryKit";
-import { Breadcrumb } from "@/components/PageKit";
 import { sdkByProject, software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
 import { profiles } from "@/lib/profiles";
@@ -8,9 +7,6 @@ import { projects } from "@/lib/catalog";
 import { sources, neighbors, owner } from "@/lib/source";
 import { index } from "@/lib";
 type Project = (typeof projects)[number];
-export function Trail({ section, name }: { section: string; name: string }) {
-  return <Breadcrumb parent={["/" + section, section]}>{name}</Breadcrumb>;
-}
 export function Contents({ items }: { items: string[][] }) {
   return (
     <nav className="contents" aria-label="Table of contents">

@@ -10,10 +10,12 @@ export function PageHero({
   children,
   summary,
   portrait,
+  details,
 }: Content & {
   art: string;
   summary?: ReactNode;
   portrait?: ReactNode;
+  details?: ReactNode;
 }) {
   return (
     <div
@@ -27,8 +29,17 @@ export function PageHero({
           <h1>{children}</h1>
         </div>
         {summary && <p>{summary}</p>}
+        {details}
       </div>
     </div>
+  );
+}
+
+export function SectionNav({ label, children }: Content & { label: string }) {
+  return (
+    <nav className="section-nav" aria-label={label}>
+      {children}
+    </nav>
   );
 }
 

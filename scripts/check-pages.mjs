@@ -75,7 +75,11 @@ for (const path of paths) {
       /class="[^"]*\b(page-hero|detail-intro|nl-cover|note-card)\b/,
     )?.[1] ?? "specialized";
   const dedicated = ["/", "/showcase", "/microduck"].includes(path);
-  if (!dedicated && !path.startsWith("/newsletter")) {
+  if (
+    !dedicated &&
+    path !== "/newsletter" &&
+    !path.startsWith("/newsletter/issues/")
+  ) {
     assert.ok(
       kind === "page-hero" || kind === "detail-intro",
       path + " needs a shared introduction",

@@ -10,7 +10,6 @@ import AuthorMap from "./AuthorMap";
 import { Icon } from "./Icon";
 import { profiles } from "@/lib/profiles";
 import { Avatar } from "./Avatar";
-import { Trail } from "./Build";
 
 type Author = (typeof authors)[number];
 function peers(a: Author) {
@@ -45,48 +44,49 @@ export function Authors({ slug }: { slug?: string }) {
             },
           ]}
         />
-        <Trail name={a.login} section="authors" />
-        <div className="intro creator">
-          <div>
-            <small>
-              {a.org ? "Organization" : "Individual"} · {a.field}
-            </small>
-            <PageHero
-              art="authors"
-              portrait={<Avatar name={a.name} url={a.avatar_url} />}
-            >
-              {a.name}
-            </PageHero>
-            <div className="accountLabel">@{a.login}</div>
-            {a.bio && <p>{a.bio}</p>}
-            <p>{[a.location, a.company].filter(Boolean).join(" · ")}</p>
-            <div className="actions">
-              <a href={a.html_url}>
-                <Icon kind="github" />
-                GitHub
-              </a>
-              {a.website && (
-                <a href={a.website}>
-                  <Icon kind="website" />
-                  {new URL(a.website).hostname}
-                </a>
+        <Breadcrumb parent={["/authors", "Authors"]}>@{a.login}</Breadcrumb>
+        <PageHero
+          art="authors"
+          portrait={<Avatar name={a.name} url={a.avatar_url} />}
+          details={
+            <div className="author-details">
+              <small>
+                @{a.login} · {a.org ? "Organization" : "Individual"} · {a.field}
+              </small>
+              {a.bio && <p>{a.bio}</p>}
+              {(a.location || a.company) && (
+                <p>{[a.location, a.company].filter(Boolean).join(" · ")}</p>
               )}
-              {a.twitter_username && (
-                <a href={"https://x.com/" + a.twitter_username}>
-                  <Icon kind="twitter" />@{a.twitter_username}
+              <div className="actions">
+                <a href={a.html_url}>
+                  <Icon kind="github" />
+                  GitHub
                 </a>
-              )}
-              <a href={"/authors#owner-" + a.slug}>
-                <Icon kind="map" />
-                Show on map
-              </a>
+                {a.website && (
+                  <a href={a.website}>
+                    <Icon kind="website" />
+                    {new URL(a.website).hostname}
+                  </a>
+                )}
+                {a.twitter_username && (
+                  <a href={"https://x.com/" + a.twitter_username}>
+                    <Icon kind="twitter" />@{a.twitter_username}
+                  </a>
+                )}
+                <a href={"/authors#owner-" + a.slug}>
+                  <Icon kind="map" />
+                  Show on map
+                </a>
+              </div>
+              <small>
+                {a.public_repos} public repositories ·{" "}
+                {a.followers.toLocaleString("en-US")} followers
+              </small>
             </div>
-            <small>
-              {a.public_repos} public repositories ·{" "}
-              {a.followers.toLocaleString("en-US")} followers
-            </small>
-          </div>
-        </div>
+          }
+        >
+          {a.name}
+        </PageHero>
         <section>
           <SectionHeading meta={a.works.length}>Projects</SectionHeading>
           <p>{a.summary}</p>
@@ -171,8 +171,11 @@ export function Authors({ slug }: { slug?: string }) {
         <div className="registry">
           {authors.map((a) => (
             <div key={a.slug}>
-              <a href={a.href}>
-                {a.name} · @{a.login}
+              <a href={a.href} className="author-link">
+                <span aria-hidden="true">{Array.from(a.name)[0]}</span>
+                <span>
+                  <strong>{a.name}</strong>@{a.login}
+                </span>
               </a>
               <p>{a.bio || a.summary}</p>
               {a.works.map((p) => (

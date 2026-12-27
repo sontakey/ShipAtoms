@@ -1,5 +1,5 @@
 import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
-import { DetailIntro, PageHero } from "@/components/PageKit";
+import { Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
 import { Purchase } from "./Purchase";
 import { foreground, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
@@ -19,7 +19,7 @@ import { boards } from "@/lib/spec";
 import { index, base } from "@/lib";
 import { projects, projectCard, evidence, sitesList } from "@/lib/catalog";
 import { Badge } from "./Hero";
-import { Build, Trail, Contents, faqFor } from "./Build";
+import { Build, Contents, faqFor } from "./Build";
 import { Icon } from "./Icon";
 import { Avatar } from "./Avatar";
 import { profiles } from "@/lib/profiles";
@@ -46,7 +46,7 @@ export function Intro({ path, kind }: { path: string; kind?: string }) {
   const section = path.split("/")[1];
   return (
     <div className="intro">
-      {section === "tools" && path !== "/tools" ? <Trail section="tools" name={page.name} /> : <a
+      {section === "tools" && path !== "/tools" ? <Breadcrumb parent={["/tools", "Tools"]}>{page.name}</Breadcrumb> : <a
         className="eyebrow"
         href={path.split("/").length > 2 ? "/" + section : "/"}
       >
@@ -605,7 +605,7 @@ export function Project({ slug }: { slug: string }) {
             : []),
         ]}
       />
-      <Trail name={p.name} section="directory" />
+      <Breadcrumb parent={["/directory", "Directory"]}>{p.name}</Breadcrumb>
       <div className="detailtop">
         <DetailIntro title={p.name} summary={summary} context={<a className="eyebrow" href={category}>
             ← {p.category}

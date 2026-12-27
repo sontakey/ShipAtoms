@@ -5,7 +5,7 @@ import {
   CardGrid,
 } from "@/components/LibraryKit";
 import { PlatformArt } from "./PlatformArt";
-import { PageHero, Breadcrumb } from "@/components/PageKit";
+import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { products as devices } from "@/lib/bench";
 import { base } from "@/lib";
 import { projects, projectCard } from "@/lib/catalog";
@@ -271,18 +271,6 @@ export function Platforms({ slug }: { slug?: string }) {
           <Breadcrumb parent={item ? ["/platforms", "Platforms"] : undefined}>
             {item?.name || "Platforms"}
           </Breadcrumb>
-          <div className="pills">
-            <a
-              href={
-                item
-                  ? "/products?q=" + encodeURIComponent(item.name)
-                  : "/products"
-              }
-            >
-              Compare products
-            </a>
-            <a href="/software">Software and firmware</a>
-          </div>
           <PageHero
             art="platforms"
             summary={
@@ -296,7 +284,17 @@ export function Platforms({ slug }: { slug?: string }) {
           >
             {item?.name || "Hardware platforms"}
           </PageHero>
-          <div className="pills">
+          <SectionNav label="Platform resources">
+            <a
+              href={
+                item
+                  ? "/products?q=" + encodeURIComponent(item.name)
+                  : "/products"
+              }
+            >
+              Compare products
+            </a>
+            <a href="/software">Software and firmware</a>
             <a href={"/build-planner" + (item ? "?platform=" + item.slug : "")}>
               Plan a build →
             </a>
@@ -314,7 +312,7 @@ export function Platforms({ slug }: { slug?: string }) {
                 <a href="/directory">All projects</a>
               </>
             )}
-          </div>
+          </SectionNav>
         </div>
       </div>
       {item && guide ? (

@@ -1,6 +1,6 @@
 "use client";
 import { FilterChips } from "@/components/Filters";
-import { Scene } from "@/components/Scene";
+import { TrendRow } from "./TrendRow";
 import { useState } from "react";
 import data from "@/data/trends.json";
 export default function Trends() {
@@ -34,43 +34,43 @@ export default function Trends() {
             {data.items
               .filter((x) => x.track === i + 1)
               .map((x, j) => (
-                <article className="entry" key={x.url}>
-                  <Scene variant="backdrop" art="trends" />
-                  <small>{x.stars ? "#" + (j + 1) : "HW"}</small>
-                  <div>
-                    <h3>
-                      <a href={x.url}>{x.name}</a>
-                    </h3>
-                    <p>{x.description}</p>
-                    {x.projectSlug && (
-                      <a href={"/projects/" + x.projectSlug}>Project guide</a>
-                    )}
-                  </div>
-                  <div className="stats">
-                    <strong>
-                      {x.stars
-                        ? x.stars.toLocaleString("en-US") + " stars"
-                        : x.status}
-                    </strong>
-                    {x.stars && (
-                      <>
-                        {x.license || "License unverified"}
-                        <br />
-                        Pushed {x.pushed}
-                        {"checked" in x &&
-                          typeof x.checked === "string" &&
-                          x.checked !== data.snapshot && (
-                            <>
-                              <br />
-                              Checked {x.checked}
-                            </>
-                          )}
-                        <br />
-                        {x.status}
-                      </>
-                    )}
-                  </div>
-                </article>
+                <TrendRow
+                  key={x.url}
+                  rank={x.stars ? "#" + (j + 1) : "HW"}
+                  title={x.name}
+                  href={x.url}
+                  stats={
+                    <>
+                      <strong>
+                        {x.stars
+                          ? x.stars.toLocaleString("en-US") + " stars"
+                          : x.status}
+                      </strong>
+                      {x.stars && (
+                        <>
+                          {x.license || "License unverified"}
+                          <br />
+                          Pushed {x.pushed}
+                          {"checked" in x &&
+                            typeof x.checked === "string" &&
+                            x.checked !== data.snapshot && (
+                              <>
+                                <br />
+                                Checked {x.checked}
+                              </>
+                            )}
+                          <br />
+                          {x.status}
+                        </>
+                      )}
+                    </>
+                  }
+                >
+                  <p>{x.description}</p>
+                  {x.projectSlug && (
+                    <a href={"/projects/" + x.projectSlug}>Project guide</a>
+                  )}
+                </TrendRow>
               ))}
           </section>
         ),

@@ -6,40 +6,24 @@
 .hub.agentbar {
   padding-block: 14px 0;
 }
-.hub nav,
+.hub nav:not(.section-nav),
 .hub .controls {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
   align-items: center;
 }
-.hub nav {
+.hub nav:not(.section-nav) {
   border-block: 1px solid var(--line);
   padding: 14px 0;
   gap: 14px 28px;
   font: 500 13px var(--mono);
 }
-.hub nav:last-child {
+.hub nav:not(.section-nav):last-child {
   margin-top: 56px;
 }
-.hub nav a {
+.hub nav:not(.section-nav) a {
   color: var(--dim);
-}
-.hub nav a[aria-current] {
-  color: var(--green);
-}
-.hub nav a[aria-current]:before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: currentColor;
-  margin-right: 8px;
-}
-.hub .hubIntro {
-  padding: 44px 0 32px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
 }
 .hub h2 {
   font-size: clamp(26px, 2.6vw, 38px);
@@ -118,20 +102,37 @@
 }
 .hub .entry {
   display: grid;
-  grid-template-columns: 50px 1fr minmax(190px, 24%);
+  grid-template-columns: 48px minmax(0, 1fr) minmax(205px, 23%);
   align-items: center;
   gap: 22px;
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 22px;
   margin-block: 12px;
-  background:var(--panel);
+  background: linear-gradient(110deg, var(--tint), var(--panel) 34%);
 }
-.hub .entry:last-child {
-  border-bottom: 1px solid var(--line);
+.hub .entry > small {
+  padding: 9px 0;
+  text-align: center;
+  align-self: start;
+  border: 1px solid var(--surface-edge);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.hub .entry h3 a {
+  color: var(--text, #f4f6f4);
+}
+.hub .entry h3 a:is(:hover, :focus-visible) {
+  color: var(--green);
+  text-decoration: underline;
+}
+.hub .entry p + a {
+  display: inline-block;
+  margin-top: 10px;
 }
 .hub .stats {
-  text-align: right;
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
   font: 13px/1.65 var(--mono);
   color: var(--dim);
 }
@@ -171,26 +172,25 @@
   margin-top: 12px;
 }
 @media (max-width: 850px) {
-  .hub .hubIntro,
   .hub .split {
     grid-template-columns: 1fr;
   }
-  .hub .hubIntro {
-    padding: 28px 0;
-    gap: 14px;
-  }
   .hub .entry {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
   }
   .hub .stats {
-    text-align: left;
+    grid-column: 1 / -1;
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 12px 0 0;
   }
   .hub .box,
   .hub .tile {
     padding: 16px;
   }
-  .hub nav {
+  .hub nav:not(.section-nav) {
     gap: 12px 18px;
   }
   .hub .hubIntro p {
@@ -201,7 +201,7 @@
   }
 }
 
-.hub nav > a {
+.hub nav:not(.section-nav) > a {
   min-height: 24px;
   line-height: 24px;
 }

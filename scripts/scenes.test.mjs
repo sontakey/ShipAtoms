@@ -136,12 +136,20 @@ try {
           return 0.2126 * r + 0.7152 * g + 0.0722 * b;
         };
         const background = luminance(style.backgroundColor);
-        return Array.from(
+        // Resolve the same light theme tokens used on active links and tables.
+        const sample = document.createElement("span");
+        sample.style.cssText = "color:var(--green);background:var(--selected)";
+        document.body.append(sample);
+        const colors = getComputedStyle(sample);
+        const selected = (luminance(colors.backgroundColor) + 0.05) /
+          (luminance(colors.color) + 0.05);
+        sample.remove();
+        return [selected, ...Array.from(
           el.querySelectorAll("small,b,span,a"),
           (node) =>
             (background + 0.05) /
             (luminance(getComputedStyle(node).color) + 0.05),
-        );
+        )];
       });
       assert.ok(panel.length && Math.min(...panel) >= 4.5, path + " " + panel);
     }

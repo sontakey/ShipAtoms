@@ -1,5 +1,5 @@
 import { SectionHeading, LearningCTA, Panel } from "@/components/LibraryKit";
-import { LinkSection } from "@/components/PageKit";
+import { LinkSection, SectionNav } from "@/components/PageKit";
 import { Scene } from "@/components/Scene";
 import { Spotlight } from "@/components/Spotlight";
 import { furtherReading } from "@/lib";
@@ -113,10 +113,10 @@ export default async function Page({ params }: Props) {
     <CollectionPage path={path}>
         <Schema path={path} objects={objects} />
         {s === "directory" && (
-          <div className="pills">
+          <SectionNav label="Directory resources">
             <a href="/platforms">Compare hardware platforms</a>
             <a href="/build-planner">Plan a build</a>
-          </div>
+          </SectionNav>
         )}
         {s === "directory" && (
           <div className="pillars">
@@ -135,33 +135,33 @@ export default async function Page({ params }: Props) {
           </div>
         )}
         {s === "additive-manufacturing" && (
-          <div className="pills">
+          <SectionNav label="Printing resources">
             <a href="/charts/3d-print-tolerance-chart">
-              Print tolerances <Arrow />
+              Print tolerances
             </a>
             <a href="/tools/heat-set-insert-calculator">
-              Insert calculator <Arrow />
+              Insert calculator
             </a>
             <a href="/directory/body">
-              Enclosure design <Arrow />
+              Enclosure design
             </a>
-          </div>
+          </SectionNav>
         )}
         {s === "esp32-projects" && (
-          <div className="pills">
+          <SectionNav label="ESP32 resources">
             <a href="/esp32-build-planner">
-              Plan an ESP32 build <Arrow />
+              Plan an ESP32 build
             </a>
             <a href="/tools/esp32-pinout">
-              Identify your ESP32 pins <Arrow />
+              Identify your ESP32 pins
             </a>
             <a href="/blog/esp32-projects-for-beginners">
-              Build a first button circuit <Arrow />
+              Build a first button circuit
             </a>
             <a href="/esp32-projects/eink-displays-smarthome">
-              Displays and smart home <Arrow />
+              Displays and smart home
             </a>
-          </div>
+          </SectionNav>
         )}
         {s === "esp32-projects" && (
           <details>
@@ -177,17 +177,17 @@ export default async function Page({ params }: Props) {
           </details>
         )}
         {s === "fab-mcps" && (
-          <div className="pills">
+          <SectionNav label="Fabrication resources">
             <a href="/guides/fab-mcps-and-apis">
-              Factory API access <Arrow />
+              Factory API access
             </a>
             <a href="/tools/fab-estimator">
-              Fab checks <Arrow />
+              Fab checks
             </a>
             <a href="/charts/pcb-fab-capabilities-matrix">
-              Capabilities matrix <Arrow />
+              Capabilities matrix
             </a>
-          </div>
+          </SectionNav>
         )}
         {s === "vibe-manufacturing" && (
           <>

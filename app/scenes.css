@@ -389,20 +389,6 @@ main .scene-frame > img[src^="/platforms/"][src$=".svg"] {
 .scene-frame:has(> img[src$=".svg"]) {
   aspect-ratio: 1.87;
 }
-.hub .entry:has(.scene) {
-  position: relative;
-  isolation: isolate;
-  padding-inline: 16px;
-}
-.hub .entry > .scene-backdrop {
-  z-index: -1;
-  opacity: 0.38;
-  mask-image: linear-gradient(90deg, transparent 25%, #000 98%);
-}
-.hub .entry > .scene-backdrop::before {
-  background-size: auto 100%;
-  mask-image: linear-gradient(to left, black, transparent 200px);
-}
 .bc-grid .bc-link > .scene {
   margin: -18px -18px 18px;
   border-radius: 0;

@@ -312,6 +312,7 @@ aside.subscribe[data-source] {
   min-height: 0;
   max-height: 640px;
   align-self: stretch;
+  mask-image: linear-gradient(90deg, transparent, black 38%);
 }
 .issue section {
   max-width: 740px;
@@ -674,6 +675,7 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
     font-size: 14px;
   }
   .nl-account {
+    mask-image: linear-gradient(transparent, black 32%);
     height: 270px;
     object-position: center 58%;
   }
@@ -784,8 +786,10 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
 [data-theme="dark"] .nl-picks a:last-child img {
   background: radial-gradient(ellipse, #31584c, transparent);
 }
-[data-theme="dark"] .nl-account {
-  filter: brightness(0.72) saturate(1.18);
+[data-theme="dark"] .nl-page > .scene {
+  width: 100%;
+  aspect-ratio: 1.18;
+  mask-image: radial-gradient(ellipse closest-side, black 64%, transparent);
 }
 [data-theme="dark"] .nl-shared .scene {
   background: transparent;

@@ -15,8 +15,7 @@
 .actions,
 .tags,
 .fileline span,
-.atlas label,
-.registry {
+.atlas label {
   font: 500 13px/1.55 var(--mono);
   overflow-wrap: anywhere;
 }
@@ -28,9 +27,7 @@
 .actions a,
 .bench a,
 .fileline svg,
-.makers .intro small,
 .atlas label,
-.registry div a:first-child,
 .bench h3 svg {
   color: var(--green);
 }
@@ -83,6 +80,7 @@
   margin-top: 26px;
 }
 .bench > div,
+.registry > div,
 .atlas {
   border: 1px solid var(--line);
   background: var(--panel);
@@ -94,8 +92,7 @@
   font-size: 22px;
   margin-bottom: 16px;
 }
-.bench small,
-.registry a {
+.bench small {
   display: block;
 }
 .bench small {
@@ -128,18 +125,62 @@
 .fileline span {
   color: var(--dim);
 }
-.makers .intro {
-  padding: 36px 0;
+.makers .mapTitle {
+  padding-block: 0;
 }
 .makers .btn {
   margin-top: 22px;
 }
-.registry > div {
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
+.author-details { margin-top: 20px; }
+.author-details small, .registry a:not(.author-link) {
+  font: 500 13px/1.55 var(--mono);
+  color: var(--green);
 }
-.registry a {
-  padding: 4px 0;
+.author-details .actions {
+  margin: 14px 0;
+  gap: 6px 18px;
+  padding-block: 12px;
+  border-block: 1px solid var(--surface-edge);
+}
+.makers .author-details p {
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+.registry > div {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 216px;
+  background: linear-gradient(145deg, var(--tint), var(--panel) 52%);
+}
+.registry a { display: block; padding-block: 5px; }
+.registry .author-link {
+  color: var(--green);
+  font-size: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--surface-edge);
+}
+.author-link > span:first-child {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  background: var(--tint);
+  border: 1px solid var(--surface-edge);
+  border-radius: 50%;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+.author-link strong {
+  display: block;
+  color: var(--text, #f4f6f4);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .atlas {
   background:
@@ -232,8 +273,7 @@
   height: 100%;
   object-fit: cover;
 }
-.byline,
-.creator {
+.byline {
   display: flex;
   align-items: center;
   gap: 22px;
@@ -261,11 +301,6 @@
   font-size: 16px;
   margin: 8px 0;
 }
-.creator .portrait {
-  width: 125px;
-  height: 125px;
-}
-.creator p,
 .profileText p + p,
 .profileText .bench + p,
 .makers section .cards {
@@ -324,10 +359,6 @@
 .makers .mapTitle {
   display: block;
   padding: 24px 0;
-}
-.creator > div:last-child {
-  min-width: 0;
-  width: 100%;
 }
 .atlas {
   padding: 16px;
@@ -493,8 +524,7 @@
   .chartArea {
     height: 480px;
   }
-  .byline,
-  .creator {
+  .byline {
     flex-wrap: wrap;
   }
   .byline > div:nth-child(2) {
@@ -536,10 +566,6 @@
   }
   .mapFooter select {
     width: 100%;
-  }
-  .creator .portrait {
-    width: 86px;
-    height: 86px;
   }
   .byline .actions {
     margin: 0;

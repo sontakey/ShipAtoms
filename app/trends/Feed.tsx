@@ -1,7 +1,7 @@
 "use client";
 import { SectionHeading } from "@/components/LibraryKit";
 import { FilterChips } from "@/components/Filters";
-import { Scene } from "@/components/Scene";
+import { TrendRow } from "./TrendRow";
 import { useState } from "react";
 import signals from "@/data/trend-signals.json";
 const sources = ["All", "GitHub", "X", "Reddit", "Product Hunt", "Hacker News"];
@@ -53,20 +53,20 @@ export default function Feed() {
         </p>
       </details>
       {items.slice(0, limit).map((item, i) => (
-        <article className="entry" key={item.url}>
-          <Scene variant="backdrop" art="trends" />
-          <small>{String(i + 1).padStart(2, "0")}</small>
-          <div>
-            <h3>
-              <a href={item.url}>{item.title}</a>
-            </h3>
-            <p>{item.detail}</p>
-          </div>
-          <div className="stats">
-            <strong>{item.source}</strong>
-            {item.date || "Push date unknown"}
-          </div>
-        </article>
+        <TrendRow
+          key={item.url}
+          rank={String(i + 1).padStart(2, "0")}
+          title={item.title}
+          href={item.url}
+          stats={
+            <>
+              <strong>{item.source}</strong>
+              {item.date || "Push date unknown"}
+            </>
+          }
+        >
+          <p>{item.detail}</p>
+        </TrendRow>
       ))}
       {items.length > limit && (
         <button onClick={() => setLimit(limit + 40)}>Show more signals</button>
