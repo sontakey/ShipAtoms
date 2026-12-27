@@ -5,11 +5,9 @@ import "./daily-cover.css";
 export function DailyArt({
   item,
   lead = false,
-  compact = false,
 }: {
   item: PickPreview;
   lead?: boolean;
-  compact?: boolean;
 }) {
   return (
     <span className="daily-art">
@@ -28,7 +26,7 @@ export function DailyArt({
         }
         eager={lead}
       />
-      {item.device && !(compact && item.category === "Edge AI") && (
+      {item.device && (
         <img
           src={"/products/" + item.device + ".webp"}
           width="480"
@@ -58,7 +56,7 @@ export function DailyCover({
             01 / {first.category} · {readableDay(date)}
           </span>
           <strong>{first.name}</strong>
-          <p>{first.what.split(". ")[0]}.</p>
+          <p>{first.what.split(". ")[0].replace(/\.$/, "")}.</p>
           <span className="daily-action">
             Explore all five <Arrow />
           </span>
@@ -67,7 +65,7 @@ export function DailyCover({
       <div className="daily-lineup">
         {items.slice(1).map((item, k) => (
           <a key={item.name} href={href + "#pick-" + (k + 2)}>
-            <DailyArt item={item} compact />
+            <DailyArt item={item} />
             <div>
               <span className="daily-kicker">
                 0{k + 2} / {item.category}

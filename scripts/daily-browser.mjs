@@ -50,6 +50,28 @@ try {
           await image.evaluate((i) => i.decode());
         }
       }
+      if (label === "home" || label === "trends" || label === "archive") {
+        const cover = page.locator(".daily-cover").first();
+        for (const [index, item] of items.entries()) {
+          if (!item.device) continue;
+          const img = cover.locator(".daily-art").nth(index).locator("img");
+          assert.equal(await img.count(), 1, item.name + " thumbnail missing");
+          assert.equal(
+            await img.getAttribute("src"),
+            "/products/" + item.device + ".webp",
+          );
+          await img.scrollIntoViewIfNeeded();
+          assert(
+            await img.evaluate(async (i) => {
+              await i.decode();
+              return (
+                i.naturalWidth > 0 && i.offsetHeight > 0 && i.offsetWidth > 0
+              );
+            }),
+            item.name,
+          );
+        }
+      }
       if (label === "archive") {
         const chips = page.locator(".filter-chips button");
         await chips.nth(1).click();

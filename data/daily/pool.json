@@ -3,11 +3,11 @@
     "repo": "78/xiaozhi-esp32",
     "name": "XiaoZhi",
     "category": "Voice",
-    "device": "espressif-esp32-s3-devkitc-1-n8r8",
+    "device": "m5stack-cores3",
     "what": "A voice assistant streams audio from a small board to a conversational service. The board captures sound while a remote service handles conversation. That split makes the gap between asking a question and hearing a reply easier to investigate.",
     "hack": "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play.",
     "aliases": ["xiaozhi-esp32"],
-    "related": "/products/espressif-esp32-s3-devkitc-1-n8r8"
+    "related": "/products/m5stack-cores3"
   },
   {
     "repo": "stack-chan/stack-chan",

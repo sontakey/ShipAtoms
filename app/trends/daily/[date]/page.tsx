@@ -60,7 +60,7 @@ export default async function Edition({ params }: Props) {
               <div>
                 <span className="daily-kicker">
                   0{k + 1} / {i.category} ·{" "}
-                  {i.evidence.map((e) => e.source).join(" + ")}
+                  {[...new Set(i.evidence.map((e) => e.source))].join(" + ")}
                 </span>
                 <h2>{i.name}</h2>
                 <p>{i.what}</p>
@@ -76,13 +76,31 @@ export default async function Edition({ params }: Props) {
                     {board ? "Device specs" : "Related projects"}
                   </a>
                   <a href={"https://github.com/" + i.repo}>Original source</a>
-                  {"guide" in i && <a href={i.guide}>Developer guide</a>}
+                  {"guide" in i && typeof i.guide === "string" && (
+                    <a href={i.guide}>Developer guide</a>
+                  )}
                 </div>
                 <details>
                   <summary>
                     Evidence · {i.score} points
                     {i.repeat ? " · repeat adjustment" : ""}
                   </summary>
+                  {"cumulative" in i &&
+                    typeof i.cumulative === "number" &&
+                    "totalAt" in i &&
+                    typeof i.totalAt === "string" && (
+                      <p>
+                        <a
+                          href={"https://github.com/" + i.repo + "/stargazers"}
+                        >
+                          {i.cumulative.toLocaleString("en-US")} cumulative
+                          GitHub stars
+                        </a>
+                        <small>
+                          Observed {observed(i.totalAt)} · excluded from score
+                        </small>
+                      </p>
+                    )}
                   {i.evidence.map((e) => (
                     <p key={e.url}>
                       <a href={e.url}>
@@ -107,28 +125,61 @@ export default async function Edition({ params }: Props) {
             experiment. The photos show related hardware. We haven’t
             bench-tested these projects.
           </p>
-          <p>
-            We counted signals from the seven days ending{" "}
-            {observed(edition.cutoff)}. Each platform contributes once per
-            project. An X post, Hacker News story, Reddit post or Product Hunt
-            listing earns one point, two at 10 likes, points or votes, and three
-            at 50. A listing without a reported count earns two points for
-            visibility alone. X likes apply to the whole supplied post, which
-            can mention several projects.
-          </p>
-          <p>
-            GitHub earns one point for a default branch commit or three for a
-            weekly Trending appearance. Daily Trending and search results help
-            us discover projects. These scores reflect editorial priorities, not
-            sales or star growth.
-          </p>
-          <p>
-            We halve scores for picks in either of the last two editions and
-            take at most two per category. After two repeats we prefer fresh
-            projects when possible. The fifth slot favors a new source within
-            one point of the next pick. Ties favor more sources, then repository
-            name. Times are local to Chicago.
-          </p>
+          {"method" in edition && edition.method === "interest-v2" ? (
+            <>
+              <p>
+                We counted distinct public GitHub star events during the 48
+                hours ending {observed(edition.cutoff)}. We check up to three
+                pages per repository. A capped or interrupted sample is a lower
+                bound. GitHub can delay or omit events. These are expressions of
+                interest, not net growth.
+              </p>
+              <p>
+                Five, 15, 40 and 100 events earn one through four points. A
+                daily or weekly GitHub Trending appearance earns four instead.
+                Commits and cumulative stars earn nothing.
+              </p>
+              <p>
+                For the seven days ending at the same cutoff we take the
+                strongest observation on each of X, Hacker News, Reddit and
+                Product Hunt. Counts of 10, 50 and 200 earn one, two and three
+                points. A listing without a reported count earns one. Supplied X
+                likes apply to the whole post, including roundups.
+              </p>
+              <p>
+                Projects need two points before the repeat adjustment. We halve
+                scores for the last two editions’ picks and allow two per
+                category. Ties favor more recent star events by count, then
+                repository name. Chicago time throughout.
+              </p>
+            </>
+          ) : (
+            <>
+              {" "}
+              <p>
+                We counted signals from the seven days ending{" "}
+                {observed(edition.cutoff)}. Each platform contributes once per
+                project. An X post, Hacker News story, Reddit post or Product
+                Hunt listing earns one point, two at 10 likes, points or votes,
+                and three at 50. A listing without a reported count earns two
+                points for visibility alone. X likes apply to the whole supplied
+                post, which can mention several projects.
+              </p>
+              <p>
+                GitHub earns one point for a default branch commit or three for
+                a weekly Trending appearance. Daily Trending and search results
+                help us discover projects. These scores reflect editorial
+                priorities, not sales or star growth.
+              </p>
+              <p>
+                We halve scores for picks in either of the last two editions and
+                take at most two per category. After two repeats we prefer fresh
+                projects when possible. The fifth slot favors a new source
+                within one point of the next pick. Ties favor more sources, then
+                repository name. Times are local to Chicago.
+              </p>
+            </>
+          )}
           <details>
             <summary>Source coverage and unavailable feeds</summary>
             {Array.from(new Set(edition.checks.map((c) => c.source))).map(

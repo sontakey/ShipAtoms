@@ -9,17 +9,17 @@ export function signals(candidate, leads, start, end) {
   for (const { repo, title, url, source, metric, at, publishedAt } of leads) {
     if (!(Date.parse(at) >= start && Date.parse(at) <= end)) continue;
     if (
-      source === "GitHub weekly" &&
+      ["GitHub weekly", "GitHub daily"].includes(source) &&
       repo?.toLowerCase() === candidate.repo.toLowerCase() &&
-      url === "https://github.com/trending?since=weekly"
+      url === "https://github.com/trending?since=" + source.split(" ")[1]
     ) {
       bySource.set("GitHub", [
         {
           source: "GitHub",
           url,
           at,
-          detail: "Weekly Trending listing",
-          points: 3,
+          detail: source.split(" ")[1] + " Trending listing",
+          points: 4,
         },
       ]);
       continue;
@@ -49,7 +49,7 @@ export function signals(candidate, leads, start, end) {
       "Hacker News": "points",
     }[source];
     const points =
-      metric == null ? 2 : 1 + Number(metric >= 10) + Number(metric >= 50);
+      metric == null ? 1 : [10, 50, 200].filter((n) => metric >= n).length;
     const detail =
       metric == null
         ? "Listing · no count provided"
@@ -71,7 +71,7 @@ export function rank(candidates, history) {
     history.slice(0, 2).flatMap((e) => e.items.map((i) => i.repo)),
   );
   const ranked = candidates
-    .filter((c) => c.evidence.length)
+    .filter((c) => c.evidence.reduce((n, e) => n + e.points, 0) >= 2)
     .map((c) => ({
       ...c,
       repeat: recent.has(c.repo),
@@ -82,7 +82,7 @@ export function rank(candidates, history) {
     .sort(
       (a, b) =>
         b.score - a.score ||
-        b.evidence.length - a.evidence.length ||
+        (b.starEvents || 0) - (a.starEvents || 0) ||
         a.repo.localeCompare(b.repo),
     );
   const picks = [];
@@ -93,20 +93,7 @@ export function rank(candidates, history) {
         !picks.some((i) => i.repo === c.repo),
     );
     if (!available.length) break;
-    const fresh = available.filter((c) => !c.repeat);
-    const choices =
-      picks.filter((c) => c.repeat).length >= 2 && fresh.length
-        ? fresh
-        : available;
-    const used = new Set(picks.flatMap((c) => c.evidence.map((e) => e.source)));
-    const diverse =
-      picks.length === 4 &&
-      choices.find(
-        (c) =>
-          c.score >= choices[0].score - 1 &&
-          c.evidence.some((e) => !used.has(e.source)),
-      );
-    picks.push(diverse || choices[0]);
+    picks.push(available[0]);
   }
   if (picks.length === 5) return picks;
   throw Error("Need five verified projects with at most two per category");

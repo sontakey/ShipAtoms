@@ -1,3 +1,4 @@
+import { interest } from "./daily-github.mjs";
 import { rank, signals, weekly } from "./daily-rank.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -30,7 +31,7 @@ test("edition update is atomic, deduplicated, private and repeatable", (t) => {
           source: "X",
           repo: "stack-chan/stack-chan",
           title: "PRIVATE RAW TEXT",
-          metric: 3,
+          metric: 30,
           url: "https://x.com/example/status/12",
           publishedAt: now,
           at: now,
@@ -47,8 +48,9 @@ test("edition update is atomic, deduplicated, private and repeatable", (t) => {
         `
 let count=0
 global.fetch=async url=>{
-if(!url.includes("api.github.com")||++count>${limit})throw Error("unavailable")
-return Response.json([{sha:"a".repeat(40),commit:{committer:{date:new Date().toISOString()}}}])
+if(url.includes("/events?"))return Response.json([...Array.from({length:20},(_,id)=>({id:String(id),type:"WatchEvent",created_at:new Date(Date.now()-60000).toISOString()})),{created_at:"2000-01-01"}])
+if(!url.includes("api.github.com/repos/")||++count>${limit})throw Error("unavailable")
+return Response.json({private:false,stargazers_count:1234})
 }
 await import(${JSON.stringify(pathToFileURL(path.resolve("scripts/daily.mjs")).href)})
 `,
@@ -56,7 +58,7 @@ await import(${JSON.stringify(pathToFileURL(path.resolve("scripts/daily.mjs")).h
         "daily",
         ...args,
       ],
-      { cwd, env: { DAILY_INPUT: "input.json" }, encoding: "utf8" },
+      { cwd, env: { PATH: "" }, encoding: "utf8" },
     );
   }
   assert.match(run(4).stderr, /Need five verified projects/);
@@ -68,7 +70,7 @@ await import(${JSON.stringify(pathToFileURL(path.resolve("scripts/daily.mjs")).h
   const [edition, ...rest] = JSON.parse(saved);
   assert.deepEqual(rest, before);
   assert.equal(edition.items.length, 5);
-  assert.equal(edition.items[0].evidence[0].detail, "3 likes");
+  assert.equal(edition.items[0].evidence[0].detail, "30 likes");
   assert(
     edition.items.every((i) => i.score >= 1 && i.repo !== "78/xiaozhi-esp32"),
   );
@@ -119,19 +121,19 @@ test("only one in-window snapshot per platform, uncounted listings and direct li
   );
   assert.deepEqual(
     actual.map((e) => e.points),
-    [2, 3],
+    [1, 2],
   );
   assert.equal(actual[1].detail, "60 likes");
   assert(!JSON.stringify(actual).includes("secret"));
 });
-test("fifth slot diversifies and a weekly draft can take several picks from one day", () => {
+test("fifth slot preserves stronger interest and a weekly draft can take several picks from one day", () => {
   const entries = Array.from({ length: 6 }, (_, i) => ({
     repo: "a/" + i,
     category: "group" + i,
     evidence: [{ source: i === 5 ? "Reddit" : "X", points: i === 5 ? 2 : 3 }],
   }));
   const items = rank(entries, []);
-  assert.equal(items[4].repo, "a/5");
+  assert.equal(items[4].repo, "a/4");
   const week = weekly(
     [
       { date: "2026-12-27", items },
@@ -143,4 +145,63 @@ test("fifth slot diversifies and a weekly draft can take several picks from one 
   assert.equal(week[0].item.repo, "a/1");
   assert.equal(new Set(week.map((w) => w.item.repo)).size, 5);
   assert.equal(week.filter((w) => w.date === "2026-12-27").length, 4);
+});
+test("48-hour counts exclude commits, future events, old stars and duplicate IDs", async () => {
+  const end = Date.parse("2026-12-27T12:00:00Z");
+  const event = (id, hours, type = "WatchEvent") => ({
+    id,
+    type,
+    created_at: new Date(end - hours * 3600000).toISOString(),
+  });
+  const result = await interest("a/b", end, async (path) =>
+    path.endsWith("a/b")
+      ? { private: false, stargazers_count: 999999 }
+      : path.endsWith("=1")
+        ? [event("a", 1), event("p", 2, "PushEvent"), event("future", -1)]
+        : [event("a", 1), event("b", 48), event("old", 49)],
+  );
+  assert.equal(result.count, 2);
+  assert.equal(result.points, 0);
+  assert.equal(result.limited, false);
+  assert.equal(result.pages, 2);
+  const capped = await interest("a/b", end, async (path) =>
+    path.endsWith("a/b")
+      ? { private: false, stargazers_count: 1000 }
+      : Array.from({ length: 15 }, (_, i) => event(path + i, 1)),
+  );
+  assert.equal(capped.points, 3);
+  assert.equal(capped.limited, true);
+  assert.equal(capped.count, 45);
+});
+test("a two-point HN story and zero stars cannot fill a vacant slot", () => {
+  const end = Date.now(),
+    at = new Date(end).toISOString();
+  const evidence = signals(
+    { repo: "a/b", aliases: [] },
+    [
+      {
+        source: "Hacker News",
+        repo: "a/b",
+        url: "https://news.ycombinator.com/item?id=1",
+        at,
+        publishedAt: at,
+        metric: 2,
+      },
+    ],
+    end - 86400000,
+    end,
+  );
+  assert.equal(evidence[0].points, 0);
+  assert.throws(
+    () =>
+      rank(
+        Array.from({ length: 5 }, (_, n) => ({
+          repo: String(n),
+          category: String(n),
+          evidence: n === 4 ? evidence : [{ points: 2 }],
+        })),
+        [],
+      ),
+    /Need five/,
+  );
 });

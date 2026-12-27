@@ -1,3 +1,4 @@
+import { githubReader, interest } from "./daily-github.mjs";
 import { shortlist } from "./daily-catalog.mjs";
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -25,6 +26,7 @@ assert(
 const projects = read("data/projects.json"),
   products = read("data/products.json");
 const candidates = [];
+const github = await githubReader();
 for (const { aliases, productHunt, ...c } of shortlist(
   projects,
   read("data/daily/pool.json"),
@@ -36,40 +38,39 @@ for (const { aliases, productHunt, ...c } of shortlist(
   if (c.device)
     assert(products.some((p) => p.slug === c.device && p.image.path));
   const evidence = signals({ ...c, aliases, productHunt }, leads, start, end);
-  const url =
-    "https://api.github.com/repos/" +
-    c.repo +
-    "/commits?per_page=1&since=" +
-    new Date(start).toISOString() +
-    "&until=" +
-    new Date(end).toISOString();
+  const url = "https://github.com/" + c.repo;
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(12000) });
-    if (!r.ok) throw Error("HTTP " + r.status);
-    const commits = await r.json();
-    assert(Array.isArray(commits));
-    const observed = new Date().toISOString();
-    if (commits.length && !evidence.some((e) => e.source === "GitHub")) {
-      const commit = commits[0];
-      assert(/^[a-f0-9]{40}$/.test(commit.sha));
+    const gh = await interest(c.repo, end, github);
+    const detail = gh.pages
+      ? (gh.limited ? "At least " : "") +
+        gh.count +
+        " public star events in 48 hours (" +
+        gh.pages +
+        (gh.pages === 1 ? " page checked)" : " pages checked)")
+      : "Star events unavailable";
+    const trending = evidence.find((e) => e.source === "GitHub");
+    if (gh.pages)
       evidence.push({
         source: "GitHub",
-        url: "https://github.com/" + c.repo + "/commit/" + commit.sha,
-        at: observed,
-        detail: "Default branch commit",
-        points: 1,
-        publishedAt: commit.commit.committer.date,
+        url: gh.url,
+        at: gh.at,
+        detail,
+        points: trending ? 0 : gh.points,
       });
-    }
     checks.push({
       source: "GitHub",
       url,
-      status:
-        c.name + (commits.length ? " · recent commit" : " · no recent commit"),
-      at: observed,
+      status: c.name + " · " + detail + " · " + gh.total + " cumulative stars",
+      at: gh.at,
     });
-    // A successful repository lookup is required even for community-only picks.
-    candidates.push({ ...c, project, evidence });
+    candidates.push({
+      ...c,
+      project,
+      evidence,
+      cumulative: gh.total,
+      totalAt: gh.totalAt,
+      starEvents: gh.count,
+    });
   } catch (e) {
     checks.push({
       source: "GitHub",
@@ -94,7 +95,16 @@ const tmp = file + "." + process.pid;
 fs.writeFileSync(
   tmp,
   JSON.stringify(
-    [{ date, cutoff: new Date(end).toISOString(), items, checks }, ...history],
+    [
+      {
+        date,
+        method: "interest-v2",
+        cutoff: new Date(end).toISOString(),
+        items,
+        checks,
+      },
+      ...history,
+    ],
     null,
     2,
   ) + "\n",

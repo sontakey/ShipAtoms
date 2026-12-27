@@ -1,46 +1,9 @@
 [
   {
     "date": "2026-12-27",
-    "cutoff": "2026-12-27T19:36:06.251Z",
+    "method": "interest-v2",
+    "cutoff": "2026-12-27T19:42:34.806Z",
     "items": [
-      {
-        "repo": "tangency-labs/solidcraft",
-        "name": "SolidCraft",
-        "category": "CAD",
-        "device": "raspberry-pi-pi-4-model-b",
-        "what": "SolidCraft lets you sketch a part, give its dimensions names and ask an AI assistant to change the design. Its Raspberry Pi 4 case demo shows why that matters. Raising the lid should leave the mounting holes exactly where they were. An editable sequence of operations gives you somewhere to look when it doesn’t.",
-        "hack": "Open the case example and increase just the height. Compare the hole centers and port openings before and after the change.",
-        "related": "/products/raspberry-pi-pi-4-model-b",
-        "project": null,
-        "evidence": [
-          {
-            "source": "X",
-            "url": "https://x.com/AKhomssi/status/2136235723552702520",
-            "at": "2026-12-27T19:18:59.824Z",
-            "detail": "39 likes",
-            "points": 2,
-            "publishedAt": "2026-12-24T23:01:00.000Z"
-          },
-          {
-            "source": "Product Hunt",
-            "url": "https://www.producthunt.com/products/solidcraft",
-            "at": "2026-12-27T19:31:00.191Z",
-            "detail": "Listing · no count provided",
-            "points": 2,
-            "publishedAt": "2026-12-24T20:18:39-08:00"
-          },
-          {
-            "source": "GitHub",
-            "url": "https://github.com/tangency-labs/solidcraft/commit/7890bc78d88d9aefbde9d1b6100b305dc807a370",
-            "at": "2026-12-27T19:36:08.123Z",
-            "detail": "Default branch commit",
-            "points": 1,
-            "publishedAt": "2026-12-27T18:27:38Z"
-          }
-        ],
-        "repeat": false,
-        "score": 5
-      },
       {
         "repo": "pollen-robotics/microduck",
         "name": "Microduck",
@@ -56,103 +19,142 @@
             "url": "https://x.com/RemiFabreRobot/status/2135678328048603295",
             "at": "2026-12-27T19:29:23.402Z",
             "detail": "66 likes",
-            "points": 3,
+            "points": 2,
             "publishedAt": "2026-12-23T10:06:07.000Z"
           },
           {
             "source": "GitHub",
-            "url": "https://github.com/pollen-robotics/microduck/commit/40f02ee9a4d21d5dd97a4194ff83a688341cf137",
-            "at": "2026-12-27T19:36:06.852Z",
-            "detail": "Default branch commit",
-            "points": 1,
-            "publishedAt": "2026-12-21T11:46:59Z"
+            "url": "https://api.github.com/repos/pollen-robotics/microduck/events?per_page=100&page=1",
+            "at": "2026-12-27T19:42:43.651Z",
+            "detail": "67 public star events in 48 hours (1 page checked)",
+            "points": 3
           }
         ],
+        "cumulative": 14726,
+        "totalAt": "2026-12-27T19:42:42.417Z",
+        "starEvents": 67,
+        "repeat": false,
+        "score": 5
+      },
+      {
+        "repo": "ruvnet/RuView",
+        "name": "RuView",
+        "category": "Sensing",
+        "device": "espressif-esp32-s3-devkitc-1-n8r8",
+        "what": "RuView uses changes in Wi-Fi signals to sense motion without a camera. A receiver records how radio signals arrive along different paths. Movement changes that pattern, but the signal alone cannot tell you what moved.",
+        "hack": "Compare an empty room with a fan off and on. A moving fan is a useful test for false detections.",
+        "related": "/products/espressif-esp32-s3-devkitc-1-n8r8",
+        "project": "ruvnet--ruview",
+        "evidence": [
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/ruvnet/RuView/events?per_page=100&page=1",
+            "at": "2026-12-27T19:42:53.739Z",
+            "detail": "152 public star events in 48 hours (2 pages checked)",
+            "points": 4
+          }
+        ],
+        "cumulative": 110576,
+        "totalAt": "2026-12-27T19:42:51.677Z",
+        "starEvents": 152,
         "repeat": false,
         "score": 4
       },
       {
-        "repo": "zynthian/zynthian-ui",
-        "name": "Zynthian",
-        "category": "Audio",
-        "device": "raspberry-pi-5",
-        "what": "Zynthian turns a Raspberry Pi into a playable synthesizer and effects unit. Its developers have published a guide to using coding assistants to extend the instrument. The interesting part is the connection between a physical knob and the software that changes the sound.",
-        "hack": "Sketch a single control for an echo effect. Define its minimum and maximum delay, then check how an assistant maps the knob position into that range.",
-        "guide": "https://blog.zynthian.org/2026/12/zynthian-speaks-ai-build-and-enhace-your-instrument-with-ai-tools/",
-        "related": "/products/raspberry-pi-5",
-        "project": null,
+        "repo": "78/xiaozhi-esp32",
+        "name": "XiaoZhi",
+        "category": "Voice",
+        "device": "m5stack-cores3",
+        "what": "A voice assistant streams audio from a small board to a conversational service. The board captures sound while a remote service handles conversation. That split makes the gap between asking a question and hearing a reply easier to investigate.",
+        "hack": "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play.",
+        "related": "/products/m5stack-cores3",
+        "project": "78--xiaozhi-esp32",
         "evidence": [
           {
             "source": "X",
-            "url": "https://x.com/DidoofficialM/status/2136183159138197868",
-            "at": "2026-12-27T19:29:23.402Z",
-            "detail": "281 likes",
-            "points": 3,
-            "publishedAt": "2026-12-24T19:32:08.000Z"
+            "url": "https://x.com/Marco_Ramilli/status/2136856218710810741",
+            "at": "2026-12-27T19:18:59.824Z",
+            "detail": "1 like",
+            "points": 0,
+            "publishedAt": "2026-12-26T16:06:38.000Z"
           },
           {
             "source": "GitHub",
-            "url": "https://github.com/zynthian/zynthian-ui/commit/1df0d5b9b45e9f5e6c5ac13c2698f05a0d5be9da",
-            "at": "2026-12-27T19:36:08.707Z",
-            "detail": "Default branch commit",
-            "points": 1,
-            "publishedAt": "2026-12-22T17:17:32Z"
+            "url": "https://api.github.com/repos/78/xiaozhi-esp32/events?per_page=100&page=1",
+            "at": "2026-12-27T19:42:38.494Z",
+            "detail": "121 public star events in 48 hours (2 pages checked)",
+            "points": 4
           }
         ],
+        "cumulative": 35196,
+        "totalAt": "2026-12-27T19:42:35.852Z",
+        "starEvents": 121,
         "repeat": false,
         "score": 4
       },
       {
-        "repo": "Nexa-Language/SLIM-ARC",
-        "name": "SLIM-ARC",
-        "category": "Edge AI",
-        "device": "raspberry-pi-5",
-        "what": "This runtime runs language models that are much larger than the memory on a small computer. It keeps frequently needed parts in memory and reads others from storage. Its Raspberry Pi 5 experiments show why reading fewer bytes and producing words faster are different measurements.",
-        "hack": "Compare two rows in the Pi benchmark. Track storage reads and words generated per second separately. Which improves more?",
-        "related": "/products/raspberry-pi-5",
+        "repo": "Pan-Chera/Multi-Agent-CAD",
+        "name": "Multi-Agent CAD",
+        "category": "CAD",
+        "device": null,
+        "what": "A team of software agents turns a written part description into code that draws the part. One plans the shape, another builds it and a checker looks for mistakes. The editable code lets you see which dimensions came from the brief and which the model guessed.",
+        "hack": "Describe a two-hole bracket twice, first with and then without the hole spacing. Compare the generated dimensions before printing either part.",
+        "related": "/directory/body",
         "project": null,
         "evidence": [
           {
             "source": "X",
-            "url": "https://x.com/crazyMLguy/status/2136695633331568980",
-            "at": "2026-12-27T19:29:23.402Z",
-            "detail": "85 likes",
-            "points": 3,
-            "publishedAt": "2026-12-26T05:28:31.000Z"
+            "url": "https://x.com/hsianghui/status/2136584218973245503",
+            "at": "2026-12-27T19:18:59.824Z",
+            "detail": "87 likes",
+            "points": 2,
+            "publishedAt": "2026-12-25T22:05:48.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/Pan-Chera/Multi-Agent-CAD/events?per_page=100&page=1",
+            "at": "2026-12-27T19:43:00.643Z",
+            "detail": "16 public star events in 48 hours (1 page checked)",
+            "points": 2
           }
         ],
+        "cumulative": 1142,
+        "totalAt": "2026-12-27T19:42:59.981Z",
+        "starEvents": 16,
         "repeat": false,
-        "score": 3
+        "score": 4
       },
       {
-        "repo": "thingsapart/pcbdc",
-        "name": "PCB/DC",
+        "repo": "Open-Power-Electronics/OpenPE",
+        "name": "OpenPE",
         "category": "PCB",
         "device": null,
-        "what": "PCB/DC turns a circuit described in Python into an editable KiCad board. Its example boards were generated by coding agents and haven’t been tested in hardware. You can review each change as a line of code, then check the exported layout independently before trusting the result.",
-        "hack": "Change a supply requirement in a sample design and see which check catches the mismatch. Compare that with the physical layout checks in KiCad.",
+        "what": "OpenPE opens a circuit board design alongside an assistant that can propose edits. Review mode puts a human between the suggestion and the board file. That makes it possible to study which connections an apparently small edit changes.",
+        "hack": "Open a copy of a sample board. Ask for a component move and inspect the affected traces and clearance checks before accepting it.",
         "related": "/directory/board",
         "project": null,
         "evidence": [
           {
-            "source": "Hacker News",
-            "url": "https://news.ycombinator.com/item?id=51018192",
-            "at": "2026-12-27T19:30:57.453Z",
-            "detail": "2 points",
-            "points": 1,
-            "publishedAt": "2026-12-23T04:00:49Z"
+            "source": "X",
+            "url": "https://x.com/BartonLee_EE/status/2136000938280382642",
+            "at": "2026-12-27T19:18:59.824Z",
+            "detail": "5 likes",
+            "points": 0,
+            "publishedAt": "2026-12-24T07:28:03.000Z"
           },
           {
             "source": "GitHub",
-            "url": "https://github.com/thingsapart/pcbdc/commit/44fe8b2da800c3f21a802beb4856ae0165815f31",
-            "at": "2026-12-27T19:36:09.000Z",
-            "detail": "Default branch commit",
-            "points": 1,
-            "publishedAt": "2026-12-23T04:24:12Z"
+            "url": "https://api.github.com/repos/Open-Power-Electronics/OpenPE/events?per_page=100&page=1",
+            "at": "2026-12-27T19:43:02.129Z",
+            "detail": "47 public star events in 48 hours (1 page checked)",
+            "points": 3
           }
         ],
+        "cumulative": 588,
+        "totalAt": "2026-12-27T19:43:01.131Z",
+        "starEvents": 47,
         "repeat": false,
-        "score": 2
+        "score": 3
       }
     ],
     "checks": [
@@ -332,159 +334,159 @@
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/78/xiaozhi-esp32/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "XiaoZhi · recent commit",
-        "at": "2026-12-27T19:36:06.532Z"
+        "url": "https://github.com/78/xiaozhi-esp32",
+        "status": "XiaoZhi · 121 public star events in 48 hours (2 pages checked) · 35196 cumulative stars",
+        "at": "2026-12-27T19:42:38.494Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/stack-chan/stack-chan/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "Stack-chan · recent commit",
-        "at": "2026-12-27T19:36:06.698Z"
+        "url": "https://github.com/stack-chan/stack-chan",
+        "status": "Stack-chan · 7 public star events in 48 hours (2 pages checked) · 1980 cumulative stars",
+        "at": "2026-12-27T19:42:41.879Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/pollen-robotics/microduck/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "Microduck · recent commit",
-        "at": "2026-12-27T19:36:06.852Z"
+        "url": "https://github.com/pollen-robotics/microduck",
+        "status": "Microduck · 67 public star events in 48 hours (1 page checked) · 14726 cumulative stars",
+        "at": "2026-12-27T19:42:43.651Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/pollen-robotics/reachy_mini/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "Reachy Mini · no recent commit",
-        "at": "2026-12-27T19:36:07.000Z"
+        "url": "https://github.com/pollen-robotics/reachy_mini",
+        "status": "Reachy Mini · 9 public star events in 48 hours (1 page checked) · 1748 cumulative stars",
+        "at": "2026-12-27T19:42:45.349Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/apirrone/Open_Duck_Mini/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "Open Duck Mini · no recent commit",
-        "at": "2026-12-27T19:36:07.307Z"
+        "url": "https://github.com/apirrone/Open_Duck_Mini",
+        "status": "Open Duck Mini · 9 public star events in 48 hours (1 page checked) · 4952 cumulative stars",
+        "at": "2026-12-27T19:42:46.836Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/espressif/esp-claw/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "ESP-Claw · recent commit",
-        "at": "2026-12-27T19:36:07.458Z"
+        "url": "https://github.com/espressif/esp-claw",
+        "status": "ESP-Claw · 6 public star events in 48 hours (1 page checked) · 2478 cumulative stars",
+        "at": "2026-12-27T19:42:48.716Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/espressif/esp-dl/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "ESP-DL · recent commit",
-        "at": "2026-12-27T19:36:07.609Z"
+        "url": "https://github.com/espressif/esp-dl",
+        "status": "ESP-DL · 4 public star events in 48 hours (1 page checked) · 1266 cumulative stars",
+        "at": "2026-12-27T19:42:51.092Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/ruvnet/RuView/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "RuView · recent commit",
-        "at": "2026-12-27T19:36:07.801Z"
+        "url": "https://github.com/ruvnet/RuView",
+        "status": "RuView · 152 public star events in 48 hours (2 pages checked) · 110576 cumulative stars",
+        "at": "2026-12-27T19:42:53.739Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/espressif/esp-sr/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "ESP-SR · recent commit",
-        "at": "2026-12-27T19:36:07.945Z"
+        "url": "https://github.com/espressif/esp-sr",
+        "status": "ESP-SR · 4 public star events in 48 hours (1 page checked) · 1635 cumulative stars",
+        "at": "2026-12-27T19:42:55.588Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/tangency-labs/solidcraft/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "SolidCraft · recent commit",
-        "at": "2026-12-27T19:36:08.123Z"
+        "url": "https://github.com/tangency-labs/solidcraft",
+        "status": "SolidCraft · At least 4 public star events in 48 hours (3 pages checked) · 23188 cumulative stars",
+        "at": "2026-12-27T19:42:59.464Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/Pan-Chera/Multi-Agent-CAD/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "Multi-Agent CAD · no recent commit",
-        "at": "2026-12-27T19:36:08.255Z"
+        "url": "https://github.com/Pan-Chera/Multi-Agent-CAD",
+        "status": "Multi-Agent CAD · 16 public star events in 48 hours (1 page checked) · 1142 cumulative stars",
+        "at": "2026-12-27T19:43:00.643Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/Open-Power-Electronics/OpenPE/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "OpenPE · recent commit",
-        "at": "2026-12-27T19:36:08.410Z"
+        "url": "https://github.com/Open-Power-Electronics/OpenPE",
+        "status": "OpenPE · 47 public star events in 48 hours (1 page checked) · 588 cumulative stars",
+        "at": "2026-12-27T19:43:02.129Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/Nexa-Language/SLIM-ARC/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "SLIM-ARC · no recent commit",
-        "at": "2026-12-27T19:36:08.558Z"
+        "url": "https://github.com/Nexa-Language/SLIM-ARC",
+        "status": "SLIM-ARC · 11 public star events in 48 hours (1 page checked) · 32 cumulative stars",
+        "at": "2026-12-27T19:43:03.348Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/zynthian/zynthian-ui/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "Zynthian · recent commit",
-        "at": "2026-12-27T19:36:08.707Z"
+        "url": "https://github.com/zynthian/zynthian-ui",
+        "status": "Zynthian · 0 public star events in 48 hours (1 page checked) · 218 cumulative stars",
+        "at": "2026-12-27T19:43:04.735Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/raullenchai/esp32-thinks/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "ESP32-Thinks · no recent commit",
-        "at": "2026-12-27T19:36:08.842Z"
+        "url": "https://github.com/raullenchai/esp32-thinks",
+        "status": "ESP32-Thinks · 15 public star events in 48 hours (1 page checked) · 277 cumulative stars",
+        "at": "2026-12-27T19:43:06.083Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/thingsapart/pcbdc/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "PCB/DC · recent commit",
-        "at": "2026-12-27T19:36:09.000Z"
+        "url": "https://github.com/thingsapart/pcbdc",
+        "status": "PCB/DC · 0 public star events in 48 hours (1 page checked) · 1 cumulative stars",
+        "at": "2026-12-27T19:43:06.990Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/jamro/tiny-engineer/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "tiny-engineer · recent commit",
-        "at": "2026-12-27T19:36:09.129Z"
+        "url": "https://github.com/jamro/tiny-engineer",
+        "status": "tiny-engineer · 8 public star events in 48 hours (1 page checked) · 1345 cumulative stars",
+        "at": "2026-12-27T19:43:08.601Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/Ampixa/sanoTTS/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "sanoTTS · recent commit",
-        "at": "2026-12-27T19:36:09.262Z"
+        "url": "https://github.com/Ampixa/sanoTTS",
+        "status": "sanoTTS · 33 public star events in 48 hours (1 page checked) · 1228 cumulative stars",
+        "at": "2026-12-27T19:43:10.622Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/wangzongming/esp-ai/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "esp-ai · no recent commit",
-        "at": "2026-12-27T19:36:09.410Z"
+        "url": "https://github.com/wangzongming/esp-ai",
+        "status": "esp-ai · 0 public star events in 48 hours (1 page checked) · 858 cumulative stars",
+        "at": "2026-12-27T19:43:11.640Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/OwlAIProject/Owl/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "Owl · no recent commit",
-        "at": "2026-12-27T19:36:09.536Z"
+        "url": "https://github.com/OwlAIProject/Owl",
+        "status": "Owl · 0 public star events in 48 hours (1 page checked) · 665 cumulative stars",
+        "at": "2026-12-27T19:43:12.562Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/atomic14/diy-alexa/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "diy-alexa · no recent commit",
-        "at": "2026-12-27T19:36:09.683Z"
+        "url": "https://github.com/atomic14/diy-alexa",
+        "status": "diy-alexa · 0 public star events in 48 hours (1 page checked) · 605 cumulative stars",
+        "at": "2026-12-27T19:43:13.789Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/lfpoulain/Cornelius/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "Cornelius · no recent commit",
-        "at": "2026-12-27T19:36:09.804Z"
+        "url": "https://github.com/lfpoulain/Cornelius",
+        "status": "Cornelius · 1 public star events in 48 hours (1 page checked) · 516 cumulative stars",
+        "at": "2026-12-27T19:43:15.186Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/puritysb/AgentDeck/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "AgentDeck · recent commit",
-        "at": "2026-12-27T19:36:09.977Z"
+        "url": "https://github.com/puritysb/AgentDeck",
+        "status": "AgentDeck · 2 public star events in 48 hours (1 page checked) · 322 cumulative stars",
+        "at": "2026-12-27T19:43:16.613Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/tracefinity/tracefinity/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "tracefinity · no recent commit",
-        "at": "2026-12-27T19:36:10.122Z"
+        "url": "https://github.com/tracefinity/tracefinity",
+        "status": "tracefinity · 1 public star events in 48 hours (1 page checked) · 820 cumulative stars",
+        "at": "2026-12-27T19:43:18.075Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/DMontgomery40/bambu-printer-mcp/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "bambu-printer-mcp · recent commit",
-        "at": "2026-12-27T19:36:10.275Z"
+        "url": "https://github.com/DMontgomery40/bambu-printer-mcp",
+        "status": "bambu-printer-mcp · 15 public star events in 48 hours (1 page checked) · 566 cumulative stars",
+        "at": "2026-12-27T19:43:19.703Z"
       },
       {
         "source": "GitHub",
-        "url": "https://api.github.com/repos/Charleslotto/klipper-mcp/commits?per_page=1&since=2026-12-20T19:36:06.251Z&until=2026-12-27T19:36:06.251Z",
-        "status": "klipper-mcp · no recent commit",
-        "at": "2026-12-27T19:36:10.432Z"
+        "url": "https://github.com/Charleslotto/klipper-mcp",
+        "status": "klipper-mcp · 1 public star events in 48 hours (1 page checked) · 35 cumulative stars",
+        "at": "2026-12-27T19:43:20.815Z"
       }
     ]
   }
