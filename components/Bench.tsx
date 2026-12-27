@@ -1,0 +1,358 @@
+import { base, index, pageInfo } from "@/lib";
+import {
+  products,
+  software,
+  productPath,
+  repoPath,
+  boardCard,
+  repoCard,
+  specs,
+  values,
+  type Product,
+  type Repo,
+} from "@/lib/bench";
+import projects from "@/data/projects.json";
+import { platforms } from "@/lib/platforms";
+import Directory, { BenchCard } from "./BenchDirectory";
+import { Schema } from "./Schema";
+import "./bench.css";
+export type Params = { params: Promise<{ slug: string }> };
+export function Catalog({ hardware = false }: { hardware?: boolean }) {
+  const path = hardware ? "/products" : "/software",
+    title = index.get(path)!.name;
+  const rows = hardware
+    ? products.map((p) => ({
+        ...boardCard(p),
+        values: values(p),
+        filters: {
+          Brand: [p.brand],
+          Chip: [p.chip],
+          Category: [p.category],
+          Wireless: p.wireless.split(/, |; /),
+          Features: ["Display", "Audio", "Camera"].filter(
+            (_, i) => [p.display, p.audio, p.camera][i] !== "unknown",
+          ),
+          Framework: p.frameworks,
+        },
+      }))
+    : software.map((s) => {
+        const boards = products.filter((p) =>
+          s.compatibleHardware.includes(p.slug),
+        );
+        return {
+          ...repoCard(s),
+          stars: s.stars,
+          pushed: s.pushedAt,
+          filters: {
+            Category: [s.category],
+            Language: [s.language],
+            License: [s.license],
+            Platform: [...new Set(boards.map((p) => p.brand))],
+            Chip: [...new Set(boards.map((p) => p.chip))],
+          },
+        };
+      });
+  return (
+    <div className="wrap hardware-catalog">
+      <Schema
+        path={path}
+        objects={[
+          {
+            "@type": "CollectionPage",
+            name: title,
+            url: base + path,
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: rows.length,
+              itemListElement: rows.map((r, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: base + r.href,
+                name: r.name,
+              })),
+            },
+          },
+        ]}
+      />
+      <nav>
+        <a href="/">Home</a> / {title}
+      </nav>
+      <h1>{title}</h1>
+      {hardware ? (
+        <p>
+          A curated catalog of {products.length} popular hackable boards and
+          modules verified against published board records. Compare two to four
+          products for vibe coding with hardware. This is a selection, not every
+          SKU ever sold. Explore <a href="/software">software and firmware</a>.
+        </p>
+      ) : (
+        <p>
+          {software.length} GitHub repositories for{" "}
+          <a href="/products">hardware products</a>, checked December 26, 2026.
+          Includes host tools, libraries and firmware. Existing projects open in
+          the project library.
+        </p>
+      )}
+      <Directory
+        rows={rows}
+        labels={hardware ? Object.values(specs) : undefined}
+      />
+    </div>
+  );
+}
+function Cards({
+  title,
+  items,
+}: {
+  title: string;
+  items: ReturnType<typeof boardCard | typeof repoCard>[];
+}) {
+  return items.length ? (
+    <section>
+      <h2>{title}</h2>
+      <div className="bc-grid">
+        {items.map((item) => (
+          <article key={item.href}>
+            <BenchCard item={item} />
+          </article>
+        ))}
+      </div>
+    </section>
+  ) : null;
+}
+function Links({ ids }: { ids: string[] }) {
+  return (
+    <section>
+      <h2>Related projects</h2>
+      <div className="pills">
+        {projects
+          .filter((p) => ids.includes(p.slug))
+          .map((p) => (
+            <a href={"/projects/" + p.slug} key={p.slug}>
+              {p.repo}
+            </a>
+          ))}
+      </div>
+    </section>
+  );
+}
+export function ProductPage({ p }: { p: Product }) {
+  const path = productPath(p),
+    src = p.image.path,
+    im = p.image,
+    platform = platforms.find((x) => x.slug === p.platformSlug);
+  return (
+    <div className="wrap hardware-catalog">
+      <Schema
+        path={path}
+        objects={[
+          {
+            "@type": "Product",
+            name: p.name,
+            brand: { "@type": "Brand", name: p.brand },
+            image: base + src,
+            description: p.summary,
+            url: base + path,
+          },
+          {
+            "@type": "TechArticle",
+            headline: pageInfo(path).title,
+            description: p.vibeCodingNotes,
+            image: base + src,
+          },
+          {
+            "@type": "FAQPage",
+            mainEntity: p.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          },
+        ]}
+      />
+      <nav>
+        <a href="/">Home</a> / <a href="/products">Products</a> / {p.name}
+      </nav>
+      <div className="bc-hero">
+        <div>
+          <small>
+            {platform ? (
+              <a href={"/platforms/" + p.platformSlug}>{p.brand}</a>
+            ) : (
+              p.brand
+            )}{" "}
+            / {p.category}
+          </small>
+          <h1>{p.name}</h1>
+          <p>{p.summary}</p>
+          <div className="pills">
+            <a href={p.officialUrl}>Board reference</a>
+            {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
+            {p.docsUrl !== p.officialUrl && (
+              <a href={p.docsUrl}>Documentation</a>
+            )}
+            <a href={"/products?compare=" + p.slug}>Compare board</a>
+          </div>
+        </div>
+        <figure>
+          <img
+            src={src}
+            width={im.width}
+            height={im.height}
+            alt={im.alt}
+            fetchPriority="high"
+          />
+          <figcaption>
+            <a href={im.sourceUrl}>{im.author}</a> ·{" "}
+            {im.licenseUrl ? (
+              <a href={im.licenseUrl}>{im.license}</a>
+            ) : (
+              im.license
+            )}{" "}
+            · WebP conversion
+          </figcaption>
+        </figure>
+      </div>
+      <h2>Specifications</h2>
+      <p>
+        Unknown fields have no confirmed value in this snapshot. Check the
+        revision before ordering.
+      </p>
+      <table>
+        <tbody>
+          {Object.values(specs).map((k, i) => (
+            <tr key={k}>
+              <th>{k}</th>
+              <td>{values(p)[i]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>Vibe coding notes</h2>
+      <p>{p.vibeCodingNotes}</p>
+      <p>{p.knownGotchas}</p>
+      <Cards
+        title="Software and firmware"
+        items={software
+          .filter((s) => p.compatibleSoftware.includes(s.slug))
+          .map(repoCard)}
+      />
+      <Links ids={p.relatedProjects} />
+      <Cards
+        title="Similar boards"
+        items={products
+          .filter(
+            (b) => b !== p && (p.chip === b.chip || p.category === b.category),
+          )
+          .sort((a, b) => Number(b.chip === p.chip) - Number(a.chip === p.chip))
+          .slice(0, 4)
+          .map(boardCard)}
+      />
+      <h2>Common questions</h2>
+      {p.faqs.map((f) => (
+        <details key={f.question}>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+export function RepoPage({ s }: { s: Repo }) {
+  const boards = products.filter((p) => s.compatibleHardware.includes(p.slug)),
+    related = software.filter((r) => r !== s && r.category === s.category);
+  return (
+    <div className="wrap hardware-catalog">
+      <Schema
+        path={repoPath(s)}
+        objects={[
+          {
+            "@type": "SoftwareSourceCode",
+            name: s.repo,
+            codeRepository: s.url,
+            description: s.description,
+            programmingLanguage: s.language,
+            dateModified: s.pushedAt,
+            ...(!["Not stated", "See repository"].includes(s.license)
+              ? { license: "https://spdx.org/licenses/" + s.license + ".html" }
+              : {}),
+          },
+        ]}
+      />
+      <nav>
+        <a href="/">Home</a> / <a href="/software">Software</a> / {s.repo}
+      </nav>
+      <small>
+        {s.category} / {s.archived ? "Archived" : "GitHub"}
+      </small>
+      <h1>{s.repo}</h1>
+      <p>{s.description}</p>
+      <div className="pills">
+        <a href={s.url}>Source on GitHub</a>
+        <a href={s.url + "#readme"}>Readme</a>
+        {/^https?:\/\//.test(s.homepage) && (
+          <a href={s.homepage}>Project site</a>
+        )}
+      </div>
+      <h2>Repository snapshot</h2>
+      <small>Checked {s.verifiedDate}</small>
+      <table>
+        <tbody>
+          {Object.entries({
+            Stars: s.stars,
+            Forks: s.forks,
+            Language: s.language,
+            License: s.license,
+            "Last push": s.pushedAt.slice(0, 10),
+            Topics: s.topics.join(", ") || "None listed",
+          }).map(([k, v]) => (
+            <tr key={k}>
+              <th>{k}</th>
+              <td>{v}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>Using {s.repo.split("/")[1]}</h2>
+      <p>{s.usage}</p>
+      {s.guideSections.length > 0 && (
+        <>
+          <h3>In the upstream readme</h3>
+          <div className="pills">
+            {s.guideSections.map((t) => (
+              <a
+                key={t}
+                href={
+                  s.url +
+                  "#" +
+                  t
+                    .toLowerCase()
+                    .replace(/[^a-z0-9_ -]/g, "")
+                    .replaceAll(" ", "-")
+                }
+              >
+                {t}
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+      <p>
+        For {boards[0].name}, check the upstream instructions for{" "}
+        {boards[0].chip} and any required peripherals. Only flash a binary built
+        for the exact board revision. Host tools run on your computer.
+      </p>
+      <Cards
+        title="Compatible hardware and host workflows"
+        items={boards.map(boardCard)}
+      />
+      <Cards
+        title="Related software"
+        items={related.slice(0, 4).map(repoCard)}
+      />
+      <Links
+        ids={[...new Set(boards.flatMap((b) => b.relatedProjects))].slice(0, 5)}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,223 @@
+"use client";
+import { useEffect, useState } from "react";
+import { Arrow } from "./Arrow";
+type Card = {
+  name: string;
+  href: string;
+  tag: string;
+  text: string;
+  slug?: string;
+  alt?: string;
+  meta?: string;
+};
+type Entry = Card & {
+  filters: Record<string, string[]>;
+  values?: string[];
+  stars?: number;
+  pushed?: string;
+};
+export function BenchCard({
+  item: i,
+  priority = false,
+}: {
+  item: Card;
+  priority?: boolean;
+}) {
+  return (
+    <a className="bc-link" href={i.href}>
+      {i.slug && (
+        <img
+          src={"/products/" + i.slug + ".webp"}
+          alt={i.alt}
+          loading={priority ? "eager" : "lazy"}
+          width="400"
+          height="265"
+        />
+      )}
+      <small>{i.tag}</small>
+      <h3>
+        {i.name} <Arrow />
+      </h3>
+      <p>{i.text}</p>
+      {i.meta && <small>{i.meta}</small>}
+    </a>
+  );
+}
+export default function Directory({
+  rows,
+  labels,
+}: {
+  rows: Entry[];
+  labels?: string[];
+}) {
+  const [query, setQuery] = useState(""),
+    [filters, setFilters] = useState<Record<string, string>>({}),
+    [sort, setSort] = useState("Stars"),
+    [ids, setIds] = useState<string[]>([]);
+  const fields = Object.keys(rows[0].filters);
+  useEffect(() => {
+    function read() {
+      const u = new URL(location.href);
+      setIds(
+        [
+          ...new Set(
+            (u.searchParams.get("compare") || "")
+              .split(",")
+              .filter((id) => rows.some((r) => r.slug === id)),
+          ),
+        ].slice(0, 4),
+      );
+      setQuery(u.searchParams.get("q") || "");
+    }
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
+  }, [rows]);
+  function update(next: string[]) {
+    setIds(next);
+    const u = new URL(location.href);
+    if (next.length) u.searchParams.set("compare", next.join(","));
+    else u.searchParams.delete("compare");
+    history.pushState(null, "", u);
+  }
+  const selected = ids.map((id) => rows.find((r) => r.slug === id)!);
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  let results = rows.filter(
+    (r) =>
+      fields.every((k) => !filters[k] || r.filters[k].includes(filters[k])) &&
+      norm(
+        [r.tag, r.name, r.text, ...Object.values(r.filters).flat()].join(" "),
+      ).includes(norm(query)),
+  );
+  if (!labels)
+    results.sort((a, b) =>
+      sort === "Stars"
+        ? b.stars! - a.stars!
+        : sort === "Last push"
+          ? b.pushed!.localeCompare(a.pushed!)
+          : a.name.localeCompare(b.name),
+    );
+  return (
+    <>
+      <div className="bc-filters">
+        <input
+          type="search"
+          aria-label="Search catalog"
+          placeholder={
+            labels ? "Search boards or chips" : "Search repositories"
+          }
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        {fields.map((k) => (
+          <select
+            aria-label={k}
+            key={k}
+            value={filters[k] || ""}
+            onChange={(e) => setFilters({ ...filters, [k]: e.target.value })}
+          >
+            <option value="">{k}</option>
+            {[...new Set(rows.flatMap((r) => r.filters[k]))].sort().map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+        ))}
+        {!labels && (
+          <select
+            aria-label="Sort by"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+          >
+            {["Stars", "Last push", "Name"].map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        )}
+        <button
+          onClick={() => {
+            setQuery("");
+            setFilters({});
+          }}
+        >
+          Clear filters
+        </button>
+      </div>
+      {labels && ids.length > 0 && (
+        <section id="comparison">
+          <h2>Compare {ids.length} / 4</h2>
+          <p>
+            {ids.length < 2
+              ? "Selected " +
+                selected[0].name +
+                ". Choose another board to compare."
+              : "Copy the address to share this comparison."}
+          </p>
+          {ids.length > 1 && (
+            <div className="bc-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Specification</th>
+                    {selected.map((r) => (
+                      <th key={r.slug}>
+                        <a href={r.href}>{r.name}</a>{" "}
+                        <button
+                          onClick={() =>
+                            update(ids.filter((i) => i !== r.slug))
+                          }
+                        >
+                          Remove
+                        </button>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {labels.map((v, i) => (
+                    <tr key={v}>
+                      <th>{v}</th>
+                      {selected.map((r) => (
+                        <td key={r.slug}>{r.values![i]}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )}
+      <h2 className="sr-only">Catalog results</h2>
+      <div className="bc-count" data-selected={ids.length > 0}>
+        <small>
+          {results.length} of {rows.length} results
+        </small>
+        {!!ids.length && (
+          <a href="#comparison">View comparison ({ids.length})</a>
+        )}
+      </div>
+      <div className="bc-grid">
+        {results.map((r, i) => (
+          <article key={r.href}>
+            <BenchCard item={r} priority={i < 4} />
+            {r.slug && (
+              <button
+                aria-pressed={ids.includes(r.slug)}
+                disabled={ids.length === 4 && !ids.includes(r.slug)}
+                onClick={() =>
+                  update(
+                    ids.includes(r.slug!)
+                      ? ids.filter((x) => x !== r.slug)
+                      : [...ids, r.slug!],
+                  )
+                }
+              >
+                {ids.includes(r.slug) ? "Remove from comparison" : "+ Compare"}
+              </button>
+            )}
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}

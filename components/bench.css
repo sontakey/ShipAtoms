@@ -1,0 +1,170 @@
+.hardware-catalog {
+  padding-block: 44px 100px;
+  overflow-wrap: anywhere;
+}
+.hardware-catalog nav,
+.hardware-catalog small,
+.hardware-catalog figcaption,
+.bc-count {
+  font: 13px/1.6 var(--mono);
+  color: var(--dim);
+}
+.hardware-catalog nav {
+  margin-bottom: 36px;
+}
+.hardware-catalog h1 {
+  font-size: clamp(36px, 5vw, 76px);
+  margin: 14px 0 22px;
+}
+.hardware-catalog h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  margin: 48px 0 20px;
+}
+.hardware-catalog p {
+  max-width: 76ch;
+  line-height: 1.6;
+  margin: 12px 0 20px;
+  color: var(--dim);
+}
+.hardware-catalog a:not(.bc-link),
+.hardware-catalog button {
+  color: var(--green);
+}
+.hardware-catalog a:hover {
+  text-decoration: underline;
+}
+.bc-filters,
+.bc-count {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+  justify-content: space-between;
+}
+.bc-filters > * {
+  flex: 1 1 135px;
+  min-width: 0;
+}
+.bc-filters input {
+  flex-basis: 250px;
+}
+.hardware-catalog :is(input, select, button) {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 12px;
+  font: 14px var(--mono);
+  border-radius: 5px;
+}
+.hardware-catalog button,
+.hardware-catalog summary {
+  cursor: pointer;
+}
+.hardware-catalog button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.hardware-catalog button[aria-pressed="true"],
+.hardware-catalog button:hover,
+.bc-grid article:hover {
+  border-color: var(--green);
+}
+.bc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr));
+  gap: 16px;
+}
+.bc-grid article {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.bc-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px;
+}
+.bc-link img,
+.bc-hero img {
+  background: white;
+  object-fit: contain;
+  width: 100%;
+  aspect-ratio: 1.55;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.bc-link h3 {
+  font-size: 21px;
+  margin-top: 12px;
+  line-height: 1.25;
+}
+.bc-link p {
+  font-size: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bc-link small:last-child {
+  margin-top: auto;
+}
+.bc-grid button {
+  margin: 0 18px 18px;
+}
+.bc-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.bc-scroll {
+  overflow: auto;
+}
+.hardware-catalog table {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+.hardware-catalog :is(th, td, details) {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.hardware-catalog th {
+  color: var(--dim);
+  font-weight: 400;
+}
+.bc-scroll :is(th, td) {
+  min-width: 160px;
+}
+.hardware-catalog section {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 740px) {
+  .bc-hero {
+    display: block;
+  }
+  .bc-hero figure {
+    margin-top: 26px;
+  }
+  .hardware-catalog table {
+    font-size: 12px;
+  }
+  .hardware-catalog nav {
+    margin-bottom: 20px;
+  }
+  .hardware-catalog {
+    padding-top: 24px;
+  }
+}
+.bc-count[data-selected="true"] {
+  position: sticky;
+  top: 82px;
+  background: var(--void);
+  padding: 12px 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+}

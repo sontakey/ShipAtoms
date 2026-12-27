@@ -1,3 +1,4 @@
+import { products, productPath } from "@/lib/bench";
 import { platformsFor } from "@/lib/membership";
 import { Featured } from "./Featured";
 import research from "@/data/research.json";
@@ -520,6 +521,9 @@ export function Project({ slug }: { slug: string }) {
             : "/vibe-manufacturing";
   const s = sources[slug],
     faq = faqFor(p);
+  const compatible = products.filter((b) =>
+    b.compatibleSoftware.includes(slug),
+  );
   const account = accountsBySlug.get(owner(p))!;
   const profile = profiles[slug],
     summary = profile?.tagline || p.summary;
@@ -690,6 +694,19 @@ export function Project({ slug }: { slug: string }) {
         </section>
       )}
       <Build p={p} />
+      {compatible.length > 0 && (
+        <section className="study">
+          <h2>Hardware for this repository</h2>
+          <div className="pills">
+            {compatible.map((b) => (
+              <a key={b.slug} href={productPath(b)}>
+                {b.brand} {b.name}
+              </a>
+            ))}
+          </div>
+          <a href="/software">Browse software and firmware</a>
+        </section>
+      )}
       <Featured url={base + path} />
       {research.some((r) => r.projects.includes(slug)) && (
         <section className="study">

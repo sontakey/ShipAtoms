@@ -17,6 +17,10 @@ export function Avatar({ name, url }: { name: string; url: string }) {
           height="80"
           referrerPolicy="no-referrer"
           alt=""
+          ref={(img) => {
+            // A remote image can fail before hydration attaches onError.
+            if (img?.complete && !img.naturalWidth) fail(url);
+          }}
           onError={() => fail(url)}
         />
       )}

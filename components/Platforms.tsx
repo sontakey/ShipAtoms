@@ -1,3 +1,4 @@
+import { products as devices } from "@/lib/bench";
 import { base } from "@/lib";
 import { projects, projectCard } from "@/lib/catalog";
 import { platforms, type Platform } from "@/lib/platforms";
@@ -159,6 +160,9 @@ function BoardGuide({ item }: { item: Platform }) {
         </div>
         <div className="pf-grid">
           {item.boards.map(([name, , url]) => {
+            const device = devices.find(
+              (p) => p.platformSlug === item.slug && p.name === name,
+            );
             const spec = specs[name as keyof typeof specs];
             return (
               <article
@@ -166,7 +170,13 @@ function BoardGuide({ item }: { item: Platform }) {
                 id={boardId(name)}
                 key={name}
               >
-                <h3>{name}</h3>
+                <h3>
+                  {device ? (
+                    <a href={"/products/" + device.slug}>{name}</a>
+                  ) : (
+                    name
+                  )}
+                </h3>
                 <BoardPhoto name={name} />
                 <p>{spec.use}</p>
                 <dl>
@@ -264,6 +274,18 @@ export function Platforms({ slug }: { slug?: string }) {
           <div className="eyebrow">
             <a href="/">ShipAtoms</a> /{" "}
             {item ? <a href="/platforms">Platforms</a> : "Platforms"}
+          </div>
+          <div className="pills">
+            <a
+              href={
+                item
+                  ? "/products?q=" + encodeURIComponent(item.name)
+                  : "/products"
+              }
+            >
+              Compare products
+            </a>
+            <a href="/software">Software and firmware</a>
           </div>
           <h1>{item?.name || "Hardware platforms"}</h1>
           <p>

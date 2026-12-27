@@ -1,3 +1,4 @@
+import { hardwarePages, softwarePages } from "./bench";
 import { platforms } from "./platforms";
 import research from "@/data/research.json";
 import { profiles } from "./profiles";
@@ -123,7 +124,24 @@ export function furtherReading(path: string) {
     .map((p) => "/blog/" + p.slug);
 }
 export const pageSize = 60;
+
 export const pages = [
+  {
+    name: "Hardware products",
+    href: "/products",
+    summary:
+      "Compare hackable hardware for vibe coding, from ESP32-S3 and ESP32-C3 to Waveshare panels, ESP32-CAM, ESP32 CYD and Raspberry Pi Pico.",
+    section: "products",
+  },
+  ...hardwarePages,
+  {
+    name: "Software and firmware",
+    href: "/software",
+    summary:
+      "Find firmware, SDKs, ESPHome, tools and libraries by hardware, language and license.",
+    section: "software",
+  },
+  ...softwarePages,
   {
     name: "Hardware platforms",
     href: "/platforms",

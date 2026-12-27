@@ -1,0 +1,4954 @@
+[
+ {
+  "slug": "espressif--esp-idf",
+  "repo": "espressif/esp-idf",
+  "category": "SDKs",
+  "url": "https://github.com/espressif/esp-idf",
+  "projectSlug": null,
+  "stars": 19838,
+  "forks": 8705,
+  "license": "Apache-2.0",
+  "language": "C",
+  "pushedAt": "2026-12-26T18:10:14Z",
+  "description": "Espressif IoT Development Framework. Official development framework for Espressif SoCs.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Start with the hello_world example. Set the chip target before configuring the project, build it, then select the serial port for flashing and monitoring. Changing targets resets build configuration, so save any custom settings first.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e",
+   "espressif-esp32-s2-devkitc-1-n4",
+   "espressif-esp32-s3-devkitc-1-n8r8",
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-c5-devkitc-1-n8r8",
+   "espressif-esp32-c6-devkitc-1-n8",
+   "espressif-esp32-h2-devkitm-1-n4",
+   "espressif-esp32-p4-function-ev-board",
+   "espressif-esp32-s3-box-3",
+   "espressif-esp32-s3-eye",
+   "espressif-esp-eye",
+   "espressif-esp32-lyrat",
+   "espressif-esp32-c3-lyra-v2-0",
+   "espressif-esp32-s3-usb-otg-n8",
+   "ai-thinker-ai-thinker-esp32-cam",
+   "sunton-esp32-2432s028-cheap-yellow-display-cyd",
+   "waveshare-esp32-s3-zero",
+   "waveshare-esp32-s3-matrix",
+   "waveshare-esp32-s3-geek",
+   "waveshare-esp32-s3-eth",
+   "waveshare-esp32-s3-touch-amoled-1-75",
+   "waveshare-esp32-s3-touch-lcd-2-8",
+   "waveshare-esp32-c6-lcd-1-47",
+   "waveshare-esp32-c5-lcd-1-47",
+   "seeed-studio-xiao-esp32s3-sense",
+   "seeed-studio-xiao-esp32c3",
+   "seeed-studio-xiao-esp32c6",
+   "seeed-studio-xiao-esp32s3",
+   "adafruit-esp32-s3-feather",
+   "adafruit-esp32-s3-reverse-tft-feather",
+   "adafruit-qt-py-esp32-s3",
+   "adafruit-matrixportal-s3",
+   "adafruit-magtag-2-9",
+   "adafruit-metro-esp32-s3",
+   "adafruit-feather-esp32-s2",
+   "adafruit-memento-python-programmable-diy-camera",
+   "arduino-nano-esp32",
+   "m5stack-core2",
+   "m5stack-cores3",
+   "m5stack-cardputer",
+   "m5stack-atoms3",
+   "m5stack-atoms3r",
+   "m5stack-atom-echo",
+   "m5stack-m5stickc-plus2",
+   "m5stack-m5dial",
+   "m5stack-m5paper",
+   "m5stack-m5stamp-s3",
+   "m5stack-tab5-iot-development-kit",
+   "m5stack-atom-lite-esp32-iot",
+   "m5stack-timer-camera-x",
+   "lilygo-t-display-s3",
+   "lilygo-t-deck",
+   "lilygo-t-dongle-s3",
+   "lilygo-t-embed",
+   "lilygo-t-watch-s3",
+   "lilygo-t-display-s3-pro",
+   "unexpected-maker-feathers3",
+   "unexpected-maker-tinys3",
+   "unexpected-maker-pros3",
+   "waveshare-esp32-s3-touch-lcd-4-3",
+   "waveshare-esp32-s3-touch-lcd-1-28",
+   "waveshare-esp32-s3-touch-lcd-7",
+   "waveshare-esp32-c6-zero",
+   "lilygo-t-display-s3-amoled"
+  ],
+  "guideSections": [
+   "ESP-IDF Release Support Schedule",
+   "Setting Up ESP-IDF",
+   "Quick Reference",
+   "Setup Build Environment"
+  ]
+ },
+ {
+  "slug": "espressif--arduino-esp32",
+  "repo": "espressif/arduino-esp32",
+  "category": "SDKs",
+  "url": "https://github.com/espressif/arduino-esp32",
+  "projectSlug": null,
+  "stars": 18056,
+  "forks": 7988,
+  "license": "LGPL-2.1",
+  "language": "C++",
+  "pushedAt": "2026-12-27T04:11:45Z",
+  "description": "Arduino core for the ESP32 family of SoCs",
+  "topics": [
+   "arduino",
+   "esp-idf",
+   "esp32"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the Espressif board package in Boards Manager and select the matching module. Check the partition scheme, PSRAM mode and USB serial settings before uploading a small sketch.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e",
+   "espressif-esp32-s2-devkitc-1-n4",
+   "espressif-esp32-s3-devkitc-1-n8r8",
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-s3-box-3",
+   "espressif-esp32-s3-eye",
+   "espressif-esp-eye",
+   "espressif-esp32-lyrat",
+   "espressif-esp32-c3-lyra-v2-0",
+   "espressif-esp32-s3-usb-otg-n8",
+   "ai-thinker-ai-thinker-esp32-cam",
+   "sunton-esp32-2432s028-cheap-yellow-display-cyd",
+   "waveshare-esp32-s3-zero",
+   "waveshare-esp32-s3-matrix",
+   "waveshare-esp32-s3-geek",
+   "waveshare-esp32-s3-eth",
+   "waveshare-esp32-s3-touch-amoled-1-75",
+   "waveshare-esp32-s3-touch-lcd-2-8",
+   "seeed-studio-xiao-esp32s3-sense",
+   "seeed-studio-xiao-esp32c3",
+   "seeed-studio-xiao-esp32s3",
+   "adafruit-esp32-s3-feather",
+   "adafruit-esp32-s3-reverse-tft-feather",
+   "adafruit-qt-py-esp32-s3",
+   "adafruit-matrixportal-s3",
+   "adafruit-magtag-2-9",
+   "adafruit-metro-esp32-s3",
+   "adafruit-feather-esp32-s2",
+   "adafruit-memento-python-programmable-diy-camera",
+   "arduino-nano-esp32",
+   "m5stack-core2",
+   "m5stack-cores3",
+   "m5stack-cardputer",
+   "m5stack-atoms3",
+   "m5stack-atoms3r",
+   "m5stack-atom-echo",
+   "m5stack-m5stickc-plus2",
+   "m5stack-m5dial",
+   "m5stack-m5paper",
+   "m5stack-m5stamp-s3",
+   "m5stack-atom-lite-esp32-iot",
+   "m5stack-timer-camera-x",
+   "lilygo-t-display-s3",
+   "lilygo-t-deck",
+   "lilygo-t-dongle-s3",
+   "lilygo-t-embed",
+   "lilygo-t-watch-s3",
+   "lilygo-t-display-s3-pro",
+   "unexpected-maker-feathers3",
+   "unexpected-maker-tinys3",
+   "unexpected-maker-pros3",
+   "waveshare-esp32-s3-touch-lcd-4-3",
+   "waveshare-esp32-s3-touch-lcd-1-28",
+   "waveshare-esp32-s3-touch-lcd-7",
+   "lilygo-t-display-s3-amoled"
+  ],
+  "guideSections": [
+   "Supported Chips"
+  ]
+ },
+ {
+  "slug": "espressif--esp-bsp",
+  "repo": "espressif/esp-bsp",
+  "category": "SDKs",
+  "url": "https://github.com/espressif/esp-bsp",
+  "projectSlug": null,
+  "stars": 482,
+  "forks": 259,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-08T10:28:10Z",
+  "description": "Board support components for Espressif development boards",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Supported IDF versions",
+   "Supported Boards",
+   "Deprecated Boards",
+   "Examples"
+  ]
+ },
+ {
+  "slug": "espressif--esp-iot-solution",
+  "repo": "espressif/esp-iot-solution",
+  "category": "SDKs",
+  "url": "https://github.com/espressif/esp-iot-solution",
+  "projectSlug": null,
+  "stars": 2764,
+  "forks": 1039,
+  "license": "Apache-2.0",
+  "language": "C",
+  "pushedAt": "2026-12-24T01:43:57Z",
+  "description": "Espressif IoT Library. IoT Device Drivers, Documentations and Solutions.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Quick Reference",
+   "Development Board",
+   "Setup Environment"
+  ]
+ },
+ {
+  "slug": "espressif--esp-adf",
+  "repo": "espressif/esp-adf",
+  "category": "SDKs",
+  "url": "https://github.com/espressif/esp-adf",
+  "projectSlug": null,
+  "stars": 2362,
+  "forks": 885,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-25T04:03:03Z",
+  "description": "Espressif Advanced Development Framework for Multimedia Applications",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-lyrat"
+  ],
+  "guideSections": [
+   "Platform Requirements"
+  ]
+ },
+ {
+  "slug": "esp-rs--esp-hal",
+  "repo": "esp-rs/esp-hal",
+  "category": "SDKs",
+  "url": "https://github.com/esp-rs/esp-hal",
+  "projectSlug": null,
+  "stars": 2254,
+  "forks": 574,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-12-24T15:47:06Z",
+  "description": "no_std Hardware Abstraction Layers for ESP32 microcontrollers",
+  "topics": [
+   "embedded",
+   "embedded-hal",
+   "esp32",
+   "rust"
+  ],
+  "homepage": "https://docs.espressif.com/projects/rust/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-c3-lyra-v2-0",
+   "seeed-studio-xiao-esp32c3"
+  ],
+  "guideSections": [
+   "Getting Started",
+   "Peripheral support",
+   "Support policy"
+  ]
+ },
+ {
+  "slug": "esp-rs--esp-idf-svc",
+  "repo": "esp-rs/esp-idf-svc",
+  "category": "SDKs",
+  "url": "https://github.com/esp-rs/esp-idf-svc",
+  "projectSlug": null,
+  "stars": 541,
+  "forks": 247,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-09-19T09:47:35Z",
+  "description": "Type-Safe Rust Wrappers for various ESP-IDF services (WiFi, Network, Httpd, Logging, etc.)",
+  "topics": [
+   "embedded",
+   "esp32",
+   "rust"
+  ],
+  "homepage": "https://esp-rs.github.io/esp-idf-svc",
+  "archived": true,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-c3-lyra-v2-0",
+   "seeed-studio-xiao-esp32c3"
+  ],
+  "guideSections": [
+   "Build Prerequisites",
+   "Examples"
+  ]
+ },
+ {
+  "slug": "esp-rs--esp-idf",
+  "repo": "esp-rs/esp-idf",
+  "category": "SDKs",
+  "url": "https://github.com/esp-rs/esp-idf",
+  "projectSlug": null,
+  "stars": 815,
+  "forks": 253,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-12-21T06:54:57Z",
+  "description": "Rust on ESP32 and ESP-IDF",
+  "topics": [
+   "embedded",
+   "embedded-hal",
+   "esp-idf",
+   "esp32",
+   "rust"
+  ],
+  "homepage": "https://esp-rs.github.io/esp-idf",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e",
+   "espressif-esp32-s2-devkitc-1-n4",
+   "espressif-esp32-s3-devkitc-1-n8r8",
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-c5-devkitc-1-n8r8",
+   "espressif-esp32-c6-devkitc-1-n8",
+   "espressif-esp32-h2-devkitm-1-n4",
+   "espressif-esp32-p4-function-ev-board",
+   "espressif-esp32-s3-box-3",
+   "espressif-esp32-s3-eye",
+   "espressif-esp-eye",
+   "espressif-esp32-lyrat",
+   "espressif-esp32-c3-lyra-v2-0",
+   "espressif-esp32-s3-usb-otg-n8",
+   "ai-thinker-ai-thinker-esp32-cam",
+   "sunton-esp32-2432s028-cheap-yellow-display-cyd",
+   "waveshare-esp32-s3-zero",
+   "waveshare-esp32-s3-matrix",
+   "waveshare-esp32-s3-geek",
+   "waveshare-esp32-s3-eth",
+   "waveshare-esp32-s3-touch-amoled-1-75",
+   "waveshare-esp32-s3-touch-lcd-2-8",
+   "waveshare-esp32-c6-lcd-1-47",
+   "waveshare-esp32-c5-lcd-1-47",
+   "seeed-studio-xiao-esp32s3-sense",
+   "seeed-studio-xiao-esp32c3",
+   "seeed-studio-xiao-esp32c6",
+   "seeed-studio-xiao-esp32s3",
+   "adafruit-esp32-s3-feather",
+   "adafruit-esp32-s3-reverse-tft-feather",
+   "adafruit-qt-py-esp32-s3",
+   "adafruit-matrixportal-s3",
+   "adafruit-magtag-2-9",
+   "adafruit-metro-esp32-s3",
+   "adafruit-feather-esp32-s2",
+   "adafruit-memento-python-programmable-diy-camera",
+   "arduino-nano-esp32",
+   "m5stack-core2",
+   "m5stack-cores3",
+   "m5stack-cardputer",
+   "m5stack-atoms3",
+   "m5stack-atoms3r",
+   "m5stack-atom-echo",
+   "m5stack-m5stickc-plus2",
+   "m5stack-m5dial",
+   "m5stack-m5paper",
+   "m5stack-m5stamp-s3",
+   "m5stack-tab5-iot-development-kit",
+   "m5stack-atom-lite-esp32-iot",
+   "m5stack-timer-camera-x",
+   "lilygo-t-display-s3",
+   "lilygo-t-deck",
+   "lilygo-t-dongle-s3",
+   "lilygo-t-embed",
+   "lilygo-t-watch-s3",
+   "lilygo-t-display-s3-pro",
+   "unexpected-maker-feathers3",
+   "unexpected-maker-tinys3",
+   "unexpected-maker-pros3",
+   "waveshare-esp32-s3-touch-lcd-4-3",
+   "waveshare-esp32-s3-touch-lcd-1-28",
+   "waveshare-esp32-s3-touch-lcd-7",
+   "waveshare-esp32-c6-zero"
+  ],
+  "guideSections": [
+   "Getting started"
+  ]
+ },
+ {
+  "slug": "esp-rs--esp-idf-sys",
+  "repo": "esp-rs/esp-idf-sys",
+  "category": "SDKs",
+  "url": "https://github.com/esp-rs/esp-idf-sys",
+  "projectSlug": null,
+  "stars": 405,
+  "forks": 161,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-09-19T09:47:14Z",
+  "description": "Bindings for ESP-IDF (Espressif's IoT Development Framework)",
+  "topics": [
+   "esp-idf",
+   "esp32",
+   "rust"
+  ],
+  "homepage": "https://esp-rs.github.io/esp-idf-sys",
+  "archived": true,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-c3-lyra-v2-0",
+   "seeed-studio-xiao-esp32c3"
+  ],
+  "guideSections": [
+   "Build Prerequisites",
+   "Examples"
+  ]
+ },
+ {
+  "slug": "raspberrypi--pico-sdk",
+  "repo": "raspberrypi/pico-sdk",
+  "category": "SDKs",
+  "url": "https://github.com/raspberrypi/pico-sdk",
+  "projectSlug": "raspberrypi--pico-sdk",
+  "stars": 5074,
+  "forks": 1333,
+  "license": "BSD-3-Clause",
+  "language": "C",
+  "pushedAt": "2026-12-27T01:42:21Z",
+  "description": "C and C++ libraries, hardware interfaces and CMake build support for RP-series microcontrollers.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "waveshare-rp2040-zero",
+   "waveshare-rp2040-touch-lcd-1-28",
+   "waveshare-rp2350-zero",
+   "waveshare-rp2350-touch-lcd-1-28",
+   "waveshare-rp2040-geek",
+   "waveshare-rp2350-plus",
+   "raspberry-pi-pico",
+   "raspberry-pi-pico-w",
+   "raspberry-pi-pico-2",
+   "raspberry-pi-pico-2-w",
+   "seeed-studio-xiao-rp2040",
+   "seeed-studio-xiao-rp2350",
+   "adafruit-feather-rp2040",
+   "adafruit-qt-py-rp2040",
+   "adafruit-macropad-rp2040",
+   "adafruit-feather-rp2350",
+   "adafruit-kb2040",
+   "adafruit-itsybitsy-rp2040",
+   "adafruit-feather-rp2040-can-bus",
+   "adafruit-feather-rp2040-with-dvi-output-port",
+   "adafruit-feather-rp2040-with-usb-type-a-host",
+   "adafruit-feather-rp2040-adalogger",
+   "arduino-nano-rp2040-connect",
+   "lilygo-t-display-rp2040",
+   "pimoroni-badger-2040",
+   "pimoroni-plasma-2350",
+   "pimoroni-motor-2040",
+   "pimoroni-servo-2040",
+   "pimoroni-tiny-2040-8mb",
+   "pimoroni-inky-frame-7-3",
+   "sparkfun-thing-plus-rp2040",
+   "sparkfun-pro-micro-rp2350",
+   "cytron-technologies-maker-pi-rp2040"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "raspberrypi--pico-examples",
+  "repo": "raspberrypi/pico-examples",
+  "category": "SDKs",
+  "url": "https://github.com/raspberrypi/pico-examples",
+  "projectSlug": "raspberrypi--pico-examples",
+  "stars": 3999,
+  "forks": 1030,
+  "license": "BSD-3-Clause",
+  "language": "C",
+  "pushedAt": "2026-11-18T16:35:24Z",
+  "description": "Buildable C and C++ examples covering GPIO, timers, DMA and programmable I/O.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico",
+   "raspberry-pi-pico-w",
+   "raspberry-pi-pico-2",
+   "raspberry-pi-pico-2-w"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "raspberrypi--pico-extras",
+  "repo": "raspberrypi/pico-extras",
+  "category": "SDKs",
+  "url": "https://github.com/raspberrypi/pico-extras",
+  "projectSlug": null,
+  "stars": 614,
+  "forks": 161,
+  "license": "BSD-3-Clause",
+  "language": "C",
+  "pushedAt": "2026-09-04T22:48:48Z",
+  "description": "Additional Pico SDK components for audio, display output and low-power experiments.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico",
+   "raspberry-pi-pico-w",
+   "raspberry-pi-pico-2",
+   "raspberry-pi-pico-2-w"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "raspberrypi--pico-playground",
+  "repo": "raspberrypi/pico-playground",
+  "category": "SDKs",
+  "url": "https://github.com/raspberrypi/pico-playground",
+  "projectSlug": "raspberrypi--pico-playground",
+  "stars": 558,
+  "forks": 117,
+  "license": "BSD-3-Clause",
+  "language": "C",
+  "pushedAt": "2026-09-04T22:49:22Z",
+  "description": "Demonstrations that exercise experimental Pico SDK features and peripherals.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico",
+   "raspberry-pi-pico-w",
+   "raspberry-pi-pico-2",
+   "raspberry-pi-pico-2-w"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "earlephilhower--arduino-pico",
+  "repo": "earlephilhower/arduino-pico",
+  "category": "SDKs",
+  "url": "https://github.com/earlephilhower/arduino-pico",
+  "projectSlug": null,
+  "stars": 2917,
+  "forks": 593,
+  "license": "LGPL-2.1",
+  "language": "C",
+  "pushedAt": "2026-12-22T20:24:43Z",
+  "description": "Raspberry Pi Pico Arduino core, for all RP2040 and RP2350 boards",
+  "topics": [
+   "a2dp",
+   "arduino",
+   "arduino-pico",
+   "ble",
+   "bluetooth",
+   "freertos",
+   "pi",
+   "pico",
+   "pico2",
+   "picow",
+   "raspberry",
+   "raspberry-pi",
+   "risc-v",
+   "riscv",
+   "rp2040",
+   "rp2350",
+   "smp",
+   "wifi"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico",
+   "raspberry-pi-pico-w",
+   "raspberry-pi-pico-2",
+   "raspberry-pi-pico-2-w"
+  ],
+  "guideSections": [
+   "Supported Boards",
+   "Installing via Arduino Boards Manager",
+   "Installation",
+   "Installing via GIT"
+  ]
+ },
+ {
+  "slug": "rp-rs--rp-hal",
+  "repo": "rp-rs/rp-hal",
+  "category": "SDKs",
+  "url": "https://github.com/rp-rs/rp-hal",
+  "projectSlug": null,
+  "stars": 1939,
+  "forks": 299,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-12-21T16:18:15Z",
+  "description": "A Rust Embedded-HAL for the rp series microcontrollers",
+  "topics": [],
+  "homepage": "https://crates.io/crates/rp2040-hal",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Getting Started"
+  ]
+ },
+ {
+  "slug": "rp-rs--rp2040-project-template",
+  "repo": "rp-rs/rp2040-project-template",
+  "category": "SDKs",
+  "url": "https://github.com/rp-rs/rp2040-project-template",
+  "projectSlug": null,
+  "stars": 600,
+  "forks": 118,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-04-26T05:03:32Z",
+  "description": "A basic rp2040-hal project with blinky and rtt logging example code. With this you can quickly get started on a new rp2040 project",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "arduino--arduinocore-avr",
+  "repo": "arduino/ArduinoCore-avr",
+  "category": "SDKs",
+  "url": "https://github.com/arduino/ArduinoCore-avr",
+  "projectSlug": "arduino--arduinocore-avr",
+  "stars": 1527,
+  "forks": 1119,
+  "license": "Not stated",
+  "language": "C",
+  "pushedAt": "2026-08-02T09:00:56Z",
+  "description": "The Official Arduino AVR core",
+  "topics": [],
+  "homepage": "https://www.arduino.cc",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "arduino-uno-r3",
+   "arduino-mega-2560-rev3"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "arduino--arduinocore-mbed",
+  "repo": "arduino/ArduinoCore-mbed",
+  "category": "SDKs",
+  "url": "https://github.com/arduino/ArduinoCore-mbed",
+  "projectSlug": "arduino--arduinocore-mbed",
+  "stars": 412,
+  "forks": 233,
+  "license": "Not stated",
+  "language": "C",
+  "pushedAt": "2026-11-26T08:56:52Z",
+  "description": "Arduino core built on Mbed OS for supported Nano and other Arduino boards.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "arduino-nano-rp2040-connect",
+   "arduino-nano-33-ble-sense-rev2"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "arduino--arduinocore-samd",
+  "repo": "arduino/ArduinoCore-samd",
+  "category": "SDKs",
+  "url": "https://github.com/arduino/ArduinoCore-samd",
+  "projectSlug": null,
+  "stars": 505,
+  "forks": 743,
+  "license": "LGPL-2.1",
+  "language": "C",
+  "pushedAt": "2026-09-10T01:05:05Z",
+  "description": "Arduino Core for SAMD21 CPU",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "arduino-nano-33-iot",
+   "arduino-zero",
+   "arduino-mkr-zero"
+  ],
+  "guideSections": [
+   "Installation on Arduino IDE",
+   "Support",
+   "Hourly builds"
+  ]
+ },
+ {
+  "slug": "adafruit--adafruit_nrf52_arduino",
+  "repo": "adafruit/Adafruit_nRF52_Arduino",
+  "category": "SDKs",
+  "url": "https://github.com/adafruit/Adafruit_nRF52_Arduino",
+  "projectSlug": null,
+  "stars": 702,
+  "forks": 574,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-25T14:48:46Z",
+  "description": "Adafruit code for the Nordic nRF52 BLE SoC on Arduino",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "adafruit-feather-nrf52840-express"
+  ],
+  "guideSections": [
+   "Arduino Core for Adafruit Bluefruit nRF52 Boards",
+   "BSP Installation",
+   "Recommended: Adafruit nRF52 BSP via the Arduino Board Manager"
+  ]
+ },
+ {
+  "slug": "adafruit--adafruit_nrf52_bootloader",
+  "repo": "adafruit/Adafruit_nRF52_Bootloader",
+  "category": "SDKs",
+  "url": "https://github.com/adafruit/Adafruit_nRF52_Bootloader",
+  "projectSlug": null,
+  "stars": 692,
+  "forks": 656,
+  "license": "MIT",
+  "language": "C",
+  "pushedAt": "2026-12-25T10:52:28Z",
+  "description": "USB-enabled bootloaders for the nRF52 BLE SoC chips",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "adafruit-feather-nrf52840-express"
+  ],
+  "guideSections": [
+   "Supported Boards",
+   "How to compile and build",
+   "Build:",
+   "Dual bank firmware support:"
+  ]
+ },
+ {
+  "slug": "nordicplayground--nrf52-ble-app-uart-long-range",
+  "repo": "NordicPlayground/nrf52-ble-app-uart-long-range",
+  "category": "SDKs",
+  "url": "https://github.com/NordicPlayground/nrf52-ble-app-uart-long-range",
+  "projectSlug": null,
+  "stars": 20,
+  "forks": 15,
+  "license": "Not stated",
+  "language": "C",
+  "pushedAt": "2017-11-30T15:23:00Z",
+  "description": "Nordic UART service sample for testing Bluetooth Low Energy coded PHY links.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "adafruit-feather-nrf52840-express"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "zephyrproject-rtos--zephyr",
+  "repo": "zephyrproject-rtos/zephyr",
+  "category": "SDKs",
+  "url": "https://github.com/zephyrproject-rtos/zephyr",
+  "projectSlug": null,
+  "stars": 17430,
+  "forks": 10825,
+  "license": "Apache-2.0",
+  "language": "C",
+  "pushedAt": "2026-12-26T19:40:02Z",
+  "description": "Primary Git Repository for the Zephyr Project. Zephyr is a new generation, scalable, optimized, secure RTOS for multiple hardware architectures.",
+  "topics": [
+   "bluetooth",
+   "bluetooth-le",
+   "embedded",
+   "embedded-c",
+   "iot",
+   "mcu",
+   "microcontroller",
+   "real-time",
+   "rtos",
+   "zephyr",
+   "zephyr-rtos",
+   "zephyros"
+  ],
+  "homepage": "https://docs.zephyrproject.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "platformio--platformio-core",
+  "repo": "platformio/platformio-core",
+  "category": "SDKs",
+  "url": "https://github.com/platformio/platformio-core",
+  "projectSlug": null,
+  "stars": 9732,
+  "forks": 935,
+  "license": "Apache-2.0",
+  "language": "Python",
+  "pushedAt": "2026-12-24T21:45:07Z",
+  "description": "Your Gateway to Embedded Software Development Excellence :alien:",
+  "topics": [
+   "arduino",
+   "arm",
+   "avr",
+   "build-system",
+   "cmsis",
+   "debugging",
+   "embedded",
+   "esp32",
+   "esp8266",
+   "firmware",
+   "ide",
+   "iot",
+   "libraries",
+   "microcontroller",
+   "package-manager",
+   "platformio",
+   "risc-v",
+   "rtos",
+   "unit-testing",
+   "zephyr-rtos"
+  ],
+  "homepage": "https://platformio.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Get Started"
+  ]
+ },
+ {
+  "slug": "freertos--freertos-kernel",
+  "repo": "FreeRTOS/FreeRTOS-Kernel",
+  "category": "SDKs",
+  "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel",
+  "projectSlug": null,
+  "stars": 4755,
+  "forks": 1678,
+  "license": "MIT",
+  "language": "C",
+  "pushedAt": "2026-12-01T01:14:13Z",
+  "description": "FreeRTOS kernel files only, submoduled into https://github.com/FreeRTOS/FreeRTOS and various other repos.",
+  "topics": [],
+  "homepage": "https://www.FreeRTOS.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Getting started"
+  ]
+ },
+ {
+  "slug": "embassy-rs--embassy",
+  "repo": "embassy-rs/embassy",
+  "category": "SDKs",
+  "url": "https://github.com/embassy-rs/embassy",
+  "projectSlug": null,
+  "stars": 10271,
+  "forks": 1805,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-12-27T00:24:21Z",
+  "description": "Modern embedded framework, using Rust and async.",
+  "topics": [
+   "async",
+   "drivers",
+   "embedded",
+   "executor",
+   "hal",
+   "rust"
+  ],
+  "homepage": "https://embassy.dev",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Examples",
+   "Running examples",
+   "Minimum supported Rust version (MSRV)"
+  ]
+ },
+ {
+  "slug": "m5stack--m5unified",
+  "repo": "m5stack/M5Unified",
+  "category": "SDKs",
+  "url": "https://github.com/m5stack/M5Unified",
+  "projectSlug": "m5stack--m5unified",
+  "stars": 746,
+  "forks": 134,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-23T09:17:24Z",
+  "description": "Unified library for M5Stack series",
+  "topics": [
+   "esp32",
+   "esp32-c3",
+   "esp32-s3",
+   "m5",
+   "m5stack"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "m5stack-core2",
+   "m5stack-cores3",
+   "m5stack-cardputer",
+   "m5stack-atoms3",
+   "m5stack-atoms3r",
+   "m5stack-atom-echo",
+   "m5stack-m5stickc-plus2",
+   "m5stack-m5dial",
+   "m5stack-m5paper",
+   "m5stack-m5stamp-s3",
+   "m5stack-atom-lite-esp32-iot",
+   "m5stack-timer-camera-x"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "m5stack--m5gfx",
+  "repo": "m5stack/M5GFX",
+  "category": "SDKs",
+  "url": "https://github.com/m5stack/M5GFX",
+  "projectSlug": "m5stack--m5gfx",
+  "stars": 399,
+  "forks": 126,
+  "license": "MIT",
+  "language": "C",
+  "pushedAt": "2026-12-24T12:41:11Z",
+  "description": "Graphics library for M5Stack series",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "m5stack-core2",
+   "m5stack-cores3",
+   "m5stack-cardputer",
+   "m5stack-atoms3",
+   "m5stack-atoms3r",
+   "m5stack-atom-echo",
+   "m5stack-m5stickc-plus2",
+   "m5stack-m5dial",
+   "m5stack-m5paper",
+   "m5stack-m5stamp-s3",
+   "m5stack-atom-lite-esp32-iot",
+   "m5stack-timer-camera-x"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "micropython--micropython",
+  "repo": "micropython/micropython",
+  "category": "Python",
+  "url": "https://github.com/micropython/micropython",
+  "projectSlug": null,
+  "stars": 22389,
+  "forks": 9146,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-27T01:42:11Z",
+  "description": "MicroPython - a lean and efficient Python implementation for microcontrollers and constrained systems",
+  "topics": [
+   "embedded",
+   "microcontroller",
+   "micropython",
+   "python"
+  ],
+  "homepage": "https://micropython.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Pick the UF2 for the exact Pico model. Hold BOOTSEL while connecting USB, copy the UF2, then open the serial REPL and confirm the board identity before copying main.py.",
+  "compatibleHardware": [
+   "raspberry-pi-pico",
+   "raspberry-pi-pico-w",
+   "raspberry-pi-pico-2",
+   "raspberry-pi-pico-2-w"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "micropython--micropython-lib",
+  "repo": "micropython/micropython-lib",
+  "category": "Python",
+  "url": "https://github.com/micropython/micropython-lib",
+  "projectSlug": null,
+  "stars": 2877,
+  "forks": 1133,
+  "license": "See repository",
+  "language": "Python",
+  "pushedAt": "2026-12-21T04:58:28Z",
+  "description": "Core Python libraries ported to MicroPython",
+  "topics": [
+   "micropython"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Usage",
+   "Freeze into your firmware",
+   "Installing packages from forks"
+  ]
+ },
+ {
+  "slug": "adafruit--circuitpython",
+  "repo": "adafruit/circuitpython",
+  "category": "Python",
+  "url": "https://github.com/adafruit/circuitpython",
+  "projectSlug": "adafruit--circuitpython",
+  "stars": 4611,
+  "forks": 1447,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-26T19:56:12Z",
+  "description": "CircuitPython - a Python implementation for teaching coding with microcontrollers",
+  "topics": [
+   "beginner",
+   "circuitpython",
+   "cpython",
+   "education",
+   "embedded",
+   "hacktoberfest",
+   "microcontroller",
+   "micropython",
+   "python",
+   "python3"
+  ],
+  "homepage": "https://circuitpython.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Open the board download page and check its installation instructions. After installation, verify the CIRCUITPY drive and run a small code.py file. Use libraries matching the installed major version.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e",
+   "espressif-esp32-s2-devkitc-1-n4",
+   "espressif-esp32-s3-devkitc-1-n8r8",
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-c5-devkitc-1-n8r8",
+   "espressif-esp32-c6-devkitc-1-n8",
+   "espressif-esp32-h2-devkitm-1-n4",
+   "espressif-esp32-p4-function-ev-board",
+   "espressif-esp32-s3-box-3",
+   "espressif-esp32-s3-eye",
+   "espressif-esp-eye",
+   "espressif-esp32-lyrat",
+   "espressif-esp32-c3-lyra-v2-0",
+   "espressif-esp32-s3-usb-otg-n8",
+   "ai-thinker-ai-thinker-esp32-cam",
+   "sunton-esp32-2432s028-cheap-yellow-display-cyd",
+   "waveshare-esp32-s3-zero",
+   "waveshare-rp2040-zero",
+   "waveshare-rp2040-touch-lcd-1-28",
+   "waveshare-rp2350-zero",
+   "waveshare-esp32-s3-matrix",
+   "waveshare-esp32-s3-geek",
+   "waveshare-esp32-s3-eth",
+   "waveshare-esp32-s3-touch-amoled-1-75",
+   "waveshare-esp32-s3-touch-lcd-2-8",
+   "waveshare-esp32-c6-lcd-1-47",
+   "waveshare-esp32-c5-lcd-1-47",
+   "waveshare-rp2350-touch-lcd-1-28",
+   "waveshare-rp2040-geek",
+   "waveshare-rp2350-plus",
+   "raspberry-pi-pico",
+   "raspberry-pi-pico-w",
+   "raspberry-pi-pico-2",
+   "raspberry-pi-pico-2-w",
+   "seeed-studio-xiao-esp32s3-sense",
+   "seeed-studio-xiao-esp32c3",
+   "seeed-studio-xiao-esp32c6",
+   "seeed-studio-xiao-esp32s3",
+   "seeed-studio-wio-terminal",
+   "seeed-studio-xiao-rp2040",
+   "seeed-studio-xiao-rp2350",
+   "seeed-studio-xiao-nrf52840-sense",
+   "adafruit-feather-rp2040",
+   "adafruit-esp32-s3-feather",
+   "adafruit-esp32-s3-reverse-tft-feather",
+   "adafruit-qt-py-rp2040",
+   "adafruit-qt-py-esp32-s3",
+   "adafruit-matrixportal-s3",
+   "adafruit-magtag-2-9",
+   "adafruit-macropad-rp2040",
+   "adafruit-metro-esp32-s3",
+   "adafruit-feather-rp2350",
+   "adafruit-kb2040",
+   "adafruit-itsybitsy-rp2040",
+   "adafruit-feather-rp2040-can-bus",
+   "adafruit-feather-rp2040-with-dvi-output-port",
+   "adafruit-feather-rp2040-with-usb-type-a-host",
+   "adafruit-feather-rp2040-adalogger",
+   "adafruit-feather-esp32-s2",
+   "adafruit-memento-python-programmable-diy-camera",
+   "adafruit-feather-nrf52840-express",
+   "adafruit-circuit-playground-express",
+   "adafruit-pyportal",
+   "adafruit-metro-m4-express",
+   "arduino-nano-esp32",
+   "arduino-nano-rp2040-connect",
+   "arduino-nano-33-iot",
+   "arduino-nano-33-ble-sense-rev2",
+   "arduino-zero",
+   "arduino-mkr-zero",
+   "m5stack-core2",
+   "m5stack-cores3",
+   "m5stack-cardputer",
+   "m5stack-atoms3",
+   "m5stack-atoms3r",
+   "m5stack-atom-echo",
+   "m5stack-m5stickc-plus2",
+   "m5stack-m5dial",
+   "m5stack-m5paper",
+   "m5stack-m5stamp-s3",
+   "m5stack-tab5-iot-development-kit",
+   "m5stack-atom-lite-esp32-iot",
+   "m5stack-timer-camera-x",
+   "lilygo-t-display-s3",
+   "lilygo-t-deck",
+   "lilygo-t-dongle-s3",
+   "lilygo-t-embed",
+   "lilygo-t-watch-s3",
+   "lilygo-t-display-rp2040",
+   "lilygo-t-display-s3-pro",
+   "pimoroni-badger-2040",
+   "pimoroni-plasma-2350",
+   "pimoroni-motor-2040",
+   "pimoroni-servo-2040",
+   "pimoroni-tiny-2040-8mb",
+   "pimoroni-inky-frame-7-3",
+   "unexpected-maker-feathers3",
+   "unexpected-maker-tinys3",
+   "unexpected-maker-pros3",
+   "sparkfun-thing-plus-rp2040",
+   "sparkfun-pro-micro-rp2350",
+   "pjrc-teensy-4-1",
+   "pjrc-teensy-4-0",
+   "cytron-technologies-maker-pi-rp2040",
+   "seeed-studio-xiao-samd21"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_bundle",
+  "repo": "adafruit/Adafruit_CircuitPython_Bundle",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_Bundle",
+  "projectSlug": null,
+  "stars": 1016,
+  "forks": 207,
+  "license": "MIT",
+  "language": "Shell",
+  "pushedAt": "2026-12-26T10:05:54Z",
+  "description": "A bundle of useful CircuitPython libraries ready to use from the filesystem.",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_busdevice",
+  "repo": "adafruit/Adafruit_CircuitPython_BusDevice",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_BusDevice",
+  "projectSlug": null,
+  "stars": 126,
+  "forks": 78,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:17:54Z",
+  "description": "Two helper classes that handle transaction related state for I2C and SPI including locks.",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_register",
+  "repo": "adafruit/Adafruit_CircuitPython_Register",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_Register",
+  "projectSlug": null,
+  "stars": 55,
+  "forks": 28,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-09-08T16:56:31Z",
+  "description": "Python data descriptor classes to represent hardware registers on I2C devices.",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_neopixel",
+  "repo": "adafruit/Adafruit_CircuitPython_NeoPixel",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_NeoPixel",
+  "projectSlug": null,
+  "stars": 331,
+  "forks": 98,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:01:56Z",
+  "description": "CircuitPython drivers for neopixels.",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_display_text",
+  "repo": "adafruit/Adafruit_CircuitPython_Display_Text",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_Display_Text",
+  "projectSlug": null,
+  "stars": 65,
+  "forks": 43,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-18T19:47:55Z",
+  "description": "Library to display text using displayio",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_hid",
+  "repo": "adafruit/Adafruit_CircuitPython_HID",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_HID",
+  "projectSlug": null,
+  "stars": 473,
+  "forks": 121,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:20:45Z",
+  "description": "USB Human Interface Device drivers.",
+  "topics": [
+   "accessibility",
+   "circuitpython",
+   "hacktoberfest",
+   "usb",
+   "usb-hid"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_motor",
+  "repo": "adafruit/Adafruit_CircuitPython_Motor",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_Motor",
+  "projectSlug": null,
+  "stars": 66,
+  "forks": 42,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-07-28T13:45:32Z",
+  "description": "Helpers for controlling PWM based motors and servos",
+  "topics": [
+   "circuitpython",
+   "continuous-servo",
+   "dc-motor",
+   "hacktoberfest",
+   "servo",
+   "servo-motor",
+   "stepper-motor"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_servokit",
+  "repo": "adafruit/Adafruit_CircuitPython_ServoKit",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_ServoKit",
+  "projectSlug": null,
+  "stars": 79,
+  "forks": 31,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:24:49Z",
+  "description": "CircuitPython helper library for the PWM/Servo FeatherWing, Shield and Pi HAT kits.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_ssd1306",
+  "repo": "adafruit/Adafruit_CircuitPython_SSD1306",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_SSD1306",
+  "projectSlug": null,
+  "stars": 326,
+  "forks": 70,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:07:10Z",
+  "description": "Adafruit CircuitPython framebuf driver for SSD1306 or SSD1305 OLED displays. Not for use with displayio. See README.",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest",
+   "monochrome-oled-displays",
+   "oled-display",
+   "oled-display-ssd1306",
+   "ssd1306"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_lis3dh",
+  "repo": "adafruit/Adafruit_CircuitPython_LIS3DH",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_LIS3DH",
+  "projectSlug": null,
+  "stars": 19,
+  "forks": 19,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T20:58:38Z",
+  "description": "Adafruit CircuitPython module for the LIS3DH accelerometer.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_bme280",
+  "repo": "adafruit/Adafruit_CircuitPython_BME280",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_BME280",
+  "projectSlug": null,
+  "stars": 66,
+  "forks": 41,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T20:54:17Z",
+  "description": "CircuitPython driver for the BME280",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_dht",
+  "repo": "adafruit/Adafruit_CircuitPython_DHT",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_DHT",
+  "projectSlug": null,
+  "stars": 215,
+  "forks": 64,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T20:55:41Z",
+  "description": "CircuitPython support for DHT11 and DHT22 type temperature/humidity devices",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_pixelbuf",
+  "repo": "adafruit/Adafruit_CircuitPython_Pixelbuf",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_Pixelbuf",
+  "projectSlug": null,
+  "stars": 10,
+  "forks": 4,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-08-14T19:56:25Z",
+  "description": "Pure python implementation of adafruit_pixelbuf for smaller boards",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_debouncer",
+  "repo": "adafruit/Adafruit_CircuitPython_Debouncer",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_Debouncer",
+  "projectSlug": null,
+  "stars": 19,
+  "forks": 14,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:18:47Z",
+  "description": "CircuitPython pin or arbitrary predicate debouncer",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_mcp230xx",
+  "repo": "adafruit/Adafruit_CircuitPython_MCP230xx",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_MCP230xx",
+  "projectSlug": null,
+  "stars": 44,
+  "forks": 38,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:00:06Z",
+  "description": "CircuitPython driver for MCP230xx GPIO Expanders",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "pimoroni--pimoroni-pico",
+  "repo": "pimoroni/pimoroni-pico",
+  "category": "Python",
+  "url": "https://github.com/pimoroni/pimoroni-pico",
+  "projectSlug": null,
+  "stars": 1571,
+  "forks": 571,
+  "license": "MIT",
+  "language": "C",
+  "pushedAt": "2026-12-03T21:06:51Z",
+  "description": "Libraries and examples to support Pimoroni Pico add-ons in C++ and MicroPython.",
+  "topics": [
+   "raspberry-pi-pico"
+  ],
+  "homepage": "https://shop.pimoroni.com/collections/pico",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "pimoroni-badger-2040",
+   "pimoroni-motor-2040",
+   "pimoroni-servo-2040",
+   "pimoroni-tiny-2040-8mb",
+   "pimoroni-inky-frame-7-3"
+  ],
+  "guideSections": [
+   "MicroPython Examples",
+   "Supported Products",
+   "RP2040 Boards",
+   "RP2350 Boards"
+  ]
+ },
+ {
+  "slug": "esphome--esphome",
+  "repo": "esphome/esphome",
+  "category": "Home automation",
+  "url": "https://github.com/esphome/esphome",
+  "projectSlug": "esphome--esphome",
+  "stars": 12360,
+  "forks": 5931,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2026-12-26T23:07:59Z",
+  "description": "ESPHome is a system to control your ESP32, ESP8266, BK72xx, RP2040 by simple yet powerful configuration files and control them remotely through Home Automation systems.",
+  "topics": [
+   "esp32",
+   "esp8266",
+   "hacktoberfest",
+   "home-assistant",
+   "home-automation",
+   "iot",
+   "mqtt",
+   "platformio",
+   "python",
+   "yaml"
+  ],
+  "homepage": "https://esphome.io/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Keep network credentials outside version control. Test one entity on a local network before adding automations.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "arendst--tasmota",
+  "repo": "arendst/Tasmota",
+  "category": "Home automation",
+  "url": "https://github.com/arendst/Tasmota",
+  "projectSlug": "arendst--tasmota",
+  "stars": 25122,
+  "forks": 5259,
+  "license": "GPL-3.0",
+  "language": "C",
+  "pushedAt": "2026-12-26T15:24:30Z",
+  "description": "Alternative firmware for ESP8266 and ESP32 based devices with easy configuration using webUI, OTA updates, automation using timers or rules, expandability and entirely local control over MQTT, HTTP, Serial or KNX. Full documentation at",
+  "topics": [
+   "arduino",
+   "automation",
+   "esp32",
+   "esp8266",
+   "firmware",
+   "iot",
+   "knx",
+   "mqtt",
+   "ota",
+   "smart-home",
+   "sonoff",
+   "tasmota",
+   "tuya"
+  ],
+  "homepage": "https://tasmota.github.io/docs",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Keep network credentials outside version control. Test one entity on a local network before adding automations.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "wled--wled",
+  "repo": "wled/WLED",
+  "category": "Home automation",
+  "url": "https://github.com/wled/WLED",
+  "projectSlug": "wled--wled",
+  "stars": 19345,
+  "forks": 4605,
+  "license": "EUPL-1.2",
+  "language": "C++",
+  "pushedAt": "2026-12-27T02:23:21Z",
+  "description": "Control WS2812B and many more types of digital RGB LEDs with an ESP32 over WiFi!",
+  "topics": [
+   "esp32",
+   "esp8266",
+   "hacktoberfest",
+   "led",
+   "light"
+  ],
+  "homepage": "https://kno.wled.ge",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Keep network credentials outside version control. Test one entity on a local network before adding automations.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espresense--espresense",
+  "repo": "ESPresense/ESPresense",
+  "category": "Home automation",
+  "url": "https://github.com/ESPresense/ESPresense",
+  "projectSlug": "espresense--espresense",
+  "stars": 1652,
+  "forks": 214,
+  "license": "AGPL-3.0",
+  "language": "C",
+  "pushedAt": "2026-12-23T21:21:27Z",
+  "description": "An ESP32 based node for gathering indoor positioning and transmitting to mqtt",
+  "topics": [
+   "esp32",
+   "esp32-arduino",
+   "hacktoberfest",
+   "home-assistant",
+   "home-automation",
+   "homeassistant",
+   "indoor-positioning",
+   "iot",
+   "m5atom",
+   "m5atom-lite",
+   "m5atom-matrix",
+   "m5stickc-plus",
+   "mqtt"
+  ],
+  "homepage": "https://espresense.com/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Keep network credentials outside version control. Test one entity on a local network before adding automations.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "esphome--aioesphomeapi",
+  "repo": "esphome/aioesphomeapi",
+  "category": "Home automation",
+  "url": "https://github.com/esphome/aioesphomeapi",
+  "projectSlug": null,
+  "stars": 205,
+  "forks": 117,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-23T21:27:01Z",
+  "description": "Python Client for ESPHome native API. Used by Home Assistant.",
+  "topics": [
+   "asyncio",
+   "home-assistant",
+   "home-automation",
+   "internet-of-things",
+   "iot",
+   "python"
+  ],
+  "homepage": "https://esphome.io/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Keep network credentials outside version control. Test one entity on a local network before adding automations.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "esphome--dashboard",
+  "repo": "esphome/dashboard",
+  "category": "Home automation",
+  "url": "https://github.com/esphome/dashboard",
+  "projectSlug": null,
+  "stars": 123,
+  "forks": 88,
+  "license": "MIT",
+  "language": "TypeScript",
+  "pushedAt": "2026-07-20T01:59:48Z",
+  "description": "ESPHome dashboard and ESPHome Web",
+  "topics": [
+   "esp32",
+   "esp8266",
+   "esphome",
+   "lit-element"
+  ],
+  "homepage": "https://web.esphome.io",
+  "archived": true,
+  "verifiedDate": "2026-12-26",
+  "usage": "Keep network credentials outside version control. Test one entity on a local network before adding automations.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "ESPHome Dashboard (Legacy)"
+  ]
+ },
+ {
+  "slug": "esphome--esphome-io",
+  "repo": "esphome/esphome.io",
+  "category": "Home automation",
+  "url": "https://github.com/esphome/esphome.io",
+  "projectSlug": null,
+  "stars": 474,
+  "forks": 2550,
+  "license": "See repository",
+  "language": "MDX",
+  "pushedAt": "2026-12-26T20:21:28Z",
+  "description": "Source for esphome.io documentation files.",
+  "topics": [
+   "hacktoberfest",
+   "home-assistant",
+   "home-automation",
+   "iot",
+   "python",
+   "rst",
+   "sphinx",
+   "sphinx-doc"
+  ],
+  "homepage": "https://esphome.io/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Keep network credentials outside version control. Test one entity on a local network before adding automations.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Building for Production",
+   "Image Guidelines"
+  ]
+ },
+ {
+  "slug": "meshtastic--firmware",
+  "repo": "meshtastic/firmware",
+  "category": "Radio",
+  "url": "https://github.com/meshtastic/firmware",
+  "projectSlug": "meshtastic--firmware",
+  "stars": 8786,
+  "forks": 3047,
+  "license": "GPL-3.0",
+  "language": "C++",
+  "pushedAt": "2026-12-27T00:46:36Z",
+  "description": "The official firmware for Meshtastic, an open-source, off-grid mesh communication system.",
+  "topics": [
+   "esp32",
+   "gps",
+   "heltec",
+   "hiking",
+   "lora",
+   "mesh",
+   "mesh-networks",
+   "meshtastic",
+   "nrf52",
+   "off-grid",
+   "pico",
+   "rp2040",
+   "stm32",
+   "ttgo",
+   "ttgo-tbeam"
+  ],
+  "homepage": "https://meshtastic.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the radio module, antenna and regional settings before enabling transmission.",
+  "compatibleHardware": [
+   "lilygo-t-deck"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "meshtastic--python",
+  "repo": "meshtastic/python",
+  "category": "Radio",
+  "url": "https://github.com/meshtastic/python",
+  "projectSlug": null,
+  "stars": 873,
+  "forks": 364,
+  "license": "GPL-3.0",
+  "language": "Python",
+  "pushedAt": "2026-12-23T04:58:48Z",
+  "description": "The Python CLI and API for talking to Meshtastic devices",
+  "topics": [
+   "meshtastic",
+   "meshtastic-python"
+  ],
+  "homepage": "https://meshtastic.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the radio module, antenna and regional settings before enabling transmission.",
+  "compatibleHardware": [
+   "lilygo-t-deck"
+  ],
+  "guideSections": [
+   "Container usage"
+  ]
+ },
+ {
+  "slug": "meshtastic--web",
+  "repo": "meshtastic/web",
+  "category": "Radio",
+  "url": "https://github.com/meshtastic/web",
+  "projectSlug": null,
+  "stars": 897,
+  "forks": 329,
+  "license": "GPL-3.0",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-27T00:41:03Z",
+  "description": "Meshtastic Web Client/JS Monorepo",
+  "topics": [
+   "mesh",
+   "meshtastic",
+   "react",
+   "self-hosted"
+  ],
+  "homepage": "https://client.meshtastic.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the radio module, antenna and regional settings before enabling transmission.",
+  "compatibleHardware": [
+   "lilygo-t-deck"
+  ],
+  "guideSections": [
+   "Getting Started",
+   "Setup",
+   "Build"
+  ]
+ },
+ {
+  "slug": "meshtastic--device-ui",
+  "repo": "meshtastic/device-ui",
+  "category": "Radio",
+  "url": "https://github.com/meshtastic/device-ui",
+  "projectSlug": null,
+  "stars": 510,
+  "forks": 147,
+  "license": "GPL-3.0",
+  "language": "C",
+  "pushedAt": "2026-12-25T19:58:20Z",
+  "description": "meshtastic device-ui library",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the radio module, antenna and regional settings before enabling transmission.",
+  "compatibleHardware": [
+   "lilygo-t-deck"
+  ],
+  "guideSections": [
+   "Firmware-integrated TFT devices",
+   "DIY / generic LGFX boards",
+   "Native input and navigation configuration"
+  ]
+ },
+ {
+  "slug": "espressif--esptool",
+  "repo": "espressif/esptool",
+  "category": "Tools",
+  "url": "https://github.com/espressif/esptool",
+  "projectSlug": null,
+  "stars": 6612,
+  "forks": 1517,
+  "license": "GPL-2.0",
+  "language": "Python",
+  "pushedAt": "2026-12-24T01:39:06Z",
+  "description": "Serial utility for flashing, provisioning, and interacting with Espressif SoCs",
+  "topics": [],
+  "homepage": "https://docs.espressif.com/projects/esptool",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Connect one board and identify its chip and flash over the serial port. Use the offsets from the build manifest for that exact firmware release. Back up persistent data before writing.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e",
+   "espressif-esp32-s2-devkitc-1-n4",
+   "espressif-esp32-s3-devkitc-1-n8r8",
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-c5-devkitc-1-n8r8",
+   "espressif-esp32-c6-devkitc-1-n8",
+   "espressif-esp32-h2-devkitm-1-n4",
+   "espressif-esp32-p4-function-ev-board",
+   "espressif-esp32-s3-box-3",
+   "espressif-esp32-s3-eye",
+   "espressif-esp-eye",
+   "espressif-esp32-lyrat",
+   "espressif-esp32-c3-lyra-v2-0",
+   "espressif-esp32-s3-usb-otg-n8",
+   "ai-thinker-ai-thinker-esp32-cam",
+   "sunton-esp32-2432s028-cheap-yellow-display-cyd",
+   "waveshare-esp32-s3-zero",
+   "waveshare-esp32-s3-matrix",
+   "waveshare-esp32-s3-geek",
+   "waveshare-esp32-s3-eth",
+   "waveshare-esp32-s3-touch-amoled-1-75",
+   "waveshare-esp32-s3-touch-lcd-2-8",
+   "waveshare-esp32-c6-lcd-1-47",
+   "waveshare-esp32-c5-lcd-1-47",
+   "seeed-studio-xiao-esp32s3-sense",
+   "seeed-studio-xiao-esp32c3",
+   "seeed-studio-xiao-esp32c6",
+   "seeed-studio-xiao-esp32s3",
+   "adafruit-esp32-s3-feather",
+   "adafruit-esp32-s3-reverse-tft-feather",
+   "adafruit-qt-py-esp32-s3",
+   "adafruit-matrixportal-s3",
+   "adafruit-magtag-2-9",
+   "adafruit-metro-esp32-s3",
+   "adafruit-feather-esp32-s2",
+   "adafruit-memento-python-programmable-diy-camera",
+   "arduino-nano-esp32",
+   "m5stack-core2",
+   "m5stack-cores3",
+   "m5stack-cardputer",
+   "m5stack-atoms3",
+   "m5stack-atoms3r",
+   "m5stack-atom-echo",
+   "m5stack-m5stickc-plus2",
+   "m5stack-m5dial",
+   "m5stack-m5paper",
+   "m5stack-m5stamp-s3",
+   "m5stack-tab5-iot-development-kit",
+   "m5stack-atom-lite-esp32-iot",
+   "m5stack-timer-camera-x",
+   "lilygo-t-display-s3",
+   "lilygo-t-deck",
+   "lilygo-t-dongle-s3",
+   "lilygo-t-embed",
+   "lilygo-t-watch-s3",
+   "lilygo-t-display-s3-pro",
+   "unexpected-maker-feathers3",
+   "unexpected-maker-tinys3",
+   "unexpected-maker-pros3",
+   "waveshare-esp32-s3-touch-lcd-4-3",
+   "waveshare-esp32-s3-touch-lcd-1-28",
+   "waveshare-esp32-s3-touch-lcd-7",
+   "waveshare-esp32-c6-zero",
+   "lilygo-t-display-s3-amoled"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "esphome--esp-web-tools",
+  "repo": "esphome/esp-web-tools",
+  "category": "Tools",
+  "url": "https://github.com/esphome/esp-web-tools",
+  "projectSlug": "esphome--esp-web-tools",
+  "stars": 714,
+  "forks": 201,
+  "license": "Apache-2.0",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-23T21:37:53Z",
+  "description": "Open source tools to allow working with ESP devices in the browser",
+  "topics": [],
+  "homepage": "https://esphome.github.io/esp-web-tools/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--esptool-js",
+  "repo": "espressif/esptool-js",
+  "category": "Tools",
+  "url": "https://github.com/espressif/esptool-js",
+  "projectSlug": null,
+  "stars": 578,
+  "forks": 196,
+  "license": "Apache-2.0",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-24T09:17:18Z",
+  "description": "Javascript implementation of flasher tool for Espressif chips, running in web browser using WebSerial.",
+  "topics": [
+   "esp32",
+   "esptool",
+   "webserial"
+  ],
+  "homepage": "https://espressif.github.io/esptool-js/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Installation",
+   "Basic Setup",
+   "Flashing an Intel HEX file"
+  ]
+ },
+ {
+  "slug": "esp-rs--espflash",
+  "repo": "esp-rs/espflash",
+  "category": "Tools",
+  "url": "https://github.com/esp-rs/espflash",
+  "projectSlug": null,
+  "stars": 775,
+  "forks": 192,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-12-24T10:39:32Z",
+  "description": "Serial flasher utility for Espressif SoCs and modules based on esptool.py",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "espressif-esp32-c3-devkitm-1-n4",
+   "espressif-esp32-c3-lyra-v2-0",
+   "seeed-studio-xiao-esp32c3"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--openocd-esp32",
+  "repo": "espressif/openocd-esp32",
+  "category": "Tools",
+  "url": "https://github.com/espressif/openocd-esp32",
+  "projectSlug": null,
+  "stars": 484,
+  "forks": 163,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-16T21:45:09Z",
+  "description": "OpenOCD branch with ESP32 JTAG support",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Quickstart for the impatient",
+   "Installing OpenOCD",
+   "Building the OpenOCD Documentation",
+   "Supported hardware"
+  ]
+ },
+ {
+  "slug": "espressif--vscode-esp-idf-extension",
+  "repo": "espressif/vscode-esp-idf-extension",
+  "category": "Tools",
+  "url": "https://github.com/espressif/vscode-esp-idf-extension",
+  "projectSlug": null,
+  "stars": 1501,
+  "forks": 350,
+  "license": "Apache-2.0",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-25T03:24:59Z",
+  "description": "Visual Studio Code extension for ESP-IDF projects",
+  "topics": [],
+  "homepage": "https://docs.espressif.com/projects/vscode-esp-idf-extension/en/latest/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Install"
+  ]
+ },
+ {
+  "slug": "espressif--idf-component-manager",
+  "repo": "espressif/idf-component-manager",
+  "category": "Tools",
+  "url": "https://github.com/espressif/idf-component-manager",
+  "projectSlug": null,
+  "stars": 65,
+  "forks": 21,
+  "license": "Apache-2.0",
+  "language": "Python",
+  "pushedAt": "2026-12-23T16:06:38Z",
+  "description": "Tool for installing ESP-IDF components",
+  "topics": [
+   "esp-idf",
+   "package-management"
+  ],
+  "homepage": "https://components.espressif.com/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Installing a development version of the Component Manager",
+   "install the development version (from the main branch)",
+   "Defining dependencies in the manifest",
+   "Add examples to the component"
+  ]
+ },
+ {
+  "slug": "espressif--esp-idf-monitor",
+  "repo": "espressif/esp-idf-monitor",
+  "category": "Tools",
+  "url": "https://github.com/espressif/esp-idf-monitor",
+  "projectSlug": null,
+  "stars": 60,
+  "forks": 23,
+  "license": "Apache-2.0",
+  "language": "Python",
+  "pushedAt": "2026-12-17T14:30:49Z",
+  "description": "Serial terminal for ESP-IDF firmware with address decoding and reset controls.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Installation",
+   "Usage",
+   "Examples",
+   "Configuration File"
+  ]
+ },
+ {
+  "slug": "raspberrypi--picotool",
+  "repo": "raspberrypi/picotool",
+  "category": "Tools",
+  "url": "https://github.com/raspberrypi/picotool",
+  "projectSlug": null,
+  "stars": 1039,
+  "forks": 206,
+  "license": "BSD-3-Clause",
+  "language": "C++",
+  "pushedAt": "2026-12-27T02:59:58Z",
+  "description": "Inspect UF2 files and manage RP-series devices in USB boot mode.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Configuration"
+  ]
+ },
+ {
+  "slug": "raspberrypi--debugprobe",
+  "repo": "raspberrypi/debugprobe",
+  "category": "Tools",
+  "url": "https://github.com/raspberrypi/debugprobe",
+  "projectSlug": null,
+  "stars": 1320,
+  "forks": 403,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-10-02T09:20:39Z",
+  "description": "Firmware source and binaries for the RP2040-based Debug Probe accessory",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Building for the Pico 1",
+   "Building for the Pico 2"
+  ]
+ },
+ {
+  "slug": "probe-rs--probe-rs",
+  "repo": "probe-rs/probe-rs",
+  "category": "Tools",
+  "url": "https://github.com/probe-rs/probe-rs",
+  "projectSlug": null,
+  "stars": 3057,
+  "forks": 723,
+  "license": "Apache-2.0",
+  "language": "Rust",
+  "pushedAt": "2026-12-25T00:39:51Z",
+  "description": "A debugging toolset and library for debugging embedded ARM and RISC-V targets on a separate host",
+  "topics": [
+   "arm",
+   "arm-cores",
+   "coresight",
+   "daplink",
+   "debug",
+   "debug-probes",
+   "jlink",
+   "probe-rs",
+   "riscv",
+   "rust",
+   "stlink"
+  ],
+  "homepage": "https://probe.rs",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Support",
+   "Installation",
+   "Usage Examples",
+   "Building"
+  ]
+ },
+ {
+  "slug": "openocd-org--openocd",
+  "repo": "openocd-org/openocd",
+  "category": "Tools",
+  "url": "https://github.com/openocd-org/openocd",
+  "projectSlug": null,
+  "stars": 2426,
+  "forks": 1099,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-24T18:21:55Z",
+  "description": "Official OpenOCD Read-Only Mirror (no pull requests)",
+  "topics": [],
+  "homepage": "https://openocd.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Quickstart for the impatient",
+   "Installing OpenOCD",
+   "Building the OpenOCD Documentation",
+   "Supported hardware"
+  ]
+ },
+ {
+  "slug": "pyocd--pyocd",
+  "repo": "pyocd/pyOCD",
+  "category": "Tools",
+  "url": "https://github.com/pyocd/pyOCD",
+  "projectSlug": null,
+  "stars": 1500,
+  "forks": 585,
+  "license": "Apache-2.0",
+  "language": "Python",
+  "pushedAt": "2026-12-24T07:39:19Z",
+  "description": "Open source Python library for programming and debugging Arm Cortex-M microcontrollers",
+  "topics": [
+   "arm",
+   "cmsis-dap",
+   "cortex-debug",
+   "cortex-m",
+   "debug",
+   "embedded",
+   "gdb-server",
+   "jlink",
+   "mcu",
+   "microcontroller",
+   "pyocd",
+   "python",
+   "stlink"
+  ],
+  "homepage": "https://pyocd.io",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Supporting new targets through CMSIS-Packs",
+   "Requirements",
+   "Installing",
+   "Target support"
+  ]
+ },
+ {
+  "slug": "arduino--arduino-cli",
+  "repo": "arduino/arduino-cli",
+  "category": "Tools",
+  "url": "https://github.com/arduino/arduino-cli",
+  "projectSlug": null,
+  "stars": 5121,
+  "forks": 514,
+  "license": "GPL-3.0",
+  "language": "Go",
+  "pushedAt": "2026-12-23T09:28:28Z",
+  "description": "Arduino command line tool",
+  "topics": [
+   "arduino",
+   "cli",
+   "command-line",
+   "golang",
+   "tooling-team"
+  ],
+  "homepage": "https://arduino.github.io/arduino-cli/latest/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Quickstart",
+   "Testing builds"
+  ]
+ },
+ {
+  "slug": "raspberrypi--pico-vscode",
+  "repo": "raspberrypi/pico-vscode",
+  "category": "Tools",
+  "url": "https://github.com/raspberrypi/pico-vscode",
+  "projectSlug": null,
+  "stars": 305,
+  "forks": 53,
+  "license": "MPL-2.0",
+  "language": "TypeScript",
+  "pushedAt": "2026-11-13T13:37:40Z",
+  "description": "The official VS Code extension for Raspberry Pi Pico development. It includes several features to simplify project creation and deployment.",
+  "topics": [],
+  "homepage": "https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Project Setup and Management",
+   "Configuration and Tool Management",
+   "Requirements by OS",
+   "Build Instructions"
+  ]
+ },
+ {
+  "slug": "raspberrypi--pico-project-generator",
+  "repo": "raspberrypi/pico-project-generator",
+  "category": "Tools",
+  "url": "https://github.com/raspberrypi/pico-project-generator",
+  "projectSlug": null,
+  "stars": 320,
+  "forks": 80,
+  "license": "BSD-3-Clause",
+  "language": "Python",
+  "pushedAt": "2025-07-28T10:39:13Z",
+  "description": "Tool to automatically generate a Pico C SDK Project",
+  "topics": [],
+  "homepage": "",
+  "archived": true,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Notes for installation on Windows"
+  ]
+ },
+ {
+  "slug": "platformio--platform-espressif32",
+  "repo": "platformio/platform-espressif32",
+  "category": "Tools",
+  "url": "https://github.com/platformio/platform-espressif32",
+  "projectSlug": null,
+  "stars": 1225,
+  "forks": 849,
+  "license": "Apache-2.0",
+  "language": "Python",
+  "pushedAt": "2026-11-30T12:51:09Z",
+  "description": "Espressif 32: development platform for PlatformIO",
+  "topics": [
+   "arduino",
+   "arduino-ide",
+   "build",
+   "continuous-deployment",
+   "continuous-integration",
+   "esp32",
+   "firmware",
+   "flash",
+   "iot",
+   "platformio",
+   "platformio-platform"
+  ],
+  "homepage": "https://registry.platformio.org/platforms/platformio/espressif32",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the host tool separately from your firmware. Confirm the port, transport and target ID before enabling writes.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Usage",
+   "Configuration"
+  ]
+ },
+ {
+  "slug": "78--xiaozhi-esp32",
+  "repo": "78/xiaozhi-esp32",
+  "category": "AI and vision",
+  "url": "https://github.com/78/xiaozhi-esp32",
+  "projectSlug": "78--xiaozhi-esp32",
+  "stars": 35147,
+  "forks": 8657,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-26T15:53:18Z",
+  "description": "XiaoZhi AI · Real-time voice & multimodal AI interaction system for smart hardware — open-source ESP32 implementation & open protocols (companions, AI toys, smart devices, MCP) | 小智 AI · 面向智能硬件的实时语音与多模态 AI 交互系统（开源 ESP32 硬件端实现与通信协议，支持陪伴机器人、AI 玩具等智能设备及 MCP 控制）",
+  "topics": [
+   "aec",
+   "ai-companion",
+   "ai-toys",
+   "chatbot",
+   "esp-idf",
+   "esp32",
+   "esp32-s3",
+   "full-duplex",
+   "iot",
+   "llm",
+   "mcp",
+   "opus",
+   "plush-toy",
+   "smart-home",
+   "voice-ai",
+   "voice-assistant",
+   "wake-word"
+  ],
+  "homepage": "https://xiaozhi.me",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-box-3"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--esp-sr",
+  "repo": "espressif/esp-sr",
+  "category": "AI and vision",
+  "url": "https://github.com/espressif/esp-sr",
+  "projectSlug": "espressif--esp-sr",
+  "stars": 1634,
+  "forks": 242,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-24T04:14:20Z",
+  "description": "Speech recognition",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-box-3"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--esp-dl",
+  "repo": "espressif/esp-dl",
+  "category": "AI and vision",
+  "url": "https://github.com/espressif/esp-dl",
+  "projectSlug": "espressif--esp-dl",
+  "stars": 1264,
+  "forks": 237,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-25T10:50:35Z",
+  "description": "Espressif deep-learning library for AIoT applications",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-devkitc-1-n8r8"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--esp-who",
+  "repo": "espressif/esp-who",
+  "category": "AI and vision",
+  "url": "https://github.com/espressif/esp-who",
+  "projectSlug": "espressif--esp-who",
+  "stars": 2197,
+  "forks": 552,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2026-11-04T07:45:43Z",
+  "description": "Face detection and recognition framework",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-eye",
+   "espressif-esp-eye",
+   "ai-thinker-ai-thinker-esp32-cam",
+   "seeed-studio-xiao-esp32s3-sense",
+   "adafruit-memento-python-programmable-diy-camera",
+   "m5stack-cores3",
+   "m5stack-timer-camera-x"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--esp-tflite-micro",
+  "repo": "espressif/esp-tflite-micro",
+  "category": "AI and vision",
+  "url": "https://github.com/espressif/esp-tflite-micro",
+  "projectSlug": null,
+  "stars": 730,
+  "forks": 152,
+  "license": "Apache-2.0",
+  "language": "C++",
+  "pushedAt": "2026-12-01T07:53:32Z",
+  "description": "TensorFlow Lite Micro for Espressif Chipsets",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-devkitc-1-n8r8"
+  ],
+  "guideSections": [
+   "Build Status",
+   "Quick Flash (Board-Specific)",
+   "Try All Examples",
+   "How to Install"
+  ]
+ },
+ {
+  "slug": "espressif--esp-skainet",
+  "repo": "espressif/esp-skainet",
+  "category": "AI and vision",
+  "url": "https://github.com/espressif/esp-skainet",
+  "projectSlug": "espressif--esp-skainet",
+  "stars": 1017,
+  "forks": 220,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-10-28T07:19:18Z",
+  "description": "Espressif intelligent voice assistant",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-box-3"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--esp-webrtc-solution",
+  "repo": "espressif/esp-webrtc-solution",
+  "category": "AI and vision",
+  "url": "https://github.com/espressif/esp-webrtc-solution",
+  "projectSlug": null,
+  "stars": 429,
+  "forks": 88,
+  "license": "Not stated",
+  "language": "C",
+  "pushedAt": "2026-12-21T09:04:46Z",
+  "description": "Audio and video streaming examples for real-time communication on Espressif hardware.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-devkitc-1-n8r8"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--esp32-camera",
+  "repo": "espressif/esp32-camera",
+  "category": "AI and vision",
+  "url": "https://github.com/espressif/esp32-camera",
+  "projectSlug": "espressif--esp32-camera",
+  "stars": 2879,
+  "forks": 839,
+  "license": "Apache-2.0",
+  "language": "C",
+  "pushedAt": "2026-12-02T09:03:06Z",
+  "description": "Image sensor drivers and frame capture support for Espressif camera boards.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-eye",
+   "espressif-esp-eye",
+   "ai-thinker-ai-thinker-esp32-cam",
+   "seeed-studio-xiao-esp32s3-sense",
+   "adafruit-memento-python-programmable-diy-camera",
+   "m5stack-cores3",
+   "m5stack-timer-camera-x"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "rhasspy--wyoming-satellite",
+  "repo": "rhasspy/wyoming-satellite",
+  "category": "AI and vision",
+  "url": "https://github.com/rhasspy/wyoming-satellite",
+  "projectSlug": null,
+  "stars": 1244,
+  "forks": 186,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-01-24T13:20:36Z",
+  "description": "Remote voice satellite using Wyoming protocol",
+  "topics": [],
+  "homepage": "",
+  "archived": true,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "raspberry-pi-pi-4-model-b"
+  ],
+  "guideSections": [
+   "Installation"
+  ]
+ },
+ {
+  "slug": "ohf-voice--wyoming",
+  "repo": "OHF-Voice/wyoming",
+  "category": "AI and vision",
+  "url": "https://github.com/OHF-Voice/wyoming",
+  "projectSlug": null,
+  "stars": 432,
+  "forks": 64,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-18T22:18:53Z",
+  "description": "Peer-to-peer protocol for voice assistants",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "raspberry-pi-pi-4-model-b"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "raspberrypi--picamera2",
+  "repo": "raspberrypi/picamera2",
+  "category": "AI and vision",
+  "url": "https://github.com/raspberrypi/picamera2",
+  "projectSlug": "raspberrypi--picamera2",
+  "stars": 1260,
+  "forks": 260,
+  "license": "BSD-2-Clause",
+  "language": "Python",
+  "pushedAt": "2026-12-22T10:59:25Z",
+  "description": "New libcamera based python library",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "raspberry-pi-pi-4-model-b",
+   "raspberry-pi-zero-2-w",
+   "raspberry-pi-5"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "raspberrypi--rpicam-apps",
+  "repo": "raspberrypi/rpicam-apps",
+  "category": "AI and vision",
+  "url": "https://github.com/raspberrypi/rpicam-apps",
+  "projectSlug": "raspberrypi--rpicam-apps",
+  "stars": 571,
+  "forks": 328,
+  "license": "BSD-2-Clause",
+  "language": "C++",
+  "pushedAt": "2026-12-11T09:16:52Z",
+  "description": "Command-line tools for still capture, video recording and camera previews on Raspberry Pi.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "raspberry-pi-pi-4-model-b",
+   "raspberry-pi-zero-2-w",
+   "raspberry-pi-5"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "raspberrypi--libcamera",
+  "repo": "raspberrypi/libcamera",
+  "category": "AI and vision",
+  "url": "https://github.com/raspberrypi/libcamera",
+  "projectSlug": null,
+  "stars": 496,
+  "forks": 215,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2026-12-07T10:41:57Z",
+  "description": "Raspberry Pi camera pipeline and userspace camera framework.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "raspberry-pi-pi-4-model-b",
+   "raspberry-pi-zero-2-w",
+   "raspberry-pi-5"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "klipper3d--klipper",
+  "repo": "Klipper3d/klipper",
+  "category": "Robotics",
+  "url": "https://github.com/Klipper3d/klipper",
+  "projectSlug": "klipper3d--klipper",
+  "stars": 12221,
+  "forks": 6009,
+  "license": "GPL-3.0",
+  "language": "C",
+  "pushedAt": "2026-12-27T03:38:26Z",
+  "description": "Klipper is a 3d-printer firmware",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Verify limit switches and axis direction with motor power isolated before testing motion.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "grblhal--rp2040",
+  "repo": "grblHAL/RP2040",
+  "category": "Robotics",
+  "url": "https://github.com/grblHAL/RP2040",
+  "projectSlug": null,
+  "stars": 179,
+  "forks": 103,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-21T07:03:38Z",
+  "description": "grblHAL driver for RP2040/RP2350 (Pi Pico, Pi Pico2 etc)",
+  "topics": [
+   "cnc",
+   "grbl",
+   "grbl-firmware",
+   "grblhal",
+   "pi-pico",
+   "pi-pico-w",
+   "rp2040",
+   "rp2350"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Verify limit switches and axis direction with motor power isolated before testing motion.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "grblhal--core",
+  "repo": "grblHAL/core",
+  "category": "Robotics",
+  "url": "https://github.com/grblHAL/core",
+  "projectSlug": null,
+  "stars": 542,
+  "forks": 163,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-15T18:56:00Z",
+  "description": "grblHAL core code and master Wiki",
+  "topics": [
+   "cnc-controller",
+   "grbl",
+   "grblhal"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Verify limit switches and axis direction with motor power isolated before testing motion.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "atopile--atopile",
+  "repo": "atopile/atopile",
+  "category": "Design and simulation",
+  "url": "https://github.com/atopile/atopile",
+  "projectSlug": "atopile--atopile",
+  "stars": 4300,
+  "forks": 283,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-10-14T21:01:52Z",
+  "description": "Design circuit boards with code! Get software-like design reuse , validation, version control and collaboration in hardware; starting with electronics",
+  "topics": [
+   "agent",
+   "ai",
+   "cad",
+   "eda",
+   "electronics"
+  ],
+  "homepage": "https://atopile.io",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "tscircuit--tscircuit",
+  "repo": "tscircuit/tscircuit",
+  "category": "Design and simulation",
+  "url": "https://github.com/tscircuit/tscircuit",
+  "projectSlug": "tscircuit--tscircuit",
+  "stars": 3250,
+  "forks": 364,
+  "license": "MIT",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-26T15:08:21Z",
+  "description": "Create real electronics with Typescript and React",
+  "topics": [
+   "cad",
+   "eda",
+   "electronics",
+   "engineering",
+   "hacktoberfest",
+   "kicad",
+   "react",
+   "typescript"
+  ],
+  "homepage": "https://tscircuit.com",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "build123d--build123d",
+  "repo": "build123d/build123d",
+  "category": "Design and simulation",
+  "url": "https://github.com/build123d/build123d",
+  "projectSlug": "build123d--build123d",
+  "stars": 4325,
+  "forks": 413,
+  "license": "Apache-2.0",
+  "language": "Python",
+  "pushedAt": "2026-12-23T16:29:33Z",
+  "description": "A python CAD programming library",
+  "topics": [
+   "3d",
+   "3d-models",
+   "3d-printing",
+   "brep",
+   "build123d",
+   "cad",
+   "opencascade",
+   "python"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "cadquery--cadquery",
+  "repo": "CadQuery/cadquery",
+  "category": "Design and simulation",
+  "url": "https://github.com/CadQuery/cadquery",
+  "projectSlug": "cadquery--cadquery",
+  "stars": 6464,
+  "forks": 621,
+  "license": "See repository",
+  "language": "Python",
+  "pushedAt": "2026-12-21T19:20:36Z",
+  "description": "A python parametric CAD scripting framework based on OCCT",
+  "topics": [
+   "3d",
+   "brep",
+   "cad",
+   "cadquery",
+   "dxf",
+   "modeling",
+   "occt",
+   "opencascade",
+   "parametric",
+   "python",
+   "step",
+   "stl"
+  ],
+  "homepage": "https://cadquery.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "wokwi--wokwi-cli",
+  "repo": "wokwi/wokwi-cli",
+  "category": "Design and simulation",
+  "url": "https://github.com/wokwi/wokwi-cli",
+  "projectSlug": null,
+  "stars": 79,
+  "forks": 17,
+  "license": "MIT",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-19T12:58:45Z",
+  "description": "Wokwi Command Line Interface (for CI use cases)",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Installation",
+   "Usage",
+   "Multiple boards",
+   "Configuration Wizard"
+  ]
+ },
+ {
+  "slug": "wokwi--rp2040js",
+  "repo": "wokwi/rp2040js",
+  "category": "Design and simulation",
+  "url": "https://github.com/wokwi/rp2040js",
+  "projectSlug": null,
+  "stars": 539,
+  "forks": 85,
+  "license": "MIT",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-23T20:39:09Z",
+  "description": "A Raspberry Pi Pico Emulator in JavaScript",
+  "topics": [
+   "emulator",
+   "javascript",
+   "raspberry-pi",
+   "raspberry-pi-pico",
+   "rp2040",
+   "simulation",
+   "simulator",
+   "typescript",
+   "wokwi"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Online examples"
+  ]
+ },
+ {
+  "slug": "renode--renode",
+  "repo": "renode/renode",
+  "category": "Design and simulation",
+  "url": "https://github.com/renode/renode",
+  "projectSlug": null,
+  "stars": 3336,
+  "forks": 599,
+  "license": "See repository",
+  "language": "RobotFramework",
+  "pushedAt": "2026-12-23T20:13:48Z",
+  "description": "Renode - Antmicro's open source simulation and virtual development framework for complex embedded systems",
+  "topics": [
+   "arm",
+   "embedded-systems",
+   "iot",
+   "renode",
+   "risc-v",
+   "simulation",
+   "x86"
+  ],
+  "homepage": "https://renode.io",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Installation",
+   "Available builds and releases",
+   "Installing dependencies",
+   "Installing from packages"
+  ]
+ },
+ {
+  "slug": "kicad--kicad-source-mirror",
+  "repo": "KiCad/kicad-source-mirror",
+  "category": "Design and simulation",
+  "url": "https://github.com/KiCad/kicad-source-mirror",
+  "projectSlug": null,
+  "stars": 3363,
+  "forks": 840,
+  "license": "GPL-3.0",
+  "language": "C++",
+  "pushedAt": "2026-12-27T02:27:30Z",
+  "description": "This is an active mirror of the KiCad development branch, which is hosted at GitLab (updated every time something is pushed). Pull requests on GitHub are not accepted or watched.",
+  "topics": [
+   "cad",
+   "eda",
+   "electronics",
+   "engineering",
+   "kicad",
+   "linux",
+   "macos",
+   "pcb",
+   "schematic",
+   "windows",
+   "wxwidgets"
+  ],
+  "homepage": "https://gitlab.com/kicad/code/kicad",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Build state"
+  ]
+ },
+ {
+  "slug": "openscad--openscad",
+  "repo": "openscad/openscad",
+  "category": "Design and simulation",
+  "url": "https://github.com/openscad/openscad",
+  "projectSlug": "openscad--openscad",
+  "stars": 11017,
+  "forks": 1809,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2026-12-27T04:04:07Z",
+  "description": "OpenSCAD - The Programmers Solid 3D CAD Modeller",
+  "topics": [
+   "3d",
+   "3d-graphics",
+   "3d-models",
+   "3d-printing",
+   "c-plus-plus",
+   "c-plus-plus-17",
+   "cad",
+   "dxf-files",
+   "linux",
+   "macos",
+   "opengl",
+   "openscad",
+   "qt5",
+   "qt6",
+   "windows"
+  ],
+  "homepage": "https://www.openscad.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use the board outline, mounting holes and connector heights from the hardware drawing. Check exported dimensions against the physical board before fabrication.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "lvgl--lvgl",
+  "repo": "lvgl/lvgl",
+  "category": "Displays",
+  "url": "https://github.com/lvgl/lvgl",
+  "projectSlug": null,
+  "stars": 25486,
+  "forks": 4522,
+  "license": "MIT",
+  "language": "C",
+  "pushedAt": "2026-12-24T13:46:40Z",
+  "description": "A free and full-featured embedded UI library for small MCUs and 3D-capable MPUs. Build UIs with LVGL XML using the LVGL Pro Editor and CLI, with AI integration, Figma import, live preview, and runtime UI updates.",
+  "topics": [
+   "c",
+   "cpp",
+   "declarative",
+   "e-ink-display",
+   "embedded-ui",
+   "esp32",
+   "graphics-library",
+   "hmi",
+   "linux",
+   "lvgl",
+   "lvgl-pro",
+   "lvml",
+   "nxp",
+   "oled-display",
+   "renesas",
+   "stm32",
+   "tft-display",
+   "ui",
+   "xml",
+   "zephyr"
+  ],
+  "homepage": "https://lvgl.io",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the panel controller, bus and backlight pin. Draw a color test before adding a UI.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-devkitc-1-n8r8"
+  ],
+  "guideSections": [
+   "Building UIs",
+   "Examples"
+  ]
+ },
+ {
+  "slug": "bodmer--tft_espi",
+  "repo": "Bodmer/TFT_eSPI",
+  "category": "Displays",
+  "url": "https://github.com/Bodmer/TFT_eSPI",
+  "projectSlug": null,
+  "stars": 5018,
+  "forks": 1432,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-04-03T23:54:07Z",
+  "description": "Arduino and PlatformIO IDE compatible TFT library optimised for the Raspberry Pi Pico (RP2040), STM32, ESP8266 and ESP32 that supports different driver chips",
+  "topics": [
+   "arduino",
+   "arduino-library",
+   "esp32",
+   "esp8266",
+   "raspberry-pico",
+   "rp2040",
+   "spi",
+   "stm32",
+   "tft",
+   "tft-displays",
+   "ttgo"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the panel controller, bus and backlight pin. Draw a color test before adding a UI.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-devkitc-1-n8r8"
+  ],
+  "guideSections": [
+   "Touch controller support"
+  ]
+ },
+ {
+  "slug": "lovyan03--lovyangfx",
+  "repo": "lovyan03/LovyanGFX",
+  "category": "Displays",
+  "url": "https://github.com/lovyan03/LovyanGFX",
+  "projectSlug": null,
+  "stars": 1841,
+  "forks": 321,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-24T12:41:16Z",
+  "description": "SPI LCD graphics library for ESP32 (ESP-IDF/ArduinoESP32) / ESP8266 (ArduinoESP8266) / SAMD51(Seeed ArduinoSAMD51)",
+  "topics": [
+   "dma",
+   "esp-idf",
+   "esp-idf-tft-ili9341",
+   "gfx",
+   "graphics-library",
+   "lcd",
+   "lovyangfx",
+   "m5stack",
+   "odroid-go",
+   "spi-lcd",
+   "tft-espi",
+   "wio-terminal"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the panel controller, bus and backlight pin. Draw a color test before adding a UI.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-devkitc-1-n8r8"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "moononournation--arduino_gfx",
+  "repo": "moononournation/Arduino_GFX",
+  "category": "Displays",
+  "url": "https://github.com/moononournation/Arduino_GFX",
+  "projectSlug": null,
+  "stars": 1172,
+  "forks": 258,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-18T14:59:34Z",
+  "description": "Arduino GFX developing for various color displays and various data bus interfaces",
+  "topics": [
+   "arduino",
+   "avr",
+   "dpi",
+   "esp32",
+   "esp8266",
+   "gfx",
+   "lcd",
+   "oled",
+   "parallel",
+   "pico",
+   "rgb",
+   "spi",
+   "stm32",
+   "teensy",
+   "utf8"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the panel controller, bus and backlight pin. Draw a color test before adding a UI.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-devkitc-1-n8r8"
+  ],
+  "guideSections": [
+   "And Simple Usage",
+   "Get Started",
+   "Using supported Dev Device",
+   "U8g2 Unicode (UTF8) Font Support"
+  ]
+ },
+ {
+  "slug": "lvgl--lv_esp_idf",
+  "repo": "lvgl/lv_esp_idf",
+  "category": "Displays",
+  "url": "https://github.com/lvgl/lv_esp_idf",
+  "projectSlug": null,
+  "stars": 1320,
+  "forks": 479,
+  "license": "Not stated",
+  "language": "C",
+  "pushedAt": "2026-12-08T10:40:59Z",
+  "description": "LVGL ported to ESP32 including various display and touchpad drivers",
+  "topics": [
+   "esp-idf",
+   "esp32",
+   "graphics",
+   "lvgl",
+   "ui"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the panel controller, bus and backlight pin. Draw a color test before adding a UI.",
+  "compatibleHardware": [
+   "espressif-esp32-s3-devkitc-1-n8r8"
+  ],
+  "guideSections": [
+   "Supported Boards",
+   "Getting started",
+   "Building and Flashing",
+   "Configuration"
+  ]
+ },
+ {
+  "slug": "witnessmenow--esp32-cheap-yellow-display",
+  "repo": "witnessmenow/ESP32-Cheap-Yellow-Display",
+  "category": "Displays",
+  "url": "https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display",
+  "projectSlug": "witnessmenow--esp32-cheap-yellow-display",
+  "stars": 4722,
+  "forks": 490,
+  "license": "MIT",
+  "language": "Rust",
+  "pushedAt": "2026-09-18T19:20:49Z",
+  "description": "Building a community around a cheap ESP32 Display with a touch screen",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the panel controller, bus and backlight pin. Draw a color test before adding a UI.",
+  "compatibleHardware": [
+   "sunton-esp32-2432s028-cheap-yellow-display-cyd"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "fastled--fastled",
+  "repo": "FastLED/FastLED",
+  "category": "Libraries",
+  "url": "https://github.com/FastLED/FastLED",
+  "projectSlug": null,
+  "stars": 7557,
+  "forks": 1777,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-27T00:55:13Z",
+  "description": "The FastLED library for colored LED animation on Arduino. Please direct questions/requests for help to the FastLED Reddit community: http://fastled.io/r We'd like to use github \"issues\" just for tracking library bugs / enhancements.",
+  "topics": [
+   "addressable-leds",
+   "apa102",
+   "arduino",
+   "embedded",
+   "esp32",
+   "led",
+   "teensy",
+   "ws2812"
+  ],
+  "homepage": "https://fastled.io",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "New in 3.7.7 - RGBW LED Strip Support",
+   "Quick Install Options",
+   "Wiring Best Practices for High-Parallel Setups",
+   "Default Usage"
+  ]
+ },
+ {
+  "slug": "bblanchon--arduinojson",
+  "repo": "bblanchon/ArduinoJson",
+  "category": "Libraries",
+  "url": "https://github.com/bblanchon/ArduinoJson",
+  "projectSlug": null,
+  "stars": 7263,
+  "forks": 1175,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-26T17:17:06Z",
+  "description": "JSON library for Arduino and embedded C++. Simple and efficient.",
+  "topics": [
+   "arduino",
+   "arduino-library",
+   "c-plus-plus",
+   "embedded",
+   "esp32",
+   "esp8266",
+   "iot",
+   "json"
+  ],
+  "homepage": "https://arduinojson.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Quickstart"
+  ]
+ },
+ {
+  "slug": "h2zero--nimble-arduino",
+  "repo": "h2zero/NimBLE-Arduino",
+  "category": "Libraries",
+  "url": "https://github.com/h2zero/NimBLE-Arduino",
+  "projectSlug": null,
+  "stars": 1159,
+  "forks": 233,
+  "license": "Apache-2.0",
+  "language": "C",
+  "pushedAt": "2026-12-21T00:03:24Z",
+  "description": "A fork of the NimBLE library structured for compilation with Arduino, for use with ESP32, nRF5x.",
+  "topics": [
+   "arduino",
+   "arduino-ble-library",
+   "arduinoble",
+   "ble",
+   "bluetooth",
+   "bluetooth-arduino",
+   "bluetooth-le",
+   "bluetooth-low-energy",
+   "esp32",
+   "nimble",
+   "nimble-arduino-library",
+   "nrf51",
+   "nrf52"
+  ],
+  "homepage": "https://h2zero.github.io/NimBLE-Arduino/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Arduino installation",
+   "Platformio installation",
+   "Recommended debug configuration"
+  ]
+ },
+ {
+  "slug": "esp32async--espasyncwebserver",
+  "repo": "ESP32Async/ESPAsyncWebServer",
+  "category": "Libraries",
+  "url": "https://github.com/ESP32Async/ESPAsyncWebServer",
+  "projectSlug": null,
+  "stars": 687,
+  "forks": 120,
+  "license": "LGPL-3.0",
+  "language": "C++",
+  "pushedAt": "2026-12-26T23:30:30Z",
+  "description": "Async Web Server for ESP32",
+  "topics": [],
+  "homepage": "https://esp32async.github.io/ESPAsyncWebServer/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "esp32async--asynctcp",
+  "repo": "ESP32Async/AsyncTCP",
+  "category": "Libraries",
+  "url": "https://github.com/ESP32Async/AsyncTCP",
+  "projectSlug": null,
+  "stars": 178,
+  "forks": 52,
+  "license": "LGPL-3.0",
+  "language": "C++",
+  "pushedAt": "2026-12-21T21:10:48Z",
+  "description": "Async TCP Library for ESP32",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "How to install"
+  ]
+ },
+ {
+  "slug": "tzapu--wifimanager",
+  "repo": "tzapu/WiFiManager",
+  "category": "Libraries",
+  "url": "https://github.com/tzapu/WiFiManager",
+  "projectSlug": null,
+  "stars": 7333,
+  "forks": 2083,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-02-25T01:11:14Z",
+  "description": "ESP8266 WiFi Connection manager with web captive portal",
+  "topics": [
+   "arduino",
+   "captive",
+   "configuration-portal",
+   "esp8266",
+   "wifimanager"
+  ],
+  "homepage": "http://tzapu.com/esp8266-wifi-connection-manager-library-arduino-ide/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Quick Start",
+   "Installing"
+  ]
+ },
+ {
+  "slug": "knolleary--pubsubclient",
+  "repo": "knolleary/pubsubclient",
+  "category": "Libraries",
+  "url": "https://github.com/knolleary/pubsubclient",
+  "projectSlug": null,
+  "stars": 4015,
+  "forks": 1501,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-06-10T11:54:58Z",
+  "description": "A client library for the Arduino Ethernet Shield that provides support for MQTT.",
+  "topics": [],
+  "homepage": "http://pubsubclient.knolleary.net/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Examples",
+   "Compatible Hardware"
+  ]
+ },
+ {
+  "slug": "pschatzmann--arduino-audio-tools",
+  "repo": "pschatzmann/arduino-audio-tools",
+  "category": "Libraries",
+  "url": "https://github.com/pschatzmann/arduino-audio-tools",
+  "projectSlug": "pschatzmann--arduino-audio-tools",
+  "stars": 2441,
+  "forks": 387,
+  "license": "GPL-3.0",
+  "language": "C",
+  "pushedAt": "2026-12-26T20:51:40Z",
+  "description": "Audio Tools (a powerful Audio library for Microcontrollers and the Desktop)",
+  "topics": [
+   "arduino",
+   "arduino-library",
+   "audio",
+   "cmake",
+   "codecs",
+   "commucation",
+   "decoding",
+   "digital-signal-processing",
+   "dsp",
+   "encoding",
+   "fft",
+   "music",
+   "rtttl",
+   "streaming"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "schreibfaul1--esp32-audioi2s",
+  "repo": "schreibfaul1/ESP32-audioI2S",
+  "category": "Libraries",
+  "url": "https://github.com/schreibfaul1/ESP32-audioI2S",
+  "projectSlug": null,
+  "stars": 1748,
+  "forks": 433,
+  "license": "GPL-3.0",
+  "language": "C++",
+  "pushedAt": "2026-12-26T21:28:39Z",
+  "description": "Play mp3 files from SD via I2S",
+  "topics": [
+   "aac",
+   "esp32-p4",
+   "esp32-s3",
+   "esp32-s31",
+   "flac",
+   "i2s",
+   "m4a",
+   "mp3",
+   "opus",
+   "vorbis",
+   "webradio"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "madhephaestus--esp32servo",
+  "repo": "madhephaestus/ESP32Servo",
+  "category": "Libraries",
+  "url": "https://github.com/madhephaestus/ESP32Servo",
+  "projectSlug": null,
+  "stars": 216,
+  "forks": 86,
+  "license": "Not stated",
+  "language": "C++",
+  "pushedAt": "2026-12-04T22:03:45Z",
+  "description": "Arduino-compatible servo library for the ESP32",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Hardware Support",
+   "Usage Examples"
+  ]
+ },
+ {
+  "slug": "adafruit--adafruit_neopixel",
+  "repo": "adafruit/Adafruit_NeoPixel",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_NeoPixel",
+  "projectSlug": "adafruit--adafruit_neopixel",
+  "stars": 3451,
+  "forks": 1327,
+  "license": "LGPL-3.0",
+  "language": "C++",
+  "pushedAt": "2026-12-11T21:06:33Z",
+  "description": "Arduino library for controlling single-wire LED pixels (NeoPixel, WS2812, etc.)",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit-gfx-library",
+  "repo": "adafruit/Adafruit-GFX-Library",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit-GFX-Library",
+  "projectSlug": "adafruit--adafruit-gfx-library",
+  "stars": 2894,
+  "forks": 1679,
+  "license": "BSD-2-Clause",
+  "language": "C",
+  "pushedAt": "2026-12-26T19:10:31Z",
+  "description": "Adafruit GFX graphics core Arduino library, this is the 'core' class that all our other graphics libraries derive from",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "https://learn.adafruit.com/adafruit-gfx-graphics-library",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_ssd1306",
+  "repo": "adafruit/Adafruit_SSD1306",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_SSD1306",
+  "projectSlug": null,
+  "stars": 2138,
+  "forks": 1046,
+  "license": "BSD-3-Clause",
+  "language": "C++",
+  "pushedAt": "2026-12-26T19:10:03Z",
+  "description": "Arduino library for SSD1306 monochrome 128x64 and 128x32 OLEDs",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "http://www.adafruit.com/category/63_98",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_busio",
+  "repo": "adafruit/Adafruit_BusIO",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_BusIO",
+  "projectSlug": null,
+  "stars": 396,
+  "forks": 328,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2025-09-22T20:18:37Z",
+  "description": "Arduino library for I2C & SPI abstractions",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_sensor",
+  "repo": "adafruit/Adafruit_Sensor",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_Sensor",
+  "projectSlug": null,
+  "stars": 1075,
+  "forks": 723,
+  "license": "Apache-2.0",
+  "language": "C++",
+  "pushedAt": "2026-12-11T21:06:37Z",
+  "description": "Common sensor library",
+  "topics": [
+   "arduino",
+   "arduino-library",
+   "library",
+   "sensor"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_bme280_library",
+  "repo": "adafruit/Adafruit_BME280_Library",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_BME280_Library",
+  "projectSlug": null,
+  "stars": 396,
+  "forks": 306,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2025-04-30T13:36:05Z",
+  "description": "Arduino Library for BME280 sensors",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Installation",
+   "Dependencies"
+  ]
+ },
+ {
+  "slug": "adafruit--dht-sensor-library",
+  "repo": "adafruit/DHT-sensor-library",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/DHT-sensor-library",
+  "projectSlug": null,
+  "stars": 2185,
+  "forks": 1419,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-03-03T14:49:02Z",
+  "description": "Arduino library for DHT11, DHT22, etc Temperature & Humidity Sensors",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "https://learn.adafruit.com/dht",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Dependencies"
+  ]
+ },
+ {
+  "slug": "adafruit--adafruit-st7735-library",
+  "repo": "adafruit/Adafruit-ST7735-Library",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit-ST7735-Library",
+  "projectSlug": null,
+  "stars": 720,
+  "forks": 328,
+  "license": "Not stated",
+  "language": "C++",
+  "pushedAt": "2026-10-20T15:46:57Z",
+  "description": "This is a library for the Adafruit 1.8\" SPI display http://www.adafruit.com/products/358 and http://www.adafruit.com/products/618",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "https://learn.adafruit.com/1-8-tft-display",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_ili9341",
+  "repo": "adafruit/Adafruit_ILI9341",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_ILI9341",
+  "projectSlug": null,
+  "stars": 510,
+  "forks": 292,
+  "license": "Not stated",
+  "language": "C++",
+  "pushedAt": "2026-11-27T16:00:08Z",
+  "description": "Library for Adafruit ILI9341 displays",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--rtclib",
+  "repo": "adafruit/RTClib",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/RTClib",
+  "projectSlug": null,
+  "stars": 859,
+  "forks": 716,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2024-06-28T15:18:22Z",
+  "description": "A fork of Jeelab's fantastic RTC Arduino library",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Dependencies"
+  ]
+ },
+ {
+  "slug": "adafruit--adafruit-pwm-servo-driver-library",
+  "repo": "adafruit/Adafruit-PWM-Servo-Driver-Library",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit-PWM-Servo-Driver-Library",
+  "projectSlug": null,
+  "stars": 549,
+  "forks": 324,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2026-03-03T14:48:12Z",
+  "description": "Adafruit PWM Servo Driver Library",
+  "topics": [
+   "arduino",
+   "arduino-library",
+   "library",
+   "pca9685",
+   "pwm",
+   "pwm-driver",
+   "servo",
+   "servo-controller"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "olikraus--u8g2",
+  "repo": "olikraus/u8g2",
+  "category": "Libraries",
+  "url": "https://github.com/olikraus/u8g2",
+  "projectSlug": null,
+  "stars": 6807,
+  "forks": 1243,
+  "license": "See repository",
+  "language": "C",
+  "pushedAt": "2026-12-14T14:13:01Z",
+  "description": "U8glib library for monochrome displays, version 2",
+  "topics": [
+   "arduino",
+   "display",
+   "embedded-systems",
+   "font",
+   "lcd",
+   "microcontroller",
+   "monochrome-displays",
+   "oled",
+   "u8g2"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "paulstoffregen--onewire",
+  "repo": "PaulStoffregen/OneWire",
+  "category": "Libraries",
+  "url": "https://github.com/PaulStoffregen/OneWire",
+  "projectSlug": null,
+  "stars": 676,
+  "forks": 424,
+  "license": "Not stated",
+  "language": "C++",
+  "pushedAt": "2025-06-24T16:10:19Z",
+  "description": "Library for Dallas/Maxim 1-Wire Chips",
+  "topics": [],
+  "homepage": "http://www.pjrc.com/teensy/td_libs_OneWire.html",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "milesburton--arduino-temperature-control-library",
+  "repo": "milesburton/Arduino-Temperature-Control-Library",
+  "category": "Libraries",
+  "url": "https://github.com/milesburton/Arduino-Temperature-Control-Library",
+  "projectSlug": null,
+  "stars": 1044,
+  "forks": 495,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-12T17:28:45Z",
+  "description": "Arduino library for interfacing with Maxim temperature sensors",
+  "topics": [
+   "arduino",
+   "arduino-library",
+   "dallastemperature",
+   "ds18b20",
+   "embedded-systems",
+   "esp8266",
+   "iot",
+   "maxim-integrated-circuits",
+   "multi-sensor",
+   "onewire",
+   "sensor-library",
+   "sensors",
+   "temperature-monitoring"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Supported Devices",
+   "Installation",
+   "Manual Installation",
+   "Basic Usage"
+  ]
+ },
+ {
+  "slug": "links2004--arduinowebsockets",
+  "repo": "Links2004/arduinoWebSockets",
+  "category": "Libraries",
+  "url": "https://github.com/Links2004/arduinoWebSockets",
+  "projectSlug": null,
+  "stars": 2073,
+  "forks": 596,
+  "license": "LGPL-2.1",
+  "language": "C++",
+  "pushedAt": "2026-09-22T15:34:13Z",
+  "description": "arduinoWebSockets",
+  "topics": [
+   "arduino-library",
+   "esp",
+   "esp8266",
+   "websocket",
+   "websocket-client",
+   "websocket-server",
+   "websockets",
+   "ws",
+   "wss"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "marvinroger--async-mqtt-client",
+  "repo": "marvinroger/async-mqtt-client",
+  "category": "Libraries",
+  "url": "https://github.com/marvinroger/async-mqtt-client",
+  "projectSlug": null,
+  "stars": 931,
+  "forks": 291,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-10-28T06:51:51Z",
+  "description": "An Arduino for ESP8266 asynchronous MQTT client implementation",
+  "topics": [
+   "arduino",
+   "asynchronous",
+   "client",
+   "esp32",
+   "esp8266",
+   "mqtt"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "openstickcommunity--gp2040-ce",
+  "repo": "OpenStickCommunity/GP2040-CE",
+  "category": "Controllers",
+  "url": "https://github.com/OpenStickCommunity/GP2040-CE",
+  "projectSlug": "openstickcommunity--gp2040-ce",
+  "stars": 2646,
+  "forks": 738,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-27T04:24:10Z",
+  "description": "Multi-Platform Gamepad Firmware for Raspberry Pi Pico and other RP2040 boards",
+  "topics": [
+   "arcade",
+   "controller",
+   "firmware",
+   "gamepad",
+   "joystick",
+   "raspberry-pi-pico",
+   "rp2040"
+  ],
+  "homepage": "https://gp2040-ce.info",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the USB descriptor and input mapping on a single button before wiring the full matrix.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "qmk--qmk_firmware",
+  "repo": "qmk/qmk_firmware",
+  "category": "Controllers",
+  "url": "https://github.com/qmk/qmk_firmware",
+  "projectSlug": null,
+  "stars": 20887,
+  "forks": 44448,
+  "license": "GPL-2.0",
+  "language": "C",
+  "pushedAt": "2026-12-26T02:55:56Z",
+  "description": "Open-source keyboard firmware for Atmel AVR and Arm USB families",
+  "topics": [
+   "atmel-avr",
+   "c",
+   "c-plus-plus",
+   "clueboard",
+   "ergodox-ez",
+   "keyboard-firmware",
+   "keyboard-support",
+   "olkb",
+   "qmk"
+  ],
+  "homepage": "https://qmk.fm",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the USB descriptor and input mapping on a single button before wiring the full matrix.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": [
+   "Quantum Mechanical Keyboard Firmware",
+   "Supported Keyboards"
+  ]
+ },
+ {
+  "slug": "hathach--tinyusb",
+  "repo": "hathach/tinyusb",
+  "category": "Controllers",
+  "url": "https://github.com/hathach/tinyusb",
+  "projectSlug": null,
+  "stars": 7350,
+  "forks": 1612,
+  "license": "MIT",
+  "language": "C",
+  "pushedAt": "2026-12-26T20:39:46Z",
+  "description": "An open source cross-platform USB stack for embedded system",
+  "topics": [
+   "embedded",
+   "midi",
+   "msc",
+   "tinyusb",
+   "usb",
+   "usb-cdc",
+   "usb-devices",
+   "usb-drive",
+   "usb-hid",
+   "usb-host",
+   "webusb"
+  ],
+  "homepage": "https://www.tinyusb.org",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the USB descriptor and input mapping on a single button before wiring the full matrix.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "arduino--arduinocore-renesas",
+  "repo": "arduino/ArduinoCore-renesas",
+  "category": "SDKs",
+  "url": "https://github.com/arduino/ArduinoCore-renesas",
+  "projectSlug": "arduino--arduinocore-renesas",
+  "stars": 198,
+  "forks": 118,
+  "license": "MIT",
+  "language": "C",
+  "pushedAt": "2026-12-16T10:43:05Z",
+  "description": "Arduino board support and peripheral drivers for Renesas microcontrollers including the UNO R4.",
+  "topics": [
+   "arduino",
+   "arduino-platform",
+   "embedded",
+   "microcontroller"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "arduino-uno-r4-wifi",
+   "arduino-uno-r4-minima"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "waveshareteam--pico_epaper_code",
+  "repo": "waveshareteam/Pico_ePaper_Code",
+  "category": "Displays",
+  "url": "https://github.com/waveshareteam/Pico_ePaper_Code",
+  "projectSlug": "waveshareteam--pico_epaper_code",
+  "stars": 198,
+  "forks": 67,
+  "license": "GPL-3.0",
+  "language": "C",
+  "pushedAt": "2024-10-24T07:22:59Z",
+  "description": "Waveshrae Pico e-Paper driver code",
+  "topics": [
+   "c",
+   "epaper",
+   "pico",
+   "pico-epaper",
+   "python",
+   "waveshare",
+   "waveshare-logo"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Check the panel controller, bus and backlight pin. Draw a color test before adding a UI.",
+  "compatibleHardware": [
+   "waveshare-pico-epaper-2-13"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "seeed-studio--seeed_arduino_sscma",
+  "repo": "Seeed-Studio/Seeed_Arduino_SSCMA",
+  "category": "AI and vision",
+  "url": "https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA",
+  "projectSlug": "seeed-studio--seeed_arduino_sscma",
+  "stars": 50,
+  "forks": 18,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2025-06-06T03:27:46Z",
+  "description": "Arduino library for devices supporting the SSCMA-Micro firmware",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "seeed-studio-xiao-esp32s3-sense",
+   "seeed-studio-xiao-esp32s3"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "seeed-studio--seeed_arduino_groveai",
+  "repo": "Seeed-Studio/Seeed_Arduino_GroveAI",
+  "category": "AI and vision",
+  "url": "https://github.com/Seeed-Studio/Seeed_Arduino_GroveAI",
+  "projectSlug": "seeed-studio--seeed_arduino_groveai",
+  "stars": 25,
+  "forks": 12,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2025-01-08T07:57:01Z",
+  "description": "Arduino library for Grove Vision AI",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Use a small input first. Measure peak memory and processing time before increasing the sample rate or image resolution.",
+  "compatibleHardware": [
+   "seeed-studio-xiao-esp32s3-sense",
+   "seeed-studio-xiao-esp32s3"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "raspberrypi--pico-micropython-examples",
+  "repo": "raspberrypi/pico-micropython-examples",
+  "category": "Python",
+  "url": "https://github.com/raspberrypi/pico-micropython-examples",
+  "projectSlug": "raspberrypi--pico-micropython-examples",
+  "stars": 1163,
+  "forks": 235,
+  "license": "BSD-3-Clause",
+  "language": "Python",
+  "pushedAt": "2026-10-09T15:42:17Z",
+  "description": "Examples to accompany the \"Raspberry Pi Pico Python SDK\" book.",
+  "topics": [
+   "raspberry-pi",
+   "raspberry-pi-pico"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_matrixportal",
+  "repo": "adafruit/Adafruit_CircuitPython_MatrixPortal",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_MatrixPortal",
+  "projectSlug": null,
+  "stars": 36,
+  "forks": 23,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-23T19:44:58Z",
+  "description": "CircuitPython helper for Adafruit MatrixPortal M4, Adafruit RGB Matrix Shield + Metro M4 Airlift Lite, and Adafruit RGB Matrix FeatherWings",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "adafruit-matrixportal-s3"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_ads1x15",
+  "repo": "adafruit/Adafruit_CircuitPython_ADS1x15",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_ADS1x15",
+  "projectSlug": null,
+  "stars": 154,
+  "forks": 59,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-14T21:41:55Z",
+  "description": "CircuitPython drivers for the ADS1x15 series of ADCs.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_bmp280",
+  "repo": "adafruit/Adafruit_CircuitPython_BMP280",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_BMP280",
+  "projectSlug": null,
+  "stars": 39,
+  "forks": 25,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T20:54:21Z",
+  "description": "CircuitPython driver for the BMP280",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_bno055",
+  "repo": "adafruit/Adafruit_CircuitPython_BNO055",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_BNO055",
+  "projectSlug": null,
+  "stars": 96,
+  "forks": 55,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-14T21:52:39Z",
+  "description": "CircuitPython driver for BNO055 absolute orientation sensor",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_ds3231",
+  "repo": "adafruit/Adafruit_CircuitPython_DS3231",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_DS3231",
+  "projectSlug": null,
+  "stars": 25,
+  "forks": 19,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T20:56:12Z",
+  "description": "Adafruit CircuitPython drivers for the DS3231 realtime clock.",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_gps",
+  "repo": "adafruit/Adafruit_CircuitPython_GPS",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_GPS",
+  "projectSlug": null,
+  "stars": 80,
+  "forks": 64,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-09-09T17:27:31Z",
+  "description": "GPS parsing module for CircuitPython. Meant to parse NMEA data from serial GPS modules.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_ina219",
+  "repo": "adafruit/Adafruit_CircuitPython_INA219",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_INA219",
+  "projectSlug": null,
+  "stars": 28,
+  "forks": 27,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T20:57:54Z",
+  "description": "circuit python driver for INA219 current sensor",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_pca9685",
+  "repo": "adafruit/Adafruit_CircuitPython_PCA9685",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_PCA9685",
+  "projectSlug": null,
+  "stars": 160,
+  "forks": 65,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:03:05Z",
+  "description": "Adafruit CircuitPython driver for PCA9685 16-channel, 12-bit PWM LED & servo driver chip.",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_rfm9x",
+  "repo": "adafruit/Adafruit_CircuitPython_RFM9x",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_RFM9x",
+  "projectSlug": null,
+  "stars": 77,
+  "forks": 53,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:04:51Z",
+  "description": "CircuitPython module for the RFM95/6/7/8 LoRa wireless 433/915mhz packet radios.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_sd",
+  "repo": "adafruit/Adafruit_CircuitPython_SD",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_SD",
+  "projectSlug": null,
+  "stars": 39,
+  "forks": 16,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:05:50Z",
+  "description": "SD card drivers for Adafruit CircuitPython",
+  "topics": [
+   "circuitpython",
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_sht31d",
+  "repo": "adafruit/Adafruit_CircuitPython_SHT31D",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_SHT31D",
+  "projectSlug": null,
+  "stars": 24,
+  "forks": 17,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:06:21Z",
+  "description": "CircuitPython driver for the SHT31-D temperature and humidity sensor",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_tca9548a",
+  "repo": "adafruit/Adafruit_CircuitPython_TCA9548A",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_TCA9548A",
+  "projectSlug": null,
+  "stars": 31,
+  "forks": 17,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:09:17Z",
+  "description": "CircuitPython driver for the TCA9548A I2C Multiplexer.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_vl53l0x",
+  "repo": "adafruit/Adafruit_CircuitPython_VL53L0X",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_VL53L0X",
+  "projectSlug": null,
+  "stars": 39,
+  "forks": 24,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:12:46Z",
+  "description": "CircuitPython module for interacting with the VL53L0X distance sensor.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Match the library bundle to the interpreter major version. Copy only the required modules to the board and verify imports at the serial console.",
+  "compatibleHardware": [
+   "raspberry-pi-pico"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "espressif--esp-rainmaker",
+  "repo": "espressif/esp-rainmaker",
+  "category": "SDKs",
+  "url": "https://github.com/espressif/esp-rainmaker",
+  "projectSlug": null,
+  "stars": 662,
+  "forks": 227,
+  "license": "Apache-2.0",
+  "language": "C",
+  "pushedAt": "2026-12-21T19:24:22Z",
+  "description": "ESP RainMaker Agent for firmware development",
+  "topics": [],
+  "homepage": "https://rainmaker.espressif.com/",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Supported ESP-IDF versions"
+  ]
+ },
+ {
+  "slug": "espressif--esp-now",
+  "repo": "espressif/esp-now",
+  "category": "SDKs",
+  "url": "https://github.com/espressif/esp-now",
+  "projectSlug": null,
+  "stars": 835,
+  "forks": 133,
+  "license": "Apache-2.0",
+  "language": "C",
+  "pushedAt": "2026-11-25T11:46:15Z",
+  "description": "A connectionless Wi-Fi communication protocol",
+  "topics": [
+   "control",
+   "debugger",
+   "esp32",
+   "iot",
+   "ota"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Select the exact board and flash layout in the build configuration. Compile an upstream example and save the serial log before adding drivers.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Example"
+  ]
+ },
+ {
+  "slug": "adafruit--adafruit_mpu6050",
+  "repo": "adafruit/Adafruit_MPU6050",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_MPU6050",
+  "projectSlug": null,
+  "stars": 180,
+  "forks": 81,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2026-02-11T18:05:08Z",
+  "description": "Arduino library for MPU6050",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": [
+   "Installation",
+   "Dependencies"
+  ]
+ },
+ {
+  "slug": "adafruit--adafruit_bno055",
+  "repo": "adafruit/Adafruit_BNO055",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_BNO055",
+  "projectSlug": null,
+  "stars": 414,
+  "forks": 315,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2024-12-03T22:11:28Z",
+  "description": "Unified sensor driver for the Adafruit BNO055 orientation sensor breakout",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_vl53l0x",
+  "repo": "adafruit/Adafruit_VL53L0X",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_VL53L0X",
+  "projectSlug": null,
+  "stars": 176,
+  "forks": 127,
+  "license": "Not stated",
+  "language": "C++",
+  "pushedAt": "2026-03-03T14:48:52Z",
+  "description": "Arduino library for Adafruit VL53L0X",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_ads1x15",
+  "repo": "adafruit/Adafruit_ADS1X15",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_ADS1X15",
+  "projectSlug": null,
+  "stars": 332,
+  "forks": 311,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2026-01-20T16:36:50Z",
+  "description": "Driver for TI's ADS1015: 12-bit Differential or Single-Ended ADC with PGA and Comparator",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_ina219",
+  "repo": "adafruit/Adafruit_INA219",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_INA219",
+  "projectSlug": null,
+  "stars": 235,
+  "forks": 153,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2023-11-15T15:25:41Z",
+  "description": "INA219 Current Sensor",
+  "topics": [
+   "arduino",
+   "arduino-library",
+   "ina219",
+   "library",
+   "power"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_bmp280_library",
+  "repo": "adafruit/Adafruit_BMP280_Library",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_BMP280_Library",
+  "projectSlug": null,
+  "stars": 283,
+  "forks": 188,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-01-13T17:52:36Z",
+  "description": "Arduino Library for BMP280 sensors",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ },
+ {
+  "slug": "adafruit--adafruit_lis3dh",
+  "repo": "adafruit/Adafruit_LIS3DH",
+  "category": "Libraries",
+  "url": "https://github.com/adafruit/Adafruit_LIS3DH",
+  "projectSlug": null,
+  "stars": 79,
+  "forks": 60,
+  "license": "See repository",
+  "language": "C++",
+  "pushedAt": "2025-11-19T14:30:23Z",
+  "description": "Arduino Library for Adafruit LIS3DH breakout board",
+  "topics": [
+   "arduino-library"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-26",
+  "usage": "Install the library and its dependencies in a clean sketch. Check the example pin numbers and bus voltage against the attached peripheral.",
+  "compatibleHardware": [
+   "espressif-esp32-devkitc-v4-wroom-32e"
+  ],
+  "guideSections": []
+ }
+]

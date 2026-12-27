@@ -1,3 +1,4 @@
+import { products, software } from "./bench";
 import { createHash } from "node:crypto";
 import review from "@/data/catalog-review.json";
 import research from "@/data/research.json";
@@ -104,7 +105,8 @@ export const studies = research.map(
     entry: base + "/research/" + slug,
   }),
 );
-function downloads(name: string, records: Record<string, string | string[]>[]) {
+
+function downloads(name: string, records: Record<string, unknown>[]) {
   const keys = Object.keys(records[0]);
   const csv =
     [
@@ -113,7 +115,12 @@ function downloads(name: string, records: Record<string, string | string[]>[]) {
         keys
           .map((k) => {
             const v = r[k],
-              value = Array.isArray(v) ? v.join(" | ") : v;
+              value =
+                typeof v === "string"
+                  ? v
+                  : Array.isArray(v) && v.every((x) => typeof x === "string")
+                    ? v.join(" | ")
+                    : JSON.stringify(v);
             if (/^\s*[=+@-]/.test(value))
               throw Error("Unsafe spreadsheet value in " + k);
             return '"' + value.replaceAll('"', '""') + '"';
@@ -135,6 +142,8 @@ function downloads(name: string, records: Record<string, string | string[]>[]) {
   }));
 }
 export const files = [
+  ...downloads("products", products),
+  ...downloads("software", software),
   ...downloads("catalog", rows),
   ...downloads("research", studies),
 ];

@@ -9,6 +9,8 @@ const groups = [
     title: "Directory",
     icon: "model",
     links: [
+      ["Hardware products", "/products"],
+      ["Software and firmware", "/software"],
       ["Hardware platforms", "/platforms"],
       ["All projects", "/directory"],
       ["PCBs & boards", "/directory/board"],

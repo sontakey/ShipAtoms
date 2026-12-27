@@ -36,6 +36,7 @@ export default function Page() {
         ]}
       />
       <div className="eyebrow">
+        <a href="/products">Products</a> · <a href="/software">Software</a> ·{" "}
         <a href="/platforms">Platforms</a> / Build planner
       </div>
       <h1>Plan a hardware build</h1>

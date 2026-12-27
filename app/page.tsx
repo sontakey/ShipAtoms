@@ -33,6 +33,8 @@ export default function Home() {
           </div>
           <Cards items={all.slice(0, 3)} />
           <div className="pills">
+            <a href="/products">Products</a>
+            <a href="/software">Software</a>
             <a href="/platforms">Hardware platforms</a>
             <a href="/esp32-projects">
               ESP32 projects · {group("ESP32").length}

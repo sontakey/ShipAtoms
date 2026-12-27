@@ -35,6 +35,11 @@ export default function Data() {
         checked a license file and a design file at that revision. “Not stated”
         gives no permission to reuse a project.
       </p>
+      <p>
+        Download <a href="/products">products</a> and{" "}
+        <a href="/software">software</a> separately. Photo rights remain with
+        their owners. Check each repository license before reuse.
+      </p>
       <h2 className="sr-only">Download catalog and research files</h2>
       <div className="grid gap-4 md:grid-cols-2">
         {files.map((f) => (
@@ -46,8 +51,7 @@ export default function Data() {
           >
             <small>{f.count} records · UTF-8</small>
             <h3>
-              {f.file.startsWith("research") ? "Research" : "Catalog"}{" "}
-              {f.file.split(".")[1].toUpperCase()} ↓
+              {f.file.split(".")[0]} {f.file.split(".")[1].toUpperCase()} ↓
             </h3>
             <small>SHA-256</small>
             <br />

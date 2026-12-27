@@ -9,6 +9,8 @@
     "assets": "node scripts/assets.mjs",
     "snapshots": "node scripts/capture.mjs",
     "verify": "node scripts/verify.mjs",
+    "verify:products": "node scripts/verify-products.mjs",
+    "verify:catalog-browser": "node scripts/bench-browser.mjs",
     "audit": "node scripts/audit.mjs",
     "access": "node scripts/access.mjs",
     "metrics": "node scripts/metrics.mjs",

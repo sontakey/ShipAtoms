@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { products, software } from "../lib/bench";
 import research from "../data/research.json";
 import { rows, files, fields, studies } from "../lib/public-catalog";
 import { projects } from "../lib/catalog";
@@ -37,7 +38,13 @@ test("catalog downloads use the reviewed schema and stable checksums", () => {
     if (f.file.endsWith("json"))
       assert.deepEqual(
         JSON.parse(f.body),
-        f.file.startsWith("research") ? studies : rows,
+        f.file.startsWith("research")
+          ? studies
+          : f.file.startsWith("products")
+            ? products
+            : f.file.startsWith("software")
+              ? software
+              : rows,
       );
     else assert.equal(f.body.trim().split("\r\n").length, f.count + 1);
   }
