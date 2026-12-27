@@ -183,7 +183,7 @@ export const platforms: Platform[] = [
     slug: "m5stack",
     name: "M5Stack",
     summary:
-      "Choose between a touch interface and a pocket keyboard. Check the controller tables before assigning pins to an extra module.",
+      "Compare touch screens, a pocket keyboard and a desktop robot. Check the controller tables before assigning pins to an extra module.",
     boards: [
       [
         "Core2",
@@ -204,6 +204,11 @@ export const platforms: Platform[] = [
         "AtomS3",
         "ESP32-S3FN8 at 240 MHz · 8 MB flash",
         "https://docs.m5stack.com/en/core/AtomS3",
+      ],
+      [
+        "StackChan",
+        "ESP32-S3 at 240 MHz · 16 MB flash, 8 MB PSRAM",
+        "https://docs.m5stack.com/en/StackChan",
       ],
     ],
     existing: [

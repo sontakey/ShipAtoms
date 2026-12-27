@@ -8838,11 +8838,13 @@
    "license": "Reuse terms unspecified, background removed",
    "licenseUrl": null,
    "verifiedDate": "2026-12-27",
-   "width": 757,
-   "height": 846,
+   "width": 760,
+   "height": 850,
    "alt": "M5Stack StackChan K151 showing the CoreS3 face and pivoting base",
    "path": "/products/m5stack-stackchan.webp",
-   "sha256": "e5552cee1134e34b20692c57905a5bfcdf50192446d1d0fe08346b739834b58f"
+   "sha256": "9b2297faf7d44e3f334d97545ef1bd6a9e5b2781af8e2fefcd5538d3f796e768",
+   "transparent": true,
+   "cutoutMethod": "manual_bezier_6x_supersampling"
   },
   "pinSource": null,
   "buildTarget": "ESP-IDF 6.1, esp32s3, m5stack/StackChan firmware directory",

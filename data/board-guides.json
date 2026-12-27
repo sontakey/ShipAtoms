@@ -199,6 +199,14 @@
     "power": "5 V logic, 7 to 12 V barrel input",
     "use": "Run a fixture with several serial instruments and a bank of switches without sharing a UART."
   },
+  "StackChan": {
+    "processor": "ESP32-S3 at 240 MHz",
+    "memory": "16 MB flash, 8 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth LE, USB-C",
+    "interfaces": "320 × 240 touch LCD, camera, dual microphones, speaker and two feedback servos",
+    "power": "USB-C, 550 mAh battery",
+    "use": "Give a voice assistant a face that turns toward visitors and nods when it hears a command."
+  },
   "Core2": {
     "processor": "ESP32-D0WDQ6-V3 at 240 MHz",
     "memory": "16 MB flash, 8 MB PSRAM",
