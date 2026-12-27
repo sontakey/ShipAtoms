@@ -1,6 +1,6 @@
 "use client";
 import { SearchField, NoMatches } from "@/components/PageKit";
-import { sceneFor } from "@/lib/sceneFor";
+import { illustrationFor, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
 import { useEffect, useState } from "react";
@@ -40,7 +40,7 @@ export function BenchCard({
       <Scene
         eager={priority}
         variant={i.slug ? "frame" : "tile"}
-        art={sceneFor(i.href + " " + i.tag, position)}
+        art={i.slug ? sceneFor(i.href + " " + i.tag, position) : illustrationFor(position)}
       >
         {i.slug && (
           <img

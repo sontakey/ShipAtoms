@@ -1,4 +1,4 @@
-import { sceneFor } from "@/lib/sceneFor";
+import { illustrationFor, foreground, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { Logo } from "@/components/Logo";
 import { Arrow } from "@/components/Arrow";
@@ -15,15 +15,16 @@ export function Cards({
       {items.map((c, i) => {
         // The three equal-size previews can each win LCP on a wide screen.
         const priority = priorityRow && i < 3;
+        const preview = foreground(c.img);
         return (
           <a className="card" href={c.href} key={c.href}>
             <div className={"media " + (c.og ? "preview" : "")}>
               <Scene
                 variant="backdrop"
-                art={sceneFor(c.href + " " + c.tag, i)}
+                art={preview ? sceneFor(c.href + " " + c.tag, i) : illustrationFor(i)}
                 eager={priority}
               />
-              {!/^\/(silicon|body|layers|insert)\.webp$/.test(c.img) && (
+              {preview && (
                 <img
                   width={460}
                   height={250}

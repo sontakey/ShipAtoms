@@ -1,3 +1,4 @@
+import { foreground } from "./sceneFor";
 import { date as articleDate } from "./blog";
 import { projectCard } from "./catalog";
 import projects from "@/data/projects.json";
@@ -144,7 +145,7 @@ const rows: Item[] = [
       platformsFor(p).map((m) => m.name),
       p.chips,
       [p.license],
-      projectCard(p).img,
+      foreground(projectCard(p).img),
     );
   }),
   ...software
