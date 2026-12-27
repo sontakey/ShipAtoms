@@ -5,24 +5,30 @@ import "./daily-cover.css";
 export function DailyArt({
   item,
   lead = false,
+  compact = false,
 }: {
   item: PickPreview;
   lead?: boolean;
+  compact?: boolean;
 }) {
   return (
     <span className="daily-art">
       <Scene
         variant="backdrop"
         art={
-          item.category === "CAD"
-            ? "manufacturing"
-            : item.category === "Robotics"
-              ? "featured-robots"
-              : "devices"
+          item.category === "Edge AI"
+            ? "software"
+            : item.category === "PCB"
+              ? "platforms"
+              : item.category === "CAD"
+                ? "manufacturing"
+                : item.category === "Robotics"
+                  ? "featured-robots"
+                  : "devices"
         }
         eager={lead}
       />
-      {item.device && (
+      {item.device && !(compact && item.category === "Edge AI") && (
         <img
           src={"/products/" + item.device + ".webp"}
           width="480"
@@ -61,7 +67,7 @@ export function DailyCover({
       <div className="daily-lineup">
         {items.slice(1).map((item, k) => (
           <a key={item.name} href={href + "#pick-" + (k + 2)}>
-            <DailyArt item={item} />
+            <DailyArt item={item} compact />
             <div>
               <span className="daily-kicker">
                 0{k + 2} / {item.category}

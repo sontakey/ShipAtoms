@@ -1,3 +1,4 @@
+import { readableDay } from "@/lib/daily";
 import editions from "@/data/daily/editions.json";
 import { ShelfHeading } from "./PageKit";
 import { DailyCover } from "./DailyCover";
@@ -21,7 +22,7 @@ export function DailyLinks({ path }: { path: string }) {
               href={"/trends/daily/" + date + "#pick-" + (k + 1)}
               key={date + k}
             >
-              {i.name} · {date}
+              {i.name} · {readableDay(date)}
             </a>,
           ]
         : [],

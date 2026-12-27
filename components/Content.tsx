@@ -495,6 +495,7 @@ export function Project({ slug }: { slug: string }) {
             height="420"
           />
         </div>
+        <DailyLinks path={card.href} />
         <SectionHeading>Before you build</SectionHeading>
         <p>
           {software.find((s) => s.projectSlug === slug)?.usage ||
