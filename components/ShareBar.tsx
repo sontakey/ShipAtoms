@@ -93,9 +93,15 @@ export default function ShareBar({
               ]
             : []),
         ].map(([name, dest, path]) => (
-          <a key={name} target="_blank" rel="noopener noreferrer" href={dest}>
+          <a
+            key={name}
+            aria-label={name === "X" ? "Share on X" : undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            href={dest}
+          >
             {icon(path)}
-            {name}
+            {name !== "X" && name}
           </a>
         ))}
       {status === "Copy failed" && status}

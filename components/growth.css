@@ -159,3 +159,70 @@ main .workbench .plan-note { font-size: 14px; color: var(--dim); }
     width: 100%;
   }
 }
+
+main .study.illustrated .section-nav a {
+  text-decoration: none;
+  color: inherit;
+  background: color-mix(in srgb,var(--green) 7%,var(--panel));
+  border-color: color-mix(in srgb,var(--green) 35%,var(--line));
+  font: 500 14px var(--mono);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+main .study.illustrated .section-nav a:is(:hover,:focus-visible) {
+  color: var(--green);
+  border-color: currentColor;
+}
+main .snippet code { word-break: normal; overflow-wrap: normal; overflow-x: auto; }
+main .snippet textarea { white-space: pre; overflow-x: auto; }
+main .shareTools a[aria-label="Share on X"] { padding: 12px; min-width: 44px; }
+main .workbench .planSteps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+main .workbench :is(#plan,.planSteps) .library-panel {
+  padding: var(--gutter);
+  background: linear-gradient(125deg, transparent 40%,color-mix(in srgb,var(--green) 8%,transparent)),var(--panel);
+  border-color: color-mix(in srgb,var(--green) 20%,var(--line));
+}
+main .workbench :is(#plan,.planSteps) .scene-backdrop {
+  mask-image: none;
+  background: transparent;
+}
+main .workbench #plan .scene-backdrop[data-visible]::before {
+  height: min(100%,300px);
+  margin-block: auto;
+  max-width: 33%;
+}
+main .workbench #plan .library-panel > :not(.scene) { max-width: 65%; }
+main .workbench .plan-board { overflow-wrap: normal; word-break: normal; font-weight: 600; }
+.plan-specs { display: block; margin-top: 4px; font: 14px/1.55 var(--mono); }
+main .workbench .planSteps .section-heading {
+  padding-right: 98px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+}
+main .workbench .planSteps .scene-backdrop[data-visible]::before {
+  inset: 5px 8px auto auto;
+  height: 88px;
+  background-image: var(--day480);
+}
+@media (max-width: 900px) {
+  main .workbench .planSteps { grid-template-columns: 1fr; }
+  main .workbench #plan .library-panel > :not(.scene) { max-width: none; }
+  main .workbench #plan .section-heading { padding-right: 87px; min-height: 68px; }
+  main .workbench #plan .scene-backdrop[data-visible]::before {
+    inset: 8px 0 auto auto;
+    height: 94px;
+    margin: 0;
+    background-image: var(--day480);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main .workbench :is(#plan,.planSteps) .library-panel { transition: border-color .2s; }
+  main .workbench :is(#plan,.planSteps) .library-panel:is(:hover,:focus-within) { border-color: var(--green); }
+  main .workbench :is(#plan,.planSteps) .scene-backdrop::before { transition: translate .25s ease; }
+  main .workbench :is(#plan,.planSteps) .library-panel:is(:hover,:focus-within) .scene-backdrop::before { translate: 0 -4px; }
+}
+@media (max-width: 370px) {
+  main .study.illustrated .section-nav a { font-size: 12px; padding-inline: 8px; }
+}

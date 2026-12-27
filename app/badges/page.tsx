@@ -66,7 +66,14 @@ export default function Badges() {
                   '"></a>',
               }).map(([k, v]) => (
                 <div key={k} className="snippet">
-                  <code>{v}</code>
+                  <code>
+                    {v.split(/(?<=\/)|(?=https:)/).map((part, index) => (
+                      <span key={index}>
+                        {index > 0 && <wbr />}
+                        {part}
+                      </span>
+                    ))}
+                  </code>
                   <Copy label={"Copy " + k} value={v} />
                 </div>
               ))}

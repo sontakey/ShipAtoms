@@ -148,7 +148,9 @@ export default function Builder({ plans }: { plans: Plan[] }) {
           onSelect={(q) => update({ q, focus: "" })}
         />
       </FilterBar>
-      <p className="plan-note">Focus overrides keywords. Links include your text.</p>
+      <p className="plan-note">
+        Focus overrides keywords. Links include your text.
+      </p>
       <div id="plan">
         <small>
           {!Math.max(...scores)
@@ -158,9 +160,15 @@ export default function Builder({ plans }: { plans: Plan[] }) {
             : "Closest catalog plan"}{" "}
           / {level}
         </small>
-        <Panel title={p.goal}>
+        <Panel
+          title={p.goal}
+          art={best === 2 ? "featured-robots" : "featured-hero"}
+        >
           <p>
-            <a href={p.href}>{p.board}</a> · {p.specs}
+            <a className="plan-board" href={p.href}>
+              {p.board.replace(/-(?=\d+\.\d+$)/, "‑")}
+            </a>
+            <span className="plan-specs">{p.specs}</span>
           </p>
           {p.refs.map((r) => (
             <p key={r.href}>
@@ -182,7 +190,18 @@ export default function Builder({ plans }: { plans: Plan[] }) {
       </div>
       <div className="planSteps">
         {steps.map(([name, body, path, label], i) => (
-          <Panel key={name} title={i + 1 + ". " + name}>
+          <Panel
+            key={name}
+            art={
+              [
+                "featured-projects",
+                "featured-blog",
+                "featured-software",
+                "featured-robots",
+              ][i]
+            }
+            title={i + 1 + ". " + name}
+          >
             <p>{body}</p>
             <p>
               <a href={path}>{label}</a>

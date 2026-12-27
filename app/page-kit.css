@@ -138,42 +138,65 @@ main .section-nav a:is(:hover, [aria-current]) {
   background: var(--selected, var(--tint));
 }
 
-/* Keep the full subject in the right-hand portion of featured scenes. */
-main .illustrated .page-hero > div { width: 62%; }
-main .illustrated .page-hero[data-visible]::before {
+[data-theme="dark"] .illustrated {
+  --scene-blend: screen;
+  --scene-tone: invert(1) hue-rotate(180deg) contrast(1.13) brightness(1.65) saturate(1.35);
+}
+/* Center the subject of each wide scene, leaving its outer wash transparent. */
+main .illustrated .page-hero {
+  min-height: clamp(270px, 23vw, 338px);
+  background: radial-gradient(ellipse at 78% 50%, color-mix(in srgb,var(--green) 14%,transparent), transparent 55%), var(--panel);
+}
+main .illustrated .page-hero > div { width: 60%; }
+main .illustrated .page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(var(--green) 1px,transparent 1.2px) 0 0 / 17px 17px;
+  mask-image: linear-gradient(90deg,transparent 41%,black);
+  opacity: .18;
+}
+main .illustrated .page-hero[data-visible]::before,
+main .workbench :where(#plan,.planSteps) .scene-backdrop[data-visible]::before {
   scale: 1;
-  inset: 5% 3% auto auto;
+  inset: 0 4% 0 auto;
+  height: 100%;
   width: auto;
-  height: 90%;
-  max-width: 34%;
-  aspect-ratio: 0.85;
-  border-radius: 14px;
+  max-width: 38%;
+  aspect-ratio: 1.34;
   background-image: image-set(var(--day960) 1x, var(--day1600) 2x);
-  background-size: auto 100%;
-  background-position: right center;
-  mask-image: none;
+  background-size: auto 136%;
+  background-position: right var(--subject-y, 55%);
+  mask-image: radial-gradient(ellipse closest-side, black 82%, transparent 100%);
+  mix-blend-mode: var(--scene-blend, multiply);
+  filter: var(--scene-tone, contrast(1.09) saturate(1.4));
   opacity: 1;
 }
+.illustrated [data-art="featured-software"] { --subject-y: 74%; }
+.illustrated [data-art="featured-collections"] { --subject-y: 94%; }
+.illustrated [data-art="featured-blog"] { --subject-y: 98%; }
+.illustrated [data-art="featured-robots"] { --subject-y: 67%; }
 @media (max-width: 760px) {
-  main .illustrated .page-hero { margin-block: 8px; padding: 16px; }
+  main .illustrated .page-hero { min-height: 0; margin-block: 8px; padding: 16px; }
   main .illustrated .section-nav { margin-bottom: 8px; }
   main .illustrated .page-hero > div { width: 100%; }
   main .illustrated .hero-identity { padding-right: 37%; min-height: 106px; }
   main .illustrated .page-hero .hero-identity h1 { font-size: clamp(26px, 8cqw, 38px); }
   main .illustrated .page-hero[data-visible]::before {
-    inset: 10px 10px auto auto;
-    width: min(34%, 104px);
-    height: 116px;
+    inset: 4px 0 auto auto;
+    max-width: 40%;
+    height: min(122px, 38vw);
     background-image: image-set(var(--day480) 1x, var(--day960) 2x);
-    border-radius: 12px;
-    mask-image: none;
+    background-size: auto 133%;
   }
   main .illustrated .page-hero > div > p { margin-top: 10px; }
 }
-
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+@media (prefers-reduced-motion: no-preference) {
   main .illustrated .page-hero[data-visible]::before {
-    transition: translate .25s ease;
+    animation: scene-arrival .65s ease-out;
+    transition: translate .3s ease;
   }
-  main .illustrated .page-hero:hover::before { translate: 0 -3px; }
+  @keyframes scene-arrival { from { opacity: .35; translate: 0 8px; } }
+  main .illustrated .page-hero:hover::before { translate: 0 -4px; }
 }
