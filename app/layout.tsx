@@ -1,4 +1,5 @@
 import "./globals.css";
+import Subscribe from "@/components/Subscribe";
 import "./studio.css";
 import "./build.css";
 import localFont from "next/font/local";
@@ -103,7 +104,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body className={switzer.className + " " + plex.variable}>
         <Navigation />
         <Events />
-        <main>{children}</main>
+        <main>{children}<div className="wrap nl-tail"><Subscribe source="content"/></div></main>
         <Footer />
       </body>
     </html>

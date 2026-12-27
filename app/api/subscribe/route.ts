@@ -1,6 +1,8 @@
 export async function POST(req: Request) {
   const reply = (message: string, status: number) =>
     Response.json({ message }, { status });
+  if (process.env.NEWSLETTER_MODE)
+    return reply("Use the Field Notes signup form.", 410);
   const body = await req.json().catch(() => null);
   const email = typeof body?.email === "string" ? body.email.trim() : "";
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))

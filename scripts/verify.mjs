@@ -31,6 +31,7 @@ async function run(width, light = false) {
     isMobile: mobile,
     deviceScaleFactor: 1,
   });
+  await page.addInitScript(() => sessionStorage.setItem("sa-shown", "1"));
   page.on("pageerror", (e) =>
     reports.push({ error: e.message, url: page.url() }),
   );

@@ -57,6 +57,7 @@ const groups = [
       ["Project badges", "/badges"],
       ["Catalog data", "/data"],
       ["Blog", "/blog"],
+      ["Field Notes", "/newsletter"],
       ["Author Map", "/authors"],
       ["GitHub", "https://github.com/sontakey/ShipAtoms"],
     ],
@@ -105,9 +106,6 @@ const topics = [
 export default function Footer() {
   return (
     <footer className={`wrap ${styles.footer}`}>
-      {process.env.SUBSCRIBE_WEBHOOK_URL?.startsWith("https://") && (
-        <Subscribe active />
-      )}
       <div className={styles.grid}>
         <div className={styles.intro}>
           <Brand />
@@ -161,6 +159,7 @@ export default function Footer() {
           ))}
         </div>
       </nav>
+      <div id="newsletter"><Subscribe source="footer" /></div>
       <div className={styles.meta}>
         <span>© ShipAtoms</span>
         <a href="/sitemap-html">Site map</a>

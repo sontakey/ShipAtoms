@@ -344,7 +344,7 @@ export default async function Page({ params }: Props) {
                   } as Record<string, string>
                 )[p.topic]
               }
-              active={process.env.SUBSCRIBE_WEBHOOK_URL?.startsWith("https://")}
+              source="article"
             />
           </div>
         </div>

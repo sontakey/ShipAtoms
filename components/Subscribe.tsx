@@ -1,65 +1,35 @@
-"use client";
-import { Arrow } from "@/components/Arrow";
-import { useState } from "react";
-import { eventHit } from "./Instruments";
+import { ready, local } from "@/lib/newsletter/transport.mjs";
+import { Arrow } from "./Arrow";
+import Signup, { Prompts } from "./Signup";
 export default function Subscribe({
+  source,
   topic = "hardware",
-  active = false,
 }: {
+  source: string;
   topic?: string;
-  active?: boolean;
 }) {
-  const [msg, set] = useState(""),
-    [busy, wait] = useState(false);
-  return (
-    <aside className="subscribe">
-      <div>
-        <small>SHIPATOMS / UPDATES</small>
-        <h3>Follow {topic} updates</h3>
-        <p role="status">
-          {active
-            ? msg || "Get new references and corrections by email."
-            : "Email signups aren’t open yet."}
-        </p>
-      </div>
-      {active ? (
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            wait(true);
-            try {
-              const res = await fetch("/api/subscribe", {
-                method: "POST",
-                body: JSON.stringify({
-                  email: new FormData(e.currentTarget).get("email"),
-                }),
-              });
-              const data = await res.json();
-              set(data.message);
-              if (res.ok) eventHit("newsletter_signup");
-            } catch {
-              set("Could not send your request. Try again later.");
-            } finally {
-              wait(false);
-            }
-          }}
-        >
-          <input
-            aria-label="Email"
-            type="email"
-            name="email"
-            placeholder="Email address"
-            required
-          />
-          <button disabled={busy} className="btn primary">
-            Subscribe
-          </button>
-        </form>
-      ) : (
+  const legacy =
+    !process.env.NEWSLETTER_MODE &&
+    process.env.SUBSCRIBE_WEBHOOK_URL?.startsWith("https://");
+  if (!ready && !legacy)
+    return (
+      <aside className="subscribe">
+        <div>
+          <small>SHIPATOMS / UPDATES</small>
+          <h3>Follow {topic} updates</h3>
+          <p>Email signups aren’t open yet.</p>
+        </div>
         <a className="btn" href="/guides">
           Read the guides <Arrow />
         </a>
-      )}
-    </aside>
+      </aside>
+    );
+  return (
+    <>
+      <Signup source={source} legacy={legacy} mock={local} />
+      {source === "footer" &&
+        ready &&
+        process.env.NEWSLETTER_PROMPTS === "1" && <Prompts mock={local} />}
+    </>
   );
 }
