@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const checker = fileURLToPath(new URL("./check-pages.mjs", import.meta.url));
+for (const adapter of [false, true]) {
+  test(
+    "page checks with " + (adapter ? "adapter" : "standard") + " output",
+    (t) => {
+      const cwd = mkdtempSync(join(tmpdir(), "shipatoms-pages-"));
+      t.after(() => rmSync(cwd, { recursive: true, force: true }));
+      function emit(file, text) {
+        const kind = file.endsWith(".html") ? "APP_PAGE" : "APP_ROUTE";
+        const dir = adapter ? `route-cache/${kind}/hash/$` : "app";
+        const path = join(cwd, ".next/server", dir, file);
+        mkdirSync(dirname(path), { recursive: true });
+        writeFileSync(path, text);
+      }
+      const run = () =>
+        spawnSync(process.execPath, [checker], { cwd, encoding: "utf8" });
+      emit(
+        "sitemap.xml.body",
+        "<loc>https://shipatoms.com/sitemap/tools.xml</loc>",
+      );
+      emit("sitemap/tools.xml.body", "<loc>https://shipatoms.com/tools</loc>");
+      emit("_not-found.html", "<title>Page not found</title>");
+      const routes = { "/tools": { routeType: "page" } };
+      const manifest = () =>
+        writeFileSync(
+          join(cwd, ".next/prerender-manifest.json"),
+          JSON.stringify({ routes }),
+        );
+      manifest();
+      assert.match(run().stderr, /Missing prerender.*tools\.html/);
+      emit(
+        "tools.html",
+        '<link rel="canonical" href="https://shipatoms.com/tools"><h1 class="page-hero">Tools</h1>',
+      );
+      const valid = run();
+      assert.equal(valid.status, 0, valid.stderr);
+      routes["/extra"] = { routeType: "page" };
+      manifest();
+      assert.match(run().stderr, /extra needs sitemap coverage/);
+    },
+  );
+}

@@ -1,9 +1,35 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, sep } from "node:path";
 
 // Read production output offline so this check cannot send analytics or forms.
-const read = (file) => readFileSync(join(".next/server/app", file), "utf8");
+// Next 16 adapter builds store prerenders under KIND/<source hash>/$/<file>.
+// Index the emitted files once, without recreating Next's private hash algorithm.
+const cache = ".next/server/route-cache";
+const outputs = new Map();
+if (existsSync(cache)) {
+  for (const file of readdirSync(cache, { recursive: true })) {
+    const [kind, , marker, ...parts] = file.split(sep);
+    if (marker !== "$") continue;
+    if (
+      !(kind === "APP_PAGE" && file.endsWith(".html")) &&
+      !(kind === "APP_ROUTE" && file.endsWith(".xml.body"))
+    )
+      continue;
+    const key = parts.join("/");
+    assert.ok(!outputs.has(key), "Ambiguous prerender: " + key);
+    outputs.set(key, join(cache, file));
+  }
+}
+function read(file) {
+  const key = file.replace(/^\//, "");
+  const output = outputs.get(key) ?? join(".next/server/app", key);
+  assert.ok(
+    existsSync(output),
+    "Missing prerender in app or route-cache: " + key,
+  );
+  return readFileSync(output, "utf8");
+}
 function locations(path) {
   return Array.from(
     read(path + ".body").matchAll(/<loc>([^<]+)<\/loc>/g),
@@ -23,9 +49,9 @@ const manifest = JSON.parse(
   readFileSync(".next/prerender-manifest.json", "utf8"),
 );
 const indexed = new Set(paths);
-for (const path of Object.keys(manifest.routes)) {
+for (const [path, route] of Object.entries(manifest.routes)) {
   if (path.startsWith("/_") || path === "/newsletter/preferences") continue;
-  if (existsSync(join(".next/server/app", path + ".html"))) {
+  if (route.routeType === "page") {
     assert.ok(
       indexed.has(path),
       path + " needs sitemap coverage or an explicit exclusion",
