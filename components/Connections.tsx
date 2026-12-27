@@ -30,6 +30,9 @@ export function Connections({ href }: { href: string }) {
     <section className="wrap unified">
       <h2 id="explore-catalog">Explore the catalog</h2>
       <div className="uLinks">
+        {x.topic.includes("microduck") && (
+          <a href="/microduck">Microduck playground</a>
+        )}
         {hubs
           .filter((h) => match(x, h.filter))
           .map((h) => (

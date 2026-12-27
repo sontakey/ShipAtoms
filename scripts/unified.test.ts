@@ -42,3 +42,38 @@ test("URL filters compose and survive round trip", () => {
     ),
   );
 });
+import { pages } from "../lib/index";
+import { rows as pinned } from "../lib/public-catalog";
+test("Microduck search, collection and hardware relationships agree", () => {
+  const rows = items.filter((x) => match(x, { q: "microduck" }));
+  assert.deepEqual(
+    rows,
+    items.filter((x) => match(x, { topic: "microduck" })),
+  );
+  assert.deepEqual(
+    ["hardware", "project", "software"].map(
+      (k) => rows.filter((x) => x.type[0] === k).length,
+    ),
+    [4, 16, 15],
+  );
+  const paths = new Set(pages.map((p) => p.href));
+  for (const href of [
+    "/microduck",
+    "/collections/microduck",
+    ...rows.map((x) => x.href),
+  ])
+    assert.ok(paths.has(href), href);
+  for (const x of rows) {
+    for (const r of related(x.href)) {
+      assert.ok(paths.has(r.href));
+      assert.ok(related(r.href).includes(x));
+    }
+    if (x.type[0] !== "hardware")
+      assert.ok(related(x.href).some((r) => r.type[0] === "hardware"));
+    if (x.type[0] === "project")
+      assert.ok(
+        !pinned.some((r) => r.project.endsWith(x.href)),
+        "Unpinned project in revision export",
+      );
+  }
+});

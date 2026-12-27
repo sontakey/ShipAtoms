@@ -57,6 +57,7 @@ export default function Explorer({
     <div className="wrap unified">
       <div className="uLinks">
         <a href="/collections">Collections</a>
+        <a href="/microduck">Microduck in 3D</a>
         {hubs.map((h) => (
           <a key={h.slug} href={"/collections/" + h.slug}>
             {h.name}
@@ -133,7 +134,7 @@ export default function Explorer({
           {!rows.length && <p>Try a shorter search or remove a filter.</p>}
           <div className="uGrid">
             {rows.slice(0, limit).map((x) => (
-              <a className="uCard" key={x.href} href={x.href}>
+              <a className={x.topic.includes("microduck") ? "uCard duckArt" : "uCard"} key={x.href} href={x.href}>
                 <small>
                   {labels.type[x.type[0]]}
                   {x.score > 0 && x.type[0] !== "hardware"

@@ -8873,5 +8873,309 @@
   "schematicUrl": null,
   "setupUrl": "https://stack-chan.github.io/stack-chan/web/flash/",
   "referenceNote": "These specifications cover the assembled K151. The related voice projects illustrate other ways to handle speech and require their own hardware or integration work."
+ },
+ {
+  "slug": "pollen-robotics-microduck",
+  "name": "Microduck",
+  "brand": "Pollen Robotics",
+  "platformSlug": "",
+  "category": "Biped robot",
+  "chip": "Rockchip RK3566",
+  "cpu": "Quad-core Arm Cortex-A55 with NPU",
+  "ram": "1 GB LPDDR4X",
+  "flash": "64 GB eMMC",
+  "psram": "Unverified",
+  "wireless": "Wi-Fi and Bluetooth",
+  "usb": "Unverified",
+  "gpioAndInterfaces": "15 Dynamixel XL330-M288-T servos on one bus",
+  "display": "Unverified",
+  "camera": "Front camera with red REC light",
+  "audio": "Microphones and 2 W mono speaker",
+  "sensors": "VL53L8CX, two LSM6DSV16X IMUs and ST25R100 NFC",
+  "powerAndBattery": "Removable NP-F550, 7.2 V, 3200 mAh, up to 3 hours",
+  "dimensions": "25 cm tall, 14 cm wide, 825 g",
+  "frameworks": [
+   "MuJoCo",
+   "mjlab"
+  ],
+  "variants": "Cream, Graphite, Lavender, Sky",
+  "officialUrl": "https://pollen-robotics.com/microduck/",
+  "docsUrl": "https://pollen-robotics.com/microduck/hardware/",
+  "summary": "A 25 cm walking robot with a grasping beak. Its included controller runs seven learned behaviors, from kicking to roller skating.",
+  "vibeCodingNotes": "Try the simulator, then use robotctl monitor over SSH to inspect the robot.",
+  "knownGotchas": "The Apache-2.0 software license does not cover the mechanical or electronic designs.",
+  "compatibleSoftware": [
+   "pollen-robotics--microduck",
+   "pollen-robotics--microduck_rl",
+   "pollen-robotics--microduck_emotions",
+   "pollen-robotics--microduck-challenges",
+   "pollen-robotics--duck_detector",
+   "rokbenko--roboglot",
+   "vottivott--microduck-playground",
+   "joeynyc--awesome-microduck",
+   "jonathanhawkins--microduck-lab",
+   "microai-lab--microduck-studio",
+   "ironspiderman--microduckmodels",
+   "puddlesdaily--puddles",
+   "bsprenger--microduck-rl-torch"
+  ],
+  "relatedProjects": [
+   "pollen-robotics--microduck",
+   "ai-fange--microduck-build-tutorial",
+   "fanhao375--microduck-replica",
+   "fanhao375--microduck-replica-cad",
+   "kissqy--microduck-kissqy",
+   "animan-ai--duckbuddy",
+   "7757--fanduck",
+   "cannycat17--rdk-x5-microduck",
+   "axsystemshq--kryakva",
+   "zhuoligetu123--microduck-hd1910m",
+   "aibobomaker--microduck-boboredesign",
+   "saberongo--open-microduck"
+  ],
+  "relatedProducts": [
+   "open-duck-mini",
+   "pollen-robotics-reachy-mini",
+   "xgo-duck"
+  ],
+  "faqs": [
+   {
+    "question": "What should I check before choosing Microduck?",
+    "answer": "The Apache-2.0 software license does not cover the mechanical or electronic designs."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://pollen-robotics.com/microduck/",
+   "author": "ShipAtoms",
+   "license": "Original 3D illustration",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-27",
+   "width": 800,
+   "height": 800,
+   "alt": "Microduck stylized robot illustration",
+   "path": "/products/pollen-robotics-microduck.webp",
+   "sha256": "bedeb29f5ca9affbc72c6d77c92a2f9d9644c18594fdf47d326c1c99efd9bc8f",
+   "transparent": true,
+   "cutoutMethod": "3D render"
+  },
+  "pinSource": null,
+  "buildTarget": "pollen-robotics/microduck",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://pollen-robotics.com/microduck/getting-started/",
+  "referenceNote": "Try the simulator, then use robotctl monitor over SSH to inspect the robot.",
+  "collection": "microduck"
+ },
+ {
+  "slug": "open-duck-mini",
+  "name": "Open Duck Mini",
+  "brand": "Antoine Pirrone",
+  "platformSlug": "",
+  "category": "Biped robot",
+  "chip": "Unverified",
+  "cpu": "Unverified",
+  "ram": "Unverified",
+  "flash": "Unverified",
+  "psram": "Unverified",
+  "wireless": "Unverified",
+  "usb": "Unverified",
+  "gpioAndInterfaces": "Unverified",
+  "display": "Unverified",
+  "camera": "Unverified",
+  "audio": "Unverified",
+  "sensors": "Unverified",
+  "powerAndBattery": "Unverified",
+  "dimensions": "Unverified",
+  "frameworks": [
+   "Unverified"
+  ],
+  "variants": "Unverified",
+  "officialUrl": "https://github.com/apirrone/Open_Duck_Mini",
+  "docsUrl": "https://github.com/apirrone/Open_Duck_Mini",
+  "summary": "Build Antoine Pirrone’s open-hardware biped, the ancestor of Microduck.",
+  "vibeCodingNotes": "Compare the reference motion generator with the runtime before choosing a policy.",
+  "knownGotchas": "Match the runtime to the build revision before deploying a gait.",
+  "compatibleSoftware": [
+   "apirrone--open_duck_mini",
+   "apirrone--open_duck_playground",
+   "apirrone--open_duck_mini_runtime",
+   "apirrone--open_duck_reference_motion_generator"
+  ],
+  "relatedProjects": [
+   "apirrone--open_duck_mini"
+  ],
+  "relatedProducts": [
+   "pollen-robotics-microduck",
+   "pollen-robotics-reachy-mini",
+   "xgo-duck"
+  ],
+  "faqs": [
+   {
+    "question": "What should I check before choosing Open Duck Mini?",
+    "answer": "Match the runtime to the build revision before deploying a gait."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://github.com/apirrone/Open_Duck_Mini",
+   "author": "ShipAtoms",
+   "license": "Original 3D illustration",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-27",
+   "width": 800,
+   "height": 800,
+   "alt": "Open Duck Mini stylized robot illustration",
+   "path": "/products/open-duck-mini.webp",
+   "sha256": "f767ee47fc946ca3c20dc1ef774467b55c94c115c86a21e90640d705f94b3b5e",
+   "transparent": true,
+   "cutoutMethod": "3D render"
+  },
+  "pinSource": null,
+  "buildTarget": "apirrone/Open_Duck_Mini",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://github.com/apirrone/Open_Duck_Mini",
+  "referenceNote": "Compare the reference motion generator with the runtime before choosing a policy.",
+  "collection": "microduck"
+ },
+ {
+  "slug": "pollen-robotics-reachy-mini",
+  "name": "Reachy Mini",
+  "brand": "Pollen Robotics",
+  "platformSlug": "",
+  "category": "Desktop robot",
+  "chip": "Unverified",
+  "cpu": "Unverified",
+  "ram": "Unverified",
+  "flash": "Unverified",
+  "psram": "Unverified",
+  "wireless": "Unverified",
+  "usb": "Unverified",
+  "gpioAndInterfaces": "Unverified",
+  "display": "Unverified",
+  "camera": "Unverified",
+  "audio": "Unverified",
+  "sensors": "Unverified",
+  "powerAndBattery": "Unverified",
+  "dimensions": "Unverified",
+  "frameworks": [
+   "Unverified"
+  ],
+  "variants": "Unverified",
+  "officialUrl": "https://github.com/pollen-robotics/reachy_mini",
+  "docsUrl": "https://github.com/pollen-robotics/reachy_mini",
+  "summary": "Program Pollen’s desktop companion with its expressive twin antennas.",
+  "vibeCodingNotes": "Prototype a greeting with a small head movement and a pause.",
+  "knownGotchas": "Reachy Mini is a desktop companion. Choose a biped for walking experiments.",
+  "compatibleSoftware": [
+   "pollen-robotics--reachy_mini"
+  ],
+  "relatedProjects": [
+   "pollen-robotics--reachy_mini"
+  ],
+  "relatedProducts": [
+   "pollen-robotics-microduck",
+   "open-duck-mini",
+   "xgo-duck"
+  ],
+  "faqs": [
+   {
+    "question": "What should I check before choosing Reachy Mini?",
+    "answer": "Reachy Mini is a desktop companion. Choose a biped for walking experiments."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://github.com/pollen-robotics/reachy_mini",
+   "author": "ShipAtoms",
+   "license": "Original 3D illustration",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-27",
+   "width": 800,
+   "height": 800,
+   "alt": "Reachy Mini stylized robot illustration",
+   "path": "/products/pollen-robotics-reachy-mini.webp",
+   "sha256": "e4038a7e21674061986ca1eba282d3b6e810b6d979b087141353c9e78f934bfd",
+   "transparent": true,
+   "cutoutMethod": "3D render"
+  },
+  "pinSource": null,
+  "buildTarget": "pollen-robotics/reachy_mini",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://github.com/pollen-robotics/reachy_mini",
+  "referenceNote": "Prototype a greeting with a small head movement and a pause.",
+  "collection": "microduck"
+ },
+ {
+  "slug": "xgo-duck",
+  "name": "XGO-Duck",
+  "brand": "Luwu Dynamics",
+  "platformSlug": "",
+  "category": "Biped robot",
+  "chip": "Arduino UNO Q",
+  "cpu": "Unverified",
+  "ram": "Unverified",
+  "flash": "Unverified",
+  "psram": "Unverified",
+  "wireless": "Unverified",
+  "usb": "Unverified",
+  "gpioAndInterfaces": "Unverified",
+  "display": "Unverified",
+  "camera": "Unverified",
+  "audio": "Unverified",
+  "sensors": "Unverified",
+  "powerAndBattery": "Unverified",
+  "dimensions": "Unverified",
+  "frameworks": [
+   "Unverified"
+  ],
+  "variants": "Unverified",
+  "officialUrl": "https://github.com/LuwuDynamics/xgoduck_hardware",
+  "docsUrl": "https://github.com/LuwuDynamics/xgoduck_hardware",
+  "summary": "A printable Microduck derivative built around Arduino UNO Q and 15 servos.",
+  "vibeCodingNotes": "Check the print files against the UNO Q mounting points before assembling the legs.",
+  "knownGotchas": "Check servo compatibility against the XGO build before buying parts for a Microduck replica.",
+  "compatibleSoftware": [
+   "luwudynamics--xgoduck_hardware"
+  ],
+  "relatedProjects": [
+   "luwudynamics--xgoduck_hardware",
+   "jlckfb--easyduck"
+  ],
+  "relatedProducts": [
+   "pollen-robotics-microduck",
+   "open-duck-mini",
+   "pollen-robotics-reachy-mini"
+  ],
+  "faqs": [
+   {
+    "question": "What should I check before choosing XGO-Duck?",
+    "answer": "Check servo compatibility against the XGO build before buying parts for a Microduck replica."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://github.com/LuwuDynamics/xgoduck_hardware",
+   "author": "ShipAtoms",
+   "license": "Original 3D illustration",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-27",
+   "width": 800,
+   "height": 800,
+   "alt": "XGO-Duck stylized robot illustration",
+   "path": "/products/xgo-duck.webp",
+   "sha256": "349c8a757f4f76ab531c057d57224ece38be38b82ed4272db8a94de9edfca4cc",
+   "transparent": true,
+   "cutoutMethod": "3D render"
+  },
+  "pinSource": null,
+  "buildTarget": "LuwuDynamics/xgoduck_hardware",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://github.com/LuwuDynamics/xgoduck_hardware",
+  "referenceNote": "Check the print files against the UNO Q mounting points before assembling the legs.",
+  "collection": "microduck"
  }
 ]

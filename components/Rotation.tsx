@@ -46,7 +46,7 @@ export function Rotation({
               {p.name}
             </a>
             <a href={p.url}>GitHub {p.stars.toLocaleString("en-US")} stars</a>
-            <span>Pushed {p.pushed}</span>
+            {p.pushed && <span>Pushed {p.pushed}</span>}
             <div>
               {p.mentions.map((m) => (
                 <a key={m.url} href={m.url}>

@@ -74,7 +74,12 @@ function make(
         (b) => b.chip.match(/ESP32-[SCH]\d|RP2\d{3}/i)?.[0] || b.chip,
       ),
     ]),
-    topic: ids("topic", topic),
+    topic: ids(
+      "topic",
+      boards.some((b) => b.collection === "microduck")
+        ? [...topic, "Microduck"]
+        : topic,
+    ),
     license: ids("license", license),
   };
   const terms = norm(
@@ -222,6 +227,12 @@ export function related(href: string) {
   return items.filter((x) => graph.get(href)?.has(x.href));
 }
 export const catalogPages = [
+  {
+    name: "Microduck",
+    href: "/microduck",
+    summary:
+      "Meet Pollen Robotics’ walking robot, try six poses and explore open biped projects.",
+  },
   {
     name: "Unified catalog",
     href: "/catalog",

@@ -8,6 +8,7 @@ type Card = {
   text: string;
   slug?: string;
   alt?: string;
+  collection?: string;
   width?: number;
   height?: number;
   meta?: string;
@@ -26,7 +27,10 @@ export function BenchCard({
   priority?: boolean;
 }) {
   return (
-    <a className="bc-link" href={i.href}>
+    <a
+      className={i.collection === "microduck" ? "bc-link duckArt" : "bc-link"}
+      href={i.href}
+    >
       {i.slug && (
         <img
           src={"/products/" + i.slug + ".webp"}

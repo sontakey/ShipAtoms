@@ -1,0 +1,246 @@
+"use client";
+import { useState, useEffect, useRef } from "react";
+const colors = {
+  Cream: "#f7e6cb",
+  Graphite: "#6c6a68",
+  Lavender: "#bfa9cf",
+  Sky: "#a9dbe8",
+};
+const tricks = [
+  "Idle Waddle",
+  "Sit & Stand",
+  "Beak Grab",
+  "Kick",
+  "Roller Skate",
+  "Get Back Up",
+];
+const names = ["Microduck", "Open Duck Mini", "Reachy Mini", "XGO-Duck"];
+const ids = [
+  "pollen-robotics-microduck",
+  "open-duck-mini",
+  "pollen-robotics-reachy-mini",
+  "xgo-duck",
+];
+function Viewer({
+  kind,
+  color = colors.Cream,
+  pose = 0,
+}: {
+  kind: number;
+  color?: string;
+  pose?: number;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null),
+    state = useRef({ color, pose });
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    state.current.color = color;
+    state.current.pose = pose;
+  }, [color, pose]);
+  useEffect(() => {
+    const c = ref.current!;
+    let dispose: (() => void) | undefined,
+      version = 0;
+    const observer = new IntersectionObserver(([e]) => {
+      const id = ++version;
+      if (!e.isIntersecting) {
+        dispose?.();
+        dispose = undefined;
+        return;
+      }
+      import("./model")
+        .then(({ mount }) => {
+          if (id !== version) return;
+          dispose = mount(c, kind, state.current);
+          setReady(true);
+          setFailed(false);
+        })
+        .catch(() => {
+          if (id === version) {
+            setReady(false);
+            setFailed(true);
+          }
+        });
+    });
+    observer.observe(c);
+    return () => {
+      version++;
+      observer.disconnect();
+      dispose?.();
+    };
+  }, [kind]);
+  return (
+    <div className="mdView">
+      {!ready && (
+        <svg viewBox="0 0 800 800" aria-label={names[kind]} role="img">
+          <image
+            href={"/products/" + ids[kind] + ".webp"}
+            width="800"
+            height="800"
+          />
+        </svg>
+      )}
+      {failed && (
+        <small className="mdFallback">Static preview · WebGL unavailable</small>
+      )}
+      <canvas
+        ref={ref}
+        tabIndex={failed ? -1 : 0}
+        aria-label={
+          names[kind] + ", drag or use left and right arrows to rotate"
+        }
+      />
+    </div>
+  );
+}
+export function Hero() {
+  const [color, paint] = useState("Cream"),
+    [pose, act] = useState(0);
+  return (
+    <section className="mdHero">
+      <div className="mdIntro">
+        <small>Pollen Robotics / Walking robot</small>
+        <h1>Microduck</h1>
+        <p>
+          A 25 cm robot with a grip on your socks. Try a kick, a pair of skates
+          or a whole new gait.
+        </p>
+        <div className="mdLinks">
+          <a
+            className="mdBuy"
+            href="https://store.pollen-robotics.com/collections/microduck"
+          >
+            Visit store · $399
+          </a>
+          <a href="#directory">Explore projects</a>
+        </div>
+      </div>
+      <div className="mdStage">
+        <Viewer
+          kind={0}
+          color={colors[color as keyof typeof colors]}
+          pose={pose}
+        />
+        <small>Drag or use arrow keys · 3D illustration</small>
+      </div>
+      <div className="mdDeck">
+        <div className="mdSwatch">
+          {Object.entries(colors).map(([n, v]) => (
+            <button
+              key={n}
+              title={n}
+              aria-label={n}
+              aria-pressed={n === color}
+              style={{ background: v }}
+              onClick={() => paint(n)}
+            />
+          ))}
+          <small aria-live="polite">{color}</small>
+        </div>
+        <div className="mdTricks">
+          {tricks.map((n, i) => (
+            <button
+              key={n}
+              aria-pressed={pose === i}
+              onClick={() => act(i === pose ? 0 : i)}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+export function Family() {
+  return (
+    <div className="mdGrid">
+      {names.slice(1).map((name, i) => (
+        <article key={name} className="mdRobot">
+          <Viewer kind={i + 1} />
+          <h3>
+            <a href={"/products/" + ids[i + 1]}>{name}</a>
+          </h3>
+          <a href={"/catalog?device=" + ids[i + 1]}>Filter catalog</a>
+        </article>
+      ))}
+    </div>
+  );
+}
+export type Resource = {
+  repo: string;
+  stars: number;
+  license: string;
+  group: string;
+  url: string;
+  summary: string;
+  href: string;
+};
+const groups = {
+  All: "All",
+  Official: "Official Stack",
+  DIY: "DIY Replicas",
+  RL: "RL & Simulators",
+  Agents: "Agent & LLM Control",
+  Guides: "Tutorials & Lists",
+};
+export function Directory({ rows }: { rows: Resource[] }) {
+  const [filter, select] = useState("All"),
+    [q, search] = useState("");
+  const list = rows.filter(
+    (r) =>
+      (filter === "All" || r.group === filter) &&
+      (r.repo + " " + r.summary + " " + r.license)
+        .toLowerCase()
+        .includes(q.trim().toLowerCase()),
+  );
+  return (
+    <>
+      <div className="mdFilters">
+        {Object.entries(groups).map(([k, v]) => (
+          <button key={k} aria-pressed={filter === k} onClick={() => select(k)}>
+            {v}
+          </button>
+        ))}
+      </div>
+      <div className="mdSearch">
+        <input
+          type="search"
+          placeholder="Search projects or licenses"
+          aria-label="Search projects or licenses"
+          value={q}
+          onChange={(e) => search(e.target.value)}
+        />
+        <small aria-live="polite">{list.length} results</small>
+      </div>
+      <div className="mdGrid">
+        {list.map((r) => (
+          <article key={r.repo}>
+            <small>
+              {r.stars.toLocaleString("en-US")} stars ·{" "}
+              {["Unverified", "See repository"].includes(r.license)
+                ? "Check license"
+                : r.license}
+            </small>
+            <h3>
+              <a href={r.url}>{r.repo}</a>
+            </h3>
+            <p>{r.summary}</p>
+            <a href={r.href}>ShipAtoms guide</a>
+          </article>
+        ))}
+      </div>
+      {!list.length && (
+        <button
+          onClick={() => {
+            search("");
+            select("All");
+          }}
+        >
+          Clear filters
+        </button>
+      )}
+    </>
+  );
+}

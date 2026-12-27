@@ -9335,5 +9335,309 @@
    "M5Stack"
   ],
   "summary": "A printed walking base that turns the K151 head servo into a drive for four Jansen legs."
+ },
+ {
+  "slug": "pollen-robotics--microduck",
+  "repo": "pollen-robotics/microduck",
+  "url": "https://github.com/pollen-robotics/microduck",
+  "stars": 14724,
+  "license": "Apache-2.0",
+  "name": "microduck",
+  "summary": "Control the robot with the SDK and inspect the onboard stack.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "Official"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "luwudynamics--xgoduck_hardware",
+  "repo": "LuwuDynamics/xgoduck_hardware",
+  "url": "https://github.com/LuwuDynamics/xgoduck_hardware",
+  "stars": 2279,
+  "license": "Unverified",
+  "name": "xgoduck_hardware",
+  "summary": "Print an Arduino UNO Q biped with 15 servos.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "xgo-duck"
+ },
+ {
+  "slug": "ai-fange--microduck-build-tutorial",
+  "repo": "AI-FanGe/Microduck-build-tutorial",
+  "url": "https://github.com/AI-FanGe/Microduck-build-tutorial",
+  "stars": 2038,
+  "license": "MIT",
+  "name": "Microduck-build-tutorial",
+  "summary": "Follow a compact biped build from hardware to reinforcement learning.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "Guides"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "fanhao375--microduck-replica",
+  "repo": "fanhao375/microduck-replica",
+  "url": "https://github.com/fanhao375/microduck-replica",
+  "stars": 2029,
+  "license": "Unverified",
+  "name": "microduck-replica",
+  "summary": "Pair Feetech HD-1910 servos with Studio web control, PCB files and a training platform.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "fanhao375--microduck-replica-cad",
+  "repo": "fanhao375/microduck-replica-cad",
+  "url": "https://github.com/fanhao375/microduck-replica-cad",
+  "stars": 271,
+  "license": "Unverified",
+  "name": "microduck-replica-cad",
+  "summary": "Edit the SolidWorks model and follow the 21-page assembly manual.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "kissqy--microduck-kissqy",
+  "repo": "kissqy/Microduck-kissqy",
+  "url": "https://github.com/kissqy/Microduck-kissqy",
+  "stars": 687,
+  "license": "Unverified",
+  "name": "Microduck-kissqy",
+  "summary": "Study one-legged balance with a custom HAT, IMU and HD-1910 servos.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "animan-ai--duckbuddy",
+  "repo": "Animan-AI/DuckBuddy",
+  "url": "https://github.com/Animan-AI/DuckBuddy",
+  "stars": 116,
+  "license": "Apache-2.0",
+  "name": "DuckBuddy",
+  "summary": "Build a 25 cm duck with Orange Pi Zero 3W, 15 Feetech servos and dual-mic offline voice.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "7757--fanduck",
+  "repo": "7757/fanduck",
+  "url": "https://github.com/7757/fanduck",
+  "stars": 99,
+  "license": "Unverified",
+  "name": "fanduck",
+  "summary": "Compare the completed build with its parts list, print files, PCB and 3D workbench.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "cannycat17--rdk-x5-microduck",
+  "repo": "CanNyCat17/rdk-x5-microduck",
+  "url": "https://github.com/CanNyCat17/rdk-x5-microduck",
+  "stars": 65,
+  "license": "Apache-2.0",
+  "name": "rdk-x5-microduck",
+  "summary": "Simulate the D-Robotics RDK X5 replica in MuJoCo.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "axsystemshq--kryakva",
+  "repo": "axsystemshq/kryakva",
+  "url": "https://github.com/axsystemshq/kryakva",
+  "stars": 42,
+  "license": "Unverified",
+  "name": "kryakva",
+  "summary": "Match CAD and print profiles to a parts list and trained policies.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "jlckfb--easyduck",
+  "repo": "jlckfb/easyduck",
+  "url": "https://github.com/jlckfb/easyduck",
+  "stars": 39,
+  "license": "Apache-2.0",
+  "name": "easyduck",
+  "summary": "Explore an open biped derived from XGO-Duck.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "xgo-duck"
+ },
+ {
+  "slug": "zhuoligetu123--microduck-hd1910m",
+  "repo": "zhuoligetu123/microduck-hd1910m",
+  "url": "https://github.com/zhuoligetu123/microduck-hd1910m",
+  "stars": 38,
+  "license": "Unverified",
+  "name": "microduck-hd1910m",
+  "summary": "Connect a Radxa ZERO 3W to 15 HD1910M servos and a BNO08x with a Rust backend.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "aibobomaker--microduck-boboredesign",
+  "repo": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+  "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign",
+  "stars": 37,
+  "license": "Unverified",
+  "name": "MicroDuck-BoBoRedesign",
+  "summary": "Inspect a printable redesign of Microduck.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "saberongo--open-microduck",
+  "repo": "SaberOnGo/open-microduck",
+  "url": "https://github.com/SaberOnGo/open-microduck",
+  "stars": 37,
+  "license": "Unverified",
+  "name": "open-microduck",
+  "summary": "Study an independent reconstruction and its simulation transfer workflow.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-microduck"
+ },
+ {
+  "slug": "apirrone--open_duck_mini",
+  "repo": "apirrone/Open_Duck_Mini",
+  "url": "https://github.com/apirrone/Open_Duck_Mini",
+  "stars": 4952,
+  "license": "Apache-2.0",
+  "name": "Open_Duck_Mini",
+  "summary": "Build Antoine Pirrone’s open-hardware biped, the ancestor of Microduck.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "DIY"
+  ],
+  "pushed": "",
+  "robotArt": "open-duck-mini"
+ },
+ {
+  "slug": "pollen-robotics--reachy_mini",
+  "repo": "pollen-robotics/reachy_mini",
+  "url": "https://github.com/pollen-robotics/reachy_mini",
+  "stars": 1745,
+  "license": "Apache-2.0",
+  "name": "reachy_mini",
+  "summary": "Program Pollen’s desktop companion with its expressive twin antennas.",
+  "category": "Robotics",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "groups": [
+   "Microduck",
+   "Official"
+  ],
+  "pushed": "",
+  "robotArt": "pollen-robotics-reachy-mini"
  }
 ]

@@ -25,7 +25,7 @@ export default function Home() {
       <Schema path="/" />
       <Hero />
       <div className="wrap">
-        <section className="shelf" id="projects"><a href="/catalog">Explore the unified catalog</a>
+        <section className="shelf" id="projects"><a href="/catalog">Explore the unified catalog</a> · <a href="/microduck">Play with Microduck in 3D</a>
           <div className="shelftop">
             <h2>
               Project library <small>{all.length}</small>

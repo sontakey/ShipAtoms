@@ -1859,3 +1859,34 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
 .uCard p{font-size:15px;margin:0}
 .uToggle{display:none}
 @media(max-width:740px){.uLayout{display:block}.uLayout aside{display:none}.uLayout aside.visibleFilters{display:block}.uToggle{display:block;width:100%;margin-bottom:14px}.unified{padding-block:22px}.uLinks{gap:6px}.uLinks a,.unified button{padding:9px 10px}.uBar input{width:100px}.uLayout select{font-size:16px}}
+
+/* Keep the robot collection recognizable across catalog and product routes. */
+.duckArt {
+  position: relative;
+  isolation: isolate;
+  overflow-wrap: anywhere;
+}
+.duckArt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url(/images/microduck/microduck-ecosystem-bg.webp) center / cover;
+  opacity: .095;
+  pointer-events: none;
+}
+.bc-hero.duckArt {
+  padding: clamp(18px, 3vw, 44px);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+}
+.bc-hero.duckArt::before {
+  background-image: url(/images/microduck/microduck-hero-bg.webp);
+  opacity: .14;
+}
+.duckArt img { filter: drop-shadow(0 8px 6px #1435221f); }
+@media (prefers-reduced-motion: no-preference) and (hover:hover) {
+  a.duckArt { transition: transform .21s ease-out, box-shadow .21s; }
+  a.duckArt:hover { transform: translateY(-2px); box-shadow: 0 5px 20px #15803d20; }
+}

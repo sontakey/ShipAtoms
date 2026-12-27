@@ -49,7 +49,9 @@ export function digest(full: boolean) {
       base +
       "/api/context/[slug]",
     ...pages
-      .filter((p) => p.section === "collections" || p.section === "hacker-tools")
+      .filter(
+        (p) => p.section === "collections" || p.section === "hacker-tools",
+      )
       .map((p) => "- " + p.name + ": " + base + p.href),
     "- Hardware specifications and comparison: " + base + "/products",
     "- Software and firmware by compatible board: " + base + "/software",
@@ -64,6 +66,10 @@ export function digest(full: boolean) {
   ];
   for (const k of mapSections) {
     if (k === "projects" && !full) {
+      for (const p of projects.filter(
+        (p) => p.robotArt && !software.some((s) => s.projectSlug === p.slug),
+      ))
+        lines.push("- [" + p.repo + "](" + base + "/projects/" + p.slug + ")");
       lines.push("", "## Software with project guides");
       for (const repo of software.filter((item) => item.projectSlug))
         lines.push(
@@ -238,7 +244,7 @@ export function digest(full: boolean) {
           ...profile.limitations,
           ...profile.faqs.map((f) => f.q + " " + f.a),
         );
-      if (project)
+      if (project && sources[project.slug])
         lines.push(
           [
             project.repo,
@@ -277,9 +283,14 @@ export function digest(full: boolean) {
   lines.push(
     "",
     "## Public catalog downloads",
-    ...["unified.json","unified.csv","products.json", "products.csv", "software.json", "software.csv"].map(
-      (file) => "- [" + file + "](" + base + "/data/" + file + ")",
-    ),
+    ...[
+      "unified.json",
+      "unified.csv",
+      "products.json",
+      "products.csv",
+      "software.json",
+      "software.csv",
+    ].map((file) => "- [" + file + "](" + base + "/data/" + file + ")"),
     ...endpoints.map(
       (f) =>
         "- [" + f + "](" + base + "/api/data/" + f + ") · Repository metadata",

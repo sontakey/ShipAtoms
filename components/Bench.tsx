@@ -82,7 +82,8 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
       <nav>
         <a href="/">Home</a> / {title}
       </nav>
-      <h1>{title}</h1><a href="/catalog">Search the unified catalog</a>
+      <h1>{title}</h1>
+      <a href="/catalog">Search the unified catalog</a>
       {hardware ? (
         <p>
           A curated catalog of {products.length} popular hackable boards and
@@ -183,7 +184,9 @@ export function ProductPage({ p }: { p: Product }) {
       <nav>
         <a href="/">Home</a> / <a href="/products">Products</a> / {p.name}
       </nav>
-      <div className="bc-hero">
+      <div
+        className={p.collection === "microduck" ? "bc-hero duckArt" : "bc-hero"}
+      >
         <div>
           <small>
             {platform ? (
@@ -196,10 +199,15 @@ export function ProductPage({ p }: { p: Product }) {
           <h1>{p.name}</h1>
           <p>{p.summary}</p>
           <div className="pills">
+            {p.collection === "microduck" && (
+              <a href="/microduck">Microduck in 3D</a>
+            )}
             <a href={p.officialUrl}>
               {p.officialUrl.startsWith("https://shop.m5stack.com/")
                 ? "Buy from M5Stack"
-                : "Board reference"}
+                : p.collection === "microduck"
+                  ? "Robot reference"
+                  : "Board reference"}
             </a>
             {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
             {p.docsUrl !== p.officialUrl && (
@@ -214,8 +222,12 @@ export function ProductPage({ p }: { p: Product }) {
               <a href={p.schematicUrl}>Schematic</a>
             )}
             {p.memorySource && <a href={p.memorySource}>Memory reference</a>}
-            {p.setupUrl && <a href={p.setupUrl}>Setup reference</a>}
-            <a href={"/products?compare=" + p.slug}>Compare board</a>
+            {p.setupUrl && p.setupUrl !== p.officialUrl && (
+              <a href={p.setupUrl}>Setup reference</a>
+            )}
+            <a href={"/products?compare=" + p.slug}>
+              Compare {p.collection === "microduck" ? "robots" : "board"}
+            </a>
           </div>
         </div>
         <figure>
@@ -227,17 +239,32 @@ export function ProductPage({ p }: { p: Product }) {
             fetchPriority="high"
           />
           <figcaption>
-            <a href={im.sourceUrl}>{im.author}</a> ·{" "}
+            <a
+              href={p.collection === "microduck" ? "/microduck" : im.sourceUrl}
+            >
+              {im.author}
+            </a>{" "}
+            ·{" "}
             {im.licenseUrl ? (
               <a href={im.licenseUrl}>{im.license}</a>
             ) : (
               im.license
             )}{" "}
-            · WebP conversion
+            {p.collection !== "microduck" && "· WebP conversion"}
           </figcaption>
         </figure>
       </div>
-      <Purchase boards={[p]} />
+      {p.collection === "microduck" ? (
+        p.slug === "pollen-robotics-microduck" && (
+          <div className="pills">
+            <a href="https://store.pollen-robotics.com/collections/microduck">
+              Pollen Robotics store · $399 introductory price
+            </a>
+          </div>
+        )
+      ) : (
+        <Purchase boards={[p]} />
+      )}
       <h2>Specifications</h2>
       <p>
         {p.referenceNote ||
@@ -245,19 +272,26 @@ export function ProductPage({ p }: { p: Product }) {
       </p>
       <table>
         <tbody>
-          {Object.values(specs).map((k, i) => (
-            <tr key={k}>
-              <th>{k}</th>
-              <td>{values(p)[i]}</td>
-            </tr>
-          ))}
+          {Object.values(specs).map(
+            (k, i) =>
+              values(p)[i] !== "Unverified" && (
+                <tr key={k}>
+                  <th>{k}</th>
+                  <td>{values(p)[i]}</td>
+                </tr>
+              ),
+          )}
         </tbody>
       </table>
       <h2>Vibe coding notes</h2>
       <p>{p.vibeCodingNotes}</p>
       <p>{p.knownGotchas}</p>
       <Cards
-        title="Software and firmware"
+        title={
+          p.collection === "microduck"
+            ? "Related repositories and guides"
+            : "Software and firmware"
+        }
         items={software
           .filter((s) => p.compatibleSoftware.includes(s.slug))
           .map(repoCard)}
@@ -304,8 +338,9 @@ export function RepoPage({ s }: { s: Repo }) {
             name: s.repo,
             codeRepository: s.url,
             description: s.description,
-            programmingLanguage: s.language,
-            dateModified: s.pushedAt,
+            programmingLanguage:
+              s.language === "Unverified" ? undefined : s.language,
+            dateModified: s.pushedAt || undefined,
             ...(!["Not stated", "See repository"].includes(s.license)
               ? { license: "https://spdx.org/licenses/" + s.license + ".html" }
               : {}),
@@ -333,10 +368,10 @@ export function RepoPage({ s }: { s: Repo }) {
         <tbody>
           {Object.entries({
             Stars: s.stars,
-            Forks: s.forks,
+            Forks: s.forks ?? "Unverified",
             Language: s.language,
             License: s.license,
-            "Last push": s.pushedAt.slice(0, 10),
+            "Last push": s.pushedAt.slice(0, 10) || "Unverified",
             Topics: s.topics.join(", ") || "None listed",
           }).map(([k, v]) => (
             <tr key={k}>
@@ -386,13 +421,14 @@ export function RepoPage({ s }: { s: Repo }) {
       />
       {boards.length > 0 && (
         <Links
-          ids={[...new Set([
-            ...Object.keys(sdkByProject).filter((id) => sdkByProject[id] === s.slug),
-            ...boards.flatMap((b) => b.relatedProjects),
-          ])].slice(
-            0,
-            5,
-          )}
+          ids={[
+            ...new Set([
+              ...Object.keys(sdkByProject).filter(
+                (id) => sdkByProject[id] === s.slug,
+              ),
+              ...boards.flatMap((b) => b.relatedProjects),
+            ]),
+          ].slice(0, 5)}
         />
       )}
     </div>

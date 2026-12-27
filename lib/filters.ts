@@ -50,6 +50,14 @@ export function match(x: Item, s: State, skip?: Key) {
 }
 export const hubs = [
   {
+    slug: "microduck",
+    name: "Microduck & open-source bipeds",
+    filter: { topic: "microduck" },
+    summary: "Explore walking robots, desktop companions and community builds.",
+    guide:
+      "Start in simulation, compare the open hardware designs and check servo mappings before transferring a policy.",
+  },
+  {
     slug: "stackchan",
     name: "StackChan",
     filter: { device: "m5stack-stackchan" },

@@ -11,6 +11,7 @@ const hashes = new Set(),
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 assert(boards.length >= 118 && repos.length >= 162);
 const domains = {
+  "Pollen Robotics": "pollen-robotics.com",
   Espressif: "espressif.com",
   "Ai-Thinker": "ai-thinker.com",
   Waveshare: "waveshare.com",
@@ -29,7 +30,13 @@ const domains = {
   NVIDIA: "nvidia.com",
   "Orange Pi": "orangepi.org",
 };
-const githubOwners = { Espressif: "espressif", LILYGO: "xinyuan-lilygo" };
+const githubOwners = {
+  "Pollen Robotics": "pollen-robotics",
+  "Antoine Pirrone": "apirrone",
+  "Luwu Dynamics": "luwudynamics",
+  Espressif: "espressif",
+  LILYGO: "xinyuan-lilygo",
+};
 function manufacturer(p) {
   const url = new URL(p.officialUrl);
   const domain = domains[p.brand];
