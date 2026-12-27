@@ -1,3 +1,5 @@
+import { LogDetail } from "@/components/BuildLogs";
+import { logs } from "@/lib/build-logs";
 import { Connections } from "@/components/Connections";
 import { Spotlight } from "@/components/Spotlight";
 import { Platforms } from "@/components/Platforms";
@@ -40,6 +42,11 @@ export default async function Page({ params }: Props) {
   const { section, slug } = await params,
     path = "/" + section + "/" + slug;
   if (!index.has(path)) notFound();
+  if (section === "build-logs") {
+    const log = logs.find((item) => item.slug === slug);
+    if (!log) notFound();
+    return <LogDetail log={log} />;
+  }
   if (section === "platforms") return <Platforms slug={slug} />;
   if (section === "sitemap-html") {
     const n = Number(slug);

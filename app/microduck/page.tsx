@@ -420,6 +420,7 @@ export default function Page() {
       <section id="faq">
         <small>06 / Field notes</small>
         <SectionHeading>Before you start</SectionHeading>
+        <a href="/projects/pollen-robotics--microduck#build-logs">Read Microduck build logs</a>
         {faq.map(([q, a]) => (
           <details key={q}>
             <summary>{q}</summary>

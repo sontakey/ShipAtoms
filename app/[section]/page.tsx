@@ -1,3 +1,4 @@
+import { LogIndex } from "@/components/BuildLogs";
 import { SectionHeading, LearningCTA, Panel } from "@/components/LibraryKit";
 import { LinkSection, SectionNav } from "@/components/PageKit";
 import { Scene } from "@/components/Scene";
@@ -88,6 +89,7 @@ export default async function Page({ params }: Props) {
       description: sections[s][1],
     },
   ];
+  if (s === "build-logs") return <CollectionPage path={path}><LogIndex /><Schema path={path} objects={objects} /></CollectionPage>;
   if (s === "directory")
     for (const [name, slug] of [
       ["ESP32 projects", "esp32-projects"],

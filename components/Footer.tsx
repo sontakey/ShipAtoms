@@ -24,6 +24,7 @@ const groups = [
     title: "Tools",
     icon: "chip",
     links: [
+      ["Build logs", "/build-logs"],
       ["AI hardware trends", "/trends"],
       ["ShipAtoms MCP", "/mcp"],
       ["Pinouts & wiring", "/pinouts"],
