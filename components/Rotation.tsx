@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { dailyWindow } from "@/lib/signals.mjs";
 import { sorts } from "@/lib/ranking";
 import type { Card } from "@/lib/catalog";
+import { Scene } from "./Scene";
 import { Cards } from "./Cards";
 import "./rotation.css";
 type Featured = {
@@ -42,6 +43,7 @@ export function Rotation({
         {/* Replace each changed slot in place, including its variable-width text nodes. */}
         {visible.map((p, slot) => (
           <article key={slot + p.href}>
+            <Scene variant="backdrop" art={["projects","software","trends","research"][slot % 4]} />
             <a className="spotName" href={p.href} title={p.name}>
               {p.name}
             </a>

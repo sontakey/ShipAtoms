@@ -125,6 +125,20 @@ try {
   for (const path of [
     "/",
     "/directory",
+    "/authors/adafruit",
+    "/projects/1technophile--openmqttgateway",
+    "/catalog",
+    "/products",
+    "/esp32-build-planner",
+    "/tools",
+    "/data",
+    "/badges",
+    "/guides",
+    "/guides/code-first-eda",
+    "/glossary/bits-to-atoms",
+    "/directory/board",
+    "/tools/esp32-pinout",
+    "/newsletter/archive",
     "/research/hwe-bench",
     "/platforms/arduino",
     "/blog/agent-native-hardware",
@@ -151,6 +165,75 @@ try {
     for (const width of [390, 1440]) {
       await audit.setViewportSize({ width, height: 900 });
       await audit.evaluate(() => document.fonts.ready);
+      const issues = await audit.evaluate(() => {
+        const issues = [];
+        const title = document.querySelector("h1 .scene-banner");
+        if (title) {
+          const rect = title.getBoundingClientRect();
+          // The background can bleed beyond the frame. Measure the actual text.
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          const text = range.getBoundingClientRect();
+          if (
+            rect.width < Math.min(270, innerWidth * 0.7) ||
+            text.left < rect.left - 1 ||
+            text.right > rect.right + 1 ||
+            text.bottom > rect.bottom + 1 ||
+            text.top < rect.top - 1
+          )
+            issues.push(
+              "clipped or compressed title " + rect.width + "x" + rect.height,
+            );
+          if (getComputedStyle(title, "::before").backgroundImage === "none")
+            issues.push("missing banner art");
+        }
+        const intro = document.querySelector(".mapTitle p, .hubIntro p");
+        if (
+          title &&
+          intro &&
+          intro.getBoundingClientRect().top <
+            title.getBoundingClientRect().bottom
+        )
+          issues.push("intro sits beside title");
+        if (
+          document.querySelector(
+            '.pf-grid img[src$=".svg"],.journal-card picture.plate,.journal-lead picture.plate',
+          )
+        )
+          issues.push("legacy illustration");
+        if (document.querySelector(".rotationGrid article:not(:has(.scene))"))
+          issues.push("missing spotlight art");
+        return issues;
+      });
+      errors.push(
+        ...issues.map((issue) => path + " at " + width + " " + issue),
+      );
+      if (process.env.SCENE_SHOTS) {
+        await audit.evaluate(() => window.scrollTo(0, 0));
+        await audit.waitForTimeout(230);
+        const name = path.slice(1).replaceAll("/", "-") || "home";
+        const shot = async (label) =>
+          audit.screenshot({
+            path: process.env.SCENE_SHOTS + "/" + label + "-" + width + ".png",
+          });
+        await shot(name);
+        const section = {
+          "/": ".scene-shelf",
+          "/platforms": ".pf-grid",
+          "/blog": ".journal-grid",
+          "/directory": ".cards",
+        }[path];
+        if (section && (await audit.locator(section).count())) {
+          await audit
+            .locator(section)
+            .first()
+            .evaluate((e) =>
+              scrollTo(0, e.getBoundingClientRect().top + scrollY - 70),
+            );
+          await audit.waitForTimeout(450);
+          await shot(name + "-cards");
+        }
+      }
       const overflow = await audit.evaluate(
         () => document.documentElement.scrollWidth - innerWidth,
       );

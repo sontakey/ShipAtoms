@@ -154,7 +154,6 @@ dialog .scene-capture {
 }
 @keyframes settle {
   from {
-    opacity: 0.72;
     transform: translateY(5px) scale(0.993);
   }
 }
@@ -248,13 +247,22 @@ dialog .scene-capture {
 }
 .journal :is(.journal-lead, .journal-card) > .scene-frame {
   margin: 0;
-  padding: clamp(10px, 1.3vw, 20px);
-  aspect-ratio: auto;
+  aspect-ratio: 1.9;
 }
-.journal .scene-frame picture.plate img {
-  border-radius: 6px;
-  height: 100%;
-  object-fit: contain;
+.journal .journal-card > .scene-frame {
+  border-radius: 0;
+}
+.journal .scene-frame[data-visible]::before {
+  background-position: right bottom;
+  opacity: 1;
+}
+.journal .scene-frame[data-art^="featured-"]::before {
+  background-position: 76% center;
+}
+@media (min-width: 1021px) {
+  .journal .featured > .journal-card:first-child > .scene-frame {
+    aspect-ratio: auto;
+  }
 }
 
 .media:not(:has(.scene)),
@@ -296,6 +304,9 @@ dialog .scene-capture {
   );
 }
 .scene-shelf {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   isolation: isolate;
   position: relative;
   padding: clamp(18px, 3vw, 40px);
@@ -307,6 +318,9 @@ dialog .scene-capture {
   z-index: -1;
   border: 1px solid var(--line);
 }
+.scene-shelf > h2 {
+  max-width: 68%;
+}
 .scene-shelf > a {
   background: var(--panel);
   padding: 10px 16px;
@@ -314,6 +328,18 @@ dialog .scene-capture {
 }
 .scene-shelf .scene-backdrop::before {
   opacity: 0.85;
+}
+.rotationGrid article > .scene-backdrop {
+  z-index: -1;
+  opacity: 0.62;
+  mask-image: linear-gradient(110deg, transparent 5%, #0003 48%, #000 91%);
+}
+@media (max-width: 640px) {
+  .scene-shelf .scene-backdrop[data-visible]::before {
+    max-width: 48%;
+    background-size: auto 72%;
+    background-position: 83% center;
+  }
 }
 @media (max-width: 640px) {
   .scene-banner[data-visible]::before,
@@ -386,7 +412,8 @@ dialog .scene-capture {
 }
 .pf-grid > a > .scene-frame,
 .shelf a[href^="/platforms/"] > .scene-frame {
-  margin: 0 0 16px;
+  margin: -22px -22px 20px;
+  border-radius: 0;
 }
 .shelf a[href^="/platforms/"] > .scene-frame {
   margin: 0;
@@ -458,5 +485,5 @@ main .scene-frame > img[src^="/platforms/"][src$=".svg"] {
   mask-image: linear-gradient(90deg, transparent, #000 55%);
 }
 .subscribe[data-source] > .scene-backdrop[data-visible]::before {
-  opacity: .72;
+  opacity: 0.72;
 }

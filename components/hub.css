@@ -39,9 +39,7 @@
 .hub .hubIntro {
   padding: 44px 0 32px;
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  align-items: end;
-  gap: 26px;
+  grid-template-columns: minmax(0, 1fr);
 }
 .hub h1 {
   font-size: clamp(42px, 5.1vw, 78px);

@@ -95,21 +95,7 @@ export default async function Page({ params }: Props) {
             <a href="/esp32-build-planner">Plan an ESP32 build</a>
           </div>
         )}
-        {section === "directory" && (
-          <img
-            className="wide"
-            alt={slug + " phosphor illustration"}
-            src={
-              "/" +
-              (slug === "board"
-                ? "silicon"
-                : slug === "fab"
-                  ? "layers"
-                  : "body") +
-              ".webp"
-            }
-          />
-        )}
+
         <>
           <Spotlight items={items} />
           <Finder items={items} priorityRow={section !== "directory"} />

@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { Spotlight } from "@/components/Spotlight";
 import { furtherReading } from "@/lib";
 import { Features } from "@/components/Features";
@@ -95,19 +96,10 @@ export default async function Page({ params }: Props) {
         {s === "directory" && (
           <div className="pillars">
             {topics.map((t, i) => {
-              const art = ["silicon", "body", "layers"][i];
+              const art = ["devices", "projects", "manufacturing"][i];
               return (
                 <a key={t} href={"/directory/" + t}>
-                  <picture>
-                    <source type="image/avif" srcSet={"/" + art + ".avif"} />
-                    <img
-                      width={1120}
-                      height={660}
-                      fetchPriority="low"
-                      src={"/" + art + ".webp"}
-                      alt=""
-                    />
-                  </picture>
+                  <Scene variant="tile" art={art} eager />
                   <span>
                     {t} <Arrow />
                   </span>
@@ -203,19 +195,7 @@ export default async function Page({ params }: Props) {
         )}
         {s === "about" && (
           <div className="reading">
-            <picture className="plate">
-              <source
-                media="(max-width:880px)"
-                type="image/avif"
-                srcSet="/silicon.avif"
-              />
-              <img
-                className="wide"
-                fetchPriority="high"
-                src="/silicon.webp"
-                alt="ShipAtoms board illustration"
-              />
-            </picture>
+
             <section id="method">
               <h2>How we count projects</h2>
               <p>

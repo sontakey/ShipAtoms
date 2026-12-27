@@ -22,7 +22,7 @@ async function article(params: Props["params"]) {
 export async function generateMetadata({ params }: Props) {
   const p = await article(params);
   const info = pageInfo(p.href);
-  const images = [{ url: base + p.hero, width: 1200, height: 630, alt: p.alt }];
+  const images = [{ url: base + p.hero, alt: "ShipAtoms voxel illustration" }];
   return {
     ...info,
     title: p.title,
@@ -246,32 +246,7 @@ export default async function Page({ params }: Props) {
               · <a href={p.md}>Markdown ↓</a>
             </div>
           </div>
-          <Scene variant="frame" eager art="featured-blog"><picture className="plate">
-            <source
-              type="image/avif"
-              media="(max-width: 880px)"
-              srcSet={p.hero.replace(".webp", ".avif")}
-            />
-            <img
-              src={p.hero}
-              srcSet={[480, 800, 1200]
-                .map(
-                  (w) =>
-                    (w === 1200
-                      ? p.hero
-                      : p.hero.replace(".webp", "-" + w + ".webp")) +
-                    " " +
-                    w +
-                    "w",
-                )
-                .join(",")}
-              sizes="(max-width: 680px) 90vw, (max-width: 1020px) 70vw, 640px"
-              alt={p.alt}
-              width="1200"
-              height="630"
-              fetchPriority="high"
-            />
-          </picture></Scene>
+          <Scene variant="frame" eager art={p.art} />
         </div>
         <div className="journal-body">
           <aside className="journal-rail">

@@ -33,6 +33,9 @@
   gap: 10px;
 }
 .rotation article {
+  position: relative;
+  isolation: isolate;
+  border-radius: 10px;
   border: 1px solid var(--line);
   border-top: 2px solid var(--green);
   background: var(--panel);

@@ -506,7 +506,7 @@ html[data-theme] .calculator .fabrows .caution,
   height: 100%;
   object-fit: cover;
 }
-.visual > span {
+.visual > span:not(.scene) {
   position: absolute;
   left: 14px;
   top: 14px;

@@ -11,7 +11,6 @@
 .planner .eyebrow {
   font-size: 11px;
 }
-.bp-intro,
 .bp-summary {
   display: flex;
   justify-content: space-between;
@@ -35,7 +34,8 @@
   font-size: 18px;
 }
 .bp-intro form {
-  width: min(40%, 460px);
+  width: min(100%, 550px);
+  margin-top: 18px;
   flex: none;
 }
 .bp-intro label,

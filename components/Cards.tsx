@@ -23,14 +23,16 @@ export function Cards({
                 art={sceneFor(c.href + " " + c.tag, i)}
                 eager={priority}
               />
-              <img
-                width={460}
-                height={250}
-                loading={priority ? "eager" : "lazy"}
-                fetchPriority={priority ? "high" : undefined}
-                src={c.img}
-                alt={c.name + " preview"}
-              />
+              {!/^\/(silicon|body|layers|insert)\.webp$/.test(c.img) && (
+                <img
+                  width={460}
+                  height={250}
+                  loading={priority ? "eager" : "lazy"}
+                  fetchPriority={priority ? "high" : undefined}
+                  src={c.img}
+                  alt={c.name + " preview"}
+                />
+              )}
               {c.atom && <small className="ready">◆ Atom-Ready</small>}
             </div>
             <div className="caption">

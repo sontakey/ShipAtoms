@@ -315,41 +315,6 @@ export function Article({ r }: { r: Resource }) {
           })}
         </div>
       )}
-      {r.section === "glossary" && (
-        <div className="schematic">
-          <picture className="plate">
-            <source
-              media="(max-width:880px)"
-              type="image/avif"
-              srcSet={"/" + r.art + ".avif"}
-            />
-            <img
-              width={1120}
-              height={660}
-              loading="eager"
-              fetchPriority="high"
-              alt=""
-              src={"/" + r.art + ".webp"}
-            />
-          </picture>
-          <small>FIG. 01 / {r.slug.replaceAll("-", " ")}</small>
-        </div>
-      )}
-      {guide && (
-        <picture className="plate">
-          <source
-            media="(max-width:880px)"
-            type="image/avif"
-            srcSet={"/" + r.art + ".avif"}
-          />
-          <img
-            className="wide"
-            fetchPriority="high"
-            src={"/" + r.art + ".webp"}
-            alt="ShipAtoms circuit board illustration"
-          />
-        </picture>
-      )}
       <section id="reference">
         <h2>
           {compare

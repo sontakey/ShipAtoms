@@ -1,4 +1,4 @@
-import { Scene } from "./Scene";
+import { PlatformArt } from "./PlatformArt";
 import { platforms } from "@/lib/platforms";
 import { platformsFor } from "@/lib/membership";
 import { projects } from "@/lib/catalog";
@@ -23,17 +23,9 @@ export function PlatformShelf() {
         </a>
       </div>
       <div className={styles.grid}>
-        {platforms.map((p) => (
+        {platforms.map((p, i) => (
           <a key={p.slug} className={styles.item} href={"/platforms/" + p.slug}>
-            <Scene variant="frame" art="platforms">
-              <img
-                width="600"
-                height="320"
-                loading="lazy"
-                src={"/platforms/" + p.slug + ".svg"}
-                alt=""
-              />
-            </Scene>
+            <PlatformArt platform={p} index={i} />
             <div>
               <small>
                 {projects.filter((x) => platformsFor(x).includes(p)).length}{" "}

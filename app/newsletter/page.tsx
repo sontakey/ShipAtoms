@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
 export const metadata = pageInfo("/newsletter");
@@ -5,7 +6,7 @@ export default function Page() {
   return (
     <section className="wrap notes">
       <small>WEEKLY NEWSLETTER / SHIPATOMS</small>
-      <h1>Field Notes</h1>
+      <h1><Scene eager variant="banner" art="newsletter">Field Notes</Scene></h1>
       <p>
         One hardware question each week, a handful of open projects and a test
         you can run at your bench.

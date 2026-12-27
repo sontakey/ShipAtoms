@@ -209,7 +209,7 @@ async function run(width, theme) {
       const lead = page
         .locator(p.slug ? ".journal-lead" : ".featured .journal-card")
         .first();
-      const image = await lead.locator("picture img").boundingBox();
+      const image = await lead.locator(":scope > .scene").boundingBox();
       const text = await lead.locator("div").first().boundingBox();
       assert.ok(
         image.x >= text.x + text.width - 1 && image.y < text.y + text.height,
@@ -242,7 +242,7 @@ async function run(width, theme) {
         site + path,
       );
       assert.equal(row.description, p.description);
-      assert.equal(row.hero, site + path + ".webp");
+      assert.ok(row.hero.startsWith(site + "/scenes/") && row.hero === article.image);
       assert.ok(faq.mainEntity.length >= 3 && faq.mainEntity.length <= 6);
       assert.ok(
         row.answer >= 40 && row.answer <= 60 && row.tables && row.refs >= 3,

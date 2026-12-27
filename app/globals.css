@@ -1406,7 +1406,7 @@ input::placeholder {
   align-items: center;
   gap: 16px;
 }
-.pillars a:has(img) {
+.pillars a:has(.scene) {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -1415,16 +1415,15 @@ input::placeholder {
   padding-right: 18px;
   color: var(--text);
 }
-.pillars picture {
+.pillars .scene {
   display: block;
   width: 46%;
   min-width: 0;
 }
-.pillars img {
+.pillars .scene {
   height: 84px;
-  width: 100%;
-  object-fit: cover;
-  background: #050505;
+  margin: 0;
+  border-radius: 0;
 }
 @media (hover: hover) and (pointer: fine){
 .pillars a:hover {
@@ -1675,12 +1674,12 @@ input::placeholder {
 }
 }
 @media (max-width: 920px) {
-  .pillars a:has(img) {
+  .pillars a:has(.scene) {
     min-width: 28%;
     padding-right: 7px;
     gap: 8px;
   }
-  .pillars img {
+  .pillars .scene {
     height: 62px;
   }
   header .gap-3 {
@@ -1697,13 +1696,13 @@ input::placeholder {
   .pillars {
     gap: 8px;
   }
-  .pillars a:has(img) {
+  .pillars a:has(.scene) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     text-align: center;
     padding: 0 0 10px;
   }
-  .pillars picture {
+  .pillars .scene {
     width: 100%;
   }
   .pillars a:last-child {

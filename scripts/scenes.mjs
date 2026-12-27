@@ -114,3 +114,5 @@ for (const [name, id] of Object.entries(scenes)) {
   }
 }
 await writeFile("app/scene-assets.css", rules.join("\n") + "\n");
+
+await writeFile("data/scene-files.json", JSON.stringify(scenes, null, 2) + "\n");

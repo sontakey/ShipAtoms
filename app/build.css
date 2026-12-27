@@ -343,17 +343,16 @@
   font-size: 15px;
 }
 .makers .mapTitle {
-  display: flex;
-  gap: 30px;
-  align-items: center;
+  display: block;
   padding: 24px 0;
 }
 .makers .mapTitle h1 {
   font-size: clamp(38px, 5vw, 68px);
   margin: 0;
 }
-.mapTitle p {
-  flex: 1;
+.creator > div:last-child {
+  min-width: 0;
+  width: 100%;
 }
 .atlas {
   padding: 16px;

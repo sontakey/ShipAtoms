@@ -1,3 +1,4 @@
+import { PlatformArt } from "./PlatformArt";
 import { Scene } from "@/components/Scene";
 import { products as devices } from "@/lib/bench";
 import { base } from "@/lib";
@@ -79,15 +80,7 @@ function Compare() {
       <div className="pf-grid">
         {platforms.map((p, i) => (
           <a key={p.slug} href={"/platforms/" + p.slug}>
-            <Scene variant="frame" art="platforms">
-              <img
-                loading={i < 3 ? "eager" : "lazy"}
-                width="600"
-                height="320"
-                src={"/platforms/" + p.slug + ".svg"}
-                alt=""
-              />
-            </Scene>
+            <PlatformArt platform={p} index={i} eager={i < 3} />
             <small>
               {p.boards.length} boards / {catalog(p).length} projects
             </small>
@@ -323,14 +316,7 @@ export function Platforms({ slug }: { slug?: string }) {
             )}
           </div>
         </div>
-        {item && (
-          <img
-            src={"/platforms/" + slug + ".svg"}
-            width="600"
-            height="320"
-            alt=""
-          />
-        )}
+
       </div>
       {item && guide ? (
         <>

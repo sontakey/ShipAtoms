@@ -1,3 +1,4 @@
+import { Scene } from "./Scene";
 import { insertRows } from "@/lib/spec";
 import { Arrow } from "./Arrow";
 import { resourceCards } from "@/lib";
@@ -121,6 +122,12 @@ export function Features({
           <div className="visual">
             {c.href === "/charts" ? (
               <DimensionPlot />
+            ) : tools ? (
+              <Scene
+                variant="backdrop"
+                art={["manufacturing", "devices", "projects"][i % 3]}
+                eager={priorityRow && i < 2}
+              />
             ) : (
               <img
                 loading={priorityRow && i < 2 ? "eager" : "lazy"}

@@ -1,3 +1,4 @@
+import artwork from "@/data/scene-files.json";
 import meta from "./meta.json";
 import sources from "./sources.json";
 import captures from "@/data/captures.json";
@@ -104,7 +105,25 @@ export function rows(table: string) {
     throw Error("Uneven table " + table);
   return cells;
 }
+const covers: Record<string, keyof typeof artwork> = {
+  proof: "blog",
+  demand: "manufacturing",
+  repair: "featured-projects",
+  release: "featured-software",
+  device: "research",
+  idea: "featured-collections",
+  first: "devices",
+  home: "projects",
+  ai: "software",
+  fixture: "platforms",
+  order: "devices-alt",
+  cad: "blog-alt",
+  print: "manufacturing",
+  shell: "projects-alt",
+  agent: "software-alt",
+};
 export const posts = meta.map((p) => {
+  const art = covers[p.id] ?? "blog";
   const project = projects.find((x) => x.slug === p.media);
   const site = (captures as Record<string, { url: string; checked?: string }>)[
     p.media
@@ -122,7 +141,8 @@ export const posts = meta.map((p) => {
     entities: references(p.slug),
     workedExample: roles[p.slug] ? "lmarzen--esp32-weather-epd" : null,
     href: "/blog/" + p.slug,
-    hero: "/blog/" + p.slug + ".webp",
+    art,
+    hero: "/scenes/" + artwork[art] + "-1600.webp",
     md: "/blog/markdown/" + p.slug + ".md",
     photo: project
       ? {
