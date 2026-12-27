@@ -15,9 +15,9 @@ const switzer = localFont({
   display: "swap",
   preload: false,
 });
-import Navigation, { Brand } from "@/components/Navigation";
+import Navigation from "@/components/Navigation";
 import { Events } from "@/components/Events";
-import Subscribe from "@/components/Subscribe";
+import Footer from "@/components/Footer";
 export const metadata = {
   metadataBase: new URL("https://shipatoms.com"),
   twitter: { card: "summary_large_image" },
@@ -85,23 +85,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Navigation />
         <Events />
         <main>{children}</main>
-        <footer className="wrap">
-          <Subscribe
-            active={process.env.SUBSCRIBE_WEBHOOK_URL?.startsWith("https://")}
-          />
-          <div className="row">
-            <Brand />
-            <div className="flex gap-5 flex-wrap">
-              <a href="/blog">Blog</a>
-              <a href="/esp32-build-planner">ESP32 build planner</a>
-              <a href="/authors">Author Map</a>
-              <a href="/about">About</a>
-              <a href="/directory">Directory</a>
-              <a href="/sitemap-html">Site map</a>
-              <a href="/llms.txt">LLMs</a>
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

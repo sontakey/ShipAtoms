@@ -1,0 +1,115 @@
+.footer {
+  padding: 0 0 20px;
+  border-top: 1px solid var(--line);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 23% 1fr;
+}
+.intro {
+  padding: 40px 24px 32px 0;
+}
+.footer a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  line-height: 1.35;
+}
+.footer a:hover,
+.footer a:focus-visible {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.intro p {
+  margin-top: 16px;
+  max-width: 26ch;
+  line-height: 1.55;
+}
+.groups {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: 1.1fr 1.15fr 1fr 0.85fr;
+  gap: 0;
+  color: var(--text, #edf2ed);
+  font-size: 15px;
+}
+.groups > div {
+  padding: 44px clamp(14px, 1.6vw, 26px) 32px;
+  border-left: 1px solid var(--line);
+}
+.groups h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+.groups svg {
+  color: inherit;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font: 12px/1.5 var(--mono);
+}
+.meta span {
+  margin-right: auto;
+}
+@media (max-width: 1100px) {
+  .grid {
+    display: block;
+  }
+  .intro {
+    padding: 24px 0;
+  }
+  .intro p {
+    max-width: 52ch;
+    margin-top: 8px;
+  }
+  .groups > div {
+    border-top: 1px solid var(--line);
+    padding-block: 24px;
+  }
+  .groups > div:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+@media (max-width: 780px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 14px;
+  }
+  .groups > div {
+    padding: 20px 0 14px 12px;
+  }
+  .groups > div:nth-child(odd) {
+    border-left: none;
+    padding: 20px 12px 14px 0;
+  }
+  .groups h2 {
+    gap: 6px;
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+  .groups a {
+    padding-block: 5px;
+  }
+  .meta {
+    justify-content: space-between;
+    gap: 0 8px;
+  }
+  .meta span {
+    width: 100%;
+    margin: 6px 0;
+  }
+}
