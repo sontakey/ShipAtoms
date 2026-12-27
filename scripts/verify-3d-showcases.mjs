@@ -5,6 +5,16 @@ import { mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { setTimeout as wait } from "node:timers/promises";
 import { exhibits } from "../lib/showcases.ts";
+const hardware = [
+  "m5stack-stackchan",
+  "flipper-zero",
+  "m5stack-m5dial",
+  "nvidia-jetson-orin-nano-super-developer-kit",
+  "seeed-studio-xiao-esp32s3-sense",
+  "xgo-duck",
+  "raspberry-pi-pico-2-w",
+  "espressif-esp32-s3-box-3",
+];
 const dir = "verification-shots";
 await mkdir(dir, { recursive: true });
 const port = "39471",
@@ -38,6 +48,7 @@ try {
     ["flipper-zero", "/products/flipper-zero", 1440],
     ["m5dial", "/products/m5stack-m5dial", 1440],
     ["stackchan", "/products/m5stack-stackchan", 1440],
+    ...hardware.slice(3).map((slug) => [slug, "/products/" + slug, 1440]),
     ["microduck", "/products/pollen-robotics-microduck", 1440],
     ["open-duck-mini", "/products/open-duck-mini", 1440],
     ["reachy-mini", "/products/pollen-robotics-reachy-mini", 1440],
@@ -78,6 +89,7 @@ try {
       await page.locator(".hw-tools button").waitFor();
     if (
       [
+        ...hardware,
         "stackchan",
         "flipper-zero",
         "m5dial",
@@ -89,7 +101,7 @@ try {
       const cards = page.locator(".hw-view");
       assert.equal(
         await cards.count(),
-        name === "collection-microduck" ? 2 : 1,
+        name === "collection-microduck" ? 3 : 1,
       );
       for (const card of await cards.all()) {
         await card.scrollIntoViewIfNeeded();
@@ -143,11 +155,7 @@ try {
           await canvas.press("ArrowLeft");
           await page.waitForTimeout(1100);
           await canvas.screenshot({ path: dir + "/model-front.png" });
-        } else if (
-          ["m5stack-stackchan", "flipper-zero", "m5stack-m5dial"].includes(
-            e.slug,
-          )
-        ) {
+        } else if (hardware.includes(e.slug)) {
           await page.locator(".hw-tools button").waitFor();
           const canvas = page.locator(".hw-stage canvas");
           assert.ok(

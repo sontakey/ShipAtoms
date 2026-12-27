@@ -21,11 +21,15 @@ export function mount(
   key.position.set(4, 6, 5);
   rim.position.set(-3, 4, -4);
   scene.add(new T.HemisphereLight(0xffffff, 0xbccbd5, 2), key, rim);
+  const openingYaw = T.MathUtils.degToRad(32),
+    openingPitch = T.MathUtils.degToRad(22),
+    corners: T.Vector3[] = [],
+    view = new T.Vector3();
   let dead = false,
     loaded = false,
     frame = 0,
-    yaw = 0.32,
-    pitch = 0.14,
+    yaw = openingYaw,
+    pitch = openingPitch,
     tilt = 0;
   function draw() {
     if (dead || !loaded || frame) return;
@@ -37,19 +41,26 @@ export function mount(
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      const distance =
-        1.08 /
-        Math.sin(
-          Math.atan(
-            Math.tan((16 * Math.PI) / 180) * Math.min(camera.aspect, 1),
-          ),
-        );
       camera.position.setFromSphericalCoords(
-        distance,
+        1,
         Math.PI / 2 - pitch,
         yaw + tilt,
       );
       camera.lookAt(0, 0, 0);
+      // Fit all eight bounds corners inside the frustum, including near edges.
+      const inverse = camera.quaternion.clone().invert();
+      const halfHeight = Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * 0.89;
+      let distance = 0;
+      for (const corner of corners) {
+        view.copy(corner).applyQuaternion(inverse);
+        distance = Math.max(
+          distance,
+          view.z +
+            Math.max(Math.abs(view.x) / camera.aspect, Math.abs(view.y)) /
+              halfHeight,
+        );
+      }
+      camera.position.multiplyScalar(distance);
       renderer.render(scene, camera);
     });
   }
@@ -72,9 +83,16 @@ export function mount(
     .loadAsync(url)
     .then(({ scene: root }) => {
       if (dead) return dispose(root);
-      const bounds = new T.Box3()
-        .setFromObject(root, true)
-        .getBoundingSphere(new T.Sphere());
+      const box = new T.Box3().setFromObject(root, true);
+      const bounds = box.getBoundingSphere(new T.Sphere());
+      for (const x of [box.min.x, box.max.x])
+        for (const y of [box.min.y, box.max.y])
+          for (const z of [box.min.z, box.max.z])
+            corners.push(
+              new T.Vector3(x, y, z)
+                .sub(bounds.center)
+                .divideScalar(bounds.radius),
+            );
       const pivot = new T.Group();
       pivot.add(root);
       pivot.scale.setScalar(1 / bounds.radius);
@@ -100,8 +118,8 @@ export function mount(
       draw();
     },
     reset() {
-      yaw = 0.32;
-      pitch = 0.14;
+      yaw = openingYaw;
+      pitch = openingPitch;
       tilt = 0;
       draw();
     },

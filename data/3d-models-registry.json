@@ -87,14 +87,14 @@
     "license": "MIT",
     "attribution": "M5Stack M5_Hardware (K151_StackChan Structures CAD, assembled and shaded by ShipAtoms)",
     "assetPath": "public/models/showcase/m5stack-stackchan.glb",
-    "sha256": "111a4eb1c21c8e1803e026bed87b940ea9d8fad67735e7432a5d0148574fb531",
+    "sha256": "ac0883b545bacae0da5f273a2221a87bd14142b713dd38851e4aef4fd6a75a76",
     "verification": {
       "status": "verified",
       "verifiedAt": "2026-12-27",
       "anglesChecked": 4,
-      "referenceImagePath": "docs/model-verification/m5stack-stackchan-reference.webp",
+      "referenceImagePath": "public/products/m5stack-stackchan.webp",
       "referenceSha256": "9b2297faf7d44e3f334d97545ef1bd6a9e5b2781af8e2fefcd5538d3f796e768",
-      "comparisonNotes": "Front, three-quarter, side, and back views match the official M5Stack StackChan K151: matte white rounded MainBody with three side speaker holes, teal upper light guide bars, dark charcoal notched servo base, and glossy black CoreS3 front display with kawaii eyes, mouth bar, and orange-ringed camera lens."
+      "comparisonNotes": "Rounded white CoreS3 bezel surrounds the inset face. Side vents and teal light guides sit above the dark rotating base."
     }
   },
   {
@@ -104,20 +104,20 @@
     "modulePath": "lib/hardwareViewer.ts",
     "sourceType": "official-mesh",
     "officialReferenceUrls": [
-      "https://github.com/flipperdevices/flipperzero-3d-models/blob/master/flipper-zero/body-3d/flipper-zero-body-3d.stl",
+      "https://github.com/flipperdevices/flipperzero-3d-models/blob/master/flipper-zero/body-3d/flipper-zero-body-3d.stp",
       "https://flipperzero.one/"
     ],
     "license": "GPL-3.0",
-    "attribution": "Flipper Devices Inc. (flipperzero-3d-models official body CAD, colored by ShipAtoms)",
+    "attribution": "Flipper Devices Inc. (flipperzero-3d-models body STEP, shaded by ShipAtoms)",
     "assetPath": "public/models/showcase/flipper-zero.glb",
-    "sha256": "2257a1e7aefdafb9de844dcc3e2e31a4a43ba1dfc783b97bb1c9471ec3d10c79",
+    "sha256": "3f385d52dde46dede7e71c4b10849ee5335498b426ce58fcf386d38bf8cb61f5",
     "verification": {
       "status": "verified",
       "verifiedAt": "2026-12-27",
       "anglesChecked": 4,
-      "referenceImagePath": "docs/model-verification/flipper-zero-reference.webp",
+      "referenceImagePath": "public/products/flipper-zero.webp",
       "referenceSha256": "7fd915f1feaff59739d8a05d38aa8a9d0e5ca7431e0d5169d5a040b2e2caf0f2",
-      "comparisonNotes": "Front, three-quarter, side, and back views match the official Flipper Zero: chamfered off-white body, orange backlit LCD screen, circular orange D-pad and back button, dark IR window on the chamfered nose, side USB-C port, and rear iButton and lanyard details."
+      "comparisonNotes": "Orange dolphin display, directional pad and back button align with the white shell. The IR window and green indicator distinguish the edges."
     }
   },
   {
@@ -128,19 +128,134 @@
     "sourceType": "official-mesh",
     "officialReferenceUrls": [
       "https://github.com/m5stack/M5_Hardware/tree/master/Products/K130_Dial/Structures",
-      "https://docs.m5stack.com/en/core/M5Dial"
+      "https://docs.m5stack.com/en/core/Dial"
     ],
     "license": "MIT",
-    "attribution": "M5Stack M5_Hardware (K130_Dial official OBJ CAD, colored by ShipAtoms)",
+    "attribution": "M5Stack M5_Hardware (K130_Dial Structures CAD, shaded by ShipAtoms)",
     "assetPath": "public/models/showcase/m5stack-m5dial.glb",
-    "sha256": "1f58c13f45290e471846b5d4c904d1b04aa94cdd15fd4fb406f79c38632aa859",
+    "sha256": "56dc473bad9ae6dfeb3d5d0076218c317b4c22f2f89ce19bf81d0dc50efc8d43",
     "verification": {
       "status": "verified",
       "verifiedAt": "2026-12-27",
       "anglesChecked": 4,
-      "referenceImagePath": "docs/model-verification/m5stack-m5dial-reference.webp",
+      "referenceImagePath": "public/products/m5stack-m5dial.webp",
       "referenceSha256": "748b1754a141afd64c0400ba9c88c497baa2c514b4022f1321fb97db93359f47",
-      "comparisonNotes": "Front, three-quarter, side, and back views match the official M5Stack M5Dial: bright orange front and back bezels, dark charcoal ribbed rotary encoder ring, circular black touchscreen with rainbow ring and M5 icon, and solid dark backing behind the rear DIN-rail mount."
+      "comparisonNotes": "Orange bezels frame the ribbed encoder. The round display shows a cube and rainbow ring over a dark backing."
+    }
+  },
+  {
+    "slug": "nvidia-jetson-orin-nano-super-developer-kit",
+    "name": "Jetson Orin Nano Super",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://wendy.dev/blog/free-nvidia-jetson-orin-nano-3d-model",
+      "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/"
+    ],
+    "license": "Free for visualization and project use with attribution (Wendy Labs)",
+    "attribution": "Wendy Labs (Free NVIDIA Jetson Orin Nano 3D Model, built from official NVIDIA CAD & PCB layouts)",
+    "assetPath": "public/models/showcase/nvidia-jetson-orin-nano-super-developer-kit.glb",
+    "sha256": "045a37bca1173c47033221e5c9084419cb42ac407f614e33c79c678eca006bd3",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/nvidia-jetson-orin-nano-super-developer-kit.webp",
+      "referenceSha256": "dc939b642f36a963ed9af930cd29726aacab953f75520917a80e9c71d01a84d5",
+      "comparisonNotes": "The fan and heatsink sit above the carrier board and stacked edge connectors. Wendy Labs geometry was centered after removing helper meshes."
+    }
+  },
+  {
+    "slug": "seeed-studio-xiao-esp32s3-sense",
+    "name": "XIAO ESP32S3 Sense",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+      "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip"
+    ],
+    "license": "Official Manufacturer Reference CAD (Seeed Studio)",
+    "attribution": "Seeed Studio (Official XIAO ESP32S3 Sense 3D STEP CAD, converted and shaded by ShipAtoms)",
+    "assetPath": "public/models/showcase/seeed-studio-xiao-esp32s3-sense.glb",
+    "sha256": "b64fbf392fd3117a6953c5445f61c9eb9393ec4d3b4fe5bab7f8a4c4c686a39f",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/seeed-studio-xiao-esp32s3-sense.webp",
+      "referenceSha256": "596086db09de511dfd0ee134b84f57c16af95ef31287f0bb3be7e15772f6a7ab",
+      "comparisonNotes": "The camera projects above two black boards. USB-C and microSD shields identify the separate layers in profile."
+    }
+  },
+  {
+    "slug": "xgo-duck",
+    "name": "XGO-Duck",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/LuwuDynamics/xgoduck_rl/tree/main/src/mjlab_microduck/robot/xgoduck",
+      "https://wiki.xgorobot.com/kb/the-xgo-series-robot/duck-rl"
+    ],
+    "license": "Apache-2.0",
+    "attribution": "LuwuDynamics (xgoduck_rl official URDF + STL meshes, assembled and shaded by ShipAtoms)",
+    "assetPath": "public/models/showcase/xgo-duck.glb",
+    "sha256": "af259c2b81ba6f3ea21e850a4b912e457f3bf148b31294719c733d0cd96d0438",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/xgo-duck.webp",
+      "referenceSha256": "9ed4f674b670a07fc3c69cd3db2e4f3b68fdca20315a1e8f587178e9ec252a24",
+      "comparisonNotes": "White shell, yellow accents and black joint details follow the robot reference. The 15 meshes use the joint positions from the manufacturer robot description."
+    }
+  },
+  {
+    "slug": "raspberry-pi-pico-2-w",
+    "name": "Pico 2 W",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://datasheets.raspberrypi.com/picow/PicoW-step.zip",
+      "https://www.raspberrypi.com/products/raspberry-pi-pico-2/"
+    ],
+    "license": "Official Manufacturer Reference CAD (Raspberry Pi Ltd)",
+    "attribution": "Raspberry Pi Ltd (Official Pico Wireless STEP CAD, converted and shaded by ShipAtoms)",
+    "assetPath": "public/models/showcase/raspberry-pi-pico-2-w.glb",
+    "sha256": "a966e35e080fbcb71b9ba00816fff8bbee8c3efe34a8b98a2e09d773c5322049",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/raspberry-pi-pico-2-w.webp",
+      "referenceSha256": "f4291e84a5f5ea824ca4fc07953bdff151340bf568c0db5909f87fb713479f8f",
+      "comparisonNotes": "Pico W reference geometry represents the Pico 2 W form factor, castellated edges, USB connector and wireless shield. Component placement is not a Pico 2 W assembly drawing."
+    }
+  },
+  {
+    "slug": "espressif-esp32-s3-box-3",
+    "name": "ESP32-S3-BOX-3",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/espressif/esp-box/tree/master/hardware/esp32_s3_box_3_shell",
+      "https://github.com/espressif/esp-box"
+    ],
+    "license": "Apache-2.0",
+    "attribution": "Espressif Systems (esp-box official ESP32-S3-BOX-3 STEP CAD, assembled and shaded by ShipAtoms)",
+    "assetPath": "public/models/showcase/espressif-esp32-s3-box-3.glb",
+    "sha256": "979b093596bb9b4732f063c319b324078cf083eccc21821cd52f3354f076d0a8",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "public/products/espressif-esp32-s3-box-3.webp",
+      "referenceSha256": "ed01aa5e2c160bc85da2de93df1227e3f65352b93c2e22e4ca2503d0749511fe",
+      "comparisonNotes": "Top and bottom shell halves meet flush. The black glass, voice display and orange home ring are illustrative additions to the enclosure CAD."
     }
   }
 ]

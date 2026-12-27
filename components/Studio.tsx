@@ -16,7 +16,7 @@ export default function Studio({ product }: { product?: number }) {
   const stage = hardwareModel(item.slug) ? (
     <div ref={stageRef} className="sa-studio">
       <div className="sa-toolbar">
-        <strong>Official 3D model</strong>
+        <strong>Interactive 3D model</strong>
       </div>
       <HardwareModelViewer key={item.slug} slug={item.slug} />
       <div className="sa-help">

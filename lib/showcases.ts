@@ -60,6 +60,12 @@ export const exhibits = [
     "Active cooling makes long vision experiments practical. Run a camera feed through a local detector and measure the frame rate.",
   ],
   [
+    "xgo-duck",
+    "XGO-Duck",
+    "LuwuDynamics/xgoduck_rl",
+    "Watch how each foot supports the body. Try varying stride length in simulation and compare the resulting balance.",
+  ],
+  [
     "pollen-robotics-microduck",
     "Microduck",
     "pollen-robotics/microduck",

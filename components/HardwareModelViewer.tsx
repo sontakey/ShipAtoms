@@ -84,7 +84,7 @@ export default function HardwareModelViewer({
       <div className="hw-tools">
         <a href={model.officialReferenceUrls?.[0]}>
           {ready
-            ? `Official ${model.license} mesh · ${model.credit}`
+            ? `${model.credit} · ${slug === "raspberry-pi-pico-2-w" ? "Pico W form factor" : model.license?.includes(" ") ? "Reference model" : model.license}`
             : "Official product photo"}
         </a>
         {ready && (
