@@ -1,3 +1,4 @@
+import { BuildPack } from "@/components/BuildPack";
 import { SectionHeading } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { projects } from "@/lib/catalog";
@@ -222,6 +223,7 @@ export default function Page() {
           ))}
         </div>
       </section>
+      <BuildPack slug="pollen-robotics--microduck" />
       <section id="hacks">
         {banner(
           "ecosystem",

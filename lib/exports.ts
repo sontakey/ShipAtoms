@@ -51,6 +51,8 @@ export function digest(full: boolean) {
     "- Board AGENTS.md (replace [slug] with product slug): " +
       base +
       "/api/context/[slug]",
+    "- Project build packs (find slugs with search_projects, read with get_project_context): " +
+      base + "/api/context/projects/[slug]",
     ...pages
       .filter(
         (p) => p.section === "collections" || p.section === "hacker-tools",

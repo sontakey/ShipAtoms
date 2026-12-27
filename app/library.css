@@ -555,3 +555,27 @@ main .resource-link .scene[data-art^="featured"][data-visible]::before {
 main .filter-chips button:focus-visible {
   outline-offset: 3px;
 }
+
+main .hub.project-pack {
+  padding: 20px 0;
+}
+main .project-pack #build-pack {
+  margin: 0;
+  background: linear-gradient(120deg, var(--panel), var(--tint));
+}
+main .project-pack .controls {
+  margin: 16px 0 0;
+}
+main .project-pack .controls button {
+  color: var(--void);
+  background: var(--green);
+  border-color: var(--green);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  main .project-pack .controls > * {
+    transition: transform 150ms ease;
+  }
+  main .project-pack .controls > :hover {
+    transform: translateY(-2px);
+  }
+}

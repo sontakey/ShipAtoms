@@ -15,6 +15,8 @@ const setups = [
 ];
 const initial = "espressif-esp32-s3-devkitc-1-n8r8";
 const examples: Record<string, object> = {
+  search_projects: { checkedOnly: true },
+  get_project_context: { slug: "m5stack--stackchan" },
   search_hardware: { query: "ESP32-S3", limit: 3 },
   get_hardware_spec: { slug: initial },
   get_board_pinout: { slug: initial },

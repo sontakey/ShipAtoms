@@ -1,3 +1,4 @@
+import { BuildPack } from "./BuildPack";
 import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
 import { Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
 import { Purchase } from "./Purchase";
@@ -494,6 +495,7 @@ export function Project({ slug }: { slug: string }) {
             height="420"
           />
         </div>
+        <BuildPack slug={slug} />
         <SectionHeading>Before you build</SectionHeading>
         <p>
           {software.find((s) => s.projectSlug === slug)?.usage ||
@@ -675,6 +677,7 @@ export function Project({ slug }: { slug: string }) {
           </a>
         </div>
       </aside>
+      <BuildPack slug={slug} />
       {proof && (
         <section className="key" id="atom-ready">
           <small>◆ Atom-Ready</small>

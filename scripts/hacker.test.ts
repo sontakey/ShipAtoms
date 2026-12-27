@@ -36,7 +36,7 @@ test("MCP lifecycle, discovery and validation", async () => {
   assert.deepEqual((await (await request("ping")).json()).result, {});
   assert.equal(
     (await (await request("tools/list")).json()).result.tools.length,
-    6,
+    8,
   );
   assert.equal(
     (
@@ -142,5 +142,49 @@ test("Rotation wraps without duplicates and recency excludes imprecise or stale 
       (s: { score: number }) => s.score,
     ),
     [42, 20],
+  );
+});
+
+import { GET as pack } from "../app/api/context/projects/[slug]/route";
+const readPack = (slug: string) =>
+  pack(new Request("https://shipatoms.com/api/context/projects/" + slug), {
+    params: Promise.resolve({ slug }),
+  });
+test("Every project has a sourced pack and partial packs omit commands", async () => {
+  for (const p of projects) {
+    const response = await readPack(p.slug);
+    assert.equal(response.status, 200);
+    const body = await response.text();
+    assert.ok(body.includes(p.url));
+    if (body.includes("Automatically generated")) {
+      assert.doesNotMatch(body, /```|GPIO\s*\d/);
+      assert.match(body, /unknown/);
+    } else assert.match(body, /Manually checked.*\d{4}-\d\d-\d\d/);
+  }
+  assert.equal((await readPack("__proto__")).status, 404);
+});
+test("Read-only project discovery and Markdown agree with HTTP", async () => {
+  const call = async (name: string, args: object) =>
+    (await (await request("tools/call", { name, arguments: args })).json())
+      .result;
+  const rows = JSON.parse(
+    (await call("search_projects", { checkedOnly: true })).content[0].text,
+  );
+  assert.ok(rows.length >= 5);
+  for (const [slug, signal] of [
+    ["m5stack--stackchan", "TX 6, RX 7"],
+    ["pollen-robotics--microduck", "8 = TX, 10 = RX"],
+  ]) {
+    assert.ok(rows.some((r: { slug: string }) => r.slug === slug));
+    const body = await (await readPack(slug)).text();
+    assert.ok(body.includes(signal));
+    assert.equal(
+      (await call("get_project_context", { slug })).content[0].text,
+      body,
+    );
+  }
+  assert.equal(
+    (await call("get_project_context", { slug: "missing" })).isError,
+    true,
   );
 });
