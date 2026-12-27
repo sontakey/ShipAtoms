@@ -4,11 +4,12 @@ import { BuildLogs } from "./BuildLogs";
 import { logs } from "@/lib/build-logs";
 import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
 import { Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
+import { packBoards } from "@/lib/buildPacks";
 import { Purchase } from "./Purchase";
 import { foreground, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import "./bench.css";
-import { software, products, productPath } from "@/lib/bench";
+import { software, productPath } from "@/lib/bench";
 import { platformsFor } from "@/lib/membership";
 import { Featured } from "./Featured";
 import research from "@/data/research.json";
@@ -473,6 +474,7 @@ export function Project({ slug }: { slug: string }) {
   const p = projects.find((p) => p.slug === slug)!,
     card = projectCard(p),
     proof = evidence[slug];
+  const compatible = packBoards(slug);
   if (p.robotArt)
     return (
       <article className="wrap hardware-catalog">
@@ -507,6 +509,7 @@ export function Project({ slug }: { slug: string }) {
           {software.find((s) => s.projectSlug === slug)?.usage ||
             "Check the repository’s parts list, controller and servo choice before using files from another build. Replica parts may differ from Pollen’s robot."}
         </p>
+        <Purchase boards={compatible} />
       </article>
     );
   const reading = posts
@@ -531,9 +534,7 @@ export function Project({ slug }: { slug: string }) {
             : "/vibe-manufacturing";
   const s = sources[slug],
     faq = faqFor(p);
-  const compatible = products.filter((b) =>
-    b.compatibleSoftware.includes(slug),
-  );
+
   const account = accountsBySlug.get(owner(p))!;
   const profile = profiles[slug],
     summary = profile?.tagline || p.summary;
@@ -734,8 +735,14 @@ export function Project({ slug }: { slug: string }) {
       )}
       {reading.length > 0 && <Related hrefs={reading} />}
       <Purchase boards={compatible} />
-      {[...links].map(([url, k]) => k === "manufacturer" && (
-        <p key={url}><a href={url}>{labels[k]}</a></p>
+      {[...links].map(([url, k]) => k === "manufacturer" &&
+        !compatible.some(b => b.officialUrl === url || b.docsUrl === url) && (
+        <details className="buy-panel" key={url}>
+          <summary>{labels[k]}</summary>
+          <a href={url} rel="noopener" data-board={slug} data-purchase="manufacturer" data-merchant={new URL(url).hostname}>
+            {new URL(url).hostname}
+          </a>
+        </details>
       ))}
     </article>
   );

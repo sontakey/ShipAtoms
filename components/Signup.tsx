@@ -291,7 +291,7 @@ export function Prompts({ mock }: { mock: boolean }) {
         /bot|crawl|spider|lighthouse|pagespeed|slurp/i.test(
           navigator.userAgent,
         ) ||
-        location.pathname.startsWith("/newsletter") ||
+        location.pathname === "/sponsors" || location.pathname.startsWith("/newsletter") ||
         document.cookie.includes("sa_sub=1") ||
         sessionStorage.getItem("sa-shown") ||
         Number(localStorage.getItem("sa-dismiss")) > Date.now()
@@ -302,7 +302,7 @@ export function Prompts({ mock }: { mock: boolean }) {
       function trigger(s: string) {
         if (
           document.hidden ||
-          location.pathname.startsWith("/newsletter") ||
+          location.pathname === "/sponsors" || location.pathname.startsWith("/newsletter") ||
           document.cookie.includes("sa_sub=1") ||
           sessionStorage.getItem("sa-shown") ||
           document.activeElement?.matches("input,textarea,select") ||

@@ -302,6 +302,12 @@ export const pages = [
     section: "static",
   },
   {
+  href: "/sponsors",
+    name: "Sponsor ShipAtoms",
+    summary: "Support hands-on hardware education through Field Notes, tutorials, labeled placements and product launches.",
+    section: "static",
+  },
+  {
 href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware projects, bench tests and starter downloads.",section:"newsletter"},
 {href:"/newsletter/archive",name:"Field Notes archive",summary:"Read every issue of ShipAtoms Field Notes.",section:"newsletter"},
 ...issues.map(i=>({href:issuePath(i.slug),name:i.title,summary:i.intro,section:"newsletter"})),

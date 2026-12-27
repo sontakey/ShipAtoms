@@ -28,7 +28,12 @@ const programs: Record<string, Program> = {
       // Only the verified SparkFun Original SKUs qualify.
       if (
         store.origin !== "https://www.sparkfun.com" ||
-        !["/products/17745", "/products/24870"].includes(store.pathname)
+        ![
+          "/products/17745",
+          "/products/24870",
+          "/sparkfun-thing-plus-rp2040.html",
+          "/sparkfun-pro-micro-rp2350.html",
+        ].includes(store.pathname)
       )
         return null;
       store.searchParams.set("affiliate_code", "elQKL74XBb");

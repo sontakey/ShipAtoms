@@ -57,6 +57,7 @@ const groups = [
     icon: "map",
     links: [
       ["About", "/about"],
+      ["Sponsorships", "/sponsors"],
       ["Hardware research", "/research"],
       ["Project badges", "/badges"],
       ["Catalog data", "/data"],

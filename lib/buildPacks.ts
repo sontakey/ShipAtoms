@@ -171,6 +171,20 @@ export function projectInfo(slug: string) {
 // A catalog entry can mention another design's pins. Never promote these to instructions.
 const withoutPinClaims = (items: string[] = []) =>
   items.filter((x) => !/GPIO\s*\d/i.test(x));
+export function packBoards(slug: string) {
+  const sw = repos.get(slug);
+  const reference = profiles[slug]?.links?.manufacturer;
+  const matches = reference
+    ? products.filter(p => p.officialUrl === reference || p.docsUrl === reference)
+    : [];
+  return products.filter(d =>
+    (matches.length === 1 && matches[0] === d) ||
+    sw?.compatibleHardware.some(id => id === d.slug) ||
+    d.compatibleSoftware.includes(sw?.slug ?? slug) ||
+    d.compatibleSoftware.includes(slug)
+  );
+}
+
 export function packData(slug: string) {
   const p = bySlug.get(slug);
   if (!p) return;
@@ -178,13 +192,7 @@ export function packData(slug: string) {
     profile = profiles[slug],
     sw = repos.get(slug);
   const path = (slug === rl.slug ? "/software/" : "/projects/") + slug;
-  const devices = products
-    .filter(
-      (d) =>
-        sw?.compatibleHardware.some((id) => id === d.slug) ||
-        d.compatibleSoftware.includes(sw?.slug ?? slug) ||
-        d.compatibleSoftware.includes(slug),
-    )
+  const devices = packBoards(slug)
     .map((d) => {
       const pin = boards.find(
         (b) => b.slug === d.slug || b.aliases.some((a) => a === d.slug),
@@ -214,7 +222,7 @@ export function packData(slug: string) {
   ];
   const links = Object.values(profile?.links ?? {}).filter(
     (v): v is string =>
-      !!v &&
+      !!v && v !== profile?.links?.manufacturer &&
       /^https?:\/\//.test(v) &&
       !/(?:\/\/|\/)(shop|store)(?:\.|\/)/i.test(v),
   );

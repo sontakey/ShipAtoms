@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const base = process.env.BASE || "http://127.0.0.1:3328";
 assert.equal(new URL(base).hostname, "127.0.0.1");
-fs.mkdirSync("verification", { recursive: true });
+const output = process.env.SCENE_SHOTS || "verification";
+fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--disable-background-networking"],
@@ -48,6 +49,11 @@ try {
     const page = await context.newPage();
     for (const path of [
       "/products/raspberry-pi-pico-2",
+      "/products/sparkfun-pro-micro-rp2350",
+      "/projects/limengdu--seeedstudio-xiao-esp32s3-sense-camera",
+      "/lessons/microduck",
+      "/lessons/stackchan",
+      "/platforms/seeed-studio",
       "/products/waveshare-esp32-s3-zero",
       "/software/espressif--esp-idf",
       "/projects/raspberrypi--pico-sdk",
@@ -83,21 +89,58 @@ try {
         );
         const a = links.first();
         assert.equal(await a.getAttribute("rel"), "sponsored noopener");
-        await a.click();
-        const events = await page.evaluate(() =>
-          window.events.filter((e) => e[1] === "purchase_click"),
-        );
-        assert.equal(events.length, privacy ? 0 : 1);
-        if (events.length)
-          assert.deepEqual(Object.keys(events[0][2]).sort(), [
-            "destination",
-            "page_path",
-            "product",
-          ]);
       }
+      // Exercise delegated events on inert copies. Never navigate to a referral.
+      const expected = await panel
+        .locator("a[data-purchase]")
+        .evaluateAll((nodes) => {
+          const fields = [];
+          for (const node of nodes.slice(0, 2)) {
+            const copy = node.cloneNode(true);
+            copy.removeAttribute("href");
+            document.body.append(copy);
+            for (const [type, button] of [
+              ["click", 0],
+              ["click", 1],
+              ["auxclick", 1],
+              ["auxclick", 2],
+            ]) {
+              copy.dispatchEvent(
+                new MouseEvent(type, { button, bubbles: true }),
+              );
+            }
+            copy.remove();
+            const row = {
+              page_path: location.pathname,
+              product: node.dataset.board,
+              destination: node.dataset.purchase,
+              merchant: node.dataset.merchant,
+              affiliate: Number(node.relList.contains("sponsored")),
+            };
+            fields.push(row, row);
+          }
+          return fields;
+        });
+      assert(expected[0].merchant);
+      for (const row of expected) {
+        if (row.destination.startsWith("amazon")) {
+          assert.equal(row.merchant, "Amazon");
+          assert.equal(row.affiliate, 1);
+        } else {
+          assert.equal(
+            row.affiliate,
+            Number(["Seeed Studio", "SparkFun"].includes(row.merchant)),
+          );
+        }
+      }
+      const events = await page.evaluate(() =>
+        window.events.filter((e) => e[1] === "purchase_click").map((e) => e[2]),
+      );
+      assert.deepEqual(events, privacy ? [] : expected);
       await panel.screenshot({
         path:
-          "verification/" +
+          output +
+          "/" +
           path.split("/").pop() +
           "-" +
           width +
@@ -106,6 +149,25 @@ try {
           ".png",
       });
     }
+    await page.goto(base + "/sponsors", { waitUntil: "networkidle" });
+    await page.locator("[data-inquiry]").evaluate((a) => {
+      a.removeAttribute("href");
+      for (const [type, button] of [
+        ["click", 0],
+        ["auxclick", 1],
+        ["auxclick", 2],
+      ])
+        a.dispatchEvent(new MouseEvent(type, { button, bubbles: true }));
+    });
+    const inquiries = await page.evaluate(() =>
+      window.events
+        .filter((e) => e[1] === "sponsorship_inquiry_click")
+        .map((e) => e[2]),
+    );
+    assert.deepEqual(
+      inquiries,
+      privacy ? [] : [{ page_path: "/sponsors" }, { page_path: "/sponsors" }],
+    );
     await context.close();
     console.log(width, dark, privacy || "tracking allowed", "passed");
   }

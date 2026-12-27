@@ -410,12 +410,12 @@ export function ProductPage({ p }: { p: Product }) {
       />
       <SectionHeading>Common questions</SectionHeading>
       <Questions items={p.faqs.map((f) => [f.question, f.answer])} />
-      {p.collection !== "microduck" && <Purchase boards={[p]} />}
+      <Purchase boards={[p]} />
     </div>
   );
 }
 export function RepoPage({ s }: { s: Repo }) {
-  const boards = products.filter((p) => s.compatibleHardware.includes(p.slug)),
+  const boards = products.filter((p) => s.compatibleHardware.includes(p.slug) || p.compatibleSoftware.includes(s.slug)),
     related = software.filter((r) => r !== s && r.category === s.category);
   return (
     <div className="wrap hardware-catalog">

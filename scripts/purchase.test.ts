@@ -39,3 +39,37 @@ test("only store products qualify and existing URL state survives", () => {
     assert(!row(new URL("/products/99999", url).href).sponsored);
   }
 });
+
+test("direct stores and Amazon fallback keep the approved destinations", () => {
+  for (const p of products) {
+    const { store, amazon, asin } = purchase(p);
+    const url = new URL(store);
+    if (p.brand === "Waveshare")
+      assert.equal(url.hostname, "www.waveshare.com");
+    if (p.brand === "SparkFun")
+      assert.equal(url.pathname, "/" + p.slug + ".html");
+    if (amazon) {
+      const fallback = new URL(amazon);
+      assert.equal(fallback.origin, "https://www.amazon.com");
+      assert.equal(fallback.searchParams.get("tag"), "shvetasonta0d-20");
+      assert.equal(fallback.pathname, asin ? "/dp/" + asin : "/s");
+    }
+  }
+});
+
+test("build packs share exact project and manufacturer matches", async () => {
+  const { packBoards, packData } = await import("../lib/buildPacks");
+  for (const [project, slug] of [
+    [
+      "limengdu--seeedstudio-xiao-esp32s3-sense-camera",
+      "seeed-studio-xiao-esp32s3-sense",
+    ],
+    ["pollen-robotics--microduck", "pollen-robotics-microduck"],
+    ["m5stack--stackchan", "m5stack-stackchan"],
+  ]) {
+    const matches = packBoards(project).filter((p) => p.slug === slug);
+    assert.equal(matches.length, 1);
+    assert(packData(project)?.devices.some((d) => d.url.endsWith("/" + slug)));
+    assert(!packData(project)?.links.includes(matches[0].officialUrl));
+  }
+});

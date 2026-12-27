@@ -1,3 +1,5 @@
+import { Purchase } from "@/components/Purchase";
+import { products } from "@/lib/bench";
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
 import { CardGrid } from "@/components/LibraryKit";
@@ -59,6 +61,7 @@ export default function Lesson({
           />
         </div>
       )}
+    {robot && <Purchase boards={products.filter(p => p.slug === robots[robot])} />}
     </CollectionPage>
   );
 }

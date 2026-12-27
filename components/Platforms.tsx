@@ -1,3 +1,4 @@
+import { Purchase } from "@/components/Purchase";
 import {
   Specs,
   Questions,
@@ -371,6 +372,7 @@ export function Platforms({ slug }: { slug?: string }) {
             </a>
           </div>
           <Cards items={works.map(projectCard)} />
+          <Purchase boards={devices.filter(p => p.platformSlug === item.slug)} />
         </>
       ) : (
         <Compare />

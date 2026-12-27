@@ -51,7 +51,7 @@ export const metadata = {
 // Queue the page view and early interactions immediately. Load each vendor once
 // after load, or sooner if the visitor is already leaving the page.
 const analytics = `
-if (["shipatoms.com","www.shipatoms.com"].includes(location.hostname)) {
+if (navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl && ["shipatoms.com","www.shipatoms.com"].includes(location.hostname)) {
 window.dataLayer = window.dataLayer || [];
 window.gtag = function(){dataLayer.push(arguments)};
 gtag('js', new Date());

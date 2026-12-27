@@ -24,6 +24,7 @@ export function Purchase({
           <a
             href={store}
             data-board={p.slug}
+            data-merchant={p.brand}
             data-purchase="manufacturer"
             rel={sponsored ? "sponsored noopener" : "noopener"}
           >
@@ -33,6 +34,7 @@ export function Purchase({
             <a
               href={amazon}
               data-board={p.slug}
+              data-merchant="Amazon"
               data-purchase={asin ? "amazon_listing" : "amazon_search"}
               rel="sponsored noopener"
             >

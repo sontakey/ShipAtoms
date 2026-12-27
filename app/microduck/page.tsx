@@ -1,8 +1,9 @@
+import { Purchase } from "@/components/Purchase";
 import { BuildPack } from "@/components/BuildPack";
 import { SectionHeading } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { projects } from "@/lib/catalog";
-import { software } from "@/lib/bench";
+import { products, software } from "@/lib/bench";
 import { Hero, Family, Directory } from "./Play";
 import "./duck.css";
 const url = "https://pollen-robotics.com/microduck/",
@@ -431,6 +432,7 @@ export default function Page() {
           </details>
         ))}
       </section>
+      <Purchase boards={products.filter(p => p.slug === "pollen-robotics-microduck")} />
     </div>
   );
 }
