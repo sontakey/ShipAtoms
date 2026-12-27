@@ -4,12 +4,13 @@ import { software } from "@/lib/bench";
 import { Hero, Family, Directory } from "./Play";
 import "./duck.css";
 const url = "https://pollen-robotics.com/microduck/",
-  store = "https://store.pollen-robotics.com/",
+  repo = "https://github.com/pollen-robotics/microduck",
   hf = "https://huggingface.co/",
   space = hf + "spaces/pollen-robotics/microduck-";
-const title = "Microduck in 3D · Robot builds, training and Arena | ShipAtoms",
+const title =
+    "Microduck hacking guide · 3D joints, firmware and RL | ShipAtoms",
   description =
-    "Try six Microduck poses, compare companion robots and find Pollen Robotics software, community builds and simulation tools.";
+    "Explore Pollen Robotics’ articulated Microduck model, learn how its 50 Hz controller works and find MuJoCo tutorials, printable builds and community hacks.";
 export const metadata = {
   title,
   description,
@@ -22,10 +23,6 @@ export const metadata = {
   },
 };
 const faq = [
-  [
-    "How much does Microduck cost?",
-    "Pollen announced an introductory $399 before tax and shipping, or €340 in its EU store. Check the store for current stock and delivery dates.",
-  ],
   [
     "Is Microduck open-source hardware?",
     "No. Apache-2.0 covers the SDK, MuJoCo and mjlab simulation, training scripts, seven policies and sim-to-real workflow. Pollen keeps the mechanical and electronic design files proprietary.",
@@ -160,13 +157,13 @@ export default function Page() {
         path="/microduck"
         objects={[
           {
-            "@type": "Product",
+            "@type": "LearningResource",
             name: "Microduck",
-            brand: { "@type": "Brand", name: "Pollen Robotics" },
+            learningResourceType: "Interactive tutorial",
             description,
             image:
               "https://shipatoms.com/products/pollen-robotics-microduck.webp",
-            url,
+            url: "https://shipatoms.com/microduck",
           },
           {
             "@type": "FAQPage",
@@ -179,11 +176,17 @@ export default function Page() {
         ]}
       />
       <Hero />
+      <p>
+        3D model and kinematics by <a href={repo}>Pollen Robotics</a> ·{" "}
+        <a href={space + "simulator"}>Microduck Simulator</a> ·{" "}
+        <a href="/models/microduck/ATTRIBUTION.txt">Apache-2.0</a>. These poses
+        illustrate joint motion. Use the simulator to test balance.
+      </p>
       <nav className="mdLinks">
         {[
-          ["hardware", "Hardware"],
-          ["store", "Store"],
-          ["arena", "Arena"],
+          ["hardware", "Getting started"],
+          ["hacks", "Tutorials"],
+          ["arena", "How it works"],
           ["directory", "Projects"],
           ["compare", "Compare"],
           ["faq", "FAQ"],
@@ -192,20 +195,23 @@ export default function Page() {
             {n}
           </a>
         ))}
-        <a href="/catalog?q=microduck">Full catalog</a>
+        <a href="/collections/microduck">Microduck collection</a>
       </nav>
       <section id="hardware">
-        {banner("specs", "01 / Under the shell", "25 cm tall. 15 joints.")}
+        {banner("specs", "01 / Getting started", "Your first experiment")}
         <p>
-          Pollen Robotics began in Bordeaux in 2016 with former Inria
-          researchers. In April 2025 the team joined Hugging Face. Microduck is
-          its second consumer robot after Reachy Mini.
+          Start with a browser and a mouse. Rotate to a side view, select Sit
+          &amp; Stand and watch the ankle compensate as the knee bends. Reset,
+          then try Peck. Which joints move before the head dips?
         </p>
         <aside>
-          <h3>Open software, proprietary hardware</h3>
-          {faq[1][1].replace(/^No. /, "")}{" "}
-          <a href={url + "press-kit/"}>Press kit</a>
+          <h3>Which hardware are you looking at?</h3>The simulator models a
+          Raspberry Pi Zero 2 W, Robot HAT, XL330 servos and NP-F970 battery.
+          The production robot below uses a different board and pack. Check your
+          revision against the <a href={url + "hardware/"}>hardware guide</a>{" "}
+          before wiring or printing mounts.
         </aside>
+        <h3>Inside the production robot</h3>
         <div className="mdGrid">
           {details.map(([n, d]) => (
             <article key={n}>
@@ -214,63 +220,70 @@ export default function Page() {
             </article>
           ))}
         </div>
-        <div className="mdSplit">
-          <div>
-            <h3>Connect to your duck</h3>
-            <p>
-              After setup, open a secure shell. Monitor the robot, configure it
-              or run an update.
-            </p>
-            <div className="mdLinks">
-              <a href={url + "getting-started/"}>Getting started</a>
-              <a href={url + "hardware/"}>Datasheet</a>
-              <a href="/products/pollen-robotics-microduck">Product record</a>
-            </div>
-          </div>
-          <pre>
-            {
-              "ssh microduck\nrobotctl monitor\nrobotctl configure\nrobotctl update"
-            }
-          </pre>
-        </div>
       </section>
-      <section id="store">
-        <small>02 / Pollen Robotics</small>
-        <h2>Pick your kit</h2>
-        <p>
-          Pre-orders opened August 27, 2026 for North America and Europe. Pollen
-          targeted first deliveries before Christmas 2026. The introductory US
-          price excludes tax and shipping.{" "}
-          <a href="https://pollen-robotics.com/blog/introducing-microduck/">
-            Launch story
-          </a>{" "}
-          · <a href={url}>Official site</a>
-        </p>
+      <section id="hacks">
+        {banner(
+          "ecosystem",
+          "02 / Tutorials and community hacks",
+          "Modify one thing at a time",
+        )}
         <div className="mdGrid">
           {[
-            ["Microduck", "$399 / €340", "collections/microduck"],
             [
-              "Accessory Pack",
-              "€39 · Orange or Yellow",
-              "products/accessory-pack",
+              "Program a tag",
+              "Write a mode to an NFC tag, tap it against the head and check the selected mode before driving.",
+              "NFC tutorial",
+              repo + "/blob/main/docs/robot/nfc-tags.md",
             ],
-            ["Dev Pack", "€119", "products/dev-pack"],
-            ["Charger Pack", "€39", "products/charger-pack"],
-          ].map(([n, d, l]) => (
-            <a key={n} href={store + l}>
+            [
+              "Experiment with firmware",
+              "Run the robot services in MuJoCo first. Record the current version and read the rollback steps before installing a branch build.",
+              "Development and update guides",
+              repo + "/tree/main/docs",
+            ],
+            [
+              "3D-print a mechanism",
+              "For printable parts, start with Open Duck Mini, the project that inspired Microduck. Match the CAD revision to its servo list and test one bracket for clearance.",
+              "Open Duck Mini files",
+              "https://github.com/apirrone/Open_Duck_Mini",
+            ],
+            [
+              "Remix a gesture",
+              "Choose a community move below. Compare the timing of the head and hips, then shorten one motion and replay it in simulation.",
+              "Community projects",
+              "#directory",
+            ],
+          ].map(([n, d, l, h]) => (
+            <article key={n}>
               <h3>{n}</h3>
-              {d}
-            </a>
+              <p>{d}</p>
+              <a href={h}>{l}</a>
+            </article>
           ))}
         </div>
       </section>
       <section id="arena">
-        {banner("arena", "03 / Reinforcement learning", "From sim to socks")}
+        {banner("arena", "03 / Reinforcement learning", "How Microduck works")}
         <p>
-          Use the included controller to try seven shipped policies. Walk, sit
-          and stand, kick, grab, roller skate, get back up or let the robot act
-          autonomously.
+          The simulator controls 14 degrees of freedom. Each leg has three hip
+          axes, a knee and an ankle. Neck pitch and three head axes make four
+          more. The physical beak adds a separate actuator.
         </p>
+        <p>
+          MuJoCo advances physics every 5 milliseconds. Every fourth step, a
+          trained ONNX policy reads the robot state and movement command and
+          sets new joint targets. That gives 50 decisions per second. Walking
+          alternates foot contact. Rollers change the contact geometry and use a
+          dedicated driving policy.
+        </p>
+        <div className="mdLinks">
+          <a href={repo + "/blob/main/docs/design/architecture.md"}>
+            Read the architecture
+          </a>
+          <a href={repo + "/blob/main/docs/robot/cheatsheet.md"}>
+            Robot commands
+          </a>
+        </div>
         <div className="mdGrid">
           {[
             [

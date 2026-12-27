@@ -9,10 +9,10 @@ const colors = {
 const tricks = [
   "Idle Waddle",
   "Sit & Stand",
-  "Beak Grab",
+  "Head Look",
   "Kick",
-  "Roller Skate",
-  "Get Back Up",
+  "Peck",
+  "Reset",
 ];
 const names = ["Microduck", "Open Duck Mini", "Reachy Mini", "XGO-Duck"];
 const ids = [
@@ -46,13 +46,16 @@ function Viewer({
       const id = ++version;
       if (!e.isIntersecting) {
         dispose?.();
+        setReady(false);
         dispose = undefined;
         return;
       }
       import("./model")
-        .then(({ mount }) => {
+        .then(async ({ mount }) => {
           if (id !== version) return;
-          dispose = mount(c, kind, state.current);
+          const stop = await mount(c, state.current);
+          if (id !== version) return stop();
+          dispose = stop;
           setReady(true);
           setFailed(false);
         })
@@ -103,15 +106,15 @@ export function Hero() {
         <small>Pollen Robotics / Walking robot</small>
         <h1>Microduck</h1>
         <p>
-          A 25 cm robot with a grip on your socks. Try a kick, a pair of skates
-          or a whole new gait.
+          Explore the joints of a walking robot. Try a kick, trace the control
+          loop, then train a gait in simulation.
         </p>
         <div className="mdLinks">
-          <a
-            className="mdBuy"
-            href="https://store.pollen-robotics.com/collections/microduck"
-          >
-            Visit store · $399
+          <a className="mdStart" href="#hardware">
+            Start hacking
+          </a>
+          <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator">
+            Open simulator
           </a>
           <a href="#directory">Explore projects</a>
         </div>
@@ -122,7 +125,7 @@ export function Hero() {
           color={colors[color as keyof typeof colors]}
           pose={pose}
         />
-        <small>Drag or use arrow keys · 3D illustration</small>
+        <small>Drag or use arrow keys · Move to look</small>
       </div>
       <div className="mdDeck">
         <div className="mdSwatch">
@@ -142,8 +145,11 @@ export function Hero() {
           {tricks.map((n, i) => (
             <button
               key={n}
-              aria-pressed={pose === i}
-              onClick={() => act(i === pose ? 0 : i)}
+              aria-pressed={i === 5 ? undefined : pose === i}
+              onClick={() => {
+                if (i === 5) paint("Cream");
+                act(i === 5 ? Math.min(0, pose) - 1 : i === pose ? 0 : i);
+              }}
             >
               {n}
             </button>
@@ -158,7 +164,12 @@ export function Family() {
     <div className="mdGrid">
       {names.slice(1).map((name, i) => (
         <article key={name} className="mdRobot">
-          <Viewer kind={i + 1} />
+          <img
+            src={"/products/" + ids[i + 1] + ".webp"}
+            alt=""
+            loading="lazy"
+            style={{ width: "100%", height: 200, objectFit: "contain" }}
+          />
           <h3>
             <a href={"/products/" + ids[i + 1]}>{name}</a>
           </h3>

@@ -92,7 +92,11 @@
 .mdHero:before {
   --scene: url(/images/microduck/microduck-hero-bg.webp);
   opacity: 0.23;
-  mask-image: linear-gradient(100deg, #0002, #000 55%, #0004);
+  mask-image: radial-gradient(
+    ellipse 62% 50% at 57% 49%,
+    #000 15%,
+    transparent
+  );
 }
 .mdIntro p {
   font-size: clamp(18px, 1.55vw, 24px);
@@ -109,7 +113,7 @@
   flex-wrap: wrap;
   margin: 22px 0;
 }
-.mdHub .mdBuy,
+.mdHub .mdStart,
 .mdHub button {
   display: inline-flex;
   align-items: center;
@@ -129,7 +133,7 @@
     background-color 0.2s,
     box-shadow 0.2s;
 }
-.mdHub .mdBuy,
+.mdHub .mdStart,
 .mdHub button[aria-pressed="true"] {
   background: var(--accent);
   color: var(--paper);
@@ -274,14 +278,14 @@
   margin-bottom: 0;
 }
 .mdGrid a:after,
-.mdBuy:after {
+.mdStart:after {
   display: inline-block;
   content: "→";
   margin-left: 7px;
   transition: transform var(--spring);
 }
 .mdGrid > *:hover a:after,
-.mdBuy:hover:after {
+.mdStart:hover:after {
   transform: translateX(3px);
 }
 .mdHub aside,
@@ -337,13 +341,11 @@
   font-size: 20px;
   font-weight: 500;
 }
-.mdHub #store .mdGrid {
-  grid-template-columns: repeat(4, 1fr);
-}
+
 @media (hover: hover) {
   .mdGrid > *:hover,
   .mdHub button:hover,
-  .mdHub .mdBuy:hover {
+  .mdHub .mdStart:hover {
     transform: translateY(-2px);
     border-color: var(--accent);
     box-shadow: 0 8px 24px #15803d17;
@@ -353,12 +355,11 @@
   }
 }
 .mdHub button:active,
-.mdHub .mdBuy:active {
+.mdHub .mdStart:active {
   transform: scale(0.96);
 }
 @media (max-width: 950px) {
-  .mdGrid,
-  .mdHub #store .mdGrid {
+  .mdGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mdTricks button {
@@ -388,7 +389,7 @@
     gap: 14px;
     font-size: 14px;
   }
-  .mdHub .mdBuy {
+  .mdHub .mdStart {
     font-size: 14px;
     padding: 8px 11px;
   }
@@ -421,7 +422,6 @@
     padding: 6px 1px;
   }
   .mdGrid,
-  .mdHub #store .mdGrid,
   .mdSplit {
     grid-template-columns: 100%;
   }
