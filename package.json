@@ -2,6 +2,7 @@
   "name": "shipatoms-v2",
   "private": true,
   "scripts": {
+    "trends:refresh": "node scripts/refresh-trends.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -22,7 +23,7 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/planner.test.ts scripts/research.test.ts"
+    "test": "node --import tsx --test scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.0",

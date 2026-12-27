@@ -1,0 +1,272 @@
+{
+  "snapshot": "2026-12-27",
+  "tracks": [
+    "Voice & multimodal ESP32 agents",
+    "Edge LLM & NPU boards",
+    "Open-source AI robotics",
+    "Wearables & desk hardware",
+    "Code-first EDA, CAD & MCP",
+    "Browser flashing"
+  ],
+  "items": [
+    {
+      "track": 1,
+      "name": "78/xiaozhi-esp32",
+      "stars": 35180,
+      "license": "MIT",
+      "pushed": "2026-12-27",
+      "description": "Real-time voice and multimodal chat with MCP tools on ESP32-S3 and P4.",
+      "url": "https://github.com/78/xiaozhi-esp32",
+      "status": "Published repository"
+    },
+    {
+      "track": 1,
+      "name": "xinnan-tech/xiaozhi-esp32-server",
+      "stars": 11719,
+      "license": "MIT",
+      "pushed": "2026-12-25",
+      "description": "Self-host device sessions with Ollama, local speech recognition and synthesis.",
+      "url": "https://github.com/xinnan-tech/xiaozhi-esp32-server",
+      "status": "Published repository"
+    },
+    {
+      "track": 1,
+      "name": "memovai/mimiclaw",
+      "stars": 5880,
+      "license": "MIT",
+      "pushed": "2026-12-19",
+      "description": "Run a personal agent in C on a $5 ESP32-S3 chip without Linux or a VPS.",
+      "url": "https://github.com/memovai/mimiclaw",
+      "status": "Published repository"
+    },
+    {
+      "track": 1,
+      "name": "espressif/esp-sr",
+      "stars": 1634,
+      "license": null,
+      "pushed": "2026-12-24",
+      "description": "Detect wake words and recognize commands on device.",
+      "url": "https://github.com/espressif/esp-sr",
+      "status": "Published repository"
+    },
+    {
+      "track": 1,
+      "name": "espressif/esp-dl",
+      "stars": 1266,
+      "license": "MIT",
+      "pushed": "2026-12-25",
+      "description": "Run deep learning inference on ESP32-S3 and P4.",
+      "url": "https://github.com/espressif/esp-dl",
+      "status": "Published repository"
+    },
+    {
+      "track": 1,
+      "name": "esphome/home-assistant-voice-pe",
+      "stars": 799,
+      "license": null,
+      "pushed": "2026-12-25",
+      "description": "Local voice hardware pairing XMOS audio processing with ESP32-S3.",
+      "url": "https://github.com/esphome/home-assistant-voice-pe",
+      "status": "Published repository"
+    },
+    {
+      "track": 2,
+      "name": "Raspberry Pi AI HAT+ 2",
+      "description": "$130 at launch on January 15, 2026. Hailo-10H, 40 TOPS INT4 and 8 GB onboard for language and vision models on Pi 5.",
+      "url": "https://www.raspberrypi.com/news/introducing-the-raspberry-pi-ai-hat-plus-2-generative-ai-on-raspberry-pi-5/",
+      "status": "Shipped hardware"
+    },
+    {
+      "track": 2,
+      "name": "NVIDIA Jetson Orin Nano Super Developer Kit",
+      "description": "$249. Run generative models and robotics workloads with 67 TOPS INT8 and 8 GB LPDDR5.",
+      "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+      "status": "Shipped hardware"
+    },
+    {
+      "track": 2,
+      "name": "Arduino UNO Q",
+      "description": "Pair Qualcomm Dragonwing Linux compute with a real-time STM32 running Zephyr.",
+      "url": "https://store.arduino.cc/products/uno-q",
+      "status": "Shipped hardware"
+    },
+    {
+      "track": 2,
+      "name": "STMicroelectronics STM32N6570-DK",
+      "description": "Cortex-M55 and Neural-ART NPU for low-power vision and audio.",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/STM32N6570-DK/25724059",
+      "status": "Shipped hardware"
+    },
+    {
+      "track": 2,
+      "name": "M5Stack LLM630 Compute Kit",
+      "description": "Axera AX630C with a 3.2 TOPS NPU for offline language and vision inference.",
+      "url": "https://shop.m5stack.com/products/m5stack-llm630-compute-kit-ax630c",
+      "status": "Shipped hardware"
+    },
+    {
+      "track": 2,
+      "name": "M5Stack Tab5",
+      "description": "ESP32-P4 RISC-V tablet for multimedia interfaces.",
+      "url": "https://shop.m5stack.com/products/m5stack-tab5-iot-development-kit-esp32-p4",
+      "status": "Shipped hardware"
+    },
+    {
+      "track": 2,
+      "name": "Seeed Studio reCamera",
+      "description": "Modular Sophgo SG2002 RISC-V camera with a 1 TOPS NPU for edge YOLO detection.",
+      "url": "https://www.seeedstudio.com/blog/recamera-v2-0/",
+      "status": "Shipped hardware"
+    },
+    {
+      "track": 3,
+      "name": "huggingface/lerobot",
+      "stars": 29724,
+      "license": "Apache-2.0",
+      "pushed": "2026-12-27",
+      "description": "Record demonstrations and train imitation or vision-language-action policies with LeRobot v0.7.0.",
+      "url": "https://github.com/huggingface/lerobot",
+      "status": "Published repository"
+    },
+    {
+      "track": 3,
+      "name": "TheRobotStudio/SO-ARM100",
+      "stars": 8681,
+      "license": "Apache-2.0",
+      "pushed": "2026-11-20",
+      "description": "Print and assemble a low-cost SO-100 or SO-101 arm for LeRobot.",
+      "url": "https://github.com/TheRobotStudio/SO-ARM100",
+      "status": "Published design"
+    },
+    {
+      "track": 3,
+      "name": "pollen-robotics/reachy_mini",
+      "stars": 1744,
+      "license": "Apache-2.0",
+      "pushed": "2026-12-21",
+      "description": "Program motion and expression on a desktop robot.",
+      "url": "https://github.com/pollen-robotics/reachy_mini",
+      "status": "Published repository"
+    },
+    {
+      "track": 3,
+      "name": "phospho-app/phosphobot",
+      "stars": 399,
+      "license": "MIT",
+      "pushed": "2026-09-15",
+      "description": "Control robots and capture training datasets through a shared UI.",
+      "url": "https://github.com/phospho-app/phosphobot",
+      "status": "Published repository"
+    },
+    {
+      "track": 4,
+      "name": "BasedHardware/omi",
+      "stars": 14260,
+      "license": "MIT",
+      "pushed": "2026-12-27",
+      "description": "Explore firmware and hardware for a wearable pendant or glasses.",
+      "url": "https://github.com/BasedHardware/omi",
+      "status": "Published repository"
+    },
+    {
+      "track": 4,
+      "name": "meshtastic/firmware",
+      "stars": 8789,
+      "license": "GPL-3.0",
+      "pushed": "2026-12-27",
+      "description": "Send off-grid LoRa mesh messages on ESP32, nRF52 or RP2040.",
+      "url": "https://github.com/meshtastic/firmware",
+      "status": "Published repository"
+    },
+    {
+      "track": 4,
+      "name": "usetrmnl/trmnl-firmware",
+      "stars": 1241,
+      "license": "GPL-3.0",
+      "pushed": "2026-12-26",
+      "description": "Turn an e-paper display into a desktop dashboard.",
+      "url": "https://github.com/usetrmnl/trmnl-firmware",
+      "status": "Published repository"
+    },
+    {
+      "track": 5,
+      "name": "atopile/atopile",
+      "stars": 4306,
+      "license": "MIT",
+      "pushed": "2026-10-14",
+      "description": "Design circuit boards in code with version control and automated checks.",
+      "url": "https://github.com/atopile/atopile",
+      "status": "Published repository"
+    },
+    {
+      "track": 5,
+      "name": "tscircuit/tscircuit",
+      "stars": 3252,
+      "license": "MIT",
+      "pushed": "2026-12-26",
+      "description": "Describe schematics and PCB layouts with TypeScript and React.",
+      "url": "https://github.com/tscircuit/tscircuit",
+      "status": "Published repository"
+    },
+    {
+      "track": 5,
+      "name": "KittyCAD/modeling-app",
+      "stars": 1391,
+      "license": "MIT",
+      "pushed": "2026-12-27",
+      "description": "Model mechanical parts with code in Zoo Design Studio.",
+      "url": "https://github.com/KittyCAD/modeling-app",
+      "status": "Published repository"
+    },
+    {
+      "track": 5,
+      "name": "emqx/esp-mcp-over-mqtt",
+      "stars": 14,
+      "license": "Apache-2.0",
+      "pushed": "2025-12-26",
+      "description": "Carry MCP messages over MQTT on ESP32.",
+      "url": "https://github.com/emqx/esp-mcp-over-mqtt",
+      "status": "Published repository"
+    },
+    {
+      "track": 6,
+      "name": "wled/WLED",
+      "stars": 19348,
+      "license": "EUPL-1.2",
+      "pushed": "2026-12-27",
+      "description": "Control addressable LED strips over Wi-Fi.",
+      "url": "https://github.com/wled/WLED",
+      "status": "Published repository"
+    },
+    {
+      "track": 6,
+      "name": "esphome/esphome",
+      "stars": 12363,
+      "license": null,
+      "pushed": "2026-12-27",
+      "description": "Configure sensor and automation firmware in YAML.",
+      "url": "https://github.com/esphome/esphome",
+      "status": "Published repository"
+    },
+    {
+      "track": 6,
+      "name": "esphome/esp-web-tools",
+      "stars": 714,
+      "license": "Apache-2.0",
+      "pushed": "2026-12-23",
+      "description": "Embed a Web Serial installer in a project page.",
+      "url": "https://github.com/esphome/esp-web-tools",
+      "status": "Published repository"
+    },
+    {
+      "track": 6,
+      "name": "tasmota/install",
+      "stars": 148,
+      "license": "MIT",
+      "pushed": "2026-12-27",
+      "description": "Install smart home firmware directly from a browser.",
+      "url": "https://github.com/tasmota/install",
+      "status": "Published repository"
+    }
+  ]
+}

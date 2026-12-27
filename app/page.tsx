@@ -1,3 +1,6 @@
+import { Spotlight } from "@/components/Spotlight";
+import { HomeLibrary } from "@/components/Rotation";
+import { ranked, sorts } from "@/lib/ranking";
 import { PlatformShelf } from "@/components/PlatformShelf";
 import { Features } from "@/components/Features";
 import { Arrow } from "@/components/Arrow";
@@ -31,7 +34,10 @@ export default function Home() {
               View directory <Arrow />
             </a>
           </div>
-          <Cards items={all.slice(0, 3)} />
+          <Spotlight items={all} />
+          <HomeLibrary
+            previews={sorts.map((s) => ranked(all, s).slice(0, 3))}
+          />
           <div className="pills">
             <a href="/products">Products</a>
             <a href="/software">Software</a>
@@ -43,6 +49,15 @@ export default function Home() {
               Additive manufacturing · {group("Additive").length}
             </a>
             <a href="/fab-mcps">MCPs · {group("MCP").length}</a>
+          </div>
+        </section>
+        <section className="shelf">
+          <h2>Hardware hacker tools</h2>
+          <div className="pills">
+            <a href="/trends">AI hardware trends</a>
+            <a href="/mcp">ShipAtoms MCP</a>
+            <a href="/pinouts">Pinouts & wiring</a>
+            <a href="/flash">Firmware flashers</a>
           </div>
         </section>
         <PlatformShelf />

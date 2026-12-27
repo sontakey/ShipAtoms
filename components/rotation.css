@@ -1,0 +1,94 @@
+.rotation {
+  margin: 28px 0;
+  color: var(--text, #f4f6f4);
+  min-width: 0;
+}
+.rotation h3 {
+  font-size: 23px;
+}
+.rotation p,
+.rotation article,
+.rotation .row a,
+.homeOrder a {
+  font: 13px/1.55 var(--mono);
+  color: var(--dim);
+}
+.rotation p {
+  margin: 10px 0 16px;
+}
+.rotation a,
+.rotation .row a,
+.homeOrder a {
+  color: var(--green);
+}
+.rotation a:hover,
+.homeOrder a:hover {
+  text-decoration: underline;
+}
+.rotationGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.rotation article {
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--green);
+  background: var(--panel);
+  height: 162px;
+  padding: 16px;
+  overflow: hidden;
+}
+.rotation article > * {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rotation article .spotName {
+  font: 500 19px/1.5 var(--mono);
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+  color: var(--text, #f4f6f4);
+}
+.rotation article div a {
+  display: block;
+  font-size: 12px;
+}
+.homeOrder {
+  gap: 12px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+.filters select.projectOrder {
+  width: 290px;
+}
+@media (max-width: 1100px) {
+  .rotationGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .rotation article {
+    padding: 10px;
+    height: 144px;
+    font-size: 11px;
+  }
+  .rotation article .spotName {
+    font-size: 15px;
+  }
+  .rotation .row {
+    gap: 12px;
+  }
+  .rotation article div a {
+    font-size: 10px;
+  }
+  .filters select.projectOrder {
+    width: 100%;
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 370px) {
+  .rotationGrid {
+    grid-template-columns: 1fr;
+  }
+}

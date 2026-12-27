@@ -1,0 +1,77 @@
+"use client";
+import { useState } from "react";
+import signals from "@/data/trend-signals.json";
+const sources = ["All", "GitHub", "X", "Reddit", "Product Hunt", "Hacker News"];
+const posts = [
+  ...signals.community.map((m) => ({ ...m, detail: m.repos.join(" · ") })),
+  ...signals.github.map((g) => ({
+    title: g.repo,
+    date: g.pushed,
+    url: g.url,
+    source: "GitHub",
+    detail:
+      g.stars.toLocaleString("en-US") +
+      " stars" +
+      ("checked" in g && g.checked !== signals.snapshot
+        ? " · Checked " + g.checked
+        : ""),
+  })),
+];
+export default function Feed() {
+  const [source, setSource] = useState("All"),
+    [limit, setLimit] = useState(20);
+  const items = posts.filter((m) => source === "All" || source === m.source);
+  return (
+    <section id="signals">
+      <h2>Community signal feed</h2>
+      <p>
+        Snapshot {signals.snapshot}. Community links appear first, followed by
+        GitHub projects in trend order. Dates show publication or last push, to
+        the precision available. A mention is not an endorsement.
+      </p>
+      <div className="controls">
+        {sources.map((s) => (
+          <button
+            key={s}
+            aria-pressed={s === source}
+            onClick={() => {
+              setSource(s);
+              setLimit(20);
+            }}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+      <details>
+        <summary>How the spotlight rotates</summary>
+        <p>
+          Each repository earns the integer part of 10 × log10(stars + 1). A
+          push in the last 14 UTC calendar days adds 28 points minus two per day
+          of age. Each distinct community source with a dated, direct repository
+          mention in that window adds 20. Broad topics and imprecise dates earn
+          no bonus. Each day advances one place through the top 12 recently
+          pushed projects in the current section.
+        </p>
+      </details>
+      {items.slice(0, limit).map((item, i) => (
+        <article className="entry" key={item.url}>
+          <small>{String(i + 1).padStart(2, "0")}</small>
+          <div>
+            <h3>
+              <a href={item.url}>{item.title}</a>
+            </h3>
+            <p>{item.detail}</p>
+          </div>
+          <div className="stats">
+            <strong>{item.source}</strong>
+            {item.date || "Push date unknown"}
+          </div>
+        </article>
+      ))}
+      {items.length > limit && (
+        <button onClick={() => setLimit(limit + 40)}>Show more signals</button>
+      )}
+    </section>
+  );
+}

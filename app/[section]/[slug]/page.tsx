@@ -1,3 +1,4 @@
+import { Spotlight } from "@/components/Spotlight";
 import { Platforms } from "@/components/Platforms";
 import { furtherReading } from "@/lib";
 import { Library } from "@/components/Rails";
@@ -108,7 +109,10 @@ export default async function Page({ params }: Props) {
             }
           />
         )}
-        <Finder items={items} priorityRow={section !== "directory"} />
+        <>
+          <Spotlight items={items} />
+          <Finder items={items} priorityRow={section !== "directory"} />
+        </>
         <Related
           hrefs={[
             ...furtherReading(path),

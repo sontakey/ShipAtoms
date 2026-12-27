@@ -1,3 +1,4 @@
+import { ContextBar } from "@/components/Copy";
 import { ProductPage, type Params } from "@/components/Bench";
 import { products } from "@/lib/bench";
 import { pageInfo } from "@/lib";
@@ -10,5 +11,10 @@ export async function generateMetadata({ params }: Params) {
 }
 export default async function Page({ params }: Params) {
   const { slug } = await params;
-  return <ProductPage p={products.find((r) => r.slug === slug)!} />;
+  return (
+    <>
+      <ContextBar slug={slug} />
+      <ProductPage p={products.find((r) => r.slug === slug)!} />
+    </>
+  );
 }

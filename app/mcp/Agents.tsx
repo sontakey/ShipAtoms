@@ -1,0 +1,184 @@
+"use client";
+import { useState, useEffect } from "react";
+import { Copy } from "@/components/Copy";
+const endpoint = "https://shipatoms.com/api/mcp";
+const setups = [
+  ["Claude Code", "claude mcp add --transport http shipatoms " + endpoint],
+  [
+    "Cursor",
+    JSON.stringify({ mcpServers: { shipatoms: { url: endpoint } } }, null, 2),
+  ],
+  ["Codex", "codex mcp add shipatoms --url " + endpoint],
+  ["Generic HTTP", JSON.stringify({ type: "http", url: endpoint }, null, 2)],
+];
+const initial = "espressif-esp32-s3-devkitc-1-n8r8";
+const examples: Record<string, object> = {
+  search_hardware: { query: "ESP32-S3", limit: 3 },
+  get_hardware_spec: { slug: initial },
+  get_board_pinout: { slug: initial },
+  search_software: { board: initial, limit: 3 },
+  get_ai_hardware_trends: { track: 1 },
+  get_board_context: { slug: initial },
+};
+export default function Agents({
+  products,
+}: {
+  products: { name: string; brand: string; slug: string }[];
+}) {
+  const [client, setClient] = useState(0),
+    [slug, setSlug] = useState(initial),
+    [md, setMd] = useState(""),
+    [tool, setTool] = useState("search_hardware"),
+    [args, setArgs] = useState(
+      JSON.stringify(examples.search_hardware, null, 2),
+    ),
+    [result, setResult] = useState(""),
+    [busy, setBusy] = useState(false);
+  const url = "/api/context/" + slug;
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(url, { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw Error();
+        return r.text();
+      })
+      .then((t) => {
+        if (!controller.signal.aborted) setMd(t);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setMd("Preview unavailable");
+      });
+    return () => controller.abort();
+  }, [url]);
+  async function run() {
+    setBusy(true);
+    try {
+      const response = await fetch("/api/mcp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json, text/event-stream",
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/call",
+          params: { name: tool, arguments: JSON.parse(args) },
+        }),
+      });
+      const data = await response.json();
+      const text = data.result?.content[0].text;
+      setResult(
+        text?.startsWith("#")
+          ? text
+          : JSON.stringify(
+              text && !data.result.isError ? JSON.parse(text) : data,
+              null,
+              2,
+            ),
+      );
+    } catch {
+      setResult("Check your JSON and network connection.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <>
+      <div className="box">
+        <small>01 / CONNECT · READ ONLY · NO KEY</small>
+        <div className="controls">
+          {setups.map(([name], i) => (
+            <button
+              key={name}
+              aria-pressed={client === i}
+              onClick={() => setClient(i)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <p>
+          {
+            [
+              "Run in your project terminal.",
+              "Add to .cursor/mcp.json. Merge with existing servers.",
+              "Run in your project terminal.",
+              "Choose Streamable HTTP and enter this URL. Configuration keys depend on the client.",
+            ][client]
+          }
+        </p>
+        <pre>{setups[client][1]}</pre>
+        <Copy value={setups[client][1]} label="Copy setup" />
+      </div>
+      <div className="split">
+        <section>
+          <h2>Tool playground</h2>
+          <div className="box">
+            <small>02 / POST /api/mcp</small>
+            <div className="controls">
+              <select
+                aria-label="Tool"
+                value={tool}
+                disabled={busy}
+                onChange={(e) => {
+                  setTool(e.target.value);
+                  setArgs(JSON.stringify(examples[e.target.value], null, 2));
+                  setResult("");
+                }}
+              >
+                {Object.keys(examples).map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+              <button className="primaryAction" onClick={run} disabled={busy}>
+                {busy ? "Running" : "Run tool"}
+              </button>
+            </div>
+            <label>
+              Arguments in JSON
+              <textarea
+                rows={5}
+                value={args}
+                onChange={(e) => setArgs(e.target.value)}
+              />
+            </label>
+            <a href="/api/mcp">View all input schemas</a>
+            {result && <pre aria-live="polite">{result}</pre>}
+          </div>
+        </section>
+        <section>
+          <h2>Board context pack</h2>
+          <div className="box">
+            <small>03 / AGENTS.md · {products.length} PRODUCTS</small>
+            <div className="controls">
+              <select
+                aria-label="Product"
+                value={slug}
+                onChange={(e) => {
+                  setMd("");
+                  setSlug(e.target.value);
+                }}
+              >
+                {products.map((x) => (
+                  <option value={x.slug} key={x.slug}>
+                    {x.brand} / {x.name}
+                  </option>
+                ))}
+              </select>
+              <Copy url={url} label="Copy Markdown" />
+              <a href={url} download={slug + "-AGENTS.md"}>
+                Download .md
+              </a>
+            </div>
+            <p>
+              Review the pin assignments, then merge this into AGENTS.md or
+              .cursorrules.
+            </p>
+            <pre style={{ height: 430 }}>{md || "Loading board…"}</pre>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}

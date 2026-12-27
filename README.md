@@ -71,3 +71,9 @@ node scripts/project-screens.mjs
 ```
 
 Stop the local server after testing. Verification outputs are ignored by Git.
+
+### Refresh the trend snapshot
+
+Run `npm run trends:refresh` from the repository root on a daily UTC schedule, then review the three JSON diffs and rebuild. Use `npm run trends:refresh -- --dry-run` to check sources without writing. Set GITHUB_TOKEN or GH_TOKEN for sufficient GitHub quota. Public access stops at the rate limit. Missing responses keep their previous values and check dates. A completely unsuccessful run leaves files unchanged and exits nonzero.
+
+The job reads GitHub repository records, Hacker News Algolia stories and weekly Reddit posts in esp32, hardware and LocalLLaMA. Curate X and Product Hunt links manually in the community list. Use only explicit repository references and preserve partial dates. The scoring and rotation formulas are documented on /trends#signals. No star velocity is inferred from a single observation.

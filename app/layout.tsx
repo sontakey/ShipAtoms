@@ -2,9 +2,26 @@ import "./globals.css";
 import "./studio.css";
 import "./build.css";
 import localFont from "next/font/local";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
-import "@fontsource/ibm-plex-mono/latin-600.css";
+const plex = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+      weight: "400",
+    },
+    {
+      path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
+      weight: "500",
+    },
+    {
+      path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2",
+      weight: "600",
+    },
+  ],
+  variable: "--mono",
+  display: "optional",
+  fallback: ["monospace"],
+  adjustFontFallback: false,
+});
 const switzer = localFont({
   src: [
     { path: "../public/fonts/switzer-400.woff2", weight: "400" },
@@ -12,8 +29,8 @@ const switzer = localFont({
     { path: "../public/fonts/switzer-600.woff2", weight: "600" },
     { path: "../public/fonts/switzer-700.woff2", weight: "700" },
   ],
-  display: "swap",
-  preload: false,
+  display: "optional",
+  preload: true,
 });
 import Navigation from "@/components/Navigation";
 import { Events } from "@/components/Events";
@@ -81,7 +98,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         />
         <script dangerouslySetInnerHTML={{ __html: analytics }} />
       </head>
-      <body className={switzer.className}>
+      <body className={switzer.className + " " + plex.variable}>
         <Navigation />
         <Events />
         <main>{children}</main>

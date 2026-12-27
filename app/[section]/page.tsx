@@ -1,3 +1,4 @@
+import { Spotlight } from "@/components/Spotlight";
 import { furtherReading } from "@/lib";
 import { Features } from "@/components/Features";
 import { Arrow } from "@/components/Arrow";
@@ -181,7 +182,10 @@ export default async function Page({ params }: Props) {
           </>
         )}
         {items ? (
-          <Finder items={items} priorityRow={s !== "vibe-manufacturing"} />
+          <>
+            <Spotlight items={items} />
+            <Finder items={items} priorityRow={s !== "vibe-manufacturing"} />
+          </>
         ) : s === "tools" ? (
           <Features tools priorityRow />
         ) : (

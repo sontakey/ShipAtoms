@@ -24,6 +24,10 @@ const groups = [
     title: "Tools",
     icon: "chip",
     links: [
+      ["AI hardware trends", "/trends"],
+      ["ShipAtoms MCP", "/mcp"],
+      ["Pinouts & wiring", "/pinouts"],
+      ["Firmware flashers", "/flash"],
       ["Hardware build planner", "/build-planner"],
       ["All tools", "/tools"],
       ["ESP32 build planner", "/esp32-build-planner"],

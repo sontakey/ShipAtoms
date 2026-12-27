@@ -1,0 +1,146 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { POST, GET, OPTIONS } from "../app/api/mcp/route";
+import { GET as markdown } from "../app/api/context/[slug]/route";
+import products from "../data/products.json";
+import { boards } from "../lib/wiring";
+const slug = "espressif-esp32-s3-devkitc-1-n8r8";
+const request = (
+  method: string,
+  params: object = {},
+  id: number | undefined = 1,
+) =>
+  POST(
+    new Request("https://shipatoms.com/api/mcp", {
+      method: "POST",
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        method,
+        params,
+        id: id || undefined,
+      }),
+    }),
+  );
+test("MCP lifecycle, discovery and validation", async () => {
+  assert.equal(GET().headers.get("access-control-allow-origin"), "*");
+  assert.equal(OPTIONS().status, 204);
+  assert.equal(
+    (
+      await (
+        await request("initialize", { protocolVersion: "2025-06-18" })
+      ).json()
+    ).result.protocolVersion,
+    "2025-06-18",
+  );
+  assert.equal((await request("notifications/initialized", {}, 0)).status, 202);
+  assert.deepEqual((await (await request("ping")).json()).result, {});
+  assert.equal(
+    (await (await request("tools/list")).json()).result.tools.length,
+    6,
+  );
+  assert.equal(
+    (
+      await (
+        await request("tools/call", {
+          name: "search_hardware",
+          arguments: { limit: -1 },
+        })
+      ).json()
+    ).error.code,
+    -32602,
+  );
+});
+for (const [name, args, expected] of [
+  ["search_hardware", { query: slug }, slug],
+  ["get_hardware_spec", { slug }, "knownGotchas"],
+  ["get_board_pinout", { slug }, "GPIO35"],
+  ["search_software", { board: slug }, "esp-idf"],
+  ["get_ai_hardware_trends", { track: 1 }, "35180"],
+  ["get_board_context", { slug }, "# AGENTS.md"],
+] as const) {
+  test(name, async () => {
+    const data = await (
+      await request("tools/call", { name, arguments: args })
+    ).json();
+    assert.equal(data.result.isError, false);
+    assert.ok(data.result.content[0].text.includes(expected));
+  });
+}
+test("All product packs and header coverage", async () => {
+  const get = (slug: string) =>
+    markdown(new Request("https://shipatoms.com"), {
+      params: Promise.resolve({ slug }),
+    });
+  for (const p of products) {
+    const r = await get(p.slug);
+    assert.equal(r.headers.get("content-type"), "text/markdown; charset=utf-8");
+    assert.equal(
+      r.headers.get("content-disposition"),
+      `inline; filename="${p.slug}-AGENTS.md"`,
+    );
+    const text = await r.text();
+    assert.ok(text.includes(p.name) && text.includes("## Agent rules"));
+  }
+  assert.equal((await get("unknown")).status, 404);
+  for (const b of boards) {
+    assert.ok(products.some((p) => p.slug === b.slug));
+    assert.ok((await (await get(b.slug)).text()).includes("Position | Label"));
+    assert.equal(b.recipes.length, 5);
+  }
+});
+
+import { dailyWindow, scoreSignals } from "../lib/signals.mjs";
+import { all, projects } from "../lib/catalog";
+import { ranked, sorts } from "../lib/ranking";
+import signals from "../data/trend-signals.json";
+
+test("All projects retain sourced GitHub metrics and deterministic sort orders", () => {
+  const scored = scoreSignals(projects, signals.community, signals.snapshot);
+  assert.deepEqual(
+    scored,
+    signals.github.map(({ repo, url, stars, pushed, score, recent }) => ({
+      repo,
+      url,
+      stars,
+      pushed,
+      score,
+      recent,
+    })),
+  );
+  assert.equal(all.length, projects.length);
+  for (const sort of sorts) {
+    const rows = ranked(all, sort);
+    assert.equal(new Set(rows.map((r) => r.href)).size, projects.length);
+    for (let i = 1; i < rows.length; i++) {
+      const a = rows[i - 1],
+        b = rows[i];
+      assert.ok(
+        sort === sorts[0]
+          ? a.stars! >= b.stars!
+          : sort === sorts[1]
+            ? a.score! >= b.score!
+            : sort === sorts[2]
+              ? a.pushed! >= b.pushed!
+              : a.name.localeCompare(b.name, "en") <= 0,
+      );
+    }
+  }
+});
+test("Rotation wraps without duplicates and recency excludes imprecise or stale posts", () => {
+  const pool = [1, 2, 3, 4, 5];
+  assert.deepEqual(dailyWindow(pool, 4), [5, 1, 2, 3]);
+  assert.deepEqual(dailyWindow([1, 2], 1), [2, 1]);
+  const sample = [
+    { repo: "a", pushed: "2026-12-14", stars: 99 },
+    { repo: "b", pushed: "2026-12-13", stars: 99 },
+  ];
+  const posts = ["2026-12", "2026-12-13", "2026-12-26", "2026-12-27"].map(
+    (date) => ({ repos: ["a"], date, source: "X" }),
+  );
+  assert.deepEqual(
+    scoreSignals(sample, posts, "2026-12-27").map(
+      (s: { score: number }) => s.score,
+    ),
+    [42, 20],
+  );
+});

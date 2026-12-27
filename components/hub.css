@@ -1,0 +1,229 @@
+.hub {
+  padding-block: 32px 80px;
+  color: var(--text, #f4f6f4);
+  overflow-wrap: anywhere;
+}
+.hub.agentbar {
+  padding-block: 14px 0;
+}
+.hub nav,
+.hub .controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.hub nav {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  gap: 14px 28px;
+  font: 500 13px var(--mono);
+}
+.hub nav:last-child {
+  margin-top: 56px;
+}
+.hub nav a {
+  color: var(--dim);
+}
+.hub nav a[aria-current] {
+  color: var(--green);
+}
+.hub nav a[aria-current]:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  margin-right: 8px;
+}
+.hub .hubIntro {
+  padding: 44px 0 32px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 26px;
+}
+.hub h1 {
+  font-size: clamp(42px, 5.1vw, 78px);
+  letter-spacing: -0.055em;
+}
+.hub h2 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  margin: 40px 0 20px;
+}
+.hub h3 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+.hub p {
+  color: var(--dim);
+  line-height: 1.55;
+  max-width: 75ch;
+}
+.hub .hubIntro p {
+  font-size: 18px;
+}
+.hub small,
+.hub a,
+.hub strong {
+  color: var(--green);
+}
+.hub small {
+  font: 500 12px/1.6 var(--mono);
+  letter-spacing: 0.04em;
+}
+.hub a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hub :is(button, select, .controls a) {
+  border: 1px solid var(--ui, var(--dim));
+  padding: 10px 14px;
+  font: 500 13px var(--mono);
+  background: var(--panel);
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+.hub button:hover,
+.hub button[aria-pressed="true"],
+.hub .primaryAction {
+  background: var(--green);
+  color: var(--void);
+  border-color: var(--green);
+}
+.hub .controls {
+  margin: 14px 0;
+}
+.hub .box,
+.hub .tile {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.hub .box {
+  border-top: 2px solid var(--green);
+}
+.hub .split,
+.hub .tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.hub .tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  align-items: stretch;
+}
+.hub .tile {
+  border: none;
+}
+.hub .tile h3 {
+  margin: 12px 0;
+}
+.hub .entry {
+  display: grid;
+  grid-template-columns: 50px 1fr minmax(190px, 24%);
+  align-items: center;
+  gap: 22px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+.hub .entry:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.hub .stats {
+  text-align: right;
+  font: 13px/1.65 var(--mono);
+  color: var(--dim);
+}
+.hub .stats strong {
+  display: block;
+  font-size: 17px;
+}
+.hub pre,
+.hub textarea {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font: 13px/1.65 var(--mono);
+  background: var(--void);
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  max-height: 430px;
+  margin-block: 14px;
+}
+.hub .board {
+  width: 100%;
+  max-width: 500px;
+  display: block;
+  margin: auto;
+  font: 500 13px var(--mono);
+}
+.hub .board g {
+  cursor: pointer;
+}
+.hub .board g:focus {
+  outline: 2px solid var(--green);
+}
+.hub .tile p + p,
+.hub .box p + p {
+  margin-top: 12px;
+}
+@media (max-width: 850px) {
+  .hub .hubIntro,
+  .hub .split,
+  .hub .tiles {
+    grid-template-columns: 1fr;
+  }
+  .hub .hubIntro {
+    padding: 28px 0;
+    gap: 14px;
+  }
+  .hub .entry {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .hub .stats {
+    text-align: left;
+  }
+  .hub .box,
+  .hub .tile {
+    padding: 16px;
+  }
+  .hub nav {
+    gap: 12px 18px;
+  }
+  .hub .hubIntro p {
+    font-size: 16px;
+  }
+  .hub {
+    padding-top: 18px;
+  }
+}
+
+.hub nav > a {
+  min-height: 24px;
+  line-height: 24px;
+}
+.hub .tile + .tile {
+  border-top: 1px solid var(--line);
+}
+.hub .split > section {
+  min-width: 0;
+}
+
+.hub .serialStatus p {
+  min-height: 3.1em;
+}
+@media (max-width: 680px) {
+  .hub .serialStatus p {
+    min-height: 6.2em;
+  }
+}

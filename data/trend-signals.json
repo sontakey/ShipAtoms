@@ -1,0 +1,3322 @@
+{
+  "snapshot": "2026-12-27",
+  "community": [
+    {
+      "source": "X",
+      "title": "ESP32 voice agents and MCP over MQTT",
+      "url": "https://x.com/xiaomovps/status/2136716389989683654",
+      "date": "2026-12-26",
+      "repos": [
+        "78/xiaozhi-esp32",
+        "xinnan-tech/xiaozhi-esp32-server",
+        "memovai/mimiclaw",
+        "emqx/esp-mcp-over-mqtt"
+      ]
+    },
+    {
+      "source": "X",
+      "title": "Huaqiu Electronics KiCad MCP",
+      "url": "https://x.com/Eric_ZzzW/status/2136375253265973673",
+      "date": "2026-12-25",
+      "repos": [
+        "Huaqiu-Electronics/kicad-mcp"
+      ]
+    },
+    {
+      "source": "X",
+      "title": "Kelvin and BetterSPICE connect Rust, KiCad and JLCPCB through MCP",
+      "url": "https://x.com/xiaomovps/status/2134908531337998596",
+      "date": "2026-12-21",
+      "repos": []
+    },
+    {
+      "source": "X",
+      "title": "$2 ESP32-C3 SuperMini DNS blocker with a reported 500,000-domain list",
+      "url": "https://x.com/aeejazkhan/status/2137181161650794985",
+      "date": "2026-12-27",
+      "repos": []
+    },
+    {
+      "source": "Reddit",
+      "title": "Offline ESP32-P4 voice recorder with 32 MB PSRAM",
+      "url": "https://www.reddit.com/r/esp32/comments/1ysj65l/i_built_an_offline_ai_voice_recorder_using_an/",
+      "date": "2026-12",
+      "repos": []
+    },
+    {
+      "source": "Reddit",
+      "title": "Open-source ESP32-S3 PC monitor in a 3D-printed case",
+      "url": "https://www.reddit.com/r/esp32/comments/1yt1z43/my_opensource_esp32s3_pc_monitor_finally_has_a/",
+      "date": "2026-12",
+      "repos": []
+    },
+    {
+      "source": "Product Hunt",
+      "title": "Nuv1, a DIY pocket companion on ESP32-S3",
+      "url": "https://www.producthunt.com/products/nuv1",
+      "date": "2026",
+      "repos": []
+    },
+    {
+      "source": "Product Hunt",
+      "title": "ESP-Mosaico, a modular ESP32 board for AI agents",
+      "url": "https://www.producthunt.com/products/esp-mosaico",
+      "date": "2026",
+      "repos": []
+    },
+    {
+      "source": "Product Hunt",
+      "title": "BotBot, an open-source brain for legged robots",
+      "url": "https://www.producthunt.com/products/botbot",
+      "date": "2026",
+      "repos": []
+    },
+    {
+      "source": "Product Hunt",
+      "title": "OpenCastor, a runtime for embodied AI",
+      "url": "https://www.producthunt.com/products/opencastor",
+      "date": "2026",
+      "repos": []
+    },
+    {
+      "source": "Product Hunt",
+      "title": "LightInk, a solar-powered e-paper watch",
+      "url": "https://www.producthunt.com/products/lightink",
+      "date": "2026",
+      "repos": []
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Nuv1, a real-time animated character on ESP32-S3",
+      "url": "https://news.ycombinator.com/item?id=50686407",
+      "date": "2026-11-29",
+      "repos": []
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Luxonis OAK 4 spatial AI camera with up to 52 TOPS",
+      "url": "https://news.ycombinator.com/item?id=46231792",
+      "date": "2025-12-11",
+      "repos": []
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: EchoKit ESP32 voice agent and Rust server",
+      "url": "https://news.ycombinator.com/item?id=45644113",
+      "date": "2025-10-20",
+      "repos": [
+        "second-state/echokit_box",
+        "second-state/echokit_server"
+      ]
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: OpenClaw-class agents on ESP32",
+      "url": "https://news.ycombinator.com/item?id=47357515",
+      "date": "2026-03-12",
+      "repos": []
+    }
+  ],
+  "github": [
+    {
+      "repo": "78/xiaozhi-esp32",
+      "url": "https://github.com/78/xiaozhi-esp32",
+      "stars": 35180,
+      "pushed": "2026-12-27",
+      "score": 93,
+      "recent": true
+    },
+    {
+      "repo": "xinnan-tech/xiaozhi-esp32-server",
+      "url": "https://github.com/xinnan-tech/xiaozhi-esp32-server",
+      "stars": 11719,
+      "pushed": "2026-12-25",
+      "score": 84,
+      "recent": true
+    },
+    {
+      "repo": "ruvnet/RuView",
+      "url": "https://github.com/ruvnet/RuView",
+      "stars": 110446,
+      "pushed": "2026-12-25",
+      "score": 74,
+      "recent": true
+    },
+    {
+      "repo": "huggingface/lerobot",
+      "url": "https://github.com/huggingface/lerobot",
+      "stars": 29724,
+      "pushed": "2026-12-27",
+      "score": 72,
+      "recent": true
+    },
+    {
+      "repo": "wled/WLED",
+      "url": "https://github.com/wled/WLED",
+      "stars": 19348,
+      "pushed": "2026-12-27",
+      "score": 70,
+      "recent": true
+    },
+    {
+      "repo": "BasedHardware/omi",
+      "url": "https://github.com/BasedHardware/omi",
+      "stars": 14260,
+      "pushed": "2026-12-27",
+      "score": 69,
+      "recent": true
+    },
+    {
+      "repo": "esphome/esphome",
+      "url": "https://github.com/esphome/esphome",
+      "stars": 12363,
+      "pushed": "2026-12-27",
+      "score": 68,
+      "recent": true
+    },
+    {
+      "repo": "arendst/Tasmota",
+      "url": "https://github.com/arendst/Tasmota",
+      "stars": 25113,
+      "pushed": "2026-12-25",
+      "score": 67,
+      "recent": true
+    },
+    {
+      "repo": "meshtastic/firmware",
+      "url": "https://github.com/meshtastic/firmware",
+      "stars": 8789,
+      "pushed": "2026-12-27",
+      "score": 67,
+      "recent": true
+    },
+    {
+      "repo": "MarlinFirmware/Marlin",
+      "url": "https://github.com/MarlinFirmware/Marlin",
+      "stars": 17715,
+      "pushed": "2026-12-25",
+      "score": 66,
+      "recent": true
+    },
+    {
+      "repo": "OrcaSlicer/OrcaSlicer",
+      "url": "https://github.com/OrcaSlicer/OrcaSlicer",
+      "stars": 17059,
+      "pushed": "2026-12-25",
+      "score": 66,
+      "recent": true
+    },
+    {
+      "repo": "raspberrypi/pico-sdk",
+      "url": "https://github.com/raspberrypi/pico-sdk",
+      "stars": 5074,
+      "pushed": "2026-12-27",
+      "score": 65,
+      "recent": true
+    },
+    {
+      "repo": "openscad/openscad",
+      "url": "https://github.com/openscad/openscad",
+      "stars": 11001,
+      "pushed": "2026-12-25",
+      "score": 64,
+      "recent": true
+    },
+    {
+      "repo": "francescopace/espectre",
+      "url": "https://github.com/francescopace/espectre",
+      "stars": 10064,
+      "pushed": "2026-12-25",
+      "score": 64,
+      "recent": true
+    },
+    {
+      "repo": "justcallmekoko/ESP32Marauder",
+      "url": "https://github.com/justcallmekoko/ESP32Marauder",
+      "stars": 13537,
+      "pushed": "2026-12-24",
+      "score": 63,
+      "recent": true
+    },
+    {
+      "repo": "crosspoint-reader/crosspoint-reader",
+      "url": "https://github.com/crosspoint-reader/crosspoint-reader",
+      "stars": 9403,
+      "pushed": "2026-12-25",
+      "score": 63,
+      "recent": true
+    },
+    {
+      "repo": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "stars": 41329,
+      "pushed": "2026-12-21",
+      "score": 62,
+      "recent": true
+    },
+    {
+      "repo": "onehumanbeing/esp32-iphone-agent",
+      "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+      "stars": 6445,
+      "pushed": "2026-12-25",
+      "score": 62,
+      "recent": true
+    },
+    {
+      "repo": "adafruit/circuitpython",
+      "url": "https://github.com/adafruit/circuitpython",
+      "stars": 4611,
+      "pushed": "2026-12-26",
+      "score": 62,
+      "recent": true
+    },
+    {
+      "repo": "OpenStickCommunity/GP2040-CE",
+      "url": "https://github.com/OpenStickCommunity/GP2040-CE",
+      "stars": 2646,
+      "pushed": "2026-12-27",
+      "score": 62,
+      "recent": true
+    },
+    {
+      "repo": "tscircuit/tscircuit",
+      "url": "https://github.com/tscircuit/tscircuit",
+      "stars": 3252,
+      "pushed": "2026-12-26",
+      "score": 61,
+      "recent": true
+    },
+    {
+      "repo": "Klipper3d/klipper",
+      "url": "https://github.com/Klipper3d/klipper",
+      "stars": 12218,
+      "pushed": "2026-12-23",
+      "score": 60,
+      "recent": true
+    },
+    {
+      "repo": "jonathanmuller/NoModem",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "stars": 11600,
+      "pushed": "2026-12-23",
+      "score": 60,
+      "recent": true
+    },
+    {
+      "repo": "BruceDevices/firmware",
+      "url": "https://github.com/BruceDevices/firmware",
+      "stars": 7802,
+      "pushed": "2026-12-24",
+      "score": 60,
+      "recent": true
+    },
+    {
+      "repo": "mixelpixx/KiCAD-MCP-Server",
+      "url": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+      "stars": 4122,
+      "pushed": "2026-12-25",
+      "score": 60,
+      "recent": true
+    },
+    {
+      "repo": "adafruit/Adafruit-GFX-Library",
+      "url": "https://github.com/adafruit/Adafruit-GFX-Library",
+      "stars": 2894,
+      "pushed": "2026-12-26",
+      "score": 60,
+      "recent": true
+    },
+    {
+      "repo": "maziggy/bambuddy",
+      "url": "https://github.com/maziggy/bambuddy",
+      "stars": 3618,
+      "pushed": "2026-12-25",
+      "score": 59,
+      "recent": true
+    },
+    {
+      "repo": "huangjunsen0406/py-xiaozhi",
+      "url": "https://github.com/huangjunsen0406/py-xiaozhi",
+      "stars": 3594,
+      "pushed": "2026-12-25",
+      "score": 59,
+      "recent": true
+    },
+    {
+      "repo": "KittyCAD/modeling-app",
+      "url": "https://github.com/KittyCAD/modeling-app",
+      "stars": 1391,
+      "pushed": "2026-12-27",
+      "score": 59,
+      "recent": true
+    },
+    {
+      "repo": "greghesp/ha-bambulab",
+      "url": "https://github.com/greghesp/ha-bambulab",
+      "stars": 2580,
+      "pushed": "2026-12-25",
+      "score": 58,
+      "recent": true
+    },
+    {
+      "repo": "ExpressLRS/ExpressLRS",
+      "url": "https://github.com/ExpressLRS/ExpressLRS",
+      "stars": 5616,
+      "pushed": "2026-12-23",
+      "score": 57,
+      "recent": true
+    },
+    {
+      "repo": "espressif/esp-claw",
+      "url": "https://github.com/espressif/esp-claw",
+      "stars": 2472,
+      "pushed": "2026-12-25",
+      "score": 57,
+      "recent": true
+    },
+    {
+      "repo": "pschatzmann/arduino-audio-tools",
+      "url": "https://github.com/pschatzmann/arduino-audio-tools",
+      "stars": 2440,
+      "pushed": "2026-12-25",
+      "score": 57,
+      "recent": true
+    },
+    {
+      "repo": "mainsail-crew/mainsail",
+      "url": "https://github.com/mainsail-crew/mainsail",
+      "stars": 2272,
+      "pushed": "2026-12-25",
+      "score": 57,
+      "recent": true
+    },
+    {
+      "repo": "tuya/TuyaOpen",
+      "url": "https://github.com/tuya/TuyaOpen",
+      "stars": 1998,
+      "pushed": "2026-12-25",
+      "score": 57,
+      "recent": true
+    },
+    {
+      "repo": "meshcore-dev/MeshCore",
+      "url": "https://github.com/meshcore-dev/MeshCore",
+      "stars": 4343,
+      "pushed": "2026-12-23",
+      "score": 56,
+      "recent": true
+    },
+    {
+      "repo": "build123d/build123d",
+      "url": "https://github.com/build123d/build123d",
+      "stars": 4300,
+      "pushed": "2026-12-23",
+      "score": 56,
+      "recent": true
+    },
+    {
+      "repo": "7h30th3r0n3/Evil-M5Project",
+      "url": "https://github.com/7h30th3r0n3/Evil-M5Project",
+      "stars": 3109,
+      "pushed": "2026-12-24",
+      "score": 56,
+      "recent": true
+    },
+    {
+      "repo": "stack-chan/stack-chan",
+      "url": "https://github.com/stack-chan/stack-chan",
+      "stars": 1973,
+      "pushed": "2026-12-25",
+      "score": 56,
+      "recent": true
+    },
+    {
+      "repo": "fluidd-core/fluidd",
+      "url": "https://github.com/fluidd-core/fluidd",
+      "stars": 1874,
+      "pushed": "2026-12-25",
+      "score": 56,
+      "recent": true
+    },
+    {
+      "repo": "devbisme/skidl",
+      "url": "https://github.com/devbisme/skidl",
+      "stars": 1766,
+      "pushed": "2026-12-25",
+      "score": 56,
+      "recent": true
+    },
+    {
+      "repo": "MaxGramser/homeassistant_espscreen",
+      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+      "stars": 1646,
+      "pushed": "2026-12-25",
+      "score": 56,
+      "recent": true
+    },
+    {
+      "repo": "usetrmnl/trmnl-firmware",
+      "url": "https://github.com/usetrmnl/trmnl-firmware",
+      "stars": 1241,
+      "pushed": "2026-12-26",
+      "score": 56,
+      "recent": true
+    },
+    {
+      "repo": "dorianborian/sesame-robot",
+      "url": "https://github.com/dorianborian/sesame-robot",
+      "stars": 5409,
+      "pushed": "2026-12-22",
+      "score": 55,
+      "recent": true
+    },
+    {
+      "repo": "jamro/tiny-engineer",
+      "url": "https://github.com/jamro/tiny-engineer",
+      "stars": 1336,
+      "pushed": "2026-12-25",
+      "score": 55,
+      "recent": true
+    },
+    {
+      "repo": "ZimengXiong/PancakeSlicer",
+      "url": "https://github.com/ZimengXiong/PancakeSlicer",
+      "stars": 1275,
+      "pushed": "2026-12-25",
+      "score": 55,
+      "recent": true
+    },
+    {
+      "repo": "espressif/esp-dl",
+      "url": "https://github.com/espressif/esp-dl",
+      "stars": 1266,
+      "pushed": "2026-12-25",
+      "score": 55,
+      "recent": true
+    },
+    {
+      "repo": "Ultimaker/Cura",
+      "url": "https://github.com/Ultimaker/Cura",
+      "stars": 7119,
+      "pushed": "2026-12-21",
+      "score": 54,
+      "recent": true
+    },
+    {
+      "repo": "CadQuery/cadquery",
+      "url": "https://github.com/CadQuery/cadquery",
+      "stars": 6442,
+      "pushed": "2026-12-21",
+      "score": 54,
+      "recent": true
+    },
+    {
+      "repo": "supermerill/SuperSlicer",
+      "url": "https://github.com/supermerill/SuperSlicer",
+      "stars": 4316,
+      "pushed": "2026-12-22",
+      "score": 54,
+      "recent": true
+    },
+    {
+      "repo": "dalathegreat/Battery-Emulator",
+      "url": "https://github.com/dalathegreat/Battery-Emulator",
+      "stars": 3095,
+      "pushed": "2026-12-23",
+      "score": 54,
+      "recent": true
+    },
+    {
+      "repo": "TheSpaghettiDetective/obico-server",
+      "url": "https://github.com/TheSpaghettiDetective/obico-server",
+      "stars": 1967,
+      "pushed": "2026-12-24",
+      "score": 54,
+      "recent": true
+    },
+    {
+      "repo": "espressif/esp-sr",
+      "url": "https://github.com/espressif/esp-sr",
+      "stars": 1634,
+      "pushed": "2026-12-24",
+      "score": 54,
+      "recent": true
+    },
+    {
+      "repo": "moggieuk/Happy-Hare",
+      "url": "https://github.com/moggieuk/Happy-Hare",
+      "stars": 1092,
+      "pushed": "2026-12-25",
+      "score": 54,
+      "recent": true
+    },
+    {
+      "repo": "bambulab/BambuStudio",
+      "url": "https://github.com/bambulab/BambuStudio",
+      "stars": 5521,
+      "pushed": "2026-12-21",
+      "score": 53,
+      "recent": true
+    },
+    {
+      "repo": "letscontrolit/ESPEasy",
+      "url": "https://github.com/letscontrolit/ESPEasy",
+      "stars": 3634,
+      "pushed": "2026-12-22",
+      "score": 53,
+      "recent": true
+    },
+    {
+      "repo": "vroland/epdiy",
+      "url": "https://github.com/vroland/epdiy",
+      "stars": 2012,
+      "pushed": "2026-12-23",
+      "score": 53,
+      "recent": true
+    },
+    {
+      "repo": "Arksine/moonraker",
+      "url": "https://github.com/Arksine/moonraker",
+      "stars": 1489,
+      "pushed": "2026-12-24",
+      "score": 53,
+      "recent": true
+    },
+    {
+      "repo": "esphome/home-assistant-voice-pe",
+      "url": "https://github.com/esphome/home-assistant-voice-pe",
+      "stars": 799,
+      "pushed": "2026-12-25",
+      "score": 53,
+      "recent": true
+    },
+    {
+      "repo": "geo-tp/ESP32-Bit-Pirate",
+      "url": "https://github.com/geo-tp/ESP32-Bit-Pirate",
+      "stars": 6588,
+      "pushed": "2026-12-20",
+      "score": 52,
+      "recent": true
+    },
+    {
+      "repo": "bdring/FluidNC",
+      "url": "https://github.com/bdring/FluidNC",
+      "stars": 2695,
+      "pushed": "2026-12-22",
+      "score": 52,
+      "recent": true
+    },
+    {
+      "repo": "m5stack/StackChan",
+      "url": "https://github.com/m5stack/StackChan",
+      "stars": 1695,
+      "pushed": "2026-12-23",
+      "score": 52,
+      "recent": true
+    },
+    {
+      "repo": "ESPresense/ESPresense",
+      "url": "https://github.com/ESPresense/ESPresense",
+      "stars": 1642,
+      "pushed": "2026-12-23",
+      "score": 52,
+      "recent": true
+    },
+    {
+      "repo": "rzeldent/esp32cam-rtsp",
+      "url": "https://github.com/rzeldent/esp32cam-rtsp",
+      "stars": 1238,
+      "pushed": "2026-12-24",
+      "score": 52,
+      "recent": true
+    },
+    {
+      "repo": "Ampixa/sanoTTS",
+      "url": "https://github.com/Ampixa/sanoTTS",
+      "stars": 1193,
+      "pushed": "2026-12-24",
+      "score": 52,
+      "recent": true
+    },
+    {
+      "repo": "andymai/gridfinity-layout-tool",
+      "url": "https://github.com/andymai/gridfinity-layout-tool",
+      "stars": 703,
+      "pushed": "2026-12-25",
+      "score": 52,
+      "recent": true
+    },
+    {
+      "repo": "skizzophrenic/SquachWatch-CYD",
+      "url": "https://github.com/skizzophrenic/SquachWatch-CYD",
+      "stars": 697,
+      "pushed": "2026-12-25",
+      "score": 52,
+      "recent": true
+    },
+    {
+      "repo": "freerouting/freerouting",
+      "url": "https://github.com/freerouting/freerouting",
+      "stars": 2431,
+      "pushed": "2026-12-22",
+      "score": 51,
+      "recent": true
+    },
+    {
+      "repo": "TalismanDesign/PocketMage_PDA",
+      "url": "https://github.com/TalismanDesign/PocketMage_PDA",
+      "stars": 2048,
+      "pushed": "2026-12-22",
+      "score": 51,
+      "recent": true
+    },
+    {
+      "repo": "jeffbarr/gridfinity-catalog",
+      "url": "https://github.com/jeffbarr/gridfinity-catalog",
+      "stars": 1403,
+      "pushed": "2026-12-23",
+      "score": 51,
+      "recent": true
+    },
+    {
+      "repo": "GhostESP-Revival/GhostESP",
+      "url": "https://github.com/GhostESP-Revival/GhostESP",
+      "stars": 1318,
+      "pushed": "2026-12-23",
+      "score": 51,
+      "recent": true
+    },
+    {
+      "repo": "diodeinc/pcb",
+      "url": "https://github.com/diodeinc/pcb",
+      "stars": 560,
+      "pushed": "2026-12-25",
+      "score": 51,
+      "recent": true
+    },
+    {
+      "repo": "FrameOS/frameos",
+      "url": "https://github.com/FrameOS/frameos",
+      "stars": 539,
+      "pushed": "2026-12-25",
+      "score": 51,
+      "recent": true
+    },
+    {
+      "repo": "bitaxeorg/ESP-Miner",
+      "url": "https://github.com/bitaxeorg/ESP-Miner",
+      "stars": 1018,
+      "pushed": "2026-12-23",
+      "score": 50,
+      "recent": true
+    },
+    {
+      "repo": "Adolanium/hermes-gadget-sdk",
+      "url": "https://github.com/Adolanium/hermes-gadget-sdk",
+      "stars": 649,
+      "pushed": "2026-12-24",
+      "score": 50,
+      "recent": true
+    },
+    {
+      "repo": "tbnobody/OpenDTU",
+      "url": "https://github.com/tbnobody/OpenDTU",
+      "stars": 2221,
+      "pushed": "2026-12-21",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "raspberrypi/picamera2",
+      "url": "https://github.com/raspberrypi/picamera2",
+      "stars": 1260,
+      "pushed": "2026-12-22",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "21cncstudio/project_aura",
+      "url": "https://github.com/21cncstudio/project_aura",
+      "stars": 839,
+      "pushed": "2026-12-23",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "Keralots/BambuHelper",
+      "url": "https://github.com/Keralots/BambuHelper",
+      "stars": 553,
+      "pushed": "2026-12-24",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "DMontgomery40/bambu-printer-mcp",
+      "url": "https://github.com/DMontgomery40/bambu-printer-mcp",
+      "stars": 551,
+      "pushed": "2026-12-24",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "HighCodeh/TentacleOS",
+      "url": "https://github.com/HighCodeh/TentacleOS",
+      "stars": 539,
+      "pushed": "2026-12-24",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "schreibfaul1/ESP32-MiniWebRadio",
+      "url": "https://github.com/schreibfaul1/ESP32-MiniWebRadio",
+      "stars": 537,
+      "pushed": "2026-12-24",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "richonguzman/LoRa_APRS_Tracker",
+      "url": "https://github.com/richonguzman/LoRa_APRS_Tracker",
+      "stars": 533,
+      "pushed": "2026-12-24",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "mendhak/waveshare-epaper-display",
+      "url": "https://github.com/mendhak/waveshare-epaper-display",
+      "stars": 529,
+      "pushed": "2026-12-24",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "SAMS0N1TE/LakeShark",
+      "url": "https://github.com/SAMS0N1TE/LakeShark",
+      "stars": 333,
+      "pushed": "2026-12-25",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "LoRaMesher/LoRaMesher",
+      "url": "https://github.com/LoRaMesher/LoRaMesher",
+      "stars": 324,
+      "pushed": "2026-12-25",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "puritysb/AgentDeck",
+      "url": "https://github.com/puritysb/AgentDeck",
+      "stars": 320,
+      "pushed": "2026-12-25",
+      "score": 49,
+      "recent": true
+    },
+    {
+      "repo": "ricardoquesada/bluepad32",
+      "url": "https://github.com/ricardoquesada/bluepad32",
+      "stars": 1209,
+      "pushed": "2026-12-22",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "HASwitchPlate/openHASP",
+      "url": "https://github.com/HASwitchPlate/openHASP",
+      "stars": 1042,
+      "pushed": "2026-12-22",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "0ct0sec/M5PORKCHOP",
+      "url": "https://github.com/0ct0sec/M5PORKCHOP",
+      "stars": 1030,
+      "pushed": "2026-12-22",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "INTI-CMNB/KiBot",
+      "url": "https://github.com/INTI-CMNB/KiBot",
+      "stars": 772,
+      "pushed": "2026-12-23",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "m5stack/M5Unified",
+      "url": "https://github.com/m5stack/M5Unified",
+      "stars": 746,
+      "pushed": "2026-12-23",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "esphome/esp-web-tools",
+      "url": "https://github.com/esphome/esp-web-tools",
+      "stars": 714,
+      "pushed": "2026-12-23",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "Laxilef/OTGateway",
+      "url": "https://github.com/Laxilef/OTGateway",
+      "stars": 499,
+      "pushed": "2026-12-24",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "m5stack/M5GFX",
+      "url": "https://github.com/m5stack/M5GFX",
+      "stars": 399,
+      "pushed": "2026-12-24",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "hardcoreerik/OrcSDR",
+      "url": "https://github.com/hardcoreerik/OrcSDR",
+      "stars": 313,
+      "pushed": "2026-12-25",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "amcchord/M5Tab-Macintosh",
+      "url": "https://github.com/amcchord/M5Tab-Macintosh",
+      "stars": 312,
+      "pushed": "2026-12-25",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "wavenumber-eng/altium_monkey",
+      "url": "https://github.com/wavenumber-eng/altium_monkey",
+      "stars": 272,
+      "pushed": "2026-12-25",
+      "score": 48,
+      "recent": true
+    },
+    {
+      "repo": "tinygs/tinyGS",
+      "url": "https://github.com/tinygs/tinyGS",
+      "stars": 1517,
+      "pushed": "2026-12-21",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "yaqwsx/jlcparts",
+      "url": "https://github.com/yaqwsx/jlcparts",
+      "stars": 858,
+      "pushed": "2026-12-22",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "richonguzman/LoRa_APRS_iGate",
+      "url": "https://github.com/richonguzman/LoRa_APRS_iGate",
+      "stars": 545,
+      "pushed": "2026-12-23",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "jgauchia/IceNav-v3",
+      "url": "https://github.com/jgauchia/IceNav-v3",
+      "stars": 521,
+      "pushed": "2026-12-23",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "fredlcore/BSB-LAN",
+      "url": "https://github.com/fredlcore/BSB-LAN",
+      "stars": 387,
+      "pushed": "2026-12-24",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "yoziru/esphome-tesla-ble",
+      "url": "https://github.com/yoziru/esphome-tesla-ble",
+      "stars": 383,
+      "pushed": "2026-12-24",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "GalusPeres/HomeTiles",
+      "url": "https://github.com/GalusPeres/HomeTiles",
+      "stars": 345,
+      "pushed": "2026-12-24",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "Snapmaker/OrcaSlicer",
+      "url": "https://github.com/Snapmaker/OrcaSlicer",
+      "stars": 331,
+      "pushed": "2026-12-24",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "n-IA-hane/esphome-intercom",
+      "url": "https://github.com/n-IA-hane/esphome-intercom",
+      "stars": 330,
+      "pushed": "2026-12-24",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "codeofaxel/Kiln",
+      "url": "https://github.com/codeofaxel/Kiln",
+      "stars": 319,
+      "pushed": "2026-12-24",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "esphome/wake-word-voice-assistants",
+      "url": "https://github.com/esphome/wake-word-voice-assistants",
+      "stars": 239,
+      "pushed": "2026-12-25",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "pzfreo/build123d-mcp",
+      "url": "https://github.com/pzfreo/build123d-mcp",
+      "stars": 213,
+      "pushed": "2026-12-25",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "emirmrkaljevic/mesh2cad",
+      "url": "https://github.com/emirmrkaljevic/mesh2cad",
+      "stars": 199,
+      "pushed": "2026-12-25",
+      "score": 47,
+      "recent": true
+    },
+    {
+      "repo": "Xinyuan-LilyGO/T-Display-S3",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Display-S3",
+      "stars": 1242,
+      "pushed": "2026-12-21",
+      "score": 46,
+      "recent": true
+    },
+    {
+      "repo": "lumapu/ahoy",
+      "url": "https://github.com/lumapu/ahoy",
+      "stars": 1014,
+      "pushed": "2026-12-21",
+      "score": 46,
+      "recent": true
+    },
+    {
+      "repo": "lukeswitz/AntiHunter",
+      "url": "https://github.com/lukeswitz/AntiHunter",
+      "stars": 785,
+      "pushed": "2026-12-22",
+      "score": 46,
+      "recent": true
+    },
+    {
+      "repo": "iMike78/nest-mini-drop-in-pcb",
+      "url": "https://github.com/iMike78/nest-mini-drop-in-pcb",
+      "stars": 674,
+      "pushed": "2026-12-22",
+      "score": 46,
+      "recent": true
+    },
+    {
+      "repo": "DMontgomery40/mcp-3D-printer-server",
+      "url": "https://github.com/DMontgomery40/mcp-3D-printer-server",
+      "stars": 290,
+      "pushed": "2026-12-24",
+      "score": 46,
+      "recent": true
+    },
+    {
+      "repo": "OpenEVSE/openevse_esp32_firmware",
+      "url": "https://github.com/OpenEVSE/openevse_esp32_firmware",
+      "stars": 287,
+      "pushed": "2026-12-24",
+      "score": 46,
+      "recent": true
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "url": "https://github.com/prusa3d/PrusaSlicer",
+      "stars": 9605,
+      "pushed": "2026-12-16",
+      "score": 45,
+      "recent": true
+    },
+    {
+      "repo": "OctoPrint/OctoPrint",
+      "url": "https://github.com/OctoPrint/OctoPrint",
+      "stars": 9273,
+      "pushed": "2026-12-16",
+      "score": 45,
+      "recent": true
+    },
+    {
+      "repo": "espkvm/espkvm",
+      "url": "https://github.com/espkvm/espkvm",
+      "stars": 838,
+      "pushed": "2026-12-21",
+      "score": 45,
+      "recent": true
+    },
+    {
+      "repo": "giovi321/smalltv-mod",
+      "url": "https://github.com/giovi321/smalltv-mod",
+      "stars": 233,
+      "pushed": "2026-12-24",
+      "score": 45,
+      "recent": true
+    },
+    {
+      "repo": "Cognitohazard/ltspice-mcp",
+      "url": "https://github.com/Cognitohazard/ltspice-mcp",
+      "stars": 129,
+      "pushed": "2026-12-25",
+      "score": 45,
+      "recent": true
+    },
+    {
+      "repo": "BelfrySCAD/BOSL2",
+      "url": "https://github.com/BelfrySCAD/BOSL2",
+      "stars": 2527,
+      "pushed": "2026-12-18",
+      "score": 44,
+      "recent": true
+    },
+    {
+      "repo": "ArmoredTurtle/BoxTurtle",
+      "url": "https://github.com/ArmoredTurtle/BoxTurtle",
+      "stars": 1230,
+      "pushed": "2026-12-20",
+      "score": 44,
+      "recent": true
+    },
+    {
+      "repo": "oliverbravery/PrintGuard",
+      "url": "https://github.com/oliverbravery/PrintGuard",
+      "stars": 450,
+      "pushed": "2026-12-22",
+      "score": 44,
+      "recent": true
+    },
+    {
+      "repo": "QuinnDamerell/OctoPrint-OctoEverywhere",
+      "url": "https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere",
+      "stars": 315,
+      "pushed": "2026-12-23",
+      "score": 44,
+      "recent": true
+    },
+    {
+      "repo": "Hamspiced/piglet",
+      "url": "https://github.com/Hamspiced/piglet",
+      "stars": 311,
+      "pushed": "2026-12-23",
+      "score": 44,
+      "recent": true
+    },
+    {
+      "repo": "GrieferPig/esp32-s31-p4-linux",
+      "url": "https://github.com/GrieferPig/esp32-s31-p4-linux",
+      "stars": 254,
+      "pushed": "2026-12-23",
+      "score": 44,
+      "recent": true
+    },
+    {
+      "repo": "scottbez1/smartknob",
+      "url": "https://github.com/scottbez1/smartknob",
+      "stars": 22479,
+      "pushed": "2024-02-19",
+      "score": 43,
+      "recent": false
+    },
+    {
+      "repo": "bigbag/papyrix-reader",
+      "url": "https://github.com/bigbag/papyrix-reader",
+      "stars": 527,
+      "pushed": "2026-12-21",
+      "score": 43,
+      "recent": true
+    },
+    {
+      "repo": "maverick1982/esp32-nut",
+      "url": "https://github.com/maverick1982/esp32-nut",
+      "stars": 209,
+      "pushed": "2026-12-23",
+      "score": 43,
+      "recent": true
+    },
+    {
+      "repo": "peng-zhihui/Dummy-Robot",
+      "url": "https://github.com/peng-zhihui/Dummy-Robot",
+      "stars": 15958,
+      "pushed": "2024-03-14",
+      "score": 42,
+      "recent": false
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "url": "https://github.com/prusa3d/Prusa-Firmware-Buddy",
+      "stars": 1661,
+      "pushed": "2026-12-18",
+      "score": 42,
+      "recent": true
+    },
+    {
+      "repo": "Rompass/openc6-bios",
+      "url": "https://github.com/Rompass/openc6-bios",
+      "stars": 312,
+      "pushed": "2026-12-22",
+      "score": 42,
+      "recent": true
+    },
+    {
+      "repo": "klaasnicolaas/home-assistant-glow",
+      "url": "https://github.com/klaasnicolaas/home-assistant-glow",
+      "stars": 1287,
+      "pushed": "2026-12-18",
+      "score": 41,
+      "recent": true
+    },
+    {
+      "repo": "e2002/yoradio",
+      "url": "https://github.com/e2002/yoradio",
+      "stars": 1272,
+      "pushed": "2026-12-18",
+      "score": 41,
+      "recent": true
+    },
+    {
+      "repo": "m5stack/M5Cardputer-UserDemo",
+      "url": "https://github.com/m5stack/M5Cardputer-UserDemo",
+      "stars": 377,
+      "pushed": "2026-12-21",
+      "score": 41,
+      "recent": true
+    },
+    {
+      "repo": "Ultimaker/CuraEngine",
+      "url": "https://github.com/Ultimaker/CuraEngine",
+      "stars": 1861,
+      "pushed": "2026-12-17",
+      "score": 40,
+      "recent": true
+    },
+    {
+      "repo": "mvanhorn/panda-panda-panda",
+      "url": "https://github.com/mvanhorn/panda-panda-panda",
+      "stars": 108,
+      "pushed": "2026-12-23",
+      "score": 40,
+      "recent": true
+    },
+    {
+      "repo": "tscircuit/tscircuit-autorouter",
+      "url": "https://github.com/tscircuit/tscircuit-autorouter",
+      "stars": 105,
+      "pushed": "2026-12-23",
+      "score": 40,
+      "recent": true
+    },
+    {
+      "repo": "peng-zhihui/ElectronBot",
+      "url": "https://github.com/peng-zhihui/ElectronBot",
+      "stars": 9640,
+      "pushed": "2025-02-08",
+      "score": 39,
+      "recent": false
+    },
+    {
+      "repo": "meatpiHQ/wican-fw",
+      "url": "https://github.com/meatpiHQ/wican-fw",
+      "stars": 892,
+      "pushed": "2026-12-18",
+      "score": 39,
+      "recent": true
+    },
+    {
+      "repo": "tracefinity/tracefinity",
+      "url": "https://github.com/tracefinity/tracefinity",
+      "stars": 819,
+      "pushed": "2026-12-18",
+      "score": 39,
+      "recent": true
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "url": "https://github.com/prusa3d/Prusa-Link",
+      "stars": 226,
+      "pushed": "2026-12-21",
+      "score": 39,
+      "recent": true
+    },
+    {
+      "repo": "MaxEllis/orcaslicer-mcp",
+      "url": "https://github.com/MaxEllis/orcaslicer-mcp",
+      "stars": 154,
+      "pushed": "2026-12-22",
+      "score": 39,
+      "recent": true
+    },
+    {
+      "repo": "peng-zhihui/L-ink_Card",
+      "url": "https://github.com/peng-zhihui/L-ink_Card",
+      "stars": 7670,
+      "pushed": "2021-01-10",
+      "score": 38,
+      "recent": false
+    },
+    {
+      "repo": "peng-zhihui/HoloCubic",
+      "url": "https://github.com/peng-zhihui/HoloCubic",
+      "stars": 6965,
+      "pushed": "2023-10-29",
+      "score": 38,
+      "recent": false
+    },
+    {
+      "repo": "lmarzen/esp32-weather-epd",
+      "url": "https://github.com/lmarzen/esp32-weather-epd",
+      "stars": 6415,
+      "pushed": "2026-07-22",
+      "score": 38,
+      "recent": false
+    },
+    {
+      "repo": "s60sc/ESP32-CAM_MJPEG2SD",
+      "url": "https://github.com/s60sc/ESP32-CAM_MJPEG2SD",
+      "stars": 1827,
+      "pushed": "2026-12-16",
+      "score": 38,
+      "recent": true
+    },
+    {
+      "repo": "adlerre/obd2-mqtt",
+      "url": "https://github.com/adlerre/obd2-mqtt",
+      "stars": 284,
+      "pushed": "2026-12-20",
+      "score": 38,
+      "recent": true
+    },
+    {
+      "repo": "openinterpreter/01",
+      "url": "https://github.com/openinterpreter/01",
+      "stars": 5168,
+      "pushed": "2024-11-01",
+      "score": 37,
+      "recent": false
+    },
+    {
+      "repo": "bitluni/ESP32Lib",
+      "url": "https://github.com/bitluni/ESP32Lib",
+      "stars": 546,
+      "pushed": "2026-12-18",
+      "score": 37,
+      "recent": true
+    },
+    {
+      "repo": "HeyPCB/heypcb-mcp",
+      "url": "https://github.com/HeyPCB/heypcb-mcp",
+      "stars": 126,
+      "pushed": "2026-12-21",
+      "score": 37,
+      "recent": true
+    },
+    {
+      "repo": "witnessmenow/ESP32-Cheap-Yellow-Display",
+      "url": "https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display",
+      "stars": 4719,
+      "pushed": "2026-09-18",
+      "score": 36,
+      "recent": false
+    },
+    {
+      "repo": "VoronDesign/Voron-2",
+      "url": "https://github.com/VoronDesign/Voron-2",
+      "stars": 4656,
+      "pushed": "2026-10-22",
+      "score": 36,
+      "recent": false
+    },
+    {
+      "repo": "cifertech/ESP32-DIV",
+      "url": "https://github.com/cifertech/ESP32-DIV",
+      "stars": 4639,
+      "pushed": "2026-11-30",
+      "score": 36,
+      "recent": false
+    },
+    {
+      "repo": "atopile/atopile",
+      "url": "https://github.com/atopile/atopile",
+      "stars": 4306,
+      "pushed": "2026-10-14",
+      "score": 36,
+      "recent": false
+    },
+    {
+      "repo": "1technophile/OpenMQTTGateway",
+      "url": "https://github.com/1technophile/OpenMQTTGateway",
+      "stars": 4140,
+      "pushed": "2026-12-13",
+      "score": 36,
+      "recent": false
+    },
+    {
+      "repo": "raspberrypi/pico-examples",
+      "url": "https://github.com/raspberrypi/pico-examples",
+      "stars": 3998,
+      "pushed": "2026-11-18",
+      "score": 36,
+      "recent": false
+    },
+    {
+      "repo": "slic3r/Slic3r",
+      "url": "https://github.com/slic3r/Slic3r",
+      "stars": 3687,
+      "pushed": "2024-06-18",
+      "score": 35,
+      "recent": false
+    },
+    {
+      "repo": "adafruit/Adafruit_NeoPixel",
+      "url": "https://github.com/adafruit/Adafruit_NeoPixel",
+      "stars": 3451,
+      "pushed": "2026-12-11",
+      "score": 35,
+      "recent": false
+    },
+    {
+      "repo": "risinek/esp32-wifi-penetration-tool",
+      "url": "https://github.com/risinek/esp32-wifi-penetration-tool",
+      "stars": 3223,
+      "pushed": "2024-02-18",
+      "score": 35,
+      "recent": false
+    },
+    {
+      "repo": "sle118/squeezelite-esp32",
+      "url": "https://github.com/sle118/squeezelite-esp32",
+      "stars": 2297,
+      "pushed": "2026-12-14",
+      "score": 35,
+      "recent": true
+    },
+    {
+      "repo": "luc-github/ESP3D",
+      "url": "https://github.com/luc-github/ESP3D",
+      "stars": 2025,
+      "pushed": "2026-12-14",
+      "score": 35,
+      "recent": true
+    },
+    {
+      "repo": "luc-github/ESP3D-WEBUI",
+      "url": "https://github.com/luc-github/ESP3D-WEBUI",
+      "stars": 904,
+      "pushed": "2026-12-16",
+      "score": 35,
+      "recent": true
+    },
+    {
+      "repo": "karawin/Ka-Radio32",
+      "url": "https://github.com/karawin/Ka-Radio32",
+      "stars": 618,
+      "pushed": "2026-12-17",
+      "score": 35,
+      "recent": true
+    },
+    {
+      "repo": "mediacutlet/pocket-tank",
+      "url": "https://github.com/mediacutlet/pocket-tank",
+      "stars": 512,
+      "pushed": "2026-12-17",
+      "score": 35,
+      "recent": true
+    },
+    {
+      "repo": "MaxEllis/OrcaSlicer",
+      "url": "https://github.com/MaxEllis/OrcaSlicer",
+      "stars": 36,
+      "pushed": "2026-12-23",
+      "score": 35,
+      "recent": true
+    },
+    {
+      "repo": "HeyWillow/willow",
+      "url": "https://github.com/HeyWillow/willow",
+      "stars": 3152,
+      "pushed": "2026-11-01",
+      "score": 34,
+      "recent": false
+    },
+    {
+      "repo": "sqfmi/Watchy",
+      "url": "https://github.com/sqfmi/Watchy",
+      "stars": 2901,
+      "pushed": "2025-08-19",
+      "score": 34,
+      "recent": false
+    },
+    {
+      "repo": "espressif/esp32-camera",
+      "url": "https://github.com/espressif/esp32-camera",
+      "stars": 2876,
+      "pushed": "2026-12-02",
+      "score": 34,
+      "recent": false
+    },
+    {
+      "repo": "BitMaker-hub/NerdMiner_v2",
+      "url": "https://github.com/BitMaker-hub/NerdMiner_v2",
+      "stars": 2865,
+      "pushed": "2026-11-15",
+      "score": 34,
+      "recent": false
+    },
+    {
+      "repo": "espressif/esp-drone",
+      "url": "https://github.com/espressif/esp-drone",
+      "stars": 2709,
+      "pushed": "2026-10-26",
+      "score": 34,
+      "recent": false
+    },
+    {
+      "repo": "EtteGit/EnragedRabbitProject",
+      "url": "https://github.com/EtteGit/EnragedRabbitProject",
+      "stars": 2586,
+      "pushed": "2024-01-17",
+      "score": 34,
+      "recent": false
+    },
+    {
+      "repo": "martin-ger/esp32_nat_router",
+      "url": "https://github.com/martin-ger/esp32_nat_router",
+      "stars": 2375,
+      "pushed": "2026-12-13",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "kennetek/gridfinity-rebuilt-openscad",
+      "url": "https://github.com/kennetek/gridfinity-rebuilt-openscad",
+      "stars": 2338,
+      "pushed": "2025-08-31",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "tnm/zclaw",
+      "url": "https://github.com/tnm/zclaw",
+      "stars": 2248,
+      "pushed": "2026-05-17",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "TengerTechnologies/Bricklayers",
+      "url": "https://github.com/TengerTechnologies/Bricklayers",
+      "stars": 2209,
+      "pushed": "2025-06-06",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "espressif/esp-who",
+      "url": "https://github.com/espressif/esp-who",
+      "stars": 2197,
+      "pushed": "2026-11-04",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "akdeb/ElatoAI",
+      "url": "https://github.com/akdeb/ElatoAI",
+      "stars": 2146,
+      "pushed": "2026-11-23",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware",
+      "url": "https://github.com/prusa3d/Prusa-Firmware",
+      "stars": 2127,
+      "pushed": "2025-08-19",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "GEIGEIGEIST/TOTEM",
+      "url": "https://github.com/GEIGEIGEIST/TOTEM",
+      "stars": 2108,
+      "pushed": "2025-05-02",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "yaqwsx/KiKit",
+      "url": "https://github.com/yaqwsx/KiKit",
+      "stars": 2094,
+      "pushed": "2026-11-08",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "bdring/Grbl_Esp32",
+      "url": "https://github.com/bdring/Grbl_Esp32",
+      "stars": 1996,
+      "pushed": "2024-02-25",
+      "score": 33,
+      "recent": false
+    },
+    {
+      "repo": "iandchasse/silkscreen-pcb",
+      "url": "https://github.com/iandchasse/silkscreen-pcb",
+      "stars": 616,
+      "pushed": "2026-12-16",
+      "score": 33,
+      "recent": true
+    },
+    {
+      "repo": "lfpoulain/Cornelius",
+      "url": "https://github.com/lfpoulain/Cornelius",
+      "stars": 515,
+      "pushed": "2026-12-16",
+      "score": 33,
+      "recent": true
+    },
+    {
+      "repo": "lanrat/homeplate",
+      "url": "https://github.com/lanrat/homeplate",
+      "stars": 334,
+      "pushed": "2026-12-17",
+      "score": 33,
+      "recent": true
+    },
+    {
+      "repo": "Eyalm321/jlcpcb-mcp",
+      "url": "https://github.com/Eyalm321/jlcpcb-mcp",
+      "stars": 8,
+      "pushed": "2026-12-25",
+      "score": 33,
+      "recent": true
+    },
+    {
+      "repo": "Carrot-collective/ERCF_v2",
+      "url": "https://github.com/Carrot-collective/ERCF_v2",
+      "stars": 1992,
+      "pushed": "2026-03-07",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "Skythinker616/foc-wheel-legged-robot",
+      "url": "https://github.com/Skythinker616/foc-wheel-legged-robot",
+      "stars": 1909,
+      "pushed": "2023-11-23",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "peng-zhihui/Peak",
+      "url": "https://github.com/peng-zhihui/Peak",
+      "stars": 1850,
+      "pushed": "2022-12-12",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "lds133/weather_landscape",
+      "url": "https://github.com/lds133/weather_landscape",
+      "stars": 1826,
+      "pushed": "2026-03-27",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "uPesy/easyeda2kicad.py",
+      "url": "https://github.com/uPesy/easyeda2kicad.py",
+      "stars": 1824,
+      "pushed": "2026-04-08",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "prusa3d/Original-Prusa-i3",
+      "url": "https://github.com/prusa3d/Original-Prusa-i3",
+      "stars": 1735,
+      "pushed": "2024-03-10",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "fdivitto/FabGL",
+      "url": "https://github.com/fdivitto/FabGL",
+      "stars": 1727,
+      "pushed": "2026-11-24",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "VoronDesign/Voron-0",
+      "url": "https://github.com/VoronDesign/Voron-0",
+      "stars": 1694,
+      "pushed": "2026-11-08",
+      "score": 32,
+      "recent": false
+    },
+    {
+      "repo": "syssi/esphome-jk-bms",
+      "url": "https://github.com/syssi/esphome-jk-bms",
+      "stars": 1082,
+      "pushed": "2026-12-14",
+      "score": 32,
+      "recent": true
+    },
+    {
+      "repo": "mx3353672833-debug/moto-gps-waveshare",
+      "url": "https://github.com/mx3353672833-debug/moto-gps-waveshare",
+      "stars": 680,
+      "pushed": "2026-12-15",
+      "score": 32,
+      "recent": true
+    },
+    {
+      "repo": "m5stack/M5Cardputer",
+      "url": "https://github.com/m5stack/M5Cardputer",
+      "stars": 423,
+      "pushed": "2026-12-16",
+      "score": 32,
+      "recent": true
+    },
+    {
+      "repo": "OLIMEX/ESP32-POE",
+      "url": "https://github.com/OLIMEX/ESP32-POE",
+      "stars": 420,
+      "pushed": "2026-12-16",
+      "score": 32,
+      "recent": true
+    },
+    {
+      "repo": "hybridgroup/go-haystack",
+      "url": "https://github.com/hybridgroup/go-haystack",
+      "stars": 1563,
+      "pushed": "2026-10-13",
+      "score": 31,
+      "recent": false
+    },
+    {
+      "repo": "easytarget/esp32-cam-webserver",
+      "url": "https://github.com/easytarget/esp32-cam-webserver",
+      "stars": 1545,
+      "pushed": "2024-12-06",
+      "score": 31,
+      "recent": false
+    },
+    {
+      "repo": "arduino/ArduinoCore-avr",
+      "url": "https://github.com/arduino/ArduinoCore-avr",
+      "stars": 1528,
+      "pushed": "2026-08-02",
+      "score": 31,
+      "recent": false
+    },
+    {
+      "repo": "ducalex/retro-go",
+      "url": "https://github.com/ducalex/retro-go",
+      "stars": 1472,
+      "pushed": "2026-01-19",
+      "score": 31,
+      "recent": false
+    },
+    {
+      "repo": "ClimbSnail/HoloCubic_AIO",
+      "url": "https://github.com/ClimbSnail/HoloCubic_AIO",
+      "stars": 1410,
+      "pushed": "2025-03-30",
+      "score": 31,
+      "recent": false
+    },
+    {
+      "repo": "espressif/esp-box",
+      "url": "https://github.com/espressif/esp-box",
+      "stars": 1358,
+      "pushed": "2026-06-01",
+      "score": 31,
+      "recent": false
+    },
+    {
+      "repo": "n0xa/m5stick-nemo",
+      "url": "https://github.com/n0xa/m5stick-nemo",
+      "stars": 1349,
+      "pushed": "2026-07-15",
+      "score": 31,
+      "recent": false
+    },
+    {
+      "repo": "VoronDesign/Voron-Stealthburner",
+      "url": "https://github.com/VoronDesign/Voron-Stealthburner",
+      "stars": 1320,
+      "pushed": "2026-11-11",
+      "score": 31,
+      "recent": false
+    },
+    {
+      "repo": "ThinkArtWork/Print3D",
+      "url": "https://github.com/ThinkArtWork/Print3D",
+      "stars": 19,
+      "pushed": "2026-12-22",
+      "score": 31,
+      "recent": true
+    },
+    {
+      "repo": "DraftShift/StealthChanger",
+      "url": "https://github.com/DraftShift/StealthChanger",
+      "stars": 1224,
+      "pushed": "2026-12-12",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "rossumur/esp_8_bit",
+      "url": "https://github.com/rossumur/esp_8_bit",
+      "stars": 1217,
+      "pushed": "2023-02-17",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "Frix-x/klippain-shaketune",
+      "url": "https://github.com/Frix-x/klippain-shaketune",
+      "stars": 1206,
+      "pushed": "2026-04-21",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "G6EJD/ESP32-e-Paper-Weather-Display",
+      "url": "https://github.com/G6EJD/ESP32-e-Paper-Weather-Display",
+      "stars": 1204,
+      "pushed": "2026-08-11",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "Le0Michine/FusionGridfinityGenerator",
+      "url": "https://github.com/Le0Michine/FusionGridfinityGenerator",
+      "stars": 1193,
+      "pushed": "2026-12-09",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "Spooks4576/Ghost_ESP",
+      "url": "https://github.com/Spooks4576/Ghost_ESP",
+      "stars": 1189,
+      "pushed": "2025-04-22",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "VoronDesign/Voron-Trident",
+      "url": "https://github.com/VoronDesign/Voron-Trident",
+      "stars": 1189,
+      "pushed": "2026-10-22",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "koosoli/ESPHomeDesigner",
+      "url": "https://github.com/koosoli/ESPHomeDesigner",
+      "stars": 1183,
+      "pushed": "2026-10-17",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "raspberrypi/pico-micropython-examples",
+      "url": "https://github.com/raspberrypi/pico-micropython-examples",
+      "stars": 1163,
+      "pushed": "2026-10-09",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "Open-Smartwatch/open-smartwatch-os",
+      "url": "https://github.com/Open-Smartwatch/open-smartwatch-os",
+      "stars": 1143,
+      "pushed": "2026-09-27",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "BojanJurca/Esp32_oscilloscope",
+      "url": "https://github.com/BojanJurca/Esp32_oscilloscope",
+      "stars": 1104,
+      "pushed": "2026-06-02",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "Edzelf/ESP32-Radio",
+      "url": "https://github.com/Edzelf/ESP32-Radio",
+      "stars": 1086,
+      "pushed": "2024-10-21",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "FullControlXYZ/fullcontrol",
+      "url": "https://github.com/FullControlXYZ/fullcontrol",
+      "stars": 1047,
+      "pushed": "2026-10-09",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "Xinyuan-LilyGO/LilyGo-LoRa-Series",
+      "url": "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series",
+      "stars": 1021,
+      "pushed": "2026-11-16",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "espressif/esp-skainet",
+      "url": "https://github.com/espressif/esp-skainet",
+      "stars": 1017,
+      "pushed": "2026-10-28",
+      "score": 30,
+      "recent": false
+    },
+    {
+      "repo": "infinition/waveshare-watch-rs",
+      "url": "https://github.com/infinition/waveshare-watch-rs",
+      "stars": 406,
+      "pushed": "2026-12-15",
+      "score": 30,
+      "recent": true
+    },
+    {
+      "repo": "Seeed-Studio/kicad-mcp-server",
+      "url": "https://github.com/Seeed-Studio/kicad-mcp-server",
+      "stars": 256,
+      "pushed": "2026-12-16",
+      "score": 30,
+      "recent": true
+    },
+    {
+      "repo": "jyjblrd/S4_Slicer",
+      "url": "https://github.com/jyjblrd/S4_Slicer",
+      "stars": 987,
+      "pushed": "2025-04-26",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "ostat/gridfinity_extended_openscad",
+      "url": "https://github.com/ostat/gridfinity_extended_openscad",
+      "stars": 955,
+      "pushed": "2026-09-25",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "atomic14/diy-esp32-epub-reader",
+      "url": "https://github.com/atomic14/diy-esp32-epub-reader",
+      "stars": 918,
+      "pushed": "2022-11-29",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "jbatonnet/Rinkhals",
+      "url": "https://github.com/jbatonnet/Rinkhals",
+      "stars": 913,
+      "pushed": "2026-05-29",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "viesturz/tapchanger",
+      "url": "https://github.com/viesturz/tapchanger",
+      "stars": 905,
+      "pushed": "2025-12-31",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "Stevee87/Arduino-ESP32-Radarproject",
+      "url": "https://github.com/Stevee87/Arduino-ESP32-Radarproject",
+      "stars": 873,
+      "pushed": "2026-12-02",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "wangzongming/esp-ai",
+      "url": "https://github.com/wangzongming/esp-ai",
+      "stars": 858,
+      "pushed": "2026-11-12",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "MagnusThome/RejsaCAN-ESP32",
+      "url": "https://github.com/MagnusThome/RejsaCAN-ESP32",
+      "stars": 838,
+      "pushed": "2026-07-26",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "Seeed-Studio/Seeed_Arduino_LSM6DS3",
+      "url": "https://github.com/Seeed-Studio/Seeed_Arduino_LSM6DS3",
+      "stars": 85,
+      "pushed": "2026-12-18",
+      "score": 29,
+      "recent": true
+    },
+    {
+      "repo": "KalicoCrew/kalico",
+      "url": "https://github.com/KalicoCrew/kalico",
+      "stars": 764,
+      "pushed": "2026-12-04",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "markqvist/RNode_Firmware",
+      "url": "https://github.com/markqvist/RNode_Firmware",
+      "stars": 756,
+      "pushed": "2026-09-27",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "retro-esp32/RetroESP32",
+      "url": "https://github.com/retro-esp32/RetroESP32",
+      "stars": 746,
+      "pushed": "2024-07-31",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "eried/flipperzero-mayhem",
+      "url": "https://github.com/eried/flipperzero-mayhem",
+      "stars": 744,
+      "pushed": "2026-10-28",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "Doridian/OpenBambuAPI",
+      "url": "https://github.com/Doridian/OpenBambuAPI",
+      "stars": 730,
+      "pushed": "2026-08-07",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "DustinWatts/FreeTouchDeck",
+      "url": "https://github.com/DustinWatts/FreeTouchDeck",
+      "stars": 725,
+      "pushed": "2024-05-22",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "CircuitSetup/Expandable-6-Channel-ESP32-Energy-Meter",
+      "url": "https://github.com/CircuitSetup/Expandable-6-Channel-ESP32-Energy-Meter",
+      "stars": 717,
+      "pushed": "2026-11-25",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "jnthas/clockwise",
+      "url": "https://github.com/jnthas/clockwise",
+      "stars": 717,
+      "pushed": "2026-11-08",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "VoronDesign/Voron-Tap",
+      "url": "https://github.com/VoronDesign/Voron-Tap",
+      "stars": 715,
+      "pushed": "2024-08-04",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "h-RAT/Willy_Firmware_V2_ESP32_Flipper_Zero_Alternative",
+      "url": "https://github.com/h-RAT/Willy_Firmware_V2_ESP32_Flipper_Zero_Alternative",
+      "stars": 693,
+      "pushed": "2026-08-28",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "OwlAIProject/Owl",
+      "url": "https://github.com/OwlAIProject/Owl",
+      "stars": 665,
+      "pushed": "2024-03-17",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "atomic14/esp32-walkie-talkie",
+      "url": "https://github.com/atomic14/esp32-walkie-talkie",
+      "stars": 662,
+      "pushed": "2025-06-14",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "s60sc/ESP32_AdBlocker",
+      "url": "https://github.com/s60sc/ESP32_AdBlocker",
+      "stars": 658,
+      "pushed": "2026-12-04",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "Xinyuan-LilyGO/T-Deck",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Deck",
+      "stars": 650,
+      "pushed": "2026-12-08",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "espressif/esp32-nesemu",
+      "url": "https://github.com/espressif/esp32-nesemu",
+      "stars": 645,
+      "pushed": "2023-06-06",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "melihkoray/phosphor",
+      "url": "https://github.com/melihkoray/phosphor",
+      "stars": 312,
+      "pushed": "2026-12-15",
+      "score": 28,
+      "recent": true
+    },
+    {
+      "repo": "arduino/ArduinoCore-renesas",
+      "url": "https://github.com/arduino/ArduinoCore-renesas",
+      "stars": 198,
+      "pushed": "2026-12-16",
+      "score": 28,
+      "recent": true
+    },
+    {
+      "repo": "sharandac/My-TTGO-Watch",
+      "url": "https://github.com/sharandac/My-TTGO-Watch",
+      "stars": 607,
+      "pushed": "2025-01-26",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "atomic14/diy-alexa",
+      "url": "https://github.com/atomic14/diy-alexa",
+      "stars": 605,
+      "pushed": "2023-12-07",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "StevenMHernandez/ESP32-CSI-Tool",
+      "url": "https://github.com/StevenMHernandez/ESP32-CSI-Tool",
+      "stars": 600,
+      "pushed": "2024-07-16",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "PetoiCamp/OpenCatEsp32-Quadruped-Robot",
+      "url": "https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot",
+      "stars": 597,
+      "pushed": "2026-12-06",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "second-state/echokit_server",
+      "url": "https://github.com/second-state/echokit_server",
+      "stars": 590,
+      "pushed": "2026-02-15",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "Xinyuan-LilyGO/T-Embed-CC1101",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Embed-CC1101",
+      "stars": 581,
+      "pushed": "2026-11-27",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "Xinyuan-LilyGO/LilyGo-EPD47",
+      "url": "https://github.com/Xinyuan-LilyGO/LilyGo-EPD47",
+      "stars": 575,
+      "pushed": "2026-12-11",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "raspberrypi/rpicam-apps",
+      "url": "https://github.com/raspberrypi/rpicam-apps",
+      "stars": 571,
+      "pushed": "2026-12-11",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "raspberrypi/pico-playground",
+      "url": "https://github.com/raspberrypi/pico-playground",
+      "stars": 558,
+      "pushed": "2026-09-04",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "StarmoonAI/Starmoon",
+      "url": "https://github.com/StarmoonAI/Starmoon",
+      "stars": 546,
+      "pushed": "2026-03-27",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "Xinyuan-LilyGO/LilyGo-T-Call-SIM800",
+      "url": "https://github.com/Xinyuan-LilyGO/LilyGo-T-Call-SIM800",
+      "stars": 546,
+      "pushed": "2025-10-25",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "mrWheel/YAPP_Box",
+      "url": "https://github.com/mrWheel/YAPP_Box",
+      "stars": 543,
+      "pushed": null,
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "hoylabs/OpenDTU-OnBattery",
+      "url": "https://github.com/hoylabs/OpenDTU-OnBattery",
+      "stars": 523,
+      "pushed": "2026-12-01",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "makerbase-mks/MKS-DLC32",
+      "url": "https://github.com/makerbase-mks/MKS-DLC32",
+      "stars": 520,
+      "pushed": "2025-12-24",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "qewer33/qpaperOS",
+      "url": "https://github.com/qewer33/qpaperOS",
+      "stars": 503,
+      "pushed": "2023-08-11",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "oleost/VisionState",
+      "url": "https://github.com/oleost/VisionState",
+      "stars": 222,
+      "pushed": "2026-12-15",
+      "score": 27,
+      "recent": true
+    },
+    {
+      "repo": "sctg-development/jlcpcb-account-mcp",
+      "url": "https://github.com/sctg-development/jlcpcb-account-mcp",
+      "stars": 12,
+      "pushed": "2026-12-21",
+      "score": 27,
+      "recent": true
+    },
+    {
+      "repo": "upsidedownlabs/BioAmp-EXG-Pill",
+      "url": "https://github.com/upsidedownlabs/BioAmp-EXG-Pill",
+      "stars": 465,
+      "pushed": "2024-08-23",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "Xinyuan-LilyGO/T-Dongle-S3",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Dongle-S3",
+      "stars": 456,
+      "pushed": "2026-12-05",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "attermann/microReticulum",
+      "url": "https://github.com/attermann/microReticulum",
+      "stars": 448,
+      "pushed": "2026-11-11",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "MoonModules/WLED-MM",
+      "url": "https://github.com/MoonModules/WLED-MM",
+      "stars": 444,
+      "pushed": "2026-10-21",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "bitluni/ESP32CompositeVideo",
+      "url": "https://github.com/bitluni/ESP32CompositeVideo",
+      "stars": 443,
+      "pushed": "2021-11-11",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "michaelkubina/SpotMicroESP32",
+      "url": "https://github.com/michaelkubina/SpotMicroESP32",
+      "stars": 442,
+      "pushed": "2024-11-25",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "collin80/ESP32RET",
+      "url": "https://github.com/collin80/ESP32RET",
+      "stars": 437,
+      "pushed": "2026-10-22",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "akuehlewind/ESPHome-touch-display-mount",
+      "url": "https://github.com/akuehlewind/ESPHome-touch-display-mount",
+      "stars": 426,
+      "pushed": "2026-10-05",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "arduino/ArduinoCore-mbed",
+      "url": "https://github.com/arduino/ArduinoCore-mbed",
+      "stars": 412,
+      "pushed": "2026-11-26",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "OttoDIY/OttoNinja",
+      "url": "https://github.com/OttoDIY/OttoNinja",
+      "stars": 407,
+      "pushed": "2024-06-01",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "swiftlang/swift-matter-examples",
+      "url": "https://github.com/swiftlang/swift-matter-examples",
+      "stars": 405,
+      "pushed": "2026-07-09",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "Erriez/ESPHomePCPowerControlHomeAssistant",
+      "url": "https://github.com/Erriez/ESPHomePCPowerControlHomeAssistant",
+      "stars": 402,
+      "pushed": "2026-01-04",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "witnessmenow/ESP32-Trinity",
+      "url": "https://github.com/witnessmenow/ESP32-Trinity",
+      "stars": 402,
+      "pushed": "2024-02-03",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "JosephHewitt/wardriver_rev3",
+      "url": "https://github.com/JosephHewitt/wardriver_rev3",
+      "stars": 384,
+      "pushed": "2026-05-25",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "danilogcrf2-oss/ESP32Synth",
+      "url": "https://github.com/danilogcrf2-oss/ESP32Synth",
+      "stars": 378,
+      "pushed": "2026-11-25",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "bigtreetech/Eddy",
+      "url": "https://github.com/bigtreetech/Eddy",
+      "stars": 353,
+      "pushed": "2026-11-19",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "limengdu/SeeedStudio-XIAO-ESP32S3-Sense-camera",
+      "url": "https://github.com/limengdu/SeeedStudio-XIAO-ESP32S3-Sense-camera",
+      "stars": 347,
+      "pushed": "2026-11-16",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "UnexpectedMaker/ReflowMaster",
+      "url": "https://github.com/UnexpectedMaker/ReflowMaster",
+      "stars": 347,
+      "pushed": "2024-07-03",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "Stevee87/Tactical-Radar-System-ESP32-P4-elcrow-Display",
+      "url": "https://github.com/Stevee87/Tactical-Radar-System-ESP32-P4-elcrow-Display",
+      "stars": 341,
+      "pushed": "2026-11-10",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "EUA/ESP32_LogicAnalyzer",
+      "url": "https://github.com/EUA/ESP32_LogicAnalyzer",
+      "stars": 327,
+      "pushed": "2023-10-01",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "3MFConsortium/lib3mf",
+      "url": "https://github.com/3MFConsortium/lib3mf",
+      "stars": 326,
+      "pushed": null,
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "bdring/6-Pack_CNC_Controller",
+      "url": "https://github.com/bdring/6-Pack_CNC_Controller",
+      "stars": 326,
+      "pushed": "2023-06-09",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "shorepine/alles",
+      "url": "https://github.com/shorepine/alles",
+      "stars": 325,
+      "pushed": "2024-11-04",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "s-marley/ESP32_FFT_VU",
+      "url": "https://github.com/s-marley/ESP32_FFT_VU",
+      "stars": 323,
+      "pushed": "2022-10-13",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "marcel-licence/esp32_basic_synth",
+      "url": "https://github.com/marcel-licence/esp32_basic_synth",
+      "stars": 322,
+      "pushed": "2025-06-17",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "sqfmi/badgy",
+      "url": "https://github.com/sqfmi/badgy",
+      "stars": 321,
+      "pushed": "2020-10-01",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "bitleproject/bitle",
+      "url": "https://github.com/bitleproject/bitle",
+      "stars": 320,
+      "pushed": "2026-07-17",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "espressif/esp32-doom",
+      "url": "https://github.com/espressif/esp32-doom",
+      "stars": 314,
+      "pushed": "2023-07-11",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "automatous-io/shelly-1-gen4-matter-thread",
+      "url": "https://github.com/automatous-io/shelly-1-gen4-matter-thread",
+      "stars": 309,
+      "pushed": "2026-09-27",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "bitluni/magnetMatrix6x6",
+      "url": "https://github.com/bitluni/magnetMatrix6x6",
+      "stars": 308,
+      "pushed": "2024-10-12",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "cgro00/desk-robot",
+      "url": "https://github.com/cgro00/desk-robot",
+      "stars": 307,
+      "pushed": "2026-11-24",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "circuit-synth/circuit-synth",
+      "url": "https://github.com/circuit-synth/circuit-synth",
+      "stars": 302,
+      "pushed": "2026-03-08",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "UnexpectedMaker/esp32s3",
+      "url": "https://github.com/UnexpectedMaker/esp32s3",
+      "stars": 300,
+      "pushed": "2025-10-17",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "CircuitSetup/Split-Single-Phase-Energy-Meter",
+      "url": "https://github.com/CircuitSetup/Split-Single-Phase-Energy-Meter",
+      "stars": 297,
+      "pushed": "2025-01-16",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "m5stack/M5Core2",
+      "url": "https://github.com/m5stack/M5Core2",
+      "stars": 294,
+      "pushed": "2026-10-29",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "jthwho/bmds",
+      "url": "https://github.com/jthwho/bmds",
+      "stars": 290,
+      "pushed": "2026-12-08",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "OLIMEX/ESP32-EVB",
+      "url": "https://github.com/OLIMEX/ESP32-EVB",
+      "stars": 289,
+      "pushed": "2026-01-19",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "Positron3D/Positron",
+      "url": "https://github.com/Positron3D/Positron",
+      "stars": 285,
+      "pushed": "2026-09-19",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "sukesh-ak/ESP32-TUX",
+      "url": "https://github.com/sukesh-ak/ESP32-TUX",
+      "stars": 282,
+      "pushed": "2024-02-27",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "Xinyuan-LilyGO/T-Embed",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Embed",
+      "stars": 279,
+      "pushed": "2026-04-27",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "atomic14/esp32-tv",
+      "url": "https://github.com/atomic14/esp32-tv",
+      "stars": 278,
+      "pushed": "2024-10-19",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "simoneluconi/SKAFTSARV-to-WLED",
+      "url": "https://github.com/simoneluconi/SKAFTSARV-to-WLED",
+      "stars": 275,
+      "pushed": "2026-10-16",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "witnessmenow/Spotify-Diy-Thing",
+      "url": "https://github.com/witnessmenow/Spotify-Diy-Thing",
+      "stars": 271,
+      "pushed": "2024-12-11",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "garagetinkering/Video_Game_Mini_Maps",
+      "url": "https://github.com/garagetinkering/Video_Game_Mini_Maps",
+      "stars": 269,
+      "pushed": "2025-12-05",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "geo-tp/Ultimate-Remote",
+      "url": "https://github.com/geo-tp/Ultimate-Remote",
+      "stars": 267,
+      "pushed": "2026-10-30",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "mfx-inria/curvislicer",
+      "url": "https://github.com/mfx-inria/curvislicer",
+      "stars": 264,
+      "pushed": "2025-03-28",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "raullenchai/esp32-thinks",
+      "url": "https://github.com/raullenchai/esp32-thinks",
+      "stars": 262,
+      "pushed": "2026-10-19",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "SmartEVSE/SmartEVSE-3",
+      "url": "https://github.com/SmartEVSE/SmartEVSE-3",
+      "stars": 242,
+      "pushed": "2026-11-13",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "BenRoe/rpi-magicmirror-eink",
+      "url": "https://github.com/BenRoe/rpi-magicmirror-eink",
+      "stars": 239,
+      "pushed": "2022-01-15",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "Hiktron/Hizmos",
+      "url": "https://github.com/Hiktron/Hizmos",
+      "stars": 237,
+      "pushed": "2026-11-16",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "slipx06/Sunsynk-Home-Assistant-Dash",
+      "url": "https://github.com/slipx06/Sunsynk-Home-Assistant-Dash",
+      "stars": 236,
+      "pushed": "2026-11-14",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "Szybet/InkWatchy",
+      "url": "https://github.com/Szybet/InkWatchy",
+      "stars": 236,
+      "pushed": "2026-12-01",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "Rat-OS/RatOS",
+      "url": "https://github.com/Rat-OS/RatOS",
+      "stars": 235,
+      "pushed": "2026-06-27",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "Savjee/home-energy-monitor",
+      "url": "https://github.com/Savjee/home-energy-monitor",
+      "stars": 235,
+      "pushed": "2023-01-07",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "copych/AcidBox",
+      "url": "https://github.com/copych/AcidBox",
+      "stars": 230,
+      "pushed": "2025-08-07",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "OtherCrashOverride/go-play",
+      "url": "https://github.com/OtherCrashOverride/go-play",
+      "stars": 224,
+      "pushed": "2020-02-29",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "Carrot-collective/ERCF_v3",
+      "url": "https://github.com/Carrot-collective/ERCF_v3",
+      "stars": 221,
+      "pushed": "2026-08-23",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "jasoncoon/esp32-fastled-webserver",
+      "url": "https://github.com/jasoncoon/esp32-fastled-webserver",
+      "stars": 210,
+      "pushed": "2025-07-16",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "michaelgale/cq-gridfinity",
+      "url": "https://github.com/michaelgale/cq-gridfinity",
+      "stars": 209,
+      "pushed": "2025-04-08",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "timj-code/bc7215_ac_matter",
+      "url": "https://github.com/timj-code/bc7215_ac_matter",
+      "stars": 208,
+      "pushed": "2026-12-10",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "viesturz/klipper-toolchanger",
+      "url": "https://github.com/viesturz/klipper-toolchanger",
+      "stars": 207,
+      "pushed": "2026-04-07",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "SolderedElectronics/Inkplate-6-hardware",
+      "url": "https://github.com/SolderedElectronics/Inkplate-6-hardware",
+      "stars": 205,
+      "pushed": "2021-02-16",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "adafruit/Adafruit_WebSerial_ESPTool",
+      "url": "https://github.com/adafruit/Adafruit_WebSerial_ESPTool",
+      "stars": 200,
+      "pushed": null,
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/Pico_ePaper_Code",
+      "url": "https://github.com/waveshareteam/Pico_ePaper_Code",
+      "stars": 198,
+      "pushed": "2024-10-24",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "makerbase-mks/MKS-TinyBee",
+      "url": "https://github.com/makerbase-mks/MKS-TinyBee",
+      "stars": 196,
+      "pushed": "2026-06-01",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "hminhphi/kicad-pcb-workflow",
+      "url": "https://github.com/hminhphi/kicad-pcb-workflow",
+      "stars": 192,
+      "pushed": "2026-11-28",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "Szybet/Yatchy",
+      "url": "https://github.com/Szybet/Yatchy",
+      "stars": 188,
+      "pushed": "2026-09-27",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "Xinyuan-LilyGO/T-Display-S3-AMOLED",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED",
+      "stars": 185,
+      "pushed": "2024-08-09",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "tangency-labs/pcbcraft-gpl",
+      "url": "https://github.com/tangency-labs/pcbcraft-gpl",
+      "stars": 181,
+      "pushed": "2026-10-20",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "TypQxQ/Klipper_ToolChanger",
+      "url": "https://github.com/TypQxQ/Klipper_ToolChanger",
+      "stars": 176,
+      "pushed": "2024-03-17",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "Rat-OS/RatOS-configuration",
+      "url": "https://github.com/Rat-OS/RatOS-configuration",
+      "stars": 168,
+      "pushed": "2024-12-27",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "jrowny/p4kvm",
+      "url": "https://github.com/jrowny/p4kvm",
+      "stars": 167,
+      "pushed": "2026-07-28",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "povle/spark-synth",
+      "url": "https://github.com/povle/spark-synth",
+      "stars": 166,
+      "pushed": "2026-10-09",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/ugv_rpi",
+      "url": "https://github.com/waveshareteam/ugv_rpi",
+      "stars": 155,
+      "pushed": "2026-09-02",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "claynicholson/copper-kicad-mcp",
+      "url": "https://github.com/claynicholson/copper-kicad-mcp",
+      "stars": 154,
+      "pushed": "2026-12-04",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/WM8960-Audio-HAT",
+      "url": "https://github.com/waveshareteam/WM8960-Audio-HAT",
+      "stars": 147,
+      "pushed": "2026-10-15",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "contextform/freecad-mcp",
+      "url": "https://github.com/contextform/freecad-mcp",
+      "stars": 145,
+      "pushed": "2025-08-15",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "fich-l/orcaslicer-nonplanar",
+      "url": "https://github.com/fich-l/orcaslicer-nonplanar",
+      "stars": 140,
+      "pushed": "2026-12-08",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "microbotsio/CodeCell",
+      "url": "https://github.com/microbotsio/CodeCell",
+      "stars": 131,
+      "pushed": "2026-10-15",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "sbambach/MarksEnclosureHelper",
+      "url": "https://github.com/sbambach/MarksEnclosureHelper",
+      "stars": 120,
+      "pushed": "2024-04-28",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "TengerTechnologies/NonPlanarInfill",
+      "url": "https://github.com/TengerTechnologies/NonPlanarInfill",
+      "stars": 112,
+      "pushed": "2025-01-26",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "beacon3d/beacon_klipper",
+      "url": "https://github.com/beacon3d/beacon_klipper",
+      "stars": 110,
+      "pushed": "2026-11-05",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "ATOI-Ming/FreeCAD-MCP",
+      "url": "https://github.com/ATOI-Ming/FreeCAD-MCP",
+      "stars": 104,
+      "pushed": "2026-06-17",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "mitufy/opengrid-projects",
+      "url": "https://github.com/mitufy/opengrid-projects",
+      "stars": 100,
+      "pushed": "2026-08-13",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "Cartographer3D/cartographer-klipper",
+      "url": "https://github.com/Cartographer3D/cartographer-klipper",
+      "stars": 88,
+      "pushed": "2026-03-19",
+      "score": 19,
+      "recent": false
+    },
+    {
+      "repo": "openGrid-3D/openGrid-docs",
+      "url": "https://github.com/openGrid-3D/openGrid-docs",
+      "stars": 88,
+      "pushed": "2026-06-26",
+      "score": 19,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/ESP32-S3-PhotoPainter",
+      "url": "https://github.com/waveshareteam/ESP32-S3-PhotoPainter",
+      "stars": 65,
+      "pushed": "2026-11-04",
+      "score": 18,
+      "recent": false
+    },
+    {
+      "repo": "HeyPCB/simulators",
+      "url": "https://github.com/HeyPCB/simulators",
+      "stars": 0,
+      "pushed": "2026-12-22",
+      "score": 18,
+      "recent": true
+    },
+    {
+      "repo": "shaggyone/multiboard-parametric",
+      "url": "https://github.com/shaggyone/multiboard-parametric",
+      "stars": 61,
+      "pushed": "2024-05-17",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/IT8951-ePaper",
+      "url": "https://github.com/waveshareteam/IT8951-ePaper",
+      "stars": 57,
+      "pushed": "2024-04-17",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "Unlayered3D/Unlayered-Slicer",
+      "url": "https://github.com/Unlayered3D/Unlayered-Slicer",
+      "stars": 56,
+      "pushed": "2026-12-04",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "clanker-lover/spicebridge",
+      "url": "https://github.com/clanker-lover/spicebridge",
+      "stars": 54,
+      "pushed": "2026-04-06",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "atomic14/esp32-zxspectrum-hardware",
+      "url": "https://github.com/atomic14/esp32-zxspectrum-hardware",
+      "stars": 50,
+      "pushed": "2025-12-07",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "openGrid-3D/openGrid-openSCAD",
+      "url": "https://github.com/openGrid-3D/openGrid-openSCAD",
+      "stars": 50,
+      "pushed": "2025-04-23",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "Seeed-Studio/Seeed_Arduino_SSCMA",
+      "url": "https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA",
+      "stars": 50,
+      "pushed": "2025-06-06",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "Seeed-Studio/Seeed_Arduino_RoundDisplay",
+      "url": "https://github.com/Seeed-Studio/Seeed_Arduino_RoundDisplay",
+      "stars": 45,
+      "pushed": "2025-09-11",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "bengineer19/digikey_mcp",
+      "url": "https://github.com/bengineer19/digikey_mcp",
+      "stars": 38,
+      "pushed": "2025-06-28",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "Charleslotto/klipper-mcp",
+      "url": "https://github.com/Charleslotto/klipper-mcp",
+      "stars": 34,
+      "pushed": null,
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "nvsofts/jlcpcb-parts-mcp",
+      "url": "https://github.com/nvsofts/jlcpcb-parts-mcp",
+      "stars": 33,
+      "pushed": "2025-04-20",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "loiccoyle/tinyticker",
+      "url": "https://github.com/loiccoyle/tinyticker",
+      "stars": 28,
+      "pushed": "2025-04-03",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "ctresb/hardware-design-toolkit",
+      "url": "https://github.com/ctresb/hardware-design-toolkit",
+      "stars": 27,
+      "pushed": "2026-11-08",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "wavenumber-eng/kicad_monkey",
+      "url": "https://github.com/wavenumber-eng/kicad_monkey",
+      "stars": 27,
+      "pushed": "2026-12-12",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "Seeed-Studio/Seeed_Arduino_GroveAI",
+      "url": "https://github.com/Seeed-Studio/Seeed_Arduino_GroveAI",
+      "stars": 25,
+      "pushed": "2025-01-08",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "rishigundakaram/cadquery-mcp-server",
+      "url": "https://github.com/rishigundakaram/cadquery-mcp-server",
+      "stars": 22,
+      "pushed": "2025-06-29",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "ClassicOldSong/openGrid-Studio",
+      "url": "https://github.com/ClassicOldSong/openGrid-Studio",
+      "stars": 21,
+      "pushed": "2026-05-13",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "notquiterightx/AONAMI",
+      "url": "https://github.com/notquiterightx/AONAMI",
+      "stars": 21,
+      "pushed": "2026-11-24",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "gtnoble/ngspice-mcp",
+      "url": "https://github.com/gtnoble/ngspice-mcp",
+      "stars": 20,
+      "pushed": "2025-04-13",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "OrcaSlicer/orcaslicer-mcp-skills",
+      "url": "https://github.com/OrcaSlicer/orcaslicer-mcp-skills",
+      "stars": 19,
+      "pushed": "2026-11-20",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "cheewee2000/flamingo-pcb",
+      "url": "https://github.com/cheewee2000/flamingo-pcb",
+      "stars": 17,
+      "pushed": "2026-12-07",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "adafruit/Adafruit_CircuitPython_Crickit",
+      "url": "https://github.com/adafruit/Adafruit_CircuitPython_Crickit",
+      "stars": 14,
+      "pushed": "2026-04-23",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "frederik-andersen/micropython-ePaperWeatherStation",
+      "url": "https://github.com/frederik-andersen/micropython-ePaperWeatherStation",
+      "stars": 14,
+      "pushed": "2026-12-10",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "resetreboot/einkpicocalendar",
+      "url": "https://github.com/resetreboot/einkpicocalendar",
+      "stars": 14,
+      "pushed": "2021-11-26",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "bpuhnk/mcp-klipper-docs",
+      "url": "https://github.com/bpuhnk/mcp-klipper-docs",
+      "stars": 13,
+      "pushed": null,
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "sgenoud/replicad-hsw-generator",
+      "url": "https://github.com/sgenoud/replicad-hsw-generator",
+      "stars": 12,
+      "pushed": "2024-02-04",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/waveshare_roarm_sdk",
+      "url": "https://github.com/waveshareteam/waveshare_roarm_sdk",
+      "stars": 12,
+      "pushed": "2026-08-12",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "luckiday/vibe-hardware",
+      "url": "https://github.com/luckiday/vibe-hardware",
+      "stars": 11,
+      "pushed": "2026-09-17",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "mikehatch/KlipperMCP",
+      "url": "https://github.com/mikehatch/KlipperMCP",
+      "stars": 10,
+      "pushed": null,
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "groundplane-studio/fusion-electronics-mcp",
+      "url": "https://github.com/groundplane-studio/fusion-electronics-mcp",
+      "stars": 9,
+      "pushed": "2026-12-10",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "JPMarhefka/Partuno",
+      "url": "https://github.com/JPMarhefka/Partuno",
+      "stars": 9,
+      "pushed": "2026-10-29",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "smittytone/FeatherClock",
+      "url": "https://github.com/smittytone/FeatherClock",
+      "stars": 8,
+      "pushed": "2026-08-23",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "atillaertas1/tamga-pcb",
+      "url": "https://github.com/atillaertas1/tamga-pcb",
+      "stars": 7,
+      "pushed": "2026-12-05",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "gbrunow/hsw",
+      "url": "https://github.com/gbrunow/hsw",
+      "stars": 7,
+      "pushed": "2024-07-30",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "arduinoenigma/EnigmaQRClock",
+      "url": "https://github.com/arduinoenigma/EnigmaQRClock",
+      "stars": 6,
+      "pushed": "2016-08-23",
+      "score": 8,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/Pico_CapTouch_ePaper",
+      "url": "https://github.com/waveshareteam/Pico_CapTouch_ePaper",
+      "stars": 6,
+      "pushed": "2024-05-23",
+      "score": 8,
+      "recent": false
+    },
+    {
+      "repo": "cmaurer/mouser-search-mcp",
+      "url": "https://github.com/cmaurer/mouser-search-mcp",
+      "stars": 5,
+      "pushed": "2026-05-20",
+      "score": 7,
+      "recent": false
+    },
+    {
+      "repo": "HeyPCB/senswear-kicad",
+      "url": "https://github.com/HeyPCB/senswear-kicad",
+      "stars": 5,
+      "pushed": "2026-12-10",
+      "score": 7,
+      "recent": false
+    },
+    {
+      "repo": "resnbl/YAFC",
+      "url": "https://github.com/resnbl/YAFC",
+      "stars": 5,
+      "pushed": "2024-03-27",
+      "score": 7,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/ESP32-S3-Touch-LCD-4.3",
+      "url": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4.3",
+      "stars": 5,
+      "pushed": "2026-11-20",
+      "score": 7,
+      "recent": false
+    },
+    {
+      "repo": "adafruit/Adafruit_CircuitPython_Pixel_Framebuf",
+      "url": "https://github.com/adafruit/Adafruit_CircuitPython_Pixel_Framebuf",
+      "stars": 4,
+      "pushed": "2026-04-23",
+      "score": 6,
+      "recent": false
+    },
+    {
+      "repo": "szymswiat/cq-enclosure",
+      "url": "https://github.com/szymswiat/cq-enclosure",
+      "stars": 3,
+      "pushed": "2025-05-20",
+      "score": 6,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/ESP32-S3-Touch-LCD-1.28",
+      "url": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.28",
+      "stars": 0,
+      "pushed": "2026-11-26",
+      "score": 0,
+      "recent": false
+    }
+  ]
+}

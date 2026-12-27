@@ -1,3 +1,5 @@
+import signals from "@/data/trend-signals.json";
+const scores = new Map(signals.github.map((s) => [s.repo, s.score]));
 import { platformsFor } from "./membership";
 import data from "@/data/projects.json";
 import images from "@/data/images.json";
@@ -38,6 +40,8 @@ export type Card = {
   tag: string;
   logo?: string;
   stars?: number;
+  pushed?: string;
+  score?: number;
   atom?: boolean;
   facets?: string[];
   platforms?: string[];
@@ -73,6 +77,8 @@ export function projectCard(p: (typeof projects)[number]): Card {
     facets,
     platforms: members.length ? members.map((x) => x.name) : undefined,
     stars: p.stars,
+    pushed: p.pushed,
+    score: scores.get(p.repo),
     tag,
     license: p.license,
     atom: !!evidence[p.slug],
@@ -106,24 +112,8 @@ export function siteCard(t: (typeof tools)[number]): Card {
     logo: logos.includes(t.slug) ? t.slug : undefined,
   };
 }
-const featured = [
-  "climbsnail--holocubic_aio",
-  "armoredturtle--boxturtle",
-  "imike78--nest-mini-drop-in-pcb",
-  "peng-zhihui--electronbot",
-  "talismandesign--pocketmage_pda",
-  "carrot-collective--ercf_v2",
-  "jamro--tiny-engineer",
-  "peng-zhihui--peak",
-  "atomic14--esp32-zxspectrum-hardware",
-  "dustinwatts--freetouchdeck",
-  "stack-chan--stack-chan",
-  "akuehlewind--esphome-touch-display-mount",
-];
-const order = (slug: string) =>
-  featured.includes(slug) ? featured.indexOf(slug) : 100;
 export const all = [...projects]
-  .sort((a, b) => order(a.slug) - order(b.slug))
+  .sort((a, b) => b.stars - a.stars)
   .map(projectCard);
 export const sitesList = tools.map(siteCard);
 export const group = (g: string) => all.filter((p) => p.facets?.includes(g));

@@ -1,3 +1,4 @@
+import trendData from "@/data/trends.json";
 import { hardwarePages, softwarePages } from "./bench";
 import { platforms } from "./platforms";
 import research from "@/data/research.json";
@@ -126,6 +127,40 @@ export function furtherReading(path: string) {
 export const pageSize = 60;
 
 export const pages = [
+  {
+    name: "AI hardware trends",
+    href: "/trends",
+    summary:
+      "Compare " +
+      new Date(trendData.snapshot).toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }) +
+      " AI hardware, from ESP32 voice agents to shipped edge accelerators and open robot arms.",
+    section: "hacker-tools",
+  },
+  {
+    name: "ShipAtoms MCP",
+    href: "/mcp",
+    summary:
+      "Connect your coding agent to verified board specs, pinouts and firmware. Generate an AGENTS.md file for any of 124 products.",
+    section: "hacker-tools",
+  },
+  {
+    name: "Pinouts & wiring",
+    href: "/pinouts",
+    summary:
+      "Inspect six board layouts, check boot straps and find wiring examples for displays, microphones and more.",
+    section: "hacker-tools",
+  },
+  {
+    name: "Firmware flashers",
+    href: "/flash",
+    summary:
+      "Find an official installer for your board, check Web Serial support and plan your first build.",
+    section: "hacker-tools",
+  },
   {
     name: "Hardware products",
     href: "/products",

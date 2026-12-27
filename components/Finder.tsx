@@ -1,6 +1,7 @@
 "use client";
 import { recordEvent } from "./Events";
 import type { Card } from "@/lib/catalog";
+import { ranked, sorts } from "@/lib/ranking";
 import { Cards } from "./Cards";
 import { useEffect, useMemo, useState } from "react";
 export default function Finder({
@@ -20,6 +21,7 @@ export default function Finder({
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     query(params.get("q") || "");
+    order(sorts.slice(1)[Number(params.get("sort")) - 1] || "");
     const target = params.get("platform");
     if (target && items.some((c) => c.platforms?.includes(target)))
       choosePlatform(target);
@@ -37,10 +39,8 @@ export default function Finder({
     };
   }, [items]);
 
-  // Keep the default render on the server's ordering without building a search index.
   const terms = q.trim().toLowerCase();
   const list = useMemo(() => {
-    if (!terms && !platform && !tag && !license && !chip && !sort) return items;
     const words = terms.split(/\s+/);
     const matches = items.filter((c) => {
       if (platform && !c.platforms?.includes(platform)) return false;
@@ -60,10 +60,7 @@ export default function Finder({
         .toLowerCase();
       return words.every((word) => text.includes(word));
     });
-    if (sort === "Stars")
-      matches.sort((a, b) => (b.stars || 0) - (a.stars || 0));
-    if (sort === "A–Z") matches.sort((a, b) => a.name.localeCompare(b.name));
-    return matches;
+    return ranked(matches, sort);
   }, [items, terms, platform, tag, license, chip, sort]);
   useEffect(() => {
     if (!terms) return;
@@ -81,7 +78,8 @@ export default function Finder({
   ) {
     return (
       <select
-        aria-label={label}
+        className={label === sorts[0] ? "projectOrder" : undefined}
+        aria-label={label === sorts[0] ? "Sort projects" : label}
         value={value}
         onChange={(e) => {
           fn(e.target.value);
@@ -118,7 +116,7 @@ export default function Finder({
           filter("Platforms", families, platform, choosePlatform)}
         {filter("Hardware", hardware, chip, select)}
         {filter("Licenses", licenses, license, legal)}
-        {filter("Featured", ["Stars", "A–Z"], sort, order)}
+        {filter(sorts[0], sorts.slice(1), sort, order)}
       </div>
       <div className="row results">
         <small aria-live="polite">{list.length} results</small>

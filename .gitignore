@@ -8,3 +8,5 @@ next-env.d.ts
 internal/
 verification/
 .DS_Store
+
+.verify-shots/

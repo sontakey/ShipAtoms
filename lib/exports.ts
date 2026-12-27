@@ -44,6 +44,13 @@ export function digest(full: boolean) {
     "> ShipAtoms is a hardware reference by Sameer Sontakey. It connects code-first electronics and mechanical design to fabrication through project records, calculators and manufacturer specifications.",
     "",
     "## Start here",
+    "- Read-only MCP (POST JSON-RPC, GET discovery): " + base + "/api/mcp",
+    "- Board AGENTS.md (replace [slug] with product slug): " +
+      base +
+      "/api/context/[slug]",
+    ...pages
+      .filter((p) => p.section === "hacker-tools")
+      .map((p) => "- " + p.name + ": " + base + p.href),
     "- Hardware specifications and comparison: " + base + "/products",
     "- Software and firmware by compatible board: " + base + "/software",
     "- JSON and CSV downloads with SHA-256 checksums: " + base + "/data",
@@ -59,7 +66,15 @@ export function digest(full: boolean) {
     if (k === "projects" && !full) {
       lines.push("", "## Software with project guides");
       for (const repo of software.filter((item) => item.projectSlug))
-        lines.push("- [" + repo.repo + "](" + base + repoPath(repo) + ") · " + repo.description);
+        lines.push(
+          "- [" +
+            repo.repo +
+            "](" +
+            base +
+            repoPath(repo) +
+            ") · " +
+            repo.description,
+        );
       continue;
     }
     if (k !== "static") lines.push("", "## " + k[0].toUpperCase() + k.slice(1));

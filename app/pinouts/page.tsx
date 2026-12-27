@@ -1,0 +1,11 @@
+import { Hub } from "@/components/Hub";
+import Pinouts from "./Pinouts";
+import { pageInfo } from "@/lib";
+export const metadata = pageInfo("/pinouts");
+export default function Page() {
+  return (
+    <Hub path="/pinouts">
+      <Pinouts />
+    </Hub>
+  );
+}
