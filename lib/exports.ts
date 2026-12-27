@@ -49,7 +49,7 @@ export function digest(full: boolean) {
       base +
       "/api/context/[slug]",
     ...pages
-      .filter((p) => p.section === "hacker-tools")
+      .filter((p) => p.section === "collections" || p.section === "hacker-tools")
       .map((p) => "- " + p.name + ": " + base + p.href),
     "- Hardware specifications and comparison: " + base + "/products",
     "- Software and firmware by compatible board: " + base + "/software",
@@ -277,7 +277,7 @@ export function digest(full: boolean) {
   lines.push(
     "",
     "## Public catalog downloads",
-    ...["products.json", "products.csv", "software.json", "software.csv"].map(
+    ...["unified.json","unified.csv","products.json", "products.csv", "software.json", "software.csv"].map(
       (file) => "- [" + file + "](" + base + "/data/" + file + ")",
     ),
     ...endpoints.map(

@@ -125,5 +125,13 @@
       "STLs/Chassis/Corners/[w]_corner_diffuser_x2.stl",
       "STLs/Chassis/Corners/corner_printed_x4.stl"
     ]
+  },
+  "yeq6x--stackchan-strider": {
+    "commit": "d434dcb0acd8c33072bb4bd9cef2b98621ebd26f",
+    "license": "LICENSE",
+    "files": [
+      "print/stl/crank_x2.stl",
+      "print/stackchan_strider.3mf"
+    ]
   }
 }

@@ -9258,5 +9258,31 @@
    "LILYGO"
   ],
   "summary": "Animate a mechanical-style flip clock on the LILYGO T-Display-S3 using precomputed digit frames stored in LittleFS."
+ },
+ {
+  "repo": "Yeq6X/stackchan-strider",
+  "slug": "yeq6x--stackchan-strider",
+  "name": "StackChan Strider",
+  "url": "https://github.com/Yeq6X/stackchan-strider",
+  "stars": 57,
+  "license": "MIT",
+  "pushed": "2026-11-28",
+  "category": "Robotics, Drones, Cameras & Audio/Synths/MIDI",
+  "category_slug": "robotics-cameras-audio",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "3D CAD",
+  "capabilities": [
+   "cap-wifi"
+  ],
+  "has_cad": true,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32",
+   "M5Stack"
+  ],
+  "summary": "A printed walking base that turns the K151 head servo into a drive for four Jansen legs."
  }
 ]

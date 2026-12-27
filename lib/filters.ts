@@ -1,0 +1,85 @@
+export const types = {
+  project: "Projects",
+  hardware: "Hardware",
+  software: "Software / firmware",
+  research: "Research / articles",
+};
+export const facets = {
+  type: "Type",
+  brand: "Manufacturer / platform",
+  device: "Device",
+  chip: "Chip / MCU",
+  topic: "Category / topic",
+  license: "License",
+};
+export type Key = keyof typeof facets;
+export const keys = Object.keys(facets) as Key[];
+export type State = Partial<Record<Key | "q" | "sort", string>>;
+export type Item = {
+  href: string;
+  name: string;
+  summary: string;
+  date: string;
+  score: number;
+  terms: string;
+  image: string;
+} & Record<Key, string[]>;
+export const norm = (s: string) =>
+  s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+export const token = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+export function readState(search: string) {
+  const params = new URLSearchParams(search);
+  return Object.fromEntries(
+    [...keys, "q", "sort"]
+      .filter((k) => params.get(k))
+      .map((k) => [k, params.get(k)!]),
+  ) as State;
+}
+export function query(s: State) {
+  return new URLSearchParams(Object.entries(s).filter(([, v]) => v)).toString();
+}
+export function match(x: Item, s: State, skip?: Key) {
+  return (
+    x.terms.includes(norm(s.q || "")) &&
+    keys.every((k) => k === skip || !s[k] || x[k].includes(s[k]!))
+  );
+}
+export const hubs = [
+  {
+    slug: "stackchan",
+    name: "StackChan",
+    filter: { device: "m5stack-stackchan" },
+    summary:
+      "Start with the M5Stack K151 and its CoreS3 head. Compare factory firmware, JavaScript behaviors, voice servers and mechanical upgrades.",
+    guide:
+      "For a first test, use StackChan-BSP to check touch and movement. Choose m5stack/StackChan for the factory app and controller, or stack-chan/stack-chan to try a MOD in the simulator. Dotty moves speech processing to your own host. Older M5GoBottom builds need a separate wiring check.",
+  },
+  {
+    slug: "cardputer",
+    name: "M5Stack Cardputer",
+    filter: { device: "m5stack-cardputer" },
+    summary:
+      "Explore the original keyboard handheld, its display libraries, radio tools and community applications.",
+    guide:
+      "Start with the keyboard and display examples before adding wireless tasks. Check the exact revision on the case before flashing an image. The ADV uses a different keyboard interface.",
+  },
+  {
+    slug: "esp32-s3",
+    name: "ESP32-S3",
+    filter: { chip: "esp32-s3" },
+    summary:
+      "Compare ESP32-S3 boards, camera projects, audio firmware and development frameworks.",
+    guide:
+      "Pick a board by its exposed pins and memory first. Camera buffers compete with display frames for RAM. Confirm the flash and PSRAM settings against your module before loading a prebuilt image.",
+  },
+] satisfies {
+  slug: string;
+  name: string;
+  filter: State;
+  summary: string;
+  guide: string;
+}[];

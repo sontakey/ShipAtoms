@@ -1,3 +1,4 @@
+import {Connections} from "@/components/Connections"
 import { RepoPage, type Params } from "@/components/Bench";
 import { software } from "@/lib/bench";
 import { pageInfo } from "@/lib";
@@ -10,5 +11,5 @@ export async function generateMetadata({ params }: Params) {
 }
 export default async function Page({ params }: Params) {
   const { slug } = await params;
-  return <RepoPage s={software.find((r) => r.slug === slug)!} />;
+  return <><RepoPage s={software.find((r) => r.slug === slug)!} /><Connections href={"/software/"+slug}/></>;
 }

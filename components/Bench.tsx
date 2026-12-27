@@ -81,7 +81,7 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
       <nav>
         <a href="/">Home</a> / {title}
       </nav>
-      <h1>{title}</h1>
+      <h1>{title}</h1><a href="/catalog">Search the unified catalog</a>
       {hardware ? (
         <p>
           A curated catalog of {products.length} popular hackable boards and

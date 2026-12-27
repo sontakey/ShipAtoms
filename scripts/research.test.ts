@@ -6,7 +6,8 @@ import { products, software } from "../lib/bench";
 import research from "../data/research.json";
 import { rows, files, fields, studies } from "../lib/public-catalog";
 import { projects } from "../lib/catalog";
-import { index } from "../lib/index";
+import { items, related } from "../lib/unified";
+import { base, index } from "../lib/index";
 test("research records point to indexed tools and identify sources", () => {
   assert.equal(new Set(research.map((r) => r.slug)).size, research.length);
   assert.equal(new Set(research.map((r) => r.kind)).size, 4);
@@ -35,7 +36,14 @@ test("catalog downloads use the reviewed schema and stable checksums", () => {
   for (const r of rows) assert.deepEqual(Object.keys(r), Object.keys(fields));
   for (const f of files) {
     assert.equal(createHash("sha256").update(f.body).digest("hex"), f.sha);
-    if (f.file.endsWith("json"))
+    if (f.file === "unified.json") {
+      const records = JSON.parse(f.body);
+      assert.equal(records.length, items.length);
+      for (const [i, item] of items.entries()) {
+        assert.equal(records[i].url, base + item.href);
+        assert.deepEqual(records[i].related, related(item.href).map(r => base + r.href));
+      }
+    } else if (f.file.endsWith("json"))
       assert.deepEqual(
         JSON.parse(f.body),
         f.file.startsWith("research")

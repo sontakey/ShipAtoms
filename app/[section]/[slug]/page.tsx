@@ -1,3 +1,4 @@
+import {Connections} from "@/components/Connections"
 import { Spotlight } from "@/components/Spotlight";
 import { Platforms } from "@/components/Platforms";
 import { furtherReading } from "@/lib";
@@ -16,7 +17,7 @@ export function generateStaticParams() {
   return pages
     .filter(
       (p) =>
-        p.section !== "blog" &&
+        p.section !== "collections" && p.section !== "blog" &&
         p.section !== "research" &&
         p.href.split("/").length === 3,
     )
@@ -61,7 +62,7 @@ export default async function Page({ params }: Props) {
     );
   }
   if (section === "authors") return <Authors slug={slug} />;
-  if (section === "projects") return <Project slug={slug} />;
+  if (section === "projects") return <><Project slug={slug} /><Connections href={"/projects/"+slug}/></>;
   const r = resources.find((r) => r.section === section && r.slug === slug);
   if (r) return <Article r={r} />;
   const items =

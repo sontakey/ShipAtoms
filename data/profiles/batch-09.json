@@ -1,0 +1,63 @@
+{
+  "yeq6x--stackchan-strider": {
+    "tagline": "StackChan Strider gives the K151 four walking legs using its existing yaw servo and 57 printed parts.",
+    "overview": [
+      "The trick is to hold the head still. A printed yoke stops it turning sideways, so the robot spins its base instead. The head can still nod.",
+      "The assembly lifts out for charging. All 16 part designs fit on a 180 mm square bed, including the yoke, the largest single piece."
+    ],
+    "features": [
+      {
+        "title": "Single motor drive",
+        "detail": "A pair of 20-tooth bevel gears redirects rotation through a right angle without changing the speed."
+      },
+      {
+        "title": "Clip assembly",
+        "detail": "Twenty-two printed C clips retain the joints without glue, bearings or screws."
+      },
+      {
+        "title": "Browser steering",
+        "detail": "The bundled firmware uses the gyro to measure rocking and calibrate turns for the assembled linkage."
+      }
+    ],
+    "howItWorks": [
+      "The socket rotates a turntable gear beneath the robot. Its mate turns a horizontal hex shaft with a crank at either end.",
+      "The cranks run half a turn apart. Each crank pin drives the front and rear linkage on its side through a 6 mm radius."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": ["M5Stack StackChan K151 with CoreS3"],
+      "prerequisites": [
+        "PLA and a 0.4 mm nozzle",
+        "Bambu Studio for the 3MF or a slicer for the individual STL files"
+      ],
+      "notes": "The published fit allows 0.4 mm diametral clearance and 0.15 mm between stacked faces. Tight joints can stall the drive."
+    },
+    "setupAndUsage": [
+      "Open print/stackchan_strider.3mf or arrange the STL files using their quantity suffixes. Start with 0.2 mm layers and no supports.",
+      "Follow the animated assembly guide. Test each joint for free movement before fitting the clips and phasing the cranks.",
+      "Load the walking firmware, unplug USB and run the steering calibration on a clear floor. Allow roughly eight seconds of walking room."
+    ],
+    "useCases": [
+      "Compare linkage friction across printer settings.",
+      "Demonstrate how a rotating crank produces a walking gait."
+    ],
+    "alternatives": "Keep the standard K151 base for stationary voice interaction that needs independent head turns or continuous USB power.",
+    "limitations": [
+      "Foot lift is about 6 mm. Cables and steps obstruct the gait.",
+      "The rotating base cannot take a USB cable while walking. The author tested one robot on one floor surface."
+    ],
+    "faqs": [
+      {
+        "q": "Can I reuse a steering calibration?",
+        "a": "Recalibrate after changing gear engagement or crank orientation. The author measured different centers on two bases."
+      },
+      {
+        "q": "What if the legs bind?",
+        "a": "Check the pivots individually and adjust HOLE_FIT and GAP in walker/design.py before regenerating parts."
+      }
+    ],
+    "links": {
+      "docs": "https://yeq6x.github.io/stackchan-strider/",
+      "demo": "https://yeq6x.github.io/stackchan-strider/viewer.html"
+    }
+  }
+}

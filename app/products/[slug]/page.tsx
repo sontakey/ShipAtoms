@@ -1,3 +1,4 @@
+import {Connections} from "@/components/Connections"
 import { ContextBar } from "@/components/Copy";
 import { ProductPage, type Params } from "@/components/Bench";
 import { products } from "@/lib/bench";
@@ -14,7 +15,7 @@ export default async function Page({ params }: Params) {
   return (
     <>
       <ContextBar slug={slug} />
-      <ProductPage p={products.find((r) => r.slug === slug)!} />
+      <ProductPage p={products.find((r) => r.slug === slug)!} /><Connections href={"/products/"+slug}/>
     </>
   );
 }

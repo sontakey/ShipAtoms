@@ -126,7 +126,9 @@ export function furtherReading(path: string) {
 }
 export const pageSize = 60;
 
+import {catalogPages} from "./unified"
 export const pages = [
+ ...catalogPages,
   {
     name: "AI hardware trends",
     href: "/trends",

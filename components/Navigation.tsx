@@ -152,6 +152,7 @@ export default function Navigation() {
               )}
             </div>
           ))}
+          <a href="/catalog">Catalog</a>
           <a href="/tools">Tools</a>
         </nav>
         <div className="row gap-3">

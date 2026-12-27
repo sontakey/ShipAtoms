@@ -6057,5 +6057,402 @@
    "Supported hardware"
   ],
   "compatibilityNote": null
+ },
+ {
+  "slug": "stack-chan--m5stack-avatar",
+  "repo": "stack-chan/m5stack-avatar",
+  "category": "Libraries",
+  "url": "https://github.com/stack-chan/m5stack-avatar",
+  "projectSlug": null,
+  "stars": 247,
+  "forks": 47,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2024-09-13T09:43:07Z",
+  "description": "Animated faces for M5Stack displays, with expression changes driven by application code.",
+  "topics": [
+   "stackchan",
+   "arduino",
+   "esp32",
+   "m5stack"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Start with the sample face before adding servo motion. The maintainers froze development at v0.10.0. Check graphics library versions before adopting it for a new build.",
+  "compatibleHardware": [],
+  "guideSections": [
+   "Features",
+   "Installation",
+   "Usage"
+  ],
+  "compatibilityNote": "Part of the StackChan ecosystem. Check the original board and kit requirements before using this with K151."
+ },
+ {
+  "slug": "kisaragi-mochi--stackchan-mcp",
+  "repo": "kisaragi-mochi/stackchan-mcp",
+  "category": "Robotics",
+  "url": "https://github.com/kisaragi-mochi/stackchan-mcp",
+  "projectSlug": null,
+  "stars": 198,
+  "forks": 70,
+  "license": "Mixed",
+  "language": "C++",
+  "pushedAt": "2026-12-17T18:14:05Z",
+  "description": "An MCP gateway connects desktop clients to the official robot through a bundled XiaoZhi firmware tree.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Pair the gateway with the matching firmware subtree. The default StackChan build uses MIT components, while the optional SCServo_lib fallback carries GPL terms.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "Repository layout",
+   "Target hardware",
+   "Quick start",
+   "About the avatar images"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "ronron-gh--ai_stackchan_ex",
+  "repo": "ronron-gh/AI_StackChan_Ex",
+  "category": "Robotics",
+  "url": "https://github.com/ronron-gh/AI_StackChan_Ex",
+  "projectSlug": null,
+  "stars": 167,
+  "forks": 49,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-19T00:34:48Z",
+  "description": "An extension of AI_StackChan2 with YAML configuration, real-time conversation and a local Module LLM option.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Choose a board environment in PlatformIO and check the YAML settings before enabling voice input. Local inference requires the separate M5Stack module.",
+  "compatibleHardware": [
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "AI_StackChan_Ex overview"
+  ],
+  "compatibilityNote": "Part of the StackChan ecosystem. Check the original board and kit requirements before using this with K151."
+ },
+ {
+  "slug": "robo8080--m5unified_stackchan_chatgpt",
+  "repo": "robo8080/M5Unified_StackChan_ChatGPT",
+  "category": "Robotics",
+  "url": "https://github.com/robo8080/M5Unified_StackChan_ChatGPT",
+  "projectSlug": null,
+  "stars": 156,
+  "forks": 24,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2023-04-21T06:24:49Z",
+  "description": "ChatGPT dialogue and HOYA VoiceText speech synthesis for the M5GoBottom assembly kit.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Check the older kit wiring and VoiceText credentials before testing speech. A successful text response alone does not verify audio playback.",
+  "compatibleHardware": [],
+  "guideSections": [
+   "M5Unified_StackChan_ChatGPT overview"
+  ],
+  "compatibilityNote": "Part of the StackChan ecosystem. Check the original board and kit requirements before using this with K151."
+ },
+ {
+  "slug": "robo8080--ai_stackchan2",
+  "repo": "robo8080/AI_StackChan2",
+  "category": "Robotics",
+  "url": "https://github.com/robo8080/AI_StackChan2",
+  "projectSlug": null,
+  "stars": 155,
+  "forks": 46,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2024-08-14T09:46:01Z",
+  "description": "A wake-word voice assistant combining web VOICEVOX playback with Google Cloud speech recognition or Whisper.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Select one transcription service and verify its credentials separately from VOICEVOX. Test a short utterance before tuning the SimpleVox wake word.",
+  "compatibleHardware": [],
+  "guideSections": [
+   "AI_StackChan2 overview"
+  ],
+  "compatibilityNote": "Part of the StackChan ecosystem. Check the original board and kit requirements before using this with K151."
+ },
+ {
+  "slug": "brettkinny--dotty-stackchan",
+  "repo": "BrettKinny/dotty-stackchan",
+  "category": "Robotics",
+  "url": "https://github.com/BrettKinny/dotty-stackchan",
+  "projectSlug": null,
+  "stars": 144,
+  "forks": 22,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-11-13T01:28:04Z",
+  "description": "Dotty pairs a XiaoZhi voice server with a local coding agent and interchangeable language models.",
+  "topics": [
+   "stackchan",
+   "esp32-s3",
+   "local-ai",
+   "local-llm",
+   "m5-stack",
+   "self-hosted"
+  ],
+  "homepage": "https://www.youtube.com/@dotty-stackchan",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Try SenseVoiceSmall and Piper for local recognition and playback. Check the model endpoint separately before sending private audio. Development is paused due to a power issue.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "Why I built this",
+   "AI transparency",
+   "Features"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "migratorywhale--stackchan-mcp",
+  "repo": "migratorywhale/stackchan-mcp",
+  "category": "Robotics",
+  "url": "https://github.com/migratorywhale/stackchan-mcp",
+  "projectSlug": null,
+  "stars": 107,
+  "forks": 29,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-14T00:10:17Z",
+  "description": "A Python MCP bridge pairs PlatformIO firmware with host-side vision and motion control.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Build the CoreS3 environment and confirm a single camera frame reaches the host. Face detection runs there, so check host latency before enabling tracking.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "Features",
+   "Quick Start",
+   "MCP Tools",
+   "Hardware",
+   "Custom Animated Expressions"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "zziying--stackchan-openapi",
+  "repo": "zziying/stackchan-openapi",
+  "category": "Robotics",
+  "url": "https://github.com/zziying/stackchan-openapi",
+  "projectSlug": null,
+  "stars": 97,
+  "forks": 11,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-22T00:02:18Z",
+  "description": "A Wi-Fi HTTP interface for face tracking and robot control from a Mac, PC or Raspberry Pi.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Compile for CoreS3 with the Arduino CLI. Verify a simple HTTP command on a trusted network before connecting the host vision loop.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "stackchan-openapi overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "uezo--aiavatarstackchan",
+  "repo": "uezo/AIAvatarStackChan",
+  "category": "Robotics",
+  "url": "https://github.com/uezo/AIAvatarStackChan",
+  "projectSlug": null,
+  "stars": 69,
+  "forks": 11,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-09-22T03:21:51Z",
+  "description": "AIAvatarKit connects streaming conversation to expressions, motion and camera input on StackChan.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Bring up the AIAvatarKit service and check two-way audio first. Add camera input only after measuring the delay between a spoken turn and the expression change.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "AIAvatarStackChan overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "dax8it--nous-girl-stackchan",
+  "repo": "dax8it/nous-girl-stackchan",
+  "category": "Robotics",
+  "url": "https://github.com/dax8it/nous-girl-stackchan",
+  "projectSlug": null,
+  "stars": 56,
+  "forks": 0,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-01T02:30:11Z",
+  "description": "Nous-Girl combines a selectable face, persistent conversational memory and music playback with a self-hosted companion.",
+  "topics": [
+   "stackchan",
+   "ai-companion",
+   "cores3",
+   "esp-idf",
+   "esp32",
+   "esp32-s3",
+   "firmware",
+   "hermes-agent",
+   "lvgl",
+   "m5stack",
+   "nous-research",
+   "open-source",
+   "robot",
+   "voice-assistant",
+   "xiaozhi"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Verify the published firmware checksum and keep the rollback image available. The maintainer reports testing on a single robot and host.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "Where to get help",
+   "Pick a brain",
+   "Features",
+   "First boot"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "ciniml--stackchan-idf",
+  "repo": "ciniml/stackchan-idf",
+  "category": "Robotics",
+  "url": "https://github.com/ciniml/stackchan-idf",
+  "projectSlug": null,
+  "stars": 56,
+  "forks": 20,
+  "license": "BSL-1.0",
+  "language": "C++",
+  "pushedAt": "2026-10-24T13:52:10Z",
+  "description": "ESP-IDF 5.5 and C++20 firmware with OpenAI, Gemini and XiaoZhi dialogue options across several M5Stack boards.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Pick the CoreS3 release for the robot. Configure it over BLE or the setup access point before trying a wireless update. The Atom and StopWatch targets use different peripherals.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "stackchan-idf overview"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "tianyupaipai-cmd--stackchan-cloud-mcp",
+  "repo": "tianyupaipai-cmd/stackchan-cloud-mcp",
+  "category": "Robotics",
+  "url": "https://github.com/tianyupaipai-cmd/stackchan-cloud-mcp",
+  "projectSlug": null,
+  "stars": 46,
+  "forks": 8,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-10-07T02:37:00Z",
+  "description": "A hosted MCP gateway lets a phone running Claude control speech, LEDs, expressions and head movement.",
+  "topics": [
+   "stackchan",
+   "claude",
+   "desk-robot",
+   "esp32",
+   "m5stack",
+   "mcp",
+   "oauth2",
+   "robotics"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Set up the HTTPS endpoint and OAuth client flow before connecting the robot. Test a light change first to isolate authentication from speech synthesis.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "License"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "corvelis--stackchan-pet-fw",
+  "repo": "Corvelis/stackchan-pet-fw",
+  "category": "Robotics",
+  "url": "https://github.com/Corvelis/stackchan-pet-fw",
+  "projectSlug": null,
+  "stars": 45,
+  "forks": 5,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-12-13T02:07:29Z",
+  "description": "Interactive pet firmware reacts to touch and movement and streams audio over a choice of control transports.",
+  "topics": [
+   "stackchan"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Use USB serial to check reactions before switching to WebSocket. Bring your own controller client. Camera and servo functions depend on the CoreS3 target.",
+  "compatibleHardware": [
+   "m5stack-stackchan",
+   "m5stack-cores3"
+  ],
+  "guideSections": [
+   "stackchan-pet-fw overview"
+  ],
+  "compatibilityNote": null
  }
 ]

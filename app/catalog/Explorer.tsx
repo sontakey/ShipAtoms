@@ -1,0 +1,146 @@
+"use client";
+import { useState, useEffect } from "react";
+import {
+  keys,
+  facets,
+  hubs,
+  readState,
+  match,
+  query,
+  type Item,
+  type State,
+  type Key,
+} from "@/lib/filters";
+export default function Explorer({
+  items,
+  labels,
+}: {
+  items: Item[];
+  labels: Record<Key, Record<string, string>>;
+}) {
+  const [s, set] = useState<State>({}),
+    [limit, show] = useState(36),
+    [open, toggle] = useState(false);
+  useEffect(() => {
+    function sync() {
+      set(readState(location.search));
+      show(36);
+    }
+    sync();
+    addEventListener("popstate", sync);
+    return () => removeEventListener("popstate", sync);
+  }, []);
+  function update(next: State, replace = false) {
+    const q = query(next);
+    history[replace ? "replaceState" : "pushState"](
+      null,
+      "",
+      location.pathname + (q ? "?" + q : ""),
+    );
+    set(next);
+    show(36);
+  }
+  const rows = items.filter((x) => match(x, s));
+  if (s.sort === "az") rows.sort((a, b) => a.name.localeCompare(b.name));
+  if (s.sort === "newest") rows.sort((a, b) => b.date.localeCompare(a.date));
+  return (
+    <div className="wrap unified">
+      <div className="uLinks">
+        <a href="/collections">Collections</a>
+        {hubs.map((h) => (
+          <a key={h.slug} href={"/collections/" + h.slug}>
+            {h.name}
+          </a>
+        ))}
+      </div>
+      <h1>Unified catalog</h1>
+      <div className="uBar">
+        <input
+          type="search"
+          aria-label="Search catalog"
+          placeholder="Search devices, projects, repositories and articles"
+          value={s.q || ""}
+          onChange={(e) => update({ ...s, q: e.target.value }, true)}
+        />
+        <select
+          aria-label="Sort"
+          value={s.sort || ""}
+          onChange={(e) => update({ ...s, sort: e.target.value })}
+        >
+          <option value="">Popular</option>
+          <option value="newest">Newest</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+      <button
+        className="uToggle"
+        aria-expanded={open}
+        onClick={() => toggle(!open)}
+      >
+        Filters {open ? "−" : "+"}
+      </button>
+      <div className="uLayout">
+        <aside className={open ? "visibleFilters" : ""}>
+          {keys.map((k) => {
+            const counts = new Map<string, number>();
+            for (const x of items)
+              if (match(x, s, k))
+                for (const v of x[k]) counts.set(v, (counts.get(v) || 0) + 1);
+            return (
+              <label key={k}>
+                {facets[k]}
+                <select
+                  value={s[k] || ""}
+                  onChange={(e) => update({ ...s, [k]: e.target.value })}
+                >
+                  <option value="">All</option>
+                  {Object.entries(labels[k])
+                    .filter(([v]) => counts.has(v) || s[k] === v)
+                    .sort((a, b) => a[1].localeCompare(b[1]))
+                    .map(([v, l]) => (
+                      <option key={v} value={v}>
+                        {l} ({counts.get(v) || 0})
+                      </option>
+                    ))}
+                </select>
+              </label>
+            );
+          })}
+        </aside>
+        <div>
+          <div className="uLinks">
+            <strong aria-live="polite">{rows.length} results</strong>
+            {(["q", ...keys] as const).map(
+              (k) =>
+                s[k] && (
+                  <button key={k} onClick={() => update({ ...s, [k]: "" })}>
+                    {k === "q" ? s.q : labels[k][s[k]!] || s[k]} ×
+                  </button>
+                ),
+            )}
+            <button onClick={() => update({})}>Clear all</button>
+          </div>
+          {!rows.length && <p>Try a shorter search or remove a filter.</p>}
+          <div className="uGrid">
+            {rows.slice(0, limit).map((x) => (
+              <a className="uCard" key={x.href} href={x.href}>
+                <small>
+                  {labels.type[x.type[0]]}
+                  {x.score > 0 && x.type[0] !== "hardware"
+                    ? " / " + x.score.toLocaleString("en-US") + " stars"
+                    : ""}
+                </small>
+                {x.image && <img loading="lazy" src={x.image} alt="" />}
+                <h2>{x.name}</h2>
+                <p>{x.summary}</p>
+              </a>
+            ))}
+          </div>
+          {rows.length > limit && (
+            <button onClick={() => show(limit + 36)}>Show more</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

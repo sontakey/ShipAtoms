@@ -141,7 +141,9 @@ function downloads(name: string, records: Record<string, unknown>[]) {
     sha: createHash("sha256").update(f.body).digest("hex"),
   }));
 }
+import {items,related} from "./unified"
 export const files = [
+ ...downloads("unified",items.map(({href,device,chip,topic,brand,license,type})=>({url:base+href,type,device,chip,topic,brand,license,related:related(href).map(r=>base+r.href)}))),
   ...downloads("products", products),
   ...downloads("software", software),
   ...downloads("catalog", rows),

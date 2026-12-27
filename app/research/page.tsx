@@ -22,7 +22,7 @@ export default function Research() {
         ]}
       />
       <small>FIELD LIBRARY / {records.length} RECORDS</small>
-      <h1>Hardware research</h1>
+      <h1>Hardware research</h1><a href="/catalog">Search the unified catalog</a>
       <p>
         What can a model actually build? Follow a circuit from a prompt to a
         netlist, or take a CAD model apart one feature at a time. Each entry

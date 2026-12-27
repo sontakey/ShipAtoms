@@ -14777,5 +14777,38 @@
     "limited": "",
     "video": null,
     "license": null
+  },
+  "yeq6x--stackchan-strider": {
+    "features": {
+      "Mechanism": [
+        "Jansen linkage"
+      ]
+    },
+    "demo": "https://yeq6x.github.io/stackchan-strider/",
+    "boards": [
+      "M5Stack StackChan K151"
+    ],
+    "owner": "Yeq6X",
+    "org": false,
+    "repo": "Yeq6X/stackchan-strider",
+    "sha": "d434dcb0acd8c33072bb4bd9cef2b98621ebd26f",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan-BSP"
+    ],
+    "files": {
+      "STL": "print/stl/crank_x2.stl",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "print",
+      "firmware",
+      "walker"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
   }
 }

@@ -1,3 +1,4 @@
+import {Connections} from "@/components/Connections"
 import records from "@/data/research.json";
 import { base, pageInfo } from "@/lib";
 import { projects } from "@/lib/catalog";
@@ -133,6 +134,6 @@ export default async function Entry({ params }: Props) {
           Missing terms give no permission to redistribute.
         </p>
       </section>
-    </article>
+    <Connections href={path}/></article>
   );
 }

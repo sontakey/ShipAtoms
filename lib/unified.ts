@@ -1,0 +1,230 @@
+import { projectCard } from "./catalog";
+import projects from "@/data/projects.json";
+import studies from "@/data/research.json";
+import posts from "./blog/meta.json";
+import { products, software, repoPath, productPath } from "./bench";
+import { platformsFor } from "./membership";
+import {
+  norm,
+  token,
+  type Item,
+  type Key,
+  types,
+  hubs,
+  match,
+} from "./filters";
+export const labels: Record<Key, Record<string, string>> = {
+  type: types,
+  brand: {},
+  chip: {},
+  device: {},
+  topic: {},
+  license: {},
+};
+const stack = "m5stack-stackchan";
+const unique = (a: string[]) => [...new Set(a.filter(Boolean))];
+function make(
+  type: keyof typeof types,
+  slug: string,
+  name: string,
+  summary: string,
+  topic: string[],
+  date: string,
+  score: number,
+  devices: string[],
+  extra: string[] = [],
+  brand: string[] = [],
+  chip: string[] = [],
+  license: string[] = [],
+  image = "",
+): Item {
+  const href =
+    "/" +
+    {
+      hardware: "products",
+      project: "projects",
+      software: "software",
+      research: "research",
+    }[type] +
+    "/" +
+    slug;
+  const device = unique(devices);
+  const boards = products.filter((b) => device.includes(b.slug));
+  for (const b of boards)
+    labels.device[b.slug] = b.name.startsWith(b.brand)
+      ? b.name
+      : b.brand + " " + b.name;
+  function ids(k: Key, values: string[]) {
+    return unique(
+      values.filter(Boolean).map((v) => {
+        const id = token(v);
+        labels[k][id] ??= v;
+        return id;
+      }),
+    );
+  }
+  const f = {
+    type: [type],
+    device,
+    brand: ids("brand", [...brand, ...boards.map((b) => b.brand)]),
+    chip: ids("chip", [
+      ...chip,
+      ...boards.map(
+        (b) => b.chip.match(/ESP32-[SCH]\d|RP2\d{3}/i)?.[0] || b.chip,
+      ),
+    ]),
+    topic: ids("topic", topic),
+    license: ids("license", license),
+  };
+  const terms = norm(
+    [
+      name,
+      slug,
+      summary,
+      ...extra,
+      ...boards.map((b) => b.name),
+      ...Object.values(f).flat(),
+    ].join(" "),
+  );
+  return { href, name, summary, date, score, terms, image, ...f };
+}
+const rows: Item[] = [
+  ...products.map((b) =>
+    make(
+      "hardware",
+      b.slug,
+      b.name,
+      b.summary,
+      [b.category],
+      b.image.verifiedDate,
+      (b.relatedProjects.length + b.compatibleSoftware.length) * 100,
+      [b.slug],
+      b.frameworks instanceof Array ? b.frameworks : [b.frameworks],
+      [],
+      [],
+      [],
+      b.image.path,
+    ),
+  ),
+  ...projects.map((p) => {
+    const s = software.find((r) => r.projectSlug === p.slug);
+    const devices = products
+      .filter(
+        (b) =>
+          (b.relatedProjects.includes(p.slug) &&
+            (b.slug !== stack ||
+              p.slug.includes("stackchan") ||
+              p.slug.includes("stack-chan"))) ||
+          s?.compatibleHardware.includes(b.slug),
+      )
+      .map((b) => b.slug);
+    return make(
+      "project",
+      p.slug,
+      p.repo,
+      p.summary,
+      [p.category, ...(s ? [s.category] : [])],
+      p.pushed,
+      p.stars,
+      devices,
+      [
+        ...p.groups,
+        ...p.capabilities,
+        p.name,
+        ...(s?.topics || []),
+        s?.description || "",
+      ],
+      platformsFor(p).map((m) => m.name),
+      p.chips,
+      [p.license],
+      projectCard(p).img,
+    );
+  }),
+  ...software
+    .filter((s) => !s.projectSlug)
+    .map((s) =>
+      make(
+        "software",
+        s.slug,
+        s.repo,
+        s.description,
+        [s.category, ...s.topics],
+        s.pushedAt,
+        s.stars,
+        [
+          ...s.compatibleHardware,
+          ...(s.topics.includes("stackchan") ? [stack] : []),
+        ],
+        [s.language || ""],
+        [],
+        [],
+        [s.license],
+      ),
+    ),
+  ...studies.map((r) =>
+    make(
+      "research",
+      r.slug,
+      r.name,
+      r.summary,
+      [r.topic, r.kind],
+      r.date,
+      0,
+      [],
+      [r.title],
+      [],
+      [],
+      [r.paperLicense],
+    ),
+  ),
+  ...posts.map((p) => ({
+    ...make("research", p.slug, p.title, p.description, [p.topic], "", 0, []),
+    href: "/blog/" + p.slug,
+  })),
+];
+export const items = rows.sort((a, b) => b.score - a.score);
+const graph = new Map(items.map((x) => [x.href, new Set<string>()]));
+function connect(a: string, b: string) {
+  if (a !== b && graph.has(a) && graph.has(b)) {
+    graph.get(a)!.add(b);
+    graph.get(b)!.add(a);
+  }
+}
+for (const x of items)
+  for (const d of x.device) connect(x.href, "/products/" + d);
+for (const b of products)
+  for (const p of b.relatedProjects) connect(productPath(b), "/projects/" + p);
+for (const r of studies)
+  for (const p of r.projects) connect("/research/" + r.slug, "/projects/" + p);
+for (const p of posts) connect("/blog/" + p.slug, "/projects/" + p.media);
+for (const s of software)
+  for (const b of products)
+    if (s.compatibleHardware.includes(b.slug))
+      for (const p of b.relatedProjects) connect(repoPath(s), "/projects/" + p);
+for (const h of hubs.slice(0, 2)) {
+  const cluster = items.filter((x) => match(x, h.filter));
+  for (const x of cluster)
+    for (const y of cluster)
+      if (x.type[0] === "project") connect(x.href, y.href);
+}
+export function related(href: string) {
+  return items.filter((x) => graph.get(href)?.has(x.href));
+}
+export const catalogPages = [
+  {
+    name: "Unified catalog",
+    href: "/catalog",
+    summary:
+      "Search hardware, projects, software and research by device, platform, chip, topic and license.",
+  },
+  {
+    name: "Device collections",
+    href: "/collections",
+    summary: "Explore hardware, projects and tools by device family.",
+  },
+  ...hubs.map((h) => ({
+    name: h.name + " collection",
+    href: "/collections/" + h.slug,
+    summary: h.summary,
+  })),
+].map((p) => ({ ...p, section: "collections" }));

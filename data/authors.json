@@ -5166,5 +5166,22 @@
     "field": "Displays, Audio & Wearables",
     "summary": "Bob Shields wrote a T-Display-S3 clock and a Python image generator that prepares each stage of a digit flip.",
     "description": "Bob Shields wrote a T-Display-S3 clock and a Python image generator that prepares each stage of a digit flip."
+  },
+  "yeq6x": {
+    "login": "Yeq6X",
+    "name": null,
+    "type": "User",
+    "avatar_url": "https://avatars.githubusercontent.com/u/59079324?v=4",
+    "bio": null,
+    "blog": "https://twitter.com/Yeq6X",
+    "location": null,
+    "company": null,
+    "twitter_username": null,
+    "followers": 14,
+    "public_repos": 31,
+    "html_url": "https://github.com/Yeq6X",
+    "field": "Robotics & Actuation",
+    "summary": "A printed walking base that turns the K151 head servo into a drive for four Jansen legs.",
+    "description": "Yeq6X publishes printable mechanisms and browser controls for the StackChan Strider walking base."
   }
 }

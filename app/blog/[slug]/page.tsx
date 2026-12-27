@@ -1,3 +1,4 @@
+import {Connections} from "@/components/Connections"
 import { Photo } from "@/components/Photo";
 import { Logo } from "@/components/Logo";
 import { base, pageInfo } from "@/lib";
@@ -347,7 +348,7 @@ export default async function Page({ params }: Props) {
             />
           </div>
         </div>
-      </article>
+      </article><Connections href={"/blog/"+p.slug}/>
       <section className="journal-related" id="related">
         <h2 id="further-reading">Related field notes</h2>
         <div className="journal-grid">

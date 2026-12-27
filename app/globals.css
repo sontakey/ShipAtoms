@@ -1835,3 +1835,27 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
 @media (max-width: 640px) {
   .buy-row { display: grid; gap: .25rem; }
 }
+
+.unified {padding-block:42px 72px;overflow-wrap:anywhere}
+.unified h1{font-size:clamp(36px,5vw,68px);letter-spacing:-.05em;line-height:1.08;margin:22px 0}
+.unified h2,.unified h3{margin:24px 0 12px;font-size:22px;line-height:1.25}
+.unified p{color:var(--dim);line-height:1.55;max-width:75ch;margin-bottom:18px}
+.unified a:hover {color:var(--green);text-decoration:underline}
+.uLinks,.uBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.uLinks a,.unified button,.unified input,.unified select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:10px 14px;min-width:0;max-width:100%;font:inherit;color:inherit}
+.uLinks a,.unified button{color:var(--green);font-size:14px;cursor:pointer}
+.uLinks strong{margin-right:auto}
+.uBar input{flex:1;border-color:var(--green);padding:14px 18px}
+.uBar select{padding-block:14px}
+.uLayout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px}
+.uLayout label{display:block;font-size:14px;font-weight:600;margin-bottom:18px}
+.uLayout select{display:block;margin-top:6px;width:100%;font-weight:400}
+.uGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px;margin-bottom:20px}
+.uCard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.uCard:hover{border-color:var(--green)}
+.uCard img{width:100%;height:138px;object-fit:contain;margin-top:14px;border-radius:6px}
+.uCard small{color:var(--green);font:12px var(--mono);text-transform:uppercase}
+.uCard h2{font-size:20px;letter-spacing:-.025em;margin-top:14px}
+.uCard p{font-size:15px;margin:0}
+.uToggle{display:none}
+@media(max-width:740px){.uLayout{display:block}.uLayout aside{display:none}.uLayout aside.visibleFilters{display:block}.uToggle{display:block;width:100%;margin-bottom:14px}.unified{padding-block:22px}.uLinks{gap:6px}.uLinks a,.unified button{padding:9px 10px}.uBar input{width:100px}.uLayout select{font-size:16px}}
