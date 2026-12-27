@@ -1,3 +1,4 @@
+import { platformsFor } from "@/lib/membership";
 import { posts } from "@/lib/blog";
 import { Photo } from "@/components/Photo";
 import { Logo } from "@/components/Logo";
@@ -503,13 +504,18 @@ export function Project({ slug }: { slug: string }) {
     )
     .map((post) => post.href);
   const path = card.href;
-  const category = p.category_slug
-    ? "/esp32-projects/" + p.category_slug
-    : p.pillar
-      ? "/additive-manufacturing"
-      : p.groups.includes("MCP")
-        ? "/fab-mcps"
-        : "/vibe-manufacturing";
+  const members = platformsFor(p);
+  const platform = members[0];
+  const category =
+    platform && p.category === platform.name
+      ? "/platforms/" + platform.slug
+      : p.category_slug
+        ? "/esp32-projects/" + p.category_slug
+        : p.pillar
+          ? "/additive-manufacturing"
+          : p.groups.includes("MCP")
+            ? "/fab-mcps"
+            : "/vibe-manufacturing";
   const s = sources[slug],
     faq = faqFor(p);
   const account = accountsBySlug.get(owner(p))!;
@@ -544,6 +550,7 @@ export function Project({ slug }: { slug: string }) {
             name: p.name,
             description: summary,
             codeRepository: p.url,
+            keywords: members.length ? members.map((x) => x.name) : undefined,
             url: base + path,
             image: base + card.img,
             author: identity(p),
@@ -564,6 +571,9 @@ export function Project({ slug }: { slug: string }) {
                     "@type": "SoftwareSourceCode",
                     name: p.name,
                     codeRepository: p.url,
+                    keywords: members.length
+                      ? members.map((x) => x.name)
+                      : undefined,
                   },
                   citation: p.url + "/tree/" + s.sha,
                   articleBody: [
@@ -599,6 +609,18 @@ export function Project({ slug }: { slug: string }) {
             <Icon kind="github" /> View on GitHub <Arrow />
           </a>
           <div className="actions">
+            {platform && (
+              <>
+                {members.map((x) => (
+                  <a key={x.slug} href={"/platforms/" + x.slug}>
+                    {x.name} projects
+                  </a>
+                ))}
+                <a href={"/build-planner?project=" + slug}>
+                  Plan with this project
+                </a>
+              </>
+            )}
             {[...links].map(([url, k]) => (
               <a href={url} key={url}>
                 <Icon kind={k === "manufacturer" ? "buy" : k} />

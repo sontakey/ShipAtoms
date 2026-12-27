@@ -1,3 +1,8 @@
+import { guides } from "./platform-guides";
+import { builds } from "./planner/platform-builds";
+import specs from "@/data/board-guides.json";
+import { platformsFor } from "./membership";
+import { platforms } from "./platforms";
 import { profiles } from "./profiles";
 import { sources, owner, authors } from "./source";
 import { posts, markdown } from "./blog";
@@ -52,6 +57,54 @@ export function digest(full: boolean) {
           ") · " +
           p.summary,
       );
+      const platform = platforms.find((x) => p.href === "/platforms/" + x.slug);
+      if (platform) {
+        const g = guides[platform.slug];
+        lines.push(
+          g.choice,
+          ...platform.boards.map(
+            ([name, , url]) =>
+              "- " +
+              name +
+              " · " +
+              Object.values(specs[name as keyof typeof specs]).join(" · ") +
+              " · " +
+              url,
+          ),
+        );
+        if (full)
+          lines.push(
+            ...g.steps,
+            g.ecosystem,
+            ...g.docs.map(([title, url]) => title + " " + url),
+            ...g.questions.map((pair) => pair.join(" ")),
+            ...projects
+              .filter((x) => platformsFor(x).includes(platform))
+              .map((x) => base + "/projects/" + x.slug),
+          );
+      }
+      if (p.href === "/build-planner") {
+        lines.push("Documentation review only. No physical testing.");
+        for (const b of builds) {
+          lines.push(
+            b.title +
+              " · " +
+              b.board +
+              " · " +
+              base +
+              "/build-planner?project=" +
+              b.slug,
+          );
+          if (full)
+            lines.push(
+              ...b.parts,
+              ...b.connections,
+              b.tools,
+              ...b.setup,
+              ...b.verify,
+            );
+        }
+      }
       if (k === "blog") {
         const post = posts.find((x) => x.href === p.href);
         if (post) {

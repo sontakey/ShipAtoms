@@ -1,0 +1,201 @@
+.platforms {
+  padding-block: clamp(38px, 6vw, 88px);
+  overflow-wrap: anywhere;
+}
+.platforms h1 {
+  font-size: clamp(40px, 6vw, 84px);
+  margin: 18px 0;
+}
+.platforms h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  margin: 42px 0 18px;
+}
+.platforms h3 {
+  font-size: 24px;
+}
+.platforms p {
+  color: var(--dim);
+  max-width: 62ch;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.platforms .pills {
+  margin: 22px 0;
+}
+.pf-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.pf-intro > img {
+  width: 40%;
+  border-radius: 14px;
+}
+.pf-intro p {
+  font-size: clamp(17px, 1.6vw, 21px);
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+}
+.pf-grid > a,
+.pf-box {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  overflow: hidden;
+  min-width: 0;
+}
+.pf-grid > a:hover {
+  border-color: var(--green);
+}
+.pf-grid img {
+  max-width: none;
+  width: calc(100% + 44px);
+  margin: -22px -22px 20px;
+}
+.pf-grid h2 {
+  margin: 12px 0;
+  font-size: 30px;
+}
+.platforms small,
+.platforms .eyebrow,
+.pf-box a {
+  color: var(--green);
+}
+.pf-box a {
+  text-decoration: underline;
+}
+.pf-box label {
+  display: block;
+  margin: 14px 0;
+}
+.pf-box select {
+  display: block;
+  width: 100%;
+  background: var(--void);
+  padding: 12px;
+  border: 1px solid var(--dim);
+  border-radius: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.pf-box input {
+  margin-right: 10px;
+  accent-color: var(--green);
+}
+.pf-box button {
+  margin: 12px 0;
+}
+@media (max-width: 740px) {
+  .pf-intro {
+    display: block;
+  }
+  .pf-intro > img {
+    width: 100%;
+  }
+}
+.platforms [id] {
+  scroll-margin-top: 100px;
+}
+.pf-device {
+  display: flex;
+  flex-direction: column;
+}
+.pf-device dl {
+  margin-top: auto;
+  margin-bottom: 16px;
+}
+.pf-device dl div {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+}
+.pf-device dt {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pf-device dd {
+  font-size: 15px;
+}
+.pf-device:target {
+  border-color: var(--green);
+}
+.pf-device > a,
+.pf-choices a,
+.pf-resources a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pf-choices {
+  margin-top: 24px;
+}
+.pf-choices > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 26px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+}
+.pf-choices a {
+  display: inline-block;
+  padding-block: 5px;
+}
+.pf-choices p {
+  margin: 0;
+}
+.pf-resources a,
+.pf-questions details {
+  display: block;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+.pf-questions summary {
+  font-size: 20px;
+  cursor: pointer;
+}
+.pf-questions summary::marker {
+  color: var(--green);
+}
+.pf-questions p {
+  margin-bottom: 0;
+}
+@media (max-width: 740px) {
+  .pf-choices > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-block: 22px;
+  }
+  .pf-device dl div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.pf-box :is(p, ul, small) + h3,
+.pf-box > div > h3 {
+  margin: 20px 0 10px;
+  font-size: 21px;
+}
+.pf-box li + li {
+  margin-top: 6px;
+}
+.pf-box a.btn {
+  text-decoration: none;
+}
+
+.platforms .plan-step {
+  font: 500 15px/1.55 var(--mono);
+  color: var(--green);
+  letter-spacing: normal;
+  margin: 0 0 14px;
+}

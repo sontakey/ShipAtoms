@@ -557,3 +557,8 @@
     max-inline-size: 21em;
   }
 }
+
+/* Repository identifiers can run for dozens of characters without a space. */
+.detail section :is(h2, h3) {
+  overflow-wrap: anywhere;
+}

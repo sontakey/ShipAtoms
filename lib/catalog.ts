@@ -1,3 +1,4 @@
+import { platformsFor } from "./membership";
 import data from "@/data/projects.json";
 import images from "@/data/images.json";
 import proof from "@/data/evidence.json";
@@ -39,12 +40,16 @@ export type Card = {
   stars?: number;
   atom?: boolean;
   facets?: string[];
+  platforms?: string[];
   license?: string;
   og?: boolean;
   meta?: string;
 };
 export function projectCard(p: (typeof projects)[number]): Card {
+  const members = platformsFor(p);
+  const illustrated = members.some((x) => x.name === p.category);
   const facets = [
+    ...members.map((x) => x.name),
     ...p.groups,
     ...p.chips,
     ...p.capabilities.map((x) => x.replace("cap-", "").replaceAll("-", " ")),
@@ -59,32 +64,36 @@ export function projectCard(p: (typeof projects)[number]): Card {
   return {
     name: p.name,
     href: "/projects/" + p.slug,
-    img:
-      visual[p.slug]?.kind === "fallback"
+    img: illustrated
+      ? "/platforms/" + p.slug + ".svg"
+      : visual[p.slug]?.kind === "fallback"
         ? "/silicon.webp"
         : "/projects/" + p.slug + ".webp",
     summary: p.summary,
     facets,
+    platforms: members.length ? members.map((x) => x.name) : undefined,
     stars: p.stars,
     tag,
     license: p.license,
     atom: !!evidence[p.slug],
     meta: p.repo,
     og: visual[p.slug]?.kind === "OpenGraph",
-    logo: p.chips.length
-      ? "espressif"
-      : [
-          ...logos,
-          "bambulab",
-          "seeed",
-          "mouser",
-          "lcsc",
-          "digikeyelectronics",
-        ].find((x) =>
-          p.repo
-            .toLowerCase()
-            .includes(x === "digikeyelectronics" ? "digikey" : x),
-        ),
+    logo: illustrated
+      ? undefined
+      : p.chips.length
+        ? "espressif"
+        : [
+            ...logos,
+            "bambulab",
+            "seeed",
+            "mouser",
+            "lcsc",
+            "digikeyelectronics",
+          ].find((x) =>
+            p.repo
+              .toLowerCase()
+              .includes(x === "digikeyelectronics" ? "digikey" : x),
+          ),
   };
 }
 export function siteCard(t: (typeof tools)[number]): Card {

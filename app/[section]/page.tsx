@@ -86,6 +86,12 @@ export default async function Page({ params }: Props) {
         <Schema path={path} objects={objects} />
         <Intro path={path} />
         {s === "directory" && (
+          <div className="pills">
+            <a href="/platforms">Compare hardware platforms</a>
+            <a href="/build-planner">Plan a build</a>
+          </div>
+        )}
+        {s === "directory" && (
           <div className="pillars">
             {topics.map((t, i) => {
               const art = ["silicon", "body", "layers"][i];
@@ -125,7 +131,9 @@ export default async function Page({ params }: Props) {
         )}
         {s === "esp32-projects" && (
           <div className="pills">
-            <a href="/esp32-build-planner">Plan an ESP32 build <Arrow /></a>
+            <a href="/esp32-build-planner">
+              Plan an ESP32 build <Arrow />
+            </a>
             <a href="/tools/esp32-pinout">
               Identify your ESP32 pins <Arrow />
             </a>

@@ -18,7 +18,7 @@ export type ProjectProfile = {
   links: Partial<Record<"docs" | "demo" | "video" | "manufacturer", string>>;
 };
 export const profiles: Record<string, ProjectProfile> = Object.create(null);
-for (let i = 1; i <= 6; i++) {
+for (let i = 1; i <= 8; i++) {
   const file = join(process.cwd(), "data", "profiles", "batch-0" + i + ".json");
   if (!existsSync(file)) continue;
   const text = readFileSync(file, "utf8").trim();

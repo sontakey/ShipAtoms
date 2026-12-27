@@ -1,3 +1,4 @@
+import { Platforms } from "@/components/Platforms";
 import { furtherReading } from "@/lib";
 import { Library } from "@/components/Rails";
 import { notFound } from "next/navigation";
@@ -26,6 +27,7 @@ export default async function Page({ params }: Props) {
   const { section, slug } = await params,
     path = "/" + section + "/" + slug;
   if (!index.has(path)) notFound();
+  if (section === "platforms") return <Platforms slug={slug} />;
   if (section === "sitemap-html") {
     const n = Number(slug);
     return (

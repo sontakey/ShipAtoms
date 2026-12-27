@@ -1,0 +1,711 @@
+{
+  "mendhak--waveshare-epaper-display": {
+    "tagline": "Put a shared calendar, forecasts and optional weather alerts on a framed 7.5-inch e-paper dashboard powered by a Raspberry Pi.",
+    "overview": [
+      "A glance at the hallway wall can answer two practical questions before you leave home. What is on the calendar, and will you need a raincoat? This dashboard fits both answers on one e-paper panel.",
+      "The author suggests a Pi Zero WH behind a picture frame. Its fitted header saves a soldering step, and the frame leaves the front clear of controls. Check the visible opening against the panel before committing to a mount."
+    ],
+    "features": [
+      {
+        "title": "Calendar sources",
+        "detail": "Pull events from Google, Outlook, an ICS feed or a CalDAV calendar. Try one read-only feed first so you can check how long titles wrap."
+      },
+      {
+        "title": "Local forecasts",
+        "detail": "Choose a provider that covers your location. The project includes integrations for Met.no, the UK Met Office and Weather.gov, among others."
+      },
+      {
+        "title": "Shared spaces",
+        "detail": "A privacy mode and configurable layout give you a way to limit what a visitor sees. Check the result with a sample appointment before adding personal events."
+      }
+    ],
+    "howItWorks": [
+      "The weather, alerts and calendar directories separate the services that supply information. The layout and provider choices live in config.toml, which you create from the example.",
+      "A run of run.sh brings the chosen content together for the display. A cron entry or systemd timer can repeat that job after you have confirmed a manual render."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi with a populated GPIO header, such as the Zero WH",
+        "Waveshare 7.5-inch e-paper HAT and matching panel",
+        "microSDHC card, suitable Pi power supply and optional frame"
+      ],
+      "prerequisites": [
+        "A working Raspberry Pi OS installation with SPI enabled",
+        "Git with submodule support, Python 3 and the system fonts and graphics libraries listed in the setup guide"
+      ],
+      "notes": "Check the HAT revision and screen cable orientation with the power disconnected. Leave room behind the frame for the ribbon and power lead."
+    },
+    "setupAndUsage": [
+      "Clone the repository recursively so its submodules arrive with the application. Follow the hardware guide for the panel connection.",
+      "Install the documented system packages, create the Python environment with system packages visible and install requirements.txt.",
+      "Copy config.example.toml to config.toml. Set the display version, location and layout, then configure one weather source.",
+      "Run run.sh manually and check the panel. Add a sample calendar and test privacy mode before scheduling repeated updates."
+    ],
+    "useCases": [
+      "Put a departure board near the door with the day’s first appointment and the local forecast.",
+      "Mount a weather-only panel in a room where showing private calendar details would be inappropriate."
+    ],
+    "alternatives": "MagicMirror on e-paper makes sense if you already maintain a MagicMirror page. This project lets you assemble a dashboard directly from provider settings instead.",
+    "limitations": [
+      "A provider may require credentials or restrict coverage by country. Confirm its terms before choosing an update interval.",
+      "A retained image can look current after a failed update. Check the displayed time against the last successful job."
+    ],
+    "faqs": [
+      {
+        "q": "Can I run it without a calendar?",
+        "a": "Yes. Start with the weather configuration and add a calendar provider when you are ready to display events."
+      },
+      {
+        "q": "Does the frame have to be a particular size?",
+        "a": "The author used an 18 × 13 cm frame. Measure the opening and the depth behind it because a nominal photo size says little about clearance for a Pi and HAT."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/mendhak/waveshare-epaper-display/blob/e35c17b49c0ce114f95162b7464f6db8a21d141b/docs/getting-started/application-setup.md"
+    }
+  },
+  "benroe--rpi-magicmirror-eink": {
+    "tagline": "Capture a local MagicMirror dashboard in headless Chromium and send the image to a Waveshare 7.5-inch panel from a Raspberry Pi.",
+    "overview": [
+      "If a MagicMirror installation already has the right modules and layout, there is little reason to reimplement each data source for an e-paper frame. This project treats the finished web page as the display image.",
+      "Ben’s repository is archived. It is most useful as a reference for separating the browser that renders a dashboard from the small program that talks to the panel."
+    ],
+    "features": [
+      {
+        "title": "Browser capture",
+        "detail": "Puppeteer controls headless Chromium on the Pi. Its output gives you an intermediate image you can inspect before sending anything to the display."
+      },
+      {
+        "title": "Panel-sized layout",
+        "detail": "The capture dimensions and server port are configurable. The supplied MagicMirror files include styles and a sample layout for this use."
+      },
+      {
+        "title": "Background operation",
+        "detail": "The README describes using PM2 to supervise the capture script. Check a foreground run before enabling it at startup."
+      }
+    ],
+    "howItWorks": [
+      "MagicMirror runs in server-only mode. The Node program opens that local page, captures a screenshot and saves it on the Pi.",
+      "The capture script invokes a Python display routine based on Waveshare’s driver. If the saved picture looks right but the screen does not, check the driver and the panel revision next."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi running the Linux environment described in the README",
+        "Waveshare 7.5-inch e-paper display and matching interface"
+      ],
+      "prerequisites": [
+        "A working MagicMirror server on the Pi",
+        "Chromium, Node.js, npm and the Python display dependencies"
+      ],
+      "notes": "The original instructions target Raspbian and an old Node release. Check compatibility with maintained packages before installing anything on a Pi used for other work."
+    },
+    "setupAndUsage": [
+      "Back up the existing MagicMirror configuration and styles. Confirm that its server-only page opens locally.",
+      "Review package.json and the browser launch settings. Install compatible dependencies in a separate test environment.",
+      "Merge the example CSS and module settings into a copy of your layout. Set the capture port and image dimensions in the project’s config.js.",
+      "Run index.js and compare the saved screenshot to the panel. Enable supervision only after you can repeat the update reliably."
+    ],
+    "useCases": [
+      "Reuse a household MagicMirror dashboard on a small, unlit hallway display.",
+      "Test high-contrast styles for a web dashboard by reviewing the captured image on a monochrome screen."
+    ],
+    "alternatives": "Waveshare E-Paper Display has its own calendar and forecast integrations. Choose the screenshot approach when an existing MagicMirror module already supplies the information you need.",
+    "limitations": [
+      "The archived setup instructions include obsolete dependencies. Their original installation commands need review on current systems.",
+      "A screenshot freezes a moment in time. Animations and interactive controls need static substitutes to make sense on the panel."
+    ],
+    "faqs": [
+      {
+        "q": "Can I change the MagicMirror port?",
+        "a": "Yes. Set the capture configuration to the port your local server actually uses, then open that address from the Pi to confirm it responds."
+      },
+      {
+        "q": "Will a smaller panel work if I change the screenshot size?",
+        "a": "Changing the capture area only changes the image. The author lists additional display sizes as unfinished work, so you would also need a suitable driver and a layout check."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/BenRoe/rpi-magicmirror-eink/blob/dbeca15b0934ca1dfb0ca76736350ea5e7bc5cd2/README.md"
+    }
+  },
+  "resetreboot--einkpicocalendar": {
+    "tagline": "Browse months with two buttons on a Waveshare 4.2-inch e-paper calendar and mark special dates from a text file on a Raspberry Pi Pico.",
+    "overview": [
+      "This Pico project puts a month grid, marked dates and a temperature reading on a 4.2-inch e-paper display. Two buttons move through the months, so the calendar remains useful away from a computer.",
+      "The holiday list is a small text file. You can mark birthdays or recurring closures without configuring a calendar service or writing a new drawing routine."
+    ],
+    "features": [
+      {
+        "title": "Month navigation",
+        "detail": "The two inputs move backward and forward across year boundaries. December into January is a good first check of the date logic."
+      },
+      {
+        "title": "Local labels",
+        "detail": "Weekday labels and the bundled bitmap fonts live on the Pico. Check a long translated label against the available column width."
+      },
+      {
+        "title": "Persistent selection",
+        "detail": "The program looks for a saved month and year in date.txt. Its fallback date explains why a fresh installation can open far in the past."
+      }
+    ],
+    "howItWorks": [
+      "The main script builds a 400 × 300 monochrome frame. It uses calendar.py for the month layout, places glyphs from the font modules and marks dates read from holidays.txt.",
+      "The display driver runs on SPI1. In this revision GP12 is reset, GP8 selects data or commands, GP9 selects the panel and GP13 reads busy. The two button inputs use pull-ups on GP15 and GP17."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi Pico with MicroPython",
+        "Waveshare 4.2-inch e-paper hardware matching the project’s two-button layout",
+        "USB data cable"
+      ],
+      "prerequisites": [
+        "Thonny, rshell or another MicroPython file-transfer tool",
+        "All Python modules, font files and the local holiday list"
+      ],
+      "notes": "The temperature comes from ADC channel 4 on the Pico. The chip can warm up in use, so treat it as a board reading rather than a calibrated room measurement."
+    },
+    "setupAndUsage": [
+      "Install the Pico build of MicroPython. Check the display pin assignments in main.py against the board you have.",
+      "Adjust the weekday text and add a test entry to holidays.txt with the day first and the month second, separated by a comma.",
+      "Transfer the Python and text files to the Pico. Disconnect power before seating the display and reconnect the USB supply.",
+      "Move to the test month and check the marked date. Try both buttons, cross a year boundary and power-cycle to check the saved selection."
+    ],
+    "useCases": [
+      "Make a desk calendar that highlights family birthdays or other annual events.",
+      "Use the month grid as a small exercise in font placement, button handling and monochrome frame buffers."
+    ],
+    "alternatives": "Waveshare E-Paper Display can read online calendars on a Linux Pi. This Pico build suits a local list that changes infrequently.",
+    "limitations": [
+      "The saved month can be different from the current month. This is a browsable calendar with local state.",
+      "A day-and-month entry repeats across years and cannot carry a meeting time, description or end date."
+    ],
+    "faqs": [
+      {
+        "q": "Why does a new calendar open in November 2021?",
+        "a": "That is the fallback in main.py if it cannot read the saved month and year. Use the two keys to reach the desired date and check that date.txt can be saved."
+      },
+      {
+        "q": "Can I add a holiday without changing Python?",
+        "a": "Yes. Put each day and month pair on its own line in holidays.txt, copy the file back to the Pico and restart the script so it reads the new list."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/resetreboot/einkpicocalendar/blob/d1606e229a831d52d7bc131cc73ddf3c623a3b38/README.md"
+    }
+  },
+  "frederik-andersen--micropython-epaperweatherstation": {
+    "tagline": "Show four forecast periods on a 5.65-inch Waveshare screen using a Pico 2 W, MicroPython and weather data from MET Norway.",
+    "overview": [
+      "The screen answers a more useful question than the current temperature alone. How will conditions change later today? It shows the current forecast, two four-hour steps and tomorrow at local noon.",
+      "The introduction mentions a Pico W, but the parts list and detailed installation steps specify a Pico 2 W. Use that more specific target when reproducing the project and check the memory budget before attempting a port."
+    ],
+    "features": [
+      {
+        "title": "Separate update schedules",
+        "detail": "The screen redraws on the hour. The forecast client uses the service’s expiry information plus a randomized delay, so a redraw can reuse earlier data."
+      },
+      {
+        "title": "Split image storage",
+        "detail": "Small symbols live in flash. A separate service supplies the larger illustration for tomorrow, and the repository includes a Flask implementation for self-hosting."
+      },
+      {
+        "title": "Recovery cues",
+        "detail": "A flashing onboard LED indicates a Wi-Fi retry. A missing large icon can signal an image-service problem even when the forecast text is current."
+      }
+    ],
+    "howItWorks": [
+      "The Pico joins Wi-Fi, synchronizes time and requests a forecast for the configured location. The display code turns the chosen forecast periods into a page using local fonts and images.",
+      "The program synchronizes the clock again each day and clears the screen at 02:00 UTC to reduce ghosting. If the forecast service fails, it keeps the last data visible and waits before retrying."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi Pico 2 W",
+        "Waveshare 5.65-inch e-paper display",
+        "USB supply and a data cable for setup"
+      ],
+      "prerequisites": [
+        "MicroPython for the specific board and a file-transfer tool",
+        "Wi-Fi, coordinates, altitude and contact information required by the weather provider"
+      ],
+      "notes": "Keep user_input.py private and separate from the example configuration. A backup lets you update the software without losing local network or location settings."
+    },
+    "setupAndUsage": [
+      "Copy user_input_example.py to user_input.py and enter the correct location and network settings locally.",
+      "Check the time-zone calculation in timemanager.py and translate the screen labels if the Norwegian defaults do not fit.",
+      "Transfer the application, libraries, images, fonts and settings to the Pico. Put user_input.py at the top level and leave the server and screenshot directories on the computer.",
+      "Run main.py with the console open. Check local noon, the update stamp and the symbols, then restart without the computer and observe the next hourly redraw."
+    ],
+    "useCases": [
+      "Compare the forecast for a morning departure with the likely conditions on the journey home.",
+      "Build a wall display where a large illustration is useful but the microcontroller has little room for artwork."
+    ],
+    "alternatives": "A Linux Pi running Waveshare E-Paper Display has room for several information sources. This microcontroller version focuses the entire panel on four forecast periods.",
+    "limitations": [
+      "The supplied daylight-saving calculation follows Norwegian rules. Changing coordinates alone will not fix the time zone.",
+      "The author flags prolonged Wi-Fi outages as untested. Check the update stamp after an interruption."
+    ],
+    "faqs": [
+      {
+        "q": "Why is tomorrow’s picture missing while the numbers look right?",
+        "a": "The larger picture comes from a separate endpoint. Check that service first if the smaller locally stored symbols and forecast text still appear."
+      },
+      {
+        "q": "Why does the board stop immediately after an update?",
+        "a": "Check for user_input.py in the root directory. The program imports it before the normal recovery handler runs, so a missing file can leave the board stopped."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/frederik-andersen/micropython-ePaperWeatherStation/blob/5496cc968eb1b7d76f082251551ec38d554926e9/README.md"
+    }
+  },
+  "loiccoyle--tinyticker": {
+    "tagline": "Turn a Raspberry Pi Zero WH and Waveshare e-paper HAT into a desk chart with a local browser interface for selecting the instrument.",
+    "overview": [
+      "A chart that stays in sight can be more useful than another browser tab. Tinyticker pairs a Pi Zero WH with an e-paper HAT and puts the settings in a local web app.",
+      "You can change the instrument from a phone or computer on the same network. The display only needs to show the chart, which leaves more space for the plotted history on a small panel."
+    ],
+    "features": [
+      {
+        "title": "Several panel options",
+        "detail": "The hardware list covers monochrome and three-color 2.13-inch panels, a monochrome 2.7-inch option and a red, black and white 7.5-inch model."
+      },
+      {
+        "title": "Browser controls",
+        "detail": "A Flask application serves the settings page. The Pi can stay inside its enclosure when you change what appears on screen."
+      },
+      {
+        "title": "Separate data sources",
+        "detail": "The stock path uses yfinance. The cryptocurrency path uses CryptoCompare and requires its own service credentials."
+      }
+    ],
+    "howItWorks": [
+      "The Pi fetches a price series and periodically draws a chart on the selected SPI display. The image stays visible between refreshes, so check freshness separately from the quality of the drawing.",
+      "The repository includes systemd units for a manual installation. If the settings page responds but the chart stays unchanged, check the display service and data source separately."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi Zero WH with microSD card",
+        "A supported Waveshare 2.13-, 2.7- or 7.5-inch e-paper HAT"
+      ],
+      "prerequisites": [
+        "Wi-Fi and a browser on the local network",
+        "A compatible system image or the manual Python and SPI setup"
+      ],
+      "notes": "Read the full panel suffix and check the pigment colors. A matching diagonal measurement does not establish that the available driver supports your panel."
+    },
+    "setupAndUsage": [
+      "Choose the project image or review the manual setup. Back up the target card and verify the source of any image before writing it.",
+      "Mount the HAT with the Pi off. For a manual installation, check SPI, the display library and service definitions against the installed OS.",
+      "Connect the Pi to your network using the documented first-boot flow. Visit tinyticker.local from the same network once the services have started.",
+      "Select a single instrument and compare the chart with its source over two updates. Test a normal reboot before putting the Pi in a case."
+    ],
+    "useCases": [
+      "Keep a periodic history chart on a desk without leaving a monitor on.",
+      "Compare whether a small monochrome chart or a larger three-color panel suits your viewing distance."
+    ],
+    "alternatives": "MagicMirror on e-paper takes a screenshot of a full dashboard. Tinyticker includes its own browser controls for a single-purpose chart.",
+    "limitations": [
+      "Financial data providers can delay, throttle or change access. A retained image is unsuitable as a live trading signal.",
+      "The author warns that manual installation may need troubleshooting. Confirm driver compatibility before relying on the older package instructions."
+    ],
+    "faqs": [
+      {
+        "q": "Do I need a CryptoCompare account for stocks?",
+        "a": "The README assigns that credential to the cryptocurrency path. Stock history comes through yfinance and is subject to its own availability and terms."
+      },
+      {
+        "q": "What if the settings page does not load?",
+        "a": "Confirm the Pi joined the intended Wi-Fi network. If the local name does not resolve, compare the Pi’s network address with the address shown by your router and check the Flask service."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/loiccoyle/tinyticker/blob/bf73dd9aaebc25b914d5939470d5606dea3cadb7/README.md"
+    }
+  },
+  "geigeigeist--totem": {
+    "tagline": "Build a 38-key split keyboard around two Seeed XIAO controllers, with separate wired RP2040 and wireless nRF52840 configurations.",
+    "overview": [
+      "TOTEM splits 38 low-profile keys between two compact boards. Its staggered columns and outer pinky positions give each hand a small working area while leaving the angle between the halves up to you.",
+      "Choose the controller before collecting parts. The XIAO RP2040 version links the halves with a cable, while the XIAO nRF52840 BLE version makes room for a battery and a power switch on each side."
+    ],
+    "features": [
+      {
+        "title": "Two firmware paths",
+        "detail": "The wired version uses QMK with Vial. The wireless version uses ZMK, with separate setup instructions and firmware files."
+      },
+      {
+        "title": "Editable board design",
+        "detail": "The PCB directory contains KiCad layouts and manufacturing files. The build guide shows where the components sit after the panel separates into halves."
+      },
+      {
+        "title": "Optional enclosure",
+        "detail": "The keyboard can run without a case. That makes it practical to check all keys before fitting the printed shells or tenting parts."
+      }
+    ],
+    "howItWorks": [
+      "Each XIAO reads its half of the keyboard. A diode at each switch position helps isolate simultaneous presses in the key matrix. Check the diode marking against the assembly drawing before soldering the full row.",
+      "The wired assembly uses a jack on each half. The BLE build substitutes wireless controller hardware and local power, which also changes the clearances needed in the case."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Two XIAO RP2040 boards for wired operation or two XIAO nRF52840 BLE boards for wireless operation",
+        "TOTEM PCB, 38 Choc switches and caps, 38 1N4148W diodes and two reset buttons",
+        "A matching pair of jacks and cable for wired use, or the specified battery and switch hardware for BLE"
+      ],
+      "prerequisites": [
+        "Fine soldering tools and a continuity meter",
+        "The assembly guide and the firmware directory for your controller choice"
+      ],
+      "notes": "Switch sockets are optional. If you fit them, check their orientation against the case and make sure each switch sits flat before closing the shell."
+    },
+    "setupAndUsage": [
+      "Print the layout at actual size and try the thumb and outer pinky positions. Select a wired or wireless build and review its parts list.",
+      "Separate the halves as shown in the guide. Check diode polarity and socket orientation against the drawing for each side.",
+      "Install the selected controller and its matching link or power components. Check for shorts and confirm polarity before connecting power.",
+      "Load the matching firmware and test every key and layer on both halves. Fit the case only after a power cycle and a second key test."
+    ],
+    "useCases": [
+      "Build a small wired keyboard for a desk where the two halves need independent positioning.",
+      "Prototype a portable wireless layout with room for thumb layers and an extra outer key on each side."
+    ],
+    "alternatives": "Aonami adds two keys and a rotary encoder on each half. TOTEM is the more direct comparison if you want to choose between a wired RP2040 build and a BLE build.",
+    "limitations": [
+      "The author marks the linked ZMK source as outdated. Check it against the release you intend to use before changing the keymap.",
+      "Case files belong to particular builds. Verify the connector openings and the battery space before printing a complete set."
+    ],
+    "faqs": [
+      {
+        "q": "Can I use the RP2040 firmware on the Bluetooth build?",
+        "a": "No. The wired RP2040 path uses QMK with Vial, while the nRF52840 build uses ZMK. Match both halves to the selected controller."
+      },
+      {
+        "q": "Do I need to print a case to test the board?",
+        "a": "No. The author explicitly supports a caseless build. Place each half on an insulating surface while checking the switches."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/GEIGEIGEIST/TOTEM/blob/410e566dd47466c0b69279f0d4b3646998c663d4/docs/buildguide.md"
+    }
+  },
+  "notquiterightx--aonami": {
+    "tagline": "Pair two XIAO nRF52840 controllers with a reversible keyboard PCB, 40 low-profile switches and two rotary encoders.",
+    "overview": [
+      "Aonami combines a 40-key split layout with a rotary encoder on each half. A Seeed Studio XIAO nRF52840 sits on each side, and the reversible PCB design serves both halves.",
+      "The tenting build has the clearest parts list and case files. The thinner configuration is still in development, so check the revision before choosing a cell or printing parts for that version."
+    ],
+    "features": [
+      {
+        "title": "Hot-swap switches",
+        "detail": "Choc v1 and v2 options let you change switch feel without resoldering the board. Match the keycaps to the chosen switch."
+      },
+      {
+        "title": "Two encoders",
+        "detail": "The guide calls for an EC11 on each half. Decide which actions should follow rotation before spending time on knob geometry."
+      },
+      {
+        "title": "Editable mechanics",
+        "detail": "The tenting directory includes STEP geometry and 3MF parts. The Ergogen source provides a starting point for keyboard layout changes."
+      }
+    ],
+    "howItWorks": [
+      "The reversible layout puts the same board outline to work on both sides. Before populating a board, orient it for the intended hand and compare the controller, diode and switch locations with the build guide.",
+      "ZMK maps keys, combinations and layers to actions. The supplied configuration reflects the designer’s habits, so learning the default layer and testing both encoders is a useful first session."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Two Aonami PCBs, two XIAO nRF52840 boards and two EC11 encoders",
+        "40 switches, hot-swap sockets, matching caps and 40 surface-mount diodes",
+        "Tenting case hardware and two suitable cells for the documented wireless build"
+      ],
+      "prerequisites": [
+        "Soldering tools, meter and M2 hardware",
+        "ZMK firmware for the correct halves and the tenting parts list"
+      ],
+      "notes": "The tenting guide lists a 600 mAh 303450 cell per side or a smaller suitable cell. Verify connector polarity and actual case clearance before attaching a battery."
+    },
+    "setupAndUsage": [
+      "Choose the tented case and check the STEP model against your switches, encoders and battery dimensions.",
+      "Label each half, then compare the component side and diode orientation before fitting connectors and sockets.",
+      "Check the controller connections and load the matching ZMK files. Test every switch and both encoder directions before inserting the boards into the shells.",
+      "Check the layer combinations against your preferred workflow. Adjust the keymap and verify the controls again with the tenting feet fitted."
+    ],
+    "useCases": [
+      "Place one rotary control by each hand for a workflow that combines typing with scrolling or adjustment.",
+      "Study how a reversible PCB and two case halves can share a common switch layout."
+    ],
+    "alternatives": "TOTEM uses 38 keys and offers a separate wired XIAO RP2040 route. Compare the two layouts on paper before choosing an encoder-heavy build.",
+    "limitations": [
+      "The low-profile case is marked unfinished. Its proposed smaller battery should not be treated as a confirmed fit for a particular revision.",
+      "The author’s precompiled keymap includes personal combinations and layers that may be surprising on a first build."
+    ],
+    "faqs": [
+      {
+        "q": "Which version has a documented bill of materials?",
+        "a": "The build guide covers the tenting configuration. Its components and fasteners are a better starting point than the proposed low-profile version."
+      },
+      {
+        "q": "Where should I change the key positions?",
+        "a": "Start with the Ergogen source. If a switch moves, recheck the board routing and the matching opening in the switch plate as well."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/notquiterightx/AONAMI/blob/26ed9424865bd4dbfd66a2c94905202231993144/docs/buildguide.md"
+    }
+  },
+  "arduinoenigma--enigmaqrclock": {
+    "tagline": "Display the time as a QR code on an Arduino UNO and Seeed touchscreen by reusing the previous frame and redrawing only changed pixels.",
+    "overview": [
+      "The display on this UNO clock is meant for a camera. Instead of drawing a row of digits, the sketch encodes the current time in a QR symbol and paints it on a Seeed touchscreen.",
+      "The interesting constraint is the interval between ticks. Generating a new code and repainting a whole screen took too long for seconds, so the author reduced the work in both stages."
+    ],
+    "features": [
+      {
+        "title": "Fixed mask",
+        "detail": "The encoder uses a predetermined QR mask. This avoids spending part of each tick comparing candidate masks."
+      },
+      {
+        "title": "Selective redraw",
+        "detail": "A bitmap of the previous code lets the sketch identify which pixels need changing on the TFT."
+      },
+      {
+        "title": "Serial settings",
+        "detail": "The sketch documents controls for rotation, normal or inverted colors, time and refresh period. The supplied Windows helper can send the host time."
+      }
+    ],
+    "howItWorks": [
+      "The modified QR routine generates the pattern for a time value. The display code compares that pattern with the saved bitmap and sends changes through the adapted TFT driver.",
+      "A shorter update interval leaves less time to focus a camera and decode the image. First verify the result with a slow interval, then shorten it while watching whether the reader still reports the expected time."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Arduino UNO and the Seeed touchscreen LCD targeted by the sketch",
+        "USB data cable for uploading the program and setting time"
+      ],
+      "prerequisites": [
+        "Arduino build tools with the referenced FastTftILI9341 driver",
+        "A serial monitor and a QR reader for verification"
+      ],
+      "notes": "The source selects TFTSeed by default and includes a separate TFTAdafruit option. Verify the exact panel and library before considering a different shield."
+    },
+    "setupAndUsage": [
+      "Check that the display matches the selected driver. Keep the QR and serial menu sketch tabs with EnigmaQRClock.ino.",
+      "Install the driver identified in the main sketch and build for the UNO. Fit the shield with the board disconnected.",
+      "Set a known time through the serial monitor using the documented command format. Start with a slow update period and a high-contrast image.",
+      "Read several symbols with a camera and compare the decoded time to a reference. Try a shorter period only after the first test works."
+    ],
+    "useCases": [
+      "Demonstrate how display traffic affects the update rate of a microcontroller project.",
+      "Compare QR readability across screen orientations, polarities and update periods."
+    ],
+    "alternatives": "FeatherClock is easier to read from across a room. This UNO design is better suited to experimenting with machine-readable displays and partial redraws.",
+    "limitations": [
+      "A fixed mask can produce patterns that are harder for some readers to decode. Test the intended viewing distance and lighting.",
+      "The Windows time-setting helper assumes a serial port. Check its port selection before using it with other boards attached."
+    ],
+    "faqs": [
+      {
+        "q": "Does setting the time require Windows?",
+        "a": "No. The main sketch also describes the commands accepted through a serial monitor. The Windows script is a convenience for copying the computer’s clock."
+      },
+      {
+        "q": "How does the clock keep up when the code changes?",
+        "a": "The author combines a fixed QR mask with a bitmap of the last image. That reduces both the encoding work and the number of pixels sent to the display."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/arduinoenigma/EnigmaQRClock/blob/1a4c3120c17c533490f5d87fd40f50e127de1283/README.md"
+    }
+  },
+  "smittytone--featherclock": {
+    "tagline": "Build a MicroPython clock with an Adafruit Feather and LED FeatherWing, or wire an HT16K33 display to a Raspberry Pi Pico W.",
+    "overview": [
+      "A four-digit LED display can show more than hours and minutes if you let the readings take turns. FeatherClock can alternate the time with the date and, if enabled, the outdoor temperature.",
+      "The tidy version stacks an LED FeatherWing on a Feather HUZZAH ESP32. The Pico W route trades that direct fit for the freedom to position a separate display wherever it fits the enclosure."
+    ],
+    "features": [
+      {
+        "title": "Two layouts",
+        "detail": "The ESP32 installer offers segment and matrix options. The Pico W example uses a separate HT16K33-based segment display."
+      },
+      {
+        "title": "Local preferences",
+        "detail": "The prefs.json file controls brightness, the time format, colon behavior and which extra readings appear."
+      },
+      {
+        "title": "Optional weather",
+        "detail": "With coordinates configured, the clock can request outdoor temperature from Open-Meteo. Leave that feature off while checking the display."
+      }
+    ],
+    "howItWorks": [
+      "A MicroPython script formats the current reading and communicates with the LED driver over I2C. The FeatherWing stack fixes the bus connections through its headers. A separate Pico display needs a matching set of bus pins in the script and wiring.",
+      "The installer selects a program for the controller and display. Preferences can be copied separately, so changing the brightness does not require reinstalling MicroPython."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Adafruit Feather HUZZAH ESP32 with female headers and a compatible LED FeatherWing",
+        "Alternatively, a Raspberry Pi Pico W with an HT16K33 segment display"
+      ],
+      "prerequisites": [
+        "MicroPython firmware appropriate to the board, pyboard.py and the project’s Python requirements",
+        "Wi-Fi access and a USB data cable"
+      ],
+      "notes": "Support for the HUZZAH ESP32 V2 is marked preliminary. The README calls out a different firmware image for that model. Check the board label before installing."
+    },
+    "setupAndUsage": [
+      "Choose the hardware path, fit the display with power disconnected and check the I2C pins if wiring a Pico W.",
+      "Back up the controller and install the appropriate MicroPython build. Prepare the project’s Python environment and identify the serial device.",
+      "Run the installer for that device, select the matching board and display, and supply the network details locally.",
+      "Restart the clock and compare the time with a reference. Copy your edited preferences to the board, then check a full cycle of the enabled readings."
+    ],
+    "useCases": [
+      "Build a small bedside clock with a dim display and a steady colon.",
+      "Compare a header-mounted display with a separately wired panel for a custom case."
+    ],
+    "alternatives": "YAFC uses a color screen and image sequences for its digit changes. FeatherClock keeps the layout simple enough for a four-digit LED module.",
+    "limitations": [
+      "The original ESP8266 version lives in the archive and is no longer maintained.",
+      "The weather reading depends on the service and the supplied location. It does not measure the temperature inside the room."
+    ],
+    "faqs": [
+      {
+        "q": "Can I change the brightness without rebuilding the program?",
+        "a": "Yes. Edit bright in prefs.json, using the documented range from 1 to 15, and transfer the updated file to the board."
+      },
+      {
+        "q": "Will a FeatherWing plug directly into a Pico W?",
+        "a": "The project recommends a separate HT16K33 module for the Pico W. The direct stacking arrangement belongs to the Feather build."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/smittytone/FeatherClock/blob/b9e2a5885f4f6f645e169b2a5640d0be4fa2f9b8/README.md"
+    }
+  },
+  "openstickcommunity--gp2040-ce": {
+    "tagline": "Wire arcade buttons to a Raspberry Pi Pico or Pico 2 and configure the resulting USB controller through a browser.",
+    "overview": [
+      "GP2040-CE turns a Pico into the electronics behind a custom USB controller. It is worth trying with a single button before cutting a full arcade panel. That first input checks the firmware, wiring and host setup together.",
+      "The controller serves its own configuration interface over USB. Once the firmware is installed, you can adjust button assignments locally without setting up a development toolchain for each change."
+    ],
+    "features": [
+      {
+        "title": "Board configurations",
+        "detail": "The repository separates Pico and Pico 2 definitions in the configs directory. Each target provides a starting point for the physical pin map."
+      },
+      {
+        "title": "Input modes",
+        "detail": "The firmware supports several ways to present controls to a host, including generic HID, keyboard and XInput. Choose a mode your intended host understands."
+      },
+      {
+        "title": "Visible feedback",
+        "detail": "Supported I2C displays can show a button layout or input history. This can help diagnose a suspect switch without opening the case."
+      }
+    ],
+    "howItWorks": [
+      "The firmware samples the wired controls, applies the selected assignments and prepares input reports for the host. The chosen board definition determines which pins the program expects to read.",
+      "The Web Configurator handles settings on the controller. For a custom build, the CMake configuration also selects a board directory, and compilation produces a UF2 image in the build folder."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi Pico or Pico 2 with the matching firmware",
+        "USB data cable, switches, wire and an optional supported display"
+      ],
+      "prerequisites": [
+        "The board-specific wiring reference and a host with a controller test view",
+        "For source builds, Pico SDK 2.3.1 or newer at this revision, Arm GNU tools, CMake, Python 3 and Node.js"
+      ],
+      "notes": "Start with the board configuration for the device in hand. Check where each button and ground connects before extending a test harness to a full panel."
+    },
+    "setupAndUsage": [
+      "Open the matching folder under configs and make a table of physical buttons, pin assignments and expected host actions.",
+      "Choose the corresponding release image or set GP2040_BOARDCONFIG to the folder name and build from source with the Pico SDK path configured.",
+      "Install the matching UF2 following the board instructions. Disconnect power before wiring one test button according to the pin map.",
+      "Verify a press and a release in a host test view. Configure the remaining buttons over USB, then check simultaneous presses and the saved layout after reconnecting."
+    ],
+    "useCases": [
+      "Build a custom arcade stick with controls placed for a particular player’s reach.",
+      "Test replacement buttons and wiring on a bench controller before fitting them to a permanent enclosure."
+    ],
+    "alternatives": "The pico-examples collection is a lighter starting point for learning individual GPIO inputs. GP2040-CE supplies the controller reports and settings interface that a complete input device needs.",
+    "limitations": [
+      "Console requirements vary by model and input mode. Check the project’s compatibility guide before choosing hardware for a particular system.",
+      "The project’s published timing measurements describe a specified firmware version and test setup. They do not measure the delay from a physical button to an image on your own screen."
+    ],
+    "faqs": [
+      {
+        "q": "Can I change assignments without compiling firmware?",
+        "a": "Yes. The built-in Web Configurator opens through the USB connection and saves the settings on the controller."
+      },
+      {
+        "q": "Which board target should I use for a Pico 2?",
+        "a": "Use the Pico2 configuration when compiling for that board. The Pico directory is a separate target for the original RP2040 model."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/OpenStickCommunity/GP2040-CE/blob/6f6a0dd505a500ba49ff2045a6105d1b25466075/README.md"
+    }
+  },
+  "resnbl--yafc": {
+    "tagline": "Animate a mechanical-style flip clock on the LILYGO T-Display-S3 using precomputed digit frames stored in LittleFS.",
+    "overview": [
+      "YAFC gives the LILYGO T-Display-S3 a clock face that appears to turn over like a stack of mechanical cards. The transition matters most when several digits change at once and the movement rolls across the screen.",
+      "The author precomputes the intermediate artwork on a computer. That choice moves much of the drawing work away from the microcontroller, but makes the files stored alongside the firmware essential to the result."
+    ],
+    "features": [
+      {
+        "title": "Intermediate frames",
+        "detail": "The generator draws three stages of each flip, with the departing digit at 45, 90 and 135 degrees over the incoming one."
+      },
+      {
+        "title": "Clock formats",
+        "detail": "One button cycles through 24-hour time and two 12-hour layouts. One of the latter leaves the first position blank for a single-digit hour."
+      },
+      {
+        "title": "Accelerated preview",
+        "detail": "The other button starts a demo near a four-digit change. A simulated minute lasts six seconds, so a complete rollover is easy to inspect."
+      }
+    ],
+    "howItWorks": [
+      "The Python generator uses Pillow to prepare the digits. Each custom file contains a header and RGB565 pixels in the byte order expected by the display buffer. LittleFS holds the data on the board.",
+      "At startup the clock joins Wi-Fi and obtains time over NTP. The loop advances one changing digit at a time through TFT_eSPI and caches the frequently reused colon image."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "LILYGO T-Display-S3 matching the lilygo-t-display-s3 PlatformIO environment",
+        "USB data cable and Wi-Fi access"
+      ],
+      "prerequisites": [
+        "PlatformIO with the Arduino framework, TFT_eSPI and OneButton",
+        "Python and Pillow if you intend to regenerate the artwork"
+      ],
+      "notes": "The supplied partition table reserves flash for the filesystem. Check that the target and partition layout match before uploading firmware or the companion image data."
+    },
+    "setupAndUsage": [
+      "Review platformio.ini and the supplied partition CSV. Keep a backup of any existing files on the device.",
+      "Create the local Wi-Fi settings from the project template. Set the time zone and initial format in flipclock.h.",
+      "Build the selected environment and upload the application and LittleFS image from the data directory. Check that the time service connects.",
+      "Cycle through the time formats, run the accelerated preview and watch for missing frames. Return to ordinary timekeeping and compare it with a reference."
+    ],
+    "useCases": [
+      "Make a compact animated desk clock that can demonstrate its longest transition on demand.",
+      "Study the effect of flash read time on a small animated interface before generating more artwork."
+    ],
+    "alternatives": "FeatherClock drives a separate LED display and avoids storing animation frames. YAFC suits a build where the movement of the digits is the main attraction.",
+    "limitations": [
+      "The author reports that reading files dominated image processing time. Measure the filesystem path before optimizing pixel conversion.",
+      "No repository license was identified at this revision. Ask the owner before redistributing the program or its digit artwork."
+    ],
+    "faqs": [
+      {
+        "q": "Why does the clock seem to run ten times too fast?",
+        "a": "The demo advances a minute every six seconds. Use the button beside the USB connector identified for demo mode in the README to toggle it off."
+      },
+      {
+        "q": "Can I upload the sketch alone to a fresh board?",
+        "a": "The clock reads its digit images from LittleFS. Prepare and install the matching filesystem image as well, or the program will have no frames to display."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/resnbl/YAFC/blob/72f1f4d31df93b5235e102a19c54028bf318c64b/README.MD"
+    }
+  }
+}

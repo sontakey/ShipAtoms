@@ -1,3 +1,4 @@
+import { platforms } from "./platforms";
 import { profiles } from "./profiles";
 import { authors } from "./source";
 import meta from "./blog/meta.json";
@@ -123,6 +124,26 @@ export function furtherReading(path: string) {
 export const pageSize = 60;
 export const pages = [
   {
+    name: "Hardware platforms",
+    href: "/platforms",
+    summary:
+      "Compare Waveshare, Raspberry Pi, Seeed Studio, Adafruit, Arduino, M5Stack and LILYGO boards with official documentation and project guides.",
+    section: "platforms",
+  },
+  ...platforms.map((p) => ({
+    name: p.name + " boards and projects",
+    href: "/platforms/" + p.slug,
+    summary: p.summary,
+    section: "platforms",
+  })),
+  {
+    name: "Hardware build planner",
+    href: "/build-planner",
+    summary:
+      "Pair a board with a project, check the documentation and save a bench checklist with revision links.",
+    section: "static",
+  },
+  {
     href: "/",
     name: "ShipAtoms",
     summary:
@@ -138,7 +159,8 @@ export const pages = [
   {
     href: "/esp32-build-planner",
     name: "ESP32 build planner",
-    summary: "Check parts and manufacturing files from public GitHub projects and download a free build package.",
+    summary:
+      "Check parts and manufacturing files from public GitHub projects and download a free build package.",
     section: "static",
   },
   {

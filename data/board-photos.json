@@ -1,0 +1,62 @@
+{
+  "Pico": {
+    "file": "pico",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_oblique.jpg",
+    "title": "Raspberry Pi Pico oblique.jpg",
+    "author": "Phiarc",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 595,
+    "height": 510
+  },
+  "Raspberry Pi 5": {
+    "file": "pi5",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_SBC.jpg",
+    "title": "Raspberry Pi 5 SBC.jpg",
+    "author": "SimonWaldherr",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "width": 765,
+    "height": 510
+  },
+  "UNO R3": {
+    "file": "uno",
+    "source": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_Rev3_with_Atmega328P.jpg",
+    "title": "Arduino Uno Rev3 with Atmega328P.jpg",
+    "author": "HonCode",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 680,
+    "height": 510
+  },
+  "UNO R4 WiFi": {
+    "file": "r4wifi",
+    "source": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_R4_WiFi_perspective.webp",
+    "title": "Arduino Uno R4 WiFi perspective.webp",
+    "author": "Arduino",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "width": 680,
+    "height": 510
+  },
+  "UNO R4 Minima": {
+    "file": "r4min",
+    "source": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_R4_Minima_perspective.webp",
+    "title": "Arduino Uno R4 Minima perspective.webp",
+    "author": "Arduino",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "width": 680,
+    "height": 510
+  },
+  "Pico 2": {
+    "file": "pico2",
+    "source": "https://commons.wikimedia.org/wiki/File:DEV-26124-PICO-2-angle.jpg",
+    "title": "DEV-26124-PICO-2-angle.jpg",
+    "author": "SparkFun Electronics",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "width": 510,
+    "height": 510
+  }
+}

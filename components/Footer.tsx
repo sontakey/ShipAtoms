@@ -8,6 +8,7 @@ const groups = [
     title: "Directory",
     icon: "model",
     links: [
+      ["Hardware platforms", "/platforms"],
       ["All projects", "/directory"],
       ["PCBs & boards", "/directory/board"],
       ["CAD & enclosures", "/directory/body"],
@@ -20,6 +21,7 @@ const groups = [
     title: "Tools",
     icon: "chip",
     links: [
+      ["Hardware build planner", "/build-planner"],
       ["All tools", "/tools"],
       ["ESP32 build planner", "/esp32-build-planner"],
       ["ESP32 pinout", "/tools/esp32-pinout"],
@@ -143,7 +145,7 @@ export default function Footer() {
         </div>
       </nav>
       <div className={styles.meta}>
-        <span>© ShipAtoms</span>
+        <span>Copyright ShipAtoms</span>
         <a href="/sitemap-html">Site map</a>
         <a href="/sitemap.xml">Sitemap XML</a>
         <a href="/llms.txt">llms.txt</a>

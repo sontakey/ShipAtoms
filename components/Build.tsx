@@ -347,7 +347,9 @@ export function Build({ p }: { p: Project }) {
         <p>
           {files.length
             ? "One path per file type from this revision. Check that the board and enclosure variants match before ordering."
-            : "No matching design or build files were identified by the file scan."}
+            : profile
+              ? "Start with the README and source revision below. This review does not inventory fabrication files."
+              : "No matching design or build files were identified by the file scan."}
         </p>
         <div className="actions">
           {profile && s.readme && (
@@ -397,7 +399,7 @@ export function Build({ p }: { p: Project }) {
           {s.archived ? "GitHub marks this repository as archived. " : ""}
           {s.limited && s.limited + ". Setup details may be incomplete. "}
           {s.license && s.license !== "NOASSERTION"
-            ? "GitHub identifies " +
+            ? "The repository lists " +
               s.license +
               ". Check the terms for hardware and software separately."
             : "No standard license identified by GitHub. Confirm permission before redistributing files."}

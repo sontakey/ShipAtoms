@@ -341,3 +341,60 @@ test("real MCP stdio handshake, listing, package and input rejection", async () 
     await client.close();
   }
 });
+
+test("platform projects have pinned sources, authors, artwork and directory entries", async () => {
+  const { platforms } = await import("../lib/platforms");
+  const { platformsFor } = await import("../lib/membership");
+  const { profiles } = await import("../lib/profiles");
+  const { projects, projectCard } = await import("../lib/catalog");
+  const { sources, accountsBySlug, owner } = await import("../lib/source");
+  const { existsSync } = await import("node:fs");
+  for (const platform of platforms) {
+    for (const slug of platform.existing) {
+      assert(
+        platformsFor(projects.find((p) => p.slug === slug)!).includes(platform),
+      );
+    }
+    assert(
+      platform.boards.every(
+        ([, spec, url]) => spec && url.startsWith("https://"),
+      ),
+    );
+  }
+  for (const p of projects.filter((p) =>
+    platforms.some((x) => x.name === p.category),
+  )) {
+    const { slug } = p;
+    assert(profiles[slug]?.faqs.length, slug);
+    assert.match(sources[slug].sha, /^[0-9a-f]{40}$/);
+    assert(sources[slug].readme && p.license);
+    assert(accountsBySlug.get(owner(p))?.works.includes(p));
+    const card = projectCard(p);
+    assert(card.platforms?.includes(p.category));
+    assert(existsSync("public" + card.img));
+  }
+});
+
+test("documented plans match exact board labels and source projects", async () => {
+  const { builds, reviewedBuild } =
+    await import("../lib/planner/platform-builds");
+  const { platformsFor } = await import("../lib/membership");
+  const { projects } = await import("../lib/catalog");
+  for (const plan of builds) {
+    const p = projects.find((p) => p.slug === plan.slug)!;
+    assert(
+      platformsFor(p).some((x) =>
+        x.boards.some(([name]) => name === plan.board),
+      ),
+      plan.title,
+    );
+    assert(
+      plan.parts.length >= 2 &&
+        plan.connections.length &&
+        plan.setup.length >= 2 &&
+        plan.verify.length >= 2,
+    );
+    assert.equal(reviewedBuild(p.slug, plan.board), plan);
+    assert.equal(reviewedBuild(p.slug, plan.board + " Plus"), undefined);
+  }
+});

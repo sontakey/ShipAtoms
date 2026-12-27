@@ -1,0 +1,266 @@
+{
+  "RP2040-Zero": {
+    "processor": "RP2040 up to 133 MHz",
+    "memory": "264 KB SRAM, 2 MB flash",
+    "connectivity": "USB-C, two UARTs",
+    "interfaces": "20 GPIO on headers, nine more on pads",
+    "power": "USB-C supply",
+    "use": "Build a tiny wired controller when you can route a carrier board around the extra pads."
+  },
+  "RP2040-Touch-LCD-1.28": {
+    "processor": "RP2040 up to 133 MHz",
+    "memory": "264 KB SRAM, 4 MB flash",
+    "connectivity": "USB-C, six GPIO on SH1.0",
+    "interfaces": "240 × 240 round LCD over SPI, I2C touch",
+    "power": "Lithium battery connector",
+    "use": "Make a dial or stopwatch that only needs a local interface. Allow room for the touch targets near the rim."
+  },
+  "ESP32-S3-Touch-LCD-4.3": {
+    "processor": "ESP32-S3 up to 240 MHz",
+    "memory": "16 MB flash, 8 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth LE",
+    "interfaces": "800 × 480 LCD, CAN, RS485, I2C",
+    "power": "USB-C or 3.7 V cell connector",
+    "use": "Put several readings on a wall panel. Confirm the touch option and transceiver wiring on your unit."
+  },
+  "Pico-ePaper-2.13": {
+    "processor": "Pico host required",
+    "memory": "Uses host memory for the image",
+    "connectivity": "SPI to Pico",
+    "interfaces": "250 × 122 monochrome e-paper, busy signal",
+    "power": "3.3 V panel",
+    "use": "Add a shelf label or a schedule that changes a few times a day. This is an add-on, so include a Pico in the parts list."
+  },
+  "ESP32-S3-Touch-LCD-1.28": {
+    "processor": "ESP32-S3 up to 240 MHz",
+    "memory": "16 MB flash, 2 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth LE",
+    "interfaces": "240 × 240 round touch LCD, six-axis motion sensor",
+    "power": "USB-C or 3.7 V cell connector",
+    "use": "Show remote telemetry on a small gauge and use a tilt gesture to change pages."
+  },
+  "RP2350-Zero": {
+    "processor": "RP2350A up to 150 MHz",
+    "memory": "520 KB SRAM, 4 MB flash",
+    "connectivity": "USB-C, two UARTs",
+    "interfaces": "20 header GPIO, two SPI and two I2C controllers",
+    "power": "USB-C supply",
+    "use": "Choose this compact board when the sample buffer for a recorder outgrows the RP2040-Zero."
+  },
+  "ESP32-S3-Zero": {
+    "processor": "ESP32-S3FH4R2 up to 240 MHz",
+    "memory": "4 MB flash, 2 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth LE",
+    "interfaces": "24 GPIO, I2S, SPI, I2C",
+    "power": "USB-C supply",
+    "use": "Fit a wireless sensor into a custom carrier. Leave clearance for the onboard ceramic antenna."
+  },
+  "Pico": {
+    "processor": "RP2040 up to 133 MHz",
+    "memory": "264 KB SRAM, 2 MB flash",
+    "connectivity": "Micro USB, serial debug",
+    "interfaces": "26 GPIO including three analog inputs",
+    "power": "3.3 V I/O",
+    "use": "Start with a wired input logger or use programmable I/O to generate a custom pulse train."
+  },
+  "Pico 2": {
+    "processor": "RP2350A up to 150 MHz",
+    "memory": "520 KB SRAM, 4 MB flash",
+    "connectivity": "Micro USB, serial debug",
+    "interfaces": "26 GPIO including three analog inputs",
+    "power": "3.3 V I/O",
+    "use": "Store longer bursts from a sensor in RAM before streaming the samples back over USB."
+  },
+  "Raspberry Pi 5": {
+    "processor": "BCM2712, four Cortex-A76 cores at 2.4 GHz",
+    "memory": "1 to 16 GB LPDDR4X by model",
+    "connectivity": "Dual-band Wi-Fi, Bluetooth 5, Gigabit Ethernet",
+    "interfaces": "Two MIPI camera or display ports, PCIe 2.0 ×1",
+    "power": "5 V, 5 A USB-C supply specified",
+    "use": "Run Linux camera tools, store images and serve a web interface on the same computer."
+  },
+  "Pico W": {
+    "processor": "RP2040 up to 133 MHz",
+    "memory": "264 KB SRAM, 2 MB flash",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth 5.2",
+    "interfaces": "26 GPIO, three analog inputs",
+    "power": "3.3 V I/O",
+    "use": "Report temperature readings over Wi-Fi without dedicating a computer to the sensor."
+  },
+  "Pico 2 W": {
+    "processor": "RP2350 up to 150 MHz",
+    "memory": "520 KB SRAM, 4 MB flash",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth 5.2",
+    "interfaces": "26 GPIO, three analog inputs",
+    "power": "3.3 V I/O",
+    "use": "Keep a larger queue of readings on the device during network interruptions."
+  },
+  "XIAO ESP32S3": {
+    "processor": "ESP32-S3R8 up to 240 MHz",
+    "memory": "8 MB flash, 8 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth LE",
+    "interfaces": "11 GPIO, nine ADC inputs, SPI and I2C",
+    "power": "5 V USB-C, 3.7 V battery input",
+    "use": "Connect a small display to network data. Choose the base board if you have no need for a camera."
+  },
+  "XIAO RP2040": {
+    "processor": "RP2040 up to 133 MHz",
+    "memory": "264 KB SRAM, 2 MB flash",
+    "connectivity": "USB-C, UART",
+    "interfaces": "11 digital pins, four analog inputs, SPI and I2C",
+    "power": "3.3 V I/O, 5 V USB-C",
+    "use": "Build a compact keypad or an adapter between a serial device and a computer."
+  },
+  "XIAO SAMD21": {
+    "processor": "SAMD21G18 up to 48 MHz",
+    "memory": "32 KB SRAM, 256 KB flash",
+    "connectivity": "USB-C, UART",
+    "interfaces": "11 analog inputs, one DAC, SPI and I2C",
+    "power": "5 V USB-C, no battery input on base model",
+    "use": "Read several potentiometers and generate an analog control voltage with the onboard converter."
+  },
+  "XIAO nRF52840 Sense": {
+    "processor": "Nordic nRF52840 at 64 MHz",
+    "memory": "256 KB RAM, 1 MB internal and 2 MB onboard flash",
+    "connectivity": "Bluetooth LE, NFC",
+    "interfaces": "Six-axis motion sensor, PDM microphone, I2C",
+    "power": "5 V VBUS, onboard battery charger",
+    "use": "Prototype a gesture button that transmits over Bluetooth. The Sense edition includes the motion sensor."
+  },
+  "XIAO ESP32S3 Sense": {
+    "processor": "ESP32-S3R8 up to 240 MHz",
+    "memory": "8 MB flash, 8 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth LE",
+    "interfaces": "Camera, digital microphone and card slot on expansion",
+    "power": "5 V USB-C, 3.7 V battery input",
+    "use": "Capture images to a card. Check the camera module marking before setting resolution or focus assumptions."
+  },
+  "Feather RP2040": {
+    "processor": "RP2040, dual Cortex-M0+",
+    "memory": "264 KB RAM, 8 MB flash",
+    "connectivity": "USB-C, STEMMA QT",
+    "interfaces": "21 GPIO, four ADC inputs, SPI and UART",
+    "power": "3.3 V logic, battery charger",
+    "use": "Connect an I2C sensor without soldering and leave header space for a FeatherWing."
+  },
+  "Circuit Playground Express": {
+    "processor": "ATSAMD21 at 48 MHz",
+    "memory": "2 MB external flash",
+    "connectivity": "USB, I2C and UART",
+    "interfaces": "Ten NeoPixels, capacitive pads and buttons",
+    "power": "3.3 V processor",
+    "use": "Try a light or sound experiment before buying external sensors or a breadboard."
+  },
+  "QT Py RP2040": {
+    "processor": "RP2040, dual Cortex-M0+",
+    "memory": "264 KB RAM, 8 MB flash",
+    "connectivity": "USB-C, STEMMA QT",
+    "interfaces": "Separate I2C buses on connector and pads, SPI and UART",
+    "power": "3.3 V logic",
+    "use": "Hide a USB-powered sensor inside a small enclosure while keeping the connector accessible."
+  },
+  "ESP32-S3 Feather": {
+    "processor": "ESP32-S3, two 240 MHz cores",
+    "memory": "512 KB SRAM, 8 MB flash, no PSRAM on #5323",
+    "connectivity": "Wi-Fi, Bluetooth LE",
+    "interfaces": "Native USB, STEMMA QT",
+    "power": "USB-C or LiPo, built-in charger",
+    "use": "Send sensor values over Wi-Fi. For image buffers, look at a variant with additional PSRAM."
+  },
+  "UNO R3": {
+    "processor": "ATmega328P at 16 MHz",
+    "memory": "2 KB SRAM, 32 KB flash",
+    "connectivity": "USB serial, I2C and SPI",
+    "interfaces": "14 digital pins, six analog inputs",
+    "power": "5 V logic, 7 to 12 V barrel input",
+    "use": "Reproduce an AVR tutorial or keep an older shield library that accesses ATmega registers."
+  },
+  "UNO R4 WiFi": {
+    "processor": "Renesas RA4M1 at 48 MHz",
+    "memory": "32 KB SRAM, 256 KB flash on RA4M1",
+    "connectivity": "ESP32-S3 for Wi-Fi and Bluetooth",
+    "interfaces": "12 × 8 LED matrix, Qwiic, SPI and DAC",
+    "power": "5 V main controller, 3.3 V Qwiic",
+    "use": "Display a connection status icon directly on the board while sending readings over Wi-Fi."
+  },
+  "UNO R4 Minima": {
+    "processor": "Renesas RA4M1 at 48 MHz",
+    "memory": "32 KB SRAM, 256 KB flash",
+    "connectivity": "USB-C, UART, SPI and I2C",
+    "interfaces": "14 digital pins, six analog inputs, 12-bit DAC",
+    "power": "5 V logic, 6 to 24 V VIN",
+    "use": "Generate an analog waveform or sample a sensor on a wired UNO with more RAM than the R3."
+  },
+  "Mega 2560 Rev3": {
+    "processor": "ATmega2560 at 16 MHz",
+    "memory": "8 KB SRAM, 256 KB flash",
+    "connectivity": "Four hardware UARTs, USB",
+    "interfaces": "54 digital pins, 16 analog inputs",
+    "power": "5 V logic, 7 to 12 V barrel input",
+    "use": "Run a fixture with several serial instruments and a bank of switches without sharing a UART."
+  },
+  "Core2": {
+    "processor": "ESP32-D0WDQ6-V3 at 240 MHz",
+    "memory": "16 MB flash, 8 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, USB-C",
+    "interfaces": "320 × 240 touch display, microSD, Grove port",
+    "power": "5 V, 500 mA input",
+    "use": "Build a touch control panel in a finished enclosure and record events to removable storage."
+  },
+  "Cardputer": {
+    "processor": "ESP32-S3FN8 at 240 MHz",
+    "memory": "8 MB flash",
+    "connectivity": "2.4 GHz Wi-Fi, USB OTG",
+    "interfaces": "Keyboard, 240 × 135 LCD, microSD",
+    "power": "120 mAh internal battery, 1,400 mAh in base",
+    "use": "Type short equipment IDs and log notes in the field without pairing a keyboard."
+  },
+  "CoreS3": {
+    "processor": "ESP32-S3 at 240 MHz",
+    "memory": "16 MB flash, 8 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, USB OTG",
+    "interfaces": "320 × 240 touch LCD, camera and dual microphones",
+    "power": "USB-C, separate DC jack on DinBase",
+    "use": "Prototype a camera preview with a touch shutter and sound feedback using integrated hardware."
+  },
+  "AtomS3": {
+    "processor": "ESP32-S3FN8 at 240 MHz",
+    "memory": "8 MB flash",
+    "connectivity": "Wi-Fi, USB-C",
+    "interfaces": "128 × 128 SPI screen, MPU6886 motion sensor",
+    "power": "5 V USB-C input",
+    "use": "Show one changing value in a 24 mm square footprint or display orientation from the motion sensor."
+  },
+  "T-Display-S3": {
+    "processor": "ESP32-S3R8",
+    "memory": "16 MB flash, 8 MB PSRAM",
+    "connectivity": "Wi-Fi, Bluetooth LE",
+    "interfaces": "170 × 320 ST7789V LCD, eight-bit parallel bus",
+    "power": "3.3 V display supply",
+    "use": "Show a few large values on a narrow LCD. Start with the panel driver for the parallel bus."
+  },
+  "T-Display-S3 AMOLED": {
+    "processor": "ESP32-S3R8",
+    "memory": "16 MB flash, 8 MB PSRAM",
+    "connectivity": "2.4 GHz Wi-Fi, Bluetooth LE",
+    "interfaces": "240 × 536 RM67162 AMOLED, QSPI",
+    "power": "Onboard battery management",
+    "use": "Use the longer panel for a vertical event list. The linked project targets the non-touch edition."
+  },
+  "T-Deck": {
+    "processor": "ESP32-S3FN16R8",
+    "memory": "16 MB flash, 8 MB PSRAM",
+    "connectivity": "Wi-Fi, Bluetooth LE, optional SX1262 radio",
+    "interfaces": "320 × 240 SPI LCD, keyboard and trackball",
+    "power": "Battery voltage sensing on IO04",
+    "use": "Write a handheld message terminal. Verify whether your order includes the radio and which frequency it uses."
+  },
+  "T-Dongle-S3": {
+    "processor": "ESP32-S3",
+    "memory": "16 MB flash",
+    "connectivity": "Wi-Fi, Bluetooth LE",
+    "interfaces": "Optional 80 × 160 SPI LCD, boot button",
+    "power": "3.3 V display supply on LCD model",
+    "use": "Put a status indicator next to a computer’s USB port. Choose the LCD version for the screen example. Check the exact revision before relying on card storage."
+  }
+}

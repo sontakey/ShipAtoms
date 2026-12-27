@@ -1,0 +1,2042 @@
+{
+  "waveshareteam--esp32-s3-touch-lcd-4.3": {
+    "tagline": "Build a touch dashboard on Waveshare’s 4.3-inch ESP32-S3 panel.",
+    "overview": [
+      "Start with a screen that draws its own controls. On this 800 × 480 board, you can test the shape and spacing of a dashboard with a counter that runs locally. Once a finger lands reliably on the right button, replace the counter with a reading from a connected device.",
+      "The panel puts a capacitive screen and industrial interfaces on the same board. An LVGL page can show a reading before you have a real instrument connected."
+    ],
+    "features": [
+      {
+        "title": "Wide RGB panel",
+        "detail": "The ESP32-S3 drives the LCD over parallel data lines. The 8 MB of PSRAM gives graphics code room for buffers alongside the application."
+      },
+      {
+        "title": "Touch and backlight",
+        "detail": "The touch controller uses I2C. A CH422G expander handles signals including touch reset and backlight enable."
+      },
+      {
+        "title": "Bus examples",
+        "detail": "Waveshare separates RS485 and CAN tests, so you can check one outside connection at a time."
+      }
+    ],
+    "howItWorks": [
+      "The RGB interface continually supplies pixels. A separate input path reports finger positions to the application. LVGL uses those positions to decide which widget receives the event. If the picture looks right but a tap does nothing, inspect I2C and the reset sequence before rewriting a drawing routine."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Waveshare ESP32-S3-Touch-LCD-4.3 with capacitive touch",
+        "USB-C data cable"
+      ],
+      "prerequisites": [
+        "Arduino or ESP-IDF environment matching the chosen demo",
+        "Waveshare pin table and example dependencies"
+      ],
+      "notes": "Check the product label for Touch. Waveshare’s guide also covers a version without the touch layer."
+    },
+    "setupAndUsage": [
+      "Run the supplied I2C test and compare the device list with the guide.",
+      "Bring up the LVGL demo with the documented board settings and check the backlight after a cold start.",
+      "Draw targets near all four corners and verify which one the application reports when tapped.",
+      "Connect one external bus and test its standalone example before feeding a value into the interface."
+    ],
+    "useCases": [
+      "Build a wall display for an instrument that reports over RS485.",
+      "Mock up a machine control panel with large touch targets and simulated readings."
+    ],
+    "alternatives": "ESP32-S3-Touch-LCD-1.28 makes a smaller single gauge. Its round SPI display needs a different driver and layout.",
+    "limitations": [
+      "The board routes USB and CAN through a shared selection signal. Read the guide’s mode selection instructions before relying on USB during a CAN test.",
+      "Keep CAN and RS485 disconnected until the local interface works. Check the bus wiring and termination separately."
+    ],
+    "faqs": [
+      {
+        "q": "Why does the LCD light up without drawing anything?",
+        "a": "Backlight enable and RGB data follow separate paths. Verify the display timing and board pin map with the original example."
+      },
+      {
+        "q": "Can I assign every exposed GPIO to another sensor?",
+        "a": "Consult the pin table first. Color data, synchronization and the onboard peripherals already occupy many pins."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4.3/blob/a15f116bd50d2ddd22d30c256780596679fcf788/README.md",
+      "manufacturer": "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-4.3"
+    }
+  },
+  "waveshareteam--esp32-s3-touch-lcd-1.28": {
+    "tagline": "Prototype a circular gauge on the ESP32-S3 with a capacitive touch surface.",
+    "overview": [
+      "A dial that reacts to a tap or a tilt can run entirely on this small board. The factory test exercises the display, touch, motion sensor and battery measurement together, which gives you a baseline for a custom sketch.",
+      "The round panel changes how much space you have near each edge. A rectangular layout can look fine in a simulator and lose its corner controls on the device."
+    ],
+    "features": [
+      {
+        "title": "Round IPS screen",
+        "detail": "The GC9A01 receives 240 × 240 pixel data over SPI."
+      },
+      {
+        "title": "Separate input devices",
+        "detail": "A CST816S reads touch over I2C. A QMI8658 measures acceleration and rotation."
+      },
+      {
+        "title": "Font examples",
+        "detail": "The LVGL sketches include Chinese font examples, one of which carries 7,500 characters."
+      }
+    ],
+    "howItWorks": [
+      "The drawing code works in square coordinates behind the circular bezel. A point near a corner can be inside the frame buffer and still hidden by the bezel. For a dial, compute positions around the center, then shrink the usable radius by half the width of your largest label."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Waveshare ESP32-S3-Touch-LCD-1.28 with ESP32-S3R2",
+        "USB-C data cable"
+      ],
+      "prerequisites": [
+        "Arduino IDE and Arduino-ESP32 3.3.11 for the documented sketches",
+        "Shared libraries from examples/arduino/libraries"
+      ],
+      "notes": "Match the example’s board options to the module’s 16 MB flash and 2 MB PSRAM. Keep a copy of the factory image for this exact model."
+    },
+    "setupAndUsage": [
+      "Select ESP32S3 Dev Module and apply the example README settings.",
+      "Upload ESP32-S3-Touch-LCD-1.28-Test and check for touch events and changing motion values.",
+      "Open LVGL_Arduino and move a label from the center toward the edge until you find the usable boundary.",
+      "Add one gesture and verify it at each intended mounting orientation."
+    ],
+    "useCases": [
+      "Turn a tilt reading into a compact level indicator.",
+      "Evaluate a circular menu before cutting a bezel."
+    ],
+    "alternatives": "Use ESP32-S3-Touch-LCD-4.3 when the operator needs to see several values or tap several controls at once.",
+    "limitations": [
+      "Large font tables consume space in the firmware image. Compare the built sizes before committing to a character set.",
+      "Check the full sweep of the needle and test taps near the rim. The similarly named RP2040 board needs its own firmware."
+    ],
+    "faqs": [
+      {
+        "q": "Does the small screen include motion sensing?",
+        "a": "Yes. The integrated six-axis QMI8658 is part of the vendor test sketch."
+      },
+      {
+        "q": "Where should I start if the panel stays blank?",
+        "a": "Restore the matching factory test using its flashing guide. If that works, compare the sketch’s libraries and board options with the supplied configuration."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.28/blob/aa5edc3f73ee4c92e4477ab19b713d61474fd2f2/README.md",
+      "manufacturer": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.28"
+    }
+  },
+  "waveshareteam--pico_epaper_code": {
+    "tagline": "Drive a Waveshare Pico e-paper panel from C or Python.",
+    "overview": [
+      "A desk label has one hard requirement. The right text should survive a long pause between updates. Waveshare’s examples let you test that behavior with a Pico and a panel-specific driver. The 2.13-inch monochrome model is a useful reference because the repository separates several revisions of it.",
+      "A useful first image has a border, a diagonal line and a label in one corner. Together they reveal cropping, rotation and reversed pixel order more clearly than a photograph."
+    ],
+    "features": [
+      {
+        "title": "Revision-specific code",
+        "detail": "The C examples include distinct 2in13 V2, V3 and V4 tests, plus separate files for other panel families."
+      },
+      {
+        "title": "Two development routes",
+        "detail": "The C source lets you integrate a display into a compiled application. The Python examples are convenient for experimenting with page layouts."
+      },
+      {
+        "title": "Prebuilt firmware",
+        "detail": "The extra_uf2 directory includes Pico and Pico 2 subdirectories. Check both the host and display before choosing a binary."
+      }
+    ],
+    "howItWorks": [
+      "For the 250 × 122 monochrome module, the Pico clocks commands and image data out over SPI. DC tells the panel which is arriving. BUSY travels in the opposite direction and tells the host when the panel is occupied. Finishing the data transfer and finishing the visible refresh are separate events."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi Pico and a supported Waveshare Pico e-paper module",
+        "For this walkthrough, the monochrome Pico-ePaper-2.13 V4"
+      ],
+      "prerequisites": [
+        "USB data cable and Pico C/C++ SDK for a source build",
+        "Alternatively, MicroPython and the corresponding panel script"
+      ],
+      "notes": "On the documented 2.13-inch module, DIN goes to GP11 and clock to GP10. CS uses GP9, DC GP8, reset GP12 and BUSY GP13. Follow the module diagram for power and orientation."
+    },
+    "setupAndUsage": [
+      "Read the panel suffix and revision before fitting the unpowered Pico.",
+      "For the V4 example, inspect c/examples/EPD_2in13_V4_test.c and select the matching build or Pico UF2.",
+      "Load the image in BOOTSEL mode and wait for the entire refresh to finish.",
+      "Replace the sample with an asymmetric test image. Check the outermost pixels before laying out text."
+    ],
+    "useCases": [
+      "Make a meeting-room nameplate that updates only when the booking changes.",
+      "Measure how long a price label takes to settle after a full redraw."
+    ],
+    "alternatives": "Pico_CapTouch_ePaper includes an input controller for an interactive display. IT8951-ePaper targets a separate controller HAT for parallel panels.",
+    "limitations": [
+      "A refresh can take much longer than a button press. Queue the latest change instead of sending another image while the display is busy.",
+      "Confirm the panel revision and supported refresh modes before attempting partial updates. Screen size alone cannot identify a driver."
+    ],
+    "faqs": [
+      {
+        "q": "Can I use a color panel with the same diagonal?",
+        "a": "Select the matching color driver. The repository distinguishes several 2.13-inch variants with different image formats."
+      },
+      {
+        "q": "Why does an old image remain when power is removed?",
+        "a": "E-paper retains the last settled image. Use a visible change such as a sequence number to tell whether a new program actually ran."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/Pico_ePaper_Code/blob/c9bcd84db5adf5f085353649a8a5c31492bc5fb8/README.md",
+      "manufacturer": "https://www.waveshare.com/wiki/Pico-ePaper-2.13"
+    }
+  },
+  "waveshareteam--pico_captouch_epaper": {
+    "tagline": "Add touch input to a Pico e-paper interface with Waveshare’s C and Python examples.",
+    "overview": [
+      "The 2.9-inch Pico module combines a 296 × 128 monochrome display with a capacitive overlay. The software has to answer two independent questions. Where did the user touch, and when can the screen show the result?",
+      "A page selector is a good fit for this display. Touch events can arrive while an earlier page is still being drawn, so keep the chosen page separate from the image currently visible."
+    ],
+    "features": [
+      {
+        "title": "Touch driver",
+        "detail": "The C tree separates the ICNT86X input driver from the EPD_2in9_V2 display code."
+      },
+      {
+        "title": "Drawing tools",
+        "detail": "GUI_Paint and the sample fonts give the C example a place to compose a page before sending it to the display."
+      },
+      {
+        "title": "Python test",
+        "detail": "Pico_CapTouch_ePaper_Test_2in9.py provides a single starting point for trying the module in MicroPython."
+      }
+    ],
+    "howItWorks": [
+      "On this module, SPI handles the display and I2C address 0x48 serves the touch interface. The touch interrupt can announce input while the panel is busy refreshing. A reader can record the latest requested page and draw it once the previous display operation completes."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi Pico",
+        "Waveshare Pico-CapTouch-ePaper-2.9"
+      ],
+      "prerequisites": [
+        "Pico SDK and CMake for the C example, or a compatible MicroPython installation",
+        "USB data cable and serial console"
+      ],
+      "notes": "The touch overlay uses GP6 for SDA, GP7 for SCL, GP16 for reset and GP17 for interrupt. Display data and clock use GP11 and GP10 respectively. Check the remaining control pins in the wiki."
+    },
+    "setupAndUsage": [
+      "Fit the Pico with power disconnected and verify the header orientation.",
+      "Run the 2.9-inch Python test or build the C entry point in c/main.c.",
+      "Read the touch controller version and log coordinates at each corner.",
+      "Display a marker at a reported point, then tap twice during one refresh to see how your application handles queued input."
+    ],
+    "useCases": [
+      "Build a two-page timetable with large forward and back regions.",
+      "Try a touch-operated inventory counter that redraws after a batch of taps."
+    ],
+    "alternatives": "Pico_ePaper_Code is a simpler starting point for a display operated by physical buttons. A touch LCD gives faster feedback for a slider.",
+    "limitations": [
+      "An interrupt indicates a touch event. It cannot confirm that the display has finished updating.",
+      "Check rotation for both the touch sensor and the display. A correctly oriented image tells you nothing about the input coordinates."
+    ],
+    "faqs": [
+      {
+        "q": "Why can I draw but get no touch response?",
+        "a": "The display can work even when the touch bus is disconnected. Check the touch reset, interrupt, I2C pins and address separately."
+      },
+      {
+        "q": "Do I need to erase the entire Pico first?",
+        "a": "A normal example load is the place to start. The repository also contains an erase utility, which can remove stored programs and files."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/Pico_CapTouch_ePaper/blob/da6878258c0504d8ae1cb8c896a11dacbda29642/README.md",
+      "manufacturer": "https://www.waveshare.com/wiki/Pico-CapTouch-ePaper-2.9"
+    }
+  },
+  "waveshareteam--wm8960-audio-hat": {
+    "tagline": "Bring up a WM8960 Audio HAT as a sound device on Raspberry Pi.",
+    "overview": [
+      "A voice recorder can fail before the application sees a single sample. This repository tackles the Linux side of the Waveshare WM8960 Audio HAT, from loading the sound-card driver to checking both directions of the audio stream.",
+      "The driver sits between the codec and Linux audio applications. If the card never appears in the operating system, changes to a recording script will have little effect."
+    ],
+    "features": [
+      {
+        "title": "Device discovery",
+        "detail": "The README shows how to identify wm8960-soundcard in the ALSA playback and capture lists."
+      },
+      {
+        "title": "Recording example",
+        "detail": "The supplied capture command requests two channels at 16 kHz with signed 32-bit little-endian samples."
+      },
+      {
+        "title": "Mixer state",
+        "detail": "The driver setup includes a location for saving ALSA control settings after you find a useful gain."
+      }
+    ],
+    "howItWorks": [
+      "Linux associates the codec with the Raspberry Pi audio interface and exposes the resulting card through ALSA. A recording program opens one capture device and requests a sample format. Saving the result to a file separates capture problems from anything that happens during playback."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi with Waveshare WM8960 Audio HAT",
+        "A suitable playback device for the HAT"
+      ],
+      "prerequisites": [
+        "Recoverable Linux installation with the tools needed by the driver installer",
+        "ALSA utilities including arecord and aplay"
+      ],
+      "notes": "The README uses card 1 in its examples. Look up the assigned number on your system, especially if another USB audio interface is present."
+    },
+    "setupAndUsage": [
+      "Record the running kernel version and inspect install.sh before authorizing system changes.",
+      "Follow the repository installation procedure and reboot.",
+      "Run aplay -l and arecord -l. Find the WM8960 entry in both lists.",
+      "Record a short WAV using the listed device, stop capture and play the file back quietly.",
+      "Save the mixer settings only after a second recording confirms the level."
+    ],
+    "useCases": [
+      "Check whether a recorder loses a channel before adding speech processing.",
+      "Set a repeatable input gain for an audio installation."
+    ],
+    "alternatives": "A USB sound interface can simplify a desktop recorder. This HAT is useful when the Pi header and onboard codec are part of the intended enclosure.",
+    "limitations": [
+      "The supplied installer makes system changes. The README describes an uninstall and reboot cycle before driver upgrades.",
+      "Keep a recoverable system image. Recheck driver support after a kernel upgrade."
+    ],
+    "faqs": [
+      {
+        "q": "Why does recording work while playback is silent?",
+        "a": "Confirm the playback device separately and inspect its mixer settings. Applications can use different defaults for input and output."
+      },
+      {
+        "q": "Does the example prove the converter has 32 bits of effective resolution?",
+        "a": "No. S32_LE describes the sample format requested from ALSA. Measuring converter performance requires a separate noise and signal test."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/WM8960-Audio-HAT/blob/d4915ac97730e78e43f985dabcf3903e85eb8b0a/README.md"
+    }
+  },
+  "waveshareteam--it8951-epaper": {
+    "tagline": "Send images to parallel e-paper panels through an IT8951 driver HAT.",
+    "overview": [
+      "For a large paper dashboard, begin by identifying the controller between the host and the glass. Waveshare’s 10.3-inch HAT documentation pairs an IT8951 with an 1872 × 1404 panel and gives separate host procedures for Raspberry Pi and STM32.",
+      "Waveshare supplies host code for Raspberry Pi and STM32. The controller handles the panel side of the transfer, leaving the host responsible for preparing image data."
+    ],
+    "features": [
+      {
+        "title": "Host implementations",
+        "detail": "The Raspberry directory includes a Makefile and C examples. The STM32 tree supports a microcontroller workflow."
+      },
+      {
+        "title": "Controller setup",
+        "detail": "The hardware guide ties the driver interface to switch positions and the panel’s own VCOM setting."
+      },
+      {
+        "title": "Image testing",
+        "detail": "Grayscale and partial updates offer useful checks once a full image renders properly on a supported model."
+      }
+    ],
+    "howItWorks": [
+      "The host sends an image to the IT8951, which drives the parallel panel. On the documented Raspberry Pi path the host connection is SPI. The display controller handles the electrical refresh, so an application must allow that operation to complete before judging the final shades."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "IT8951 driver HAT and a matching parallel e-paper panel",
+        "Raspberry Pi or an STM32 target covered by the vendor example"
+      ],
+      "prerequisites": [
+        "Host build tools for the selected source tree",
+        "The panel’s VCOM label and the guide for the exact HAT"
+      ],
+      "notes": "A raw panel listing may omit the driver board. Confirm that you have both parts and read the cable insertion instructions before opening a connector."
+    },
+    "setupAndUsage": [
+      "Check the panel label and set the interface switches with power disconnected.",
+      "For Raspberry Pi, follow the SPI wiring diagram and inspect Raspberry/examples/main.c.",
+      "Build from the Raspberry directory and supply the VCOM value in the form required by the example.",
+      "Run a full image first. Compare a grayscale ramp and a small region update against that baseline."
+    ],
+    "useCases": [
+      "Build a slowly changing wall calendar with a large type area.",
+      "Compare how a photograph and a line drawing survive grayscale conversion."
+    ],
+    "alternatives": "Pico_ePaper_Code suits smaller direct modules. The IT8951 path is appropriate when the chosen glass requires this external controller.",
+    "limitations": [
+      "Panel geometry and refresh behavior vary across HATs. The 10.3-inch guide describes one concrete configuration.",
+      "Use the panel’s own voltage guidance. A driver for a direct SPI module follows a different path."
+    ],
+    "faqs": [
+      {
+        "q": "Where should I get the VCOM value?",
+        "a": "Read the marking supplied with your panel and follow the matching vendor instructions. Copying a value from another unit risks poor results or damage."
+      },
+      {
+        "q": "Is the Pi connected to every parallel display line?",
+        "a": "The documented Pi example talks to the HAT over SPI. The HAT supplies the parallel interface on the panel side."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/IT8951-ePaper/blob/86406933d8f22af9fd3f2152b4958610c054b9a8/README.md",
+      "manufacturer": "https://www.waveshare.com/wiki/10.3inch_e-Paper_HAT_(D)"
+    }
+  },
+  "waveshareteam--ugv_rpi": {
+    "tagline": "Explore the Raspberry Pi side of a Waveshare rover with a camera and chassis controller.",
+    "overview": [
+      "Waveshare splits a rover between two computers. That gives you a useful diagnostic boundary. A camera stream can work even if the chassis never receives a command, and a motor controller can be healthy while the video application is stalled.",
+      "The repository covers several vehicles, including WAVE ROVER and UGV Beast. Separate the camera path from motion commands when investigating a slow preview or an unresponsive chassis."
+    ],
+    "features": [
+      {
+        "title": "Browser interface",
+        "detail": "The Flask application provides controls and uses WebRTC for live video."
+      },
+      {
+        "title": "Vision experiments",
+        "detail": "The project includes OpenCV functions such as color detection and line tracking, along with MediaPipe gesture recognition."
+      },
+      {
+        "title": "Interactive lessons",
+        "detail": "JupyterLab gives you a place to inspect intermediate results away from the main control screen."
+      }
+    ],
+    "howItWorks": [
+      "The Pi handles camera processing and high-level decisions. It exchanges JSON messages over a GPIO UART with an ESP32 controller responsible for motion and sensor handling. The selected vehicle and accessory configuration determines which controls make sense for that physical assembly."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "A supported Waveshare chassis such as UGV Rover, UGV Beast or RaspRover",
+        "Raspberry Pi host, matching ESP32 base controller and the intended camera module"
+      ],
+      "prerequisites": [
+        "Compatible Raspberry Pi OS image or the vehicle’s supplied card",
+        "A private local network and a browser"
+      ],
+      "notes": "Check the supplied card before reinstalling. The README describes a preinstalled application on some vehicles and a separate Pi installation for others."
+    },
+    "setupAndUsage": [
+      "Back up the card and identify the lower controller firmware and installed accessory.",
+      "Review setup.sh and the startup configuration before changing an existing installation.",
+      "Confirm the chassis and module in config.yaml. Keep drive power isolated during initial software checks.",
+      "Open the local control interface on port 5000 and confirm a live image. Use port 8888 for the documented notebook environment.",
+      "Secure network access and check the stop control before testing one wheel command on a stand."
+    ],
+    "useCases": [
+      "Compare line tracking under daylight and artificial light with the rover stationary.",
+      "Investigate whether a delay occurs in the video stream or on the controller link."
+    ],
+    "alternatives": "Use Picamera2 for a camera-only program. Waveshare’s ugv_base_general and ugv_base_ros repositories cover lower-controller work for the corresponding hardware.",
+    "limitations": [
+      "The installation can configure a wireless access point and network services. Replace default credentials and keep the control interface off public networks.",
+      "Check the stop control first and keep wheels clear. Vehicle-specific settings can change steering behavior."
+    ],
+    "faqs": [
+      {
+        "q": "Can I flash this repository directly to the ESP32?",
+        "a": "This application runs on the Pi. Identify the installed driver and use the lower-controller project for its firmware."
+      },
+      {
+        "q": "What should I check if the camera works but the rover will not move?",
+        "a": "Verify the selected chassis, UART connection and controller feedback with drive power isolated before troubleshooting the video application."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/ugv_rpi/blob/3ae9f203f61bfaaf123ee376f78247d007880b0c/README.md"
+    }
+  },
+  "waveshareteam--waveshare_roarm_sdk": {
+    "tagline": "Control a Waveshare RoArm from Python over serial or HTTP.",
+    "overview": [
+      "The most important configuration choice on a RoArm can be the gripper. Two arms in the M2 family can interpret the same value differently. The SDK documents how the model, gripper and connection type affect a Python program.",
+      "A small script can use a local cable or a network connection. Starting with a single transport makes it easier to distinguish connection problems from an unexpected joint response."
+    ],
+    "features": [
+      {
+        "title": "Model selection",
+        "detail": "The constructor distinguishes RoArm-M2 and RoArm-M3 families, with separate handling for the M2-GA gripper."
+      },
+      {
+        "title": "Traffic inspection",
+        "detail": "The debug option prints transmitted and received payloads, useful when comparing requested and reported positions."
+      },
+      {
+        "title": "Example programs",
+        "detail": "The demo directory and API notes provide separate places to inspect complete calls and parameter meanings."
+      }
+    ],
+    "howItWorks": [
+      "On M2-S and M2-Pro, the default angular_direct behavior reverses the gripper value. The M2-GA uses angular_gear and passes that value through. A script that handles several arms should store the model and gripper choice with any recorded movements."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "RoArm-M2-S, M2-Pro, M2-GA, M3-S or M3-Pro as listed in the README",
+        "A host computer and serial connection for feedback"
+      ],
+      "prerequisites": [
+        "Python environment with the matching roarm-sdk release or source installation",
+        "Secured arm base, unobstructed travel and accessible power cutoff"
+      ],
+      "notes": "The serial example uses 115200 baud. Select the actual local port and keep the arm clear of people and loose cables."
+    },
+    "setupAndUsage": [
+      "Identify the gripper and read the model mapping before running a demo.",
+      "Install the SDK in a separate Python environment and select the correct arm family.",
+      "Use serial and enable debug while checking feedback with the arm stationary.",
+      "Compare reported positions with the physical pose, then test one small unloaded movement well inside the limits."
+    ],
+    "useCases": [
+      "Record positions during a supervised teaching session.",
+      "Compare command traffic between two gripper configurations without relying on a full pick sequence."
+    ],
+    "alternatives": "For a rover carrying an arm, ugv_rpi provides a wider vehicle interface. The standalone SDK is easier to inspect when testing one joint or gripper.",
+    "limitations": [
+      "HTTP mode sends commands only. Feedback reads and drag teaching require serial according to the SDK notes.",
+      "Check joint limits and keep a physical power cutoff within reach. Never reuse a saved pose across arm models without checking it."
+    ],
+    "faqs": [
+      {
+        "q": "Why does the gripper move in the opposite direction?",
+        "a": "Check whether the arm is an M2-GA and whether the application selected angular_gear. Stop the mechanism before changing its configuration."
+      },
+      {
+        "q": "Can a successful HTTP request confirm the final pose?",
+        "a": "No. It cannot supply the serial feedback that the SDK uses to read the arm’s state."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/waveshare_roarm_sdk/blob/d9893632aa7f5a9cb283136ab024faf3143ea7db/README.md"
+    }
+  },
+  "waveshareteam--esp32-s3-photopainter": {
+    "tagline": "Compare two firmware paths for Waveshare’s ESP32-S3 PhotoPainter.",
+    "overview": [
+      "An ESP32-S3 PhotoPainter checkout contains two applications with similar names. If a build fails before it reaches the board, check which project root the terminal is using. Each one expects a different ESP-IDF installation and produces its own firmware.",
+      "The original example pairs ESP-IDF 5.5.2 with Xiaozhi 2.0.1. The newer port pairs IDF 6.1 with Xiaozhi 2.5.2, so switching folders also changes the application baseline."
+    ],
+    "features": [
+      {
+        "title": "Separate source roots",
+        "detail": "The original tree lives in 01_Example/xiaozhi-esp32. The newer tree adds the -IDF6.1 suffix."
+      },
+      {
+        "title": "Managed components",
+        "detail": "The first build retrieves dependencies omitted from the repository, so it needs network access."
+      },
+      {
+        "title": "Speech resources",
+        "detail": "The 6.1 workflow generates prompt resources and writes matching speech assets during flashing."
+      }
+    ],
+    "howItWorks": [
+      "CMake starts in the chosen application directory. ESP-IDF resolves the component dependencies and prepares the firmware for that project. A merged image contains more than the application alone, while SD card resources remain separate from both flashing routes."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Waveshare ESP32-S3-PhotoPainter",
+        "USB data cable and the SD card resources required by the chosen configuration"
+      ],
+      "prerequisites": [
+        "Either ESP-IDF 5.5.2 or ESP-IDF 6.1 as specified by the project",
+        "Serial monitor and a backup of the device configuration"
+      ],
+      "notes": "The README warns that the merged image overwrites nonvolatile settings. Expect to set up Wi-Fi again if you choose that route."
+    },
+    "setupAndUsage": [
+      "Back up the device settings and SD card contents before changing firmware.",
+      "Activate the toolchain for one project in its own terminal. Run idf.py --version in that project root.",
+      "Build with idf.py build and check which components were resolved.",
+      "Close other serial clients and use the documented flash monitor command with the actual port.",
+      "Confirm startup messages, network setup and resource loading before comparing the two versions."
+    ],
+    "useCases": [
+      "Reproduce a startup failure against the original project before investigating the 6.1 port.",
+      "Prepare a recovery procedure that includes both firmware and SD card files."
+    ],
+    "alternatives": "Use the supplied merged image for a clean restoration when replacing saved settings is acceptable. Choose the source project when you need to change behavior or preserve configuration through the documented segmented flash workflow.",
+    "limitations": [
+      "The two folders change several variables at once. A successful test on the newer build cannot isolate the effect of the IDF upgrade.",
+      "Use separate build directories. Save the toolchain version with the binary so you can reproduce a display regression."
+    ],
+    "faqs": [
+      {
+        "q": "Where did build-idf61 go?",
+        "a": "The current 6.1 port uses its own project root and a local build directory. Older migration instructions refer to a layout the README says is retired."
+      },
+      {
+        "q": "Does flashing restore the SD card?",
+        "a": "No. Keep those files separately and check that the configuration corresponds to the firmware you selected."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/waveshareteam/ESP32-S3-PhotoPainter/blob/08e9883be03674ac78965ac3ee614bc80014cb23/README.md"
+    }
+  },
+  "raspberrypi--pico-examples": {
+    "tagline": "Try a single Pico peripheral at a time with Raspberry Pi’s C and C++ examples.",
+    "overview": [
+      "A first firmware build should make it easy to tell what succeeded. The Pico examples give you small targets for checking the compiler, the board definition and a peripheral independently. That matters when moving code between an original Pico and a Pico 2.",
+      "The blink and hello_usb targets test different paths. One gives immediate visual feedback while the other checks whether a host can receive output over USB."
+    ],
+    "features": [
+      {
+        "title": "Board selection",
+        "detail": "CMake accepts PICO_BOARD and can infer the processor platform from it. Selecting pico2 brings in RP2350 settings."
+      },
+      {
+        "title": "Two console routes",
+        "detail": "hello_serial uses the serial path and hello_usb sends its greeting over USB."
+      },
+      {
+        "title": "Peripheral tests",
+        "detail": "The collection includes ADC and programmable I/O examples alongside the introductory LED programs."
+      }
+    ],
+    "howItWorks": [
+      "At configuration time the build system checks which examples apply to the chosen board. A radio example can disappear from the target list when the board has no radio. Read the configuration output before assuming a missing binary indicates a compiler failure."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Pico or Pico 2 for the basic examples",
+        "A wireless model for the corresponding radio examples"
+      ],
+      "prerequisites": [
+        "Pico SDK, CMake and a compiler for the selected architecture",
+        "USB data cable and a serial terminal for console tests"
+      ],
+      "notes": "Use a separate build directory for each board. A working program for an RP2040 does not establish that the same binary can run on RP2350."
+    },
+    "setupAndUsage": [
+      "Select the board in the CMake configuration and check the skipped examples.",
+      "Build the blink target and locate its UF2 in the output tree.",
+      "Connect the Pico in BOOTSEL mode and copy the UF2 to the mounted volume.",
+      "Check for a repeating LED pattern after reboot, then try hello_usb and open the newly enumerated serial port."
+    ],
+    "useCases": [
+      "Use a known LED program to check a newly soldered board before attaching sensors.",
+      "Compare USB and UART output before choosing a debugging connection for an enclosure."
+    ],
+    "alternatives": "pico-micropython-examples offers an interactive route for testing a sensor. Use pico-sdk when you are ready to give your own application its own build configuration.",
+    "limitations": [
+      "Some examples rely on a particular processor feature or a peripheral on the named board.",
+      "The simpler blink_simple example expects a directly connected LED. Wireless Pico variants route the LED through the radio chip."
+    ],
+    "faqs": [
+      {
+        "q": "Which target should I choose for Pico 2?",
+        "a": "The README uses PICO_BOARD=pico2 for the standard Pico 2. A wireless variant needs its own definition."
+      },
+      {
+        "q": "Why does blink work when blink_simple does not?",
+        "a": "The general example handles supported boards whose LED is reached through the wireless chip. The simple version assumes a direct GPIO connection."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/raspberrypi/pico-examples/blob/0d62f75bafc2c8120d3276c3343d1a9195e909e9/README.md",
+      "manufacturer": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf"
+    }
+  },
+  "raspberrypi--pico-sdk": {
+    "tagline": "Build firmware for RP-series microcontrollers with Raspberry Pi’s headers, libraries and CMake tools.",
+    "overview": [
+      "A Pico firmware project starts with a familiar main function, but the build also needs to know which processor, pins and runtime facilities to use. Raspberry Pi packages those choices with C, C++ and assembly support for RP-series microcontrollers.",
+      "The SDK supplies the build rules and hardware interfaces shared by Pico applications. A small project can link just the peripheral libraries its code calls."
+    ],
+    "features": [
+      {
+        "title": "Hardware access",
+        "detail": "Peripheral libraries cover facilities such as timers, multicore synchronization and programmable I/O. Register definitions are available for lower-level work."
+      },
+      {
+        "title": "Board configuration",
+        "detail": "The target board selects defaults that would otherwise have to be maintained in each application."
+      },
+      {
+        "title": "Build outputs",
+        "detail": "The SDK’s CMake helpers can produce the additional files needed for a drag-and-drop firmware load."
+      }
+    ],
+    "howItWorks": [
+      "The build imports the SDK, initializes it and links the executable against selected libraries. pico_stdlib gathers frequently used functions. A program that needs specialized hardware can add the corresponding library to that target while keeping unrelated examples out of its own source tree."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "RP2040 or RP2350 board with an appropriate definition",
+        "USB connection or compatible debug probe"
+      ],
+      "prerequisites": [
+        "CMake, a suitable cross-compiler and the chosen SDK revision",
+        "Required submodules for the libraries the application uses"
+      ],
+      "notes": "The master branch tracks stable releases. Pin a revision for a reproducible build, particularly when comparing output across computers."
+    },
+    "setupAndUsage": [
+      "Choose a local SDK checkout or a project-local copy and follow its import instructions.",
+      "Set PICO_SDK_PATH for an external checkout and select the board before configuring.",
+      "Call pico_sdk_init in the project configuration, define the executable and link pico_stdlib.",
+      "Enable the extra outputs, build and test an observable action such as printing a counter.",
+      "Record the board definition, compiler version and SDK revision with the resulting binary."
+    ],
+    "useCases": [
+      "Move a prototype from a collection of examples into a standalone firmware project.",
+      "Test a custom programmable I/O peripheral alongside ordinary C application code."
+    ],
+    "alternatives": "Start with pico-examples for a working target. pico-playground explores additional libraries that sit outside the main SDK.",
+    "limitations": [
+      "Wireless APIs still require hardware that provides the radio. A successful compile does not add that capability to a plain Pico.",
+      "Changing targets can leave cached settings behind. Save the SDK revision and any submodule versions alongside the firmware."
+    ],
+    "faqs": [
+      {
+        "q": "Do I have to write peripheral registers directly?",
+        "a": "The SDK provides C interfaces for common operations as well as the lower-level register definitions."
+      },
+      {
+        "q": "Can several desktop-style programs run side by side?",
+        "a": "The usual SDK model starts one firmware application. That application can coordinate tasks and cores or provide its own runtime."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/raspberrypi/pico-sdk/blob/079c6f39023649b154152db30f1d781e884879bc/README.md",
+      "manufacturer": "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf"
+    }
+  },
+  "raspberrypi--pico-playground": {
+    "tagline": "Experiment with Pico projects that depend on the extra libraries in pico-extras.",
+    "overview": [
+      "A Pico can produce a video signal without storing an entire screen of pixels at once. The playground shows how the work can be divided among software, direct memory access and the chip’s programmable I/O hardware. The simplest color pattern is a useful first target.",
+      "These examples exercise work outside the core SDK. They are useful for tracing how a library is wired into a small program when the API documentation leaves questions open."
+    ],
+    "features": [
+      {
+        "title": "Scanline demos",
+        "detail": "scanvideo_minimal and test_pattern provide compact ways to check timing and color output."
+      },
+      {
+        "title": "Audio outputs",
+        "detail": "The sine wave examples cover I2S, PWM and S/PDIF paths with different electrical requirements."
+      },
+      {
+        "title": "Larger applications",
+        "detail": "The popcorn example combines an SD card, a custom media format and synchronized picture and sound."
+      }
+    ],
+    "howItWorks": [
+      "In a scanout design, programmable I/O sends pixels at display timing while the rest of the system prepares more data. The textmode example uses chained memory transfers to form lines from glyph fragments. This can save frame-buffer memory at the cost of stricter deadlines for producing each line."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Compatible RP-series board for the selected demo",
+        "For VGA, the documented demo board or a circuit matching its schematic"
+      ],
+      "prerequisites": [
+        "Pico SDK, pico-extras and CMake",
+        "Display and cable that accept the selected video mode"
+      ],
+      "notes": "Some early examples use a 48 MHz system clock inherited from development on an FPGA. Check timing assumptions before changing the clock."
+    },
+    "setupAndUsage": [
+      "Get a standard Pico SDK example working on the target.",
+      "Configure the additional pico-extras dependency and inspect the chosen demo’s build file.",
+      "Verify the VGA circuit against the connection schematic before attaching a monitor.",
+      "Run a test pattern first, then compare it with the text or scrolling example under the same video mode."
+    ],
+    "useCases": [
+      "Study how a text display can reuse a small set of glyphs.",
+      "Compare the hardware needed by alternative audio outputs using the same simple signal."
+    ],
+    "alternatives": "Use pico-examples for isolated peripheral tests or pico-sdk for a maintained application foundation. The playground is most helpful when you want to inspect a particular technique.",
+    "limitations": [
+      "The README flags the sleep library as unstable and identifies older code in some video and USB demonstrations.",
+      "The maintainers flag incomplete examples and sparse documentation. Keep a working SDK example available as a control."
+    ],
+    "faqs": [
+      {
+        "q": "Do all examples require a VGA board?",
+        "a": "The scanout examples describe VGA hardware. Audio and sleep demonstrations have different requirements."
+      },
+      {
+        "q": "Does a working test pattern prove a full interface will fit?",
+        "a": "No. Add the application’s CPU and memory load incrementally and watch for missed scanline deadlines."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/raspberrypi/pico-playground/blob/6bc667facd6ef3bc948cebaf5e70f96d6691c430/README.md"
+    }
+  },
+  "raspberrypi--pico-micropython-examples": {
+    "tagline": "Work through the companion code for Raspberry Pi’s Pico Python book.",
+    "overview": [
+      "An LED blink, a UART loopback and an OLED each answer a different question about a new Pico. Raspberry Pi’s companion scripts let you run those checks from an interactive Python session and inspect a result before committing the application to startup.",
+      "A short script makes it easy to inspect one input or change a timing value without rebuilding a C project. Pair the listing with the wiring diagram in the corresponding chapter."
+    ],
+    "features": [
+      {
+        "title": "Display wiring",
+        "detail": "Separate 1106oled and 1306oled directories pair scripts with diagrams for the corresponding controller families."
+      },
+      {
+        "title": "Programmable I/O",
+        "detail": "The pio folder covers timing, interrupts, serial output and an addressable LED ring."
+      },
+      {
+        "title": "Local loopback",
+        "detail": "The UART example includes a wiring picture so the Pico can send data back to its own receiver."
+      }
+    ],
+    "howItWorks": [
+      "MicroPython runs the script on the board. In the programmable I/O examples, the script configures a state machine that can continue generating a timed signal while Python handles other work. Compare a simple blink script with pio_blink.py to see where the timing responsibility moves."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi Pico running the RP2040 MicroPython port",
+        "The exact peripheral in the chosen diagram, such as an SH1106 OLED"
+      ],
+      "prerequisites": [
+        "Matching MicroPython firmware and a USB data cable",
+        "An editor or terminal that can run files on the device"
+      ],
+      "notes": "The repository includes Bluetooth and web examples. Choose a board with the corresponding wireless hardware for those scripts."
+    },
+    "setupAndUsage": [
+      "Back up existing files and check the MicroPython prompt over USB.",
+      "Run blink/blink.py interactively and change one delay to confirm the script being executed.",
+      "Choose the loopback or OLED example and compare the board orientation with its diagram before wiring.",
+      "Copy any required local driver alongside the example and inspect the console for import or bus errors."
+    ],
+    "useCases": [
+      "Check an OLED’s controller family before designing a display carrier.",
+      "Use loopback to isolate a UART wiring issue before connecting a second device."
+    ],
+    "alternatives": "pico-examples implements many peripheral checks in compiled code. Switch to it when reproducing a timing issue in a C application.",
+    "limitations": [
+      "The examples accompany a book and vary in how much wiring and setup detail they include.",
+      "Check physical header numbers against GPIO labels. An example written for the original Pico may assume a particular onboard peripheral."
+    ],
+    "faqs": [
+      {
+        "q": "Why can a script see an I2C address but draw no text?",
+        "a": "A bus response confirms a device answered. Check the OLED controller family, initialization and local driver against the matching example."
+      },
+      {
+        "q": "Should I save the first script as main.py?",
+        "a": "Run it manually first. An infinite loop at startup can make the next round of debugging harder."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/raspberrypi/pico-micropython-examples/blob/1dc8d73a08f0e791c7694855cb61a5bfe8537756/README.md",
+      "manufacturer": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf"
+    }
+  },
+  "raspberrypi--picamera2": {
+    "tagline": "Control a Raspberry Pi camera from Python using the libcamera stack.",
+    "overview": [
+      "A Python camera program on Raspberry Pi depends on a working operating-system camera stack. Picamera2 gives Python access to libcamera and replaces the original Picamera interface used with the legacy stack. Check the image on the SD card before changing an application that fails to open its camera.",
+      "Picamera2 lets an application configure a stream and request frames. A single still is a useful checkpoint before adding preview windows or a processing loop."
+    ],
+    "features": [
+      {
+        "title": "Still capture",
+        "detail": "The Python API includes a convenience method for starting the camera and capturing a file."
+      },
+      {
+        "title": "Explicit configuration",
+        "detail": "A still configuration lets an application choose a stream before requesting an image."
+      },
+      {
+        "title": "Reference applications",
+        "detail": "Raspberry Pi maintains a separate picamera2-examples repository with sample programs, Qt applications and tests."
+      }
+    ],
+    "howItWorks": [
+      "The camera pipeline supplies configured frames to the Python application. A simple capture can use start_and_capture_file. A program that controls the camera over a longer session can create a still configuration, start the camera and call capture_file when a trigger arrives."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi computer and a camera supported by its libcamera stack",
+        "Cable matched to the camera and Pi connector"
+      ],
+      "prerequisites": [
+        "Raspberry Pi OS Bullseye or newer with the modern camera stack",
+        "Python 3 and the matching python3-picamera2 package"
+      ],
+      "notes": "On a headless installation, the README describes an apt installation without recommended window-system packages. Check which preview features your application actually needs."
+    },
+    "setupAndUsage": [
+      "Power down before seating the camera cable and inspect both connector latches.",
+      "Check camera discovery with rpicam-apps on a current system.",
+      "Install or confirm python3-picamera2 through apt and verify the import in the environment that will run the application.",
+      "Save a still with start_and_capture_file and open it on a computer.",
+      "Add one processing step and time it independently from capture and file writing."
+    ],
+    "useCases": [
+      "Take one photograph each time a fixture switches position.",
+      "Collect repeatable pictures of a work surface with a Python-controlled interval."
+    ],
+    "alternatives": "rpicam-apps is convenient for a scheduled shell command. Picamera2 fits a Python application that needs to inspect a frame or react to a sensor.",
+    "limitations": [
+      "The README excludes Raspberry Pi OS Legacy, Buster and installations that re-enable the legacy camera stack. Processing speed also varies by Pi model.",
+      "Keep the camera stack and Python bindings in sync. A virtual environment may hide packages installed by the operating system."
+    ],
+    "faqs": [
+      {
+        "q": "Can I use Raspberry Pi OS Lite?",
+        "a": "Yes, on a supported release. Install the Python package and start with file capture so a missing desktop preview cannot block the first test."
+      },
+      {
+        "q": "Why does the import work in one terminal only?",
+        "a": "Compare the Python interpreters and package search paths. A virtual environment may exclude the distribution’s camera bindings."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/raspberrypi/picamera2/blob/ae3f32ff8c80417f51d7e041dfbc1a71f9ee43d6/README.md"
+    }
+  },
+  "raspberrypi--rpicam-apps": {
+    "tagline": "Check a Raspberry Pi camera from the command line before writing an application.",
+    "overview": [
+      "A camera mounted inside an enclosure is awkward to troubleshoot. Save a reference image while you can still reach the cable, then repeat the same command after closing the case. Raspberry Pi’s command-line tools let you make that comparison without first writing an application.",
+      "The tools separate sensor discovery and image capture from your own code. A successful still capture gives you a reference for comparing a later Python or C++ implementation."
+    ],
+    "features": [
+      {
+        "title": "Device inventory",
+        "detail": "The --list-cameras option reports available cameras and their mode information."
+      },
+      {
+        "title": "Headless operation",
+        "detail": "The --nopreview option lets a remote capture proceed without a local preview window."
+      },
+      {
+        "title": "Selectable source",
+        "detail": "The camera index option lets a machine with multiple detected devices target one input."
+      }
+    ],
+    "howItWorks": [
+      "The application asks libcamera to open a selected sensor and configure a stream. A still capture adds a file output to that pipeline. If listing the camera fails, investigate the connection and operating-system stack before changing output formats or application code."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi computer with a supported camera and matching cable",
+        "Storage for the reference captures"
+      ],
+      "prerequisites": [
+        "Operating system with the rpicam applications and compatible libcamera libraries",
+        "Terminal access and a writable output directory"
+      ],
+      "notes": "Record the detected camera model along with its index. Recheck the inventory when changing cables or connecting a second camera."
+    },
+    "setupAndUsage": [
+      "With power removed, verify camera cable orientation and seating.",
+      "Run rpicam-hello --list-cameras and note the sensor and available modes.",
+      "Use rpicam-still --nopreview -o reference.jpg for a headless still and confirm that you can open the image.",
+      "Repeat the capture after mounting, keeping the subject and light fixed. Compare focus, crop and edge shading."
+    ],
+    "useCases": [
+      "Check a camera ribbon and sensor before installing an application service.",
+      "Create a repeatable image test for a new lens opening in a printed case."
+    ],
+    "alternatives": "Picamera2 offers a Python interface to the same camera stack when capture needs to be coordinated with application logic.",
+    "limitations": [
+      "Detection alone cannot establish image quality, exposure stability or the rate at which an application can store frames.",
+      "Older instructions use libcamera-prefixed command names. Check the installed tools before copying commands into a startup script."
+    ],
+    "faqs": [
+      {
+        "q": "Why does an old libcamera-still command fail?",
+        "a": "The project renamed the applications and removed the compatibility symlinks. Use the rpicam command supplied by the installed package."
+      },
+      {
+        "q": "Do I need a desktop session to save a photograph?",
+        "a": "Use the no-preview option and a writable output path. Open the file separately to confirm the result."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/raspberrypi/rpicam-apps/blob/17b982d57237f209044b92907896893a10b57a3c/README.md"
+    }
+  },
+  "seeed-studio--seeed_arduino_rounddisplay": {
+    "tagline": "Lay out an LVGL interface for Seeed Studio’s Round Display for XIAO.",
+    "overview": [
+      "Getting an LVGL screen running on Seeed’s XIAO expansion involves two choices. The board package must match the XIAO fitted to the back, and the drawing library must use the Round Display configuration. A blank panel can come from either choice.",
+      "The library connects an Arduino sketch to the round display. A central value and a perimeter scale use the visible area well while leaving room for a touch target."
+    ],
+    "features": [
+      {
+        "title": "Hardware test",
+        "detail": "The HardTest example gives you a reference sketch before adding your own widgets."
+      },
+      {
+        "title": "Display driver selection",
+        "detail": "The README describes how to select the Seeed setup in TFT_eSPI and lists GFX Library for Arduino among the dependencies."
+      },
+      {
+        "title": "Additional functions",
+        "detail": "The dependency list includes a BM8563 clock library, SD support and AnimatedGIF for demos that use those facilities."
+      }
+    ],
+    "howItWorks": [
+      "LVGL handles widget state and decides what to redraw. The chosen display driver sends that drawing to the physical panel. A valid layout can therefore produce a blank screen when the driver selects another board’s pins. Verify the display layer with the original test first."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Seeed Studio Round Display for XIAO",
+        "A compatible XIAO controller listed in the Seeed guide"
+      ],
+      "prerequisites": [
+        "Arduino IDE and the installed core for that XIAO",
+        "LVGL, the selected display driver and the other libraries required by the chosen demo"
+      ],
+      "notes": "For the README’s TFT_eSPI route, select Setup66_Seeed_XIAO_RoundDisplay.h in User_Setup_Select.h and disable the default setup include. Keep a record of this change across library updates."
+    },
+    "setupAndUsage": [
+      "Install the repository in the Arduino libraries directory and resolve its dependencies.",
+      "Put lv_conf.h in the libraries directory as documented and select one display driver.",
+      "Build HardTest for the fitted XIAO. Confirm a visible, correctly oriented image.",
+      "Replace the demo with a central value and a single touch control. Check the control after rotating the layout."
+    ],
+    "useCases": [
+      "Build a circular desk clock with the time centered in the visible area.",
+      "Test whether a dial can be operated with one finger after fitting the enclosure."
+    ],
+    "alternatives": "Waveshare’s ESP32-S3-Touch-LCD-1.28 integrates the controller and display. Choose the XIAO expansion when changing the host module matters.",
+    "limitations": [
+      "A library update can overwrite local display configuration. Recheck the selected setup before diagnosing a hardware failure.",
+      "Keep controls away from clipped corners. Check the display’s pin assignments before stacking another peripheral."
+    ],
+    "faqs": [
+      {
+        "q": "Why does a generic TFT sketch compile yet leave the display dark?",
+        "a": "Compiling confirms that the headers are available. Confirm that the driver selected the XIAO Round Display setup and the correct board package."
+      },
+      {
+        "q": "Do all demos need storage?",
+        "a": "Inspect the example’s includes and asset paths. A widget drawn in code and an animation read from an SD card have different requirements."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Seeed-Studio/Seeed_Arduino_RoundDisplay/blob/e811877f5b150981a481c39abd9c7ee0a029cd1c/README.md",
+      "manufacturer": "https://wiki.seeedstudio.com/using_lvgl_and_tft_on_round_display/"
+    }
+  },
+  "seeed-studio--seeed_arduino_lsm6ds3": {
+    "tagline": "Read a six-axis motion sensor with Seeed’s Arduino library for the LSM6DS3.",
+    "overview": [
+      "A motion logger needs a clear idea of what a number represents. Seeed’s LSM6DS3 examples expose both the raw sensor output and converted readings. You can compare them on the same axis before collecting a long trace or interpreting an event.",
+      "The high-level class exposes sensor readings while the core example works closer to the registers. The pedometer and free-fall examples show how events differ from raw samples."
+    ],
+    "features": [
+      {
+        "title": "Axis readings",
+        "detail": "The higher-level class exposes raw and floating-point values for acceleration and angular velocity on three axes."
+      },
+      {
+        "title": "Register inspection",
+        "detail": "LSM6DS3Core provides single-register and region reads, plus register writes for controlled configuration changes."
+      },
+      {
+        "title": "Event examples",
+        "detail": "Separate sketches explore step counting, free fall and buffered data collection."
+      }
+    ],
+    "howItWorks": [
+      "The sensor produces digital samples at its configured range. The library can convert those samples into physical quantities or expose the underlying counts. The low-level example helps identify the register settings behind a surprising conversion. Save the range and sampling configuration with every recording."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Seeed Grove six-axis module using the LSM6DS3 or a verified matching sensor",
+        "Arduino-compatible host wired according to the module documentation"
+      ],
+      "prerequisites": [
+        "Arduino IDE, matching board core and Seeed’s library",
+        "Serial console and a stable surface for the initial check"
+      ],
+      "notes": "Check the full sensor part number, connection type and address. Similar names in this sensor family can hide different register layouts."
+    },
+    "setupAndUsage": [
+      "Run HighLevelExample and record the stationary readings.",
+      "Place each face of the module flat in turn. Note which accelerometer axis changes sign.",
+      "Compare one raw reading with its converted value and verify the range settings.",
+      "Use LowLevelExample to inspect configuration before switching to the FIFO or pedometer sketch."
+    ],
+    "useCases": [
+      "Label sensor axes before fitting an inertial module into a case.",
+      "Check whether buffering helps a logger that pauses to write storage."
+    ],
+    "alternatives": "For a quick orientation check, use the high-level class. Use the register interface when reproducing a configuration or verifying a particular bit field against the datasheet.",
+    "limitations": [
+      "A stationary offset can change with mounting and temperature. Measure it on the assembled device before integrating angular velocity.",
+      "Check sensor orientation and units before comparing traces. The free-fall example alone cannot establish that a person fell."
+    ],
+    "faqs": [
+      {
+        "q": "Why does an accelerometer show a value at rest?",
+        "a": "A supported sensor at rest measures the effect of gravity. Rotate it to see that component move between axes."
+      },
+      {
+        "q": "Can I compare raw samples across ranges?",
+        "a": "Only after accounting for the selected sensitivity. Store the range with the samples or use the corresponding conversion function."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Seeed-Studio/Seeed_Arduino_LSM6DS3/blob/719b33a649bb304dc283cdfa964f704f713a6fa1/README.md"
+    }
+  },
+  "seeed-studio--seeed_arduino_sscma": {
+    "tagline": "Collect inference results from a sensor running SSCMA-Micro firmware.",
+    "overview": [
+      "A vision sensor can return a short list of detections to a small Arduino host. Seeed’s SSCMA library exposes those results and timing information from a device running SSCMA-Micro. The first useful test is to inspect exactly which result collection the installed model fills.",
+      "The Arduino host asks the sensor for results. This split lets you inspect what the model returned before deciding whether a detection should trigger an output."
+    ],
+    "features": [
+      {
+        "title": "Detection boxes",
+        "detail": "Each box in the example carries coordinates, dimensions, a score and a target identifier."
+      },
+      {
+        "title": "Other result types",
+        "detail": "The library also exposes classes and points, so the host can read outputs from models with different structures."
+      },
+      {
+        "title": "Timing breakdown",
+        "detail": "The performance object reports preprocessing, inference and postprocessing separately."
+      }
+    ],
+    "howItWorks": [
+      "The sketch initializes the SSCMA object and requests an inference with invoke. The README example enters its result branch when the call returns zero. The program then walks the returned collections, which lets it distinguish an empty set of detections from a failed request."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Sensor with SSCMA-Micro firmware and a compatible deployed model",
+        "Arduino-compatible host and the connection specified by that sensor"
+      ],
+      "prerequisites": [
+        "Arduino IDE and Seeed_Arduino_SSCMA",
+        "Model labels and serial monitor"
+      ],
+      "notes": "The example uses a 9600 baud console. Check that the board core supports the sketch’s serial formatting calls before diagnosing a silent sensor."
+    },
+    "setupAndUsage": [
+      "Confirm the sensor firmware and model, then install the library ZIP through the IDE.",
+      "Run the example and first verify that invocation succeeds.",
+      "Log the collection lengths and scores in an empty scene and with a known target.",
+      "Compare the reported model timings with total loop time before choosing how frequently to request results."
+    ],
+    "useCases": [
+      "Count boxes in a fixed region of a workbench.",
+      "Compare the time spent on model inference with the cost of printing results on the host."
+    ],
+    "alternatives": "Seeed_Arduino_GroveAI targets the first-generation Grove Vision AI example. Match the host library to the installed sensor firmware before reusing an existing sketch.",
+    "limitations": [
+      "A score is specific to the model and its output conventions. Check the scale before displaying it as a percentage.",
+      "Class IDs depend on the model. Save its label list with any thresholds you tune."
+    ],
+    "faqs": [
+      {
+        "q": "Why do I see a successful call and zero boxes?",
+        "a": "The scene may contain no qualifying objects, or the model may return classes or points. Inspect all three collections."
+      },
+      {
+        "q": "Does the reported inference time equal the update interval?",
+        "a": "No. Preprocessing, postprocessing, communication and the Arduino loop also take time."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA/blob/65a1b2061e80f1bd3814f688451a66646782fe1f/README.md"
+    }
+  },
+  "seeed-studio--seeed_arduino_groveai": {
+    "tagline": "Connect an Arduino sketch to the first-generation Grove Vision AI module.",
+    "overview": [
+      "A Grove Vision AI V1 connected over I2C can report the position of detected objects to an Arduino sketch. The startup messages are especially useful. They tell you which algorithm and model the module reports before you interpret a single box.",
+      "The module handles vision processing while the host consumes the result. A simple counter can show whether a fixed object is detected consistently across frames."
+    ],
+    "features": [
+      {
+        "title": "Module identity",
+        "detail": "The example queries the firmware version, device ID, algorithm, model and confidence setting during initialization."
+      },
+      {
+        "title": "Detection loop",
+        "detail": "The host requests a run, waits for the idle state and reads the returned object count."
+      },
+      {
+        "title": "Object details",
+        "detail": "The example reports a target identifier, coordinates, width, height and confidence for each detection."
+      }
+    ],
+    "howItWorks": [
+      "The GroveAI object uses Arduino’s Wire interface. The example selects object detection and the first external model slot. A successful invocation starts work on the module. Once it returns to idle, the host reads individual results and can time the entire exchange."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Grove Vision AI V1 module",
+        "Arduino-compatible controller with a suitable I2C connection"
+      ],
+      "prerequisites": [
+        "Wire and the Seeed_Arduino_GroveAI library",
+        "Compatible model in the selected slot and serial monitor"
+      ],
+      "notes": "Check whether the program waits for an open serial connection at startup. The README example does, which matters if the finished device will start without a computer."
+    },
+    "setupAndUsage": [
+      "Install the library and open the supplied object detection example.",
+      "Confirm the I2C connection and open the monitor at 115200 baud.",
+      "Record the reported model and algorithm. Stop if initialization fails.",
+      "Move one known object across the frame and compare its reported location and size.",
+      "Add a timeout to the wait for idle before running unattended."
+    ],
+    "useCases": [
+      "Prototype a counter for objects placed under a fixed camera.",
+      "Test whether a change in lighting shifts the reported position of the same target."
+    ],
+    "alternatives": "Seeed_Arduino_SSCMA is the alternative for sensors running SSCMA-Micro firmware. Its result collections and invocation conventions differ from this V1 example.",
+    "limitations": [
+      "The sample waits for the module to finish. A stalled response can hold up unrelated work in the same loop.",
+      "Version matters here. Check the SSCMA-Micro library for modules running that firmware before porting a V1 sketch."
+    ],
+    "faqs": [
+      {
+        "q": "Can I assume an object count of zero means the module is offline?",
+        "a": "No. First check initialization, invocation and completion. A working detector can return an empty scene."
+      },
+      {
+        "q": "Why does the target number look unfamiliar?",
+        "a": "It refers to the loaded model’s labels. Confirm the model slot and compare the number with that model’s class list."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Seeed-Studio/Seeed_Arduino_GroveAI/blob/b4ef904dea4bcaf9ac55672a2138388169dce65a/README.md"
+    }
+  },
+  "adafruit--adafruit-gfx-library": {
+    "tagline": "Draw text, lines and shapes with a shared Arduino graphics interface.",
+    "overview": [
+      "A temperature readout may move from a tiny monochrome display to a color panel while the instrument is still taking shape. Adafruit GFX provides the drawing vocabulary for that move. Limor Fried’s library gives sketches a common way to place a line, label or bitmap on a supported display.",
+      "GFX supplies drawing operations while the companion driver knows how to send pixels to a specific display. You can keep the same layout code when comparing panels."
+    ],
+    "features": [
+      {
+        "title": "Drawing primitives",
+        "detail": "Build a scale from points, lines and circles before committing to a full image asset."
+      },
+      {
+        "title": "Font selection",
+        "detail": "The bundled font headers provide alternatives to the classic fixed-width font. The fontconvert tool creates headers from TrueType files."
+      },
+      {
+        "title": "Bitmap input",
+        "detail": "The library supports drawing bitmap arrays and a distinct path for XBM graphics."
+      }
+    ],
+    "howItWorks": [
+      "A sketch initializes the display through its hardware library and draws through a shared graphics interface. The driver handles the details of reaching the controller. A useful layout function takes the active display dimensions and computes positions from those values, leaving the bus configuration outside the drawing code."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Arduino-compatible controller",
+        "Display with a matching hardware library that supports Adafruit GFX"
+      ],
+      "prerequisites": [
+        "Adafruit GFX, Adafruit BusIO and the panel driver",
+        "Arduino toolchain and the display’s wiring diagram"
+      ],
+      "notes": "Check which pins the hardware driver needs for data, clock, chip select and reset. A display’s diagonal measurement cannot identify its controller."
+    },
+    "setupAndUsage": [
+      "Install the graphics and bus libraries through Library Manager, followed by the specific panel library.",
+      "Run the panel driver’s own example before introducing custom assets.",
+      "Draw a one-pixel border and label the corners. Rotate the screen and repeat.",
+      "Add one font header and inspect its baseline with the longest string the application needs."
+    ],
+    "useCases": [
+      "Compare a meter layout on two different display sizes.",
+      "Prepare a small bitmap icon for a device that has limited memory for assets."
+    ],
+    "alternatives": "M5GFX is worth considering for a listed M5Stack controller. For a CircuitPython LED grid, Adafruit_CircuitPython_Pixel_Framebuf brings drawing operations to a chain of addressable pixels.",
+    "limitations": [
+      "A font with more glyphs takes additional storage. Include only the fonts and characters your interface needs.",
+      "The graphics library alone cannot initialize a panel. Recheck color depth and rotation whenever you switch drivers."
+    ],
+    "faqs": [
+      {
+        "q": "How can I return to the classic font?",
+        "a": "The README describes passing NULL to setFont after using a custom GFX font."
+      },
+      {
+        "q": "Why does an exported graphic look scrambled?",
+        "a": "Check whether the asset is an XBM array or another bitmap format. Match the drawing function to the exported representation."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/adafruit/Adafruit-GFX-Library/blob/b64896f02d55c56e97f10842d90bf1584d2f235e/README.md"
+    }
+  },
+  "adafruit--adafruit_neopixel": {
+    "tagline": "Set the color of individual LEDs on a single-wire NeoPixel strip from Arduino.",
+    "overview": [
+      "For a row of status lights, it helps to keep the state of the instrument separate from the colors sent to the LEDs. Adafruit’s Arduino library lets a sketch address a pixel by position, prepare several changes and send a complete update when the pattern is ready.",
+      "A sketch prepares pixel values in memory and sends them down the chain. Lighting one pixel at a time makes wiring direction and color order easy to see."
+    ],
+    "features": [
+      {
+        "title": "Pixel addressing",
+        "detail": "The strip object stores a count, output pin and pixel format. Those choices determine the size and interpretation of the color data."
+      },
+      {
+        "title": "Batch updates",
+        "detail": "Several setPixelColor calls can precede a single show call so the visible pattern changes together."
+      },
+      {
+        "title": "Color helpers",
+        "detail": "The library exposes gamma8 and gamma32 for adjusting how brightness steps appear to the eye."
+      }
+    ],
+    "howItWorks": [
+      "A single data stream travels through the ordered chain. The first physical pixel is the starting point for software indexing. The order of red, green and blue in the stream depends on the part, which explains why a correctly timed update can still produce the wrong hue."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Supported Arduino-compatible microcontroller",
+        "Single-wire NeoPixel strip, ring or discrete pixels with a known channel order"
+      ],
+      "prerequisites": [
+        "Adafruit NeoPixel library and an output pin supported by the target",
+        "Suitable power source, shared signal reference and level conversion where required"
+      ],
+      "notes": "Confirm the input end of the strip before wiring. Keep the first test short and dim, and use the specific strip’s electrical guidance to size the supply."
+    },
+    "setupAndUsage": [
+      "Install the library and open its simple example.",
+      "Set the count, data pin and format for the actual pixels. Initialize the strip and clear the display.",
+      "Set only the first pixel to a low red value and call show. Repeat with green and blue.",
+      "Move the lit pixel along the chain, then test the intended pattern while checking voltage at the far end."
+    ],
+    "useCases": [
+      "Build a ring that shows progress through a machine cycle.",
+      "Identify a wiring break by advancing one visible marker along a strip."
+    ],
+    "alternatives": "For a two-dimensional Python display, Adafruit_CircuitPython_Pixel_Framebuf handles the mapping between coordinates and strip index. A clocked LED family such as DotStar needs its own driver.",
+    "limitations": [
+      "The README explains that brightness scaling modifies stored color values. Repeated rescaling can lose detail, so maintain original values separately when exact colors matter.",
+      "Budget current for the entire strip and check logic levels. A working single pixel cannot establish that the supply can handle full brightness."
+    ],
+    "faqs": [
+      {
+        "q": "Why does nothing change after setPixelColor?",
+        "a": "That call updates the stored data. Call show to send the change to the LEDs."
+      },
+      {
+        "q": "Why is red showing up as green?",
+        "a": "Verify the configured channel order against the actual strip. An RGB part and a GRB part expect different byte sequences."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/adafruit/Adafruit_NeoPixel/blob/3a8bb927cfe1106f7c66856b18a5fbd7fedffa45/README.md"
+    }
+  },
+  "adafruit--adafruit_circuitpython_crickit": {
+    "tagline": "Use CircuitPython to control outputs on an Adafruit CRICKIT robotics board.",
+    "overview": [
+      "A tabletop mechanism often needs a motor, a sensor and a visible response. Adafruit’s CRICKIT library exposes the board’s named connectors through Python properties, so a small test can isolate a touch terminal or one motor without bringing up the rest of the machine.",
+      "The library gives a Python program access to the board’s robotics connections. Test a single unloaded output before coordinating several mechanisms in a loop."
+    ],
+    "features": [
+      {
+        "title": "Motion controls",
+        "detail": "A positional servo uses an angle. Continuous servos and DC motors use throttle, while a stepper can advance one step at a time."
+      },
+      {
+        "title": "Inputs and indicators",
+        "detail": "The examples read a touch terminal and set the color of the onboard NeoPixel."
+      },
+      {
+        "title": "Driver options",
+        "detail": "The library offers separate stepper paths through the motor terminals or the drive outputs."
+      }
+    ],
+    "howItWorks": [
+      "The Python crickit object wraps the board’s functions using the seesaw and Motor libraries. The software name identifies a physical connector. Map those connectors before assigning outputs because the stepper interface uses several terminals that might otherwise drive independent loads."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "CRICKIT variant matched to its controller",
+        "One compatible unloaded servo or another load appropriate to the chosen connector"
+      ],
+      "prerequisites": [
+        "CircuitPython with the CRICKIT, seesaw and Motor libraries",
+        "Power supply rated for the board and attached loads"
+      ],
+      "notes": "Start with a touch reading and the onboard indicator. They let you establish communication before any mechanism can move."
+    },
+    "setupAndUsage": [
+      "Install the matching CircuitPython library bundle dependencies and import the crickit object.",
+      "Read touch_1 and confirm the value changes when you touch the terminal.",
+      "With power off, attach an unloaded servo to the selected port and verify its wiring.",
+      "Use the servo’s own pulse range and test a small command near its midpoint. Fit the linkage only after checking travel."
+    ],
+    "useCases": [
+      "Use a touch pad to operate a small exhibit mechanism.",
+      "Compare positional and continuous-rotation servo behavior before designing a drive."
+    ],
+    "alternatives": "For lighting alone, a native NeoPixel driver may be enough. CRICKIT earns its place when a build also needs motor or drive terminals.",
+    "limitations": [
+      "On the Circuit Playground Express CRICKIT, the external pixel signal normally goes to A1. The README’s seesaw pixel example cannot control that connection as written.",
+      "Check the load supply and connector orientation. Set conservative motion limits before fitting the linkage."
+    ],
+    "faqs": [
+      {
+        "q": "Can I use both DC motor ports while driving a stepper from those terminals?",
+        "a": "The stepper consumes the motor terminals. Check whether the separate drive-terminal option fits the motor and the rest of your design."
+      },
+      {
+        "q": "Can I copy the example servo limits directly?",
+        "a": "Use the manufacturer’s limits for the fitted servo and verify mechanical clearance. The example values illustrate how to set a range."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/adafruit/Adafruit_CircuitPython_Crickit/blob/aa213ba6f897cdeb45ce4e961f44f862e3832c03/README.rst"
+    }
+  },
+  "adafruit--adafruit_circuitpython_pixel_framebuf": {
+    "tagline": "Draw into a CircuitPython frame buffer backed by addressable LEDs.",
+    "overview": [
+      "An LED panel can appear upside down, mirrored or scrambled even when every pixel works. Adafruit’s PixelFramebuffer gives a CircuitPython program an x and y coordinate system for the panel. A small test image reveals whether that coordinate system matches the physical wiring.",
+      "A two-dimensional drawing surface lets a program describe a glyph in rows and columns while the physical LEDs form a single chain."
+    ],
+    "features": [
+      {
+        "title": "Matrix dimensions",
+        "detail": "The example describes an eight-column, four-row NeoPixel display backed by 32 addressable pixels."
+      },
+      {
+        "title": "Row order",
+        "detail": "The alternating argument lets the drawing code account for how adjacent rows run through the physical chain."
+      },
+      {
+        "title": "Drawing and display",
+        "detail": "The sample combines a background fill, an individual pixel and a diagonal line before calling display."
+      }
+    ],
+    "howItWorks": [
+      "A pixel object supplies the physical output and the frame buffer maps coordinates onto that object. With auto_write disabled, drawing several elements can happen before the display update. The example uses a width minus one and a height minus one for the last valid corner."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Supported CircuitPython host and compatible pixel driver",
+        "Addressable grid with known width, height and wiring direction"
+      ],
+      "prerequisites": [
+        "PixelFramebuffer library and the dependencies for the chosen pixel type",
+        "Adequate power and the correct data pin for the actual board"
+      ],
+      "notes": "The README uses board.D6 on an Adafruit NeoPixel Feather. Confirm your own wiring before adopting the example’s pin or its alternating setting."
+    },
+    "setupAndUsage": [
+      "Create the pixel object with the width times the height as its length. Set a low brightness and disable automatic writes.",
+      "Create the frame buffer with your dimensions and the correct row order.",
+      "Fill the grid with a dim background, mark one corner and call display.",
+      "Draw a diagonal to the opposite corner. If every other row reverses, inspect the alternating setting."
+    ],
+    "useCases": [
+      "Lay out a compact status indicator using a few colored cells.",
+      "Verify the assembly order of LED strips installed in alternating directions."
+    ],
+    "alternatives": "For a single strip, direct indexing may be clearer. Adafruit-GFX-Library provides drawing primitives for a different setting, an Arduino sketch with a supported display driver.",
+    "limitations": [
+      "A large panel increases memory and current requirements even when its drawing code stays small.",
+      "A mirrored image often points to the origin or wiring order. Check those before changing the artwork."
+    ],
+    "faqs": [
+      {
+        "q": "Why do only alternate rows look wrong?",
+        "a": "The grid may snake back and forth while the frame buffer expects each row to run in the same direction. Trace the connection from the first row to the second."
+      },
+      {
+        "q": "Can the example’s 8 × 4 dimensions be changed?",
+        "a": "Yes. Update both the frame dimensions and the pixel count, then repeat the corner test."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/adafruit/Adafruit_CircuitPython_Pixel_Framebuf/blob/ffd3e8a692676d076a2fa3f725e3a8ea63441139/README.rst"
+    }
+  },
+  "adafruit--circuitpython": {
+    "tagline": "Run editable Python programs directly on supported microcontroller boards.",
+    "overview": [
+      "CircuitPython changes what you upload during development. After installing firmware for a supported board, an ordinary application change can be a small Python file. The USB workflow makes that distinction especially clear when a board appears as the CIRCUITPY drive.",
+      "CircuitPython packages an interpreter and board-specific hardware interfaces into firmware. On boards with a USB storage drive, saving a program gives a short edit and test cycle."
+    ],
+    "features": [
+      {
+        "title": "Automatic reload",
+        "detail": "The normal editing workflow reruns the main program after a file change."
+      },
+      {
+        "title": "Startup configuration",
+        "detail": "boot.py runs before the editing workflows initialize. code.py is the usual place for the application."
+      },
+      {
+        "title": "Interactive console",
+        "detail": "The serial prompt gives you a way to inspect modules, try expressions and read failure reports."
+      }
+    ],
+    "howItWorks": [
+      "On a typical USB board, firmware initializes the hardware and storage, runs startup configuration and then executes the application. A reload runs the main file again. The interactive prompt starts in a fresh virtual machine, so variables from a completed application may no longer be there to inspect."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Board with an exact CircuitPython firmware build, such as Adafruit Feather RP2040",
+        "USB data cable for the USB workflow"
+      ],
+      "prerequisites": [
+        "Board-specific installation instructions and firmware",
+        "Compatible library bundle, editor and serial console"
+      ],
+      "notes": "Some boards use Bluetooth or Wi-Fi file access. Confirm the workflow for your model before treating a missing USB drive as a fault."
+    },
+    "setupAndUsage": [
+      "Back up existing files and choose the build for the complete board name.",
+      "Install using the board’s bootloader instructions and verify the expected file access method.",
+      "Save a small code.py that prints a changing value and observe the serial output.",
+      "Add one hardware library at a time and check imports after each save.",
+      "Power cycle the standalone device to verify that startup behavior matches the development session."
+    ],
+    "useCases": [
+      "Make a sensor demonstration that can be edited on a classroom computer.",
+      "Try a display library and inspect memory availability before adding image assets."
+    ],
+    "alternatives": "pico-micropython-examples follows the MicroPython environment on Pico. Use pico-sdk for a compiled RP-series application when timing needs closer control.",
+    "limitations": [
+      "File writes can trigger an application restart. Keep actuators in a safe initial state during development and test the restart path.",
+      "Available modules vary by build. Match the library bundle to the firmware version and check free storage before adding assets."
+    ],
+    "faqs": [
+      {
+        "q": "Why did a variable disappear at the prompt?",
+        "a": "The README describes a fresh virtual machine for the interactive session. Print or save the value from the running application before it exits."
+      },
+      {
+        "q": "Where should a normal display loop go?",
+        "a": "Put it in code.py. Reserve boot.py for configuration needed early in startup, such as USB behavior."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/adafruit/circuitpython/blob/7d57f00ffae18a5b1322410199de5411ee848f19/README.rst",
+      "manufacturer": "https://learn.adafruit.com/adafruit-feather-rp2040-pico"
+    }
+  },
+  "arduino--arduinocore-avr": {
+    "tagline": "Trace how the Arduino AVR board package turns an UNO R3 sketch into firmware.",
+    "overview": [
+      "When the IDE reports a sketch size or chooses an upload tool for an UNO R3, those choices come from the AVR board package. The repository makes the relationship between the selected board and the resulting firmware visible in plain configuration files.",
+      "The board definitions and platform recipes sit alongside the core and bootloaders. They explain why selecting a different board can change both compilation and upload behavior."
+    ],
+    "features": [
+      {
+        "title": "UNO definition",
+        "detail": "The UNO entry selects the ATmega328P at 16 MHz, the Arduino core and the standard pin variant."
+      },
+      {
+        "title": "Upload settings",
+        "detail": "The board file supplies the upload tool and the size limits used by the build system."
+      },
+      {
+        "title": "Pin mappings",
+        "detail": "The variants directory keeps board-specific numbering separate from common core behavior."
+      }
+    ],
+    "howItWorks": [
+      "The IDE resolves a board entry in boards.txt and combines its properties with the recipes in platform.txt. The compiler receives a processor target and clock setting, and the variant provides the mapping from Arduino pin labels to hardware. The upload step then uses the tool selected for that board."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Classic Arduino UNO R3 for this example",
+        "USB data cable and a host computer"
+      ],
+      "prerequisites": [
+        "Arduino IDE with Arduino AVR Boards installed",
+        "A small reference sketch such as Blink and access to verbose build output"
+      ],
+      "notes": "The pinned UNO definition reports 32,256 bytes as the upload limit and 2,048 bytes for data. Leave room for stack and runtime allocations when interpreting a memory report."
+    },
+    "setupAndUsage": [
+      "Select Arduino Uno in the AVR package and compile Blink with verbose output enabled.",
+      "Compare the processor and frequency flags with uno.build.mcu and uno.build.f_cpu.",
+      "Locate the standard variant and check how the built-in LED is named.",
+      "Upload normally and vary the delay. Confirm that the visible timing changes as expected."
+    ],
+    "useCases": [
+      "Trace a library that assumes a particular AVR pin mapping.",
+      "Explain why an application fits in program memory but runs out of space for data."
+    ],
+    "alternatives": "ArduinoCore-renesas contains the corresponding board support for UNO R4. ArduinoCore-mbed serves another set of Arduino targets with an Mbed-based runtime.",
+    "limitations": [
+      "Changing bootloader or fuse settings can disrupt normal uploads. The reference sketch requires no changes to those settings.",
+      "UNO R4 uses a different core. Save the installed package version before experimenting with local changes."
+    ],
+    "faqs": [
+      {
+        "q": "Why is the maximum sketch smaller than the chip’s flash capacity?",
+        "a": "The board package specifies the space available for a normal upload, allowing for the bootloader. Read the limit in the selected board entry."
+      },
+      {
+        "q": "Does the standard variant describe every AVR board?",
+        "a": "No. Follow the build.variant property of the exact entry you selected before relying on a pin mapping."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/arduino/ArduinoCore-avr/blob/11b9130371e8447920edb65a75706a6c951e51fc/README.md",
+      "manufacturer": "https://docs.arduino.cc/hardware/uno-rev3/"
+    }
+  },
+  "arduino--arduinocore-renesas": {
+    "tagline": "Inspect the Renesas board support behind the Arduino UNO R4 family.",
+    "overview": [
+      "An UNO R4 WiFi sketch runs on a Renesas RA4M1. The board also contains an ESP32 module for connectivity, which can cause confusion when choosing a compiler target. Start with the Renesas package when investigating how an ordinary Arduino sketch reaches the main processor.",
+      "The package combines Arduino-facing code with a lower-level platform library. The README describes the extra steps needed to regenerate libfsp.a when that layer changes."
+    ],
+    "features": [
+      {
+        "title": "Variant files",
+        "detail": "The UNOWIFIR4 directory groups target-specific definitions, includes and linker configuration."
+      },
+      {
+        "title": "Platform archive",
+        "detail": "The core uses a built Renesas Flexible Software Package library named libfsp.a."
+      },
+      {
+        "title": "Regeneration tools",
+        "detail": "The README describes the e² studio project and the export script that moves generated components into the Arduino variant."
+      }
+    ],
+    "howItWorks": [
+      "A normal sketch links against the platform files already prepared for its board. If the underlying Renesas configuration changes, the maintainer builds the matching e² studio project and runs fsp_to_arduino.sh. The script handles the archive, headers and generated C files separately, so replacing the archive alone can leave a mismatched build."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Arduino UNO R4 WiFi for this walkthrough",
+        "USB data connection"
+      ],
+      "prerequisites": [
+        "Arduino IDE with the corresponding Renesas board package",
+        "For platform changes, the matching e² studio project and export script"
+      ],
+      "notes": "Record the installed package version and keep a separate source checkout for platform work. A known working sketch gives you a comparison after regeneration."
+    },
+    "setupAndUsage": [
+      "Find the UNO R4 WiFi board entry and inspect the UNOWIFIR4 variant.",
+      "Build a small unmodified sketch and save the verbose compiler and linker output.",
+      "For an FSP change, open the matching project under extras/e2studioProjects and follow the repository’s build procedure.",
+      "Review the files changed by the export script, then rebuild the same sketch and test the affected peripheral."
+    ],
+    "useCases": [
+      "Check which target headers a library sees on an UNO R4 WiFi.",
+      "Reproduce a peripheral regression after changing a Renesas configuration."
+    ],
+    "alternatives": "ArduinoCore-avr is the starting point for an UNO R3. A library that accesses AVR registers directly needs a separate portability review before moving to the R4.",
+    "limitations": [
+      "The export procedure describes a temporary location for generated C files. Check the current revision before automating a copy step.",
+      "Rebuilding the platform library requires the matching e² studio project. Ordinary sketch changes can stay in the Arduino toolchain."
+    ],
+    "faqs": [
+      {
+        "q": "Should I choose an ESP32 board because the R4 WiFi contains an ESP32 module?",
+        "a": "The normal UNO R4 WiFi sketch targets the Renesas main controller. The connectivity module has a different role."
+      },
+      {
+        "q": "When should I rebuild libfsp.a?",
+        "a": "Use the supplied archive for normal sketches. Rebuild when maintaining the platform layer that produces the archive and associated headers."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/arduino/ArduinoCore-renesas/blob/2eb1683185e823d38e43f11c124cab74755863d1/README.md",
+      "manufacturer": "https://docs.arduino.cc/hardware/uno-r4-wifi/"
+    }
+  },
+  "arduino--arduinocore-mbed": {
+    "tagline": "Follow an Arduino sketch from the IDE into an Mbed-based board package.",
+    "overview": [
+      "A debugger can show source lines in an Arduino sketch and then lose them as soon as execution enters Mbed OS. ArduinoCore-mbed explains where that boundary comes from and how to build a target library that carries the missing debug information.",
+      "The integration ships Mbed OS code as a precompiled library. This matters when a debugger can step through a sketch but loses source locations inside the operating system."
+    ],
+    "features": [
+      {
+        "title": "Platform integration",
+        "detail": "Core code and IDE definitions give supported Mbed targets the Arduino programming interface."
+      },
+      {
+        "title": "Packaging scripts",
+        "detail": "The repository provides a Linux script and a separate macOS variant for preparing the platform files."
+      },
+      {
+        "title": "Debug and release builds",
+        "detail": "The README shows how to restore debug information or select a release profile for a particular target."
+      }
+    ],
+    "howItWorks": [
+      "The packaging script compiles a minimal Mbed OS project for the selected target and gathers the files Arduino will need. The prebuilt archive lets sketches link against that environment. A source debugger also needs matching source locations and debug information, which is why changing only the sketch’s optimization flags may leave gaps."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "A supported target such as the Portenta H7 M7 example or Nano RP2040 Connect",
+        "Appropriate debug probe and target connection for source stepping"
+      ],
+      "prerequisites": [
+        "Arduino board package and compatible Arm compiler",
+        "For rebuilding, the host-specific packaging tools and matching Mbed OS source"
+      ],
+      "notes": "The source installation instructions call out the compiler as a separate requirement. Check the toolchain before interpreting a packaging failure as a board issue."
+    },
+    "setupAndUsage": [
+      "Reproduce the issue with a minimal sketch and record the exact target and core version.",
+      "Identify where the debugger loses source lines and confirm which archive the linker selected.",
+      "Follow the target-specific packaging instructions. The documented Portenta example uses -a to apply patches and -g to restore debug information.",
+      "Rebuild the sketch against the generated library and confirm that a breakpoint resolves inside the intended source tree."
+    ],
+    "useCases": [
+      "Follow an application failure into an operating-system call.",
+      "Compare an upstream Mbed change with the patched environment used by an Arduino board."
+    ],
+    "alternatives": "ArduinoCore-renesas follows a different platform-generation workflow. Use the package that actually owns the board definition shown in the IDE.",
+    "limitations": [
+      "A successful Mbed build alone leaves Arduino-specific work for a new board, including a unique board ID and variant files.",
+      "Keep the debug library separate from release builds and record the target. A binary for a different board can invalidate the comparison."
+    ],
+    "faqs": [
+      {
+        "q": "Can I use the Linux packaging script unchanged on macOS?",
+        "a": "The project supplies mbed-os-to-arduino-macos for that host. Check its requirements before building."
+      },
+      {
+        "q": "Will rebuilding the sketch recreate the OS library?",
+        "a": "A normal sketch links the packaged archive. Use the separate packaging procedure when you need a new libmbed.a."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/arduino/ArduinoCore-mbed/blob/a7b3f94b985cf08ac0f3bd2932cec2e220f7dcf6/README.md"
+    }
+  },
+  "m5stack--m5unified": {
+    "tagline": "Access displays, buttons, power and other built-in hardware across M5Stack controllers.",
+    "overview": [
+      "An application that shows a reading and reacts to a button should be easy to try on a second M5Stack controller. M5Unified brings the built-in devices under one interface. Its separate examples also make a useful checklist for finding out which parts of a prototype will travel to a different model.",
+      "The library exposes a common device interface. Its hardware tables are especially useful when deciding whether a connector pin is already assigned to a microphone or speaker."
+    ],
+    "features": [
+      {
+        "title": "Input examples",
+        "detail": "Button and Touch isolate physical controls and touch events. Try the example that matches the fitted hardware."
+      },
+      {
+        "title": "Audio and motion",
+        "detail": "Separate microphone, speaker and inertial sensor sketches help isolate an accessory or sensor problem."
+      },
+      {
+        "title": "Time and power",
+        "detail": "The library covers supported clocks, wake timers and power controls. The RTC example sets the time from a network source."
+      }
+    ],
+    "howItWorks": [
+      "M5Unified coordinates built-in peripherals and uses M5GFX for drawing. Arduino or the ESP32 framework supplies general services such as Wi-Fi. That separation gives you a practical debugging order. Establish a working local display and input loop, then introduce the network connection that supplies the data."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Listed controller such as Core2, Core2 v1.1 or Cardputer",
+        "USB data cable and the accessory required by the chosen example"
+      ],
+      "prerequisites": [
+        "Arduino or ESP-IDF environment for that device",
+        "M5Unified and its required M5GFX dependency"
+      ],
+      "notes": "Check the controller’s exact column in the hardware tables. A connector that appears unused on a case can share a signal with an internal function."
+    },
+    "setupAndUsage": [
+      "Install both libraries and configure the controller target.",
+      "Run Basic/Displays and verify the output on the intended screen.",
+      "Select Button or Touch and check each event once before combining it with drawing.",
+      "Use Basic/HowToUse to compare the combined behavior with the isolated tests.",
+      "Check the pin table before adding an external sensor and repeat the input test afterward."
+    ],
+    "useCases": [
+      "Port a status display from a touch controller to a handheld with physical controls.",
+      "Check audio and motion hardware on a controller before enclosing it."
+    ],
+    "alternatives": "Use M5GFX directly for a display-only project. M5Core2 remains useful when examining older code written for that specific controller.",
+    "limitations": [
+      "Features such as a clock, microphone and touch layer depend on the installed hardware. Check each one before selecting an example.",
+      "A shared API does not guarantee identical peripherals. Check the pin table again when moving from a Core2 to a smaller controller."
+    ],
+    "faqs": [
+      {
+        "q": "Does M5Unified include the graphics library?",
+        "a": "M5GFX is a required dependency. Confirm that the build can find it before diagnosing screen problems."
+      },
+      {
+        "q": "Where do I configure a Wi-Fi connection?",
+        "a": "Use the networking support supplied by the ESP32 environment. The M5Unified examples combine it with controller features such as the clock."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/m5stack/M5Unified/blob/9aac9ffe76ad186583d9a155dc45bb98e551976c/README.md",
+      "manufacturer": "https://docs.m5stack.com/en/core/Core2"
+    }
+  },
+  "m5stack--m5gfx": {
+    "tagline": "Render a local display interface on M5Stack devices using Arduino or ESP-IDF.",
+    "overview": [
+      "The quickest way to find a layout mistake on a handheld is to draw a frame around the usable area and rotate it. M5GFX includes examples for rotation, meters, text and scrolling graphs. Those small programs make it possible to check a screen before a full application starts producing data.",
+      "The graphics layer covers several controllers, including Core2. Keeping drawing code separate from input handling makes it easier to test screen rotation and text layout independently."
+    ],
+    "features": [
+      {
+        "title": "Device coverage",
+        "detail": "The support list includes Core2, M5Dial, Cardputer and several external display units. Device guides cover configurations that need their own setup."
+      },
+      {
+        "title": "Layout experiments",
+        "detail": "DisplayRotation and LongTextScroll exercise different failure modes, from swapped dimensions to labels longer than the visible area."
+      },
+      {
+        "title": "Live plots",
+        "detail": "AnalogMeter, BarGraph and ScrollGraph provide starting points for changing values without a sensor dependency."
+      }
+    ],
+    "howItWorks": [
+      "A graphics program initializes a target display, chooses an orientation and places objects in its current coordinate system. A graph can update a small changing area while keeping its frame and axis labels fixed. Time that approach against a full redraw using the same data and font size."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "A listed M5Stack controller or display with the appropriate host",
+        "USB data cable and the display connection specified for that model"
+      ],
+      "prerequisites": [
+        "Arduino for ESP32 or ESP-IDF as appropriate to the target",
+        "M5GFX and the example’s device settings"
+      ],
+      "notes": "When using Arduino as an ESP-IDF component, make sure M5GFX and the application see the same Arduino definitions. The README documents a CMake override for custom component names."
+    },
+    "setupAndUsage": [
+      "Run examples/Basic/DisplayRotation and inspect all four edges in the intended orientation.",
+      "Try LongTextScroll with the longest label your instrument must show.",
+      "Open BarGraph or ScrollGraph and feed it a predictable sequence before connecting a sensor.",
+      "Measure the time spent drawing a change and leave time for the main input loop."
+    ],
+    "useCases": [
+      "Design a small instrument face for a Core2.",
+      "Check whether a handheld display can show an event log without losing long messages."
+    ],
+    "alternatives": "M5Unified adds controller peripherals around M5GFX. Adafruit-GFX-Library is another option where the chosen panel already has a compatible hardware driver.",
+    "limitations": [
+      "The repository lists separate terms for bundled fonts, codecs and other components. Review the ones included in a distributed firmware image.",
+      "Measure refresh time with your actual artwork. A full-screen redraw has a different transfer cost from a changing numeric field."
+    ],
+    "faqs": [
+      {
+        "q": "Can the same drawing code run on every supported panel unchanged?",
+        "a": "A common interface helps, but dimensions and refresh behavior differ. Recalculate layout from the active screen and test the actual device."
+      },
+      {
+        "q": "What if my Arduino component has a custom name?",
+        "a": "The README describes M5GFX_ARDUINO_COMPONENT for naming it explicitly so the build can link the intended component."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/m5stack/M5GFX/blob/7b6f7d104c910a924e679af249334c17f8d132c3/README.md",
+      "manufacturer": "https://docs.m5stack.com/en/core/Cardputer"
+    }
+  },
+  "m5stack--m5core2": {
+    "tagline": "Maintain an older Core2 sketch and plan its migration to M5Unified and M5GFX.",
+    "overview": [
+      "A Core2 migration is easiest to verify when you can still run the original sketch. Capture how the screen, front touch regions and power controls behave before changing dependencies. A screenshot alone can miss changes to the way a press or wake event is delivered.",
+      "M5Stack marks this board-specific library as deprecated. It remains useful for understanding which display and peripheral calls an older application relied on."
+    ],
+    "features": [
+      {
+        "title": "Legacy initialization",
+        "detail": "The old begin call exposes options for the LCD, SD card, serial port, I2C, bus mode and speaker."
+      },
+      {
+        "title": "Touch regions",
+        "detail": "The header defines BtnA, BtnB and BtnC as touch areas below the screen, alongside a background target for other events."
+      },
+      {
+        "title": "Reference sketches",
+        "detail": "The Basics button example and TouchView give you small cases to compare with a port."
+      }
+    ],
+    "howItWorks": [
+      "A single Core2 object groups the display, power controller, touch handling, clock and other hardware. An old sketch can rely on options passed during initialization even when it never mentions those devices again. Record those choices and map each function to the corresponding modern library before changing the event loop."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Original M5Stack Core2 as described in the repository",
+        "USB-C data cable and any base or accessory used by the original sketch"
+      ],
+      "prerequisites": [
+        "Original Arduino board and library versions for the baseline",
+        "M5Unified and M5GFX for the migration"
+      ],
+      "notes": "The original documentation describes an AXP192 power controller and a rear board carrying the microphone and inertial sensor. Identify the hardware revision before reusing device-specific calls."
+    },
+    "setupAndUsage": [
+      "Build the original sketch in a separate environment and save its dependency versions.",
+      "Run the button and touch examples. Record the response at the edges between the three front regions.",
+      "Move display code to M5GFX and test labels and orientation.",
+      "Bring up the remaining devices through M5Unified. Compare touch, audio and wake behavior with the baseline."
+    ],
+    "useCases": [
+      "Recover a demonstration that depends on the older Core2 API.",
+      "Create a migration test for a kiosk that uses the front touch regions as buttons."
+    ],
+    "alternatives": "M5Stack recommends M5Unified and M5GFX for current work. Keep this source available as a reference while checking behavior in an older installation.",
+    "limitations": [
+      "Some power methods in the legacy header are already marked deprecated. A mechanical search and replace can overlook their side effects.",
+      "Avoid starting a fresh dependency on this legacy library. Compare touch behavior and power management after migration."
+    ],
+    "faqs": [
+      {
+        "q": "Why do the three buttons need a touch test?",
+        "a": "The older API presents named regions of the capacitive surface as buttons. A new event mapping can shift or omit those regions."
+      },
+      {
+        "q": "Should I upgrade the board package and every library at once?",
+        "a": "Change one layer at a time where possible. A repeatable baseline makes it easier to identify which change affected the hardware."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/m5stack/M5Core2/blob/67099371d136a8241859d1c4216d6d595ea45054/README.md",
+      "manufacturer": "https://docs.m5stack.com/en/core/Core2"
+    }
+  },
+  "xinyuan-lilygo--t-display-s3-amoled": {
+    "tagline": "Bring up the non-touch LILYGO T-Display-S3 AMOLED with the factory example.",
+    "overview": [
+      "Two boards with almost identical product names can need different display examples. LILYGO limits this checkout to the non-touch AMOLED board. Before debugging the graphics code, confirm the panel type and check whether the board has the additional touch hardware.",
+      "This ESP32-S3 board has two programmable keys. The example exposes a choice between SPI and QSPI, making the display configuration an important part of a reproducible build."
+    ],
+    "features": [
+      {
+        "title": "Factory sketch",
+        "detail": "The example keeps the display interface selection in examples/factory/pins_config.h, close to the pin assignments."
+      },
+      {
+        "title": "USB programming",
+        "detail": "The board uses USB for the upload connection. A separate CDC setting controls whether the sketch prints serial information over USB."
+      },
+      {
+        "title": "Recovery route",
+        "detail": "The README describes manual entry into upload mode and links a firmware test for isolating a bad sketch."
+      }
+    ],
+    "howItWorks": [
+      "The SPI route sends display data over one signal and uses a separate command line. QSPI uses four data lines with a clock and chip select. A change to the bus mode affects how the controller sends pixels, so compare the supplied configurations before copying initialization code from another board."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Non-touch LILYGO T-Display-S3 AMOLED",
+        "USB data cable with access to BOOT and RST"
+      ],
+      "prerequisites": [
+        "Arduino IDE with the ESP32 core and supplied libraries, or the repository’s PlatformIO workflow",
+        "Serial monitor for startup diagnostics"
+      ],
+      "notes": "The Arduino instructions specify core 2.0.3 or newer. Record the exact version that built the factory sketch and keep the repository’s library versions available for comparison."
+    },
+    "setupAndUsage": [
+      "Check the model label and load the factory example with its original pin settings.",
+      "Select the board options in the vendor guide. Enable USB CDC on boot if the sketch needs USB serial output.",
+      "Upload and check the display and both keys before changing the interface.",
+      "If the upload port disappears, hold BOOT, press and release RST, then release BOOT and retry the upload."
+    ],
+    "useCases": [
+      "Test a two-key menu with readable text on a small AMOLED screen.",
+      "Compare display transfer times under two supported bus configurations with identical artwork."
+    ],
+    "alternatives": "The vendor points touch owners to LilyGo-AMOLED-Series. The regular T-Display-S3 uses a different panel, so follow its separate repository when that is the board you have.",
+    "limitations": [
+      "A wider data bus does not guarantee a proportional improvement in application frame rate. Measure drawing and transfer time separately.",
+      "The README explicitly excludes the touch version. Follow its link to the AMOLED series repository for that model."
+    ],
+    "faqs": [
+      {
+        "q": "What is the switch for traditional SPI?",
+        "a": "The pinned README names LCD_USB_QSPI_DREVER in the factory pin header and specifies a value of zero for SPI. Check the spelling in your revision."
+      },
+      {
+        "q": "Why can I upload firmware but see no printed messages?",
+        "a": "USB upload and serial output use different settings. Verify CDC on boot and reopen the port that appears after reset."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED/blob/edd133335c9f7c38d1e9be2d0eb67371f1f6428e/README.md"
+    }
+  },
+  "xinyuan-lilygo--lilygo-lora-series": {
+    "tagline": "Select a LILYGO radio board and map its pins before running a LoRa sketch.",
+    "overview": [
+      "A LILYGO T3-S3 label identifies only part of the radio configuration. The repository lists models built with SX1262, SX1276, SX1278, SX1280 and LR1121 devices, among others. Read the radio marking and check for a power amplifier before choosing an example.",
+      "The examples cover several boards. The sketch’s utilities.h file selects the wiring used to reach the radio, so a wrong selection can look like a failed transceiver."
+    ],
+    "features": [
+      {
+        "title": "Board guides",
+        "detail": "Separate quick starts cover T-Beam, LoRa32 and T3 variants, including models with a temperature-compensated oscillator or an amplifier."
+      },
+      {
+        "title": "Radio examples",
+        "detail": "The LoRa directory includes interrupt-driven receive and transmit sketches and chip-specific two-way examples."
+      },
+      {
+        "title": "Peripheral checks",
+        "detail": "The T-Beam GPS examples provide a separate route for checking the receiver. Some examples specifically require a u-blox module."
+      }
+    ],
+    "howItWorks": [
+      "The board definition maps the host pins to the radio. The selected example then talks to the corresponding transceiver and handles events such as packet reception. A useful diagnostic sequence separates successful hardware initialization from receiving a valid packet and from the application interpreting its contents."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "A documented LILYGO radio board with identified revision, chip and band",
+        "Antenna matched to that band and a compatible second device for a link test"
+      ],
+      "prerequisites": [
+        "Arduino environment and dependencies from the exact board guide",
+        "Local frequency, power and duty-cycle rules for the intended test"
+      ],
+      "notes": "The ArduinoLoRa subdirectory is marked for SX1276 and SX1278. Other radio chips have their own example paths, even when the host board looks similar."
+    },
+    "setupAndUsage": [
+      "Read the board and radio markings and open the corresponding quick start.",
+      "Select the board in the sketch’s utilities.h and confirm the intended pin definitions.",
+      "Fit a suitable antenna and verify legal operating settings before enabling the radio.",
+      "Start with the receive example and check initialization. For a permitted two-device test, match the radio settings at both ends.",
+      "Log packet counts and any resets at a fixed distance before changing antenna position."
+    ],
+    "useCases": [
+      "Verify a replacement radio board in a sensor station.",
+      "Check a T-Beam position receiver independently before including coordinates in a telemetry packet."
+    ],
+    "alternatives": "Use the common receive example to establish basic communication. Select the chip-specific PingPong example when you need to check both directions with two compatible devices.",
+    "limitations": [
+      "A successful packet exchange on the bench does not establish outdoor range or compliance in another region.",
+      "Amplified variants have specific output limits. Read the power guidance for the exact model before enabling the transmitter."
+    ],
+    "faqs": [
+      {
+        "q": "Can I pick an example using only the T3-S3 name?",
+        "a": "Read the transceiver marking too. The example tree has separate targets for several radio chips on that board family."
+      },
+      {
+        "q": "Why does a GPS example fail on a board with a working radio?",
+        "a": "The receiver is a separate peripheral. Check that the board includes the expected GNSS module and that the sketch supports its protocol."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/5f537f1783933eae79723478c80b69d8c1530b99/README.MD"
+    }
+  }
+}

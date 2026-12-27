@@ -1,3 +1,4 @@
+import { PlatformShelf } from "@/components/PlatformShelf";
 import { Features } from "@/components/Features";
 import { Arrow } from "@/components/Arrow";
 import Hero from "@/components/Hero";
@@ -25,6 +26,7 @@ export default function Home() {
           </div>
           <Cards items={all.slice(0, 3)} />
           <div className="pills">
+            <a href="/platforms">Hardware platforms</a>
             <a href="/esp32-projects">
               ESP32 projects · {group("ESP32").length}
             </a>
@@ -34,6 +36,7 @@ export default function Home() {
             <a href="/fab-mcps">MCPs · {group("MCP").length}</a>
           </div>
         </section>
+        <PlatformShelf />
         <Pipeline steps={pipeline} />
         <section id="pillars" className="shelf">
           <div className="shelftop">

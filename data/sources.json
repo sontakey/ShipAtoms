@@ -13557,5 +13557,1186 @@
     "limited": "",
     "video": null,
     "license": "Apache-2.0"
+  },
+  "waveshareteam--esp32-s3-touch-lcd-4.3": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/ESP32-S3-Touch-LCD-4.3",
+    "sha": "a15f116bd50d2ddd22d30c256780596679fcf788",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "examples",
+      "firmware",
+      "hardware"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "waveshareteam--esp32-s3-touch-lcd-1.28": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/ESP32-S3-Touch-LCD-1.28",
+    "sha": "aa5edc3f73ee4c92e4477ab19b713d61474fd2f2",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "docs",
+      "examples",
+      "firmware"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "waveshareteam--pico_epaper_code": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/Pico_ePaper_Code",
+    "sha": "c9bcd84db5adf5f085353649a8a5c31492bc5fb8",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "c",
+      "python"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "waveshareteam--pico_captouch_epaper": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/Pico_CapTouch_ePaper",
+    "sha": "da6878258c0504d8ae1cb8c896a11dacbda29642",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "c",
+      "python"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "waveshareteam--wm8960-audio-hat": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/WM8960-Audio-HAT",
+    "sha": "d4915ac97730e78e43f985dabcf3903e85eb8b0a",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "waveshareteam--it8951-epaper": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/IT8951-ePaper",
+    "sha": "86406933d8f22af9fd3f2152b4958610c054b9a8",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "",
+    "video": null,
+    "license": null
+  },
+  "waveshareteam--ugv_rpi": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/ugv_rpi",
+    "sha": "3ae9f203f61bfaaf123ee376f78247d007880b0c",
+    "language": "Jupyter Notebook",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Dependencies": "requirements.txt"
+    },
+    "folders": [],
+    "limited": "",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "waveshareteam--waveshare_roarm_sdk": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/waveshare_roarm_sdk",
+    "sha": "d9893632aa7f5a9cb283136ab024faf3143ea7db",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Dependencies": "requirements.txt"
+    },
+    "folders": [],
+    "limited": "",
+    "video": null,
+    "license": "AGPL-3.0"
+  },
+  "waveshareteam--esp32-s3-photopainter": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/ESP32-S3-PhotoPainter",
+    "sha": "08e9883be03674ac78965ac3ee614bc80014cb23",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare"
+    ],
+    "files": {},
+    "folders": [
+      "01_Example"
+    ],
+    "limited": "",
+    "video": null,
+    "license": null
+  },
+  "raspberrypi--pico-examples": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "raspberrypi",
+    "org": true,
+    "repo": "raspberrypi/pico-examples",
+    "sha": "0d62f75bafc2c8120d3276c3343d1a9195e909e9",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE.TXT",
+      "Build rules": "CMakeLists.txt"
+    },
+    "folders": [
+      "adc",
+      "blink"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "BSD-3-Clause"
+  },
+  "raspberrypi--pico-sdk": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "raspberrypi",
+    "org": true,
+    "repo": "raspberrypi/pico-sdk",
+    "sha": "079c6f39023649b154152db30f1d781e884879bc",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE.TXT",
+      "Build rules": "CMakeLists.txt"
+    },
+    "folders": [
+      "docs",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "BSD-3-Clause"
+  },
+  "raspberrypi--pico-playground": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "raspberrypi",
+    "org": true,
+    "repo": "raspberrypi/pico-playground",
+    "sha": "6bc667facd6ef3bc948cebaf5e70f96d6691c430",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE.TXT",
+      "Build rules": "CMakeLists.txt"
+    },
+    "folders": [
+      "apps"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "BSD-3-Clause"
+  },
+  "raspberrypi--pico-micropython-examples": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "raspberrypi",
+    "org": true,
+    "repo": "raspberrypi/pico-micropython-examples",
+    "sha": "1dc8d73a08f0e791c7694855cb61a5bfe8537756",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE.txt"
+    },
+    "folders": [
+      "adc",
+      "blink"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "BSD-3-Clause"
+  },
+  "raspberrypi--picamera2": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "raspberrypi",
+    "org": true,
+    "repo": "raspberrypi/picamera2",
+    "sha": "ae3f32ff8c80417f51d7e041dfbc1a71f9ee43d6",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Python package": "pyproject.toml"
+    },
+    "folders": [],
+    "limited": "",
+    "video": null,
+    "license": "BSD-2-Clause"
+  },
+  "raspberrypi--rpicam-apps": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "raspberrypi",
+    "org": true,
+    "repo": "raspberrypi/rpicam-apps",
+    "sha": "17b982d57237f209044b92907896893a10b57a3c",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "license.txt"
+    },
+    "folders": [
+      "apps"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "BSD-2-Clause"
+  },
+  "seeed-studio--seeed_arduino_rounddisplay": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "Seeed-Studio",
+    "org": true,
+    "repo": "Seeed-Studio/Seeed_Arduino_RoundDisplay",
+    "sha": "e811877f5b150981a481c39abd9c7ee0a029cd1c",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Seeed Studio"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "examples",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "seeed-studio--seeed_arduino_lsm6ds3": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "Seeed-Studio",
+    "org": true,
+    "repo": "Seeed-Studio/Seeed_Arduino_LSM6DS3",
+    "sha": "719b33a649bb304dc283cdfa964f704f713a6fa1",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Seeed Studio"
+    ],
+    "files": {
+      "License": "LICENSE.md",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "examples"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "NOASSERTION"
+  },
+  "seeed-studio--seeed_arduino_sscma": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "Seeed-Studio",
+    "org": true,
+    "repo": "Seeed-Studio/Seeed_Arduino_SSCMA",
+    "sha": "65a1b2061e80f1bd3814f688451a66646782fe1f",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Seeed Studio"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "examples",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "seeed-studio--seeed_arduino_groveai": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "Seeed-Studio",
+    "org": true,
+    "repo": "Seeed-Studio/Seeed_Arduino_GroveAI",
+    "sha": "b4ef904dea4bcaf9ac55672a2138388169dce65a",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Seeed Studio"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "examples"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "adafruit--adafruit-gfx-library": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "adafruit",
+    "org": true,
+    "repo": "adafruit/Adafruit-GFX-Library",
+    "sha": "b64896f02d55c56e97f10842d90bf1584d2f235e",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Adafruit"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Build rules": "CMakeLists.txt",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "examples",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "BSD-2-Clause"
+  },
+  "adafruit--adafruit_neopixel": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "adafruit",
+    "org": true,
+    "repo": "adafruit/Adafruit_NeoPixel",
+    "sha": "3a8bb927cfe1106f7c66856b18a5fbd7fedffa45",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Adafruit"
+    ],
+    "files": {
+      "License": "COPYING",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "examples"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "LGPL-3.0"
+  },
+  "adafruit--adafruit_circuitpython_crickit": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "adafruit",
+    "org": true,
+    "repo": "adafruit/Adafruit_CircuitPython_Crickit",
+    "sha": "aa213ba6f897cdeb45ce4e961f44f862e3832c03",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.rst",
+    "mentions": [
+      "Adafruit"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Python package": "pyproject.toml",
+      "Dependencies": "requirements.txt"
+    },
+    "folders": [
+      "docs",
+      "examples"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "adafruit--adafruit_circuitpython_pixel_framebuf": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "adafruit",
+    "org": true,
+    "repo": "adafruit/Adafruit_CircuitPython_Pixel_Framebuf",
+    "sha": "ffd3e8a692676d076a2fa3f725e3a8ea63441139",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.rst",
+    "mentions": [
+      "Adafruit"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Python package": "pyproject.toml",
+      "Dependencies": "requirements.txt"
+    },
+    "folders": [
+      "docs",
+      "examples"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "adafruit--circuitpython": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "adafruit",
+    "org": true,
+    "repo": "adafruit/circuitpython",
+    "sha": "7d57f00ffae18a5b1322410199de5411ee848f19",
+    "language": "C",
+    "archived": false,
+    "readme": "README.rst",
+    "mentions": [
+      "Adafruit"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Python package": "pyproject.toml"
+    },
+    "folders": [
+      "docs",
+      "examples",
+      "ports"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "NOASSERTION"
+  },
+  "arduino--arduinocore-avr": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "arduino",
+    "org": true,
+    "repo": "arduino/ArduinoCore-avr",
+    "sha": "11b9130371e8447920edb65a75706a6c951e51fc",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Arduino"
+    ],
+    "files": {
+      "Board definitions": "boards.txt",
+      "Platform recipes": "platform.txt"
+    },
+    "folders": [
+      "cores",
+      "drivers",
+      "libraries",
+      "variants"
+    ],
+    "limited": "",
+    "video": null,
+    "license": null
+  },
+  "arduino--arduinocore-renesas": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "arduino",
+    "org": true,
+    "repo": "arduino/ArduinoCore-renesas",
+    "sha": "2eb1683185e823d38e43f11c124cab74755863d1",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Arduino"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Board definitions": "boards.txt",
+      "Platform recipes": "platform.txt"
+    },
+    "folders": [
+      "cores",
+      "drivers",
+      "libraries",
+      "variants"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "arduino--arduinocore-mbed": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "arduino",
+    "org": true,
+    "repo": "arduino/ArduinoCore-mbed",
+    "sha": "a7b3f94b985cf08ac0f3bd2932cec2e220f7dcf6",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Arduino"
+    ],
+    "files": {
+      "Board definitions": "boards.txt",
+      "Platform recipes": "platform.txt"
+    },
+    "folders": [
+      "cores",
+      "drivers",
+      "libraries",
+      "variants"
+    ],
+    "limited": "",
+    "video": null,
+    "license": null
+  },
+  "m5stack--m5unified": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "m5stack",
+    "org": true,
+    "repo": "m5stack/M5Unified",
+    "sha": "9aac9ffe76ad186583d9a155dc45bb98e551976c",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Build rules": "CMakeLists.txt",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "docs",
+      "examples",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "m5stack--m5gfx": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "m5stack",
+    "org": true,
+    "repo": "m5stack/M5GFX",
+    "sha": "7b6f7d104c910a924e679af249334c17f8d132c3",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Build rules": "CMakeLists.txt",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "docs",
+      "examples",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "m5stack--m5core2": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "m5stack",
+    "org": true,
+    "repo": "m5stack/M5Core2",
+    "sha": "67099371d136a8241859d1c4216d6d595ea45054",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Arduino library": "library.properties"
+    },
+    "folders": [
+      "examples",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "xinyuan-lilygo--t-display-s3-amoled": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "Xinyuan-LilyGO",
+    "org": true,
+    "repo": "Xinyuan-LilyGO/T-Display-S3-AMOLED",
+    "sha": "edd133335c9f7c38d1e9be2d0eb67371f1f6428e",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "LILYGO"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "examples",
+      "firmware"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "xinyuan-lilygo--lilygo-lora-series": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "Xinyuan-LilyGO",
+    "org": true,
+    "repo": "Xinyuan-LilyGO/LilyGo-LoRa-Series",
+    "sha": "5f537f1783933eae79723478c80b69d8c1530b99",
+    "language": "C",
+    "archived": false,
+    "readme": "README.MD",
+    "mentions": [
+      "LILYGO"
+    ],
+    "files": {},
+    "folders": [
+      "docs",
+      "examples",
+      "firmware",
+      "variants"
+    ],
+    "limited": "",
+    "video": null,
+    "license": null
+  },
+  "mendhak--waveshare-epaper-display": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "mendhak",
+    "org": false,
+    "repo": "mendhak/waveshare-epaper-display",
+    "sha": "e35c17b49c0ce114f95162b7464f6db8a21d141b",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare",
+      "Raspberry Pi",
+      "SPI",
+      "e-paper",
+      "Python"
+    ],
+    "files": {
+      "Setup guide": "docs/getting-started/application-setup.md",
+      "Hardware guide": "docs/getting-started/hardware-setup.md",
+      "Configuration": "config.example.toml",
+      "Dependencies": "requirements.txt",
+      "Launcher": "run.sh",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "templates",
+      "calendar_providers",
+      "weather_providers"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "benroe--rpi-magicmirror-eink": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "BenRoe",
+    "org": false,
+    "repo": "BenRoe/rpi-magicmirror-eink",
+    "sha": "dbeca15b0934ca1dfb0ca76736350ea5e7bc5cd2",
+    "language": "Python",
+    "archived": true,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare",
+      "Raspberry Pi",
+      "e-paper",
+      "Node.js",
+      "Python"
+    ],
+    "files": {
+      "Node package": "package.json",
+      "Capture script": "index.js",
+      "Configuration": "config.js",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "magicmirror-files",
+      "ePaperPython"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "resetreboot--einkpicocalendar": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "resetreboot",
+    "org": false,
+    "repo": "resetreboot/einkpicocalendar",
+    "sha": "d1606e229a831d52d7bc131cc73ddf3c623a3b38",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare",
+      "Raspberry Pi",
+      "Pico",
+      "e-paper",
+      "SPI",
+      "MicroPython"
+    ],
+    "files": {
+      "MicroPython entry point": "main.py",
+      "Calendar logic": "calendar.py",
+      "Display driver": "epaper.py",
+      "Special dates": "holidays.txt",
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "frederik-andersen--micropython-epaperweatherstation": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "frederik-andersen",
+    "org": false,
+    "repo": "frederik-andersen/micropython-ePaperWeatherStation",
+    "sha": "5496cc968eb1b7d76f082251551ec38d554926e9",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare",
+      "Raspberry Pi",
+      "Pico",
+      "e-paper",
+      "Wi-Fi",
+      "MicroPython"
+    ],
+    "files": {
+      "MicroPython entry point": "main.py",
+      "Local settings template": "user_input_example.py",
+      "Forecast client": "datafetcher.py",
+      "Display layout": "screenmanager.py",
+      "Time handling": "timemanager.py",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "flask_api",
+      "lib"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "loiccoyle--tinyticker": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "loiccoyle",
+    "org": false,
+    "repo": "loiccoyle/tinyticker",
+    "sha": "bf73dd9aaebc25b914d5939470d5606dea3cadb7",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare",
+      "Raspberry Pi",
+      "e-paper",
+      "SPI",
+      "Python",
+      "Flask"
+    ],
+    "files": {
+      "Python package": "pyproject.toml",
+      "Node package": "package.json",
+      "Build rules": "Makefile",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "tinyticker",
+      "systemd",
+      "startup_scripts"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "geigeigeist--totem": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "GEIGEIGEIST",
+    "org": false,
+    "repo": "GEIGEIGEIST/TOTEM",
+    "sha": "410e566dd47466c0b69279f0d4b3646998c663d4",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Seeed Studio",
+      "XIAO",
+      "ZMK",
+      "RP2040",
+      "KiCad"
+    ],
+    "files": {
+      "Setup guide": "docs/buildguide.md",
+      "KiCad board": "PCB/totem_0-3/totem_0_3.kicad_pcb",
+      "Schematic": "PCB/totem_0-3/totem_0_3.kicad_sch",
+      "Gerber": "PCB/totem_0-3/totem_0-3_gerbers.zip",
+      "STEP": "case/BLE/STEP/TOTEM_case_ble_bottom_L_V.08.step",
+      "License": "LICENSE.md"
+    },
+    "folders": [
+      "PCB",
+      "case",
+      "firmware"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "CERN-OHL-P-2.0"
+  },
+  "notquiterightx--aonami": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "notquiterightx",
+    "org": false,
+    "repo": "notquiterightx/AONAMI",
+    "sha": "26ed9424865bd4dbfd66a2c94905202231993144",
+    "language": "JavaScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Seeed Studio",
+      "XIAO",
+      "ZMK",
+      "KiCad",
+      "Ergogen"
+    ],
+    "files": {
+      "Setup guide": "docs/buildguide.md",
+      "KiCad board": "ergogen/output/pcbs/aonami.kicad_pcb",
+      "Gerber": "pcbs/aonami05-gerber.zip",
+      "STEP": "case/tenting/step/AONAMI Case.step",
+      "3MF": "case/tenting/3mf/AONAMI Switch Plate.3mf",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "ergogen",
+      "firmware",
+      "case"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "CERN-OHL-S-2.0"
+  },
+  "arduinoenigma--enigmaqrclock": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "arduinoenigma",
+    "org": false,
+    "repo": "arduinoenigma/EnigmaQRClock",
+    "sha": "1a4c3120c17c533490f5d87fd40f50e127de1283",
+    "language": "Arduino",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Arduino",
+      "Seeed Studio",
+      "SPI",
+      "TFT"
+    ],
+    "files": {
+      "Arduino sketch": "EnigmaQRClock.ino",
+      "QR generator": "choofQR.ino",
+      "Serial controls": "SerialMenu.ino",
+      "Windows time utility": "setclock.cmd",
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "smittytone--featherclock": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "smittytone",
+    "org": false,
+    "repo": "smittytone/FeatherClock",
+    "sha": "b9e2a5885f4f6f645e169b2a5640d0be4fa2f9b8",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Adafruit",
+      "Raspberry Pi",
+      "MicroPython",
+      "I2C",
+      "Pico",
+      "ESP32"
+    ],
+    "files": {
+      "ESP32 segment clock": "clock_segment_esp32.py",
+      "ESP32 matrix clock": "clock_matrix_esp32.py",
+      "Pico W clock": "clock_segment_pico_w.py",
+      "Preferences": "prefs.json",
+      "Installer": "install.sh",
+      "License": "LICENSE.md"
+    },
+    "folders": [
+      "archive"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "openstickcommunity--gp2040-ce": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "OpenStickCommunity",
+    "org": true,
+    "repo": "OpenStickCommunity/GP2040-CE",
+    "sha": "6f6a0dd505a500ba49ff2045a6105d1b25466075",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi",
+      "Pico",
+      "RP2040",
+      "RP2350",
+      "USB"
+    ],
+    "files": {
+      "Build rules": "CMakeLists.txt",
+      "Main program": "src/main.cpp",
+      "Pico configuration": "configs/Pico/BoardConfig.h",
+      "Pico 2 configuration": "configs/Pico2/BoardConfig.h",
+      "Pico pin map": "configs/Pico/assets/PinMapping.png",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "configs",
+      "www",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  },
+  "resnbl--yafc": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "resnbl",
+    "org": false,
+    "repo": "resnbl/YAFC",
+    "sha": "72f1f4d31df93b5235e102a19c54028bf318c64b",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.MD",
+    "mentions": [
+      "LILYGO",
+      "TFT_eSPI",
+      "Wi-Fi",
+      "NTP",
+      "LittleFS"
+    ],
+    "files": {
+      "PlatformIO": "platformio.ini",
+      "Clock logic": "src/flipclock.cpp",
+      "Clock configuration": "src/flipclock.h",
+      "Image generator": "flip_digits.py",
+      "Flash partitions": "partitions_16M_app6M_data3M.csv"
+    },
+    "folders": [
+      "data",
+      "src"
+    ],
+    "limited": "",
+    "video": null,
+    "license": null
   }
 }

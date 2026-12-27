@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#24342f"/></pattern></defs>
+<rect width="600" height="320" fill="#080f0e"/><rect width="600" height="320" fill="url(#grid)"/>
+<g transform="translate(300 160) rotate(7)" fill="none" stroke="#c3fa69" stroke-width="2">
+<path d="M-340 0h160M180 0h160M-340 -60h80l30 30h50M180 30h50l30 30h80" opacity=".65"/>
+<rect x="-180" y="-106" width="360" height="212" rx="19" fill="#0b1815"/><circle cx="-156" cy="-75" r="4"/><circle cx="-156" cy="-50" r="4"/><circle cx="-156" cy="-25" r="4"/><circle cx="-156" cy="0" r="4"/><circle cx="-156" cy="25" r="4"/><circle cx="-156" cy="50" r="4"/><circle cx="-156" cy="75" r="4"/><circle cx="156" cy="-75" r="4"/><circle cx="156" cy="-50" r="4"/><circle cx="156" cy="-25" r="4"/><circle cx="156" cy="0" r="4"/><circle cx="156" cy="25" r="4"/><circle cx="156" cy="50" r="4"/><circle cx="156" cy="75" r="4"/>
+<rect x="-124" y="-84" width="248" height="168" rx="11" fill="#070c0b" stroke-opacity=".4"/>
+<path d="M-88 -28l68 -22 18 74 -68 22zM88 -28l-68 -22 -18 74 68 22zM-55 -16l9 35M55 -16l-9 35" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g></svg>

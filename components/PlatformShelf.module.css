@@ -1,0 +1,85 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.item,
+.plan {
+  background: var(--panel);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: block;
+  transition: border-color 0.15s;
+}
+.item img {
+  width: 100%;
+  aspect-ratio: 2.25;
+  object-fit: cover;
+}
+.item div,
+.plan {
+  padding: 20px;
+}
+.grid small {
+  color: var(--green);
+  font-size: 12px;
+}
+.grid h3 {
+  font-size: clamp(22px, 2vw, 31px);
+  margin: 10px 0;
+}
+.grid p {
+  font-size: 15px;
+  color: var(--dim);
+  line-height: 1.4;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--green) 15%, var(--panel)),
+    var(--panel)
+  );
+}
+.plan h3 {
+  font-size: clamp(26px, 2.6vw, 40px);
+}
+.plan svg {
+  display: inline-block;
+}
+.item:hover,
+.plan:hover {
+  border-color: var(--green);
+}
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 550px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+  }
+  .item img {
+    width: 31%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .item div {
+    padding: 12px;
+  }
+  .grid h3 {
+    margin: 4px 0;
+  }
+  .grid p {
+    font-size: 14px;
+  }
+}

@@ -12,6 +12,9 @@ export default function Page() {
       <a className="eyebrow" href="/esp32-projects">
         ← ESP32 projects
       </a>
+      <a className="eyebrow" href="/build-planner">
+        Other hardware platforms →
+      </a>
       <Planner />
       <h2>Explore the example builds</h2>
       <div className="pills">
