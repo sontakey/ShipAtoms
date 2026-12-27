@@ -35,6 +35,8 @@ try {
     ["showcase-desktop", "/showcase", 1440],
     ["showcase-dark", "/showcase", 1440],
     ["showcase-mobile", "/showcase", 390],
+    ["flipper-zero", "/products/flipper-zero", 1440],
+    ["m5dial", "/products/m5stack-m5dial", 1440],
     ["stackchan", "/products/m5stack-stackchan", 1440],
     ["microduck", "/products/pollen-robotics-microduck", 1440],
     ["open-duck-mini", "/products/open-duck-mini", 1440],
@@ -72,8 +74,17 @@ try {
       await page.waitForTimeout(500);
     };
     if (name === "microduck") await ready();
+    if (name.startsWith("showcase"))
+      await page.locator(".hw-tools button").waitFor();
     if (
-      ["open-duck-mini", "reachy-mini", "collection-microduck"].includes(name)
+      [
+        "stackchan",
+        "flipper-zero",
+        "m5dial",
+        "open-duck-mini",
+        "reachy-mini",
+        "collection-microduck",
+      ].includes(name)
     ) {
       const cards = page.locator(".hw-view");
       assert.equal(
@@ -132,6 +143,19 @@ try {
           await canvas.press("ArrowLeft");
           await page.waitForTimeout(1100);
           await canvas.screenshot({ path: dir + "/model-front.png" });
+        } else if (
+          ["m5stack-stackchan", "flipper-zero", "m5stack-m5dial"].includes(
+            e.slug,
+          )
+        ) {
+          await page.locator(".hw-tools button").waitFor();
+          const canvas = page.locator(".hw-stage canvas");
+          assert.ok(
+            (await canvas.getAttribute("aria-label")).startsWith(e.name + " ·"),
+          );
+          await canvas.screenshot({
+            path: dir + "/showcase-" + e.slug + ".png",
+          });
         } else {
           assert.equal(await page.locator(".sa-space canvas").count(), 0);
           await page.locator(".sa-space img").evaluate((img) => img.decode());

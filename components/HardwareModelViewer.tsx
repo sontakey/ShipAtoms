@@ -84,7 +84,7 @@ export default function HardwareModelViewer({
       <div className="hw-tools">
         <a href={model.officialReferenceUrls?.[0]}>
           {ready
-            ? "Official Apache-2.0 mesh · Pollen Robotics"
+            ? `Official ${model.license} mesh · ${model.credit}`
             : "Official product photo"}
         </a>
         {ready && (

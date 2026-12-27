@@ -8,3 +8,18 @@ Exported from Blender to GLB and optimized with Draco and WebP.
 Reachy Mini
 https://github.com/pollen-robotics/reachy-mini-desktop-app/blob/main/src/assets/robot-3d/reachy_mini_viz.glb
 Removed the Icosphere outlier, oriented upright and optimized with Draco and WebP.
+
+StackChan — MIT
+M5Stack M5_Hardware (K151_StackChan Structures CAD, assembled and shaded by ShipAtoms)
+https://github.com/m5stack/M5_Hardware/tree/master/Products/K151_StackChan/Structures
+
+Flipper Zero — GPL-3.0
+Flipper Devices Inc. (flipperzero-3d-models official body CAD, colored by ShipAtoms)
+https://github.com/flipperdevices/flipperzero-3d-models/blob/master/flipper-zero/body-3d/flipper-zero-body-3d.stl
+
+M5Dial — MIT
+M5Stack M5_Hardware (K130_Dial official OBJ CAD, colored by ShipAtoms)
+https://github.com/m5stack/M5_Hardware/tree/master/Products/K130_Dial/Structures
+
+M5Stack MIT notice: M5Stack-MIT.txt
+Flipper license: Flipper-GPL-3.0.txt
