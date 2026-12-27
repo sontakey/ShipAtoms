@@ -153,6 +153,15 @@
   .hardware-catalog table {
     font-size: 12px;
   }
+  .hardware-catalog > table {
+    table-layout: fixed;
+  }
+  .hardware-catalog > table th {
+    width: 34%;
+  }
+  .hardware-catalog > table :is(th, td) {
+    overflow-wrap: anywhere;
+  }
   .hardware-catalog nav {
     margin-bottom: 20px;
   }

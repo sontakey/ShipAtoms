@@ -30,7 +30,10 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
           Category: [p.category],
           Wireless: p.wireless.split(/, |; /),
           Features: ["Display", "Audio", "Camera"].filter(
-            (_, i) => [p.display, p.audio, p.camera][i] !== "unknown",
+            (_, i) =>
+              !/^(unknown|none\b|undocumented|unverified)/i.test(
+                [p.display, p.audio, p.camera][i],
+              ),
           ),
           Framework: p.frameworks,
         },
@@ -153,6 +156,11 @@ export function ProductPage({ p }: { p: Product }) {
             image: base + src,
             description: p.summary,
             url: base + path,
+            additionalProperty: Object.values(specs).map((name, i) => ({
+              "@type": "PropertyValue",
+              name,
+              value: values(p)[i],
+            })),
           },
           {
             "@type": "TechArticle",
@@ -191,6 +199,16 @@ export function ProductPage({ p }: { p: Product }) {
             {p.docsUrl !== p.officialUrl && (
               <a href={p.docsUrl}>Documentation</a>
             )}
+            {p.drawingUrl &&
+              p.drawingUrl !== p.officialUrl &&
+              p.drawingUrl !== p.docsUrl && (
+                <a href={p.drawingUrl}>Dimensions</a>
+              )}
+            {p.schematicUrl && p.schematicUrl !== p.docsUrl && (
+              <a href={p.schematicUrl}>Schematic</a>
+            )}
+            {p.memorySource && <a href={p.memorySource}>Memory reference</a>}
+            {p.setupUrl && <a href={p.setupUrl}>Setup reference</a>}
             <a href={"/products?compare=" + p.slug}>Compare board</a>
           </div>
         </div>
@@ -215,8 +233,8 @@ export function ProductPage({ p }: { p: Product }) {
       </div>
       <h2>Specifications</h2>
       <p>
-        Unknown fields have no confirmed value in this snapshot. Check the
-        revision before ordering.
+        {p.referenceNote ||
+          "Check the model and PCB revision against the linked documentation before wiring."}
       </p>
       <table>
         <tbody>
@@ -315,20 +333,25 @@ export function RepoPage({ s }: { s: Repo }) {
       </table>
       <h2>Using {s.repo.split("/")[1]}</h2>
       <p>{s.usage}</p>
+      {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
       {s.guideSections.length > 0 && (
         <>
-          <h3>In the upstream readme</h3>
+          <h3>Upstream documentation</h3>
           <div className="pills">
             {s.guideSections.map((t) => (
               <a
                 key={t}
                 href={
-                  s.url +
-                  "#" +
-                  t
-                    .toLowerCase()
-                    .replace(/[^a-z0-9_ -]/g, "")
-                    .replaceAll(" ", "-")
+                  t.endsWith(" library metadata")
+                    ? s.url + "/blob/master/library.properties"
+                    : t.endsWith(" overview")
+                      ? s.url + "#readme"
+                      : s.url +
+                        "#" +
+                        t
+                          .toLowerCase()
+                          .replace(/[^a-z0-9_ -]/g, "")
+                          .replaceAll(" ", "-")
                 }
               >
                 {t}
@@ -337,11 +360,6 @@ export function RepoPage({ s }: { s: Repo }) {
           </div>
         </>
       )}
-      <p>
-        For {boards[0].name}, check the upstream instructions for{" "}
-        {boards[0].chip} and any required peripherals. Only flash a binary built
-        for the exact board revision. Host tools run on your computer.
-      </p>
       <Cards
         title="Compatible hardware and host workflows"
         items={boards.map(boardCard)}
@@ -350,9 +368,14 @@ export function RepoPage({ s }: { s: Repo }) {
         title="Related software"
         items={related.slice(0, 4).map(repoCard)}
       />
-      <Links
-        ids={[...new Set(boards.flatMap((b) => b.relatedProjects))].slice(0, 5)}
-      />
+      {boards.length > 0 && (
+        <Links
+          ids={[...new Set(boards.flatMap((b) => b.relatedProjects))].slice(
+            0,
+            5,
+          )}
+        />
+      )}
     </div>
   );
 }

@@ -9,11 +9,124 @@ const boards = load("products"),
 const hashes = new Set(),
   pixels = new Set();
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-assert(boards.length >= 100 && repos.length >= 100);
+assert(boards.length >= 118 && repos.length >= 162);
+const domains = {
+  Espressif: "espressif.com",
+  "Ai-Thinker": "ai-thinker.com",
+  Waveshare: "waveshare.com",
+  "Raspberry Pi": "raspberrypi.com",
+  "Seeed Studio": "seeedstudio.com",
+  Adafruit: "adafruit.com",
+  Arduino: "arduino.cc",
+  M5Stack: "m5stack.com",
+  LILYGO: "lilygo.cc",
+  Pimoroni: "pimoroni.com",
+  "Unexpected Maker": "unexpectedmaker.com",
+  SparkFun: "sparkfun.com",
+  PJRC: "pjrc.com",
+  "Cytron Technologies": "cytron.io",
+  "Flipper Devices": "flipperzero.one",
+  NVIDIA: "nvidia.com",
+  "Orange Pi": "orangepi.org",
+};
+const githubOwners = { Espressif: "espressif", LILYGO: "xinyuan-lilygo" };
+function manufacturer(p) {
+  const url = new URL(p.officialUrl);
+  const domain = domains[p.brand];
+  if (
+    domain &&
+    (url.hostname === domain || url.hostname.endsWith("." + domain))
+  )
+    return true;
+  if (githubOwners[p.brand] && url.hostname === "github.com")
+    return url.pathname
+      .toLowerCase()
+      .startsWith("/" + githubOwners[p.brand] + "/");
+  // This model's original PDF survives in a public archive. Require the precise document.
+  return (
+    p.brand === "Sunton" &&
+    p.slug === "sunton-esp32-2432s028-cheap-yellow-display-cyd" &&
+    p.referenceNote &&
+    p.officialUrl ===
+      "https://raw.githubusercontent.com/witnessmenow/ESP32-Cheap-Yellow-Display/main/OriginalDocumentation/2-Specification/ESP32-2432S028%20Specifications-EN.pdf"
+  );
+}
+function required(row, field) {
+  const value = row[field];
+  assert(
+    typeof value === "string" &&
+      value.trim() &&
+      !/\b(?:unknown|tbd|todo|placeholder)\b|^n\/?a$|^CircuitPython aliases:/i.test(
+        value.trim(),
+      ),
+    row.slug + " " + field,
+  );
+}
+for (const [rows, fields] of [
+  [boards, ["summary", "vibeCodingNotes", "knownGotchas"]],
+  [repos, ["usage"]],
+]) {
+  for (const field of fields) {
+    const seen = new Set();
+    for (const row of rows) {
+      required(row, field);
+      const normalized = row[field].toLowerCase().replace(/\s+/g, " ").trim();
+      assert(!seen.has(normalized), "Duplicate " + field + " on " + row.slug);
+      seen.add(normalized);
+    }
+  }
+}
 for (const rows of [boards, repos])
   assert.equal(new Set(rows.map((r) => r.slug)).size, rows.length);
 assert.equal(readdirSync("public/products").length, boards.length);
 for (const p of boards) {
+  for (const key of [
+    "chip",
+    "cpu",
+    "ram",
+    "flash",
+    "psram",
+    "wireless",
+    "usb",
+    "gpioAndInterfaces",
+    "display",
+    "camera",
+    "audio",
+    "sensors",
+    "powerAndBattery",
+    "dimensions",
+    "variants",
+    "buildTarget",
+    "officialUrl",
+    "docsUrl",
+  ])
+    required(p, key);
+  for (const key of [
+    "officialUrl",
+    "docsUrl",
+    "pinSource",
+    "drawingUrl",
+    "schematicUrl",
+    "memorySource",
+    "setupUrl",
+  ]) {
+    if (!p[key]) continue;
+    const url = new URL(p[key]);
+    assert(
+      ((url.protocol === "https:" ||
+        (url.protocol === "http:" && url.hostname === "www.orangepi.org")) &&
+        url.pathname !== "/") ||
+        (url.href === "https://flipperzero.one/" &&
+          p.brand === "Flipper Devices"),
+      p.slug + " " + key,
+    );
+  }
+  assert(manufacturer(p), p.slug + " manufacturer URL");
+  assert(
+    p.faqs.length &&
+      p.faqs.every((faq) => faq.question.trim() && faq.answer.trim()),
+    p.slug,
+  );
   const file = "public/products/" + p.slug + ".webp",
     bytes = readFileSync(file),
     img = sharp(bytes, { failOn: "warning" }),
@@ -62,7 +175,15 @@ assert.equal(
   repos.length,
 );
 for (const r of repos) {
-  assert(r.compatibleHardware.length);
+  required(r, "description");
+  assert(
+    r.guideSections.length && r.guideSections.every((t) => t.trim()),
+    r.slug,
+  );
+  assert(
+    r.compatibleHardware.length || r.compatibilityNote?.trim(),
+    r.slug + " missing compatibility rationale",
+  );
   for (const id of r.compatibleHardware)
     assert(
       boards.some(

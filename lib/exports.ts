@@ -1,3 +1,11 @@
+import {
+  products,
+  software,
+  productPath,
+  repoPath,
+  specs as productSpecs,
+  values,
+} from "./bench";
 import { guides } from "./platform-guides";
 import { builds } from "./planner/platform-builds";
 import specs from "@/data/board-guides.json";
@@ -48,7 +56,12 @@ export function digest(full: boolean) {
       "/llms-full.txt) — Expanded tables and project records.",
   ];
   for (const k of mapSections) {
-    if (k === "projects" && !full) continue;
+    if (k === "projects" && !full) {
+      lines.push("", "## Software with project guides");
+      for (const repo of software.filter((item) => item.projectSlug))
+        lines.push("- [" + repo.repo + "](" + base + repoPath(repo) + ") · " + repo.description);
+      continue;
+    }
     if (k !== "static") lines.push("", "## " + k[0].toUpperCase() + k.slice(1));
     for (const p of pages.filter((p) => p.section === k)) {
       lines.push(
@@ -61,6 +74,33 @@ export function digest(full: boolean) {
           ") · " +
           p.summary,
       );
+      if (full && p.section === "products") {
+        const board = products.find((item) => productPath(item) === p.href);
+        if (board)
+          lines.push(
+            ...Object.values(productSpecs).map(
+              (name, i) => "- " + name + ": " + values(board)[i],
+            ),
+            board.vibeCodingNotes,
+            board.knownGotchas,
+            ...board.faqs.map((faq) => faq.question + " " + faq.answer),
+            ...new Set(
+              [
+                board.officialUrl,
+                board.docsUrl,
+                board.drawingUrl,
+                board.schematicUrl,
+                board.memorySource,
+                board.setupUrl,
+                board.referenceNote,
+              ].filter((v): v is string => !!v),
+            ),
+          );
+      }
+      if (full && (p.section === "software" || p.section === "projects")) {
+        const repo = software.find((item) => repoPath(item) === p.href);
+        if (repo) lines.push(repo.description, repo.usage, repo.url);
+      }
       const platform = platforms.find((x) => p.href === "/platforms/" + x.slug);
       if (platform) {
         const g = guides[platform.slug];
@@ -222,6 +262,9 @@ export function digest(full: boolean) {
   lines.push(
     "",
     "## Public catalog downloads",
+    ...["products.json", "products.csv", "software.json", "software.csv"].map(
+      (file) => "- [" + file + "](" + base + "/data/" + file + ")",
+    ),
     ...endpoints.map(
       (f) =>
         "- [" + f + "](" + base + "/api/data/" + f + ") · Repository metadata",

@@ -4,7 +4,9 @@ import fs from "node:fs";
 const base = process.env.BASE || "http://127.0.0.1:3479",
   paths = [
     "/products",
-    "/products/espressif-esp32-s3-devkitc-1-n8r8",
+    "/products/espressif-esp32-devkitc-v4-wroom-32e",
+    "/products/waveshare-esp32-s3-touch-amoled-1-75",
+    "/products/nvidia-jetson-orin-nano-super-developer-kit",
     "/software",
     "/software/espressif--esp-idf",
   ];
@@ -70,7 +72,12 @@ try {
         await page
           .getByLabel("Brand", { exact: true })
           .selectOption("Waveshare");
-        assert.equal(await page.locator(".bc-grid article").count(), 19);
+        assert.equal(
+          await page.locator(".bc-grid article").count(),
+          JSON.parse(fs.readFileSync("data/products.json", "utf8")).filter(
+            (b) => b.brand === "Waveshare",
+          ).length,
+        );
         for (let i = 0; i < 4; i++)
           await page.getByText("+ Compare", { exact: true }).first().click();
         await page.reload({ waitUntil: "networkidle" });

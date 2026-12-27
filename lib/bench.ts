@@ -1,8 +1,11 @@
 import products from "@/data/products.json";
-import software from "@/data/software.json";
-export { products, software };
+import repositories from "@/data/software.json";
+export { products };
 export type Product = (typeof products)[number];
-export type Repo = (typeof software)[number];
+export type Repo = Omit<(typeof repositories)[number], "compatibleHardware"> & {
+  compatibleHardware: string[];
+};
+export const software: Repo[] = repositories;
 export const repoPath = (s: Repo) =>
   s.projectSlug ? "/projects/" + s.projectSlug : "/software/" + s.slug;
 export const productPath = (p: Product) => "/products/" + p.slug;
@@ -37,6 +40,7 @@ export const specs = {
   dimensions: "Dimensions",
   frameworks: "Frameworks",
   variants: "Variants",
+  buildTarget: "Build target",
 };
 export function values(p: Product) {
   return Object.keys(specs).map((k) => {
