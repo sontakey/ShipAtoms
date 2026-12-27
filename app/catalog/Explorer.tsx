@@ -1,5 +1,5 @@
 "use client";
-import { sceneFor } from "@/lib/sceneFor";
+import { illustrationFor, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
 import { useState, useEffect } from "react";
@@ -139,7 +139,7 @@ export default function Explorer({
           <div className="uGrid">
             {rows.slice(0, limit).map((x, position) => (
               <a className={x.topic.includes("microduck") ? "uCard duckArt" : "uCard"} key={x.href} href={x.href}>
-                <Scene art={sceneFor(x.href, position)} variant={x.image ? "frame" : "tile"}>
+                <Scene art={x.image ? sceneFor(x.href, position) : illustrationFor(position)} variant={x.image ? "frame" : "tile"}>
                   {x.image && <img width={460} height={250} loading="lazy" src={x.image} alt="" />}
                 </Scene>
                 <small>

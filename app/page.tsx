@@ -121,13 +121,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <img
-              width={1120}
-              height={660}
-              loading="lazy"
-              alt="Phosphor circuit layers"
-              src="/layers.webp"
-            />
+            <Scene art="featured-projects" variant="frame" />
           </div>
           <Cards items={[sitesList[0], sitesList[1], sitesList[5]]} />
         </section>

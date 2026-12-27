@@ -1,3 +1,4 @@
+import scenes from "@/data/scene-files.json";
 import signals from "@/data/trend-signals.json";
 const scores = new Map(signals.github.map((s) => [s.repo, s.score]));
 import { platformsFor } from "./membership";
@@ -49,9 +50,18 @@ export type Card = {
   og?: boolean;
   meta?: string;
 };
+// Only exact board matches. Platform membership alone does not identify a board.
+const projectBoards: Record<string, string> = {
+  "waveshareteam--esp32-s3-touch-lcd-4.3": "waveshare-esp32-s3-touch-lcd-4-3",
+  "waveshareteam--esp32-s3-touch-lcd-1.28": "waveshare-esp32-s3-touch-lcd-1-28",
+  "xinyuan-lilygo--t-display-s3-amoled": "lilygo-t-display-s3-amoled",
+  "m5stack--m5core2": "m5stack-core2",
+};
+
 export function projectCard(p: (typeof projects)[number]): Card {
   const members = platformsFor(p);
   const illustrated = members.some((x) => x.name === p.category);
+  const board = p.robotArt || projectBoards[p.slug];
   const facets = [
     ...members.map((x) => x.name),
     ...p.groups,
@@ -68,11 +78,11 @@ export function projectCard(p: (typeof projects)[number]): Card {
   return {
     name: p.name,
     href: "/projects/" + p.slug,
-    img: p.robotArt ? "/products/"+p.robotArt+".webp" : illustrated
-      ? "/platforms/" + p.slug + ".svg"
-      : visual[p.slug]?.kind === "fallback"
-        ? "/silicon.webp"
-        : "/projects/" + p.slug + ".webp",
+    img: board
+      ? `/products/${board}.webp`
+      : illustrated || visual[p.slug]?.kind === "fallback"
+        ? `/scenes/${scenes["featured-projects"]}-960.webp`
+        : `/projects/${p.slug}.webp`,
     summary: p.summary,
     facets,
     platforms: members.length ? members.map((x) => x.name) : undefined,

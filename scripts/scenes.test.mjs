@@ -141,6 +141,11 @@ try {
     "/newsletter/archive",
     "/research/hwe-bench",
     "/platforms/arduino",
+    "/platforms/waveshare",
+    "/platforms/lilygo",
+    "/projects/waveshareteam--esp32-s3-touch-lcd-4.3",
+    "/projects/waveshareteam--pico_epaper_code",
+    "/catalog?type=software",
     "/blog/agent-native-hardware",
     "/products/espressif-esp32-devkitc-v4-wroom-32e",
     "/software",
@@ -197,12 +202,15 @@ try {
           issues.push("intro sits beside title");
         if (
           document.querySelector(
-            '.pf-grid img[src$=".svg"],.journal-card picture.plate,.journal-lead picture.plate',
+            'img[src^="/platforms/"][src*="--"][src$=".svg"],.studio-split img[src="/layers.webp"],.pf-grid img[src$=".svg"],.journal-card picture.plate,.journal-lead picture.plate',
           )
         )
           issues.push("legacy illustration");
         if (document.querySelector(".rotationGrid article:not(:has(.scene))"))
           issues.push("missing spotlight art");
+        const tiles = [...document.querySelectorAll(".uGrid .scene-tile")];
+        if (tiles.length >= 7 && new Set(tiles.slice(0, 7).map(e => e.dataset.art)).size < 4)
+          issues.push("repetitive catalog scenes");
         return issues;
       });
       errors.push(

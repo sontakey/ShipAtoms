@@ -487,3 +487,27 @@ main .scene-frame > img[src^="/platforms/"][src$=".svg"] {
 .subscribe[data-source] > .scene-backdrop[data-visible]::before {
   opacity: 0.72;
 }
+
+/* Give artwork its own focal point when there is no foreground photo. */
+:is(.uGrid, .bc-grid) .scene-tile {
+  aspect-ratio: 1.95;
+}
+:is(.uGrid, .bc-grid, .cards) :is(.scene-tile, .media:not(:has(img)) .scene-backdrop)[data-visible]::before {
+  background-size: 140% auto;
+  background-position: right bottom;
+  opacity: 1;
+  filter: contrast(1.08) saturate(1.15);
+}
+:root:not([data-theme="dark"]) :is(.uGrid, .bc-grid, .cards)
+  :is(.scene-tile, .media:not(:has(img)) .scene-backdrop):is([data-art="featured-hero"], [data-art="featured-projects"])[data-visible]::before {
+  background-size: 116% auto;
+  background-position: center;
+}
+:root:not([data-theme="dark"]) :is(.uGrid, .bc-grid, .cards)
+  :is(.scene-tile, .media:not(:has(img)) .scene-backdrop)[data-art="software-alt"][data-visible]::before {
+  background-position: left bottom;
+}
+[data-theme="dark"] :is(.uGrid, .bc-grid, .cards) > :nth-child(even)
+  :is(.scene-tile, .media:not(:has(img)) .scene-backdrop)[data-visible]::before {
+  transform: scaleX(-1);
+}

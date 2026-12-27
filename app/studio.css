@@ -590,10 +590,9 @@ html[data-theme] .calculator .fabrows .caution,
 .studio-split {
   padding: 36px;
   align-items: center;
-  background: #080a08;
-  --dim: #b8c4b8;
-  color: #f3f6f3;
-  border: 1px solid #293329;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
   border-radius: 14px;
   margin-bottom: 24px;
 }
@@ -601,10 +600,9 @@ html[data-theme] .calculator .fabrows .caution,
   font-size: clamp(34px, 4vw, 54px);
   margin-bottom: 20px;
 }
-.studio-split img {
-  width: 100%;
-  max-height: 340px;
-  object-fit: contain;
+.studio-split .scene {
+  margin: 0;
+  aspect-ratio: 16 / 9;
 }
 @media (max-width: 1060px) {
   .docs,

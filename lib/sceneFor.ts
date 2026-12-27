@@ -16,3 +16,19 @@ export function sceneFor(key: string, position?: number) {
   if (/blog|guides/.test(key)) return alternate ? "blog-alt" : "blog";
   return alternate ? "projects-alt" : "projects";
 }
+
+// Seven motifs keep neighboring rows staggered across two-, three- and four-column grids.
+const illustrations = [
+  "featured-software", "featured-projects", "collections", "featured-hero",
+  "software-alt", "featured-collections", "research",
+] as const;
+
+export function illustrationFor(position: number) {
+  return illustrations[position % illustrations.length];
+}
+
+// Decorative fallbacks have a static URL for metadata, but Scene selects the
+// active theme and resolution in the page. Never overlay the fallback twice.
+export function foreground(src: string) {
+  return /^\/(scenes\/|(silicon|body|layers|insert)\.webp$)/.test(src) ? "" : src;
+}

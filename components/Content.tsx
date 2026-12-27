@@ -1,5 +1,5 @@
 import { Purchase } from "./Purchase";
-import { sceneFor } from "@/lib/sceneFor";
+import { foreground, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import "./bench.css";
 import { software, products, productPath } from "@/lib/bench";
@@ -654,8 +654,8 @@ export function Project({ slug }: { slug: string }) {
               )}
           </div>
         </div>
-        <Scene variant="frame" eager art={sceneFor(p.name+" "+p.category)}>
-          <Photo priority src={card.img} alt={p.name + " repository preview"} />
+        <Scene variant="frame" eager art={foreground(card.img) ? sceneFor(p.name+" "+p.category) : "featured-projects"}>
+          {foreground(card.img) && <Photo priority src={card.img} alt={p.name + (card.img.startsWith("/products/") ? " board" : " repository preview")} />}
         </Scene>
       </div>
       <aside className="byline">
