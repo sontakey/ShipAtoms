@@ -1689,8 +1689,17 @@ small a {
 .duo a > img.boardpair,
 .media:has(img[src^="/board-"]) {
   display: block;
-  background: white;
+  background: transparent;
   border-radius: 8px;
+}
+img:is([src^="/products/"], [src^="/platforms/"][src$=".webp"], [src^="/board-"]) {
+  box-sizing: border-box;
+  padding: 12px;
+  object-position: center;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 38%));
+}
+[data-theme="light"] img:is([src^="/products/"], [src^="/platforms/"][src$=".webp"], [src^="/board-"]) {
+  filter: drop-shadow(0 1px 1px rgb(20 35 30 / 18%)) drop-shadow(0 4px 5px rgb(20 35 30 / 13%));
 }
 .board-link img {
   width: 100%;

@@ -8,6 +8,8 @@ type Card = {
   text: string;
   slug?: string;
   alt?: string;
+  width?: number;
+  height?: number;
   meta?: string;
 };
 type Entry = Card & {
@@ -30,8 +32,8 @@ export function BenchCard({
           src={"/products/" + i.slug + ".webp"}
           alt={i.alt}
           loading={priority ? "eager" : "lazy"}
-          width="400"
-          height="265"
+          width={i.width}
+          height={i.height}
         />
       )}
       <small>{i.tag}</small>

@@ -56,6 +56,8 @@ export function boardCard(p: Product) {
     text: p.category,
     slug: p.slug,
     alt: p.image.alt,
+    width: p.image.width,
+    height: p.image.height,
   };
 }
 export function repoCard(s: Repo) {

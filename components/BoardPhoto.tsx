@@ -12,7 +12,7 @@ export function BoardPhoto({ name }: { name: string }) {
           width: "100%",
           height: "180px",
           objectFit: "contain",
-          background: "#fff",
+          objectPosition: "center",
           borderRadius: "8px",
           margin: 0,
         }}
@@ -27,7 +27,7 @@ export function BoardPhoto({ name }: { name: string }) {
         <a href={photo.terms} className="underline">
           {photo.license}
         </a>{" "}
-        · Resized for web
+        · Background removed and resized for web
       </figcaption>
     </figure>
   );

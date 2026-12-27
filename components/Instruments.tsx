@@ -255,6 +255,8 @@ function Pinout() {
         <h3>{name}</h3>
         <a className="board-link" href={boards[i].url}>
           <img
+            width={[498, 531, 396][i]}
+            height={[388, 386, 324][i]}
             src={"/board-" + i + ".webp"}
             alt={"Espressif " + name + " board"}
           />

@@ -6,8 +6,11 @@
     "author": "Phiarc",
     "license": "CC BY-SA 4.0",
     "terms": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 595,
-    "height": 510
+    "width": 591,
+    "height": 522,
+    "transparent": true,
+    "cutoutMethod": "rembg_isnet_general_use",
+    "sha256": "c91dd66cf1a137eff6ab2c6214fb9870102d6830903bc449fdf0f7dab7092755"
   },
   "Raspberry Pi 5": {
     "file": "pi5",
@@ -16,8 +19,11 @@
     "author": "SimonWaldherr",
     "license": "CC BY 4.0",
     "terms": "https://creativecommons.org/licenses/by/4.0",
-    "width": 765,
-    "height": 510
+    "width": 620,
+    "height": 411,
+    "transparent": true,
+    "cutoutMethod": "rembg_isnet_general_use",
+    "sha256": "0d18ab5e0f3714c42d7c0ace27623ae8b8937747313b233d818209d40e861cc0"
   },
   "UNO R3": {
     "file": "uno",
@@ -26,8 +32,11 @@
     "author": "HonCode",
     "license": "CC0",
     "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "width": 680,
-    "height": 510
+    "width": 682,
+    "height": 502,
+    "transparent": true,
+    "cutoutMethod": "rembg_isnet_general_use",
+    "sha256": "031d8980a28857e7744b6cee0811d983ac3f1bc5b2dbf71990742e23536c0858"
   },
   "UNO R4 WiFi": {
     "file": "r4wifi",
@@ -36,8 +45,11 @@
     "author": "Arduino",
     "license": "CC BY-SA 3.0",
     "terms": "https://creativecommons.org/licenses/by-sa/3.0",
-    "width": 680,
-    "height": 510
+    "width": 524,
+    "height": 424,
+    "transparent": true,
+    "cutoutMethod": "rembg_isnet_general_use",
+    "sha256": "3193058481200bf99210118f4749bedc06b1fd9e53e7d6c80ce6e308d7502214"
   },
   "UNO R4 Minima": {
     "file": "r4min",
@@ -46,8 +58,11 @@
     "author": "Arduino",
     "license": "CC BY-SA 3.0",
     "terms": "https://creativecommons.org/licenses/by-sa/3.0",
-    "width": 680,
-    "height": 510
+    "width": 526,
+    "height": 423,
+    "transparent": true,
+    "cutoutMethod": "rembg_isnet_general_use",
+    "sha256": "2d5e60484d2633d1a61a07e117538c5b9681cbe2ba64f31081fce0929a66331f"
   },
   "Pico 2": {
     "file": "pico2",
@@ -56,7 +71,10 @@
     "author": "SparkFun Electronics",
     "license": "CC BY 2.0",
     "terms": "https://creativecommons.org/licenses/by/2.0",
-    "width": 510,
-    "height": 510
+    "width": 455,
+    "height": 486,
+    "transparent": true,
+    "cutoutMethod": "rembg_isnet_general_use",
+    "sha256": "9ddb13638e17f44454d85dc69a945cf8508f1b7c3a50e9f28b4fa802d4848b95"
   }
 }
