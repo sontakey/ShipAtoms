@@ -14777,5 +14777,93 @@
     "limited": "",
     "video": null,
     "license": null
+  },
+  "openai--openai-live-esp32": {
+    "features": {
+      "Connectivity": [
+        "Wi-Fi",
+        "WebRTC"
+      ],
+      "Audio": [
+        "Opus"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "openai",
+    "org": true,
+    "repo": "openai/openai-live-esp32",
+    "sha": "4d7aacd963479d09f14b685946e8e4d0c42b8fa2",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "ESP-IDF",
+      "Waveshare",
+      "M5Stack"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Setup guide": "examples/waveshare/README.md"
+    },
+    "folders": [
+      "components",
+      "examples",
+      "docs"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "Apache-2.0",
+    "licenseReview": {
+      "note": "Apache-2.0 covers the original SDK and examples. Preserve NOTICE and dependency credits. Vendor assets retain separate terms and some media components are restricted to Espressif devices. Review each target before redistributing firmware.",
+      "references": {
+        "Third-party notices": "https://github.com/openai/openai-live-esp32/blob/4d7aacd963479d09f14b685946e8e4d0c42b8fa2/THIRD_PARTY_NOTICES.md",
+        "Round board guide": "https://github.com/openai/openai-live-esp32/blob/4d7aacd963479d09f14b685946e8e4d0c42b8fa2/examples/waveshare_round/README.md",
+        "Core integration": "https://github.com/openai/openai-live-esp32/blob/4d7aacd963479d09f14b685946e8e4d0c42b8fa2/docs/core.md"
+      }
+    }
+  },
+  "slvdev--esp32-ai": {
+    "features": {
+      "Inference": [
+        "Per-Layer Embeddings",
+        "4-bit weights"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "slvDev",
+    "org": false,
+    "repo": "slvDev/esp32-ai",
+    "sha": "52ebcbbd905270592c1d415efd1128d04d0fa365",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "Arduino",
+      "Python"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Setup guide": "firmware/esp32_tinystories/README.md"
+    },
+    "folders": [
+      "firmware",
+      "runtime",
+      "research"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT",
+    "licenseReview": {
+      "note": "MIT covers the code. Keep the copyright and permission notice. The MaleCNS v1.0 graph and derived fly data use CC BY 4.0. Credit the source, link the license and describe changes. Check each model release separately.",
+      "references": {
+        "Fly attribution": "https://github.com/slvDev/esp32-ai/blob/52ebcbbd905270592c1d415efd1128d04d0fa365/docs/fly-connectome/ATTRIBUTION.md",
+        "Measurements": "https://github.com/slvDev/esp32-ai/blob/52ebcbbd905270592c1d415efd1128d04d0fa365/RESULTS.md",
+        "Fly firmware": "https://github.com/slvDev/esp32-ai/blob/52ebcbbd905270592c1d415efd1128d04d0fa365/firmware/esp32_fly/README.md"
+      }
+    }
   }
 }

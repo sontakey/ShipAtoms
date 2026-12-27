@@ -707,5 +707,133 @@
     "links": {
       "docs": "https://github.com/resnbl/YAFC/blob/72f1f4d31df93b5235e102a19c54028bf318c64b/README.MD"
     }
+  },
+  "openai--openai-live-esp32": {
+    "tagline": "Stream speech and captions on a Waveshare ESP32-S3. This experimental Live API project is not officially supported by OpenAI.",
+    "overview": [
+      "On the Waveshare 1.8 V2, Live Voice opens inside the Brookesia launcher. Tap Start, speak and watch each side of the conversation appear in a different color. Stop closes the call and opens a usage report.",
+      "The ESP32 handles sound, networking and the screen. OpenAI’s servers generate the reply. This experimental SDK has no official OpenAI support or stability guarantee."
+    ],
+    "features": [
+      {
+        "title": "Portable C library",
+        "detail": "Create and close sessions, mute input and handle events independently of the board drivers."
+      },
+      {
+        "title": "Audio adapter",
+        "detail": "Feed the ESP-IDF adapter 24 kHz signed 16-bit mono samples. It handles Opus encoding and WebRTC transport."
+      },
+      {
+        "title": "Session readout",
+        "detail": "Check voice seconds and reported backend token counts after a call. Missing counts stay unknown."
+      }
+    ],
+    "howItWorks": [
+      "Once Wi-Fi has an IP address, the adapter negotiates a Live session over HTTPS. Encrypted media carries speech while a separate data channel carries events such as transcript updates. The Live and Realtime APIs use different signaling.",
+      "Your application supplies the microphone and speaker callbacks. A screen is optional. The Sonatino headset example shows how to handle a call without one."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 with CO5300, 16 MB flash and 8 MB PSRAM. The round 1.75 uses its own standalone app and needs an external speaker.",
+        "Separate examples cover M5Stack CoreS3 LITE, Sonatino and ESP-Mosaico. StackChan K151 and K151-R use the factory two-servo base for voice-controlled pan and tilt."
+      ],
+      "prerequisites": [
+        "ESP-IDF 5.5.6 with ESP32-S3 tools, its Python environment and a USB data cable for the V2 build.",
+        "2.4 GHz Wi-Fi and an API key with model access. Live calls and delegated requests can incur charges."
+      ],
+      "notes": "Check the display controller before flashing. The original SH8601 board needs different drivers. ESP-Mosaico targets ESP32-S31 with a separate IDF 6.2 preview toolchain."
+    },
+    "setupAndUsage": [
+      "Clone the repository and activate ESP-IDF with export.sh. For the rectangular V2, create private key and Wi-Fi files using the Waveshare guide.",
+      "Run python tools/prepare_voice.py with --key-file and --wifi-file pointing at those files. This patches a cached copy of the launcher. Set LIVE_VOICE_PRIVATE_DIR to the generated private directory.",
+      "Run idf.py build in the cached vendor/waveshare/firmware/brookesia/v2 directory. Confirm the USB port, close serial monitors and back up all 16 MB with esptool.",
+      "From the same build directory use idf.py -p \"$ESPPORT\" -b 921600 flash after setting ESPPORT. The first install needs the full storage image. Wait for Wi-Fi before tapping Start."
+    ],
+    "useCases": [
+      "Prototype a captioned tabletop intercom.",
+      "Compare a screenless headset with a touch-controlled voice client."
+    ],
+    "alternatives": "Choose slvDev/esp32-ai for text generation without a connection. For another voice firmware stack, see 78/xiaozhi-esp32.",
+    "limitations": [
+      "Speech leaves the board. Treat generated headers, binaries and flash backups as credentials and keep them private.",
+      "The launcher plays WAV files only. Live audio uses a separate Opus path."
+    ],
+    "faqs": [
+      {
+        "q": "Can I try the protocol without a board?",
+        "a": "The protocol_smoke example targets QEMU and esp-emu. It cannot validate your microphone or speaker."
+      },
+      {
+        "q": "Can I flash the V2 build on the round screen?",
+        "a": "No. Use tools/prepare_waveshare_round.py and the round guide. The display and audio paths differ."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/openai/openai-live-esp32/blob/4d7aacd963479d09f14b685946e8e4d0c42b8fa2/examples/waveshare/README.md",
+      "video": "https://github.com/user-attachments/assets/06a60f02-aeef-4a53-a377-453e5d0a028e"
+    }
+  },
+  "slvdev--esp32-ai": {
+    "tagline": "Watch an ESP32-S3 write a story over serial with no network connection.",
+    "overview": [
+      "A 14.9 MB model cannot fit in 8 MB of external RAM. Viacheslav Sierbov (slvDev) gets around that limit by changing which weights the chip needs to read for each token.",
+      "The TinyStories demo generates simple fiction. Barista answers espresso questions. A third firmware image runs a simulation built from part of a fruit fly’s nervous system. Only one demo fits at a time. The fly build uses a different partition layout and a 128 by 64 SH1106 I2C OLED."
+    ],
+    "features": [
+      {
+        "title": "Per-Layer Embeddings",
+        "detail": "About 25 million of the 28.9 million stored parameters sit in a lookup table. A token needs only a few rows, roughly 450 bytes."
+      },
+      {
+        "title": "Offline decoding",
+        "detail": "The author reports 9.88 tokens per second end to end and 94.9 ms of computation per token for the combined configuration. Other kernels in RESULTS.md have different timings."
+      },
+      {
+        "title": "Fly escape circuit",
+        "detail": "The author reports 48,311 neurons and 9,462,135 connections. A growing spider activates visual detectors and the demo reads escape neurons to trigger a jump."
+      }
+    ],
+    "howItWorks": [
+      "The four-bit model occupies a custom flash partition starting at 0x110000. At boot the firmware stages the shared embedding and output weights in PSRAM. The inner loop can then reuse those weights while fetching selected rows from flash.",
+      "The fly build follows connections in a compressed MaleCNS graph instead of predicting tokens. The selected circuit fits where the full graph would exceed the available flash."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "ESP32-S3 N16R8 with 512 KB SRAM, 8 MB octal PSRAM and 16 MB flash."
+      ],
+      "prerequisites": [
+        "USB data connection, Arduino CLI with the ESP32 core, esptool, a host C compiler, Python 3 and uv.",
+        "Network access for the initial artifact download and any uncached build tools. Generation itself runs offline."
+      ],
+      "notes": "The deployment script selects 240 MHz, QIO flash, OPI PSRAM and a custom partition scheme. An 8 MB flash variant cannot hold this model."
+    },
+    "setupAndUsage": [
+      "Clone the repository. From its root run scripts/fetch_model.sh tinystories to verify artifact sizes and SHA-256 hashes before installation.",
+      "Back up the board. Set PORT to its serial device and run scripts/deploy.sh tinystories. The script generates tokenizer headers, checks the host implementation and compiles before writing the model and firmware.",
+      "Open the serial monitor at 115200 baud. Compare the boot fingerprint with the deployment output before trusting generated text. Investigate any allocation failure before timing a run.",
+      "To change demos, substitute barista or fly in both commands. Deploying replaces the previous model."
+    ],
+    "useCases": [
+      "Measure token latency with the board disconnected from Wi-Fi.",
+      "Compare a learned story generator with a neural circuit simulation on the same memory budget."
+    ],
+    "alternatives": "Use openai/openai-live-esp32 for cloud voice conversations with a microphone and speaker. The local TinyStories model is better suited to short writing experiments.",
+    "limitations": [
+      "TinyStories has limited vocabulary and factual knowledge. Its speed is an author measurement for one build, not a board-wide benchmark.",
+      "The fly demo simulates a selected circuit with a defined threshold. It does not reproduce a whole animal."
+    ],
+    "faqs": [
+      {
+        "q": "Does the model need a server?",
+        "a": "Only preparation needs downloads. The board reads local weights during generation."
+      },
+      {
+        "q": "Can all three demos stay installed?",
+        "a": "No. Each deployment replaces the previous demo. Keep the verified artifacts on the host to switch back."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/slvDev/esp32-ai/blob/52ebcbbd905270592c1d415efd1128d04d0fa365/firmware/esp32_tinystories/README.md"
+    }
   }
 }

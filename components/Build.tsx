@@ -1,5 +1,5 @@
 import { Purchase } from "./Purchase";
-import { software, products, productPath } from "@/lib/bench";
+import { sdkByProject, software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
 import { profiles } from "@/lib/profiles";
 import { RichProfile } from "./RichProfile";
@@ -355,6 +355,11 @@ export function Build({ p }: { p: Project }) {
           {repo.compatibilityNote && <p>{repo.compatibilityNote}</p>}
           <div className="pills">
             <a href={repo.url + "#readme"}>Upstream README</a>
+            {sdkByProject[p.slug] && (
+              <a href={"/software/" + sdkByProject[p.slug]}>
+                <Icon kind="docs" /> {software.find((s) => s.slug === sdkByProject[p.slug])?.repo}
+              </a>
+            )}
             {boards.map((board) => (
               <a key={board.slug} href={productPath(board)}>
                 {board.name}

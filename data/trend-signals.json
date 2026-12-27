@@ -359,6 +359,15 @@
       "recent": true
     },
     {
+      "repo": "openai/openai-live-esp32",
+      "url": "https://github.com/openai/openai-live-esp32",
+      "stars": 1053,
+      "pushed": "2026-12-27",
+      "score": 58,
+      "recent": true,
+      "checked": "2026-12-27"
+    },
+    {
       "repo": "ExpressLRS/ExpressLRS",
       "url": "https://github.com/ExpressLRS/ExpressLRS",
       "stars": 5616,
@@ -1341,6 +1350,15 @@
       "pushed": "2026-12-21",
       "score": 37,
       "recent": true
+    },
+    {
+      "repo": "slvDev/esp32-ai",
+      "url": "https://github.com/slvDev/esp32-ai",
+      "stars": 4800,
+      "pushed": "2026-09-23",
+      "score": 36,
+      "recent": false,
+      "checked": "2026-12-27"
     },
     {
       "repo": "witnessmenow/ESP32-Cheap-Yellow-Display",
