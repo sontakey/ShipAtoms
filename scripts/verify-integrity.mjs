@@ -44,6 +44,17 @@ export function verify(
     modules = new Set(),
     assets = new Set(),
     slugs = new Set();
+  for (const slug of [
+    "open-duck-mini",
+    "flipper-zero",
+    "m5stack-m5dial",
+    "seeed-studio-xiao-esp32s3-sense",
+  ]) {
+    if (registry.some((m) => m.slug === slug) ||
+        file(`public/models/showcase/${slug}.glb`) ||
+        !file(`public/products/${slug}.webp`))
+      errors.push(slug + ": official photo required, model withdrawn");
+  }
   for (const m of registry) {
     const error = (msg) => errors.push(m.slug + ": " + msg);
     if (

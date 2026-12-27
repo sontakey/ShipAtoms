@@ -323,7 +323,14 @@ href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware project
 export const index = new Map(pages.map((x) => [x.href, x]));
 export function pageInfo(path: string) {
   const p = index.get(path)!;
+  const photo = [
+    "/products/open-duck-mini",
+    "/products/flipper-zero",
+    "/products/m5stack-m5dial",
+    "/products/seeed-studio-xiao-esp32s3-sense",
+  ].includes(path) ? base + path + ".webp" : undefined;
   return {
+    ...(photo && { twitter: { card: "summary_large_image" as const, images: [photo] } }),
     title:
       (path.startsWith("/projects/")
         ? projects.find((x) => "/projects/" + x.slug === path)?.repo
@@ -335,7 +342,7 @@ export function pageInfo(path: string) {
       description: p.summary.slice(0, 185),
       url: base + path,
       images: [
-        { url: base + "/opengraph-image.png", width: 1200, height: 630 },
+        photo ? { url: photo, alt: p.name } : { url: base + "/opengraph-image.png", width: 1200, height: 630 },
       ],
     },
     robots: !p.summary ? { index: false } : undefined,

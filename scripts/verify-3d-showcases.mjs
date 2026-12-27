@@ -5,12 +5,10 @@ import { mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { setTimeout as wait } from "node:timers/promises";
 import { exhibits } from "../lib/showcases.ts";
+const photos = ["open-duck-mini", "flipper-zero", "m5stack-m5dial", "seeed-studio-xiao-esp32s3-sense"];
 const hardware = [
   "m5stack-stackchan",
-  "flipper-zero",
-  "m5stack-m5dial",
   "nvidia-jetson-orin-nano-super-developer-kit",
-  "seeed-studio-xiao-esp32s3-sense",
   "espressif-esp32-s3-box-3",
 ];
 const dir = "verification-shots";
@@ -43,12 +41,10 @@ try {
     ["showcase-desktop", "/showcase", 1440],
     ["showcase-dark", "/showcase", 1440],
     ["showcase-mobile", "/showcase", 390],
-    ["flipper-zero", "/products/flipper-zero", 1440],
-    ["m5dial", "/products/m5stack-m5dial", 1440],
+    ...photos.map((slug) => [slug, "/products/" + slug, 1440]),
     ["stackchan", "/products/m5stack-stackchan", 1440],
-    ...hardware.slice(3).map((slug) => [slug, "/products/" + slug, 1440]),
+    ...hardware.slice(1).map((slug) => [slug, "/products/" + slug, 1440]),
     ["microduck", "/products/pollen-robotics-microduck", 1440],
-    ["open-duck-mini", "/products/open-duck-mini", 1440],
     ["reachy-mini", "/products/pollen-robotics-reachy-mini", 1440],
     ["collection-microduck", "/collections/microduck", 1440],
   ]) {
@@ -82,6 +78,10 @@ try {
       );
       await page.waitForTimeout(500);
     };
+    if (photos.includes(name)) {
+      assert.equal(await page.locator(".hw-view").count(), 0);
+      await page.locator(`img[src="/products/${name}.webp"]`).first().evaluate((img) => img.decode());
+    }
     if (name === "microduck") await ready();
     if (name.startsWith("showcase"))
       await page.locator(".hw-tools button").waitFor();
@@ -89,18 +89,18 @@ try {
       [
         ...hardware,
         "stackchan",
-        "flipper-zero",
-        "m5dial",
-        "open-duck-mini",
         "reachy-mini",
         "collection-microduck",
       ].includes(name)
     ) {
+      if (name === "collection-microduck") {
+        assert.equal(await page.locator(".mdRobot").count(), 3);
+        for (const slug of ["open-duck-mini", "xgo-duck"])
+          await page.locator(`.mdRobot img[src="/products/${slug}.webp"]`).evaluate((img) => img.decode());
+        await page.locator('.mdRobot:has(a[href="/products/pollen-robotics-reachy-mini"]) .hw-view').waitFor();
+      }
       const cards = page.locator(".hw-view");
-      assert.equal(
-        await cards.count(),
-        name === "collection-microduck" ? 3 : 1,
-      );
+      assert.equal(await cards.count(), 1);
       for (const card of await cards.all()) {
         await card.scrollIntoViewIfNeeded();
         const reset = card.getByRole("button", { name: "Reset view" });

@@ -6,6 +6,8 @@ ShipAtoms teaches hardware hacking. Lead with guides, resources, specifications,
 
 Use an official open-source mesh with license and attribution or a verified state-of-the-art 3D model. Compare every real product side by side with official references from at least two angles. Save the reference under docs/model-verification and record source URLs, attribution, license, asset and reference SHA-256 hashes, date, angles and notes in data/3d-models-registry.json. Repeat review when assets change. Register abstract brand illustrations separately. Never ship speculative procedural product geometry or unverified AI-generated product photos. Use a verified official product photo when an accurate model is unavailable. Label photos as official hardware references.
 
+Before publishing any new or changed 3D product model, save and visually inspect a side-by-side image of the actual rendered live-style page at its default viewing angle and the official product photo. Check logos, screen graphics, colors, geometry and framing. Also inspect front, three-quarter, side and back views. If any detail is inaccurate, use the official photo and keep the model out of public serving.
+
 Use light mode by default and support dark mode. No emojis in copy, UI or docs.
 
 Before pushing, run npm run verify:integrity, npm run check, npm test, npm run build and npm run unicode. The integrity gate must pass on every build. Visual comparison remains a human review step.

@@ -1,3 +1,4 @@
+import { hardwareModel, showPhotoCaption } from "../lib/hardwareModels";
 import test from "node:test";
 import assert from "node:assert/strict";
 import registry from "../data/3d-models-registry.json";
@@ -54,11 +55,9 @@ test("rejects shopping language, navigation and nested prices", () => {
   assert.deepEqual(shoppingErrors("<a>Read guide</a><p>Budget $130</p>"), []);
 });
 
-import { showPhotoCaption } from "../lib/hardwareModels";
-
-test("photo captions stay on static products and off all nine model pages", () => {
+test("photo captions stay on static products and off all five model pages", () => {
   const products = registry.filter((m) => m.kind === "product");
-  assert.equal(products.length, 9);
+  assert.equal(products.length, 5);
   for (const model of products) assert.equal(showPhotoCaption(model.slug), false);
   for (const slug of [
     "raspberry-pi-pico-2-w",
@@ -93,5 +92,20 @@ test("rejects substitute disclosures in either provenance text", () => {
       else model.verification!.comparisonNotes = phrase;
       assert.match(verify(broken).join("\n"), /variant mismatch/);
     }
+  }
+});
+
+test("withdrawn hardware stays on credited official photos", () => {
+  for (const slug of [
+    "open-duck-mini",
+    "flipper-zero",
+    "m5stack-m5dial",
+    "seeed-studio-xiao-esp32s3-sense",
+  ]) {
+    assert.equal(hardwareModel(slug), undefined);
+    assert.equal(showPhotoCaption(slug), true);
+    assert.ok(verify([...registry, { ...registry[0], slug }]).includes(
+      slug + ": official photo required, model withdrawn",
+    ));
   }
 });

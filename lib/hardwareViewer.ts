@@ -4,10 +4,7 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
 // Opening yaw, pitch and fraction of the viewport available to the bounds.
 const framing: Record<string, [number, number, number]> = {
-  "/models/showcase/flipper-zero.glb": [24, 16, 0.92],
   "/models/showcase/espressif-esp32-s3-box-3.glb": [28, 17, 0.9],
-  "/models/showcase/m5stack-m5dial.glb": [26, 19, 0.94],
-  "/models/showcase/seeed-studio-xiao-esp32s3-sense.glb": [31, 23, 0.93],
 };
 
 export function mount(
