@@ -505,8 +505,7 @@
     display: block;
   }
   .makers .mapTitle p {
-    /* Avoid a font swap rewrapping the narrow intro and moving the entire map. */
-    font-family: system-ui, sans-serif;
+    text-wrap: balance;
     font-size: 16px;
     margin-top: 12px;
   }
@@ -514,6 +513,7 @@
     flex-basis: 100%;
   }
   .mapControls output {
+    line-height: 1.25;
     padding: 0;
   }
   .fieldChips {
@@ -548,5 +548,12 @@
   }
   .inspector {
     height: 400px;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Keep both Switzer and its metric-adjusted fallback on three balanced lines. */
+  .makers .mapTitle p {
+    max-inline-size: 21em;
   }
 }
