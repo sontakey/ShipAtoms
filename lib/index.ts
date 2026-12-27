@@ -1,3 +1,4 @@
+import { logPages } from "./build-logs";
 import {issues,issuePath} from "./newsletter/issues";
 import trendData from "@/data/trends.json";
 import { hardwarePages, softwarePages } from "./bench";
@@ -11,6 +12,7 @@ import { all, group, projects, sitesList, tools } from "./catalog";
 import catalog from "@/data/catalog.json";
 export const base = "https://shipatoms.com";
 export const sections: Record<string, [string, string]> = {
+  "build-logs": ["Build logs", "Each week we try a popular project, time the steps and record what broke. Use the test type to see how far we got before you start."],
   authors: [
     "Author Map",
     "Explore GitHub owners, their hardware projects and the components and tools they share.",
@@ -137,6 +139,7 @@ export const pageSize = 60;
 import {catalogPages} from "./unified"
 export const pages = [
  ...catalogPages,
+ ...logPages,
   {
     name: "AI hardware trends",
     href: "/trends",
@@ -170,6 +173,18 @@ export const pages = [
     summary:
       "Find an official installer for your board, check Web Serial support and plan your first build.",
     section: "hacker-tools",
+  },
+  {
+    name: "Interactive hardware lessons", href: "/lessons", section: "lessons",
+    summary: "Move a robot joint or draw a face for an LCD. Each lesson pairs a verified 3D model with a small project you can save.",
+  },
+  {
+    name: "Microduck motion lab", href: "/lessons/microduck", section: "lessons",
+    summary: "Trace the path from hip to ankle, change one servo angle and build a walking sequence.",
+  },
+  {
+    name: "StackChan expression lab", href: "/lessons/stackchan", section: "lessons",
+    summary: "Give StackChan a sideways glance, compare the LCD with the 3D display and export your face as an Arduino sketch.",
   },
   {
     name: "Hardware studio",

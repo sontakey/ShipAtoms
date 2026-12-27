@@ -178,6 +178,8 @@ export default function Page() {
         ]}
       />
       <Hero />
+      <a href="/build-finder?device=pollen-robotics-microduck">Find Microduck projects and software</a>
+      <a href="/lessons/microduck">Inspect all 14 joints and program a gait</a>
       <p>
         3D model and kinematics by <a href={repo}>Pollen Robotics</a> ·{" "}
         <a href={space + "simulator"}>Microduck Simulator</a> ·{" "}
@@ -421,6 +423,7 @@ export default function Page() {
       <section id="faq">
         <small>06 / Field notes</small>
         <SectionHeading>Before you start</SectionHeading>
+        <a href="/projects/pollen-robotics--microduck#build-logs">Read Microduck build logs</a>
         {faq.map(([q, a]) => (
           <details key={q}>
             <summary>{q}</summary>

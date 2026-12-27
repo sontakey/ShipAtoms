@@ -11,6 +11,7 @@ export function mount(
   canvas: HTMLCanvasElement,
   url: string,
   ready: () => void,
+  display?: HTMLCanvasElement | null,
 ) {
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -26,7 +27,9 @@ export function mount(
   key.position.set(4, 6, 5);
   rim.position.set(-3, 4, -4);
   scene.add(new T.HemisphereLight(0xffffff, 0xbccbd5, 2), key, rim);
-  const [azimuth, elevation, fill] = framing[url] ?? [32, 22, 0.89];
+  const [azimuth, elevation, fill] = display
+    ? [12, 8, 0.96]
+    : (framing[url] ?? [32, 22, 0.89]);
   const openingYaw = T.MathUtils.degToRad(azimuth),
     openingPitch = T.MathUtils.degToRad(elevation),
     corners: T.Vector3[] = [],
@@ -84,11 +87,39 @@ export function mount(
       }
     });
   }
+  let refresh: (() => void) | undefined;
   new GLTFLoader()
     .setDRACOLoader(draco)
     .loadAsync(url)
     .then(({ scene: root }) => {
       if (dead) return dispose(root);
+      if (display)
+        root.traverse((obj) => {
+          if (!(obj instanceof T.Mesh) || obj.material.name !== "StackChanFace")
+            return;
+          // The original square texture includes the bezel and button below the LCD.
+          const original = obj.material.map as T.Texture;
+          const surface = document.createElement("canvas");
+          surface.width = surface.height = 640;
+          const ctx = surface.getContext("2d")!;
+          ctx.drawImage(original.image as CanvasImageSource, 0, 0, 640, 640);
+          const texture = new T.CanvasTexture(surface);
+          texture.flipY = original.flipY;
+          texture.colorSpace = T.SRGBColorSpace;
+          original.dispose();
+          obj.material.dispose();
+          obj.material = new T.MeshBasicMaterial({
+            map: texture,
+            toneMapped: false,
+          });
+          refresh = () => {
+            ctx.drawImage(display, 54, 85, 533, 413);
+            texture.needsUpdate = true;
+            draw();
+          };
+          display.addEventListener("paint", refresh);
+          refresh();
+        });
       const box = new T.Box3().setFromObject(root, true);
       const bounds = box.getBoundingSphere(new T.Sphere());
       for (const x of [box.min.x, box.max.x])
@@ -131,6 +162,7 @@ export function mount(
     },
     dispose() {
       dead = true;
+      if (refresh) display?.removeEventListener("paint", refresh);
       resize.disconnect();
       cancelAnimationFrame(frame);
       dispose(scene);

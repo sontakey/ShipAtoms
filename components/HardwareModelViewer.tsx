@@ -6,9 +6,11 @@ export default function HardwareModelViewer({
   slug,
   compact = false,
   photoCredit,
+  display,
 }: {
   slug: string;
   compact?: boolean;
+  display?: React.RefObject<HTMLCanvasElement | null>;
   photoCredit?: React.ReactNode;
 }) {
   const model = hardwareModel(slug);
@@ -29,8 +31,11 @@ export default function HardwareModelViewer({
         import("@/lib/hardwareViewer")
           .then(({ mount }) => {
             if (!dead)
-              controls.current = mount(canvas, model.assetPath!.slice(6), () =>
-                setReady(true),
+              controls.current = mount(
+                canvas,
+                model.assetPath!.slice(6),
+                () => setReady(true),
+                display?.current,
               );
           })
           .catch(() => setReady(false));
@@ -44,7 +49,7 @@ export default function HardwareModelViewer({
       controls.current?.dispose();
       controls.current = null;
     };
-  }, [model]);
+  }, [model, display]);
   if (!model) return null;
   return (
     <div className={"hw-view" + (compact ? " hw-small" : "")}>

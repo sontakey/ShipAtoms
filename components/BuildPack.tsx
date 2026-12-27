@@ -55,6 +55,11 @@ export function BuildPack({ slug }: { slug: string }) {
           <a href={url} download={slug + "-build-pack.md"}>
             Download .md
           </a>
+          {slug === "pollen-robotics--microduck" && (
+            <a href="/software/pollen-robotics--microduck_rl#build-pack">
+              Microduck RL pack
+            </a>
+          )}
           <a href="/build-packs">All build packs</a>
         </div>
         <PackPreview url={url} />

@@ -16,22 +16,7 @@ function place(o: T.Object3D, { pos, quat: [w, x, y, z] }: Transform) {
   o.position.set(...pos);
   o.quaternion.set(x, y, z, w);
 }
-const stand: Record<string, number> = {
-  left_hip_yaw: 0,
-  left_hip_roll: -Math.PI / 36,
-  left_hip_pitch: -0.457924,
-  left_knee: -0.00494,
-  left_ankle: 0.452984,
-  neck_pitch: Math.PI / 9,
-  head_pitch: Math.PI / 9,
-  head_yaw: 0,
-  head_roll: 0,
-  right_hip_yaw: 0,
-  right_hip_roll: Math.PI / 36,
-  right_hip_pitch: 0.457924,
-  right_knee: 0.00494,
-  right_ankle: -0.452984,
-};
+import { stand } from "../lessons/microduck/motion";
 async function load() {
   const dir = "/models/microduck/";
   const [glb, k] = await Promise.all([
@@ -60,6 +45,11 @@ let data: ReturnType<typeof load> | undefined;
 export async function mount(
   canvas: HTMLCanvasElement,
   state: { color: string; pose: number },
+  lesson?: {
+    selected: string;
+    sample: (now: number) => Record<string, number>;
+    pick: (name: string) => void;
+  },
 ) {
   const { shapes, bodies } = await (data ??= load().catch((e) => {
     data = undefined;
@@ -83,6 +73,7 @@ export async function mount(
         base = group.quaternion.clone(),
         rot = new T.Quaternion(),
         dir = new T.Vector3(...axis).normalize();
+      group.userData.joint = name;
       joints.push((pose, blend) =>
         group.quaternion.slerp(
           rot
@@ -185,6 +176,41 @@ export async function mount(
     },
     opt,
   );
+  const marker = lesson ? document.createElement("span") : null;
+  const pivot = new T.Vector3();
+  if (lesson && marker) {
+    marker.className = "joint-marker";
+    canvas.after(marker);
+    let downX = 0,
+      downY = 0;
+    canvas.addEventListener(
+      "pointerdown",
+      (e) => {
+        downX = e.clientX;
+        downY = e.clientY;
+      },
+      opt,
+    );
+    canvas.addEventListener(
+      "pointerup",
+      (e) => {
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return;
+        const rect = canvas.getBoundingClientRect(),
+          ray = new T.Raycaster();
+        ray.setFromCamera(
+          new T.Vector2(
+            (2 * (e.clientX - rect.left)) / rect.width - 1,
+            1 - (2 * (e.clientY - rect.top)) / rect.height,
+          ),
+          camera,
+        );
+        const hit = ray.intersectObject(root)[0];
+        if (hit?.object.parent?.userData.joint)
+          lesson.pick(hit.object.parent.userData.joint);
+      },
+      opt,
+    );
+  }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const floor = new T.Box3();
   renderer.setAnimationLoop((now) => {
@@ -209,39 +235,44 @@ export async function mount(
         m.metalness = s.metalness;
       });
     }
-    const mode = state.pose;
-    if (mode !== previous) {
-      previous = mode;
-      start = now;
-      if (mode < 0) {
-        orbit = 0.64;
-        x = y = 0;
+    if (lesson && marker) {
+      const pose = lesson.sample(now);
+      joints.forEach((f) => f(pose, 1));
+    } else {
+      const mode = state.pose;
+      if (mode !== previous) {
+        previous = mode;
+        start = now;
+        if (mode < 0) {
+          orbit = 0.64;
+          x = y = 0;
+        }
       }
+      const t = (now - start) * 0.003,
+        w = mode === 0 && !reduced.matches ? Math.sin(t) : 0,
+        cycle = (1 - Math.cos(t)) / 2,
+        sit = mode === 1 ? cycle : 0,
+        kick = mode === 3 ? cycle ** 3 : 0,
+        peck = mode === 4 ? cycle ** 2 : 0;
+      const p = { ...stand };
+      p.head_yaw =
+        x * Math.cos(angle) * 1.4 + (mode === 2 ? Math.sin(t) * 0.95 : 0);
+      p.head_roll = 0.12 * w - 0.22 * x;
+      p.neck_pitch += 0.15 * y - 0.7 * peck;
+      p.head_pitch += 0.45 * y + 0.55 * peck;
+      for (const side of ["left", "right"]) {
+        const sign = side === "left" ? 1 : -1,
+          step = Math.max(0, w * sign),
+          lift = side === "left" ? kick : 0;
+        const bend = 0.48 * sit + 0.11 * step + 0.18 * peck;
+        p[side + "_hip_yaw"] += sign * 0.07 * w;
+        p[side + "_hip_roll"] += 0.08 * w;
+        p[side + "_hip_pitch"] += sign * (bend - 0.8 * lift);
+        p[side + "_knee"] += sign * 2 * bend;
+        p[side + "_ankle"] += sign * (bend + 0.25 * lift);
+      }
+      joints.forEach((f) => f(p, blend));
     }
-    const t = (now - start) * 0.003,
-      w = mode === 0 && !reduced.matches ? Math.sin(t) : 0,
-      cycle = (1 - Math.cos(t)) / 2,
-      sit = mode === 1 ? cycle : 0,
-      kick = mode === 3 ? cycle ** 3 : 0,
-      peck = mode === 4 ? cycle ** 2 : 0;
-    const p = { ...stand };
-    p.head_yaw =
-      x * Math.cos(angle) * 1.4 + (mode === 2 ? Math.sin(t) * 0.95 : 0);
-    p.head_roll = 0.12 * w - 0.22 * x;
-    p.neck_pitch += 0.15 * y - 0.7 * peck;
-    p.head_pitch += 0.45 * y + 0.55 * peck;
-    for (const side of ["left", "right"]) {
-      const sign = side === "left" ? 1 : -1,
-        step = Math.max(0, w * sign),
-        lift = side === "left" ? kick : 0;
-      const bend = 0.48 * sit + 0.11 * step + 0.18 * peck;
-      p[side + "_hip_yaw"] += sign * 0.07 * w;
-      p[side + "_hip_roll"] += 0.08 * w;
-      p[side + "_hip_pitch"] += sign * (bend - 0.8 * lift);
-      p[side + "_knee"] += sign * 2 * bend;
-      p[side + "_ankle"] += sign * (bend + 0.25 * lift);
-    }
-    joints.forEach((f) => f(p, blend));
     root.position.y = 0;
     root.updateMatrixWorld();
     floor.makeEmpty();
@@ -259,12 +290,23 @@ export async function mount(
       .add(center);
     camera.lookAt(center);
     renderer.render(scene, camera);
+    if (lesson && marker) {
+      for (const group of groups.values())
+        if (group.userData.joint === lesson.selected) {
+          group.getWorldPosition(pivot).project(camera);
+          marker.style.left =
+            canvas.offsetLeft + ((1 + pivot.x) * canvas.clientWidth) / 2 + "px";
+          marker.style.top =
+            canvas.offsetTop + ((1 - pivot.y) * canvas.clientHeight) / 2 + "px";
+        }
+    }
   });
   return () => {
     events.abort();
     resize.disconnect();
     renderer.setAnimationLoop(null);
     materials.forEach((m) => m.dispose());
+    marker?.remove();
     renderer.dispose();
   };
 }

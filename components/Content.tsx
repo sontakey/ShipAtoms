@@ -1,4 +1,6 @@
 import { BuildPack } from "./BuildPack";
+import { BuildLogs } from "./BuildLogs";
+import { logs } from "@/lib/build-logs";
 import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
 import { Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
 import { Purchase } from "./Purchase";
@@ -47,7 +49,7 @@ export function Intro({ path, kind }: { path: string; kind?: string }) {
   const section = path.split("/")[1];
   return (
     <div className="intro">
-      {path === "/build-packs" ? <Breadcrumb>Build packs</Breadcrumb> : path === "/build-finder" ? <Breadcrumb>Build finder</Breadcrumb> : section === "tools" && path !== "/tools" ? <Breadcrumb parent={["/tools", "Tools"]}>{page.name}</Breadcrumb> : <a
+      {path === "/build-packs" || path === "/build-finder" || section === "build-logs" ? <Breadcrumb>{page.name}</Breadcrumb> : section === "lessons" ? <Breadcrumb parent={path === "/lessons" ? undefined : ["/lessons", "Lessons"]}>{page.name}</Breadcrumb> : section === "tools" && path !== "/tools" ? <Breadcrumb parent={["/tools", "Tools"]}>{page.name}</Breadcrumb> : <a
         className="eyebrow"
         href={path.split("/").length > 2 ? "/" + section : "/"}
       >
@@ -486,6 +488,7 @@ export function Project({ slug }: { slug: string }) {
             <div className="pills">
               <a href={p.url}>{p.repo}</a>
               <a href="/microduck">Explore Microduck</a>
+              {logs.some(l=>l.project===slug) && <a href="#build-logs">Build logs</a>}
             </div>
           </DetailIntro>
           <img
@@ -496,6 +499,7 @@ export function Project({ slug }: { slug: string }) {
           />
         </div>
         <BuildPack slug={slug} />
+        <BuildLogs project={slug} />
         <SectionHeading>Before you build</SectionHeading>
         <p>
           {software.find((s) => s.projectSlug === slug)?.usage ||
