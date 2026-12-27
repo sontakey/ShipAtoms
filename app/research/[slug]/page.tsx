@@ -80,6 +80,36 @@ export default async function Entry({ params }: Props) {
         )}
       </section>
       <section>
+        <h2>Continue exploring</h2>
+        {cad ? (
+          <p>
+            <a href="/tools/heat-set-insert-calculator">
+              Calculate insert depth and wall thickness
+            </a>
+          </p>
+        ) : (
+          <p>
+            <a href="/charts/pcb-trace-width-current-chart">
+              Calculate PCB trace width
+            </a>{" "}
+            · <a href="/tools/fab-estimator">Check fabrication clearances</a>
+          </p>
+        )}
+        {records
+          .filter((x) => x.slug !== slug && x.topic === r.topic)
+          .sort(
+            (a, b) =>
+              Number(b.projects.some((p) => r.projects.includes(p))) -
+              Number(a.projects.some((p) => r.projects.includes(p))),
+          )
+          .slice(0, 2)
+          .map((x) => (
+            <p key={x.slug}>
+              <a href={"/research/" + x.slug}>{x.name}</a> · {x.summary}
+            </p>
+          ))}
+      </section>
+      <section>
         <small>Sources checked {r.verified}</small>
         <h2>Sources and reuse</h2>
         <p>

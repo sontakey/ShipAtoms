@@ -1,20 +1,16 @@
 "use client";
 import { useState } from "react";
-import { recordEvent } from "./Events";
+import { recordEvent, privacyOptOut } from "./Events";
 export function Featured({ url }: { url: string }) {
   const [theme, setTheme] = useState("dark"),
     [message, setMessage] = useState("");
+  url += "?ref=badge";
   const src = "https://shipatoms.com/badges/" + theme + ".svg";
   function track(action: string, variant: string, format: string) {
-    if (
-      navigator.doNotTrack !== "1" &&
-      !(navigator as Navigator & { globalPrivacyControl?: boolean })
-        .globalPrivacyControl
-    )
-      recordEvent(action, { variant, format });
+    if (!privacyOptOut()) recordEvent(action, { variant, format });
   }
   return (
-    <details className="study my-8 border-y border-[var(--line)] py-5">
+    <details open className="study my-8 border-y border-[var(--line)] py-5">
       <summary className="cursor-pointer">
         Featured on ShipAtoms · Get the badge
       </summary>

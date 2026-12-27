@@ -1793,3 +1793,9 @@ small a {
 .study-page:is(article) p {
   line-height: 1.72;
 }
+@media (min-width: 1151px) {
+  .dropdown {
+    max-height: calc(100dvh - 92px);
+    overflow-y: auto;
+  }
+}

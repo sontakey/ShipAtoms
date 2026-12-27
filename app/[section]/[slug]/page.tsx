@@ -12,7 +12,12 @@ type Props = { params: Promise<{ section: string; slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return pages
-    .filter((p) => p.section !== "blog" && p.href.split("/").length === 3)
+    .filter(
+      (p) =>
+        p.section !== "blog" &&
+        p.section !== "research" &&
+        p.href.split("/").length === 3,
+    )
     .map((p) => {
       const [, section, slug] = p.href.split("/");
       return { section, slug };

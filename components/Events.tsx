@@ -1,5 +1,12 @@
 "use client";
 import { useEffect } from "react";
+export function privacyOptOut() {
+  return (
+    navigator.doNotTrack === "1" ||
+    (navigator as Navigator & { globalPrivacyControl?: boolean })
+      .globalPrivacyControl === true
+  );
+}
 export function recordEvent(
   name: string,
   fields: Record<string, string | number> = {},
@@ -28,6 +35,12 @@ export function Events() {
       if (typeof detail === "string") track(detail);
       else if (detail?.name) track(detail.name, detail.fields);
     };
+    if (
+      !privacyOptOut() &&
+      location.pathname.startsWith("/projects/") &&
+      new URLSearchParams(location.search).get("ref") === "badge"
+    )
+      track("badge_referral");
     // Native change fires when an edit is committed, including range releases.
     function change(e: Event) {
       if (
@@ -38,6 +51,12 @@ export function Events() {
     }
     function click(e: MouseEvent) {
       const anchor = (e.target as Element)?.closest?.("a");
+      if (
+        anchor?.hasAttribute("download") &&
+        /^\/data\/(research|catalog)\.(csv|json)$/.test(anchor.pathname) &&
+        !privacyOptOut()
+      )
+        track("catalog_download", { file: anchor.pathname.split("/").pop()! });
       const event = anchor?.dataset.blogEvent;
       if (anchor && event) track(event, { link_url: anchor.pathname });
       if (anchor?.origin === "https://github.com") {

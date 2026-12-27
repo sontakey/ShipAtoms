@@ -349,7 +349,7 @@
     "kind": "Model",
     "topic": "CAD",
     "summary": "CADeau combines written instructions and multiple views of a part to generate CadQuery programs. Each view supplies clues about features hidden in another.",
-    "check": "Photograph a shell from the front and back. Give the model a measured wall thickness, then section the result to see whether it preserved the internal lip.",
+    "check": "Photograph a shell from the front and back. Give the model a measured wall thickness, then section the result to see whether it preserved the inner lip.",
     "paper": "2612.10754",
     "title": "CADeau: Multimodal Generation of CAD Models from Text and Images",
     "paperLicense": "arXiv non-exclusive distribution",
@@ -620,14 +620,15 @@
   {
     "slug": "zero-to-cad",
     "name": "Zero-to-CAD",
-    "paper": "2604.24479",
-    "topic": "CAD",
     "kind": "Dataset",
-    "paperLicense": "CC BY 4.0",
+    "topic": "CAD",
     "summary": "Zero-to-CAD uses a working CAD environment to synthesize editable programs at scale. It offers a way to study construction history without collecting private design files.",
     "check": "Pick a family of parts that share a machining operation. Compare the range of features the generator uses with the operations you would choose for a physical prototype.",
-    "verified": "2026-12-26",
+    "paper": "2604.24479",
     "title": "Zero-to-CAD: Agentic Synthesis of Interpretable CAD Programs at Million-Scale Without Real Data",
+    "paperLicense": "CC BY 4.0",
+    "dataset": "https://huggingface.co/datasets/ADSKAILab/Zero-To-CAD-1m",
+    "verified": "2026-12-26",
     "authors": [
       "Mohammadmehdi Ataei",
       "Farzaneh Askari",
@@ -644,7 +645,6 @@
     "exercise": "Sample a handful of programs by operation type. Inspect them before execution in an isolated environment. Change a named dimension in each and record whether the solid remains valid, whether the intended feature moves and whether unrelated faces shift. A script that runs once may be a poor template for a family of parts.",
     "code": "",
     "codeLicense": "",
-    "dataset": "https://huggingface.co/datasets/ADSKAILab/Zero-To-CAD-1m",
     "dataLicense": "Apache-2.0"
   }
 ]
