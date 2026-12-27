@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import {Connections} from "@/components/Connections"
 import { Photo } from "@/components/Photo";
 import { Logo } from "@/components/Logo";
@@ -245,7 +246,7 @@ export default async function Page({ params }: Props) {
               · <a href={p.md}>Markdown ↓</a>
             </div>
           </div>
-          <picture className="plate">
+          <Scene variant="frame" eager art="featured-blog"><picture className="plate">
             <source
               type="image/avif"
               media="(max-width: 880px)"
@@ -270,7 +271,7 @@ export default async function Page({ params }: Props) {
               height="630"
               fetchPriority="high"
             />
-          </picture>
+          </picture></Scene>
         </div>
         <div className="journal-body">
           <aside className="journal-rail">

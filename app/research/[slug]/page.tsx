@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import {Connections} from "@/components/Connections"
 import records from "@/data/research.json";
 import { base, pageInfo } from "@/lib";
@@ -42,7 +43,7 @@ export default async function Entry({ params }: Props) {
       <small>
         <a href="/research">Research</a> / {r.topic} / {r.kind}
       </small>
-      <h1>{r.name}</h1>
+      <h1><Scene eager variant="banner" art="research">{r.name}</Scene></h1>
       <p>{r.summary}</p>
       <small>First posted on arXiv · {r.date}</small>
       <p>{r.authors.join(", ")}</p>

@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { Spotlight } from "@/components/Spotlight";
 import { HomeLibrary } from "@/components/Rotation";
 import { ranked, sorts } from "@/lib/ranking";
@@ -26,7 +27,8 @@ export default function Home() {
       <Hero />
       <div className="wrap">
         <section className="shelf" id="projects"><a href="/catalog">Explore the unified catalog</a> · <a href="/microduck">Play with Microduck in 3D</a>
-          <div className="shelftop">
+          <div className="shelftop scene-shelf">
+            <Scene variant="backdrop" art="featured-projects" />
             <h2>
               Project library <small>{all.length}</small>
             </h2>

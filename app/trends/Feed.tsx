@@ -1,4 +1,5 @@
 "use client";
+import { Scene } from "@/components/Scene";
 import { useState } from "react";
 import signals from "@/data/trend-signals.json";
 const sources = ["All", "GitHub", "X", "Reddit", "Product Hunt", "Hacker News"];
@@ -56,6 +57,7 @@ export default function Feed() {
       </details>
       {items.slice(0, limit).map((item, i) => (
         <article className="entry" key={item.url}>
+                  <Scene variant="backdrop" art="trends" />
           <small>{String(i + 1).padStart(2, "0")}</small>
           <div>
             <h3>

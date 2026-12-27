@@ -16,11 +16,17 @@
   min-height: 44px;
   line-height: 1.35;
 }
-.footer a:hover,
 .footer a:focus-visible {
   color: var(--green);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+.footer a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 }
 .intro p {
   margin-top: 16px;

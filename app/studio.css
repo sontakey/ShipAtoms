@@ -228,12 +228,17 @@ main .viewer .figure {
 .rail {
   color: var(--dim);
 }
-.matches a:hover,
 .matches .current,
-.rail a[aria-current],
+.rail a[aria-current] {
+  color: var(--green);
+  background: var(--selected);
+}
+@media (hover: hover) and (pointer: fine) {
+.matches a:hover,
 .rail a:hover {
   color: var(--green);
   background: var(--selected);
+}
 }
 .command > div > a {
   color: var(--green);
@@ -481,8 +486,10 @@ html[data-theme] .calculator .fabrows .caution,
   border-radius: 14px;
   overflow: hidden;
 }
+@media (hover: hover) and (pointer: fine) {
 .feature:hover {
   border-color: var(--green);
+}
 }
 .feature .visual {
   position: relative;
@@ -572,8 +579,13 @@ html[data-theme] .calculator .fabrows .caution,
 .emblem-2 i {
   border-radius: 50%;
 }
+.feature:is(:focus-visible, :active) .emblem > div {
+  transform: rotateX(38deg) rotateZ(128deg);
+}
+@media (hover: hover) and (pointer: fine) {
 .feature:is(:hover, :focus-visible, :active) .emblem > div {
   transform: rotateX(38deg) rotateZ(128deg);
+}
 }
 .studio-split {
   padding: 36px;
@@ -666,9 +678,11 @@ html[data-theme] .calculator .fabrows .caution,
 .burger svg {
   margin: auto;
 }
+@media (hover: hover) and (pointer: fine) {
 .matches a:hover:not(.current) {
   background: var(--panel);
   color: var(--green);
+}
 }
 @media (min-width: 851px) {
   .matrix {

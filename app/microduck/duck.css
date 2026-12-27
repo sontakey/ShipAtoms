@@ -23,7 +23,7 @@
 .mdHub section {
   scroll-margin-top: 95px;
   margin-top: 78px;
-  --scene: url(/images/microduck/microduck-specs-bg.webp);
+  --scene: var(--art-platforms);
 }
 .mdHub h1 {
   font-size: clamp(56px, 7.6vw, 115px);
@@ -73,9 +73,9 @@
   margin-top: 0;
   min-height: clamp(560px, 45vw, 700px);
   padding: 4.5%;
-  border: 1px solid var(--edge);
+  border: none;
   border-radius: 30px;
-  background: var(--mint);
+  background: transparent;
   overflow: hidden;
 }
 .mdHero:before,
@@ -85,15 +85,15 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--scene) center/cover;
+  background: var(--scene) right bottom/cover;
   pointer-events: none;
   border-radius: inherit;
 }
 .mdHero:before {
-  --scene: url(/images/microduck/microduck-hero-bg.webp);
-  opacity: 0.23;
+  --scene: var(--art-devices);
+  opacity: 0.82;
   mask-image: radial-gradient(
-    ellipse 62% 50% at 57% 49%,
+    ellipse 50% 50% at center,
     #000 15%,
     transparent
   );
@@ -227,13 +227,13 @@
   font-weight: 500;
 }
 .mdHub #arena {
-  --scene: url(/images/microduck/microduck-arena-bg.webp);
+  --scene: var(--art-projects);
 }
 .mdHub #directory {
-  --scene: url(/images/microduck/microduck-ecosystem-bg.webp);
+  --scene: var(--art-software);
 }
 .mdHub #compare {
-  --scene: url(/images/microduck/microduck-compare-bg.webp);
+  --scene: var(--art-collections);
 }
 .mdBanner,
 .mdGrid > * {
@@ -246,9 +246,12 @@
   margin-bottom: 24px;
 }
 .mdBanner:before {
-  background:
-    linear-gradient(95deg, var(--wash) 10%, var(--soft) 60%, transparent),
-    var(--scene) right 52% / cover;
+  left: auto;
+  height: 100%;
+  aspect-ratio: 1.5;
+  max-width: 100%;
+  background: var(--scene) right bottom / auto 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 65%);
   opacity: 0.76;
 }
 .mdBanner h2 {
@@ -269,7 +272,7 @@
     box-shadow 0.2s;
 }
 .mdGrid > *:before {
-  opacity: 0.085;
+  opacity: 0.25;
 }
 .mdGrid h3 {
   margin: 8px 0 12px;

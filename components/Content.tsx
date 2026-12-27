@@ -1,4 +1,6 @@
 import { Purchase } from "./Purchase";
+import { sceneFor } from "@/lib/sceneFor";
+import { Scene } from "@/components/Scene";
 import "./bench.css";
 import { software, products, productPath } from "@/lib/bench";
 import { platformsFor } from "@/lib/membership";
@@ -36,7 +38,7 @@ export function Intro({ path, kind }: { path: string; kind?: string }) {
         <Badge />
         {kind || "ShipAtoms / " + section.replaceAll("-", " ")}
       </a>
-      <h1>{page.name}</h1>
+      <h1><Scene eager variant="banner" art={section === "directory" ? "featured-projects" : sceneFor(path)}>{page.name}</Scene></h1>
       <p>{page.summary}</p>
     </div>
   );
@@ -284,6 +286,7 @@ export function Article({ r }: { r: Resource }) {
                     : item?.href || r.sources[i][1]
                 }
               >
+                <Scene variant="frame" eager art="devices">
                 {r.slug.startsWith("esp32-") ? (
                   <img
                     className="boardpair"
@@ -302,6 +305,7 @@ export function Article({ r }: { r: Resource }) {
                     src={item?.img || "/silicon.webp"}
                   />
                 )}
+                </Scene>
                 <span>
                   {item?.logo && <Logo className="logo" name={item.logo} />}
                   {r.headers[i + 1]} <Arrow />
@@ -685,7 +689,9 @@ export function Project({ slug }: { slug: string }) {
               )}
           </div>
         </div>
-        <Photo priority src={card.img} alt={p.name + " repository preview"} />
+        <Scene variant="frame" eager art={sceneFor(p.name+" "+p.category)}>
+          <Photo priority src={card.img} alt={p.name + " repository preview"} />
+        </Scene>
       </div>
       <aside className="byline">
         <Avatar name={account.name} url={account.avatar_url} />

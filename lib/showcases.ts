@@ -75,17 +75,6 @@ export const exhibitIndex = (slug: string) =>
   exhibits.findIndex((e) => e.slug === slug);
 
 export function backdrop(i: number) {
-  const name =
-    i < 0
-      ? "studio-hero"
-      : i === 0 || i === 10
-        ? "desktop-robotics"
-        : i <= 3
-          ? "pocket-handhelds"
-          : i === 9
-            ? "edge-ai-compute"
-            : i === 5 || i === 6
-              ? "microcontrollers-vision"
-              : "displays-and-dials";
-  return { backgroundImage: "url(/showcase/backdrops/" + name + ".webp)" };
+  const art = i < 0 ? "platforms" : i % 2 ? "devices-alt" : "devices";
+  return { backgroundImage: "var(--art-" + art + ")" };
 }

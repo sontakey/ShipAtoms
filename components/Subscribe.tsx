@@ -1,3 +1,4 @@
+import { Scene } from "./Scene";
 import { ready, local } from "@/lib/newsletter/transport.mjs";
 import { Arrow } from "./Arrow";
 import Signup, { Prompts } from "./Signup";
@@ -14,6 +15,7 @@ export default function Subscribe({
   if (!ready && !legacy)
     return (
       <aside className="subscribe">
+        <Scene variant="capture" art="newsletter" />
         <div>
           <small>SHIPATOMS / UPDATES</small>
           <h3>Follow {topic} updates</h3>

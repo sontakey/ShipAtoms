@@ -1,4 +1,5 @@
 "use client";
+import { Scene } from "./Scene";
 import { useState, useEffect, useRef, useId, lazy, Suspense } from "react";
 import { eventHit } from "./Instruments";
 const Prompt = lazy(() => import("./NewsletterPrompt"));
@@ -83,20 +84,7 @@ export default function Signup({
   }, [started, attempt, done, challenge]);
   return (
     <aside ref={card} className="subscribe" data-source={source}>
-      <img
-        alt=""
-        className="nl-art"
-        loading={source === "hero" ? "eager" : "lazy"}
-        src={
-          "/images/newsletter/newsletter-bg-" +
-          (source === "hero"
-            ? "hero"
-            : ["content", "article", "footer"].includes(source)
-              ? "banner"
-              : "modal") +
-          ".webp"
-        }
-      />
+      <Scene variant="backdrop" art="newsletter" eager={source === "hero"} />
       <div>
         <small>SHIPATOMS / FIELD NOTES</small>
         <h3>

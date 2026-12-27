@@ -1,4 +1,5 @@
 "use client";
+import { Scene } from "@/components/Scene";
 import { useEffect, useState } from "react";
 import { plans, curated } from "@/lib/planner/examples";
 import { source, type Plan } from "@/lib/planner/plan";
@@ -46,7 +47,7 @@ export default function Planner() {
     <>
       <div className="bp-intro">
         <div>
-          <h1>ESP32 build planner</h1>
+          <h1><Scene eager variant="banner" art="devices">ESP32 build planner</Scene></h1>
           <p>Choose a reviewed project or check a public GitHub repository.</p>
         </div>
         <form onSubmit={submit}>

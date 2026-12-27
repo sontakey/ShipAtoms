@@ -30,8 +30,10 @@
 .hardware-catalog button {
   color: var(--green);
 }
+@media (hover: hover) and (pointer: fine) {
 .hardware-catalog a:hover {
   text-decoration: underline;
+}
 }
 .bc-filters,
 .bc-count {
@@ -63,10 +65,14 @@
   opacity: 0.5;
   cursor: default;
 }
-.hardware-catalog button[aria-pressed="true"],
+.hardware-catalog button[aria-pressed="true"] {
+  border-color: var(--green);
+}
+@media (hover: hover) and (pointer: fine) {
 .hardware-catalog button:hover,
 .bc-grid article:hover {
   border-color: var(--green);
+}
 }
 .bc-grid {
   display: grid;

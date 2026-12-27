@@ -1,3 +1,4 @@
+import { Scene } from "./Scene";
 import Viewer from "./Viewer";
 export function Badge() {
   return (
@@ -11,6 +12,7 @@ export function Badge() {
 export default function Hero() {
   return (
     <section className="hero">
+      <Scene eager variant="backdrop" art="featured-hero" />
       <div className="wrap">
         <div className="lead">
           <div className="eyebrow">
