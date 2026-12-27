@@ -154,7 +154,7 @@ export async function initialize(
   } catch (error) {
     try {
       renderer.dispose();
-    } catch {}
+    } catch { /* Preserve the initialization error. */ }
     throw error;
   }
 }

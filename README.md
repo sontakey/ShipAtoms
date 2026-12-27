@@ -33,3 +33,35 @@ No webhook is configured. To open signups in a future build, set the server-only
 The [blog index](http://127.0.0.1:3328/blog) uses the same [metadata](lib/blog/meta.json) as search and [post pages](app/blog/[slug]/page.tsx). The [parser](lib/blog/index.ts) resolves links against the [source list](lib/blog/sources.json). Preserve the stable heading IDs when changing a title. Update the editorial date before public release. Markdown versions, [checklists and statistics](lib/blog/downloads.ts), RSS, sitemap sections and the LLM digest are generated with the site. Private research and plans stay under the internal directory.
 
 Use `sh scripts/run npm run blog:art` to regenerate the ten illustrations with the [shared bitmap alphabet](lib/glyphs.mjs). WebGPU can use an OffscreenCanvas worker. Rendering falls back to the main thread where required. Use `npm run blog:verify` for metadata, structured data, feeds, downloads and article layouts. Use `npm run responsive` for both themes. Run `sh scripts/run npm run perf` on its own to save the local Lighthouse reports. Then run `sh scripts/run node scripts/performance-report.mjs` to rebuild the [report index](verification/performance/REVIEW.md). The [blog review](verification/blog/REVIEW.md) links to the screenshots.
+
+## Project evidence and Author Map
+
+The static build reads `data/projects.json` and `data/sources.json`. It needs no GitHub token or live GitHub requests. The three first-party utilities use the resource template. Vendor cards keep their direct external destinations.
+
+After adding a project through the catalog workflow, check its unique slug, public repository, original summary, category and local preview. Run from the repository root with Python 3 and the personal sontakey GitHub CLI account active.
+
+```sh
+python3 -B scripts/enrich.py
+python3 -B scripts/catalog_sources.py
+python3 -B scripts/review_files.py
+python3 -B scripts/catalog_sources.py
+```
+
+The first pass pins public metadata, a recursive file tree and README in the ignored local cache. The second command indexes a representative path per file type. The third retrieves selected text files at the pinned revision. The final pass extracts board IDs from the selected PlatformIO file. For a refresh, move both `.cache/<slug>.json` and `.cache/<slug>.review` aside together before rerunning. Cached entries are skipped. Inspect failed fetches and short README warnings before committing. Only commit the condensed source index, never the raw cache.
+
+Review the diff against the pinned README, configuration and license. Feature labels come from terms discussed upstream and can include alternatives. A file may be a fixture, example or one variant. The scan skips non-ASCII filenames and some dependency paths. A missing match does not establish absence. Check hardware licensing independently before manufacture. Short means fewer than 350 non-whitespace characters after stripping URLs and HTML. Owner pages reflect GitHub account types and make no claim of sole authorship.
+
+Add reviewed build instructions and FAQs to the notes in `components/Build.tsx`. Keep the summary concise and identify prerequisites explicitly only when documented. Check relationships in `lib/source.ts`. The server renders the entire linked author directory. The project selector updates an inline SVG diagram without a canvas dependency or animation.
+
+For local verification run `npm ci`, `npm run build` and `npm run start -- -H 127.0.0.1 -p 34871`. In a second shell run the following with Chrome installed.
+
+```sh
+mkdir -p verification .cache
+export BASE=http://127.0.0.1:34871
+npm run check
+npm run audit
+npm run unicode
+node scripts/project-screens.mjs
+```
+
+Stop the local server after testing. Verification outputs are ignored by Git.

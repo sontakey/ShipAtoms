@@ -17,6 +17,6 @@ export async function POST(req: Request) {
       redirect: "error",
     });
     if (response.ok) return reply("Signup request received.", 200);
-  } catch {}
+  } catch { /* Fall through to the error response. */ }
   return reply("Could not send your request. Try again later.", 502);
 }

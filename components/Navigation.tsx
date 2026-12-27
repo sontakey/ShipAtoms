@@ -40,6 +40,7 @@ const nav: Record<string, string[][]> = {
     ["Compare", "Board and tool tradeoffs", "compare"],
     ["Guides", "Walk through a build decision", "guides"],
     ["Glossary", "Look up a term", "glossary"],
+    ["Author Map", "Project owners and shared hardware", "authors"],
     ["About", "Who makes ShipAtoms", "about"],
   ],
 };
@@ -140,7 +141,7 @@ export default function Navigation() {
               openSearch();
             }}
             href="/directory#search"
-            aria-label="Search directory"
+            aria-label="Search ⌘ K"
           >
             <svg
               width="18"
@@ -154,7 +155,7 @@ export default function Navigation() {
               <path d="m15 15 6 6" />
             </svg>
             <span>Search</span>
-            <kbd>⌘ K</kbd>
+            <kbd aria-hidden="true">⌘ K</kbd>
           </a>
           <button
             className="theme"
@@ -165,7 +166,9 @@ export default function Navigation() {
               html.dataset.theme = theme;
               try {
                 localStorage.setItem("shipatoms-theme", theme);
-              } catch {}
+              } catch {
+                /* Storage can be disabled. Keep the theme for this page. */
+              }
             }}
           >
             <svg

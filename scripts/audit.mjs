@@ -81,6 +81,8 @@ assert.equal(urls.length, new Set(urls).size);
 const anchors = new Map(),
   references = [],
   assets = new Set();
+const titles = new Set(),
+  descriptions = new Set();
 const pending = [...urls],
   links = new Set(),
   copy = [];
@@ -90,6 +92,21 @@ async function worker() {
     try {
       const html = await readPage(path);
       assert.equal((html.match(/<h1[ >]/g) || []).length, 1, "h1");
+      if (/^\/(projects|authors|tools)\//.test(path)) {
+        for (const [set, value] of [
+          [titles, html.match(/<title>(.*?)<\/title>/)?.[1]],
+          [
+            descriptions,
+            html.match(/name="description" content="([^"]+)"/)?.[1],
+          ],
+        ]) {
+          assert.ok(
+            value && !set.has(value),
+            "missing or duplicate metadata " + value,
+          );
+          set.add(value);
+        }
+      }
       const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
       assert.equal(
         new URL(canonical).href,
@@ -112,12 +129,32 @@ async function worker() {
         .replaceAll("&amp;", "&")
         .replace(/\s+/g, " ");
       copy.push(path + " " + txt);
+      if (path.startsWith("/projects/")) {
+        const related = body.split('id="similar"')[1]?.split("</section>")[0];
+        assert.ok(related?.includes('href="/projects/'), "No related build");
+      }
       const schemas = [
         ...html.matchAll(
           /<script type="application\/ld\+json">(.*?)<\/script>/gs,
         ),
       ];
       assert.ok(schemas.length);
+      const graph = schemas.flatMap((m) => JSON.parse(m[1])["@graph"]);
+      if (path.startsWith("/projects/"))
+        assert.ok(
+          graph.find((x) => x["@type"] === "SoftwareSourceCode")?.author
+            ?.sameAs,
+        );
+      if (path.startsWith("/authors/"))
+        assert.ok(
+          graph.some(
+            (x) => ["Organization", "Person"].includes(x["@type"]) && x.sameAs,
+          ),
+        );
+      if (path.startsWith("/tools/"))
+        assert.ok(graph.some((x) => x["@type"] === "SoftwareApplication"));
+      if (/^\/(projects|tools|authors)\//.test(path))
+        assert.ok(graph.some((x) => x["@type"] === "BreadcrumbList"));
       for (const match of schemas)
         for (const obj of JSON.parse(match[1])["@graph"]) {
           const type = obj["@type"];
@@ -182,6 +219,7 @@ for (const url of assets) {
 audit.assets = assets.size;
 audit.fragments = references.length;
 for (const url of [
+  "/aeb285819361652b7dc55039ad2ef825.txt",
   "/robots.txt",
   "/llms.txt",
   "/llms-full.txt",

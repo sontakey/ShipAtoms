@@ -17,6 +17,7 @@ import {
 import { group, sitesList, projects, all, evidence } from "@/lib/catalog";
 import { Intro, Table, Related } from "@/components/Content";
 import { Cards } from "@/components/Cards";
+import { Authors } from "@/components/Authors";
 import { Schema } from "@/components/Schema";
 import Finder from "@/components/Finder";
 import { pipeline } from "@/lib/resources";
@@ -32,6 +33,7 @@ export default async function Page({ params }: Props) {
   const s = (await params).section,
     path = "/" + s;
   if (!Object.hasOwn(sections, s)) notFound();
+  if (s === "authors") return <Authors />;
   const items =
     s === "esp32-projects"
       ? group("ESP32")

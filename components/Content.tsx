@@ -5,10 +5,11 @@ import { Arrow } from "@/components/Arrow";
 import { Library, Outline } from "./Rails";
 import { type Resource, checked } from "@/lib/resources";
 import { boards } from "@/lib/spec";
-import { index, base, updated } from "@/lib";
+import { index, base } from "@/lib";
 import { projects, projectCard, evidence, sitesList } from "@/lib/catalog";
 import { Badge } from "./Hero";
-import { Cards } from "./Cards";
+import { Build, Icon, Trail, Contents, faqFor } from "./Build";
+import { sources, identity, owner } from "@/lib/source";
 import Instruments, { Copy } from "./Instruments";
 import { Chart } from "./Charts";
 import { Schema } from "./Schema";
@@ -139,7 +140,7 @@ export function Article({ r }: { r: Resource }) {
     })),
   };
   const main = {
-    "@type": chart ? "Dataset" : tool ? "WebApplication" : "TechArticle",
+    "@type": chart ? "Dataset" : tool ? "SoftwareApplication" : "TechArticle",
     name: r.title,
     headline: r.title,
     url,
@@ -188,6 +189,7 @@ export function Article({ r }: { r: Resource }) {
   const content = (
     <article className={docs ? "reading" : "wrap reading"}>
       <Schema path={path} objects={schema} />
+      {tool && <Trail section="tools" name={r.title} />}
       <Intro
         path={path}
         kind={
@@ -198,6 +200,17 @@ export function Article({ r }: { r: Resource }) {
               : undefined
         }
       />
+      {tool && (
+        <Contents
+          items={[
+            ["key-facts", "Key facts"],
+            ["reference", "Reference"],
+            ["faq", "FAQ"],
+            ["references", "Sources"],
+            ["examples", "Projects"],
+          ]}
+        />
+      )}
       <aside className="key" id="key-facts">
         <small>KEY FACTS</small>
         <div className="factlines">
@@ -403,6 +416,36 @@ export function Article({ r }: { r: Resource }) {
           </a>
         ))}
       </section>
+      {tool && (
+        <section id="examples">
+          <h2>Apply it to a project</h2>
+          <div className="tiles">
+            {projects
+              .filter((p) => {
+                const s = sources[p.slug];
+                return r.slug === "fab-estimator"
+                  ? !!s.files.Gerber
+                  : r.slug === "esp32-pinout"
+                    ? p.chips.some((c) => c === "ESP32") && !!s.files.PlatformIO
+                    : !!s.files.STL &&
+                      /case|enclosure|housing/i.test(s.files.STL);
+              })
+              .slice(0, 3)
+              .map((p) => (
+                <a key={p.slug} href={"/projects/" + p.slug}>
+                  <strong>{p.repo}</strong>
+                  {r.slug === "fab-estimator"
+                    ? "Compare the board limits before quoting " +
+                      sources[p.slug].files.Gerber
+                    : r.slug === "esp32-pinout"
+                      ? "Check the ESP32 header against " +
+                        sources[p.slug].files.PlatformIO
+                      : "Check boss clearance in " + sources[p.slug].files.STL}
+                </a>
+              ))}
+          </div>
+        </section>
+      )}
       <Related
         hrefs={[
           ...furtherReading(path),
@@ -441,9 +484,8 @@ export function Project({ slug }: { slug: string }) {
       : p.groups.includes("MCP")
         ? "/fab-mcps"
         : "/vibe-manufacturing";
-  const related = projects
-    .filter((q) => q.category === p.category && q.slug !== p.slug)
-    .slice(0, 3);
+  const s = sources[slug],
+    faq = faqFor(p);
   const root = proof ? p.url + "/blob/" + proof.commit + "/" : "";
   return (
     <article className="wrap detail">
@@ -457,12 +499,29 @@ export function Project({ slug }: { slug: string }) {
             codeRepository: p.url,
             url: base + path,
             image: base + card.img,
-            ...(!/unknown|none|no license|other/i.test(p.license)
-              ? { license: p.license }
-              : {}),
+            author: identity(p),
+            programmingLanguage: s.language || undefined,
+            license: s.files.License
+              ? p.url + "/blob/" + s.sha + "/" + s.files.License
+              : undefined,
           },
+          ...(faq
+            ? [
+                {
+                  "@type": "FAQPage",
+                  mainEntity: [
+                    {
+                      "@type": "Question",
+                      name: faq[0],
+                      acceptedAnswer: { "@type": "Answer", text: faq[1] },
+                    },
+                  ],
+                },
+              ]
+            : []),
         ]}
       />
+      <Trail name={p.name} section="directory" />
       <div className="detailtop">
         <div>
           <a className="eyebrow" href={category}>
@@ -471,8 +530,15 @@ export function Project({ slug }: { slug: string }) {
           <h1>{p.name}</h1>
           <p>{p.summary}</p>
           <a className="btn primary" href={p.url}>
-            View repository <Arrow />
+            <Icon kind="github" /> View repository <Arrow />
           </a>
+          <div className="actions">
+            <a href={"/authors/" + owner(p)}>{s.owner}</a>
+            <a href="/authors">
+              <Icon kind="map" />
+              Author Map
+            </a>
+          </div>
         </div>
         <Photo priority src={card.img} alt={p.name + " repository preview"} />
       </div>
@@ -495,60 +561,7 @@ export function Project({ slug }: { slug: string }) {
           </div>
         </section>
       )}
-      <section id="record">
-        <h2>Project record</h2>
-        <Table
-          headers={["Field", "Recorded value"]}
-          rows={[
-            ["Repository", p.repo],
-            ["License", p.license],
-            ["Stars", p.stars.toLocaleString("en-US")],
-            ["Collections", p.groups.join(" / ")],
-            ["Last push", p.pushed],
-            ["Chips", p.chips.join(", ")],
-            ["Hardware", p.hardware_type || ""],
-            [
-              "Capabilities",
-              p.capabilities
-                .map((x) => x.slice(4).replaceAll("-", " "))
-                .join(", "),
-            ],
-            [
-              "Files indexed",
-              [
-                p.has_pcb ? "PCB" : "",
-                p.has_cad ? "CAD" : "",
-                p.has_kicad ? "KiCad" : "",
-              ]
-                .filter(Boolean)
-                .join(", "),
-            ],
-          ].filter((x) => x[1])}
-        />
-        <small>
-          Catalog snapshot · {updated} ·{" "}
-          <a href={p.url}>
-            Check current repository <Arrow />
-          </a>
-        </small>
-      </section>
-      {related.length > 0 && (
-        <section id="similar">
-          <h2>In the same category</h2>
-          <Cards items={related.map(projectCard)} />
-        </section>
-      )}
-      <Related
-        hrefs={[
-          category,
-          p.chips.length
-            ? "/tools/esp32-pinout"
-            : "/tools/heat-set-insert-calculator",
-          "/tools/fab-estimator",
-          "/fab-mcps",
-          "/directory",
-        ]}
-      />
+      <Build p={p} />
     </article>
   );
 }

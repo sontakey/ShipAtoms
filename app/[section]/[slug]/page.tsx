@@ -6,6 +6,7 @@ import { all, projects, projectCard } from "@/lib/catalog";
 import { resources } from "@/lib/resources";
 import { Article, Project, Intro, Related } from "@/components/Content";
 import Finder from "@/components/Finder";
+import { Authors } from "@/components/Authors";
 import { Schema } from "@/components/Schema";
 type Props = { params: Promise<{ section: string; slug: string }> };
 export const dynamicParams = false;
@@ -51,6 +52,7 @@ export default async function Page({ params }: Props) {
       </div>
     );
   }
+  if (section === "authors") return <Authors slug={slug} />;
   if (section === "projects") return <Project slug={slug} />;
   const r = resources.find((r) => r.section === section && r.slug === slug);
   if (r) return <Article r={r} />;

@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./studio.css";
+import "./build.css";
 import localFont from "next/font/local";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
@@ -76,6 +77,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Brand />
             <div className="flex gap-5 flex-wrap">
               <a href="/blog">Blog</a>
+              <a href="/authors">Author Map</a>
               <a href="/about">About</a>
               <a href="/directory">Directory</a>
               <a href="/sitemap-html">Site map</a>

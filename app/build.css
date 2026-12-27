@@ -1,0 +1,283 @@
+.trail,
+.contents,
+.actions,
+.tags,
+.bench h3,
+.fileline,
+.atlas label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.trail,
+.contents,
+.actions,
+.tags,
+.fileline span,
+.atlas label,
+.network,
+.registry {
+  font: 500 13px/1.55 var(--mono);
+  overflow-wrap: anywhere;
+}
+.trail {
+  padding-top: 32px;
+  color: var(--dim);
+  text-transform: capitalize;
+}
+.trail a:hover,
+.contents span,
+.actions a,
+.bench a,
+.fileline svg,
+.makers .intro small,
+.atlas label,
+.hub a:first-child,
+.registry div a:first-child,
+.bench h3 svg {
+  color: var(--green);
+}
+.detail .detailtop {
+  padding: 44px 0 52px;
+}
+.detailtop .btn,
+.makers .btn {
+  gap: 10px;
+}
+.actions {
+  margin: 22px 0;
+  gap: 18px;
+}
+.actions a,
+.contents a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.contents {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  gap: 12px 28px;
+}
+.contents + section,
+.detail .contents + section {
+  border-top: 0;
+}
+.contents a:hover,
+.actions a:hover,
+.registry a:hover,
+.bench a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bench,
+.tiles,
+.registry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+.bench > div,
+.tiles > a,
+.atlas,
+.hub,
+.branches a {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.bench h3 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.bench small,
+.tiles strong,
+.registry a,
+.network a,
+.network small {
+  display: block;
+}
+.bench small {
+  margin-top: 18px;
+}
+.tags {
+  gap: 6px;
+  margin-top: 12px;
+}
+.tags span {
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 5px;
+}
+.tiles,
+.registry {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tiles > a {
+  line-height: 1.55;
+}
+.tiles strong {
+  font-size: 19px;
+  margin: 8px 0;
+}
+.tiles > a:hover,
+.network a:hover,
+.fileline:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+.fileline {
+  display: grid;
+  grid-template-columns: 24px 160px 1fr;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.fileline span,
+.network small {
+  color: var(--dim);
+}
+.makers .intro {
+  padding: 36px 0;
+}
+.makers .btn {
+  margin-top: 22px;
+}
+.registry > div {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.registry a {
+  padding: 4px 0;
+}
+.atlas {
+  background:
+    radial-gradient(
+        color-mix(in srgb, var(--green) 16%, transparent) 1px,
+        transparent 1px
+      )
+      0 0/12px 12px,
+    var(--panel);
+  margin-bottom: 32px;
+}
+.atlas select {
+  max-width: 100%;
+  width: 440px;
+  padding: 10px;
+  text-overflow: ellipsis;
+}
+.network {
+  display: grid;
+  grid-template-columns: 35% 15% 50%;
+  align-items: center;
+  margin: 24px auto 0;
+  max-width: 920px;
+}
+.network svg {
+  width: 100%;
+  height: 300px;
+  color: var(--green);
+}
+.hub {
+  border-color: var(--green);
+  font-size: 18px;
+}
+.hub a,
+.branches a,
+.network small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.branches {
+  display: grid;
+  grid-template-rows: repeat(3, 100px);
+  align-items: center;
+  min-width: 0;
+}
+.branches a {
+  padding: 16px;
+  min-width: 0;
+}
+.network small {
+  margin-top: 4px;
+  font-size: 12px;
+}
+@media (max-width: 740px) {
+  .bench,
+  .tiles,
+  .registry,
+  .network {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .network svg {
+    height: 26px;
+    width: 1px;
+    background: var(--green);
+    margin: auto;
+  }
+  .atlas,
+  .hub,
+  .branches a,
+  .bench > div,
+  .tiles > a {
+    padding: 14px;
+  }
+  .branches {
+    grid-template-rows: repeat(3, 86px);
+  }
+  .fileline {
+    grid-template-columns: 24px 1fr;
+  }
+  .fileline span {
+    grid-column: 2;
+  }
+  .detail .detailtop {
+    padding: 24px 0 32px;
+    gap: 16px;
+  }
+  .trail {
+    gap: 6px;
+    padding-top: 20px;
+  }
+  .contents {
+    gap: 6px 18px;
+  }
+}
+.topicList {
+  margin-top: 26px;
+  max-width: 860px;
+}
+.topicList h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.topicList > div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  gap: 6px;
+}
+.topicList b {
+  font: 500 13px/1.7 var(--mono);
+  color: var(--green);
+}
+.entry {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .topicList > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas * {
+    transition: none;
+    animation: none;
+  }
+}

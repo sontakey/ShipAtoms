@@ -1,9 +1,14 @@
+import { authors } from "./source";
 import meta from "./blog/meta.json";
 import { resources } from "./resources";
 import { all, group, projects, sitesList, tools } from "./catalog";
 import catalog from "@/data/catalog.json";
 export const base = "https://shipatoms.com";
 export const sections: Record<string, [string, string]> = {
+  authors: [
+    "Author Map",
+    "Explore GitHub owners, their hardware projects and the components and tools they share.",
+  ],
   directory: [
     "Hardware directory",
     "Search hardware repositories and manufacturing tools by chip, license or build files.",
@@ -173,7 +178,17 @@ export const pages = [
     section: "site-map",
   })),
   ...resourceCards.map((r) => ({ ...r, section: r.tag })),
-  ...all.map((r) => ({ ...r, section: "projects" })),
+  ...authors.map(({ name, href, summary }) => ({
+    name,
+    href,
+    summary,
+    section: "authors",
+  })),
+  ...all.map((r) => ({
+    ...r,
+    summary: r.meta + " — " + r.summary,
+    section: "projects",
+  })),
 ];
 export const index = new Map(pages.map((x) => [x.href, x]));
 export function pageInfo(path: string) {

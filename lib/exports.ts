@@ -1,3 +1,4 @@
+import { sources, owner, authors } from "./source";
 import { posts, markdown } from "./blog";
 import { downloads } from "./blog/downloads";
 import { pages, base, endpoints } from "./index";
@@ -28,6 +29,10 @@ export function digest(full: boolean) {
     "> ShipAtoms is a hardware reference by Sameer Sontakey. It connects code-first electronics and mechanical design to fabrication through project records, calculators and manufacturer specifications.",
     "",
     "## Start here",
+    "- [Author Map](" +
+      base +
+      "/authors) — Repository owners, related builds, revision links and manufacturing files.",
+
     "- [Full catalog](" +
       base +
       "/llms-full.txt) — Expanded tables and project records.",
@@ -60,6 +65,13 @@ export function digest(full: boolean) {
             ),
           );
       }
+      const author = authors.find((a) => a.href === p.href);
+      if (full && author)
+        lines.push(
+          ...author.works.map(
+            (w) => "- [" + w.repo + "](" + base + "/projects/" + w.slug + ")",
+          ),
+        );
       if (!full) continue;
       const r = resources.find(
         (x) => "/" + x.section + "/" + x.slug === p.href,
@@ -84,6 +96,14 @@ export function digest(full: boolean) {
         lines.push(
           [
             project.repo,
+            base + "/authors/" + owner(project),
+            sources[project.slug].mentions.join(", "),
+            ...Object.entries(sources[project.slug].features).map(
+              ([k, v]) => k + " in README: " + v.join(", "),
+            ),
+            project.url + "/tree/" + sources[project.slug].sha,
+            ...Object.values(sources[project.slug].files),
+            sources[project.slug].limited,
             project.license,
             project.category,
             project.stars + " stars (snapshot)",
