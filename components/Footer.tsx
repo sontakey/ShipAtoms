@@ -46,6 +46,7 @@ const groups = [
       ["About", "/about"],
       ["Hardware research", "/research"],
       ["Project badges", "/badges"],
+      ["Catalog data", "/data"],
       ["Blog", "/blog"],
       ["Author Map", "/authors"],
       ["GitHub", "https://github.com/sontakey/ShipAtoms"],

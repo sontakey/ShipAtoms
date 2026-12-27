@@ -124,6 +124,13 @@ export function furtherReading(path: string) {
 export const pageSize = 60;
 export const pages = [
   {
+    href: "/data",
+    name: "Catalog data",
+    summary:
+      "Download verified hardware records in JSON or CSV with license evidence and checksums.",
+    section: "data",
+  },
+  {
     href: "/badges",
     name: "Project badges",
     summary:

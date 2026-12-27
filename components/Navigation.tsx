@@ -40,6 +40,11 @@ const nav: Record<string, string[][]> = {
       "Copy a Featured on ShipAtoms badge for a project README or website.",
       "badges",
     ],
+    [
+      "Catalog data",
+      "Download verified hardware records in JSON or CSV with license evidence and checksums.",
+      "data",
+    ],
     ["Blog", "Field notes from the hardware bench", "blog"],
     [
       "Vibe manufacturing",
