@@ -1,4 +1,4 @@
-import { PageHero } from "@/components/PageKit";
+import { PageHero, SectionNav } from "@/components/PageKit";
 import { pageInfo } from "@/lib";
 import { projects } from "@/lib/catalog";
 import { sources } from "@/lib/source";
@@ -56,6 +56,7 @@ export default function Page() {
       >
         Plan a hardware build
       </PageHero>
+      <SectionNav label="Project discovery"><a href="/build-finder">Find builds for hardware you own</a></SectionNav>
       <Planner options={options} />
     </div>
   );

@@ -1,0 +1,60 @@
+.finder {
+  overflow-wrap: anywhere;
+  padding-bottom: 40px;
+}
+.finder .tray {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 16px 0;
+  padding: 18px;
+  border-radius: 14px;
+  background:
+    radial-gradient(var(--surface-edge) 1px, transparent 1px) 0 0/14px 14px,
+    var(--tint);
+}
+.finder button {
+  border: 1px solid var(--green);
+  background: var(--panel);
+  color: var(--green);
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 9px 14px;
+  font: 500 14px var(--mono);
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.finder button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #102510;
+}
+.finder .section-heading button {
+  margin-left: auto;
+}
+.finder summary,
+.finder li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.finder summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.finder li a {
+  color: var(--green);
+  text-decoration: underline;
+}
+.finder p {
+  max-width: 78ch;
+  margin-bottom: 16px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .finder button {
+    transition: transform 0.16s;
+  }
+  .finder button:hover {
+    transform: translateY(-2px);
+  }
+}

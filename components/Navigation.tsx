@@ -12,6 +12,7 @@ const nav: Record<string, string[][]> = {
     ],
     ["Software and firmware", "Find repositories by board", "software"],
     ["Hardware platforms", "Compare boards and project guides", "platforms"],
+    ["Build finder", "Find projects for hardware you own", "build-finder"],
     ["Build planner", "Plan a bench test", "build-planner"],
     [
       "ESP32 projects",
