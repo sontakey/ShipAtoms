@@ -5,6 +5,10 @@ export type Product = (typeof products)[number];
 export type Repo = Omit<(typeof repositories)[number], "compatibleHardware"> & {
   compatibleHardware: string[];
 };
+export const sdkByProject: Record<string, string> = {
+  "openai--openai-live-esp32": "espressif--esp-idf",
+  "slvdev--esp32-ai": "espressif--arduino-esp32",
+};
 export const software: Repo[] = repositories;
 export const repoPath = (s: Repo) =>
   s.projectSlug ? "/projects/" + s.projectSlug : "/software/" + s.slug;

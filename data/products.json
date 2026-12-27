@@ -1600,12 +1600,14 @@
   "vibeCodingNotes": "Start the vendor UART demo and add a line counter on the LCD before writing records to a TF card.",
   "knownGotchas": "The wiki gives conflicting PSRAM figures. Check detected capacity in the boot log before allocating a large cache.",
   "compatibleSoftware": [
+   "slvdev--esp32-ai",
    "espressif--esp-idf",
    "espressif--arduino-esp32",
    "adafruit--circuitpython",
    "espressif--esptool"
   ],
   "relatedProjects": [
+   "slvdev--esp32-ai",
    "adafruit--circuitpython",
    "basedhardware--omi",
    "jonathanmuller--nomodem",
@@ -1742,12 +1744,14 @@
   "vibeCodingNotes": "Start Waveshare's AXP2101 demo, enable panel power and test the CO5300 with a small LVGL draw buffer.",
   "knownGotchas": "The CST9217 touch controller uses I2C even though pixels travel over QSPI. Debug those buses separately.",
   "compatibleSoftware": [
+   "openai--openai-live-esp32",
    "espressif--esp-idf",
    "espressif--arduino-esp32",
    "adafruit--circuitpython",
    "espressif--esptool"
   ],
   "relatedProjects": [
+   "openai--openai-live-esp32",
    "adafruit--circuitpython",
    "basedhardware--omi",
    "jonathanmuller--nomodem",
@@ -6151,12 +6155,14 @@
   "vibeCodingNotes": "Select ESP32S3 Dev Module with 16 MB flash and OPI PSRAM. Drive GPIO15 HIGH before starting the panel.",
   "knownGotchas": "The original T-Display uses a different LCD interface. Use the S3 parallel setup for the 170 by 320 panel.",
   "compatibleSoftware": [
+   "slvdev--esp32-ai",
    "espressif--esp-idf",
    "espressif--arduino-esp32",
    "adafruit--circuitpython",
    "espressif--esptool"
   ],
   "relatedProjects": [
+   "slvdev--esp32-ai",
    "adafruit--circuitpython",
    "basedhardware--omi",
    "jonathanmuller--nomodem",
@@ -8806,6 +8812,7 @@
    "m5stack--stackchan",
    "m5stack--stackchan-bsp",
    "stack-chan--stack-chan",
+   "openai--openai-live-esp32",
    "kisaragi-mochi--stackchan-mcp",
    "brettkinny--dotty-stackchan",
    "migratorywhale--stackchan-mcp",
@@ -8828,6 +8835,7 @@
    "78--xiaozhi-esp32",
    "xinnan-tech--xiaozhi-esp32-server",
    "esphome--home-assistant-voice-pe",
+   "openai--openai-live-esp32",
    "yeq6x--stackchan-strider"
   ],
   "faqs": [
@@ -8850,11 +8858,13 @@
    "license": "Reuse terms unspecified, background removed",
    "licenseUrl": null,
    "verifiedDate": "2026-12-27",
-   "width": 757,
-   "height": 846,
+   "width": 760,
+   "height": 850,
    "alt": "M5Stack StackChan K151 showing the CoreS3 face and pivoting base",
    "path": "/products/m5stack-stackchan.webp",
-   "sha256": "e5552cee1134e34b20692c57905a5bfcdf50192446d1d0fe08346b739834b58f"
+   "sha256": "9b2297faf7d44e3f334d97545ef1bd6a9e5b2781af8e2fefcd5538d3f796e768",
+   "transparent": true,
+   "cutoutMethod": "manual_bezier_6x_supersampling"
   },
   "pinSource": null,
   "buildTarget": "ESP-IDF 6.1, esp32s3, m5stack/StackChan firmware directory",

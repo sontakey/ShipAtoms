@@ -3,8 +3,9 @@ import { platforms } from "./platforms";
 // Match hardware named in the pinned README or build configuration. A project
 // can use a host from one family and an expansion board from another.
 const references: Record<string, string[]> = {
-  arduino: ["fredlcore--bsb-lan", "maverick1982--esp32-nut"],
+  arduino: ["slvdev--esp32-ai", "fredlcore--bsb-lan", "maverick1982--esp32-nut"],
   waveshare: [
+    "openai--openai-live-esp32",
     "amcchord--m5tab-macintosh",
     "espkvm--espkvm",
     "melihkoray--phosphor",
@@ -48,6 +49,7 @@ const references: Record<string, string[]> = {
   ],
   adafruit: ["scottbez1--smartknob", "jasoncoon--esp32-fastled-webserver"],
   m5stack: [
+    "openai--openai-live-esp32",
     "espkvm--espkvm",
     "stack-chan--stack-chan",
     "amcchord--m5tab-macintosh",

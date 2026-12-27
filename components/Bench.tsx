@@ -1,6 +1,7 @@
 import { Purchase } from "./Purchase";
 import { base, index, pageInfo } from "@/lib";
 import {
+  sdkByProject,
   products,
   software,
   productPath,
@@ -385,7 +386,10 @@ export function RepoPage({ s }: { s: Repo }) {
       />
       {boards.length > 0 && (
         <Links
-          ids={[...new Set(boards.flatMap((b) => b.relatedProjects))].slice(
+          ids={[...new Set([
+            ...Object.keys(sdkByProject).filter((id) => sdkByProject[id] === s.slug),
+            ...boards.flatMap((b) => b.relatedProjects),
+          ])].slice(
             0,
             5,
           )}

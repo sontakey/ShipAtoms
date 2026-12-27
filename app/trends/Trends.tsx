@@ -40,6 +40,9 @@ export default function Trends() {
                       <a href={x.url}>{x.name}</a>
                     </h3>
                     <p>{x.description}</p>
+                    {x.projectSlug && (
+                      <a href={"/projects/" + x.projectSlug}>Project guide</a>
+                    )}
                   </div>
                   <div className="stats">
                     <strong>
