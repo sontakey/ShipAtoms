@@ -106,16 +106,18 @@ export type Destination = {
 export function ResourceCard({
   item,
   position,
+  eager = false,
 }: {
   item: Destination;
   position: number;
+  eager?: boolean;
 }) {
   const { href, title, description, meta, art, download, image } = item;
   return (
     <a className="resource-link" href={href} download={download}>
       {image ? (
         <img
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
           className="resource-photo"
           alt=""
           width="120"
@@ -123,7 +125,7 @@ export function ResourceCard({
           src={image}
         />
       ) : (
-        <Scene art={art || illustrationFor(position)} />
+        <Scene eager={eager} art={art || illustrationFor(position)} />
       )}
       <span className="resource-copy">
         {meta && <small>{meta}</small>}
@@ -138,15 +140,17 @@ export function ResourceCard({
 export function CardGrid({
   items,
   compact = false,
+  eagerCount = 0,
 }: {
   items: Destination[];
   compact?: boolean;
+  eagerCount?: number;
 }) {
   if (!items.length) return null;
   return (
     <div className={compact ? "resource-grid compact" : "resource-grid"}>
       {items.map((item, i) => (
-        <ResourceCard key={item.href} item={item} position={i} />
+        <ResourceCard key={item.href} item={item} position={i} eager={i < eagerCount} />
       ))}
     </div>
   );

@@ -60,6 +60,7 @@ export default function Explorer({
   if (s.sort === "newest") rows.sort((a, b) => b.date.localeCompare(a.date));
   return (
     <div className="wrap unified">
+      <PageHero art="featured-collections" summary="Filter by chip, platform or project type to find hardware and the code that runs on it.">Unified catalog</PageHero>
       <div className="uLinks">
         <a href="/showcase">Hardware studio</a>
         <a href="/collections">Collections</a>
@@ -70,7 +71,6 @@ export default function Explorer({
           </a>
         ))}
       </div>
-      <PageHero art="featured-collections" summary="Filter by chip, platform or project type to find hardware and the code that runs on it.">Unified catalog</PageHero>
       <div className="uBar">
         <SearchField
           placeholder="Search devices, projects, repositories and articles"
@@ -139,8 +139,8 @@ export default function Explorer({
           <div className="uGrid">
             {rows.slice(0, limit).map((x, position) => (
               <a className={x.topic.includes("microduck") ? "uCard duckArt" : "uCard"} key={x.href} href={x.href}>
-                <Scene art={x.image ? sceneFor(x.href, position) : illustrationFor(position)} variant={x.image ? "frame" : "tile"}>
-                  {x.image && <img width={460} height={250} loading="lazy" src={x.image} alt="" />}
+                <Scene eager={position < 3} art={x.image ? sceneFor(x.href, position) : illustrationFor(position)} variant={x.image ? "frame" : "tile"}>
+                  {x.image && <img width={460} height={250} loading={position < 3 ? "eager" : "lazy"} src={x.image} alt="" />}
                 </Scene>
                 <small>
                   {labels.type[x.type[0]]}

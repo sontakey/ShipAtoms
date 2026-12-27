@@ -24,8 +24,9 @@ const plex = localFont({
     },
   ],
   variable: "--mono",
-  display: "optional",
-  fallback: ["monospace"],
+  display: "swap",
+  preload: true,
+  fallback: ["ui-monospace", "Menlo", "Consolas", "monospace"],
   adjustFontFallback: false,
 });
 const switzer = localFont({
@@ -35,7 +36,9 @@ const switzer = localFont({
     { path: "../public/fonts/switzer-600.woff2", weight: "600" },
     { path: "../public/fonts/switzer-700.woff2", weight: "700" },
   ],
-  display: "optional",
+  display: "swap",
+  fallback: ["Arial", "Helvetica", "sans-serif"],
+  adjustFontFallback: false,
   preload: true,
 });
 import Navigation from "@/components/Navigation";

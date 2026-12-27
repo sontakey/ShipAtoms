@@ -108,3 +108,19 @@ main .missing-page {padding-bottom:48px}
     display: none;
   }
 }
+
+@media (max-width: 760px) {
+  main .page-hero[data-art="authors"]:has(.portrait)::before {
+    background-size: auto 138%;
+    background-position: right bottom;
+    mask-image: linear-gradient(90deg, transparent 25%, black 65%);
+  }
+  .unified > .page-hero + .uLinks {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px;
+  }
+  .unified > .page-hero + .uLinks a {
+    flex: none;
+  }
+}

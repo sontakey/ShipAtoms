@@ -26,7 +26,7 @@ export default async function Collection({ params }: Props) {
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
         </Breadcrumb>
-        <PageHero art={slug === "microduck" ? "abstract" : "collections"} summary={h.summary}>
+        <PageHero art={slug === "microduck" ? "featured-collections" : slug === "stackchan" ? "featured-projects" : "collections"} summary={h.summary}>
           {h.name}
         </PageHero>
         <LearningCTA

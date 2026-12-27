@@ -315,8 +315,21 @@ main .learn-cta {
 .learn-cta .scene-backdrop {
   z-index: -1;
   left: auto;
-  width: 50%;
-  mask-image: linear-gradient(90deg, transparent, #000);
+  width: 44%;
+  background: transparent;
+  container-type: size;
+}
+.learn-cta .scene-backdrop[data-visible]::before {
+  /* Match the scene's 16:9 canvas even in a tall mobile card. */
+  width: min(100%, 177.78cqh);
+  height: min(100%, 56.25cqw);
+  margin-block: auto;
+  left: auto;
+  mask-image: linear-gradient(90deg, transparent, black 55%),
+    linear-gradient(transparent, black 14% 86%, transparent);
+  mask-composite: intersect;
+  background-size: contain;
+  background-position: right center;
 }
 .learn-cta > span:last-child {
   display: grid;
