@@ -46,6 +46,24 @@ assert.deepEqual(
   JSON.parse(await get("/blog/downloads/article-entities.json")),
   directory,
 );
+// Check rendered citations, including worked examples outside the registry.
+for (const slug of additions) {
+  const article = await get("/blog/" + slug);
+  const projects = new Set(
+    Array.from(
+      article.matchAll(/href="(\/projects\/[a-z0-9._-]+)"/gi),
+      (match) => match[1],
+    ),
+  );
+  assert.ok(projects.size, slug);
+  for (const path of projects) {
+    const project = await get(path);
+    assert.ok(
+      project.includes('href="/blog/' + slug + '"'),
+      path + " should link back to " + slug,
+    );
+  }
+}
 const snapshot = JSON.parse(
   await get("/blog/downloads/catalog-2026-12-25.json"),
 );

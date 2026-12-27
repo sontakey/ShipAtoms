@@ -29,7 +29,21 @@ if (["shipatoms.com","www.shipatoms.com"].includes(location.hostname)) {
 window.dataLayer = window.dataLayer || [];
 window.gtag = function(){dataLayer.push(arguments)};
 gtag('js', new Date());
-gtag('config', 'G-TY7HHWE8EP', {page_location: location.origin + location.pathname});
+// Keep attribution on landing pages without forwarding directory searches or planner inputs.
+function analyticsUrl(value) {
+  const url = new URL(value);
+  if (!/^https?:$/.test(url.protocol)) return "";
+  const clean = new URL(url.origin + url.pathname);
+  for (const [key, value] of url.searchParams) {
+    if (/^(utm_[a-z0-9_]+|gclid|dclid|gclsrc|gbraid|wbraid|gad_source|gad_campaignid|srsltid|msclkid|fbclid|ttclid|twclid|li_fat_id|_gl)$/i.test(key))
+      clean.searchParams.append(key, value);
+  }
+  return clean.href;
+}
+gtag('config', 'G-TY7HHWE8EP', {
+  page_location: analyticsUrl(location.href),
+  page_referrer: document.referrer ? analyticsUrl(document.referrer) : ''
+});
 (function () {
   let started = false;
   function load(src, key) {

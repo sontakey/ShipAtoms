@@ -120,6 +120,7 @@ export const posts = meta.map((p) => {
     ...p,
     ...parse(drafts[p.id]),
     entities: references(p.slug),
+    workedExample: roles[p.slug] ? "lmarzen--esp32-weather-epd" : null,
     href: "/blog/" + p.slug,
     hero: "/blog/" + p.slug + ".webp",
     md: "/blog/markdown/" + p.slug + ".md",

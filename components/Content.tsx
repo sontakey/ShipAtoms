@@ -1,3 +1,4 @@
+import { posts } from "@/lib/blog";
 import { Photo } from "@/components/Photo";
 import { Logo } from "@/components/Logo";
 import { furtherReading } from "@/lib";
@@ -494,6 +495,13 @@ export function Project({ slug }: { slug: string }) {
   const p = projects.find((p) => p.slug === slug)!,
     card = projectCard(p),
     proof = evidence[slug];
+  const reading = posts
+    .filter(
+      (post) =>
+        post.workedExample === slug ||
+        post.entities.some((item) => item.projectSlug === slug),
+    )
+    .map((post) => post.href);
   const path = card.href;
   const category = p.category_slug
     ? "/esp32-projects/" + p.category_slug
@@ -608,9 +616,10 @@ export function Project({ slug }: { slug: string }) {
                 Plan this build <Arrow />
               </a>
             )}
-            {p.groups.includes("ESP32") && (
-              <a href="/blog/agent-native-hardware">Design for agents</a>
-            )}
+            {p.groups.includes("ESP32") &&
+              !reading.includes("/blog/agent-native-hardware") && (
+                <a href="/blog/agent-native-hardware">Design for agents</a>
+              )}
           </div>
         </div>
         <Photo priority src={card.img} alt={p.name + " repository preview"} />
@@ -657,6 +666,7 @@ export function Project({ slug }: { slug: string }) {
         </section>
       )}
       <Build p={p} />
+      {reading.length > 0 && <Related hrefs={reading} />}
     </article>
   );
 }

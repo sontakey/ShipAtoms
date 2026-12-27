@@ -313,12 +313,10 @@ export default async function Page({ params }: Props) {
               </section>
             ))}
             <References p={p} />
-            {["device", "release", "proof", "repair", "demand"].includes(
-              p.id,
-            ) && (
+            {p.workedExample && (
               <p>
                 For a worked example, inspect the{" "}
-                <a href="/projects/lmarzen--esp32-weather-epd">
+                <a href={"/projects/" + p.workedExample}>
                   ESP32 weather display
                 </a>{" "}
                 and{" "}
