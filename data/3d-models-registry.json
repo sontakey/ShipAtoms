@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "pollen-robotics-microduck",
+    "name": "Microduck",
+    "kind": "product",
+    "modulePath": "app/microduck/model.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://huggingface.co/spaces/pollen-robotics/microduck-simulator/tree/a0d6bdcb515a73dbcae72ef6b5d281f18cf5da7d",
+      "https://pollen-robotics.com/assets/microduck/squad.webp"
+    ],
+    "license": "Apache-2.0",
+    "attribution": "Pollen Robotics / Microduck Simulator",
+    "assetPath": "public/models/microduck/microduck.glb",
+    "sha256": "ad0b8d1c886a857fd09d337be11e731f4ac72bf099b0af63081031f97ed6eadb",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 2,
+      "referenceImagePath": "docs/model-verification/microduck-reference.webp",
+      "referenceSha256": "07697da85e127859b6b90d1d845a1ebc7269e3069833636c06a35ecc5e0e1991",
+      "comparisonNotes": "Front and three-quarter views show the single lens, orange beak, articulated neck, paired leg linkages and wide feet. Simulator poses and shell colors vary."
+    }
+  },
+  {
+    "slug": "daylight",
+    "name": "From bits to atoms",
+    "kind": "abstract-brand",
+    "modulePath": "lib/daylight.ts",
+    "rendererPath": "lib/renderer.ts",
+    "description": "Exploded circuit board and enclosure illustration. Does not depict a real commercial product."
+  }
+]

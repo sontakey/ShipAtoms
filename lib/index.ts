@@ -165,9 +165,9 @@ export const pages = [
     section: "hacker-tools",
   },
   {
-    name: "Interactive 3D hardware showcase",
+    name: "Hardware studio",
     href: "/showcase",
-    summary: "Explore ten hacker platforms in 3D, from StackChan and Flipper Zero to Jetson Orin Nano Super.",
+    summary: "Inspect ten hardware photos and rotate Pollen Robotics’ Microduck in 3D.",
     section: "products",
   },
   {

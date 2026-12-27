@@ -1,4 +1,3 @@
-import { Purchase } from "./Purchase";
 import { sdkByProject, software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
 import { profiles } from "@/lib/profiles";
@@ -366,7 +365,6 @@ export function Build({ p }: { p: Project }) {
               </a>
             ))}
           </div>
-          <Purchase compact boards={boards} />
         </section>
       )}
       <section id="files">

@@ -21,7 +21,7 @@ const ids = [
   "pollen-robotics-reachy-mini",
   "xgo-duck",
 ];
-function Viewer({
+export function Viewer({
   kind,
   color = colors.Cream,
   pose = 0,

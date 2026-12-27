@@ -16,11 +16,11 @@ export default function Collections() {
             Device collections
           </Scene>
         </h1>
-        <a href="/showcase">3D showcase · 10 devices</a>
+        <a href="/showcase">Hardware studio · 11 devices</a>
         <div className="uLinks">
           {exhibits.map((e) => (
             <a key={e.slug} href={"/products/" + e.slug}>
-              {e.name} · 3D
+              {e.name} · Studio
             </a>
           ))}
         </div>

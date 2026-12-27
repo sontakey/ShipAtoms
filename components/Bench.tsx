@@ -97,7 +97,7 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
       </h1>
       {hardware && (
         <>
-          <a href="/showcase">Explore the 3D showcase</a> ·{" "}
+          <a href="/showcase">Explore the hardware studio</a> ·{" "}
         </>
       )}
       <a href="/catalog">Search the unified catalog</a>
@@ -227,13 +227,7 @@ export function ProductPage({ p }: { p: Product }) {
             {p.collection === "microduck" && (
               <a href="/microduck">Microduck in 3D</a>
             )}
-            <a href={p.officialUrl}>
-              {p.officialUrl.startsWith("https://shop.m5stack.com/")
-                ? "M5Stack reference"
-                : p.collection === "microduck"
-                  ? "Robot reference"
-                  : "Board reference"}
-            </a>
+            {p.docsUrl === p.officialUrl && <a href={p.docsUrl}>Technical reference</a>}
             {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
             {p.docsUrl !== p.officialUrl && (
               <a href={p.docsUrl}>Documentation</a>
@@ -271,7 +265,7 @@ export function ProductPage({ p }: { p: Product }) {
           )}
           <figcaption>
             <a
-              href={p.collection === "microduck" ? "/microduck" : im.sourceUrl}
+              href={im.sourceUrl}
             >
               {im.author}
             </a>{" "}
@@ -295,7 +289,7 @@ export function ProductPage({ p }: { p: Product }) {
           <h2>Why hackers love it</h2>
           <p>{exhibit.story}</p>
           <div className="pills">
-            <a href="/showcase">3D showcase</a>
+            <a href="/showcase">Hardware studio</a>
             <a href={"/catalog?q=" + encodeURIComponent(exhibit.name)}>
               Search catalog
             </a>
@@ -344,17 +338,6 @@ export function ProductPage({ p }: { p: Product }) {
               )}
           </div>
         </div>
-      )}
-      {p.collection === "microduck" ? (
-        p.slug === "pollen-robotics-microduck" && (
-          <div className="pills">
-            <a href="https://store.pollen-robotics.com/collections/microduck">
-              Pollen Robotics store · $399 introductory price
-            </a>
-          </div>
-        )
-      ) : (
-        <Purchase boards={[p]} />
       )}
       <h2>Specifications</h2>
       <p>
@@ -413,6 +396,7 @@ export function ProductPage({ p }: { p: Product }) {
           <p>{f.answer}</p>
         </details>
       ))}
+      {p.collection !== "microduck" && <Purchase boards={[p]} />}
     </div>
   );
 }
@@ -509,7 +493,6 @@ export function RepoPage({ s }: { s: Repo }) {
         title="Compatible hardware and host workflows"
         items={boards.map(boardCard)}
       />
-      <Purchase compact boards={boards} />
       <Cards
         title="Related software"
         items={related.slice(0, 4).map(repoCard)}
@@ -526,6 +509,7 @@ export function RepoPage({ s }: { s: Repo }) {
           ].slice(0, 5)}
         />
       )}
+      <Purchase boards={boards} />
     </div>
   );
 }

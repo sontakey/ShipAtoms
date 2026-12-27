@@ -1,0 +1,174 @@
+import fs from "node:fs";
+import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { pathToFileURL } from "node:url";
+
+const read = (p) => fs.readFileSync(p, "utf8");
+const valid = (s) => typeof s === "string" && s.trim().length > 0;
+const file = (p) =>
+  valid(p) &&
+  !p.split("/").includes("..") &&
+  !p.startsWith("/") &&
+  fs.statSync(p, { throwIfNoEntry: false })?.isFile();
+const hash = (p) =>
+  createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+const mesh = /\.(glb|gltf|stl)$/i;
+export function shoppingErrors(source) {
+  const errors = [];
+  const text = source
+    .replace(/<\/?(?:span|strong|em|b)\b[^>]*>/gi, "")
+    .replace(/\s+/g, " ");
+  if (
+    />\s*Store\s*<|href\s*=\s*\{?\s*["'`](?:#store|\/store\/?)(?:["'`])|(?:\b(?:name|label|title)["']?\s*[:=]|\[)\s*["'`]Store["'`]/i.test(
+      text,
+    )
+  )
+    errors.push("Store navigation");
+  if (
+    /\b(?:visit (?:the )?store|buy now|buy from|shop now|add to cart)\b/i.test(
+      text,
+    )
+  )
+    errors.push("shopping CTA");
+  if (
+    /<(a|button|link|ButtonLink|CTA)\b(?:(?!<\/\1\s*>).)*?\$\s*\d/i.test(text)
+  )
+    errors.push("price in link or button");
+  return errors;
+}
+export function verify(
+  registry = JSON.parse(read("data/3d-models-registry.json")),
+  extra = {},
+) {
+  const errors = [],
+    modules = new Set(),
+    assets = new Set(),
+    slugs = new Set();
+  for (const m of registry) {
+    const error = (msg) => errors.push(m.slug + ": " + msg);
+    if (
+      !valid(m.slug) ||
+      slugs.has(m.slug) ||
+      !valid(m.name) ||
+      !file(m.modulePath)
+    )
+      error("invalid identity or modulePath");
+    slugs.add(m.slug);
+    modules.add(m.modulePath);
+    if (m.kind === "abstract-brand") {
+      if (
+        !valid(m.description) ||
+        !/^lib\/(daylight|renderer)\.ts$/.test(m.modulePath)
+      )
+        error("unapproved abstract-brand module");
+      if (m.rendererPath) {
+        if (m.rendererPath !== "lib/renderer.ts" || !file(m.rendererPath))
+          error("invalid renderer");
+        modules.add(m.rendererPath);
+      }
+      continue;
+    }
+    if (
+      m.kind !== "product" ||
+      !["official-mesh", "sota-3d"].includes(m.sourceType) ||
+      !valid(m.license) ||
+      !valid(m.attribution)
+    )
+      error("invalid product provenance");
+    if (
+      !Array.isArray(m.officialReferenceUrls) ||
+      !m.officialReferenceUrls.length ||
+      !m.officialReferenceUrls.every(
+        (u) => URL.canParse(u) && new URL(u).protocol === "https:",
+      )
+    )
+      error("missing officialReferenceUrls");
+    const v = m.verification ?? {};
+    if (
+      v.status !== "verified" ||
+      !Number.isInteger(v.anglesChecked) ||
+      v.anglesChecked < 2 ||
+      !valid(v.comparisonNotes) ||
+      !valid(v.verifiedAt) ||
+      !Number.isFinite(Date.parse(v.verifiedAt))
+    )
+      error("unverified model or fewer than two angles");
+    if (
+      !file(m.assetPath) ||
+      !m.assetPath.startsWith("public/") ||
+      !mesh.test(m.assetPath) ||
+      hash(m.assetPath) !== m.sha256
+    )
+      error("missing or changed assetPath");
+    else assets.add(m.assetPath);
+    if (
+      !file(v.referenceImagePath) ||
+      !/\.(webp|png|jpe?g)$/i.test(v.referenceImagePath) ||
+      hash(v.referenceImagePath) !== v.referenceSha256
+    )
+      error("missing or changed referenceImagePath");
+  }
+  const sources = { ...extra };
+  for (const dir of ["app", "components", "lib", "public"]) {
+    for (const name of fs.readdirSync(dir, { recursive: true })) {
+      const path = dir + "/" + name;
+      if (mesh.test(name) && !assets.has(path))
+        errors.push(path + ": unregistered mesh");
+      if (dir !== "public" && /\.[cm]?[jt]sx?$/.test(name))
+        sources[path] = read(path);
+    }
+  }
+  for (const [path, source] of Object.entries(sources)) {
+    if (/^(app|components)\//.test(path))
+      for (const msg of shoppingErrors(source)) errors.push(path + ": " + msg);
+    if (
+      /(?:["'`](?:three(?:\/|["'`])|@react-three\/)|\b(?:THREE|T)\.|\bnew\s+\w*Geometry\s*\()/.test(
+        source,
+      ) &&
+      !modules.has(path)
+    )
+      errors.push(path + ": unregistered Three.js module");
+    if (
+      path === "lib/hardware.ts" ||
+      (!["lib/daylight.ts", "lib/renderer.ts"].includes(path) &&
+        /\b(?:RoundedBoxGeometry|new\s+(?:\w+\.)?\w*Geometry\s*\()/.test(
+          source,
+        ))
+    )
+      errors.push(path + ": procedural product geometry");
+    // Simulator material keys and the planner's fabrication suffix are not loaded meshes.
+    let code = source;
+    if (path === "app/microduck/variants.ts")
+      code = code.replace(/"[\w.-]+\.stl":\s*v\.\w+/g, "");
+    if (path === "lib/planner/examples.ts")
+      code = code.replace('housing + name + ".stl"', "");
+    for (const [ref] of code.matchAll(/[\w./-]*\.(?:glb|gltf|stl)\b/gi)) {
+      if (
+        /^(?:f|s\.files|\.files)\.STL$/.test(ref) &&
+        ["components/Build.tsx", "components/Content.tsx"].includes(path)
+      )
+        continue;
+      if (
+        !registry.some(
+          (m) =>
+            m.kind === "product" &&
+            m.modulePath === path &&
+            assets.has(m.assetPath) &&
+            m.assetPath.slice(6) === ref,
+        )
+      )
+        errors.push(path + ": unregistered model " + ref);
+    }
+  }
+  return errors;
+}
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+) {
+  const errors = verify();
+  if (errors.length) {
+    console.error(errors.join("\n"));
+    process.exitCode = 1;
+  } else console.log("Model and shopping integrity passed");
+}

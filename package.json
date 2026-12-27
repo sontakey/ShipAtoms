@@ -4,12 +4,12 @@
   "scripts": {
     "trends:refresh": "node scripts/refresh-trends.mjs",
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/verify-integrity.mjs && next build",
     "start": "next start",
     "ingest": "python3 -B scripts/ingest.py",
     "assets": "node scripts/assets.mjs",
     "snapshots": "node scripts/capture.mjs",
-    "verify": "node scripts/verify.mjs",
+    "verify": "node scripts/verify-integrity.mjs && node scripts/verify.mjs",
     "verify:products": "node scripts/verify-products.mjs",
     "verify:catalog-browser": "node scripts/bench-browser.mjs",
     "audit": "node scripts/audit.mjs",
@@ -23,7 +23,8 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts"
+    "test": "node --import tsx --test scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts",
+    "verify:integrity": "node scripts/verify-integrity.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.0",

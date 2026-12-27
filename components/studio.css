@@ -283,3 +283,11 @@
     transition-duration: 70ms;
   }
 }
+.sa-toolbar {justify-content:space-between;font:13px var(--mono);margin-bottom:10px}
+.sa-space {overflow:hidden;border-radius:12px}
+.sa-space .mdView,.sa-space .mdView svg {position:absolute;inset:0;width:100%;height:100%}
+.sa-space img {margin:0;touch-action:pan-y}
+.sa-space img:hover {cursor:crosshair}
+.sa-help a {text-decoration:underline}
+.sa-list button:last-child:nth-child(odd){grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){.sa-space img{transition:transform .32s ease,transform-origin .14s ease-out}}

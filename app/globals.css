@@ -1878,7 +1878,7 @@ section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
   font-size: .95rem;
 }
 .buy-row strong { margin-right: auto; font-weight: 500; }
-.buy-row a { padding-block: .65rem; color: var(--green); text-decoration: underline; text-underline-offset: .24em; }
+.buy-row a { padding-block: .65rem; color: var(--dim); text-decoration: underline; text-underline-offset: .24em; }
 @media (max-width: 640px) {
   .buy-row { display: grid; gap: .25rem; }
 }

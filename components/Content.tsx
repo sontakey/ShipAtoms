@@ -1,3 +1,4 @@
+import { Purchase } from "./Purchase";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import "./bench.css";
@@ -569,7 +570,7 @@ export function Project({ slug }: { slug: string }) {
     docs: "Official docs",
     demo: "Live demo",
     video: "Video",
-    manufacturer: "Manufacturer / Buy",
+    manufacturer: "Manufacturer reference",
   };
   const links = new Map<string, keyof typeof labels>();
   for (const group of [profile?.links, { demo: s.demo, video: s.video }]) {
@@ -665,9 +666,9 @@ export function Project({ slug }: { slug: string }) {
                 </a>
               </>
             )}
-            {[...links].map(([url, k]) => (
+            {[...links].map(([url, k]) => k !== "manufacturer" && (
               <a href={url} key={url}>
-                <Icon kind={k === "manufacturer" ? "buy" : k} />
+                <Icon kind={k} />
                 {labels[k]}
               </a>
             ))}
@@ -761,6 +762,10 @@ export function Project({ slug }: { slug: string }) {
         </section>
       )}
       {reading.length > 0 && <Related hrefs={reading} />}
+      <Purchase boards={compatible} />
+      {[...links].map(([url, k]) => k === "manufacturer" && (
+        <p key={url}><a href={url}>{labels[k]}</a></p>
+      ))}
     </article>
   );
 }
