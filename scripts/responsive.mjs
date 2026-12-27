@@ -54,7 +54,7 @@ async function run(theme) {
   page.setDefaultTimeout(5500);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.addInitScript(
-    (t) => localStorage.setItem("shipatoms-theme", t),
+    (t) => localStorage.setItem("shipatoms-theme-v2", t),
     theme,
   );
   await page.route("**/*", (r) =>
@@ -161,7 +161,7 @@ async function run(theme) {
           tiny,
           out,
           escape,
-          theme: document.documentElement.dataset.theme || "dark",
+          theme: document.documentElement.dataset.theme || "light",
         };
       });
       rows.push({ theme, width, height, name });

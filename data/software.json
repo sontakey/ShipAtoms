@@ -82,7 +82,8 @@
    "waveshare-esp32-c6-zero",
    "lilygo-t-display-s3-amoled",
    "waveshare-esp32-p4-nano",
-   "m5stack-cardputer-adv"
+   "m5stack-cardputer-adv",
+   "m5stack-stackchan"
   ],
   "guideSections": [
    "Setup Build Environment",
@@ -1031,7 +1032,8 @@
    "m5stack-m5stamp-s3",
    "m5stack-atom-lite-esp32-iot",
    "m5stack-timer-camera-x",
-   "m5stack-cardputer-adv"
+   "m5stack-cardputer-adv",
+   "m5stack-stackchan"
   ],
   "guideSections": [
    "Usage",
@@ -5958,6 +5960,101 @@
    "4. MCU host",
    "5. Example Layout",
    "Wi-Fi"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "m5stack--stackchan",
+  "repo": "m5stack/StackChan",
+  "category": "Robotics",
+  "url": "https://github.com/m5stack/StackChan",
+  "projectSlug": "m5stack--stackchan",
+  "stars": 1699,
+  "forks": 485,
+  "license": "Not stated",
+  "language": "Go",
+  "pushedAt": "2026-12-23T02:36:03Z",
+  "description": "M5Stack publishes the K151 robot firmware alongside separate remote, mobile and server code.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Build from firmware with ESP-IDF 6.1. The remote directory targets the optional controller. Public builds have limited StackChan World integration.",
+  "compatibleHardware": [
+   "m5stack-stackchan"
+  ],
+  "guideSections": [
+   "Build",
+   "Fetch Dependencies",
+   "Flash"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "m5stack--stackchan-bsp",
+  "repo": "m5stack/StackChan-BSP",
+  "category": "Libraries",
+  "url": "https://github.com/m5stack/StackChan-BSP",
+  "projectSlug": null,
+  "stars": 68,
+  "forks": 19,
+  "license": "MIT",
+  "language": "C++",
+  "pushedAt": "2026-10-29T01:59:37Z",
+  "description": "M5Stack board support for the K151 robot body and CoreS3 head.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "Install M5Unified, IRremoteESP8266 and M5Unit-NFC before compiling an Arduino example. Test touch input before commanding either servo.",
+  "compatibleHardware": [
+   "m5stack-stackchan"
+  ],
+  "guideSections": [
+   "Overview",
+   "Required Libraries",
+   "License"
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "stack-chan--stack-chan",
+  "repo": "stack-chan/stack-chan",
+  "category": "Robotics",
+  "url": "https://github.com/stack-chan/stack-chan",
+  "projectSlug": "stack-chan--stack-chan",
+  "stars": 1980,
+  "forks": 269,
+  "license": "Apache-2.0",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-27T13:29:33Z",
+  "description": "The original Stack-chan community project includes robot designs, JavaScript firmware and browser tools for installing MODs.",
+  "topics": [
+   "chatgpt",
+   "esp32",
+   "fusion360",
+   "hardware",
+   "javascript",
+   "kawaii",
+   "kicad",
+   "m5stack",
+   "moddable",
+   "robots",
+   "schematics",
+   "stackchan",
+   "typescript"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-27",
+  "usage": "For the assembled K151, choose M5StackChan CoreS3 in the web installer. This replaces the M5Stack firmware. Check the supported hardware list for a DIY assembly.",
+  "compatibleHardware": [
+   "m5stack-stackchan"
+  ],
+  "guideSections": [
+   "Getting started",
+   "Browser tools",
+   "Supported hardware"
   ],
   "compatibilityNote": null
  }

@@ -89,7 +89,7 @@
 }
 .bc-link img,
 .bc-hero img {
-  background: white;
+  background: transparent;
   object-fit: contain;
   width: 100%;
   aspect-ratio: 1.55;

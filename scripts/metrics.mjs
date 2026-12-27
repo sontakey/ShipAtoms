@@ -76,8 +76,8 @@ try {
     results.motion.push({ width, ...sample, dragChanged: different });
     assert.ok(different);
   }
-  for (const theme of ["dark", "light"]) {
-    if (theme === "light") await page.locator(".theme").click();
+  for (const theme of ["light", "dark"]) {
+    if (theme === "dark") await page.locator(".theme").click();
     let min = Infinity,
       count = 0;
     const pairs = new Set();

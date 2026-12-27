@@ -24,7 +24,7 @@ try {
         viewport: { width, height: width === 390 ? 844 : 900 },
       });
       await page.addInitScript(
-        (t) => localStorage.setItem("shipatoms-theme", t),
+        (t) => localStorage.setItem("shipatoms-theme-v2", t),
         theme,
       );
       page.on("pageerror", (e) => bad.push(String(e)));

@@ -57,6 +57,11 @@ export function Events() {
         !privacyOptOut()
       )
         track("catalog_download", { file: anchor.pathname.split("/").pop()! });
+      if (anchor?.dataset.purchase && anchor.dataset.board && !privacyOptOut())
+        track("purchase_click", {
+          product: anchor.dataset.board,
+          destination: anchor.dataset.purchase,
+        });
       const event = anchor?.dataset.blogEvent;
       if (anchor && event) track(event, { link_url: anchor.pathname });
       if (anchor?.origin === "https://github.com") {

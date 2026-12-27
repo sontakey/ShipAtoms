@@ -286,6 +286,8 @@ export function Article({ r }: { r: Resource }) {
                 {r.slug.startsWith("esp32-") ? (
                   <img
                     className="boardpair"
+                    width={[531, 396][i]}
+                    height={[386, 324][i]}
                     loading="eager"
                     fetchPriority="high"
                     alt={boards[i + 1].name}

@@ -187,8 +187,12 @@ export default function Navigation() {
               const html = document.documentElement;
               const theme = html.dataset.theme === "light" ? "dark" : "light";
               html.dataset.theme = theme;
+              document.querySelector('meta[name="theme-color"]')?.setAttribute(
+                "content", theme === "light" ? "#f8faf8" : "#050505",
+              );
+              document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme);
               try {
-                localStorage.setItem("shipatoms-theme", theme);
+                localStorage.setItem("shipatoms-theme-v2", theme);
               } catch {
                 /* Storage can be disabled. Keep the theme for this page. */
               }

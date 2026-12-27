@@ -18,8 +18,8 @@ await page.addInitScript(() =>
   Object.defineProperty(navigator, "gpu", { value: undefined }),
 );
 try {
-  for (const theme of ["dark", "light"]) {
-    if (theme === "light") await page.locator(".theme").click();
+  for (const theme of ["light", "dark"]) {
+    if (theme === "dark") await page.locator(".theme").click();
     for (const path of [
       "/",
       "/tools/heat-set-insert-calculator",
@@ -35,7 +35,7 @@ try {
     ]) {
       await page.goto(base + path);
       await page.waitForFunction(
-        (t) => (document.documentElement.dataset.theme || "dark") === t,
+        (t) => (document.documentElement.dataset.theme || "light") === t,
         theme,
       );
       await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });

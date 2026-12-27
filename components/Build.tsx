@@ -1,3 +1,4 @@
+import { Purchase } from "./Purchase";
 import { software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
 import { profiles } from "@/lib/profiles";
@@ -188,6 +189,9 @@ function guides(p: Project) {
 }
 export function Build({ p }: { p: Project }) {
   const repo = software.find((item) => item.projectSlug === p.slug);
+  const boards = products.filter((board) =>
+    repo?.compatibleHardware.includes(board.slug),
+  );
   const s = sources[p.slug],
     n = notes[p.slug],
     profile = profiles[p.slug],
@@ -351,14 +355,13 @@ export function Build({ p }: { p: Project }) {
           {repo.compatibilityNote && <p>{repo.compatibilityNote}</p>}
           <div className="pills">
             <a href={repo.url + "#readme"}>Upstream README</a>
-            {products
-              .filter((board) => repo.compatibleHardware.includes(board.slug))
-              .map((board) => (
-                <a key={board.slug} href={productPath(board)}>
-                  {board.name}
-                </a>
-              ))}
+            {boards.map((board) => (
+              <a key={board.slug} href={productPath(board)}>
+                {board.name}
+              </a>
+            ))}
           </div>
+          <Purchase compact boards={boards} />
         </section>
       )}
       <section id="files">

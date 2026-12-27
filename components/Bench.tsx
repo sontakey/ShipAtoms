@@ -1,3 +1,4 @@
+import { Purchase } from "./Purchase";
 import { base, index, pageInfo } from "@/lib";
 import {
   products,
@@ -194,7 +195,11 @@ export function ProductPage({ p }: { p: Product }) {
           <h1>{p.name}</h1>
           <p>{p.summary}</p>
           <div className="pills">
-            <a href={p.officialUrl}>Board reference</a>
+            <a href={p.officialUrl}>
+              {p.officialUrl.startsWith("https://shop.m5stack.com/")
+                ? "Buy from M5Stack"
+                : "Board reference"}
+            </a>
             {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
             {p.docsUrl !== p.officialUrl && (
               <a href={p.docsUrl}>Documentation</a>
@@ -231,6 +236,7 @@ export function ProductPage({ p }: { p: Product }) {
           </figcaption>
         </figure>
       </div>
+      <Purchase boards={[p]} />
       <h2>Specifications</h2>
       <p>
         {p.referenceNote ||
@@ -258,13 +264,21 @@ export function ProductPage({ p }: { p: Product }) {
       <Links ids={p.relatedProjects} />
       <Cards
         title="Similar boards"
-        items={products
-          .filter(
-            (b) => b !== p && (p.chip === b.chip || p.category === b.category),
-          )
-          .sort((a, b) => Number(b.chip === p.chip) - Number(a.chip === p.chip))
-          .slice(0, 4)
-          .map(boardCard)}
+        items={
+          p.relatedProducts?.map((id) =>
+            boardCard(products.find((b) => b.slug === id)!),
+          ) ??
+          products
+            .filter(
+              (b) =>
+                b !== p && (p.chip === b.chip || p.category === b.category),
+            )
+            .sort(
+              (a, b) => Number(b.chip === p.chip) - Number(a.chip === p.chip),
+            )
+            .slice(0, 4)
+            .map(boardCard)
+        }
       />
       <h2>Common questions</h2>
       {p.faqs.map((f) => (
@@ -364,6 +378,7 @@ export function RepoPage({ s }: { s: Repo }) {
         title="Compatible hardware and host workflows"
         items={boards.map(boardCard)}
       />
+      <Purchase compact boards={boards} />
       <Cards
         title="Related software"
         items={related.slice(0, 4).map(repoCard)}
