@@ -88,10 +88,21 @@ try {
       );
       await page.locator(".nl-dialog[open]").waitFor({ timeout: 6000 });
       await shot("prompt");
-      assert(await page.locator(".nl-start:focus").count());
-      for (const key of ["Tab", "Shift+Tab", "Tab", "Tab", "Tab", "Tab"]) {
-        await page.keyboard.press(key);
-        assert(await page.locator(".nl-dialog :focus").count(), key);
+      if (width === 390) {
+        assert(await page.locator(".nl-dialog[open]:not(:modal)").count());
+        assert(await page.locator("#restore-focus:focus").count());
+        assert(
+          await page.evaluate(
+            () =>
+              getComputedStyle(document.documentElement).overflowY !== "hidden",
+          ),
+        );
+      } else {
+        assert(await page.locator(".nl-start:focus").count());
+        for (const key of ["Tab", "Shift+Tab", "Tab", "Tab", "Tab", "Tab"]) {
+          await page.keyboard.press(key);
+          assert(await page.locator(".nl-dialog :focus").count(), key);
+        }
       }
       await page.keyboard.press("Escape");
       await page
@@ -119,6 +130,28 @@ try {
           el.scrollIntoView({ block: "center", behavior: "instant" }),
         );
       await shot("footer");
+      for (const path of [
+        "/catalog",
+        "/products",
+        "/products/m5stack-stackchan",
+        "/projects/openai--openai-live-esp32",
+        "/directory",
+        "/software",
+        "/trends",
+        "/pinouts",
+        "/microduck",
+      ]) {
+        assert.equal((await page.goto(base + path)).status(), 200, path);
+        const cards = page.locator(
+          "main .subscribe:visible,footer .subscribe:visible",
+        );
+        assert.equal(await cards.count(), 1, path);
+        assert.equal(
+          await cards.first().getAttribute("data-source"),
+          "content",
+          path,
+        );
+      }
       await page.close();
     }
 } finally {

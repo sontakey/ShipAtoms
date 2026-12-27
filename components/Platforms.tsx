@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { products as devices } from "@/lib/bench";
 import { base } from "@/lib";
 import { projects, projectCard } from "@/lib/catalog";
@@ -78,13 +79,15 @@ function Compare() {
       <div className="pf-grid">
         {platforms.map((p, i) => (
           <a key={p.slug} href={"/platforms/" + p.slug}>
-            <img
-              loading={i < 3 ? "eager" : "lazy"}
-              width="600"
-              height="320"
-              src={"/platforms/" + p.slug + ".svg"}
-              alt=""
-            />
+            <Scene variant="frame" art="platforms">
+              <img
+                loading={i < 3 ? "eager" : "lazy"}
+                width="600"
+                height="320"
+                src={"/platforms/" + p.slug + ".svg"}
+                alt=""
+              />
+            </Scene>
             <small>
               {p.boards.length} boards / {catalog(p).length} projects
             </small>
@@ -287,7 +290,11 @@ export function Platforms({ slug }: { slug?: string }) {
             </a>
             <a href="/software">Software and firmware</a>
           </div>
-          <h1>{item?.name || "Hardware platforms"}</h1>
+          <h1>
+            <Scene eager variant="banner" art="platforms">
+              {item?.name || "Hardware platforms"}
+            </Scene>
+          </h1>
           <p>
             {item?.summary ||
               "Compare " +

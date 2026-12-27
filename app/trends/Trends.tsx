@@ -1,4 +1,5 @@
 "use client";
+import { Scene } from "@/components/Scene";
 import { useState } from "react";
 import data from "@/data/trends.json";
 export default function Trends() {
@@ -34,6 +35,7 @@ export default function Trends() {
               .filter((x) => x.track === i + 1)
               .map((x, j) => (
                 <article className="entry" key={x.url}>
+                  <Scene variant="backdrop" art="trends" />
                   <small>{x.stars ? "#" + (j + 1) : "HW"}</small>
                   <div>
                     <h3>

@@ -15,10 +15,17 @@ export default function Prompt({
   useEffect(() => {
     const d = ref.current!;
     const previous = document.activeElement;
-    d.showModal();
-    d.querySelector<HTMLElement>(".nl-start")?.focus({ preventScroll: true });
+    const mobile = source === "mobile";
+    if (mobile) {
+      d.show();
+      if (previous instanceof HTMLElement)
+        previous.focus({ preventScroll: true });
+    } else {
+      d.showModal();
+      d.querySelector<HTMLElement>(".nl-start")?.focus({ preventScroll: true });
+    }
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Tab") {
+      if (!mobile && e.key === "Tab") {
         const controls = d.querySelectorAll<HTMLElement>(
           "button:enabled, input[type=email], iframe",
         );
@@ -42,8 +49,9 @@ export default function Prompt({
     document.addEventListener("keydown", handleKey);
     return () => {
       document.removeEventListener("keydown", handleKey);
+      const restore = !mobile || d.contains(document.activeElement);
       d.close();
-      if (previous instanceof HTMLElement)
+      if (restore && previous instanceof HTMLElement)
         previous.focus({ preventScroll: true });
     };
   }, [source]);
@@ -64,6 +72,7 @@ export default function Prompt({
     <dialog
       ref={ref}
       className="nl-dialog"
+      data-mobile={source === "mobile"}
       aria-label="ShipAtoms Field Notes"
       onCancel={(e) => {
         e.preventDefault();

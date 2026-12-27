@@ -1,3 +1,5 @@
+import { sceneFor } from "@/lib/sceneFor";
+import { Scene } from "@/components/Scene";
 import { Logo } from "@/components/Logo";
 import { Arrow } from "@/components/Arrow";
 import type { Card } from "@/lib/catalog";
@@ -16,6 +18,11 @@ export function Cards({
         return (
           <a className="card" href={c.href} key={c.href}>
             <div className={"media " + (c.og ? "preview" : "")}>
+              <Scene
+                variant="backdrop"
+                art={sceneFor(c.href + " " + c.tag, i)}
+                eager={priority}
+              />
               <img
                 width={460}
                 height={250}

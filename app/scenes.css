@@ -1,0 +1,462 @@
+.scene {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--green) 6%, var(--panel));
+  --sm: var(--day480);
+  --md: var(--day960);
+  --lg: var(--day1600);
+}
+[data-theme="dark"] .scene {
+  --sm: var(--night480);
+  --md: var(--night960);
+  --lg: var(--night1600);
+}
+.scene[data-visible]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: right bottom / cover no-repeat;
+  background-image: image-set(var(--sm) 1x, var(--md) 2x);
+}
+@container (min-width:481px) {
+  .scene[data-visible]::before {
+    background-image: image-set(var(--md) 1x, var(--lg) 2x);
+  }
+}
+@container (min-width:961px) {
+  .scene[data-visible]::before {
+    background-image: var(--lg);
+  }
+}
+.scene-banner {
+  display: flex;
+  align-items: center;
+  padding: clamp(18px, 3vw, 46px) 29% clamp(18px, 3vw, 46px)
+    clamp(18px, 3vw, 46px);
+  min-height: clamp(132px, 15vw, 228px);
+  font-size: min(1em, clamp(31px, 5vw, 78px));
+  overflow-wrap: anywhere;
+  margin-block: 20px;
+  border: 1px solid var(--line);
+}
+.scene-tile,
+.scene-frame {
+  aspect-ratio: 1.95;
+  margin-block: 12px 16px;
+}
+.scene-frame::before {
+  opacity: 0.88;
+}
+main .scene:is(.scene-frame, .scene-tile) > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  padding: clamp(10px, 4cqw, 24px);
+  border-radius: 0;
+}
+.scene-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.media > .scene ~ img {
+  position: relative;
+  object-fit: contain;
+  padding: 4%;
+}
+.scene-capture {
+  flex: 0 0 24%;
+  height: 144px;
+  width: 100%;
+}
+@media (max-width: 920px) {
+  .scene-capture {
+    flex: auto;
+    max-height: 160px;
+  }
+}
+@media print {
+  .scene-banner {
+    padding: 0;
+    min-height: 0;
+    border: none;
+  }
+  .scene[aria-hidden="true"] {
+    display: none;
+  }
+}
+.scene-collection {
+  display: grid;
+  grid-template-columns: minmax(125px, 24%) 1fr;
+  column-gap: clamp(16px, 3vw, 42px);
+  border-bottom: 1px solid var(--line);
+  padding-block: 18px;
+  align-items: center;
+}
+.scene-collection .scene {
+  grid-row: span 2;
+  margin: 0;
+}
+.scene-collection h2,
+.scene-collection p {
+  margin: 0;
+}
+@media (max-width: 620px) {
+  .scene-collection {
+    display: block;
+  }
+  .scene-collection .scene {
+    margin-bottom: 16px;
+  }
+}
+.scene-frame,
+.scene-tile,
+.scene-banner {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 9%, transparent);
+}
+.scene-backdrop::before {
+  opacity: 0.9;
+}
+.scene-frame:has(img[src^="/products/"])::before {
+  opacity: 0.83;
+}
+.scene-frame img[src^="/products/"] {
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.21));
+}
+main
+  .scene-frame
+  > img:not([src^="/products/"], [src^="/platforms/"], [src^="/board-"]) {
+  filter: drop-shadow(0 5px 7px rgb(0 0 0 / 0.14));
+}
+:is(.subscribe, dialog) .scene-capture {
+  min-height: 116px;
+}
+dialog .scene-capture {
+  margin-bottom: 18px;
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.72;
+    transform: translateY(5px) scale(0.993);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header .dropdown {
+    transform-origin: top left;
+    animation: unfold 165ms ease-out;
+  }
+  header nav button svg {
+    transition: rotate 165ms ease-out;
+  }
+  header nav button[aria-expanded="true"] svg {
+    rotate: 180deg;
+  }
+  :where(
+    .uLayout .visibleFilters,
+    .uLinks,
+    .seg button[aria-pressed="true"],
+    .journal-filters button[aria-pressed="true"],
+    .bc-grid button[aria-pressed="true"]
+  ) {
+    animation: unfold 160ms ease-out;
+  }
+  :is(
+    .card,
+    .bc-grid article,
+    .uCard,
+    .journal-card,
+    .study-card,
+    .feature,
+    .pf-grid > a,
+    .scene-collection,
+    .pills a,
+    .btn,
+    header nav a,
+    header button,
+    .unified button,
+    .seg button,
+    .journal-filters button,
+    .hardware-catalog button
+  ) {
+    transition:
+      translate 0.18s ease-out,
+      scale 0.14s ease-out,
+      border-color 0.16s,
+      color 0.16s,
+      background-color 0.16s;
+  }
+  :is(
+    button:enabled,
+    .btn,
+    .pills a,
+    .uLinks a,
+    .uCard,
+    .bc-link,
+    .card,
+    .journal-card
+  ):active {
+    scale: 0.985;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(
+      .card,
+      .bc-grid article,
+      .uCard,
+      .journal-card,
+      .study-card,
+      .feature,
+      .pf-grid > a,
+      .scene-collection
+    ):hover {
+      translate: 0 -2px;
+    }
+    :is(
+      .pills a,
+      .btn,
+      .dropdown a,
+      .seg button,
+      .journal-filters button
+    ):hover {
+      translate: 0 -1px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    :is(.shelf, .scene-banner, .related, .subscribe) {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+.journal :is(.journal-lead, .journal-card) > .scene-frame {
+  margin: 0;
+  padding: clamp(10px, 1.3vw, 20px);
+  aspect-ratio: auto;
+}
+.journal .scene-frame picture.plate img {
+  border-radius: 6px;
+  height: 100%;
+  object-fit: contain;
+}
+
+.media:not(:has(.scene)),
+.scene-collection:not(:has(.scene)),
+.subscribe:not(:has(.scene)),
+.study-card,
+.entry,
+.bc-link:not(:has(.scene)) {
+  background-image: radial-gradient(
+    ellipse at top right,
+    color-mix(in srgb, var(--green) 6%, transparent),
+    transparent 72%
+  );
+}
+.scene-collection:not(:has(.scene)) {
+  display: block;
+  padding-inline: 16px;
+}
+.bc-link:focus-visible,
+.journal-card:focus-visible {
+  outline-offset: -3px;
+}
+.scene-banner[data-visible]::before,
+.scene-shelf .scene-backdrop[data-visible]::before {
+  left: auto;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1.5;
+  max-width: 100%;
+  background-size: auto 100%;
+  background-position: right center;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 48%);
+}
+.scene-banner {
+  background: linear-gradient(
+    110deg,
+    var(--panel),
+    color-mix(in srgb, var(--green) 9%, var(--panel))
+  );
+}
+.scene-shelf {
+  isolation: isolate;
+  position: relative;
+  padding: clamp(18px, 3vw, 40px);
+  min-height: 165px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.scene-shelf .scene-backdrop {
+  z-index: -1;
+  border: 1px solid var(--line);
+}
+.scene-shelf > a {
+  background: var(--panel);
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.scene-shelf .scene-backdrop::before {
+  opacity: 0.85;
+}
+@media (max-width: 640px) {
+  .scene-banner[data-visible]::before,
+  .scene-shelf .scene-backdrop[data-visible]::before {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 66%);
+  }
+  .scene-banner {
+    padding-right: 25%;
+    font-size: min(1em, 9vw);
+  }
+}
+
+[data-theme="dark"] .scene-banner {
+  background: linear-gradient(110deg, #090d0a, #000);
+}
+[data-theme="light"] .scene-banner[data-art^="featured-"]::before,
+[data-theme="light"] .scene-shelf .scene-backdrop::before {
+  aspect-ratio: 16/9;
+}
+.scene-frame[data-art$="-alt"]::before {
+  background-position: left bottom;
+}
+.scene-frame img {
+  position: relative;
+}
+.scene-tile {
+  aspect-ratio: 2.5;
+}
+.scene-tile::before {
+  background-position: right bottom;
+}
+.scene-capture {
+  min-width: 0;
+}
+
+.hero:has(> .scene) {
+  isolation: isolate;
+  position: relative;
+}
+.hero > .scene-backdrop {
+  z-index: -1;
+  bottom: auto;
+  height: clamp(190px, 16vw, 265px);
+  background: transparent;
+  border-radius: 0;
+}
+.hero > .scene-backdrop[data-visible]::before {
+  left: auto;
+  width: min(33vw, 480px);
+  background-size: cover;
+  background-position: right center;
+  mask-image: radial-gradient(
+    ellipse 34% 49% at 66% 50%,
+    black 32%,
+    transparent 100%
+  );
+  opacity: 0.8;
+}
+[data-theme="dark"] .hero > .scene-backdrop[data-visible]::before {
+  mask-image: radial-gradient(
+    ellipse 36% 50% at 64% 50%,
+    black 15%,
+    transparent 100%
+  );
+}
+@media (max-width: 900px) {
+  .hero > .scene-backdrop {
+    display: none;
+  }
+}
+.pf-grid > a > .scene-frame,
+.shelf a[href^="/platforms/"] > .scene-frame {
+  margin: 0 0 16px;
+}
+.shelf a[href^="/platforms/"] > .scene-frame {
+  margin: 0;
+  border-radius: 0;
+}
+main .scene-frame > img[src^="/platforms/"][src$=".svg"] {
+  border-radius: 10%;
+  max-width: 100%;
+}
+.scene-frame:has(> img[src$=".svg"]) {
+  aspect-ratio: 1.87;
+}
+.hub .entry:has(.scene) {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 16px;
+}
+.hub .entry > .scene-backdrop {
+  z-index: -1;
+  opacity: 0.38;
+  mask-image: linear-gradient(90deg, transparent 25%, #000 98%);
+}
+.hub .entry > .scene-backdrop::before {
+  background-size: auto 100%;
+  mask-image: linear-gradient(to left, black, transparent 200px);
+}
+.bc-grid .bc-link > .scene {
+  margin: -18px -18px 18px;
+  border-radius: 0;
+  aspect-ratio: 1.85;
+}
+.uGrid .uCard {
+  overflow: hidden;
+}
+.uGrid .uCard > .scene {
+  margin: -20px -20px 16px;
+  border-radius: 0;
+}
+[data-theme="dark"] .scene-frame:has(img[src^="/products/"])::before {
+  opacity: 0.62;
+}
+[data-theme="dark"] .scene:not(.scene-banner)[data-art$="-alt"]::before {
+  transform: scaleX(-1);
+}
+:is(.bc-grid, .uGrid, .cards) > :nth-child(4n + 3) .scene::before,
+:is(.bc-grid, .uGrid, .cards) > :nth-child(4n + 4) .scene::before {
+  background-size: 112% auto;
+}
+@media (min-width: 760px) {
+  .scene-banner[data-visible]::before {
+    transform-origin: right bottom;
+    scale: 1.32;
+  }
+  .scene-banner[data-art^="featured-"]::before {
+    transform-origin: right center;
+    scale: 1.14;
+  }
+}
+
+/* Keep the envelope in frame even on wide, shallow signup forms. */
+.subscribe[data-source] > .scene-backdrop[data-visible]::before,
+.note-card::before {
+  left: auto;
+  height: 100%;
+  aspect-ratio: 1.5;
+  max-width: 100%;
+  background-size: auto 100%;
+  background-position: right bottom;
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
+}
+.subscribe[data-source] > .scene-backdrop[data-visible]::before {
+  opacity: .72;
+}

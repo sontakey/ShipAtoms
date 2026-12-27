@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
 import { issues } from "@/lib/newsletter/issues";
@@ -33,6 +34,7 @@ export default function Page() {
       <div className="nl-benefits">
         {benefits.map(([art, title, body]) => (
           <div key={art}>
+            <Scene variant="tile" art={art === "software" ? "devices" : art} />
             <img
               loading="lazy"
               alt=""

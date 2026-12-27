@@ -1,6 +1,9 @@
+import Subscribe from "@/components/Subscribe";
 import "./globals.css";
 import "./studio.css";
 import "./build.css";
+import "./scene-assets.css";
+import "./scenes.css";
 import "./newsletter.css";
 import localFont from "next/font/local";
 const plex = localFont({
@@ -104,7 +107,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body className={switzer.className + " " + plex.variable}>
         <Navigation />
         <Events />
-        <main>{children}</main>
+        <main>{children}<div className="wrap nl-tail"><Subscribe source="content" sharedScene /></div></main>
         <Footer />
       </body>
     </html>

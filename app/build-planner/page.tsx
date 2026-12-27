@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { pageInfo } from "@/lib";
 import { projects } from "@/lib/catalog";
 import { sources } from "@/lib/source";
@@ -39,7 +40,7 @@ export default function Page() {
         <a href="/products">Products</a> · <a href="/software">Software</a> ·{" "}
         <a href="/platforms">Platforms</a> / Build planner
       </div>
-      <h1>Plan a hardware build</h1>
+      <h1><Scene eager variant="banner" art="manufacturing">Plan a hardware build</Scene></h1>
       <p>
         Choose a board and a project. Save the parts, checks and open questions
         for your bench. For ESP32 repository analysis and fabrication files, use

@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { authors, identity, neighbors, owner, sources } from "@/lib/source";
 import { projects, projectCard } from "@/lib/catalog";
 import { Schema } from "./Schema";
@@ -47,7 +48,11 @@ export function Authors({ slug }: { slug?: string }) {
             <small>
               {a.org ? "Organization" : "Individual"} · {a.field}
             </small>
-            <h1>{a.name}</h1>
+            <h1>
+              <Scene eager variant="banner" art="authors">
+                {a.name}
+              </Scene>
+            </h1>
             <div className="accountLabel">@{a.login}</div>
             {a.bio && <p>{a.bio}</p>}
             <p>{[a.location, a.company].filter(Boolean).join(" · ")}</p>
@@ -141,7 +146,11 @@ export function Authors({ slug }: { slug?: string }) {
         <a href="/">Home</a> / Author Map
       </nav>
       <div className="intro mapTitle">
-        <h1>Author Map</h1>
+        <h1>
+          <Scene eager variant="banner" art="authors">
+            Author Map
+          </Scene>
+        </h1>
         <p>
           Explore {authors.length} GitHub accounts behind {projects.length}{" "}
           projects. Select a node to trace shared hardware and tools.

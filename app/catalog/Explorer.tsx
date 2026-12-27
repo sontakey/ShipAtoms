@@ -1,4 +1,6 @@
 "use client";
+import { sceneFor } from "@/lib/sceneFor";
+import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
 import { useState, useEffect } from "react";
 import {
@@ -66,7 +68,7 @@ export default function Explorer({
           </a>
         ))}
       </div>
-      <h1>Unified catalog</h1>
+      <h1><Scene eager variant="banner" art="featured-collections">Unified catalog</Scene></h1>
       <div className="uBar">
         <input
           type="search"
@@ -135,15 +137,17 @@ export default function Explorer({
           </div>
           {!rows.length && <p>Try a shorter search or remove a filter.</p>}
           <div className="uGrid">
-            {rows.slice(0, limit).map((x) => (
+            {rows.slice(0, limit).map((x, position) => (
               <a className={x.topic.includes("microduck") ? "uCard duckArt" : "uCard"} key={x.href} href={x.href}>
+                <Scene art={sceneFor(x.href, position)} variant={x.image ? "frame" : "tile"}>
+                  {x.image && <img width={460} height={250} loading="lazy" src={x.image} alt="" />}
+                </Scene>
                 <small>
                   {labels.type[x.type[0]]}
                   {x.score > 0 && x.type[0] !== "hardware"
                     ? " / " + x.score.toLocaleString("en-US") + " stars"
                     : ""}
                 </small>
-                {x.image && <img loading="lazy" src={x.image} alt="" />}
                 <h2>{x.name}{x.href.startsWith("/products/") && exhibitIndex(x.href.slice(10)) >= 0 && <small> · 3D</small>}</h2>
                 <p>{x.summary}</p>
               </a>

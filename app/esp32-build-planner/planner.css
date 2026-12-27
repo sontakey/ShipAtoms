@@ -2,9 +2,11 @@
   padding: 48px 0 72px;
   overflow-wrap: anywhere;
 }
+@media (hover: hover) and (pointer: fine) {
 .planner a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
 }
 .planner .eyebrow {
   font-size: 11px;
@@ -84,9 +86,13 @@
   background: var(--panel);
   transition: border-color 0.15s;
 }
-.bp-picker button:hover,
 .bp-picker button[aria-pressed="true"] {
   border-color: var(--green);
+}
+@media (hover: hover) and (pointer: fine) {
+.bp-picker button:hover {
+  border-color: var(--green);
+}
 }
 .bp-picker button[aria-pressed="true"] {
   background: var(--selected);

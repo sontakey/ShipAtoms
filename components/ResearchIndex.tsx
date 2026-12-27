@@ -1,4 +1,6 @@
 "use client";
+import { sceneFor } from "@/lib/sceneFor";
+import { Scene } from "@/components/Scene";
 import { Arrow } from "./Arrow";
 import { useState } from "react";
 type Row = {
@@ -65,8 +67,9 @@ export function ResearchIndex({ rows }: { rows: Row[] }) {
         Reset filters
       </button>
       <div className="grid gap-4 mt-6 md:grid-cols-2">
-        {found.map((r) => (
+        {found.map((r, position) => (
           <a className="study-card" key={r.slug} href={"/research/" + r.slug}>
+            <Scene art={position % 2 ? "research" : sceneFor(r.topic+" "+r.slug, position)} />
             <small>
               {r.kind} / {r.topic} / {r.date}
             </small>

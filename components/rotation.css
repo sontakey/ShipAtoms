@@ -21,9 +21,11 @@
 .homeOrder a {
   color: var(--green);
 }
+@media (hover: hover) and (pointer: fine) {
 .rotation a:hover,
 .homeOrder a:hover {
   text-decoration: underline;
+}
 }
 .rotationGrid {
   display: grid;

@@ -1,13 +1,16 @@
+import { Scene } from "./Scene";
 import { ready, local } from "@/lib/newsletter/transport.mjs";
 import { Arrow } from "./Arrow";
 import Signup, { Prompts } from "./Signup";
 export default function Subscribe({
   source,
   closing = false,
+  sharedScene = false,
   topic = "hardware",
 }: {
   source: string;
   closing?: boolean;
+  sharedScene?: boolean;
   topic?: string;
 }) {
   const legacy =
@@ -16,6 +19,7 @@ export default function Subscribe({
   if (!ready && !legacy)
     return (
       <aside className="subscribe">
+        <Scene variant="capture" art="newsletter" />
         <div>
           <small>SHIPATOMS / UPDATES</small>
           {source === "hero" ? (
@@ -32,7 +36,13 @@ export default function Subscribe({
     );
   return (
     <>
-      <Signup closing={closing} source={source} legacy={legacy} mock={local} />
+      <Signup
+        sharedScene={sharedScene}
+        closing={closing}
+        source={source}
+        legacy={legacy}
+        mock={local}
+      />
       {source === "footer" &&
         ready &&
         process.env.NEWSLETTER_PROMPTS === "1" && <Prompts mock={local} />}

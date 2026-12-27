@@ -1,3 +1,5 @@
+import { sceneFor } from "@/lib/sceneFor";
+import { Scene } from "@/components/Scene";
 import Studio from "./Studio";
 import { exhibits, exhibitIndex } from "@/lib/showcases";
 import { Purchase } from "./Purchase";
@@ -84,7 +86,15 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
       <nav>
         <a href="/">Home</a> / {title}
       </nav>
-      <h1>{title}</h1>
+      <h1>
+        <Scene
+          eager
+          variant="banner"
+          art={hardware ? "devices" : "featured-software"}
+        >
+          {title}
+        </Scene>
+      </h1>
       {hardware && (
         <>
           <a href="/showcase">Explore the 3D showcase</a> ·{" "}
@@ -124,9 +134,9 @@ function Cards({
     <section>
       <h2>{title}</h2>
       <div className="bc-grid">
-        {items.map((item) => (
+        {items.map((item, position) => (
           <article key={item.href}>
-            <BenchCard item={item} />
+            <BenchCard item={item} position={position} />
           </article>
         ))}
       </div>
@@ -219,7 +229,7 @@ export function ProductPage({ p }: { p: Product }) {
             )}
             <a href={p.officialUrl}>
               {p.officialUrl.startsWith("https://shop.m5stack.com/")
-                ? "Buy from M5Stack"
+                ? "M5Stack reference"
                 : p.collection === "microduck"
                   ? "Robot reference"
                   : "Board reference"}
@@ -249,13 +259,15 @@ export function ProductPage({ p }: { p: Product }) {
           {exhibit ? (
             <Studio product={model} />
           ) : (
-            <img
-              src={src}
-              width={im.width}
-              height={im.height}
-              alt={im.alt}
-              fetchPriority="high"
-            />
+            <Scene eager variant="frame" art={sceneFor("/products/" + p.slug)}>
+              <img
+                src={src}
+                width={im.width}
+                height={im.height}
+                alt={im.alt}
+                fetchPriority="high"
+              />
+            </Scene>
           )}
           <figcaption>
             <a
@@ -432,7 +444,11 @@ export function RepoPage({ s }: { s: Repo }) {
       <small>
         {s.category} / {s.archived ? "Archived" : "GitHub"}
       </small>
-      <h1>{s.repo}</h1>
+      <h1>
+        <Scene eager variant="banner" art={sceneFor("/software/" + s.repo)}>
+          {s.repo}
+        </Scene>
+      </h1>
       <p>{s.description}</p>
       <div className="pills">
         <a href={s.url}>Source on GitHub</a>

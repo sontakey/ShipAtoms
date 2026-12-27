@@ -1,4 +1,5 @@
 "use client";
+import { Scene } from "./Scene";
 import { useState, useEffect, useRef, useId, lazy, Suspense } from "react";
 import { eventHit } from "./Instruments";
 const Prompt = lazy(() => import("./NewsletterPrompt"));
@@ -19,11 +20,13 @@ type Widget = {
 export default function Signup({
   source,
   closing = false,
+  sharedScene = false,
   legacy = false,
   mock = false,
 }: {
   source: string;
   closing?: boolean;
+  sharedScene?: boolean;
   legacy?: boolean;
   mock?: boolean;
 }) {
@@ -127,10 +130,20 @@ export default function Signup({
       data-source={source}
       data-scene={scene}
     >
-      {hero ? (
+      {sharedScene ? (
+        <div className="nl-picture nl-shared">
+          <Scene variant="backdrop" art="newsletter" />
+        </div>
+      ) : hero ? (
         <div className="nl-picture" />
       ) : (
         <div className="nl-picture">
+          {scene.startsWith("feature") && (
+            <Scene
+              variant="backdrop"
+              art={scene === "feature-blog" ? "blog" : "projects"}
+            />
+          )}
           <img
             alt=""
             className="nl-art"
@@ -148,7 +161,7 @@ export default function Signup({
         </div>
       )}
       <div className="nl-copy">
-        <small>ShipAtoms / Field Notes</small>
+        <small>{prompt ? "Field Notes" : "ShipAtoms / Field Notes"}</small>
         <Heading>
           {done ? (legacy ? "Request received" : "Check your inbox") : headline}
         </Heading>
@@ -247,7 +260,10 @@ export default function Signup({
             </button>
             {challenge && <div ref={box} style={{ width: "100%" }} />}
           </form>
-          <p id={id}>Mondays around 9 AM CT. Unsubscribe anytime.</p>
+          <p id={id}>
+            Subscribe to weekly ShipAtoms Field Notes by email, Mondays around 9
+            AM CT. Unsubscribe anytime.
+          </p>
           {error && <p role="alert">{error}</p>}
         </div>
       )}
