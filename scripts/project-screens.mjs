@@ -29,7 +29,7 @@ try {
           : r.abort(),
       );
       await page.addInitScript(
-        (t) => localStorage.setItem("shipatoms-theme", t),
+        (t) => localStorage.setItem("shipatoms-theme-v2", t),
         theme,
       );
       for (const [name, path] of Object.entries({
@@ -59,7 +59,7 @@ try {
         assert.deepEqual(errors, []);
         assert.equal(
           await page.evaluate(
-            () => document.documentElement.dataset.theme || "dark",
+            () => document.documentElement.dataset.theme || "light",
           ),
           theme,
         );

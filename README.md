@@ -8,7 +8,7 @@ See the [ESP32 build planner and read-only MCP guide](PLANNER.md) for local setu
 
 Use a current supported Node.js release, npm and the local lockfile. Run `npm ci`, `npm run build`, then `npm start -- -H 127.0.0.1 -p 3328`. For editing use `npm run dev`. The production build uses local data and assets. No vault, account, network fetch or API key is needed for rendering.
 
-The default theme is dark. The navbar switch persists the choice under `shipatoms-theme`. The head script sets it before first paint. The homepage loads Three.js on demand when each viewport approaches the screen. The hero and assembly stage use the same instanced TSL shader with WebGPU, WebGL2 or a static interactive Canvas 2D projection. Each GPU viewport draws its cloud in one call. Motion stops offscreen and in hidden documents. Reduced motion starts paused. The three topic emblems use CSS 3D transforms without additional graphics contexts.
+The default theme is light. The navbar switch persists the choice under `shipatoms-theme-v2`. The head script sets it before first paint. The homepage loads Three.js on demand when each viewport approaches the screen. The hero and assembly stage use the same instanced TSL shader with WebGPU, WebGL2 or a static interactive Canvas 2D projection. Each GPU viewport draws its cloud in one call. Motion stops offscreen and in hidden documents. Reduced motion starts paused. The three topic emblems use CSS 3D transforms without additional graphics contexts.
 
 The global search shortcut opens a dialog. It fetches the static page and tool index from `/api/search` only on first use. Use the arrow keys to select a result, Enter to open it and Escape to close.
 

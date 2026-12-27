@@ -37,11 +37,11 @@ async function run(width, light = false) {
   await page.route("**/*", (route) =>
     route.request().url().startsWith(base) ? route.continue() : route.abort(),
   );
-  if (light) {
+  if (!light) {
     await page.goto(base);
     await page.locator(".theme").click();
     await page.waitForFunction(
-      () => localStorage.getItem("shipatoms-theme") === "light",
+      () => localStorage.getItem("shipatoms-theme-v2") === "dark",
     );
   }
   for (const [name, path] of Object.entries(paths)) {
@@ -59,7 +59,7 @@ async function run(width, light = false) {
     const file = save(name);
     assert.equal(
       await page.evaluate(
-        () => document.documentElement.dataset.theme || "dark",
+        () => document.documentElement.dataset.theme || "light",
       ),
       light ? "light" : "dark",
     );

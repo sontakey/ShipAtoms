@@ -149,7 +149,7 @@ async function run(width, theme) {
       : r.abort(),
   );
   await page.addInitScript(
-    (t) => localStorage.setItem("shipatoms-theme", t),
+    (t) => localStorage.setItem("shipatoms-theme-v2", t),
     theme,
   );
   page.on("pageerror", (e) => result.errors.push(e.message));
@@ -183,7 +183,7 @@ async function run(width, theme) {
     });
     const metrics = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth,
-      theme: document.documentElement.dataset.theme || "dark",
+      theme: document.documentElement.dataset.theme || "light",
       title: document.title,
       description: document.querySelector('meta[name="description"]').content,
       hero: document.querySelector('meta[property="og:image"]').content,

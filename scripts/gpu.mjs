@@ -76,8 +76,8 @@ try {
         });
       console.log(row);
       async function shots(name) {
-        for (const theme of ["dark", "light"]) {
-          if (theme === "light")
+        for (const theme of ["light", "dark"]) {
+          if (theme === "dark")
             await page.locator(".theme").evaluate((b) => b.click());
           await page.waitForTimeout(100);
           await page.screenshot({

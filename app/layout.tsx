@@ -71,12 +71,14 @@ gtag('config', 'G-TY7HHWE8EP', {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
+        <meta name="theme-color" content="#f8faf8" suppressHydrationWarning />
+        <meta name="color-scheme" content="light" suppressHydrationWarning />
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('shipatoms-theme')==='light')document.documentElement.dataset.theme='light'}catch{}",
+              "try{if(localStorage.getItem('shipatoms-theme-v2')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#050505';document.querySelector('meta[name=color-scheme]').content='dark'}}catch{}",
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: analytics }} />
