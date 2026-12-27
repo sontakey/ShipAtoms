@@ -472,6 +472,21 @@ export function Article({ r }: { r: Resource }) {
     content
   );
 }
+function evidenceLabel(path: string, paths: string[]) {
+  const parts = path.split("/");
+  for (let depth = 1; depth < parts.length; depth++) {
+    const suffix = parts.slice(-depth).join("/");
+    if (
+      !paths.some(
+        (other) =>
+          other !== path && (other === suffix || other.endsWith("/" + suffix)),
+      )
+    )
+      return suffix;
+  }
+  return path;
+}
+
 export function Project({ slug }: { slug: string }) {
   const p = projects.find((p) => p.slug === slug)!,
     card = projectCard(p),
@@ -550,12 +565,12 @@ export function Project({ slug }: { slug: string }) {
             revision. Check the file terms and test the fit before fabrication.
           </p>
           <div className="flex gap-5 flex-wrap">
-            {[proof.license, ...proof.files].map((x) => (
+            {[proof.license, ...proof.files].map((x, _, paths) => (
               <a
                 key={x}
                 href={root + x.split("/").map(encodeURIComponent).join("/")}
               >
-                {x.split("/").pop()} <Arrow />
+                {evidenceLabel(x, paths)} <Arrow />
               </a>
             ))}
           </div>

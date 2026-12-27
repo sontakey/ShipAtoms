@@ -130,6 +130,19 @@ async function worker() {
         .replace(/\s+/g, " ");
       copy.push(path + " " + txt);
       if (path.startsWith("/projects/")) {
+        const evidence = body
+          .split('id="atom-ready"')[1]
+          ?.split("</section>")[0];
+        if (evidence) {
+          const labels = [...evidence.matchAll(/<a\b[^>]*>(.*?)<\/a>/gs)].map(
+            ([, content]) => content.replace(/<[^>]+>/g, "").trim(),
+          );
+          assert.equal(
+            new Set(labels).size,
+            labels.length,
+            "Duplicate Atom-Ready label",
+          );
+        }
         const related = body.split('id="similar"')[1]?.split("</section>")[0];
         assert.ok(related?.includes('href="/projects/'), "No related build");
       }
