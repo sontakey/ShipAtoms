@@ -53,3 +53,49 @@ test("rejects shopping language, navigation and nested prices", () => {
     assert.ok(shoppingErrors(input).length, input);
   assert.deepEqual(shoppingErrors("<a>Read guide</a><p>Budget $130</p>"), []);
 });
+
+import { showPhotoCaption } from "../lib/hardwareModels";
+
+test("photo captions stay on static products and off all five model pages", () => {
+  const products = registry.filter((m) => m.kind === "product");
+  assert.equal(products.length, 5);
+  for (const model of products) assert.equal(showPhotoCaption(model.slug), false);
+  for (const slug of [
+    "raspberry-pi-pico-2-w",
+    "m5stack-m5dial",
+    "seeed-studio-xiao-esp32s3-sense",
+    "xgo-duck",
+    "flipper-zero",
+    "espressif-esp32-s3-box-3",
+  ]) assert.equal(showPhotoCaption(slug), true, slug);
+});
+
+test("verified products require exact, documented sources", () => {
+  const broken = structuredClone(registry);
+  const model = broken.find((m) => m.kind === "product")!;
+  for (const [field, value] of [
+    ["exactProductMatch", false],
+    ["exactProductMatch", "true"],
+    ["sourceProductVariant", " "],
+    ["sourceArtifacts", []],
+    ["sourceArtifacts", ["mesh.glb", " "]],
+    ["modifications", null],
+  ] as const) {
+    const prior = model[field];
+    Object.assign(model, { [field]: value });
+    assert.ok(verify(broken).join("\n").includes(field), field);
+    Object.assign(model, { [field]: prior });
+  }
+});
+
+test("rejects substitute disclosures in either provenance text", () => {
+  for (const phrase of ["form factor", "not a Pico 2 W assembly", "different variant", "Substitute"]) {
+    for (const field of ["attribution", "comparisonNotes"] as const) {
+      const broken = structuredClone(registry);
+      const model = broken.find((m) => m.kind === "product")!;
+      if (field === "attribution") model.attribution = phrase;
+      else model.verification!.comparisonNotes = phrase;
+      assert.match(verify(broken).join("\n"), /variant mismatch/);
+    }
+  }
+});

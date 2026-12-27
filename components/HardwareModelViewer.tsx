@@ -5,9 +5,11 @@ import "./hardware.css";
 export default function HardwareModelViewer({
   slug,
   compact = false,
+  photoCredit,
 }: {
   slug: string;
   compact?: boolean;
+  photoCredit?: React.ReactNode;
 }) {
   const model = hardwareModel(slug);
   const ref = useRef<HTMLCanvasElement>(null);
@@ -82,11 +84,16 @@ export default function HardwareModelViewer({
         />
       </div>
       <div className="hw-tools">
-        <a href={model.officialReferenceUrls?.[0]}>
-          {ready
-            ? `${model.credit} · ${slug === "raspberry-pi-pico-2-w" ? "Pico W form factor" : model.license?.includes(" ") ? "Reference model" : model.license}`
-            : "Official product photo"}
-        </a>
+        {ready ? (
+          <>
+            <a href={model.officialReferenceUrls?.[0]}>
+              {model.credit} · {model.license?.includes(" ") ? "Reference model" : model.license}
+            </a>
+            {!compact && <a href="/models/showcase/ATTRIBUTION.txt">Sources and licenses</a>}
+          </>
+        ) : (
+          photoCredit ?? "Official product photo"
+        )}
         {ready && (
           <button type="button" onClick={() => controls.current?.reset()}>
             Reset view

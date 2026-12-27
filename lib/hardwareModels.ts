@@ -17,3 +17,7 @@ const models = new Map(
 );
 
 export const hardwareModel = (slug: string) => models.get(slug);
+
+export function showPhotoCaption(slug: string) {
+  return slug !== "pollen-robotics-microduck" && !hardwareModel(slug);
+}

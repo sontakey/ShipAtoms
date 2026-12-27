@@ -10,7 +10,7 @@ import {
 import { ContextBar } from "./Copy";
 import { DetailIntro, PageHero, Breadcrumb } from "@/components/PageKit";
 import HardwareModelViewer from "./HardwareModelViewer";
-import { hardwareModel } from "@/lib/hardwareModels";
+import { hardwareModel, showPhotoCaption } from "@/lib/hardwareModels";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import Studio from "./Studio";
@@ -166,6 +166,17 @@ export function ProductPage({ p }: { p: Product }) {
     src = p.image.path,
     im = p.image,
     platform = platforms.find((x) => x.slug === p.platformSlug);
+  const photoCredit = (
+    <span>
+      <a href={im.sourceUrl}>{im.author}</a> ·{" "}
+      {im.licenseUrl ? (
+        <a href={im.licenseUrl}>{im.license}</a>
+      ) : (
+        im.license
+      )}{" "}
+      {p.collection !== "microduck" && "· WebP conversion"}
+    </span>
+  );
   return (
     <div className="wrap hardware-catalog">
       <Schema
@@ -254,9 +265,9 @@ export function ProductPage({ p }: { p: Product }) {
         </DetailIntro>
         <figure>
           {exhibit ? (
-            <Studio product={model} />
+            <Studio product={model} photoCredit={photoCredit} />
           ) : hardwareModel(p.slug) ? (
-            <HardwareModelViewer slug={p.slug}/>
+            <HardwareModelViewer slug={p.slug} photoCredit={photoCredit} />
           ) : (
             <Scene eager variant="frame" art={sceneFor("/products/" + p.slug)}>
               <img
@@ -268,15 +279,9 @@ export function ProductPage({ p }: { p: Product }) {
               />
             </Scene>
           )}
-          <figcaption>
-            <a href={im.sourceUrl}>{im.author}</a> ·{" "}
-            {im.licenseUrl ? (
-              <a href={im.licenseUrl}>{im.license}</a>
-            ) : (
-              im.license
-            )}{" "}
-            {p.collection !== "microduck" && "· WebP conversion"}
-          </figcaption>
+          {showPhotoCaption(p.slug) && (
+            <figcaption>{photoCredit}</figcaption>
+          )}
         </figure>
       </div>
       {exhibit && (

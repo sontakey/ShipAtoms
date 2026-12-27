@@ -84,6 +84,19 @@ export function verify(
     )
       error("missing officialReferenceUrls");
     const v = m.verification ?? {};
+    if (m.exactProductMatch !== true) error("expected exactProductMatch true");
+    if (!valid(m.sourceProductVariant)) error("invalid sourceProductVariant");
+    if (
+      !Array.isArray(m.sourceArtifacts) ||
+      !m.sourceArtifacts.length ||
+      !m.sourceArtifacts.every(valid)
+    )
+      error("invalid sourceArtifacts");
+    if (!valid(m.modifications)) error("invalid modifications");
+    const mismatch =
+      /\b(?:form[\s-]+factor|not\s+an?\b[^.!?]*?\bassembly|(?:different|wrong|another|alternate|other)\s+(?:product\s+)?(?:variant|revision|model)|substitut\w*|stand[ -]?in|placeholder)\b/i;
+    if ([v.comparisonNotes, m.attribution].some((s) => valid(s) && mismatch.test(s)))
+      error("possible variant mismatch or substitute");
     if (
       v.status !== "verified" ||
       !Number.isInteger(v.anglesChecked) ||
