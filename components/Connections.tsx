@@ -28,7 +28,7 @@ export function Connections({ href }: { href: string }) {
   const x = items.find((r) => r.href === href)!;
   return (
     <section className="wrap unified">
-      <h2>Explore the catalog</h2>
+      <h2 id="explore-catalog">Explore the catalog</h2>
       <div className="uLinks">
         {hubs
           .filter((h) => match(x, h.filter))
