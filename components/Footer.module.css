@@ -52,7 +52,49 @@
 .groups svg {
   color: inherit;
 }
+.reading {
+  display: block;
+  border-top: 1px solid var(--line);
+  color: var(--text, #edf2ed);
+}
+.reading h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+  font-size: 24px;
+}
+.reading h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+}
+.topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.topics > div {
+  padding: 24px 18px;
+  border-top: 1px solid var(--line);
+}
+.topics > div + div {
+  border-left: 1px solid var(--line);
+}
+.topics > div:first-child {
+  padding-left: 0;
+}
+.topics h3 {
+  font-size: 18px;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+.topics a {
+  font-size: 15px;
+  color: var(--dim);
+}
 .meta {
+  color: var(--text, #edf2ed);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -104,12 +146,36 @@
   .groups a {
     padding-block: 5px;
   }
+  .reading h2 {
+    font-size: 21px;
+    padding: 20px 0;
+  }
+  .topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .topics > div:nth-child(odd) {
+    padding: 18px 10px 12px 0;
+    border-left: none;
+  }
+  .topics > div:nth-child(even) {
+    padding: 18px 0 12px 12px;
+  }
+  .topics h3 {
+    font-size: 16px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .topics a {
+    font-size: 14px;
+    padding-block: 5px;
+  }
   .meta {
-    justify-content: space-between;
-    gap: 0 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
   }
   .meta span {
-    width: 100%;
+    grid-column: 1/-1;
     margin: 6px 0;
   }
 }

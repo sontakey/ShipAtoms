@@ -25,13 +25,13 @@ const groups = [
       ["ESP32 pinout", "/tools/esp32-pinout"],
       ["Heat-set insert calculator", "/tools/heat-set-insert-calculator"],
       ["Fab estimator", "/tools/fab-estimator"],
+      ["Fab MCPs", "/fab-mcps"],
     ],
   },
   {
     title: "Learn",
     icon: "docs",
     links: [
-      ["Blog", "/blog"],
       ["Build guides", "/guides"],
       ["Reference charts", "/charts"],
       ["Comparisons", "/compare"],
@@ -44,8 +44,48 @@ const groups = [
     icon: "map",
     links: [
       ["About", "/about"],
+      ["Blog", "/blog"],
       ["Author Map", "/authors"],
       ["GitHub", "https://github.com/sontakey/ShipAtoms"],
+    ],
+  },
+] as const;
+
+const topics = [
+  {
+    title: "PCB design",
+    links: [
+      ["Design a PCB in KiCad", "/blog/prompt-to-pcb-design"],
+      ["AI PCB tools compared", "/blog/ai-pcb-design-tools"],
+      ["Trace width & current", "/charts/pcb-trace-width-current-chart"],
+      ["Order a PCB from JLCPCB", "/blog/how-to-order-pcb-from-jlcpcb"],
+    ],
+  },
+  {
+    title: "ESP32",
+    links: [
+      ["First ESP32 projects", "/blog/esp32-projects-for-beginners"],
+      ["Home Assistant projects", "/blog/esp32-home-assistant-projects"],
+      ["ESP32 family chart", "/charts/esp32-family-comparison-chart"],
+      ["ESP32-S3 vs ESP32-C3", "/compare/esp32-s3-vs-esp32-c3"],
+    ],
+  },
+  {
+    title: "CAD & 3D printing",
+    links: [
+      ["Text to CAD", "/blog/text-to-cad"],
+      ["Your first 3D print", "/blog/3d-printing-for-beginners"],
+      ["Design an enclosure", "/blog/3d-printed-enclosure"],
+      ["3D print tolerances", "/charts/3d-print-tolerance-chart"],
+    ],
+  },
+  {
+    title: "Hardware terms",
+    links: [
+      ["Four-layer stackup", "/glossary/4-layer-stackup"],
+      ["ERC & DRC checks", "/glossary/erc-drc"],
+      ["Gerber files", "/glossary/gerbers"],
+      ["Heat-set inserts", "/glossary/heat-set-insert"],
     ],
   },
 ] as const;
@@ -60,8 +100,8 @@ export default function Footer() {
         <div className={styles.intro}>
           <Brand />
           <p>
-            Explore open hardware, check a pinout, or find a case that fits your
-            board.
+            Find open hardware projects, compare design tools, and learn how to
+            make boards and mechanical parts.
           </p>
         </div>
         <nav aria-label="Footer" className={styles.groups}>
@@ -75,8 +115,8 @@ export default function Footer() {
                 {links.map(([label, href]) => (
                   <li key={href}>
                     <a href={href}>
-                      {label}
                       {label === "GitHub" && <Icon kind="github" />}
+                      {label}
                     </a>
                   </li>
                 ))}
@@ -85,11 +125,29 @@ export default function Footer() {
           ))}
         </nav>
       </div>
+      <nav className={styles.reading} aria-labelledby="footer-reading">
+        <h2 id="footer-reading">Guides & references</h2>
+        <div className={styles.topics}>
+          {topics.map(({ title, links }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {links.map(([label, href]) => (
+                  <li key={href}>
+                    <a href={href}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </nav>
       <div className={styles.meta}>
         <span>© ShipAtoms</span>
         <a href="/sitemap-html">Site map</a>
         <a href="/sitemap.xml">Sitemap XML</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
       </div>
     </footer>
   );
