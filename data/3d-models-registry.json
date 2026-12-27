@@ -73,5 +73,74 @@
       "referenceSha256": "cc1799184dc16e76445ae47f6372bbf151871700765c81f8a890307cc7a2f587",
       "comparisonNotes": "Reachy Mini eyes, antennae and desktop base compared with the official product photo from front and three-quarter views."
     }
+  },
+  {
+    "slug": "m5stack-stackchan",
+    "name": "StackChan",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/m5stack/M5_Hardware/tree/master/Products/K151_StackChan/Structures",
+      "https://docs.m5stack.com/en/kit/StackChan"
+    ],
+    "license": "MIT",
+    "attribution": "M5Stack M5_Hardware (K151_StackChan Structures CAD, assembled and shaded by ShipAtoms)",
+    "assetPath": "public/models/showcase/m5stack-stackchan.glb",
+    "sha256": "111a4eb1c21c8e1803e026bed87b940ea9d8fad67735e7432a5d0148574fb531",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "docs/model-verification/m5stack-stackchan-reference.webp",
+      "referenceSha256": "9b2297faf7d44e3f334d97545ef1bd6a9e5b2781af8e2fefcd5538d3f796e768",
+      "comparisonNotes": "Front, three-quarter, side, and back views match the official M5Stack StackChan K151: matte white rounded MainBody with three side speaker holes, teal upper light guide bars, dark charcoal notched servo base, and glossy black CoreS3 front display with kawaii eyes, mouth bar, and orange-ringed camera lens."
+    }
+  },
+  {
+    "slug": "flipper-zero",
+    "name": "Flipper Zero",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/flipperdevices/flipperzero-3d-models/blob/master/flipper-zero/body-3d/flipper-zero-body-3d.stl",
+      "https://flipperzero.one/"
+    ],
+    "license": "GPL-3.0",
+    "attribution": "Flipper Devices Inc. (flipperzero-3d-models official body CAD, colored by ShipAtoms)",
+    "assetPath": "public/models/showcase/flipper-zero.glb",
+    "sha256": "2257a1e7aefdafb9de844dcc3e2e31a4a43ba1dfc783b97bb1c9471ec3d10c79",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "docs/model-verification/flipper-zero-reference.webp",
+      "referenceSha256": "7fd915f1feaff59739d8a05d38aa8a9d0e5ca7431e0d5169d5a040b2e2caf0f2",
+      "comparisonNotes": "Front, three-quarter, side, and back views match the official Flipper Zero: chamfered off-white body, orange backlit LCD screen, circular orange D-pad and back button, dark IR window on the chamfered nose, side USB-C port, and rear iButton and lanyard details."
+    }
+  },
+  {
+    "slug": "m5stack-m5dial",
+    "name": "M5Dial",
+    "kind": "product",
+    "modulePath": "lib/hardwareViewer.ts",
+    "sourceType": "official-mesh",
+    "officialReferenceUrls": [
+      "https://github.com/m5stack/M5_Hardware/tree/master/Products/K130_Dial/Structures",
+      "https://docs.m5stack.com/en/core/M5Dial"
+    ],
+    "license": "MIT",
+    "attribution": "M5Stack M5_Hardware (K130_Dial official OBJ CAD, colored by ShipAtoms)",
+    "assetPath": "public/models/showcase/m5stack-m5dial.glb",
+    "sha256": "1f58c13f45290e471846b5d4c904d1b04aa94cdd15fd4fb406f79c38632aa859",
+    "verification": {
+      "status": "verified",
+      "verifiedAt": "2026-12-27",
+      "anglesChecked": 4,
+      "referenceImagePath": "docs/model-verification/m5stack-m5dial-reference.webp",
+      "referenceSha256": "748b1754a141afd64c0400ba9c88c497baa2c514b4022f1321fb97db93359f47",
+      "comparisonNotes": "Front, three-quarter, side, and back views match the official M5Stack M5Dial: bright orange front and back bezels, dark charcoal ribbed rotary encoder ring, circular black touchscreen with rainbow ring and M5 icon, and solid dark backing behind the rear DIN-rail mount."
+    }
   }
 ]

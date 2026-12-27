@@ -2,6 +2,8 @@
 import { useState, useRef } from "react";
 import { exhibits } from "@/lib/showcases";
 import { Viewer } from "@/app/microduck/Play";
+import { hardwareModel } from "@/lib/hardwareModels";
+import HardwareModelViewer from "./HardwareModelViewer";
 import "./studio.css";
 
 export default function Studio({ product }: { product?: number }) {
@@ -11,7 +13,18 @@ export default function Studio({ product }: { product?: number }) {
   const item = exhibits[index],
     hub = product === undefined,
     duck = item.slug === "pollen-robotics-microduck";
-  const stage = (
+  const stage = hardwareModel(item.slug) ? (
+    <div ref={stageRef} className="sa-studio">
+      <div className="sa-toolbar">
+        <strong>Official 3D model</strong>
+      </div>
+      <HardwareModelViewer key={item.slug} slug={item.slug} />
+      <div className="sa-help">
+        Drag or use arrow keys to rotate ·{" "}
+        <a href="/models/showcase/ATTRIBUTION.txt">Sources and licenses</a>
+      </div>
+    </div>
+  ) : (
     <div ref={stageRef} className="sa-studio">
       <div className="sa-toolbar">
         <strong>
@@ -102,7 +115,9 @@ export default function Studio({ product }: { product?: number }) {
               >
                 <span>{String(j + 1).padStart(2, "0")}</span>
                 {e.name}
-                {e.slug === "pollen-robotics-microduck" ? " · 3D" : ""}
+                {e.slug === "pollen-robotics-microduck" || hardwareModel(e.slug)
+                  ? " · 3D"
+                  : ""}
               </button>
             ))}
           </div>
