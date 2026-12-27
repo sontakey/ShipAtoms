@@ -19,7 +19,7 @@ export default function Collections() {
           Device collections
         </PageHero>
         <CardGrid
-          eagerCount={3}
+          eagerCount={4}
           items={hubs.map((h) => ({
             href: "/collections/" + h.slug,
             title: h.name,

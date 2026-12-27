@@ -315,7 +315,7 @@ main .learn-cta {
 .learn-cta .scene-backdrop {
   z-index: -1;
   left: auto;
-  width: 44%;
+  width: clamp(44%, 210px, 57%);
   background: transparent;
   container-type: size;
 }
@@ -325,9 +325,7 @@ main .learn-cta {
   height: min(100%, 56.25cqw);
   margin-block: auto;
   left: auto;
-  mask-image: linear-gradient(90deg, transparent, black 55%),
-    linear-gradient(transparent, black 14% 86%, transparent);
-  mask-composite: intersect;
+  mask-image: radial-gradient(ellipse 32% 50% at 73% 50%, black 38%, transparent 100%);
   background-size: contain;
   background-position: right center;
 }

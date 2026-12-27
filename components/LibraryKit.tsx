@@ -81,7 +81,7 @@ export function LearningCTA({
 }) {
   return (
     <a className="learn-cta" href={href}>
-      <Scene art={art} variant="backdrop" />
+      <Scene eager art={art} variant="backdrop" />
       <span>
         <strong>
           {title} <Arrow />
