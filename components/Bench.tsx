@@ -1,4 +1,5 @@
 import { DailyLinks } from "./DailyTeaser";
+import { BuildLogs } from "./BuildLogs";
 import {
   DetailLayout,
   Panel,
@@ -359,6 +360,7 @@ export function ProductPage({ p }: { p: Product }) {
           </>
         }
       >
+        <BuildLogs device={p.slug} />
         <Panel title="Specifications">
           <p>
             {p.referenceNote ||

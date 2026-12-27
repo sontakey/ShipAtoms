@@ -17,6 +17,59 @@ try {
     await page.route("**/*", (r) =>
       r.request().url().startsWith(baseURL) ? r.continue() : r.abort(),
     );
+    await page.goto("/build-logs", { waitUntil: "networkidle" });
+    const captureLog = async (label, selector) => {
+      if (!process.env.SCENE_SHOTS) return;
+      if (label === "build-logs") {
+        for (const card of await page.locator("#runs .resource-link").all()) {
+          await card.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(300);
+        }
+      }
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator(selector).screenshot({
+        path: process.env.SCENE_SHOTS + "/" + label + "-" + page.viewportSize().width + ".png",
+      });
+    };
+    await captureLog("build-logs", ".collection");
+    const runs = page.locator("#runs");
+    const record = "/build-logs/microduck-kinematics";
+    for (const [label, value] of [
+      ["device", "Microduck"],
+      ["type", "Software test"],
+      ["outcome", "Passed"],
+    ]) {
+      await runs.getByLabel(label, { exact: true }).selectOption(value);
+      assert.equal(new URL(page.url()).searchParams.get(label), value);
+    }
+    const logSearch = runs.getByRole("searchbox");
+    await logSearch.fill("kinematics");
+    await page.reload({ waitUntil: "networkidle" });
+    assert.equal(await logSearch.inputValue(), "kinematics");
+    await runs.locator(`a[href="${record}"]`).waitFor();
+    await logSearch.fill("no-such-build-123");
+    await runs.getByRole("button", { name: "Show all results" }).click();
+    assert.equal(new URL(page.url()).search, "");
+    await page.goBack();
+    await runs.getByText("No matches", { exact: true }).waitFor();
+    for (const path of [
+      "/projects/pollen-robotics--microduck",
+      "/products/pollen-robotics-microduck",
+    ]) {
+      await page.goto(path);
+      await page.locator(`#build-logs a[href="${record}"]`).first().waitFor();
+    }
+    await page.goto("/projects/pollen-robotics--microduck");
+    const inline = page.locator("#build-logs");
+    assert.ok((await inline.locator(".run-report").count()) >= 2);
+    await captureLog("inline", "#build-logs");
+    assert.match(await inline.innerText(), /53.1 cm/);
+    await inline.locator('a[href="/build-logs/microduck-walk"]').first().click();
+    await captureLog("walk", "article.wrap");
+    await page.locator("#repeat details summary").click();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.goto(record);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto("/products", { waitUntil: "networkidle" });
     assert.equal(
       await page.evaluate(() => matchMedia("(hover:hover)").matches),

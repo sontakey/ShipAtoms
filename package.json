@@ -23,7 +23,7 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs",
+    "test": "node --import tsx --test scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs",
     "verify:integrity": "node scripts/verify-integrity.mjs"
   },
   "dependencies": {

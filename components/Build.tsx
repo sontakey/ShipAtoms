@@ -1,3 +1,5 @@
+import { BuildLogs } from "./BuildLogs";
+import { logs } from "@/lib/build-logs";
 import { SectionHeading, CardGrid, Questions } from "@/components/LibraryKit";
 import { sdkByProject, software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
@@ -226,6 +228,7 @@ export function Build({ p }: { p: Project }) {
     <>
       <Contents
         items={[
+          ...(logs.some(l=>l.project===p.slug) ? [["build-logs","Build logs"]] : []),
           ["bench", profile ? "Overview" : "Build notes"],
           ...(profile
             ? [
@@ -244,6 +247,7 @@ export function Build({ p }: { p: Project }) {
           ["similar", "Related builds"],
         ]}
       />
+      <BuildLogs project={p.slug} />
       {profile ? (
         <RichProfile profile={profile} slug={p.slug} />
       ) : (

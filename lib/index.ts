@@ -1,4 +1,5 @@
 import { readableDay } from "./daily";
+import { logPages } from "./build-logs";
 import {issues,issuePath} from "./newsletter/issues";
 import editions from "@/data/daily/editions.json";
 import trendData from "@/data/trends.json";
@@ -13,6 +14,7 @@ import { all, group, projects, sitesList, tools } from "./catalog";
 import catalog from "@/data/catalog.json";
 export const base = "https://shipatoms.com";
 export const sections: Record<string, [string, string]> = {
+  "build-logs": ["Build logs", "Each week we try a popular project, time the steps and record what broke. Use the test type to see how far we got before you start."],
   authors: [
     "Author Map",
     "Explore GitHub owners, their hardware projects and the components and tools they share.",
@@ -139,6 +141,7 @@ export const pageSize = 60;
 import {catalogPages} from "./unified"
 export const pages = [
  ...catalogPages,
+ ...logPages,
   {
     name: "Daily five",
     href: "/trends/daily",
