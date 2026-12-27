@@ -57,7 +57,7 @@ export default function Explorer({
   return (
     <div className="wrap unified">
       <div className="uLinks">
-        <a href="/showcase">3D showcase</a>
+        <a href="/showcase">Hardware studio</a>
         <a href="/collections">Collections</a>
         <a href="/microduck">Microduck in 3D</a>
         {hubs.map((h) => (
@@ -144,7 +144,7 @@ export default function Explorer({
                     : ""}
                 </small>
                 {x.image && <img loading="lazy" src={x.image} alt="" />}
-                <h2>{x.name}{x.href.startsWith("/products/") && exhibitIndex(x.href.slice(10)) >= 0 && <small> · 3D</small>}</h2>
+                <h2>{x.name}{x.href.startsWith("/products/") && exhibitIndex(x.href.slice(10)) >= 0 && <small> · Studio</small>}</h2>
                 <p>{x.summary}</p>
               </a>
             ))}

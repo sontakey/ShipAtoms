@@ -63,9 +63,9 @@ export default function Home() {
         <PlatformShelf />
         <section className="shelf">
           <a href="/showcase" className="sa-callout">
-            <div><small className="mono">3D SHOWCASE / 01 — 10</small>
+            <div><small className="mono">HARDWARE STUDIO / 01 — 11</small>
               <h2>Meet StackChan <Arrow /></h2>
-              <p>Make it nod, turn it around, then explore nine more devices.</p>
+              <p>Inspect the servo bracket, plan a build and explore ten more devices.</p>
             </div>
             <img width="240" style={{maxWidth:"34%"}} src="/products/m5stack-stackchan.webp" loading="lazy" alt="StackChan"/>
           </a>

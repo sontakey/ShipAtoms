@@ -3,10 +3,8 @@ import { purchase } from "@/lib/purchase";
 
 export function Purchase({
   boards,
-  compact = false,
 }: {
   boards: Product[];
-  compact?: boolean;
 }) {
   if (!boards.length) return null;
   const rows = boards.map((p) => ({ p, ...purchase(p) }));
@@ -49,15 +47,10 @@ export function Purchase({
       ))}
     </>
   );
-  return compact ? (
+  return (
     <details className="buy-panel">
-      <summary>Where to buy compatible hardware ({boards.length})</summary>
+      <summary>Hardware sourcing (optional)</summary>
       {content}
     </details>
-  ) : (
-    <section className="buy-panel">
-      <h2>Where to buy</h2>
-      {content}
-    </section>
   );
 }

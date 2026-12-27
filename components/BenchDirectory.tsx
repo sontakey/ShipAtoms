@@ -41,7 +41,7 @@ export function BenchCard({
           height={i.height}
         />
       )}
-      <small>{i.tag}{i.slug && exhibitIndex(i.slug) >= 0 && " · 3D"}</small>
+      <small>{i.tag}{i.slug && exhibitIndex(i.slug) >= 0 && " · Studio"}</small>
       <h3>
         {i.name} <Arrow />
       </h3>

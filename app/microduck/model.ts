@@ -35,7 +35,7 @@ const stand: Record<string, number> = {
 async function load() {
   const dir = "/models/microduck/";
   const [glb, k] = await Promise.all([
-    new GLTFLoader().loadAsync(dir + "microduck.glb"),
+    new GLTFLoader().loadAsync("/models/microduck/microduck.glb"),
     fetch(dir + "kinematics.json").then(
       (r) => r.json() as Promise<{ bodies: Body[] }>,
     ),
