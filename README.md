@@ -1,5 +1,7 @@
 # ShipAtoms v2
 
+Website: [ShipAtoms](https://shipatoms.com)
+
 Open the [local review build](http://127.0.0.1:3328) or the [verification guide](verification/REVIEW.md). This is a standalone Next.js App Router project. Use this directory as the Vercel project root. No deployment is configured.
 
 See the [ESP32 build planner and read-only MCP guide](PLANNER.md) for local setup, reviewed projects and import limits.
