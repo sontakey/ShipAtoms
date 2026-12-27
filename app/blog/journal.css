@@ -11,37 +11,9 @@
 .journal-head .eyebrow a {
   margin-left: auto;
 }
-.journal-filters {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 36px 0 22px;
-}
-.journal-filters button {
-  padding: 0 21px;
-  min-height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-}
-.journal-filters button:is([aria-pressed="true"]) {
-  background: var(--selected);
-  border-color: var(--green);
-  color: var(--green);
-}
-@media (hover: hover) and (pointer: fine) {
-.journal-filters button:is([aria-pressed="true"], :hover) {
-  background: var(--selected);
-  border-color: var(--green);
-  color: var(--green);
-}
-}
-.journal-filters span,
 .journal-byline {
   font: 13px/1.75 var(--mono);
   color: var(--dim);
-}
-.journal-filters span {
-  margin-left: auto;
 }
 .journal-grid {
   display: grid;
@@ -334,17 +306,6 @@
   .journal-related .journal-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-  }
-  .journal-filters {
-    margin: 24px 0 16px;
-    gap: 6px;
-  }
-  .journal-filters button {
-    padding: 0 15px;
-  }
-  .journal-filters span {
-    position: absolute;
-    clip-path: inset(50%);
   }
   .journal-card > div,
   .featured > .journal-card:first-child > div {

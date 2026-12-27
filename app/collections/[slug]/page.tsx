@@ -1,4 +1,5 @@
-import { PageHero } from "@/components/PageKit";
+import { LearningCTA } from "@/components/LibraryKit";
+import { PageHero, Breadcrumb } from "@/components/PageKit";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { Groups } from "@/components/Connections";
@@ -20,20 +21,22 @@ export default async function Collection({ params }: Props) {
     <>
       <Schema path={"/collections/" + slug} />
       <div className="wrap unified">
-        <a href="/collections">All collections</a>{" "}
-        {slug === "microduck" && (
-          <a href="/microduck"> · Play with Microduck in 3D</a>
-        )}
+        <Breadcrumb parent={["/collections", "All collections"]}>
+          {h.name}
+        </Breadcrumb>
         <PageHero art={"collections"} summary={h.summary}>
           {h.name}
         </PageHero>
-        <h2>Where to start</h2>
-        <p>{h.guide}</p>
-        <div className="uLinks">
-          <a href={"/catalog?" + query(h.filter)}>
-            Explore all {rows.length} in the catalog
-          </a>
-        </div>
+        <LearningCTA
+          art="featured-hero"
+          href={"/catalog?" + query(h.filter)}
+          title={"Explore all " + rows.length + " in the catalog"}
+        >
+          {h.guide}
+        </LearningCTA>
+        {slug === "microduck" && (
+          <a href="/microduck">Play with Microduck in 3D</a>
+        )}
         <Groups rows={rows} />
       </div>
     </>

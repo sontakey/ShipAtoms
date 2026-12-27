@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/LibraryKit";
 import { projects } from "@/lib/catalog";
 import type { ProjectProfile } from "@/lib/profiles";
 const names = new Map<string, string | null>();
@@ -58,13 +59,13 @@ export function RichProfile({
     <div className="profileText">
       <section id="bench">
         <small>01 / Overview</small>
-        <h2>What it does</h2>
+        <SectionHeading>What it does</SectionHeading>
         {r.overview.map((t, i) => (
           <p key={i}>{t}</p>
         ))}
       </section>
       <section id="features">
-        <h2>Key features</h2>
+        <SectionHeading>Key features</SectionHeading>
         <div className="bench">
           {r.features.map(({ title, detail }, i) => (
             <div key={i}>
@@ -75,13 +76,13 @@ export function RichProfile({
         </div>
       </section>
       <section id="architecture">
-        <h2>How it works</h2>
+        <SectionHeading>How it works</SectionHeading>
         {r.howItWorks.map((t, i) => (
           <p key={i}>{t}</p>
         ))}
       </section>
       <section id="requirements">
-        <h2>Hardware & prerequisites</h2>
+        <SectionHeading>Hardware & prerequisites</SectionHeading>
         <div className="bench">
           <div>
             <h3>Supported hardware & tools</h3>
@@ -95,7 +96,7 @@ export function RichProfile({
         <p>{h.notes}</p>
       </section>
       <section id="setup">
-        <h2>Setup & usage</h2>
+        <SectionHeading>Setup & usage</SectionHeading>
         <ol>
           {r.setupAndUsage.map((t, i) => (
             <li key={i}>{t}</li>
@@ -103,15 +104,15 @@ export function RichProfile({
         </ol>
       </section>
       <section id="uses">
-        <h2>Use cases</h2>
+        <SectionHeading>Use cases</SectionHeading>
         {list(r.useCases)}
       </section>
       <section id="alternatives">
-        <h2>Alternatives & ecosystem</h2>
+        <SectionHeading>Alternatives & ecosystem</SectionHeading>
         <p>{context(r.alternatives, slug)}</p>
       </section>
       <section id="limitations">
-        <h2>Limitations & tradeoffs</h2>
+        <SectionHeading>Limitations & tradeoffs</SectionHeading>
         {list(r.limitations)}
       </section>
     </div>

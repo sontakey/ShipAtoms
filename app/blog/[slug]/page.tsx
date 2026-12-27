@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/LibraryKit";
 import { DetailIntro } from "@/components/PageKit";
 import { Scene } from "@/components/Scene";
 import { Connections } from "@/components/Connections";
@@ -137,7 +138,7 @@ function References({ p }: { p: Post }) {
   if (!p.entities.length) return null;
   return (
     <section aria-labelledby="tools-and-sources">
-      <h2 id="tools-and-sources">Tools and sources</h2>
+      <SectionHeading id="tools-and-sources">Tools and sources</SectionHeading>
       <dl className="journal-sources">
         {p.entities.map((item) => (
           <div key={item.id} id={"entity-" + item.id}>
@@ -270,7 +271,7 @@ export default async function Page({ params }: Props) {
             </section>
             {p.blocks.map(({ title, id, parts }, i) => (
               <section key={id} id={id + "-section"}>
-                <h2 id={id}>{title}</h2>
+                <SectionHeading id={id}>{title}</SectionHeading>
                 {parts.map((text, j) => (
                   <Block key={j} id={id + "-table-" + j} text={text} post={p} />
                 ))}
@@ -331,7 +332,7 @@ export default async function Page({ params }: Props) {
       </article>
       <Connections href={"/blog/" + p.slug} />
       <section className="journal-related" id="related">
-        <h2 id="further-reading">Related field notes</h2>
+        <SectionHeading id="further-reading">Related field notes</SectionHeading>
         <div className="journal-grid">
           {p.related.map((id) => (
             <BlogCard key={id} p={posts.find((q) => q.id === id)!} />

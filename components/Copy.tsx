@@ -37,7 +37,7 @@ export function Copy({
 export function ContextBar({ slug }: { slug: string }) {
   const url = "/api/context/" + slug;
   return (
-    <div className="wrap hub agentbar">
+    <div className="hub agentbar">
       <div className="controls">
         <a href="/mcp">Agent Context (AGENTS.md)</a>
         <Copy url={url} />

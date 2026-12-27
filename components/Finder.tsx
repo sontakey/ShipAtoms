@@ -1,5 +1,6 @@
 "use client";
-import { SearchField, NoMatches } from "@/components/PageKit";
+import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
+import { SearchField } from "@/components/PageKit";
 import { recordEvent } from "./Events";
 import type { Card } from "@/lib/catalog";
 import { ranked, sorts } from "@/lib/ranking";
@@ -78,29 +79,37 @@ export default function Finder({
     fn: (s: string) => void,
   ) {
     return (
-      <select
+      <FilterSelect
+        label={label === sorts[0] ? "Sort projects" : label}
         className={label === sorts[0] ? "projectOrder" : undefined}
-        aria-label={label === sorts[0] ? "Sort projects" : label}
+        placeholder={label}
         value={value}
-        onChange={(e) => {
-          fn(e.target.value);
+        options={values}
+        onSelect={(next) => {
+          fn(next);
           recordEvent("directory_filter", {
             filter_name: label,
-            filter_value: e.target.value || "all",
+            filter_value: next || "all",
           });
           more(12);
         }}
-      >
-        <option value="">{label}</option>
-        {values.map((x) => (
-          <option key={x}>{x}</option>
-        ))}
-      </select>
+      />
     );
   }
+  const resetFilters = () => {
+    if (platform || tag || chip || license || sort)
+      recordEvent("directory_filter", { filter_name: "reset" });
+    query("");
+    select("");
+    choosePlatform("");
+    legal("");
+    order("");
+    set("");
+    more(12);
+  };
   return (
     <>
-      <div className="filters">
+      <FilterBar label="Filter projects" className="filters">
         <SearchField
           id="search"
           placeholder="Search projects, tools, MCPs…"
@@ -116,26 +125,12 @@ export default function Finder({
         {filter("Hardware", hardware, chip, select)}
         {filter("Licenses", licenses, license, legal)}
         {filter(sorts[0], sorts.slice(1), sort, order)}
-      </div>
+      </FilterBar>
       <div className="row results">
         <small aria-live="polite">{list.length} results</small>
-        <button
-          onClick={() => {
-            if (platform || tag || chip || license || sort)
-              recordEvent("directory_filter", { filter_name: "reset" });
-            query("");
-            select("");
-            choosePlatform("");
-            legal("");
-            order("");
-            set("");
-            more(12);
-          }}
-        >
-          Reset filters
-        </button>
+        <button onClick={resetFilters}>Reset filters</button>
       </div>
-      {!list.length && <NoMatches />}
+      {!list.length && <NoMatches reset={resetFilters} />}
       <Cards items={list.slice(0, n)} priorityRow={priorityRow} />
       {n < list.length && (
         <button className="btn mt-8" onClick={() => more(n + 24)}>

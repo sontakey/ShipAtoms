@@ -1,3 +1,4 @@
+import { SectionHeading, CardGrid, Questions } from "@/components/LibraryKit";
 import { Breadcrumb } from "@/components/PageKit";
 import { sdkByProject, software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
@@ -8,9 +9,7 @@ import { sources, neighbors, owner } from "@/lib/source";
 import { index } from "@/lib";
 type Project = (typeof projects)[number];
 export function Trail({ section, name }: { section: string; name: string }) {
-  return (
-    <Breadcrumb parent={["/" + section, section]}>{name}</Breadcrumb>
-  );
+  return <Breadcrumb parent={["/" + section, section]}>{name}</Breadcrumb>;
 }
 export function Contents({ items }: { items: string[][] }) {
   return (
@@ -34,16 +33,17 @@ export function Connections({
   const links = neighbors(p, other);
   return (
     <section id="similar">
-      <h2>{other ? "Connected through " + p.name : "Related builds"}</h2>
-      <div className="tiles">
-        {links.map(({ q, why }) => (
-          <a key={q.slug} href={"/projects/" + q.slug}>
-            <small>{why}</small>
-            <strong>{q.repo}</strong>
-            {q.summary}
-          </a>
-        ))}
-      </div>
+      <SectionHeading>
+        {other ? "Connected through " + p.name : "Related builds"}
+      </SectionHeading>
+      <CardGrid
+        items={links.map(({ q, why }) => ({
+          href: "/projects/" + q.slug,
+          title: q.repo,
+          description: q.summary,
+          meta: why,
+        }))}
+      />
     </section>
   );
 }
@@ -253,7 +253,7 @@ export function Build({ p }: { p: Project }) {
       ) : (
         <section id="bench">
           <small>01 / On the bench</small>
-          <h2>Working with {p.name}</h2>
+          <SectionHeading>Working with {p.name}</SectionHeading>
           <p>
             {workflow
               ? "For builders " + workflow + ". "
@@ -348,14 +348,15 @@ export function Build({ p }: { p: Project }) {
       )}
       {repo && (
         <section id="software-setup">
-          <h2>Software setup</h2>
+          <SectionHeading>Software setup</SectionHeading>
           <p>{repo.usage}</p>
           {repo.compatibilityNote && <p>{repo.compatibilityNote}</p>}
           <div className="pills">
             <a href={repo.url + "#readme"}>Upstream README</a>
             {sdkByProject[p.slug] && (
               <a href={"/software/" + sdkByProject[p.slug]}>
-                <Icon kind="docs" /> {software.find((s) => s.slug === sdkByProject[p.slug])?.repo}
+                <Icon kind="docs" />{" "}
+                {software.find((s) => s.slug === sdkByProject[p.slug])?.repo}
               </a>
             )}
             {boards.map((board) => (
@@ -367,7 +368,7 @@ export function Build({ p }: { p: Project }) {
         </section>
       )}
       <section id="files">
-        <h2>Design & source files</h2>
+        <SectionHeading>Design & source files</SectionHeading>
         <p>
           {files.length
             ? "One path per file type from this revision. Check that the board and enclosure variants match before ordering."
@@ -418,7 +419,7 @@ export function Build({ p }: { p: Project }) {
         </div>
       </section>
       <section id="record">
-        <h2>License & record</h2>
+        <SectionHeading>License & record</SectionHeading>
         <p>
           {s.archived ? "GitHub marks this repository as archived. " : ""}
           {s.limited && s.limited + ". Setup details may be incomplete. "}
@@ -458,27 +459,21 @@ export function Build({ p }: { p: Project }) {
       </section>
       {faq.length > 0 && (
         <section id="faq">
-          <h2>Frequently asked questions</h2>
-          {faq.map(({ q, a }, i) => (
-            <div key={i}>
-              <h3>{q}</h3>
-              <p>{a}</p>
-            </div>
-          ))}
+          <SectionHeading>Frequently asked questions</SectionHeading>
+          <Questions expanded items={faq.map(({ q, a }) => [q, a])} />
         </section>
       )}
       <Connections p={p} />
       {!!refs.length && (
         <section>
-          <h2>Workshop references</h2>
-          <div className="tiles">
-            {refs.map((h) => (
-              <a href={h} key={h}>
-                <strong>{index.get(h)!.name}</strong>
-                {index.get(h)!.summary}
-              </a>
-            ))}
-          </div>
+          <SectionHeading>Workshop references</SectionHeading>
+          <CardGrid
+            items={refs.map((h) => ({
+              href: h,
+              title: index.get(h)!.name,
+              description: index.get(h)!.summary,
+            }))}
+          />
         </section>
       )}
     </>

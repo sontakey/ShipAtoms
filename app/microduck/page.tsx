@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { projects } from "@/lib/catalog";
 import { software } from "@/lib/bench";
@@ -101,7 +102,7 @@ function banner(id: string, label: string, name: string) {
   return (
     <div className={"mdBanner " + id}>
       <small>{label}</small>
-      <h2>{name}</h2>
+      <SectionHeading>{name}</SectionHeading>
     </div>
   );
 }
@@ -417,7 +418,7 @@ export default function Page() {
       </section>
       <section id="faq">
         <small>06 / Field notes</small>
-        <h2>Before you start</h2>
+        <SectionHeading>Before you start</SectionHeading>
         {faq.map(([q, a]) => (
           <details key={q}>
             <summary>{q}</summary>

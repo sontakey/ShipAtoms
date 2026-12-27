@@ -1,4 +1,5 @@
 "use client";
+import { SectionHeading } from "@/components/LibraryKit";
 import { useState } from "react";
 import { boards, pinText } from "@/lib/wiring";
 import { Copy } from "@/components/Copy";
@@ -176,7 +177,7 @@ export default function Pinouts() {
               ))}
             </div>
           </div>
-          <h2>Wiring recipes</h2>
+          <SectionHeading>Wiring recipes</SectionHeading>
           <p>
             Use one recipe at a time. Numbers are GPIOs. Set the routes in
             firmware, share ground and disconnect power before wiring.

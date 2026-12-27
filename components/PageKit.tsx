@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/LibraryKit";
 import { Scene } from "./Scene";
 import type { ReactNode, ComponentProps } from "react";
 import { Arrow } from "./Arrow";
@@ -62,35 +63,9 @@ export function LinkSection({
 }) {
   return (
     <section className="related" id={id}>
-      <h2 id={headingId}>{title}</h2>
+      <SectionHeading id={headingId}>{title}</SectionHeading>
       {children}
     </section>
-  );
-}
-
-export function ReadingLink({ href, children }: Content & { href: string }) {
-  return (
-    <a href={href}>
-      {children}{" "}
-      <span>
-        <Arrow />
-      </span>
-    </a>
-  );
-}
-
-export function Facts({ rows }: { rows: [string, ReactNode][] }) {
-  return (
-    <table className="facts">
-      <tbody>
-        {rows.map(([name, value]) => (
-          <tr key={name}>
-            <th scope="row">{name}</th>
-            <td>{value}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   );
 }
 
@@ -99,14 +74,6 @@ export function SearchField({
   ...props
 }: Omit<ComponentProps<"input">, "type" | "aria-label"> & { label?: string }) {
   return <input {...props} aria-label={label} type="search" />;
-}
-
-export function NoMatches() {
-  return (
-    <p role="status" className="no-matches">
-      No matches. Try a shorter search or remove a filter.
-    </p>
-  );
 }
 
 export function DetailIntro({
@@ -144,7 +111,7 @@ export function ShelfHeading({
   return (
     <div className={art ? "shelftop scene-shelf" : "shelftop"}>
       {art && <Scene variant="backdrop" art={art} />}
-      <h2 id={id}>{children}</h2>
+      <SectionHeading id={id}>{children}</SectionHeading>
       <a href={href}>
         {action} <Arrow />
       </a>

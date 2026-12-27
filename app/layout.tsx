@@ -6,6 +6,7 @@ import "./scene-assets.css";
 import "./scenes.css";
 import "./newsletter.css";
 import "./page-kit.css";
+import "./library.css";
 import localFont from "next/font/local";
 const plex = localFont({
   src: [

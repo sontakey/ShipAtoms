@@ -1,5 +1,6 @@
 "use client";
-import { SearchField, NoMatches } from "@/components/PageKit";
+import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
+import { SearchField } from "@/components/PageKit";
 import { illustrationFor, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
@@ -40,7 +41,11 @@ export function BenchCard({
       <Scene
         eager={priority}
         variant={i.slug ? "frame" : "tile"}
-        art={i.slug ? sceneFor(i.href + " " + i.tag, position) : illustrationFor(position)}
+        art={
+          i.slug
+            ? sceneFor(i.href + " " + i.tag, position)
+            : illustrationFor(position)
+        }
       >
         {i.slug && (
           <img
@@ -143,9 +148,13 @@ export default function Directory({
           ? b.pushed!.localeCompare(a.pushed!)
           : a.name.localeCompare(b.name),
     );
+  const resetFilters = () => {
+    setQuery("");
+    setFilters({});
+  };
   return (
     <>
-      <div className="bc-filters">
+      <FilterBar label="Filter catalog" className="bc-filters">
         <SearchField
           placeholder={
             labels ? "Search boards or chips" : "Search repositories"
@@ -154,38 +163,25 @@ export default function Directory({
           onChange={(e) => setQuery(e.target.value)}
         />
         {fields.map((k) => (
-          <select
-            aria-label={k}
+          <FilterSelect
             key={k}
+            label={k}
+            placeholder={k}
             value={filters[k] || ""}
-            onChange={(e) => setFilters({ ...filters, [k]: e.target.value })}
-          >
-            <option value="">{k}</option>
-            {[...new Set(rows.flatMap((r) => r.filters[k]))].sort().map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
+            options={[...new Set(rows.flatMap((r) => r.filters[k]))].sort()}
+            onSelect={(value) => setFilters({ ...filters, [k]: value })}
+          />
         ))}
         {!labels && (
-          <select
-            aria-label="Sort by"
+          <FilterSelect
+            label="Sort by"
             value={sort}
-            onChange={(e) => setSort(e.target.value)}
-          >
-            {["Stars", "Last push", "Name"].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
+            onSelect={setSort}
+            options={["Stars", "Last push", "Name"]}
+          />
         )}
-        <button
-          onClick={() => {
-            setQuery("");
-            setFilters({});
-          }}
-        >
-          Clear filters
-        </button>
-      </div>
+        <button onClick={resetFilters}>Clear filters</button>
+      </FilterBar>
       {labels && ids.length > 0 && (
         <section id="comparison">
           <h2>Compare {ids.length} / 4</h2>
@@ -240,7 +236,7 @@ export default function Directory({
           <a href="#comparison">View comparison ({ids.length})</a>
         )}
       </div>
-      {!results.length && <NoMatches />}
+      {!results.length && <NoMatches reset={resetFilters} />}
       <BenchGrid
         items={results}
         priority

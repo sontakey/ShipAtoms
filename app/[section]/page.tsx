@@ -1,3 +1,4 @@
+import { SectionHeading, LearningCTA, Panel } from "@/components/LibraryKit";
 import { LinkSection } from "@/components/PageKit";
 import { Scene } from "@/components/Scene";
 import { Spotlight } from "@/components/Spotlight";
@@ -186,10 +187,8 @@ export default async function Page({ params }: Props) {
           </LinkSection>
         )}
         {s === "about" && (
-          <div className="reading">
-
-            <section id="method">
-              <h2>How we count projects</h2>
+          <div className="about-panels">
+            <Panel id="method" title="How we count projects" art="projects">
               <p>
                 The catalog records public repository metadata. A repository can
                 belong to several collections. Each has one page, so the{" "}
@@ -200,9 +199,8 @@ export default async function Page({ params }: Props) {
                 Stars and licenses are snapshots. Check the linked repository
                 for the current terms, including any separate hardware license.
               </p>
-            </section>
-            <section id="badge">
-              <h2>What does Atom-Ready mean?</h2>
+            </Panel>
+            <Panel id="badge" title="What does Atom-Ready mean?" art="manufacturing">
               <p>
                 We found a project STEP or STL file and checked a named license
                 at the same revision for {Object.keys(evidence).length}{" "}
@@ -210,7 +208,8 @@ export default async function Page({ params }: Props) {
                 page. This is a file check. It does not certify fit, safety or
                 permission for every use.
               </p>
-            </section>
+            </Panel>
+            <LearningCTA title="Explore the source data" href="/data" art="research">Download verified records, read the schema and check reuse terms.</LearningCTA>
           </div>
         )}
         {s === "sitemap-html" && (
@@ -223,7 +222,7 @@ export default async function Page({ params }: Props) {
               ),
             ).map((k) => (
               <section id={k} key={k}>
-                <h2>{k}</h2>
+                <SectionHeading meta={pages.filter(x=>x.section===k).length}>{k.replaceAll("-"," ")}</SectionHeading>
                 {k === "projects" &&
                   pages
                     .filter((x) => x.href.startsWith("/sitemap-html/"))

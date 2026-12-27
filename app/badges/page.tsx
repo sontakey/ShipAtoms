@@ -1,3 +1,4 @@
+import { DetailLayout, Panel, LearningCTA } from "@/components/LibraryKit";
 import { PageHero } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
 import { Schema } from "@/components/Schema";
@@ -32,19 +33,37 @@ export default function Badges() {
       >
         Project badges
       </PageHero>
-      <p>
-        Each badge links back to that project’s record. A listing indicates
-        inclusion in the catalog. It carries no safety certification or
-        manufacturing guarantee.
-      </p>
-      <h2>Example for CadQuery</h2>
-      <Featured url={base + "/projects/cadquery--cadquery"} />
-      <p>
-        Prefer to host the image yourself? Save the{" "}
-        <a href="/badges/dark.svg">dark SVG</a> or{" "}
-        <a href="/badges/light.svg">light SVG</a> and update the image URL in
-        your snippet. Neither file contains scripts or tracking pixels.
-      </p>
+      <DetailLayout
+        aside={
+          <>
+            <LearningCTA
+              href="/directory"
+              title="Find your project"
+              art="devices"
+            >
+              Search by project name or chip to get its own badge link.
+            </LearningCTA>
+            <Panel title="What the badge means">
+              {" "}
+              <p>
+                Each badge links back to that project’s record. A listing
+                indicates inclusion in the catalog. It carries no safety
+                certification or manufacturing guarantee.
+              </p>
+            </Panel>
+          </>
+        }
+      >
+        <Panel title="Example for CadQuery">
+          <Featured url={base + "/projects/cadquery--cadquery"} />
+          <p>
+            Prefer to host the image yourself? Save the{" "}
+            <a href="/badges/dark.svg">dark SVG</a> or{" "}
+            <a href="/badges/light.svg">light SVG</a> and update the image URL
+            in your snippet. Neither file contains scripts or tracking pixels.
+          </p>
+        </Panel>
+      </DetailLayout>
     </div>
   );
 }

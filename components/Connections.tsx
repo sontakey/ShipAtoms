@@ -1,3 +1,4 @@
+import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { items, labels, related } from "@/lib/unified";
 import { keys, hubs, match, types, type Item } from "@/lib/filters";
 import { platforms } from "@/lib/platforms";
@@ -8,16 +9,11 @@ export function Groups({ rows }: { rows: Item[] }) {
         const list = rows.filter((x) => x.type.includes(k));
         return list.length ? (
           <div key={k}>
-            <h3>
-              {types[k]} ({list.length})
-            </h3>
-            <div className="uLinks">
-              {list.map((r) => (
-                <a key={r.href} href={r.href}>
-                  {r.name}
-                </a>
-              ))}
-            </div>
+            <SectionHeading meta={list.length}>{types[k]}</SectionHeading>
+            <CardGrid
+              compact
+              items={list.map((r) => ({ href: r.href, title: r.name }))}
+            />
           </div>
         ) : null;
       })}
@@ -28,7 +24,7 @@ export function Connections({ href }: { href: string }) {
   const x = items.find((r) => r.href === href)!;
   return (
     <section className="wrap unified">
-      <h2 id="explore-catalog">Explore the catalog</h2>
+      <SectionHeading id="explore-catalog">Explore the catalog</SectionHeading>
       <div className="uLinks">
         {x.topic.includes("microduck") && (
           <a href="/microduck">Microduck playground</a>

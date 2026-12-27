@@ -1,3 +1,9 @@
+import {
+  CardGrid,
+  Specs,
+  Panel,
+  SectionHeading,
+} from "@/components/LibraryKit";
 import { PageHero } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
 import { fields, files, rows, verified } from "@/lib/public-catalog";
@@ -48,42 +54,32 @@ export default function Data() {
         <a href="/software">software</a> separately. Photo rights remain with
         their owners. Check each repository license before reuse.
       </p>
-      <h2 className="sr-only">Download catalog and research files</h2>
-      <div className="grid gap-4 md:grid-cols-2">
-        {files.map((f) => (
-          <a
-            className="study-card"
-            download
-            key={f.file}
-            href={"/data/" + f.file}
-          >
-            <small>{f.count} records · UTF-8</small>
-            <h3>
-              {f.file.split(".")[0]} {f.file.split(".")[1].toUpperCase()} ↓
-            </h3>
-            <small>SHA-256</small>
-            <br />
-            <code className="text-sm">{f.sha}</code>
-          </a>
-        ))}
-      </div>
+      <SectionHeading>Download catalog and research files</SectionHeading>
+      <CardGrid
+        items={files.map((f) => ({
+          title:
+            f.file.split(".")[0] +
+            " " +
+            f.file.split(".")[1].toUpperCase() +
+            " ↓",
+          meta: f.count + " records · UTF-8",
+          href: "/data/" + f.file,
+          download: true,
+          description: (
+            <>
+              <small>SHA-256</small>
+              <code>{f.sha}</code>
+            </>
+          ),
+        }))}
+      />
       <section>
-        <h2>Schema</h2>
+        <SectionHeading>Schema</SectionHeading>
         <p>
           The JSON array and CSV with a header row contain the same catalog
           fields. Use the repository and revision together to identify a record.
         </p>
-        <dl>
-          {Object.entries(fields).map(([key, value]) => (
-            <div
-              className="grid sm:grid-cols-[12rem_1fr] py-3 border-b border-[var(--line)]"
-              key={key}
-            >
-              <dt>{key}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Specs rows={Object.entries(fields)} />
         <h2 className="mt-8">Research metadata</h2>
         <p>
           Each entry includes title, authors, arXiv date, paper URL, kind,
@@ -94,8 +90,7 @@ export default function Data() {
           value.
         </p>
       </section>
-      <section>
-        <h2>Reuse and citation</h2>
+      <Panel art="blog" title="Reuse and citation">
         <p>
           <a href={license}>CC BY 4.0</a> applies to ShipAtoms’ original
           selection, arrangement and descriptions. Credit ShipAtoms, link to
@@ -107,7 +102,7 @@ export default function Data() {
           ShipAtoms. Verified hardware catalog, {verified} edition. {base}/data.
           CC BY 4.0.
         </p>
-      </section>
+      </Panel>
     </div>
   );
 }

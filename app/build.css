@@ -289,7 +289,7 @@
 .inspector,
 .byline,
 .registry,
-.tiles > div {
+.peer-grid > div {
   overflow-wrap: anywhere;
 }
 .profileText ul,
@@ -308,7 +308,7 @@
 }
 .profileText li::marker,
 .profileText a,
-.tiles > div a,
+.peer-grid > div a,
 .inspector a:not(.btn) {
   color: var(--green);
 }
@@ -323,22 +323,18 @@
 }
 @media (hover: hover) and (pointer: fine) {
 .inspector a:hover,
-.tiles > div a:hover {
+.peer-grid > div a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 }
 .detail #faq h3,
-.tiles > div {
+.peer-grid > div {
   margin: 22px 0 8px;
   font-size: 20px;
 }
-.tiles > div {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 20px;
-  font-size: 15px;
-}
+.peer-grid > div {padding:18px;font-size:15px;margin:0}
+.peer-grid strong {display:block;font-size:20px;margin:6px 0}
 .makers .mapTitle {
   display: block;
   padding: 24px 0;

@@ -1,4 +1,5 @@
 "use client";
+import { FilterChips } from "@/components/Filters";
 import { Scene } from "@/components/Scene";
 import { useState } from "react";
 import data from "@/data/trends.json";
@@ -10,13 +11,12 @@ export default function Trends() {
         <small>
           SNAPSHOT / {data.snapshot} / {data.items.length} SOURCES
         </small>
-        <div className="controls">
-          {["All tracks", ...data.tracks].map((t, i) => (
-            <button key={t} aria-pressed={track === i} onClick={() => set(i)}>
-              {t}
-            </button>
-          ))}
-        </div>
+        <FilterChips
+          label="Filter by track"
+          options={["All tracks", ...data.tracks]}
+          value={data.tracks[track - 1] || "All tracks"}
+          onSelect={(s) => set(data.tracks.indexOf(s) + 1)}
+        />
         <p>
           Repositories rank by GitHub stars within each track on the snapshot
           date. Last push shows activity. Publication alone does not establish

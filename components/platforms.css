@@ -123,21 +123,6 @@
   }
   .pf-device > a { grid-row: 9; }
 }
-.pf-device dl div {
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  gap: 8px;
-  border-top: 1px solid var(--line);
-  padding-block: 10px;
-}
-.pf-device dt {
-  color: var(--dim);
-  font-size: 13px;
-  line-height: 1.6;
-}
-.pf-device dd {
-  font-size: 15px;
-}
 .pf-device:target {
   border-color: var(--green);
 }
@@ -187,10 +172,6 @@
     grid-template-columns: 1fr;
     gap: 8px;
     padding-block: 22px;
-  }
-  .pf-device dl div {
-    grid-template-columns: 1fr;
-    gap: 2px;
   }
 }
 

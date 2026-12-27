@@ -1,3 +1,4 @@
+import { Scene } from "@/components/Scene";
 import { ShelfHeading } from "@/components/PageKit";
 import Subscribe from "@/components/Subscribe";
 import { Spotlight } from "@/components/Spotlight";

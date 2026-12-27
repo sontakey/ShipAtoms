@@ -1,5 +1,11 @@
+import {
+  Specs,
+  Questions,
+  SectionHeading,
+  CardGrid,
+} from "@/components/LibraryKit";
 import { PlatformArt } from "./PlatformArt";
-import { PageHero } from "@/components/PageKit";
+import { PageHero, Breadcrumb } from "@/components/PageKit";
 import { products as devices } from "@/lib/bench";
 import { base } from "@/lib";
 import { projects, projectCard } from "@/lib/catalog";
@@ -90,7 +96,7 @@ function Compare() {
         ))}
       </div>
       <section id="compare">
-        <h2>Which board fits your build?</h2>
+        <SectionHeading>Which board fits your build?</SectionHeading>
         <p>
           Start with the part that has to work on day one. Follow either board
           name to its specs and the manufacturer’s documentation.
@@ -109,7 +115,7 @@ function Compare() {
           ))}
         </div>
       </section>
-      <h2>Before you order</h2>
+      <SectionHeading>Before you order</SectionHeading>
       <div className="pf-grid">
         <div className="pf-box">
           <h3>Trace the signal</h3>
@@ -145,7 +151,7 @@ function BoardGuide({ item }: { item: Platform }) {
   return (
     <>
       <section id="boards">
-        <h2>Choosing a {item.name} board</h2>
+        <SectionHeading>Choosing a {item.name} board</SectionHeading>
         <p>{guide.choice}</p>
         <div className="pills">
           {item.boards.map(([name]) => (
@@ -175,20 +181,15 @@ function BoardGuide({ item }: { item: Platform }) {
                 </h3>
                 <BoardPhoto name={name} />
                 <p>{spec.use}</p>
-                <dl>
-                  {[
+                <Specs
+                  rows={[
                     ["Processor", spec.processor],
                     ["Memory", spec.memory],
                     ["Connectivity", spec.connectivity],
                     ["Interfaces", spec.interfaces],
                     ["Power / I/O", spec.power],
-                  ].map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
+                  ]}
+                />
                 <a href={url}>
                   Official {name} {url.endsWith(".pdf") ? "PDF" : "reference"} →
                 </a>
@@ -198,7 +199,7 @@ function BoardGuide({ item }: { item: Platform }) {
         </div>
       </section>
       <section id="start">
-        <h2>Getting started</h2>
+        <SectionHeading>Getting started</SectionHeading>
         <ol className="pf-grid">
           {guide.steps.map((step, i) => (
             <li key={step} className="pf-box">
@@ -207,7 +208,7 @@ function BoardGuide({ item }: { item: Platform }) {
             </li>
           ))}
         </ol>
-        <h2>Software and tools</h2>
+        <SectionHeading>Software and tools</SectionHeading>
         <p>{guide.ecosystem}</p>
       </section>
     </>
@@ -267,10 +268,9 @@ export function Platforms({ slug }: { slug?: string }) {
       />
       <div className="pf-intro">
         <div>
-          <div className="eyebrow">
-            <a href="/">ShipAtoms</a> /{" "}
-            {item ? <a href="/platforms">Platforms</a> : "Platforms"}
-          </div>
+          <Breadcrumb parent={item ? ["/platforms", "Platforms"] : undefined}>
+            {item?.name || "Platforms"}
+          </Breadcrumb>
           <div className="pills">
             <a
               href={
@@ -322,7 +322,7 @@ export function Platforms({ slug }: { slug?: string }) {
           <BoardGuide item={item} />
           <div className="pf-grid" id="docs">
             <section className="pf-resources">
-              <h2>Official documentation</h2>
+              <SectionHeading>Official documentation</SectionHeading>
               {guide.docs.map(([name, url]) => (
                 <a key={url} href={url}>
                   {name} →
@@ -330,7 +330,7 @@ export function Platforms({ slug }: { slug?: string }) {
               ))}
             </section>
             <section className="pf-resources">
-              <h2>Official GitHub</h2>
+              <SectionHeading>Official GitHub</SectionHeading>
               <a href={"https://github.com/" + guide.org}>
                 {item.name} organization →
               </a>
@@ -342,26 +342,20 @@ export function Platforms({ slug }: { slug?: string }) {
             </section>
           </div>
           <section id="faq" className="pf-questions">
-            <h2>{item.name} FAQ</h2>
-            {guide.questions.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
+            <SectionHeading>{item.name} FAQ</SectionHeading>
+            <Questions items={guide.questions} />
           </section>
-          <h2>Related platforms</h2>
-          <div className="pf-grid">
-            {guide.related.map(([id, why]) => (
-              <a key={id} href={"/platforms/" + id}>
-                <h3>{platforms.find((p) => p.slug === id)!.name} →</h3>
-                <p>{why}</p>
-              </a>
-            ))}
-          </div>
-          <h2 id="projects">
+          <SectionHeading>Related platforms</SectionHeading>
+          <CardGrid
+            items={guide.related.map(([id, why]) => ({
+              href: "/platforms/" + id,
+              title: platforms.find((p) => p.slug === id)!.name,
+              description: why,
+            }))}
+          />
+          <SectionHeading id="projects">
             {item.name} projects <small>{works.length}</small>
-          </h2>
+          </SectionHeading>
           <p>
             These projects use {item.name} hardware or software. Check the
             specific model, repository revision and license before adapting an

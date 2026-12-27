@@ -89,30 +89,6 @@ main .scene:is(.scene-frame, .scene-tile) > img {
     display: none;
   }
 }
-.scene-collection {
-  display: grid;
-  grid-template-columns: minmax(125px, 24%) 1fr;
-  column-gap: clamp(16px, 3vw, 42px);
-  border-bottom: 1px solid var(--line);
-  padding-block: 18px;
-  align-items: center;
-}
-.scene-collection .scene {
-  grid-row: span 2;
-  margin: 0;
-}
-.scene-collection h2,
-.scene-collection p {
-  margin: 0;
-}
-@media (max-width: 620px) {
-  .scene-collection {
-    display: block;
-  }
-  .scene-collection .scene {
-    margin-bottom: 16px;
-  }
-}
 .scene-frame,
 .scene-tile,
 .scene-banner {
@@ -168,7 +144,7 @@ dialog .scene-capture {
     .uLayout .visibleFilters,
     .uLinks,
     .seg button[aria-pressed="true"],
-    .journal-filters button[aria-pressed="true"],
+    .filter-chips button[aria-pressed="true"],
     .bc-grid button[aria-pressed="true"]
   ) {
     animation: unfold 160ms ease-out;
@@ -178,17 +154,17 @@ dialog .scene-capture {
     .bc-grid article,
     .uCard,
     .journal-card,
-    .study-card,
+    .resource-link,
     .feature,
     .pf-grid > a,
-    .scene-collection,
+    .learn-cta,
     .pills a,
     .btn,
     header nav a,
     header button,
     .unified button,
     .seg button,
-    .journal-filters button,
+    .filter-chips button,
     .hardware-catalog button
   ) {
     transition:
@@ -216,10 +192,10 @@ dialog .scene-capture {
       .bc-grid article,
       .uCard,
       .journal-card,
-      .study-card,
+      .resource-link,
       .feature,
       .pf-grid > a,
-      .scene-collection
+      .learn-cta
     ):hover {
       translate: 0 -2px;
     }
@@ -228,7 +204,7 @@ dialog .scene-capture {
       .btn,
       .dropdown a,
       .seg button,
-      .journal-filters button
+      .filter-chips button
     ):hover {
       translate: 0 -1px;
     }
@@ -262,9 +238,8 @@ dialog .scene-capture {
 }
 
 .media:not(:has(.scene)),
-.scene-collection:not(:has(.scene)),
 .subscribe:not(:has(.scene)),
-.study-card,
+.resource-link,
 .entry,
 .bc-link:not(:has(.scene)) {
   background-image: radial-gradient(
@@ -272,10 +247,6 @@ dialog .scene-capture {
     color-mix(in srgb, var(--green) 6%, transparent),
     transparent 72%
   );
-}
-.scene-collection:not(:has(.scene)) {
-  display: block;
-  padding-inline: 16px;
 }
 .bc-link:focus-visible,
 .journal-card:focus-visible {

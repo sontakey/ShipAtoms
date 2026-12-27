@@ -1,4 +1,5 @@
 "use client";
+import { FilterChips, NoMatches } from "@/components/Filters";
 import { useState, useEffect, useRef } from "react";
 const colors = {
   Cream: "#f7e6cb",
@@ -208,13 +209,7 @@ export function Directory({ rows }: { rows: Resource[] }) {
   );
   return (
     <>
-      <div className="mdFilters">
-        {Object.entries(groups).map(([k, v]) => (
-          <button key={k} aria-pressed={filter === k} onClick={() => select(k)}>
-            {v}
-          </button>
-        ))}
-      </div>
+      <FilterChips label="Filter resources" options={groups} value={filter} onSelect={select}/>
       <div className="mdSearch">
         <input
           type="search"
@@ -242,16 +237,7 @@ export function Directory({ rows }: { rows: Resource[] }) {
           </article>
         ))}
       </div>
-      {!list.length && (
-        <button
-          onClick={() => {
-            search("");
-            select("All");
-          }}
-        >
-          Clear filters
-        </button>
-      )}
+      {!list.length && <NoMatches reset={()=>{search("");select("All")}}/>}
     </>
   );
 }

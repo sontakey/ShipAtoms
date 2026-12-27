@@ -22,13 +22,27 @@ const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);
-  assert.ok(html.includes('rel="canonical"'), path);
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  assert.ok(canonical, path);
+  assert.equal(
+    new URL(canonical).href,
+    new URL(path, "https://shipatoms.com").href,
+    path,
+  );
   assert.doesNotMatch(html, /(?:src|href)="\/internal\//, path);
   const kind =
     html.match(
       /class="[^"]*\b(page-hero|detail-intro|nl-cover|note-card)\b/,
     )?.[1] ?? "specialized";
+  const dedicated = ["/", "/showcase", "/microduck"].includes(path);
+  if (!dedicated && !path.startsWith("/newsletter")) {
+    assert.ok(
+      kind === "page-hero" || kind === "detail-intro",
+      path + " needs a shared introduction",
+    );
+  }
   counts[kind] = (counts[kind] || 0) + 1;
 }
 assert.match(read("_not-found.html"), /Page not found/);
+assert.match(read("_not-found.html"), /<title>Page not found[^<]*<\/title>/);
 console.log(maps.length, "sitemaps,", paths.length, "pages", counts);

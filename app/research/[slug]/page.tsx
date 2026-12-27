@@ -1,4 +1,11 @@
-import { PageHero } from "@/components/PageKit";
+import {
+  SectionHeading,
+  DetailLayout,
+  Panel,
+  Specs,
+  CardGrid,
+} from "@/components/LibraryKit";
+import { PageHero, Breadcrumb } from "@/components/PageKit";
 import { Connections } from "@/components/Connections";
 import records from "@/data/research.json";
 import { base, pageInfo } from "@/lib";
@@ -40,22 +47,32 @@ export default async function Entry({ params }: Props) {
           },
         ]}
       />
-      <small>
-        <a href="/research">Research</a> / {r.topic} / {r.kind}
-      </small>
+      <Breadcrumb parent={["/research", "Research"]}>
+        {r.topic} / {r.kind}
+      </Breadcrumb>
       <PageHero art="research" summary={r.summary}>
         {r.name}
       </PageHero>
-      <small>First posted on arXiv · {r.date}</small>
-      <p>{r.authors.join(", ")}</p>
-      <section>
-        <h2>How it works</h2>
-        <p>{r.method}</p>
-        <h2>What the evidence covers</h2>
-        <p>{r.limits}</p>
-      </section>
-      <section>
-        <h2>Try it at the bench</h2>
+      <DetailLayout
+        aside={
+          <Panel title="Paper details">
+            <Specs
+              rows={[
+                ["First posted on arXiv", r.date],
+                ["Authors", r.authors.join(", ")],
+                ["Paper", <a href={source}>{r.paper}</a>],
+              ]}
+            />
+          </Panel>
+        }
+      >
+        <Panel title="How it works">
+          <p>{r.method}</p>
+          <h3>What the evidence covers</h3>
+          <p>{r.limits}</p>
+        </Panel>
+      </DetailLayout>
+      <Panel title="Try it at the bench" art="research">
         <p>{r.check}</p>
         <p>{r.exercise}</p>
         <small>Related tools and their maintainers</small>
@@ -81,9 +98,9 @@ export default async function Entry({ params }: Props) {
             <a href="/blog/ai-pcb-design-tools">Compare PCB tools</a>
           </p>
         )}
-      </section>
+      </Panel>
       <section>
-        <h2>Continue exploring</h2>
+        <SectionHeading>Continue exploring</SectionHeading>
         {cad ? (
           <p>
             <a href="/tools/heat-set-insert-calculator">
@@ -98,23 +115,25 @@ export default async function Entry({ params }: Props) {
             · <a href="/tools/fab-estimator">Check fabrication clearances</a>
           </p>
         )}
-        {records
-          .filter((x) => x.slug !== slug && x.topic === r.topic)
-          .sort(
-            (a, b) =>
-              Number(b.projects.some((p) => r.projects.includes(p))) -
-              Number(a.projects.some((p) => r.projects.includes(p))),
-          )
-          .slice(0, 2)
-          .map((x) => (
-            <p key={x.slug}>
-              <a href={"/research/" + x.slug}>{x.name}</a> · {x.summary}
-            </p>
-          ))}
+        <CardGrid
+          items={records
+            .filter((x) => x.slug !== slug && x.topic === r.topic)
+            .sort(
+              (a, b) =>
+                Number(b.projects.some((p) => r.projects.includes(p))) -
+                Number(a.projects.some((p) => r.projects.includes(p))),
+            )
+            .slice(0, 2)
+            .map((x) => ({
+              href: "/research/" + x.slug,
+              title: x.name,
+              description: x.summary,
+            }))}
+        />
       </section>
       <section>
         <small>Sources checked {r.verified}</small>
-        <h2>Sources and reuse</h2>
+        <SectionHeading>Sources and reuse</SectionHeading>
         <p>
           <a href={source}>{r.title}</a>
         </p>

@@ -1,3 +1,4 @@
+import { CardGrid } from "@/components/LibraryKit";
 import { PageHero } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Schema } from "./Schema";
@@ -47,9 +48,18 @@ export function Hub({
       </div>
       {children}
       <nav aria-label="Explore hardware">
-        <a href="/products">Hardware catalog</a>
-        <a href="/software">Software</a>
-        <a href="/build-planner">Build planner</a>
+        <CardGrid
+          compact
+          items={[
+            { href: "/products", title: "Hardware catalog", art: "devices" },
+            { href: "/software", title: "Software", art: "featured-software" },
+            {
+              href: "/build-planner",
+              title: "Build planner",
+              art: "manufacturing",
+            },
+          ]}
+        />
       </nav>
     </div>
   );

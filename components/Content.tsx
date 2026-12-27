@@ -1,4 +1,5 @@
-import { DetailIntro, PageHero, LinkSection, ReadingLink } from "@/components/PageKit";
+import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
+import { DetailIntro, PageHero } from "@/components/PageKit";
 import { Purchase } from "./Purchase";
 import { foreground, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
@@ -45,13 +46,13 @@ export function Intro({ path, kind }: { path: string; kind?: string }) {
   const section = path.split("/")[1];
   return (
     <div className="intro">
-      <a
+      {section === "tools" && path !== "/tools" ? <Trail section="tools" name={page.name} /> : <a
         className="eyebrow"
         href={path.split("/").length > 2 ? "/" + section : "/"}
       >
         <Badge />
         {kind || "ShipAtoms / " + section.replaceAll("-", " ")}
-      </a>
+      </a>}
       <PageHero art={section === "directory" ? "featured-projects" : sceneFor(path)} summary={page.summary}>{page.name}</PageHero>
     </div>
   );
@@ -136,11 +137,10 @@ export function Table({
 }
 export function Related({ hrefs }: { hrefs: string[] }) {
   return (
-    <LinkSection title="Related reading" id="related">
-      {[...new Set(hrefs)].map((h) => (
-        <ReadingLink key={h} href={h}>{index.get(h)?.name || h}</ReadingLink>
-      ))}
-    </LinkSection>
+    <section id="related" className="reading-next">
+      <SectionHeading>Related reading</SectionHeading>
+      <CardGrid compact items={[...new Set(hrefs)].map(h=>({href:h,title:index.get(h)?.name || h,meta:h.split("/")[1].replaceAll("-"," ")}))}/>
+    </section>
   );
 }
 export function Article({ r }: { r: Resource }) {
@@ -207,7 +207,7 @@ export function Article({ r }: { r: Resource }) {
   const content = (
     <article className={docs ? "reading" : "wrap reading"}>
       <Schema path={path} objects={schema} />
-      {tool && <Trail section="tools" name={r.title} />}
+
       <Intro
         path={path}
         kind={
@@ -323,13 +323,13 @@ export function Article({ r }: { r: Resource }) {
         </div>
       )}
       <section id="reference">
-        <h2>
+        <SectionHeading>
           {compare
             ? "At a glance"
             : guide
               ? "What should I compare?"
               : "Reference table"}
-        </h2>
+        </SectionHeading>
         <Table headers={r.headers} rows={tableRows} grouped={compare} />
         {(compare || chart || tool) && (
           <Copy
@@ -349,7 +349,7 @@ export function Article({ r }: { r: Resource }) {
       </section>
       {r.slug === "esp32-pinout" && (
         <section id="headers">
-          <h2>Header reference</h2>
+          <SectionHeading>Header reference</SectionHeading>
           {boards.map((board, i) => (
             <details key={board.name}>
               <summary>{board.name} ↓</summary>
@@ -364,7 +364,7 @@ export function Article({ r }: { r: Resource }) {
       )}
       {r.steps && (
         <section id="steps">
-          <h2>How do I release the board?</h2>
+          <SectionHeading>How do I release the board?</SectionHeading>
           <ol>
             {r.steps.map((x) => (
               <li key={x}>{x}</li>
@@ -374,28 +374,23 @@ export function Article({ r }: { r: Resource }) {
       )}
       {r.notes.map(([name, txt], i) => (
         <section key={name} id={"note-" + (i + 1)}>
-          <h2>{name}</h2>
+          <SectionHeading>{name}</SectionHeading>
           <p>{txt}</p>
         </section>
       ))}
       {chart && (
         <section id="cite">
-          <h2>Cite or reuse this</h2>
+          <SectionHeading>Cite or reuse this</SectionHeading>
           <p>{cite}</p>
           <Copy text={cite} label="Copy citation" />
         </section>
       )}
       <section id="faq">
-        <h2>Frequently asked questions</h2>
-        {r.faq.map(([q, a], i) => (
-          <div id={"question-" + i} key={q}>
-            <h3>{q}</h3>
-            <p>{a}</p>
-          </div>
-        ))}
+        <SectionHeading>Frequently asked questions</SectionHeading>
+        <Questions expanded items={r.faq}/>
       </section>
       <section id="references">
-        <h2>References</h2>
+        <SectionHeading>References</SectionHeading>
         <small>Checked {checked}</small>
         {r.sources.map(([n, h]) => (
           <a href={h} key={h}>
@@ -405,7 +400,7 @@ export function Article({ r }: { r: Resource }) {
       </section>
       {tool && (
         <section id="examples">
-          <h2>Apply it to a project</h2>
+          <SectionHeading>Apply it to a project</SectionHeading>
           <div className="tiles">
             {projects
               .filter((p) => {
@@ -504,7 +499,7 @@ export function Project({ slug }: { slug: string }) {
             height="420"
           />
         </div>
-        <h2>Before you build</h2>
+        <SectionHeading>Before you build</SectionHeading>
         <p>
           {software.find((s) => s.projectSlug === slug)?.usage ||
             "Check the repository’s parts list, controller and servo choice before using files from another build. Replica parts may differ from Pollen’s robot."}
@@ -707,7 +702,7 @@ export function Project({ slug }: { slug: string }) {
       <Build p={p} />
       {compatible.length > 0 && (
         <section className="study">
-          <h2>Hardware for this repository</h2>
+          <SectionHeading>Hardware for this repository</SectionHeading>
           <div className="pills">
             {compatible.map((b) => (
               <a key={b.slug} href={productPath(b)}>
@@ -721,7 +716,7 @@ export function Project({ slug }: { slug: string }) {
       <Featured url={base + path} />
       {research.some((r) => r.projects.includes(slug)) && (
         <section className="study">
-          <h2>Related research</h2>
+          <SectionHeading>Related research</SectionHeading>
           {research
             .filter((r) => r.projects.includes(slug))
             .map((r) => (

@@ -1,5 +1,6 @@
 "use client";
-import { PageHero, SearchField, NoMatches } from "@/components/PageKit";
+import { NoMatches } from "@/components/Filters";
+import { PageHero, SearchField } from "@/components/PageKit";
 import { illustrationFor, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
@@ -134,7 +135,7 @@ export default function Explorer({
             )}
             <button onClick={() => update({})}>Clear all</button>
           </div>
-          {!rows.length && <NoMatches />}
+          {!rows.length && <NoMatches reset={()=>update({})}/>}
           <div className="uGrid">
             {rows.slice(0, limit).map((x, position) => (
               <a className={x.topic.includes("microduck") ? "uCard duckArt" : "uCard"} key={x.href} href={x.href}>

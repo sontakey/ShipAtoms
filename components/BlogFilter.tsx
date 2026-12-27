@@ -1,4 +1,5 @@
 "use client";
+import { FilterChips } from "@/components/Filters";
 import { Children, useState, type ReactNode } from "react";
 export default function BlogFilter({
   topics,
@@ -10,24 +11,16 @@ export default function BlogFilter({
   const [topic, setTopic] = useState("All");
   return (
     <>
-      <div
-        className="journal-filters"
-        role="group"
-        aria-label="Filter by topic"
+      <FilterChips
+        label="Filter by topic"
+        options={["All", "Board", "Body", "Fab"]}
+        value={topic}
+        onSelect={setTopic}
       >
-        {["All", "Board", "Body", "Fab"].map((t) => (
-          <button
-            key={t}
-            aria-pressed={topic === t}
-            onClick={() => setTopic(t)}
-          >
-            {t}
-          </button>
-        ))}
         <span role="status">
           {topics.filter((t) => topic === "All" || topic === t).length} articles
         </span>
-      </div>
+      </FilterChips>
       <div className={"journal-grid" + (topic === "All" ? " featured" : "")}>
         {Children.toArray(children).filter(
           (_, i) => topic === "All" || topics[i] === topic,

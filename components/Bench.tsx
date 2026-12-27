@@ -1,4 +1,14 @@
-import { DetailIntro, PageHero, Breadcrumb, Facts } from "@/components/PageKit";
+import {
+  DetailLayout,
+  Panel,
+  Specs,
+  Questions,
+  LearningCTA,
+  CardGrid,
+  SectionHeading,
+} from "@/components/LibraryKit";
+import { ContextBar } from "./Copy";
+import { DetailIntro, PageHero, Breadcrumb } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import Studio from "./Studio";
@@ -130,26 +140,21 @@ function Cards({
 }) {
   return items.length ? (
     <section>
-      <h2>{title}</h2>
+      <SectionHeading meta={items.length}>{title}</SectionHeading>
       <BenchGrid items={items} />
     </section>
   ) : null;
 }
 function Links({ ids }: { ids: string[] }) {
-  return (
+  const items = projects
+    .filter((p) => ids.includes(p.slug))
+    .map((p) => ({ href: "/projects/" + p.slug, title: p.repo }));
+  return items.length ? (
     <section>
-      <h2>Related projects</h2>
-      <div className="pills">
-        {projects
-          .filter((p) => ids.includes(p.slug))
-          .map((p) => (
-            <a href={"/projects/" + p.slug} key={p.slug}>
-              {p.repo}
-            </a>
-          ))}
-      </div>
+      <SectionHeading meta={items.length}>Related projects</SectionHeading>
+      <CardGrid compact items={items} />
     </section>
-  );
+  ) : null;
 }
 export function ProductPage({ p }: { p: Product }) {
   const model = exhibitIndex(p.slug),
@@ -330,22 +335,31 @@ export function ProductPage({ p }: { p: Product }) {
           </div>
         </div>
       )}
-      <h2>Specifications</h2>
-      <p>
-        {p.referenceNote ||
-          "Check the model and PCB revision against the linked documentation before wiring."}
-      </p>
-      <Facts
-        rows={Object.values(specs).flatMap((key, i) => {
-          const value = specValues[i];
-          return value === "Unverified"
-            ? []
-            : [[key, value] as [string, string]];
-        })}
-      />
-      <h2>Vibe coding notes</h2>
-      <p>{p.vibeCodingNotes}</p>
-      <p>{p.knownGotchas}</p>
+      <DetailLayout
+        aside={
+          <>
+            <Panel title="Vibe coding notes">
+              <p>{p.vibeCodingNotes}</p>
+              <p>{p.knownGotchas}</p>
+            </Panel>
+            <ContextBar slug={p.slug} />
+          </>
+        }
+      >
+        <Panel title="Specifications">
+          <p>
+            {p.referenceNote ||
+              "Check the model and PCB revision against the linked documentation before wiring."}
+          </p>
+          <Specs
+            rows={Object.values(specs).flatMap((key, i) =>
+              specValues[i] === "Unverified"
+                ? []
+                : [[key, specValues[i]] as [string, string]],
+            )}
+          />
+        </Panel>
+      </DetailLayout>
       <Cards
         title={
           p.collection === "microduck"
@@ -375,13 +389,8 @@ export function ProductPage({ p }: { p: Product }) {
             .map(boardCard)
         }
       />
-      <h2>Common questions</h2>
-      {p.faqs.map((f) => (
-        <details key={f.question}>
-          <summary>{f.question}</summary>
-          <p>{f.answer}</p>
-        </details>
-      ))}
+      <SectionHeading>Common questions</SectionHeading>
+      <Questions items={p.faqs.map((f) => [f.question, f.answer])} />
       {p.collection !== "microduck" && <Purchase boards={[p]} />}
     </div>
   );
@@ -422,47 +431,61 @@ export function RepoPage({ s }: { s: Repo }) {
           <a href={s.homepage}>Project site</a>
         )}
       </div>
-      <h2>Repository snapshot</h2>
-      <small>Checked {s.verifiedDate}</small>
-      <Facts
-        rows={Object.entries({
-          Stars: s.stars,
-          Forks: s.forks ?? "Unverified",
-          Language: s.language,
-          License: s.license,
-          "Last push": s.pushedAt.slice(0, 10) || "Unverified",
-          Topics: s.topics.join(", ") || "None listed",
-        })}
-      />
-      <h2>Using {s.repo.split("/")[1]}</h2>
-      <p>{s.usage}</p>
-      {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
-      {s.guideSections.length > 0 && (
-        <>
-          <h3>Upstream documentation</h3>
-          <div className="pills">
-            {s.guideSections.map((t) => (
-              <a
-                key={t}
-                href={
-                  t.endsWith(" library metadata")
-                    ? s.url + "/blob/master/library.properties"
-                    : t.endsWith(" overview")
-                      ? s.url + "#readme"
-                      : s.url +
-                        "#" +
-                        t
-                          .toLowerCase()
-                          .replace(/[^a-z0-9_ -]/g, "")
-                          .replaceAll(" ", "-")
-                }
-              >
-                {t}
-              </a>
-            ))}
-          </div>
-        </>
-      )}
+      <DetailLayout
+        aside={
+          <Panel title="Repository snapshot">
+            <small>Checked {s.verifiedDate}</small>
+            <Specs
+              rows={Object.entries({
+                Stars: s.stars,
+                Forks: s.forks ?? "Unverified",
+                Language: s.language,
+                License: s.license,
+                "Last push": s.pushedAt.slice(0, 10) || "Unverified",
+                Topics: s.topics.join(", ") || "None listed",
+              })}
+            />
+          </Panel>
+        }
+      >
+        <Panel title={<>Using {s.repo.split("/")[1]}</>}>
+          <p>{s.usage}</p>
+          {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
+          {s.guideSections.length > 0 && (
+            <>
+              <h3>Upstream documentation</h3>
+              <div className="pills">
+                {s.guideSections.map((t) => (
+                  <a
+                    key={t}
+                    href={
+                      t.endsWith(" library metadata")
+                        ? s.url + "/blob/master/library.properties"
+                        : t.endsWith(" overview")
+                          ? s.url + "#readme"
+                          : s.url +
+                            "#" +
+                            t
+                              .toLowerCase()
+                              .replace(/[^a-z0-9_ -]/g, "")
+                              .replaceAll(" ", "-")
+                    }
+                  >
+                    {t}
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+        </Panel>
+        <LearningCTA
+          title="Plan a build"
+          href="/build-planner"
+          art="manufacturing"
+        >
+          Choose hardware, list the parts and plan a first test.
+        </LearningCTA>
+      </DetailLayout>
       <Cards
         title="Compatible hardware and host workflows"
         items={boards.map(boardCard)}

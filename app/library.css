@@ -1,0 +1,479 @@
+/* Shared surfaces. Keep transparent artwork behind text and visible keyboard rings outside. */
+:root {
+  --tint: color-mix(in srgb, var(--green) 6%, var(--panel));
+  --surface-edge: color-mix(in srgb, var(--green) 12%, var(--line));
+  --gutter: clamp(16px, 2.2vw, 32px);
+}
+main .section-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: clamp(24px, 2.45vw, 36px);
+  line-height: 1.16;
+  letter-spacing: -0.036em;
+  margin: 36px 0 20px;
+  overflow-wrap: anywhere;
+}
+.section-heading > span {
+  min-width: 0;
+}
+main .section-heading > small,
+main .section-heading > a {
+  font: 500 13px/1.45 var(--mono);
+  letter-spacing: 0;
+  color: var(--green);
+  padding: 5px 10px;
+  border: 1px solid var(--surface-edge);
+  border-radius: 7px;
+}
+main .section-heading > a {
+  margin-left: auto;
+}
+main .map .section-heading {
+  column-span: all;
+  font-size: 25px;
+}
+main .map section {
+  border-top: 3px solid var(--surface-edge);
+}
+main .map a::after {
+  content: "↗";
+  color: var(--green);
+  font: 14px var(--mono);
+}
+main .map a {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.detail-layout,
+.about-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+  margin-block: 32px;
+}
+.detail-layout > *,
+.library-panel,
+.resource-grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.about-panels {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.about-panels > .learn-cta {
+  grid-column: 1/-1;
+}
+main
+  :is(
+    .library-panel,
+    .peer-grid > div,
+    .resource-link,
+    .learn-cta,
+    .no-matches,
+    .filter-bar,
+    .agentbar,
+    .question-list,
+    .hub .box,
+    .hub .tile
+  ) {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel);
+}
+main .library-panel,
+main .agentbar,
+main .no-matches {
+  position: relative;
+  isolation: isolate;
+  padding: var(--gutter);
+  margin: 0;
+}
+main .library-panel > .section-heading {
+  font-size: clamp(23px, 2vw, 30px);
+  margin: 0 0 18px;
+}
+main .library-panel > p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dim);
+  max-width: 68ch;
+  margin: 12px 0;
+}
+main .library-panel > :last-child {
+  margin-bottom: 0;
+}
+main .library-panel > .scene-backdrop,
+main .no-matches .scene-backdrop {
+  z-index: -1;
+  mask-image: linear-gradient(110deg, transparent 52%, #0003);
+}
+main .library-panel:has(> .scene) {
+  padding-right: clamp(22px, 6vw, 84px);
+}
+main .library-panel .pills {
+  gap: 6px;
+}
+main .library-panel .pills a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+main .agentbar {
+  margin-top: 18px;
+  background: var(--tint);
+}
+main .agentbar .controls {
+  margin: 0;
+}
+main .agentbar .controls a:first-child {
+  flex-basis: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+}
+main .detail-layout > aside > .library-panel {
+  background: linear-gradient(145deg, var(--tint), var(--panel) 70%);
+}
+main .study-page > .library-panel {
+  margin-top: 28px;
+}
+.spec-list {
+  margin-top: 20px;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.spec-list > div {
+  display: grid;
+  grid-template-columns: minmax(105px, 31%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 6px;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.spec-list dt {
+  font: 500 13px/1.55 var(--mono);
+  color: var(--dim);
+}
+.spec-list dd {
+  font-size: 15px;
+  line-height: 1.5;
+}
+@container (max-width:340px) {
+  .spec-list > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-inline: 0;
+  }
+}
+main .question-list {
+  overflow-wrap: anywhere;
+  padding: 0 var(--gutter);
+}
+main .question-list > :is(details, div) {
+  padding: 18px 0;
+  border: 0;
+}
+main .question-list > * + * {
+  border-top: 1px solid var(--line);
+}
+main .question-list h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.35;
+}
+main .question-list summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border: 0;
+  padding: 0;
+  min-height: 36px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.question-list summary::after {
+  content: "+";
+  color: var(--green);
+  font: 24px var(--mono);
+}
+.question-list details[open] summary::after {
+  content: "−";
+}
+main .question-list p {
+  max-width: 72ch;
+  font-size: 16px;
+  margin: 10px 0 0;
+  color: var(--dim);
+}
+.resource-grid,
+.peer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 278px), 1fr));
+  gap: 16px;
+  margin-block: 20px;
+  width: 100%;
+}
+main .resource-link,
+main .learn-cta {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  line-height: 1.5;
+}
+main .resource-link > .scene,
+.peer-grid .scene {
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  height: clamp(115px, 11vw, 175px);
+}
+main .resource-link .scene[data-visible]::before,
+.peer-grid .scene[data-visible]::before,
+main .journal .journal-lead .scene-frame[data-visible]::before {
+  background-size: cover;
+  background-position: right 78%;
+  filter: contrast(1.11) saturate(1.17);
+}
+main .resource-link .scene[data-art$="-alt"]::before {
+  background-position: left bottom;
+}
+main .resource-link .scene[data-art^="featured"]::before {
+  background-position: 70% center;
+}
+.resource-copy {
+  display: grid;
+  gap: 8px;
+  padding: 20px 42px 22px 20px;
+  min-width: 0;
+}
+main .resource-copy small {
+  font: 500 11px/1.55 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--green);
+  text-transform: uppercase;
+  display: block;
+}
+main .resource-copy strong {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.17;
+  color: var(--text, #f4f6f4);
+  letter-spacing: -0.026em;
+}
+.resource-copy > span {
+  font-size: 15px;
+  color: var(--dim);
+}
+.resource-copy code {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.resource-copy > span > small {
+  margin-top: 8px;
+}
+.resource-link > .link-arrow {
+  position: absolute;
+  bottom: 24px;
+  right: 16px;
+  color: var(--green);
+}
+.compact {
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+main .compact .resource-link {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 10px;
+}
+main .compact .scene {
+  height: 70px;
+  border-radius: 9px;
+}
+main .compact .resource-copy {
+  padding: 0;
+  gap: 4px;
+}
+main .compact strong {
+  font-size: 17px;
+}
+main .compact .link-arrow {
+  position: static;
+}
+main .learn-cta {
+  background: var(--tint);
+  padding: var(--gutter);
+  justify-content: center;
+  margin: 20px 0;
+  min-height: 150px;
+  border-color: var(--surface-edge);
+}
+.learn-cta .scene-backdrop {
+  z-index: -1;
+  left: auto;
+  width: 50%;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.learn-cta > span:last-child {
+  display: grid;
+  gap: 8px;
+  width: 74%;
+  font-size: 15px;
+  color: var(--dim);
+}
+main .learn-cta strong {
+  color: var(--green);
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 500;
+}
+main .learn-cta svg {
+  display: inline-block;
+}
+main .filter-bar,
+main .filter-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 24px 0;
+}
+main .filter-bar {
+  padding: 14px;
+  background: var(--tint);
+}
+main .filter-bar > :is(select, input) {
+  flex: 1 1 132px;
+  min-width: 0;
+  font-size: 14px;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--ui, var(--line));
+  border-radius: 8px;
+  min-height: 46px;
+}
+main .filter-bar > input {
+  flex: 2 1 234px;
+}
+main .filter-chips > button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: inherit;
+  font-weight: 500;
+  line-height: 1.3;
+  font-size: 15px;
+}
+main .filter-chips > button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--void);
+  border-color: var(--green);
+}
+.filter-chips > span {
+  font: 13px var(--mono);
+  margin-left: auto;
+  color: var(--dim);
+}
+main .no-matches {
+  margin: 20px 0;
+  border-style: dashed;
+  border-color: var(--green);
+}
+.no-matches strong {
+  font-size: 24px;
+  font-weight: 500;
+}
+main .no-matches p {
+  margin: 8px 0 18px;
+  color: var(--dim);
+}
+main .hub .entry > .scene {
+  opacity: 0.45;
+}
+main .hub .entry > small {
+  background: var(--tint);
+  border: 1px solid var(--surface-edge);
+  border-radius: 9px;
+  padding: 8px;
+  text-align: center;
+  justify-self: start;
+}
+main .hub .box {
+  background: linear-gradient(150deg, var(--tint), var(--panel) 54%);
+  border-color: var(--surface-edge);
+}
+.hub .controls :is(button, a, select) {
+  border-radius: 8px;
+}
+main .hub nav .resource-grid {
+  margin: 6px 0;
+  font-family: inherit;
+}
+main .hub .resource-link {
+  font-family: var(--sans, inherit);
+}
+main .reading-next {
+  margin-top: 38px;
+}
+@media (max-width: 840px) {
+  .detail-layout,
+  .about-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .filter-bar > :is(input, select) {
+    font-size: 16px;
+  }
+  main .filter-bar > input {
+    flex-basis: 100%;
+  }
+  main .filter-bar > select {
+    flex-basis: calc(50% - 6px);
+  }
+  main .filter-chips {
+    gap: 6px;
+  }
+  main .filter-chips > button {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  main .library-panel:has(> .scene) {
+    padding-right: var(--gutter);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  main :is(.resource-link, .learn-cta, .filter-chips button):hover {
+    border-color: var(--green);
+    text-decoration: none;
+  }
+  main .resource-link:hover strong {
+    color: var(--green);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .resource-link .scene::before,
+  .learn-cta .link-arrow,
+  .resource-link .link-arrow {
+    transition:
+      scale 0.28s ease,
+      translate 0.2s ease;
+  }
+  .resource-link:hover .scene::before {
+    scale: 1.045;
+  }
+  :is(.resource-link, .learn-cta):hover .link-arrow {
+    translate: 3px;
+  }
+}

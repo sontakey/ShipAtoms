@@ -1,4 +1,5 @@
 "use client";
+import { SectionHeading } from "@/components/LibraryKit";
 import { useState, useEffect } from "react";
 import { Copy } from "@/components/Copy";
 const endpoint = "https://shipatoms.com/api/mcp";
@@ -113,7 +114,7 @@ export default function Agents({
       </div>
       <div className="split">
         <section>
-          <h2>Tool playground</h2>
+          <SectionHeading>Tool playground</SectionHeading>
           <div className="box">
             <small>02 / POST /api/mcp</small>
             <div className="controls">
@@ -148,7 +149,7 @@ export default function Agents({
           </div>
         </section>
         <section>
-          <h2>Board context pack</h2>
+          <SectionHeading>Board context pack</SectionHeading>
           <div className="box">
             <small>03 / AGENTS.md · {products.length} PRODUCTS</small>
             <div className="controls">

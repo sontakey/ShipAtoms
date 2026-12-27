@@ -1,4 +1,6 @@
 "use client";
+import { SectionHeading } from "@/components/LibraryKit";
+import { FilterChips } from "@/components/Filters";
 import { Scene } from "@/components/Scene";
 import { useState } from "react";
 import signals from "@/data/trend-signals.json";
@@ -24,26 +26,21 @@ export default function Feed() {
   const items = posts.filter((m) => source === "All" || source === m.source);
   return (
     <section id="signals">
-      <h2>Community signal feed</h2>
+      <SectionHeading>Community signal feed</SectionHeading>
       <p>
         Snapshot {signals.snapshot}. Community links appear first, followed by
         GitHub projects in trend order. Dates show publication or last push, to
         the precision available. A mention is not an endorsement.
       </p>
-      <div className="controls">
-        {sources.map((s) => (
-          <button
-            key={s}
-            aria-pressed={s === source}
-            onClick={() => {
-              setSource(s);
-              setLimit(20);
-            }}
-          >
-            {s}
-          </button>
-        ))}
-      </div>
+      <FilterChips
+        label="Filter by source"
+        options={sources}
+        value={source}
+        onSelect={(s) => {
+          setSource(s);
+          setLimit(20);
+        }}
+      />
       <details>
         <summary>How the spotlight rotates</summary>
         <p>
@@ -57,7 +54,7 @@ export default function Feed() {
       </details>
       {items.slice(0, limit).map((item, i) => (
         <article className="entry" key={item.url}>
-                  <Scene variant="backdrop" art="trends" />
+          <Scene variant="backdrop" art="trends" />
           <small>{String(i + 1).padStart(2, "0")}</small>
           <div>
             <h3>

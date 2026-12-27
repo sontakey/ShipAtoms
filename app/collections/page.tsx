@@ -1,6 +1,5 @@
+import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { PageHero } from "@/components/PageKit";
-import { sceneFor } from "@/lib/sceneFor";
-import { Scene } from "@/components/Scene";
 import { exhibits } from "@/lib/showcases";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
@@ -18,23 +17,24 @@ export default function Collections() {
         >
           Device collections
         </PageHero>
-        <a href="/showcase">Hardware studio · 11 devices</a>
-        <div className="uLinks">
-          {exhibits.map((e) => (
-            <a key={e.slug} href={"/products/" + e.slug}>
-              {e.name} · Studio
-            </a>
-          ))}
-        </div>
-        {hubs.map((h) => (
-          <section className="scene-collection" key={h.slug}>
-            <Scene art={sceneFor(h.slug)} />
-            <h2>
-              <a href={"/collections/" + h.slug}>{h.name}</a>
-            </h2>
-            <p>{h.summary}</p>
-          </section>
-        ))}
+        <CardGrid
+          items={hubs.map((h) => ({
+            href: "/collections/" + h.slug,
+            title: h.name,
+            description: h.summary,
+          }))}
+        />
+        <SectionHeading action={<a href="/showcase">Open studio</a>}>
+          Hardware studio
+        </SectionHeading>
+        <CardGrid
+          compact
+          items={exhibits.map((e) => ({
+            href: "/products/" + e.slug,
+            title: e.name,
+            meta: "Studio",
+          }))}
+        />
       </div>
     </>
   );

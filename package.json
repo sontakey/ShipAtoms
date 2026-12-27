@@ -4,7 +4,7 @@
   "scripts": {
     "trends:refresh": "node scripts/refresh-trends.mjs",
     "dev": "next dev",
-    "build": "node scripts/verify-integrity.mjs && next build",
+    "build": "node scripts/verify-integrity.mjs && next build && node scripts/check-pages.mjs",
     "start": "next start",
     "ingest": "python3 -B scripts/ingest.py",
     "assets": "node scripts/assets.mjs",

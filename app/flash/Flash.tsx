@@ -1,4 +1,6 @@
 "use client";
+import { SectionHeading, CardGrid } from "@/components/LibraryKit";
+import { FilterBar, FilterSelect } from "@/components/Filters";
 import { useState, useEffect } from "react";
 const installers = [
   [
@@ -103,44 +105,41 @@ export default function Flash() {
         </p>
       </div>
       <section id="installers">
-        <h2>Official installers</h2>
-        <div className="controls">
+        <SectionHeading>Official installers</SectionHeading>
+        <FilterBar label="Installer filters">
           <label htmlFor="chip">Board family</label>
-          <select
+          <FilterSelect
             id="chip"
+            label="Board family"
             value={chip}
-            onChange={(e) => setChip(e.target.value)}
-          >
-            {[
+            onSelect={setChip}
+            options={[
               "All",
               ...new Set(installers.flatMap((x) => x[3].split(" "))),
-            ].map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-          </select>
+            ]}
+          />
           <small>LINKS CHECKED / 2026-12-27</small>
-        </div>
-        <div className="tiles">
-          {installers
+        </FilterBar>
+        <CardGrid
+          items={installers
             .filter((x) => chip === "All" || x[3].split(" ").includes(chip))
-            .map(([name, url, license, chips, desc]) => (
-              <article className="tile" key={name}>
-                <small>
-                  {name.includes("Downloads") ? "DOWNLOAD" : "WEB INSTALLER"} /{" "}
-                  {license}
-                </small>
-                <h3>
-                  <a href={url}>{name}</a>
-                </h3>
-                <p>{desc}</p>
-                <p className="mono" style={{ fontSize: 13 }}>
-                  {chips.split(" ").join(" · ")}
-                </p>
-              </article>
-            ))}
-        </div>
+            .map(([name, url, license, chips, desc]) => ({
+              href: url,
+              title: name,
+              meta:
+                (name.includes("Downloads") ? "Download" : "Web installer") +
+                " / " +
+                license,
+              description: (
+                <>
+                  {desc}
+                  <small>{chips.split(" ").join(" · ")}</small>
+                </>
+              ),
+            }))}
+        />
       </section>
-      <h2>USB-C flashing checklist</h2>
+      <SectionHeading>USB-C flashing checklist</SectionHeading>
       {[
         "Use a known data cable directly connected to your computer. Back up existing firmware and settings first.",
         "For manual ESP download mode, hold BOOT, tap RESET and release BOOT. On Pico, hold BOOTSEL while plugging in.",
@@ -152,7 +151,7 @@ export default function Flash() {
           <p>{s}</p>
         </div>
       ))}
-      <h2>What can I build with this board?</h2>
+      <SectionHeading>What can I build with this board?</SectionHeading>
       {paths.map(([name, desc, links], i) => (
         <article className="entry" key={name}>
           <small>0{i + 1}</small>

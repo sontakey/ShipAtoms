@@ -1,3 +1,6 @@
+import { SectionHeading } from "@/components/LibraryKit";
+import { Scene } from "./Scene";
+import { illustrationFor } from "@/lib/sceneFor";
 import { PageHero, Breadcrumb } from "@/components/PageKit";
 import { authors, identity, neighbors, owner, sources } from "@/lib/source";
 import { projects, projectCard } from "@/lib/catalog";
@@ -84,24 +87,27 @@ export function Authors({ slug }: { slug?: string }) {
           </div>
         </div>
         <section>
-          <h2>Projects</h2>
+          <SectionHeading meta={a.works.length}>Projects</SectionHeading>
           <p>{a.summary}</p>
           <Cards items={a.works.map(projectCard)} />
         </section>
-        <section>
-          <h2>Connected authors</h2>
-          <div className="tiles">
-            {peers(a).map((x) => (
-              <div key={x.id}>
-                <a href={"/authors/" + x.id}>@{x.repo.split("/")[0]}</a>
-                <strong>
-                  <a href={"/projects/" + x.slug}>{x.repo.split("/")[1]}</a>
-                </strong>
-                {x.why}
-              </div>
-            ))}
-          </div>
-        </section>
+        {peers(a).length > 0 && (
+          <section>
+            <SectionHeading>Connected authors</SectionHeading>
+            <div className="peer-grid">
+              {peers(a).map((x, i) => (
+                <div key={x.id}>
+                  <Scene art={illustrationFor(i)} />
+                  <a href={"/authors/" + x.id}>@{x.repo.split("/")[0]}</a>
+                  <strong>
+                    <a href={"/projects/" + x.slug}>{x.repo.split("/")[1]}</a>
+                  </strong>
+                  {x.why}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     );
   const nodes = authors.map((a) => ({
@@ -159,7 +165,7 @@ export function Authors({ slug }: { slug?: string }) {
       </div>
       <AuthorMap nodes={nodes} />
       <section id="directory">
-        <h2>All authors</h2>
+        <SectionHeading meta={authors.length}>All authors</SectionHeading>
         <div className="registry">
           {authors.map((a) => (
             <div key={a.slug}>
