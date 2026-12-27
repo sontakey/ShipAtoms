@@ -1,0 +1,95 @@
+.daily-list {
+  display: grid;
+  gap: 26px;
+  margin: 30px auto;
+  overflow-wrap: anywhere;
+}
+.daily-list article {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: clamp(22px, 3.5vw, 52px);
+  padding: clamp(16px, 2.7vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  scroll-margin-top: 100px;
+  align-items: center;
+}
+.daily-list article:first-child {
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  background: linear-gradient(120deg, var(--tint), var(--panel) 70%);
+  border-color: color-mix(in srgb, var(--green) 40%, var(--line));
+}
+.daily-list article:target {
+  outline: 2px solid var(--green);
+}
+.daily-list article h2 {
+  font-size: clamp(32px, 3.5vw, 56px);
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+  margin: 12px 0 18px;
+}
+.daily-list article:first-child h2 {
+  font-size: clamp(42px, 5vw, 82px);
+}
+.daily-list article p {
+  font-size: clamp(16px, 1.24vw, 19px);
+  line-height: 1.55;
+  margin: 0 0 16px;
+  max-width: 60ch;
+}
+.daily-list .daily-hack {
+  border-left: 3px solid var(--green);
+  background: var(--tint);
+  padding: 14px 18px;
+  margin: 18px 0;
+  border-radius: 0 12px 12px 0;
+}
+.daily-list .daily-hack p {
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+.daily-photo {
+  display: block;
+  text-align: center;
+  font: 500 12px/1.5 var(--mono);
+}
+.daily-photo .daily-art {
+  height: clamp(260px, 26vw, 390px);
+  margin-bottom: 14px;
+}
+.daily-list article:first-child .daily-art {
+  height: clamp(300px, 33vw, 480px);
+}
+.daily-list small {
+  display: block;
+  font: 500 12px/1.6 var(--mono);
+  color: var(--dim);
+}
+.daily-list details a {
+  text-decoration: underline;
+}
+.daily-list details {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+.daily-list summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font: 500 13px/1.5 var(--mono);
+}
+.daily-list details details {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .daily-list article,
+  .daily-list article:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .daily-photo .daily-art {
+    height: 200px;
+  }
+  .daily-list article:first-child .daily-art {
+    height: 250px;
+  }
+}

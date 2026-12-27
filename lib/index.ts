@@ -1,5 +1,7 @@
+import { readableDay } from "./daily";
 import { logPages } from "./build-logs";
 import {issues,issuePath} from "./newsletter/issues";
+import editions from "@/data/daily/editions.json";
 import trendData from "@/data/trends.json";
 import { hardwarePages, softwarePages } from "./bench";
 import { platforms } from "./platforms";
@@ -141,6 +143,18 @@ export const pages = [
  ...catalogPages,
  ...logPages,
   {
+    name: "Daily five",
+    href: "/trends/daily",
+    summary: "Five AI hardware projects to study each day. Browse past picks, try a bench experiment and inspect the evidence behind each selection.",
+    section: "hacker-tools",
+  },
+  ...editions.map(({ date, items }) => ({
+    name: "Daily five · " + readableDay(date),
+    href: "/trends/daily/" + date,
+    summary: "AI hardware to explore today: " + items.map(i => i.name).join(", ") + ".",
+    section: "daily",
+  })),
+  {
     name: "AI hardware trends",
     href: "/trends",
     summary:
@@ -221,6 +235,12 @@ export const pages = [
     summary: p.summary,
     section: "platforms",
   })),
+  {
+    name: "Project build packs",
+    href: "/build-packs",
+    summary: "Find a project, inspect its wiring notes and copy a prompt for Cursor or Claude. Device filters use catalog links. Checked packs cite upstream documentation. Partial packs need further verification.",
+    section: "static",
+  },
   {
     name: "What can I build with what I own?",
     href: "/build-finder",

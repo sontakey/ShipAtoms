@@ -1,3 +1,4 @@
+import { DailyTeaser } from "@/components/DailyTeaser";
 import { Scene } from "@/components/Scene";
 import { ShelfHeading } from "@/components/PageKit";
 import Subscribe from "@/components/Subscribe";
@@ -65,6 +66,7 @@ export default function Home() {
             <a href="/flash">Firmware flashers</a>
           </div>
         </section>
+        <DailyTeaser />
         <PlatformShelf />
         <section className="shelf">
           <a href="/showcase" className="sa-callout">

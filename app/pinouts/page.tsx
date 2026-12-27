@@ -5,6 +5,7 @@ export const metadata = pageInfo("/pinouts");
 export default function Page() {
   return (
     <Hub path="/pinouts">
+      <a href="/build-packs">Browse project build packs</a>
       <Pinouts />
     </Hub>
   );

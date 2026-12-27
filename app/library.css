@@ -581,3 +581,61 @@ main .filter-chips button:focus-visible {
 .run-guide small, .run-report small {font: 500 13px/1.6 var(--mono); color: var(--green)}
 .run-report {padding: 24px 0; border-bottom: 1px solid var(--line); margin-bottom: 20px}
 .run-code {white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 var(--mono); padding: 14px; border: 1px solid var(--line); border-radius: 12px}
+
+main .hub.project-pack {
+  padding: 20px 0;
+}
+main .project-pack #build-pack {
+  margin: 0;
+  background: linear-gradient(120deg, var(--panel), var(--tint));
+}
+main .project-pack .controls {
+  margin: 16px 0 0;
+}
+main .project-pack .controls button {
+  color: var(--void);
+  background: var(--green);
+  border-color: var(--green);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  main .project-pack .controls > * {
+    transition: transform 150ms ease;
+  }
+  main .project-pack .controls > :hover {
+    transform: translateY(-2px);
+  }
+}
+main .project-pack #build-pack > .scene-backdrop {
+  opacity: .15;
+  mask-image: linear-gradient(105deg, transparent 35%, black);
+}
+.project-pack .pack-status, .project-pack dt, .pack-links span {
+  font: 500 12px/1.55 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+.project-pack .pack-status {display:flex;flex-wrap:wrap;gap:4px 16px}
+.project-pack dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.project-pack dl div {
+  border-top: 2px solid var(--green);
+  background: color-mix(in srgb,var(--panel) 90%,transparent);
+  padding: 15px;
+  border-radius: 0 0 10px 10px;
+}
+.project-pack dt {color:var(--green)}
+.project-pack dd {margin:8px 0 0;font-size:15px;line-height:1.55}
+.project-pack details {margin:18px 0;border-block:1px solid var(--line)}
+.project-pack summary {cursor:pointer;padding:14px 0;font-weight:600}
+main .project-pack pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:26rem;overflow:auto;background:var(--panel);color:var(--text);font:13px/1.65 var(--mono)}
+.pack-links {display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;font-size:14px}
+.pack-links a {text-decoration:underline;text-underline-offset:3px}
+.pack-index {padding-block:24px 64px}
+.pack-index .filter-bar {display:flex;flex-wrap:wrap;gap:12px}
+.pack-index .filter-bar :is(input,select) {min-width:0;max-width:100%;flex:1 1 220px}
+.pack-index .section-heading {margin-block:28px 16px}
+.pack-index > button {margin-top:22px}

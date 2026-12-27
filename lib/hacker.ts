@@ -1,3 +1,8 @@
+import {
+  packProjects as projects,
+  projectContext,
+  projectInfo,
+} from "./buildPacks";
 import products from "@/data/products.json";
 import software from "@/data/software.json";
 import trends from "@/data/trends.json";
@@ -78,6 +83,25 @@ function tool<T extends z.ZodType>(
   };
 }
 export const tools = {
+  search_projects: tool(
+    "Find project slugs and documentation review dates. Use checkedOnly for manually reviewed packs.",
+    z.strictObject({
+      query: optional,
+      checkedOnly: z.boolean().optional(),
+      limit,
+    }),
+    (a) =>
+      projects
+        .filter((p) => match(p.repo + " " + p.name + " " + p.slug, a.query))
+        .map((p) => projectInfo(p.slug)!)
+        .filter((p) => !a.checkedOnly || p.checked)
+        .slice(0, a.limit),
+  ),
+  get_project_context: tool(
+    "Read a project build pack as Markdown. Use search_projects for slugs.",
+    slug,
+    (a) => projectContext(a.slug),
+  ),
   search_hardware: tool(
     "Search catalog products by name, brand, chip or wireless capability",
     z.strictObject({

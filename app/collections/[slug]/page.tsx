@@ -29,6 +29,7 @@ export default async function Collection({ params }: Props) {
         <PageHero art={slug === "microduck" ? "featured-collections" : slug === "stackchan" ? "featured-projects" : "collections"} summary={h.summary}>
           {h.name}
         </PageHero>
+        {slug === "stackchan" && <a href="/build-packs?q=stack">Compare StackChan build packs</a>}
         <LearningCTA
           art="featured-hero"
           href={"/catalog?" + query(h.filter)}

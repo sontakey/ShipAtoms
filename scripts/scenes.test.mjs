@@ -209,6 +209,37 @@ try {
     assert.equal((await page.goto("/missing-page-for-test")).status(), 404);
     assert.equal(await page.title(), "Page not found | ShipAtoms");
     await page.locator("main a[href='/guides']").first().waitFor();
+    await page.goto("/build-finder", { waitUntil: "networkidle" });
+    const finder = page.locator(".finder");
+    await finder.locator(".device-grid button").filter({ hasText: "ESP32-DevKitC" }).click();
+    await finder.getByRole("button", { name: "+ BME280", exact: true }).click();
+    const card = finder.locator(".finder-ready .resource-link:only-child");
+    await card.waitFor();
+    if (touch) {
+      const photo = await card.locator("img").boundingBox();
+      const title = await card.locator("strong").boundingBox();
+      assert.ok(photo.width <= 80 && title.y < photo.y + photo.height);
+    }
+    for (const theme of ["light", "dark"]) {
+      if ((await page.locator("html").getAttribute("data-theme")) !== theme)
+        await page.locator("header .theme").click();
+      const ratios = await finder.locator('button[aria-pressed="true"]').evaluateAll((buttons) => {
+        function luminance(color) {
+          const [r, g, b] = color.match(/\d+/g).map(Number).map((n) => {
+            const c = n / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        }
+        return buttons.map((button) => {
+          const bg = luminance(getComputedStyle(button).backgroundColor);
+          const fg = luminance(getComputedStyle(button.querySelector("span")).color);
+          return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
+        });
+      });
+      assert.equal(ratios.length, 4);
+      assert.ok(Math.min(...ratios) >= 7, theme + " finder contrast " + ratios);
+    }
     await page.close();
   }
   const audit = await browser.newPage({ baseURL });

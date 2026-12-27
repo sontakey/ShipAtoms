@@ -26,9 +26,11 @@ const groups = [
     links: [
       ["Build logs", "/build-logs"],
       ["AI hardware trends", "/trends"],
+      ["Daily five", "/trends/daily"],
       ["ShipAtoms MCP", "/mcp"],
       ["Pinouts & wiring", "/pinouts"],
       ["Firmware flashers", "/flash"],
+      ["Build packs", "/build-packs"],
       ["Build finder", "/build-finder"],
       ["Hardware build planner", "/build-planner"],
       ["All tools", "/tools"],
