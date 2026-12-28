@@ -1,4 +1,6 @@
 "use client";
+import { MediaCredit } from "@/components/MediaCredit";
+import { cardMedia } from "@/lib/cardMedia";
 import { useState, useEffect } from "react";
 import { Mark, stage } from "./Signals";
 import entries from "@/data/physical-ai.json";
@@ -109,7 +111,19 @@ export default function Directory() {
         <div className="pa-grid">
           {rows.map((x) => (
             <article key={x.href} data-stage={stage(x.type)}>
-              <Mark type={x.type} />
+              {cardMedia(x.href) ? (
+                <img
+                  className="resource-photo"
+                  src={cardMedia(x.href)}
+                  alt=""
+                  width="300"
+                  height="160"
+                  loading="lazy"
+                />
+              ) : (
+                <Mark type={x.type} />
+              )}
+              <MediaCredit href={x.href} src={cardMedia(x.href)} />
               <small>
                 {x.type} · {x.difficulty}
               </small>

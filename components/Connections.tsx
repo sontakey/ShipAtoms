@@ -1,3 +1,4 @@
+import { cardMedia } from "@/lib/cardMedia";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { items, labels, related } from "@/lib/unified";
 import { keys, hubs, match, types, type Item } from "@/lib/filters";
@@ -15,7 +16,7 @@ export function Groups({ rows }: { rows: Item[] }) {
               items={list.map((r) => ({
                 href: r.href,
                 title: r.name,
-                image: k === "hardware" ? r.image : undefined,
+                image: r.image || undefined,
               }))}
             />
           </div>
@@ -30,8 +31,14 @@ export function Connections({ href }: { href: string }) {
     <section className="wrap unified">
       <SectionHeading id="explore-catalog">Explore the catalog</SectionHeading>
       <div className="uLinks">
-        {x.topic.includes("physical-ai") && <a href="/physical-ai">Physical AI build guide</a>}
-        {x.topic.includes("pcb") && <a className="btn" href="/pcb-tools">PCB viewers and converters</a>}
+        {x.topic.includes("physical-ai") && (
+          <a href="/physical-ai">Physical AI build guide</a>
+        )}
+        {x.topic.includes("pcb") && (
+          <a className="btn" href="/pcb-tools">
+            PCB viewers and converters
+          </a>
+        )}
         {x.topic.includes("microduck") && (
           <a href="/microduck">Microduck playground</a>
         )}
@@ -46,6 +53,14 @@ export function Connections({ href }: { href: string }) {
           .filter((p) => x.brand.includes(p.slug))
           .map((p) => (
             <a key={p.slug} href={"/platforms/" + p.slug}>
+              <img
+                className="hardware-thumb"
+                src={cardMedia("/platforms/" + p.slug)}
+                alt=""
+                width="52"
+                height="38"
+                loading="lazy"
+              />
               {p.name} guide
             </a>
           ))}

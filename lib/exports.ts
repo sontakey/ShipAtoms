@@ -76,26 +76,13 @@ export function digest(full: boolean) {
       "/llms-full.txt) — Expanded tables and project records.",
   ];
   for (const k of mapSections) {
-    if (k === "projects" && !full) {
-      for (const p of projects.filter(
-        (p) => (p.robotArt || pcb.has("/projects/" + p.slug)) && !software.some((s) => s.projectSlug === p.slug),
-      ))
-        lines.push("- [" + p.repo + "](" + base + "/projects/" + p.slug + ")");
-      lines.push("", "## Software with project guides");
-      for (const repo of software.filter((item) => item.projectSlug))
-        lines.push(
-          "- [" +
-            repo.repo +
-            "](" +
-            base +
-            repoPath(repo) +
-            ") · " +
-            repo.description,
-        );
-      continue;
-    }
     if (k !== "static") lines.push("", "## " + k[0].toUpperCase() + k.slice(1));
     for (const p of pages.filter((p) => p.section === k)) {
+      // Keep the large project and discovery directory compact.
+      if (!full && k === "projects") {
+        lines.push("- [" + p.name + "](" + base + p.href + ")");
+        continue;
+      }
       lines.push(
         (full ? "\n### " : "- ") +
           "[" +

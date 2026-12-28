@@ -1,3 +1,4 @@
+import { cardMedia } from "@/lib/cardMedia";
 import scenes from "@/data/scene-files.json";
 import signals from "@/data/trend-signals.json";
 const scores = new Map(signals.github.map((s) => [s.repo, s.score]));
@@ -82,7 +83,7 @@ export function projectCard(p: (typeof projects)[number]): Card {
     img: board
       ? `/products/${board}.webp`
       : illustrated || p.category === "AI Voice Assistants" || visual[p.slug]?.kind === "fallback"
-        ? `/scenes/${scenes["featured-projects"]}-960.webp`
+        ? cardMedia("/projects/"+p.slug) || `/scenes/${scenes["featured-projects"]}-960.webp`
         : `/projects/${p.slug}.webp`,
     summary: p.summary,
     facets,

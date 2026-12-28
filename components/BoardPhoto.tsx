@@ -1,7 +1,26 @@
+import { products } from "@/lib/bench";
 import { Scene } from "@/components/Scene";
 import photos from "@/data/board-photos.json";
 export function BoardPhoto({ name }: { name: string }) {
-  if (!Object.hasOwn(photos, name)) return null;
+  if (!Object.hasOwn(photos, name)) {
+    const board = products.find((p) => p.name === name);
+    if (!board) throw new Error("Missing catalog photo for " + name);
+    const { image } = board;
+    return (
+      <figure className="board-reference">
+        <img
+          loading="lazy"
+          width={image.width}
+          height={image.height}
+          src={image.path}
+          alt={image.alt}
+        />
+        <figcaption>
+          <a href={image.sourceUrl}>{image.author}</a> · {image.license}
+        </figcaption>
+      </figure>
+    );
+  }
   const photo = photos[name as keyof typeof photos];
   return (
     <figure style={{ marginBlock: "1rem" }}>

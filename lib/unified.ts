@@ -1,3 +1,4 @@
+import { cardMedia } from "./cardMedia";
 import physical from "@/data/physical-ai.json";
 import { guides } from "./physical-ai";
 import { discoveries } from "./discoveries";
@@ -208,6 +209,7 @@ const rows: Item[] = [
         [],
         [],
         [s.license],
+        cardMedia(repoPath(s)),
       ),
     ),
   ...studies.map((r) =>

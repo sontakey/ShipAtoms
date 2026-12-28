@@ -639,3 +639,68 @@ main .project-pack pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:2
 .pack-index .filter-bar :is(input,select) {min-width:0;max-width:100%;flex:1 1 220px}
 .pack-index .section-heading {margin-block:28px 16px}
 .pack-index > button {margin-top:22px}
+
+/* Maintain the full board outline even in short related cards. */
+body img.hardware-thumb {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  padding: 2px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+main .board-reference {margin: 16px 0;}
+main .board-reference figcaption {font-size: 13px; overflow-wrap: anywhere;}
+main .board-reference img,
+main .resource-link > img.resource-photo,
+main .mdGrid img.resource-photo,
+main .plan-board img.resource-photo,
+main .card .media > img:is([src^="/card-media/"],[src^="/products/"]) {
+  display: block;
+  width: 100%;
+  height: 154px;
+  object-fit: contain;
+  padding: 10px;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 40% 20%,color-mix(in srgb,var(--panel) 78%,transparent),transparent 80%),
+    repeating-linear-gradient(30deg,transparent 0 20px,#15803d10 20px 21px),
+    repeating-linear-gradient(-30deg,transparent 0 20px,#15803d10 20px 21px),
+    color-mix(in srgb,var(--green) 8%,var(--panel));
+}
+main .board-reference img { height: 198px; }
+main .card .media > img:is([src^="/card-media/"],[src^="/products/"]) {height:100%;position:relative;}
+main .compact .resource-link > img.resource-photo {height:112px;}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  main .resource-link > img.resource-photo {transition:transform .2s ease;}
+  main .resource-link:hover > img.resource-photo {transform:scale(1.03);}
+}
+@media (prefers-reduced-motion:reduce) {
+  main .card:hover .media > img {transform:none;transition:none;}
+}
+main small.media-credit, main .daily-art small.daily-reference {
+  display: block;
+  font: 500 11px/1.35 var(--mono);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--green);
+}
+main .daily-art small.daily-reference {
+  position: absolute;
+  bottom: 1px;
+  padding: 2px 5px;
+  background: var(--panel);
+  border-radius: 4px;
+  font-size: 10px;
+}
+main .daily-art:has(.daily-reference) img {padding-bottom: 19px;}
+main .pa-grid img.resource-photo {height: 144px;object-fit:contain;}
+main .card .media > img[src^="/platform-photos/"] {object-fit:contain;padding:10px;}
+.dropdown img.hardware-thumb {float:right;margin: 0 0 0 8px;}
+.command .matches a > span {flex:1;min-width:0;}
+.command .media-credit {display:block;font-size:11px;}
+main .compact .resource-link:has(>img.resource-photo) {
+  grid-template-columns: clamp(82px, 9vw, 112px) minmax(0,1fr) 18px;
+  gap: 10px;
+}
+main .compact .resource-link > img.resource-photo {height:86px;padding:4px;}

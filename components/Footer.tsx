@@ -1,3 +1,4 @@
+import { cardMedia } from "@/lib/cardMedia";
 import { platforms } from "@/lib/platforms";
 import { Brand } from "./Navigation";
 import { Icon } from "./Icon";
@@ -149,6 +150,7 @@ export default function Footer() {
       <nav className={styles.platforms} aria-label="Hardware platforms">
         {platforms.map((p) => (
           <a key={p.slug} href={"/platforms/" + p.slug}>
+            <img className="hardware-thumb" src={cardMedia("/platforms/"+p.slug)} alt="" width="52" height="38" loading="lazy" />
             {p.name}
           </a>
         ))}

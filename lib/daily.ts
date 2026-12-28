@@ -19,4 +19,6 @@ export type PickPreview = {
   category: string;
   what: string;
   device: string | null;
+  repo?: string;
+  project?: string | null;
 };

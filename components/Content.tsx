@@ -1,4 +1,5 @@
 import { WearableMedia, WearableMark } from "./WearableMedia";
+import { MediaCredit } from "@/components/MediaCredit";
 import { VoiceDetails } from "./VoiceDetails";
 import { featured, wearablePath, wearables } from "@/lib/wearables";
 import {Table} from "./Table";
@@ -590,6 +591,7 @@ export function Project({ slug }: { slug: string }) {
                 <a href="/blog/agent-native-hardware">Design for agents</a>
               )}
           </div>
+          <MediaCredit href={card.href} src={card.img} />
         </DetailIntro>
         {wearable ? <WearableMedia repo={wearable.repo} priority /> : <Scene variant="frame" eager art={foreground(card.img) ? sceneFor(p.name+" "+p.category) : "featured-projects"}>
           {foreground(card.img) && <Photo priority src={card.img} alt={design ? design.name + " · " + design.credit : p.name + (card.img.startsWith("/products/") ? " board" : " repository preview")} />}

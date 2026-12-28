@@ -13,7 +13,7 @@ if (existsSync(cache)) {
     if (marker !== "$") continue;
     if (
       !(kind === "APP_PAGE" && file.endsWith(".html")) &&
-      !(kind === "APP_ROUTE" && file.endsWith(".xml.body"))
+      !(kind === "APP_ROUTE" && /\.(xml|txt)\.body$/.test(file))
     )
       continue;
     const key = parts.join("/");
@@ -49,6 +49,15 @@ const manifest = JSON.parse(
   readFileSync(".next/prerender-manifest.json", "utf8"),
 );
 const indexed = new Set(paths);
+// Dynamic account responses are intentionally noindex. Require review of any
+// new page template that emits no prerenders, including server-only routes.
+const templates = new Set(Object.values(manifest.routes).map((r) => r.srcRoute));
+const appRoutes = JSON.parse(readFileSync(".next/app-path-routes-manifest.json", "utf8"));
+for (const [key, path] of Object.entries(appRoutes)) {
+  if (!key.endsWith("/page") || path.startsWith("/_")) continue;
+  if (["/newsletter/confirmed", "/newsletter/unsubscribed"].includes(path)) continue;
+  assert.ok(templates.has(path), path + " needs prerenders or an explicit exclusion");
+}
 for (const [path, route] of Object.entries(manifest.routes)) {
   if (path.startsWith("/_") || path === "/newsletter/preferences") continue;
   if (route.routeType === "page") {
@@ -58,17 +67,102 @@ for (const [path, route] of Object.entries(manifest.routes)) {
     );
   }
 }
+const robots = read("robots.txt.body");
+assert.match(robots, /^Sitemap: https:\/\/shipatoms\.com\/sitemap\.xml\s*$/m);
+for (const prefix of new Set(Array.from(
+  robots.matchAll(/^Disallow:[ \t]*(\/\S*)/gim), (match) => match[1],
+))) {
+  const blocked = ["/sitemap.xml", ...maps, "/llms.txt", "/llms-full.txt", ...paths]
+    .find((path) => path.startsWith(prefix));
+  assert.ok(!blocked, "robots.txt blocks " + blocked);
+}
+for (const file of ["llms.txt", "llms-full.txt"]) {
+  // Require directory entries, not incidental mentions or URL prefixes.
+  const links = new Set(Array.from(
+    read(file + ".body").matchAll(/^(?:- |### )\[.*?\]\((https:\/\/shipatoms\.com\/[^)\s]*)\)/gm),
+    (match) => match[1],
+  ));
+  const missing = paths.filter((path) => !links.has("https://shipatoms.com" + path));
+  assert.ok(!missing.length, file + " missing " + missing.length + " pages including " + missing[0]);
+}
+const media = JSON.parse(readFileSync("data/card-media.json", "utf8"));
+for (const group of [media.projects, media.logos, media.daily]) {
+  for (const [key, source] of Object.entries(group)) {
+    assert.match(source, /^https:\/\//);
+    assert(existsSync("public/card-media/" + key + ".webp"), key);
+  }
+}
+for (const slug of Object.values(media.devices))
+  assert(existsSync("public/products/" + slug + ".webp"), slug);
+for (const slug of media.repositoryPreviews)
+  assert(existsSync("public/projects/" + slug + ".webp"), slug);
 const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
+  assert.doesNotMatch(html, /<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex/i, path);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);
   if (path === "/" || path === "/platforms") {
-    const photos = JSON.parse(readFileSync("data/platform-photos.json", "utf8"));
+    const photos = JSON.parse(
+      readFileSync("data/platform-photos.json", "utf8"),
+    );
     for (const [slug, photo] of Object.entries(photos)) {
-      const card = html.split('data-platform="' + slug + '"')[1]?.split("</span>")[0];
-      assert(card?.includes('src="' + photo.path + '"'), path + " missing " + slug);
-      assert(photo.source.startsWith("https://") && readFileSync("public" + photo.path).length);
+      const card = html
+        .split('data-platform="' + slug + '"')[1]
+        ?.split("</span>")[0];
+      assert(
+        card?.includes('src="' + photo.path + '"'),
+        path + " missing " + slug,
+      );
+      assert(
+        photo.source.startsWith("https://") &&
+          readFileSync("public" + photo.path).length,
+      );
     }
+  }
+  for (const [, attrs, body] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+    if (
+      !/class="[^"]*\b(resource-link|bc-link|uCard|card|plan-board)\b/.test(
+        attrs,
+      )
+    )
+      continue;
+    const project = attrs.match(
+      /href="\/(?:projects|software)\/([^"#?]+)"/,
+    )?.[1];
+    if (
+      project &&
+      (media.projects[project] ||
+        media.devices[project] ||
+        media.logos[project.split("--")[0]])
+    ) {
+      assert.match(
+        body,
+        /<img\b/,
+        path + " missing known project media " + project,
+      );
+    }
+    if (project && /<img[^>]*src="\/products\//.test(body))
+      assert.match(
+        body,
+        /Compatible hardware/,
+        path + " unlabeled hardware " + project,
+      );
+    if (!/href="\/(?:products|platforms|collections)\/[^"#?]+"/.test(attrs))
+      continue;
+    assert.match(
+      body,
+      /<img\b[^>]*src="\/(products|platform-photos|projects|card-media)\//,
+      path + " missing card photo " + attrs,
+    );
+  }
+  for (const [, body] of html.matchAll(
+    /<article class="pf-box pf-device"[^>]*>([\s\S]*?)<\/article>/g,
+  )) {
+    assert.match(
+      body,
+      /<img\b[^>]*src="\/(products|platforms)\//,
+      path + " board photo",
+    );
   }
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert.ok(canonical, path);

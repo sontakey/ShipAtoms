@@ -1,4 +1,6 @@
 "use client";
+import { MediaCredit } from "@/components/MediaCredit";
+import { cardMedia } from "@/lib/cardMedia";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
 import { illustrationFor, sceneFor } from "@/lib/sceneFor";
@@ -33,6 +35,7 @@ export function BenchCard({
   position: number;
   priority?: boolean;
 }) {
+  const photo = cardMedia(i.href);
   return (
     <a
       className={i.collection === "microduck" ? "bc-link duckArt" : "bc-link"}
@@ -40,23 +43,24 @@ export function BenchCard({
     >
       <Scene
         eager={priority}
-        variant={i.slug ? "frame" : "tile"}
+        variant={photo ? "frame" : "tile"}
         art={
           i.slug
             ? sceneFor(i.href + " " + i.tag, position)
             : illustrationFor(position)
         }
       >
-        {i.slug && (
+        {photo && (
           <img
-            src={"/products/" + i.slug + ".webp"}
-            alt={i.alt}
+            src={photo}
+            alt={i.alt || ""}
             loading={priority ? "eager" : "lazy"}
-            width={i.width}
-            height={i.height}
+            width={i.width || 400}
+            height={i.height || 240}
           />
         )}
       </Scene>
+      <MediaCredit href={i.href} src={photo} />
       <small>
         {i.tag}
         {i.slug && exhibitIndex(i.slug) >= 0 && " · Studio"}

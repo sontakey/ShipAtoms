@@ -1,3 +1,4 @@
+import { MediaCredit } from "@/components/MediaCredit";
 import { PreviewLabel } from "./LibraryKit";
 import { illustrationFor, foreground, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
@@ -39,7 +40,8 @@ export function Cards({
               {c.atom && <small className="ready">◆ Atom-Ready</small>}
             </div>
             <div className="caption">
-              <div className="row">
+              <MediaCredit href={c.href} src={c.img} />
+            <div className="row">
                 <small>
                   {c.logo && <Logo className="logo" name={c.logo} />}
                   {c.tag}

@@ -8,7 +8,7 @@ import styles from "./PlatformShelf.module.css";
 const suggestions: Record<string, string> = {
   waveshare: "Touch panels and e-paper",
   "raspberry-pi": "Pico firmware and Linux cameras",
-  "seeed-studio": "Tiny boards for sensors",
+  "seeed-studio": "Compact sensors and keyboards",
   adafruit: "CircuitPython and LEDs",
   arduino: "UNO sketches and board cores",
   m5stack: "Handhelds and controllers",
