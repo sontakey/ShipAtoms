@@ -14,6 +14,9 @@ test("X videos have unique posts, exact attribution, valid destinations and loca
   }
   for (const patch of [
     { mediaType: "animated_gif" },
+    { videoUrl: undefined },
+    { videoFallbackUrl: rows[0].videoUrl },
+    { orientation: "portrait" },
     { creatorHandle: "other" },
     { projects: ["missing"] },
     { sourcePosterUrl: "https://example.com/poster" },

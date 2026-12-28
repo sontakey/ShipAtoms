@@ -26,7 +26,11 @@
     ],
     "platforms": [],
     "projects": [],
-    "detail": "Aaron Ng and his team took a glass interface from under 0.5 FPS to more than 30 FPS on an ESP32 without a GPU, using a simulator, assembly code, and partial screen updates."
+    "detail": "Aaron Ng and his team took a glass interface from under 0.5 FPS to more than 30 FPS on an ESP32 without a GPU, using a simulator, assembly code, and partial screen updates.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2137408505388875776/vid/avc1/640x360/iDNZNkEojq6k3z_A.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2137408505388875776/vid/avc1/1280x720/IElLyLg2H9jTZFj9.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2137408505388875776/vid/avc1/1280x720/IElLyLg2H9jTZFj9.mp4",
+    "orientation": "landscape"
   },
   {
     "id": "x-2113706059856748944",
@@ -63,7 +67,11 @@
       "m5stack--stackchan",
       "xinnan-tech--xiaozhi-esp32-server"
     ],
-    "detail": "Alex C. turned an M5Stack StackChan into a Hermes Agent robot, with xiaozhi-esp32-server and local speech and vision models running on a Mac."
+    "detail": "Alex C. turned an M5Stack StackChan into a Hermes Agent robot, with xiaozhi-esp32-server and local speech and vision models running on a Mac.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2113703814079377408/vid/avc1/480x852/le36wcqKTDi35LVY.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2113703814079377408/vid/avc1/720x1280/JhRKDMQSKELolVxk.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2113703814079377408/vid/avc1/720x1280/JhRKDMQSKELolVxk.mp4",
+    "orientation": "portrait"
   },
   {
     "id": "x-2084305945388036583",
@@ -96,7 +104,11 @@
     ],
     "platforms": [],
     "projects": [],
-    "detail": "This ESP32 desk companion uses a local AI voice assistant to process spoken commands and drive its own motors."
+    "detail": "This ESP32 desk companion uses a local AI voice assistant to process spoken commands and drive its own motors.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2084305897262555136/vid/avc1/370x360/ZFeujCskEn20fGRe.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2084305897262555136/vid/avc1/576x560/K7G0g9tB_qdslle8.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2084305897262555136/vid/avc1/576x560/K7G0g9tB_qdslle8.mp4",
+    "orientation": "landscape"
   },
   {
     "id": "x-2133043972696363168",
@@ -128,7 +140,11 @@
       "seeed-studio"
     ],
     "projects": [],
-    "detail": "Brandy built this open-source wearable with a Seeed Studio XIAO nRF52840 Plus, Bluetooth, and 3D-printed parts."
+    "detail": "Brandy built this open-source wearable with a Seeed Studio XIAO nRF52840 Plus, Bluetooth, and 3D-printed parts.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2133031032727474176/vid/avc1/480x852/wu-ql3ypjbWfY1VD.mp4?tag=14",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2133031032727474176/vid/avc1/720x1280/-WW_YCAdpparekF3.mp4?tag=14",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2133031032727474176/vid/avc1/720x1280/-WW_YCAdpparekF3.mp4?tag=14",
+    "orientation": "portrait"
   },
   {
     "id": "x-2137517296738553897",
@@ -162,7 +178,11 @@
       "huggingface--lerobot",
       "nurgalymsyzdykov--so-arm101_robotic_screwdriver"
     ],
-    "detail": "A community LeRobot build uses the arm's existing gripper motor and a simple 3D-printed bit holder to drive screws."
+    "detail": "A community LeRobot build uses the arm's existing gripper motor and a simple 3D-printed bit holder to drive screws.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2137516392383455232/vid/avc1/480x852/My-pdPLb65OEsTsI.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2137516392383455232/vid/avc1/720x1280/tyZqbYWMkixZa818.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2137516392383455232/vid/avc1/720x1280/tyZqbYWMkixZa818.mp4",
+    "orientation": "portrait"
   },
   {
     "id": "x-2097905142800798160",
@@ -194,7 +214,11 @@
     "projects": [
       "apirrone--open_duck_mini"
     ],
-    "detail": "HomeMadeGarbage shows a physical Open Duck Mini, the open-source bipedal robot and predecessor to Microduck."
+    "detail": "HomeMadeGarbage shows a physical Open Duck Mini, the open-source bipedal robot and predecessor to Microduck.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2097904699047653376/vid/avc1/640x360/aFpRplgeHjzuJRYY.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2097904699047653376/vid/avc1/1280x720/RTP3ScbnpN-RkYk4.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2097904699047653376/vid/avc1/1280x720/RTP3ScbnpN-RkYk4.mp4",
+    "orientation": "landscape"
   },
   {
     "id": "x-2117210541152403809",
@@ -224,7 +248,11 @@
       "m5stack"
     ],
     "projects": [],
-    "detail": "PocketJS runs an interactive graphical GitHub client on the M5Stack Tab5 microcontroller tablet."
+    "detail": "PocketJS runs an interactive graphical GitHub client on the M5Stack Tab5 microcontroller tablet.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2117210213174665216/vid/avc1/640x360/ibM0h_gFXQRCimFP.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2117210213174665216/vid/avc1/1280x720/W0buNGtX-MItVQv_.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2117210213174665216/vid/avc1/1280x720/W0buNGtX-MItVQv_.mp4",
+    "orientation": "landscape"
   },
   {
     "id": "x-2133096412313473275",
@@ -258,7 +286,11 @@
     "projects": [
       "luwudynamics--xgoduck_hardware"
     ],
-    "detail": "XGO Robot demonstrates its open-source duck robot, which builders can make with an Arduino UNO Q and 3D-printed parts."
+    "detail": "XGO Robot demonstrates its open-source duck robot, which builders can make with an Arduino UNO Q and 3D-printed parts.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2133096058683314177/vid/avc1/480x852/oTl2gjmnvJTd4YHw.mp4?tag=14",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2133096058683314177/vid/avc1/720x1280/u54ia1fpDBdfJU3S.mp4?tag=14",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2133096058683314177/vid/avc1/720x1280/u54ia1fpDBdfJU3S.mp4?tag=14",
+    "orientation": "portrait"
   },
   {
     "id": "x-2091672106924916753",
@@ -289,7 +321,11 @@
     ],
     "platforms": [],
     "projects": [],
-    "detail": "Summer Roh designed a flexible circuit board that fits inside an old Sony Ericsson phone and lines up with its original keypad."
+    "detail": "Summer Roh designed a flexible circuit board that fits inside an old Sony Ericsson phone and lines up with its original keypad.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2091667668709539840/vid/avc1/480x852/FZJwLwcs_Q5fVOWF.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2091667668709539840/vid/avc1/720x1280/o2oPrTJbe1lJbWPk.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2091667668709539840/vid/avc1/720x1280/o2oPrTJbe1lJbWPk.mp4",
+    "orientation": "portrait"
   },
   {
     "id": "x-2103870296608657837",
@@ -323,7 +359,11 @@
     "projects": [
       "josssphzhou--groki-bot"
     ],
-    "detail": "Built on an M5Stack CoreS3, this desktop robot reacts to touch, turns toward your face, and takes voice commands."
+    "detail": "Built on an M5Stack CoreS3, this desktop robot reacts to touch, turns toward your face, and takes voice commands.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2103869527335526400/vid/avc1/480x640/J0GVykXHal6Xlt2C.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2103869527335526400/vid/avc1/720x960/Qco_yoIKCRQfKE-0.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2103869527335526400/vid/avc1/720x960/Qco_yoIKCRQfKE-0.mp4",
+    "orientation": "portrait"
   },
   {
     "id": "x-2107269390248837252",
@@ -353,7 +393,11 @@
     ],
     "platforms": [],
     "projects": [],
-    "detail": "Jerry Li made a drone and a mostly 3D-printed rover that can carry each other or operate independently."
+    "detail": "Jerry Li made a drone and a mostly 3D-printed rover that can carry each other or operate independently.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2107269368040034304/vid/avc1/480x600/YdH4WRgO9NOJa_t6.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2107269368040034304/vid/avc1/720x900/ZehZslYIH3VLVeym.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2107269368040034304/vid/avc1/720x900/ZehZslYIH3VLVeym.mp4",
+    "orientation": "portrait"
   },
   {
     "id": "x-2136367074599661727",
@@ -388,7 +432,11 @@
     "projects": [
       "ayproject--xiao-robot-lab"
     ],
-    "detail": "XIAO Robot Lab turns a spare Android phone into the face and voice of a small robot."
+    "detail": "XIAO Robot Lab turns a spare Android phone into the face and voice of a small robot.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2136366312817590272/vid/avc1/480x852/gZT9hq0M7CC3XhOM.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2136366312817590272/vid/avc1/720x1280/qtsuYbobiPteJNWV.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2136366312817590272/vid/avc1/720x1280/qtsuYbobiPteJNWV.mp4",
+    "orientation": "portrait"
   },
   {
     "id": "x-2135060981902401651",
@@ -421,7 +469,11 @@
     "projects": [
       "visnia-ai--snappy-and-harambot"
     ],
-    "detail": "Pierre shows Harambot, a small expressive robot that can be 3D printed at home."
+    "detail": "Pierre shows Harambot, a small expressive robot that can be 3D printed at home.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2134987855889887232/vid/avc1/540x540/kuLRNJ0Sm-vI3rhv.mp4?tag=14",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2134987855889887232/vid/avc1/720x720/PLjYD9B0dOlJDVJg.mp4?tag=14",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2134987855889887232/vid/avc1/720x720/PLjYD9B0dOlJDVJg.mp4?tag=14",
+    "orientation": "square"
   },
   {
     "id": "x-2113578685496168620",
@@ -453,7 +505,11 @@
     "projects": [
       "dmellok--tesserae"
     ],
-    "detail": "Design a calendar, weather display, or Home Assistant dashboard in the browser and send it to an e-ink panel over Wi-Fi."
+    "detail": "Design a calendar, weather display, or Home Assistant dashboard in the browser and send it to an e-ink panel over Wi-Fi.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2113573069902008321/vid/avc1/480x640/NkEPWSd1F8NQDE8L.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2113573069902008321/vid/avc1/720x960/0th7wR5MbgBnAlh_.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2113573069902008321/vid/avc1/720x960/0th7wR5MbgBnAlh_.mp4",
+    "orientation": "portrait"
   },
   {
     "id": "x-2101994961025536371",
@@ -486,7 +542,11 @@
       "m5stack"
     ],
     "projects": [],
-    "detail": "Slava S. designed an add-on board that powers an M5Stack StickS3 from a car's 12V supply and converts CAN signals for it."
+    "detail": "Slava S. designed an add-on board that powers an M5Stack StickS3 from a car's 12V supply and converts CAN signals for it.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2101990404392357888/vid/avc1/640x360/zHFHGnRYmRZsg6qn.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2101990404392357888/vid/avc1/1280x720/_X-bJsga2QXN4Jjk.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2101990404392357888/vid/avc1/1280x720/_X-bJsga2QXN4Jjk.mp4",
+    "orientation": "landscape"
   },
   {
     "id": "x-2129485597509103898",
@@ -516,6 +576,10 @@
     ],
     "platforms": [],
     "projects": [],
-    "detail": "Ahmed Samir documents a DIY build that uses two ESP32 boards to turn a regular pair of eyeglasses into AI smart glasses."
+    "detail": "Ahmed Samir documents a DIY build that uses two ESP32 boards to turn a regular pair of eyeglasses into AI smart glasses.",
+    "videoUrl": "https://video.twimg.com/amplify_video/2129485536553295872/vid/avc1/392x360/rnCsaJnoRzXc-6MU.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2129485536553295872/vid/avc1/784x720/3v2COx13qkseCxuz.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2129485536553295872/vid/avc1/784x720/3v2COx13qkseCxuz.mp4",
+    "orientation": "landscape"
   }
 ]

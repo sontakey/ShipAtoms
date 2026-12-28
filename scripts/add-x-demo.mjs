@@ -11,6 +11,9 @@ const { categoryResource, projectResource } = require("../lib/demos.ts");
 const label = z.string().trim().min(1);
 const number = z.number().int().nonnegative();
 const tags = z.array(label).transform((values) => [...new Set(values)]);
+const mp4 = z
+  .url({ protocol: /^https$/, hostname: /^video\.twimg\.com$/ })
+  .refine((url) => new URL(url).pathname.endsWith(".mp4"));
 const schema = z.strictObject({
   postId: z.string().regex(/^\d+$/),
   creatorHandle: z.string().regex(/^\w{1,15}$/),
@@ -23,6 +26,10 @@ const schema = z.strictObject({
     protocol: /^https$/,
     hostname: /^pbs\.twimg\.com$/,
   }),
+  videoUrl: mp4,
+  videoFallbackUrl: mp4,
+  videoHdUrl: mp4.optional(),
+  orientation: z.enum(["portrait", "landscape", "square"]).optional(),
   mediaType: z.literal("video"),
   title: label,
   summary: label,
@@ -46,7 +53,15 @@ const schema = z.strictObject({
 export function validate(input) {
   const d = schema.parse(input);
   const creatorUrl = "https://x.com/" + d.creatorHandle;
+  if (d.videoUrl === d.videoFallbackUrl)
+    throw Error("Choose a distinct fallback");
   const fields = {
+    orientation:
+      d.width === d.height
+        ? "square"
+        : d.width > d.height
+          ? "landscape"
+          : "portrait",
     id: "x-" + d.postId,
     creatorUrl,
     url: creatorUrl + "/status/" + d.postId,
@@ -72,6 +87,21 @@ async function run(file) {
   const byId = new Map(rows.map((d) => [d.postId, d]));
   const data = JSON.parse(await readFile(file, "utf8"));
   for (const d of [data].flat().map(validate)) {
+    for (const url of new Set(
+      [d.videoUrl, d.videoFallbackUrl, d.videoHdUrl].filter(Boolean),
+    )) {
+      const response = await fetch(url, {
+        redirect: "error",
+        headers: { Range: "bytes=0-1023" },
+        signal: AbortSignal.timeout(20000),
+      });
+      await response.body?.cancel();
+      if (
+        !response.ok ||
+        !response.headers.get("content-type")?.startsWith("video/mp4")
+      )
+        throw Error("Invalid MP4 " + response.status + " " + url);
+    }
     const poster = "public" + d.poster;
     const cached = await readFile(poster).catch(() => null);
     if (!cached || byId.get(d.postId)?.sourcePosterUrl !== d.sourcePosterUrl) {

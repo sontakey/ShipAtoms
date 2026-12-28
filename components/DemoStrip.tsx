@@ -38,6 +38,8 @@ export function DemoStrip({
       >
         {home ? "Built in the wild" : "Real demos from X"}
       </ShelfHeading>
+      {/* X rejects cross-site referrers on MP4 requests. */}
+      <meta name="referrer" content="same-origin" />
       <div className={s.grid}>
         {rows.slice(0, home ? 6 : 3).map((d) => (
           <DemoCard key={d.id} demo={d} />

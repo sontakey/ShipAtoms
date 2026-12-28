@@ -48,6 +48,7 @@ export default function Browser({
   if (state.sort === "views") rows.sort((a, b) => b.views - a.views);
   return (
     <section id="videos" className={s.strip}>
+      <meta name="referrer" content="same-origin" />
       <FilterBar
         label="Browse demos"
         count={rows.length}
