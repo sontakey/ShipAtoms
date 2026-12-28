@@ -1,4 +1,6 @@
 "use client";
+import { MediaCredit } from "@/components/MediaCredit";
+import { cardMedia } from "@/lib/cardMedia";
 import voice from "./voice.module.css";
 import { useEffect, useState } from "react";
 import { deviceName, deviceFilters, licenseFamily } from "@/lib/voiceFilters";
@@ -227,6 +229,17 @@ export default function Voice() {
               key={x.slug}
               title={<a href={x.href}>{x.name}</a>}
             >
+              {cardMedia(x.href) && (
+                <img
+                  className="resource-photo"
+                  width="320"
+                  height="160"
+                  src={cardMedia(x.href)}
+                  loading="lazy"
+                  alt=""
+                />
+              )}
+              <MediaCredit href={x.href} src={cardMedia(x.href)} />
               <small>
                 {x.group} · {x.license}
                 {x.archived ? " · Archived" : ""}

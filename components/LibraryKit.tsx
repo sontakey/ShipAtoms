@@ -1,3 +1,5 @@
+import { MediaCredit } from "@/components/MediaCredit";
+import { cardMedia } from "@/lib/cardMedia";
 import type { ReactNode } from "react";
 import { illustrationFor } from "@/lib/sceneFor";
 import { Scene } from "./Scene";
@@ -113,7 +115,8 @@ export function ResourceCard({
   position: number;
   eager?: boolean;
 }) {
-  const { href, title, description, meta, art, download, image } = item;
+  const { href, title, description, meta, art, download } = item;
+  const image = item.image || cardMedia(href);
   const photo = image && (
     <img
       loading={eager ? "eager" : "lazy"}
@@ -132,7 +135,8 @@ export function ResourceCard({
         photo || <Scene eager={eager} art={art || illustrationFor(position)} />
       )}
       <span className="resource-copy">
-        {meta && <small>{meta}</small>}
+        <MediaCredit href={href} src={image} />
+            {meta && <small>{meta}</small>}
         <strong>{title}</strong>
         {description && <span>{description}</span>}
       </span>

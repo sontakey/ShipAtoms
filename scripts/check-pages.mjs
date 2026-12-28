@@ -85,18 +85,84 @@ for (const file of ["llms.txt", "llms-full.txt"]) {
   const missing = paths.filter((path) => !links.has("https://shipatoms.com" + path));
   assert.ok(!missing.length, file + " missing " + missing.length + " pages including " + missing[0]);
 }
+const media = JSON.parse(readFileSync("data/card-media.json", "utf8"));
+for (const group of [media.projects, media.logos, media.daily]) {
+  for (const [key, source] of Object.entries(group)) {
+    assert.match(source, /^https:\/\//);
+    assert(existsSync("public/card-media/" + key + ".webp"), key);
+  }
+}
+for (const slug of Object.values(media.devices))
+  assert(existsSync("public/products/" + slug + ".webp"), slug);
+for (const slug of media.repositoryPreviews)
+  assert(existsSync("public/projects/" + slug + ".webp"), slug);
 const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
   assert.doesNotMatch(html, /<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex/i, path);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);
   if (path === "/" || path === "/platforms") {
-    const photos = JSON.parse(readFileSync("data/platform-photos.json", "utf8"));
+    const photos = JSON.parse(
+      readFileSync("data/platform-photos.json", "utf8"),
+    );
     for (const [slug, photo] of Object.entries(photos)) {
-      const card = html.split('data-platform="' + slug + '"')[1]?.split("</span>")[0];
-      assert(card?.includes('src="' + photo.path + '"'), path + " missing " + slug);
-      assert(photo.source.startsWith("https://") && readFileSync("public" + photo.path).length);
+      const card = html
+        .split('data-platform="' + slug + '"')[1]
+        ?.split("</span>")[0];
+      assert(
+        card?.includes('src="' + photo.path + '"'),
+        path + " missing " + slug,
+      );
+      assert(
+        photo.source.startsWith("https://") &&
+          readFileSync("public" + photo.path).length,
+      );
     }
+  }
+  for (const [, attrs, body] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+    if (
+      !/class="[^"]*\b(resource-link|bc-link|uCard|card|plan-board)\b/.test(
+        attrs,
+      )
+    )
+      continue;
+    const project = attrs.match(
+      /href="\/(?:projects|software)\/([^"#?]+)"/,
+    )?.[1];
+    if (
+      project &&
+      (media.projects[project] ||
+        media.devices[project] ||
+        media.logos[project.split("--")[0]])
+    ) {
+      assert.match(
+        body,
+        /<img\b/,
+        path + " missing known project media " + project,
+      );
+    }
+    if (project && /<img[^>]*src="\/products\//.test(body))
+      assert.match(
+        body,
+        /Compatible hardware/,
+        path + " unlabeled hardware " + project,
+      );
+    if (!/href="\/(?:products|platforms|collections)\/[^"#?]+"/.test(attrs))
+      continue;
+    assert.match(
+      body,
+      /<img\b[^>]*src="\/(products|platform-photos|projects|card-media)\//,
+      path + " missing card photo " + attrs,
+    );
+  }
+  for (const [, body] of html.matchAll(
+    /<article class="pf-box pf-device"[^>]*>([\s\S]*?)<\/article>/g,
+  )) {
+    assert.match(
+      body,
+      /<img\b[^>]*src="\/(products|platforms)\//,
+      path + " board photo",
+    );
   }
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert.ok(canonical, path);

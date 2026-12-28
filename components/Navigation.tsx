@@ -1,10 +1,26 @@
 "use client";
+import { cardMedia } from "@/lib/cardMedia";
 import { useState, useEffect, useRef } from "react";
 import { Command, openSearch } from "./Command";
+const examples: Record<string, string> = {
+  products: "/products/m5stack-cardputer-adv.webp",
+  platforms: "/platform-photos/uno.webp",
+  showcase: "/products/m5stack-stackchan.webp",
+  "esp32-projects": "/products/espressif-esp32-s3-devkitc-1-n8r8.webp",
+  "tools/esp32-pinout": "/products/espressif-esp32-devkitc-v4-wroom-32e.webp",
+};
 const nav: Record<string, string[][]> = {
   Board: [
-    ["PCB viewers and converters", "Open a schematic or translate a layout", "pcb-tools"],
-    ["Open-Source Wearables", "Compare designs and build a first prototype", "collections/open-wearables"],
+    [
+      "PCB viewers and converters",
+      "Open a schematic or translate a layout",
+      "pcb-tools",
+    ],
+    [
+      "Open-Source Wearables",
+      "Compare designs and build a first prototype",
+      "collections/open-wearables",
+    ],
     ["Hardware lessons", "Program robot motion and expressions", "lessons"],
     ["Hardware studio", "Inspect hardware and try Microduck in 3D", "showcase"],
     ["Microduck", "Try the 3D robot and explore biped builds", "microduck"],
@@ -39,13 +55,21 @@ const nav: Record<string, string[][]> = {
     ],
   ],
   Fab: [
-    ["PCB viewers and converters", "Review Gerbers, drills and assembly files", "pcb-tools"],
+    [
+      "PCB viewers and converters",
+      "Review Gerbers, drills and assembly files",
+      "pcb-tools",
+    ],
     ["Fab MCPs", "Connect design tools to parts catalogs", "fab-mcps"],
     ["Fab directory", "Factory APIs and assembly", "directory/fab"],
     ["Fab estimator", "Compare track and gap rules", "tools/fab-estimator"],
   ],
   Resources: [
-    ["Daily five", "Five AI hardware projects to explore today", "trends/daily"],
+    [
+      "Daily five",
+      "Five AI hardware projects to explore today",
+      "trends/daily",
+    ],
     ["Build logs", "Repeat timed tests and trace failures", "build-logs"],
     ["Field Notes", "Weekly hardware projects and bench tests", "newsletter"],
     [
@@ -170,6 +194,16 @@ export default function Navigation() {
                 <div className="dropdown">
                   {nav[k].map(([title, desc, url]) => (
                     <a href={"/" + url} key={url}>
+                      {(examples[url] || cardMedia("/" + url)) && (
+                        <img
+                          className="hardware-thumb"
+                          width="52"
+                          height="38"
+                          loading="lazy"
+                          src={examples[url] || cardMedia("/" + url)}
+                          alt=""
+                        />
+                      )}
                       {title}
                       <p>{desc}</p>
                     </a>

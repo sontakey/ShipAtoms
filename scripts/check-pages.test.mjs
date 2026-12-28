@@ -13,6 +13,17 @@ for (const adapter of [false, true]) {
     (t) => {
       const cwd = mkdtempSync(join(tmpdir(), "shipatoms-pages-"));
       t.after(() => rmSync(cwd, { recursive: true, force: true }));
+      mkdirSync(join(cwd, "data"));
+      writeFileSync(
+        join(cwd, "data/card-media.json"),
+        JSON.stringify({
+          projects: {},
+          logos: {},
+          devices: {},
+          daily: {},
+          repositoryPreviews: [],
+        }),
+      );
       function emit(file, text) {
         const kind = file.endsWith(".html") ? "APP_PAGE" : "APP_ROUTE";
         const dir = adapter ? `route-cache/${kind}/hash/$` : "app";
@@ -58,6 +69,11 @@ for (const adapter of [false, true]) {
       writeFileSync(appRoutes, JSON.stringify({ "/live/page": "/live" }));
       assert.match(run().stderr, /live needs prerenders/);
       writeFileSync(appRoutes, JSON.stringify({ "/tools/page": "/tools" }));
+      emit(
+        "tools.html",
+        '<a class="resource-link" href="/products/example">Example</a><h1>Tools</h1>',
+      );
+      assert.match(run().stderr, /missing card photo/);
       routes["/extra"] = { routeType: "page" };
       manifest();
       assert.match(run().stderr, /extra needs sitemap coverage/);

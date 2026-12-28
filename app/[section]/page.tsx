@@ -1,3 +1,4 @@
+import { cardMedia } from "@/lib/cardMedia";
 import { LogIndex } from "@/components/BuildLogs";
 import { SectionHeading, LearningCTA, Panel } from "@/components/LibraryKit";
 import { LinkSection, SectionNav } from "@/components/PageKit";
@@ -54,6 +55,7 @@ function SiteMap() {
             {(groups[key === "projects" ? "site-map" : key] || []).map(
               (page) => (
                 <a key={page.href} href={page.href}>
+                  {cardMedia(page.href) && <img className="hardware-thumb" src={cardMedia(page.href)} width="52" height="38" loading="lazy" alt="" />}
                   {page.name} <Arrow />
                 </a>
               ),

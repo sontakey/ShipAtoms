@@ -9,6 +9,13 @@ export function DailyArt({
   item: PickPreview;
   lead?: boolean;
 }) {
+  const photo = item.device
+    ? "/products/" + item.device + ".webp"
+    : item.repo === "Pan-Chera/Multi-Agent-CAD"
+      ? "/card-media/cad.webp"
+      : item.repo === "Open-Power-Electronics/OpenPE"
+        ? "/card-media/openpe.webp"
+        : undefined;
   return (
     <span className="daily-art">
       <Scene
@@ -26,14 +33,17 @@ export function DailyArt({
         }
         eager={lead}
       />
-      {item.device && (
+      {photo && (
         <img
-          src={"/products/" + item.device + ".webp"}
+          src={photo}
           width="480"
           height="330"
           alt=""
           loading={lead ? "eager" : "lazy"}
         />
+      )}
+      {item.device && item.project?.replace("--", "-") !== item.device && (
+        <small className="daily-reference">Compatible hardware</small>
       )}
     </span>
   );

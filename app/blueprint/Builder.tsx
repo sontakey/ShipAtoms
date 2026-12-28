@@ -1,4 +1,5 @@
 "use client";
+import { cardMedia } from "@/lib/cardMedia";
 import { useEffect, useState } from "react";
 import { FilterBar, FilterSelect } from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
@@ -166,6 +167,7 @@ export default function Builder({ plans }: { plans: Plan[] }) {
         >
           <p>
             <a className="plan-board" href={p.href}>
+              <img className="resource-photo" src={cardMedia(p.href)} width="320" height="160" loading="lazy" alt="" />
               {p.board.replace(/-(?=\d+\.\d+$)/, "‑")}
             </a>
             <span className="plan-specs">{p.specs}</span>

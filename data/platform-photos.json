@@ -16,20 +16,20 @@
     "source": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf#page=4"
   },
   "seeed-studio": {
-    "slug": "seeed-studio-xiao-samd21",
-    "alt": "Seeed Studio XIAO SAMD21",
-    "path": "/products/seeed-studio-xiao-samd21.webp",
-    "width": 335,
-    "height": 411,
-    "source": "https://files.seeedstudio.com/wiki/Seeeduino-XIAO/img/xiao-samd21-pre.jpg"
+    "slug": "seeed-studio-xiao-esp32s3-sense",
+    "alt": "Seeed Studio XIAO ESP32S3 Sense",
+    "path": "/products/seeed-studio-xiao-esp32s3-sense.webp",
+    "width": 438,
+    "height": 557,
+    "source": "https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/seeed_xiao_esp32s3_sense.jpg"
   },
   "adafruit": {
     "slug": "adafruit-circuit-playground-express",
     "alt": "Adafruit Circuit Playground Express",
-    "path": "/platform-photos/express.webp",
-    "width": 420,
-    "height": 420,
-    "source": "https://cdn-shop.adafruit.com/970x728/3333-01.jpg"
+    "path": "/products/adafruit-circuit-playground-express.webp",
+    "width": 524,
+    "height": 522,
+    "source": "https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/circuitplayground_express.jpg"
   },
   "arduino": {
     "slug": "arduino-uno-r3",

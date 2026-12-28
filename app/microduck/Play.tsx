@@ -1,4 +1,5 @@
 "use client";
+import { MediaCredit } from "@/components/MediaCredit";
 import { FilterChips, NoMatches } from "@/components/Filters";
 import { hardwareModel } from "@/lib/hardwareModels";
 import HardwareModelViewer from "@/components/HardwareModelViewer";
@@ -187,6 +188,7 @@ export function Family() {
   );
 }
 export type Resource = {
+  photo?: string;
   repo: string;
   stars: number;
   license: string;
@@ -229,6 +231,8 @@ export function Directory({ rows }: { rows: Resource[] }) {
       <div className="mdGrid">
         {list.map((r) => (
           <article key={r.repo}>
+            <MediaCredit href={r.href} src={r.photo && "/products/"+r.photo} />
+            {r.photo && <img className="resource-photo" src={"/products/"+r.photo+".webp"} width="320" height="160" loading="lazy" alt="" />}
             <small>
               {r.stars.toLocaleString("en-US")} stars ·{" "}
               {["Unverified", "See repository"].includes(r.license)

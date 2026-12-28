@@ -75,7 +75,9 @@ function boardId(name: string) {
 }
 function boardLink(name: string) {
   const p = platforms.find((x) => x.boards.some(([n]) => n === name))!;
-  return <a href={"/platforms/" + p.slug + "#" + boardId(name)}>{name}</a>;
+  const board = devices.find(d => d.platformSlug === p.slug && d.name === name)!;
+  return <a href={"/platforms/" + p.slug + "#" + boardId(name)}>
+    <img className="hardware-thumb" width="76" height="52" loading="lazy" src={board.image.path} alt=""/>{name}</a>;
 }
 function catalog(item: Platform) {
   return projects.filter((p) => platformsFor(p).includes(item));

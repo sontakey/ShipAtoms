@@ -1,4 +1,5 @@
 "use client";
+import { MediaCredit } from "@/components/MediaCredit";
 import { NoMatches } from "@/components/Filters";
 import { PageHero, SearchField, SectionNav } from "@/components/PageKit";
 import { illustrationFor, sceneFor } from "@/lib/sceneFor";
@@ -147,7 +148,8 @@ export default function Explorer({
                 <Scene eager={position < 3} art={x.image ? sceneFor(x.href, position) : illustrationFor(position)} variant={x.image ? "frame" : "tile"}>
                   {x.image && <img width={460} height={250} loading={position < 3 ? "eager" : "lazy"} src={x.image} alt="" />}
                 </Scene>
-                <small>
+                <MediaCredit href={x.href} src={x.image} />
+            <small>
                   {labels.type[x.type[0]]}
                   {x.score > 0 && x.type[0] !== "hardware"
                     ? " / " + x.score.toLocaleString("en-US") + " stars"

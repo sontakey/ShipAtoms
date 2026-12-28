@@ -1,4 +1,6 @@
 "use client";
+import { MediaCredit } from "./MediaCredit";
+import { cardMedia } from "@/lib/cardMedia";
 import { useEffect, useRef, useState } from "react";
 export function openSearch() {
   window.dispatchEvent(new Event("open-search"));
@@ -102,7 +104,20 @@ export function Command() {
               className={i === active ? "current" : ""}
               href={url}
             >
-              {title}
+              {cardMedia(url) && (
+                <img
+                  className="hardware-thumb"
+                  src={cardMedia(url)}
+                  loading="lazy"
+                  width="52"
+                  height="38"
+                  alt=""
+                />
+              )}
+              <span>
+                {title}
+                <MediaCredit href={url} src={cardMedia(url)} />
+              </span>
               <small>{section === "static" ? "index" : section}</small>
             </a>
           ))}

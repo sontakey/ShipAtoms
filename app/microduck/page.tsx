@@ -74,6 +74,7 @@ const rows = [
     .filter((p) => p.robotArt)
     .map((p) => ({
       ...pick(p),
+      photo: p.robotArt,
       group: p.groups[1],
       summary: p.summary,
       href: "/projects/" + p.slug,
@@ -82,6 +83,7 @@ const rows = [
     .filter((s) => s.topics.some((t) => t === "microduck") && !s.projectSlug)
     .map((s) => ({
       ...pick(s),
+      photo: s.compatibleHardware[0],
       group: s.topics[1],
       summary: s.description,
       href: "/software/" + s.slug,
