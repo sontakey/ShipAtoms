@@ -25,6 +25,7 @@ const nav: Record<string, string[][]> = {
       "collections/open-wearables",
     ],
     ["Hardware lessons", "Program robot motion and expressions", "lessons"],
+    ["Real demos", "Watch builders test their hardware", "demos"],
     ["Hardware studio", "Inspect hardware and try Microduck in 3D", "showcase"],
     ["Microduck", "Try the 3D robot and explore biped builds", "microduck"],
     [

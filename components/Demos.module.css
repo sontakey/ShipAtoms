@@ -1,0 +1,225 @@
+.strip {
+  margin: 32px 0;
+  min-width: 0;
+  container-type: inline-size;
+}
+.kicker {
+  color: var(--green);
+  font: 500 0.8rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 18px;
+}
+@container (max-width:920px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:590px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--green) 6%, transparent),
+      transparent
+    ),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--green) 9%, transparent);
+}
+.card .media {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16/9;
+  padding: 0;
+  border: 0;
+  background: #14251d;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 0;
+}
+.media:focus-visible {
+  outline: 4px solid #ffbe91;
+  outline-offset: -5px;
+}
+.media img,
+.media:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.blur {
+  filter: blur(14px) brightness(0.65);
+  transform: scale(1.14);
+}
+.media:after {
+  content: "";
+  background: #081e16;
+  opacity: 0;
+}
+.play,
+.duration,
+.tag {
+  position: absolute;
+  z-index: 1;
+}
+.play {
+  width: 48px;
+  color: #14372a;
+  background: #f0fff4eb;
+  border: 1px solid white;
+  border-radius: 50%;
+  box-shadow: 0 3px 18px #0004;
+}
+.duration,
+.tag {
+  font: 500 12px var(--mono);
+  border-radius: 20px;
+  padding: 4px 9px;
+}
+.duration {
+  bottom: 10px;
+  right: 10px;
+  background: #091b16da;
+  color: white;
+}
+.tag {
+  left: 10px;
+  top: 10px;
+  background: #ffdabf;
+  color: #38261c;
+}
+.media:hover:after {
+  opacity: 0.17;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .media:after,
+  .play {
+    transition: all 0.2s ease;
+  }
+  .media:hover .play {
+    transform: scale(1.09);
+  }
+}
+.copy {
+  padding: 16px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.copy h3 {
+  font-size: 1.14rem;
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.018em;
+}
+.copy p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 7px 0 0;
+  font-size: 0.92rem;
+  color: var(--dim);
+}
+.resources {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--green);
+  text-decoration: underline;
+}
+.card .credit,
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.card .watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--green);
+  white-space: nowrap;
+}
+.dialog {
+  position: fixed;
+  margin: auto;
+  background: var(--panel);
+  color: inherit;
+  width: min(94vw, 600px);
+  max-height: 90dvh;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0 20px 20px;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: #04140ecc;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding-inline: 0;
+  z-index: 2;
+}
+.bar button {
+  cursor: pointer;
+  background: #ffdabf;
+  color: #38261c;
+  border: none;
+  border-radius: 24px;
+  padding: 9px 16px;
+}
+@container (min-width: 760px) {
+  .grid > .card:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+  .card:only-child .media {
+    grid-row: span 2;
+    align-self: center;
+  }
+  .card:only-child .copy {
+    align-self: center;
+    padding: clamp(18px, 3cqw, 40px);
+  }
+  .card:only-child h3 {
+    font-size: clamp(20px, 2.3cqw, 32px);
+  }
+  .card:only-child .copy p {
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .card:only-child .credit {
+    padding-inline: clamp(18px, 3cqw, 40px);
+  }
+}

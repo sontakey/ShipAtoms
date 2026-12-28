@@ -1,3 +1,4 @@
+import { DemoStrip } from "@/components/DemoStrip";
 import { droneLinks } from "@/lib/drone-links";
 import { tinymlLinks } from "@/lib/tinyml-links";
 import { WearableMedia, WearableMark } from "@/components/WearableMedia";
@@ -63,6 +64,7 @@ export default async function Guide({ params }: Props) {
           Explore {g.topics[0]}
         </a>
       </SectionNav>
+      <DemoStrip project={href.split("/")[2]} />
       <VoiceDetails slug={href.split("/")[2]} />
       <DetailLayout
         aside={

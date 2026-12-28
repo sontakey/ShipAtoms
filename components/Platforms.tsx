@@ -1,3 +1,4 @@
+import { DemoStrip } from "@/components/DemoStrip";
 import { HardwareThumb } from "@/components/ShellKit";
 import { Purchase } from "@/components/Purchase";
 import {
@@ -321,6 +322,7 @@ export function Platforms({ slug }: { slug?: string }) {
           </SectionNav>
         </div>
       </div>
+      {item && <DemoStrip platform={item.slug} />}
       {item && guide ? (
         <>
           <BoardGuide item={item} />

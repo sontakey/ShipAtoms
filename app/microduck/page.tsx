@@ -1,3 +1,4 @@
+import { DemoStrip } from "@/components/DemoStrip";
 import { SectionNav } from "@/components/PageKit";
 import { Purchase } from "@/components/Purchase";
 import { BuildPack } from "@/components/BuildPack";
@@ -206,6 +207,7 @@ export default function Page() {
         ))}
         <a href="/collections/microduck">Microduck collection</a>
       </SectionNav>
+      <DemoStrip category="microduck" />
       <section id="hardware">
         {banner("specs", "01 / Getting started", "Your first experiment")}
         <p>

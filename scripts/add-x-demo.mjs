@@ -1,0 +1,107 @@
+import { createRequire } from "node:module";
+import { readFile, writeFile, rename } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+import { z } from "zod";
+import "tsx/cjs";
+const require = createRequire(import.meta.url);
+const { index } = require("../lib/index.ts");
+const { categoryResource, projectResource } = require("../lib/demos.ts");
+const label = z.string().trim().min(1);
+const number = z.number().int().nonnegative();
+const tags = z.array(label).transform((values) => [...new Set(values)]);
+const schema = z.strictObject({
+  postId: z.string().regex(/^\d+$/),
+  creatorHandle: z.string().regex(/^\w{1,15}$/),
+  creatorName: label,
+  creatorAvatarUrl: z.url({
+    protocol: /^https$/,
+    hostname: /^pbs\.twimg\.com$/,
+  }),
+  sourcePosterUrl: z.url({
+    protocol: /^https$/,
+    hostname: /^pbs\.twimg\.com$/,
+  }),
+  mediaType: z.literal("video"),
+  title: label,
+  summary: label,
+  durationSec: number.positive(),
+  width: number.positive(),
+  height: number.positive(),
+  likes: number,
+  views: number,
+  postedAt: z.iso.datetime(),
+  metricsCapturedAt: z.iso.date(),
+  featured: z.boolean().default(false),
+  projects: tags,
+  categories: tags,
+  platforms: tags,
+  id: label.optional(),
+  url: label.optional(),
+  creatorUrl: label.optional(),
+  poster: label.optional(),
+});
+export function validate(input) {
+  const d = schema.parse(input);
+  const creatorUrl = "https://x.com/" + d.creatorHandle;
+  const fields = {
+    id: "x-" + d.postId,
+    creatorUrl,
+    url: creatorUrl + "/status/" + d.postId,
+    poster: "/demos/" + d.postId + ".jpg",
+  };
+  for (const [key, value] of Object.entries(fields))
+    if (d[key] !== undefined && d[key] !== value)
+      throw Error("Inconsistent " + key);
+  d.projects.forEach(projectResource);
+  d.categories.forEach(categoryResource);
+  for (const k of d.platforms)
+    if (!index.has("/platforms/" + k)) throw Error("Unknown platform " + k);
+  return { ...d, ...fields };
+}
+async function save(path, bytes) {
+  const temp = path + "." + process.pid + ".tmp";
+  await writeFile(temp, bytes);
+  await rename(temp, path);
+}
+async function run(file) {
+  const path = "data/x-demos.json";
+  const rows = JSON.parse(await readFile(path, "utf8"));
+  const byId = new Map(rows.map((d) => [d.postId, d]));
+  const data = JSON.parse(await readFile(file, "utf8"));
+  for (const d of [data].flat().map(validate)) {
+    const poster = "public" + d.poster;
+    const cached = await readFile(poster).catch(() => null);
+    if (!cached || byId.get(d.postId)?.sourcePosterUrl !== d.sourcePosterUrl) {
+      const response = await fetch(d.sourcePosterUrl, {
+        redirect: "error",
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok) throw Error("Poster fetch failed " + response.status);
+      const image = sharp(Buffer.from(await response.arrayBuffer()), {
+        limitInputPixels: 25000000,
+      });
+      const { format } = await image.metadata();
+      if (!["jpeg", "webp", "png"].includes(format))
+        throw Error("Invalid poster");
+      await save(
+        poster,
+        await image
+          .resize({ width: 1280, withoutEnlargement: true })
+          .jpeg({ quality: 88 })
+          .toBuffer(),
+      );
+    }
+    byId.set(d.postId, { ...byId.get(d.postId), ...d });
+  }
+  const result = [...byId.values()];
+  if (JSON.stringify(rows) !== JSON.stringify(result))
+    await save(path, JSON.stringify(result, null, 2) + "\n");
+  console.log(result.length + " unique video posts");
+}
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+)
+  await run(process.argv[2]);

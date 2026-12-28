@@ -1,3 +1,4 @@
+import { DemoStrip } from "@/components/DemoStrip";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { Panel, Specs, CardGrid } from "@/components/LibraryKit";
@@ -27,6 +28,7 @@ export default function Page() {
         <a href="/mcp">MCP guide</a>
       </SectionNav>
       <CategoryTrendingStrip group="pcb-tools" />
+      <DemoStrip category="pcb-tools" />
       <Directory />
       <nav className="pcb-start" aria-label="Start by task">
         <CardGrid

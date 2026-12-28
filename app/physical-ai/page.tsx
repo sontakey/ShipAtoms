@@ -1,3 +1,4 @@
+import { DemoStrip } from "@/components/DemoStrip";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { ActionLink } from "@/components/ShellKit";
 import { pageInfo, base } from "@/lib";
@@ -58,6 +59,7 @@ export default function Hub() {
         <a href="/vibe-manufacturing">Vibe manufacturing</a>
       </SectionNav>
       <CategoryTrendingStrip group="physical-ai" />
+      <DemoStrip category="physical-ai" />
       <Directory catalog={deviceProjects()} />
       <SectionHeading>Choose a first experiment</SectionHeading>
       <div className="pa-photos">

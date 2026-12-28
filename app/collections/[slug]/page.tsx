@@ -1,3 +1,4 @@
+import { DemoStrip } from "@/components/DemoStrip";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { directory, licenses, overview } from "@/lib/voiceDirectory";
 import artwork from "../collection-art.module.css";
@@ -43,13 +44,19 @@ export default async function Collection({ params }: Props) {
           slug === "ai-drones-rovers" ? <><span className={artwork.keep}>Open-Source</span> AI Drones &amp; Autonomous Rovers</> : h.name}
       </PageHero>
       <CategoryTrendingStrip group={slug} />
+      <DemoStrip category={slug} />
       <AiCategoryCollection current={slug} firstBuild={category.firstBuild} steps={category.steps} rows={aiProjects[category.slug]} related={category.related} />
     </div>
   </>;
   const rows = items.filter((x) => match(x, h.filter));
   if (slug === "x-hardware-discoveries") return <>
     <Schema path={"/collections/" + slug} />
-    <Explorer trends={<CategoryTrendingStrip group={slug} />} items={rows} labels={labels} collection={h} />
+    <Explorer trends={
+      <>
+        <CategoryTrendingStrip group={slug} />
+        <DemoStrip category={slug} />
+      </>
+    } items={rows} labels={labels} collection={h} />
     <details className="wrap unified">
       <summary>Complete index by type ({rows.length})</summary>
       <Groups rows={rows} />
@@ -76,6 +83,7 @@ export default async function Collection({ params }: Props) {
           {slug === "stackchan" ? "StackChan projects" : h.name}
         </PageHero>
         <CategoryTrendingStrip group={slug} />
+        <DemoStrip category={slug} />
         {slug === "voice-assistants" ? (
           <>
             <Voice licenses={licenses} initial={directory.slice(0, 18)} overview={overview} total={directory.length} />

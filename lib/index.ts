@@ -208,6 +208,10 @@ export const pages = [
     summary: "Give StackChan a sideways glance, compare the LCD with the 3D display and export your face as an Arduino sketch.",
   },
   {
+    name: "Real hardware demos", href: "/demos", section: "directory",
+    summary: "Watch builders test robots, wearables and ESP32 projects on X. Explore their designs and learn how each build works.",
+  },
+  {
     name: "Hardware studio",
     href: "/showcase",
     summary: "Inspect ten hardware photos and rotate Pollen Robotics’ Microduck in 3D.",

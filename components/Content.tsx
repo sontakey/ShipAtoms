@@ -1,3 +1,4 @@
+import { DemoStrip } from "@/components/DemoStrip";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { ReadingLayout, ReadingLinks, KeyFacts } from "./ReadingKit";
@@ -54,6 +55,7 @@ export function CollectionPage({ path, children }: { path: string; children: Rea
         {path==="/directory" && <CategoryTrendingStrip group="all" />}
         {path==="/esp32-projects" && <CategoryTrendingStrip group="esp32-projects" />}
         {(path.startsWith("/directory/") || path.startsWith("/esp32-projects/")) && <CategoryTrendingStrip group={path === "/directory/body" ? "cad" : path === "/directory/board" ? "pcb-tools" : path.split("/")[2]} />}
+        <DemoStrip category={path === "/directory/board" ? "pcb-tools" : path.split("/").pop()} />
         {children}
       </div>
     </div>
@@ -425,6 +427,7 @@ export function Project({ slug }: { slug: string }) {
             height="420"
           />
         </div>
+        <DemoStrip project={slug} />
         <DailyLinks path={card.href} />
         <ReadingLayout items={[
           ["build-pack", "Build pack"],
@@ -598,6 +601,7 @@ export function Project({ slug }: { slug: string }) {
         </Scene>}
       </div>
       <VoiceDetails slug={slug} />
+      <DemoStrip project={slug} />
       {design && <section className="study">
         <SectionHeading>Inside the design</SectionHeading>
         <p>{design.detail}</p>

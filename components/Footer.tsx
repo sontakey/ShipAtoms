@@ -11,6 +11,7 @@ const groups = [
     title: "Directory",
     icon: "model",
     links: [
+      ["Real demos", "/demos"],
       ["Hardware products", "/products"],
       ["PCB viewers and converters", "/pcb-tools"],
       ["Software and firmware", "/software"],

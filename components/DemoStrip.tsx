@@ -1,0 +1,48 @@
+import { demos } from "@/lib/demos";
+import { ShelfHeading } from "./PageKit";
+import { DemoCard } from "./DemoCard";
+import s from "./Demos.module.css";
+
+export function DemoStrip({
+  home,
+  category,
+  platform,
+  project,
+}: {
+  home?: boolean;
+  category?: string;
+  platform?: string;
+  project?: string;
+}) {
+  const rows = demos.filter((d) =>
+    home
+      ? d.featured
+      : (category && d.categories.includes(category)) ||
+        (platform && d.platforms.includes(platform)) ||
+        (project && d.projects.includes(project)),
+  );
+  if (!rows.length) return null;
+  const more = !home && rows.length > 3;
+  const href =
+    more && category
+      ? "/demos?categories=" + category
+      : more && platform
+        ? "/demos?platforms=" + platform
+        : "/demos";
+  return (
+    <section className={s.strip}>
+      {home && <span className={s.kicker}>Real demos from X</span>}
+      <ShelfHeading
+        href={href}
+        action={more ? "See all " + rows.length + " demos" : "See all demos"}
+      >
+        {home ? "Built in the wild" : "Real demos from X"}
+      </ShelfHeading>
+      <div className={s.grid}>
+        {rows.slice(0, home ? 6 : 3).map((d) => (
+          <DemoCard key={d.id} demo={d} />
+        ))}
+      </div>
+    </section>
+  );
+}
