@@ -1,8 +1,12 @@
 export const devices = [
-  ["m5stack-stackchan", "M5Stack StackChan"],
-  ["espressif-esp32-s3-box-3", "ESP32-S3-BOX-3"],
-  ["pollen-robotics-reachy-mini", "Reachy Mini"],
-  ["nvidia-jetson-orin-nano-super-developer-kit", "Jetson Orin Nano Super"],
+  ["m5stack-stackchan", "M5Stack StackChan", "Give my desk a face."],
+  ["pollen-robotics-microduck", "Microduck", "Make a robot waddle."],
+  ["pollen-robotics-reachy-mini", "Reachy Mini", "Build a listening robot."],
+  [
+    "nvidia-jetson-orin-nano-super-developer-kit",
+    "Jetson Orin Nano Super",
+    "Run AI on my desk.",
+  ],
 ] as const;
 export const phases = {
   bits: "01 / Bits",

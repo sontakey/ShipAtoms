@@ -1013,14 +1013,14 @@ main .main-view.viewer:before,
   left: 50%;
   bottom: 4%;
   transform: translateX(-50%);
-  width: min(89%, 52vh, 600px);
-  height: 22%;
+  width: min(92%, 60vh, 680px);
+  height: 24%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #194f3a66, #79bda531 45%, #d1f6e856 90%);
+  background: radial-gradient(ellipse, #0f3d2e85, #64aa9361 42%, #d1f6e896 70%);
   box-shadow:
     inset 0 1px 2px #fff9,
-    0 3px 0 #a4d5bc50,
-    0 5px 0 #fff6,
+    0 4px 0 #86bba480,
+    0 7px 0 #fffa,
     0 13px 21px #32654822;
 }
 .glassDisc:after {
@@ -1042,5 +1042,49 @@ main .main-view.viewer:before,
   .buildLabel > span {
     font-size: 10px;
     padding: 5px 9px;
+  }
+}
+.glassDisc:before {
+  content: "";
+  position: absolute;
+  inset: 15% 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #0f392dcc, transparent 69%);
+  filter: blur(7px);
+}
+.buildLabel small {
+  position: absolute;
+  top: 42px;
+  left: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.buildLabel b {
+  display: block;
+  font: 500 10px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  opacity: 0.76;
+}
+@media (min-width: 851px) {
+  main .main-view.viewer .stage {
+    height: clamp(420px, 51vh, 620px);
+  }
+}
+@media (max-width: 1000px) {
+  .buildLabel small {
+    font-size: 12px;
+    top: 31px;
+  }
+  .buildLabel b {
+    display: inline;
+    margin-right: 3px;
+    font-size: 9px;
+  }
+  .main-view .glassDisc {
+    bottom: 3%;
+    height: 18%;
   }
 }

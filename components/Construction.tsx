@@ -26,7 +26,7 @@ export default function Construction() {
       });
     return () => controller.abort();
   }, []);
-  const [slug, name] = devices[index];
+  const [slug, name, thought] = devices[index];
   return (
     <div
       className="viewer main-view"
@@ -46,9 +46,20 @@ export default function Construction() {
       </div>
       <div className="buildLabel">
         <span>{ready ? phases[phase] : "Official hardware reference"}</span>
-        <a href={"/products/" + slug}>
+        <a
+          href={
+            slug === "pollen-robotics-microduck"
+              ? "/microduck"
+              : "/products/" + slug
+          }
+        >
           {name} <Arrow />
         </a>
+        {ready && (
+          <small>
+            <b>Example idea</b> “{thought}”
+          </small>
+        )}
       </div>
     </div>
   );

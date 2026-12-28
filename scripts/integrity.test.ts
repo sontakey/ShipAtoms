@@ -1,3 +1,4 @@
+import { devices } from "../lib/construction";
 import { hardwareModel, showPhotoCaption } from "../lib/hardwareModels";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -205,5 +206,30 @@ test("on-demand voice directory preserves order, initial totals and exact projec
   for (const slug of ["huangjunsen0406--py-xiaozhi", "akdeb--elatoai"]) {
     const entry = voice.find(row => row.slug === slug)!;
     assert.equal(cardMedia(entry.href), "/card-media/" + slug + ".webp");
+  }
+});
+
+test("hero bricks cover distinct cells of the registered devices", () => {
+  const models = registry.filter((m) => m.heroBricks);
+  assert.deepEqual(
+    models.map((m) => m.slug).sort(),
+    devices.map(([slug]) => slug).sort(),
+  );
+  for (const model of models) {
+    const bytes = new Int8Array(readFileSync(model.heroBricks!.assetPath));
+    assert.equal(bytes.length % 7, 0);
+    const cells = new Set<string>();
+    for (let i = 0; i < bytes.length; i += 7) {
+      const [x, y, z, color, w, h, d] = bytes.subarray(i, i + 7);
+      assert.ok(color >= 0 && color <= 7 && w > 0 && h > 0 && d > 0);
+      for (let a = x; a < x + w; a++)
+        for (let b = y; b < y + h; b++)
+          for (let c = z; c < z + d; c++) {
+            const key = [a, b, c].join();
+            assert.ok(!cells.has(key), model.slug + " overlaps at " + key);
+            cells.add(key);
+          }
+    }
+    assert.ok(cells.size > 0);
   }
 });
