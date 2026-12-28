@@ -15,6 +15,7 @@ import { platforms, type Platform } from "@/lib/platforms";
 import { platformsFor } from "@/lib/membership";
 import { guides } from "@/lib/platform-guides";
 import specs from "@/data/board-guides.json";
+import { Arrow } from "./Arrow";
 import { BoardPhoto } from "./BoardPhoto";
 import { Cards } from "./Cards";
 import { Schema } from "./Schema";
@@ -195,7 +196,8 @@ function BoardGuide({ item }: { item: Platform }) {
                   ]}
                 />
                 <a href={url}>
-                  Official {name} {url.endsWith(".pdf") ? "PDF" : "reference"} →
+                  <span>Official {name} {url.endsWith(".pdf") ? "PDF" : "reference"}</span>
+                  <Arrow />
                 </a>
               </article>
             );

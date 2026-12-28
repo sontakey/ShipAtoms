@@ -6,6 +6,12 @@ export function BoardPhoto({ name }: { name: string }) {
     const board = products.find((p) => p.name === name);
     if (!board) throw new Error("Missing catalog photo for " + name);
     const { image } = board;
+    const credit = (
+      <div className="board-credit">
+        <a href={image.sourceUrl}>{image.author}</a>
+        <span>{image.license}</span>
+      </div>
+    );
     return (
       <figure className="board-reference">
         <img
@@ -25,12 +31,10 @@ export function BoardPhoto({ name }: { name: string }) {
                 </svg>
                 Photo credit
               </summary>
-              <a href={image.sourceUrl}>{image.author}</a> · {image.license}
+              {credit}
             </details>
           ) : (
-            <>
-              <a href={image.sourceUrl}>{image.author}</a> · {image.license}
-            </>
+            credit
           )}
         </figcaption>
       </figure>
@@ -57,14 +61,11 @@ export function BoardPhoto({ name }: { name: string }) {
         />
       </Scene>
       <figcaption>
-        <a href={photo.source} className="underline">
-          {photo.title}
-        </a>{" "}
-        by {photo.author} ·{" "}
-        <a href={photo.terms} className="underline">
-          {photo.license}
-        </a>{" "}
-        · Background removed and resized for web
+        <div className="board-credit">
+          <span><a href={photo.source}>{photo.title}</a> by {photo.author}</span>
+          <a href={photo.terms}>{photo.license}</a>
+          <span>Background removed and resized for web</span>
+        </div>
       </figcaption>
     </figure>
   );
