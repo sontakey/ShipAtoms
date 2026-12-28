@@ -1,3 +1,4 @@
+import Kinetic from "./Kinetic";
 import { SectionRail } from "./SectionRail";
 import { SectionHeading } from "@/components/LibraryKit";
 import { Scene } from "./Scene";
@@ -7,6 +8,7 @@ import { Arrow } from "./Arrow";
 type Content = { children: ReactNode };
 
 export function PageHero({
+  kinetic,
   art,
   children,
   summary,
@@ -15,6 +17,7 @@ export function PageHero({
 }: Content & {
   art: string;
   summary?: ReactNode;
+  kinetic?: "lattice" | "orbit";
   portrait?: ReactNode;
   details?: ReactNode;
 }) {
@@ -32,6 +35,7 @@ export function PageHero({
         {summary && <p>{summary}</p>}
         {details}
       </div>
+      {kinetic && <Kinetic kind={kinetic} />}
     </div>
   );
 }

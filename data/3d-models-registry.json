@@ -154,5 +154,26 @@
       "ESP32-S3-BOX-3_bottom_case.STEP"
     ],
     "modifications": "Assembled and shaded both case halves. Added beveled front glass, an inactive display and home symbol. No internal electronics or dock."
+  },
+  {
+    "slug": "courier",
+    "name": "Bit courier",
+    "kind": "abstract-brand",
+    "modulePath": "lib/kinetic.ts",
+    "description": "A waving fictional robot with a signal beacon."
+  },
+  {
+    "slug": "lattice",
+    "name": "Tile press",
+    "kind": "abstract-brand",
+    "modulePath": "lib/kinetic.ts",
+    "description": "A travelling pulse assembles a field of tiles."
+  },
+  {
+    "slug": "orbit",
+    "name": "Orbital lattice",
+    "kind": "abstract-brand",
+    "modulePath": "lib/kinetic.ts",
+    "description": "Three tracing paths around a voxel nucleus."
   }
 ]

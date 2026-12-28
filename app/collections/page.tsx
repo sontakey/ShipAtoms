@@ -19,6 +19,7 @@ export default function Collections() {
       <div className="wrap unified illustrated">
         <a href="/catalog">Unified catalog</a>
         <PageHero
+          kinetic="lattice"
           art="featured-hero"
           summary="Pick a hardware experiment, explore the code and compare community builds."
         >

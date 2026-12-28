@@ -24,6 +24,7 @@ export default function Research() {
       />
       <small>FIELD LIBRARY / {records.length} RECORDS</small>
       <PageHero
+        kinetic="orbit"
         art="research"
         summary={
           <>

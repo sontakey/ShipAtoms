@@ -1,3 +1,4 @@
+import Kinetic from "./Kinetic";
 import { cardMedia } from "@/lib/cardMedia";
 import { platforms } from "@/lib/platforms";
 import { Brand } from "./Navigation";
@@ -125,6 +126,7 @@ export default function Footer() {
             Find open hardware projects, compare design tools, and learn how to
             make boards and mechanical parts.
           </p>
+          <Kinetic kind="courier" />
         </div>
         <nav aria-label="Footer" className={styles.groups}>
           {groups.map(({ title, icon, links }) => (

@@ -70,7 +70,7 @@ export function verify(
     if (m.kind === "abstract-brand") {
       if (
         !valid(m.description) ||
-        !/^lib\/(daylight|renderer)\.ts$/.test(m.modulePath)
+        !/^lib\/(daylight|renderer|kinetic)\.ts$/.test(m.modulePath)
       )
         error("unapproved abstract-brand module");
       if (m.rendererPath) {
@@ -156,7 +156,7 @@ export function verify(
       errors.push(path + ": unregistered Three.js module");
     if (
       path === "lib/hardware.ts" ||
-      (!["lib/daylight.ts", "lib/renderer.ts"].includes(path) &&
+      (!["lib/daylight.ts", "lib/renderer.ts", "lib/kinetic.ts"].includes(path) &&
         /\b(?:RoundedBoxGeometry|new\s+(?:\w+\.)?\w*Geometry\s*\()/.test(
           source,
         ))
