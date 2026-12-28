@@ -346,7 +346,8 @@ export async function mount(
     step = still
       ? s.step
       : step +
-        Math.sign(s.step - step) * Math.min(Math.abs(s.step - step), dt / 760);
+        Math.sign(s.step - step) * Math.min(Math.abs(s.step - step), dt / 330);
+    f.progress = step;
     f.phase = Math.min(step, 1);
     f.spread = 1.63 - 1.3 * Math.max(0, step - 1);
     f.scale = Math.min(

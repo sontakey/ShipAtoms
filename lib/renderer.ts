@@ -1,4 +1,4 @@
-import { daylight } from "./daylight";
+import { daylight, assembly } from "./daylight";
 import { glyphs, width, height } from "./glyphs.mjs";
 import * as T from "three/webgpu";
 import {
@@ -19,6 +19,7 @@ import { sculpture, targets } from "./sculpture";
 type Model = ReturnType<typeof sculpture>;
 export type Frame = {
   light?: boolean;
+  progress?: number;
   w: number;
   h: number;
   scale: number;
@@ -35,7 +36,8 @@ export type Frame = {
   };
 };
 function gpu(renderer: T.WebGPURenderer, ratio: number) {
-  let studio: ReturnType<typeof daylight> | undefined;
+  let studio:
+    ReturnType<typeof daylight> | ReturnType<typeof assembly> | undefined;
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-5, 5, 5, -5, 0.1, 60);
   camera.position.z = 20;
@@ -171,14 +173,15 @@ function gpu(renderer: T.WebGPURenderer, ratio: number) {
       spread.value = f.spread;
       radius.value = 12 / f.scale;
       gain.value = Math.min(0.38, 0.26 * (f.scale / 56) ** 1.65);
-      if (f.light && !studio) {
-        studio = daylight(!f.hero);
+      const solid = f.light || !f.hero;
+      if (solid && !studio) {
+        studio = f.hero ? daylight(false) : assembly();
         scene.add(studio.mesh);
       }
-      mesh!.visible = !f.light;
+      mesh!.visible = !solid;
       if (studio) {
-        studio.mesh.visible = !!f.light;
-        if (f.light) studio.update(f);
+        studio.mesh.visible = !!solid;
+        if (solid) studio.update(f);
       }
       renderer.render(scene, camera);
       return renderer.info.render.drawCalls;

@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from "react";
 export default function Viewer({
   step,
   names,
+  progress,
 }: {
   step?: number;
   names?: string[];
+  progress?: number;
 }) {
   const pipeline = step !== undefined;
   const [pause, stop] = useState(false);
@@ -22,7 +24,7 @@ export default function Viewer({
     down: 0,
     effect: (x: number, y: number, ripple: boolean) => {},
     pause,
-    step: step ?? 0,
+    step: progress ?? step ?? 0,
     draw: () => {},
   });
   useEffect(() => {
@@ -52,9 +54,9 @@ export default function Viewer({
     };
   }, [pipeline]);
   useEffect(() => {
-    Object.assign(state.current, { pause, step: step ?? 0 });
+    Object.assign(state.current, { pause, step: progress ?? step ?? 0 });
     state.current.draw();
-  }, [pause, step]);
+  }, [pause, step, progress]);
   const label = pipeline ? names![step] : "Morphing hardware and atom lattice";
   function orbit(dx: number, dy: number) {
     let s = state.current;

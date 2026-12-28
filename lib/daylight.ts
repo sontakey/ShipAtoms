@@ -317,3 +317,238 @@ export function daylight(pipeline: boolean) {
     },
   };
 }
+// A single batched mesh. Each pad starts as a bit and keeps its identity
+// through routing, inspection and the final enclosure fit.
+export function assembly() {
+  const vertices: number[] = [],
+    normals: number[] = [],
+    pivots: number[] = [],
+    starts: number[] = [],
+    finishes: number[] = [],
+    indices: number[] = [];
+  const sage = 0x99dab7,
+    dark = 0x15463c,
+    green = 0x188163,
+    ivory = 0xe8f3dd,
+    peach = 0xff9b63,
+    gold = 0xffce81;
+  const initial: number[] = [];
+  const idea = [
+    "......o......",
+    "..o...o...o..",
+    "...o.....o...",
+    ".....mmm.....",
+    "....mmmmm....",
+    "...mmmmmmm...",
+    "oo.mmmmmmm.oo",
+    "...mmmommm...",
+    "....mooom....",
+    "....mmomm....",
+    ".....ooo.....",
+    ".....ggg.....",
+    ".....ggg.....",
+    "......g......",
+  ].flatMap((line, j) =>
+    [...line].flatMap((c, i) =>
+      c === "." ? [] : [{ x: (i - 6) * 0.47, y: (6.5 - j) * 0.47, c }],
+    ),
+  );
+  let layer = 0;
+  function piece(
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    tint: number,
+    r = 0.04,
+  ) {
+    const g = new RoundedBoxGeometry(
+      w,
+      h,
+      d,
+      1,
+      Math.min(w / 3, h / 3, d / 3, r),
+    );
+    const first = vertices.length / 3;
+    const { position, normal } = g.attributes;
+    const n = first / position.count;
+    const jitter = (a: number) => Math.sin((n + 1) * a);
+    const pixel = idea[n % idea.length];
+    const depth = Math.floor(n / idea.length);
+    const sx = pixel.x,
+      sy = pixel.y,
+      sz = (1 - depth) * 0.43;
+    const size = depth < 3 ? 0.41 : 0;
+    const light = pixel.c === "o" ? peach : pixel.c === "g" ? green : 0xffdf85;
+    for (let i = 0; i < position.count; i++) {
+      vertices.push(position.getX(i), position.getY(i), position.getZ(i));
+      normals.push(normal.getX(i), normal.getY(i), normal.getZ(i));
+      pivots.push(x, y, z, layer);
+      starts.push(sx, sy, sz, 0.5 + 0.5 * jitter(3.121));
+      initial.push(
+        size / w,
+        size / h,
+        size / d,
+        (light >> 16) / 255,
+        ((light >> 8) & 255) / 255,
+        (light & 255) / 255,
+      );
+      finishes.push(tint >> 16, (tint >> 8) & 255, tint & 255);
+    }
+    for (let i = 0; i < (g.index?.count ?? position.count); i++)
+      indices.push(first + (g.index?.getX(i) ?? i));
+    g.dispose();
+  }
+  // A grid of solder mask islands, copper traces and a central processor.
+  for (let i = -6; i <= 6; i++)
+    for (let j = -4; j <= 4; j++) {
+      if (Math.abs(i) === 6 && Math.abs(j) === 4) continue;
+      piece(
+        i * 0.48,
+        0,
+        j * 0.48,
+        0.47,
+        0.34,
+        0.47,
+        (i + j) % 3 ? green : 0x219876,
+      );
+    }
+  for (const sign of [-1, 1]) {
+    for (let j = -3; j <= 3; j++) {
+      piece(sign * 1.77, 0.193, j * 0.39, 1.5, 0.038, 0.056, sage);
+      piece(sign * 1.16, 0.26, j * 0.275, 0.32, 0.16, 0.11, gold);
+      piece(sign * 2.58, 0.26, j * 0.39, 0.24, 0.17, 0.235, peach);
+    }
+    for (let i = -3; i <= 3; i++) {
+      piece(i * 0.275, 0.26, sign * 1.04, 0.11, 0.16, 0.36, gold);
+      piece(i * 0.275, 0.2, sign * 1.48, 0.056, 0.045, 0.67, sage);
+    }
+    for (let i = -1; i <= 1; i++)
+      piece(i * 0.53, 0.31, sign * 1.84, 0.42, 0.25, 0.3, ivory);
+  }
+  piece(0, 0.42, 0, 2.1, 0.48, 1.86, dark, 0.13);
+  for (let i = -2; i <= 2; i++)
+    piece(0, 0.675, i * 0.16, 0.89 - 0.14 * Math.abs(i), 0.04, 0.08, sage);
+  piece(-0.79, 0.68, 0.68, 0.14, 0.05, 0.14, peach);
+  // The scanning arch moves across the board along its long axis.
+  layer = 2;
+  for (const sign of [-1, 1]) {
+    for (let j = -3; j <= 3; j++)
+      piece(0, j * 0.46, sign * 2.57, 0.34, 0.44, 0.4, j === 0 ? peach : dark);
+    piece(0, -1.67, sign * 2.57, 0.84, 0.18, 0.75, dark);
+  }
+  for (let i = -6; i <= 6; i++)
+    piece(0, 1.8, i * 0.417, 0.38, 0.38, 0.4, Math.abs(i) === 6 ? peach : sage);
+  piece(0, 1.54, 0, 0.13, 0.12, 4.72, 0xc4ff81);
+  piece(0, 0.76, 0, 0.055, 0.075, 4.3, 0xffb478);
+  // The two halves of a fictional desktop indicator close around the PCB.
+  layer = 1;
+  piece(0, -0.59, 0, 6.86, 0.7, 4.98, sage, 0.26);
+  piece(0, -0.98, 0, 6.4, 0.17, 4.55, dark);
+  for (const sign of [-1, 1]) {
+    piece(sign * 3.27, 0.24, 0, 0.32, 1.1, 4.86, sage, 0.14);
+    piece(0, 0.24, sign * 2.33, 6.4, 1.1, 0.32, sage, 0.14);
+  }
+  piece(0, 0.95, 0, 6.86, 0.58, 4.98, ivory, 0.25);
+  piece(-0.44, 1.26, 0, 4.32, 0.17, 3.08, dark, 0.16);
+  for (const x of [-1.28, 0.4])
+    for (let j = -1; j <= 1; j++)
+      piece(x, 1.38, j * 0.29, 0.35, 0.1, 0.275, 0xafffc2);
+  for (let j = -1; j <= 1; j++)
+    piece(
+      -0.44 + j * 0.22,
+      1.38,
+      0.76 - 0.12 * Math.abs(j),
+      0.2,
+      0.1,
+      0.19,
+      sage,
+    );
+  piece(2.45, 1.34, -0.92, 0.69, 0.28, 0.69, peach, 0.13);
+  for (let i = 0; i < 4; i++)
+    piece(2.45, 1.26, 0.21 + i * 0.31, 0.75, 0.07, 0.11, green);
+  for (let i = -2; i <= 2; i++)
+    piece(i * 0.38, 0.18, 2.5, 0.22, 0.26, 0.065, i === 0 ? peach : dark);
+  const geo = new T.BufferGeometry();
+  geo.setIndex(indices);
+  for (const [key, data, size] of [
+    ["position", vertices, 3],
+    ["normal", normals, 3],
+    ["pivot", pivots, 4],
+    ["startBit", starts, 4],
+  ] as const)
+    geo.setAttribute(key, new T.Float32BufferAttribute(data, size));
+  geo.setAttribute("finish", new T.Uint8BufferAttribute(finishes, 3, true));
+  const initialBuffer = new T.InterleavedBuffer(new Float32Array(initial), 6);
+  geo.setAttribute(
+    "bitSize",
+    new T.InterleavedBufferAttribute(initialBuffer, 3, 0),
+  );
+  geo.setAttribute(
+    "bitColor",
+    new T.InterleavedBufferAttribute(initialBuffer, 3, 3),
+  );
+  const mat = new T.MeshBasicNodeMaterial(),
+    progress = uniform(0),
+    night = uniform(0);
+  const pivot = attribute("pivot", "vec4"),
+    seed = attribute("startBit", "vec4");
+  const assemble = smoothstep(0, 0.57, progress.sub(seed.w.mul(0.26)));
+  const scan = smoothstep(0.7, 1.34, progress);
+  const gate = smoothstep(0.63, 0.83, progress).mul(
+    smoothstep(1.26, 1.44, progress).oneMinus(),
+  );
+  const fit = smoothstep(1.32, 1.97, progress);
+  const close = smoothstep(1.27, 1.59, progress);
+  const shell = pivot.w.equal(1),
+    arch = pivot.w.equal(2);
+  const shift = shell.select(
+    vec3(0, fit.oneMinus().mul(pivot.y.lessThan(0).select(-2.35, 2.35)), 0),
+    vec3(scan.mul(7.1).sub(3.55), 0, 0),
+  );
+  const target = pivot.xyz
+    .add(shift)
+    .add(positionLocal.mul(arch.select(gate, close)));
+  const bit = seed.xyz
+    .mul(assemble.oneMinus())
+    .add(pivot.xyz.mul(assemble))
+    .add(
+      positionLocal.mul(
+        attribute("bitSize", "vec3").mul(assemble.oneMinus()).add(assemble),
+      ),
+    );
+  mat.positionNode = pivot.w.equal(0).select(bit, target);
+  const key = normalView.dot(vec3(-0.42, 0.78, 0.45)).max(0);
+  const finish = attribute("finish", "vec3");
+  const lit = finish
+    .mul(assemble)
+    .add(attribute("bitColor", "vec3").mul(assemble.oneMinus()))
+    .mul(key.mul(0.53).add(0.53))
+    .add(normalView.z.oneMinus().pow(4).mul(0.095));
+  mat.colorNode = lit
+    .mul(night.mul(-0.19).add(1))
+    .add(vec3(0.01, 0.085, 0.032).mul(night));
+  const mesh = new T.Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  return {
+    mesh,
+    update(f: Frame) {
+      progress.value = f.progress ?? 0;
+      night.value = f.light ? 0 : 1;
+      const built = Math.min(1, progress.value / 0.84);
+      const scanAngle = Math.max(0, 1 - Math.abs(progress.value - 1) * 1.5);
+      mesh.rotation.set(
+        f.pitch - 0.37 + 0.53 * built,
+        f.yaw + 0.35 - 0.48 * scanAngle,
+        0,
+        "XYZ",
+      );
+    },
+    dispose() {
+      geo.dispose();
+      mat.dispose();
+    },
+  };
+}

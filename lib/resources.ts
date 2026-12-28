@@ -270,15 +270,9 @@ for (const [i, title] of types.entries()) {
     });
 }
 export const pipeline = [
-  ["Bits", "Review circuit code, firmware and parametric CAD in one change."],
-  [
-    "DFM Gate",
-    "Run electrical and layout checks. Compare the board outline and mounting holes with the case drawing.",
-  ],
-  [
-    "Atoms",
-    "Export the copper layers, drill files and parts list. Assemble one unit and check the fit before a larger run.",
-  ],
+ ["Bits","Draw the connections in a schematic. Place the parts on a circuit board, then route copper traces between their pads. Each digital block now has a physical position."],
+ ["DFM Gate","Design for manufacturing checks the layout against the factory’s limits. Find traces that are too thin, gaps that are too narrow and drill holes too close to an edge. Fix violations before export."],
+ ["Atoms","Send the board layers, drill files, parts list and placement data to the fabricator and assembler. Fit the first board into its case, power it up and test each control before making a batch."],
 ];
 const deeper: Record<string, string> = {
   gerbers:
