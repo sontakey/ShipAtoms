@@ -15,10 +15,16 @@ export default function Page() {
         art="featured-software"
         summary={metadata.description}
         details={
-          <div className="actions">
-            <a href="https://docs.solidcraft.io/"><Icon kind="docs" />Documentation</a>
-            <a href="https://solidcraft.io/"><Icon kind="website" />Website</a>
-            <a href="https://github.com/tangency-labs/solidcraft"><Icon kind="github" />GitHub</a>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
+            <a className="btn" style={{ flex: "1 1 230px", gap: 8 }} href="https://docs.solidcraft.io/">
+              <Icon kind="docs" />Documentation
+            </a>
+            <a className="btn" style={{ flex: "1 1 140px", gap: 8 }} href="https://solidcraft.io/">
+              <Icon kind="website" />Website
+            </a>
+            <a className="btn" style={{ flex: "1 1 140px", gap: 8 }} href="https://github.com/tangency-labs/solidcraft">
+              <Icon kind="github" />GitHub
+            </a>
           </div>
         }
       >
@@ -57,7 +63,7 @@ export default function Page() {
           These example dimensions leave room to experiment. Measure your board
           and connectors before choosing the final clearances.
         </p>
-        <Table grouped stackOnMobile headers={["Step", "What to do", "What to check"]} rows={[
+        <Table stackOnMobile headers={["Step", "What to do", "What to check"]} rows={[
           ["1. Sketch", "Draw two centered rectangles for the outer rim and inner opening.", "Keep the long edges horizontal and the short edges vertical."],
           ["2. Constrain", "Set the opening to 60 mm long and name its 40 mm width insideWidth. Constrain the gap to 2 mm on each side.", "The outside measures 64 by 44 mm."],
           ["3. Extrude", "Extrude both regions together by 2 mm for the floor. Extrude the rim another 12 mm for the walls.", "The tray is 14 mm tall with a solid base."],
