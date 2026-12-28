@@ -820,3 +820,9 @@ html[data-theme] .calculator .fabrows .caution,
     color: var(--green);
   }
 }
+#pipeline .assemblyCaption {
+  min-height: 5em;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font: 500 14px/1.55 var(--mono);
+}

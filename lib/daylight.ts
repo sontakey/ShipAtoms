@@ -173,23 +173,45 @@ export function daylight(pipeline: boolean) {
       box(i * 0.24, 0.11, 0, 0.114, 0.19, 4.42, white, 1, 0.05);
   }
   stage = 2;
-  for (let i = -1; i <= 1; i++)
-    for (let j = -1; j <= 1; j++)
-      for (let k = -1; k <= 1; k++) {
-        const x = i * 2.25,
-          y = j * 2.05,
-          z = k * 2.25;
-        part(
-          new T.SphereGeometry(0.565, 32, 20),
-          x,
+  if (pipeline) {
+    // A pixel aperture in three planes previews the opening in the case.
+    for (let x = -3; x <= 3; x++)
+      for (let z = -3; z <= 3; z++) {
+        const ring = Math.max(Math.abs(x), Math.abs(z));
+        if (ring === 1) continue;
+        const y = ring === 0 ? 1.45 : ring === 2 ? 0.54 : -0.56;
+        box(
+          x * 0.82,
           y,
-          z,
-          (i + j + k) % 2 === 0 ? green : white,
+          z * 0.82,
+          0.76,
+          0.72,
+          0.76,
+          ring === 0 ? 0xffa16d : ring === 2 ? 0x219762 : 0xa9d8bd,
+          0,
+          0.095,
         );
-        if (i < 1) box(x + 1.125, y, z, 2.25, 0.102, 0.102, silver);
-        if (j < 1) post(x, y + 1.025, z, 0.062, 2.05, silver);
-        if (k < 1) box(x, y, z + 1.125, 0.102, 0.102, 2.25, silver);
+        if (ring === 3 && Math.abs(x) === 3 && Math.abs(z) === 3)
+          box(x * 0.82, 0.57, z * 0.82, 0.28, 0.28, 0.28, 0xffba89, 0, 0.045);
       }
+  } else
+    for (let i = -1; i <= 1; i++)
+      for (let j = -1; j <= 1; j++)
+        for (let k = -1; k <= 1; k++) {
+          const x = i * 2.25,
+            y = j * 2.05,
+            z = k * 2.25;
+          part(
+            new T.SphereGeometry(0.565, 32, 20),
+            x,
+            y,
+            z,
+            (i + j + k) % 2 === 0 ? green : white,
+          );
+          if (i < 1) box(x + 1.125, y, z, 2.25, 0.102, 0.102, silver);
+          if (j < 1) post(x, y + 1.025, z, 0.062, 2.05, silver);
+          if (k < 1) box(x, y, z + 1.125, 0.102, 0.102, 2.25, silver);
+        }
   if (!pipeline) {
     stage = 3;
     for (let i = -1; i <= 1; i++) {

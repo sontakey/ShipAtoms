@@ -273,11 +273,11 @@ export const pipeline = [
   ["Bits", "Review circuit code, firmware and parametric CAD in one change."],
   [
     "DFM Gate",
-    "Run ERC and DRC. Check fits, package sizes and stock for each MPN.",
+    "Run electrical and layout checks. Compare the board outline and mounting holes with the case drawing.",
   ],
   [
     "Atoms",
-    "Export Gerbers and drills, BOM and CPL, STEP or STL. Approve the exact order by hand.",
+    "Export the copper layers, drill files and parts list. Assemble one unit and check the fit before a larger run.",
   ],
 ];
 const deeper: Record<string, string> = {
