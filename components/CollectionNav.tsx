@@ -3,6 +3,7 @@ import { hubs } from "@/lib/filters";
 import { SectionNav } from "./PageKit";
 
 const shortNames: Record<string, string> = {
+  "ai-drones-rovers": "Drones & rovers",
   "ai-smart-home": "Smart home",
   stackchan: "StackChan",
   microduck: "Microduck",

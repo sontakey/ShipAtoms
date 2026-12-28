@@ -38,7 +38,8 @@ export default async function Collection({ params }: Props) {
     <div className={"wrap unified illustrated " + artwork.category} data-category={slug}>
       <Breadcrumb parent={["/collections", "All collections"]}>{h.name}</Breadcrumb>
       <PageHero art={collectionArt(category.slug)} summary={h.summary}>
-        {slug === "ai-smart-home" ? <>AI Home Automation &amp; Local <span className={artwork.keep}>Smart-Home</span> Hardware</> : h.name}
+        {slug === "ai-smart-home" ? <>AI Home Automation &amp; Local <span className={artwork.keep}>Smart-Home</span> Hardware</> :
+          slug === "ai-drones-rovers" ? <><span className={artwork.keep}>Open-Source</span> AI Drones &amp; Autonomous Rovers</> : h.name}
       </PageHero>
       <AiCategoryCollection current={slug} firstBuild={category.firstBuild} steps={category.steps} rows={aiProjects[category.slug]} related={category.related} />
     </div>

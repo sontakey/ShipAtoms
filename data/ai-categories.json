@@ -1532,7 +1532,7 @@
         "/collections/voice-assistants",
         "/projects/dscripka--openwakeword"
       ],
-      "image": "/products/raspberry-pi-5.webp",
+      "image": "/ai-categories/home-pi5.webp",
       "imageAlt": "Raspberry Pi 5 as an example Linux host",
       "imageSource": "/products/raspberry-pi-5.webp",
       "logo": "/ai-categories/home-rhasspy-mark.webp",
@@ -1565,6 +1565,350 @@
       "logoSource": "https://raw.githubusercontent.com/OHF-Voice/apps/HEAD/speech-to-phrase/icon.png",
       "relatedRepos": [
         "esphome/home-assistant-voice-pe"
+      ]
+    }
+  ],
+  "ai-drones-rovers": [
+    {
+      "repo": "PX4/PX4-Autopilot",
+      "name": "PX4 Autopilot",
+      "track": "Flight",
+      "platform": "Pixhawk 6C",
+      "summary": "PX4 keeps a drone level and tracks its position. Try a virtual X500 on a computer before considering a Holybro X500 V2 with a Pixhawk 6C. A depth camera alone cannot choose a safe path.",
+      "start": "With the PX4 development environment installed, run make px4_sitl gz_x500. Find the simulated vehicle in QGroundControl.",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "https://github.com/PX4/PX4-Autopilot/blob/main/LICENSE",
+      "maturity": "Production",
+      "beginner": true,
+      "stars": 13351,
+      "updated": "2026-12-27",
+      "links": [
+        "/discoveries/px4--px4-autopilot"
+      ],
+      "image": "/card-media/air-x500.webp",
+      "imageAlt": "Holybro X500 V2 development kit",
+      "imageSource": "https://cdn.shopify.com/s/files/1/0604/5905/7341/files/30188-1.jpg?v=1797411662",
+      "logo": "/ai-categories/air-px4-autopilot-logo.webp",
+      "logoSource": "https://github.com/PX4.png",
+      "relatedRepos": [
+        "mavlink/qgroundcontrol",
+        "ArduPilot/ardupilot"
+      ]
+    },
+    {
+      "repo": "ArduPilot/ardupilot",
+      "name": "ArduPilot",
+      "track": "Flight",
+      "platform": "Pixhawk 6C",
+      "summary": "The same autopilot family supports aircraft and ground vehicles. A Pixhawk 6C can run Copter or Rover, but each needs its own firmware and vehicle setup.",
+      "start": "Run sim_vehicle.py from ArduRover with the console and map enabled. Compare the heading in MAVProxy with the arrow on the map.",
+      "license": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/ArduPilot/ardupilot/blob/master/COPYING.txt",
+      "maturity": "Production",
+      "beginner": false,
+      "stars": 16679,
+      "updated": "2026-12-27",
+      "links": [
+        "/discoveries/ardupilot--ardupilot"
+      ],
+      "image": "/ai-categories/air-pixhawk.webp",
+      "imageAlt": "Holybro Pixhawk 6C flight controller",
+      "imageSource": "https://raw.githubusercontent.com/ArduPilot/ardupilot_wiki/HEAD/images/holybro-pixhawk6/Pixhawk6C.png",
+      "logo": "/ai-categories/air-ardupilot-logo.webp",
+      "logoSource": "https://raw.githubusercontent.com/ArduPilot/ardupilot_wiki/HEAD/images/ardupilot_logo.png",
+      "relatedRepos": [
+        "PX4/PX4-Autopilot",
+        "mavlink/qgroundcontrol"
+      ]
+    },
+    {
+      "repo": "mavlink/qgroundcontrol",
+      "name": "QGroundControl",
+      "track": "Flight",
+      "platform": "Laptop",
+      "summary": "Watch a MAVLink autopilot report its position and battery state on a laptop. The ground station displays the plan while the flight controller runs it. The Apache option requires commercial Qt.",
+      "start": "Connect to a PX4 simulation. Switch between Fly and Plan and compare the current location with a proposed route without uploading it.",
+      "license": "Apache-2.0 OR GPL-3.0",
+      "licenseUrl": "https://github.com/mavlink/qgroundcontrol/blob/master/.github/COPYING.md",
+      "maturity": "Production",
+      "beginner": true,
+      "stars": 5230,
+      "updated": "2026-12-28",
+      "links": [
+        "/discoveries/px4--px4-autopilot"
+      ],
+      "image": "/ai-categories/air-qgc.webp",
+      "imageAlt": "QGroundControl Plan view",
+      "imageSource": "https://raw.githubusercontent.com/mavlink/qgroundcontrol/HEAD/docs/assets/plan/plan_view_overview.png",
+      "logo": "/ai-categories/air-qgroundcontrol-logo.webp",
+      "logoSource": "https://github.com/mavlink.png",
+      "relatedRepos": [
+        "PX4/PX4-Autopilot",
+        "ArduPilot/ardupilot"
+      ]
+    },
+    {
+      "repo": "pulp-platform/pulp-dronet",
+      "name": "PULP-DroNet",
+      "track": "Flight",
+      "platform": "Crazyflie AI-deck",
+      "summary": "A tiny neural network estimates steering and collision risk from camera frames on the GAP8 chip of a Crazyflie AI-deck. It can miss unfamiliar obstacles. The dataset has separate noncommercial terms.",
+      "start": "Use the v3 testing script with the supplied model on held-out images. Inspect frames where the network missed an obstacle before trying the deck.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/pulp-platform/pulp-dronet/blob/master/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 635,
+      "updated": "2025-07-03",
+      "links": [
+        "/physical-ai/crazyflie-2-1",
+        "/discoveries/bitcraze--crazyflie-firmware",
+        "/collections/edge-ai-vision"
+      ],
+      "image": "/ai-categories/air-gap8.webp",
+      "imageAlt": "Bitcraze AI-deck camera and GAP8 module",
+      "imageSource": "https://raw.githubusercontent.com/bitcraze/bitcraze-website/HEAD/src/images/products/ai-deck-side-585px.jpg",
+      "logo": "/ai-categories/air-pulp-dronet-logo.webp",
+      "logoSource": "https://github.com/pulp-platform.png",
+      "relatedRepos": [
+        "NVIDIA-AI-IOT/jetbot"
+      ]
+    },
+    {
+      "repo": "betaflight/betaflight",
+      "name": "Betaflight",
+      "track": "Flight",
+      "platform": "SpeedyBee F405 AIO",
+      "summary": "Explore the control loop underneath a piloted quad. Betaflight stabilizes the aircraft without learning a route. Blackbox logs need supported storage on the controller.",
+      "start": "Remove all propellers. Connect over USB and gently tilt the board. Check that the model in the configurator tilts the same way.",
+      "license": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/betaflight/betaflight/blob/master/LICENSE",
+      "maturity": "Production",
+      "beginner": false,
+      "stars": 11977,
+      "updated": "2026-12-28",
+      "links": [
+        "/discoveries/betaflight--betaflight"
+      ],
+      "image": "/ai-categories/air-betaflight.webp",
+      "imageAlt": "SpeedyBee F405 AIO flight controller",
+      "imageSource": "https://cdn11.bigcommerce.com/s-fhxxhuiq8q/images/stencil/1280x1280/products/259/1539/sb_f405-aio-12__23895.1728456497.jpg?c=2",
+      "logo": "/ai-categories/air-betaflight-logo.webp",
+      "logoSource": "https://github.com/betaflight.png",
+      "relatedRepos": [
+        "iNavFlight/inav"
+      ]
+    },
+    {
+      "repo": "iNavFlight/inav",
+      "name": "INAV",
+      "track": "Flight",
+      "platform": "GPS flight controller",
+      "summary": "INAV adds position hold and waypoint navigation to supported flight controllers. A GPS fix tells the aircraft where it is but reveals nothing about obstacles ahead.",
+      "start": "Check the exact board target and GPS protocol against your release. With propellers removed, inspect satellite count and fix status in the configurator.",
+      "license": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/iNavFlight/inav/blob/maintenance-10.x/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 4386,
+      "updated": "2026-12-27",
+      "links": [
+        "/discoveries/betaflight--betaflight"
+      ],
+      "image": "/ai-categories/air-inav.webp",
+      "imageAlt": "Omnibus F4 Pro board detail from the INAV GPS wiring guide",
+      "imageSource": "https://raw.githubusercontent.com/iNavFlight/inav/HEAD/docs/assets/images/omnibusf4pro_gps_setup.png",
+      "logo": "/ai-categories/air-inav-logo.webp",
+      "logoSource": "https://github.com/iNavFlight.png",
+      "relatedRepos": [
+        "betaflight/betaflight",
+        "ArduPilot/ardupilot"
+      ]
+    },
+    {
+      "repo": "autorope/donkeycar",
+      "name": "Donkey Car",
+      "track": "Driving",
+      "platform": "Raspberry Pi 5",
+      "summary": "Teach a camera-equipped RC car to steer by recording your own laps. A Pi 5 can run the car, but a model that memorizes one track may drift when the lighting changes.",
+      "start": "Start in the Donkey simulator. Record several laps and keep a whole lap out of training to check steering errors on unseen frames.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/autorope/donkeycar/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 3569,
+      "updated": "2026-12-17",
+      "links": [
+        "/products/raspberry-pi-5"
+      ],
+      "image": "/ai-categories/air-donkey.webp",
+      "imageAlt": "Camera-equipped Donkey Car",
+      "imageSource": "https://raw.githubusercontent.com/autorope/donkeydocs/HEAD/docs/assets/build_hardware/donkey2.png",
+      "logo": "/ai-categories/air-donkeycar-logo.webp",
+      "logoSource": "https://github.com/autorope.png",
+      "relatedRepos": [
+        "f1tenth/f1tenth_system",
+        "NVIDIA-AI-IOT/jetbot"
+      ]
+    },
+    {
+      "repo": "f1tenth/f1tenth_system",
+      "name": "F1TENTH System",
+      "track": "Driving",
+      "platform": "Jetson",
+      "summary": "Connect a Jetson, lidar and VESC motor controller on a tenth-scale car. The ROS 2 stack brings up sensors and controls. You still need a planner to choose a path.",
+      "start": "With the wheels lifted, launch bringup and inspect the laser scan. Check that releasing the manual control button stops wheel motion.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/f1tenth/f1tenth_system/blob/jazzy-devel/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 132,
+      "updated": "2026-09-11",
+      "links": [
+        "/physical-ai/f1tenth-system"
+      ],
+      "image": "/ai-categories/air-f1tenth.webp",
+      "imageAlt": "Assembled F1TENTH car",
+      "imageSource": "https://raw.githubusercontent.com/f1tenth/f1tenth_doc/HEAD/getting_started/build_car_3d/img/car_complete.jpg",
+      "logo": "/ai-categories/air-f1tenth-system-logo.webp",
+      "logoSource": "https://github.com/f1tenth.png",
+      "relatedRepos": [
+        "autorope/donkeycar",
+        "ros-navigation/navigation2"
+      ]
+    },
+    {
+      "repo": "NVIDIA-AI-IOT/jetbot",
+      "name": "JetBot",
+      "track": "Perception",
+      "platform": "Jetson Nano",
+      "summary": "Teach a small rover to label the view ahead as free or blocked. The original notebooks target the Jetson Nano and a camera. The label gives no stopping distance.",
+      "start": "Leave the motors off. Collect both classes in the collision avoidance notebook, then test the classifier with a new object in the same room.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/LICENSE.md",
+      "maturity": "Experimental",
+      "beginner": true,
+      "stars": 3351,
+      "updated": "2026-06-30",
+      "links": [
+        "/collections/edge-ai-vision"
+      ],
+      "image": "/ai-categories/air-jetbot.webp",
+      "imageAlt": "NVIDIA JetBot rover illustration",
+      "imageSource": "https://raw.githubusercontent.com/NVIDIA-AI-IOT/jetbot/HEAD/docs/images/jetbot_800x630.png",
+      "logo": "/ai-categories/air-jetbot-logo.webp",
+      "logoSource": "https://github.com/NVIDIA-AI-IOT.png",
+      "relatedRepos": [
+        "pulp-platform/pulp-dronet",
+        "autorope/donkeycar"
+      ]
+    },
+    {
+      "repo": "ros-navigation/navigation2",
+      "name": "Nav2",
+      "track": "Navigation",
+      "platform": "TurtleBot3",
+      "summary": "Nav2 plans a route and sends velocity commands to a ROS 2 rover such as the TurtleBot3. Incorrect wheel odometry can shift the estimated position even on a good map.",
+      "start": "Launch the TurtleBot3 simulation and set the initial pose in RViz. Choose a nearby goal and compare the planned line with the path the robot takes.",
+      "license": "LGPL-2.1+, Apache-2.0 or BSD-3-Clause by package",
+      "licenseUrl": "https://github.com/ros-navigation/navigation2/blob/main/LICENSE",
+      "maturity": "Production",
+      "beginner": false,
+      "stars": 5270,
+      "updated": "2026-12-23",
+      "links": [
+        "/discoveries/ros-navigation--navigation2",
+        "/physical-ai/turtlebot3"
+      ],
+      "image": "/ai-categories/air-nav2.webp",
+      "imageAlt": "ROBOTIS TurtleBot3 Waffle Pi",
+      "imageSource": "https://emanual.robotis.com/assets/images/platform/turtlebot3/overview/overview/turtlebot3_with_logo.png",
+      "logo": "/ai-categories/air-navigation2-logo.webp",
+      "logoSource": "https://github.com/ros-navigation.png",
+      "relatedRepos": [
+        "f1tenth/f1tenth_system",
+        "NVIDIA-ISAAC-ROS/isaac_ros_nvblox"
+      ]
+    },
+    {
+      "repo": "luxonis/depthai-ros",
+      "name": "DepthAI ROS",
+      "track": "Perception",
+      "platform": "OAK-D",
+      "summary": "Turn two camera views from an OAK-D into a cloud of 3D points for a rover. Blank walls can leave gaps in stereo depth. The driver supplies measurements, leaving route selection to a planner.",
+      "start": "Run pointcloud.launch.py with the camera on a desk. Compare a plain box and a patterned one at the same distance in RViz.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/luxonis/depthai-ros/blob/develop/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 364,
+      "updated": "2026-12-09",
+      "links": [
+        "/physical-ai/depthai-core",
+        "/collections/edge-ai-vision"
+      ],
+      "image": "/ai-categories/air-oak.webp",
+      "imageAlt": "Luxonis OAK-D Lite development board",
+      "imageSource": "https://raw.githubusercontent.com/luxonis/oak-hardware/HEAD/DM1095_OAK-D-LITE-DEV_DepthAI_USB3C/Images/OAK-D-LITE-DEV_front.jpg",
+      "logo": "/ai-categories/air-depthai-ros-logo.webp",
+      "logoSource": "https://github.com/luxonis.png",
+      "relatedRepos": [
+        "ros-navigation/navigation2",
+        "NVIDIA-ISAAC-ROS/isaac_ros_nvblox"
+      ]
+    },
+    {
+      "repo": "NVIDIA-ISAAC-ROS/isaac_ros_nvblox",
+      "name": "Isaac ROS Nvblox",
+      "track": "Navigation",
+      "platform": "Jetson Orin Nano",
+      "summary": "Combine a depth camera and a position estimate on a Jetson Orin Nano. Nvblox builds a 3D scene and gives Nav2 a flat map of areas to avoid. Pose errors can duplicate walls.",
+      "start": "Replay recorded depth and pose data. Find one chair in the 3D view and check which parts appear as obstacles on the 2D map.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nvblox/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 785,
+      "updated": "2026-12-22",
+      "links": [
+        "/products/nvidia-jetson-orin-nano-super-developer-kit",
+        "/discoveries/nvidia-isaac-ros--isaac_ros_visual_slam"
+      ],
+      "image": "/ai-categories/air-nvblox.webp",
+      "imageAlt": "NVIDIA simulated scene and Nvblox reconstruction",
+      "imageSource": "https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.2/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_sim_nvblox_humans.gif",
+      "logo": "/ai-categories/air-isaac-ros-nvblox-logo.webp",
+      "logoSource": "https://github.com/NVIDIA-ISAAC-ROS.png",
+      "relatedRepos": [
+        "ros-navigation/navigation2",
+        "luxonis/depthai-ros"
+      ]
+    },
+    {
+      "repo": "waveshareteam/ugv_rpi",
+      "name": "Waveshare UGV",
+      "track": "Driving",
+      "platform": "Raspberry Pi",
+      "summary": "A Raspberry Pi watches the camera for a line while an ESP32 controls the wheels over a serial link. Shadows can look like track markings, so test the camera before enabling motion.",
+      "start": "Choose the chassis in config.yaml. Support the rover off the ground and move a strip of tape across the camera view to check the steering response.",
+      "license": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/waveshareteam/ugv_rpi/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 155,
+      "updated": "2026-09-02",
+      "links": [
+        "/projects/waveshareteam--ugv_rpi",
+        "/collections/edge-ai-vision"
+      ],
+      "image": "/ai-categories/air-waveshare.webp",
+      "imageAlt": "Waveshare UGV Rover with pan and tilt camera",
+      "imageSource": "https://raw.githubusercontent.com/waveshareteam/ugv_rpi/HEAD/media/UGV-Rover-details-23.jpg",
+      "logo": "/ai-categories/air-ugv-rpi-logo.webp",
+      "logoSource": "https://github.com/waveshareteam.png",
+      "relatedRepos": [
+        "autorope/donkeycar",
+        "NVIDIA-AI-IOT/jetbot"
       ]
     }
   ]

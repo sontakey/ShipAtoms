@@ -283,12 +283,17 @@ for (const entry of physical) {
   }
 }
 // Give existing catalog records a topic without creating duplicate project pages.
-const homeLinks = new Set(aiProjects["ai-smart-home"].flatMap(p => p.links));
-labels.topic["ai-smart-home"] = "AI smart home";
-for (const row of rows) {
-  if (!homeLinks.has(row.href)) continue;
-  row.topic.push("ai-smart-home");
-  row.terms += norm("AI smart home automation Home Assistant");
+for (const [slug, title, terms] of [
+  ["ai-smart-home", "AI smart home", "automation Home Assistant"],
+  ["ai-drones-rovers", "AI drones & rovers", "autonomous navigation flight"],
+] as const) {
+  const links = new Set(aiProjects[slug].flatMap(p => p.links));
+  labels.topic[slug] = title;
+  for (const row of rows) {
+    if (!links.has(row.href)) continue;
+    row.topic.push(slug);
+    row.terms += norm(title + " " + terms);
+  }
 }
 export const items = rows.sort((a, b) => b.score - a.score);
 const graph = new Map(items.map((x) => [x.href, new Set<string>()]));

@@ -1,4 +1,5 @@
 const titles: Record<string, string> = {
+  "/collections/ai-drones-rovers": "Open-source AI drones and autonomous rovers",
   "/collections/ai-smart-home": "AI home automation and local smart-home hardware",
   "/build-logs/microduck-kinematics": "Testing Microduck’s feet and camera in 64 poses",
   "/products/adafruit-memento-python-programmable-diy-camera": "Adafruit MEMENTO programmable Python camera",

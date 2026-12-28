@@ -47,6 +47,24 @@ export const aiCategories = [
     ],
   },
   {
+    slug: "ai-drones-rovers",
+    name: "Open-Source AI Drones & Autonomous Rovers",
+    summary:
+      "Learn how a robot senses obstacles, picks a path and controls its motors. Start with a simulated PX4 drone on your computer.",
+    firstBuild: "Inspect a virtual drone",
+    steps: [
+      "Install the PX4 development environment with Gazebo and open the PX4-Autopilot folder.",
+      "Run make px4_sitl gz_x500. Open QGroundControl and check the simulated position on the map.",
+      "Stop the simulation and run make px4_sitl gz_x500_depth to add a depth camera.",
+      "Place a box in front of the camera in Gazebo. Move it closer and compare the depth images. Detecting the box is only the first step toward avoiding it.",
+    ],
+    related: [
+      ["/physical-ai", "Physical AI"],
+      ["/collections/edge-ai-vision", "Edge AI vision"],
+      ["/catalog?topic=ai-drones-rovers#atlas", "Project map"],
+    ],
+  },
+  {
     slug: "ai-smart-home",
     firstBuild: "Control a lamp by voice",
     steps: [

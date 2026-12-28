@@ -46,6 +46,7 @@ export default function Hub() {
         Physical AI
       </PageHero>
       <SectionNav label="Physical AI">
+        <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>
         <a href="/pcb-tools">PCB tools</a>
         <a href="/software/solidcraft">CAD</a>
         <a href="/additive-manufacturing">3D printing</a>

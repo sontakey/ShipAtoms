@@ -1,3 +1,4 @@
+import { droneLinks } from "@/lib/drone-links";
 import { ActionLink } from "@/components/ShellKit";
 import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
 import { media, ResourceMedia } from "../Media";
@@ -126,6 +127,7 @@ export default async function Guide({ params }: Props) {
         {x.name}
       </PageHero>
       <SectionNav label="Build resources">
+        {droneLinks.has(x.href) && <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>}
         <a href="#start">Getting started</a>
         <a href={x.source}>Official reference</a>
         <a href={learn}>Beginner path</a>

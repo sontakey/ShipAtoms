@@ -20,6 +20,7 @@ const collectionLabels: Record<string, string> = {
   "/collections/esp32-s3": "ESP32-S3",
 };
 const labels: Record<string, string> = {
+  "physical-ai": "Robot guide",
   products: "Board",
   software: "Software",
   projects: "Project",

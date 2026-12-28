@@ -34,21 +34,27 @@
   }
 }
 
-main .category[data-category="ai-smart-home"] :global(.page-hero .hero-identity h1) {
+main .category:is([data-category="ai-smart-home"], [data-category="ai-drones-rovers"]) :global(.page-hero .hero-identity h1) {
   text-wrap: balance;
   font-size: clamp(30px, 3.6vw, 52px);
   line-height: 1.08;
 }
 .keep { white-space: nowrap; }
 @media (max-width: 760px) {
-  main .category[data-category="ai-smart-home"] :global(.page-hero .hero-identity) {
+  main .category:is([data-category="ai-smart-home"], [data-category="ai-drones-rovers"]) :global(.page-hero .hero-identity) {
     padding-right: 18%;
   }
-  main .category[data-category="ai-smart-home"] :global(.page-hero[data-visible])::before {
+  main .category:is([data-category="ai-smart-home"], [data-category="ai-drones-rovers"]) :global(.page-hero[data-visible])::before {
     max-width: 21%;
   }
-  main .category[data-category="ai-smart-home"] :global(.page-hero .hero-identity h1) {
+  main .category:is([data-category="ai-smart-home"], [data-category="ai-drones-rovers"]) :global(.page-hero .hero-identity h1) {
     /* Override the ID-specific mobile browse heading rule for this long title. */
     font-size: clamp(20px, 6.3vw, 32px) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  main .category[data-category="ai-drones-rovers"] :global(.page-hero .hero-identity h1) {
+    font-size: clamp(19px, 5.35vw, 30px) !important;
   }
 }

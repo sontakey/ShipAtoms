@@ -1,3 +1,4 @@
+import { droneLinks } from "@/lib/drone-links";
 import { tinymlLinks } from "@/lib/tinyml-links";
 import { WearableMedia, WearableMark } from "@/components/WearableMedia";
 import media from "@/data/wearable-media.json";
@@ -50,6 +51,7 @@ export default async function Guide({ params }: Props) {
         {g.name}
       </PageHero>
       <SectionNav label="Project resources">
+        {droneLinks.has(href) && <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>}
         {tinymlLinks.has(href) && (
           <a href="/collections/tinyml-sensors">TinyML for Audio &amp; Sensors</a>
         )}
