@@ -1,3 +1,4 @@
+import { voiceBySlug } from "./voice";
 import { products, software } from "./bench";
 import { createHash } from "node:crypto";
 import review from "@/data/catalog-review.json";
@@ -24,7 +25,7 @@ export const fields = {
 const checked = new Map(Object.entries(review));
 export const rows = projects.flatMap((p) => {
   const s = sources[p.slug],
-    summary = profiles[p.slug]?.tagline;
+    summary = profiles[p.slug]?.tagline || voiceBySlug.get(p.slug)?.summary;
   if (
     !s ||
     s.repo !== p.repo ||

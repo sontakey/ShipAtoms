@@ -57,6 +57,13 @@ export const hubs = [
     guide: "Compare the design with its original repository before choosing parts.",
   },
   {
+    slug: "voice-assistants",
+    name: "AI Voice Assistants",
+    filter: { topic: "ai-voice-assistants" },
+    summary: "Follow a spoken question from microphone to speaker. Compare ESP32 companions, local voice servers and speech tools by where they process your audio.",
+    guide: "Choose a device and decide which parts of a conversation can leave your network.",
+  },
+  {
     slug: "open-wearables",
     name: "Open-Source Wearables",
     filter: { topic: "open-source-wearables" },

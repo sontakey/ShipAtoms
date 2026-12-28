@@ -13,6 +13,7 @@ const groups = [
       ["PCB viewers and converters", "/pcb-tools"],
       ["Software and firmware", "/software"],
       ["Hardware platforms", "/platforms"],
+      ["AI Voice Assistants", "/collections/voice-assistants"],
       ["Open-Source Wearables", "/collections/open-wearables"],
       ["All projects", "/directory"],
       ["PCBs & boards", "/directory/board"],

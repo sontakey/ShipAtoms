@@ -81,7 +81,7 @@ export function projectCard(p: (typeof projects)[number]): Card {
     href: "/projects/" + p.slug,
     img: board
       ? `/products/${board}.webp`
-      : illustrated || visual[p.slug]?.kind === "fallback"
+      : illustrated || p.category === "AI Voice Assistants" || visual[p.slug]?.kind === "fallback"
         ? `/scenes/${scenes["featured-projects"]}-960.webp`
         : `/projects/${p.slug}.webp`,
     summary: p.summary,

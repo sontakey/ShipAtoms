@@ -1,3 +1,4 @@
+import { VoiceDetails } from "./VoiceDetails";
 import { featured, wearablePath, wearables } from "@/lib/wearables";
 import { visual } from "@/lib/catalog";
 import {Table} from "./Table";
@@ -452,7 +453,7 @@ export function Project({ slug }: { slug: string }) {
   const members = platformsFor(p);
   const platform = members[0];
   const design = featured.find(x => x.slug === slug);
-  const category = design ? wearablePath :
+  const category = p.category === "AI Voice Assistants" ? "/collections/voice-assistants" : design ? wearablePath :
     platform && p.category === platform.name
       ? "/platforms/" + platform.slug
       : p.category_slug
@@ -593,6 +594,7 @@ export function Project({ slug }: { slug: string }) {
           {foreground(card.img) && <Photo priority src={card.img} alt={design ? design.name + " · " + design.credit : p.name + (card.img.startsWith("/products/") ? " board" : " repository preview")} />}
         </Scene>
       </div>
+      <VoiceDetails slug={slug} />
       {design && <section className="study">
         <small><a href={visual[slug].url}>{design.credit}</a> · resized WebP · {slug === "mattt21--torc" ? "CC BY 4.0" : "CC BY-SA 4.0"}</small>
         <SectionHeading>Inside the design</SectionHeading>

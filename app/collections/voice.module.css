@@ -1,0 +1,21 @@
+.directory input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.directory small {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .directory section {
+    transition: transform 160ms ease;
+  }
+  .directory section:hover {
+    transform: translateY(-2px);
+  }
+}

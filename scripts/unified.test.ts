@@ -191,3 +191,20 @@ test("X discoveries resolve once and reuse canonical catalog targets", () => {
     }
   }
 });
+
+import { voiceBySlug, voicePath } from "../lib/voice";
+test("Voice filters, project routes and reviewed source revisions agree", () => {
+  const rows = items.filter(x => match(x, {topic: "ai-voice-assistants"}));
+  assert.equal(rows.length, voiceBySlug.size);
+  assert(pages.some(p => p.href === voicePath));
+  for (const [slug, v] of voiceBySlug) {
+    const href = v.href;
+    assert(rows.some(x => x.href === href), slug);
+    assert(pages.some(p => p.href === href), slug);
+    assert.match(v.revision, /^[a-f0-9]{40}$/);
+    assert(v.readme && v.license && v.devices.length);
+  }
+  const watcher = voiceBySlug.get("raullenchai--esp32-thinks")!;
+  assert.equal(watcher.processing, "Configurable");
+  assert.match(watcher.explanation, /transcription, chat and speech synthesis/);
+});

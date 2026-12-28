@@ -79,8 +79,8 @@ export function Authors({ slug }: { slug?: string }) {
                 </a>
               </div>
               <small>
-                {a.public_repos} public repositories ·{" "}
-                {a.followers.toLocaleString("en-US")} followers
+                {a.public_repos != null && a.public_repos + " public repositories · "}
+                {a.followers != null && a.followers.toLocaleString("en-US") + " followers"}
               </small>
             </div>
           }

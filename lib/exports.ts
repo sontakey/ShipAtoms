@@ -47,6 +47,7 @@ export function digest(full: boolean) {
     "> ShipAtoms is a hardware reference by Sameer Sontakey. It connects code-first electronics and mechanical design to fabrication through project records, calculators and manufacturer specifications.",
     "",
     "## Start here",
+    "- AI voice assistants and speech processing: " + base + "/collections/voice-assistants",
     "- Hardware studio: " + base + "/showcase",
     ...exhibits.map(e => "- " + e.name + " hardware guide: " + base + "/products/" + e.slug),
     "- Read-only MCP (POST JSON-RPC, GET discovery): " + base + "/api/mcp",

@@ -15031,8 +15031,7 @@
     "limited": "",
     "video": null,
     "license": "CERN-OHL-S-2.0 / Apache-2.0 / CC BY 4.0"
-  }
-,
+  },
   "basedhardware--openglass": {
     "features": {
       "Connectivity": [
@@ -15063,5 +15062,7040 @@
     "limited": "",
     "video": null,
     "license": "MIT"
+  },
+  "iamankushpandit--esp_ai": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "iamankushpandit",
+    "org": false,
+    "repo": "iamankushpandit/esp_ai",
+    "sha": "48a2efe33f730a116d06aabc8c9f6823599a6c79",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "Freenove FNK0104B"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The author runs transcription, a language model and speech synthesis on the microcontroller without a network. Expect a smaller vocabulary and model than a hosted assistant.",
+    "video": null,
+    "license": "GPL-3.0-or-later"
+  },
+  "k2-fsa--sherpa-onnx": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "k2-fsa",
+    "org": true,
+    "repo": "k2-fsa/sherpa-onnx",
+    "sha": "3969d3be0c7971488dd62aeacdcf6de4f1abb193",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Downloaded models run on the Pi. These speech tools still need a dialogue engine for conversation.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "joey-zhou--xiaozhi-esp32-server-java": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "joey-zhou",
+    "org": false,
+    "repo": "joey-zhou/xiaozhi-esp32-server-java",
+    "sha": "1836d3ecc5075c39f6dea7c3ae5b56802406a841",
+    "language": "Java",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The gateway runs on your host. Models can run through Ollama or cloud APIs, with speech services configured separately.",
+    "video": null,
+    "license": "MIT"
+  },
+  "mycroftai--mycroft-precise": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "MycroftAI",
+    "org": true,
+    "repo": "MycroftAI/mycroft-precise",
+    "sha": "e1a635e9675047eb86f64ca489a1b941321c489a",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Wake detection runs on the Pi. Later recognition and dialogue are separate choices.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "realdeco--xiaozhi-esphome": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "RealDeco",
+    "org": false,
+    "repo": "RealDeco/xiaozhi-esphome",
+    "sha": "82c8514f2ccfa36e314bcd3747532137bfe9bc34",
+    "language": "Rich Text Format",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XiaoZhi devices",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A Home Assistant host manages the voice pipeline. Its speech provider settings determine whether recordings leave the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "explorerlowi--esp32_ai_llm": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Explorerlowi",
+    "org": false,
+    "repo": "Explorerlowi/ESP32_AI_LLM",
+    "sha": "ccaee17de04111caeeb32dc6aded21f3d790d9c1",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Ollama offers a local model route and Gemini a hosted one. Check recognition and synthesis separately.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "hackers365--xiaozhi-esp32-server-golang": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "hackers365",
+    "org": false,
+    "repo": "hackers365/xiaozhi-esp32-server-golang",
+    "sha": "2f6ddc17d69c94894216016d1f274de72422566c",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The server can connect to Ollama or hosted APIs. Speech processing depends on the selected adapters.",
+    "video": null,
+    "license": "MIT"
+  },
+  "romkabouter--esp32-rhasspy-satellite": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Romkabouter",
+    "org": false,
+    "repo": "Romkabouter/ESP32-Rhasspy-Satellite",
+    "sha": "c7c330aed17cdee75e64d5d8158d03f190363c28",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The Rhasspy host handles the voice pipeline on your network.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "streamcoreai--streamcore-server": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "streamcoreai",
+    "org": true,
+    "repo": "streamcoreai/streamcore-server",
+    "sha": "e549eefea99b74f4662af796c877805524cd78ae",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The host coordinates audio and can use Whisper and Ollama or hosted providers.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "josssphzhou--groki-bot": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "JosssphZhou",
+    "org": false,
+    "repo": "JosssphZhou/groki-bot",
+    "sha": "ae56a0d843afd74740abdb601a29aab0811909bc",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack CoreS3",
+      "StackChan"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Gemini provides the conversation beyond the device trigger.",
+    "video": null,
+    "license": "BSL-1.0"
+  },
+  "second-state--echokit_box": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "second-state",
+    "org": true,
+    "repo": "second-state/echokit_box",
+    "sha": "4484efca885c2ffd01ffb1acdbb5817421583bd8",
+    "language": "Rust",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "EchoKit",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The box requires an EchoKit server. Its provider configuration controls further processing.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "liwuyuee--xiaozhi-esp32-local": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Liwuyuee",
+    "org": false,
+    "repo": "Liwuyuee/xiaozhi-esp32-local",
+    "sha": "7e0f9fd52cedccea43240df7738e7a369c0d0c67",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Local commands work on the chip. Open-ended conversation requires a server.",
+    "video": null,
+    "license": "MIT"
+  },
+  "techtalkies--xiaozhi-for-xiaoesp32s3": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "TechTalkies",
+    "org": false,
+    "repo": "TechTalkies/Xiaozhi-for-XiaoESP32S3",
+    "sha": "42359985ff3992641dd47411b8d5f1f6c9f754f7",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XIAO ESP32S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device provides the face and audio interface to the XiaoZhi service.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "78--xiaozhi-sf32": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "78",
+    "org": false,
+    "repo": "78/xiaozhi-sf32",
+    "sha": "1d3ef641ace47fae68227e9173647fd5db01f6f5",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "SF32LB52 DevKit"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board connects over the internet to a XiaoZhi server for spoken replies.",
+    "video": null,
+    "license": "MIT"
+  },
+  "pham-tuan-binh--wheatley-ai": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "pham-tuan-binh",
+    "org": false,
+    "repo": "pham-tuan-binh/wheatley-ai",
+    "sha": "28200780fc81c855b4fc9ec90463f872556619ba",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The separate agent uses hosted OpenAI and ElevenLabs services for the conversation.",
+    "video": null,
+    "license": "LGPL-2.1"
+  },
+  "jlw-7--wally": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "JLW-7",
+    "org": false,
+    "repo": "JLW-7/Wally",
+    "sha": "b44aa350829fbf6568634d0985e6194b91d1f90d",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The assistant depends on the XiaoZhi service for dialogue even when activation is local.",
+    "video": null,
+    "license": "MIT"
+  },
+  "lokutor-ai--oido": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "lokutor-ai",
+    "org": true,
+    "repo": "lokutor-ai/oido",
+    "sha": "c8d60325ba8bffd4bad65a9ac63c713ee64d1aae",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Recognition runs on the S3. A separate application must decide what to do with the transcript.",
+    "video": null,
+    "license": "GPL-3.0 code, noncommercial models"
+  },
+  "yossy79--koyori-tts-nano": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "yossy79",
+    "org": false,
+    "repo": "yossy79/Koyori-TTS-Nano",
+    "sha": "5c923f01cc77edd9ccd8f4e3f8e8b6beb5d91c88",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "ESP32-C3",
+      "ESP32-S3",
+      "ESP32-P4"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Synthesis runs on supported boards without sending text to a voice API.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "esphome--micro-wake-word-models": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "esphome",
+    "org": true,
+    "repo": "esphome/micro-wake-word-models",
+    "sha": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESPHome devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The matching model runs on the satellite and only decides when listening should start.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "justhalfbit--xiaozhi-hub-server": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "justhalfbit",
+    "org": false,
+    "repo": "justhalfbit/xiaozhi-hub-server",
+    "sha": "4b6eec40fb8a8df1475b420e6830e454e715b8b2",
+    "language": "JavaScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The gateway handles speech off the board and may call cloud agents depending on routing.",
+    "video": null,
+    "license": "MIT"
+  },
+  "michalzaniewicz--esphome-waveshare-esp32-s3-audio-va": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "MichalZaniewicz",
+    "org": false,
+    "repo": "MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va",
+    "sha": "22486017f5b99366e3a80f7b29f7d3a2330530d5",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3-AUDIO"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Wake detection can run locally. Home Assistant routes the rest of each turn to the selected speech pipeline.",
+    "video": null,
+    "license": "MIT"
+  },
+  "waveshareteam--esp32-aichats": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "waveshareteam",
+    "org": true,
+    "repo": "waveshareteam/ESP32-AIChats",
+    "sha": "3f554267ca5c0d9136b50c4b0ef2a5bf25520bf9",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The voice examples use remote model services, including OpenAI Realtime.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "mhagegh--esp32_cloudspeech": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "MhageGH",
+    "org": false,
+    "repo": "MhageGH/esp32_CloudSpeech",
+    "sha": "d0a81afee6d4af48eaf3ce183d593908500427bf",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack FIRE",
+      "M5Stack Core2",
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE.txt"
+    },
+    "folders": [],
+    "limited": "The board sends audio to Google Cloud Speech-to-Text.",
+    "video": null,
+    "license": "MIT"
+  },
+  "voicute--onnx-wakeword": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "voicute",
+    "org": true,
+    "repo": "voicute/onnx-wakeword",
+    "sha": "1e1506d2494bde3083bfd353331e58b522c75346",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Local inference recognizes a fixed vocabulary. Check the export target before deploying a model.",
+    "video": null,
+    "license": "MIT"
+  },
+  "hogc--esp_speech_recognition": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "HoGC",
+    "org": false,
+    "repo": "HoGC/esp_speech_recognition",
+    "sha": "08afea21c5cf5edad792589dab803501f7206777",
+    "language": "Jupyter Notebook",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Wake and limited commands run locally. The online recognizer sends speech to Baidu.",
+    "video": null,
+    "license": "MIT"
+  },
+  "kyvaith--pipecat-homeassistant": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "kyvaith",
+    "org": false,
+    "repo": "kyvaith/pipecat-homeassistant",
+    "sha": "0d7441bd85633ec4bf01ee6e9d6fd5c27ff177cf",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Home Assistant satellites"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The add-on runs on a host. Gemini Live is the default and alternative providers include Ollama.",
+    "video": null,
+    "license": "MIT"
+  },
+  "ayutaz--sanotts-jp": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ayutaz",
+    "org": false,
+    "repo": "ayutaz/sanoTTS-jp",
+    "sha": "79fd28f71208ec9df6b80df024aded70b2f42abd",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack CoreS3",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The CoreS3 synthesizes the voice locally. Review the model terms separately from the code.",
+    "video": null,
+    "license": "MIT"
+  },
+  "derdacavga--esp32-ai-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "derdacavga",
+    "org": false,
+    "repo": "derdacavga/Esp32-Ai-Voice-Assistant",
+    "sha": "b0fc06eb34efb131cef0b8d7dd6dff8d040f7520",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The tutorial relies on hosted inference for its answers.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "lspr98--conformer-stt-s3": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "lspr98",
+    "org": false,
+    "repo": "lspr98/conformer-stt-s3",
+    "sha": "a714e4737d92f395e674d77728b082a8579e6de6",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board runs speech recognition. Review the upstream model license before redistributing weights.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "openvoiceos--raspovos": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "OpenVoiceOS",
+    "org": true,
+    "repo": "OpenVoiceOS/raspOVOS",
+    "sha": "51ce6efa70df7460f40fa0b22f41e35519c0f1d2",
+    "language": "Shell",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Local recognition and synthesis plugins include Vosk and Piper. Network use depends on skills and provider choices.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "thezerohz--espeech": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "TheZeroHz",
+    "org": false,
+    "repo": "TheZeroHz/ESpeech",
+    "sha": "33788b57c1ad74f89ce6af4e067088a275c05e6e",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The server handles recognition off the chip. Check the recognizer's upstream service before sending private audio.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "arpy8--esp32_voice_assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "arpy8",
+    "org": false,
+    "repo": "arpy8/ESP32_Voice_Assistant",
+    "sha": "d79d35ff24a6d1340b3f6e33bc962d5634416e7b",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The server handles speech and sends language requests to Gemini.",
+    "video": null,
+    "license": "MIT"
+  },
+  "ingeimaks--esp32-ai-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Ingeimaks",
+    "org": false,
+    "repo": "Ingeimaks/ESP32-AI-Voice-Assistant",
+    "sha": "fb1242ac878eaa99962371d29bc9d8cecc0d4205",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Google services provide speech processing and Gemini generates the reply.",
+    "video": null,
+    "license": "MIT"
+  },
+  "sunsky007007-tech--esp32-voice-memory": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "sunsky007007-tech",
+    "org": false,
+    "repo": "sunsky007007-tech/esp32-voice-memory",
+    "sha": "87da6d0de4b63eaf575cc1d413073a0c10bd03f1",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3 ePaper 1.54 V2"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device sends turns over WebSocket to a XiaoZhi backend. Check its memory retention policy.",
+    "video": null,
+    "license": "MIT"
+  },
+  "xdimtech--go-xiaozhi": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "xdimtech",
+    "org": false,
+    "repo": "xdimtech/go-xiaozhi",
+    "sha": "6a00ccc27bfc3c5416fd0a439faa880e44e82146",
+    "language": "HTML",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XiaoZhi devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Your relay forwards conversation traffic to OpenAI.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "n-ia-hane--esphome-audio-stack": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "n-IA-hane",
+    "org": false,
+    "repo": "n-IA-hane/esphome-audio-stack",
+    "sha": "1bbf40a4e9757099410fedf2fac4e0881c797aab",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board uses the playback signal to reduce echo before any downstream voice service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "kemomi--raspberrypi-xiaozhi": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "kemomi",
+    "org": false,
+    "repo": "kemomi/RaspberryPi-xiaozhi",
+    "sha": "dfa9cad5b919ba9f7056fd6f1ec7d021c3ad4636",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The Pi acts as the client for a separate XiaoZhi service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "michalzaniewicz--esphome-zectrix-note4-va": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "MichalZaniewicz",
+    "org": false,
+    "repo": "MichalZaniewicz/esphome-zectrix-note4-va",
+    "sha": "69d91593757049242799b93eab8a9916b430da2b",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Zectrix Note 4"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A Home Assistant host drives the pipeline and can use Whisper for recognition.",
+    "video": null,
+    "license": "MIT"
+  },
+  "findstr--xiaozhi-esp32-server-mini": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "findstr",
+    "org": false,
+    "repo": "findstr/xiaozhi-esp32-server-mini",
+    "sha": "0eb03bf9edd1fd3076108dec85092e837f09ff79",
+    "language": "Lua",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XiaoZhi devices",
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The host coordinates recognition and synthesis. Review its configured providers for external calls.",
+    "video": null,
+    "license": "MIT"
+  },
+  "lotsbiss--ltvox-esp32c3": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "lotsbiss",
+    "org": false,
+    "repo": "lotsbiss/ltvox-esp32c3",
+    "sha": "42a80b3ef8f3a0f60b9397ec689207754c745d2a",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-C3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board handles mixed-language synthesis without a server.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "rau7han--esp32-ai-pocket-assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Rau7han",
+    "org": false,
+    "repo": "Rau7han/esp32-ai-pocket-assistant",
+    "sha": "9ae621ec096ffd7117b94ba32d5e5f8fe0d84add",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Spoken conversation uses the XiaoZhi service over the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "mm7h--xiaozhi.net": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mm7h",
+    "org": false,
+    "repo": "mm7h/XiaoZhi.Net",
+    "sha": "a2267ba1df76b6965e46409d31a5185be8a41ae1",
+    "language": "C#",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The server supports local speech options and external model services.",
+    "video": null,
+    "license": "MIT"
+  },
+  "mohoel--home-assistant-voice-display": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mohoel",
+    "org": false,
+    "repo": "mohoel/home-assistant-voice-display",
+    "sha": "09cdc598f9d002e7543e525f8e5153e80eaccf25",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3-Touch-AMOLED-1.75"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Local wake detection can feed a Home Assistant host running Whisper and Piper.",
+    "video": null,
+    "license": "MIT"
+  },
+  "michalzaniewicz--esphome-esp32-s3-box-3-va": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "MichalZaniewicz",
+    "org": false,
+    "repo": "MichalZaniewicz/esphome-esp32-s3-box-3-va",
+    "sha": "075c8cd6ec397e30f0082f162f17f225d5b39c1d",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3-BOX-3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board can detect a trigger locally. Speech and intent processing follow the host pipeline.",
+    "video": null,
+    "license": "MIT"
+  },
+  "rudyll--stackchan-ai-server": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "rudyll",
+    "org": false,
+    "repo": "rudyll/stackchan-ai-server",
+    "sha": "195eed0f41a039762998fc58315efc1077447cb5",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A separate server routes sessions to providers including Gemini and OpenAI.",
+    "video": null,
+    "license": "AGPL-3.0"
+  },
+  "7h3-ch053n--stackchan-customfw": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "7H3-CH053N",
+    "org": false,
+    "repo": "7H3-CH053N/StackChan-CustomFW",
+    "sha": "fd563a14c80effecff4cb7fb025c46f2fd8b8d29",
+    "language": "Dockerfile",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A host connects the robot to Gemini for conversation.",
+    "video": null,
+    "license": "MIT"
+  },
+  "boochow--tflite_micro_microspeech_m5stack": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "boochow",
+    "org": false,
+    "repo": "boochow/TFLite_Micro_MicroSpeech_M5Stack",
+    "sha": "6d440e4ce94a992f66103a78fa8496e8c582d1bd",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack FIRE"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device recognizes a limited set of words locally.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "visorbarnis--voice-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "visorbarnis",
+    "org": false,
+    "repo": "visorbarnis/voice-assistant",
+    "sha": "e742efad666abb8e1f078da662d4d9485c3af4f9",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The client needs a separate host for assistant logic. Inspect host integrations for internet use.",
+    "video": null,
+    "license": "MIT"
+  },
+  "daxpot--xiaozhi-cpp-server": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "daxpot",
+    "org": false,
+    "repo": "daxpot/xiaozhi-cpp-server",
+    "sha": "eae257d6e94594b2f4112ed94c33ba4adf33869c",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The backend coordinates recognition and speech with options for Coze and OpenAI services.",
+    "video": null,
+    "license": "MIT"
+  },
+  "ronron-gh--ai_stackchan2_funccall": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ronron-gh",
+    "org": false,
+    "repo": "ronron-gh/AI_StackChan2_FuncCall",
+    "sha": "495173c2db2c4eebf995598676980a5616ce8f2e",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The firmware uses OpenAI for model calls and supports external speech services.",
+    "video": null,
+    "license": "MIT"
+  },
+  "heretikio--aipi-lite-selfhost": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Heretikio",
+    "org": false,
+    "repo": "Heretikio/aipi-lite-selfhost",
+    "sha": "efc19b5162b16034f540ec66ead31036773a5b1f",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "AIPI Lite",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The documented local route uses a separate computer running Ollama and speech services.",
+    "video": null,
+    "license": "MIT"
+  },
+  "dhamuvkl--esp32s3-ai-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "DhamuVkl",
+    "org": false,
+    "repo": "DhamuVkl/ESP32S3-AI-Voice-Assistant",
+    "sha": "93a121e340a227b35b374d67d09a8bd6ee9874c4",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3-WROOM-1-N16R8"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The wake phrase starts a WebSocket conversation with a configured server.",
+    "video": null,
+    "license": "MIT"
+  },
+  "domonic18--esp32s3-ai-chat": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "domonic18",
+    "org": false,
+    "repo": "domonic18/esp32s3-ai-chat",
+    "sha": "d3c0137a9d1bf3d487acb9792e44d9688367f733",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Baidu APIs provide recognition, language responses and synthesis.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "taranton--stackchan-gemini-firmware": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "taranton",
+    "org": false,
+    "repo": "taranton/stackchan-gemini-firmware",
+    "sha": "6c00ab82134afef9bf35494fb14a83821865fdad",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The model runs in Google's cloud. Review any enabled home control actions.",
+    "video": null,
+    "license": "MIT"
+  },
+  "walkskysu--esp32s3_coze": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "walkskysu",
+    "org": false,
+    "repo": "walkskysu/esp32s3_coze",
+    "sha": "458c1bfe684a6659e9cb4710d966211a97fabb83",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Coze processes the conversation remotely.",
+    "video": null,
+    "license": "MIT"
+  },
+  "36dian5hao--esp-sr-multinet": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "36dian5hao",
+    "org": false,
+    "repo": "36dian5hao/esp-sr-multinet",
+    "sha": "1cef5f0b29071b4b886c43c5efa07fe583fadc1e",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Trigger recognition runs on the chip with a limited phrase set.",
+    "video": null,
+    "license": "MulanPSL-2.0"
+  },
+  "madebyparth--nova-ai": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "madebyparth",
+    "org": false,
+    "repo": "madebyparth/nova-ai",
+    "sha": "41907b1998056f217f8dce6213fbaeae4e7f95ca",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A WebSocket bridge connects the board to Gemini Live.",
+    "video": null,
+    "license": "MIT"
+  },
+  "bharanidharanrangaraj--converting_text_to_speech_offline_using_esp32": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "bharanidharanrangaraj",
+    "org": false,
+    "repo": "bharanidharanrangaraj/converting_text_to_speech_offline_using_esp32",
+    "sha": "a07b9e6810c4a3eb0b3348a7e7f15c17ca471b76",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Speech synthesis runs without a network connection.",
+    "video": null,
+    "license": "MIT"
+  },
+  "circuit-digest--esp32-voice-control-using-edge-impulse": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Circuit-Digest",
+    "org": true,
+    "repo": "Circuit-Digest/ESP32-Voice-Control-Using-Edge-Impulse",
+    "sha": "25046840f54b83b0d3577bec40ed5033e0021cb0",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Inference runs on the board after model training. Training data has a separate privacy boundary.",
+    "video": null,
+    "license": "MIT"
+  },
+  "j15marti--stackchan-gpt": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "j15marti",
+    "org": false,
+    "repo": "j15marti/StackChan-GPT",
+    "sha": "682909cba5ed0b202c8a091f192049f944402a33",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "OpenAI handles conversation beyond the device's audio controls.",
+    "video": null,
+    "license": "MIT"
+  },
+  "mm-demo-collection--xiaozhi-minimax-esp32-server": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mm-demo-collection",
+    "org": false,
+    "repo": "mm-demo-collection/xiaozhi-minimax-esp32-server",
+    "sha": "47b5aec459bce5b984464055e7f648d04d8b02ef",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The host bridges device audio and requests to external MiniMax services.",
+    "video": null,
+    "license": "MIT"
+  },
+  "juansebsol--tiny-voice": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "juansebsol",
+    "org": false,
+    "repo": "juansebsol/tiny-voice",
+    "sha": "b2beb73194c01b80eeddfa8f85eb93bd66d7f08f",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack Core2"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The Core2 matches the enrolled vocabulary offline.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "malonestar--cardputer-zero-voice": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "malonestar",
+    "org": false,
+    "repo": "malonestar/cardputer-zero-voice",
+    "sha": "7361790b4cfc4ea0d664d5c108af9d6f946f0624",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "CardputerZero"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Wake detection, Whisper and Piper run on the handheld's operating system.",
+    "video": null,
+    "license": "MIT"
+  },
+  "gernotalthammer--ha-esp32-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "GernotAlthammer",
+    "org": false,
+    "repo": "GernotAlthammer/HA-ESP32-Voice-Assistant",
+    "sha": "2baeb54e87050abd83e16217393de3be52ddbee0",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A separate Home Assistant machine runs the speech services. Verify any optional model API before use.",
+    "video": null,
+    "license": "GPL-3.0 runtime, MIT elsewhere"
+  },
+  "krisuuuu--esp32-s3-voice-satellite": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "KRISUUUU",
+    "org": false,
+    "repo": "KRISUUUU/esp32-s3-voice-satellite",
+    "sha": "7a9bd06a4be9396abd2426062efa78e925ebe2d9",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The host can run Whisper and Piper on the local network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "kmx415--waveshare-ai-speaker-assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "KMX415",
+    "org": false,
+    "repo": "KMX415/waveshare-ai-speaker-assistant",
+    "sha": "1f2df17591b4bc4b284a1de8211a9cb01af79a91",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A WebSocket connection carries requests beyond the board to an OpenAI-backed pipeline.",
+    "video": null,
+    "license": "MIT"
+  },
+  "lingcorex-ai--lingtts": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "LingCoreX-AI",
+    "org": true,
+    "repo": "LingCoreX-AI/LingTTS",
+    "sha": "0fc6467cdfb269e7665856a2a71f3da2092131f6",
+    "language": "PowerShell",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE.md"
+    },
+    "folders": [],
+    "limited": "The S3 produces audio offline after model installation.",
+    "video": null,
+    "license": "MIT examples, proprietary engine"
+  },
+  "afjk--atoms3r-offline-voice": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "afjk",
+    "org": false,
+    "repo": "afjk/atoms3r-offline-voice",
+    "sha": "05c05ebd5f8afcafc752759c1d7856216de76c41",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "AtomS3R AI Chatbot Kit"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The kit runs speech recognition, a small language model and synthesis locally. The author describes an experimental build.",
+    "video": null,
+    "license": "MIT"
+  },
+  "5ch4um1--xiaozhi-server-nodejs": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "5ch4um1",
+    "org": false,
+    "repo": "5ch4um1/xiaozhi-server-nodejs",
+    "sha": "e60ce48202acd2689a1f4283f053ceec569aab5f",
+    "language": "JavaScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "XiaoZhi devices",
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The relay can run on a Pi and routes calls to services such as Gemini and OpenAI.",
+    "video": null,
+    "license": "MIT"
+  },
+  "liampetti--fulloch-satellite": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "liampetti",
+    "org": false,
+    "repo": "liampetti/fulloch-satellite",
+    "sha": "1cdb4ef9cfc8404bb3958d85566605aaaea720c1",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A separate Home Assistant installation manages the speech pipeline.",
+    "video": null,
+    "license": "MIT"
+  },
+  "faiyuetcik--xiao_147_voice_assistant": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "FaiyuetCik",
+    "org": false,
+    "repo": "FaiyuetCik/XIAO_147_Voice_Assistant",
+    "sha": "2cc5227cda975651b9576660e9d42ca5a747e371",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XIAO ESP32S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Recognition stays on the board and covers a fixed command set.",
+    "video": null,
+    "license": "MIT"
+  },
+  "reaganhoo--esp32-gemini-stt-guide": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Reaganhoo",
+    "org": false,
+    "repo": "Reaganhoo/esp32-gemini-stt-guide",
+    "sha": "4557eeac5e4d84bff91813756e75dbdad2fd8d6b",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The microphone stage runs on the board and Gemini transcribes submitted audio.",
+    "video": null,
+    "license": "MIT"
+  },
+  "vivekverma18--esp32-local-llm-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "vivekverma18",
+    "org": false,
+    "repo": "vivekverma18/esp32-local-llm-assistant",
+    "sha": "1115957993bab1dd1176a4847d4936dd84515305",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "SenseCAP Watcher (ESP32-S3)",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Ollama runs on a separate machine on your network. The Watcher is the terminal.",
+    "video": null,
+    "license": "MIT"
+  },
+  "animeaichat--xiaozhi-server-go": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "AnimeAIChat",
+    "org": true,
+    "repo": "AnimeAIChat/xiaozhi-server-go",
+    "sha": "0b1575cb5d43035bdf53063ad644131130e4768b",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The server can route model calls to Ollama or online services such as OpenAI.",
+    "video": null,
+    "license": "Modified Apache-2.0 with commercial restrictions"
+  },
+  "yes999zc--home-mate": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "yes999zc",
+    "org": false,
+    "repo": "yes999zc/home-mate",
+    "sha": "b780f4aa8713f64d704df0f368a171e5baacc3e8",
+    "language": "Rust",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "Phicomm R1",
+      "Xiaomi LX06"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The hub can run on a NAS or supported speaker. Check which requests it delegates to external agents.",
+    "video": null,
+    "license": "AGPL-3.0"
+  },
+  "tlack--babytalk": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "tlack",
+    "org": false,
+    "repo": "tlack/babytalk",
+    "sha": "25c9a73b1d54a48b649b781572ac37fdad761d80",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "ESP32-P4"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Both speech stages run on the chip. Dialogue logic is separate and the speech models carry their own terms.",
+    "video": null,
+    "license": "MIT code, separate model terms"
+  },
+  "ericjohnson00456-afk--xiaoling-esp32": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ericjohnson00456-afk",
+    "org": false,
+    "repo": "ericjohnson00456-afk/xiaoling-esp32",
+    "sha": "0e735e5400f9f24a30795492e2e637c9d91e5bf6",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "ESP32-C3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Local wake and audio processing precede a conversation with a cloud service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "beancookie--xiaoclaw": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "beancookie",
+    "org": false,
+    "repo": "beancookie/xiaoclaw",
+    "sha": "55550bd461a5f760c256f59f32cbe2200a87e2c9",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The firmware runs the agent loop but streams speech to a server and supports Claude or OpenAI model calls.",
+    "video": null,
+    "license": "MIT"
+  },
+  "runliu2me--wozaine": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "runliu2me",
+    "org": false,
+    "repo": "runliu2me/wozaine",
+    "sha": "9d6ceea516623c75c2a42d591161030fceccf0dd",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A Python bridge receives the audio stream and connects to configured speech and model services.",
+    "video": null,
+    "license": "MIT"
+  },
+  "rebelthor--warble": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "rebelthor",
+    "org": false,
+    "repo": "rebelthor/warble",
+    "sha": "ed98ba1dbda047977d2fdee0236d0a94fb63f0a9",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The Go server connects Whisper, Ollama and Piper on your own hardware.",
+    "video": null,
+    "license": "MIT"
+  },
+  "zhangheng18--esp32-ai-chat": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "zhangheng18",
+    "org": false,
+    "repo": "zhangheng18/esp32-ai-chat",
+    "sha": "c58ced50fcfbcbf9b7bdcf0c5a20ad7db6cfcbd3",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Spark generates replies through an authenticated remote service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "sepnic--tmallgenie_open": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "sepnic",
+    "org": false,
+    "repo": "sepnic/tmallgenie_open",
+    "sha": "c66c724a822d5071b384ac526709ec4ca32758a5",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The client uses a remote speech and assistant service over WebSocket.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "happydamon--eighthday-ai-companion": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "happydamon",
+    "org": false,
+    "repo": "happydamon/eighthday-ai-companion",
+    "sha": "bb112042ede501576d6c00ae0cd17ea337f682bb",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3-Touch-AMOLED-2.16"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Cards can be viewed locally. Voice turns leave the board for a server.",
+    "video": null,
+    "license": "MIT"
+  },
+  "dbcjl--ruoyi-xiaozhi": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "dbcjl",
+    "org": false,
+    "repo": "dbcjl/RuoYi-xiaozhi",
+    "sha": "64a03740c015519e37b7866870dda612444419d6",
+    "language": "Java",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "files": {
+      "License": "LICENSE.txt"
+    },
+    "folders": [],
+    "limited": "A host manages memory and speech adapters. Model choices include external OpenAI and Baidu services.",
+    "video": null,
+    "license": "MIT"
+  },
+  "iollama--voice-assistant-5": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "iollama",
+    "org": false,
+    "repo": "iollama/Voice-Assistant-5",
+    "sha": "99ae4a81973a20ee4f075da9c0137736153b2f54",
+    "language": "C++",
+    "archived": false,
+    "readme": "readme.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The configuration page is local. OpenAI Realtime receives conversation audio over a secure WebSocket.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "hx23840--yundo": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "hx23840",
+    "org": false,
+    "repo": "hx23840/YunDo",
+    "sha": "1d9ee1a96edbb91d9185c6f5ff91b13e10d288b1",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The server uses Azure speech recognition and synthesis services.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "axellum--m5-tab5-esphome-lvgl": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Axellum",
+    "org": false,
+    "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+    "sha": "898bb93ad8eaea9e1f23fafbc0e493547ef94173",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack Tab5"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The tablet detects the wake phrase locally and then sends audio to the selected assistant pipeline.",
+    "video": null,
+    "license": "MIT"
+  },
+  "circuitsmiles--ai-chat-bot-v0.2": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "circuitsmiles",
+    "org": false,
+    "repo": "circuitsmiles/ai-chat-bot-v0.2",
+    "sha": "833977dfaea5334bdcb9f614664de6287fb4da2d",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Speech input leads to a network request for Gemini responses.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "rohitcraftsyt--hermes": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ROHITCRAFTSYT",
+    "org": false,
+    "repo": "ROHITCRAFTSYT/Hermes",
+    "sha": "5a1f0bb6e9585fe6137e70facec71ee7e3f2273c",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The bridge runs on a PC or in Docker. Ollama and hosted model options have different data paths.",
+    "video": null,
+    "license": "MIT"
+  },
+  "volcengine--onesdk": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "volcengine",
+    "org": true,
+    "repo": "volcengine/onesdk",
+    "sha": "657fceccab227bd860c984cdf37aeae3e68c5b4a",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE.txt"
+    },
+    "folders": [],
+    "limited": "The device exchanges audio with a remote agent service.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "robo8080--m5unified_stackchan_chatgpt_google": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "robo8080",
+    "org": false,
+    "repo": "robo8080/M5Unified_StackChan_ChatGPT_Google",
+    "sha": "8e9a71d524f32c52239c1310cf9c3b49e6fab989",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Google Cloud processes voice input and ChatGPT supplies the response.",
+    "video": null,
+    "license": "MIT"
+  },
+  "rymcu--bigsmart-open": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "rymcu",
+    "org": true,
+    "repo": "rymcu/BigSmart-Open",
+    "sha": "4a56bd2f9bb6ab558f23b6eb59e3bafb969fb879",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Voice dialogue uses a network service beyond local device activation.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "zergint--aixiaozhifnk0104": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ZerGint",
+    "org": false,
+    "repo": "ZerGint/aiXiaozhiFNK0104",
+    "sha": "65e49a09786f5e83d250c0f592d8c263cbcb1edb",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Freenove ES3C40P",
+      "Freenove ES3C28P",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The wake phrase starts a session with the XiaoZhi server you select.",
+    "video": null,
+    "license": "MIT"
+  },
+  "johnnyprimus--microwakewordv2trainer": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "JohnnyPrimus",
+    "org": false,
+    "repo": "JohnnyPrimus/MicroWakeWordV2Trainer",
+    "sha": "7b1e40c8623f3428cc78ef4decac397559b72f2d",
+    "language": "Jupyter Notebook",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESPHome devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Training runs on a computer. The exported wake model is for device inference.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "kemkum53--project-aurora": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "kemkum53",
+    "org": false,
+    "repo": "kemkum53/project-aurora",
+    "sha": "b736824f947ca7ac07e044150eb92484475d537d",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The Docker host can use Ollama and Piper or route requests to an online provider.",
+    "video": null,
+    "license": "MIT"
+  },
+  "pascalai2024--jarvisnano": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "PascalAI2024",
+    "org": false,
+    "repo": "PascalAI2024/JarvisNano",
+    "sha": "f7402a01a0e048a5e9960b496fcfa6cb8a134542",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board detects the trigger. Gemini receives live audio over Wi-Fi, while the Bluetooth preview uses offline Vosk and Qwen on Android.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "weynechen--vixio": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "weynechen",
+    "org": false,
+    "repo": "weynechen/vixio",
+    "sha": "a1cb7f98016d0f545763b0267077de56706b23d3",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XiaoZhi devices",
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A server bridges speech and agent requests. External processing depends on the configured providers.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "willlingcom--stackchan-muse": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "WillLingCom",
+    "org": false,
+    "repo": "WillLingCom/StackChan-Muse",
+    "sha": "d6e850b24b2c5e2fcf20939b654ce1ed54288892",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Muse handles the conversation and MiniMax synthesizes speech. Both require service accounts.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "marceldale--nest-mini-v2-voice": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "marceldale",
+    "org": false,
+    "repo": "marceldale/nest-mini-v2-voice",
+    "sha": "6277162772080be7187718ed21d1d774d8aefe62",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Nest Mini (2nd generation)",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENCE"
+    },
+    "folders": [],
+    "limited": "The board captures audio for a local Home Assistant pipeline.",
+    "video": null,
+    "license": "CERN-OHL-S-2.0"
+  },
+  "popaspinka--earbud-bridge": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "PopaSpinka",
+    "org": false,
+    "repo": "PopaSpinka/earbud-bridge",
+    "sha": "eb3aaffe49932bb8df60b6d2edbc2f8776ae725b",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi",
+      "Soundcore AeroFit 2 AI"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Whisper, Ollama and Piper can run on a local host without a cloud account.",
+    "video": null,
+    "license": "MIT"
+  },
+  "meta--muse-gadget-sdk": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "meta",
+    "org": true,
+    "repo": "meta/muse-gadget-sdk",
+    "sha": "f2d06dfb0604000edd2ff7f4b3605bb45133d68c",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device SDK handles peripherals and transport. Muse supplies the remote intelligence unless a derivative replaces that service.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "ggml-org--whisper.cpp": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ggml-org",
+    "org": true,
+    "repo": "ggml-org/whisper.cpp",
+    "sha": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The downloaded model transcribes audio on the Pi. Choose its size against available memory and latency.",
+    "video": null,
+    "license": "MIT"
+  },
+  "snakers4--silero-vad": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "snakers4",
+    "org": false,
+    "repo": "snakers4/silero-vad",
+    "sha": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Voice servers"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A host runs the detector locally. It identifies speech boundaries without transcribing words.",
+    "video": null,
+    "license": "MIT"
+  },
+  "qwenaudio--sensevoice": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "QwenAudio",
+    "org": true,
+    "repo": "QwenAudio/SenseVoice",
+    "sha": "58bdc28d09728044675b405791e5188e28a0213c",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Inference can run locally. Check MODEL_LICENSE.md separately from the MIT code.",
+    "video": null,
+    "license": "MIT code, separate model terms"
+  },
+  "ohf-voice--piper1-gpl": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "OHF-Voice",
+    "org": true,
+    "repo": "OHF-Voice/piper1-gpl",
+    "sha": "5c537beb366e6bec94f217a8a8953362d68b9922",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Home Assistant satellites"
+    ],
+    "files": {
+      "License": "COPYING"
+    },
+    "folders": [],
+    "limited": "Speech synthesis runs on the host. Check the selected voice model's terms separately.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "picovoice--porcupine": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Picovoice",
+    "org": true,
+    "repo": "Picovoice/porcupine",
+    "sha": "32e848ffbae3880f72d52fa187d20c9eab1dc5d5",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Detection runs locally. The SDK requires an access key and the underlying engine has separate terms.",
+    "video": null,
+    "license": "Apache-2.0 SDK, separate engine terms"
+  },
+  "dscripka--openwakeword": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "dscripka",
+    "org": false,
+    "repo": "dscripka/openWakeWord",
+    "sha": "368c03716d1e92591906a84949bc477f3a834455",
+    "language": "Jupyter Notebook",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The detector runs locally. The bundled models restrict commercial use even though the code uses Apache terms.",
+    "video": null,
+    "license": "Apache-2.0 code, CC BY-NC-SA 4.0 models"
+  },
+  "rhasspy--rhasspy": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "rhasspy",
+    "org": true,
+    "repo": "rhasspy/rhasspy",
+    "sha": "083721a92a9a12396c794003a7f9ebcdd8dffa60",
+    "language": "Shell",
+    "archived": true,
+    "readme": "README.md",
+    "mentions": [
+      "MQTT satellites",
+      "Home Assistant satellites"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A local service can recognize speech and match intents without sending requests to the internet.",
+    "video": null,
+    "license": "MIT"
+  },
+  "ohf-voice--micro-wake-word": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "OHF-Voice",
+    "org": true,
+    "repo": "OHF-Voice/micro-wake-word",
+    "sha": "4665173cd35f1cff9a61e06fc427f124766c488e",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "TensorFlow Lite Micro devices",
+      "ESPHome devices"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Training runs on a computer. The exported model detects wake phrases on the microcontroller.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "espressif--esp-brookesia": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "espressif",
+    "org": true,
+    "repo": "espressif/esp-brookesia",
+    "sha": "cb85c486879cb3ccb125da7996073af52d139d0b",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "license.txt"
+    },
+    "folders": [],
+    "limited": "The device manages sessions. OpenAI and Coze adapters connect to network services.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "uezo--aiavatarkit": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "uezo",
+    "org": false,
+    "repo": "uezo/aiavatarkit",
+    "sha": "45b2adefb311713ee687f63a3755868a47c5bbaa",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi",
+      "StackChan"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The application coordinates wake detection, speech and model providers. Cloud use depends on the chosen adapters.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "toverainc--willow-inference-server": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "toverainc",
+    "org": true,
+    "repo": "toverainc/willow-inference-server",
+    "sha": "ba965a8a660a26d04581e872e3bfae5b298106d0",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3-BOX",
+      "Willow devices"
+    ],
+    "files": {
+      "License": "LICENSE.md"
+    },
+    "folders": [],
+    "limited": "The server runs models such as Whisper off the satellite and can stay on the local network.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "ofilis--tinyassist": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ofilis",
+    "org": false,
+    "repo": "ofilis/tinyassist",
+    "sha": "5636cd7389c3f16db78c4c3bddd4000936d5898a",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack ATOM Echo"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The ESPHome satellite works with Home Assistant. Speech providers are selected on the host.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "slsah30--walkieclaw": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "slsah30",
+    "org": false,
+    "repo": "slsah30/WalkieClaw",
+    "sha": "accb329260dea58ad697d2257026ada71b44718d",
+    "language": "TypeScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "WalkieClaw supports a bridge on a nearby computer or a remote server. The bridge handles speech and agent routing.",
+    "video": null,
+    "license": "MIT"
+  },
+  "fatehmtd--vasdk": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fatehmtd",
+    "org": false,
+    "repo": "fatehmtd/VASDK",
+    "sha": "fc058313440679b0c101348e1c5bbc25a242e03f",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ARM hosts"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "VASDK supports local models and HTTP providers independently for each stage.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "eric-rolph--m5stack-atom-echo-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "eric-rolph",
+    "org": false,
+    "repo": "eric-rolph/m5stack-atom-echo-voice-assistant",
+    "sha": "1461de4eec508156baa12069507b86bab6772893",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack ATOM Echo"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The unit captures speech and plays audio returned over a WebSocket connection to OpenAI.",
+    "video": null,
+    "license": "MIT"
+  },
+  "geastack--spark": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "geastack",
+    "org": true,
+    "repo": "geastack/spark",
+    "sha": "5c7193ddb08f2f39c657a91fecf407b1caf85979",
+    "language": "TypeScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3 Touch AMOLED 2.06"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board connects directly to OpenAI's Live API without a laptop bridge.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "zavaruev--ai-voice-agent": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "zavaruev",
+    "org": false,
+    "repo": "zavaruev/ai-voice-agent",
+    "sha": "a67342828435290ca84b190ca0edfd67c6ec7829",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The chip listens for activation. A separate server runs recognition and an Ollama model. Submodules have independent licenses.",
+    "video": null,
+    "license": "MIT (README), separate submodule terms"
+  },
+  "kunsen-an--openjtalk-m5stack-onchip-tts": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "kunsen-an",
+    "org": false,
+    "repo": "kunsen-an/openjtalk-m5stack-onchip-tts",
+    "sha": "6027e0b33c3ffe52ad7a0bc32de95e56fef831e6",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack CoreS3",
+      "M5Stack StickS3",
+      "Voice S3R"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device synthesizes the voice locally. Third-party engines and dictionaries have separate licenses.",
+    "video": null,
+    "license": "MIT code, separate component terms"
+  },
+  "atomic14--voice-controlled-robot": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "atomic14",
+    "org": true,
+    "repo": "atomic14/voice-controlled-robot",
+    "sha": "4c282e058513d4e5507f9e1007b62d32e1a08a75",
+    "language": "Jupyter Notebook",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The TensorFlow classifier runs on the board and recognizes a fixed command vocabulary.",
+    "video": null,
+    "license": "MIT"
+  },
+  "hugobloem--esp-ha-speech": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "hugobloem",
+    "org": false,
+    "repo": "hugobloem/esp-ha-speech",
+    "sha": "f8b2438c3612d567d52121eefd41b71d00a2efff",
+    "language": "C",
+    "archived": true,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The device recognizes commands locally and publishes results to a broker.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "fabrikappagency--esp32-realtime-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "FabrikappAgency",
+    "org": true,
+    "repo": "FabrikappAgency/esp32-realtime-voice-assistant",
+    "sha": "efc9f714e1902f59be3469a02ba402cecbfec8f2",
+    "language": "TypeScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The client uses WebSocket transport and calls out to OpenAI for model responses.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "ashairey--esp-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "AshaiRey",
+    "org": false,
+    "repo": "AshaiRey/ESP-Assistant",
+    "sha": "6aed224b877174b2c9009497e9f7eb5e863d1822",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The device starts a request and the Home Assistant host chooses the speech services.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "kaloprojects--kalo-esp32-voice-chat-ai-friends": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "kaloprojects",
+    "org": false,
+    "repo": "kaloprojects/KALO-ESP32-Voice-Chat-AI-Friends",
+    "sha": "450d7bb557bbb9f460f4d26810e9fb80e6a73879",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The documented configuration uses network providers for transcription, language and spoken responses.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "derkorte--home-assistant-voice-assistant-rotary-dial-telephone": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "derkorte",
+    "org": false,
+    "repo": "derkorte/home-assistant-voice-assistant-rotary-dial-telephone",
+    "sha": "66aa6774da2815de674db4032f98256adce206bb",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Home Assistant manages the session and can send requests to hosted providers such as OpenAI.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "almostinteractive--esp32-s3-box-3-voice-assistant-sensor-dock": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "AlmostInteractive",
+    "org": false,
+    "repo": "AlmostInteractive/ESP32-S3-Box-3-Voice-Assistant-Sensor-Dock",
+    "sha": "8e8bb77246b4f2342e7d574f6cac0311690f44b5",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3-BOX-3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The terminal forwards requests to the connected Home Assistant pipeline.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "abramosphere--home-assistant-voice-for-esp32-s3-touch-amoled-1.75": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "abramosphere",
+    "org": false,
+    "repo": "abramosphere/Home-Assistant-Voice-for-ESP32-S3-Touch-AMOLED-1.75",
+    "sha": "83ff2b3e3b327e0c7c28ff94af129025bccd71d9",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3-Touch-AMOLED-1.75"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The ESPHome firmware handles activation and delegates conversation to Home Assistant.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "multix0--orion": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "MultiX0",
+    "org": false,
+    "repo": "MultiX0/orion",
+    "sha": "8d4622db48afe8e3f968030806ed618a1ebaf213",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The host can connect to Ollama or online services including Groq and OpenAI.",
+    "video": null,
+    "license": "PolyForm Noncommercial 1.0.0"
+  },
+  "l0cut15--hermes-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "l0cut15",
+    "org": false,
+    "repo": "l0cut15/hermes-voice-assistant",
+    "sha": "58b463f67a0f041c0db1d6e5af0e29fecc048d83",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack CoreS3 SE"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Speech and agent calls cross the network to the configured backend.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "caiofrota--voice-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "caiofrota",
+    "org": false,
+    "repo": "caiofrota/voice-assistant",
+    "sha": "f71df2c1854744ae57b259b2dfd3bae9be311098",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The local trigger passes subsequent audio to Home Assistant for processing.",
+    "video": null,
+    "license": "MIT (README)"
+  },
+  "techiesms--esp32-groq-speech-to-text": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "techiesms",
+    "org": false,
+    "repo": "techiesms/ESP32-Groq-Speech-to-Text",
+    "sha": "e93b32fd03df530bdf69e2fcc0a133327d8ddb7b",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Groq transcribes uploaded audio through a remote API.",
+    "video": null,
+    "license": "MIT (README)"
+  },
+  "mitrokun--esp32s3-voice_assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mitrokun",
+    "org": false,
+    "repo": "mitrokun/esp32s3-voice_assistant",
+    "sha": "0d6fcb2c984f64469c3eb8e45c7efce590d2c97b",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The satellite works with a Home Assistant host for the rest of the conversation.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "justin23456543--esp32-based-voice-assistant-with-perplexity-ai": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "justin23456543",
+    "org": false,
+    "repo": "justin23456543/ESP32-Based-Voice-Assistant-with-Perplexity-AI",
+    "sha": "eda7325d4bf207e235b4616b35b21e853ee864d7",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Wake activation and online answering have different requirements. Perplexity needs an internet connection.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "rsms--esp32-dot": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "rsms",
+    "org": false,
+    "repo": "rsms/esp32-dot",
+    "sha": "cd9244b385a7f5a73d3f76e91210f8eac6a57616",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Whisper turbo runs on a paired Mac. The bridge connects the device to ChatGPT.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "jahrulnr--esp32-picotts": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "jahrulnr",
+    "org": false,
+    "repo": "jahrulnr/esp32-picoTTS",
+    "sha": "6871023a4f4c4cb34cc5840a265a2633eda61069",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The board converts text to audio without a hosted speech service.",
+    "video": null,
+    "license": "Apache-2.0 (README badge)"
+  },
+  "fengfeng0328--esp32_speech-vad-demo": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fengfeng0328",
+    "org": false,
+    "repo": "fengfeng0328/esp32_speech-vad-demo",
+    "sha": "1657b5cfb2526bb811965d6ace95b39a907d40bc",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The voice activity algorithm runs on the board and identifies silence rather than words.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "fengfeng0328--esp32_baidu_tts": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fengfeng0328",
+    "org": false,
+    "repo": "fengfeng0328/esp32_baidu_tts",
+    "sha": "029b033f5131df0476653cec2906908bc1a4074c",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The board requests synthesized audio from Baidu's online service.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "ragio579--cyd-voice": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ragio579",
+    "org": false,
+    "repo": "ragio579/cyd-voice",
+    "sha": "0f8d8d60a71bc64437a1fde6242376aa26fb5b3b",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "Freenove CYD"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "A local host can run Whisper and Piper. External providers remain optional.",
+    "video": null,
+    "license": "MIT (README)"
+  },
+  "tokylabs--esp32-speech2speech-project": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "tokylabs",
+    "org": true,
+    "repo": "tokylabs/Esp32-Speech2Speech-Project",
+    "sha": "d4ae4e079a7f0bd2bfe23da2afcc70d8f01b0e3c",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The board relies on a remote service to process the spoken request.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "forgani--diy-smart-speaker-for-ha": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "forgani",
+    "org": false,
+    "repo": "forgani/DIY-Smart-Speaker-for-HA",
+    "sha": "31ca965f123bebb9eb46c77fe4608aa8ea45c6a4",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3 Zero"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The external Home Assistant installation selects how speech is processed.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "bowwowxx--bowwow-muse-ai-stick": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "bowwowxx",
+    "org": false,
+    "repo": "bowwowxx/bowwow-muse-ai-stick",
+    "sha": "4d6f01c2fe848586c52def67cc95f1b8ff436514",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack StickS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The StickS3 sends the turn to Muse over Wi-Fi and plays the returned speech.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "techiesms--esp32-gemini-live-transcription": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "techiesms",
+    "org": false,
+    "repo": "techiesms/ESP32-Gemini-Live-Transcription",
+    "sha": "6e134cf40cb4cb76b11b57a03547b414116de93c",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Google processes the audio over a WebSocket connection.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "jasin-jesin--esp32-s3-offline-voice-recognition": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "jasin-jesin",
+    "org": false,
+    "repo": "jasin-jesin/ESP32-S3-OFFLINE-VOICE-RECOGNITION",
+    "sha": "20396082edcf5728c0e4171977ce354a2b8a53c5",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The firmware performs recognition on the board without an internet request.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "ohf-voice--linux-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "OHF-Voice",
+    "org": true,
+    "repo": "OHF-Voice/linux-voice-assistant",
+    "sha": "eed86e1fc5f15ed7a1dbe59bcb79b0429909a3d7",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE.md"
+    },
+    "folders": [],
+    "limited": "The satellite connects to a Home Assistant host where the pipeline selects speech services.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "espressif--esp-va-sdk": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "espressif",
+    "org": true,
+    "repo": "espressif/esp-va-sdk",
+    "sha": "d2f67dbfb127fb8d48b708612304194070cb18be",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The client connects to hosted assistant platforms. Confirm service availability before adopting an example.",
+    "video": null,
+    "license": "Espressif MIT (Espressif products only)"
+  },
+  "campwill--hal-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "campwill",
+    "org": false,
+    "repo": "campwill/hal-voice-assistant",
+    "sha": "6be91a553b9b79e58566ab03bb43ec848e62cd1b",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The documented offline path runs speech and language models on local hardware.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "jackwuwei--gptspeaker": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "jackwuwei",
+    "org": false,
+    "repo": "jackwuwei/gptspeaker",
+    "sha": "f2a35dc7e805cbd845df7683d9a6a9aefff274a9",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The host detects activation and connects to external model services.",
+    "video": null,
+    "license": "BSD-2-Clause"
+  },
+  "mrtozner--vox": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mrtozner",
+    "org": false,
+    "repo": "mrtozner/vox",
+    "sha": "bb25a4f9efbb1cca6dadbe1b3ab07934f4b88907",
+    "language": "Rust",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE-MIT"
+    },
+    "folders": [],
+    "limited": "Whisper, Ollama and Piper support a local path. Online model endpoints can also be configured.",
+    "video": null,
+    "license": "MIT or Apache-2.0"
+  },
+  "kahrendt--esphome-on-device-wake-word": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "kahrendt",
+    "org": false,
+    "repo": "kahrendt/esphome-on-device-wake-word",
+    "sha": "11bd12ee1b840fa046e4daac1404d311b290e702",
+    "language": "PureBasic",
+    "archived": true,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The trained model detects the phrase on the device. Later speech processing is separate.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "slampton--esphome-pocket-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "slampton",
+    "org": false,
+    "repo": "slampton/esphome-pocket-assistant",
+    "sha": "0c1a32465e069035c94ec3475dbf3dac8d752f8b",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Wake activation can stay on the device while Home Assistant routes requests to local or hosted services.",
+    "video": null,
+    "license": "Apache-2.0 (see repository terms)"
+  },
+  "smlee00--stm32-keyword-spotting-with-edge-impulse": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "smlee00",
+    "org": false,
+    "repo": "smlee00/STM32-Keyword-Spotting-with-Edge-Impulse",
+    "sha": "a7c4eb7b485a1e397dc9c13c85851e1cc33017f3",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "STM32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The example targets local classification after training. Verify the board-specific deployment steps.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "fiqgant--esp32_chatgpt_voice_assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fiqgant",
+    "org": false,
+    "repo": "fiqgant/esp32_chatgpt_voice_assistant",
+    "sha": "60afe4b94b0fa17d12e81a74f8896b2be514ef21",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "OpenAI provides the language response over the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "mk14ray--rio-xiao-esp32-s3-gemini-live-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mk14ray",
+    "org": false,
+    "repo": "mk14ray/RIO-XIAO-ESP32-S3-Gemini-Live-Voice-Assistant",
+    "sha": "b911305e48ce6a1b75fe6c07fc02f86ad7bfeb0a",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XIAO ESP32S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The client streams the conversation to Gemini over WebSocket.",
+    "video": null,
+    "license": "MIT"
+  },
+  "remixer-dec--nanovoice.cpp": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "remixer-dec",
+    "org": false,
+    "repo": "remixer-dec/NanoVoice.cpp",
+    "sha": "0b71bbb339d27f40bbf667c8c97d8f9eda24cadb",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The synthesis runtime generates audio locally from text.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "kyoro--mame-tts-esp32": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "kyoro",
+    "org": false,
+    "repo": "kyoro/mame-tts-esp32",
+    "sha": "a230f949e827c893d4a2838ebb450a9646991ee5",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "ESP32-C3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board processes text and generates the waveform without a network.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "aschieweck--esp32-s3-box-3-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "aschieweck",
+    "org": false,
+    "repo": "aschieweck/ESP32-S3-Box-3-Voice-Assistant",
+    "sha": "ddea2ea12b159b8ce2d936dbdbdacbcc76bbfd3d",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3-BOX-3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The display and audio controls run on the device. A host processes the voice turn.",
+    "video": null,
+    "license": "MIT"
+  },
+  "techiesms--esp32-s3-groq-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "techiesms",
+    "org": false,
+    "repo": "techiesms/ESP32-S3-GROQ-Voice-Assistant",
+    "sha": "b1e98e0067275c7e1e15c23f821e060bde646649",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The firmware relies on online inference and speech services.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "flashcat-jordan--flashduck": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "FlashCat-Jordan",
+    "org": false,
+    "repo": "FlashCat-Jordan/Flashduck",
+    "sha": "6cfa425f1f83da9f13eafb9de85cedf08015f21a",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The XiaoZhi client needs a server for dialogue. Check the endpoint and its speech providers.",
+    "video": null,
+    "license": "MIT"
+  },
+  "xusenfeng--ai-chat-local": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "XuSenfeng",
+    "org": false,
+    "repo": "XuSenfeng/ai-chat-local",
+    "sha": "de5fe7f23fbd4608317922a6111e6d142e8350f6",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-C3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "d4rkmen--m5gemini": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "d4rkmen",
+    "org": false,
+    "repo": "d4rkmen/M5Gemini",
+    "sha": "d66dc1e7e199a1b75aa49ab2b05fe1477534f908",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Gemini receives the conversation audio over the network.",
+    "video": null,
+    "license": "GPL (README)"
+  },
+  "rauli2780--nest-audio-pcb": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "rauli2780",
+    "org": false,
+    "repo": "rauli2780/nest-audio-pcb",
+    "sha": "7e387f535c58593efda50817ab048d5c86c44dfd",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Nest Audio",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "CERN-OHL-S-2.0"
+  },
+  "folotoy--folo-ai-passport-xiaozhi": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "FoloToy",
+    "org": true,
+    "repo": "FoloToy/folo-ai-passport-xiaozhi",
+    "sha": "e9e6d5bfc2b7312144dd8b302e2e93e014837ebf",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "FoloToy AI Passport",
+      "ESP32-C3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The XiaoZhi client needs a server for dialogue. Check the endpoint and its speech providers.",
+    "video": null,
+    "license": "MIT"
+  },
+  "squix78--esp32-tensorflow-microspeech": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "squix78",
+    "org": false,
+    "repo": "squix78/esp32-tensorflow-microspeech",
+    "sha": "dddd79add268de5b766106f395318b53794ac482",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The documented speech function runs locally after the firmware or model is installed.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "zhou19830318--doubao_ai_agent_esp32": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "zhou19830318",
+    "org": false,
+    "repo": "zhou19830318/doubao_ai_agent_esp32",
+    "sha": "846a6f6ea017e3900f3b192d9d9c6980dd0d0f27",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The documented setup requires an online service to process requests.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "imaaiagent--fumi": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "imaaiagent",
+    "org": false,
+    "repo": "imaaiagent/fumi",
+    "sha": "84e6d306e5a62a88f9bb2b64708a2f7b192fee12",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT code"
+  },
+  "ranand12--gemini-live-esp32": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ranand12",
+    "org": false,
+    "repo": "ranand12/Gemini-Live-ESP32",
+    "sha": "ffac06f824becc69d32e34b0a55db0c95b1200bb",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Gemini receives the conversation audio over the network.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "omeriko9--heyclawy": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "omeriko9",
+    "org": false,
+    "repo": "omeriko9/HeyClawy",
+    "sha": "0ef06a1f755a8d84912f446d02219a0082493232",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "heavenchenggong--stackchan-xiaozhi-firmware": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "heavenchenggong",
+    "org": false,
+    "repo": "heavenchenggong/stackchan-xiaozhi-firmware",
+    "sha": "33e57dc7877740e495a92b8bac73df454703fc5a",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "hjgrant--esp32-speech-recognition": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "HJGrant",
+    "org": false,
+    "repo": "HJGrant/esp32-speech-recognition",
+    "sha": "5814e0f958d04d68165e6509d14a8da7000f7f0c",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The documented speech function runs locally after the firmware or model is installed.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "hsingh-aai--yap-assemblyai-synthesia": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "hsingh-aai",
+    "org": false,
+    "repo": "hsingh-aai/Yap-AssemblyAI-Synthesia",
+    "sha": "338f1630112901bd4e0ae323114683e37e1894fd",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "orangekame3--mirrormate": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "orangekame3",
+    "org": false,
+    "repo": "orangekame3/mirrormate",
+    "sha": "9cb7eae7c3012968e3f4867109ab432697a21a9d",
+    "language": "TypeScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT"
+  },
+  "michalzaniewicz--esphome-guition-jc3636k718c-va": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "MichalZaniewicz",
+    "org": false,
+    "repo": "MichalZaniewicz/esphome-guition-jc3636k718c-va",
+    "sha": "b08ac9b9062145122a63b6b4fb672cebc09ddb3c",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Guition JC3636K718C",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "mirecekd--atoms-for-girls": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mirecekd",
+    "org": false,
+    "repo": "mirecekd/atoms-for-girls",
+    "sha": "99cda1d3e0628ad81809f65057b60cb175c9fc69",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack ATOM Echo"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "dvucinozd--home-assistant-mqtt-voice-assistant": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "dvucinozd",
+    "org": false,
+    "repo": "dvucinozd/Home-Assistant-MQTT-Voice-Assistant",
+    "sha": "db9ef57b0b53062a352e113a3fac4f62fcfb6d69",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "JC-ESP32P4-M3-DEV",
+      "ESP32-P4"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The documented speech function runs locally after the firmware or model is installed.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "tc-iot--tc-iot-twetalk-gmf-v2": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "tc-iot",
+    "org": true,
+    "repo": "tc-iot/tc-iot-twetalk-gmf-v2",
+    "sha": "04a13f289e1fe7f88e3ecd26fbf4ec85d9997643",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The documented setup requires an online service to process requests.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "cinarsamet--smart-r2-d2-assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "CinarSamet",
+    "org": false,
+    "repo": "CinarSamet/Smart-R2-D2-Assistant",
+    "sha": "04070d9bb38a2ed2b2f14b258d0a594e048d428d",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT (README badge)"
+  },
+  "lemaro2211--project-horus": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Lemaro2211",
+    "org": false,
+    "repo": "Lemaro2211/Project-HORUS",
+    "sha": "72e70f96696e6d649ffeffb9d9c782737a3ca9f1",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "MIT firmware, XMOS terms, CC BY 4.0 case, CC BY-NC-SA 4.0 hardware"
+  },
+  "tatertotterson--tater-home-assistant-satellites": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "TaterTotterson",
+    "org": false,
+    "repo": "TaterTotterson/Tater-Home-Assistant-Satellites",
+    "sha": "050c409894919c64e8bd9cd9e0a0be45ceafec0b",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "M5Stack"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "AGPL-3.0"
+  },
+  "hannes813--waveshare-esp32-s3-ai-home-assistant-voice": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "hannes813",
+    "org": false,
+    "repo": "hannes813/waveshare-esp32-s3-ai-home-assistant-voice",
+    "sha": "136576e4ce977b458b65e494fb4eccf59871751f",
+    "language": "Shell",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3 AI Smart Speaker",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "beast12--jarvis-voice-assistant-freenove": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Beast12",
+    "org": false,
+    "repo": "Beast12/jarvis-voice-assistant-freenove",
+    "sha": "e4018447a1d295874ad5a1e044fe06b062b48022",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "olli-ai--buddyface": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "olli-ai",
+    "org": true,
+    "repo": "olli-ai/BuddyFace",
+    "sha": "72875ad802fa01fcf3d6c26ebd63d2a1a29c5785",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "jahrulnr--esp32-wakeword": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "jahrulnr",
+    "org": false,
+    "repo": "jahrulnr/ESP32-WakeWord",
+    "sha": "12573fca06572ce0d7ba33514b6ea5b9c13a0099",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The documented speech function runs locally after the firmware or model is installed.",
+    "video": null,
+    "license": "MIT (README)"
+  },
+  "wadhawa--openclaw-cardputer": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "wadhawa",
+    "org": false,
+    "repo": "wadhawa/openclaw-cardputer",
+    "sha": "2c9c6b50bb4ce5e18774e5e7fb1a36142279118a",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack Cardputer ADV"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "caped-crussader--esp32-s3-ai-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Caped-Crussader",
+    "org": false,
+    "repo": "Caped-Crussader/ESP32-S3-AI-Voice-Assistant",
+    "sha": "b27e810f647788f8274cb2f4b780dfae0e8e2f19",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "OpenAI services process the voice request beyond the device.",
+    "video": null,
+    "license": "CERN-OHL-S-2.0"
+  },
+  "radinsky--esp32-s3box-3-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "radinsky",
+    "org": false,
+    "repo": "radinsky/esp32-s3box-3-assistant",
+    "sha": "fb84b940c8363324a33e34dc1b997e820b8cff11",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3-BOX-3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "vespassassina--crowpanel-ha": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "vespassassina",
+    "org": false,
+    "repo": "vespassassina/crowpanel-ha",
+    "sha": "c1c6a666b489a358b1864eb6785d412a910c77a5",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Elecrow CrowPanel Advanced",
+      "ESP32-P4"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "chiru2409--jarvis-ai-biped-robot": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "chiru2409",
+    "org": false,
+    "repo": "chiru2409/Jarvis-AI-Biped-Robot",
+    "sha": "2e70b1152706a4d5f2a9d2ca291a780543b4d744",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The XiaoZhi client needs a server for dialogue. Check the endpoint and its speech providers.",
+    "video": null,
+    "license": "MIT"
+  },
+  "ksirailway-base--eva-robot": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Ksirailway-base",
+    "org": false,
+    "repo": "Ksirailway-base/EVA-Robot",
+    "sha": "c7ff17718a40d071b352e9894506c264578120c0",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "A separate host performs inference on the local network.",
+    "video": null,
+    "license": "MIT (README)"
+  },
+  "lepczynski-cloud--crowpanel_ai_assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "lepczynski-cloud",
+    "org": false,
+    "repo": "lepczynski-cloud/crowpanel_AI_assistant",
+    "sha": "c3ba592232eced5f0049c2ca23f59555e2d25689",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "CrowPanel",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A companion computer runs the local speech and language services off the board.",
+    "video": null,
+    "license": "MIT firmware and docs, separate dependencies"
+  },
+  "daslearning-org--ai-home-automation": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "daslearning-org",
+    "org": true,
+    "repo": "daslearning-org/AI-Home-Automation",
+    "sha": "8147db418e080f445fb31c829d280fd0d1fd68c4",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A companion computer runs the local speech and language services off the board.",
+    "video": null,
+    "license": "MIT"
+  },
+  "wprudencio--phonon-tts-esp32-s3": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "wprudencio",
+    "org": false,
+    "repo": "wprudencio/phonon-tts-esp32-s3",
+    "sha": "5cb38459df17b2d0177b98e5a2b41c53305bfc26",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The documented speech function runs locally after the firmware or model is installed.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "eric-rolph--esp-vocat-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "eric-rolph",
+    "org": false,
+    "repo": "eric-rolph/esp-vocat-voice-assistant",
+    "sha": "af63e5e1f7c2a4d3a7b7403ec5c0cd3446a173c8",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP-VoCat",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT"
+  },
+  "pepperjack-svg--esp32-ollama": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Pepperjack-svg",
+    "org": false,
+    "repo": "Pepperjack-svg/esp32-ollama",
+    "sha": "e7d7eb81eee96accab1fbbd6d30055fbb7ab5d57",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "A companion computer runs the local speech and language services off the board.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "nurpech--hannah": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "NurPech",
+    "org": false,
+    "repo": "NurPech/Hannah",
+    "sha": "eb686c6620e21ba654a790314e238d3841d19897",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi",
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "drakthedude--stackchan-local-llm": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "DrakTheDude",
+    "org": false,
+    "repo": "DrakTheDude/stackchan-local-llm",
+    "sha": "5dcf31a30284f95d620365683a7ea96412c0406c",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT"
+  },
+  "wangbolocojoy--wave-ai-watch": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "wangbolocojoy",
+    "org": false,
+    "repo": "wangbolocojoy/wave-ai-watch",
+    "sha": "6e79df89f267c54a6eb64ad5e8f05668301d078b",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3 Touch AMOLED 2.06",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The XiaoZhi client needs a server for dialogue. Check the endpoint and its speech providers.",
+    "video": null,
+    "license": "MIT"
+  },
+  "jmbowes--sensecap-watcher-realtime": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "jmbowes",
+    "org": false,
+    "repo": "jmbowes/sensecap-watcher-realtime",
+    "sha": "8d14fcb473723ddfcf06af2b96e966fa58774499",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "SenseCAP Watcher (ESP32-S3)",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "OpenAI services process the voice request beyond the device.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "devweirdo--s3-sr": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "devweirdo",
+    "org": false,
+    "repo": "devweirdo/s3-sr",
+    "sha": "1c24d3e28214aecbd6b63a55e63d4b9963d3156a",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3-DevKitC-1",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The documented speech function runs locally after the firmware or model is installed.",
+    "video": null,
+    "license": "MIT"
+  },
+  "pakyita--jarvis-one-esp32": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "PakyITA",
+    "org": false,
+    "repo": "PakyITA/jarvis-one-esp32",
+    "sha": "08345968758e50ad47adceb895b90c76169088d4",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "lfurze--cardputer-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "lfurze",
+    "org": false,
+    "repo": "lfurze/cardputer-voice-assistant",
+    "sha": "255a54cb7390d927dfd5996257afa45c71059235",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack Cardputer"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT code, separate drivers"
+  },
+  "4strium--cristal-home-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "4strium",
+    "org": false,
+    "repo": "4strium/Cristal-Home-Assistant",
+    "sha": "46bd8a3d4d01d342f45ccdac8074ca7b593f0f41",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "hookmt--waveshare-esp32-s3-rlcd-4.2": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "hookmt",
+    "org": false,
+    "repo": "hookmt/waveshare-esp32-s3-rlcd-4.2",
+    "sha": "e7db07ef89dc4b3b1240bda67d2acb166c9c4d54",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3-RLCD-4.2",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "nativebreed--pi-esp-jarvis": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "nativebreed",
+    "org": false,
+    "repo": "nativebreed/pi-esp-jarvis",
+    "sha": "936ad86e99ee66a2bde3a035c540e1a2bcac93e7",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi",
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT"
+  },
+  "moghalsaif--on-device-hermes-agent": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "moghalsaif",
+    "org": false,
+    "repo": "moghalsaif/on-device-hermes-agent",
+    "sha": "29d52941742489d60d656b3c9b46212a71a96056",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5StickS3",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "avinasheetech--esp32-audio-pipeline": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "AvinasheeTech",
+    "org": false,
+    "repo": "AvinasheeTech/esp32-audio-pipeline",
+    "sha": "991166ad31c3dfcf1dd0518339f81587eb964cda",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The documented setup requires an online service to process requests.",
+    "video": null,
+    "license": "MIT"
+  },
+  "onehumanbeing--stackchan-agent": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "onehumanbeing",
+    "org": false,
+    "repo": "onehumanbeing/stackchan-agent",
+    "sha": "bd38ea4be3109f250bd3e44178c7638d1b9764e0",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "codemk8--esp32-box3-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "codemk8",
+    "org": false,
+    "repo": "codemk8/esp32-box3-voice-assistant",
+    "sha": "e87059fb51002447d3c444fe15e8f2f1653bc2df",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3-BOX-3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "abhijith-a-2005--zyra-smart-home-ai-assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Abhijith-A-2005",
+    "org": false,
+    "repo": "Abhijith-A-2005/Zyra-Smart-Home-AI-Assistant",
+    "sha": "188e60e1976b516efbf50b85761ac540f57eac96",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A companion computer runs the local speech and language services off the board.",
+    "video": null,
+    "license": "MIT"
+  },
+  "abcaryan14et--aura": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "abcaryan14ET",
+    "org": false,
+    "repo": "abcaryan14ET/AURA",
+    "sha": "7f000d2b94aba0e179c34e7e65d4ea198804c1c7",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A companion computer runs the local speech and language services off the board.",
+    "video": null,
+    "license": "MIT"
+  },
+  "calmtechnology-ch--voicekit": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "calmtechnology-ch",
+    "org": false,
+    "repo": "calmtechnology-ch/VoiceKit",
+    "sha": "487d022d21aeec337d4309eabae9e777e78c01fa",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack CoreS3",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The documented setup requires an online service to process requests.",
+    "video": null,
+    "license": "MIT"
+  },
+  "gilzone--pi-zero-voice-ai": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Gilzone",
+    "org": false,
+    "repo": "Gilzone/pi-zero-voice-ai",
+    "sha": "8c2b2045ef2e2683a224abd460c60245790a8ebb",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi Zero"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The documented speech function runs locally after the firmware or model is installed.",
+    "video": null,
+    "license": "MIT"
+  },
+  "mohtheghost--cardboard-robot-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mohtheghost",
+    "org": false,
+    "repo": "mohtheghost/cardboard-robot-voice-assistant",
+    "sha": "0f1d1bf7a618715d9d9a890d7dba5cd1fcbfcb10",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "OpenAI services process the voice request beyond the device.",
+    "video": null,
+    "license": "MIT"
+  },
+  "anbis--gemini-echo": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "anbis",
+    "org": false,
+    "repo": "anbis/gemini-echo",
+    "sha": "5b0527f2ca824e872508b95b318d9fefde616c42",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack ATOM Echo"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Gemini receives the conversation audio over the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "bitalchemistio-004--mybuddy-v1": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "bitalchemistio-004",
+    "org": false,
+    "repo": "bitalchemistio-004/MYBUDDY-V1",
+    "sha": "3630c906cad75b5e7645e9500a9ab6462313d99d",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A companion computer runs the local speech and language services off the board.",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "fatihhbayram--sirin-baba": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fatihhbayram",
+    "org": false,
+    "repo": "fatihhbayram/sirin-baba",
+    "sha": "32c72b30fbc008e1a6863b945da29c5a3f48fdf8",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A companion computer runs the local speech and language services off the board.",
+    "video": null,
+    "license": "MIT"
+  },
+  "peyoba--jarvis-gateway": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "peyoba",
+    "org": false,
+    "repo": "peyoba/jarvis-gateway",
+    "sha": "ec03e7c208bae00ad408e4792fc86f5399469416",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT"
+  },
+  "azkeeler--hey-claude-esp32": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Azkeeler",
+    "org": false,
+    "repo": "Azkeeler/hey-claude-esp32",
+    "sha": "7d690b758b9504d0dacc160ba8ab6ebd986b7c33",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "dorimeromod-lang--vegas": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "dorimeromod-lang",
+    "org": false,
+    "repo": "dorimeromod-lang/Vegas",
+    "sha": "2ad56541ffe04a82c7c534ce4216f9caa0621fa6",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT"
+  },
+  "emmcrispy--zion-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Emmcrispy",
+    "org": false,
+    "repo": "Emmcrispy/Zion-Voice-Assistant",
+    "sha": "6dc5431a1f04df1780d6aaf8dad501a49b166bb2",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "omiya-bonsai--atoms3r-openai-voiceptt-http": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "omiya-bonsai",
+    "org": false,
+    "repo": "omiya-bonsai/ATOMS3R-OpenAI-VoicePTT-HTTP",
+    "sha": "7f0e13d8811205780ccda439585c4582a0e6e91f",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack AtomS3R"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "OpenAI services process the voice request beyond the device.",
+    "video": null,
+    "license": "MIT"
+  },
+  "soso1999--esp32-s3-ha-voice-satellite": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "soso1999",
+    "org": false,
+    "repo": "soso1999/esp32-s3-ha-voice-satellite",
+    "sha": "60acbe8488946b39422d9ebdc8a8301e87bb3b1a",
+    "language": "OpenSCAD",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE.md"
+    },
+    "folders": [],
+    "limited": "Home Assistant receives the voice turn. Its pipeline decides whether speech stays on the network.",
+    "video": null,
+    "license": "Custom noncommercial share-alike"
+  },
+  "jhchoong05--smart-home-voice-agent": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "JHChoong05",
+    "org": false,
+    "repo": "JHChoong05/smart-home-voice-agent",
+    "sha": "9b9a21729cdbf899164663a0163c11190d8675d9",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "robertwchen--plushbrain": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "robertwchen",
+    "org": false,
+    "repo": "robertwchen/plushbrain",
+    "sha": "fa3db9d36f7ae46efb81caf948985f6c777b315c",
+    "language": "Kotlin",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "Android phone"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A separate host performs inference on the local network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "gupta-tanvi-tft--esp32-s3-with-gemini-and-custom-persona": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "gupta-tanvi-tft",
+    "org": false,
+    "repo": "gupta-tanvi-tft/ESP32-S3-with-Gemini-and-custom-persona",
+    "sha": "f75c5ac1a2734183e808739e695ccac752ce62d8",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Gemini receives the conversation audio over the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "skiokk--jarvis": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "skiokk",
+    "org": false,
+    "repo": "skiokk/jarvis",
+    "sha": "900edadeb24d87e85ed1e4a244ca146e0e632b51",
+    "language": "HTML",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "fjgb22--mika-voice-assistant": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "FJGB22",
+    "org": false,
+    "repo": "FJGB22/mika-voice-assistant",
+    "sha": "84ffcf34b088bcdf0fc22ff4cfb52f30bb46df37",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device and its companion software share the work with an external agent or speech service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "armanadilmangat--genie": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ArmanAdilMangat",
+    "org": false,
+    "repo": "ArmanAdilMangat/GENIE",
+    "sha": "840e88b27bfcc44b385f08dc85e37b2a1d0b4ab8",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A companion computer runs the local speech and language services off the board.",
+    "video": null,
+    "license": "MIT"
+  },
+  "fabiolantermo-arch--stackchan": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fabiolantermo-arch",
+    "org": false,
+    "repo": "fabiolantermo-arch/StackChan",
+    "sha": "ec1d0fee6994bda710a0a518425ae98152ff7f5d",
+    "language": "JavaScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "StackChan"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT"
+  },
+  "tank104--pucksley": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "tank104",
+    "org": false,
+    "repo": "tank104/Pucksley",
+    "sha": "e73dbcc1989b5476071e79aa39b44b8b777c97a7",
+    "language": "C#",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3 Touch AMOLED",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Processing depends on the selected backend. Check the destination of both recordings and transcripts.",
+    "video": null,
+    "license": "MIT"
+  },
+  "kukai--m5-atoms3r-voice-chat": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "kukai",
+    "org": false,
+    "repo": "kukai/m5-atoms3r-voice-chat",
+    "sha": "2a3426c9ef43198c17f735c0f38e697d885d5924",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "M5Stack AtomS3R",
+      "ATOMIC Echo Base"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The documented setup requires an online service to process requests.",
+    "video": null,
+    "license": "MIT code"
+  },
+  "alexeysmirnov74--echoear-chatgpt-yandexapi": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "AlexeySmirnov74",
+    "org": false,
+    "repo": "AlexeySmirnov74/EchoEar-ChatGPT-YandexApi",
+    "sha": "59ede1ac00941d2083f49426a636873b9e029a30",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "EchoEar",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The documented setup requires an online service to process requests.",
+    "video": null,
+    "license": "MIT original contributions, separate components"
+  },
+  "gamer92000--echo-dot-assist": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Gamer92000",
+    "org": false,
+    "repo": "Gamer92000/echo-dot-assist",
+    "sha": "aedf9eb098e99071f1000d43afe7b9f82d2f9957",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Echo Dot 2",
+      "Echo Dot 3",
+      "Echo 2"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The on-device trigger opens a session with Home Assistant instead of Alexa.",
+    "video": null,
+    "license": "MIT"
+  },
+  "huskerminion--techo5": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "HuskerMinion",
+    "org": false,
+    "repo": "HuskerMinion/techo5",
+    "sha": "07e86703a6e3969caf2f7fe781960233f9ae53f9",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Echo Show 5"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The Echo joins a local Home Assistant installation. Its pipeline controls speech providers.",
+    "video": null,
+    "license": "MIT"
+  },
+  "ygelfand--echolocal": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ygelfand",
+    "org": false,
+    "repo": "ygelfand/echolocal",
+    "sha": "f5ce1f2746572ddd1c352a4f992079606107744f",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Echo Dot",
+      "Echo Show"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device connects to a Home Assistant host. Review the selected speech pipeline before enabling microphones.",
+    "video": null,
+    "license": "MIT"
+  },
+  "huskerminion--techo5-dot": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "HuskerMinion",
+    "org": false,
+    "repo": "HuskerMinion/techo5-dot",
+    "sha": "8b553032e05af57c5e2560dfcc655d0660f243f4",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Echo Dot",
+      "Echo Input",
+      "Echo Pop"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Wake detection runs on the speaker and audio goes to Home Assistant over its native API.",
+    "video": null,
+    "license": "MIT"
+  },
+  "arjo129--uspeech": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "arjo129",
+    "org": false,
+    "repo": "arjo129/uSpeech",
+    "sha": "5ac93ddc8117c1fe3fbf1e02773338b472a04c71",
+    "language": "C++",
+    "archived": true,
+    "readme": "README.md",
+    "mentions": [
+      "Arduino"
+    ],
+    "files": {
+      "License": "LICENSE.txt"
+    },
+    "folders": [],
+    "limited": "The microcontroller produces approximate speech sounds locally. Word matching needs additional logic.",
+    "video": null,
+    "license": "MIT"
+  },
+  "gk969--stm32-speech-recognition": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "gk969",
+    "org": false,
+    "repo": "gk969/stm32-speech-recognition",
+    "sha": "f4f03a967577c02a825f8ae00675015a9e6753e0",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "STM32"
+    ],
+    "files": {
+      "License": "LICENSE.txt"
+    },
+    "folders": [],
+    "limited": "The STM32 recognizes individual words locally within a constrained vocabulary.",
+    "video": null,
+    "license": "MIT"
+  },
+  "tetele--onju-voice-satellite": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "tetele",
+    "org": false,
+    "repo": "tetele/onju-voice-satellite",
+    "sha": "e890b2676c6fad6ba806e5bf2d5649b176e9e3dd",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Onju Voice",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "ESPHome handles the terminal and Home Assistant manages the voice pipeline.",
+    "video": null,
+    "license": "MIT"
+  },
+  "alkove-ai--alkove": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "alkove-ai",
+    "org": true,
+    "repo": "alkove-ai/alkove",
+    "sha": "9fc8046ffbb8868372f9848d697c7154f2c0ea08",
+    "language": "Rust",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The supported front-end models run locally. Check individual model terms before redistribution.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "uamphome--ikea_kallsup_voice_assistant": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "uamphome",
+    "org": false,
+    "repo": "uamphome/ikea_kallsup_voice_assistant",
+    "sha": "9e0325d2c903d9cec1c025770d947c6067b927b2",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "IKEA Kallsup",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Voice requests travel to a Home Assistant host for handling.",
+    "video": null,
+    "license": "MIT-0"
+  },
+  "ygelfand--lanovo": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ygelfand",
+    "org": false,
+    "repo": "ygelfand/LANovo",
+    "sha": "8c2b5d3ba5510fba015fe488ace148629e316462",
+    "language": "Go",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Lenovo Smart Display 8",
+      "Lenovo Smart Display 10"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The panel uses the ESPHome native API to reach Home Assistant for conversation.",
+    "video": null,
+    "license": "AGPL-3.0"
+  },
+  "horihiro--esp8266-google-tts": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "horihiro",
+    "org": false,
+    "repo": "horihiro/esp8266-google-tts",
+    "sha": "ec2e2686d2303f1d3fafe68b0c067925fbf01608",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP8266"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Google receives the text and returns audio over the network.",
+    "video": null,
+    "license": "MIT"
+  },
+  "huskerminion--techo5-spot": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "HuskerMinion",
+    "org": false,
+    "repo": "HuskerMinion/techo5-spot",
+    "sha": "3b868240f177ec8c626090aea0257e2e1ac218fd",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Echo Spot (2017)"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The local Linux installation connects to Home Assistant for voice requests.",
+    "video": null,
+    "license": "MIT"
+  },
+  "volcengine--conversationalai-embedded-kit-2.0": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "volcengine",
+    "org": true,
+    "repo": "volcengine/ConversationalAI-Embedded-Kit-2.0",
+    "sha": "2c94f96f3aad4094e0e818cbb031149fd4384ead",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3",
+      "EchoEar",
+      "ESP32-S3-Korvo-2"
+    ],
+    "files": {
+      "License": "LICENSE.txt"
+    },
+    "folders": [],
+    "limited": "The kit links device audio to Volcengine's cloud dialogue platform.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "andriyadi--maix-speechrecognizer": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "andriyadi",
+    "org": false,
+    "repo": "andriyadi/Maix-SpeechRecognizer",
+    "sha": "3b9a003541aa22847fc4ba9181d721a3ea9ae69c",
+    "language": "Objective-C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Sipeed Maix",
+      "K210"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The board performs recognition locally for the demo vocabulary.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "fotonik-sk--stm32n6-speech-recognition": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fotonik-sk",
+    "org": false,
+    "repo": "fotonik-sk/stm32n6-speech-recognition",
+    "sha": "da298475c43df5cdb490be49166b27428a21d17e",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "STM32N6",
+      "STM32N6570"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The recognition model runs offline on the microcontroller.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "yf0522--ai-companion-runtime": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "yf0522",
+    "org": false,
+    "repo": "yf0522/ai-companion-runtime",
+    "sha": "6f90ea83b036481686748f0ac5e59016f94e26d5",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The runtime handles sessions off the device and can connect to OpenAI or Gemini.",
+    "video": null,
+    "license": "MIT"
+  },
+  "federicapaoli1--stm32-speech-recognition-and-traduction": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "FedericaPaoli1",
+    "org": false,
+    "repo": "FedericaPaoli1/stm32-speech-recognition-and-traduction",
+    "sha": "76d1d9118eab549ed6a638096dab3a3d4f8fe585",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "STM32F407VG"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The embedded classifier handles a trained vocabulary locally.",
+    "video": null,
+    "license": "BSD-2-Clause"
+  },
+  "hemantnile--stm32-speech-recognition": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "hemantnile",
+    "org": false,
+    "repo": "hemantnile/stm32-speech-recognition",
+    "sha": "228b7c9d84041628448ff013bf1b1368a9e6519d",
+    "language": "C",
+    "archived": true,
+    "readme": "README.md",
+    "mentions": [
+      "STM32F4 Discovery"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The microcontroller recognizes the small command set locally.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "impatientmaker--esphome-voice-assist": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "impatientmaker",
+    "org": true,
+    "repo": "impatientmaker/esphome-voice-assist",
+    "sha": "f283d70026ec742b1a36ba3187a11aaf2531ed10",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The terminal uses the connected host's assistant pipeline for speech.",
+    "video": null,
+    "license": "MIT"
+  },
+  "aystmjz--smart-wake-up-light": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "aystmjz",
+    "org": false,
+    "repo": "aystmjz/Smart-Wake-Up-Light",
+    "sha": "4ab2c2946b123fe5c76fcc63f32513e6c1a323aa",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "STM32F103C8T6",
+      "ASRPRO"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The ASRPRO module performs speech recognition and passes commands to the STM32.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "lauden-io--panelos": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "lauden-io",
+    "org": true,
+    "repo": "lauden-io/PanelOS",
+    "sha": "8ee42c7dc6a227b0534d6c6707b98cc01fb2f0a4",
+    "language": "Rust",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Sonoff NSPanel Pro"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The panel connects to a Home Assistant server for voice processing.",
+    "video": null,
+    "license": "AGPL-3.0-or-later"
+  },
+  "scottferg56--echo-jarvis": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ScottFerg56",
+    "org": false,
+    "repo": "ScottFerg56/Echo-Jarvis",
+    "sha": "c673d663550007a0f04400f1528ffa30833ee3c9",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Echo Dot enclosure",
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The replacement electronics run ESPHome and rely on Home Assistant for dialogue.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "stgloorious--stm32-speech-recognition": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "stgloorious",
+    "org": false,
+    "repo": "stgloorious/stm32-speech-recognition",
+    "sha": "3ee44780d80e90f9facf863c2b2fd8e2180b4137",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "STM32L475VGT"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A trained TensorFlow model classifies speech on the embedded target.",
+    "video": null,
+    "license": "MIT"
+  },
+  "jlpouffier--voice-assistant-esphome-tutorial": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "jlpouffier",
+    "org": false,
+    "repo": "jlpouffier/voice-assistant-esphome-tutorial",
+    "sha": "d9914b3fcccd8e9b9683ca76bb02a56412ea4c6d",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Feather ESP32 V2",
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The board supplies audio to a separate assistant host.",
+    "video": null,
+    "license": "MIT"
+  },
+  "sira-fiinikkusu--reterminal-sticky-voice-companion": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "sira-fiinikkusu",
+    "org": false,
+    "repo": "sira-fiinikkusu/reterminal-sticky-voice-companion",
+    "sha": "400286d1d8aadb0c89747bf66377c208e7a2fd48",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "reTerminal Sticky",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The ESPHome interface displays the state of a host-managed conversation.",
+    "video": null,
+    "license": "MIT"
+  },
+  "bakisha--stm32sam": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Bakisha",
+    "org": false,
+    "repo": "Bakisha/STM32SAM",
+    "sha": "3488b85e0ee6b9ea65dfff5c1f1c0f4d667159d1",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "STM32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The synthesizer produces speech on the board. The README explicitly declines to grant an open-source license.",
+    "video": null,
+    "license": "Unclear rights, no open license"
+  },
+  "fabio-garavini--xiao-sense_assist_esphome": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fabio-garavini",
+    "org": false,
+    "repo": "fabio-garavini/Xiao-Sense_Assist_ESPHome",
+    "sha": "b230264eb25ae94d5e26f7591830e44a1723027f",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XIAO ESP32S3 Sense",
+      "ESP32-S3"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "ESPHome relays audio to Home Assistant. A Raspberry Pi can serve as the host.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "ericgla--hermes-agent-home-assistant-voice": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ericgla",
+    "org": false,
+    "repo": "ericgla/hermes-agent-home-assistant-voice",
+    "sha": "fc5194327fa2917c4e46ff738c1c0536acf68f2a",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Home Assistant satellites"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The host coordinates recognition, agent calls and playback. Review the agent's model provider independently.",
+    "video": null,
+    "license": "MIT"
+  },
+  "weirdtangent--pulse-os": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "weirdtangent",
+    "org": false,
+    "repo": "weirdtangent/pulse-os",
+    "sha": "ee5207b11bcf14462e65f45e8422d8ec86179993",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The Pi manages the display and can connect to local speech services or external providers.",
+    "video": null,
+    "license": "MIT"
+  },
+  "cyberelectronics--esphome-voice-assistant-cheechka-": {
+    "features": {
+      "Voice": [
+        "Local server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "cyberelectronics",
+    "org": false,
+    "repo": "cyberelectronics/ESPHome-Voice-Assistant-Cheechka-",
+    "sha": "b83f249dfb9c8291a84d552d75477a1d74080240",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "A separate machine provides speech recognition through Whisper.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "ace-trump-tech--mindpaw": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "ace-trump-tech",
+    "org": false,
+    "repo": "ace-trump-tech/MindPaw",
+    "sha": "21c549252a60126a80874738626f1b8c36efc38c",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP8266"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A voice module recognizes actions. Cloud dialogue uses Doubao and requires a separate connection.",
+    "video": null,
+    "license": "MIT software, separate hardware and content terms"
+  },
+  "ai-fange--openaiglasses_for_navigation": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "AI-FanGe",
+    "org": false,
+    "repo": "AI-FanGe/OpenAIglasses_for_Navigation",
+    "sha": "46d90ab778e7503559a4d165e6659f7426207d95",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-CAM"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A Python host receives device data and requires a DashScope API key for cloud inference.",
+    "video": null,
+    "license": "MIT"
+  },
+  "yokochen222--moss-xiaozhi": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "yokochen222",
+    "org": false,
+    "repo": "yokochen222/moss-xiaozhi",
+    "sha": "da07011b2ae79b90b94de643c2e4d8aa96a5c5a0",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32 N16R8"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The device relies on the XiaoZhi service for spoken conversations.",
+    "video": null,
+    "license": "MIT"
+  },
+  "liu-zhongxian--zongzhu-bot": {
+    "features": {
+      "Voice": [
+        "Hybrid"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Liu-zhongxian",
+    "org": false,
+    "repo": "Liu-zhongxian/zongzhu-bot",
+    "sha": "56372378d8582ee69dacebde2d641fbef2131617",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The computer handles recognition and routes agent requests to Grok Bot. Media actions can stay local.",
+    "video": null,
+    "license": "MIT"
+  },
+  "openvoiceos--ovos-buildroot": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "OpenVoiceOS",
+    "org": true,
+    "repo": "OpenVoiceOS/ovos-buildroot",
+    "sha": "50d59bee2098c022844c9827b1107a272a19de30",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Raspberry Pi"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The assistant runs on the Pi. Speech engines and skills determine which requests leave it.",
+    "video": null,
+    "license": "Apache-2.0"
+  },
+  "jscrane--tts": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "jscrane",
+    "org": false,
+    "repo": "jscrane/TTS",
+    "sha": "e93e5b38c6ce5723bd666633023bb7033fd1f176",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Arduino"
+    ],
+    "files": {},
+    "folders": [],
+    "limited": "The speech library generates the waveform on the microcontroller.",
+    "video": null,
+    "license": "No license specified"
+  },
+  "deepopen-com--daacoo": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "deepopen-com",
+    "org": false,
+    "repo": "deepopen-com/daacoo",
+    "sha": "cccfdfa3a8b9a93568fa5f0bcfdc20521cdd09eb",
+    "language": "TypeScript",
+    "archived": false,
+    "readme": "readme.md",
+    "mentions": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "A local host can run speech and language models. Online examples use services such as Gemini or OpenAI.",
+    "video": null,
+    "license": "MIT code"
+  },
+  "yuheng-66--esp32-voice-dial": {
+    "features": {
+      "Voice": [
+        "Configurable"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "yuheng-66",
+    "org": false,
+    "repo": "yuheng-66/esp32-voice-dial",
+    "sha": "6d0e17cd49ae1d8894da49268cd5fd93ab81a9a8",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
+      "ESP32-S3"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The Mac receiver handles dictation after Bluetooth transfer. Check its selected local or remote recognizer.",
+    "video": null,
+    "license": "MIT"
+  },
+  "me-no-dev--openai-esp32": {
+    "features": {
+      "Voice": [
+        "Cloud"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "me-no-dev",
+    "org": false,
+    "repo": "me-no-dev/OpenAI-ESP32",
+    "sha": "457697c4e34573c57751d5dd5af45e7aa0748344",
+    "language": "C++",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "The ESP32 sends recordings to the API. Recognition occurs on the service.",
+    "video": null,
+    "license": "MIT"
+  },
+  "picovoice--pico-cookbook": {
+    "features": {
+      "Voice": [
+        "On device"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Picovoice",
+    "org": true,
+    "repo": "Picovoice/pico-cookbook",
+    "sha": "500d0d3065ccd97db4a4b8aa88abca8aca49aa3b",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Arduino",
+      "STM32F411"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [],
+    "limited": "Porcupine detects the trigger and Rhino infers intent on the microcontroller. Check engine access and licensing separately.",
+    "video": null,
+    "license": "Apache-2.0 recipes, separate engine terms"
   }
 }
