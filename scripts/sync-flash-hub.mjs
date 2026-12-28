@@ -1,4 +1,5 @@
 // Public discovery only. The web app never imports the review queue.
+import { readmeMedia } from "./flash-media.mjs";
 import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { setTimeout as pause } from "node:timers/promises";
@@ -69,12 +70,21 @@ export function assetsFor(repo, release) {
       digest: a.digest ?? null,
     }));
 }
+function publishedMedia(hub) {
+  return new Set(
+    Object.values(hub.projects ?? {}).flatMap((p) =>
+      (p.media ?? []).map((m) => m.source),
+    ),
+  );
+}
 export function mergeQueue(previous, incoming, hub) {
   const live = new Map(
     hub.entries.flatMap((e) => e.parts ?? []).map((p) => [p.url, p.sha256]),
   );
+  const reviewed = publishedMedia(hub);
   const rows = new Map();
   for (const item of [...previous, ...incoming]) {
+    if (item.kind && reviewed.has(item.url)) continue;
     if (
       /[._-](ota|update|windows|macos|linux)[._-]/i.test(
         item.url.split("/").pop(),
@@ -267,6 +277,7 @@ async function main() {
     options: {
       gh: { type: "boolean" },
       "dry-run": { type: "boolean" },
+      "media-only": { type: "boolean" },
       output: { type: "string", default: queuePath },
       limit: { type: "string", default: "4" },
     },
@@ -319,95 +330,99 @@ async function main() {
   const approved = new Map(
     Object.values(hub.projects).map((p) => [p.repo.slice(19), p.license]),
   );
+  const published = publishedMedia(hub);
   const repos = new Set(approved.keys());
-  repos.add("tasmota/install");
-  for (const entry of hub.entries.filter((e) => e.project === "wled")) {
-    for (const part of entry.parts ?? []) {
-      if (part.url.startsWith("https://install.wled.me/bin/boot/"))
-        await check({
-          url: part.url,
-          repo: "wled/WLED",
-          license: approved.get("wled/WLED"),
-          source: entry.evidence,
-        });
+  if (!values["media-only"]) {
+    repos.add("tasmota/install");
+    for (const entry of hub.entries.filter((e) => e.project === "wled")) {
+      for (const part of entry.parts ?? []) {
+        if (part.url.startsWith("https://install.wled.me/bin/boot/"))
+          await check({
+            url: part.url,
+            repo: "wled/WLED",
+            license: approved.get("wled/WLED"),
+            source: entry.evidence,
+          });
+      }
     }
-  }
-  const wave = "https://hub.waveshare.com";
-  const wavePages = new Set();
-  for (const suffix of [
-    "",
-    ...hub.boards
-      .filter((b) => b.vendor === "waveshare")
-      .map((b) => "/devices/" + b.name),
-  ]) {
-    const page = await htmlAt(wave + suffix);
-    if (page) for (const link of waveLinks(page)) wavePages.add(link);
-  }
-  for (const link of wavePages) {
-    const page = await htmlAt(wave + link);
-    if (page) for (const repo of githubRepos(page)) repos.add(repo);
-  }
-  console.log(
-    "WaveHub project pages",
-    wavePages.size,
-    "repositories including curated sources",
-    repos.size,
-  );
-  for (const project of ["micro", "cp"]) {
-    for (const entry of hub.entries
-      .filter((e) => e.project === project)
-      .slice(0, limit)) {
-      const source =
-        project === "micro"
-          ? (entry.evidence ?? entry.url)
-          : (entry.installer ?? entry.url);
-      const html = await htmlAt(source);
-      if (!html) continue;
-      const link = [...html.matchAll(/href="([^"]+\.bin)"/g)]
-        .filter((m) => URL.canParse(m[1], source))
-        .map((m) => new URL(m[1], source))
-        .find(
-          (u) =>
-            [
-              "https://micropython.org",
-              "https://downloads.circuitpython.org",
-            ].includes(u.origin) && !/preview|alpha|beta|nightly/i.test(u.href),
-        );
-      if (link)
-        await check({
-          repo: hub.projects[project].repo.slice(19),
-          license: hub.projects[project].license,
-          url: link.href,
-          source,
-        });
+    const wave = "https://hub.waveshare.com";
+    const wavePages = new Set();
+    for (const suffix of [
+      "",
+      ...hub.boards
+        .filter((b) => b.vendor === "waveshare")
+        .map((b) => "/devices/" + b.name),
+    ]) {
+      const page = await htmlAt(wave + suffix);
+      if (page) for (const link of waveLinks(page)) wavePages.add(link);
     }
+    for (const link of wavePages) {
+      const page = await htmlAt(wave + link);
+      if (page) for (const repo of githubRepos(page)) repos.add(repo);
+    }
+    console.log(
+      "WaveHub project pages",
+      wavePages.size,
+      "repositories including curated sources",
+      repos.size,
+    );
+    for (const project of ["micro", "cp"]) {
+      for (const entry of hub.entries
+        .filter((e) => e.project === project)
+        .slice(0, limit)) {
+        const source =
+          project === "micro"
+            ? (entry.evidence ?? entry.url)
+            : (entry.installer ?? entry.url);
+        const html = await htmlAt(source);
+        if (!html) continue;
+        const link = [...html.matchAll(/href="([^"]+\.bin)"/g)]
+          .filter((m) => URL.canParse(m[1], source))
+          .map((m) => new URL(m[1], source))
+          .find(
+            (u) =>
+              [
+                "https://micropython.org",
+                "https://downloads.circuitpython.org",
+              ].includes(u.origin) &&
+              !/preview|alpha|beta|nightly/i.test(u.href),
+          );
+        if (link)
+          await check({
+            repo: hub.projects[project].repo.slice(19),
+            license: hub.projects[project].license,
+            url: link.href,
+            source,
+          });
+      }
+    }
+    const searchTerms = [
+      "topic:waveshare esp32",
+      "topic:m5stack firmware",
+      "topic:cardputer display",
+      "Waveshare ESPHome AMOLED",
+      "Waveshare ESP32-S3-Touch-LCD",
+      "M5Stack PaperS3",
+      "M5Stack Tab5 LVGL",
+      "Waveshare PhotoPainter",
+      "Waveshare round ESP32 display",
+      "Waveshare ESP32-P4 LVGL",
+      "M5Stack AtomS3",
+      "topic:esp32 lilygo display",
+      "XIAO ESP32C6 firmware",
+    ];
+    for (const term of searchTerms) {
+      const params = new URLSearchParams({
+        q: term + " archived:false is:public",
+        sort: "updated",
+        per_page: "20",
+      });
+      const results = await api("search/repositories?" + params);
+      for (const repo of candidates(results?.items ?? []).slice(0, limit))
+        repos.add(repo);
+    }
+    console.log("Including GitHub search and topics", repos.size);
   }
-  const searchTerms = [
-    "topic:waveshare esp32",
-    "topic:m5stack firmware",
-    "topic:cardputer display",
-    "Waveshare ESPHome AMOLED",
-    "Waveshare ESP32-S3-Touch-LCD",
-    "M5Stack PaperS3",
-    "M5Stack Tab5 LVGL",
-    "Waveshare PhotoPainter",
-    "Waveshare round ESP32 display",
-    "Waveshare ESP32-P4 LVGL",
-    "M5Stack AtomS3",
-    "topic:esp32 lilygo display",
-    "XIAO ESP32C6 firmware",
-  ];
-  for (const term of searchTerms) {
-    const params = new URLSearchParams({
-      q: term + " archived:false is:public",
-      sort: "updated",
-      per_page: "20",
-    });
-    const results = await api("search/repositories?" + params);
-    for (const repo of candidates(results?.items ?? []).slice(0, limit))
-      repos.add(repo);
-  }
-  console.log("Including GitHub search and topics", repos.size);
   for (const repo of new Map(
     [...repos].map((r) => [r.toLowerCase(), r]),
   ).values()) {
@@ -417,6 +432,12 @@ async function main() {
     const license =
       approved.get(repo) ?? licensedRepo(repo, await api("repos/" + repo));
     if (!license) continue;
+    const readme = await api("repos/" + repo + "/readme");
+    const media = readmeMedia(repo, license, readme).filter(
+      (item) => !published.has(item.url),
+    );
+    found.push(...media.slice(0, limit));
+    if (values["media-only"]) continue;
     const release = await api("repos/" + repo + "/releases/latest");
     if (!release) continue;
     const assets = assetsFor(repo, release).sort(
@@ -430,7 +451,8 @@ async function main() {
   console.log({
     requests,
     failures: source.failures,
-    assets: found.length,
+    assets: found.filter((a) => !a.kind).length,
+    media: found.filter((a) => a.kind).length,
     hashed: found.filter((a) => a.sha256).length,
     queued: queue.length,
     changed: queue.filter((a) => a.status === "changed").length,

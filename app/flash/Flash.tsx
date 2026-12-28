@@ -16,6 +16,8 @@ import WebFlasher from "@/components/WebFlasher";
 import hub from "@/data/flash-hub.json";
 import type { Board } from "@/lib/flash-boards";
 import {
+  appPath,
+  groupApps,
   projects,
   vendors,
   methods,
@@ -23,7 +25,7 @@ import {
   type Entry,
 } from "@/lib/flash";
 
-function Installer({
+export function Installer({
   board,
   entry,
   close,
@@ -228,20 +230,33 @@ const defaults = {
 };
 const facets = ["vendor", "board", "chip", "category", "mode"] as const;
 const featured = [
-  "waveshare-amoled-216-desk",
-  "m5stack-cardputer-uiflow",
-  "t-deck-launcher",
-  "xiao-esp32s3-uiflow",
-  "generic-esp32-s3-proxy",
-  "waveshare-amoled-206-watch-bootloader",
+  "term",
+  "popkawatch",
+  "quota",
+  "desk",
+  "watch",
+  "uiflow",
+  "popkamaps",
+  "home-assistant-voice-display",
+  "mesh",
+  "fovea",
+  "geomap",
+  "M5-Tab5-ESPHome-LVGL",
+  "CCXBot",
+  "lily",
+  "wled",
+  "memoframe",
+  "radio",
+  "framini",
+  "geoquake",
+  "esp32-photoframe",
 ];
 function rank(e: Entry) {
-  const i = featured.indexOf(e.parts?.[0]?.id ?? "");
+  const i = featured.indexOf(e.project);
   return i < 0 ? featured.length : i;
 }
 export default function Flash({ boards }: { boards: Board[] }) {
   const [state, change, reset] = useBrowseState(defaults);
-  const [selection, select] = useState<{ entry: Entry; board: Board }>();
   const [limit, setLimit] = useState(12);
   const single = boards.length === 1;
   const rows = hub.entries.flatMap((entry) => {
@@ -283,7 +298,7 @@ export default function Flash({ boards }: { boards: Board[] }) {
     searched.filter((r) =>
       facets.every((f) => f === except || !state[f] || r[f] === state[f]),
     );
-  const results = match().sort((a, b) =>
+  const results = groupApps(match()).sort(([a], [b]) =>
     state.sort === "Board A–Z"
       ? a.model.name.localeCompare(b.model.name)
       : state.sort === "Firmware A–Z"
@@ -293,7 +308,7 @@ export default function Flash({ boards }: { boards: Board[] }) {
   const props = (k: (typeof facets)[number]) => ({
     value: state[k],
     onSelect: (v: string) => change({ [k]: v }),
-    counts: facetCounts(match(k), (r) => r[k]),
+    counts: facetCounts(groupApps(match(k)), (group) => group.map((r) => r[k])),
   });
   return (
     <section id="installers">
@@ -325,7 +340,7 @@ export default function Flash({ boards }: { boards: Board[] }) {
           },
         ]}
         count={results.length}
-        noun="builds"
+        noun="apps"
         reset={reset}
         term={state.q}
         clearSearch={() => change({ q: "" }, true)}
@@ -385,71 +400,55 @@ export default function Flash({ boards }: { boards: Board[] }) {
       </FilterBar>
       {!results.length && <NoMatches reset={reset} term={state.q} />}
       <div className="firmware-grid">
-        {results.slice(0, limit).map(({ entry, model, project, mode }, i) => (
-          <article
-            key={model.slug + entry.project + (entry.variant ?? "")}
-            className="firmware-card"
-          >
-            <a className="firmware-photo" href={"/flash/" + model.slug}>
-              <small>{vendors[model.vendor]}</small>
-              <ResourcePhoto src={model.image} eager={i < 3} />
-              <small>{model.chip}</small>
-              <strong>{model.name}</strong>
-            </a>
-            <div className="firmware-body">
-              <small>{project.category}</small>
-              <h2>{project.name}</h2>
-              {entry.variant && (
-                <strong>
-                  {entry.variant} display only
-                  {entry.variant === "ILI9881C" ? " · untested upstream" : ""}
-                </strong>
+        {results.slice(0, limit).map((group, i) => {
+          const { project, entry, model } = group[0];
+          const multipleVariants = group.some(
+            (r) => r.board === entry.board && r.entry.variant !== entry.variant,
+          );
+          const extra = new Set(group.map((r) => r.board)).size - 1;
+          const video = project.media?.some((m) => m.youtube || m.video);
+          return (
+            <a
+              className="firmware-card"
+              key={entry.project}
+              href={appPath(
+                project,
+                multipleVariants ? { board: entry.board } : entry,
               )}
-              <p>{project.summary}</p>
-              {entry.warning && (
-                <p>
-                  <strong>{entry.warning}</strong>
-                </p>
-              )}
-              {entry.asset && <code>{entry.asset}</code>}
-              <div className="firmware-credit">
-                <a href={project.repo}>{project.creator}</a> · {project.license}
-              </div>
-              {mode === "direct" ? (
-                <ActionButton
-                  primary
-                  onClick={() => select({ board: model, entry })}
-                >
-                  Flash in browser
-                </ActionButton>
-              ) : (
-                <ActionLink href={entry.url}>{methods[mode]} →</ActionLink>
-              )}
-              <div className="firmware-links">
-                <a href={entry.evidence ?? model.source}>
-                  {mode === "direct"
-                    ? "Flash layout"
-                    : entry.evidence
-                      ? "Board guide"
-                      : "Photo source"}
-                </a>
-                {mode === "direct" ? (
-                  <a href={entry.url}>
-                    {entry.project === "tas"
-                      ? "Installer release"
-                      : entry.url.split("/").at(-1) + " release"}
-                  </a>
-                ) : (
-                  <a href={project.repo}>Source code</a>
+              data-category={project.category}
+            >
+              <div className="firmware-photo" data-reference={!project.cover}>
+                <ResourcePhoto
+                  src={project.cover ?? model.image}
+                  eager={i < 4}
+                />
+                {video && (
+                  <span className="clip-mark" aria-label="Video available">
+                    <PlayIcon />
+                  </span>
+                )}
+                {!project.cover && (
+                  <span className="reference-note">Board photo</span>
                 )}
               </div>
-            </div>
-            <Purchase
-              flashHub
-              boards={[{ ...model, slug: model.product ?? model.slug }]}
-            />
-          </article>
-        ))}
+              <div className="firmware-body">
+                <h2>{project.name}</h2>
+                <div className="compatible">
+                  <span>{model.name}</span>
+                  {extra > 0 && (
+                    <b aria-label={extra + " more boards"}>+{extra}</b>
+                  )}
+                </div>
+              </div>
+              <div className="firmware-foot">
+                <span>{project.creator}</span>
+                <small data-usb={entry.mode === "direct"}>
+                  {entry.mode === "direct" ? "USB flash" : project.license}
+                </small>
+              </div>
+            </a>
+          );
+        })}
       </div>
       {results.length > limit && (
         <ActionButton
@@ -459,9 +458,20 @@ export default function Flash({ boards }: { boards: Board[] }) {
           Show more firmware
         </ActionButton>
       )}
-      {selection && (
-        <Installer {...selection} close={() => select(undefined)} />
-      )}
     </section>
+  );
+}
+
+export function PlayIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      <path d="M7 4.9a1 1 0 0 1 1.5-.86l12 7.1a1 1 0 0 1 0 1.72l-12 7.1A1 1 0 0 1 7 19.1z" />
+    </svg>
   );
 }

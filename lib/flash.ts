@@ -1,8 +1,31 @@
 import hub from "@/data/flash-hub.json";
 export type Entry = (typeof hub.entries)[number];
 export type Part = NonNullable<Entry["parts"]>[number];
-export type Project = (typeof hub.projects)[keyof typeof hub.projects] & {
+export type AppMedia = {
+  image: string;
+  thumb?: string;
+  alt: string;
+  source: string;
+  credit: string;
+  page?: string;
+  youtube?: string;
+  video?: string;
+  motion?: string;
+  posterSource?: string;
+};
+export type Project = {
+  slug: string;
+  name: string;
+  summary: string;
+  about: string;
+  category: string;
+  creator: string;
+  license: string;
+  repo: string;
   release?: string;
+  cover?: string;
+  coverImages?: string[];
+  media?: AppMedia[];
 };
 export const projects: Record<string, Project> = hub.projects;
 export const methods: Record<string, string> = {
@@ -11,6 +34,7 @@ export const methods: Record<string, string> = {
   release: "GitHub releases",
   download: "Board download",
   source: "Build from source",
+  guide: "Installation instructions",
 };
 export const vendors: Record<string, string> = {
   waveshare: "Waveshare",
@@ -94,4 +118,30 @@ export function issueDraft(
       ].join("\n"),
     })
   );
+}
+
+export function appPath(
+  project: Project,
+  entry?: Pick<Entry, "board" | "variant">,
+) {
+  const path = "/flash/apps/" + project.slug;
+  if (!entry) return path;
+  const params = new URLSearchParams({ board: entry.board });
+  if (entry.variant) params.set("variant", entry.variant);
+  return path + "?" + params;
+}
+
+// Match individual targets first so vendor, chip and installation method
+// all describe the same hardware. Each group contributes once to a facet.
+export function groupApps<T extends { entry: Entry }>(rows: T[]) {
+  const groups = new Map<string, T[]>();
+  for (const row of rows) {
+    const key = row.entry.project;
+    const group = groups.get(key);
+    if (!group) groups.set(key, [row]);
+    else if (row.entry.mode === "direct" && group[0].entry.mode !== "direct")
+      group.unshift(row);
+    else group.push(row);
+  }
+  return [...groups.values()];
 }

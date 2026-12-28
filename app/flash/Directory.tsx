@@ -1,6 +1,6 @@
 import hub from "@/data/flash-hub.json";
 import { flashBoards, type Board } from "@/lib/flash-boards";
-import { projects, vendors } from "@/lib/flash";
+import { appPath, projects, vendors } from "@/lib/flash";
 import { base, index } from "@/lib";
 import { PageHero, SectionNav, Breadcrumb } from "@/components/PageKit";
 import { CardGrid, SectionHeading, Panel } from "@/components/LibraryKit";
@@ -55,7 +55,7 @@ export function Directory({ board }: { board?: Board }) {
                     name:
                       projects[e.project].name +
                       (e.variant ? " " + e.variant : ""),
-                    url: e.url,
+                    url: base + appPath(projects[e.project], e),
                   }))
                 : flashBoards.map((b) => ({
                     name: b.name,

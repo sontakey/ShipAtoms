@@ -18,6 +18,24 @@ The sync follows community links from WaveHub's public homepage and device pages
 
 Every newly found repository, including WaveHub links, needs a matching public, active GitHub repository and an accepted SPDX license before its releases are considered. Previously curated projects use their reviewed license. Discovery records release metadata, hashes downloaded BINs, checks sizes and published digests when available, and leaves new archives and manifests for inspection. No untrusted program runs. Review rows use exact asset URLs as keys, sort deterministically and retain earlier discoveries across partial runs. A different digest at a published URL is marked `changed`. A matching live digest drops out of the queue on the next sync. Review the queue diff before committing. A public repository license alone cannot establish the terms of every bundled component.
 
+## Discover and review project media
+
+Normal discovery also reads the default README of each eligible repository. To refresh media for the published projects alone, run the following commands.
+
+```sh
+npm run flash:sync -- --media-only --gh --limit 5 --dry-run
+npm run flash:sync -- --media-only --gh --limit 5
+git diff -- data/flash-review.json
+```
+
+The limit applies separately to media and releases. The parser handles Markdown links and images, HTML image and video sources, GitHub attachments and YouTube links. It records the README, repository license, candidate URL and kind. It never downloads arbitrary URLs from README text. The review queue can include diagrams, logos and links to discussions. Verify each candidate before use. URLs already credited as published sources drop out on the next sync. Media cannot authorize a firmware installation.
+
+1. Open the upstream repository and confirm the app, version, board, creator and redistribution terms. Check that any WaveHub reference is part of the project's own gallery. Exclude recommendations, standalone logos, badges and other apps. For projects with no suitable visual, omit the media and cover fields. The gallery labels the selected board's official photograph.
+2. Set a unique lowercase project `slug` for `/flash/apps/[project]` and write an original `about` paragraph. Preserve stable slugs when adding hardware. Automatic promotion initializes these fields from the project key and summary for a new app. Expand the guide before publishing.
+3. Store optimized WebP files in `public/flash/media/`. Add one ordered `media` record per asset with a local `image`, descriptive `alt`, `credit`, HTTPS `source` and optional upstream `page`. Name emulator, companion UI and optional example views accurately. Use a static 262 by 148 `thumb` for each item in a strip. Make a 720 by 405 `cover` from the actual gallery assets and list their local paths in `coverImages` to retain attribution.
+4. For YouTube, verify the video and its creator, store the eleven-character `youtube` ID, watch URL and `posterSource`, and mirror the real poster. For native `video`, confirm inline playback, use the HTTPS project video URL as the source and extract a frame for the poster. For `motion`, keep an optimized animated WebP separate from the static frame. Players only load after a click. Inspect every crop and credit in light and dark mode.
+5. Test the grouped gallery and board links. Each filter matches individual targets before grouping. A project with several display controllers for one board requires an explicit choice. Changing boards resets the controller. Check the installation method, board note and purchase links together.
+
 ## Review and promote
 
 1. Read the license at the release tag and check redistribution terms for the firmware and bundled assets. Check the creator, release history, project purpose and upstream build instructions. Keep proprietary installers external.
@@ -58,7 +76,7 @@ git diff -- data/flash-hub.json
 
 Promotion accepts a new board mapping in the review queue, with an existing board slug and exact model and chip. Use a unique lowercase project key, one of the existing categories and original copy. For an existing project, match its metadata and version exactly. The command rechecks public license metadata, release tag, asset size and GitHub SHA-256. It downloads the release manifest and image and runs the same layout validator used by the flasher. Supported manifests are an exact board-named ESP Web Tools build with one factory part at zero, or the Desk Buddy format with an explicit board, chip, capacity, version and merged image digest. It atomically appends a passing mapping and project. Replaying that record is a no-op. Existing mappings, changed binaries, ambiguous names and unsupported layouts require individual review. Review changes in Git before publishing.
 
-For manual curation, add boards with a verified product slug or an official photo, source and manufacturer URL. Use a dedicated entry for each hardware revision. An external entry needs a board, project, mode (`source`, `release`, `download` or `web`) and working upstream URL. Keep it external whenever a direct layout cannot be proven. Direct entries also need upstream evidence, flash capacity in MB, and ordered parts with immutable IDs, roles, decimal offsets, byte counts, digests and approved URLs. Update the catalog verification date after checking it. Never replace an old release in place without checking every dependent target.
+For manual curation, add boards with a verified product slug or an official photo, source and manufacturer URL. Use a dedicated entry for each hardware revision. An external entry needs a board, project, mode (`source`, `release`, `download`, `guide` or `web`) and working upstream URL. Keep it external whenever a direct layout cannot be proven. Direct entries also need upstream evidence, flash capacity in MB, and ordered parts with immutable IDs, roles, decimal offsets, byte counts, digests and approved URLs. Update the catalog verification date after checking it. Never replace an old release in place without checking every dependent target.
 
 ## Flash safety
 

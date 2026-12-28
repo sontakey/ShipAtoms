@@ -428,5 +428,549 @@
     "license": "EUPL-1.2-or-later",
     "sha256": "60a875feeec233aca157f0b3e5757f70de61556913dcd8c38747d1d0da992ea0",
     "status": "review"
+  },
+  {
+    "repo": "78/xiaozhi-esp32",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/mcp-based-graph.jpg",
+    "source": "https://github.com/78/xiaozhi-esp32/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "78/xiaozhi-esp32",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/v1/espbox3.jpg",
+    "source": "https://github.com/78/xiaozhi-esp32/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "78/xiaozhi-esp32",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/v1/lichuang-s3.jpg",
+    "source": "https://github.com/78/xiaozhi-esp32/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "78/xiaozhi-esp32",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/v1/magiclick.jpg",
+    "source": "https://github.com/78/xiaozhi-esp32/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "78/xiaozhi-esp32",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/v1/waveshare.jpg",
+    "source": "https://github.com/78/xiaozhi-esp32/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "aitjcize/esp32-photoframe",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/aitjcize/esp32-photoframe/main/.img/our_algorithm.png",
+    "source": "https://github.com/aitjcize/esp32-photoframe/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "aitjcize/esp32-photoframe",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/aitjcize/esp32-photoframe/main/.img/sample.jpg",
+    "source": "https://github.com/aitjcize/esp32-photoframe/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "alcor55/Cardputer-GPS-Info",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/alcor55/Cardputer-GPS-Info/main/3.jpeg",
+    "source": "https://github.com/alcor55/Cardputer-GPS-Info/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "alcor55/Cardputer-GPS-Info",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/alcor55/Cardputer-GPS-Info/main/4.jpeg",
+    "source": "https://github.com/alcor55/Cardputer-GPS-Info/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "alcor55/Cardputer-GPS-Info",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/alcor55/Cardputer-GPS-Info/main/5.jpeg",
+    "source": "https://github.com/alcor55/Cardputer-GPS-Info/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "alcor55/Cardputer-GPS-Info",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/alcor55/Cardputer-GPS-Info/main/6.jpeg",
+    "source": "https://github.com/alcor55/Cardputer-GPS-Info/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "alcor55/Cardputer-GPS-Info",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/alcor55/Cardputer-GPS-Info/main/7.png",
+    "source": "https://github.com/alcor55/Cardputer-GPS-Info/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Arya-Aghaei/arixware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/eyes-angry.png",
+    "source": "https://github.com/Arya-Aghaei/arixware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Arya-Aghaei/arixware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/eyes-neutral.png",
+    "source": "https://github.com/Arya-Aghaei/arixware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Arya-Aghaei/arixware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/square-curious.png",
+    "source": "https://github.com/Arya-Aghaei/arixware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Arya-Aghaei/arixware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/square-happy.png",
+    "source": "https://github.com/Arya-Aghaei/arixware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Arya-Aghaei/arixware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/square-neutral.png",
+    "source": "https://github.com/Arya-Aghaei/arixware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Axellum/M5-Tab5-ESPHome-LVGL/main/docs/images/home-assistant-dashboard-esp32-p4-tour-video.webp",
+    "source": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "bmorcelli/Launcher",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/bmorcelli/Launcher/main/M5Launcher.png",
+    "source": "https://github.com/bmorcelli/Launcher/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/framini",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/BulutSolutions/framini/main/docs/images/theme.png",
+    "source": "https://github.com/BulutSolutions/framini/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/framini",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/BulutSolutions/framini/main/docs/images/upload.png",
+    "source": "https://github.com/BulutSolutions/framini/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/geomap",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/BulutSolutions/geomap/main/docs/images/walkthrough.webp",
+    "source": "https://github.com/BulutSolutions/geomap/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/memoframe",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/images/add.png",
+    "source": "https://github.com/BulutSolutions/memoframe/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/memoframe",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/images/answer.png",
+    "source": "https://github.com/BulutSolutions/memoframe/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/memoframe",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/images/cards.png",
+    "source": "https://github.com/BulutSolutions/memoframe/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/memoframe",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/images/colors.png",
+    "source": "https://github.com/BulutSolutions/memoframe/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "CCATRIX/CCXBot",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/cara.png",
+    "source": "https://github.com/CCATRIX/CCXBot/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "CCATRIX/CCXBot",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/estado.png",
+    "source": "https://github.com/CCATRIX/CCXBot/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "CCATRIX/CCXBot",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/foto-trasera.jpg",
+    "source": "https://github.com/CCATRIX/CCXBot/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "CCATRIX/CCXBot",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/pomodoro-en-marcha.png",
+    "source": "https://github.com/CCATRIX/CCXBot/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "CCATRIX/CCXBot",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/tiempo-dias.png",
+    "source": "https://github.com/CCATRIX/CCXBot/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "charliejgallo/ESP32S3_AmoledOS",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/board-aod.png",
+    "source": "https://github.com/charliejgallo/ESP32S3_AmoledOS/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "charliejgallo/ESP32S3_AmoledOS",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/photo-case.jpg",
+    "source": "https://github.com/charliejgallo/ESP32S3_AmoledOS/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "charliejgallo/ESP32S3_AmoledOS",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/setup-guide.png",
+    "source": "https://github.com/charliejgallo/ESP32S3_AmoledOS/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "charliejgallo/ESP32S3_AmoledOS",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/setup-time.png",
+    "source": "https://github.com/charliejgallo/ESP32S3_AmoledOS/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "charliejgallo/ESP32S3_AmoledOS",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/setup-wifi.png",
+    "source": "https://github.com/charliejgallo/ESP32S3_AmoledOS/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "eMUQI/TermTank",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/eMUQI/TermTank/main/docs/images/prism-day.webp",
+    "source": "https://github.com/eMUQI/TermTank/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "eMUQI/TermTank",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/eMUQI/TermTank/main/docs/images/termtank.webp",
+    "source": "https://github.com/eMUQI/TermTank/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "esp-arduino-libs/ESP32_Display_Panel",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/esp-arduino-libs/ESP32_Display_Panel/master/docs/_static/block_diagram.png",
+    "source": "https://github.com/esp-arduino-libs/ESP32_Display_Panel/blob/master/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "fvalladaresg1975/navi-moto-firmware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/aviso-caida.png",
+    "source": "https://github.com/fvalladaresg1975/navi-moto-firmware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "fvalladaresg1975/navi-moto-firmware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/esfera-copiloto.png",
+    "source": "https://github.com/fvalladaresg1975/navi-moto-firmware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "fvalladaresg1975/navi-moto-firmware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/esfera-pixel-moto.png",
+    "source": "https://github.com/fvalladaresg1975/navi-moto-firmware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "fvalladaresg1975/navi-moto-firmware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/esfera-tablero.png",
+    "source": "https://github.com/fvalladaresg1975/navi-moto-firmware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "fvalladaresg1975/navi-moto-firmware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/placa-clima.png",
+    "source": "https://github.com/fvalladaresg1975/navi-moto-firmware/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "jackerjay/fovea-adv-firmware",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/jackerjay/fovea-adv-firmware/codex/main/docs/images/fovea-adv.png",
+    "source": "https://github.com/jackerjay/fovea-adv-firmware/blob/codex/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "PopaSpinka/PopkaStudio",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/docs/screenshots/maps.webp",
+    "source": "https://github.com/PopaSpinka/PopkaStudio/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "PopaSpinka/PopkaStudio",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/docs/screenshots/popkamaps.webp",
+    "source": "https://github.com/PopaSpinka/PopkaStudio/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "PopaSpinka/PopkaStudio",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/docs/screenshots/popkawatch.webp",
+    "source": "https://github.com/PopaSpinka/PopkaStudio/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "PopaSpinka/PopkaStudio",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/docs/screenshots/youtube.webp",
+    "source": "https://github.com/PopaSpinka/PopkaStudio/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "stack-chan/stack-chan",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/stack-chan/stack-chan/develop/docs/images/web-tools/block-editor-en.png",
+    "source": "https://github.com/stack-chan/stack-chan/blob/develop/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "stack-chan/stack-chan",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/stack-chan/stack-chan/develop/docs/images/web-tools/firmware-installer-en.png",
+    "source": "https://github.com/stack-chan/stack-chan/blob/develop/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "stack-chan/stack-chan",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/stack-chan/stack-chan/develop/docs/images/web-tools/mod-gallery-en.png",
+    "source": "https://github.com/stack-chan/stack-chan/blob/develop/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "stack-chan/stack-chan",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/stack-chan/stack-chan/develop/docs/images/web-tools/web-tools-en.png",
+    "source": "https://github.com/stack-chan/stack-chan/blob/develop/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "suleymangunel/MCPWatch",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/hardware/Desktop.jpg",
+    "source": "https://github.com/suleymangunel/MCPWatch/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "suleymangunel/MCPWatch",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/hardware/waveshare-esp32-s3-touch-amoled-2.06.jpg",
+    "source": "https://github.com/suleymangunel/MCPWatch/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "suleymangunel/MCPWatch",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/screenshots/ask_text.jpg",
+    "source": "https://github.com/suleymangunel/MCPWatch/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "suleymangunel/MCPWatch",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/screenshots/mcp_menu.jpg",
+    "source": "https://github.com/suleymangunel/MCPWatch/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "suleymangunel/MCPWatch",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/screenshots/watch_face.jpg",
+    "source": "https://github.com/suleymangunel/MCPWatch/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Waveshare-wulu/desk-buddy",
+    "license": "Apache-2.0",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Waveshare-wulu/desk-buddy/main/docs/assets/desk-buddy-cover.webp",
+    "source": "https://github.com/Waveshare-wulu/desk-buddy/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Xinyuan-LilyGO/T-Display-S3",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/image/T-DISPLAY-S3-TOUCH.png",
+    "source": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Xinyuan-LilyGO/T-Display-S3",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/image/T-DISPLAY-S3.jpg",
+    "source": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Xinyuan-LilyGO/T-Display-S3",
+    "license": "MIT",
+    "kind": "image",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/image/WiFi.png",
+    "source": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+    "license": "MIT",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=4NPOXTlYok8",
+    "source": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+    "license": "MIT",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=6OZMtD_UTSs",
+    "source": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "PopaSpinka/PopkaStudio",
+    "license": "MIT",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=8k8irdwMmoA",
+    "source": "https://github.com/PopaSpinka/PopkaStudio/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+    "license": "MIT",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=gTc45PRshdk",
+    "source": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Xinyuan-LilyGO/T-Display-S3",
+    "license": "MIT",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=PgtxisFvMcc",
+    "source": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/README.md",
+    "status": "review"
+  },
+  {
+    "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+    "license": "MIT",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=ygNhgtMffu4",
+    "source": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/blob/main/README.md",
+    "status": "review"
   }
 ]

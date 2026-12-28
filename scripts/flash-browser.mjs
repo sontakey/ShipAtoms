@@ -26,8 +26,20 @@ try {
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push(msg.text());
     });
+    let embeds = 0;
     await page.route("**/*", (route) => {
       const req = route.request();
+      if (
+        req
+          .url()
+          .startsWith("https://www.youtube-nocookie.com/embed/w9fAmMABi1w?")
+      ) {
+        embeds++;
+        return route.fulfill({
+          contentType: "text/html",
+          body: "<p>Player</p>",
+        });
+      }
       if (req.method() !== "GET" || !req.url().startsWith(baseURL + "/")) {
         errors.push(req.method() + " " + req.url());
         return route.abort();
@@ -82,24 +94,35 @@ try {
       await shot("hub");
       await page.locator("#installers").evaluate((el) => el.scrollIntoView());
       await shot("cards");
+      const grid = page.locator(".firmware-grid");
+      const columns = () =>
+        grid.evaluate(
+          (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+        );
+      assert.equal(await columns(), mobile ? 1 : 4);
+      const titles = await grid.locator("h2").allTextContents();
+      assert.equal(new Set(titles).size, 12);
+      assert.equal(await grid.locator(".hub-buy").count(), 0);
+      const cover = await grid.locator(".firmware-photo").first().boundingBox();
+      assert(Math.abs(cover.width / cover.height - 16 / 9) < 0.01);
       if (!mobile) {
-        for (const selector of [".firmware-body .btn", ".hub-buy .buy-row"]) {
-          const tops = await page
-            .locator(".firmware-card " + selector)
-            .evaluateAll((els) =>
-              els.slice(0, 3).map((el) => el.getBoundingClientRect().top),
-            );
-          assert(
-            tops.length === 3 && Math.max(...tops) - Math.min(...tops) < 1,
-          );
+        for (const [w, c] of [
+          [1200, 3],
+          [800, 2],
+          [1440, 4],
+        ]) {
+          await page.setViewportSize({ width: w, height: 1000 });
+          assert.equal(await columns(), c);
         }
       }
       await button("Creative Displays").click();
       await page.waitForURL(/category=Creative/);
       assert(
-        (await page.locator(".firmware-body small").allTextContents()).every(
-          (c) => c === "Creative Displays",
-        ),
+        (
+          await grid
+            .locator(".firmware-card")
+            .evaluateAll((els) => els.map((el) => el.dataset.category))
+        ).every((c) => c === "Creative Displays"),
       );
       await button("All categories").click();
       await page.waitForFunction(() => !location.search.includes("category="));
@@ -120,7 +143,7 @@ try {
         .getByRole("button", { name: /ESP32-P4/ })
         .click();
       await button("Close filters").click();
-      assert.equal(await page.locator(".firmware-card").count(), 6);
+      assert.equal(await page.locator(".firmware-card").count(), 4);
       await page.goBack();
       await page.waitForFunction(() => !location.search.includes("chip="));
       await page.goForward();
@@ -136,6 +159,9 @@ try {
       await button("Clear all").click();
       await page.locator(".firmware-card").first().waitFor();
       await search.fill("Desk Buddy");
+      await grid.getByRole("link", { name: /Desk Buddy/ }).click();
+      await page.waitForURL(/apps\/desk-buddy/);
+      await shot("detail");
       await button("Flash in browser").click();
       await modal.waitFor();
       await shot("verified");
@@ -164,6 +190,76 @@ try {
         assert.equal(await modal.getByText("Write firmware").count(), 0);
       }
       await page.keyboard.press("Escape");
+      await page.goto("/flash/apps/popkawatch");
+      assert.equal(embeds, theme === "light" ? 0 : 1);
+      const before = embeds;
+      await shot("watch");
+      assert.equal(await page.locator("#install button.primary").count(), 0);
+      assert.equal(await page.locator("iframe").count(), 0);
+      await button("Play demo").click();
+      await page.locator(".demo-stage iframe").waitFor();
+      await page.waitForLoadState("load");
+      assert.equal(embeds, before + 1);
+      const thumbs = page.locator(".demo-strip button");
+      await thumbs.first().press("ArrowRight");
+      assert.equal(await thumbs.nth(1).getAttribute("aria-pressed"), "true");
+      assert.equal(await page.locator("iframe").count(), 0);
+      await thumbs.nth(1).press("End");
+      assert.equal(await thumbs.last().getAttribute("aria-pressed"), "true");
+      await thumbs.nth(2).click();
+      await shot("gallery");
+      await page.goto(
+        "/flash/apps/home-assistant-display?board=m5stack-tab5&variant=ST7123",
+      );
+      const controller = page.getByLabel("Display controller");
+      await page.waitForFunction(
+        () =>
+          document.querySelector("#install select:last-child") &&
+          location.search.includes("ST7123") &&
+          document.querySelector("#install button.primary:not(:disabled)"),
+      );
+      assert.equal(await controller.inputValue(), "ST7123");
+      await controller.selectOption("ILI9881C");
+      await button("Flash in browser").click();
+      assert.match(await modal.innerText(), /ILI9881C only/);
+      assert.match(await modal.innerText(), /has not tested/);
+      await page.keyboard.press("Escape");
+      await page.getByLabel("Supported board").selectOption("waveshare-p4-7b");
+      assert.equal(await controller.count(), 0);
+      assert(!page.url().includes("variant"));
+      assert.match(
+        await page.locator("#install .selected-board").getAttribute("href"),
+        /waveshare-p4-7b/,
+      );
+      await page.getByLabel("Supported board").selectOption("m5stack-tab5");
+      assert.equal(await controller.inputValue(), "");
+      assert.equal(await page.locator("#install button.primary").count(), 0);
+      await page.goto("/flash/apps/xiaozhi");
+      await page
+        .getByLabel("Supported board")
+        .selectOption("m5stack-cardputer-adv");
+      assert.match(
+        await page.locator("#install code").innerText(),
+        /cardputer-adv.zip/,
+      );
+      assert.match(
+        await page
+          .locator("#install .hub-buy [data-merchant=Amazon]")
+          .getAttribute("href"),
+        /tag=shvetasonta0d-20/,
+      );
+      await page.goto("/flash/apps/launcher");
+      await thumbs.last().click();
+      await button("Play demo").click();
+      await button("Stop animation").click();
+      await page.goto("/flash/apps/slate?board=unknown");
+      await page.locator("#install [role=alert]").waitFor();
+      assert.equal(await page.locator("#install button.primary").count(), 0);
+      assert.match(
+        await page.locator("#gallery figcaption").innerText(),
+        /Official board photo/,
+      );
+      await page.goto("/flash#submit");
       await page.locator("#submit").evaluate((el) => el.scrollIntoView());
       for (const [name, value] of Object.entries({
         repo: "https://example.org/a/b",
@@ -185,6 +281,14 @@ try {
       await shot("submit");
       await page.goto("/flash/waveshare-lcd-7");
       await shot("board");
+      const boardLinks = await grid
+        .locator(".firmware-card")
+        .evaluateAll((els) => els.map((a) => a.href));
+      assert(
+        boardLinks.length &&
+          boardLinks.every((link) => link.includes("?board=waveshare-lcd-7")),
+      );
+      assert.equal(await grid.locator(".compatible b").count(), 0);
       assert.equal(
         await page
           .locator(".board-reference .buy-panel a[rel~=sponsored]")

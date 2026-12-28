@@ -72,7 +72,9 @@ export async function promote(hub, queue, input, api, load = download) {
   const repo = "https://github.com/" + r.repo;
   const url = repo + "/releases/tag/" + r.version;
   const root = repo + "/releases/download/" + r.version + "/";
+  const existing = hub.projects[r.project];
   const project = {
+    ...existing,
     name: r.name,
     creator: r.creator,
     category: r.category,
@@ -81,7 +83,14 @@ export async function promote(hub, queue, input, api, load = download) {
     license: r.license,
     release: url,
   };
-  const existing = hub.projects[r.project];
+  if (!existing) {
+    assert(
+      !Object.values(hub.projects).some((p) => p.slug === r.project),
+      "Duplicate application slug",
+    );
+    project.slug = r.project;
+    project.about = r.summary;
+  }
   if (existing)
     assert(
       isDeepStrictEqual(existing, project),

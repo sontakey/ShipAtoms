@@ -226,6 +226,12 @@ export const pages = [
     section: "products",
   },
   ...hardwarePages,
+  ...Object.values(flashHub.projects).map(p => ({
+    name: p.name + " firmware guide",
+    href: "/flash/apps/" + p.slug,
+    summary: p.summary,
+    section: "flash",
+  })),
   ...flashHub.boards.map(b => ({
     name: b.name + " firmware",
     href: "/flash/" + b.slug,

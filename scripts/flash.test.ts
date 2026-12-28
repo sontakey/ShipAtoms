@@ -8,6 +8,8 @@ import { flashBoards } from "../lib/flash-boards";
 import { purchase } from "../lib/purchase";
 import { GET } from "../app/api/flash-binary/route";
 import {
+  appPath,
+  groupApps,
   releasePart,
   projects,
   methods,
@@ -33,6 +35,8 @@ import {
   candidates,
 } from "./sync-flash-hub.mjs";
 
+import { readmeMedia } from "./flash-media.mjs";
+import sharp from "sharp";
 import { promote } from "./promote-flash.mjs";
 const direct = hub.entries.filter((e) => e.mode === "direct");
 const parts = direct.flatMap((e) => e.parts!);
@@ -399,7 +403,12 @@ test("promotion requires reviewed hardware, matching release, factory manifest a
           );
   const promoted = await promote(hub, queue, review, api, data());
   assert.equal(promoted.entries.length, hub.entries.length + 1);
+  assert.equal(promoted.projects[review.project].slug, review.project);
+  const editorial = promoted.projects[review.project];
+  editorial.about = "Preserve the guide";
+  editorial.media = [{ image: "fixture" }];
   assert.equal(await promote(promoted, queue, review, api, data()), promoted);
+  assert.equal(editorial.about, "Preserve the guide");
   for (const patch of [
     { model: "Cardputer-Adv" },
     { chip: "ESP32" },
@@ -430,4 +439,137 @@ test("the tracked review queue stays separate from trusted downloads", () => {
     assert.equal(releasePart(row.url), undefined);
   }
   assert.deepEqual(mergeQueue(queueRows, queueRows, hub), queueRows);
+});
+
+test("group after matching, count boards once, keep the installation method and variant", () => {
+  const groups = groupApps(hub.entries.map((entry) => ({ entry })));
+  assert.equal(groups.length, Object.keys(projects).length);
+  for (const group of groups) {
+    const first = group[0].entry;
+    assert(group.every((r) => r.entry.project === first.project));
+    assert.equal(
+      first.mode === "direct",
+      group.some((r) => r.entry.mode === "direct"),
+    );
+    const path = new URL(
+      appPath(projects[first.project], first),
+      "https://shipatoms.com",
+    );
+    assert.equal(path.searchParams.get("board"), first.board);
+    assert.equal(path.searchParams.get("variant"), first.variant ?? null);
+  }
+  const tab = groups.find(
+    (g) => g[0].entry.project === "M5-Tab5-ESPHome-LVGL",
+  )!;
+  assert.equal(new Set(tab.map((r) => r.entry.board)).size, 2);
+  const onlyWeb = groupApps(
+    hub.entries.filter((e) => e.mode === "web").map((entry) => ({ entry })),
+  );
+  assert(
+    onlyWeb.some(
+      (g) =>
+        g[0].entry.project === "mesh" &&
+        g.every((r) => r.entry.board !== "t-beam"),
+    ),
+  );
+});
+
+test("app URLs are unique and every gallery, cover and poster has local files and attribution", async () => {
+  const apps = Object.values(projects);
+  assert.equal(new Set(apps.map((p) => p.slug)).size, apps.length);
+  async function webp(file: string) {
+    assert.match(file, /^\/flash\/media\/[a-z0-9-]+\.webp$/);
+    const meta = await sharp("public" + file).metadata();
+    assert.equal(meta.format, "webp");
+    return meta;
+  }
+  for (const p of apps) {
+    assert.match(p.slug, /^[a-z0-9-]+$/);
+    assert(p.about.length > 0);
+    assert.equal(appPath(p), "/flash/apps/" + p.slug);
+    if (!p.media) {
+      assert(!p.cover && !p.coverImages);
+      continue;
+    }
+    assert(p.media.length && p.cover && p.coverImages?.length);
+    assert(
+      p.coverImages.every((image) => p.media!.some((m) => m.image === image)),
+    );
+    const cover = await webp(p.cover);
+    assert.equal(cover.width * 9, cover.height * 16);
+    assert.equal(new Set(p.media.map((m) => m.image)).size, p.media.length);
+    for (const m of p.media) {
+      assert(m.credit && m.alt);
+      assert.equal(new URL(m.source).protocol, "https:");
+      if (m.page) assert.equal(new URL(m.page).protocol, "https:");
+      assert.equal((await webp(m.image)).pages ?? 1, 1);
+      if (p.media.length > 1) await webp(m.thumb!);
+      assert([m.video, m.youtube, m.motion].filter(Boolean).length <= 1);
+      if (m.youtube) {
+        assert.match(m.youtube, /^[\w-]{11}$/);
+        assert.equal(m.source, "https://www.youtube.com/watch?v=" + m.youtube);
+        assert(
+          m.posterSource?.startsWith(
+            "https://i.ytimg.com/vi/" + m.youtube + "/",
+          ),
+        );
+      }
+      if (m.video) {
+        assert.equal(m.source, m.video);
+        assert.match(
+          m.video,
+          /^https:\/\/(raw\.githubusercontent\.com\/|github\.com\/user-attachments\/assets\/)/,
+        );
+      }
+      if (m.motion) assert(((await webp(m.motion)).pages ?? 1) > 1);
+    }
+  }
+});
+
+test("README media stays review-only, strips tracking and ignores unrelated hosts, comments and badges", () => {
+  const repo = "team/project";
+  const root = "https://raw.githubusercontent.com/" + repo + "/main/";
+  const readme = {
+    content: Buffer.from(
+      [
+        "![watch](docs/watch.jpg)",
+        '<img src="https://github.com/team/project/blob/main/docs/watch.jpg?raw=true">',
+        '<video src="docs/board demo.mp4"></video>',
+        "https://youtu.be/abcdefghijk?si=discard",
+        "https://www.youtube.com/watch?v=abcdefghijk&t=3",
+        "https://github.com/user-attachments/assets/36ba497e-bb47-4dcb-b903-2ac15e874e8e",
+        "![badge](docs/logo.png) <!-- ![skip](skip.png) -->",
+        "https://youtube.com.invalid/watch?v=abcdefghijk",
+        "https://raw.githubusercontent.com/team/other/main/pic.gif",
+        "https://user:secret@github.com/team/project/blob/main/a.png",
+        "![other](https://example.org/image.jpg)",
+      ].join("\n"),
+    ).toString("base64"),
+    encoding: "base64",
+    download_url: root + "README.md",
+    html_url: "https://github.com/team/project/blob/main/README.md",
+  };
+  const items = readmeMedia(repo, "MIT", readme);
+  assert.equal(items.length, 4);
+  assert.deepEqual(items.map((m) => m.kind).sort(), [
+    "attachment",
+    "image",
+    "video",
+    "youtube",
+  ]);
+  assert(
+    items.every((m) => m.source === readme.html_url && m.license === "MIT"),
+  );
+  assert(items.some((m) => m.url === root + "docs/board%20demo.mp4"));
+  assert(
+    items.some((m) => m.url === "https://www.youtube.com/watch?v=abcdefghijk"),
+  );
+  assert.deepEqual(readmeMedia("other/app", "MIT", readme), []);
+  const published = {
+    projects: { app: { media: [{ source: items[0].url }] } },
+    entries: [],
+  };
+  const rows = mergeQueue([], items, published);
+  assert.equal(rows.length, 3);
+  assert.deepEqual(mergeQueue(rows, items, published), rows);
 });

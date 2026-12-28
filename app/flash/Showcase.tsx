@@ -1,0 +1,273 @@
+"use client";
+import { useState, useEffect } from "react";
+import { DetailLayout, SectionHeading } from "@/components/LibraryKit";
+import { FilterSelect } from "@/components/Filters";
+import { ActionButton, ActionLink, HardwareThumb } from "@/components/ShellKit";
+import { Purchase } from "@/components/Purchase";
+import { useBrowseState } from "@/components/useBrowseState";
+import { methods, projects, type AppMedia, type Entry } from "@/lib/flash";
+import type { Board } from "@/lib/flash-boards";
+import { Installer, PlayIcon } from "./Flash";
+
+function Player({ item }: { item: AppMedia }) {
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const { image, alt, video, youtube, motion } = item;
+  if (failed) return <a href={item.source}>Open the demo at its source</a>;
+  if (playing && youtube)
+    return (
+      <iframe
+        title={alt}
+        src={
+          "https://www.youtube-nocookie.com/embed/" +
+          youtube +
+          "?autoplay=1&playsinline=1&rel=0"
+        }
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    );
+  if (playing && video)
+    return (
+      <video
+        src={video}
+        poster={image}
+        controls
+        autoPlay
+        playsInline
+        aria-label={alt}
+        onError={() => setFailed(true)}
+      />
+    );
+  if (motion || video || youtube)
+    return (
+      <button
+        type="button"
+        onClick={() => setPlaying(!playing)}
+        aria-label={playing ? "Stop animation" : "Play demo"}
+      >
+        <img src={playing ? motion : image} alt={alt} />
+        {playing ? (
+          <span className="stop-motion">Stop</span>
+        ) : (
+          <span className="play-demo">
+            <PlayIcon />
+          </span>
+        )}
+      </button>
+    );
+  return (
+    <a
+      href={image}
+      target="_blank"
+      rel="noopener"
+      aria-label={"Open full image · " + alt}
+    >
+      <img src={image} alt={alt} />
+    </a>
+  );
+}
+
+function Gallery({
+  items,
+  multiple,
+}: {
+  items: AppMedia[];
+  multiple: boolean;
+}) {
+  const [active, setActive] = useState(0);
+  const item = items[active];
+  return (
+    <figure id="gallery" aria-label="Firmware media">
+      <div className="demo-stage">
+        <Player key={item.image} item={item} />
+      </div>
+      {items.length > 1 && (
+        <div
+          className="demo-strip"
+          role="group"
+          aria-label="Choose an image or demo"
+        >
+          {items.map((m, i) => {
+            const type =
+              m.youtube || m.video ? "Video" : m.motion ? "Animation" : "Photo";
+            return (
+              <button
+                key={m.image}
+                type="button"
+                aria-label={type + " " + (i + 1) + " · " + m.alt}
+                aria-pressed={active === i}
+                onClick={() => setActive(i)}
+                onKeyDown={(event) => {
+                  const next: Record<string, number> = {
+                    ArrowLeft: (i + items.length - 1) % items.length,
+                    ArrowRight: (i + 1) % items.length,
+                    Home: 0,
+                    End: items.length - 1,
+                  };
+                  if (!Object.hasOwn(next, event.key)) return;
+                  event.preventDefault();
+                  const index = next[event.key];
+                  setActive(index);
+                  (
+                    event.currentTarget.parentElement!.children[
+                      index
+                    ] as HTMLButtonElement
+                  ).focus();
+                }}
+              >
+                <img src={m.thumb ?? m.image} loading="lazy" alt="" />
+                {type !== "Photo" && <span>{type}</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <figcaption aria-live="polite">
+        <span>
+          {item.alt}
+          {multiple && " · Example hardware may vary"}
+        </span>
+        <a href={item.page ?? item.source} target="_blank" rel="noopener">
+          {item.credit} · Source
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function Showcase({
+  boards,
+  entries,
+}: {
+  boards: Board[];
+  entries: Entry[];
+}) {
+  const p = projects[entries[0].project];
+  const [state, change] = useBrowseState({ board: "", variant: "" });
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const [target, setTarget] = useState<{ entry: Entry; board: Board }>();
+  const board =
+    boards.find((b) => b.slug === (state.board || entries[0].board)) ??
+    boards[0];
+  const builds = entries.filter((e) => e.board === board.slug);
+  const entry = builds.find((e) => e.variant === state.variant) ?? builds[0];
+  const chooseVariant = builds.length > 1 && !state.variant;
+  const invalid =
+    (state.board && state.board !== board.slug) ||
+    (state.variant && state.variant !== entry.variant);
+  const media = p.media ?? [
+    {
+      image: board.image,
+      alt: "Official board photo · " + board.name,
+      credit: board.brand,
+      source: board.source,
+    },
+  ];
+  return (
+    <>
+      <DetailLayout
+        aside={
+          <div id="install">
+            <SectionHeading>Installation</SectionHeading>
+            {boards.length > 1 && (
+              <label>
+                Supported board
+                <FilterSelect
+                  label="Supported board"
+                  value={board.slug}
+                  options={Object.fromEntries(
+                    boards.map((b) => [b.slug, b.name]),
+                  )}
+                  onSelect={(board) => change({ board, variant: "" })}
+                />
+              </label>
+            )}
+            {builds.length > 1 && (
+              <label>
+                Display controller
+                <FilterSelect
+                  label="Display controller"
+                  placeholder="Choose your controller"
+                  value={state.variant}
+                  options={builds.map((e) => e.variant!)}
+                  onSelect={(variant) => change({ variant })}
+                />
+              </label>
+            )}
+            <a className="selected-board" href={"/flash/" + board.slug}>
+              <HardwareThumb src={board.image} wide />
+              <span>
+                <small>
+                  {board.brand} · {board.chip}
+                </small>
+                {board.name}
+              </span>
+            </a>
+            <p>{board.note}</p>
+            {!chooseVariant && entry.warning && (
+              <p>
+                <strong>{entry.warning}</strong>
+              </p>
+            )}
+            {!invalid && !chooseVariant && entry.asset && (
+              <p>
+                Release file
+                <br />
+                <code>{entry.asset}</code>
+              </p>
+            )}
+            {invalid ? (
+              <>
+                <p role="alert">
+                  This board or variant is unavailable for this app.
+                </p>
+                <ActionButton
+                  onClick={() => change({ board: board.slug, variant: "" })}
+                >
+                  Use the board shown
+                </ActionButton>
+              </>
+            ) : chooseVariant ? (
+              <p>
+                Check the controller on your panel before selecting a build. USB
+                detection only identifies the chip.
+              </p>
+            ) : entry.mode === "direct" ? (
+              <ActionButton
+                primary
+                disabled={!ready}
+                onClick={() => setTarget({ board, entry })}
+              >
+                Flash in browser
+              </ActionButton>
+            ) : (
+              <ActionLink primary href={entry.url}>
+                {methods[entry.mode]}
+              </ActionLink>
+            )}
+            {!invalid && !chooseVariant && entry.evidence && (
+              <div className="build-sources">
+                {entry.mode === "direct" && <a href={entry.url}>Release</a>}
+                <a href={entry.evidence}>
+                  {entry.mode === "direct"
+                    ? "Check flash layout"
+                    : "Compatibility notes"}
+                </a>
+              </div>
+            )}
+            <Purchase
+              flashHub
+              boards={[{ ...board, slug: board.product ?? board.slug }]}
+            />
+          </div>
+        }
+      >
+        <Gallery items={media} multiple={!!p.media && boards.length > 1} />
+      </DetailLayout>
+      {target && <Installer {...target} close={() => setTarget(undefined)} />}
+    </>
+  );
+}

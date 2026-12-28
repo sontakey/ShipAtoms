@@ -45,5 +45,13 @@ for (const path of ["/llms.txt", "/llms-full.txt", "/sitemap/flash.xml"]) {
   assert(response.ok);
   for (const b of hub.boards)
     assert(body.includes("/flash/" + b.slug), path + " missing " + b.slug);
-  console.log(path, hub.boards.length, "boards listed");
+  for (const p of Object.values(hub.projects))
+    assert(body.includes("/flash/apps/" + p.slug), path + " missing " + p.slug);
+  console.log(
+    path,
+    hub.boards.length,
+    "boards and",
+    Object.keys(hub.projects).length,
+    "apps listed",
+  );
 }

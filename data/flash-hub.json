@@ -394,7 +394,55 @@
       "summary": "Put six small diversions on a square display. Try a round offline before setting the clock.",
       "repo": "https://github.com/Waveshare-wulu/desk-buddy",
       "license": "Apache-2.0",
-      "release": "https://github.com/Waveshare-wulu/desk-buddy/releases/tag/v1.0.1"
+      "release": "https://github.com/Waveshare-wulu/desk-buddy/releases/tag/v1.0.1",
+      "slug": "desk-buddy",
+      "media": [
+        {
+          "image": "/flash/media/desk-buddy-1.webp",
+          "alt": "App launcher and dashboard",
+          "source": "https://static.hub.waveshare.com/upload/community/13/84821546-7340-4c83-9731-97270adad014/desktop_16_9.webp",
+          "credit": "Waveshare-wulu via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-MDRE6ZHK",
+          "thumb": "/flash/media/desk-buddy-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/desk-buddy-2.webp",
+          "alt": "Random choice and wooden fish",
+          "source": "https://static.hub.waveshare.com/upload/community/13/16a0b81f-0ae0-42de-a978-7adf0727a8b4/desktop_16_9.webp",
+          "credit": "Waveshare-wulu via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-MDRE6ZHK",
+          "thumb": "/flash/media/desk-buddy-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/desk-buddy-3.webp",
+          "alt": "Daily fortune and number puzzle",
+          "source": "https://static.hub.waveshare.com/upload/community/13/73b65f22-5389-4b93-854e-0d34571c45b4/desktop_16_9.webp",
+          "credit": "Waveshare-wulu via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-MDRE6ZHK",
+          "thumb": "/flash/media/desk-buddy-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/desk-buddy-4.webp",
+          "alt": "Clock and focus timer",
+          "source": "https://static.hub.waveshare.com/upload/community/13/eb8c17b6-47a7-464e-a90b-c2b47ea2bc41/desktop_16_9.webp",
+          "credit": "Waveshare-wulu via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-MDRE6ZHK",
+          "thumb": "/flash/media/desk-buddy-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/desk-buddy-5.webp",
+          "alt": "Desk Buddy on the square panel",
+          "source": "https://static.hub.waveshare.com/upload/community/13/81d3a24e-0c36-489b-86cd-aea7c035b470/desktop_16_9.webp",
+          "credit": "Waveshare-wulu via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-MDRE6ZHK",
+          "thumb": "/flash/media/desk-buddy-5-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/desk-buddy-cover.webp",
+      "about": "A swipe takes you from the app grid to the clock and daily dashboard. Start a focus timer, play a tile puzzle or use the random picker when you can’t decide what to do next. The mini apps work offline.",
+      "coverImages": [
+        "/flash/media/desk-buddy-5.webp"
+      ]
     },
     "quota": {
       "name": "QuotaFrame",
@@ -403,7 +451,37 @@
       "summary": "Keep coding usage and time on a second screen. Pair the desktop bridge to supply live readings.",
       "repo": "https://github.com/eMUQI/QuotaFrame",
       "license": "MPL-2.0",
-      "release": "https://github.com/eMUQI/QuotaFrame/releases/tag/v1.3.0"
+      "release": "https://github.com/eMUQI/QuotaFrame/releases/tag/v1.3.0",
+      "slug": "quotaframe",
+      "media": [
+        {
+          "image": "/flash/media/quotaframe-1.webp",
+          "alt": "Usage counters on a square AMOLED and StickS3",
+          "source": "https://raw.githubusercontent.com/eMUQI/QuotaFrame/main/docs/images/desktop-usage.webp",
+          "credit": "eMUQI",
+          "thumb": "/flash/media/quotaframe-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/quotaframe-2.webp",
+          "alt": "Two displays with the usage dashboard",
+          "source": "https://raw.githubusercontent.com/eMUQI/QuotaFrame/main/docs/images/mosaico-and-waveshare.webp",
+          "credit": "eMUQI",
+          "thumb": "/flash/media/quotaframe-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/quotaframe-3.webp",
+          "alt": "Reflective LCD, AMOLED and e-paper layouts",
+          "source": "https://static.hub.waveshare.com/upload/community/6/2f3f622d-ff60-4ca4-90bd-96cdf15540d8/desktop_16_9.webp",
+          "credit": "eMUQI via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-FZ2G3TEQ",
+          "thumb": "/flash/media/quotaframe-3-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/quotaframe-cover.webp",
+      "about": "A desktop bridge sends usage readings to the board so you can see how much of a coding session is left. Compare the reset times for two services, then try a slower refresh rate on e-paper.",
+      "coverImages": [
+        "/flash/media/quotaframe-3.webp"
+      ]
     },
     "watch": {
       "name": "MCPWatch",
@@ -412,7 +490,68 @@
       "summary": "Review assistant requests on your wrist. Check the pairing and permission settings before connecting any tools.",
       "repo": "https://github.com/suleymangunel/MCPWatch",
       "license": "MIT",
-      "release": "https://github.com/suleymangunel/MCPWatch/releases/tag/v1.2.2"
+      "release": "https://github.com/suleymangunel/MCPWatch/releases/tag/v1.2.2",
+      "slug": "mcpwatch",
+      "media": [
+        {
+          "image": "/flash/media/mcpwatch-1.webp",
+          "alt": "An assistant asks for approval on MCPWatch",
+          "source": "https://www.youtube.com/watch?v=Jnl0J1e2EKo",
+          "credit": "SG",
+          "youtube": "Jnl0J1e2EKo",
+          "posterSource": "https://i.ytimg.com/vi/Jnl0J1e2EKo/maxresdefault.jpg",
+          "thumb": "/flash/media/mcpwatch-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/mcpwatch-6.webp",
+          "alt": "Terminal and watch working together",
+          "source": "https://github.com/user-attachments/assets/36ba497e-bb47-4dcb-b903-2ac15e874e8e",
+          "credit": "suleymangunel",
+          "video": "https://github.com/user-attachments/assets/36ba497e-bb47-4dcb-b903-2ac15e874e8e",
+          "thumb": "/flash/media/mcpwatch-6-thumb.webp"
+        },
+        {
+          "image": "/flash/media/mcpwatch-2.webp",
+          "alt": "Station log on the watch",
+          "source": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/hardware/MainScreen.jpg",
+          "credit": "suleymangunel",
+          "thumb": "/flash/media/mcpwatch-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/mcpwatch-3.webp",
+          "alt": "Desktop app grid",
+          "source": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/screenshots/desktop.jpg",
+          "credit": "suleymangunel",
+          "thumb": "/flash/media/mcpwatch-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/mcpwatch-4.webp",
+          "alt": "Reviewing an assistant request",
+          "source": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/screenshots/ask_choice.jpg",
+          "credit": "suleymangunel",
+          "thumb": "/flash/media/mcpwatch-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/mcpwatch-5.webp",
+          "alt": "Spirit level",
+          "source": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/main/docs/screenshots/level.jpg",
+          "credit": "suleymangunel",
+          "thumb": "/flash/media/mcpwatch-5-thumb.webp"
+        },
+        {
+          "image": "/flash/media/mcpwatch-7.webp",
+          "alt": "App launcher on the real watch",
+          "source": "https://static.hub.waveshare.com/upload/community/15/01cf29b0-c2a5-42ee-9be6-2e67a39d5f9b/desktop_16_9.webp",
+          "credit": "suleymangunel via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-D5HVSNZK",
+          "thumb": "/flash/media/mcpwatch-7-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/mcpwatch-cover.webp",
+      "about": "MCPWatch gives a coding assistant a place to ask a question while you’re away from the keyboard. Pair the watch on your local network, enable only the tools you need and try a multiple-choice prompt before relying on it.",
+      "coverImages": [
+        "/flash/media/mcpwatch-7.webp"
+      ]
     },
     "term": {
       "name": "TermTank",
@@ -421,7 +560,54 @@
       "summary": "Raise an ASCII aquarium on a tiny screen. Choose the merged image for a new tank or follow the save migration guide.",
       "repo": "https://github.com/eMUQI/TermTank",
       "license": "Apache-2.0",
-      "release": "https://github.com/eMUQI/TermTank/releases/tag/v1.1.0"
+      "release": "https://github.com/eMUQI/TermTank/releases/tag/v1.1.0",
+      "slug": "termtank",
+      "media": [
+        {
+          "image": "/flash/media/termtank-1.webp",
+          "alt": "Four supported display formats",
+          "source": "https://static.hub.waveshare.com/upload/community/6/7af71864-7045-4874-b58a-b9c690ba23b8/desktop_16_9.webp",
+          "credit": "eMUQI via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-2F3Q3XW5",
+          "thumb": "/flash/media/termtank-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/termtank-2.webp",
+          "alt": "Fish reflected in a desktop prism",
+          "source": "https://raw.githubusercontent.com/eMUQI/TermTank/main/docs/images/prism-night.webp",
+          "credit": "eMUQI",
+          "thumb": "/flash/media/termtank-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/termtank-3.webp",
+          "alt": "Square AMOLED layout",
+          "source": "https://static.hub.waveshare.com/upload/community/6/fbb6ffb3-ec67-448a-99a3-c1cb1431048a/desktop_16_9.webp",
+          "credit": "eMUQI via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-2F3Q3XW5",
+          "thumb": "/flash/media/termtank-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/termtank-4.webp",
+          "alt": "Compact aquarium settings",
+          "source": "https://static.hub.waveshare.com/upload/community/6/f9550a09-86d5-4eb9-8747-4d6d2c80ae0f/desktop_16_9.webp",
+          "credit": "eMUQI via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-2F3Q3XW5",
+          "thumb": "/flash/media/termtank-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/termtank-5.webp",
+          "alt": "Wide panel layout",
+          "source": "https://static.hub.waveshare.com/upload/community/6/3215199a-ec55-4764-932e-cc113426e91f/desktop_16_9.webp",
+          "credit": "eMUQI via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-2F3Q3XW5",
+          "thumb": "/flash/media/termtank-5-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/termtank-cover.webp",
+      "about": "Watch a school of text characters gather around food and drift apart again. Start with the flat display. A beam splitter above the screen turns the same scene into a reflected aquarium.",
+      "coverImages": [
+        "/flash/media/termtank-1.webp"
+      ]
     },
     "radio": {
       "name": "MyRadio",
@@ -429,7 +615,31 @@
       "category": "Creative Displays",
       "summary": "Build a touch radio and MP3 player. Test the speaker and microSD slot separately before tuning the interface.",
       "repo": "https://github.com/mcxlvii324-ctrl/MyRadio",
-      "license": "MIT"
+      "license": "MIT",
+      "slug": "myradio",
+      "media": [
+        {
+          "image": "/flash/media/myradio-1.webp",
+          "alt": "Player display and station controls",
+          "source": "https://static.hub.waveshare.com/upload/community/29/72e3e726-4728-4977-b250-152b6bd02ca0/desktop_16_9.webp",
+          "credit": "mcxlvii324-ctrl via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-T8KBHT5P",
+          "thumb": "/flash/media/myradio-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/myradio-2.webp",
+          "alt": "Radio settings menu",
+          "source": "https://static.hub.waveshare.com/upload/community/29/66503498-2158-4506-b648-94995e983f3c/desktop_16_9.webp",
+          "credit": "mcxlvii324-ctrl via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-T8KBHT5P",
+          "thumb": "/flash/media/myradio-2-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/myradio-cover.webp",
+      "about": "The touch interface brings station selection and local music playback to the same screen. Check that the speaker works with one local file before adding network stations.",
+      "coverImages": [
+        "/flash/media/myradio-1.webp"
+      ]
     },
     "panel": {
       "name": "Display Panel examples",
@@ -437,7 +647,39 @@
       "category": "Creative Displays",
       "summary": "Compile a display test with the Waveshare board preset. Check the backlight and touch coordinates before adding a dashboard.",
       "repo": "https://github.com/esp-arduino-libs/ESP32_Display_Panel",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "slug": "display-panel",
+      "about": "The examples isolate the display and touch drivers. Run a color test and tap the four corners to catch reversed axes, incorrect rotation or a panel mismatch before you build a full interface. The Arduino simple_port sketch starts with text labels. To try the screens shown here, enable the corresponding LVGL 8.4 demo in lv_conf.h and uncomment its call in the sketch.",
+      "media": [
+        {
+          "image": "/flash/media/display-panel-1.webp",
+          "alt": "Optional LVGL stress demo with touch controls",
+          "source": "https://raw.githubusercontent.com/lvgl/lvgl/v8.4.0/demos/stress/screenshot1.png",
+          "credit": "LVGL 8.4 demos",
+          "page": "https://github.com/lvgl/lvgl/tree/v8.4.0/demos/stress",
+          "thumb": "/flash/media/display-panel-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/display-panel-2.webp",
+          "alt": "Optional LVGL widgets demo",
+          "source": "https://raw.githubusercontent.com/lvgl/lvgl/v8.4.0/demos/widgets/screenshot1.png",
+          "credit": "LVGL 8.4 demos",
+          "page": "https://github.com/lvgl/lvgl/tree/v8.4.0/demos/widgets",
+          "thumb": "/flash/media/display-panel-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/display-panel-3.webp",
+          "alt": "Optional LVGL drawing benchmark",
+          "source": "https://raw.githubusercontent.com/lvgl/lvgl/v8.4.0/demos/benchmark/screenshot1.png",
+          "credit": "LVGL 8.4 demos",
+          "page": "https://github.com/lvgl/lvgl/tree/v8.4.0/demos/benchmark",
+          "thumb": "/flash/media/display-panel-3-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/display-panel-cover.webp",
+      "coverImages": [
+        "/flash/media/display-panel-1.webp"
+      ]
     },
     "uiflow": {
       "name": "UIFlow MicroPython",
@@ -446,7 +688,43 @@
       "summary": "Run Python on the board. Open a serial console and test one input before adding a larger program.",
       "repo": "https://github.com/m5stack/uiflow-micropython",
       "license": "MIT",
-      "release": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6"
+      "release": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "slug": "uiflow",
+      "media": [
+        {
+          "image": "/flash/media/uiflow-1.webp",
+          "alt": "UIFlow launcher on the original Cardputer",
+          "source": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/master/docs/_static/controllers/cardputer/launcher.png",
+          "credit": "M5Stack",
+          "thumb": "/flash/media/uiflow-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/uiflow-2.webp",
+          "alt": "Cardputer application list",
+          "source": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/master/docs/_static/controllers/cardputer/applist.png",
+          "credit": "M5Stack",
+          "thumb": "/flash/media/uiflow-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/uiflow-3.webp",
+          "alt": "Running a Python example",
+          "source": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/master/docs/_static/controllers/cardputer/apprun.png",
+          "credit": "M5Stack",
+          "thumb": "/flash/media/uiflow-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/uiflow-4.webp",
+          "alt": "Device settings",
+          "source": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/master/docs/_static/controllers/cardputer/general.png",
+          "credit": "M5Stack",
+          "thumb": "/flash/media/uiflow-4-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/uiflow-cover.webp",
+      "about": "UIFlow runs Python on M5Stack hardware. Use a short program to read a button, update a screen or drive a connected module. The available inputs and startup screens depend on the board.",
+      "coverImages": [
+        "/flash/media/uiflow-1.webp"
+      ]
     },
     "proxy": {
       "name": "ESPHome Bluetooth Proxy",
@@ -455,7 +733,24 @@
       "summary": "Extend Home Assistant’s Bluetooth reach. After installation, provision Wi-Fi and check discovery beside a known sensor.",
       "repo": "https://github.com/esphome/bluetooth-proxies",
       "license": "Apache-2.0",
-      "release": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1"
+      "release": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1",
+      "slug": "esphome-bluetooth-proxy",
+      "about": "An ESP32 near a Bluetooth sensor relays its readings to Home Assistant over Wi-Fi. Start with the sensor close to the proxy, confirm that updates arrive, then move both into the room you want to cover.",
+      "media": [
+        {
+          "image": "/flash/media/esphome-bluetooth-proxy-1.webp",
+          "alt": "How ESPHome Bluetooth proxies work with Home Assistant, with Paulus Schoutsen",
+          "source": "https://www.youtube.com/watch?v=9WoWiWkOyS0",
+          "credit": "digiblur DIY",
+          "youtube": "9WoWiWkOyS0",
+          "posterSource": "https://i.ytimg.com/vi/9WoWiWkOyS0/maxresdefault.jpg",
+          "page": "https://github.com/esphome/bluetooth-proxies/issues/4#issuecomment-1237340783"
+        }
+      ],
+      "cover": "/flash/media/esphome-bluetooth-proxy-cover.webp",
+      "coverImages": [
+        "/flash/media/esphome-bluetooth-proxy-1.webp"
+      ]
     },
     "launcher": {
       "name": "Launcher",
@@ -464,7 +759,30 @@
       "summary": "Switch between firmware builds on the device. Check the storage and input requirements for your model first.",
       "repo": "https://github.com/bmorcelli/Launcher",
       "license": "MIT",
-      "release": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0"
+      "release": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "slug": "launcher",
+      "about": "Launcher lets you keep several builds handy and choose what runs at startup. The menu controls vary by device. Check the board guide before you prepare an SD card or replace an installed app.",
+      "media": [
+        {
+          "image": "/flash/media/launcher-1.webp",
+          "alt": "Launcher startup screen photographed on the display",
+          "source": "https://raw.githubusercontent.com/bmorcelli/Launcher/main/New%20Launcher.jpg",
+          "credit": "bmorcelli",
+          "thumb": "/flash/media/launcher-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/launcher-2.webp",
+          "alt": "Animated startup sequence",
+          "source": "https://raw.githubusercontent.com/bmorcelli/Launcher/main/Launcher_anim.webp",
+          "credit": "bmorcelli",
+          "motion": "/flash/media/launcher-animation.webp",
+          "thumb": "/flash/media/launcher-2-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/launcher-cover.webp",
+      "coverImages": [
+        "/flash/media/launcher-1.webp"
+      ]
     },
     "xiao": {
       "name": "XiaoZhi",
@@ -473,7 +791,37 @@
       "summary": "Build a voice terminal. Match the audio hardware, review the server settings and test mute before speaking.",
       "repo": "https://github.com/78/xiaozhi-esp32",
       "license": "MIT",
-      "release": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1"
+      "release": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "slug": "xiaozhi",
+      "media": [
+        {
+          "image": "/flash/media/xiaozhi-1.webp",
+          "alt": "Conversation screen on CoreS3",
+          "source": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/v1/m5cores3.jpg",
+          "credit": "78 and contributors",
+          "thumb": "/flash/media/xiaozhi-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/xiaozhi-2.webp",
+          "alt": "Assistant running on AtomS3R",
+          "source": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/v1/atoms3r.jpg",
+          "credit": "78 and contributors",
+          "thumb": "/flash/media/xiaozhi-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/xiaozhi-3.webp",
+          "alt": "Listening screen on CoreS3",
+          "source": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/v0/m5stack-cores3.jpg",
+          "credit": "78 and contributors",
+          "thumb": "/flash/media/xiaozhi-3-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/xiaozhi-cover.webp",
+      "about": "XiaoZhi links a small microphone and speaker to a voice service. Choose the build for your exact audio hardware and review where recordings go before connecting an account.",
+      "coverImages": [
+        "/flash/media/xiaozhi-1.webp",
+        "/flash/media/xiaozhi-2.webp"
+      ]
     },
     "mesh": {
       "name": "Meshtastic",
@@ -482,7 +830,43 @@
       "summary": "Send messages over LoRa. Attach the antenna and select the correct frequency region before your first test.",
       "repo": "https://github.com/meshtastic/firmware",
       "license": "GPL-3.0",
-      "release": "https://github.com/meshtastic/firmware/releases/tag/v2.7.26.54e0d8d"
+      "release": "https://github.com/meshtastic/firmware/releases/tag/v2.7.26.54e0d8d",
+      "slug": "meshtastic",
+      "media": [
+        {
+          "image": "/flash/media/meshtastic-1.webp",
+          "alt": "Incoming message on a Meshtastic OLED",
+          "source": "https://raw.githubusercontent.com/meshtastic/meshtastic/bc14c87829b7106b56921153342818168339aa4b/static/img/screen/mesh-message.webp",
+          "credit": "Meshtastic documentation",
+          "thumb": "/flash/media/meshtastic-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/meshtastic-2.webp",
+          "alt": "Remote node distance and bearing",
+          "source": "https://raw.githubusercontent.com/meshtastic/meshtastic/bc14c87829b7106b56921153342818168339aa4b/static/img/screen/mesh-node1.webp",
+          "credit": "Meshtastic documentation",
+          "thumb": "/flash/media/meshtastic-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/meshtastic-3.webp",
+          "alt": "GPS and node status",
+          "source": "https://raw.githubusercontent.com/meshtastic/meshtastic/bc14c87829b7106b56921153342818168339aa4b/static/img/screen/mesh-gps.webp",
+          "credit": "Meshtastic documentation",
+          "thumb": "/flash/media/meshtastic-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/meshtastic-4.webp",
+          "alt": "Meshtastic start screen on a T-Beam",
+          "source": "https://raw.githubusercontent.com/meshtastic/meshtastic/bc14c87829b7106b56921153342818168339aa4b/static/img/hardware/t-beam-meshtastic.webp",
+          "credit": "Meshtastic documentation",
+          "thumb": "/flash/media/meshtastic-4-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/meshtastic-cover.webp",
+      "about": "A LoRa radio can pass a short message to another node without a cell tower. Start with two nearby devices and compare the message and node screens. The display examples show the OLED interface, which varies by radio.",
+      "coverImages": [
+        "/flash/media/meshtastic-1.webp"
+      ]
     },
     "stack": {
       "name": "Stack-chan",
@@ -491,7 +875,32 @@
       "summary": "Animate a desktop companion. Start with expressions on the display before connecting servo power.",
       "repo": "https://github.com/stack-chan/stack-chan",
       "license": "Apache-2.0",
-      "release": "https://github.com/stack-chan/stack-chan/releases/tag/v2.1.0"
+      "release": "https://github.com/stack-chan/stack-chan/releases/tag/v2.1.0",
+      "slug": "stack-chan",
+      "media": [
+        {
+          "image": "/flash/media/stack-chan-1.webp",
+          "alt": "Stack-chan robot demonstration",
+          "source": "https://www.youtube.com/watch?v=fZb_mF08xV0",
+          "credit": "Stack-chan",
+          "youtube": "fZb_mF08xV0",
+          "posterSource": "https://i.ytimg.com/vi/fZb_mF08xV0/maxresdefault.jpg",
+          "thumb": "/flash/media/stack-chan-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/stack-chan-2.webp",
+          "alt": "Animated eyes and head movement",
+          "source": "https://raw.githubusercontent.com/stack-chan/stack-chan/develop/docs/images/stackchan.gif",
+          "credit": "stack-chan",
+          "motion": "/flash/media/stack-chan-animation.webp",
+          "thumb": "/flash/media/stack-chan-2-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/stack-chan-cover.webp",
+      "about": "Stack-chan pairs a face on a small display with a moving head. Check the expressions first. Adding the neck assembly requires a compatible base, servos and a power supply sized for them.",
+      "coverImages": [
+        "/flash/media/stack-chan-2.webp"
+      ]
     },
     "wled": {
       "name": "WLED",
@@ -500,7 +909,29 @@
       "summary": "Control addressable LEDs over Wi-Fi. Set the data pin and current limit before lighting a strip.",
       "repo": "https://github.com/wled/WLED",
       "license": "EUPL-1.2-or-later",
-      "release": "https://github.com/wled/WLED/releases/tag/v16.1.0"
+      "release": "https://github.com/wled/WLED/releases/tag/v16.1.0",
+      "slug": "wled",
+      "media": [
+        {
+          "image": "/flash/media/wled-1.webp",
+          "alt": "WLED color controls on a laptop",
+          "source": "https://raw.githubusercontent.com/wled/WLED/main/images/macbook-pro-space-gray-on-the-wooden-table.jpg",
+          "credit": "Christian Schwinne and contributors",
+          "thumb": "/flash/media/wled-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/wled-2.webp",
+          "alt": "Mobile color picker",
+          "source": "https://raw.githubusercontent.com/wled/WLED/main/images/walking-with-iphone-x.jpg",
+          "credit": "Christian Schwinne and contributors",
+          "thumb": "/flash/media/wled-2-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/wled-cover.webp",
+      "about": "Pick a color from the web interface, split the strip into segments and save a preset. Set a conservative current limit and verify the first few LEDs before powering a full installation.",
+      "coverImages": [
+        "/flash/media/wled-1.webp"
+      ]
     },
     "tas": {
       "name": "Tasmota",
@@ -509,7 +940,38 @@
       "summary": "Configure a local sensor or relay console. Keep mains power disconnected while USB is attached.",
       "repo": "https://github.com/arendst/Tasmota",
       "license": "GPL-3.0",
-      "release": "https://github.com/arendst/Tasmota/releases/tag/v16.1.0"
+      "release": "https://github.com/arendst/Tasmota/releases/tag/v16.1.0",
+      "slug": "tasmota",
+      "media": [
+        {
+          "image": "/flash/media/tasmota-1.webp",
+          "alt": "Light controls in the local web console",
+          "source": "https://raw.githubusercontent.com/arendst/Tasmota/development/.doc_for_ai/Tasmota%20main%20page.png",
+          "credit": "Theo Arends and contributors",
+          "thumb": "/flash/media/tasmota-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/tasmota-2.webp",
+          "alt": "Configuration menu",
+          "source": "https://raw.githubusercontent.com/arendst/Tasmota/development/.doc_for_ai/Tasmota%20configuration%20menu.png",
+          "credit": "Theo Arends and contributors",
+          "thumb": "/flash/media/tasmota-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/tasmota-3.webp",
+          "alt": "Device and network settings",
+          "source": "https://raw.githubusercontent.com/arendst/Tasmota/development/.doc_for_ai/Tasmota%20configuration%20other.png",
+          "credit": "Theo Arends and contributors",
+          "thumb": "/flash/media/tasmota-3-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/tasmota-cover.webp",
+      "about": "Tasmota serves a control page on the device. Start with a low-voltage sensor and confirm its readings in the browser before connecting your home automation system.",
+      "coverImages": [
+        "/flash/media/tasmota-1.webp",
+        "/flash/media/tasmota-2.webp",
+        "/flash/media/tasmota-3.webp"
+      ]
     },
     "micro": {
       "name": "MicroPython",
@@ -518,7 +980,21 @@
       "summary": "Use the interactive Python prompt to inspect pins, read a sensor and test a circuit one line at a time.",
       "repo": "https://github.com/micropython/micropython",
       "license": "MIT",
-      "release": "https://github.com/micropython/micropython/releases/tag/v1.29.0"
+      "release": "https://github.com/micropython/micropython/releases/tag/v1.29.0",
+      "slug": "micropython",
+      "media": [
+        {
+          "image": "/flash/media/micropython-1.webp",
+          "alt": "ESP32 GPIO output measured with an oscilloscope in the MicroPython tutorial",
+          "source": "https://raw.githubusercontent.com/micropython/micropython/master/docs/esp32/tutorial/img/mem32_gpio_output.jpg",
+          "credit": "Damien George and contributors"
+        }
+      ],
+      "cover": "/flash/media/micropython-cover.webp",
+      "about": "The serial prompt lets you change a pin and see the effect immediately. Try a short pulse and measure it with a scope. The project tutorial shows what two GPIO signals look like on the bench.",
+      "coverImages": [
+        "/flash/media/micropython-1.webp"
+      ]
     },
     "cp": {
       "name": "CircuitPython",
@@ -527,7 +1003,29 @@
       "summary": "Start with the board download and its USB instructions. Edit code.py to try a sensor or display library.",
       "repo": "https://github.com/adafruit/circuitpython",
       "license": "MIT",
-      "release": "https://github.com/adafruit/circuitpython/releases/tag/11.0.1"
+      "release": "https://github.com/adafruit/circuitpython/releases/tag/11.0.1",
+      "slug": "circuitpython",
+      "media": [
+        {
+          "image": "/flash/media/circuitpython-1.webp",
+          "alt": "CircuitPython prompt and LED example in Thonny on a Silicon Labs development kit",
+          "source": "https://raw.githubusercontent.com/adafruit/circuitpython/main/ports/silabs/res/Thonny.png",
+          "credit": "Adafruit and contributors",
+          "thumb": "/flash/media/circuitpython-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/circuitpython-2.webp",
+          "alt": "Vector shapes from the CircuitPython display test suite",
+          "source": "https://raw.githubusercontent.com/adafruit/circuitpython/main/ports/zephyr-cp/tests/vectorio/golden/vectorio_shapes_320x240.png",
+          "credit": "Adafruit and contributors",
+          "thumb": "/flash/media/circuitpython-2-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/circuitpython-cover.webp",
+      "about": "Connect a board to a computer and edit code.py to try a change. The serial console shows the program’s output and any errors. The upstream editor example illustrates the workflow on a different development kit.",
+      "coverImages": [
+        "/flash/media/circuitpython-1.webp"
+      ]
     },
     "lily": {
       "name": "T-Display-S3 examples",
@@ -535,7 +1033,45 @@
       "category": "Creative Displays",
       "summary": "Build the display examples with the supplied board configuration. Check color order and rotation with a test pattern.",
       "repo": "https://github.com/Xinyuan-LilyGO/T-Display-S3",
-      "license": "MIT"
+      "license": "MIT",
+      "slug": "t-display-s3-examples",
+      "media": [
+        {
+          "image": "/flash/media/t-display-s3-examples-1.webp",
+          "alt": "Bluetooth receiver and keyboard displays",
+          "source": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/examples/T-Display-S3-BLE-Receiver/images/BLE.mp4",
+          "credit": "Xinyuan-LilyGO",
+          "video": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/examples/T-Display-S3-BLE-Receiver/images/BLE.mp4",
+          "thumb": "/flash/media/t-display-s3-examples-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/t-display-s3-examples-2.webp",
+          "alt": "Two boards in the Bluetooth example",
+          "source": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/examples/T-Display-S3-BLE-Receiver/images/BLE.jpeg",
+          "credit": "Xinyuan-LilyGO",
+          "thumb": "/flash/media/t-display-s3-examples-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/t-display-s3-examples-3.webp",
+          "alt": "Text output on the T-Display-S3",
+          "source": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/examples/T-Display-S3-Gingoduino/images/gingo-duino-integration.jpeg",
+          "credit": "Xinyuan-LilyGO",
+          "thumb": "/flash/media/t-display-s3-examples-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/t-display-s3-examples-4.webp",
+          "alt": "Queue example on a connected board",
+          "source": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/examples/T-Display-S3-Queue/images/queue.mp4",
+          "credit": "Xinyuan-LilyGO",
+          "video": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/examples/T-Display-S3-Queue/images/queue.mp4",
+          "thumb": "/flash/media/t-display-s3-examples-4-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/t-display-s3-examples-cover.webp",
+      "about": "These examples exercise the built-in screen and wireless connection. Try a local drawing example first, then compare the displays on the two boards in the Bluetooth demo.",
+      "coverImages": [
+        "/flash/media/t-display-s3-examples-2.webp"
+      ]
     },
     "slate": {
       "name": "Slate",
@@ -544,7 +1080,9 @@
       "summary": "Turn an N16R8 panel into a dashboard. Start with a clock and add a single data source before laying out more widgets.",
       "license": "MIT",
       "repo": "https://github.com/mateuszsikora/slate",
-      "release": "https://github.com/mateuszsikora/slate/releases/tag/v0.1.0"
+      "release": "https://github.com/mateuszsikora/slate/releases/tag/v0.1.0",
+      "slug": "slate",
+      "about": "Slate reads a layout from a configuration file and draws it on the panel. Add a light or sensor tile in the browser editor and change the layout without recompiling the firmware."
     },
     "home-assistant-voice-display": {
       "name": "Lumi",
@@ -553,7 +1091,31 @@
       "summary": "Bring Home Assistant voice controls to a round AMOLED. Check the microphone and speaker before setting a wake word.",
       "license": "MIT",
       "repo": "https://github.com/mohoel/home-assistant-voice-display",
-      "release": "https://github.com/mohoel/home-assistant-voice-display/releases/tag/v0.7.0"
+      "release": "https://github.com/mohoel/home-assistant-voice-display/releases/tag/v0.7.0",
+      "slug": "lumi",
+      "media": [
+        {
+          "image": "/flash/media/lumi-1.webp",
+          "alt": "Lumi voice assistant demo by Moritz",
+          "source": "https://www.youtube.com/watch?v=bsEPsiw8B5k",
+          "credit": "Moritz",
+          "youtube": "bsEPsiw8B5k",
+          "posterSource": "https://i.ytimg.com/vi/bsEPsiw8B5k/maxresdefault.jpg",
+          "thumb": "/flash/media/lumi-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/lumi-2.webp",
+          "alt": "Lumi face on the round display",
+          "source": "https://github.com/user-attachments/assets/01953505-16d6-4f89-a1f1-64327d13944e",
+          "credit": "mohoel",
+          "thumb": "/flash/media/lumi-2-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/lumi-cover.webp",
+      "about": "The face changes as Home Assistant listens, processes a request and speaks. Check the microphone and speaker paths independently, then try a voice command and watch for the change in expression.",
+      "coverImages": [
+        "/flash/media/lumi-1.webp"
+      ]
     },
     "ESP32S3_AmoledOS": {
       "name": "AmoledOS",
@@ -562,7 +1124,51 @@
       "summary": "Try a wrist interface with swappable watch faces. Calibrate touch and check button behavior before daily use.",
       "license": "MIT",
       "repo": "https://github.com/charliejgallo/ESP32S3_AmoledOS",
-      "release": "https://github.com/charliejgallo/ESP32S3_AmoledOS/releases/tag/v0.26.0"
+      "release": "https://github.com/charliejgallo/ESP32S3_AmoledOS/releases/tag/v0.26.0",
+      "slug": "amoledos",
+      "media": [
+        {
+          "image": "/flash/media/amoledos-1.webp",
+          "alt": "Handheld watch running a pixel game",
+          "source": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/photo-claudito.jpg",
+          "credit": "charliejgallo",
+          "thumb": "/flash/media/amoledos-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/amoledos-2.webp",
+          "alt": "Brick game on the AMOLED",
+          "source": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/photo-arkanos.jpg",
+          "credit": "charliejgallo",
+          "thumb": "/flash/media/amoledos-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/amoledos-3.webp",
+          "alt": "Digital flip clock",
+          "source": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/board-watchface.png",
+          "credit": "charliejgallo",
+          "thumb": "/flash/media/amoledos-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/amoledos-4.webp",
+          "alt": "Activity and timer menu",
+          "source": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/launcher-list.png",
+          "credit": "charliejgallo",
+          "thumb": "/flash/media/amoledos-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/amoledos-5.webp",
+          "alt": "Language selection",
+          "source": "https://raw.githubusercontent.com/charliejgallo/ESP32S3_AmoledOS/main/docs/img/setup-language.png",
+          "credit": "charliejgallo",
+          "thumb": "/flash/media/amoledos-5-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/amoledos-cover.webp",
+      "about": "The watch combines a clock, an app menu and touch games. Try the activity timer, then compare a bright watch face with the lower-power always-on screen.",
+      "coverImages": [
+        "/flash/media/amoledos-1.webp",
+        "/flash/media/amoledos-2.webp"
+      ]
     },
     "esp32-photoframe": {
       "name": "ESP32 PhotoFrame",
@@ -571,7 +1177,29 @@
       "summary": "Send photos to an e-paper frame over Wi-Fi. Preview the dithering before refreshing the panel.",
       "license": "MIT",
       "repo": "https://github.com/aitjcize/esp32-photoframe",
-      "release": "https://github.com/aitjcize/esp32-photoframe/releases/tag/v2.27.0"
+      "release": "https://github.com/aitjcize/esp32-photoframe/releases/tag/v2.27.0",
+      "slug": "esp32-photoframe",
+      "media": [
+        {
+          "image": "/flash/media/esp32-photoframe-1.webp",
+          "alt": "Photo conversion and preview controls",
+          "source": "https://raw.githubusercontent.com/aitjcize/esp32-photoframe/main/.img/web_interface.jpg",
+          "credit": "aitjcize",
+          "thumb": "/flash/media/esp32-photoframe-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/esp32-photoframe-2.webp",
+          "alt": "Desktop frame and phone controls",
+          "source": "https://raw.githubusercontent.com/aitjcize/esp32-photoframe/main/.img/social_preview.png",
+          "credit": "aitjcize",
+          "thumb": "/flash/media/esp32-photoframe-2-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/esp32-photoframe-cover.webp",
+      "about": "Preview how a photo will look with a limited palette before sending it over Wi-Fi. Try a picture with bold shapes and compare the detail that survives on a grayscale or color panel.",
+      "coverImages": [
+        "/flash/media/esp32-photoframe-2.webp"
+      ]
     },
     "Cardputer-GPS-Info": {
       "name": "Cardputer GPS Info",
@@ -580,7 +1208,36 @@
       "summary": "Read a GPS receiver over UART. Check satellites and fix quality outdoors before logging a route. Requires an external receiver.",
       "license": "Apache-2.0",
       "repo": "https://github.com/alcor55/Cardputer-GPS-Info",
-      "release": "https://github.com/alcor55/Cardputer-GPS-Info/releases/tag/v1.2.1"
+      "release": "https://github.com/alcor55/Cardputer-GPS-Info/releases/tag/v1.2.1",
+      "slug": "cardputer-gps-info",
+      "media": [
+        {
+          "image": "/flash/media/cardputer-gps-info-1.webp",
+          "alt": "Satellite plot and fix data",
+          "source": "https://raw.githubusercontent.com/alcor55/Cardputer-GPS-Info/main/1.jpeg",
+          "credit": "alcor55",
+          "thumb": "/flash/media/cardputer-gps-info-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/cardputer-gps-info-2.webp",
+          "alt": "Satellite identifiers and GPS plot",
+          "source": "https://raw.githubusercontent.com/alcor55/Cardputer-GPS-Info/main/2.jpeg",
+          "credit": "alcor55",
+          "thumb": "/flash/media/cardputer-gps-info-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/cardputer-gps-info-3.webp",
+          "alt": "Satellite positions in the sky",
+          "source": "https://raw.githubusercontent.com/alcor55/Cardputer-GPS-Info/main/images/enlarged-skyplot.jpg",
+          "credit": "alcor55",
+          "thumb": "/flash/media/cardputer-gps-info-3-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/cardputer-gps-info-cover.webp",
+      "about": "Connect a separate GPS receiver over UART and take the device outside. The sky plot shows where satellites sit above the horizon, while the signal bars help explain why a fix takes time.",
+      "coverImages": [
+        "/flash/media/cardputer-gps-info-1.webp"
+      ]
     },
     "PaperGraphCalc": {
       "name": "PaperGraphCalc",
@@ -589,7 +1246,21 @@
       "summary": "Plot functions and explore a graph on an e-paper screen. Follow the upstream installation instructions.",
       "license": "MIT",
       "repo": "https://github.com/anderain/PaperGraphCalc",
-      "release": "https://github.com/anderain/PaperGraphCalc/releases/tag/v1.1"
+      "release": "https://github.com/anderain/PaperGraphCalc/releases/tag/v1.1",
+      "slug": "papergraphcalc",
+      "media": [
+        {
+          "image": "/flash/media/papergraphcalc-1.webp",
+          "alt": "PaperGraphCalc graph examples from the project poster",
+          "source": "https://raw.githubusercontent.com/anderain/PaperGraphCalc/master/assets/poster.webp",
+          "credit": "anderain"
+        }
+      ],
+      "cover": "/flash/media/papergraphcalc-cover.webp",
+      "about": "The calculator draws mathematical functions on the PaperS3. Start with one curve, change the viewing range and compare the plot with the original expression.",
+      "coverImages": [
+        "/flash/media/papergraphcalc-1.webp"
+      ]
     },
     "M5-Tab5-ESPHome-LVGL": {
       "name": "Home Assistant display",
@@ -598,7 +1269,45 @@
       "summary": "Use an ESPHome touch dashboard for room controls. Match the panel controller before pairing with Home Assistant.",
       "license": "MIT",
       "repo": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL",
-      "release": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/tag/v3.12.1"
+      "release": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/tag/v3.12.1",
+      "slug": "home-assistant-display",
+      "media": [
+        {
+          "image": "/flash/media/home-assistant-display-1.webp",
+          "alt": "Tour of the Home Assistant display by Axellum",
+          "source": "https://www.youtube.com/watch?v=75hMN49qWFM",
+          "credit": "Axellum Duviella",
+          "youtube": "75hMN49qWFM",
+          "posterSource": "https://i.ytimg.com/vi/75hMN49qWFM/maxresdefault.jpg",
+          "thumb": "/flash/media/home-assistant-display-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/home-assistant-display-2.webp",
+          "alt": "Rain forecast and lighting controls",
+          "source": "https://raw.githubusercontent.com/Axellum/M5-Tab5-ESPHome-LVGL/main/docs/images/site/pluie-dans-l-heure-en.png",
+          "credit": "Axellum",
+          "thumb": "/flash/media/home-assistant-display-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/home-assistant-display-3.webp",
+          "alt": "Weather warning strip",
+          "source": "https://raw.githubusercontent.com/Axellum/M5-Tab5-ESPHome-LVGL/main/docs/images/site/vigilances-en.png",
+          "credit": "Axellum",
+          "thumb": "/flash/media/home-assistant-display-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/home-assistant-display-4.webp",
+          "alt": "Light theme dashboard",
+          "source": "https://raw.githubusercontent.com/Axellum/M5-Tab5-ESPHome-LVGL/main/docs/images/home-assistant-screen-settings-blueprint-video.webp",
+          "credit": "Axellum",
+          "thumb": "/flash/media/home-assistant-display-4-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/home-assistant-display-cover.webp",
+      "about": "Build a room controller with touch sliders, weather information and Home Assistant entities. Match the display controller to the panel before installation. The gallery shows a sample configuration.",
+      "coverImages": [
+        "/flash/media/home-assistant-display-1.webp"
+      ]
     },
     "zephyr-watch": {
       "name": "Zephyr Watch",
@@ -607,7 +1316,9 @@
       "summary": "Build a wrist display with Zephyr. Use the board definition and flash instructions in the repository.",
       "repo": "https://github.com/electricalgorithm/zephyr-watch",
       "license": "GPL-3.0",
-      "release": "https://github.com/electricalgorithm/zephyr-watch/releases/tag/0.1.0"
+      "release": "https://github.com/electricalgorithm/zephyr-watch/releases/tag/0.1.0",
+      "slug": "zephyr-watch",
+      "about": "This Zephyr project draws a watch face with LVGL and can synchronize its clock over Bluetooth. Start with the documented touch LCD build and check the time after a reset."
     },
     "plane": {
       "name": "Plane Radar",
@@ -615,7 +1326,21 @@
       "category": "Creative Displays",
       "summary": "Plot nearby aircraft on a circular screen. Confirm the 8 MB target in the build notes before compiling.",
       "repo": "https://github.com/lesoreilly/ESP32-Plane-Radar-Touch",
-      "license": "MIT"
+      "license": "MIT",
+      "slug": "plane-radar",
+      "media": [
+        {
+          "image": "/flash/media/plane-radar-1.webp",
+          "alt": "Working radar in the printed enclosure",
+          "source": "https://makerworld.bblmw.com/makerworld/model/US6bdd57d9d1e2a2/design/f79cd9a7edac9528.jpeg",
+          "credit": "lesoreilly via MakerWorld"
+        }
+      ],
+      "cover": "/flash/media/plane-radar-cover.webp",
+      "about": "A circular radar view puts your location at the center and plots aircraft around it. Set the location and range, then tap a plane to inspect the flight information.",
+      "coverImages": [
+        "/flash/media/plane-radar-1.webp"
+      ]
     },
     "navi-moto-firmware": {
       "name": "Navi Moto",
@@ -624,7 +1349,44 @@
       "summary": "Pair a phone with a round navigation display. Pick the 1.75 USB archive for first install. Test the mount and route while stationary.",
       "repo": "https://github.com/fvalladaresg1975/navi-moto-firmware",
       "license": "MIT",
-      "release": "https://github.com/fvalladaresg1975/navi-moto-firmware/releases/tag/v2.8"
+      "release": "https://github.com/fvalladaresg1975/navi-moto-firmware/releases/tag/v2.8",
+      "slug": "navi-moto",
+      "media": [
+        {
+          "image": "/flash/media/navi-moto-1.webp",
+          "alt": "Next turn on the map",
+          "source": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/navegacion-ruta.png",
+          "credit": "fvalladaresg1975",
+          "thumb": "/flash/media/navi-moto-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/navi-moto-2.webp",
+          "alt": "Distance to the next maneuver",
+          "source": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/navegacion-flecha.png",
+          "credit": "fvalladaresg1975",
+          "thumb": "/flash/media/navi-moto-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/navi-moto-3.webp",
+          "alt": "Quick controls",
+          "source": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/placa-control.png",
+          "credit": "fvalladaresg1975",
+          "thumb": "/flash/media/navi-moto-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/navi-moto-4.webp",
+          "alt": "Weather watch face",
+          "source": "https://raw.githubusercontent.com/fvalladaresg1975/navi-moto-firmware/main/docs/images/esfera-clima-ruta.png",
+          "credit": "fvalladaresg1975",
+          "thumb": "/flash/media/navi-moto-4-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/navi-moto-cover.webp",
+      "about": "The round display puts a turn arrow and distance where they are easy to read. Pair the phone and test a short route while parked before fitting the display to a mount.",
+      "coverImages": [
+        "/flash/media/navi-moto-1.webp",
+        "/flash/media/navi-moto-2.webp"
+      ]
     },
     "arixware": {
       "name": "Arixware",
@@ -633,7 +1395,44 @@
       "summary": "Turn the round AMOLED into a desktop companion. Use the project installer for a first flash.",
       "repo": "https://github.com/Arya-Aghaei/arixware",
       "license": "MIT",
-      "release": "https://github.com/Arya-Aghaei/arixware/releases/tag/v0.2.0"
+      "release": "https://github.com/Arya-Aghaei/arixware/releases/tag/v0.2.0",
+      "slug": "arixware",
+      "media": [
+        {
+          "image": "/flash/media/arixware-1.webp",
+          "alt": "Happy expression",
+          "source": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/eyes-happy.png",
+          "credit": "Arya-Aghaei",
+          "thumb": "/flash/media/arixware-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/arixware-2.webp",
+          "alt": "Curious expression",
+          "source": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/eyes-curious.png",
+          "credit": "Arya-Aghaei",
+          "thumb": "/flash/media/arixware-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/arixware-3.webp",
+          "alt": "Surprised expression",
+          "source": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/eyes-amazed.png",
+          "credit": "Arya-Aghaei",
+          "thumb": "/flash/media/arixware-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/arixware-4.webp",
+          "alt": "Sleeping expression",
+          "source": "https://raw.githubusercontent.com/Arya-Aghaei/arixware/main/docs/screenshots/eyes-sleeping.png",
+          "credit": "Arya-Aghaei",
+          "thumb": "/flash/media/arixware-4-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/arixware-cover.webp",
+      "about": "A pair of animated eyes gives the small round screen a set of expressions. Compare the idle, curious and sleepy states in the project’s own screenshots.",
+      "coverImages": [
+        "/flash/media/arixware-1.webp",
+        "/flash/media/arixware-2.webp"
+      ]
     },
     "CCXBot": {
       "name": "CCXBot",
@@ -642,7 +1441,52 @@
       "summary": "Give a round display an animated face. Try touch input and listen to the speaker before building an enclosure.",
       "repo": "https://github.com/CCATRIX/CCXBot",
       "license": "MIT",
-      "release": "https://github.com/CCATRIX/CCXBot/releases/tag/v0.2.1"
+      "release": "https://github.com/CCATRIX/CCXBot/releases/tag/v0.2.1",
+      "slug": "ccxbot",
+      "media": [
+        {
+          "image": "/flash/media/ccxbot-1.webp",
+          "alt": "Desk companion in a clear enclosure",
+          "source": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/foto-cara.jpg",
+          "credit": "CCATRIX",
+          "thumb": "/flash/media/ccxbot-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/ccxbot-2.webp",
+          "alt": "Animated eye expressions",
+          "source": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/caras.gif",
+          "credit": "CCATRIX",
+          "motion": "/flash/media/ccxbot-animation.webp",
+          "thumb": "/flash/media/ccxbot-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/ccxbot-3.webp",
+          "alt": "Focus timer",
+          "source": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/pomodoro.png",
+          "credit": "CCATRIX",
+          "thumb": "/flash/media/ccxbot-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/ccxbot-4.webp",
+          "alt": "Clock",
+          "source": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/reloj.png",
+          "credit": "CCATRIX",
+          "thumb": "/flash/media/ccxbot-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/ccxbot-5.webp",
+          "alt": "Weather forecast",
+          "source": "https://raw.githubusercontent.com/CCATRIX/CCXBot/main/docs/img/tiempo-ahora.png",
+          "credit": "CCATRIX",
+          "thumb": "/flash/media/ccxbot-5-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/ccxbot-cover.webp",
+      "about": "A pair of eyes shares the display with a focus timer, a clock and a weather page. Try the timer first and check the network settings before opening the forecast.",
+      "coverImages": [
+        "/flash/media/ccxbot-1.webp",
+        "/flash/media/ccxbot-2.webp"
+      ]
     },
     "openhasp": {
       "name": "openHASP",
@@ -651,7 +1495,38 @@
       "summary": "Create a touch panel for home controls. Choose the Core2 package in the M5Stack archive and check its installation guide.",
       "repo": "https://github.com/HASwitchPlate/openHASP",
       "license": "MIT",
-      "release": "https://github.com/HASwitchPlate/openHASP/releases/tag/0.7.0-rc13"
+      "release": "https://github.com/HASwitchPlate/openHASP/releases/tag/0.7.0-rc13",
+      "slug": "openhasp",
+      "media": [
+        {
+          "image": "/flash/media/openhasp-1.webp",
+          "alt": "Lights and cover controls",
+          "source": "https://www.openhasp.com/0.6/assets/images/screenshots/demo_switches_covers.png",
+          "credit": "HASwitchPlate",
+          "thumb": "/flash/media/openhasp-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/openhasp-2.webp",
+          "alt": "Scene selection",
+          "source": "https://www.openhasp.com/0.6/assets/images/screenshots/demo_jaffa1.png",
+          "credit": "HASwitchPlate",
+          "thumb": "/flash/media/openhasp-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/openhasp-3.webp",
+          "alt": "Media player",
+          "source": "https://www.openhasp.com/0.6/assets/images/screenshots/demo_mediaplayer.png",
+          "credit": "HASwitchPlate",
+          "thumb": "/flash/media/openhasp-3-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/openhasp-cover.webp",
+      "about": "A touch panel can group lights, blinds and scenes on one page. Start with one control and check that its state stays in sync with the physical device.",
+      "coverImages": [
+        "/flash/media/openhasp-1.webp",
+        "/flash/media/openhasp-2.webp",
+        "/flash/media/openhasp-3.webp"
+      ]
     },
     "m5echo": {
       "name": "ESPHome Voice Assistant",
@@ -660,7 +1535,29 @@
       "summary": "Add a wake word to an Atom Echo. Set up Home Assistant first and test the microphone in a quiet room.",
       "repo": "https://github.com/esphome/wake-word-voice-assistants",
       "license": "Apache-2.0",
-      "release": "https://github.com/esphome/wake-word-voice-assistants/releases/tag/26.6.1"
+      "release": "https://github.com/esphome/wake-word-voice-assistants/releases/tag/26.6.1",
+      "slug": "esphome-voice",
+      "media": [
+        {
+          "image": "/flash/media/esphome-voice-1.webp",
+          "alt": "Atom Echo wake word settings in Home Assistant",
+          "source": "https://raw.githubusercontent.com/home-assistant/home-assistant.io/6529b3fce5d83ae93102dd1653ecd6c835424c50/source/images/assist/wake_word_disable_on_atom_echo.png",
+          "credit": "Home Assistant documentation",
+          "thumb": "/flash/media/esphome-voice-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/esphome-voice-2.webp",
+          "alt": "Atom Echo discovered in Home Assistant",
+          "source": "https://raw.githubusercontent.com/home-assistant/home-assistant.io/6529b3fce5d83ae93102dd1653ecd6c835424c50/source/images/assist/m5stack-atom-echo-discovered-new-03.png",
+          "credit": "Home Assistant documentation",
+          "thumb": "/flash/media/esphome-voice-2-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/esphome-voice-cover.webp",
+      "about": "The Atom Echo can send a spoken request to Home Assistant. After discovery, check the wake-word switch and test a short request before placing it in a busy room.",
+      "coverImages": [
+        "/flash/media/esphome-voice-1.webp"
+      ]
     },
     "fovea": {
       "name": "Fovea ADV",
@@ -669,7 +1566,386 @@
       "summary": "Use the ADV keyboard and push-to-talk microphone with a desktop companion. Build the full image for a first install.",
       "license": "MIT",
       "repo": "https://github.com/jackerjay/fovea-adv-firmware",
-      "release": "https://github.com/jackerjay/fovea-adv-firmware/releases/tag/v0.4.14"
+      "release": "https://github.com/jackerjay/fovea-adv-firmware/releases/tag/v0.4.14",
+      "slug": "fovea-adv",
+      "media": [
+        {
+          "image": "/flash/media/fovea-adv-1.webp",
+          "alt": "Companion display on the Cardputer ADV",
+          "source": "https://raw.githubusercontent.com/jackerjay/fovea-adv-firmware/codex/main/docs/images/cardputer-adv.png",
+          "credit": "jackerjay",
+          "thumb": "/flash/media/fovea-adv-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/fovea-adv-2.webp",
+          "alt": "Running task",
+          "source": "https://raw.githubusercontent.com/jackerjay/fovea-adv-firmware/codex/main/docs/images/running.png",
+          "credit": "jackerjay",
+          "thumb": "/flash/media/fovea-adv-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/fovea-adv-3.webp",
+          "alt": "Request for input",
+          "source": "https://raw.githubusercontent.com/jackerjay/fovea-adv-firmware/codex/main/docs/images/needs-input.png",
+          "credit": "jackerjay",
+          "thumb": "/flash/media/fovea-adv-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/fovea-adv-4.webp",
+          "alt": "Completed task",
+          "source": "https://raw.githubusercontent.com/jackerjay/fovea-adv-firmware/codex/main/docs/images/done.png",
+          "credit": "jackerjay",
+          "thumb": "/flash/media/fovea-adv-4-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/fovea-adv-cover.webp",
+      "about": "The ADV screen shows when a desktop task is running, waiting for input or finished. Use the keyboard to respond and the microphone for push-to-talk. First-time installations need the complete image set.",
+      "coverImages": [
+        "/flash/media/fovea-adv-1.webp"
+      ]
+    },
+    "popkawatch": {
+      "name": "PopkaWatch",
+      "creator": "PopaSpinka",
+      "license": "MIT",
+      "repo": "https://github.com/PopaSpinka/PopkaStudio",
+      "category": "Creative Displays",
+      "summary": "Switch between 20 watch faces, check the weather and steer a racing game by tilting your wrist.",
+      "slug": "popkawatch",
+      "media": [
+        {
+          "image": "/flash/media/popkawatch-1.webp",
+          "alt": "PopaSpinka demonstrates the watch on an AMOLED 2.06",
+          "source": "https://www.youtube.com/watch?v=w9fAmMABi1w",
+          "credit": "PopaSpinka",
+          "youtube": "w9fAmMABi1w",
+          "posterSource": "https://i.ytimg.com/vi/w9fAmMABi1w/maxresdefault.jpg",
+          "thumb": "/flash/media/popkawatch-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkawatch-2.webp",
+          "alt": "Working watch on the wrist",
+          "source": "https://static.hub.waveshare.com/upload/community/19/a3e52873-3bf4-4cbd-9d17-fd5cd6e25670/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-XF7H8332",
+          "thumb": "/flash/media/popkawatch-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkawatch-3.webp",
+          "alt": "All 20 watch faces",
+          "source": "https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/docs/screenshots/faces.webp",
+          "credit": "PopaSpinka",
+          "thumb": "/flash/media/popkawatch-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkawatch-4.webp",
+          "alt": "Tilt steering in the racing game",
+          "source": "https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/docs/screenshots/race.webp",
+          "credit": "PopaSpinka",
+          "thumb": "/flash/media/popkawatch-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkawatch-5.webp",
+          "alt": "Weather, timers and quick settings",
+          "source": "https://static.hub.waveshare.com/upload/community/19/4c93bf34-94d6-411a-b27b-6481b6560bcf/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-XF7H8332",
+          "thumb": "/flash/media/popkawatch-5-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkawatch-6.webp",
+          "alt": "Red night display",
+          "source": "https://static.hub.waveshare.com/upload/community/19/3368bc40-440d-406e-bc59-405cb3773765/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-XF7H8332",
+          "thumb": "/flash/media/popkawatch-6-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkawatch-7.webp",
+          "alt": "PopkaStudio screen editor",
+          "source": "https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/docs/screenshots/editor.webp",
+          "credit": "PopaSpinka",
+          "thumb": "/flash/media/popkawatch-7-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkawatch-8.webp",
+          "alt": "Watch faces and racing game",
+          "source": "https://static.hub.waveshare.com/upload/community/19/f0072f9d-9842-4d39-8944-778958783c63/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-XF7H8332",
+          "thumb": "/flash/media/popkawatch-8-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/popkawatch-cover.webp",
+      "about": "A swipe opens the face picker on the 2.06-inch AMOLED. Try the red night display, then tilt the board to steer in the racing game. PopkaStudio lets you edit the screens. Weather and time sync use a separate iPhone companion.",
+      "coverImages": [
+        "/flash/media/popkawatch-8.webp"
+      ]
+    },
+    "popkamaps": {
+      "name": "PopkaMaps",
+      "creator": "PopaSpinka",
+      "license": "MIT",
+      "repo": "https://github.com/PopaSpinka/PopkaStudio",
+      "category": "Creative Displays",
+      "summary": "Explore a moving street map on a round screen. Compare the road, tilt and overhead views while stationary.",
+      "slug": "popkamaps",
+      "media": [
+        {
+          "image": "/flash/media/popkamaps-1.webp",
+          "alt": "PopkaMaps navigation on the round AMOLED",
+          "source": "https://www.youtube.com/watch?v=LXRInLVW4Lw",
+          "credit": "PopaSpinka",
+          "youtube": "LXRInLVW4Lw",
+          "posterSource": "https://i.ytimg.com/vi/LXRInLVW4Lw/maxresdefault.jpg",
+          "thumb": "/flash/media/popkamaps-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkamaps-2.webp",
+          "alt": "Display mounted on a handlebar",
+          "source": "https://static.hub.waveshare.com/upload/community/19/56058af4-1a26-4e7c-b70d-1556ace2e5a2/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-E82H7NWE",
+          "thumb": "/flash/media/popkamaps-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkamaps-3.webp",
+          "alt": "Map styles",
+          "source": "https://static.hub.waveshare.com/upload/community/19/751b4769-13f0-4ee6-9415-c92c2913cb8d/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-E82H7NWE",
+          "thumb": "/flash/media/popkamaps-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkamaps-4.webp",
+          "alt": "Three viewing angles",
+          "source": "https://static.hub.waveshare.com/upload/community/19/c7a8d873-33c7-4605-8971-d5a07814f800/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-E82H7NWE",
+          "thumb": "/flash/media/popkamaps-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkamaps-5.webp",
+          "alt": "Phone and watch route preview",
+          "source": "https://static.hub.waveshare.com/upload/community/19/13c831e4-fb84-4149-b275-24dffe356419/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-E82H7NWE",
+          "thumb": "/flash/media/popkamaps-5-thumb.webp"
+        },
+        {
+          "image": "/flash/media/popkamaps-6.webp",
+          "alt": "Navigation interface in three themes",
+          "source": "https://static.hub.waveshare.com/upload/community/19/c18794d3-6ed4-45f8-a3f2-a443e71cd42d/desktop_16_9.webp",
+          "credit": "PopaSpinka via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-E82H7NWE",
+          "thumb": "/flash/media/popkamaps-6-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/popkamaps-cover.webp",
+      "about": "Try the built-in route first to see how the map rotates around the cursor. Switch between a wide view and a closer road view. Sending a destination from an iPhone uses the companion app.",
+      "coverImages": [
+        "/flash/media/popkamaps-6.webp"
+      ]
+    },
+    "geomap": {
+      "name": "GeoMap",
+      "creator": "BulutSolutions",
+      "license": "MIT",
+      "repo": "https://github.com/BulutSolutions/geomap",
+      "category": "Creative Displays",
+      "summary": "Watch cloud bands move across Earth or switch to a time lapse of the Sun on a square AMOLED.",
+      "slug": "geomap",
+      "media": [
+        {
+          "image": "/flash/media/geomap-1.webp",
+          "alt": "Satellite time-lapse walkthrough",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/geomap/main/docs/geomap.mp4",
+          "credit": "BulutSolutions · NOAA/NESDIS STAR, CIRA/NOAA",
+          "video": "https://raw.githubusercontent.com/BulutSolutions/geomap/main/docs/geomap.mp4",
+          "thumb": "/flash/media/geomap-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/geomap-2.webp",
+          "alt": "Earth and cloud cover",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/geomap/main/docs/images/earth.webp",
+          "credit": "BulutSolutions · NOAA/NESDIS STAR, CIRA/NOAA",
+          "thumb": "/flash/media/geomap-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/geomap-3.webp",
+          "alt": "Solar image",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/geomap/main/docs/images/sun.webp",
+          "credit": "BulutSolutions · NOAA/NESDIS STAR, CIRA/NOAA",
+          "thumb": "/flash/media/geomap-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/geomap-4.webp",
+          "alt": "Satellite settings",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/geomap/main/docs/images/satellite.png",
+          "credit": "BulutSolutions · NOAA/NESDIS STAR, CIRA/NOAA",
+          "thumb": "/flash/media/geomap-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/geomap-5.webp",
+          "alt": "Earth and Sun views",
+          "source": "https://static.hub.waveshare.com/upload/community/40/ebf27c29-e5d5-440d-b12b-8c28e22d0a5d/desktop_16_9.webp",
+          "credit": "BulutSolutions via WaveHub · NOAA/NESDIS STAR, CIRA/NOAA",
+          "page": "https://hub.waveshare.com/projects/WS-CWVER998",
+          "thumb": "/flash/media/geomap-5-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/geomap-cover.webp",
+      "about": "Pick a satellite feed and play several frames in sequence to see how clouds move. Adjust the playback speed or switch to solar imagery. The project previews use satellite imagery from NOAA and its partners.",
+      "coverImages": [
+        "/flash/media/geomap-5.webp"
+      ]
+    },
+    "geoquake": {
+      "name": "GeoQuake",
+      "creator": "BulutSolutions",
+      "license": "MIT",
+      "repo": "https://github.com/BulutSolutions/geoquake",
+      "category": "IoT & Connectivity",
+      "summary": "Explore recent earthquakes on a touch map. Connect to Wi-Fi for live reports and zoom in on a region.",
+      "slug": "geoquake",
+      "media": [
+        {
+          "image": "/flash/media/geoquake-1.webp",
+          "alt": "Exploring the earthquake map",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/geoquake/main/docs/geoquake.mp4",
+          "credit": "BulutSolutions · Natural Earth",
+          "video": "https://raw.githubusercontent.com/BulutSolutions/geoquake/main/docs/geoquake.mp4",
+          "thumb": "/flash/media/geoquake-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/geoquake-2.webp",
+          "alt": "Map with sample events in the emulator",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/geoquake/main/docs/quake.png",
+          "credit": "BulutSolutions · Natural Earth",
+          "thumb": "/flash/media/geoquake-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/geoquake-3.webp",
+          "alt": "World view with earthquake markers",
+          "source": "https://static.hub.waveshare.com/upload/community/40/9a00f08a-e053-4be6-a712-d9cf4290a540/desktop_16_9.webp",
+          "credit": "BulutSolutions via WaveHub · Natural Earth",
+          "page": "https://hub.waveshare.com/projects/WS-H3SKWJV8",
+          "thumb": "/flash/media/geoquake-3-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/geoquake-cover.webp",
+      "about": "An offline map provides the background for a live feed of reported earthquakes. Set up Wi-Fi to fetch events and zoom in to see where a cluster sits. The preview uses sample data.",
+      "coverImages": [
+        "/flash/media/geoquake-3.webp"
+      ]
+    },
+    "memoframe": {
+      "name": "MemoFrame",
+      "creator": "BulutSolutions",
+      "license": "MIT",
+      "repo": "https://github.com/BulutSolutions/memoframe",
+      "category": "Desk Companions",
+      "summary": "Cycle through reminders, formulas and flash cards. Tap the screen to reveal an answer.",
+      "slug": "memoframe",
+      "media": [
+        {
+          "image": "/flash/media/memoframe-1.webp",
+          "alt": "MemoFrame card walkthrough",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/memoframe.mp4",
+          "credit": "BulutSolutions",
+          "video": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/memoframe.mp4",
+          "thumb": "/flash/media/memoframe-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/memoframe-2.webp",
+          "alt": "Reminder in the emulator",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/images/reminder.png",
+          "credit": "BulutSolutions",
+          "thumb": "/flash/media/memoframe-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/memoframe-3.webp",
+          "alt": "Formula card",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/images/formula.png",
+          "credit": "BulutSolutions",
+          "thumb": "/flash/media/memoframe-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/memoframe-4.webp",
+          "alt": "Tap to reveal a quiz answer",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/images/question.png",
+          "credit": "BulutSolutions",
+          "thumb": "/flash/media/memoframe-4-thumb.webp"
+        },
+        {
+          "image": "/flash/media/memoframe-5.webp",
+          "alt": "Device settings",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/memoframe/main/docs/images/device-settings.png",
+          "credit": "BulutSolutions",
+          "thumb": "/flash/media/memoframe-5-thumb.webp"
+        },
+        {
+          "image": "/flash/media/memoframe-6.webp",
+          "alt": "Three example cards",
+          "source": "https://static.hub.waveshare.com/upload/community/40/d451834b-212c-440c-88d0-a7462ffca51f/desktop_16_9.webp",
+          "credit": "BulutSolutions via WaveHub",
+          "page": "https://hub.waveshare.com/projects/WS-9YDCPU22",
+          "thumb": "/flash/media/memoframe-6-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/memoframe-cover.webp",
+      "about": "Write a note in a browser and send it to the display. One line makes a reminder. Add a second line and hide it until a tap to turn the same card into a study prompt.",
+      "coverImages": [
+        "/flash/media/memoframe-6.webp"
+      ]
+    },
+    "framini": {
+      "name": "Framini",
+      "creator": "BulutSolutions",
+      "license": "MIT",
+      "repo": "https://github.com/BulutSolutions/framini",
+      "category": "Creative Displays",
+      "summary": "Move photos and short clips from a phone to a pocket frame over its own Wi-Fi network.",
+      "slug": "framini",
+      "media": [
+        {
+          "image": "/flash/media/framini-1.webp",
+          "alt": "Photo library in the emulator",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/framini/main/docs/images/library.png",
+          "credit": "BulutSolutions",
+          "page": "https://github.com/BulutSolutions/framini/blob/main/THIRD_PARTY_NOTICES.md#demo-photography",
+          "thumb": "/flash/media/framini-1-thumb.webp"
+        },
+        {
+          "image": "/flash/media/framini-2.webp",
+          "alt": "Playback controls",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/framini/main/docs/images/player.png",
+          "credit": "BulutSolutions",
+          "page": "https://github.com/BulutSolutions/framini/blob/main/THIRD_PARTY_NOTICES.md#demo-photography",
+          "thumb": "/flash/media/framini-2-thumb.webp"
+        },
+        {
+          "image": "/flash/media/framini-3.webp",
+          "alt": "Settings and upload menu",
+          "source": "https://raw.githubusercontent.com/BulutSolutions/framini/main/docs/images/gallery.png",
+          "credit": "BulutSolutions",
+          "page": "https://github.com/BulutSolutions/framini/blob/main/THIRD_PARTY_NOTICES.md#demo-photography",
+          "thumb": "/flash/media/framini-3-thumb.webp"
+        },
+        {
+          "image": "/flash/media/framini-4.webp",
+          "alt": "Album preview",
+          "source": "https://static.hub.waveshare.com/upload/community/40/91d867ab-d505-4cf0-9bea-add8f8082136/desktop_16_9.webp",
+          "credit": "BulutSolutions via WaveHub",
+          "page": "https://github.com/BulutSolutions/framini/blob/main/THIRD_PARTY_NOTICES.md#demo-photography",
+          "thumb": "/flash/media/framini-4-thumb.webp"
+        }
+      ],
+      "cover": "/flash/media/framini-cover.webp",
+      "about": "The frame creates a private hotspot and serves its own upload page. A phone prepares the files and sends them to a microSD card. After the transfer, close the hotspot and swipe through the library offline.",
+      "coverImages": [
+        "/flash/media/framini-4.webp"
+      ]
     }
   },
   "entries": [
@@ -1803,7 +3079,8 @@
           "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/tab5-ha-hmi-ili9881c.factory.bin"
         }
       ],
-      "variant": "ILI9881C"
+      "variant": "ILI9881C",
+      "warning": "The maintainer has compiled this build but has not tested it on the original ILI9881C panel."
     },
     {
       "board": "waveshare-p4-7b",
@@ -2333,6 +3610,47 @@
       "appOffset": 131072,
       "eraseRequired": true,
       "warning": "M5Paper v1.1 with the 4.7-inch grayscale display only. Check the label and back up your photos first."
+    },
+    {
+      "project": "popkawatch",
+      "board": "waveshare-amoled-206",
+      "mode": "guide",
+      "url": "https://github.com/PopaSpinka/PopkaStudio#from-the-video-to-your-board",
+      "evidence": "https://hub.waveshare.com/projects/WS-XF7H8332",
+      "warning": "In PopkaStudio, choose PopkaWatch in the YouTube tab and check the board before loading."
+    },
+    {
+      "project": "popkamaps",
+      "board": "waveshare-amoled-175",
+      "mode": "guide",
+      "url": "https://github.com/PopaSpinka/PopkaStudio#from-the-video-to-your-board",
+      "evidence": "https://hub.waveshare.com/projects/WS-E82H7NWE",
+      "warning": "In PopkaStudio, choose PopkaMaps in the YouTube tab and check the board before loading."
+    },
+    {
+      "project": "geomap",
+      "board": "waveshare-amoled-216",
+      "mode": "source",
+      "url": "https://github.com/BulutSolutions/geomap#readme"
+    },
+    {
+      "project": "geoquake",
+      "board": "waveshare-amoled-216",
+      "mode": "web",
+      "url": "https://bulutsolutions.github.io/geoquake/",
+      "warning": "Use a dedicated board. The upstream installer replaces the partition table and filesystem."
+    },
+    {
+      "project": "memoframe",
+      "board": "waveshare-amoled-216",
+      "mode": "source",
+      "url": "https://github.com/BulutSolutions/memoframe#readme"
+    },
+    {
+      "project": "framini",
+      "board": "waveshare-amoled-216",
+      "mode": "source",
+      "url": "https://github.com/BulutSolutions/framini#readme"
     }
   ]
 }

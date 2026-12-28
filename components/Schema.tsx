@@ -28,18 +28,21 @@ export function Schema({
   };
   const crumb = {
     "@type": "BreadcrumbList",
-    itemListElement: ["", ...parts].map((_, i) => {
-      const prefix = i ? "/" + parts.slice(0, i).join("/") : "/";
-      const href = prefix === "/newsletter/issues" ? "/newsletter/archive" : prefix;
-      return {
-        "@type": "ListItem",
-        position: i + 1,
-        item: base + (href === "/projects" ? "/directory" : href),
-        name:
-          index.get(href)?.name ||
-          (href === "/projects" ? "Projects" : "ShipAtoms"),
-      };
-    }),
+    itemListElement: ["", ...parts]
+      .map((_, i) => "/" + parts.slice(0, i).join("/"))
+      .filter((href) => href !== "/flash/apps")
+      .map((prefix, i) => {
+        const href =
+          prefix === "/newsletter/issues" ? "/newsletter/archive" : prefix;
+        return {
+          "@type": "ListItem",
+          position: i + 1,
+          item: base + (href === "/projects" ? "/directory" : href),
+          name:
+            index.get(href)?.name ||
+            (href === "/projects" ? "Projects" : "ShipAtoms"),
+        };
+      }),
   };
   return (
     <script
