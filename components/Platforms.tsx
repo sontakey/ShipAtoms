@@ -387,6 +387,8 @@ export function Platforms({ slug }: { slug?: string }) {
         <Compare />
       )}
       <SectionNav label="Related resources">
+        <a href="/compare#board-pairs">Board comparisons</a>
+        <a href="/chips">Projects by chip</a>
         <a href="/esp32-projects">ESP32 projects</a>
         <a href="/esp32-build-planner">ESP32 build planner</a>
       </SectionNav>

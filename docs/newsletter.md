@@ -55,7 +55,9 @@ Run `node scripts/newsletter/draft.mjs --daily` locally without credentials. Thi
 
 ## Subscriber email design
 
-The personal Resend account uses fieldnotes@shipatoms.com. Keep the real postal address in NEWSLETTER_POSTAL_ADDRESS. The shared renderer in lib/newsletter/mail.mjs produces HTML and plain text for confirmation and weekly drafts. Welcome and unsubscribe receipt templates are for local review only. The live flow shows these outcomes on the account pages without sending extra messages.
+The personal Resend account uses fieldnotes@shipatoms.com. Keep the real postal address in NEWSLETTER_POSTAL_ADDRESS. The shared renderer in lib/newsletter/mail.mjs produces HTML and plain text for confirmation and weekly drafts. Successful confirmation also sends a welcome message with a personal referral link and the public [Build-Guide Pack](https://shipatoms.com/newsletter/pack). The unsubscribe receipt remains preview-only.
+
+The shared signup form reads ref from the current URL. The server validates the HMAC, ignores self-referrals and carries the code in the signed confirmation token in stateless mode. Resend receives the opaque referrer ID as a welcome email tag. The confirmation page and welcome message show the new subscriber’s own link. Signing key rotation invalidates old referral links. A failed welcome delivery leaves the subscription confirmed. The welcome request uses an idempotency key per confirmation token. No referral ledger or reward tracking is required.
 
 The email PNGs contain just the mark from the live ink and lockup SVGs. The wordmark is live text so it survives blocked images. Both themes use the same 967 by 818 crop of the supplied mailbox illustration in public/images/newsletter/email-mailbox.jpg. Publish the assets before using new drafts. Check the absolute shipatoms.com URLs, light and dark appearance, blocked images, 48-hour notice and both links with local fixtures before release. Never put a real subscriber token in a screenshot.
 

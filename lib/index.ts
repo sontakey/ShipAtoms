@@ -1,3 +1,4 @@
+import { programPages } from "./programmatic";
 import { byPath } from "./sharing";
 import { searchTitle, searchDescription } from "./seo";
 import { discoveryPages } from "./discoveries";
@@ -20,6 +21,8 @@ import { all, group, projects, sitesList, tools } from "./catalog";
 import catalog from "@/data/catalog.json";
 export const base = "https://shipatoms.com";
 export const sections: Record<string, [string, string]> = {
+  chips: ["Projects by chip", "Find a repository by processor, then check the board and firmware target."],
+  "how-to-flash": ["Per-board flashing guides", "Match the board revision, review firmware sources and verify a USB install."],
   "build-logs": ["Build logs", "Each week we try a popular project, time the steps and record what broke. Use the test type to see how far we got before you start."],
   authors: [
     "Author Map",
@@ -147,6 +150,7 @@ export const pageSize = 60;
 import {physicalPages} from "./physical-ai"
 import {catalogPages} from "./unified"
 export const pages = [
+  ...programPages,
  ...catalogPages,
  ...physicalPages,
  ...discoveryPages,

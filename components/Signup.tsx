@@ -199,6 +199,7 @@ export default function Signup({
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
+                          ref: new URLSearchParams(location.search).get("ref"),
                           email: fields.get("email"),
                           website: fields.get("website"),
                           consent: true,

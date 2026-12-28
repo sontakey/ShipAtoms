@@ -1,4 +1,4 @@
-import { sign } from "@/lib/newsletter/tokens";
+import { sign, validRef, referral } from "@/lib/newsletter/tokens";
 import { randomBytes } from "node:crypto";
 import { find, hash, record, save } from "@/lib/newsletter/store";
 import {
@@ -66,12 +66,14 @@ export async function POST(req: Request) {
     const now = Date.now(),
       sends = (prev?.sends || []).filter((t) => t > now - 86400000);
     if (sends.length >= 3) return limited();
+    const incoming = validRef(body.ref);
+    const ref = incoming && incoming !== referral(email) ? incoming : "";
     const confirm = stateless
-        ? sign(email, "confirm")
+        ? sign(email, "confirm", ref)
         : randomBytes(32).toString("hex"),
       unsubscribe = stateless
         ? sign(email, "unsubscribe")
-        : randomBytes(32).toString("hex");
+        : hash("unsubscribe:" + confirm);
     const source = [
       "footer",
       "article",
@@ -100,7 +102,10 @@ export async function POST(req: Request) {
       from: from || "Field Notes <notes@example.com>",
       to: email,
       ...confirmationMail(
-        url + "confirm?token=" + confirm,
+        url +
+          "confirm?token=" +
+          confirm +
+          (!stateless && ref ? "&ref=" + ref : ""),
         url + "unsubscribe?token=" + unsubscribe,
       ),
     };

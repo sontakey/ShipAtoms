@@ -780,3 +780,25 @@ main .project-concept {
 }
 .recovery-links a:is(:hover,:focus-visible) { text-decoration: underline; }
 .no-matches :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.program > ol {
+  list-style: decimal;
+  padding-inline-start: 1.75rem;
+  max-width: 76ch;
+}
+.program > ol li, .program > details li {
+  margin-block: 0.85rem;
+  line-height: 1.6;
+}
+.program > ol li::marker {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.program > details, .program .tablewrap, .program > p {
+  margin-block: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.program :is(td, th, details, p) a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

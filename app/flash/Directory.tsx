@@ -1,3 +1,5 @@
+import {GuideLinks} from "@/components/Programmatic";
+import {guides} from "@/lib/programmatic";
 import hub from "@/data/flash-hub.json";
 import { flashBoards, type Board } from "@/lib/flash-boards";
 import { methods, appPath, projects, vendors } from "@/lib/flash";
@@ -129,6 +131,8 @@ export function Directory({ board }: { board?: Board }) {
           ) : (
             <a href="#featured-boards">Featured boards</a>
           )}
+          <a href="/chips">Projects by chip</a>
+          {board ? guides.some(g=>g.slug===board.slug)&&<a href={"/how-to-flash/"+board.slug}>How to flash {board.name}</a> : <a href="#board-guides">Per-board guides</a>}
           <a href="#guide">Flashing guide</a>
           {!board && <a href="#boards">All boards</a>}
           <a href={board ? "/flash#submit" : "#submit"}>Submit firmware</a>
@@ -270,6 +274,7 @@ export function Directory({ board }: { board?: Board }) {
           />
         </section>
       )}
+      {!board && <GuideLinks/>}
     </div>
   );
 }

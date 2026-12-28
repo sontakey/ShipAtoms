@@ -1,3 +1,5 @@
+import { ProgramPage } from "@/components/Programmatic";
+import { programPages } from "@/lib/programmatic";
 import { SectionNav } from "@/components/PageKit";
 import { LogDetail } from "@/components/BuildLogs";
 import { logs } from "@/lib/build-logs";
@@ -43,6 +45,7 @@ export default async function Page({ params }: Props) {
   const { section, slug } = await params,
     path = "/" + section + "/" + slug;
   if (!index.has(path)) notFound();
+  if (programPages.some(p=>p.href===path)) return <ProgramPage path={path}/>;
   if (section === "build-logs") {
     const log = logs.find((item) => item.slug === slug);
     if (!log) notFound();

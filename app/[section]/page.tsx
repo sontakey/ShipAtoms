@@ -1,3 +1,4 @@
+import { ProgramPage, ComparisonLinks } from "@/components/Programmatic";
 import { HardwareThumb } from "@/components/ShellKit";
 import { cardMedia } from "@/lib/cardMedia";
 import { LogIndex } from "@/components/BuildLogs";
@@ -71,6 +72,7 @@ export default async function Page({ params }: Props) {
   const s = (await params).section,
     path = "/" + s;
   if (!Object.hasOwn(sections, s)) notFound();
+  if (s === "chips" || s === "how-to-flash") return <ProgramPage path={path}/>;
   if (s === "authors") return <Authors />;
   const items =
     s === "esp32-projects"
@@ -119,6 +121,7 @@ export default async function Page({ params }: Props) {
         <Schema path={path} objects={objects} />
         {s === "directory" && (
           <SectionNav label="Directory resources">
+            <a href="/chips">Projects by chip</a>
             <a href="/submit">Submit your build</a>
             <a href="/badge">Get a badge</a>
             <a href="/platforms">Compare hardware platforms</a>
@@ -207,6 +210,7 @@ export default async function Page({ params }: Props) {
             <h2>Hardware workspaces</h2>
           </>
         )}
+        {s === "compare" && <ComparisonLinks/>}
         {items ? (
           <>
             <Finder items={items} priorityRow={s !== "vibe-manufacturing"} />

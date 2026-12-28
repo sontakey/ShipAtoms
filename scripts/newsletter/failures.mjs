@@ -153,6 +153,15 @@ if (!process.argv[2]) {
     Date.now = now;
     assert.equal(calls.length, 1);
     assert.match((await confirm(link)).get("set-cookie"), /sa_sub=1/);
+    const checkWelcome = () => {
+      const [method, path, welcome] = calls.pop();
+      assert.equal(method, "POST");
+      assert.equal(path, "emails");
+      assert.equal(welcome.subject, "Welcome to Field Notes");
+      assert.ok(welcome.text.includes(origin + "/newsletter?ref="));
+      assert.ok(welcome.html.includes(origin + "/newsletter/pack"));
+    };
+    checkWelcome();
     assert.deepEqual(calls.at(-2), [
       "POST",
       "contacts",
@@ -166,6 +175,7 @@ if (!process.argv[2]) {
       ]);
     check("opt_in");
     await confirm(link);
+    checkWelcome();
     assert.match(calls.at(-2)[1], /segments\/segment$/);
     check("opt_in");
     assert.equal(

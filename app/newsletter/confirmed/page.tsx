@@ -1,3 +1,4 @@
+import { validRef, shareUrl } from "@/lib/newsletter/tokens";
 import { ActionLink } from "@/components/ShellKit";
 import { AccountPage } from "../AccountPage";
 import { Confirmed } from "@/components/Signup";
@@ -30,9 +31,10 @@ const states = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; share?: string }>;
 }) {
-  const { status } = await searchParams;
+  const { status, share } = await searchParams;
+  const code = validRef(share);
   const [heading, detail] = Object.hasOwn(states, status || "")
     ? states[status as keyof typeof states]
     : states.invalid;
@@ -46,6 +48,14 @@ export default async function Page({
       {status === "ok" ? (
         <>
           <Confirmed />
+          <ActionLink primary href="/newsletter/pack">
+            Open the Build-Guide Pack
+          </ActionLink>
+          {code && (
+            <p style={{ overflowWrap: "anywhere" }}>
+              Your referral link <a href={shareUrl(code)}>{shareUrl(code)}</a>
+            </p>
+          )}
           <div className="nl-downloads">
             <a href="/api/newsletter/download" download>
               <strong>Project index</strong>
@@ -61,7 +71,12 @@ export default async function Page({
           </ActionLink>
           <a
             className="nl-share"
-            href="mailto:?subject=ShipAtoms%20Field%20Notes&body=https%3A%2F%2Fshipatoms.com%2Fnewsletter"
+            href={
+              "mailto:?subject=ShipAtoms%20Field%20Notes&body=" +
+              encodeURIComponent(
+                code ? shareUrl(code) : "https://shipatoms.com/newsletter",
+              )
+            }
           >
             Share Field Notes
           </a>

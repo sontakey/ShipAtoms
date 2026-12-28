@@ -28,6 +28,7 @@ function links(email) {
   const msg = inbox().find(
     (m) =>
       m.to === email &&
+      m.subject === "Confirm your email for Field Notes" &&
       createHash("sha256")
         .update(m.text.match(/confirm\?token=(\w+)/)[1])
         .digest("hex") === row.confirm_hash,
@@ -90,7 +91,15 @@ ok(true, "single-use");
 await visit(api + "/confirm?token=bad", "invalid");
 ok(true, "invalid");
 ok(
-  (await signup("a")) === 200 && inbox().filter((m) => m.to === a).length === 1,
+  (await signup("a")) === 200 &&
+    inbox().filter((m) => m.to === a).length === 2 &&
+    inbox().some(
+      (m) =>
+        m.to === a &&
+        m.subject === "Welcome to Field Notes" &&
+        m.text.includes("/newsletter?ref=") &&
+        m.text.includes("/newsletter/pack"),
+    ),
   "confirmed duplicate",
 );
 await visit(first.unsubscribe, "ok");
