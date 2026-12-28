@@ -1,3 +1,4 @@
+import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { ProjectThumb } from "@/components/ProjectThumb";
 import type { ReactNode } from "react";
 
@@ -24,6 +25,7 @@ export function TrendRow({
         <h3>
           <a href={href}>{title}</a>
         </h3>
+        <FreshnessBadge href={href} />
         {children}
       </div>
       <div className="stats">{stats}</div>

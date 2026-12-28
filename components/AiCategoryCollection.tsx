@@ -1,4 +1,5 @@
 "use client";
+import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { Scene } from "./Scene";
 import { useBrowseState } from "./useBrowseState";
@@ -168,7 +169,7 @@ export default function AiCategoryCollection({
                 <span>{r.maturity}</span>
                 {r.beginner && <span>Beginner-friendly</span>}
                 <span>{r.stars.toLocaleString("en-US")} stars</span>
-                <span>Pushed <time dateTime={r.updated}>{r.updated}</time></span>
+                <FreshnessBadge href={"/collections/"+current+"#"+cardId(r.repo)} fallback={"Pushed "+r.updated} />
               </small>
               <a href={r.licenseUrl}>{r.license}</a>
               <div className={styles.links}>

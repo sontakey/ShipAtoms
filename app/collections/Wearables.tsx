@@ -1,4 +1,5 @@
 "use client";
+import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { SectionNav, SearchField } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
 import { CollectionNav } from "@/components/CollectionNav";
@@ -219,6 +220,7 @@ export default function Wearables() {
                   {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
                 </strong>
                 <p>{w.note}</p>
+                <FreshnessBadge href={w.repo} />
                 <details className={styles.specs}>
                   <summary>Specs and licenses</summary>
                   <Specs

@@ -1,3 +1,4 @@
+import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import artwork from "./collection-art.module.css";
 import { collectionArt } from "./art";
 import { Breadcrumb, PageHero } from "@/components/PageKit";
@@ -32,6 +33,7 @@ export default function Collections() {
         >
           Hardware collections
         </PageHero>
+        <CategoryTrendingStrip group="all" />
         <CardGrid
           eagerCount={4}
           items={hubs.map((h) => ({

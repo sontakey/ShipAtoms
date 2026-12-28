@@ -1,4 +1,5 @@
 "use client";
+import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { cardThumbnailProps } from "@/lib/thumbnails";
 import { Breadcrumb, PageHero, SearchField } from "@/components/PageKit";
 import Atlas from "./Atlas";
@@ -23,8 +24,10 @@ export default function Explorer({
   items,
   labels,
   collection,
+  trends,
   embedded = false,
 }: {
+  trends?: React.ReactNode;
   embedded?: boolean;
   collection?: { slug: string; name: string; summary: string; filter: State };
   items: Item[];
@@ -94,6 +97,7 @@ export default function Explorer({
         <a href="/compare/ai-schematic-generators">AI schematic generators</a>
         <a href="/badges">Creator badges</a>
       </CollectionNav>
+      {trends}
       <FilterBar
         label="Browse catalog"
         count={rows.length}
@@ -192,6 +196,7 @@ export default function Explorer({
                 exhibitIndex(x.href.slice(10)) >= 0 && <small> · Studio</small>}
             </h2>
             <p>{x.summary}</p>
+            <FreshnessBadge href={x.href} />
           </a>
         ))}
       </div>

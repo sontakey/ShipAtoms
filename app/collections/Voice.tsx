@@ -1,4 +1,5 @@
 "use client";
+import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { ActionLink, ActionButton } from "@/components/ShellKit";
 import { CollectionNav } from "@/components/CollectionNav";
 import voice from "./voice.module.css";
@@ -225,6 +226,7 @@ export default function Voice({
                 {x.archived ? " · Archived" : ""}
               </small>
               <p>{x.summary}</p>
+              <FreshnessBadge href={x.href} />
               <p>
                 <strong>{x.processing}</strong> · {x.explanation}
               </p>

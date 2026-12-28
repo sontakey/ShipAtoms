@@ -1,4 +1,5 @@
 "use client";
+import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { useEffect, useState } from "react";
 import {
   facetCounts,
@@ -118,6 +119,7 @@ export default function Directory() {
               <span>
                 <small>{t.category}</small>
                 <strong>{t.name}</strong>
+                <FreshnessBadge href={t.href} />
                 {t.summary}
                 {t.activityFlag && <b>{t.maintenance}</b>}
               </span>

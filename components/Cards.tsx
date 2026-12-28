@@ -1,3 +1,4 @@
+import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { cardThumbnailProps } from "@/lib/thumbnails";
 import { MediaCredit } from "@/components/MediaCredit";
 import { PreviewLabel } from "./LibraryKit";
@@ -59,6 +60,7 @@ export function Cards({
                 </span>
               </h3>
               <p>{c.summary}</p>
+              <FreshnessBadge href={c.href} />
               {c.license && <small className="lic">{c.license}</small>}
             </div>
           </a>
