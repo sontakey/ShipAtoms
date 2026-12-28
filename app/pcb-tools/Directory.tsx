@@ -114,25 +114,30 @@ export default function Directory() {
             <a className="pcb-row" key={t.slug} href={t.href}>
               <span>
                 <small>{t.category}</small>
-                <strong>
-                  {t.name} <span aria-hidden="true">→</span>
-                </strong>
+                <strong>{t.name}</strong>
                 {t.summary}
-                {t.maintenance.startsWith("Archived") && <b>{t.maintenance}</b>}
+                {t.activityFlag && <b>{t.maintenance}</b>}
               </span>
               <span>
                 <small>Formats</small>
-                {t.formats.join(", ")}
+                <span className="pcb-tags">
+                  {t.formats.map((f) => (
+                    <span key={f}>{f}</span>
+                  ))}
+                </span>
               </span>
               <span>
                 <small>Delivery</small>
-                {t.delivery.join(" / ")}
+                {t.delivery.join(", ")}
                 <em>Files · {t.filePrivacy}</em>
               </span>
               <span>
                 <small>Access</small>
                 {t.source}
                 <em>Cost · {t.pricing}</em>
+                <span className="pcb-open">
+                  View guide <span aria-hidden="true">→</span>
+                </span>
               </span>
             </a>
           ))}

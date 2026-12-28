@@ -129,6 +129,8 @@ export function digest(full: boolean) {
       if (full && (p.section === "software" || p.section === "projects")) {
         const tool = pcb.get(p.href);
         if (tool) lines.push(
+          "Input · " + tool.input, "Result · " + tool.output, tool.start,
+          tool.privacyNote,
           tool.formats.join(", ") + " · " + tool.delivery.join(", "),
           [tool.source, tool.license, tool.pricing, "Files · " + tool.filePrivacy, tool.maintenance].join(" · "),
           tool.limitations, tool.officialUrl,

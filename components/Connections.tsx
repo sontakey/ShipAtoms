@@ -30,7 +30,7 @@ export function Connections({ href }: { href: string }) {
     <section className="wrap unified">
       <SectionHeading id="explore-catalog">Explore the catalog</SectionHeading>
       <div className="uLinks">
-        {x.topic.includes("pcb") && <a href="/pcb-tools">PCB viewers and converters</a>}
+        {x.topic.includes("pcb") && <a className="btn" href="/pcb-tools">PCB viewers and converters</a>}
         {x.topic.includes("microduck") && (
           <a href="/microduck">Microduck playground</a>
         )}

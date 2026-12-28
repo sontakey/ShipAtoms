@@ -8,56 +8,62 @@ import {
 } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { pcbTools, pcbHub, type PcbTool } from "@/lib/pcb";
-const checks: Record<string, string> = {
-  "Boards and schematics":
-    "Locate pin 1 on a connector and follow its supply net to the first capacitor. Compare the reference and pin numbers against a known schematic.",
-  "Fabrication viewers":
-    "Start with the outline and measure the board width. If the format includes drills, check holes at opposite corners. A growing offset often indicates a unit or scale mismatch.",
-  "Design conversion":
-    "Convert a copy and inspect one known feature in the target editor. Compare dimensions for geometry, pin numbers for footprints and net names for connected circuits.",
-  "Drawings and 3D":
-    "Measure a known feature in the source and output. Check which side faces up and confirm that an asymmetric feature has not been mirrored.",
-  "Revision comparison":
-    "Start with two identical files to establish a clean baseline. Move one part in a copy and confirm the report highlights that change before reviewing a large revision.",
-  "Libraries and automation":
-    "Use a small public fixture with a known part count or layer count. Compare the parsed result with a trusted viewer and keep that fixture as a regression test.",
-  "Assembly and fabrication":
-    "Match the job to the saved board revision. For parts lists, check quantities and omitted components. For machine files, verify units, origin and board side.",
-};
 export function PcbProfile({ tool: t }: { tool: PcbTool }) {
-  const related = pcbTools
-    .filter((x) => x !== t && x.formats.some((f) => t.formats.includes(f)))
-    .sort(
-      (a, b) =>
-        Number(b.category === t.category) - Number(a.category === t.category),
-    )
-    .slice(0, 3);
+  const peers = pcbTools.filter((x) => x.href !== t.href);
+  const score = (x: PcbTool) =>
+    x.formats.filter((f) => t.formats.includes(f)).length * 2 +
+    Number(t.category === x.category);
+  const matches = peers
+    .filter((x) => score(x) > 0)
+    .sort((a, b) => score(b) - score(a));
+  const existing =
+    matches.find((x) => x.existing) ?? peers.find((x) => x.slug === "pcbx")!;
+  const related = [
+    ...matches.filter((x) => x !== existing).slice(0, 2),
+    existing,
+  ];
   const sources = t.verificationSources.filter((url) => url !== t.officialUrl);
   return (
     <article className="wrap blockpad illustrated">
       <Schema path={t.href} />
       <Breadcrumb parent={[pcbHub.href, "PCB tools"]}>{t.name}</Breadcrumb>
       <PageHero
-        art="featured-software"
+        art={
+          t.category === "Fabrication viewers"
+            ? "manufacturing"
+            : t.category === "Boards and schematics"
+              ? "devices"
+              : "featured-software"
+        }
         summary={t.summary}
         details={
-          <a
-            style={{ marginTop: 20 }}
-            className="btn primary"
-            href={t.officialUrl}
+          <div
+            style={{
+              paddingTop: 24,
+              display: "flex",
+              gap: 12,
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
           >
-            {t.officialUrl === t.repoUrl
-              ? "View repository"
-              : "Visit tool site"}
-          </a>
+            <a className="btn primary" href={t.officialUrl}>
+              {t.officialUrl === t.repoUrl
+                ? "View repository"
+                : "Visit tool site"}
+            </a>
+            {t.activityFlag && (
+              <strong style={{ fontSize: 15 }}>{t.maintenance}</strong>
+            )}
+          </div>
         }
       >
         {t.name}
       </PageHero>
       <SectionNav label="Tool guide">
         <a href="/pcb-tools">All PCB tools</a>
-        <a href="#review">First check</a>
-        <a href="#details">File handling</a>
+        <a href="#review">Get started</a>
+        <a href="#files">Input and output</a>
+        <a href="#handling">File handling</a>
         <a href="/pcb-tools#checks">Conversion guide</a>
         {t.delivery.includes("MCP") && <a href="/mcp">MCP guide</a>}
       </SectionNav>
@@ -79,25 +85,24 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
           </Panel>
         }
       >
-        <Panel id="review" title="First check">
-          <p>{t.limitations}</p>
-          <p>{checks[t.category]}</p>
-        </Panel>
-        <div style={{ marginTop: 20 }}>
-          <Panel title="Before opening a design">
+        <div style={{ display: "grid", gap: 20, minWidth: 0 }}>
+          <Panel id="review" title={"Get started with " + t.name}>
+            <p>{t.start}</p>
             <p>
-              {t.filePrivacy === "Upload"
-                ? "This workflow sends files to a service. Check retention and link access before submitting anything."
-                : t.filePrivacy === "Local or upload"
-                  ? "This tool offers more than one processing path. Confirm the selected mode before loading private files."
-                  : t.filePrivacy === "Unknown"
-                    ? "We could not confirm where files are processed. Use a public example until you have verified the data path."
-                    : "The documented local workflow applies to the viewing or processing step. Check sharing and synchronization settings separately."}{" "}
-              {t.delivery.includes("MCP") &&
-                "Model Context Protocol (MCP) lets an assistant call tools. Check what the client forwards to its model provider."}
+              <strong>What to watch for. </strong>
+              {t.limitations}
             </p>
+          </Panel>
+          <Panel id="files" title="Input and output">
+            <Specs
+              rows={[
+                ["Start with", t.input],
+                ["Result", t.output],
+              ]}
+            />
             <a
               className="btn"
+              style={{ marginTop: 20 }}
               href={
                 "/pcb-tools?category=" +
                 encodeURIComponent(t.category) +
@@ -106,6 +111,22 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
             >
               Compare this category
             </a>
+          </Panel>
+          <Panel id="handling" title="Where your files go">
+            <p>{t.privacyNote}</p>
+            {t.delivery.includes("MCP") && (
+              <p>
+                Model Context Protocol (MCP) lets an assistant call this tool.
+                Start with a copy of a public project and check which folders
+                the client can read.
+              </p>
+            )}
+            {t.activityFlag && (
+              <p>
+                {t.maintenance}. Test the documented version on a copy before
+                using it with a current editor.
+              </p>
+            )}
           </Panel>
         </div>
       </DetailLayout>
@@ -129,7 +150,7 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
       )}
       {related.length > 0 && (
         <>
-          <SectionHeading>Tools for similar files</SectionHeading>
+          <SectionHeading>Related tools</SectionHeading>
           <CardGrid
             items={related.map((x) => ({
               href: x.href,

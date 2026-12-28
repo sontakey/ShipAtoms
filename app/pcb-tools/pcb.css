@@ -76,11 +76,11 @@ main a.pcb-row:is(:hover, :focus-visible) {
   main a.pcb-row {
     transition: background-color 0.18s;
   }
-  .pcb-row strong span {
+  .pcb-open span {
     display: inline-block;
     transition: transform 0.18s;
   }
-  .pcb-row:hover strong span {
+  .pcb-row:hover .pcb-open span {
     transform: translateX(4px);
   }
 }
@@ -109,5 +109,99 @@ main a.pcb-row:is(:hover, :focus-visible) {
   }
   main .pcb-filters :is(input, select:last-child, .pcb-selected) {
     grid-column: 1/-1;
+  }
+}
+main .pcb-start {
+  display: block;
+  color: inherit;
+  margin: 24px 0;
+}
+main .pcb-start .resource-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+main .pcb-start .resource-link {
+  padding: 14px;
+  min-height: 104px;
+  background: linear-gradient(125deg, var(--panel), var(--tint));
+  border: 1px solid var(--surface-edge);
+  border-radius: 14px;
+}
+main .pcb-start .resource-link .scene {
+  width: 100%;
+  height: 112px;
+  border-radius: 10px;
+}
+main .pcb-start .resource-copy {
+  padding: 14px 20px 2px 2px;
+  gap: 4px;
+}
+main .pcb-start .resource-link strong {
+  font-size: 17px;
+}
+.pcb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pcb-tags > span,
+.pcb-open {
+  background: var(--tint);
+  border: 1px solid var(--surface-edge);
+  border-radius: 6px;
+  font: 500 12px/1.45 var(--mono);
+  padding: 4px 7px;
+}
+.pcb-open {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 8px 12px;
+  color: var(--green);
+}
+.pcb-row b {
+  font-size: 13px;
+  line-height: 1.5;
+  border-inline-start: 3px solid currentColor;
+  padding: 5px 10px;
+  margin-top: 10px;
+}
+main .pcb-row:hover .pcb-open {
+  border-color: var(--green);
+}
+@media (min-width: 751px) {
+  main .pcb-list .pcb-row {
+    padding-block: 26px;
+  }
+}
+@media (max-width: 1100px) {
+  main .pcb-start .resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  main .pcb-start .resource-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: start;
+    min-width: 0;
+    padding: 12px;
+  }
+  main .pcb-start .resource-link .scene {
+    height: 68px;
+    width: 100%;
+  }
+  main .pcb-start .resource-link strong {
+    font-size: 15px;
+  }
+  main .pcb-start .resource-copy {
+    padding: 4px 0;
+    gap: 2px;
+  }
+  main .pcb-start .resource-link svg {
+    display: none;
   }
 }

@@ -1,5 +1,5 @@
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
-import { Panel, Specs } from "@/components/LibraryKit";
+import { Panel, Specs, CardGrid } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { pcbHub, pcbTools } from "@/lib/pcb";
@@ -15,9 +15,11 @@ export default function Page() {
         art="featured-software"
         summary={pcbHub.summary}
         details={
-          <a style={{ marginTop: 20 }} className="btn primary" href="#compare">
-            Compare {pcbTools.length} tools
-          </a>
+          <div style={{ paddingTop: 24 }}>
+            <a className="btn primary" href="#compare">
+              Compare {pcbTools.length} tools
+            </a>
+          </div>
         }
       >
         {pcbHub.name}
@@ -29,6 +31,25 @@ export default function Page() {
         <a href="/software/pcbx">PCBX guide</a>
         <a href="/mcp">MCP guide</a>
       </SectionNav>
+      <nav className="pcb-start" aria-label="Start by task">
+        <CardGrid
+          items={[
+            ["Boards and schematics", "Open a design", "devices"],
+            ["Design conversion", "Convert files", "featured-software"],
+            ["Fabrication viewers", "Inspect layers", "manufacturing"],
+            ["Libraries and automation", "Automate a check", "software-alt"],
+          ].map(([category, title, art]) => ({
+            title,
+            art,
+            href:
+              "/pcb-tools?category=" +
+              encodeURIComponent(category) +
+              "#compare",
+            meta:
+              pcbTools.filter((t) => t.category === category).length + " tools",
+          }))}
+        />
+      </nav>
       <Directory />
       <Panel id="formats" title="What did you receive?">
         <Specs
@@ -80,10 +101,15 @@ export default function Page() {
           </li>
         </ol>
         <p>
-          Formats indicate involvement as input or output. Check the direction
-          and version on each profile. Web delivery and open-source licensing
-          can overlap. Local processing refers to the documented workflow.
-          Sharing, cloud sync and AI clients can send data elsewhere.
+          An archive badge means GitHub marks the repository as archived. A
+          two-year inactivity flag only measures time since the last push as of
+          December 27, 2026. A quiet project may still work.
+        </p>
+        <p>
+          Formats include both inputs and outputs. Check the direction and
+          version on each profile. Web delivery and open-source licensing can
+          overlap. Local processing refers to the documented workflow. Sharing,
+          cloud sync and AI clients can send data elsewhere.
         </p>
       </Panel>
     </article>

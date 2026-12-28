@@ -133,3 +133,13 @@ test("PCB tools share canonical catalog records and discoverable profiles", asyn
       assert.ok(body.includes("https://shipatoms.com" + p.href + ")"), p.href);
   }
 });
+
+test("PCB guides distinguish documented workflows and dated activity", () => {
+  for (const t of pcbTools) {
+    for (const field of [t.start, t.input, t.output, t.limitations, t.privacyNote])
+      assert.ok(field.trim(), t.name);
+    if (t.activityFlag) assert.match(t.maintenance, /\d{4}-\d{2}-\d{2}/);
+    if (t.repoUrl) assert.ok(t.verificationSources.includes(t.repoUrl));
+    if (t.existing) assert.ok(items.find(x => x.href === t.href)?.topic.includes("pcb"));
+  }
+});
