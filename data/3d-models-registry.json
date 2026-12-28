@@ -1,5 +1,12 @@
 [
   {
+    "slug": "voxel-field",
+    "name": "Catalog orbits",
+    "kind": "abstract-brand",
+    "modulePath": "lib/voxelField.ts",
+    "description": "Abstract data markers and educational voxel diagrams. No product geometry."
+  },
+  {
     "slug": "pollen-robotics-microduck",
     "name": "Microduck",
     "kind": "product",

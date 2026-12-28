@@ -1,0 +1,127 @@
+#atlas {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 20px 0;
+  scroll-margin-top: 100px;
+  background:
+    radial-gradient(ellipse at 22% 55%, #6ada9a24, transparent 60%),
+    var(--panel);
+}
+.atlasPlot {
+  position: relative;
+  aspect-ratio: 1.5;
+  width: 100%;
+  background: radial-gradient(#79ae9255 0.8px, transparent 1px) center/18px 18px;
+}
+.atlasPlot > svg {
+  width: 100%;
+  height: 100%;
+  color: #62ad89;
+}
+#atlas button {
+  cursor: pointer;
+  font: 500 13px var(--mono);
+  min-height: 40px;
+}
+#atlas .atlasPlot button {
+  position: absolute;
+  transform: translate(-50%, -95%);
+  width: 44px;
+  height: 48px;
+  padding-bottom: 22px;
+  font-weight: 600;
+  color: inherit;
+}
+.atlasKey {
+  min-width: 0;
+  padding: 24px;
+}
+#atlas h2 {
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+#atlas p {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+.atlasKey li button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 8px;
+  padding: 0 10px;
+}
+.atlasKey li span {
+  margin-right: 14px;
+  color: var(--green);
+}
+.atlasKey li button:is(:hover, [aria-pressed="true"]) {
+  background: #65be8926;
+}
+.atlasPath {
+  border-block: 1px solid var(--line);
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.atlasPath a {
+  display: block;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 3px 0;
+}
+.atlasPager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 12px var(--mono);
+}
+@media (max-width: 800px) {
+  #atlas {
+    grid-template-columns: 100%;
+  }
+  .atlasKey {
+    padding: 16px;
+  }
+  #atlas .atlasPlot button {
+    padding-bottom: 12px;
+  }
+}
+main .unified #atlas .atlasPlot button {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -73%);
+  text-shadow: 0 1px 4px var(--panel);
+}
+main .unified #atlas .atlasPlot button::before {
+  content: "";
+  position: absolute;
+  inset: 11px 9px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  z-index: -1;
+}
+main .unified #atlas .atlasPlot button[data-active="true"]::before {
+  border: 2px solid #ec935b;
+}
+main .unified #atlas .atlasKey li button {
+  border: 0;
+  box-shadow: none;
+}
+@media (max-width: 800px) {
+  .atlasPlot {
+    margin-top: 12px;
+  }
+}

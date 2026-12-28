@@ -1924,3 +1924,4 @@ main:has(.nl-page,.notes) + footer #newsletter,
   header .search span { display: none; }
   header .brand { width: 150px; }
 }
+.voxelField[data-ready=yes] > svg {visibility:hidden}

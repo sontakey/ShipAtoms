@@ -1,4 +1,5 @@
 "use client";
+import Atlas from "./Atlas";
 import { CollectionNav } from "@/components/CollectionNav";
 import { MediaCredit } from "@/components/MediaCredit";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
@@ -77,6 +78,7 @@ export default function Explorer({
         </PageHero>
       )}
       <CollectionNav current={collection?.slug} label="Catalog destinations">
+        <a href="/catalog#atlas">Project map</a>
         <a href="/physical-ai">Physical AI</a>
         {collection && (
           <a href={"/catalog?" + query(collection.filter)}>
@@ -136,6 +138,9 @@ export default function Explorer({
           },
         )}
       </FilterBar>
+      {!embedded && !collection && (
+        <Atlas rows={rows} items={items} labels={labels} device={s.device} />
+      )}
       {!rows.length && <NoMatches reset={() => update({})} />}
       <div className="uGrid">
         {rows.slice(0, limit).map((x, position) => (
@@ -149,7 +154,9 @@ export default function Explorer({
             <Scene
               eager={position < 3}
               art={
-                x.image ? sceneFor(x.href, position) : illustrationFor(illustration++)
+                x.image
+                  ? sceneFor(x.href, position)
+                  : illustrationFor(illustration++)
               }
               variant={x.image ? "frame" : "tile"}
             >
