@@ -26,11 +26,11 @@
 
 ## TRMNL Firmware
 
-[Repository](https://github.com/usetrmnl/trmnl-firmware) · [GPL-3.0](https://github.com/usetrmnl/trmnl-firmware/blob/main/LICENSE) · [Official TRMNL OG weekly calendar](https://trmnl.com/assets/home/lineup-og-14919f6c.jpg) · [Mark](https://trmnl.com/assets/trmnl--logo-black-f77f9f0e.svg) · [Reference 1](https://raw.githubusercontent.com/usetrmnl/trmnl-firmware/HEAD/src/main.cpp) · [Reference 2](https://raw.githubusercontent.com/usetrmnl/trmnl-firmware/HEAD/src/api-client/display.cpp) · [Reference 3](https://raw.githubusercontent.com/usetrmnl/trmnl-firmware/HEAD/pics/full-cycle.png)
+[Repository](https://github.com/usetrmnl/trmnl-firmware) · [GPL-3.0](https://github.com/usetrmnl/trmnl-firmware/blob/main/LICENSE) · [TRMNL OG four-color model showing a calendar and artwork](https://trmnl.com/assets/home/lineup-og-bwry-d159c4d7.jpg) · [Mark](https://trmnl.com/assets/trmnl--logo-black-f77f9f0e.svg) · [Reference 1](https://raw.githubusercontent.com/usetrmnl/trmnl-firmware/HEAD/src/main.cpp) · [Reference 2](https://raw.githubusercontent.com/usetrmnl/trmnl-firmware/HEAD/src/api-client/display.cpp) · [Reference 3](https://raw.githubusercontent.com/usetrmnl/trmnl-firmware/HEAD/pics/full-cycle.png)
 
 ## HomePlate
 
-[Repository](https://github.com/lanrat/homeplate) · [Apache-2.0](https://github.com/lanrat/homeplate/blob/main/LICENSE) · [HomePlate showing a Home Assistant dashboard](https://raw.githubusercontent.com/lanrat/homeplate/HEAD/screenshots/hass.jpeg) · [Mark](https://github.com/SolderedElectronics.png) · [Reference 1](https://raw.githubusercontent.com/lanrat/homeplate/HEAD/setup.md)
+[Repository](https://github.com/lanrat/homeplate) · [Apache-2.0](https://github.com/lanrat/homeplate/blob/main/LICENSE) · [HomePlate’s Inkplate screen showing a Home Assistant dashboard](https://raw.githubusercontent.com/lanrat/homeplate/HEAD/screenshots/hass.jpeg) · [Mark](https://github.com/SolderedElectronics.png) · [Reference 1](https://raw.githubusercontent.com/lanrat/homeplate/HEAD/setup.md)
 
 ## LILYGO T5 E-Paper S3
 
@@ -50,7 +50,7 @@
 
 ## Ghostwriter
 
-[Repository](https://github.com/awwaiid/ghostwriter) · [MIT](https://github.com/awwaiid/ghostwriter/blob/main/LICENSE) · [Tic-tac-toe example from Ghostwriter’s Claude tests](https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/claude-tic-tac-toe-1.png) · [Mark](https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/chihuahua-logo.png) · [Reference 1](https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/simple-chihuahua.jpg)
+[Repository](https://github.com/awwaiid/ghostwriter) · [MIT](https://github.com/awwaiid/ghostwriter/blob/main/LICENSE) · [Ghostwriter drawing a dog in response to a handwritten request on a reMarkable](https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/simple-chihuahua.jpg) · [Mark](https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/chihuahua-logo.png) · [Reference 1](https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/claude-tic-tac-toe-1.png)
 
 ## Badger 2040
 

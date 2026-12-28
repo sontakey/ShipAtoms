@@ -2443,8 +2443,8 @@
         "/collections/ai-lab-instruments"
       ],
       "image": "/ai-categories/ink-trmnl.webp",
-      "imageAlt": "Official TRMNL OG weekly calendar",
-      "imageSource": "https://trmnl.com/assets/home/lineup-og-14919f6c.jpg",
+      "imageAlt": "TRMNL OG four-color model showing a calendar and artwork",
+      "imageSource": "https://trmnl.com/assets/home/lineup-og-bwry-d159c4d7.jpg",
       "logo": "/ai-categories/ink-trmnl-mark.webp",
       "logoSource": "https://trmnl.com/assets/trmnl--logo-black-f77f9f0e.svg",
       "relatedRepos": [
@@ -2470,7 +2470,7 @@
         "/collections/ai-smart-home"
       ],
       "image": "/ai-categories/ink-homeplate.webp",
-      "imageAlt": "HomePlate showing a Home Assistant dashboard",
+      "imageAlt": "HomePlate’s Inkplate screen showing a Home Assistant dashboard",
       "imageSource": "https://raw.githubusercontent.com/lanrat/homeplate/HEAD/screenshots/hass.jpeg",
       "logo": "/ai-categories/ink-homeplate-mark.webp",
       "logoSource": "https://github.com/SolderedElectronics.png",
@@ -2604,8 +2604,8 @@
         "/collections/local-ai-devices"
       ],
       "image": "/ai-categories/ink-ghostwriter.webp",
-      "imageAlt": "Tic-tac-toe example from Ghostwriter’s Claude tests",
-      "imageSource": "https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/claude-tic-tac-toe-1.png",
+      "imageAlt": "Ghostwriter drawing a dog in response to a handwritten request on a reMarkable",
+      "imageSource": "https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/simple-chihuahua.jpg",
       "logo": "/ai-categories/ink-ghostwriter-mark.webp",
       "logoSource": "https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/chihuahua-logo.png",
       "relatedRepos": [
