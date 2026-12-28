@@ -143,3 +143,28 @@ test("PCB guides distinguish documented workflows and dated activity", () => {
     if (t.existing) assert.ok(items.find(x => x.href === t.href)?.topic.includes("pcb"));
   }
 });
+import { featured, wearables, wearablePath } from "../lib/wearables";
+import { packData } from "../lib/buildPacks";
+
+test("Wearable sources, catalog links and first-build limits agree", () => {
+  assert.ok(pages.some(p => p.href === wearablePath));
+  assert.equal(new Set(wearables.map(w => w.repo)).size, wearables.length);
+  for (const w of wearables) {
+    if (w.slug) assert.ok(items.some(i => i.href === "/projects/" + w.slug &&
+      match(i, {topic: "open-source-wearables"})), w.name);
+    if (w.openness === "Fully open") {
+      for (const layer of [w.hardware,w.firmware,w.enclosure])
+        assert.match(layer, /^Open · (CERN-OHL|MIT|Apache|GPL|CC BY)/);
+    }
+  }
+  for (const d of featured) {
+    const w = wearables.find(w => w.slug === d.slug)!;
+    assert.notEqual(w.maturity, "Built");
+    assert.deepEqual(packData(d.slug)?.g?.sources, d.files);
+  }
+  const original = wearables.find(w => w.repo.endsWith("/Sens-Wear/hardware"))!;
+  assert.equal(original.type, "Modular development platform");
+  assert.deepEqual(original.form, ["Ring", "Wristband"]);
+  assert.equal(original.openness, "Partial");
+  assert.equal(wearables.find(w=>w.slug==="heypcb--senswear-kicad")?.extra,original.repo);
+});

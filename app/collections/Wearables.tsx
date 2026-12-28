@@ -8,6 +8,7 @@ import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
 
 const filters = {
+  type: "Project type",
   form: "Form factor",
   sensors: "Sensor",
   chip: "Microcontroller",
@@ -82,6 +83,7 @@ export default function Wearables() {
     <>
       <SectionNav label="Wearable resources">
         <a href="#designs">Compare designs</a>
+        <a href="#senswear">SensWear platform</a>
         <a href="#learn">Eight-step build path</a>
         <a href="#prompt">Copy a prompt</a>
         <a href="/build-finder">Build Finder</a>
@@ -139,6 +141,56 @@ export default function Wearables() {
         </p>
         <p>{design.task}</p>
       </Panel>
+      <Panel id="senswear" title="SensWear · modular development platform">
+        <p>
+          Sensera Technologies Oy in Finland designed one flexible hub for a
+          ring or wristband. Start with the Bluetooth radio, motion sensor,
+          memory and power circuit. Choose an optical pulse, touch, temperature
+          or haptic daughter board. In Zephyr, check the shield selection
+          against the attached board before building.
+        </p>
+        <p>
+          For a first experiment, follow one MAX30101 pulse sample from the PPG
+          shield through the Bluetooth service to a browser. Compare that path
+          with a MAX30208 temperature reading. Verify units and timestamps
+          before plotting either signal.
+        </p>
+        <div className="pills">
+          <a href="https://sens-wear.com/">Platform overview</a>
+          <a href="https://github.com/Sens-Wear">Sensera on GitHub</a>
+          <a href="https://certification.oshwa.org/fi000005.html">
+            OSHWA FI000005
+          </a>
+          <a href="/projects/heypcb--senswear-kicad">
+            Study the KiCad conversion
+          </a>
+        </div>
+        <p>
+          MIT repositories cover the original Altium hardware, Zephyr firmware,
+          apps and SDKs. The{" "}
+          <a href="https://github.com/Sens-Wear/debugprobe/blob/HEAD/LICENSE">
+            debug probe license
+          </a>{" "}
+          defaults to MIT with individual file exceptions. Enclosure terms
+          remain unverified. The separate KiCad conversion covers layouts only
+          and has not been fabricated.
+        </p>
+        <div className="pills">
+          {[
+            "hardware",
+            "firmware",
+            "python-sdk",
+            "typescript-sdk",
+            "web-bluetooth-sdk",
+            "mobile-app",
+            "web-app",
+          ].map((repo) => (
+            <a key={repo} href={"https://github.com/Sens-Wear/" + repo}>
+              {repo}
+            </a>
+          ))}
+        </div>
+      </Panel>
       <SectionHeading
         id="designs"
         meta={rows.length + " of " + wearables.length}
@@ -148,9 +200,27 @@ export default function Wearables() {
       <p>
         Fully open means the board, firmware and enclosure each have verified
         open terms. Partial includes missing or uncertain terms. Built means the
-        project documents physical hardware. Difficulty rates the first
+        project documents physical hardware. Designed is the lowest confirmed
+        stage where build evidence is unclear. Difficulty rates the first
         exercise, from an assembled device to custom electronics.
       </p>
+      <div className="pills">
+        <button
+          className="btn"
+          onClick={() => set({ type: "Modular development platform" })}
+        >
+          Modular platforms
+        </button>
+        <button
+          className="btn"
+          onClick={() => set({ difficulty: "Beginner", maturity: "Built" })}
+        >
+          Built beginner projects
+        </button>
+        <button className="btn" onClick={() => set({ openness: "Fully open" })}>
+          Fully open designs
+        </button>
+      </div>
       <FilterBar label="Filter wearable designs" className={styles.filters}>
         {keys.map((k) => (
           <label key={k}>
@@ -176,7 +246,17 @@ export default function Wearables() {
             <Panel
               key={w.name}
               title={
-                <a href={w.slug ? "/projects/" + w.slug : w.repo}>{w.name}</a>
+                <a
+                  href={
+                    w.name === "SensWear"
+                      ? "#senswear"
+                      : w.slug && w.name !== "OpenGlass"
+                        ? "/projects/" + w.slug
+                        : w.repo
+                  }
+                >
+                  {w.name}
+                </a>
               }
             >
               {art && (
@@ -192,12 +272,13 @@ export default function Wearables() {
                 </figure>
               )}
               <strong>
-                {w.form} · {w.difficulty} · {w.maturity}
+                {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
               </strong>
               <p>{w.note}</p>
               <Specs
                 rows={[
-                  ["Controller", w.chip],
+                  ["Type", w.type],
+                  ["Controller", w.chip.join(" / ")],
                   ["Sensors", w.sensors.join(", ")],
                   ["License scope", w.openness],
                   ["Hardware", w.hardware],
@@ -206,6 +287,14 @@ export default function Wearables() {
                 ]}
               />
               <div className="pills">
+                {w.name.startsWith("SensWear") && (
+                  <a href="#senswear">Original platform</a>
+                )}
+                {w.name === "SensWear" && (
+                  <a href="/projects/heypcb--senswear-kicad">
+                    KiCad conversion
+                  </a>
+                )}
                 {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
                 <a href={w.repo}>GitHub</a>
                 {w.extra && <a href={w.extra}>More evidence</a>}
