@@ -37,7 +37,10 @@ export default async function Page({
     ? states[status as keyof typeof states]
     : states.invalid;
   return (
-    <AccountPage>
+    <AccountPage
+      label={status === "ok" ? "Confirmed" : "Confirmation"}
+      delivered={status === "ok"}
+    >
       <h1>{heading}</h1>
       <p>{detail}</p>
       {status === "ok" ? (

@@ -61,3 +61,9 @@ The email PNGs contain just the mark from the live ink and lockup SVGs. The word
 
 
 Both draft modes also write email-ready JPEGs into public/images/newsletter. They use existing article artwork and project images, preferring the device identified by the daily editors or a board explicitly linked to the project in the catalog. Captions name the pictured hardware. Each image appears at most once per issue. Review the matches, verify image permissions and publish new JPEGs alongside the site before sending. If a product lacks an image, add a verified source before featuring it. The draft never downloads images or sends email.
+
+## Field Notes scene layers
+
+DispatchScene uses theme-specific WebP layers and SVG orbits. The post images retain the full mailbox, robot and plane from modal.webp and night-modal.webp. The email keeps email-mailbox.jpg. Bench and joint layers come from inline.webp and night-inline.webp with a separate pivot for each theme. No WebGL context is needed. Keep the static composition intact for reduced motion. The delivery steps and latest-issue links on the landing page use the shared archive data.
+
+Run `BASE=http://127.0.0.1:3348 node scripts/newsletter/signup-ui.mjs` against the local mock build. It intercepts signup POSTs in Chrome and checks feedback, retry, focus and the returning subscriber state at four widths.

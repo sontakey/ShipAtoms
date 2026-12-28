@@ -1,12 +1,21 @@
 import { Breadcrumb } from "@/components/PageKit";
-export function AccountPage({ children }: { children: React.ReactNode }) {
+import DispatchScene from "@/components/DispatchScene";
+export function AccountPage({
+  children,
+  label,
+  delivered,
+}: {
+  children: React.ReactNode;
+  label: string;
+  delivered?: boolean;
+}) {
   return (
     <section className="wrap nl-page">
       <div>
-        <Breadcrumb parent={["/newsletter", "Field Notes"]}>Subscription</Breadcrumb>
+        <Breadcrumb parent={["/newsletter", "Field Notes"]}>{label}</Breadcrumb>
         {children}
       </div>
-      <div className="nl-mailbox" aria-hidden="true" />
+      <DispatchScene art="post" delivered={delivered} />
     </section>
   );
 }

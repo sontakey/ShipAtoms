@@ -1,5 +1,6 @@
 "use client";
 import { ActionButton } from "@/components/ShellKit";
+import DispatchScene from "./DispatchScene";
 import { Arrow } from "./Arrow";
 import { useState, useEffect, useRef, useId, lazy, Suspense } from "react";
 import { eventHit } from "./Instruments";
@@ -40,24 +41,13 @@ export default function Signup({
     box = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLElement>(null);
   useEffect(() => {
-    const el = card.current!;
-    let visible = false;
-    const sync = () =>
-      el.toggleAttribute("data-playing", visible && !document.hidden);
-    document.addEventListener("visibilitychange", sync);
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-      if (visible && !el.hasAttribute("data-seen")) {
-        el.setAttribute("data-seen", "");
-        track("form_view");
-      }
+      if (!entry.isIntersecting) return;
+      track("form_view");
+      observer.disconnect();
     });
     observer.observe(card.current!);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-    };
+    return () => observer.disconnect();
   }, []);
   const challenge = sitekey && !legacy && !mock;
   useEffect(() => {
@@ -109,28 +99,39 @@ export default function Signup({
     if (done) result.current?.focus({ preventScroll: true });
   }, [done]);
   const complete = subscriber || done;
-  const title = hero
-    ? "Your next weekend build."
-    : closing
-      ? "Ready for Monday’s picks?"
-      : prompt
-        ? "A build for next weekend?"
-        : "Find your next build.";
+  const title = hero ? (
+    <>
+      Field <em>Notes</em>
+    </>
+  ) : closing ? (
+    "Build along next Monday."
+  ) : prompt ? (
+    "Your next weekend build."
+  ) : (
+    "What will you build next?"
+  );
   const art =
-    hero || prompt || complete
-      ? "mailbox"
+    complete || hero || prompt
+      ? "post"
       : closing
-        ? "feature-projects"
+        ? "projects"
         : tool
-          ? "feature-robots"
+          ? "robots"
           : source === "article"
-            ? "feature-blog"
-            : "arm";
+            ? "blog"
+            : "bench";
   return (
-    <aside ref={card} className="subscribe dispatch" data-source={source}>
+    <aside
+      ref={card}
+      className="subscribe dispatch"
+      data-source={source}
+      data-closing={closing || undefined}
+    >
       <div className="dispatch-grid">
         <div className="dispatch-body">
-          <small>Field Notes · Every Monday</small>
+          <small>
+            {hero ? "ShipAtoms weekly" : "Field Notes"} <span>/</span> Mondays
+          </small>
           <Heading ref={result} tabIndex={complete ? -1 : undefined}>
             {subscriber
               ? "Already subscribed"
@@ -147,7 +148,11 @@ export default function Signup({
                 ? legacy
                   ? "Thanks for signing up."
                   : "Open the link in your email within 48 hours to confirm. Already subscribed? You’re all set."
-                : "Get the week’s top vibe-manufacturing projects in one email, with parts lists, source files and a test to try at your bench."}
+                : hero
+                  ? "Get the week’s best vibe-manufacturing projects, with parts lists, source files and a bench test to try."
+                  : closing
+                    ? "Get the next issue of Field Notes, a weekly email about the best vibe-manufacturing projects."
+                    : "Get the week’s top vibe-manufacturing projects in one email, with parts lists, source files and a test to try at your bench."}
           </p>
           {complete ? (
             <div className="dispatch-actions">
@@ -275,46 +280,13 @@ export default function Signup({
               </p>
               {hero && (
                 <a className="dispatch-sample" href="#latest">
-                  Preview the latest issue <Arrow />
+                  Read a sample issue <Arrow />
                 </a>
               )}
             </div>
           )}
         </div>
-        <div className="dispatch-scene" aria-hidden="true">
-          <img
-            src={`/images/newsletter/${art}.webp`}
-            width={art === "mailbox" ? 967 : 818}
-            height="818"
-            alt=""
-            loading={hero || prompt ? "eager" : "lazy"}
-          />
-          <svg viewBox="0 0 300 300" fill="none">
-            <g transform="rotate(-38 150 150) translate(0 90) scale(1 .4)">
-              <circle
-                cx="150"
-                cy="150"
-                r="138"
-                stroke="#fff"
-                strokeWidth="2"
-                opacity=".63"
-              />
-              <g className="dispatch-satellite">
-                <circle cx="288" cy="150" r="8" fill="white" opacity=".7" />
-                <circle cx="288" cy="150" r="5" fill="#fb914f" />
-              </g>
-            </g>
-            {["translate(37 72)", "translate(253 226)"].map((transform, i) => (
-              <g key={transform} transform={transform}>
-                <g className="dispatch-cube" fill={i ? "#75b997" : "#ffbc87"}>
-                  <path d="M0 0l9-5 9 5v10l-9 5-9-5z" />
-                  <path d="M0 0l9-5 9 5-9 5z" fill="white" opacity=".42" />
-                  <path d="M9 5l9-5v10l-9 5z" fill="#173927" opacity=".24" />
-                </g>
-              </g>
-            ))}
-          </svg>
-        </div>
+        <DispatchScene art={art} delivered={complete} />
       </div>
     </aside>
   );

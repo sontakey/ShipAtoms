@@ -11,7 +11,7 @@ export default async function Page({
 }) {
   const { status } = await searchParams;
   return (
-    <AccountPage>
+    <AccountPage label={status === "ok" ? "Delivery stopped" : "Delivery"}>
       <h1>
         {status === "ok"
           ? "You're unsubscribed."
