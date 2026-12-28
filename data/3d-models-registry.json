@@ -170,6 +170,13 @@
     "modifications": "Assembled and shaded both case halves. Added beveled front glass, an inactive display and home symbol. No internal electronics or dock."
   },
   {
+    "slug": "footer-cast",
+    "name": "Terraced cast",
+    "kind": "abstract-brand",
+    "modulePath": "public/brand/footer-cast.svg",
+    "description": "Static isometric illustration of mint ceramic and frosted glass voxels in the shared footer."
+  },
+  {
     "slug": "courier",
     "name": "Bit courier",
     "kind": "abstract-brand",

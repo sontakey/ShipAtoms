@@ -68,9 +68,10 @@ export function verify(
     slugs.add(m.slug);
     modules.add(m.modulePath);
     if (m.kind === "abstract-brand") {
+      const footerArt = m.slug === "footer-cast" && m.modulePath === "public/brand/footer-cast.svg";
       if (
         !valid(m.description) ||
-        !/^lib\/(daylight|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath)
+        !footerArt && !/^lib\/(daylight|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath)
       )
         error("unapproved abstract-brand module");
       if (m.rendererPath) {

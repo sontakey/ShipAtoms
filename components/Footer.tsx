@@ -1,7 +1,4 @@
-import Kinetic from "./Kinetic";
 import { FooterGroup } from "./FooterGroup";
-import { HardwareThumb } from "@/components/ShellKit";
-import { cardMedia } from "@/lib/cardMedia";
 import { platforms } from "@/lib/platforms";
 import { Brand } from "./Navigation";
 import { Icon } from "./Icon";
@@ -124,43 +121,57 @@ export default function Footer() {
       <div id="newsletter">
         <Subscribe source="footer" />
       </div>
-      <div className={styles.grid}>
-        <div className={styles.intro}>
-          <Brand />
-          <p>
-            Find open hardware projects, compare design tools, and learn how to
-            make boards and mechanical parts.
-          </p>
-          <Kinetic kind="courier" />
-        </div>
-        <nav aria-label="Footer" className={styles.groups}>
-          {groups.map(({ title, icon, links }) => (
-            <FooterGroup
-              key={title}
-              title={
-                <>
-                  <Icon kind={icon} />
-                  {title}
-                </>
-              }
-            >
-              {links.map(([label, href]) => (
-                <li key={href}>
-                  <a href={href}>
-                    {label === "GitHub" && <Icon kind="github" />}
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </FooterGroup>
-          ))}
-        </nav>
+      <div className={styles.intro}>
+        <Brand />
+        <p>
+          Find open hardware projects, compare design tools, and learn how to
+          make boards and mechanical parts.
+        </p>
+        <img
+          className={styles.cast}
+          src="/brand/footer-cast.svg"
+          width="280"
+          height="128"
+          alt=""
+        />
       </div>
+      <nav aria-label="Footer" className={styles.groups}>
+        {groups.map(({ title, icon, links }) => (
+          <FooterGroup
+            key={title}
+            title={
+              <>
+                <Icon kind={icon} />
+                {title}
+              </>
+            }
+          >
+            {links.map(([label, href]) => (
+              <li key={href}>
+                <a href={href}>
+                  {label === "GitHub" && <Icon kind="github" />}
+                  {label}
+                </a>
+              </li>
+            ))}
+          </FooterGroup>
+        ))}
+      </nav>
       <nav className={styles.platforms} aria-label="Hardware platforms">
+        <h2>
+          Hardware
+          <br />
+          platforms
+        </h2>
         {platforms.map((p) => (
           <a key={p.slug} href={"/platforms/" + p.slug}>
-            <HardwareThumb src={cardMedia("/platforms/" + p.slug)} />
-            {p.name}
+            <img
+              src={"/logos/" + p.slug + ".png"}
+              alt={p.name}
+              width="86"
+              height="34"
+              loading="lazy"
+            />
           </a>
         ))}
       </nav>
