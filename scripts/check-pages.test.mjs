@@ -28,13 +28,26 @@ for (const adapter of [false, true]) {
       );
       emit("sitemap/tools.xml.body", "<loc>https://shipatoms.com/tools</loc>");
       emit("_not-found.html", "<title>Page not found</title>");
-      const routes = { "/tools": { routeType: "page" } };
+      const routes = { "/tools": { routeType: "page", srcRoute: "/tools" } };
+      const appRoutes = join(cwd, ".next/app-path-routes-manifest.json");
+      writeFileSync(appRoutes, JSON.stringify({ "/tools/page": "/tools" }));
       const manifest = () =>
         writeFileSync(
           join(cwd, ".next/prerender-manifest.json"),
           JSON.stringify({ routes }),
         );
       manifest();
+      const sitemap = "Sitemap: https://shipatoms.com/sitemap.xml";
+      emit("robots.txt.body", sitemap + "\nDisallow: /tools");
+      const link = "[Tools](https://shipatoms.com/tools)";
+      emit("llms.txt.body", "- [Other](https://shipatoms.com/tools/other)");
+      emit("llms-full.txt.body", "");
+      assert.match(run().stderr, /robots.txt blocks/);
+      emit("robots.txt.body", sitemap);
+      assert.match(run().stderr, /llms.txt missing/);
+      emit("llms.txt.body", "- " + link);
+      assert.match(run().stderr, /llms-full.txt missing/);
+      emit("llms-full.txt.body", "### " + link);
       assert.match(run().stderr, /Missing prerender.*tools\.html/);
       emit(
         "tools.html",
@@ -42,6 +55,9 @@ for (const adapter of [false, true]) {
       );
       const valid = run();
       assert.equal(valid.status, 0, valid.stderr);
+      writeFileSync(appRoutes, JSON.stringify({ "/live/page": "/live" }));
+      assert.match(run().stderr, /live needs prerenders/);
+      writeFileSync(appRoutes, JSON.stringify({ "/tools/page": "/tools" }));
       routes["/extra"] = { routeType: "page" };
       manifest();
       assert.match(run().stderr, /extra needs sitemap coverage/);
