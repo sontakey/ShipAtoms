@@ -7,14 +7,18 @@ const references: Record<string, Entry> = media;
 export function WearableMark({ repo }: { repo: string }) {
   const { logo, logoType } = references[repo];
   const label = logoType + " · " + repo.split("/")[3];
+  const owner = logoType === "GitHub owner avatar";
   return logo ? (
-    <img
-      className={styles.mark}
-      src={logo}
-      alt={label}
-      title={label}
-      loading="lazy"
-    />
+    <span className={styles.identity}>
+      <img
+        className={styles.mark}
+        src={logo}
+        alt={label}
+        title={label}
+        loading="lazy"
+      />
+      {owner && <small>by {repo.split("/")[3]}</small>}
+    </span>
   ) : null;
 }
 
@@ -31,6 +35,7 @@ export function WearableMedia({
     <figure className={styles.media}>
       <div
         className={styles.stage}
+        data-layout={imageType === "Board layout" ? "wide" : undefined}
         style={{
           backgroundImage: "backdrop" in item ? item.backdrop : undefined,
         }}
@@ -48,7 +53,6 @@ export function WearableMedia({
       <figcaption>
         {source && <a href={source}>{imageType}</a>} {source && " · "}
         {credit}
-        {priority && image && " · Resized WebP"}
       </figcaption>
     </figure>
   );

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { featured, wearables } from "@/lib/wearables";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
+import { MoreResources } from "@/components/MoreResources";
 import { SectionNav } from "@/components/PageKit";
 import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
 import { WearableMark, WearableMedia } from "@/components/WearableMedia";
@@ -88,18 +89,20 @@ export default function Wearables() {
   return (
     <div className={styles.directory}>
       <SectionNav label="Wearable resources">
-        <a href="/physical-ai">Physical AI</a>
         <a href="#designs">Compare designs</a>
-        <a href="#senswear">SensWear platform</a>
         <a href="#learn">Eight-step build path</a>
-        <a href="#prompt">Copy a prompt</a>
-        <a href="/build-finder">Build Finder</a>
-        <a href="/blueprint">Blueprint</a>
-        <a href="/lessons">Lessons</a>
-        <a href="/build-packs">Build Packs</a>
-        <a href="/collections/x-hardware-discoveries?topic=wearables">
-          More wearable discoveries
-        </a>
+        <MoreResources>
+          <a href="/physical-ai">Physical AI</a>
+          <a href="#senswear">SensWear platform</a>
+          <a href="#prompt">Copy a prompt</a>
+          <a href="/build-finder">Build Finder</a>
+          <a href="/blueprint">Blueprint</a>
+          <a href="/lessons">Lessons</a>
+          <a href="/build-packs">Build Packs</a>
+          <a href="/collections/x-hardware-discoveries?topic=wearables">
+            More wearable discoveries
+          </a>
+        </MoreResources>
       </SectionNav>
       <SectionHeading
         id="designs"

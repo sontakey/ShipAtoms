@@ -549,9 +549,9 @@ export function Project({ slug }: { slug: string }) {
       />
       <Breadcrumb parent={["/directory", "Directory"]}>{p.name}</Breadcrumb>
       <div className="detailtop">
-        <DetailIntro title={p.name} summary={summary} context={<>{wearable && <WearableMark repo={wearable.repo} />}<a className="eyebrow" href={category}>
+        <DetailIntro title={p.name} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
             ← {p.category}
-          </a></>}>
+          </a>}>
           {design && <p><strong>{design.status}</strong></p>}
           <a className="btn primary" href={p.url}>
             <Icon kind="github" /> View on GitHub <Arrow />
@@ -591,7 +591,7 @@ export function Project({ slug }: { slug: string }) {
                 <a href="/blog/agent-native-hardware">Design for agents</a>
               )}
           </div>
-          <MediaCredit href={card.href} src={card.img} />
+          {!wearable && <MediaCredit href={card.href} src={card.img} />}
         </DetailIntro>
         {wearable ? <WearableMedia repo={wearable.repo} priority /> : <Scene variant="frame" eager art={foreground(card.img) ? sceneFor(p.name+" "+p.category) : "featured-projects"}>
           {foreground(card.img) && <Photo priority src={card.img} alt={design ? design.name + " · " + design.credit : p.name + (card.img.startsWith("/products/") ? " board" : " repository preview")} />}

@@ -149,11 +149,12 @@
     "logoType": "Project logo",
     "logoSource": "https://cdn.shopify.com/s/files/1/0879/7490/4100/files/omi-wordmark-black.png",
     "image": "/wearables/basedhardware--omi.webp",
-    "imageType": "Pendant reference",
-    "source": "https://www.omi.me/cdn/shop/t/90/assets/omh-oura-hub-pendant.webp",
+    "imageType": "Omi pendant",
+    "source": "https://cdn.shopify.com/s/files/1/0879/7490/4100/files/offer-pendant.jpg?v=1792974089",
     "credit": "BasedHardware",
     "missing": null,
-    "backdrop": "linear-gradient(90deg, #fdfdfd, #fdfdfd)"
+    "backdrop": "linear-gradient(90deg, #ffffff, #ffffff)",
+    "productPage": "https://www.omi.me/products/omi"
   },
   "https://github.com/OpenEarable/open-earable": {
     "name": "OpenEarable 1.4",
@@ -365,11 +366,12 @@
     "logoType": "Organization mark",
     "logoSource": "https://github.com/OpenBCI.png?size=120",
     "image": "/wearables/openbci--ultracortex.webp",
-    "imageType": "Headset photo",
-    "source": "https://raw.githubusercontent.com/OpenBCI/Ultracortex/master/Mark3.JPG",
+    "imageType": "Mark IV kit photo",
+    "source": "https://cdn.shopify.com/s/files/1/0613/9353/products/DSC02861.jpg?v=1703102384",
     "credit": "OpenBCI",
     "missing": null,
-    "backdrop": "linear-gradient(180deg, #dcdcd0, #989489)"
+    "backdrop": "linear-gradient(90deg, #ffffff, #ffffff)",
+    "productPage": "https://shop.openbci.com/products/ultracortex-mark-iv"
   },
   "https://github.com/MKnierim/openbci-ceegrids": {
     "name": "OpenBCI cEEGrid adapter",

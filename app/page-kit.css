@@ -202,3 +202,50 @@ main .workbench :where(#plan,.planSteps) .scene-backdrop[data-visible]::before {
   @keyframes scene-arrival { from { opacity: .35; translate: 0 8px; } }
   main .illustrated .page-hero:hover::before { translate: 0 -4px; }
 }
+
+/* Opt in by grouping secondary SectionNav links in MoreResources. */
+main .section-nav:has(.resource-toggle) {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: visible;
+  align-items: stretch;
+}
+.resource-toggle { display: none; }
+.resource-links { display: contents; }
+main .section-nav:has(.resource-toggle) a,
+main .section-nav .resource-toggle {
+  white-space: normal;
+  text-align: center;
+  align-content: center;
+  padding: 10px 6px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  main .section-nav:has(.resource-toggle) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  main .section-nav .resource-toggle {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: color-mix(in srgb, var(--green) 6%, var(--panel));
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--green);
+    cursor: pointer;
+  }
+  .resource-toggle[aria-expanded="false"] + .resource-links { display: none; }
+}
+.detail-title {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 18px;
+}
+main .detail-title > h1 { margin: 0; min-width: 0; }

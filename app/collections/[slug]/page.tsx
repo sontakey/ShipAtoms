@@ -1,3 +1,4 @@
+import styles from "../wearables.module.css";
 import voices from "@/data/voice.json";
 import Voice from "../Voice";
 import Wearables from "../Wearables";
@@ -34,7 +35,7 @@ export default async function Collection({ params }: Props) {
   return (
     <>
       <Schema path={"/collections/" + slug} />
-      <div className={slug === "open-wearables" ? "wrap unified illustrated" : "wrap unified"}>
+      <div className={slug === "open-wearables" ? "wrap unified illustrated " + styles.wear : "wrap unified"}>
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
         </Breadcrumb>

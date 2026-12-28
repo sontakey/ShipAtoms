@@ -88,11 +88,13 @@ export function SearchField({
 }
 
 export function DetailIntro({
+  identity,
   context,
   title,
   summary,
   children,
 }: Content & {
+  identity?: ReactNode;
   context: ReactNode;
   title: string;
   summary: ReactNode;
@@ -100,7 +102,7 @@ export function DetailIntro({
   return (
     <div className="detail-intro">
       {context}
-      <h1>{title}</h1>
+      {identity ? <div className="detail-title">{identity}<h1>{title}</h1></div> : <h1>{title}</h1>}
       <p>{summary}</p>
       {children}
     </div>
