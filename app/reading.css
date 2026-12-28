@@ -432,3 +432,10 @@ main .reading-body .resource-summary {
 main .reading-body .reading-next:has(.resource-summary) .resource-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
+main .reading-body .compact .resource-copy {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+main .reading-body .compact .resource-copy strong {
+  overflow-wrap: anywhere;
+}

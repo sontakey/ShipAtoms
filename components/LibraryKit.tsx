@@ -119,6 +119,7 @@ export function ResourceCard({
   eager?: boolean;
 }) {
   const { href, title, description, meta, art, download } = item;
+  const repoStart = summaryBelow && href.startsWith("/projects/") ? title.indexOf("/") + 1 : 0;
   const image = item.image || cardMedia(href);
   const photo = image && (
     <ResourcePhoto src={image} square eager={eager} />
@@ -133,7 +134,9 @@ export function ResourceCard({
       <span className="resource-copy">
         <MediaCredit href={href} src={image} />
             {meta && <small>{meta}</small>}
-        <strong>{title}</strong>
+        <strong>
+          {repoStart ? <>{title.slice(0, repoStart)}<wbr />{title.slice(repoStart)}</> : title}
+        </strong>
         {!summaryBelow && description && <span>{description}</span>}
       </span>
       <Arrow />
