@@ -154,7 +154,28 @@ main :global(.unified):has(> .library) :global(.trail) {
 }
 
 :global([data-theme="dark"]) .library[data-collection="ai-smart-home"] .art img:is(
-  [src$="home-frigate-hass-integration.webp"], [src$="home-msr-2.webp"]
+  [src$="home-msr-2.webp"]
 ) {
   filter: brightness(1.28) drop-shadow(0 0 8px #baffdb52);
+}
+
+.grid article { scroll-margin-top: 100px; }
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  line-height: 1.5;
+}
+.metadata span { white-space: nowrap; }
+.library[data-guided] .art img[src$="home-frigate-hass-integration.webp"] {
+  border-radius: 10px;
+  height: auto;
+  max-height: 82%;
+  box-shadow: 0 4px 14px #0b2b2926;
+}
+.art:has(img[src$="home-emhass.webp"]) :global(.scene-backdrop)::before {
+  mask-image: linear-gradient(to right, transparent 68%, black 88%);
+}
+.library[data-guided] .art img[src$="home-emhass.webp"] {
+  width: min(60%, calc(100% - 108px));
 }

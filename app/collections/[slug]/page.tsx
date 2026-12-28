@@ -34,9 +34,11 @@ export default async function Collection({ params }: Props) {
   const category = aiCategories.find(c => c.slug === slug);
   if (category) return <>
     <Schema path={"/collections/" + slug} />
-    <div className={"wrap unified illustrated " + artwork.category}>
+    <div className={"wrap unified illustrated " + artwork.category} data-category={slug}>
       <Breadcrumb parent={["/collections", "All collections"]}>{h.name}</Breadcrumb>
-      <PageHero art={collectionArt(category.slug)} summary={h.summary}>{h.name}</PageHero>
+      <PageHero art={collectionArt(category.slug)} summary={h.summary}>
+        {slug === "ai-smart-home" ? <>AI Home Automation &amp; Local <span className={artwork.keep}>Smart-Home</span> Hardware</> : h.name}
+      </PageHero>
       <AiCategoryCollection current={slug} firstBuild={category.firstBuild} steps={category.steps} rows={aiProjects[category.slug]} related={category.related} />
     </div>
   </>;

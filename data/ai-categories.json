@@ -1283,7 +1283,10 @@
       "imageAlt": "M5Stack Atom Echo front and back views",
       "imageSource": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_da8f77ce-1545-4a44-99c5-e82fd385cdc4.webp?v=1775210554",
       "logo": "/ai-categories/home-esphome-mark.webp",
-      "logoSource": "https://github.com/esphome.png"
+      "logoSource": "https://github.com/esphome.png",
+      "relatedRepos": [
+        "esphome/home-assistant-voice-pe"
+      ]
     },
     {
       "repo": "ApolloAutomation/MSR-2",
@@ -1298,15 +1301,16 @@
       "beginner": true,
       "stars": 57,
       "updated": "2026-12-03",
-      "links": [
-        "/collections/tinyml-sensors",
-        "/collections/local-ai-devices"
-      ],
+      "links": [],
       "image": "/ai-categories/home-msr-2.webp",
       "imageAlt": "Apollo MSR-2 circuit board",
       "imageSource": "https://cdn.shopify.com/s/files/1/0792/0959/5187/files/IMG_4089.jpg?v=1763054411",
       "logo": "/ai-categories/home-apolloautomation-mark.webp",
-      "logoSource": "https://github.com/ApolloAutomation.png"
+      "logoSource": "https://github.com/ApolloAutomation.png",
+      "relatedRepos": [
+        "ApolloAutomation/MTR-1",
+        "ruvnet/RuView"
+      ]
     },
     {
       "repo": "ApolloAutomation/MTR-1",
@@ -1321,15 +1325,16 @@
       "beginner": false,
       "stars": 39,
       "updated": "2026-11-18",
-      "links": [
-        "/collections/tinyml-sensors",
-        "/collections/local-ai-devices"
-      ],
+      "links": [],
       "image": "/ai-categories/home-mtr-1.webp",
       "imageAlt": "Apollo MTR-1 on its stand",
       "imageSource": "https://cdn.shopify.com/s/files/1/0792/0959/5187/files/IMG_4006.jpg?v=1763054477",
       "logo": "/ai-categories/home-apolloautomation-mark.webp",
-      "logoSource": "https://github.com/ApolloAutomation.png"
+      "logoSource": "https://github.com/ApolloAutomation.png",
+      "relatedRepos": [
+        "ApolloAutomation/MSR-2",
+        "ruvnet/RuView"
+      ]
     },
     {
       "repo": "ruvnet/RuView",
@@ -1353,7 +1358,10 @@
       "imageAlt": "Compatible ESP32-S3 DevKitC-1 for live sensing",
       "imageSource": "/products/espressif-esp32-s3-devkitc-1-n8r8.webp",
       "logo": "/ai-categories/home-icon-mark.webp",
-      "logoSource": "https://raw.githubusercontent.com/ruvnet/RuView/HEAD/ui/mobile/assets/icon.png"
+      "logoSource": "https://raw.githubusercontent.com/ruvnet/RuView/HEAD/ui/mobile/assets/icon.png",
+      "relatedRepos": [
+        "ApolloAutomation/MTR-1"
+      ]
     },
     {
       "repo": "blakeblackshear/frigate-hass-integration",
@@ -1369,14 +1377,16 @@
       "stars": 1352,
       "updated": "2026-12-21",
       "links": [
-        "/collections/edge-ai-vision",
-        "/collections/local-ai-devices"
+        "/collections/edge-ai-vision"
       ],
       "image": "/ai-categories/home-frigate-hass-integration.webp",
-      "imageAlt": "Bird from the Frigate dashboard example",
-      "imageSource": "https://raw.githubusercontent.com/blakeblackshear/frigate-hass-integration/HEAD/images/lovelace-card.png",
+      "imageAlt": "Frigate review dashboard with camera events and their timestamps",
+      "imageSource": "https://raw.githubusercontent.com/blakeblackshear/frigate/HEAD/docs/static/img/review-items.png",
       "logo": "/ai-categories/home-frigate-mark.webp",
-      "logoSource": "https://raw.githubusercontent.com/blakeblackshear/frigate-hass-integration/HEAD/images/frigate.png"
+      "logoSource": "https://raw.githubusercontent.com/blakeblackshear/frigate-hass-integration/HEAD/images/frigate.png",
+      "relatedRepos": [
+        "ApolloAutomation/MSR-2"
+      ]
     },
     {
       "repo": "Hypfer/Valetudo",
@@ -1391,15 +1401,15 @@
       "beginner": false,
       "stars": 10200,
       "updated": "2026-12-15",
-      "links": [
-        "/collections/local-ai-devices",
-        "/collections/tinyml-sensors"
-      ],
+      "links": [],
       "image": "/ai-categories/home-valetudo.webp",
       "imageAlt": "Dreame D9 from the supported robot guide",
       "imageSource": "https://raw.githubusercontent.com/Hypfer/Valetudo/HEAD/docs/pages/general/img/robots/dreame/dreame_d9.jpg",
       "logo": "/ai-categories/home-valetudo_icon-mark.webp",
-      "logoSource": "https://raw.githubusercontent.com/Hypfer/Valetudo/HEAD/assets/logo/valetudo_icon.svg"
+      "logoSource": "https://raw.githubusercontent.com/Hypfer/Valetudo/HEAD/assets/logo/valetudo_icon.svg",
+      "relatedRepos": [
+        "davidusb-geek/emhass"
+      ]
     },
     {
       "repo": "emoncms/emoncms",
@@ -1415,14 +1425,16 @@
       "stars": 1326,
       "updated": "2026-12-23",
       "links": [
-        "/products/raspberry-pi-pi-4-model-b",
-        "/collections/local-ai-devices"
+        "/products/raspberry-pi-pi-4-model-b"
       ],
       "image": "/ai-categories/home-emoncms.webp",
       "imageAlt": "Emoncms power dashboard on laptop and phone",
       "imageSource": "https://raw.githubusercontent.com/emoncms/emoncms/HEAD/emoncms_graphic.png",
       "logo": "/ai-categories/home-emoncms-logo-mark.webp",
-      "logoSource": "https://raw.githubusercontent.com/emoncms/emoncms/HEAD/Theme/emoncms-logo.svg"
+      "logoSource": "https://raw.githubusercontent.com/emoncms/emoncms/HEAD/Theme/emoncms-logo.svg",
+      "relatedRepos": [
+        "davidusb-geek/emhass"
+      ]
     },
     {
       "repo": "davidusb-geek/emhass",
@@ -1437,15 +1449,16 @@
       "beginner": false,
       "stars": 785,
       "updated": "2026-12-27",
-      "links": [
-        "/collections/local-ai-devices",
-        "/collections/tinyml-sensors"
-      ],
+      "links": [],
       "image": "/ai-categories/home-emhass.webp",
       "imageAlt": "Solar power forecast from the EMHASS documentation",
       "imageSource": "https://raw.githubusercontent.com/davidusb-geek/emhass/HEAD/docs/images/forecasted_PV_data.png",
       "logo": "/ai-categories/home-emhass_logo-mark.webp",
-      "logoSource": "https://raw.githubusercontent.com/davidusb-geek/emhass/HEAD/docs/images/emhass_logo.png"
+      "logoSource": "https://raw.githubusercontent.com/davidusb-geek/emhass/HEAD/docs/images/emhass_logo.png",
+      "relatedRepos": [
+        "emoncms/emoncms",
+        "Hypfer/Valetudo"
+      ]
     },
     {
       "repo": "OHF-Voice/linux-voice-assistant",
@@ -1469,29 +1482,37 @@
       "imageAlt": "Raspberry Pi Zero 2 W host, audio HAT required",
       "imageSource": "/products/raspberry-pi-zero-2-w.webp",
       "logo": "/ai-categories/home-logo-mark.webp",
-      "logoSource": "https://raw.githubusercontent.com/OHF-Voice/linux-voice-assistant/HEAD/docs/images/logo.svg"
+      "logoSource": "https://raw.githubusercontent.com/OHF-Voice/linux-voice-assistant/HEAD/docs/images/logo.svg",
+      "relatedRepos": [
+        "rhasspy/wyoming-openwakeword"
+      ]
     },
     {
-      "repo": "gamelaster/wyoming_c_satellite",
-      "name": "Wyoming C Satellite",
+      "repo": "esphome/home-assistant-voice-pe",
+      "name": "Home Assistant Voice Preview Edition",
       "track": "Voice",
-      "platform": "Linux PC",
-      "summary": "Build a Wyoming voice endpoint in C on a Linux PC before porting it to a board. The example simulates a microphone and expects a raw audio file that is absent from the repository.",
-      "start": "Inspect example/main.c and build with CMake and libcjson. Use the w key to signal a wake event. Supply your own test audio before trying the simulated microphone.",
-      "license": "Apache-2.0",
-      "licenseUrl": "https://github.com/gamelaster/wyoming_c_satellite/blob/main/LICENSE",
-      "maturity": "Experimental",
-      "beginner": false,
-      "stars": 0,
-      "updated": "2026-05-13",
+      "platform": "Voice Preview Edition",
+      "summary": "This dedicated ESPHome satellite listens for a wake word on the device. Its physical mute switch cuts microphone power. Where speech goes after wake-up depends on the Assist pipeline.",
+      "start": "Pair the unit with Home Assistant and select a local pipeline. Ask for the lamp, slide the mute switch and repeat. Check that the second request leaves no new voice trace.",
+      "license": "GPLv3 for C/C++ runtime files, MIT for Python and all other files",
+      "licenseUrl": "https://github.com/esphome/home-assistant-voice-pe/blob/dev/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 799,
+      "updated": "2026-12-25",
       "links": [
-        "/products/raspberry-pi-pi-4-model-b",
-        "/collections/voice-assistants",
-        "/collections/local-ai-devices"
+        "/projects/esphome--home-assistant-voice-pe",
+        "/collections/voice-assistants"
       ],
-      "image": "/products/raspberry-pi-pi-4-model-b.webp",
-      "imageAlt": "Raspberry Pi 4 as a possible Linux development host",
-      "imageSource": "/products/raspberry-pi-pi-4-model-b.webp"
+      "image": "/ai-categories/home-voice-pe.webp",
+      "imageAlt": "Home Assistant Voice Preview Edition with its control dial and two microphones",
+      "imageSource": "https://www.home-assistant.io/images/voice-pe/specs/top.webp",
+      "logo": "/ai-categories/home-ohf-voice-mark.webp",
+      "logoSource": "https://github.com/OHF-Voice.png",
+      "relatedRepos": [
+        "esphome/wake-word-voice-assistants",
+        "OHF-Voice/apps"
+      ]
     },
     {
       "repo": "rhasspy/wyoming-openwakeword",
@@ -1509,21 +1530,23 @@
       "links": [
         "/products/raspberry-pi-5",
         "/collections/voice-assistants",
-        "/projects/dscripka--openwakeword",
-        "/collections/tinyml-sensors"
+        "/projects/dscripka--openwakeword"
       ],
       "image": "/products/raspberry-pi-5.webp",
       "imageAlt": "Raspberry Pi 5 as an example Linux host",
       "imageSource": "/products/raspberry-pi-5.webp",
       "logo": "/ai-categories/home-rhasspy-mark.webp",
-      "logoSource": "https://github.com/rhasspy.png"
+      "logoSource": "https://github.com/rhasspy.png",
+      "relatedRepos": [
+        "OHF-Voice/linux-voice-assistant"
+      ]
     },
     {
       "repo": "OHF-Voice/apps",
       "name": "Speech-to-Phrase",
       "track": "Voice",
-      "platform": "Home Assistant host",
-      "summary": "This Wyoming app transcribes selected commands on a 64-bit Arm or x86 Home Assistant host. It can recognize your lamp names but cannot take free-form dictation.",
+      "platform": "Raspberry Pi",
+      "summary": "On a Raspberry Pi 4 running 64-bit Home Assistant OS, this Wyoming app recognizes selected phrases such as lamp names. It cannot take free-form dictation.",
       "start": "Enable a single lighting command. Compare a supported phrase with a paraphrase and read the transcript before changing the automation.",
       "license": "Apache-2.0",
       "licenseUrl": "https://github.com/OHF-Voice/apps/blob/main/LICENSE",
@@ -1532,14 +1555,17 @@
       "stars": 38,
       "updated": "2026-12-18",
       "links": [
-        "/collections/voice-assistants",
-        "/collections/local-ai-devices"
+        "/products/raspberry-pi-pi-4-model-b",
+        "/collections/voice-assistants"
       ],
-      "image": "/ai-categories/home-apps.webp",
-      "imageAlt": "Speech-to-Phrase app icon",
-      "imageSource": "https://raw.githubusercontent.com/OHF-Voice/apps/HEAD/speech-to-phrase/icon.png",
-      "logo": "/ai-categories/home-ohf-voice-mark.webp",
-      "logoSource": "https://github.com/OHF-Voice.png"
+      "image": "/products/raspberry-pi-pi-4-model-b.webp",
+      "imageAlt": "Raspberry Pi 4 host for Speech-to-Phrase",
+      "imageSource": "/products/raspberry-pi-pi-4-model-b.webp",
+      "logo": "/ai-categories/home-apps.webp",
+      "logoSource": "https://raw.githubusercontent.com/OHF-Voice/apps/HEAD/speech-to-phrase/icon.png",
+      "relatedRepos": [
+        "esphome/home-assistant-voice-pe"
+      ]
     }
   ]
 }

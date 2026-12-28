@@ -7,6 +7,7 @@ import { SearchField } from "./PageKit";
 import type { AiProject } from "@/lib/ai-categories";
 import styles from "./AiCategoryCollection.module.css";
 
+const cardId = (repo: string) => repo.toLowerCase().replace("/", "--");
 const facets = ["track", "platform", "maturity", "license"] as const;
 const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
 const collectionLabels: Record<string, string> = {
@@ -116,7 +117,7 @@ export default function AiCategoryCollection({
       </FilterBar>
       <div id="projects" className={styles.grid}>
         {results.map((r, index) => (
-          <article key={r.repo}>
+          <article key={r.repo} id={cardId(r.repo)}>
             <div className={styles.art}>
               {steps && (
                 <Scene art="featured-projects" variant="backdrop" eager={index < 3} />
@@ -141,19 +142,21 @@ export default function AiCategoryCollection({
               )}
             </div>
             <div className={styles.body}>
-              <small>
-                {r === rows[0] ? "Start here · " : ""}
-                {r.track} · {r.platform}
+              <small className={styles.metadata}>
+                {r === rows[0] && <span>Start here</span>}
+                <span>{r.track}</span>
+                <span>{r.platform}</span>
               </small>
               <h2>{r.name}</h2>
               <p>{r.summary}</p>
               <p className={styles.hack}>
                 <strong>Try it</strong> {r.start}
               </p>
-              <small>
-                {r.maturity}
-                {r.beginner ? " · Beginner-friendly" : ""} ·{" "}
-                {r.stars.toLocaleString("en-US")} stars · Pushed {r.updated}
+              <small className={styles.metadata}>
+                <span>{r.maturity}</span>
+                {r.beginner && <span>Beginner-friendly</span>}
+                <span>{r.stars.toLocaleString("en-US")} stars</span>
+                <span>Pushed <time dateTime={r.updated}>{r.updated}</time></span>
               </small>
               <a href={r.licenseUrl}>{r.license}</a>
               <div className={styles.links}>
@@ -163,6 +166,14 @@ export default function AiCategoryCollection({
                     {collectionLabels[url] || labels[url.split("/")[1]]}
                   </a>
                 ))}
+                {"relatedRepos" in r && r.relatedRepos.map((repo) => {
+                  const peer = rows.find((item) => item.repo === repo);
+                  return peer && (
+                    <a key={repo} href={"/collections/" + current + "#" + cardId(repo)}>
+                      {peer.name}
+                    </a>
+                  );
+                })}
                 {r.repo.startsWith("BasedHardware/") && (
                   <a href="/collections/open-wearables">Wearables</a>
                 )}
