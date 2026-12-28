@@ -193,6 +193,13 @@ const embeddedTargets = new Set([
   "prusa3d--prusa-firmware", "prusa3d--prusa-firmware-buddy",
 ]);
 
+// These profiles scope their wiring notes to a specific module or example.
+const wiringNotes = new Set([
+  "waveshareteam--pico_epaper_code",
+  "waveshareteam--pico_captouch_epaper",
+  "adafruit--adafruit_circuitpython_pixel_framebuf",
+]);
+
 export function packData(slug: string) {
   const p = bySlug.get(slug);
   if (!p) return;
@@ -222,11 +229,18 @@ export function packData(slug: string) {
 
   const hardware = requirements?.supportedHardware ?? [];
   // A compatibility link alone does not imply project wiring.
+  // The RoArm Python SDK runs on a separate host over serial.
+  const embeddedSoftware = "groups" in p && p.hardware_type === "Software" &&
+    p.groups.includes("Firmware & robotics") && slug !== "waveshareteam--waveshare_roarm_sdk";
   const electronics = slug !== rl.slug && Boolean(
-    g?.pins || embeddedTargets.has(slug) ||
+    g?.pins || embeddedSoftware || embeddedTargets.has(slug) ||
     ("chips" in p && (p.chips.length || p.has_pcb ||
       (p.hardware_type && p.hardware_type !== "Software" && p.hardware_type !== "3D CAD"))),
   );
+  const pinout = electronics
+    ? g?.pins || (wiringNotes.has(slug) && requirements?.notes) ||
+      "Project wiring unverified. Check the schematic before assigning pins."
+    : undefined;
   // Some slicers list a host computer or build tools before any printers.
   const printerTarget = "category" in p && p.category === "Slicers & toolpaths" &&
     /^(?:Bambu Studio with |[^,]*\bprinters?\b(?! profile))/i.test(hardware[0] ?? "");
@@ -253,6 +267,7 @@ export function packData(slug: string) {
     hardware,
     electronics,
     targetLabel,
+    pinout,
     setup,
     sources,
     links,
@@ -272,6 +287,7 @@ export function projectContext(slug: string) {
     hardware,
     electronics,
     targetLabel,
+    pinout,
     setup,
     sources,
     links,
@@ -298,10 +314,11 @@ export function projectContext(slug: string) {
     ...(g
       ? [
           "## Documented target",
+          "### " + targetLabel,
           g.board,
           "",
           ...(g.paths ?? []),
-          ...(electronics ? ["### Selected signals", g.pins, ""] : []),
+          ...(pinout ? ["### Selected signals", pinout, ""] : []),
           "### Setup",
           g.setup,
           ...(g.commands.length ? ["", "```sh", ...g.commands, "```"] : []),
@@ -312,7 +329,7 @@ export function projectContext(slug: string) {
       : [
           "## Check before building",
           electronics
-            ? "Exact revision, project wiring and validated commands are unknown. Confirm the parts list, schematic and build files first."
+            ? "Exact revision and validated commands are unknown. Verify project wiring. Confirm the parts list, schematic and build files first."
             : "Exact revision and validated commands are unknown. Check the upstream requirements and setup instructions first.",
         ]),
     "",
@@ -325,8 +342,13 @@ export function projectContext(slug: string) {
                 "Hardware, prerequisites and limitations are undocumented in this catalog profile. Check the upstream revision before using related designs.",
               ]
             : []),
-          ...list(electronics ? "Hardware requirements" : targetLabel, hardware),
-          requirements?.notes ?? "",
+          ...(electronics
+            ? ["### Hardware requirements", "Board", ...(
+                hardware.length ? hardware : ["Confirm the exact revision with the project author."]
+              ).map((item) => "- " + item)]
+            : list(targetLabel, hardware)),
+          ...(pinout ? ["", "### Pinout", pinout, ""] : []),
+          requirements?.notes === pinout ? "" : requirements?.notes ?? "",
           ...list("Prerequisites", requirements?.prerequisites),
           ...list("Setup notes", setup),
           ...withoutPinClaims(sw?.usage ? [sw.usage] : []),
