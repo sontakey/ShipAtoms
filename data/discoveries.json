@@ -6950,5 +6950,32 @@
       "ESP32"
     ],
     "post": "https://x.com/tranngocthuycom/status/2137451067306573893"
+  },
+  {
+    "repo": "OpenSQZ/OpenGlass",
+    "href": "/discoveries/opensqz--openglass",
+    "topics": [
+      "Wearables",
+      "Open-Source Wearables",
+      "ESP32"
+    ],
+    "post": "https://x.com/linyi64965449/status/2137458193152483757",
+    "name": "OpenSQZ Glass",
+    "summary": "OpenSQZ Glass is a research glasses platform whose ESP32-S3 frame captures first-person images and audio while a nearby computer runs multimodal inference.",
+    "task": "Open the hardware guide and list the sensing parts in the 3D-printed frame. This project is unrelated to BasedHardware OpenGlass.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 65,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CameraWebServer_PDM_Audio",
+      "README.md",
+      "hardware",
+      "runtime"
+    ]
   }
 ]
