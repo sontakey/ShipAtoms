@@ -10,7 +10,7 @@ const base = process.env.BASE || "http://127.0.0.1:3328",
 const dir = "verification/studio";
 fs.mkdirSync(dir, { recursive: true });
 try {
-  for (const variant of ["auto", "webgl", "canvas", "reduced"]) {
+  for (const variant of ["auto", "webgl", "failed-gpu", "canvas", "reduced"]) {
     for (const width of [1440, 390]) {
       const page = await browser.newPage({
         viewport: { width, height: width === 390 ? 844 : 960 },
@@ -31,6 +31,23 @@ try {
         r.request().url().startsWith(base) ? r.continue() : r.abort(),
       );
       await page.addInitScript((v) => {
+        if (v === "failed-gpu") {
+          const original = HTMLCanvasElement.prototype.getContext;
+          let failed = false;
+          Object.defineProperty(navigator, "gpu", {
+            value: {
+              requestAdapter: async () => {
+                failed = true;
+                throw Error("adapter failed");
+              },
+            },
+          });
+          HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+            if (failed && type === "webgl2") window.lockedCanvas ??= this;
+            if (this === window.lockedCanvas) return null;
+            return original.call(this, type, ...args);
+          };
+        }
         if (v === "canvas" || v === "webgl")
           Object.defineProperty(navigator, "gpu", { value: undefined });
         if (v === "canvas") {
@@ -52,6 +69,18 @@ try {
         continue;
       }
       await canvas.waitFor();
+      if (variant === "failed-gpu") {
+        await page.waitForSelector(".main-view[data-ready=true]");
+        assert.equal(await canvas.getAttribute("data-renderer"), "WebGL2");
+        assert.equal(await canvas.count(), 1);
+        assert.ok(
+          await canvas.evaluate(
+            (el) => window.lockedCanvas && el !== window.lockedCanvas,
+          ),
+        );
+        await page.close();
+        continue;
+      }
       await page.waitForTimeout(1200);
       async function sample(el, ms) {
         return el.evaluate(async (c, ms) => {

@@ -194,10 +194,18 @@ export async function mount(
   }
   const models = [await load(0)];
   if (signal.aborted) return;
-  const canvas = Object.assign(document.createElement("canvas"), {
-    renderedFrames: 0,
+  async function start(forceWebGL: boolean) {
+    // A failed WebGPU context can leave the canvas locked to that backend.
+    const canvas = Object.assign(document.createElement("canvas"), {
+      renderedFrames: 0,
+    });
+    return { canvas, ...(await studioRenderer(canvas, forceWebGL)) };
+  }
+  const webGPU = !!navigator.gpu;
+  const { canvas, renderer, backend } = await start(!webGPU).catch((error) => {
+    if (!webGPU || signal.aborted) throw error;
+    return start(true);
   });
-  const { renderer, backend } = await studioRenderer(canvas, !navigator.gpu);
   if (signal.aborted) {
     renderer.dispose();
     return;
