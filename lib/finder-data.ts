@@ -1,4 +1,4 @@
-import { projects } from "./catalog";
+import { projects, projectLabel } from "./catalog";
 import { products, software, repoPath } from "./bench";
 import { items } from "./unified";
 import { profiles } from "./profiles";
@@ -254,7 +254,7 @@ export const leads = projects.map((p) => {
   ).map((x) => x.toUpperCase());
   const related = unified.get(href)?.device ?? [];
   return {
-    name: p.name,
+    name: [p.name, projectLabel(p.repo)].filter(Boolean).join(" · "),
     href,
     note: p.summary,
     image: unified.get(href)?.image,

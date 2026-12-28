@@ -1,3 +1,4 @@
+import { projectLabel } from "./catalog";
 import voices from "@/data/voice.json";
 import { deviceFilters, licenseFamily } from "./voiceFilters";
 
@@ -17,7 +18,7 @@ export const directory = voices.map(
   }) => ({
     href,
     repo,
-    name,
+    name: [name, projectLabel(repo)].filter(Boolean).join(" · "),
     group,
     summary,
     devices,

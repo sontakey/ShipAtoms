@@ -160,6 +160,7 @@ export default function AiCategoryCollection({
                   <span key={label}>{label}</span>
                 ))}
               </small>
+              {r.repoLabel && <div className="repoLabel">{r.repoLabel}</div>}
               <h2>{r.name}</h2>
               <p>{r.summary}</p>
               <p className={styles.hack}>
@@ -183,7 +184,7 @@ export default function AiCategoryCollection({
                   const peer = rows.find((item) => item.repo === repo);
                   return peer && (
                     <a key={repo} href={"/collections/" + current + "#" + cardId(repo)}>
-                      {peer.name}
+                      {peer.name}{peer.repoLabel && " · " + peer.repoLabel}
                     </a>
                   );
                 })}

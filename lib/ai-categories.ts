@@ -1,6 +1,6 @@
 import type data from "@/data/ai-categories.json";
 export type AiSlug = keyof typeof data;
-export type AiProject = (typeof data)[AiSlug][number];
+export type AiProject = (typeof data)[AiSlug][number] & { repoLabel?: string };
 // Collapse display-only synonyms without merging the independent filter facets.
 export function distinctCardLabels(track: string, platform: string) {
   const normalize = (label: string) => label.toLowerCase()

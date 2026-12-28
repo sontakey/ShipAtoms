@@ -455,6 +455,17 @@ h3 {
   text-transform: uppercase;
   color: var(--green);
 }
+.repoLabel {
+  margin-top: 14px;
+  font: 12px/1.5 var(--mono);
+  color: var(--dim);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.caption .repoLabel + h3 {
+  margin-top: 4px;
+}
 .caption h3 {
   display: flex;
   gap: 10px;

@@ -53,6 +53,7 @@ export function Cards({
                   <small>☆ {c.stars.toLocaleString("en-US")}</small>
                 )}
               </div>
+              {c.repoLabel && <div className="repoLabel">{c.repoLabel}</div>}
               <h3>
                 {c.name}
                 <span>

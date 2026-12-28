@@ -8,7 +8,10 @@ import images from "@/data/images.json";
 import proof from "@/data/evidence.json";
 import sites from "@/data/sites.json";
 import snapshots from "@/data/captures.json";
+import { duplicateLabels } from "./duplicateTitles";
 export const projects = data;
+const labels = duplicateLabels(projects);
+export const projectLabel = (repo: string) => labels.get(repo.toLowerCase());
 export const evidence: Record<
   string,
   { commit: string; license: string; files: string[] }
@@ -50,6 +53,7 @@ export type Card = {
   license?: string;
   og?: boolean;
   meta?: string;
+  repoLabel?: string;
   previewLabel?: string;
 };
 // Only exact board matches. Platform membership alone does not identify a board.
@@ -97,6 +101,7 @@ export function projectCard(p: (typeof projects)[number]): Card {
     license: p.license,
     atom: !!evidence[p.slug],
     meta: p.repo,
+    repoLabel: projectLabel(p.repo),
     og: visual[p.slug]?.kind === "OpenGraph",
     logo: illustrated
       ? undefined

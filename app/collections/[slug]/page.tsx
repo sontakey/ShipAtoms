@@ -4,6 +4,7 @@ import { directory, licenses, overview } from "@/lib/voiceDirectory";
 import artwork from "../collection-art.module.css";
 import { collectionArt } from "../art";
 import AiCategoryCollection from "@/components/AiCategoryCollection";
+import { projectLabel } from "@/lib/catalog";
 import aiProjects from "@/data/ai-categories.json";
 import { aiCategories } from "@/lib/ai-categories";
 import styles from "../wearables.module.css";
@@ -45,7 +46,7 @@ export default async function Collection({ params }: Props) {
       </PageHero>
       <CategoryTrendingStrip group={slug} />
       <DemoStrip category={slug} />
-      <AiCategoryCollection current={slug} firstBuild={category.firstBuild} steps={category.steps} rows={aiProjects[category.slug]} related={category.related} />
+      <AiCategoryCollection current={slug} firstBuild={category.firstBuild} steps={category.steps} rows={aiProjects[category.slug].map((row) => ({ ...row, repoLabel: projectLabel(row.repo) }))} related={category.related} />
     </div>
   </>;
   const rows = items.filter((x) => match(x, h.filter));

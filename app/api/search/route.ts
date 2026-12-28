@@ -12,11 +12,12 @@ export function GET() {
   const families = new Map(
     all.filter((x) => x.platforms).map((x) => [x.href, x.platforms!]),
   );
+  const labels = new Map(all.map((card) => [card.href, card.repoLabel]));
   return Response.json([
     ...pages
       .filter((p) => p.section !== "site-map")
       .map((p) => [
-        p.name,
+        [p.name, labels.get(p.href)].filter(Boolean).join(" · "),
         p.href,
         p.section,
         p.summary,

@@ -125,3 +125,19 @@ test("legacy board labels and aliases migrate without duplicating hardware", () 
     ["arduino-uno-r3", "seeed-studio-xiao-esp32s3", "BMP280"],
   );
 });
+
+import { duplicateLabels } from "../lib/duplicateTitles";
+
+test("project labels distinguish distinct repos sharing a normalized title", () => {
+  const labels = duplicateLabels([
+    { name: " Solo ", repo: "One/Solo" },
+    { name: "solo", repo: "one/solo" },
+    { name: " Kit ", repo: "Maker/Kit" },
+    { name: "KIT", repo: "Other/Kit" },
+    { name: "kit", repo: "Other/Kit2" },
+  ]);
+  assert.equal(labels.has("one/solo"), false);
+  assert.equal(labels.get("maker/kit"), "Maker");
+  assert.equal(labels.get("other/kit"), "Other/Kit");
+  assert.equal(labels.get("other/kit2"), "Other/Kit2");
+});
