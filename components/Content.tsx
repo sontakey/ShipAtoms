@@ -1,4 +1,5 @@
 import { DemoStrip } from "@/components/DemoStrip";
+import { CollectionHighlights } from "@/components/CollectionHighlights";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { ReadingLayout, ReadingLinks, KeyFacts } from "./ReadingKit";
@@ -52,10 +53,12 @@ export function CollectionPage({ path, children }: { path: string; children: Rea
       {directory && <Library path={path} />}
       <div className="collection">
         <Intro path={path} />
-        {path==="/directory" && <CategoryTrendingStrip group="all" />}
-        {path==="/esp32-projects" && <CategoryTrendingStrip group="esp32-projects" />}
-        {(path.startsWith("/directory/") || path.startsWith("/esp32-projects/")) && <CategoryTrendingStrip group={path === "/directory/body" ? "cad" : path === "/directory/board" ? "pcb-tools" : path.split("/")[2]} />}
-        <DemoStrip category={path === "/directory/board" ? "pcb-tools" : path.split("/").pop()} />
+        <CollectionHighlights>
+          {path==="/directory" && <CategoryTrendingStrip group="all" />}
+          {path==="/esp32-projects" && <CategoryTrendingStrip group="esp32-projects" />}
+          {(path.startsWith("/directory/") || path.startsWith("/esp32-projects/")) && <CategoryTrendingStrip group={path === "/directory/body" ? "cad" : path === "/directory/board" ? "pcb-tools" : path.split("/")[2]} />}
+          <DemoStrip category={path === "/directory/board" ? "pcb-tools" : path.split("/").pop()} />
+        </CollectionHighlights>
         {children}
       </div>
     </div>

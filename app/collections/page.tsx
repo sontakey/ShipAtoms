@@ -1,3 +1,4 @@
+import { CollectionHighlights } from "@/components/CollectionHighlights";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import artwork from "./collection-art.module.css";
 import { collectionArt } from "./art";
@@ -34,7 +35,7 @@ export default function Collections() {
         >
           Hardware collections
         </PageHero>
-        <CategoryTrendingStrip group="all" />
+        <CollectionHighlights><CategoryTrendingStrip group="all" /></CollectionHighlights>
         <CardGrid
           eagerCount={4}
           items={hubs.map((h) => ({

@@ -16,7 +16,7 @@ export function duplicateLabels(projects: Project[]) {
     const sameOwner = [...repos].some(
       (other) => other !== repo.toLowerCase() && other.startsWith(owner.toLowerCase() + "/"),
     );
-    labels.set(repo.toLowerCase(), sameOwner ? repo : owner);
+    labels.set(repo.toLowerCase(), sameOwner || owner.toLowerCase() === name.trim().toLowerCase() ? repo : owner);
   }
   return labels;
 }

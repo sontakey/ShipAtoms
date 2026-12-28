@@ -753,3 +753,39 @@ main .section-nav > button:first-child:disabled { display: none; }
 @media (max-width: 420px) {
   main .browse-sort { width: 48px; }
 }
+
+.collection-highlights {
+  display: contents;
+}
+.collection-highlights > button {
+  display: none;
+}
+@media (max-width: 760px) {
+  main:has(.browse) .collection-highlights:has(> section) > button {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    margin-block: 12px;
+    background: var(--sage);
+    color: inherit;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+  .collection-highlights > button::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid var(--green);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .collection-highlights > button[aria-expanded="true"]::after {
+    transform: rotate(225deg);
+  }
+  main:has(.browse) .collection-highlights > button[aria-expanded="false"] ~ section:not(:target, :has(:target)) {
+    display: none;
+  }
+}

@@ -133,10 +133,12 @@ test("project labels distinguish distinct repos sharing a normalized title", () 
     { name: " Solo ", repo: "One/Solo" },
     { name: "solo", repo: "one/solo" },
     { name: " Kit ", repo: "Maker/Kit" },
+    { name: " KIT ", repo: "Kit/Kit" },
     { name: "KIT", repo: "Other/Kit" },
     { name: "kit", repo: "Other/Kit2" },
   ]);
   assert.equal(labels.has("one/solo"), false);
+  assert.equal(labels.get("kit/kit"), "Kit/Kit");
   assert.equal(labels.get("maker/kit"), "Maker");
   assert.equal(labels.get("other/kit"), "Other/Kit");
   assert.equal(labels.get("other/kit2"), "Other/Kit2");
