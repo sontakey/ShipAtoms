@@ -18,13 +18,13 @@ export default async function Page({
       </h1>
       <p>
         {status === "ok"
-          ? "You won't receive Field Notes. Your other email preferences are unchanged."
+          ? "We've stopped sending Field Notes to this address. You can still read every issue in the archive."
           : status === "error"
             ? "Please try again in a few minutes."
             : "Open the unsubscribe link in your latest email."}
       </p>
-      <a className="btn" href="/">
-        Back to ShipAtoms
+      <a className="btn primary" href="/newsletter/archive">
+        Read the archive
       </a>
     </AccountPage>
   );

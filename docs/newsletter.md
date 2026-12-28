@@ -52,3 +52,9 @@ node scripts/newsletter/launch-shots.mjs
 ## Daily five draft
 
 Run `node scripts/newsletter/draft.mjs --daily` locally without credentials. This overwrites the ignored draft.json and draft.html in .newsletter-issues. It compares all picks across the last seven Chicago calendar days, keeps each repository’s strongest appearance and selects up to five distinct projects. Ties favor higher edition placement, then recency. Each entry includes an experiment and a link to its dated evidence. An empty week aborts before writing. Set DAILY_END=YYYY-MM-DD for a specific window. The issue slug still uses the current UTC Monday. Review coverage, claims and links before editing. This command only writes local files. See [Daily five](daily.md).
+
+## Subscriber email design
+
+The personal Resend account uses fieldnotes@shipatoms.com. Keep the real postal address in NEWSLETTER_POSTAL_ADDRESS. The shared renderer in lib/newsletter/mail.mjs produces HTML and plain text for confirmation and weekly drafts. Welcome and unsubscribe receipt templates are for local review only. The live flow shows these outcomes on the account pages without sending extra messages.
+
+The email PNGs are raster exports of the live ink and lockup SVGs. The JPEGs use the light and night mailbox artwork from public/images/newsletter. Publish the assets before using new drafts. Check the absolute shipatoms.com URLs, light and dark appearance, blocked images, 48-hour notice and both links with local fixtures before release. Never put a real subscriber token in a screenshot.

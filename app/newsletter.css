@@ -922,3 +922,25 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
 [data-theme="dark"] .nl-picture .scene[data-art="field-robots"][data-visible]::before {
   background-size: auto 130%;
 }
+
+.nl-page small {
+  color: var(--green, #15803d);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.nl-page .nl-share {
+  display: inline-block;
+  margin: 8px 0 0;
+  text-underline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .nl-page { margin-block: 20px; }
+  .nl-page > div { padding: 24px; }
+  .nl-page .btn { width: 100%; margin: 0 0 12px; }
+  .nl-page > .nl-account, .nl-page > .scene {
+    grid-row: 1;
+    height: 180px;
+    mask-image: linear-gradient(black 72%, transparent);
+    object-position: center 52%;
+  }
+}

@@ -10,7 +10,7 @@ export function AccountPage({
   return (
     <section className="wrap nl-page">
       <div>
-        <small>ShipAtoms / Field Notes</small>
+        <small>Field Notes</small>
         {children}
       </div>
       <Scene

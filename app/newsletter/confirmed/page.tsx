@@ -6,8 +6,8 @@ export const metadata = {
 };
 const states = {
   ok: [
-    "You're on the list.",
-    "Start with the project index. Filter by license or hardware, then open the repository to see what you can build.",
+    "Welcome to Field Notes.",
+    "Your email is confirmed. While you wait for the next issue, pick a project to build and find the tools to get started.",
   ],
   expired: [
     "This link has expired.",
@@ -43,14 +43,14 @@ export default async function Page({
         <>
           <Confirmed />
           <a className="btn primary" href="/api/newsletter/download" download>
-            Project index / CSV
+            Get the project index (CSV)
           </a>
           <a className="btn" href="/api/newsletter/download?tools=1" download>
-            Tool guide / Markdown
+            Get the tool guide (Markdown)
           </a>
-          <p>Know someone building their first board?</p>
+          <br />
           <a
-            className="btn"
+            className="nl-share"
             href="mailto:?subject=ShipAtoms%20Field%20Notes&body=https%3A%2F%2Fshipatoms.com%2F%23newsletter"
           >
             Share Field Notes

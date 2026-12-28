@@ -11,7 +11,7 @@ import {
   outbox,
 } from "@/lib/newsletter/transport.mjs";
 import { allowed, bounded, verified } from "@/lib/newsletter/http";
-import { mail } from "@/lib/newsletter/mail.mjs";
+import { confirmationMail } from "@/lib/newsletter/mail.mjs";
 const reply = (status: number, message: string) =>
   Response.json({ message }, { status });
 const accepted = () =>
@@ -99,20 +99,9 @@ export async function POST(req: Request) {
     const message = {
       from: from || "Field Notes <notes@example.com>",
       to: email,
-      ...mail(
-        "Confirm your email",
-        "Your project index is one click away.",
-        "You asked for ShipAtoms Field Notes. Each week we look at what happens between an AI sketch and working hardware, from PCB layout to the first printed enclosure.",
-        [
-          [
-            "DOUBLE OPT-IN",
-            "Confirm my email",
-            url + "confirm?token=" + confirm,
-            "This link lasts 48 hours. If you didn't sign up, ignore this email.",
-          ],
-        ],
+      ...confirmationMail(
+        url + "confirm?token=" + confirm,
         url + "unsubscribe?token=" + unsubscribe,
-        { confirmation: true },
       ),
     };
     try {
