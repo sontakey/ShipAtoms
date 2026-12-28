@@ -112,10 +112,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        {/* Leave intermediate weights to CSS so the scene and guide text
-            don't wait behind four high-priority font requests. */}
-        <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/switzer-500.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {/* On narrow screens prioritize body and heading text. On desktop,
+            start heavier weights before the larger banner images arrive. */}
+        {[400, 500, 600, 700].map((weight) => (
+          <link
+            key={weight}
+            rel="preload"
+            href={`/fonts/switzer-${weight}.woff2`}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+            media={weight >= 600 ? "(min-width: 901px)" : undefined}
+          />
+        ))}
         <meta name="theme-color" content="#f8faf8" suppressHydrationWarning />
         <meta name="color-scheme" content="light" suppressHydrationWarning />
         <script
