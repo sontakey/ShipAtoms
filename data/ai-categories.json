@@ -265,7 +265,7 @@
       "track": "Speech",
       "platform": "Raspberry Pi",
       "summary": "Transcribe recorded speech on a Pi or laptop CPU. Larger models can lag behind live audio.",
-      "start": "Time a ten-second WAV with the tiny model and count missed words.",
+      "start": "Record ten seconds of speech with a fan running. Transcribe the same WAV with tiny and base on the Pi. Compare missed words and elapsed time.",
       "license": "MIT",
       "licenseUrl": "https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE",
       "maturity": "Active",
@@ -499,7 +499,7 @@
       "track": "Display",
       "platform": "Even G1",
       "summary": "A phone talks to both G1 displays over Bluetooth. The demo limits each voice recording to 30 seconds.",
-      "start": "Send two short pages of text and test manual paging before enabling the microphone.",
+      "start": "Send numbered lines to the G1. Cover each lens in turn and check that both displays advance to the same page after reconnecting.",
       "license": "BSD-2-Clause",
       "licenseUrl": "https://github.com/even-realities/EvenDemoApp/blob/main/LICENSE",
       "maturity": "Active",
@@ -2628,6 +2628,272 @@
       "relatedRepos": [
         "aceinnolab/Inkycal",
         "joukos/PaperTTY"
+      ]
+    }
+  ],
+  "open-biosignal-ai": [
+    {
+      "repo": "OpenBCI/OpenBCI_GUI",
+      "name": "OpenBCI GUI",
+      "track": "EEG",
+      "platform": "Cyton or Ganglion",
+      "summary": "View live channels and spectra on a laptop, or use the built-in simulator without a board. Synthetic data cannot reveal poor electrode contact.",
+      "start": "Start a Synthetic session. Pick a channel, count cycles in one second and find the matching peak in the FFT panel.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/OpenBCI/OpenBCI_GUI/blob/master/LICENSE",
+      "maturity": "Production",
+      "beginner": true,
+      "stars": 994,
+      "updated": "2026-04-10",
+      "links": [
+        "/collections/open-wearables"
+      ],
+      "image": "/ai-categories/bio-0.webp",
+      "imageAlt": "OpenBCI GUI logo",
+      "imageSource": "https://raw.githubusercontent.com/OpenBCI/OpenBCI_GUI/HEAD/GUI.jpg",
+      "relatedRepos": [
+        "brainflow-dev/brainflow",
+        "OpenBCI/OpenBCI_Cyton_Library",
+        "OpenBCI/OpenBCI_Ganglion_Library"
+      ]
+    },
+    {
+      "repo": "brainflow-dev/brainflow",
+      "name": "BrainFlow",
+      "track": "Acquisition",
+      "platform": "Cyton or Ganglion",
+      "summary": "Read multiple boards through one API on a laptop. Channel order and sample rates vary by board, even when the Python calls stay the same.",
+      "start": "Run a Synthetic Board session for five seconds. Query its EEG channel indices and compare the sample count with five times the reported rate.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/brainflow-dev/brainflow/blob/master/LICENSE",
+      "maturity": "Production",
+      "beginner": true,
+      "stars": 1823,
+      "updated": "2026-12-27",
+      "links": [
+        "/collections/tinyml-sensors"
+      ],
+      "image": "/ai-categories/bio-1.webp",
+      "imageAlt": "BrainFlow logo",
+      "imageSource": "https://raw.githubusercontent.com/brainflow-dev/brainflow/HEAD/docs/_static/brainflow_logo.png",
+      "relatedRepos": [
+        "OpenBCI/OpenBCI_GUI",
+        "mne-tools/mne-python"
+      ]
+    },
+    {
+      "repo": "upsidedownlabs/Chords-Arduino-Firmware",
+      "name": "Chords Arduino Firmware",
+      "track": "Acquisition",
+      "platform": "ESP32-S3",
+      "summary": "Digitize the analog output of a BioAmp EXG Pill. The ESP32-S3 sketch samples at 500 Hz, too slow for a full 400 Hz muscle signal. The Pill hardware uses CERN-OHL-S-2.0.",
+      "start": "With no electrodes attached, flash ESP32-S3.ino and check the 230400 baud stream in Chords Python. Count frames over ten seconds.",
+      "license": "GPL-3.0 (firmware)",
+      "licenseUrl": "https://github.com/upsidedownlabs/Chords-Arduino-Firmware/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 32,
+      "updated": "2026-10-15",
+      "links": [
+        "/projects/upsidedownlabs--bioamp-exg-pill",
+        "/products/espressif-esp32-s3-devkitc-1-n8r8"
+      ],
+      "image": "/ai-categories/bio-2.webp",
+      "imageAlt": "Compatible BioAmp EXG Pill boards from Upside Down Labs",
+      "imageSource": "https://raw.githubusercontent.com/upsidedownlabs/BioAmp-EXG-Pill/HEAD/docs/images/Board/bioamp-exg-pill-matte-black-front.jpg",
+      "relatedRepos": [
+        "upsidedownlabs/Chords-Python"
+      ]
+    },
+    {
+      "repo": "upsidedownlabs/Chords-Python",
+      "name": "Chords Python",
+      "track": "Acquisition",
+      "platform": "ESP32-S3",
+      "summary": "Plot BioAmp channels on a laptop and save a CSV with a sample counter. A smooth plot can hide missing packets.",
+      "start": "Record a minute of bench data from Chords firmware without electrodes. Find counter jumps in the CSV, allowing for rollover.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/upsidedownlabs/Chords-Python/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 59,
+      "updated": "2026-10-15",
+      "links": [
+        "/projects/upsidedownlabs--bioamp-exg-pill",
+        "/products/espressif-esp32-s3-devkitc-1-n8r8"
+      ],
+      "image": "/ai-categories/bio-3.webp",
+      "imageAlt": "Chords Python interface",
+      "imageSource": "https://raw.githubusercontent.com/upsidedownlabs/Chords-Python/HEAD/chordspy/media/Interface.png",
+      "relatedRepos": [
+        "upsidedownlabs/Chords-Arduino-Firmware",
+        "mne-tools/mne-lsl"
+      ]
+    },
+    {
+      "repo": "Alishah2046/MyoWare-Gesture-FPGA",
+      "name": "MyoWare Gesture",
+      "track": "EMG",
+      "platform": "ESP32 + Ultra96-V2",
+      "summary": "Two MyoWare 2.0 sensors feed an ESP32 and an Ultra96-V2 classifier. It recognizes rest, open and close from sustained poses. Brief transitions are a separate test.",
+      "start": "Leave motors disconnected. Compare the supplied full and quantized models on identical held-out windows. Count rest windows classified as close.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Alishah2046/MyoWare-Gesture-FPGA/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 0,
+      "updated": "2026-09-07",
+      "links": [
+        "/collections/tinyml-sensors",
+        "/physical-ai"
+      ],
+      "image": "/ai-categories/bio-4.webp",
+      "imageAlt": "Project hand and actuator assembly",
+      "imageSource": "https://raw.githubusercontent.com/Alishah2046/MyoWare-Gesture-FPGA/HEAD/docs/images/hardware.jpg",
+      "relatedRepos": [
+        "upsidedownlabs/Chords-Arduino-Firmware"
+      ]
+    },
+    {
+      "repo": "OpenBCI/OpenBCI_Cyton_Library",
+      "name": "Cyton firmware",
+      "track": "EEG",
+      "platform": "PIC32",
+      "summary": "Eight channels share a 250 Hz stream on the standard Cyton. Adding a Daisy changes the per-channel rate.",
+      "start": "Compile BoardWithAccel for the OpenBCI 32-bit target. On a battery-powered board with no leads, tilt one axis and inspect the accelerometer trace.",
+      "license": "MIT firmware, CC-BY-SA-4.0 hardware",
+      "licenseUrl": "https://github.com/OpenBCI/OpenBCI_Cyton_Library/blob/master/LICENSE.md",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 130,
+      "updated": "2025-07-28",
+      "links": [
+        "/collections/open-wearables"
+      ],
+      "image": "/ai-categories/bio-5.webp",
+      "imageAlt": "Cyton headband pin connections",
+      "imageSource": "https://raw.githubusercontent.com/OpenBCI/Docs/HEAD/assets/headband-images/Cyton_Headband_Pins.JPG",
+      "relatedRepos": [
+        "OpenBCI/OpenBCI_GUI",
+        "brainflow-dev/brainflow"
+      ]
+    },
+    {
+      "repo": "OpenBCI/OpenBCI_Ganglion_Library",
+      "name": "Ganglion firmware",
+      "track": "EEG",
+      "platform": "Ganglion",
+      "summary": "Four channels travel over Bluetooth. Receiver support depends on the host and Bluetooth adapter.",
+      "start": "Build DefaultGanglion and compare it with GanglionNoWifi. With no electrodes, check that the GUI discovers the battery-powered board before recording.",
+      "license": "MIT firmware, CC-BY-SA-4.0 hardware",
+      "licenseUrl": "https://github.com/OpenBCI/OpenBCI_Ganglion_Library/blob/master/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 32,
+      "updated": "2026-01-22",
+      "links": [
+        "/collections/open-wearables"
+      ],
+      "image": "/ai-categories/bio-6.webp",
+      "imageAlt": "OpenBCI Ganglion board",
+      "imageSource": "https://raw.githubusercontent.com/OpenBCI/Docs/HEAD/assets/headband-images/Ganglion.JPG",
+      "relatedRepos": [
+        "OpenBCI/OpenBCI_GUI",
+        "brainflow-dev/brainflow"
+      ]
+    },
+    {
+      "repo": "ProtoCentral/protocentral_max30003",
+      "name": "ProtoCentral MAX30003",
+      "track": "ECG",
+      "platform": "Arduino",
+      "summary": "An SPI breakout and Arduino library capture a single electrical heart trace and beat intervals. A missed beat can double an interval.",
+      "start": "Use a bench ECG simulator without a person attached. Run 02-ecg-plotter at 60 beats per minute and compare peak spacing with 03-hr-rtor.",
+      "license": "MIT software, CERN-OHL-P-2.0 hardware",
+      "licenseUrl": "https://github.com/ProtoCentral/protocentral_max30003/blob/master/LICENSE.md",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 52,
+      "updated": "2025-09-12",
+      "links": [
+        "/collections/open-wearables"
+      ],
+      "image": "/card-media/bio-max30003.webp",
+      "imageAlt": "ProtoCentral MAX30003 breakout",
+      "imageSource": "https://raw.githubusercontent.com/ProtoCentral/protocentral_max30003/HEAD/assets/max30003_brk.jpg",
+      "relatedRepos": [
+        "sparkfun/SparkFun_MAX3010x_Sensor_Library"
+      ]
+    },
+    {
+      "repo": "sparkfun/SparkFun_MAX3010x_Sensor_Library",
+      "name": "SparkFun MAX3010x",
+      "track": "PPG",
+      "platform": "Arduino",
+      "summary": "This 2024 Arduino reference reads reflected light from a MAX30105 breakout. Motion and ambient light can swamp the pulse waveform.",
+      "start": "Run Example1_Basic_Readings over I2C. Compare red and infrared counts with the sensor covered and uncovered before trying Example4_HeartBeat_Plotter.",
+      "license": "MIT code, CC-BY-SA-4.0 SparkFun hardware",
+      "licenseUrl": "https://github.com/sparkfun/SparkFun_MAX3010x_Sensor_Library/blob/master/LICENSE.md",
+      "maturity": "Experimental",
+      "beginner": true,
+      "stars": 292,
+      "updated": "2024-08-14",
+      "links": [
+        "/collections/open-wearables"
+      ],
+      "image": "/ai-categories/bio-8.webp",
+      "imageAlt": "SparkFun MAX30105 optical sensor breakout",
+      "imageSource": "https://cdn.sparkfun.com/assets/parts/1/1/8/7/4/14045-02.jpg",
+      "relatedRepos": [
+        "ProtoCentral/protocentral_max30003"
+      ]
+    },
+    {
+      "repo": "mne-tools/mne-python",
+      "name": "MNE-Python",
+      "track": "EEG",
+      "platform": "Laptop",
+      "summary": "Analyze an exported Cyton recording on a laptop. RawArray expects EEG values in volts, so importing microvolts directly distorts every amplitude.",
+      "start": "Scale BrainFlow EEG samples by 1e-6, create a RawArray with the board rate and compare the spectrum before and after a 40 Hz low-pass filter.",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "https://github.com/mne-tools/mne-python/blob/main/LICENSE.txt",
+      "maturity": "Production",
+      "beginner": false,
+      "stars": 3657,
+      "updated": "2026-12-28",
+      "links": [
+        "/collections/open-wearables"
+      ],
+      "image": "/ai-categories/bio-9.webp",
+      "imageAlt": "MNE analysis logo",
+      "imageSource": "https://raw.githubusercontent.com/mne-tools/mne-python/HEAD/doc/_static/mne_logo.svg",
+      "relatedRepos": [
+        "brainflow-dev/brainflow",
+        "mne-tools/mne-lsl"
+      ]
+    },
+    {
+      "repo": "mne-tools/mne-lsl",
+      "name": "MNE-LSL",
+      "track": "Streaming",
+      "platform": "Laptop",
+      "summary": "Replay EEG or subscribe to a Chords Lab Streaming Layer outlet on a laptop. Network timestamps alone cannot establish when a physical stimulus appeared.",
+      "start": "Replay a saved FIF recording with PlayerLSL. Connect StreamLSL and compare successive timestamp gaps against the nominal sample period.",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "https://github.com/mne-tools/mne-lsl/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 95,
+      "updated": "2026-12-22",
+      "links": [
+        "/projects/upsidedownlabs--bioamp-exg-pill"
+      ],
+      "image": "/ai-categories/bio-10.webp",
+      "imageAlt": "MNE-LSL logo",
+      "imageSource": "https://raw.githubusercontent.com/mne-tools/mne-lsl/HEAD/doc/_static/logos/logo-no-mne.svg",
+      "relatedRepos": [
+        "upsidedownlabs/Chords-Python",
+        "mne-tools/mne-python"
       ]
     }
   ]

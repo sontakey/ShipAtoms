@@ -3,6 +3,7 @@ import { hubs } from "@/lib/filters";
 import { SectionNav } from "./PageKit";
 
 const shortNames: Record<string, string> = {
+  "open-biosignal-ai": "Biosignals",
   "ai-eink-gadgets": "E-ink gadgets",
   "ai-lab-instruments": "Lab instruments",
   "ai-drones-rovers": "Drones & rovers",
@@ -26,6 +27,8 @@ export function CollectionNav({
 }) {
   const order = Object.keys(shortNames);
   function rank(slug: string) {
+    if (current === "open-biosignal-ai" && slug === "open-wearables") return -2;
+    if (current === "open-biosignal-ai" && slug === "tinyml-sensors") return -1;
     if (slug === current) return Infinity;
     const index = order.indexOf(slug);
     return index < 0 ? order.length : index;

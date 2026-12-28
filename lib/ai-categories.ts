@@ -56,6 +56,28 @@ export const aiCategories = [
     ],
   },
   {
+    slug: "open-biosignal-ai",
+    name: "Open-Source BCI, EMG & Biosignal AI Hardware",
+    summary: "Start here with a simulated EEG in OpenBCI GUI. Learn to spot noise before you train a muscle gesture classifier. Electrodes on skin? Battery only, never mains. These builds are not medical devices.",
+    firstBuild: "Find a signal in OpenBCI GUI",
+    steps: [
+      "Choose Synthetic in OpenBCI GUI and start streaming. Compare a repeating wave in the time plot with its peak in the frequency plot. A brain-computer interface (BCI) needs a reliable signal before it can infer a command.",
+      "Choose your sensor. EEG records scalp voltage, EMG records muscle activity and ECG records heart electrical activity. Optical PPG follows blood volume changes. EDA measures skin conductance. Gel electrodes lower contact impedance. Dry contacts are reusable but can shift with motion.",
+      "Keep this exercise simulated. Whenever electrodes touch a person, use purpose-built, isolated, battery-only hardware with wireless transfer. Never connect to mains, USB, a charger or bench equipment. Battery power alone does not guarantee safety.",
+      "For a 40 Hz EEG band, try 250 samples per second with anti-alias filtering. Raw EMG up to 400 Hz needs more than 800 samples per second. Compare input-referred noise in microvolts RMS over the same bandwidth. Gain amplifies noise too.",
+      "Try BrainFlow for repeatable playback or MyoWare Gesture for classification. Test on a separate session and count false commands at rest before connecting any actuator.",
+    ],
+    related: [
+      ["/collections/open-wearables", "Wearables"],
+      ["/collections/tinyml-sensors", "TinyML"],
+      ["/physical-ai", "Physical AI"],
+      ["/projects/upsidedownlabs--bioamp-exg-pill", "BioAmp EXG Pill"],
+      ["/authors/upsidedownlabs", "Upside Down Labs"],
+      ["/platforms/arduino", "Arduino"],
+      ["/catalog?topic=open-biosignal-ai#atlas", "Project map"],
+    ],
+  },
+  {
     slug: "ai-eink-gadgets",
     name: "AI E-Ink & Ambient Desk Gadgets",
     summary:

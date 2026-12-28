@@ -55,6 +55,7 @@ export default function Hub() {
         <a href="/blueprint">Hardware Blueprint</a>
         <a href="/build-finder">Build Finder</a>
         <a href="/collections/voice-assistants">Voice assistants</a>
+        <a href="/collections/open-biosignal-ai">Biosignals</a>
         <a href="/collections/open-wearables">Wearables</a>
         <a href="/vibe-manufacturing">Vibe manufacturing</a>
       </SectionNav>

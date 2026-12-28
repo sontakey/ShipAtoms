@@ -1,6 +1,7 @@
 const titles: Record<string, string> = {
   "/flash": "ESP32 Web Flasher: Flash ESP32 in Your Browser",
   "/collections/stackchan": "StackChan: M5Stack Projects, Firmware and Builds",
+  "/collections/open-biosignal-ai": "Open-source BCI, EMG and biosignal AI hardware",
   "/collections/ai-eink-gadgets": "AI e-ink displays and ambient desk gadgets",
   "/collections/ai-lab-instruments": "AI lab instruments and automated workbenches",
   "/collections/ai-drones-rovers": "Open-source AI drones and autonomous rovers",

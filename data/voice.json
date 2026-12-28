@@ -6142,8 +6142,8 @@
       "Quectel EC800MCNLE"
     ],
     "processing": "Cloud",
-    "explanation": "The client uses a WebSocket connection to the XiaoZhi platform for conversation.",
-    "license": "Apache (README, version unspecified)",
+    "explanation": "The EC800MCNLE client sends audio to XiaoZhi over WebSocket. Interrupt a spoken reply and time how quickly playback stops on cellular data.",
+    "license": "Apache (both READMEs omit the version and the license file is missing)",
     "archived": false,
     "revision": "afc111a6425b1e25a2b32e243d824da018ad2209",
     "readme": "README.md",

@@ -348,6 +348,7 @@ export default function Atlas({
     primary.add("ai-smart-home");
     primary.add("ai-drones-rovers");
     primary.add("ai-lab-instruments");
+    primary.add("open-biosignal-ai");
     primary.add("ai-eink-gadgets");
     const counts = facetCounts(
       items.filter((p) => p.type.includes("project") && match(p, state, k)),

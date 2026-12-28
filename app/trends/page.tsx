@@ -25,6 +25,7 @@ export default function Page() {
     "ai-hardware-design": "AI hardware design",
     "edge-ai-vision": "Edge AI vision",
     "ai-lab-instruments": "AI lab instruments",
+    "open-biosignal-ai": "Biosignals",
     "ai-eink-gadgets": "E-ink gadgets",
     "ai-drones-rovers": "Drones & rovers",
     "ai-smart-home": "Smart home",
@@ -44,6 +45,7 @@ export default function Page() {
             new Set([
               "pcb-tools",
               "cad",
+              "open-biosignal-ai",
               "open-wearables",
               "voice-assistants",
               "edge-ai-vision",
@@ -54,13 +56,13 @@ export default function Page() {
             ]),
           )
             .filter(
-              (key) => key !== "all" && Object.hasOwn(snapshot.categories, key),
+              (key) => key === "open-biosignal-ai" || (key !== "all" && Object.hasOwn(snapshot.categories, key)),
             )
             .map((key) => {
               const path = paths[key] ?? "/esp32-projects/" + key;
               const name = names[key] ?? index.get(path)?.name;
               return name ? (
-                <a key={key} href={path + "#right-now"}>
+                <a key={key} href={Object.hasOwn(snapshot.categories, key) ? path + "#right-now" : path}>
                   {name}
                 </a>
               ) : null;

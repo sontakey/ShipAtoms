@@ -39,7 +39,12 @@ export default async function Collection({ params }: Props) {
     ? cardMedia("/collections/" + slug) : undefined;
   const category = aiCategories.find(c => c.slug === slug);
   if (category) return <>
-    <Schema path={"/collections/" + slug} />
+    <Schema path={"/collections/" + slug} objects={slug === "open-biosignal-ai" ? [{
+      "@type": "CollectionPage", name: h.name, description: h.summary,
+      mainEntity: { "@type": "ItemList", itemListElement: aiProjects[slug].map((p, i) => ({
+        "@type": "ListItem", position: i + 1, name: p.name, url: "https://github.com/" + p.repo,
+      })) },
+    }] : []} />
     <div className={"wrap unified illustrated " + artwork.category} data-category={slug}>
       <Breadcrumb parent={["/collections", "All collections"]}>{h.name}</Breadcrumb>
       <PageHero art={collectionArt(category.slug)} summary={h.summary}>
