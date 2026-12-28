@@ -707,6 +707,8 @@ main .project-concept {
 .project-concept .scene[data-visible]::before {
   background-position: right center;
   background-size: auto 120%;
+  background-image: image-set(var(--day480) 1x, var(--day960) 2x);
+  filter: var(--scene-tone, contrast(1.08) saturate(1.2));
 }
 .project-concept > span:last-child {
   max-width: 48%;

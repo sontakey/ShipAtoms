@@ -37,6 +37,7 @@ main .copy-action[data-done="true"] svg {
 .copy-label {
   display: inline-grid;
   min-width: min(11ch, 100%);
+  text-align: center;
   overflow-wrap: anywhere;
 }
 .copy-label::before,
@@ -51,7 +52,7 @@ main .copy-action[data-done="true"] svg {
   visibility: hidden;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(main p, main li, footer, .trail, .section-nav, header nav) a[href]:hover {
+  :is(main p, main li, footer, .trail, .section-nav, header nav) a[href]:not(.btn):hover {
     text-decoration-line: underline;
     text-decoration-color: var(--green);
     text-underline-offset: 0.2em;

@@ -71,9 +71,11 @@ export default async function Collection({ params }: Props) {
         </PageHero>
         {slug === "voice-assistants" ? (
           <>
-            <Voice source={voices.map(({ href, repo, name, group, summary, devices, processing, explanation, license, archived }) => ({
-              href, repo, name, group, summary, devices, processing, explanation, license, archived,
-            }))} />
+            <Voice
+              source={voices.map(({ href, repo, name, group, summary, devices, processing, explanation, license, archived }) => ({
+                href, repo, name, group, summary, devices, processing, explanation, license, archived,
+              }))}
+            />
             <details className="blockpad">
               <summary>Complete voice project index ({voices.length})</summary>
               <ul>

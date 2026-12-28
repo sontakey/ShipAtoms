@@ -23,13 +23,11 @@
     var(--tint);
 }
 .art img {
-  width: auto;
-  max-width: 88%;
-  height: auto;
-  max-height: 144px;
+  width: 88%;
+  height: 144px;
   object-fit: contain;
   border-radius: 8px;
-  background: #fff;
+  background: color-mix(in srgb, #f8faf8 92%, transparent);
   box-shadow: 0 5px 16px #143b2620;
 }
 .body {
@@ -75,7 +73,7 @@
     height: 140px;
   }
   .art img {
-    max-height: 118px;
+    height: 118px;
   }
 }
 

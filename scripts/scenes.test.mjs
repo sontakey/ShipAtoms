@@ -19,6 +19,31 @@ try {
       r.request().url().startsWith(baseURL) ? r.continue() : r.abort(),
     );
     await checkPhotos(page);
+    await page.goto("/collections/voice-assistants");
+    const previews = page.locator(".library-panel .project-thumb");
+    assert.equal(await previews.count(), 18);
+    assert(await previews.evaluateAll((nodes) =>
+      nodes.every((el) => el.querySelector("img, .scene") && el.clientHeight >= 100),
+    ));
+    await page.getByRole("searchbox", { name: "Search voice projects" }).fill("dotty-stackchan");
+    await page.locator('.library-panel a[href="/software/brettkinny--dotty-stackchan"]').first().waitFor();
+    await page.goto("/collections/edge-ai-vision");
+    const title = page.locator("h1");
+    assert.match(await title.innerText(), /Edge AI Vision/);
+    assert(await title.evaluate(el => parseFloat(getComputedStyle(el).wordSpacing) > 0));
+    const images = page.locator("#projects article img");
+    assert((await images.count()) > 1);
+    assert(await images.evaluateAll(nodes => nodes.every(img => img.width && img.height)));
+    await page.goto("/collections/open-wearables");
+    const trigger = page.locator(".browse-trigger").first();
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const sheet = page.locator(".browse-sheet[open]");
+    await sheet.waitFor();
+    if (touch) assert.equal(await sheet.evaluate(el => getComputedStyle(el).animationName), "none");
+    await page.keyboard.press("Escape");
+    await sheet.waitFor({ state: "hidden" });
+    assert(await trigger.evaluate(el => el === document.activeElement));
     await page.goto("/build-logs", { waitUntil: "networkidle" });
     const captureLog = async (label, selector) => {
       if (!process.env.SCENE_SHOTS) return;
@@ -263,6 +288,9 @@ try {
     "/",
     "/directory",
     "/authors/adafruit",
+    "/authors/h-rat",
+    "/collections/voice-assistants",
+    "/collections/edge-ai-vision",
     "/projects/1technophile--openmqttgateway",
     "/catalog",
     "/products",

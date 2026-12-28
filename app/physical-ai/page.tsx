@@ -59,7 +59,6 @@ export default function Hub() {
       <SectionHeading>Choose a first experiment</SectionHeading>
       <div className="pa-photos">
         <CardGrid
-          eagerCount={3}
           items={[
             {
               href: "/products/pollen-robotics-reachy-mini",

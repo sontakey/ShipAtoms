@@ -180,11 +180,15 @@ main .page-hero .hero-product {
     height: 80px;
     width: 25%;
   }
+  main .unified.illustrated:has(.browse) .page-hero .hero-identity {
+    padding-right: 34%;
+  }
   main .page-hero:has(.hero-product) .hero-identity {
     padding-right: 29%;
     min-height: 80px;
   }
   main .unified:has(.browse) .page-hero .hero-identity h1 {
     max-width: none;
+    text-wrap: pretty;
   }
 }
