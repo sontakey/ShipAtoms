@@ -1,3 +1,6 @@
+import AiCategoryCollection from "@/components/AiCategoryCollection";
+import aiProjects from "@/data/ai-categories.json";
+import { aiCategories } from "@/lib/ai-categories";
 import styles from "../wearables.module.css";
 import voices from "@/data/voice.json";
 import Voice from "../Voice";
@@ -23,6 +26,15 @@ export async function generateMetadata({ params }: Props) {
 export default async function Collection({ params }: Props) {
   const { slug } = await params,
     h = hubs.find((x) => x.slug === slug)!;
+  const category = aiCategories.find(c => c.slug === slug);
+  if (category) return <>
+    <Schema path={"/collections/" + slug} />
+    <div className="wrap unified">
+      <Breadcrumb parent={["/collections", "All collections"]}>{h.name}</Breadcrumb>
+      <PageHero art="featured-collections" summary={h.summary}>{h.name}</PageHero>
+      <AiCategoryCollection rows={aiProjects[category.slug]} related={category.related} />
+    </div>
+  </>;
   const rows = items.filter((x) => match(x, h.filter));
   if (slug === "x-hardware-discoveries") return <>
     <Schema path={"/collections/" + slug} />

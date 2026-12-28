@@ -1,3 +1,4 @@
+import { aiCategories } from "./ai-categories";
 export const types = {
   project: "Projects",
   hardware: "Hardware",
@@ -49,6 +50,7 @@ export function match(x: Item, s: State, skip?: Key) {
   );
 }
 export const hubs = [
+  ...aiCategories.map(({ slug, name, summary }) => ({ slug, name, summary, guide: summary, filter: { topic: slug, device: undefined } })),
   {
     slug: "x-hardware-discoveries",
     name: "Hardware discoveries from X",

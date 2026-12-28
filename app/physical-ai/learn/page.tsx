@@ -1,3 +1,5 @@
+import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
+import { PathPicker } from "./PathPicker";
 import { base, pageInfo } from "@/lib";
 import { hub, learn, physicalPages } from "@/lib/physical-ai";
 import { Schema } from "@/components/Schema";
@@ -107,12 +109,15 @@ export default function Learn() {
         art="featured-hero"
         summary={physicalPages[1].summary}
         details={
-          <div className="pa-actions">
-            <a href="#starters" className="btn pa-primary">
-              Choose a starter build <span>↓</span>
-            </a>
-            <a href="#step-1">Start at step one</a>
-          </div>
+          <>
+            <div className="pa-actions">
+              <a href="#starters" className="btn pa-primary">
+                Choose a starter build <span>↓</span>
+              </a>
+              <a href="#step-1">Start at step one</a>
+            </div>
+            <RobotScene art="learning-hero" />
+          </>
         }
       >
         {physicalPages[1].name}
@@ -126,7 +131,7 @@ export default function Learn() {
         <a href="/build-packs">All build packs</a>
       </SectionNav>
       <SectionHeading id="starters">Pick a first build</SectionHeading>
-      <div className="pa-grid">
+      <PathPicker>
         {paths.map(([name, href, goal, request]) => (
           <article key={name}>
             <h3>
@@ -148,7 +153,8 @@ export default function Learn() {
             />
           </article>
         ))}
-      </div>
+      </PathPicker>
+      <Checklist id="first-build" tasks={steps.map((s) => s[0])} />
       <SectionHeading>From idea to first movement</SectionHeading>
       <ol className="pa-timeline">
         {steps.map(([title, text, prompt, href, label], i) => (
@@ -167,6 +173,7 @@ export default function Learn() {
           </li>
         ))}
       </ol>
+      <KnowledgeCheck phase="test" />
       <SectionHeading id="pack">Microduck build pack</SectionHeading>
       <BuildPack slug="pollen-robotics--microduck" />
       <CardGrid
