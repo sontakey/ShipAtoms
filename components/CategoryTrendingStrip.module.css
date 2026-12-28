@@ -1,133 +1,328 @@
 .strip {
-  margin: 1.2rem 0;
+  margin: 1.4rem 0;
   min-width: 0;
   overflow-wrap: anywhere;
+  scroll-margin-top: 96px;
+  container-type: inline-size;
+  --wash: color-mix(in srgb, var(--green) 5%, var(--void));
 }
 .head,
-.changes {
+.changes,
+.foot,
+.picks small {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.4rem 1rem;
+  gap: 6px 12px;
 }
 .head {
   justify-content: space-between;
-  margin-bottom: 0.6rem;
+  margin-bottom: 14px;
 }
 .strip .head h2 {
-  font-size: 1.2rem;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
+  font-size: clamp(1.28rem, 2.1vw, 1.7rem);
+  letter-spacing: -0.035em;
+  line-height: 1.18;
   margin: 0;
 }
 .head span,
-.strip small,
-.badge {
-  font: 500 0.71rem/1.5 var(--mono);
+.meta,
+.badge,
+.changes a span {
+  font: 500 0.7rem/1.45 var(--mono);
   color: var(--dim);
-}
-.picks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-  gap: 9px;
-}
-.picks a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: linear-gradient(
-    130deg,
-    color-mix(in srgb, var(--green) 6%, transparent),
-    transparent
-  );
-  color: inherit;
-  text-decoration: none;
-  min-width: 0;
-}
-.picks a:is(:hover, :focus-visible) {
-  border-color: var(--green);
-}
-.picks a :global(.project-thumb) {
-  width: 74px;
-  flex: none;
-  margin: 0;
-  position: relative;
-  overflow: hidden;
-  border-radius: 9px;
-}
-.picks img {
-  width: 100%;
-  height: 62px;
-  object-fit: contain;
-}
-.picks small {
-  color: var(--green);
-  text-transform: uppercase;
-  letter-spacing: 0.045em;
-}
-.picks strong {
-  display: block;
-  font-size: 1rem;
-}
-.picks div > span,
-.strip details,
-.strip details p {
-  font-size: 0.84rem;
-  line-height: 1.4;
-  color: var(--dim);
-}
-.strip details {
-  margin-top: 0.55rem;
-}
-.strip summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--green);
-  padding: 0.3rem 0.7rem;
-}
-.strip details p {
-  margin: 0.5rem 0;
-  max-width: 85ch;
-}
-.changes {
-  padding: 0.4rem 0;
-}
-.changes a {
-  color: inherit;
-  text-decoration: underline;
 }
 .badge {
   display: inline-block;
   margin-block: 4px;
 }
-@media (max-width: 760px) {
-  .picks {
-    display: flex;
-    overflow: auto;
-    scroll-snap-type: x mandatory;
-    padding: 2px;
-  }
-  .picks a {
-    flex: 0 0 min(88%, 315px);
-    scroll-snap-align: start;
-    padding: 9px;
-  }
-  .strip {
-    margin: 0.85rem 0;
-  }
+.head span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.picks div > .meta {
+.head span:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 12%, transparent);
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+  gap: 12px;
+}
+.strip .picks > a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: clamp(88px, 9cqw, 120px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(125deg, var(--wash), var(--void));
+  box-shadow:
+    inset 0 1px rgb(255 255 255/0.1),
+    0 5px 18px rgb(0 25 16/0.04);
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+.picks > a > :global(.scene) {
+  opacity: 0.13;
+  z-index: -1;
+  mask-image: linear-gradient(120deg, #000, transparent 84%);
+}
+.picks > a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 195px;
+  height: 112px;
+  background: url(/trend-blocks.svg) right top/contain no-repeat;
+  opacity: 0.32;
+  mask-image: linear-gradient(195deg, black 6%, transparent 63%);
+  pointer-events: none;
+}
+.picks small,
+.foot {
+  grid-column: 1/-1;
+}
+.picks small {
+  gap: 8px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font: 600 0.72rem/1.4 var(--mono);
+}
+.arrow {
+  margin-left: auto;
+  color: var(--dim);
+}
+.preview {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.36;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.strip .preview :global(.project-thumb) {
   display: block;
-  font: 400 0.68rem/1.45 var(--mono);
-  margin-top: 0.35rem;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+}
+.strip .preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+.copy strong {
+  display: block;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
+}
+.copy > span,
+.strip .log p {
+  display: block;
+  color: var(--dim);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.foot {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  gap: 4px 12px;
+  align-self: stretch;
+  align-content: end;
+}
+.strip .log {
+  padding: 0 16px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(110deg, var(--wash), transparent);
+}
+.strip .log summary {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: inherit;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  line-height: 1.4;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.96rem;
+  text-transform: none;
+  text-align: left;
+  cursor: pointer;
+}
+.log summary:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: solid var(--green);
+  border-width: 0 1.5px 1.5px 0;
+  margin: 0 5px 4px 12px;
+  flex: none;
+}
+.log details[open] > summary:after,
+.log[open] > summary:after {
+  transform: rotate(225deg);
+  margin-block: 4px 0;
+}
+.strip .log p {
+  margin: 8px 0 12px;
+  max-width: 85ch;
+}
+.changes {
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
 }
 .changes strong {
+  font-size: 0.85rem;
   min-width: 8rem;
 }
+.strip .changes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--void);
+  color: inherit;
+  font-size: 0.84rem;
+  font-weight: 550;
+  text-decoration: none;
+  max-width: 100%;
+}
 .changes a span {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  color: var(--green);
+}
+.strip .log .method {
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.strip .method summary {
+  color: var(--dim);
+  font-size: 0.82rem;
+}
+.strip :is(.picks, .changes) > a:is(:hover, :focus-visible) {
+  border-color: var(--green);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--green) 11%, transparent);
+}
+.strip :is(a, summary):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.strip .log summary:hover,
+.picks a:is(:hover, :focus-visible) .arrow {
+  color: var(--green);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .picks > a::before,
+  .picks > a,
+  .changes > a,
+  .arrow,
+  .preview img,
+  .log summary:after {
+    transition:
+      transform 0.22s ease,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .picks a:is(:hover, :focus-visible)::before {
+    transform: translate(4px, -3px);
+  }
+  .picks a:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+  }
+  .picks a:is(:hover, :focus-visible) .arrow {
+    transform: translate(2px, -2px);
+  }
+  .picks a:is(:hover, :focus-visible) img {
+    transform: scale(1.035);
+  }
+}
+@container (max-width:860px) {
+  .picks {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .strip .picks > a {
+    grid-template-columns: clamp(68px, 20cqw, 98px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 4px 12px;
+    padding: 11px;
+    border-radius: 14px;
+  }
+  .preview {
+    grid-column: 1;
+    grid-row: 1/4;
+    align-self: start;
+    aspect-ratio: 1.1;
+  }
+  .picks small,
+  .copy,
+  .foot {
+    grid-column: 2;
+  }
+  .foot {
+    border: none;
+    padding: 0;
+    gap: 2px 8px;
+  }
+  .copy strong {
+    font-size: 1rem;
+    margin-bottom: 3px;
+  }
+  .copy > span {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .picks small,
+  .meta,
+  .head span {
+    font-size: 0.65rem;
+  }
+  .head {
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .head span {
+    margin-left: 4px;
+  }
+  .changes strong {
+    width: 100%;
+  }
+  .strip .changes a {
+    width: 100%;
+    justify-content: space-between;
+  }
 }

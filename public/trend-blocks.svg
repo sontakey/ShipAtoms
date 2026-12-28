@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 132" fill="none" stroke="#42a77f" stroke-width=".8" stroke-linejoin="round">
+  <defs>
+    <g id="block">
+      <path d="M0 12 21 0l21 12-21 12z" fill="#b1f7d1"/>
+      <path d="M0 12 21 24v24L0 36z" fill="#7ddbb2"/>
+      <path d="M21 24 42 12v24L21 48z" fill="#42ab8c"/>
+    </g>
+  </defs>
+  <path d="M0 48 146 132M0 24 188 132M0 0 230 132M42 0 230 108M84 0 230 84M126 0 230 60M168 0 230 36M0 72 126 0M0 96 168 0M0 120 210 0M21 132 230 12M63 132 230 36M105 132 230 60M147 132 230 84" opacity=".55"/>
+  <use href="#block" x="67" y="-12"/><use href="#block" x="109" y="-12"/>
+  <use href="#block" x="88" y="0"/><use href="#block" x="130" y="0"/>
+  <use href="#block" x="109" y="12"/><use href="#block" x="151" y="12"/>
+  <use href="#block" x="130" y="24"/><use href="#block" x="172" y="24"/>
+  <use href="#block" x="151" y="36"/><use href="#block" x="193" y="36"/>
+  <use href="#block" x="130" y="0"/><use href="#block" x="151" y="-12"/>
+  <use href="#block" x="172" y="0"/><use href="#block" x="193" y="12"/>
+</svg>

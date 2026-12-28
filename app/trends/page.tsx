@@ -1,3 +1,8 @@
+import { SectionNav } from "@/components/PageKit";
+import { hubs } from "@/lib/filters";
+import { index } from "@/lib";
+import snapshot from "@/data/category-trends.json";
+
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { DailyTeaser } from "@/components/DailyTeaser";
 import Feed from "./Feed";
@@ -6,9 +11,62 @@ import Trends from "./Trends";
 import { pageInfo } from "@/lib";
 export const metadata = pageInfo("/trends");
 export default function Page() {
+  const paths: Record<string, string> = {
+    "pcb-tools": "/pcb-tools",
+    cad: "/directory/body",
+    fab: "/directory/fab",
+    "physical-ai": "/physical-ai",
+    "esp32-projects": "/esp32-projects",
+  };
+  for (const h of hubs) paths[h.slug] = "/collections/" + h.slug;
+  const names: Record<string, string> = {
+    ...Object.fromEntries(hubs.map((h) => [h.slug, h.name])),
+    "pcb-tools": "PCB tools",
+    "ai-hardware-design": "AI hardware design",
+    "edge-ai-vision": "Edge AI vision",
+    "ai-lab-instruments": "AI lab instruments",
+    "ai-eink-gadgets": "E-ink gadgets",
+    "ai-drones-rovers": "Drones & rovers",
+    "ai-smart-home": "Smart home",
+    "local-ai-devices": "Local AI",
+    "ai-smart-glasses": "Smart glasses",
+    "open-wearables": "Open wearables",
+    "voice-assistants": "Voice assistants",
+    cad: "CAD & enclosures",
+    fab: "Fabrication",
+  };
+
   return (
     <Hub path="/trends">
-      <CategoryTrendingStrip group="all" expanded />
+      <CategoryTrendingStrip group="all" expanded>
+        <SectionNav label="Browse picks by category">
+          {Array.from(
+            new Set([
+              "pcb-tools",
+              "cad",
+              "open-wearables",
+              "voice-assistants",
+              "edge-ai-vision",
+              "local-ai-devices",
+              "ai-smart-glasses",
+              "ai-hardware-design",
+              ...Object.keys(snapshot.categories),
+            ]),
+          )
+            .filter(
+              (key) => key !== "all" && Object.hasOwn(snapshot.categories, key),
+            )
+            .map((key) => {
+              const path = paths[key] ?? "/esp32-projects/" + key;
+              const name = names[key] ?? index.get(path)?.name;
+              return name ? (
+                <a key={key} href={path + "#right-now"}>
+                  {name}
+                </a>
+              ) : null;
+            })}
+        </SectionNav>
+      </CategoryTrendingStrip>
       <DailyTeaser />
       <Trends />
       <Feed />
