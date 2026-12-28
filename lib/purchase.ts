@@ -1,11 +1,13 @@
 import type { Product } from "./bench";
 import stores from "@/data/stores.json";
 
+export type PurchaseBoard = Pick<Product, "slug" | "brand" | "name" | "officialUrl">;
+
 type Program = {
   manufacturerOnly?: boolean;
   // After approval replace null with a function returning the approved direct
   // store URL for eligible SKUs and null for others. Keep the store origin.
-  affiliate: null | ((product: Product, store: URL) => URL | null);
+  affiliate: null | ((product: PurchaseBoard, store: URL) => URL | null);
 };
 const programs: Record<string, Program> = {
   Waveshare: { manufacturerOnly: true, affiliate: null },
@@ -71,7 +73,7 @@ const exact: Record<string, string> = {
 };
 const storeUrls: Record<string, string> = stores;
 
-export function purchase(p: Product) {
+export function purchase(p: PurchaseBoard, context: "default" | "flash" = "default") {
   const program = programs[p.brand];
   const official = storeUrls[p.slug] ?? p.officialUrl;
   const direct = program?.affiliate?.(p, new URL(official));
@@ -79,7 +81,7 @@ export function purchase(p: Product) {
     ? p.name
     : p.brand + " " + p.name;
   const asin = exact[p.slug];
-  const amazon = program?.manufacturerOnly
+  const amazon = program?.manufacturerOnly && context !== "flash"
     ? null
     : asin
       ? "https://www.amazon.com/dp/" + asin + "?tag=" + tag

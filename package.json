@@ -23,12 +23,15 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs",
-    "verify:integrity": "node scripts/verify-integrity.mjs"
+    "test": "node --import tsx --test scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs",
+    "verify:integrity": "node scripts/verify-integrity.mjs",
+    "flash:sync": "node scripts/sync-flash-hub.mjs",
+    "flash:promote": "node --import tsx scripts/promote-flash.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
+    "esptool-js": "0.8.1",
     "fflate": "^0.8.4",
     "next": "^16.5.3",
     "react": "^19.3.1",
@@ -43,6 +46,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
+    "@types/w3c-web-serial": "^1.0.9",
     "axe-core": "^4.14.1",
     "lighthouse": "^13.9.1",
     "playwright": "^1.66.1",

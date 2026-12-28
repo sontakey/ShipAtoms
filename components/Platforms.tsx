@@ -1,3 +1,4 @@
+import { FlashBanner } from "./FlashBanner";
 import { DemoStrip } from "@/components/DemoStrip";
 import { HardwareThumb } from "@/components/ShellKit";
 import { Purchase } from "@/components/Purchase";
@@ -322,6 +323,7 @@ export function Platforms({ slug }: { slug?: string }) {
           </SectionNav>
         </div>
       </div>
+      {item && <FlashBanner vendor={item.slug} />}
       {item && <DemoStrip platform={item.slug} />}
       {item && guide ? (
         <>

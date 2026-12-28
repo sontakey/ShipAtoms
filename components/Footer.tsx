@@ -36,7 +36,7 @@ const groups = [
       ["Daily five", "/trends/daily"],
       ["ShipAtoms MCP", "/mcp"],
       ["Pinouts & wiring", "/pinouts"],
-      ["Firmware flashers", "/flash"],
+      ["Firmware Hub", "/flash"],
       ["Build packs", "/build-packs"],
       ["Build finder", "/build-finder"],
       ["Hardware blueprint", "/blueprint"],

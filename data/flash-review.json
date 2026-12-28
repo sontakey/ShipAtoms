@@ -1,0 +1,432 @@
+[
+  {
+    "repo": "78/xiaozhi-esp32",
+    "version": "v2.6.1",
+    "url": "https://github.com/78/xiaozhi-esp32/releases/download/v2.6.1/v2.6.1_lilygo-t-cameraplus-s3-v1.2.zip",
+    "size": 2687797,
+    "digest": "sha256:2c57165cd1386cf33149796b1e1e2bf090c8c86608c33165add92e01247e931a",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "78/xiaozhi-esp32",
+    "version": "v2.6.1",
+    "url": "https://github.com/78/xiaozhi-esp32/releases/download/v2.6.1/v2.6.1_lilygo-t-cameraplus-s3.zip",
+    "size": 2685639,
+    "digest": "sha256:7a7b3fad0b2a92fe6cbfe9ca843f97ed0fca260ea140fd0d2cbaa9c26eafb16f",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "aitjcize/esp32-photoframe",
+    "version": "v2.27.0",
+    "url": "https://github.com/aitjcize/esp32-photoframe/releases/download/v2.27.0/esp32-photoframe-m5stack_m5paper_v11.bin",
+    "size": 2184432,
+    "digest": "sha256:eba07dc909587f78a47c94010cc727679e72c9bad97b6dea27c0028e631bf909",
+    "license": "MIT",
+    "sha256": "eba07dc909587f78a47c94010cc727679e72c9bad97b6dea27c0028e631bf909",
+    "status": "review"
+  },
+  {
+    "repo": "aitjcize/esp32-photoframe",
+    "version": "v2.27.0",
+    "url": "https://github.com/aitjcize/esp32-photoframe/releases/download/v2.27.0/esp32-photoframe-seeedstudio_xiao_ee02.bin",
+    "size": 2453600,
+    "digest": "sha256:fdbec3202dc1184051a3b0b335eb69ecac90e8a751b90d6513e2a9aa1f0ea252",
+    "license": "MIT",
+    "sha256": "fdbec3202dc1184051a3b0b335eb69ecac90e8a751b90d6513e2a9aa1f0ea252",
+    "status": "review"
+  },
+  {
+    "repo": "anderain/PaperGraphCalc",
+    "version": "v1.1",
+    "url": "https://github.com/anderain/PaperGraphCalc/releases/download/v1.1/PaperGraphCalc-v1.1.0-PaperS3.bin",
+    "size": 559024,
+    "digest": "sha256:15323a59f7c93c3f78c7be50bb2ee32e6cfc39c9a32b6942615d010899adbd83",
+    "license": "MIT",
+    "sha256": "15323a59f7c93c3f78c7be50bb2ee32e6cfc39c9a32b6942615d010899adbd83",
+    "status": "review"
+  },
+  {
+    "repo": "arendst/Tasmota",
+    "version": "v16.1.0",
+    "url": "https://github.com/arendst/Tasmota/releases/download/v16.1.0/tasmota-4M.bin",
+    "size": 727264,
+    "digest": "sha256:a1a05f9105549186eb0198c834dbaba14c83c6e4aa21a765b72d8bfbee9b86d6",
+    "license": "GPL-3.0",
+    "sha256": "a1a05f9105549186eb0198c834dbaba14c83c6e4aa21a765b72d8bfbee9b86d6",
+    "status": "review"
+  },
+  {
+    "repo": "arendst/Tasmota",
+    "version": "v16.1.0",
+    "url": "https://github.com/arendst/Tasmota/releases/download/v16.1.0/tasmota-AD.bin",
+    "size": 655184,
+    "digest": "sha256:7485220922bb3052e503603bf74cf0e7f46a6c967a3eb25d2d5fb556eaceb2ac",
+    "license": "GPL-3.0",
+    "sha256": "7485220922bb3052e503603bf74cf0e7f46a6c967a3eb25d2d5fb556eaceb2ac",
+    "status": "review"
+  },
+  {
+    "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+    "version": "v3.12.1",
+    "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/manifest-waveshare-7b.json",
+    "size": 932,
+    "digest": "sha256:8e9d765678635bf99460cc8de8af14b2cd8b3d8331cd0e11782473abe7f25901",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+    "version": "v3.12.1",
+    "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/tab5-demo-web.zip",
+    "size": 1362076,
+    "digest": "sha256:097ddd973f91c3d34cec68b56a5482e15fbc975116399740afc08f91252ada9d",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "bmorcelli/Launcher",
+    "version": "3.1.0",
+    "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-headless-xiao-esp32c5-8mb.bin",
+    "size": 1194960,
+    "digest": "sha256:2668792bbd8c6c7bc374eae425ef1cc23e0e79a2b281d19e1b90e95b306fe43e",
+    "license": "MIT",
+    "sha256": "2668792bbd8c6c7bc374eae425ef1cc23e0e79a2b281d19e1b90e95b306fe43e",
+    "status": "review"
+  },
+  {
+    "repo": "bmorcelli/Launcher",
+    "version": "3.1.0",
+    "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-headless-xiao-esp32s3-16mb.bin",
+    "size": 1054464,
+    "digest": "sha256:6d2f5c6a04a26b4eb4a9a02ef93b3dc5ec43cb06bb3ab67e3352449c3e6f0188",
+    "license": "MIT",
+    "sha256": "6d2f5c6a04a26b4eb4a9a02ef93b3dc5ec43cb06bb3ab67e3352449c3e6f0188",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/geoquake",
+    "version": "v1.0.4",
+    "url": "https://github.com/BulutSolutions/geoquake/releases/download/v1.0.4/bootloader.bin",
+    "size": 14032,
+    "digest": "sha256:1033730a6df733f53a7a347353c1c5450547f76e98e0746da633079310a563b9",
+    "license": "MIT",
+    "sha256": "1033730a6df733f53a7a347353c1c5450547f76e98e0746da633079310a563b9",
+    "status": "review"
+  },
+  {
+    "repo": "BulutSolutions/geoquake",
+    "version": "v1.0.4",
+    "url": "https://github.com/BulutSolutions/geoquake/releases/download/v1.0.4/firmware.bin",
+    "size": 2792720,
+    "digest": "sha256:660dff95e96467c4e354cb6a29a686ad2c0ed365f55e251750ec7e0e668a9468",
+    "license": "MIT",
+    "sha256": "660dff95e96467c4e354cb6a29a686ad2c0ed365f55e251750ec7e0e668a9468",
+    "status": "review"
+  },
+  {
+    "repo": "CCATRIX/CCXBot",
+    "version": "v0.2.1",
+    "url": "https://github.com/CCATRIX/CCXBot/releases/download/v0.2.1/ccxbot-v0.2.1.zip",
+    "size": 1267440,
+    "digest": "sha256:43716dfedd9e396e8533b5f9f20a0afa1a6262773ccfe4c546d0806c41e7d5c5",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "charliejgallo/ESP32S3_AmoledOS",
+    "version": "v0.26.0",
+    "url": "https://github.com/charliejgallo/ESP32S3_AmoledOS/releases/download/v0.26.0/amoledos-firmware-files.zip",
+    "size": 2551366,
+    "digest": "sha256:fc056e985ee040aee2afbd785c8ac79d3d663cbb746b7e31456ee56ac0552ef5",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "electricalgorithm/zephyr-watch",
+    "version": "0.1.0",
+    "url": "https://github.com/electricalgorithm/zephyr-watch/releases/download/0.1.0/zephyr-watch_001.bin",
+    "size": 759328,
+    "digest": "sha256:5c5a6d99023993cf95336ea27623cd045967978bab8fc08bfeaef43d95a7bde4",
+    "license": "GPL-3.0",
+    "sha256": "5c5a6d99023993cf95336ea27623cd045967978bab8fc08bfeaef43d95a7bde4",
+    "status": "review"
+  },
+  {
+    "repo": "eMUQI/TermTank",
+    "version": "v1.1.0",
+    "url": "https://github.com/eMUQI/TermTank/releases/download/v1.1.0/termtank_v1.1.0_release.zip",
+    "size": 7924461,
+    "digest": "sha256:c1f250f03ac0ebb439ab91616c8667631f1affdd194f8c6cf6c121646549a21b",
+    "license": "Apache-2.0",
+    "status": "review"
+  },
+  {
+    "repo": "esphome/bluetooth-proxies",
+    "version": "26.10.1",
+    "url": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/lilygo-t-eth-poe-esp32.factory.bin",
+    "size": 1088384,
+    "digest": "sha256:c11c3b3dc5a927eafc06cbaac91782dae2dd4271ebb463874675ddad7e88e543",
+    "license": "Apache-2.0",
+    "sha256": "c11c3b3dc5a927eafc06cbaac91782dae2dd4271ebb463874675ddad7e88e543",
+    "status": "review"
+  },
+  {
+    "repo": "esphome/bluetooth-proxies",
+    "version": "26.10.1",
+    "url": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/lilygo-t-eth-poe.manifest.json",
+    "size": 1152,
+    "digest": "sha256:3faff290f296cf9d9cbcbe852bb3c7766df394d733cefdda21f03e25c873d7eb",
+    "license": "Apache-2.0",
+    "status": "review"
+  },
+  {
+    "repo": "esphome/wake-word-voice-assistants",
+    "version": "26.6.1",
+    "url": "https://github.com/esphome/wake-word-voice-assistants/releases/download/26.6.1/m5stack-atom-echo.manifest.json",
+    "size": 4630,
+    "digest": "sha256:3cd0a2012dd172c4eedef35ad495303395ff9e806df80fbe5f21ef3b41403395",
+    "license": "Apache-2.0",
+    "status": "review"
+  },
+  {
+    "repo": "espkvm/espkvm",
+    "version": "v.0.99.4",
+    "url": "https://github.com/espkvm/espkvm/releases/download/v.0.99.4/espkvm-v.0.99.4-firebeetle2-p4-full-flash.zip",
+    "size": 1899673,
+    "digest": "sha256:a49297c7cb93814e6b423b8bd9eba31a99ed5795b8622ec702779e4818d34069",
+    "license": "Apache-2.0",
+    "status": "review"
+  },
+  {
+    "repo": "espkvm/espkvm",
+    "version": "v.0.99.4",
+    "url": "https://github.com/espkvm/espkvm/releases/download/v.0.99.4/espkvm-v.0.99.4-firebeetle2-p4-merged.bin",
+    "size": 3135088,
+    "digest": "sha256:b47db8fd3be19660f80774c050c615580ec51499eeeefeb55fbc47dbaeaa3f6d",
+    "license": "Apache-2.0",
+    "sha256": "b47db8fd3be19660f80774c050c615580ec51499eeeefeb55fbc47dbaeaa3f6d",
+    "status": "review"
+  },
+  {
+    "repo": "fvalladaresg1975/navi-moto-firmware",
+    "version": "v2.8",
+    "url": "https://github.com/fvalladaresg1975/navi-moto-firmware/releases/download/v2.8/NaviMoto-firmware-v2.8-1.75-USB.zip",
+    "size": 1387841,
+    "digest": "sha256:b234cf8fd51d2e38db42f05f1a1cd98dd0535368baa8f31f3890a7c86a950408",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "fvalladaresg1975/navi-moto-firmware",
+    "version": "v2.8",
+    "url": "https://github.com/fvalladaresg1975/navi-moto-firmware/releases/download/v2.8/NaviMoto-firmware-v2.8-1.75.bin",
+    "size": 3677808,
+    "digest": "sha256:35f908ebcded17a330b10d7c0ed36447eba413f728516e647aaeafad4473f361",
+    "license": "MIT",
+    "sha256": "35f908ebcded17a330b10d7c0ed36447eba413f728516e647aaeafad4473f361",
+    "status": "review"
+  },
+  {
+    "repo": "HASwitchPlate/openHASP",
+    "version": "0.7.0-rc13",
+    "url": "https://github.com/HASwitchPlate/openHASP/releases/download/0.7.0-rc13/lilygo-ttgo.zip",
+    "size": 8380824,
+    "digest": null,
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "HASwitchPlate/openHASP",
+    "version": "0.7.0-rc13",
+    "url": "https://github.com/HASwitchPlate/openHASP/releases/download/0.7.0-rc13/m5stack.zip",
+    "size": 2371474,
+    "digest": null,
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "IacoT1/CoperniTherm",
+    "version": "v1.20.0",
+    "url": "https://github.com/IacoT1/CoperniTherm/releases/download/v1.20.0/CoperniTherm_M5Stack-AtomS3-Lite_v1.20.0_FIRST-INSTALL.bin",
+    "size": 1777088,
+    "digest": "sha256:ff58c09274a234b95cae843e8b2416e5cb6eb56e91b868dfc80c15a93e025e72",
+    "license": "GPL-3.0",
+    "sha256": "ff58c09274a234b95cae843e8b2416e5cb6eb56e91b868dfc80c15a93e025e72",
+    "status": "review"
+  },
+  {
+    "repo": "jackerjay/fovea-adv-firmware",
+    "version": "v0.4.14",
+    "url": "https://github.com/jackerjay/fovea-adv-firmware/releases/download/v0.4.14/Fovea-ADV-0.4.14.zip",
+    "size": 1386593,
+    "digest": "sha256:5dc8c6bbad66bc7dbb0ae2458db773bd65ee075dfcf981cab50f55d2cebc8cf3",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "m5stack/uiflow-micropython",
+    "version": "2.5.6",
+    "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32-4mb-stickc-v2.5.6-20261218.bin",
+    "size": 4186112,
+    "digest": "sha256:00038a291c3dfebff3a2b149be69da519284f7786276e06217ffc8a816aa1194",
+    "license": "MIT",
+    "sha256": "00038a291c3dfebff3a2b149be69da519284f7786276e06217ffc8a816aa1194",
+    "status": "review"
+  },
+  {
+    "repo": "m5stack/uiflow-micropython",
+    "version": "2.5.6",
+    "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32-4mb-stickcplus-v2.5.6-20261218.bin",
+    "size": 4186112,
+    "digest": "sha256:a5a2c9912ace856801498ff02b84b83d258cb21981d03da8a7ce32d770c0f978",
+    "license": "MIT",
+    "sha256": "a5a2c9912ace856801498ff02b84b83d258cb21981d03da8a7ce32d770c0f978",
+    "status": "review"
+  },
+  {
+    "repo": "meshtastic/firmware",
+    "version": "v2.7.26.54e0d8d",
+    "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-esp32c3-2.7.26.54e0d8d.zip",
+    "size": 5170067,
+    "digest": "sha256:5ebb8ac56b539b5bea38534e2179e2a6f4160b77344535f7547413ff53112c0c",
+    "license": "GPL-3.0",
+    "status": "review"
+  },
+  {
+    "repo": "mohoel/home-assistant-voice-display",
+    "version": "v0.7.0",
+    "url": "https://github.com/mohoel/home-assistant-voice-display/releases/download/v0.7.0/lumi-devkit.factory.bin",
+    "size": 1919824,
+    "digest": "sha256:3dfbffcd12496ed72f549970b3753b075cdaf4b66197b466de5889c3d3627857",
+    "license": "MIT",
+    "sha256": "3dfbffcd12496ed72f549970b3753b075cdaf4b66197b466de5889c3d3627857",
+    "status": "review"
+  },
+  {
+    "repo": "mohoel/home-assistant-voice-display",
+    "version": "v0.7.0",
+    "url": "https://github.com/mohoel/home-assistant-voice-display/releases/download/v0.7.0/lumi-headless.factory.bin",
+    "size": 1944784,
+    "digest": "sha256:9d9ae612e338ce8db62989538f4fd9373496c62826a02a6b6a132fd6eb357dd6",
+    "license": "MIT",
+    "sha256": "9d9ae612e338ce8db62989538f4fd9373496c62826a02a6b6a132fd6eb357dd6",
+    "status": "review"
+  },
+  {
+    "repo": "nekosoft/fish-n-chips",
+    "version": "v0.1.5",
+    "url": "https://github.com/nekosoft/fish-n-chips/releases/download/v0.1.5/fish-n-chips-v0.1.5-tdisplay-s3.bin",
+    "size": 1117184,
+    "digest": "sha256:6cdf6da226465ccafd8363f0553a01ba6de768ae64607909abd1bac81f84e505",
+    "license": "GPL-3.0",
+    "sha256": "6cdf6da226465ccafd8363f0553a01ba6de768ae64607909abd1bac81f84e505",
+    "status": "review"
+  },
+  {
+    "repo": "nekosoft/fish-n-chips",
+    "version": "v0.1.5",
+    "url": "https://github.com/nekosoft/fish-n-chips/releases/download/v0.1.5/fish-n-chips-v0.1.5-tdisplay-v1.1.bin",
+    "size": 1111920,
+    "digest": "sha256:3ccf9474ec5d6dabca5e8cd2cc12012f4e0aaaa34341382751aa428debb6945c",
+    "license": "GPL-3.0",
+    "sha256": "3ccf9474ec5d6dabca5e8cd2cc12012f4e0aaaa34341382751aa428debb6945c",
+    "status": "review"
+  },
+  {
+    "repo": "sozden/ESP_Konsol",
+    "version": "v1.0.0",
+    "url": "https://github.com/sozden/ESP_Konsol/releases/download/v1.0.0/esp-konsol-1.0.0-parts.zip",
+    "size": 4926657,
+    "digest": "sha256:72762148dc25da803d5126efd2fbe5cdb6d7c6a2c58bf39f8e1c70259bda0647",
+    "license": "GPL-3.0",
+    "status": "review"
+  },
+  {
+    "repo": "sozden/ESP_Konsol",
+    "version": "v1.0.0",
+    "url": "https://github.com/sozden/ESP_Konsol/releases/download/v1.0.0/esp-konsol-1.0.0.bin",
+    "size": 16769024,
+    "digest": "sha256:58fc5a897ae4cdaffa2c0a47b5ee1cdc3d5e64eb5b866afeccf0ea4552f60cd4",
+    "license": "GPL-3.0",
+    "sha256": "58fc5a897ae4cdaffa2c0a47b5ee1cdc3d5e64eb5b866afeccf0ea4552f60cd4",
+    "status": "review"
+  },
+  {
+    "repo": "stack-chan/stack-chan",
+    "version": "v2.1.0",
+    "url": "https://github.com/stack-chan/stack-chan/releases/download/v2.1.0/stack-chan-firmware-v2.1.0.zip",
+    "size": 10667767,
+    "digest": "sha256:e91c529a86d33555f94f68a14e630b5fa94cea1dbb83c06f6b37586c824239ee",
+    "license": "Apache-2.0",
+    "status": "review"
+  },
+  {
+    "repo": "tasmota/install",
+    "version": "2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e",
+    "url": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/manifests_release.json",
+    "size": 33999,
+    "digest": "sha256:c3ac39f7a5e6e209d26d734b95973a2ee7d2760956d88549cb25333eda4cc099",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "tasmota/install",
+    "version": "2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e",
+    "url": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/release.tasmota-4MB.manifest.json",
+    "size": 2918,
+    "digest": "sha256:2277af32c043998c49b7323c66c96f1427581291fc1b7a4ab4e95185797f18e1",
+    "license": "MIT",
+    "status": "review"
+  },
+  {
+    "repo": "timmmnnn/DabWrong",
+    "version": "v0.5.0",
+    "url": "https://github.com/timmmnnn/DabWrong/releases/download/v0.5.0/dabwrong-atoms3-0.5.0.factory.bin",
+    "size": 1136624,
+    "digest": "sha256:e27e1b6dc859d2422af73ac63eefef3af6b576565e26542534a52d67dcf62d35",
+    "license": "MIT",
+    "sha256": "e27e1b6dc859d2422af73ac63eefef3af6b576565e26542534a52d67dcf62d35",
+    "status": "review"
+  },
+  {
+    "repo": "timmmnnn/DabWrong",
+    "version": "v0.5.0",
+    "url": "https://github.com/timmmnnn/DabWrong/releases/download/v0.5.0/dabwrong-stickc-plus-0.5.0.factory.bin",
+    "size": 1147776,
+    "digest": "sha256:02a8ddc3358aa063c12fa662f3cdb4a9e6d91d872483916df687b45c8d60cba8",
+    "license": "MIT",
+    "sha256": "02a8ddc3358aa063c12fa662f3cdb4a9e6d91d872483916df687b45c8d60cba8",
+    "status": "review"
+  },
+  {
+    "repo": "Waveshare-wulu/desk-buddy",
+    "version": "v1.0.1",
+    "url": "https://github.com/Waveshare-wulu/desk-buddy/releases/download/v1.0.1/desk-buddy-v1.0.1-esp32-s3-touch-amoled-2.16-split.zip",
+    "size": 3245097,
+    "digest": "sha256:aaebfbb1a0a47e5336a4a6a4c5e93155d325ed4ed3c97c2f7187d3bb75b58082",
+    "license": "Apache-2.0",
+    "status": "review"
+  },
+  {
+    "repo": "wled/WLED",
+    "version": "v16.1.0",
+    "url": "https://github.com/wled/WLED/releases/download/v16.1.0/WLED_16.1.0_ESP32-C3-QIO.bin",
+    "size": 1268464,
+    "digest": "sha256:4187813e00d63fd72577ec3045b56fc467972633fd509877681e5fabc1a7c4f3",
+    "license": "EUPL-1.2-or-later",
+    "sha256": "4187813e00d63fd72577ec3045b56fc467972633fd509877681e5fabc1a7c4f3",
+    "status": "review"
+  },
+  {
+    "repo": "wled/WLED",
+    "version": "v16.1.0",
+    "url": "https://github.com/wled/WLED/releases/download/v16.1.0/WLED_16.1.0_ESP32-S3_Waveshare_HUB75.bin",
+    "size": 1253600,
+    "digest": "sha256:60a875feeec233aca157f0b3e5757f70de61556913dcd8c38747d1d0da992ea0",
+    "license": "EUPL-1.2-or-later",
+    "sha256": "60a875feeec233aca157f0b3e5757f70de61556913dcd8c38747d1d0da992ea0",
+    "status": "review"
+  }
+]

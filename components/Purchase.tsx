@@ -1,19 +1,26 @@
-import type { Product } from "@/lib/bench";
+import type { PurchaseBoard } from "@/lib/purchase";
 import { purchase } from "@/lib/purchase";
 
 export function Purchase({
   boards,
+  flashHub = false,
 }: {
-  boards: Product[];
+  boards: PurchaseBoard[];
+  flashHub?: boolean;
 }) {
   if (!boards.length) return null;
-  const rows = boards.map((p) => ({ p, ...purchase(p) }));
+  const rows = boards.map((p) => ({
+    p,
+    ...purchase(p, flashHub ? "flash" : "default"),
+  }));
   const amazon = rows.some((r) => r.amazon);
   const content = (
     <>
       {(amazon || rows.some((r) => r.sponsored)) && (
         <p className="buy-note">
-          ShipAtoms may earn a commission from purchases through these links.
+          {flashHub
+            ? "We may earn commissions."
+            : "ShipAtoms may earn a commission from purchases through these links."}
           {amazon &&
             " As an Amazon Associate I earn from qualifying purchases."}
         </p>
@@ -23,32 +30,47 @@ export function Purchase({
           <strong>{model}</strong>
           <a
             href={store}
+            aria-label={flashHub ? model + " official site" : undefined}
             data-board={p.slug}
             data-merchant={p.brand}
             data-purchase="manufacturer"
             rel={sponsored ? "sponsored noopener" : "noopener"}
           >
-            {p.brand} official site
+            {flashHub ? "Official site" : p.brand + " official site"}
           </a>
           {amazon && (
             <a
               href={amazon}
+              aria-label={
+                flashHub
+                  ? (asin ? "View " : "Search for ") + model + " on Amazon"
+                  : undefined
+              }
               data-board={p.slug}
               data-merchant="Amazon"
               data-purchase={asin ? "amazon_listing" : "amazon_search"}
               rel="sponsored noopener"
             >
-              {asin
-                ? variant
-                  ? "View on Amazon (" + variant + ")"
-                  : "View on Amazon"
-                : "Search Amazon for " + model}
+              {flashHub
+                ? "Amazon"
+                : asin
+                  ? variant
+                    ? "View on Amazon (" + variant + ")"
+                    : "View on Amazon"
+                  : "Search Amazon for " + model}
             </a>
           )}
         </div>
       ))}
     </>
   );
+  if (flashHub)
+    return (
+      <section className="buy-panel hub-buy">
+        <h2>Get this board</h2>
+        {content}
+      </section>
+    );
   return (
     <details className="buy-panel">
       <summary>Hardware sourcing (optional)</summary>

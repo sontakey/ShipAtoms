@@ -1,0 +1,248 @@
+import hub from "@/data/flash-hub.json";
+import { flashBoards, type Board } from "@/lib/flash-boards";
+import { projects, vendors } from "@/lib/flash";
+import { base, index } from "@/lib";
+import { PageHero, SectionNav, Breadcrumb } from "@/components/PageKit";
+import { CardGrid, SectionHeading, Panel } from "@/components/LibraryKit";
+import { ActionLink, HardwareThumb } from "@/components/ShellKit";
+import { Schema } from "@/components/Schema";
+import { Purchase } from "@/components/Purchase";
+import Flash, { CustomFlash, Submit } from "./Flash";
+import "./flash.css";
+
+export function Directory({ board }: { board?: Board }) {
+  const path = board ? "/flash/" + board.slug : "/flash";
+  const info = index.get(path)!;
+  const entries = hub.entries.filter((e) => !board || e.board === board.slug);
+  const count = entries.filter((e) => e.mode === "direct").length;
+  const related: Record<string, string> = {
+    xiao: "78--xiaozhi-esp32",
+    mesh: "meshtastic--firmware",
+    wled: "wled--wled",
+    tas: "arendst--tasmota",
+    stack: "stack-chan--stack-chan",
+    proxy: "esphome--esphome",
+    cp: "adafruit--circuitpython",
+    lily: "xinyuan-lilygo--t-display-s3",
+  };
+  const reading = [...new Set(entries.map((e) => e.project))]
+    .filter((k) => related[k])
+    .map((k) => ({
+      href: "/projects/" + related[k],
+      title: projects[k].name,
+      art: "featured-software",
+    }));
+  if (board?.product)
+    reading.unshift({
+      href: "/products/" + board.product,
+      title: board.name + " specs",
+      art: "devices",
+    });
+  return (
+    <div className="wrap flash-hub">
+      <Schema
+        path={path}
+        objects={[
+          {
+            "@type": "CollectionPage",
+            name: info.name,
+            url: base + path,
+            description: info.summary,
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: (board
+                ? entries.map((e) => ({
+                    name:
+                      projects[e.project].name +
+                      (e.variant ? " " + e.variant : ""),
+                    url: e.url,
+                  }))
+                : flashBoards.map((b) => ({
+                    name: b.name,
+                    url: base + "/flash/" + b.slug,
+                  }))
+              ).map((item, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                ...item,
+              })),
+            },
+          },
+        ]}
+      />
+      <div className="illustrated">
+        <Breadcrumb parent={board ? ["/flash", "Firmware Hub"] : undefined}>
+          {info.name}
+        </Breadcrumb>
+        <PageHero
+          art="featured-software"
+          summary={board ? board.note : info.summary}
+          details={
+            <div className="flash-actions">
+              <ActionLink primary href="#installers">
+                Browse firmware
+              </ActionLink>
+              <CustomFlash />
+              <small>
+                {board ? board.chip : flashBoards.length + " boards"} ·{" "}
+                {count
+                  ? count +
+                    (count === 1 ? " direct install" : " direct installs")
+                  : "Upstream links only"}
+              </small>
+            </div>
+          }
+        >
+          {info.name}
+        </PageHero>
+        <SectionNav label="Firmware resources">
+          {board ? (
+            <a href={"/flash?vendor=" + board.vendor}>
+              All {vendors[board.vendor]}
+            </a>
+          ) : (
+            <a href="#featured-boards">Featured boards</a>
+          )}
+          <a href="#guide">Flashing guide</a>
+          {!board && <a href="#boards">All boards</a>}
+          <a href={board ? "/flash#submit" : "#submit"}>Submit firmware</a>
+          <a href="/build-packs">Build packs</a>
+        </SectionNav>
+      </div>
+      {board && (
+        <div className="board-reference">
+          <a href={board.source}>
+            <img src={board.image} alt={board.name} />
+            <small>Hardware reference · Image source</small>
+          </a>
+          <div>
+            <SectionHeading>
+              {board.brand} / {board.chip}
+            </SectionHeading>
+            <p>
+              Check the model on your PCB. USB detection confirms the chip, but
+              boards with the same chip can use different pins.
+            </p>
+            {board.vendor === "m5stack" && (
+              <ActionLink href="https://docs.m5stack.com/en/download">
+                M5Burner at M5Stack
+              </ActionLink>
+            )}
+            {board.vendor === "waveshare" && (
+              <ActionLink
+                href={"https://hub.waveshare.com/devices/" + board.name}
+              >
+                Factory firmware at WaveHub
+              </ActionLink>
+            )}
+            <Purchase
+              flashHub
+              boards={[{ ...board, slug: board.product ?? board.slug }]}
+            />
+          </div>
+        </div>
+      )}
+      {!board && (
+        <div id="featured-boards">
+          <SectionNav label="Featured boards">
+            {[
+              "m5stack-cardputer",
+              "waveshare-amoled-175",
+              "xiao-esp32s3",
+              "t-deck",
+              "m5stack-tab5",
+              "waveshare-lcd-7",
+            ].map((slug) => {
+              const b = flashBoards.find((item) => item.slug === slug)!;
+              return (
+                <a key={slug} href={"/flash/" + slug}>
+                  <HardwareThumb src={b.image} wide />
+                  {b.name
+                    .replace("ESP32-S3-Touch-", "")
+                    .replace(" IoT Development Kit", "")}
+                </a>
+              );
+            })}
+          </SectionNav>
+        </div>
+      )}
+      <Flash boards={board ? [board] : flashBoards} />
+      <section id="guide">
+        <SectionHeading>Flashing guide</SectionHeading>
+        <div className="flash-guide">
+          <Panel title="01 / Back up">
+            <p>
+              Save settings and a recovery image first. Read the revision on the
+              PCB. Only use unprotected development boards without secure boot
+              or flash encryption.
+            </p>
+          </Panel>
+          <Panel title="02 / Connect">
+            <p>
+              Use a USB-C data cable or the board’s data connector. Charge-only
+              cables cannot carry serial traffic. Close other serial monitors.
+            </p>
+          </Panel>
+          <Panel title="03 / Pair">
+            <p>
+              In desktop Chrome, Edge or Brave, choose Connect board and allow
+              the new serial port. If it stalls, hold BOOT, tap RESET, release
+              BOOT and retry at 115200.
+            </p>
+          </Panel>
+          <Panel title="04 / Write">
+            <p>
+              Check chip, capacity and offsets. Confirm the write and keep USB
+              connected through verification. A full image can replace settings.
+              Press RESET to boot.
+            </p>
+          </Panel>
+        </div>
+      </section>
+      {!board && (
+        <section id="boards">
+          <SectionHeading>Choose a board</SectionHeading>
+          <CardGrid
+            compact
+            items={flashBoards.map((b) => ({
+              href: "/flash/" + b.slug,
+              title: b.name,
+              meta: vendors[b.vendor] + " / " + b.chip,
+              image: b.image,
+            }))}
+          />
+        </section>
+      )}
+      {!board && <Submit />}
+      {!!reading.length && (
+        <section>
+          <SectionHeading>Explore the hardware and code</SectionHeading>
+          <CardGrid compact items={reading} />
+        </section>
+      )}
+      {!board && (
+        <section>
+          <SectionHeading>More installation tools</SectionHeading>
+          <CardGrid
+            compact
+            items={[
+              { title: "ESPHome Web", href: "https://web.esphome.io/" },
+              {
+                title: "Espressif ESPTool JS",
+                href: "https://espressif.github.io/esptool-js/",
+              },
+              {
+                title: "MicroPython downloads",
+                href: "https://micropython.org/download/",
+              },
+              {
+                title: "CircuitPython downloads",
+                href: "https://circuitpython.org/downloads",
+              },
+            ]}
+          />
+        </section>
+      )}
+    </div>
+  );
+}

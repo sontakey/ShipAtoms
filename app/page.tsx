@@ -65,7 +65,7 @@ export default function Home() {
             <a href="/trends">AI hardware trends</a>
             <a href="/mcp">ShipAtoms MCP</a>
             <a href="/pinouts">Pinouts & wiring</a>
-            <a href="/flash">Firmware flashers</a>
+            <a href="/flash">Firmware Hub</a>
           </SectionNav>
         </section>
         <DailyTeaser />

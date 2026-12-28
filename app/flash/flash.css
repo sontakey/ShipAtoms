@@ -1,0 +1,506 @@
+.flash-hub {
+  padding-block: 26px 68px;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.flash-hub p,
+.flash-dialog p {
+  color: var(--dim);
+  line-height: 1.5;
+}
+.flash-hub > section {
+  margin-top: 44px;
+  scroll-margin-top: 100px;
+}
+.flash-hub #installers {
+  margin-top: 12px;
+}
+.flash-hub .flash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 20px;
+}
+.flash-hub small,
+.firmware-credit,
+.firmware-links {
+  font: 12px/1.5 var(--mono);
+  color: var(--dim);
+}
+.flash-hub .filter-chips {
+  margin: 0 0 12px;
+}
+.firmware-grid,
+.flash-guide {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
+}
+.firmware-card,
+.flash-hub #submit,
+.board-reference,
+.flash-dialog {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.firmware-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.firmware-photo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 182px auto;
+  align-items: center;
+  padding: 16px 20px;
+  isolation: isolate;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--green) 14%, transparent),
+      transparent 80%
+    ),
+    color-mix(in srgb, var(--panel) 98%, var(--green));
+}
+.firmware-photo:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+      color-mix(in srgb, var(--green) 28%, transparent) 1px,
+      transparent 1px
+    )
+    0 0/16px 16px;
+  mask-image: linear-gradient(transparent, black 27%, black 70%, transparent);
+}
+.firmware-photo small:last-of-type {
+  justify-self: end;
+  color: var(--green);
+}
+.firmware-photo .resource-photo {
+  grid-column: span 2;
+  grid-row: 2;
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-width: 100%;
+  height: 168px;
+  object-fit: contain;
+  border-radius: 9px;
+  filter: drop-shadow(0 8px 6px #0002);
+}
+main .flash-hub .firmware-photo img.resource-photo {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  filter: drop-shadow(0 7px 5px #0002);
+}
+.firmware-photo strong {
+  grid-column: span 2;
+  font-weight: 500;
+  font-size: 16px;
+}
+.firmware-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+.firmware-body h2,
+.flash-dialog h2 {
+  margin: 0;
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.12;
+}
+.firmware-body p {
+  margin: 0;
+  font-size: 15px;
+}
+.firmware-body code,
+.serial-tool code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.firmware-body .btn {
+  width: 100%;
+  min-height: 44px;
+}
+.firmware-credit {
+  margin-top: auto;
+  padding-block: 6px;
+}
+.firmware-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+.flash-hub
+  :is(.firmware-links, .firmware-credit, .flash-dialog, .board-reference)
+  a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.flash-hub .hub-buy {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.flash-hub .firmware-card .hub-buy {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 20px;
+  margin: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--green) 3%, var(--panel));
+}
+.flash-hub .hub-buy h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.flash-hub .hub-buy .buy-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 0;
+  gap: 8px;
+  font-size: 14px;
+  margin: 0;
+  padding: 0;
+}
+.flash-hub .hub-buy .buy-row a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 8px;
+}
+.flash-hub .hub-buy .buy-row a:hover {
+  border-color: var(--green);
+}
+.flash-hub .hub-buy .buy-row strong {
+  display: none;
+}
+.flash-hub .hub-buy .buy-note {
+  font-size: 12px;
+  margin: 0;
+  order: 2;
+  line-height: 1.4;
+}
+.flash-hub #featured-boards {
+  scroll-margin: 100px 0;
+}
+.flash-hub #featured-boards .section-nav {
+  margin-block: 12px 16px;
+}
+.flash-hub #featured-boards a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  white-space: nowrap;
+}
+.flash-hub #featured-boards .hardware-thumb {
+  width: 52px;
+  height: 42px;
+  background: transparent;
+  object-fit: contain;
+  padding: 0;
+}
+.flash-hub .filter-chips[aria-label="Firmware category"] {
+  gap: 4px;
+}
+.flash-hub .filter-chips[aria-label="Firmware category"] button {
+  font-size: 14px;
+  border-radius: 6px;
+  min-height: 34px;
+  padding: 4px 10px;
+}
+.flash-hub
+  .filter-chips[aria-label="Firmware category"]
+  button[aria-pressed="false"] {
+  background: none;
+  border-color: transparent;
+  color: var(--dim);
+}
+.flash-hub
+  .filter-chips[aria-label="Firmware category"]
+  button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--green) 10%, var(--panel));
+  color: var(--green);
+  border-color: transparent;
+}
+.flash-hub .page-hero .flash-actions .btn:not(.primary) {
+  border-color: var(--line);
+  background: var(--panel);
+  color: inherit;
+}
+.flash-hub .firmware-card .firmware-links {
+  min-height: 18px;
+}
+@media (min-width: 701px) {
+  .flash-hub .firmware-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+  }
+  .flash-hub .firmware-grid {
+    row-gap: 18px;
+  }
+  .flash-hub .firmware-card .hub-buy {
+    height: 100%;
+  }
+}
+.show-builds {
+  display: flex;
+  margin: 24px auto;
+}
+.flash-guide {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.flash-guide .library-panel {
+  margin: 0;
+}
+.flash-guide .section-heading {
+  font-size: 21px;
+}
+.board-reference {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.board-reference img {
+  display: block;
+  max-height: 235px;
+  width: 100%;
+  object-fit: contain;
+  margin: 0 auto 12px;
+}
+.board-reference > a {
+  text-align: center;
+}
+.board-reference .buy-panel {
+  margin: 12px 0 0;
+}
+.board-reference p {
+  margin-block: 12px;
+}
+.flash-dialog {
+  position: fixed;
+  margin: auto;
+  inset: 0;
+  color: inherit;
+  padding: clamp(16px, 3vw, 30px);
+  width: min(610px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.flash-dialog::backdrop {
+  background: #030f0ccc;
+  backdrop-filter: blur(5px);
+}
+.flash-dialog > .flash-actions {
+  justify-content: space-between;
+  margin: 0 0 14px;
+}
+.flash-dialog .btn {
+  min-height: 40px;
+}
+.flash-dialog p,
+.flash-dialog h2 {
+  margin-bottom: 12px;
+}
+.flash-dialog strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.serial-tool {
+  padding-block: 18px;
+  margin-block: 16px;
+  border-block: 1px solid var(--line);
+}
+.flash-hub :is(fieldset, label) {
+  min-width: 0;
+}
+.flash-hub label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.flash-hub
+  :is(input:not([type="search"], [type="checkbox"]), .serial-tool select) {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 0;
+  width: 100%;
+  background: var(--void);
+  font-size: 14px;
+}
+.serial-tool :is(label, details, .seg) {
+  margin-bottom: 14px;
+}
+.serial-tool .seg {
+  display: flex;
+  flex-wrap: wrap;
+}
+.serial-tool summary {
+  cursor: pointer;
+  font: 13px var(--mono);
+}
+.serial-tool .confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.5;
+}
+.serial-tool input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--green);
+}
+.serial-tool input::file-selector-button {
+  cursor: pointer;
+  color: var(--green);
+  margin-right: 10px;
+}
+.flash-dialog button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.serial-tool pre {
+  max-height: 110px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  padding: 10px;
+  background: var(--void);
+  font: 12px/1.5 var(--mono);
+  margin-bottom: 12px;
+}
+.serial-tool progress {
+  width: 80%;
+  accent-color: var(--led);
+}
+.flash-hub #submit {
+  padding: clamp(16px, 3vw, 32px);
+}
+.flash-hub #submit form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.flash-hub #submit form > *:not(label) {
+  grid-column: 1/-1;
+  justify-self: start;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .firmware-photo img {
+    transition: translate 0.22s;
+  }
+  .firmware-photo:hover img {
+    translate: 0 -4px;
+  }
+  .firmware-card:hover {
+    border-color: color-mix(in srgb, var(--green) 40%, var(--line));
+  }
+}
+@media (max-width: 1000px) {
+  .firmware-grid,
+  .flash-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .firmware-grid,
+  .flash-guide,
+  .board-reference,
+  .flash-hub #submit form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flash-hub {
+    padding-top: 14px;
+  }
+  .flash-hub .flash-actions {
+    margin-top: 12px;
+    gap: 8px 12px;
+  }
+  .flash-hub .page-hero .btn {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .flash-hub .page-hero p {
+    font-size: 15px;
+  }
+  .flash-hub .illustrated .hero-identity {
+    min-height: 58px;
+  }
+  .flash-hub #featured-boards .section-nav {
+    margin: 3px 0;
+  }
+  .flash-hub #featured-boards .hardware-thumb {
+    width: 36px;
+    height: 30px;
+  }
+  .flash-hub .page-hero small {
+    display: none;
+    font-size: 11px;
+  }
+  .firmware-photo {
+    grid-template-rows: auto 152px auto;
+    padding: 12px 16px;
+  }
+  .firmware-photo .resource-photo {
+    height: 140px;
+  }
+  .firmware-body {
+    padding: 16px;
+  }
+  .board-reference img {
+    max-height: 150px;
+  }
+  .flash-hub .filter-chips {
+    display: flex;
+    margin-bottom: 6px;
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .flash-hub .filter-chips button {
+    flex: none;
+  }
+}
+@media (max-width: 370px) {
+  .flash-hub .page-hero .btn {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .flash-hub .page-hero .flash-actions {
+    gap: 6px;
+  }
+}

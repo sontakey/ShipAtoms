@@ -7,6 +7,7 @@ import { logPages } from "./build-logs";
 import {issues,issuePath} from "./newsletter/issues";
 import editions from "@/data/daily/editions.json";
 import trendData from "@/data/trends.json";
+import flashHub from "@/data/flash-hub.json";
 import { hardwarePages, softwarePages } from "./bench";
 import { platforms } from "./platforms";
 import research from "@/data/research.json";
@@ -189,10 +190,10 @@ export const pages = [
     section: "hacker-tools",
   },
   {
-    name: "Firmware flashers",
+    name: "Firmware Hub",
     href: "/flash",
     summary:
-      "Find an official installer for your board, check Web Serial support and plan your first build.",
+      "Explore open-source ESP32 firmware by board. Flash a verified release over USB or write your own .bin locally.",
     section: "hacker-tools",
   },
   {
@@ -225,6 +226,12 @@ export const pages = [
     section: "products",
   },
   ...hardwarePages,
+  ...flashHub.boards.map(b => ({
+    name: b.name + " firmware",
+    href: "/flash/" + b.slug,
+    summary: "Find firmware and installation instructions for the " + b.brand + " " + b.name + ". " + b.note,
+    section: "flash",
+  })),
   {
     name: "Software and firmware",
     href: "/software",

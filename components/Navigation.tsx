@@ -6,6 +6,7 @@ import { Command, openSearch } from "./Command";
 const examples: Record<string, string> = {
   microduck: collectionMedia.microduck,
   "collections/open-wearables": collectionMedia["open-wearables"],
+  flash: "/products/m5stack-cardputer.webp",
   products: "/products/m5stack-cardputer-adv.webp",
   platforms: "/platform-photos/uno.webp",
   showcase: "/products/m5stack-stackchan.webp",
@@ -69,6 +70,7 @@ const nav: Record<string, string[][]> = {
     ["Fab estimator", "Compare track and gap rules", "tools/fab-estimator"],
   ],
   Resources: [
+    ["Firmware Hub", "Browse ESP32 builds and flash over USB", "flash"],
     [
       "Daily five",
       "Five AI hardware projects to explore today",

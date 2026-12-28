@@ -274,3 +274,8 @@
   .pf-device > a svg { transition: transform 160ms; }
   .pf-device > a:hover svg { transform: translate(2px, -2px); }
 }
+
+.pf-firmware { min-width: 0; }
+.pf-firmware .section-nav { margin: 16px 0 0; }
+.pf-firmware .section-nav a { display: flex; align-items: center; gap: 10px; color: inherit; }
+.pf-firmware .hardware-thumb { flex: none; width: 44px; height: 40px; object-fit: contain; }

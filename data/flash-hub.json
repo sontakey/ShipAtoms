@@ -1,0 +1,2338 @@
+{
+  "verified": "2026-12-28",
+  "boards": [
+    {
+      "slug": "waveshare-amoled-216",
+      "vendor": "waveshare",
+      "brand": "Waveshare",
+      "name": "ESP32-S3-Touch-AMOLED-2.16",
+      "chip": "ESP32-S3",
+      "note": "Match the square 2.16-inch panel. Back up the original clock and display demo before replacing it.",
+      "image": "/flash/Touch-AMOLED-2.16.webp",
+      "source": "https://static.hub.waveshare.com/upload/catalog/assets/ffe3e03b-9104-4f86-bd28-511f0042afea/product_4_3_1280.webp",
+      "officialUrl": "https://www.waveshare.com/esp32-s3-touch-amoled-2.16.htm"
+    },
+    {
+      "slug": "waveshare-amoled-175",
+      "vendor": "waveshare",
+      "brand": "Waveshare",
+      "name": "ESP32-S3-Touch-AMOLED-1.75",
+      "chip": "ESP32-S3",
+      "note": "Check the suffix on the case. The 1.75C uses a different build.",
+      "product": "waveshare-esp32-s3-touch-amoled-1-75"
+    },
+    {
+      "slug": "waveshare-amoled-206",
+      "vendor": "waveshare",
+      "brand": "Waveshare",
+      "name": "ESP32-S3-Touch-AMOLED-2.06",
+      "chip": "ESP32-S3",
+      "note": "Use the 2.06-inch watch board. Keep the watch on USB power while writing.",
+      "image": "/flash/Touch-AMOLED-2.06.webp",
+      "source": "https://static.hub.waveshare.com/upload/catalog/assets/e011e54f-9672-4714-9154-f18b08db502f/product_4_3_1280.webp",
+      "officialUrl": "https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm"
+    },
+    {
+      "slug": "waveshare-lcd-28",
+      "vendor": "waveshare",
+      "brand": "Waveshare",
+      "name": "ESP32-S3-Touch-LCD-2.8",
+      "chip": "ESP32-S3",
+      "note": "Read the back label first. V1 uses CST328 touch and V2 uses CST3530. Check the touch controller in the serial log.",
+      "product": "waveshare-esp32-s3-touch-lcd-2-8"
+    },
+    {
+      "slug": "waveshare-lcd-7",
+      "vendor": "waveshare",
+      "brand": "Waveshare",
+      "name": "ESP32-S3-Touch-LCD-7",
+      "chip": "ESP32-S3",
+      "note": "Match the original 7-inch RGB panel. The 7C and P4 versions have separate targets. Check the printed revision and flash capacity.",
+      "product": "waveshare-esp32-s3-touch-lcd-7"
+    },
+    {
+      "slug": "waveshare-rlcd-42",
+      "vendor": "waveshare",
+      "brand": "Waveshare",
+      "name": "ESP32-S3-RLCD-4.2",
+      "chip": "ESP32-S3",
+      "note": "Check for the reflective LCD label. The similarly sized e-paper panel needs a different driver.",
+      "image": "/flash/RLCD-4.2.webp",
+      "source": "https://static.hub.waveshare.com/upload/catalog/assets/192aa7c4-9e1a-4503-a99c-7645a69bc89f/product_4_3_1280.webp",
+      "officialUrl": "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm"
+    },
+    {
+      "slug": "m5stack-cardputer",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "name": "Cardputer",
+      "chip": "ESP32-S3",
+      "note": "Check for the original StampS3 Cardputer. ADV owners need the separate ADV image.",
+      "product": "m5stack-cardputer"
+    },
+    {
+      "slug": "m5stack-cardputer-adv",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "name": "Cardputer-Adv",
+      "chip": "ESP32-S3",
+      "note": "Look for ADV on the case before writing. Test the keyboard and audio after the first boot.",
+      "product": "m5stack-cardputer-adv"
+    },
+    {
+      "slug": "m5stack-cores3",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "name": "CoreS3",
+      "chip": "ESP32-S3",
+      "note": "Use the CoreS3 target and check your base. A robot build also needs compatible servos and power.",
+      "product": "m5stack-cores3"
+    },
+    {
+      "slug": "m5stack-atoms3",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "name": "AtomS3",
+      "chip": "ESP32-S3",
+      "note": "Match the small color display. AtomS3 Lite and AtomS3R have different targets.",
+      "product": "m5stack-atoms3"
+    },
+    {
+      "slug": "m5stack-tab5",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "name": "Tab5 IoT Development Kit",
+      "chip": "ESP32-P4",
+      "note": "Use the original ESP32-P4 Tab5 target. Check the board revision and rule out Tab5X before connecting.",
+      "product": "m5stack-tab5-iot-development-kit"
+    },
+    {
+      "slug": "m5stack-sticks3",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "name": "StickS3",
+      "chip": "ESP32-S3",
+      "note": "Check for StickS3 on the case. StickC and StickC Plus use a different processor.",
+      "image": "/flash/sticks3.webp",
+      "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_7f55021f-1a0b-444e-93dd-ae94056c4bb9.webp?v=1770176878",
+      "officialUrl": "https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit"
+    },
+    {
+      "slug": "xiao-esp32s3",
+      "vendor": "seeed-studio",
+      "brand": "Seeed Studio",
+      "name": "XIAO ESP32S3",
+      "chip": "ESP32-S3",
+      "note": "Use the base 8 MB XIAO. Check the expansion board before choosing camera or audio examples.",
+      "product": "seeed-studio-xiao-esp32s3"
+    },
+    {
+      "slug": "xiao-esp32c3",
+      "vendor": "seeed-studio",
+      "brand": "Seeed Studio",
+      "name": "XIAO ESP32C3",
+      "chip": "ESP32-C3",
+      "note": "Verify the C3 marking under the shield. Start with a serial print before wiring a sensor.",
+      "product": "seeed-studio-xiao-esp32c3"
+    },
+    {
+      "slug": "xiao-esp32c6",
+      "vendor": "seeed-studio",
+      "brand": "Seeed Studio",
+      "name": "XIAO ESP32C6",
+      "chip": "ESP32-C6",
+      "note": "Choose a C6 build and check the board pinout before connecting an I2C sensor.",
+      "product": "seeed-studio-xiao-esp32c6"
+    },
+    {
+      "slug": "sensecap-watcher",
+      "vendor": "seeed-studio",
+      "brand": "Seeed Studio",
+      "name": "SenseCAP Watcher",
+      "chip": "ESP32-S3",
+      "note": "Watcher W1-A stores its SenseCraft identity in factory flash. Back up the factory partition using the upstream guide before any change. A full write can permanently break provisioning.",
+      "image": "/flash/watcher.webp",
+      "source": "https://files.seeedstudio.com/wiki/watcher_getting_started/hardware-1.png",
+      "officialUrl": "https://www.seeedstudio.com/SenseCAP-Watcher-W1-A-p-5979.html"
+    },
+    {
+      "slug": "t-display-s3",
+      "vendor": "lilygo",
+      "brand": "LILYGO",
+      "name": "T-Display-S3",
+      "chip": "ESP32-S3",
+      "note": "Look for the standard LCD model. The AMOLED, Pro and touch variants have separate builds.",
+      "product": "lilygo-t-display-s3"
+    },
+    {
+      "slug": "t-display-s3-amoled",
+      "vendor": "lilygo",
+      "brand": "LILYGO",
+      "name": "T-Display-S3 AMOLED",
+      "chip": "ESP32-S3",
+      "note": "Check the AMOLED label and screen size. Use the standard model here and check Plus boards separately.",
+      "product": "lilygo-t-display-s3-amoled"
+    },
+    {
+      "slug": "t-deck",
+      "vendor": "lilygo",
+      "brand": "LILYGO",
+      "name": "T-Deck",
+      "chip": "ESP32-S3",
+      "note": "Use the original T-Deck. Check the radio option and attach the matching antenna before transmitting.",
+      "product": "lilygo-t-deck"
+    },
+    {
+      "slug": "t-watch-s3",
+      "vendor": "lilygo",
+      "brand": "LILYGO",
+      "name": "T-Watch S3",
+      "chip": "ESP32-S3",
+      "note": "Match the S3 watch and check the radio band. Use the charging cable with data pins.",
+      "product": "lilygo-t-watch-s3"
+    },
+    {
+      "slug": "t-beam",
+      "vendor": "lilygo",
+      "brand": "LILYGO",
+      "name": "T-Beam",
+      "chip": "ESP32",
+      "note": "Match the classic ESP32 T-Beam and radio in the installer. S3 Core, Supreme and 1W have separate targets. Attach an antenna first.",
+      "image": "/flash/t-beam.webp",
+      "source": "https://lilygo.cc/cdn/shop/files/Q408-LILYGO-T-Beam_6.jpg?v=1753065307",
+      "officialUrl": "https://lilygo.cc/products/t-beam-v1-1-esp32-lora-module"
+    },
+    {
+      "slug": "generic-esp32",
+      "vendor": "generic",
+      "brand": "Espressif",
+      "name": "ESP32-DevKitC-V4-WROOM-32E",
+      "chip": "ESP32",
+      "note": "Use the pictured DevKit as a reference. Match flash capacity, PSRAM and USB wiring to the module on your bench.",
+      "product": "espressif-esp32-devkitc-v4-wroom-32e"
+    },
+    {
+      "slug": "generic-esp32-s3",
+      "vendor": "generic",
+      "brand": "Espressif",
+      "name": "ESP32-S3-DevKitC-1-N8R8",
+      "chip": "ESP32-S3",
+      "note": "Use the pictured DevKit as a reference. Match flash capacity, PSRAM and USB wiring to the module on your bench.",
+      "product": "espressif-esp32-s3-devkitc-1-n8r8"
+    },
+    {
+      "slug": "generic-esp32-c3",
+      "vendor": "generic",
+      "brand": "Espressif",
+      "name": "ESP32-C3-DevKitM-1-N4",
+      "chip": "ESP32-C3",
+      "note": "Use the pictured DevKit as a reference. Match flash capacity, PSRAM and USB wiring to the module on your bench.",
+      "product": "espressif-esp32-c3-devkitm-1-n4"
+    },
+    {
+      "slug": "generic-esp32-c6",
+      "vendor": "generic",
+      "brand": "Espressif",
+      "name": "ESP32-C6-DevKitC-1-N8",
+      "chip": "ESP32-C6",
+      "note": "Use the pictured DevKit as a reference. Match flash capacity, PSRAM and USB wiring to the module on your bench.",
+      "product": "espressif-esp32-c6-devkitc-1-n8"
+    },
+    {
+      "slug": "waveshare-p4-5",
+      "name": "ESP32-P4-WIFI6-Touch-LCD-5",
+      "brand": "Waveshare",
+      "vendor": "waveshare",
+      "chip": "ESP32-P4",
+      "note": "Match the 5-inch P4 board with 32 MB of flash. Check the module revision before writing.",
+      "image": "/flash/ESP32-P4-WIFI6-Touch-LCD-5.webp",
+      "source": "https://static.hub.waveshare.com/upload/catalog/assets/985e58b8-6aca-4c19-8d69-4c98f0857ca5/product_4_3_1280.webp",
+      "officialUrl": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-5.htm"
+    },
+    {
+      "slug": "waveshare-epaper-397",
+      "name": "ESP32-S3-ePaper-3.97",
+      "brand": "Waveshare",
+      "vendor": "waveshare",
+      "chip": "ESP32-S3",
+      "note": "Match the 3.97-inch e-paper panel with 16 MB flash. A full screen refresh takes time.",
+      "image": "/flash/ESP32-S3-ePaper-3.97.webp",
+      "source": "https://static.hub.waveshare.com/upload/catalog/assets/9b77eae9-0171-4293-95fe-af739e52b30b/product_4_3_1280.webp",
+      "officialUrl": "https://www.waveshare.com/esp32-s3-epaper-3.97.htm"
+    },
+    {
+      "slug": "waveshare-amoled18",
+      "name": "ESP32-S3-Touch-AMOLED-1.8",
+      "brand": "Waveshare",
+      "vendor": "waveshare",
+      "chip": "ESP32-S3",
+      "note": "Check the touch controller. The developer tested V2 with CO5300 and CST820. Check the hardware guide for V1.",
+      "image": "/flash/amoled18.webp",
+      "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
+      "officialUrl": "https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm"
+    },
+    {
+      "slug": "waveshare-photo",
+      "name": "ESP32-S3-PhotoPainter",
+      "brand": "Waveshare",
+      "vendor": "waveshare",
+      "chip": "ESP32-S3",
+      "note": "Use the ESP32-S3 PhotoPainter with the 7.3-inch six-color panel. Save your original frame image first.",
+      "image": "/flash/photo.webp",
+      "source": "https://static.hub.waveshare.com/upload/catalog/assets/9447642c-cc84-4c8b-ad86-fddc2845ff0a/product_4_3_1280.webp",
+      "officialUrl": "https://www.waveshare.com/esp32-s3-photopainter.htm"
+    },
+    {
+      "slug": "waveshare-p4-7b",
+      "name": "ESP32-P4-WIFI6-Touch-LCD-7B",
+      "brand": "Waveshare",
+      "vendor": "waveshare",
+      "chip": "ESP32-P4",
+      "note": "Use the P4 7B with a 1024 by 600 display and 32 MB flash. Check the B suffix and P4 revision.",
+      "image": "/flash/p4-7b.webp",
+      "source": "https://static.hub.waveshare.com/upload/catalog/assets/1541251e-73dd-414e-892e-50ce31489764/product_4_3_1280.webp",
+      "officialUrl": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-7b.htm"
+    },
+    {
+      "slug": "m5stack-papers3",
+      "name": "PaperS3",
+      "brand": "M5Stack",
+      "vendor": "m5stack",
+      "chip": "ESP32-S3",
+      "note": "Check for PaperS3 on the label. The earlier M5Paper uses a classic ESP32.",
+      "image": "/flash/papers3.webp",
+      "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_f79a231a-4df5-4dd0-8970-f03758525853.webp?v=1765436123",
+      "officialUrl": "https://shop.m5stack.com/products/m5papers3-esp32s3-development-kit"
+    },
+    {
+      "slug": "m5stack-core2",
+      "name": "Core2",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "chip": "ESP32",
+      "product": "m5stack-core2",
+      "note": "Select the classic Core2. Check the power controller revision before choosing examples."
+    },
+    {
+      "slug": "m5stack-atoms3r",
+      "name": "AtomS3R",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "chip": "ESP32-S3",
+      "product": "m5stack-atoms3r",
+      "note": "Use the AtomS3R target. Its memory configuration differs from AtomS3."
+    },
+    {
+      "slug": "m5stack-m5stickc-plus2",
+      "name": "M5StickC Plus2",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "chip": "ESP32",
+      "product": "m5stack-m5stickc-plus2",
+      "note": "Match the Plus2 label and 8 MB flash. StickC Plus uses a separate build."
+    },
+    {
+      "slug": "m5stack-m5paper",
+      "name": "M5Paper",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "chip": "ESP32",
+      "product": "m5stack-m5paper",
+      "note": "Use the classic ESP32 model with the 4.7-inch display. Check the hardware revision before replacing the factory image."
+    },
+    {
+      "slug": "m5stack-m5dial",
+      "name": "M5Dial",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "chip": "ESP32-S3",
+      "product": "m5stack-m5dial",
+      "note": "Select the rotary Dial and test the encoder before adding touch controls."
+    },
+    {
+      "slug": "m5stack-atom-lite-esp32-iot",
+      "name": "ATOM Lite ESP32 IoT",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "chip": "ESP32",
+      "product": "m5stack-atom-lite-esp32-iot",
+      "note": "Match the original Atom Lite with 4 MB flash. The S3 Lite uses a different chip."
+    },
+    {
+      "slug": "m5stack-atom-echo",
+      "name": "Atom Echo",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "chip": "ESP32",
+      "product": "m5stack-atom-echo",
+      "note": "Choose the original Atom Echo. Confirm the speaker and microphone wiring before recording."
+    },
+    {
+      "slug": "m5stack-m5stamp-s3",
+      "name": "M5Stamp S3",
+      "vendor": "m5stack",
+      "brand": "M5Stack",
+      "chip": "ESP32-S3",
+      "product": "m5stack-m5stamp-s3",
+      "note": "Select the standard StampS3 module. Use a data cable and check the carrier wiring."
+    },
+    {
+      "slug": "waveshare-round-128",
+      "name": "ESP32-S3-Touch-LCD-1.28",
+      "vendor": "waveshare",
+      "brand": "Waveshare",
+      "chip": "ESP32-S3",
+      "product": "waveshare-esp32-s3-touch-lcd-1-28",
+      "note": "Check for the round touch LCD and confirm flash capacity before compiling. The non-touch model uses a different configuration."
+    }
+  ],
+  "projects": {
+    "desk": {
+      "name": "Desk Buddy",
+      "creator": "Waveshare-wulu",
+      "category": "Desk Companions",
+      "summary": "Put six small diversions on a square display. Try a round offline before setting the clock.",
+      "repo": "https://github.com/Waveshare-wulu/desk-buddy",
+      "license": "Apache-2.0",
+      "release": "https://github.com/Waveshare-wulu/desk-buddy/releases/tag/v1.0.1"
+    },
+    "quota": {
+      "name": "QuotaFrame",
+      "creator": "eMUQI",
+      "category": "Desk Companions",
+      "summary": "Keep coding usage and time on a second screen. Pair the desktop bridge to supply live readings.",
+      "repo": "https://github.com/eMUQI/QuotaFrame",
+      "license": "MPL-2.0",
+      "release": "https://github.com/eMUQI/QuotaFrame/releases/tag/v1.3.0"
+    },
+    "watch": {
+      "name": "MCPWatch",
+      "creator": "suleymangunel",
+      "category": "Utilities",
+      "summary": "Review assistant requests on your wrist. Check the pairing and permission settings before connecting any tools.",
+      "repo": "https://github.com/suleymangunel/MCPWatch",
+      "license": "MIT",
+      "release": "https://github.com/suleymangunel/MCPWatch/releases/tag/v1.2.2"
+    },
+    "term": {
+      "name": "TermTank",
+      "creator": "eMUQI",
+      "category": "Creative Displays",
+      "summary": "Raise an ASCII aquarium on a tiny screen. Choose the merged image for a new tank or follow the save migration guide.",
+      "repo": "https://github.com/eMUQI/TermTank",
+      "license": "Apache-2.0",
+      "release": "https://github.com/eMUQI/TermTank/releases/tag/v1.1.0"
+    },
+    "radio": {
+      "name": "MyRadio",
+      "creator": "mcxlvii324-ctrl",
+      "category": "Creative Displays",
+      "summary": "Build a touch radio and MP3 player. Test the speaker and microSD slot separately before tuning the interface.",
+      "repo": "https://github.com/mcxlvii324-ctrl/MyRadio",
+      "license": "MIT"
+    },
+    "panel": {
+      "name": "Display Panel examples",
+      "creator": "Espressif",
+      "category": "Creative Displays",
+      "summary": "Compile a display test with the Waveshare board preset. Check the backlight and touch coordinates before adding a dashboard.",
+      "repo": "https://github.com/esp-arduino-libs/ESP32_Display_Panel",
+      "license": "Apache-2.0"
+    },
+    "uiflow": {
+      "name": "UIFlow MicroPython",
+      "creator": "M5Stack",
+      "category": "Utilities",
+      "summary": "Run Python on the board. Open a serial console and test one input before adding a larger program.",
+      "repo": "https://github.com/m5stack/uiflow-micropython",
+      "license": "MIT",
+      "release": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6"
+    },
+    "proxy": {
+      "name": "ESPHome Bluetooth Proxy",
+      "creator": "ESPHome",
+      "category": "Smart Home",
+      "summary": "Extend Home Assistant’s Bluetooth reach. After installation, provision Wi-Fi and check discovery beside a known sensor.",
+      "repo": "https://github.com/esphome/bluetooth-proxies",
+      "license": "Apache-2.0",
+      "release": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1"
+    },
+    "launcher": {
+      "name": "Launcher",
+      "creator": "bmorcelli",
+      "category": "Utilities",
+      "summary": "Switch between firmware builds on the device. Check the storage and input requirements for your model first.",
+      "repo": "https://github.com/bmorcelli/Launcher",
+      "license": "MIT",
+      "release": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0"
+    },
+    "xiao": {
+      "name": "XiaoZhi",
+      "creator": "78 and contributors",
+      "category": "Voice & AI",
+      "summary": "Build a voice terminal. Match the audio hardware, review the server settings and test mute before speaking.",
+      "repo": "https://github.com/78/xiaozhi-esp32",
+      "license": "MIT",
+      "release": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1"
+    },
+    "mesh": {
+      "name": "Meshtastic",
+      "creator": "Meshtastic",
+      "category": "IoT & Connectivity",
+      "summary": "Send messages over LoRa. Attach the antenna and select the correct frequency region before your first test.",
+      "repo": "https://github.com/meshtastic/firmware",
+      "license": "GPL-3.0",
+      "release": "https://github.com/meshtastic/firmware/releases/tag/v2.7.26.54e0d8d"
+    },
+    "stack": {
+      "name": "Stack-chan",
+      "creator": "stack-chan",
+      "category": "Desk Companions",
+      "summary": "Animate a desktop companion. Start with expressions on the display before connecting servo power.",
+      "repo": "https://github.com/stack-chan/stack-chan",
+      "license": "Apache-2.0",
+      "release": "https://github.com/stack-chan/stack-chan/releases/tag/v2.1.0"
+    },
+    "wled": {
+      "name": "WLED",
+      "creator": "Christian Schwinne and contributors",
+      "category": "Creative Displays",
+      "summary": "Control addressable LEDs over Wi-Fi. Set the data pin and current limit before lighting a strip.",
+      "repo": "https://github.com/wled/WLED",
+      "license": "EUPL-1.2-or-later",
+      "release": "https://github.com/wled/WLED/releases/tag/v16.1.0"
+    },
+    "tas": {
+      "name": "Tasmota",
+      "creator": "Theo Arends and contributors",
+      "category": "Smart Home",
+      "summary": "Configure a local sensor or relay console. Keep mains power disconnected while USB is attached.",
+      "repo": "https://github.com/arendst/Tasmota",
+      "license": "GPL-3.0",
+      "release": "https://github.com/arendst/Tasmota/releases/tag/v16.1.0"
+    },
+    "micro": {
+      "name": "MicroPython",
+      "creator": "Damien George and contributors",
+      "category": "Utilities",
+      "summary": "Use the interactive Python prompt to inspect pins, read a sensor and test a circuit one line at a time.",
+      "repo": "https://github.com/micropython/micropython",
+      "license": "MIT",
+      "release": "https://github.com/micropython/micropython/releases/tag/v1.29.0"
+    },
+    "cp": {
+      "name": "CircuitPython",
+      "creator": "Adafruit and contributors",
+      "category": "Utilities",
+      "summary": "Start with the board download and its USB instructions. Edit code.py to try a sensor or display library.",
+      "repo": "https://github.com/adafruit/circuitpython",
+      "license": "MIT",
+      "release": "https://github.com/adafruit/circuitpython/releases/tag/11.0.1"
+    },
+    "lily": {
+      "name": "T-Display-S3 examples",
+      "creator": "Xinyuan-LilyGO",
+      "category": "Creative Displays",
+      "summary": "Build the display examples with the supplied board configuration. Check color order and rotation with a test pattern.",
+      "repo": "https://github.com/Xinyuan-LilyGO/T-Display-S3",
+      "license": "MIT"
+    },
+    "slate": {
+      "name": "Slate",
+      "creator": "mateuszsikora",
+      "category": "Smart Home",
+      "summary": "Turn an N16R8 panel into a dashboard. Start with a clock and add a single data source before laying out more widgets.",
+      "license": "MIT",
+      "repo": "https://github.com/mateuszsikora/slate",
+      "release": "https://github.com/mateuszsikora/slate/releases/tag/v0.1.0"
+    },
+    "home-assistant-voice-display": {
+      "name": "Lumi",
+      "creator": "mohoel",
+      "category": "Voice & AI",
+      "summary": "Bring Home Assistant voice controls to a round AMOLED. Check the microphone and speaker before setting a wake word.",
+      "license": "MIT",
+      "repo": "https://github.com/mohoel/home-assistant-voice-display",
+      "release": "https://github.com/mohoel/home-assistant-voice-display/releases/tag/v0.7.0"
+    },
+    "ESP32S3_AmoledOS": {
+      "name": "AmoledOS",
+      "creator": "charliejgallo",
+      "category": "Utilities",
+      "summary": "Try a wrist interface with swappable watch faces. Calibrate touch and check button behavior before daily use.",
+      "license": "MIT",
+      "repo": "https://github.com/charliejgallo/ESP32S3_AmoledOS",
+      "release": "https://github.com/charliejgallo/ESP32S3_AmoledOS/releases/tag/v0.26.0"
+    },
+    "esp32-photoframe": {
+      "name": "ESP32 PhotoFrame",
+      "creator": "aitjcize",
+      "category": "Creative Displays",
+      "summary": "Send photos to an e-paper frame over Wi-Fi. Preview the dithering before refreshing the panel.",
+      "license": "MIT",
+      "repo": "https://github.com/aitjcize/esp32-photoframe",
+      "release": "https://github.com/aitjcize/esp32-photoframe/releases/tag/v2.27.0"
+    },
+    "Cardputer-GPS-Info": {
+      "name": "Cardputer GPS Info",
+      "creator": "alcor55",
+      "category": "IoT & Connectivity",
+      "summary": "Read a GPS receiver over UART. Check satellites and fix quality outdoors before logging a route. Requires an external receiver.",
+      "license": "Apache-2.0",
+      "repo": "https://github.com/alcor55/Cardputer-GPS-Info",
+      "release": "https://github.com/alcor55/Cardputer-GPS-Info/releases/tag/v1.2.1"
+    },
+    "PaperGraphCalc": {
+      "name": "PaperGraphCalc",
+      "creator": "anderain",
+      "category": "Utilities",
+      "summary": "Plot functions and explore a graph on an e-paper screen. Follow the upstream installation instructions.",
+      "license": "MIT",
+      "repo": "https://github.com/anderain/PaperGraphCalc",
+      "release": "https://github.com/anderain/PaperGraphCalc/releases/tag/v1.1"
+    },
+    "M5-Tab5-ESPHome-LVGL": {
+      "name": "Home Assistant display",
+      "creator": "Axellum",
+      "category": "Smart Home",
+      "summary": "Use an ESPHome touch dashboard for room controls. Match the panel controller before pairing with Home Assistant.",
+      "license": "MIT",
+      "repo": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL",
+      "release": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/tag/v3.12.1"
+    },
+    "zephyr-watch": {
+      "name": "Zephyr Watch",
+      "creator": "electricalgorithm",
+      "category": "Utilities",
+      "summary": "Build a wrist display with Zephyr. Use the board definition and flash instructions in the repository.",
+      "repo": "https://github.com/electricalgorithm/zephyr-watch",
+      "license": "GPL-3.0",
+      "release": "https://github.com/electricalgorithm/zephyr-watch/releases/tag/0.1.0"
+    },
+    "plane": {
+      "name": "Plane Radar",
+      "creator": "lesoreilly",
+      "category": "Creative Displays",
+      "summary": "Plot nearby aircraft on a circular screen. Confirm the 8 MB target in the build notes before compiling.",
+      "repo": "https://github.com/lesoreilly/ESP32-Plane-Radar-Touch",
+      "license": "MIT"
+    },
+    "navi-moto-firmware": {
+      "name": "Navi Moto",
+      "creator": "fvalladaresg1975",
+      "category": "IoT & Connectivity",
+      "summary": "Pair a phone with a round navigation display. Pick the 1.75 USB archive for first install. Test the mount and route while stationary.",
+      "repo": "https://github.com/fvalladaresg1975/navi-moto-firmware",
+      "license": "MIT",
+      "release": "https://github.com/fvalladaresg1975/navi-moto-firmware/releases/tag/v2.8"
+    },
+    "arixware": {
+      "name": "Arixware",
+      "creator": "Arya-Aghaei",
+      "category": "Desk Companions",
+      "summary": "Turn the round AMOLED into a desktop companion. Use the project installer for a first flash.",
+      "repo": "https://github.com/Arya-Aghaei/arixware",
+      "license": "MIT",
+      "release": "https://github.com/Arya-Aghaei/arixware/releases/tag/v0.2.0"
+    },
+    "CCXBot": {
+      "name": "CCXBot",
+      "creator": "CCATRIX",
+      "category": "Desk Companions",
+      "summary": "Give a round display an animated face. Try touch input and listen to the speaker before building an enclosure.",
+      "repo": "https://github.com/CCATRIX/CCXBot",
+      "license": "MIT",
+      "release": "https://github.com/CCATRIX/CCXBot/releases/tag/v0.2.1"
+    },
+    "openhasp": {
+      "name": "openHASP",
+      "creator": "HASwitchPlate",
+      "category": "Smart Home",
+      "summary": "Create a touch panel for home controls. Choose the Core2 package in the M5Stack archive and check its installation guide.",
+      "repo": "https://github.com/HASwitchPlate/openHASP",
+      "license": "MIT",
+      "release": "https://github.com/HASwitchPlate/openHASP/releases/tag/0.7.0-rc13"
+    },
+    "m5echo": {
+      "name": "ESPHome Voice Assistant",
+      "creator": "esphome",
+      "category": "Voice & AI",
+      "summary": "Add a wake word to an Atom Echo. Set up Home Assistant first and test the microphone in a quiet room.",
+      "repo": "https://github.com/esphome/wake-word-voice-assistants",
+      "license": "Apache-2.0",
+      "release": "https://github.com/esphome/wake-word-voice-assistants/releases/tag/26.6.1"
+    },
+    "fovea": {
+      "name": "Fovea ADV",
+      "creator": "jackerjay",
+      "category": "Utilities",
+      "summary": "Use the ADV keyboard and push-to-talk microphone with a desktop companion. Build the full image for a first install.",
+      "license": "MIT",
+      "repo": "https://github.com/jackerjay/fovea-adv-firmware",
+      "release": "https://github.com/jackerjay/fovea-adv-firmware/releases/tag/v0.4.14"
+    }
+  },
+  "entries": [
+    {
+      "board": "waveshare-amoled-216",
+      "project": "desk",
+      "mode": "direct",
+      "url": "https://github.com/Waveshare-wulu/desk-buddy/releases/tag/v1.0.1",
+      "evidence": "https://github.com/Waveshare-wulu/desk-buddy/blob/v1.0.1/README.md",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-amoled-216-desk",
+          "role": "merged",
+          "offset": 0,
+          "size": 6322432,
+          "sha256": "00b0c01fe0a731277d7e2cfabe14e6a771f878fb4fe7a25af659f4c4f24bd12e",
+          "url": "https://github.com/Waveshare-wulu/desk-buddy/releases/download/v1.0.1/desk-buddy-v1.0.1-esp32-s3-touch-amoled-2.16-merged.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-amoled-216",
+      "project": "quota",
+      "mode": "direct",
+      "url": "https://github.com/eMUQI/QuotaFrame/releases/tag/v1.3.0",
+      "evidence": "https://github.com/eMUQI/QuotaFrame/blob/v1.3.0/firmware/README.md",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-amoled-216-quota",
+          "role": "merged",
+          "offset": 0,
+          "size": 8462336,
+          "sha256": "5d8c3e8ca909ac142e81eb2bbdd71d8ffd30b861535c279d342c1bda305dd530",
+          "url": "https://github.com/eMUQI/QuotaFrame/releases/download/v1.3.0/waveshare-esp32-s3-touch-amoled-216-full-v1.3.0.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-rlcd-42",
+      "project": "quota",
+      "mode": "direct",
+      "url": "https://github.com/eMUQI/QuotaFrame/releases/tag/v1.3.0",
+      "evidence": "https://github.com/eMUQI/QuotaFrame/blob/v1.3.0/firmware/README.md",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-rlcd-42-quota",
+          "role": "merged",
+          "offset": 0,
+          "size": 8462336,
+          "sha256": "0e8bec47979d58f9f1c4a6881472b1333795d261a44f28dbb8ec38b9a288bbc4",
+          "url": "https://github.com/eMUQI/QuotaFrame/releases/download/v1.3.0/waveshare-esp32-s3-rlcd-42-full-v1.3.0.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-sticks3",
+      "project": "quota",
+      "mode": "direct",
+      "url": "https://github.com/eMUQI/QuotaFrame/releases/tag/v1.3.0",
+      "evidence": "https://github.com/eMUQI/QuotaFrame/blob/v1.3.0/firmware/README.md",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-sticks3-quota",
+          "role": "merged",
+          "offset": 0,
+          "size": 6365184,
+          "sha256": "5e6433ce61bf0803afadaa153005d8e470d045899fe28fe82d2c82b74c5bd674",
+          "url": "https://github.com/eMUQI/QuotaFrame/releases/download/v1.3.0/m5sticks3-full-v1.3.0.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-amoled-206",
+      "project": "watch",
+      "mode": "direct",
+      "url": "https://github.com/suleymangunel/MCPWatch/releases/tag/v1.2.2",
+      "evidence": "https://github.com/suleymangunel/MCPWatch/blob/v1.2.2/README.md",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-amoled-206-watch-bootloader",
+          "role": "bootloader",
+          "offset": 0,
+          "size": 20512,
+          "sha256": "e3474513282daced77606862b74ba0cf0564a64cacf2cf51a821d96605908f4e",
+          "url": "https://github.com/suleymangunel/MCPWatch/releases/download/v1.2.2/bootloader-1.2.2.bin"
+        },
+        {
+          "id": "waveshare-amoled-206-watch-partitions",
+          "role": "partitions",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "edc983f683c2a261c1a51de9e3d24dd03ac35e97fedb330662962f44e59ef99f",
+          "url": "https://github.com/suleymangunel/MCPWatch/releases/download/v1.2.2/partition-table-1.2.2.bin"
+        },
+        {
+          "id": "waveshare-amoled-206-watch-app",
+          "role": "app",
+          "offset": 65536,
+          "size": 3870416,
+          "sha256": "0c1ccba7fade77d84447578efa26ab72b8000b252fb310afd11ead343a756f2a",
+          "url": "https://github.com/suleymangunel/MCPWatch/releases/download/v1.2.2/mcpwatch-1.2.2.bin"
+        }
+      ]
+    },
+    {
+      "board": "t-deck",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "t-deck-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1392416,
+          "sha256": "e202ae9d4b74a06bb548153d1d92dc7ff3a9ec62f8657db89e4cd3feff93e375",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-lilygo-t-deck.bin"
+        }
+      ]
+    },
+    {
+      "board": "t-watch-s3",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "t-watch-s3-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1263216,
+          "sha256": "9569795b787dc0f6d260a7f9ac9a960da57d9dcc2a47f6c57fb7e21512376de4",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-lilygo-t-watch-s3.bin"
+        }
+      ]
+    },
+    {
+      "board": "t-display-s3-amoled",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "t-display-s3-amoled-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1257856,
+          "sha256": "ef1ca5c7bcfce45cab5297531863273be54d3e09b5eba033263146e5823636d5",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-lilygo-t-display-S3-amoled.bin"
+        }
+      ]
+    },
+    {
+      "board": "xiao-esp32s3",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "xiao-esp32s3-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1054464,
+          "sha256": "c1eec488859954b8f4e12b3c878e3ec8672c4003f183360f314fc94f12aa48ea",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-headless-xiao-esp32s3-8mb.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-amoled-216",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-amoled-216-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1443216,
+          "sha256": "69b2b246155490060b9a1612d42e051c58ba62dc7e8c1d327eff53593341adab",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-waveshare-esp32-s3-touch-amoled-216.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-amoled-206",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-amoled-206-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1398992,
+          "sha256": "2cde2ec430acfb3b28fc7f4cb787ef8f743b5fed0f26998251242c0d80473039",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-waveshare-esp32-s3-touch-amoled-206.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-cardputer",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-cardputer-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8384512,
+          "sha256": "fee5d236e74d8fcd99730faf37bb28c4ec080d1e94c9c2dea59c31a2c3ee1681",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-8mb-cardputer-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-cardputer-adv",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-cardputer-adv-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8384512,
+          "sha256": "62b8238b664f814968694b098312f172ed19e25d356f0e598cac9a2696972429",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-8mb-cardputeradv-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-atoms3",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-atoms3-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8384512,
+          "sha256": "6f9b62c24473fa222a8cd8cb95d10ebdbb34bd3bfb34b571edf657e4557e47fd",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-8mb-atoms3-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-cores3",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-cores3-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 16121856,
+          "sha256": "9237dbaa733b117cc26b943206f3be7e572936a11151a3b529bf3c53333f44f2",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-spiram-16mb-cores3-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-tab5",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-tab5-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 16121856,
+          "sha256": "aa576bb0a0069c5065feaf09e0f1aff6a68df3285ce10dd839cc5d3ea88d5649",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32p4-16mb-tab5-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-sticks3",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-sticks3-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8384512,
+          "sha256": "c63b729510f1f904b2e329593d3aaa6fd72ea7094028f76cba0a50f10a93f82f",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-spiram-8mb-sticks3-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "xiao-esp32s3",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "xiao-esp32s3-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8384512,
+          "sha256": "fe08f04246e2c32d4bb55521110731b963785b0dc01a57f3ca48b72e525c3641",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-spiram-8mb-xiao-s3-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "generic-esp32",
+      "project": "proxy",
+      "mode": "direct",
+      "url": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1",
+      "evidence": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/esp32-generic.manifest.json",
+      "flashMB": 4,
+      "parts": [
+        {
+          "id": "generic-esp32-proxy",
+          "role": "merged",
+          "offset": 0,
+          "size": 1386432,
+          "sha256": "d2c21e6e98de2e3c4e50948c0b6af5e6ef849c2be369d1d2c060a5d8b422cb43",
+          "url": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/esp32-bluetooth-proxy-esp32.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "generic-esp32-s3",
+      "project": "proxy",
+      "mode": "direct",
+      "url": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1",
+      "evidence": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/esp32-generic.manifest.json",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "generic-esp32-s3-proxy",
+          "role": "merged",
+          "offset": 0,
+          "size": 1373888,
+          "sha256": "1efeebb96a64f8e2e3b18a7a0bc7bef0323d51f27c16903fcc6efa40186b9c19",
+          "url": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/esp32-bluetooth-proxy-esp32s3.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "generic-esp32-c3",
+      "project": "proxy",
+      "mode": "direct",
+      "url": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1",
+      "evidence": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/esp32-generic.manifest.json",
+      "flashMB": 4,
+      "parts": [
+        {
+          "id": "generic-esp32-c3-proxy",
+          "role": "merged",
+          "offset": 0,
+          "size": 1511600,
+          "sha256": "e73db97a4e3bbbdf1f15081992985b86af4e3d344fbaad026a3097dfc98acc1e",
+          "url": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/esp32-bluetooth-proxy-esp32c3.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "generic-esp32-c6",
+      "project": "proxy",
+      "mode": "direct",
+      "url": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1",
+      "evidence": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/esp32-generic.manifest.json",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "generic-esp32-c6-proxy",
+          "role": "merged",
+          "offset": 0,
+          "size": 1708944,
+          "sha256": "69f9448a82625a8fcc1ce7f79be83f466cd7f8705f57693d5713fb2cf4c997bd",
+          "url": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/esp32-bluetooth-proxy-esp32c6.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-atoms3",
+      "project": "proxy",
+      "mode": "direct",
+      "url": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1",
+      "evidence": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/m5stack-atom-s3.manifest.json",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-atoms3-proxy",
+          "role": "merged",
+          "offset": 0,
+          "size": 1373888,
+          "sha256": "1509551166cb352eda80f3db32e403c6935a998f321467a5c74eef9afa0c7320",
+          "url": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/m5stack-atom-s3-esp32s3.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-amoled-216",
+      "project": "term",
+      "mode": "release",
+      "url": "https://github.com/eMUQI/TermTank/releases/tag/v1.1.0"
+    },
+    {
+      "board": "waveshare-lcd-28",
+      "project": "radio",
+      "mode": "source",
+      "url": "https://github.com/mcxlvii324-ctrl/MyRadio"
+    },
+    {
+      "board": "waveshare-lcd-7",
+      "project": "panel",
+      "mode": "source",
+      "url": "https://github.com/esp-arduino-libs/ESP32_Display_Panel/tree/master/examples",
+      "evidence": "https://github.com/esp-arduino-libs/ESP32_Display_Panel/blob/master/docs/board/board_waveshare.md"
+    },
+    {
+      "board": "waveshare-amoled-216",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_waveshare-esp32-s3-touch-amoled-2.16.zip"
+    },
+    {
+      "board": "waveshare-amoled-175",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_waveshare-esp32-s3-touch-amoled-1.75.zip"
+    },
+    {
+      "board": "waveshare-amoled-206",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_waveshare-esp32-s3-touch-amoled-2.06.zip"
+    },
+    {
+      "board": "m5stack-cardputer",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_m5stack-cardputer.zip"
+    },
+    {
+      "board": "m5stack-cardputer",
+      "project": "cp",
+      "mode": "direct",
+      "url": "https://github.com/adafruit/circuitpython/releases/tag/11.0.1",
+      "flashMB": 8,
+      "evidence": "https://github.com/adafruit/circuitpython/blob/11.0.1/ports/espressif/Makefile#L1345-L1346",
+      "parts": [
+        {
+          "id": "m5stack-cardputer-circuitpython",
+          "role": "merged",
+          "offset": 0,
+          "size": 1907136,
+          "sha256": "ac73b2c7f12202914d2174cd5a4b2c9e593cc0cf2e58adc7eec8be3241f2f76a",
+          "url": "https://downloads.circuitpython.org/bin/m5stack_cardputer/en_US/adafruit-circuitpython-m5stack_cardputer-en_US-11.0.1.bin"
+        }
+      ],
+      "installer": "https://circuitpython.org/board/m5stack_cardputer/"
+    },
+    {
+      "board": "m5stack-cardputer-adv",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_m5stack-cardputer-adv.zip"
+    },
+    {
+      "board": "m5stack-cores3",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_m5stack-core-s3.zip"
+    },
+    {
+      "board": "m5stack-atoms3",
+      "project": "cp",
+      "mode": "direct",
+      "url": "https://github.com/adafruit/circuitpython/releases/tag/11.0.1",
+      "flashMB": 8,
+      "evidence": "https://github.com/adafruit/circuitpython/blob/11.0.1/ports/espressif/Makefile#L1345-L1346",
+      "parts": [
+        {
+          "id": "m5stack-atoms3-circuitpython",
+          "role": "merged",
+          "offset": 0,
+          "size": 1930592,
+          "sha256": "562604e43799f54a5e2b6827ff9b59668f7e5de1a210b43741ae4bc4ba08ad22",
+          "url": "https://downloads.circuitpython.org/bin/m5stack_atoms3/en_US/adafruit-circuitpython-m5stack_atoms3-en_US-11.0.1.bin"
+        }
+      ],
+      "installer": "https://circuitpython.org/board/m5stack_atoms3/"
+    },
+    {
+      "board": "m5stack-tab5",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_m5stack-tab5.zip"
+    },
+    {
+      "board": "m5stack-sticks3",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_m5stack-stick-s3.zip"
+    },
+    {
+      "board": "xiao-esp32s3",
+      "project": "micro",
+      "mode": "direct",
+      "url": "https://github.com/micropython/micropython/releases/tag/v1.29.0",
+      "flashMB": 8,
+      "evidence": "https://micropython.org/download/SEEED_XIAO_ESP32S3/",
+      "parts": [
+        {
+          "id": "xiao-esp32s3-micropython",
+          "role": "merged",
+          "offset": 0,
+          "size": 1783872,
+          "sha256": "07a24ab9ee2bc393fb2ed99eed71bb538364b8297924a1daf6e7d7eaf4c85a0b",
+          "url": "https://micropython.org/resources/firmware/SEEED_XIAO_ESP32S3-20260824-v1.29.0.bin"
+        }
+      ],
+      "eraseRequired": true
+    },
+    {
+      "board": "xiao-esp32s3",
+      "project": "cp",
+      "mode": "download",
+      "url": "https://circuitpython.org/board/seeed_xiao_esp32s3/"
+    },
+    {
+      "board": "xiao-esp32c3",
+      "project": "micro",
+      "mode": "direct",
+      "url": "https://github.com/micropython/micropython/releases/tag/v1.29.0",
+      "flashMB": 4,
+      "evidence": "https://micropython.org/download/SEEED_XIAO_ESP32C3/",
+      "parts": [
+        {
+          "id": "xiao-esp32c3-micropython",
+          "role": "merged",
+          "offset": 0,
+          "size": 1751888,
+          "sha256": "ce9e9e2ce6b29c6b0ae45561c43c151df1fc6817d45d90b3d562e5dce39d2823",
+          "url": "https://micropython.org/resources/firmware/SEEED_XIAO_ESP32C3-20260824-v1.29.0.bin"
+        }
+      ],
+      "eraseRequired": true
+    },
+    {
+      "board": "xiao-esp32c3",
+      "project": "cp",
+      "mode": "download",
+      "url": "https://circuitpython.org/board/seeed_xiao_esp32c3/"
+    },
+    {
+      "board": "xiao-esp32c6",
+      "project": "micro",
+      "mode": "direct",
+      "url": "https://github.com/micropython/micropython/releases/tag/v1.29.0",
+      "flashMB": 4,
+      "evidence": "https://micropython.org/download/SEEED_XIAO_ESP32C6/",
+      "parts": [
+        {
+          "id": "xiao-esp32c6-micropython",
+          "role": "merged",
+          "offset": 0,
+          "size": 1964944,
+          "sha256": "621b1ababe630e65a93d901cbae49b73de51798c441a574fb50f6db8a5204d0e",
+          "url": "https://micropython.org/resources/firmware/SEEED_XIAO_ESP32C6-20260824-v1.29.0.bin"
+        }
+      ],
+      "eraseRequired": true
+    },
+    {
+      "board": "xiao-esp32c6",
+      "project": "cp",
+      "mode": "download",
+      "url": "https://circuitpython.org/board/seeed_xiao_esp32c6/"
+    },
+    {
+      "board": "sensecap-watcher",
+      "project": "xiao",
+      "mode": "release",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+      "asset": "v2.6.1_sensecap-watcher.zip",
+      "evidence": "https://github.com/78/xiaozhi-esp32/blob/v2.6.1/main/boards/sensecap-watcher/README.md",
+      "warning": "Back up the factory identity first. See the board guide."
+    },
+    {
+      "board": "t-display-s3",
+      "project": "cp",
+      "mode": "direct",
+      "url": "https://github.com/adafruit/circuitpython/releases/tag/11.0.1",
+      "flashMB": 16,
+      "evidence": "https://github.com/adafruit/circuitpython/blob/11.0.1/ports/espressif/Makefile#L1345-L1346",
+      "parts": [
+        {
+          "id": "t-display-s3-circuitpython",
+          "role": "merged",
+          "offset": 0,
+          "size": 2071664,
+          "sha256": "0b6281e673a8afb74eceab37b08800af8df1813abfb538bf91386c53bd53edfc",
+          "url": "https://downloads.circuitpython.org/bin/lilygo_tdisplay_s3/en_US/adafruit-circuitpython-lilygo_tdisplay_s3-en_US-11.0.1.bin"
+        }
+      ],
+      "installer": "https://circuitpython.org/board/lilygo_tdisplay_s3/"
+    },
+    {
+      "board": "t-deck",
+      "project": "mesh",
+      "mode": "web",
+      "url": "https://flasher.meshtastic.org/",
+      "evidence": "https://meshtastic.org/docs/hardware/devices/lilygo/tdeck/"
+    },
+    {
+      "board": "t-watch-s3",
+      "project": "mesh",
+      "mode": "web",
+      "url": "https://flasher.meshtastic.org/",
+      "evidence": "https://meshtastic.org/docs/hardware/devices/lilygo/twatch/"
+    },
+    {
+      "board": "t-beam",
+      "project": "mesh",
+      "mode": "direct",
+      "url": "https://github.com/meshtastic/firmware/releases/tag/v2.7.26.54e0d8d",
+      "evidence": "https://github.com/meshtastic/firmware/releases/tag/v2.7.26.54e0d8d",
+      "installer": "https://flasher.meshtastic.org/",
+      "flashMB": 4,
+      "parts": [
+        {
+          "id": "t-beam-meshtastic",
+          "role": "archive",
+          "offset": 0,
+          "size": 40738495,
+          "sha256": "67f94bb2f0fe32c0f64d34429527e89fcb3d3c84fa444965987e297ce80745d1",
+          "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-esp32-2.7.26.54e0d8d.zip"
+        }
+      ],
+      "eraseRequired": true,
+      "members": [
+        {
+          "name": "firmware-tbeam-2.7.26.54e0d8d.factory.bin",
+          "role": "merged",
+          "offset": 0,
+          "size": 2243856,
+          "sha256": "58170de4aded78aead0e43e064429189caaccc0aa888d7c980cb85d676006fef"
+        },
+        {
+          "name": "mt-esp32-ota.bin",
+          "role": "ota-helper",
+          "offset": 2490368,
+          "size": 642096,
+          "sha256": "1a6f9592019a5401e68e50c5941c600af0467ca4b313ecce4f9a4d584d4db881"
+        },
+        {
+          "name": "littlefs-tbeam-2.7.26.54e0d8d.bin",
+          "role": "filesystem",
+          "offset": 3145728,
+          "size": 1048576,
+          "sha256": "2cd442c1827ae430541a34c740a05f15a55c5b89f101e163ef2fe782cecac9bd"
+        }
+      ],
+      "warning": "Only for classic TBEAM (hardware model 4) with 4 MB flash. Attach a matching antenna. The archive includes the OTA helper and filesystem."
+    },
+    {
+      "board": "generic-esp32",
+      "project": "micro",
+      "mode": "direct",
+      "url": "https://github.com/micropython/micropython/releases/tag/v1.29.0",
+      "flashMB": 4,
+      "evidence": "https://micropython.org/download/ESP32_GENERIC/",
+      "parts": [
+        {
+          "id": "generic-esp32-micropython",
+          "role": "merged",
+          "offset": 4096,
+          "size": 1790544,
+          "sha256": "e67ad6015a0a504c1fec9aa9bbf589d0432ed28e62546f4f8dd8a147f8bd95f6",
+          "url": "https://micropython.org/resources/firmware/ESP32_GENERIC-20260824-v1.29.0.bin"
+        }
+      ],
+      "eraseRequired": true
+    },
+    {
+      "board": "generic-esp32",
+      "project": "tas",
+      "mode": "direct",
+      "url": "https://github.com/tasmota/install/releases/tag/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e",
+      "installer": "https://tasmota.github.io/install/",
+      "flashMB": 4,
+      "evidence": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/release.tasmota.manifest.json",
+      "parts": [
+        {
+          "id": "generic-esp32-tasmota",
+          "role": "merged",
+          "offset": 0,
+          "size": 3160224,
+          "sha256": "3a41b7aa509979882ffba406a9576b1cbe390a4ed3799609d3a086c0fb87749f",
+          "url": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/tasmota32.factory.bin"
+        }
+      ],
+      "extraAppOffset": 917504
+    },
+    {
+      "board": "generic-esp32",
+      "project": "wled",
+      "mode": "web",
+      "url": "https://install.wled.me/"
+    },
+    {
+      "board": "generic-esp32-s3",
+      "project": "micro",
+      "mode": "direct",
+      "url": "https://github.com/micropython/micropython/releases/tag/v1.29.0",
+      "flashMB": 8,
+      "evidence": "https://micropython.org/download/ESP32_GENERIC_S3/",
+      "parts": [
+        {
+          "id": "generic-esp32-s3-micropython",
+          "role": "merged",
+          "offset": 0,
+          "size": 1786704,
+          "sha256": "ab24eadfe3ef0e6ee38834d730e648def7cd82f3fa51ee0bbc59c29a6e1bd176",
+          "url": "https://micropython.org/resources/firmware/ESP32_GENERIC_S3-SPIRAM_OCT-20260824-v1.29.0.bin"
+        }
+      ],
+      "eraseRequired": true
+    },
+    {
+      "board": "generic-esp32-s3",
+      "project": "tas",
+      "mode": "direct",
+      "url": "https://github.com/tasmota/install/releases/tag/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e",
+      "installer": "https://tasmota.github.io/install/",
+      "flashMB": 8,
+      "evidence": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/release.tasmota.manifest.json",
+      "parts": [
+        {
+          "id": "generic-esp32-s3-tasmota",
+          "role": "merged",
+          "offset": 0,
+          "size": 3058320,
+          "sha256": "35c5a68ae79faaf1cbcb45762b0e1a5d716764cfa5b684d51932aae2d55188f3",
+          "url": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/tasmota32s3.factory.bin"
+        }
+      ],
+      "extraAppOffset": 917504
+    },
+    {
+      "board": "generic-esp32-s3",
+      "project": "wled",
+      "mode": "direct",
+      "url": "https://github.com/wled/WLED/releases/tag/v16.1.0",
+      "installer": "https://install.wled.me/",
+      "flashMB": 8,
+      "evidence": "https://install.wled.me/app.js",
+      "parts": [
+        {
+          "id": "wled-s3-boot",
+          "role": "bootloader",
+          "offset": 0,
+          "size": 13600,
+          "sha256": "53f1e17c81e72cdd99ce362ad9a8181a229d3879b11561b2e76052e1afa17c45",
+          "url": "https://install.wled.me/bin/boot/bootloaders/esp32-s3/bootloader_s3.bin"
+        },
+        {
+          "id": "wled-s3-partitions",
+          "role": "partitions",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "e8aa17f1c41de77622bf54b393d470f9d01163e66852709f9573e425f9cc6eb8",
+          "url": "https://install.wled.me/bin/boot/partitions/partitions_s3_8m.bin"
+        },
+        {
+          "id": "wled-s3-app",
+          "role": "app",
+          "offset": 65536,
+          "size": 1231776,
+          "sha256": "98a6eef7b5f2666691ae2ac9d2faac128026734f38294b36cf16807ef2c59031",
+          "url": "https://github.com/wled/WLED/releases/download/v16.1.0/WLED_16.1.0_ESP32-S3_8MB_opi.bin"
+        }
+      ],
+      "eraseRequired": true,
+      "warning": "8 MB flash with octal PSRAM only. Disconnect the LED power supply first."
+    },
+    {
+      "board": "generic-esp32-c3",
+      "project": "micro",
+      "mode": "direct",
+      "url": "https://github.com/micropython/micropython/releases/tag/v1.29.0",
+      "flashMB": 4,
+      "evidence": "https://micropython.org/download/ESP32_GENERIC_C3/",
+      "parts": [
+        {
+          "id": "generic-esp32-c3-micropython",
+          "role": "merged",
+          "offset": 0,
+          "size": 1754736,
+          "sha256": "bf72ed9eb88ad3a8f49d02c3d371f9ea34c90a8a303aeb9e324d8efd4a2a655a",
+          "url": "https://micropython.org/resources/firmware/ESP32_GENERIC_C3-20260824-v1.29.0.bin"
+        }
+      ],
+      "eraseRequired": true
+    },
+    {
+      "board": "generic-esp32-c3",
+      "project": "tas",
+      "mode": "direct",
+      "url": "https://github.com/tasmota/install/releases/tag/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e",
+      "installer": "https://tasmota.github.io/install/",
+      "flashMB": 4,
+      "evidence": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/release.tasmota.manifest.json",
+      "parts": [
+        {
+          "id": "generic-esp32-c3-tasmota",
+          "role": "merged",
+          "offset": 0,
+          "size": 3174928,
+          "sha256": "149416864f7d26351edf16def9a05992ea09339e46f9dfe01b02719e50b8a02b",
+          "url": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/tasmota32c3.factory.bin"
+        }
+      ],
+      "extraAppOffset": 917504
+    },
+    {
+      "board": "generic-esp32-c3",
+      "project": "wled",
+      "mode": "web",
+      "url": "https://install.wled.me/"
+    },
+    {
+      "board": "generic-esp32-c6",
+      "project": "micro",
+      "mode": "direct",
+      "url": "https://github.com/micropython/micropython/releases/tag/v1.29.0",
+      "flashMB": 8,
+      "evidence": "https://micropython.org/download/ESP32_GENERIC_C6/",
+      "parts": [
+        {
+          "id": "generic-esp32-c6-micropython",
+          "role": "merged",
+          "offset": 0,
+          "size": 1967664,
+          "sha256": "3688ba4e2c3949e639f5772e99fdb0efa1258b162a496133f78c108434195c89",
+          "url": "https://micropython.org/resources/firmware/ESP32_GENERIC_C6-20260824-v1.29.0.bin"
+        }
+      ],
+      "eraseRequired": true
+    },
+    {
+      "board": "generic-esp32-c6",
+      "project": "tas",
+      "mode": "direct",
+      "url": "https://github.com/tasmota/install/releases/tag/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e",
+      "installer": "https://tasmota.github.io/install/",
+      "flashMB": 8,
+      "evidence": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/release.tasmota.manifest.json",
+      "parts": [
+        {
+          "id": "generic-esp32-c6-tasmota",
+          "role": "merged",
+          "offset": 0,
+          "size": 3252496,
+          "sha256": "eadba185e0cd1b672aa775d664d3420bcbb2fb420027256d31bd015bebd8e388",
+          "url": "https://github.com/tasmota/install/releases/download/2026-12-17.r.bd5bd4dc1756d535a6bf105423d64cb9da8e1e8e/tasmota32c6.factory.bin"
+        }
+      ],
+      "extraAppOffset": 917504
+    },
+    {
+      "board": "t-display-s3",
+      "project": "lily",
+      "mode": "source",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Display-S3"
+    },
+    {
+      "board": "m5stack-cores3",
+      "project": "stack",
+      "mode": "web",
+      "url": "https://stack-chan.github.io/stack-chan/web/flash/"
+    },
+    {
+      "board": "waveshare-lcd-7",
+      "project": "slate",
+      "mode": "direct",
+      "url": "https://github.com/mateuszsikora/slate/releases/tag/v0.1.0",
+      "evidence": "https://mateuszsikora.github.io/slate/manifest.json",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-lcd-7-slate-bootloader",
+          "role": "bootloader",
+          "offset": 0,
+          "size": 22352,
+          "sha256": "b5c37ee0bc42773d16fd102e3d9d218979eac2396654c65b3184d9be7d15232b",
+          "url": "https://github.com/mateuszsikora/slate/releases/download/v0.1.0/bootloader-0.1.0.bin"
+        },
+        {
+          "id": "waveshare-lcd-7-slate-partitions",
+          "role": "partitions",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "2c353baa240c3a330b47df2b2f0ded62c6055fdbad47b96124804f06efaba6dc",
+          "url": "https://github.com/mateuszsikora/slate/releases/download/v0.1.0/partition-table-0.1.0.bin"
+        },
+        {
+          "id": "waveshare-lcd-7-slate-ota-data",
+          "role": "ota-data",
+          "offset": 118784,
+          "size": 8192,
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "url": "https://github.com/mateuszsikora/slate/releases/download/v0.1.0/ota-data-initial-0.1.0.bin"
+        },
+        {
+          "id": "waveshare-lcd-7-slate-app",
+          "role": "app",
+          "offset": 131072,
+          "size": 1763552,
+          "sha256": "d9670d4410c8d0131593f625d3e57f3ea38c303e70e57da72fddd0a2dc4ff16e",
+          "url": "https://github.com/mateuszsikora/slate/releases/download/v0.1.0/slate-0.1.0.bin"
+        }
+      ],
+      "appOffset": 131072
+    },
+    {
+      "board": "waveshare-amoled-175",
+      "project": "home-assistant-voice-display",
+      "mode": "direct",
+      "url": "https://github.com/mohoel/home-assistant-voice-display/releases/tag/v0.7.0",
+      "evidence": "https://mohoel.github.io/home-assistant-voice-display/firmware/lumi/manifest.json",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-amoled-175-home-assistant-voice-display",
+          "role": "merged",
+          "offset": 0,
+          "size": 2736816,
+          "sha256": "2eb663d93a1b744ab10490bdafd4867721dbb92500cf8a121eafdb300b63afe9",
+          "url": "https://github.com/mohoel/home-assistant-voice-display/releases/download/v0.7.0/lumi.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-amoled18",
+      "project": "ESP32S3_AmoledOS",
+      "mode": "direct",
+      "url": "https://github.com/charliejgallo/ESP32S3_AmoledOS/releases/tag/v0.26.0",
+      "evidence": "https://github.com/charliejgallo/ESP32S3_AmoledOS/blob/v0.26.0/README.md",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-amoled18-esp32s3-amoledos",
+          "role": "merged",
+          "offset": 0,
+          "size": 3900544,
+          "sha256": "bedc0a3f697ad4d9c03f62f10729af7d8ec5d2906568ee8e1e322ea094eb783e",
+          "url": "https://github.com/charliejgallo/ESP32S3_AmoledOS/releases/download/v0.26.0/amoledos-full.bin"
+        }
+      ],
+      "appOffset": 131072
+    },
+    {
+      "board": "waveshare-photo",
+      "project": "esp32-photoframe",
+      "mode": "direct",
+      "url": "https://github.com/aitjcize/esp32-photoframe/releases/tag/v2.27.0",
+      "evidence": "https://aitjcize.github.io/esp32-photoframe/waveshare_photopainter_73/manifest.json",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-photo-esp32-photoframe",
+          "role": "merged",
+          "offset": 0,
+          "size": 2569952,
+          "sha256": "416a30da55d742b798e8f54a4207467ad08cf002cb0bc8aaa24de1bf65ea6e11",
+          "url": "https://github.com/aitjcize/esp32-photoframe/releases/download/v2.27.0/photoframe-firmware-waveshare_photopainter_73-merged.bin"
+        }
+      ],
+      "appOffset": 131072,
+      "eraseRequired": true
+    },
+    {
+      "board": "waveshare-epaper-397",
+      "project": "quota",
+      "mode": "direct",
+      "url": "https://github.com/eMUQI/QuotaFrame/releases/tag/v1.3.0",
+      "evidence": "https://github.com/eMUQI/QuotaFrame/blob/v1.3.0/firmware/README.md",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "waveshare-epaper-397-quota",
+          "role": "merged",
+          "offset": 0,
+          "size": 8462336,
+          "sha256": "2ab955fe1da2f82c248da3c93899da619b36161c40aa6b331e66fa6719eb109f",
+          "url": "https://github.com/eMUQI/QuotaFrame/releases/download/v1.3.0/waveshare-esp32-s3-epaper-397-full-v1.3.0.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-cardputer",
+      "project": "Cardputer-GPS-Info",
+      "mode": "direct",
+      "url": "https://github.com/alcor55/Cardputer-GPS-Info/releases/tag/v1.2.1",
+      "evidence": "https://github.com/alcor55/Cardputer-GPS-Info/blob/v1.2.1/README.md",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-cardputer-cardputer-gps-info",
+          "role": "merged",
+          "offset": 0,
+          "size": 611552,
+          "sha256": "e78fc88f5b5bdd26a01c79c6f63ac3b8cba6b7f99c1912f852a6450ac9fdf45c",
+          "url": "https://github.com/alcor55/Cardputer-GPS-Info/releases/download/v1.2.1/Cardputer_GPS_Info-1.2.1-universal.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-cardputer-adv",
+      "project": "Cardputer-GPS-Info",
+      "mode": "direct",
+      "url": "https://github.com/alcor55/Cardputer-GPS-Info/releases/tag/v1.2.1",
+      "evidence": "https://github.com/alcor55/Cardputer-GPS-Info/blob/v1.2.1/README.md",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-cardputer-adv-cardputer-gps-info",
+          "role": "merged",
+          "offset": 0,
+          "size": 611552,
+          "sha256": "e78fc88f5b5bdd26a01c79c6f63ac3b8cba6b7f99c1912f852a6450ac9fdf45c",
+          "url": "https://github.com/alcor55/Cardputer-GPS-Info/releases/download/v1.2.1/Cardputer_GPS_Info-1.2.1-universal.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-tab5",
+      "project": "M5-Tab5-ESPHome-LVGL",
+      "mode": "direct",
+      "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/tag/v3.12.1",
+      "evidence": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/manifest-st7121.json",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-tab5-m5-tab5-esphome-lvgl-st7121",
+          "role": "merged",
+          "offset": 0,
+          "size": 5574656,
+          "sha256": "e4fdb9c1066032afbef5440dbe9149f2ac9c1867a5a864bbd4cbfb1ea13ece4c",
+          "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/tab5-ha-hmi-st7121.factory.bin"
+        }
+      ],
+      "variant": "ST7121"
+    },
+    {
+      "board": "m5stack-tab5",
+      "project": "M5-Tab5-ESPHome-LVGL",
+      "mode": "direct",
+      "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/tag/v3.12.1",
+      "evidence": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/manifest-st7123.json",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-tab5-m5-tab5-esphome-lvgl-st7123",
+          "role": "merged",
+          "offset": 0,
+          "size": 5574656,
+          "sha256": "03bf9731980c1e152ecd7ce820444e549f85e2db428f1efd81eb16dfbd2f367f",
+          "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/tab5-ha-hmi-st7123.factory.bin"
+        }
+      ],
+      "variant": "ST7123"
+    },
+    {
+      "board": "m5stack-tab5",
+      "project": "M5-Tab5-ESPHome-LVGL",
+      "mode": "direct",
+      "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/tag/v3.12.1",
+      "evidence": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/manifest-ili9881c.json",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-tab5-m5-tab5-esphome-lvgl-ili9881c",
+          "role": "merged",
+          "offset": 0,
+          "size": 5574656,
+          "sha256": "fcc76f119f619e94b4fbf6cbf95100ab0cbe964d9fdc8ca64162cb21e67a8dbd",
+          "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/tab5-ha-hmi-ili9881c.factory.bin"
+        }
+      ],
+      "variant": "ILI9881C"
+    },
+    {
+      "board": "waveshare-p4-7b",
+      "project": "M5-Tab5-ESPHome-LVGL",
+      "mode": "direct",
+      "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/tag/v3.12.1",
+      "evidence": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/manifest-waveshare-7b.json",
+      "flashMB": 32,
+      "parts": [
+        {
+          "id": "waveshare-p4-7b-m5-tab5-esphome-lvgl",
+          "role": "merged",
+          "offset": 0,
+          "size": 4853760,
+          "sha256": "5276a9d5258db76cdbe8ca7eb41521ca435f13068fcb3c256df09edb213b821f",
+          "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL/releases/download/v3.12.1/tab5-ha-hmi-waveshare-7b.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-papers3",
+      "project": "PaperGraphCalc",
+      "mode": "release",
+      "url": "https://github.com/anderain/PaperGraphCalc/releases/tag/v1.1"
+    },
+    {
+      "board": "m5stack-core2",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-core2-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 16773120,
+          "sha256": "e20d956b8ad2be8022b0a807d5487270b35e1146bbe6331774f328084aa46c5b",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32-spiram-16mb-core2-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-atoms3r",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-atoms3r-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8384512,
+          "sha256": "db24657b3dc798e9650c4347c27bc2820501f108f14739e47b63c5ded17199b9",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-spiram-8mb-atoms3r-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-m5stickc-plus2",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-m5stickc-plus2-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8384512,
+          "sha256": "b9157808343580a1b5f08f0cc2c576b22e276b76b760e6630d6dacfd428ed3c2",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32-spiram-8mb-stickcplus2-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-m5paper",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-m5paper-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 16773120,
+          "sha256": "00c17c670cc05e98fc9a4c151e33c9929b56313e445f1499f91c6d9a921fb3c0",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32-spiram-16mb-paper-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-m5dial",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-m5dial-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8388608,
+          "sha256": "ca6d1069803a3fa7a9a3ff977d72f0ecbed02dbc10bc2003f3df73259f3b81c6",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-8mb-dial-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-atom-lite-esp32-iot",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 4,
+      "parts": [
+        {
+          "id": "m5stack-atom-lite-esp32-iot-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 4186112,
+          "sha256": "ed26e8b7afe1d0252152c5a316dc34670e09528c684427d09c2a6e1c5e910e86",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32-4mb-atom-lite-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-atom-echo",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 4,
+      "parts": [
+        {
+          "id": "m5stack-atom-echo-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 4186112,
+          "sha256": "f409f6b60bb527422b61dec67610c580b05b37c35ffe9dc893289073535af62f",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32-4mb-atomecho-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-m5stamp-s3",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-m5stamp-s3-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 8384512,
+          "sha256": "ad762d46dab53edd02d272c45e65c81159ab9f6d5a5cf4bc819e9cde2a98370d",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-8mb-stamps3-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-papers3",
+      "project": "uiflow",
+      "mode": "direct",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/tag/2.5.6",
+      "evidence": "https://github.com/m5stack/uiflow-micropython/blob/2.5.6/m5stack/Makefile",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-papers3-uiflow",
+          "role": "merged",
+          "offset": 0,
+          "size": 16773120,
+          "sha256": "f2c2739c701379dbcfbf1c1fea3a6b229b1ff6e1522c3997cd846f5e2a1a3e44",
+          "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.6/uiflow-2f47686-esp32s3-spiram-16mb-papers3-v2.5.6-20261218.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-atom-lite-esp32-iot",
+      "project": "proxy",
+      "mode": "direct",
+      "url": "https://github.com/esphome/bluetooth-proxies/releases/tag/26.10.1",
+      "evidence": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/m5stack-atom-lite.manifest.json",
+      "flashMB": 4,
+      "parts": [
+        {
+          "id": "m5stack-atom-lite-esp32-iot-proxy",
+          "role": "merged",
+          "offset": 0,
+          "size": 1386448,
+          "sha256": "e7305711a43537e1cc7170a946d0d5ed32e0482e51f8628e23894eff3b2a9a7d",
+          "url": "https://github.com/esphome/bluetooth-proxies/releases/download/26.10.1/m5stack-atom-lite-esp32.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-core2",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-core2-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1501744,
+          "sha256": "dcb0f90c953394492adba44fa3df202882d18cc356546af156621ec0ec8fb9b3",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-core2.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-cores3",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-cores3-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1531536,
+          "sha256": "864314dd840296ff4e567020a81457eb7fe344c7cf2b238f500eea35088d1038",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-cores3.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-sticks3",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-sticks3-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1377664,
+          "sha256": "601cacc51010ecb52b1d3d30ed24907279be6d9201f235dd1fd000ec1eedc11d",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-sticks3.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-tab5",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-tab5-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1588416,
+          "sha256": "e7addf9d25507b1479fc844019a035af58e3234d75b30c1d92f3b8b3cc793e38",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-tab5.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-atoms3r",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-atoms3r-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1548112,
+          "sha256": "748bfb6fbc5ddb60b95cff4ce4d645f019c2049d5d2741d7bf04b5c2b4a0fe17",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-atoms3r.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-m5paper",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-m5paper-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1478864,
+          "sha256": "2e6236a4a157481a9e5fe68c1da824c39a2aa3632cd886e5555c63baca6555b9",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-paper.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-papers3",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-papers3-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1554256,
+          "sha256": "ead274005646275df4cf46bec47e760339384448409d1c230fc1cc1b83293c55",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-paper-s3.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-m5stickc-plus2",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-m5stickc-plus2-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1370080,
+          "sha256": "fbbaacd7e5af54b79191c5a0c8ae79e17b122cc1e87e06843333dfa73700df91",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-cplus2.bin"
+        }
+      ]
+    },
+    {
+      "board": "m5stack-cardputer",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 8,
+      "parts": [
+        {
+          "id": "m5stack-cardputer-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1386928,
+          "sha256": "5f3f74c8db15e83af428aaed6e51bfe7d7d2b11f555838293a4e13e18fecb25a",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-m5stack-cardputer.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-p4-5",
+      "project": "launcher",
+      "mode": "direct",
+      "url": "https://github.com/bmorcelli/Launcher/releases/tag/3.1.0",
+      "evidence": "https://github.com/bmorcelli/Launcher/blob/3.1.0/support_files/merge.py",
+      "flashMB": 32,
+      "parts": [
+        {
+          "id": "waveshare-p4-5-launcher",
+          "role": "merged",
+          "offset": 0,
+          "size": 1442064,
+          "sha256": "9462923d8bddd14211f1932664c18b0e592a0100f6f0e284ccb41edbd51eba25",
+          "url": "https://github.com/bmorcelli/Launcher/releases/download/3.1.0/Launcher-waveshare-esp32-p4-wifi6-touch-lcd-5.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-epaper-397",
+      "project": "xiao",
+      "mode": "release",
+      "asset": "v2.6.1_waveshare-esp32-s3-epaper-3.97.zip",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1"
+    },
+    {
+      "board": "waveshare-p4-5",
+      "project": "xiao",
+      "mode": "release",
+      "asset": "v2.6.1_waveshare-esp32-p4-wifi6-touch-lcd-5.zip",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1"
+    },
+    {
+      "board": "waveshare-p4-7b",
+      "project": "xiao",
+      "mode": "release",
+      "asset": "v2.6.1_waveshare-esp32-p4-wifi6-touch-lcd-7b.zip",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1"
+    },
+    {
+      "board": "waveshare-rlcd-42",
+      "project": "xiao",
+      "mode": "release",
+      "asset": "v2.6.1_waveshare-esp32-s3-rlcd-4.2.zip",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1"
+    },
+    {
+      "board": "waveshare-round-128",
+      "project": "zephyr-watch",
+      "mode": "release",
+      "url": "https://github.com/electricalgorithm/zephyr-watch/releases/tag/0.1.0"
+    },
+    {
+      "board": "waveshare-round-128",
+      "project": "plane",
+      "mode": "source",
+      "url": "https://github.com/lesoreilly/ESP32-Plane-Radar-Touch"
+    },
+    {
+      "board": "waveshare-amoled-175",
+      "project": "navi-moto-firmware",
+      "mode": "release",
+      "url": "https://github.com/fvalladaresg1975/navi-moto-firmware/releases/tag/v2.8"
+    },
+    {
+      "board": "waveshare-amoled-175",
+      "project": "arixware",
+      "mode": "web",
+      "url": "https://arya-aghaei.github.io/arixware/",
+      "evidence": "https://arya-aghaei.github.io/arixware/manifest.json"
+    },
+    {
+      "board": "waveshare-amoled-175",
+      "project": "CCXBot",
+      "mode": "direct",
+      "url": "https://github.com/CCATRIX/CCXBot/releases/tag/v0.2.1",
+      "flashMB": 16,
+      "evidence": "https://github.com/CCATRIX/CCXBot/blob/v0.2.1/README.md",
+      "parts": [
+        {
+          "id": "waveshare-amoled-175-ccxbot",
+          "role": "merged",
+          "offset": 0,
+          "size": 1938272,
+          "sha256": "a771b82a21e5191323689db3b192858c84a9fcb72bd8b13598d9da888a59b597",
+          "url": "https://github.com/CCATRIX/CCXBot/releases/download/v0.2.1/ccxbot-v0.2.1-full.bin"
+        }
+      ],
+      "appOffset": 131072
+    },
+    {
+      "board": "m5stack-core2",
+      "project": "openhasp",
+      "mode": "release",
+      "url": "https://github.com/HASwitchPlate/openHASP/releases/tag/0.7.0-rc13",
+      "asset": "m5stack.zip / m5stack-core2"
+    },
+    {
+      "board": "m5stack-atom-echo",
+      "project": "m5echo",
+      "mode": "direct",
+      "url": "https://github.com/esphome/wake-word-voice-assistants/releases/tag/26.6.1",
+      "flashMB": 4,
+      "evidence": "https://github.com/esphome/wake-word-voice-assistants/releases/download/26.6.1/m5stack-atom-echo.manifest.json",
+      "parts": [
+        {
+          "id": "m5stack-atom-echo-voice",
+          "role": "merged",
+          "offset": 0,
+          "size": 1535216,
+          "sha256": "4d4b6779699d000977b7bb139b9af20a772bed0b8111bc5b75f358831556f12e",
+          "url": "https://github.com/esphome/wake-word-voice-assistants/releases/download/26.6.1/m5stack-atom-echo-esp32.factory.bin"
+        }
+      ]
+    },
+    {
+      "board": "waveshare-lcd-28",
+      "project": "cp",
+      "mode": "direct",
+      "url": "https://github.com/adafruit/circuitpython/releases/tag/11.0.1",
+      "flashMB": 16,
+      "evidence": "https://github.com/adafruit/circuitpython/blob/11.0.1/ports/espressif/Makefile#L1345-L1346",
+      "parts": [
+        {
+          "id": "waveshare-lcd-28-circuitpython",
+          "role": "merged",
+          "offset": 0,
+          "size": 2072368,
+          "sha256": "78911c4f8ac6db8be3917a7180f5417a112f7372c2cee14a7c65fe8001d661eb",
+          "url": "https://downloads.circuitpython.org/bin/waveshare_esp32_s3_touch_lcd_2_8/en_US/adafruit-circuitpython-waveshare_esp32_s3_touch_lcd_2_8-en_US-11.0.1.bin"
+        }
+      ],
+      "installer": "https://circuitpython.org/board/waveshare_esp32_s3_touch_lcd_2_8/",
+      "warning": "Use the original V1 board. V2 touch support is unverified."
+    },
+    {
+      "board": "m5stack-cardputer-adv",
+      "project": "fovea",
+      "mode": "source",
+      "url": "https://github.com/jackerjay/fovea-adv-firmware/blob/v0.4.14/firmware/README.md",
+      "warning": "The signed release updates an existing Fovea installation only."
+    },
+    {
+      "board": "m5stack-m5paper",
+      "project": "esp32-photoframe",
+      "mode": "direct",
+      "url": "https://github.com/aitjcize/esp32-photoframe/releases/tag/v2.27.0",
+      "evidence": "https://aitjcize.github.io/esp32-photoframe/m5stack_m5paper_v11/manifest.json",
+      "flashMB": 16,
+      "parts": [
+        {
+          "id": "m5stack-m5paper-photo-v11",
+          "role": "merged",
+          "offset": 0,
+          "size": 2315504,
+          "sha256": "a981e37bd1633eece1ce2729d6aaf0229299f5fc097aaf05e28a0488d4a1a53b",
+          "url": "https://github.com/aitjcize/esp32-photoframe/releases/download/v2.27.0/photoframe-firmware-m5stack_m5paper_v11-merged.bin"
+        }
+      ],
+      "appOffset": 131072,
+      "eraseRequired": true,
+      "warning": "M5Paper v1.1 with the 4.7-inch grayscale display only. Check the label and back up your photos first."
+    }
+  ]
+}
