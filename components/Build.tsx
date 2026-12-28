@@ -25,7 +25,7 @@ export function Connections({
       <SectionHeading>
         {other ? "Connected through " + p.name : "Related builds"}
       </SectionHeading>
-      <CardGrid
+      <CardGrid compact="summary"
         items={links.map(({ q, why }) => ({
           href: "/projects/" + q.slug,
           title: q.repo,
@@ -459,7 +459,7 @@ export function Build({ p, children, compatible }: { p: Project; children: React
         </section>
       )}
       <Connections p={p} />
-      <ReadingLinks id="workshop" title="Workshop references" items={refs.map(h=>({
+      <ReadingLinks compact="summary" id="workshop" title="Workshop references" items={refs.map(h=>({
         href:h,title:index.get(h)!.name,description:index.get(h)!.summary,meta:h.split("/")[1]
       }))}/>
       {compatible.length > 0 && <>

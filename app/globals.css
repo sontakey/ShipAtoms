@@ -1164,23 +1164,6 @@ footer {
     print-color-adjust: exact;
   }
 }
-.factlines {
-  margin: 10px 0 13px;
-  display: grid;
-  gap: 8px;
-}
-.factlines > div {
-  display: grid;
-  grid-template-columns: minmax(85px, 22%) 1fr;
-  gap: 18px;
-  line-height: 1.45;
-}
-.factlines b {
-  font-weight: 500;
-}
-.factlines span {
-  color: #c6d0c9;
-}
 .fabrows .caution {
   color: #ffc384;
 }
@@ -1203,17 +1186,6 @@ main:has(article .subscribe) + footer > .subscribe {
   overflow-wrap: anywhere;
 }
 @media (max-width: 680px) {
-  .factlines > div {
-    grid-template-columns: 1fr;
-    gap: 2px;
-    font-size: 15px;
-  }
-  .factlines span {
-    font-size: 14px;
-  }
-  .factlines {
-    gap: 12px;
-  }
   .seg:has(button:nth-child(6)) {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1309,7 +1281,6 @@ nav,
 .subscribe p,
 .reading section .subscribe p,
 footer,
-.factlines span,
 td,
 nav svg {
   color: var(--dim);

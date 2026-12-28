@@ -50,35 +50,34 @@ export function Table({
                   {r.map((v, j) =>
                     j ? (
                       <td key={j}>
-                        {stackOnMobile && (
-                          <span className="cell-label" aria-hidden="true">
-                            {renderCell(headers[j])}
-                          </span>
-                        )}
-                        {grouped &&
-                          ["MIT", "Best fit", "Start with"].some(
-                            (t) => v === t || r[0] === t,
-                          ) && (
-                            <svg
-                              aria-hidden
-                              className="tick"
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.6"
-                            >
-                              <path d="m2 8 4 4 8-9" />
-                            </svg>
+                        <div className="reference-pair">
+                          {stackOnMobile && (
+                            <span className="cell-label" aria-hidden="true">
+                              {renderCell(headers[j])}
+                            </span>
                           )}
-                        {renderCell(v)}
+                          <span>
+                            {grouped &&
+                              ["MIT", "Best fit", "Start with"].some(
+                                (t) => v === t || r[0] === t,
+                              ) && (
+                                <svg
+                                  aria-hidden
+                                  className="tick"
+                                  viewBox="0 0 16 16"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.6"
+                                >
+                                  <path d="m2 8 4 4 8-9" />
+                                </svg>
+                              )}
+                            {renderCell(v)}
+                          </span>
+                        </div>
                       </td>
                     ) : (
                       <th key={j} scope="row">
-                        {stackOnMobile && (
-                          <span className="cell-label" aria-hidden="true">
-                            {renderCell(headers[j])}
-                          </span>
-                        )}
                         {renderCell(v)}
                       </th>
                     ),

@@ -1,4 +1,4 @@
-import { ReadingLayout, ReadingLinks } from "./ReadingKit";
+import { ReadingLayout, ReadingLinks, KeyFacts } from "./ReadingKit";
 import { learningLinks } from "@/lib/reading";
 import { SectionNav, Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
@@ -158,29 +158,11 @@ export function Article({ r }: { r: Resource }) {
       <ReadingLayout items={sections}>
       <aside className="key" id="key-facts">
         <small>KEY FACTS</small>
-        <div className="factlines">
-          {(r.slug.includes("heat-set")
-            ? r.rows.slice(2, 4)
-            : r.rows.slice(0, 2)
-          ).map((row) => (
-            <div key={row[0]}>
-              <b>{row[0]}</b>
-              <span>
-                {row
-                  .slice(1)
-                  .map((v, i) =>
-                    row.length === 2
-                      ? v
-                      : r.slug.includes("heat-set")
-                        ? ["Length", "OD", "Bore"][i] + " " + v + " mm"
-                        : r.headers[i + 1] + " " + v,
-                  )
-                  .slice(0, 3)
-                  .join("  ·  ")}
-              </span>
-            </div>
-          ))}
-        </div>
+        <KeyFacts
+          rows={r.slug.includes("heat-set") ? r.rows.slice(2, 4) : r.rows.slice(0, 2)}
+          headers={r.slug.includes("heat-set") ? ["", "Length", "OD", "Bore"] : r.headers}
+          unit={r.slug.includes("heat-set") ? " mm" : ""}
+        />
         <a href="#references">
           {r.sources[0][0]}
           {r.sources.length > 1

@@ -110,10 +110,12 @@ export type Destination = {
 export function ResourceCard({
   item,
   position,
+  summaryBelow = false,
   eager = false,
 }: {
   item: Destination;
   position: number;
+  summaryBelow?: boolean;
   eager?: boolean;
 }) {
   const { href, title, description, meta, art, download } = item;
@@ -132,9 +134,10 @@ export function ResourceCard({
         <MediaCredit href={href} src={image} />
             {meta && <small>{meta}</small>}
         <strong>{title}</strong>
-        {description && <span>{description}</span>}
+        {!summaryBelow && description && <span>{description}</span>}
       </span>
       <Arrow />
+      {summaryBelow && description && <span className="resource-summary">{description}</span>}
     </a>
   );
 }
@@ -145,14 +148,14 @@ export function CardGrid({
   eagerCount = 0,
 }: {
   items: Destination[];
-  compact?: boolean;
+  compact?: boolean | "summary";
   eagerCount?: number;
 }) {
   if (!items.length) return null;
   return (
     <div className={compact ? "resource-grid compact" : "resource-grid"}>
       {items.map((item, i) => (
-        <ResourceCard key={item.href} item={item} position={i} eager={i < eagerCount} />
+        <ResourceCard key={item.href} item={item} position={i} summaryBelow={compact === "summary"} eager={i < eagerCount} />
       ))}
     </div>
   );

@@ -31,7 +31,7 @@ export function ReadingLinks({
   id: string;
   title: string;
   items: Destination[];
-  compact?: boolean;
+  compact?: boolean | "summary";
 }) {
   if (!items.length) return null;
   return (
@@ -39,5 +39,40 @@ export function ReadingLinks({
       <SectionHeading id={id + "-title"}>{title}</SectionHeading>
       <CardGrid compact={compact} items={items} />
     </section>
+  );
+}
+
+export function KeyFacts({
+  rows,
+  headers,
+  unit = "",
+}: {
+  rows: string[][];
+  headers: string[];
+  unit?: string;
+}) {
+  return (
+    <div className="reading-facts">
+      {rows.map(([name, ...values]) => (
+        <div key={name}>
+          <strong>{name}</strong>
+          {values.length === 1 ? (
+            <span>{values[0]}</span>
+          ) : (
+            <dl>
+              {values.slice(0, 3).map((value, i) => (
+                <div className="reference-pair" key={i}>
+                  <dt>{headers[i + 1]}</dt>
+                  <dd>
+                    {value}
+                    {unit}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
