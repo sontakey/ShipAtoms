@@ -109,6 +109,9 @@ export default function AiCategoryCollection({
                     : r.name + " project reference"
                 }
               />
+              {r.repo === "OHF-Voice/piper1-gpl" && (
+                <small>Compatible hardware · Raspberry Pi 4 Model B</small>
+              )}
             </div>
             <div className={styles.body}>
               <small>

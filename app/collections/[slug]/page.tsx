@@ -1,3 +1,5 @@
+import artwork from "../collection-art.module.css";
+import { collectionArt } from "../art";
 import { cardMedia } from "@/lib/cardMedia";
 import AiCategoryCollection from "@/components/AiCategoryCollection";
 import aiProjects from "@/data/ai-categories.json";
@@ -16,13 +18,6 @@ import { Groups } from "@/components/Connections";
 import Explorer from "@/app/catalog/Explorer";
 import { items, labels } from "@/lib/unified";
 import { hubs, match, query } from "@/lib/filters";
-const categoryArt = {
-  "edge-ai-vision": "featured-robots",
-  "local-ai-devices": "featured-projects",
-  "ai-smart-glasses": "featured-software",
-  "ai-hardware-design": "featured-blog",
-} satisfies Record<keyof typeof aiProjects, string>;
-
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -37,9 +32,9 @@ export default async function Collection({ params }: Props) {
   const category = aiCategories.find(c => c.slug === slug);
   if (category) return <>
     <Schema path={"/collections/" + slug} />
-    <div className="wrap unified illustrated">
+    <div className={"wrap unified illustrated " + artwork.category}>
       <Breadcrumb parent={["/collections", "All collections"]}>{h.name}</Breadcrumb>
-      <PageHero art={categoryArt[category.slug]} summary={h.summary}>{h.name}</PageHero>
+      <PageHero art={collectionArt(category.slug)} summary={h.summary}>{h.name}</PageHero>
       <AiCategoryCollection current={slug} rows={aiProjects[category.slug]} related={category.related} />
     </div>
   </>;

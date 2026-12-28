@@ -1,0 +1,35 @@
+/* Keep the product in the foreground and the scene subject to its right. */
+.directory :global(.resource-link > .scene-tile[data-visible])::before {
+  background-image: image-set(var(--day480) 1x, var(--day960) 2x);
+  background-position: right var(--subject-y, 55%);
+  background-size: auto 130%;
+  mix-blend-mode: var(--scene-blend, multiply);
+  filter: var(--scene-tone, contrast(1.1) saturate(1.35));
+  opacity: .72;
+}
+.directory :global(.resource-link > .scene-tile > img.resource-photo) {
+  background: transparent;
+  width: 68%;
+  padding: 9px;
+}
+.category :global(.browse-summary > small) {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+@media (max-width: 760px) {
+  main .category:global(.illustrated) :global(.hero-identity) {
+    /* This row already reserves space for the illustration. */
+    --browse-title-width: 100%;
+    padding-right: 25%;
+    min-height: 76px;
+  }
+  main .category:global(.illustrated) :global(.page-hero .hero-identity h1) {
+    line-height: 1.1;
+  }
+  main .category:global(.illustrated) :global(.page-hero[data-visible])::before {
+    max-width: 28%;
+    height: 88px;
+    top: 9px;
+  }
+}

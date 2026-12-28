@@ -12,3 +12,10 @@ The five hero scenes are decorative ShipAtoms illustrations. The Even Demo card 
 ## Project descriptions
 
 The explanations follow the upstream documentation for [WitAITTS](https://github.com/jobitjoseph/WitAITTS), [STM32F411 keyword spotting](https://github.com/alexpg05/stm32f411-keyword-spotting), [XIAO voice assistant](https://github.com/siddharaj93/Complete-AI-assistant-on-a-tiny-microcontroller---XIAO-ESP32-S3-sense), [L-ink](https://github.com/peng-zhihui/L-ink_Card), [PocketMage](https://github.com/TalismanDesign/PocketMage_PDA) and [Grbl for ESP32](https://github.com/bdring/Grbl_Esp32).
+
+## Project media
+
+- [Ollama desktop app](https://ollama.com/blog/new-app) and [whisper.cpp color-coded output](https://github.com/ggml-org/whisper.cpp#confidence-color-coding) show the software in use.
+- [Piper on Raspberry Pi 4](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/) uses the catalog photograph credited to [CircuitPython contributors](https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/raspberry_pi_4b.jpg). The board is a compatible host.
+- Seeed Studio provides the [camera server example](https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA/tree/main/examples/camera_web_server) and [SenseCAP Watcher reference](https://wiki.seeedstudio.com/getting_started_with_watcher/).
+- The [M5Stack diagram](https://docs.m5stack.com/en/module/Module-LLM) identifies the board components. [KiCad MCP Pro](https://github.com/oaslananka/kicad-mcp-pro/blob/main/docs/assets/screenshots/03-vscode-pcb-inspection.png) illustrates its PCB inspection workflow.

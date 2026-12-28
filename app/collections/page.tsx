@@ -1,3 +1,5 @@
+import artwork from "./collection-art.module.css";
+import { collectionArt } from "./art";
 import { Breadcrumb, PageHero } from "@/components/PageKit";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { products } from "@/lib/bench";
@@ -16,7 +18,7 @@ export default function Collections() {
   return (
     <>
       <Schema path={"/collections"} />
-      <div className="wrap unified illustrated">
+      <div className={"wrap unified illustrated " + artwork.directory}>
         <Breadcrumb parent={["/catalog", "Catalog"]}>Collections</Breadcrumb>
         <PageHero
           kinetic="lattice"
@@ -31,7 +33,7 @@ export default function Collections() {
             href: "/collections/" + h.slug,
             title: h.name,
             image: covers[h.slug],
-            photoArt: covers[h.slug] ? "collections" : undefined,
+            photoArt: collectionArt(h.slug),
             description: h.summary,
           }))}
         />

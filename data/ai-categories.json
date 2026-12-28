@@ -59,8 +59,9 @@
         "/projects/seeed-studio--seeed_arduino_sscma",
         "/software/seeed-studio--seeed_arduino_sscma"
       ],
-      "image": "/ai-categories/seeed_arduino_sscma.webp",
-      "imageSource": "https://avatars.githubusercontent.com/u/688117?v=4"
+      "image": "/ai-categories/seeed-reference.webp",
+      "imageAlt": "Seeed camera web server showing detection boxes and sensor controls",
+      "imageSource": "https://raw.githubusercontent.com/Seeed-Studio/Seeed_Arduino_SSCMA/HEAD/examples/camera_web_server/img/example_0.gif"
     },
     {
       "repo": "jomjol/AI-on-the-edge-device",
@@ -186,8 +187,9 @@
       "stars": 80,
       "updated": "2026-07-28",
       "links": [],
-      "image": "/ai-categories/sensecap-watcher-firmware.webp",
-      "imageSource": "https://avatars.githubusercontent.com/u/688117?v=4"
+      "image": "/ai-categories/watcher-reference.webp",
+      "imageAlt": "Seeed Studio SenseCAP Watcher hardware and enclosure",
+      "imageSource": "https://files.seeedstudio.com/wiki/watcher_getting_started/watcherKS.jpg"
     },
     {
       "repo": "luxonis/depthai-python",
@@ -258,8 +260,9 @@
       "stars": 191651,
       "updated": "2026-12-28",
       "links": [],
-      "image": "/ai-categories/ollama.webp",
-      "imageSource": "https://avatars.githubusercontent.com/u/151674099?v=4"
+      "image": "/ai-categories/ollama-reference.webp",
+      "imageAlt": "Ollama desktop app with the prompt field and model selector",
+      "imageSource": "https://files.ollama.com/ollama-app-screenshot.png"
     },
     {
       "repo": "ggml-org/whisper.cpp",
@@ -277,8 +280,9 @@
       "links": [
         "/projects/ggml-org--whisper.cpp"
       ],
-      "image": "/ai-categories/whisper.cpp.webp",
-      "imageSource": "https://user-images.githubusercontent.com/1991296/235238348-05d0f6a4-da44-4900-a1de-d0707e75b763.jpeg"
+      "image": "/ai-categories/whisper-reference.webp",
+      "imageAlt": "whisper.cpp terminal transcript with color-coded token confidence",
+      "imageSource": "https://user-images.githubusercontent.com/1991296/197356445-311c8643-9397-4e5e-b46e-0b4b4daa2530.png"
     },
     {
       "repo": "OHF-Voice/piper1-gpl",
@@ -296,8 +300,9 @@
       "links": [
         "/projects/ohf-voice--piper1-gpl"
       ],
-      "image": "/ai-categories/piper1-gpl.webp",
-      "imageSource": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/etc/logo.png"
+      "image": "/products/raspberry-pi-pi-4-model-b.webp",
+      "imageAlt": "Raspberry Pi 4 Model B, compatible hardware for Piper",
+      "imageSource": "/products/raspberry-pi-pi-4-model-b"
     },
     {
       "repo": "ggml-org/llama.cpp",
@@ -349,8 +354,9 @@
       "stars": 39,
       "updated": "2026-10-29",
       "links": [],
-      "image": "/ai-categories/m5module-llm.webp",
-      "imageSource": "https://avatars.githubusercontent.com/u/17420673?v=4"
+      "image": "/ai-categories/module-reference.webp",
+      "imageAlt": "M5Stack Module LLM board with labeled connectors and components",
+      "imageSource": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module%20LLM/4.webp"
     },
     {
       "repo": "m5stack/StackFlow",
@@ -704,8 +710,9 @@
       "stars": 333,
       "updated": "2026-12-27",
       "links": [],
-      "image": "/ai-categories/kicad-mcp-pro.webp",
-      "imageSource": "https://raw.githubusercontent.com/oaslananka/kicad-mcp-pro/main/docs/assets/icon.svg"
+      "image": "/ai-categories/kicad-reference.webp",
+      "imageAlt": "KiCad MCP Pro PCB inspection workflow diagram from the project documentation",
+      "imageSource": "https://raw.githubusercontent.com/oaslananka/kicad-mcp-pro/HEAD/docs/assets/screenshots/03-vscode-pcb-inspection.png"
     },
     {
       "repo": "atopile/atopile",

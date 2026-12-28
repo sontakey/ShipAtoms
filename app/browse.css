@@ -233,7 +233,7 @@ main .browse-foot small {
     .page-hero
     h1 {
     font-size: clamp(25px, 7vw, 32px);
-    max-width: 82%;
+    max-width: var(--browse-title-width, 82%);
   }
   main
     :is(.unified, .pa, .illustrated:has(#compare)):has(.browse)

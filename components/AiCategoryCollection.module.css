@@ -83,3 +83,16 @@ main :global(.unified):has(> .library) {
 main :global(.unified):has(> .library) :global(.trail) {
   gap: 6px;
 }
+.art:has(small) {
+  align-content: center;
+  gap: 5px;
+}
+.art:has(small) img {
+  max-height: 124px;
+  box-shadow: none;
+}
+.art small {
+  color: #264637;
+  font-size: 12px;
+  text-align: center;
+}
