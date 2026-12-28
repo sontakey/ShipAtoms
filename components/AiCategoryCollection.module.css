@@ -18,8 +18,9 @@
   place-items: center;
   height: 174px;
   background:
-    linear-gradient(#eefaf1a6, #f6efe3a8),
-    url(/scenes/collections-fd66d74d-480.webp) center/cover;
+    radial-gradient(ellipse at 85% 100%, #edab7326, transparent 58%),
+    radial-gradient(color-mix(in srgb, var(--green) 18%, transparent) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--tint);
 }
 .art img {
   width: auto;
@@ -28,6 +29,7 @@
   max-height: 144px;
   object-fit: contain;
   border-radius: 8px;
+  background: #fff;
   box-shadow: 0 5px 16px #143b2620;
 }
 .body {

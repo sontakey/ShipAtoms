@@ -9,6 +9,7 @@ import "./page-kit.css";
 import "./library.css";
 import "./browse.css";
 import "./shell.css";
+import "./interactions.css";
 import localFont from "next/font/local";
 const plex = localFont({
   src: [
@@ -27,7 +28,7 @@ const plex = localFont({
   ],
   variable: "--mono",
   display: "swap",
-  preload: true,
+  preload: false,
   fallback: ["ui-monospace", "Menlo", "Consolas", "monospace"],
   adjustFontFallback: false,
 });

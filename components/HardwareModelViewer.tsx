@@ -18,10 +18,13 @@ export default function HardwareModelViewer({
   const controls = useRef<ReturnType<
     typeof import("@/lib/hardwareViewer").mount
   > | null>(null);
+  // Teach from the official photo first. The optional CAD views simplify
+  // markings, controls and screen details. The LCD lesson needs a live canvas.
+  const [interactive, setInteractive] = useState(!!display || compact);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas || !model?.assetPath) return;
+    if (!interactive || !canvas || !model?.assetPath) return;
     let dead = false;
     setReady(false);
     const observer = new IntersectionObserver(
@@ -34,7 +37,7 @@ export default function HardwareModelViewer({
               controls.current = mount(
                 canvas,
                 model.assetPath!.slice(6),
-                () => setReady(true),
+                () => { if (!dead) setReady(true); },
                 display?.current,
               );
           })
@@ -49,55 +52,82 @@ export default function HardwareModelViewer({
       controls.current?.dispose();
       controls.current = null;
     };
-  }, [model, display]);
+  }, [interactive, model, display]);
   if (!model) return null;
   return (
     <div className={"hw-view" + (compact ? " hw-small" : "")}>
       <div className="hw-stage">
         {!ready && <img src={"/products/" + slug + ".webp"} alt={model.name} />}
-        <canvas
-          ref={ref}
-          tabIndex={ready ? 0 : -1}
-          aria-label={model.name + " · Drag or use arrow keys to rotate"}
-          onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
-          onPointerMove={(e) => {
-            const el = e.currentTarget;
-            if (el.hasPointerCapture(e.pointerId))
-              controls.current?.rotate(-e.movementX * 0.01, e.movementY * 0.01);
-            else if (
-              e.pointerType === "mouse" &&
-              !matchMedia("(prefers-reduced-motion: reduce)").matches
-            )
-              controls.current?.hover(
-                (e.clientX - el.getBoundingClientRect().left) / el.clientWidth -
-                  0.5,
-              );
-          }}
-          onPointerLeave={() => controls.current?.hover(0)}
-          onKeyDown={(e) => {
-            const delta: Record<string, [number, number]> = {
-              ArrowLeft: [-0.2, 0],
-              ArrowRight: [0.2, 0],
-              ArrowUp: [0, 0.2],
-              ArrowDown: [0, -0.2],
-            };
-            if (delta[e.key]) {
-              e.preventDefault();
-              controls.current?.rotate(...delta[e.key]);
+        {interactive && (
+          <canvas
+            ref={ref}
+            tabIndex={ready ? 0 : -1}
+            aria-label={model.name + " · Drag or use arrow keys to rotate"}
+            onPointerDown={(e) =>
+              e.currentTarget.setPointerCapture(e.pointerId)
             }
-          }}
-        />
+            onPointerMove={(e) => {
+              const el = e.currentTarget;
+              if (el.hasPointerCapture(e.pointerId))
+                controls.current?.rotate(
+                  -e.movementX * 0.01,
+                  e.movementY * 0.01,
+                );
+              else if (
+                e.pointerType === "mouse" &&
+                !matchMedia("(prefers-reduced-motion: reduce)").matches
+              )
+                controls.current?.hover(
+                  (e.clientX - el.getBoundingClientRect().left) /
+                    el.clientWidth -
+                    0.5,
+                );
+            }}
+            onPointerLeave={() => controls.current?.hover(0)}
+            onKeyDown={(e) => {
+              const delta: Record<string, [number, number]> = {
+                ArrowLeft: [-0.2, 0],
+                ArrowRight: [0.2, 0],
+                ArrowUp: [0, 0.2],
+                ArrowDown: [0, -0.2],
+              };
+              if (delta[e.key]) {
+                e.preventDefault();
+                controls.current?.rotate(...delta[e.key]);
+              }
+            }}
+          />
+        )}
       </div>
       <div className="hw-tools">
         {ready ? (
           <>
             <a href={model.officialReferenceUrls?.[0]}>
-              {model.credit} · {model.license?.includes(" ") ? "Reference model" : model.license}
+              Simplified CAD · {model.credit} ·{" "}
+              {model.license?.includes(" ") ? "Reference model" : model.license}
             </a>
-            {!compact && <a href="/models/showcase/ATTRIBUTION.txt">Sources and licenses</a>}
+            {!compact && (
+              <a href="/models/showcase/ATTRIBUTION.txt">
+                Sources and licenses
+              </a>
+            )}
           </>
         ) : (
-          photoCredit ?? "Official product photo"
+          (photoCredit ?? "Official product photo")
+        )}
+        {!display && !compact && (
+          <button
+            type="button"
+            aria-pressed={interactive}
+            onClick={() => {
+              setReady(false);
+              setInteractive(!interactive);
+            }}
+          >
+            {interactive
+              ? "Show official photo"
+              : "Explore simplified 3D model"}
+          </button>
         )}
         {ready && (
           <button type="button" onClick={() => controls.current?.reset()}>

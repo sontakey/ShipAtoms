@@ -156,20 +156,35 @@ main img.resource-photo {
 
 /* Keep wide rails from taking the adjacent viewer's grid column. */
 .bc-hero > *, .detailtop > * { min-width: 0; max-width: 100%; }
-main .page-hero:has(.hero-product)::before { opacity: .18; }
+
+/* Product collections use a contained reference, never a cropped backdrop. */
+main .page-hero:has(.hero-product) {
+  background:
+    radial-gradient(ellipse at 94% 100%, #edab732b, transparent 34%),
+    radial-gradient(ellipse at 76% 32%, var(--sage), var(--panel) 72%);
+}
+main .page-hero:has(.hero-product)::before {
+  content: none;
+}
 main .page-hero .hero-product {
   position: absolute;
-  inset: 9% 3% auto auto;
-  width: 27%;
-  height: 82%;
+  inset: 8% 3% auto auto;
+  width: 24%;
+  height: 84%;
   object-fit: contain;
-  filter: drop-shadow(0 10px 9px #113b281c);
+  filter: drop-shadow(0 6px 5px #09281322);
 }
 @media (max-width: 760px) {
   main .page-hero .hero-product {
-    top: 14px;
-    right: 10px;
-    width: 24%;
-    height: 58px;
+    inset: 12px 4% auto auto;
+    height: 80px;
+    width: 25%;
+  }
+  main .page-hero:has(.hero-product) .hero-identity {
+    padding-right: 29%;
+    min-height: 80px;
+  }
+  main .unified:has(.browse) .page-hero .hero-identity h1 {
+    max-width: none;
   }
 }

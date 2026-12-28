@@ -147,3 +147,36 @@ test("page shell markup stays in its shared component", () => {
   for (const owner of ["Navigation", "Footer", "PageKit", "ShellKit", "Cards", "LibraryKit"])
     assert.ok(errors.some((e: string) => e.includes(path) && e.includes(owner)));
 });
+
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import sharp from "sharp";
+import thumbnails from "../data/thumbnails.json";
+import { thumbnailSet } from "../lib/thumbnails";
+import { cardMedia } from "../lib/cardMedia";
+import voice from "../data/voice.json";
+import media from "../data/card-media.json";
+
+test("card derivatives track their source and preserve its proportions", async () => {
+  for (const [src, hash] of Object.entries(thumbnails)) {
+    const data = readFileSync("public" + src);
+    assert.equal(createHash("sha256").update(data).digest("hex").slice(0, 12), hash, src);
+    const original = await sharp(data).metadata();
+    const thumb = await sharp("public/thumbs/" + hash + ".webp").metadata();
+    assert.equal(thumb.width, 400);
+    assert.ok(Math.abs(thumb.height - original.height * 400 / original.width) <= 1, src);
+    assert.equal(thumbnailSet(src), "/thumbs/" + hash + ".webp 1x, " + src + " 2x");
+  }
+  assert.equal(thumbnailSet("/unlisted.webp"), undefined);
+});
+
+test("voice cards resolve actual catalog destinations and pinned repository media", () => {
+  const destinations = new Set(pages.map((p) => p.href));
+  for (const entry of voice) {
+    assert.ok(destinations.has(entry.href), entry.repo);
+    const url = media.projects[entry.slug as keyof typeof media.projects];
+    if (!url || !/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[a-f0-9]{40}\//.test(url)) continue;
+    assert.ok(url.startsWith("https://raw.githubusercontent.com/" + entry.repo + "/" + entry.revision + "/"), entry.repo);
+    assert.equal(cardMedia(entry.href), "/card-media/" + entry.slug + ".webp");
+  }
+});

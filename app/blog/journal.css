@@ -230,7 +230,10 @@
   line-height: 1.55;
 }
 .journal-photo figcaption img {
-  width: auto;
+  width: 60px;
+  height: 36px;
+  object-fit: contain;
+  flex: none;
   max-width: 60px;
   max-height: 36px;
   background: white;

@@ -212,3 +212,7 @@ main .workbench :where(#plan,.planSteps) .scene-backdrop[data-visible]::before {
   margin-block: 18px;
 }
 main .detail-title h1 { margin: 0; min-width: 0; }
+
+.makers > section > p {
+  overflow-wrap: anywhere;
+}

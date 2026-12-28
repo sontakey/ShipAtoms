@@ -11,14 +11,6 @@
 .directory small {
   overflow-wrap: anywhere;
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .directory section {
-    transition: transform 160ms ease;
-  }
-  .directory section:hover {
-    transform: translateY(-2px);
-  }
-}
 .learn details {
   border-bottom: 1px solid var(--line);
 }
@@ -37,14 +29,23 @@
 .cards.cards {
   align-items: stretch;
 }
-.collection .cards > section:has(> :global(.scene)) {
+.collection .cards > section:global(.library-panel) {
+  grid-row: auto;
+  gap: 12px;
   display: flex;
   flex-direction: column;
   padding: 1.4rem;
   isolation: isolate;
 }
-.collection .cards > section > :global(.scene-backdrop) {
-  mask-image: linear-gradient(125deg, transparent 34%, #0003 69%, #000a);
+.collection .cards :global(.project-thumb) {
+  height: 144px;
+  margin: 0;
+}
+.collection .cards :global(.section-heading) {
+  margin: 0;
+}
+.collection .cards > section > p {
+  margin: 0;
 }
 .cards > section > p:last-child {
   margin-top: auto;

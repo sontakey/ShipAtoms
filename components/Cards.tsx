@@ -1,3 +1,4 @@
+import { thumbnailSet } from "@/lib/thumbnails";
 import { MediaCredit } from "@/components/MediaCredit";
 import { PreviewLabel } from "./LibraryKit";
 import { illustrationFor, foreground, sceneFor } from "@/lib/sceneFor";
@@ -34,6 +35,7 @@ export function Cards({
                   loading={priority ? "eager" : "lazy"}
                   fetchPriority={priority ? "high" : undefined}
                   src={c.img}
+                  srcSet={thumbnailSet(c.img)}
                   alt={c.name + " preview"}
                 />
               )}

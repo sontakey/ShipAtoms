@@ -96,11 +96,13 @@ export default function AiCategoryCollection({
         ))}
       </FilterBar>
       <div id="projects" className={styles.grid}>
-        {results.map((r) => (
+        {results.map((r, index) => (
           <article key={r.repo}>
             <div className={styles.art}>
               <img
                 src={r.image}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
                 alt={
                   "imageAlt" in r && typeof r.imageAlt === "string"
                     ? r.imageAlt

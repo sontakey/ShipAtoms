@@ -1,12 +1,11 @@
 "use client";
-import { ResourcePhoto, ActionLink, ActionButton } from "@/components/ShellKit";
+import { ActionLink, ActionButton } from "@/components/ShellKit";
 import { CollectionNav } from "@/components/CollectionNav";
-import { MediaCredit } from "@/components/MediaCredit";
-import { cardMedia } from "@/lib/cardMedia";
 import voice from "./voice.module.css";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { deviceName, deviceFilters, licenseFamily } from "@/lib/voiceFilters";
-import source from "@/data/voice.json";
+import type voices from "@/data/voice.json";
+import { ProjectThumb } from "@/components/ProjectThumb";
 import {
   facetCounts,
   FilterBar,
@@ -17,16 +16,20 @@ import { SearchField } from "@/components/PageKit";
 import { SectionHeading, Panel } from "@/components/LibraryKit";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
-const entries = source.map((x) => ({
-  ...x,
-  device: deviceFilters(x.devices),
-  family: licenseFamily(x.license),
-}));
-const artwork: Record<string, string> = {
-  Assistants: "featured-projects",
-  "SDKs and backends": "collections",
-  "Speech components": "projects-alt",
-};
+type VoiceRow = Pick<
+  (typeof voices)[number],
+  | "href"
+  | "repo"
+  | "name"
+  | "group"
+  | "summary"
+  | "devices"
+  | "processing"
+  | "explanation"
+  | "license"
+  | "archived"
+>;
+
 const labels = {
   group: "Project type",
   device: "Device",
@@ -36,19 +39,38 @@ const labels = {
 type Key = keyof typeof labels;
 const keys = Object.keys(labels) as Key[];
 const empty = { group: "", device: "", processing: "", license: "", q: "" };
-const options = (key: Key) =>
-  [
-    ...new Set(
-      entries.flatMap((x) =>
-        key === "device" ? x.device : [key === "license" ? x.family : x[key]],
-      ),
-    ),
-  ].sort();
 const prompts = [
   "Help me choose a voice project. Ask which board revision, microphone, speaker amplifier and computer I have. Compare two compatible repositories and cite the README and license. Mark unknowns and show which data leaves the room.",
   "Review my chosen revision. Draw the audio path and a pin table from the board schematic. Check supply voltage, flash size and PSRAM. Plan a microphone loopback, a push-to-talk test and a network-off test. Explain rollback before proposing any flash command. Never request secrets.",
 ];
-export default function Voice() {
+export default function Voice({ source }: { source: VoiceRow[] }) {
+  const entries = useMemo(
+    () =>
+      source.map((x) => ({
+        ...x,
+        device: deviceFilters(x.devices),
+        family: licenseFamily(x.license),
+      })),
+    [source],
+  );
+  const options = useMemo(
+    () =>
+      Object.fromEntries(
+        keys.map((key) => [
+          key,
+          [
+            ...new Set(
+              entries.flatMap((x) =>
+                key === "device"
+                  ? x.device
+                  : [key === "license" ? x.family : x[key]],
+              ),
+            ),
+          ].sort(),
+        ]),
+      ),
+    [entries],
+  );
   const [filters, set] = useState(empty),
     [limit, more] = useState(18);
   useEffect(() => {
@@ -64,7 +86,7 @@ export default function Voice() {
             : key === "license" && source.some((x) => x.license === v)
               ? licenseFamily(v)
               : v;
-        if (options(key).includes(value)) next[key] = value;
+        if (options[key].includes(value)) next[key] = value;
       }
       set(next);
       more(18);
@@ -72,7 +94,7 @@ export default function Voice() {
     read();
     window.addEventListener("popstate", read);
     return () => window.removeEventListener("popstate", read);
-  }, []);
+  }, [source, options]);
   function change(next: typeof empty) {
     set(next);
     more(18);
@@ -148,6 +170,7 @@ export default function Voice() {
           label="Voice projects"
           reset={() => change(empty)}
           count={rows.length}
+          total={entries.length}
           noun="projects"
           term={filters.q}
           clearSearch={() => change({ ...filters, q: "" })}
@@ -168,7 +191,7 @@ export default function Voice() {
               )}
               label={labels[k]}
               placeholder="All"
-              options={options(k)}
+              options={options[k]}
               value={filters[k]}
               onSelect={(v) => change({ ...filters, [k]: v })}
             />
@@ -176,15 +199,8 @@ export default function Voice() {
         </FilterBar>{" "}
         <div className={styles.grid + " " + voice.cards}>
           {rows.slice(0, limit).map((x) => (
-            <Panel
-              art={artwork[x.group]}
-              key={x.slug}
-              title={<a href={x.href}>{x.name}</a>}
-            >
-              {cardMedia(x.href) && (
-                <ResourcePhoto src={cardMedia(x.href)} />
-              )}
-              <MediaCredit href={x.href} src={cardMedia(x.href)} />
+            <Panel key={x.href} title={<a href={x.href}>{x.name}</a>}>
+              <ProjectThumb href={x.href} illustration={x.processing} />
               <small>
                 {x.group} · {x.license}
                 {x.archived ? " · Archived" : ""}

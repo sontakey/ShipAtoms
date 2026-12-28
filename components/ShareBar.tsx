@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { CopyLabel } from "./Copy";
+import { useEffect, useRef, useState } from "react";
 import "./growth.css";
 export default function ShareBar({
   title,
@@ -12,6 +13,8 @@ export default function ShareBar({
 }) {
   const [link, set] = useState(""),
     [status, notify] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => set(url || location.origin + location.pathname), [url]);
   const href = url || link,
     u = encodeURIComponent(href),
@@ -21,9 +24,10 @@ export default function ShareBar({
       await navigator.clipboard.writeText(value);
       notify(label);
     } catch {
-      notify("Copy failed");
+      notify(label + " failed");
     }
-    setTimeout(() => notify(""), 2200);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => notify(""), 2200);
   }
   function icon(path: string, done = false) {
     return (
@@ -60,15 +64,24 @@ export default function ShareBar({
       ).map(([key, value, path]) => (
         <button key={key} disabled={!href} onClick={() => copy(key, value)}>
           {icon(path, status === key)}
-          {status === key
-            ? "Copied"
-            : key === "Link"
-              ? spec
-                ? "Copy blueprint link"
-                : "Copy link"
-              : spec
-                ? "Copy Markdown spec"
-                : "Copy Markdown citation"}
+          <CopyLabel
+            status={
+              status === key
+                ? "Copied"
+                : status === key + " failed"
+                  ? "Copy failed"
+                  : ""
+            }
+            label={
+              key === "Link"
+                ? spec
+                  ? "Copy blueprint link"
+                  : "Copy link"
+                : spec
+                  ? "Copy Markdown spec"
+                  : "Copy Markdown citation"
+            }
+          />
         </button>
       ))}
       {href &&
@@ -104,7 +117,6 @@ export default function ShareBar({
             {name !== "X" && name}
           </a>
         ))}
-      {status === "Copy failed" && status}
     </div>
   );
 }

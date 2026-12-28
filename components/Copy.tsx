@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./hub.css";
 import "./growth.css";
 export function Copy({
@@ -14,6 +14,8 @@ export function Copy({
   url?: string;
 }) {
   const [status, set] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <button
       type="button"
@@ -35,7 +37,8 @@ export function Copy({
         } catch {
           set("Copy failed");
         }
-        setTimeout(() => set(""), 2000);
+        clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => set(""), 2000);
       }}
     >
       <svg
@@ -55,8 +58,16 @@ export function Copy({
           }
         />
       </svg>
-      {status || label}
+      <CopyLabel label={label} status={status} />
     </button>
+  );
+}
+// Reserve the larger label so adjacent actions stay put during feedback.
+export function CopyLabel({ label, status }: { label: string; status: string }) {
+  return (
+    <span className="copy-label" data-label={label}>
+      <span>{status || label}</span>
+    </span>
   );
 }
 export function ContextBar({ slug }: { slug: string }) {

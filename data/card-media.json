@@ -247,7 +247,22 @@
     "source-robotics--parol6-desktop-robot-arm": "https://raw.githubusercontent.com/Source-Robotics/PAROL6-Desktop-robot-arm/HEAD/Images/img3.png",
     "stack-of-tasks--pinocchio": "https://raw.githubusercontent.com/stack-of-tasks/pinocchio/devel/doc/images/pinocchio-logo-large.png",
     "zswatch--zswatch": "https://raw.githubusercontent.com/ZSWatch/ZSWatch/HEAD/.github/images/in_use.jpg",
-    "solidcraft": "https://raw.githubusercontent.com/tangency-labs/solidcraft/HEAD/assets/icons/app/linux/exports/hicolor/256x256/apps/io.tangencylabs.solidcraft.png"
+    "solidcraft": "https://raw.githubusercontent.com/tangency-labs/solidcraft/HEAD/assets/icons/app/linux/exports/hicolor/256x256/apps/io.tangencylabs.solidcraft.png",
+    "arminjo--talkie": "https://raw.githubusercontent.com/ArminJo/Talkie/b4272a1ba5ce5ef5701f9111da0ad95e3092ef9d/extras/TalkieVoltmeter_Steckplatine.png",
+    "arpy8--esp32_voice_assistant": "https://raw.githubusercontent.com/arpy8/ESP32_Voice_Assistant/d79d35ff24a6d1340b3f6e33bc962d5634416e7b/schematic/schematic.png",
+    "dscripka--openwakeword": "https://raw.githubusercontent.com/dscripka/openWakeWord/368c03716d1e92591906a84949bc477f3a834455/docs/models/images/alexa_performance_plot.png",
+    "explorerlowi--esp32_ai_llm": "https://raw.githubusercontent.com/Explorerlowi/ESP32_AI_LLM/ccaee17de04111caeeb32dc6aded21f3d790d9c1/Other/images/Serial%20Monitor.png",
+    "federicapaoli1--stm32-speech-recognition-and-traduction": "https://raw.githubusercontent.com/FedericaPaoli1/stm32-speech-recognition-and-traduction/76d1d9118eab549ed6a638096dab3a3d4f8fe585/img/board_one.jpg",
+    "folotoy--folo-ai-passport-xiaozhi": "https://raw.githubusercontent.com/FoloToy/folo-ai-passport-xiaozhi/e9e6d5bfc2b7312144dd8b302e2e93e014837ebf/docs/v1/wiring2.jpg",
+    "jewel-nath--robot-blueberry": "https://raw.githubusercontent.com/jewel-nath/robot-blueberry/d2c1fecea8a58f5ea2ff771013b991f025d872ed/docs/media/robot-blueberry-2021-06-21-robot-on-bench.jpg",
+    "jlw-7--wally": "https://raw.githubusercontent.com/JLW-7/Wally/b44aa350829fbf6568634d0985e6194b91d1f90d/demo/wall-internal-design-front.png",
+    "lanterncx--zhigrip": "https://raw.githubusercontent.com/LanternCX/ZhiGrip/4fe547b7705247a31812a9a73cbf1d701cf8156b/docs/img1.jpg",
+    "lspr98--conformer-stt-s3": "https://raw.githubusercontent.com/lspr98/conformer-stt-s3/a714e4737d92f395e674d77728b082a8579e6de6/doc/microphone_noise.png",
+    "podstawek--frustratedbox": "https://raw.githubusercontent.com/podstawek/frustratedbox/7b8748e49fa8782bc51b3b6ca5e08103861d552c/schematic.png",
+    "sepnic--tmallgenie_open": "https://raw.githubusercontent.com/sepnic/tmallgenie_open/c66c724a822d5071b384ac526709ec4ca32758a5/GenieArchitecture.png",
+    "wangbolocojoy--wave-ai-watch": "https://raw.githubusercontent.com/wangbolocojoy/wave-ai-watch/6e79df89f267c54a6eb64ad5e8f05668301d078b/docs/screenshots/home.jpg",
+    "wuyeming--letalk": "https://raw.githubusercontent.com/wuyeming/LeTalk/41544547926ccbb2dd67b00ddadc2cde7af7ceff/doc/%E6%98%BE%E7%A4%BA%E5%B1%8F%E6%8E%92%E7%BA%BF%E5%B0%81%E8%A3%85.png",
+    "yokochen222--moss-xiaozhi": "https://raw.githubusercontent.com/yokochen222/moss-xiaozhi/da07011b2ae79b90b94de643c2e4d8aa96a5c5a0/image/README/1749399681852.png"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",

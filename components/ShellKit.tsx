@@ -1,3 +1,4 @@
+import { thumbnailSet } from "@/lib/thumbnails";
 import type { ComponentProps } from "react";
 
 type Tone = { primary?: boolean };
@@ -34,6 +35,7 @@ export function HardwareThumb({ src, wide }: { src?: string; wide?: boolean }) {
       height={wide ? 52 : 38}
       loading="lazy"
       src={src}
+      srcSet={thumbnailSet(src)}
       alt=""
     />
   ) : null;
@@ -79,6 +81,7 @@ export function ResourcePhoto({
     <img
       className="resource-photo"
       src={src}
+      srcSet={thumbnailSet(src)}
       width={square ? 120 : 320}
       height={square ? 120 : 160}
       loading={eager ? "eager" : "lazy"}

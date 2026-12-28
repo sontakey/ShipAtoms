@@ -69,6 +69,7 @@ export function Command() {
         <div className="row">
           <SearchField
             label="Find a page"
+            aria-describedby="search-selection"
             ref={field}
             placeholder="Search the hardware index"
             value={q}
@@ -98,11 +99,16 @@ export function Command() {
           />
           <button onClick={() => dialog.current?.close()}>Esc</button>
         </div>
+        <span className="sr-only" role="status" id="search-selection">
+          {results.length > 0 && results[active] &&
+            results[active][0] + ", " + (active + 1) + " of " + results.length}
+        </span>
         <div className="matches">
           {results.map(([title, url, section], i) => (
             <a
               key={url}
               id={"result-" + i}
+              aria-current={i === active ? "true" : undefined}
               className={i === active ? "current" : ""}
               href={url}
             >

@@ -1,0 +1,145 @@
+/* Keep focus, pressed and confirmation states visible without motion. */
+:root {
+  --feedback-ring: color-mix(in srgb, var(--green) 24%, transparent);
+}
+:where(
+  a[href],
+  button,
+  input,
+  select,
+  summary,
+  textarea,
+  [tabindex]
+):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+:where(form, .browse, .command, .workbench, .directory, main)
+  :is(
+    input:not([type="range"], [type="checkbox"], [type="radio"]),
+    textarea,
+    select
+  ):focus {
+  box-shadow: 0 0 0 3px var(--feedback-ring);
+  border-color: var(--green);
+}
+:where(form, main) :is(input, textarea):user-invalid {
+  border-color: light-dark(#ae3d24, #ffae8e);
+}
+.browse-search:focus-within > svg,
+header nav button[aria-expanded="true"],
+main .copy-action[data-done="true"] svg {
+  color: var(--green);
+}
+.command .matches a[aria-current="true"] {
+  box-shadow: inset 3px 0 var(--green);
+}
+.copy-label {
+  display: inline-grid;
+  min-width: min(11ch, 100%);
+  overflow-wrap: anywhere;
+}
+.copy-label::before,
+.copy-label > span {
+  grid-area: 1 / 1;
+}
+.copy-label::before {
+  content: attr(data-label);
+  visibility: hidden;
+}
+.facet-options [aria-pressed="false"] svg {
+  visibility: hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(main p, main li, footer, .trail, .section-nav, header nav) a[href]:hover {
+    text-decoration-line: underline;
+    text-decoration-color: var(--green);
+    text-underline-offset: 0.2em;
+  }
+  :is(
+    .card,
+    .uCard,
+    .resource-link,
+    .bc-link,
+    .journal-card,
+    .rotationGrid article,
+    .pa-grid article,
+    .library-panel:has(h2 a),
+    .learn-cta
+  ):is(:hover, :focus-within) {
+    box-shadow:
+      0 0 0 2px var(--feedback-ring),
+      0 5px 16px #041b0c0b;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(main, footer, header, dialog)
+    :where(
+      a,
+      button,
+      summary,
+      input,
+      textarea,
+      select,
+      .rotationGrid article,
+      .pa-grid article,
+      .library-panel
+    ) {
+    transition:
+      box-shadow 160ms ease,
+      border-color 160ms ease,
+      color 140ms ease,
+      background-color 140ms ease,
+      text-underline-offset 160ms ease,
+      scale 110ms ease;
+  }
+  :where(header, footer, main, dialog)
+    :is(button:enabled, summary, .btn):active {
+    scale: 0.985;
+  }
+  .browse-search > svg {
+    transition:
+      color 140ms ease,
+      scale 140ms ease;
+  }
+  .browse-search:focus-within > svg {
+    scale: 1.1;
+  }
+  :is(.seg, .filter-chips, .facet-options) button[aria-pressed="true"],
+  [role="tab"][aria-selected="true"] {
+    animation: selection-in 170ms ease-out;
+  }
+  .copy-action[data-done="true"] svg path,
+  .shareTools .confirmed path,
+  .facet-options [aria-pressed="true"] svg path {
+    stroke-dasharray: 30;
+    animation: draw-check 230ms ease-out;
+  }
+  dialog[open]::backdrop {
+    animation: veil-in 155ms ease-out;
+  }
+  dialog[open]:not(.browse-sheet) {
+    animation: dialog-in 180ms ease-out;
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      translate: 0 5px;
+    }
+  }
+  @keyframes veil-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes draw-check {
+    from {
+      stroke-dashoffset: 30;
+    }
+  }
+  @keyframes selection-in {
+    from {
+      scale: 0.975;
+    }
+  }
+}

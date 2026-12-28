@@ -1,5 +1,6 @@
 import { SectionNav, ShelfHeading } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
+import { exhibits } from "@/lib/showcases";
 import { LearningCTA } from "@/components/LibraryKit";
 import { DailyTeaser } from "@/components/DailyTeaser";
 import { Scene } from "@/components/Scene";
@@ -21,13 +22,6 @@ export const metadata = pageInfo("/");
 export default function Home() {
   return (
     <>
-      <link
-        rel="preload"
-        as="image"
-        media="(max-width: 740px)"
-        href={all[0].img}
-        fetchPriority="high"
-      />
       <Schema path="/" />
       <Hero />
       <div className="wrap">
@@ -76,17 +70,18 @@ export default function Home() {
         <section className="shelf">
           <a href="/showcase" className="sa-callout">
             <div>
-              <small className="mono">HARDWARE STUDIO / 01 — 11</small>
+              <small className="mono">HARDWARE STUDIO / 01 — {exhibits.length}</small>
               <h2>
                 Meet StackChan <Arrow />
               </h2>
               <p>
-                Inspect the servo bracket, plan a build and explore ten more
+                Inspect the servo bracket, plan a build and explore {exhibits.length - 1} more
                 devices.
               </p>
             </div>
             <img
               width="240"
+              height="268"
               style={{ maxWidth: "34%" }}
               src="/products/m5stack-stackchan.webp"
               loading="lazy"

@@ -1,3 +1,4 @@
+import { thumbnailSet } from "@/lib/thumbnails";
 import { MediaCredit } from "@/components/MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
 import refs from "@/data/physical-references.json";
@@ -39,6 +40,7 @@ export function ResourceMedia({
   const compatible =
     !ref && shared?.startsWith("/products/") && href.startsWith("/software/");
   const hardware = slug === "jetson-inference" ? refs.jetson.path : shared;
+  const src = ref?.path || (compatible && hardware) || "/physical/" + art + ".webp";
   return (
     <div
       data-resource={slug}
@@ -48,9 +50,8 @@ export function ResourceMedia({
       <img
         loading="lazy"
         decoding="async"
-        src={
-          ref?.path || (compatible && hardware) || "/physical/" + art + ".webp"
-        }
+        src={src}
+        srcSet={thumbnailSet(src)}
         alt={ref ? name + " hardware reference" : ""}
       />
       {compatible && <MediaCredit href={href} src={shared} />}

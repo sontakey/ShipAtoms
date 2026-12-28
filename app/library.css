@@ -694,3 +694,23 @@ main .board-reference summary {cursor:pointer; color:var(--dim);font:12px var(--
   .project-thumb img {transition:transform .22s ease;}
   article:hover > .project-thumb img, .entry:hover .project-thumb img {transform:scale(1.04);}
 }
+
+main .project-concept {
+  isolation: isolate;
+  justify-items: start;
+  background: var(--tint);
+}
+.project-concept .scene {
+  z-index: -1;
+  mask-image: linear-gradient(100deg, transparent 15%, black 75%);
+}
+.project-concept .scene[data-visible]::before {
+  background-position: right center;
+  background-size: auto 120%;
+}
+.project-concept > span:last-child {
+  max-width: 48%;
+  padding-left: 16px;
+  font: 500 14px/1.4 var(--mono);
+  color: var(--green);
+}

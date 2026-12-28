@@ -205,19 +205,17 @@ function FacetGroup({
             onClick={() => onSelect(value === v ? initial : v)}
           >
             <span>
-              {value === v && (
-                <svg
-                  aria-hidden="true"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 16 16"
-                  stroke="currentColor"
-                  fill="none"
-                  strokeWidth="2.2"
-                >
-                  <path d="M2 8l4 4 8-9" />
-                </svg>
-              )}
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="2.2"
+              >
+                <path d="M2 8l4 4 8-9" />
+              </svg>
               {name}
             </span>
             {counts && <small>{counts[v] || 0}</small>}

@@ -1,11 +1,11 @@
 import artwork from "../collection-art.module.css";
 import { collectionArt } from "../art";
-import { cardMedia } from "@/lib/cardMedia";
 import AiCategoryCollection from "@/components/AiCategoryCollection";
 import aiProjects from "@/data/ai-categories.json";
 import { aiCategories } from "@/lib/ai-categories";
 import styles from "../wearables.module.css";
 import voices from "@/data/voice.json";
+import { cardMedia } from "@/lib/cardMedia";
 import Voice from "../Voice";
 import Wearables from "../Wearables";
 import { LearningCTA } from "@/components/LibraryKit";
@@ -29,6 +29,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function Collection({ params }: Props) {
   const { slug } = await params,
     h = hubs.find((x) => x.slug === slug)!;
+  const reference = ["microduck", "stackchan", "cardputer", "esp32-s3"].includes(slug)
+    ? cardMedia("/collections/" + slug) : undefined;
   const category = aiCategories.find(c => c.slug === slug);
   if (category) return <>
     <Schema path={"/collections/" + slug} />
@@ -50,14 +52,14 @@ export default async function Collection({ params }: Props) {
   return (
     <>
       <Schema path={"/collections/" + slug} />
-      <div className={slug === "open-wearables" ? "wrap unified illustrated " + styles.wear : "wrap unified"}>
+      <div className={slug === "open-wearables" ? "wrap unified illustrated " + styles.wear : slug === "voice-assistants" ? "wrap unified illustrated" : "wrap unified"}>
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
         </Breadcrumb>
         <PageHero
-          image={slug === "open-wearables" ? undefined : cardMedia("/collections/" + slug)}
+          image={reference}
           art={
-            slug === "open-wearables" ? "featured-robots" : slug === "microduck"
+            slug === "voice-assistants" ? "featured-hero" : slug === "open-wearables" ? "featured-robots" : slug === "microduck"
               ? "featured-collections"
               : slug === "stackchan"
                 ? "featured-projects"
@@ -69,7 +71,9 @@ export default async function Collection({ params }: Props) {
         </PageHero>
         {slug === "voice-assistants" ? (
           <>
-            <Voice />
+            <Voice source={voices.map(({ href, repo, name, group, summary, devices, processing, explanation, license, archived }) => ({
+              href, repo, name, group, summary, devices, processing, explanation, license, archived,
+            }))} />
             <details className="blockpad">
               <summary>Complete voice project index ({voices.length})</summary>
               <ul>

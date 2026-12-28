@@ -1,3 +1,4 @@
+import { thumbnailSet } from "@/lib/thumbnails";
 import Kinetic from "./Kinetic";
 import { SectionRail } from "./SectionRail";
 import { SectionHeading } from "@/components/LibraryKit";
@@ -37,7 +38,7 @@ export function PageHero({
         {summary && <p>{summary}</p>}
         {details}
       </div>
-      {image && <img className="hero-product" alt="" src={image} width="320" height="220" />}
+      {image && <img className="hero-product" alt="" src={image} srcSet={thumbnailSet(image)} width="320" height="220" />}
       {kinetic && <Kinetic kind={kinetic} />}
     </div>
   );
@@ -115,7 +116,17 @@ export function DetailIntro({
   return (
     <div className="detail-intro">
       {context}
-      {identity ? <div className="detail-title">{identity}<div><h1>{title}</h1>{byline}</div></div> : <h1>{title}</h1>}
+      {identity ? (
+        <div className="detail-title">
+          {identity}
+          <div>
+            <h1>{title}</h1>
+            {byline}
+          </div>
+        </div>
+      ) : (
+        <h1>{title}</h1>
+      )}
       <p>{summary}</p>
       {children}
     </div>

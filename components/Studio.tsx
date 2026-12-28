@@ -17,7 +17,7 @@ export default function Studio({ product, photoCredit }: { product?: number; pho
   const stage = hardwareModel(item.slug) ? (
     <div ref={stageRef} className="sa-studio">
       <div className="sa-toolbar">
-        <strong>Interactive 3D model</strong>
+        <strong>Official photo and 3D reference</strong>
       </div>
       <HardwareModelViewer key={item.slug} slug={item.slug} photoCredit={photoCredit} />
       <div className="sa-help">
@@ -65,7 +65,7 @@ export default function Studio({ product, photoCredit }: { product?: number; pho
       <div className="sa-help">
         {duck ? (
           <>
-            Drag or use arrow keys to rotate ·{" "}
+            In 3D, drag or use arrow keys to rotate ·{" "}
             <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator">
               Pollen Robotics
             </a>{" "}
