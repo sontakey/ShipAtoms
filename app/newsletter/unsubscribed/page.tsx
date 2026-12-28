@@ -10,7 +10,7 @@ export default async function Page({
 }) {
   const { status } = await searchParams;
   return (
-    <AccountPage image="feature-collections.webp">
+    <AccountPage>
       <h1>
         {status === "ok"
           ? "You're unsubscribed."

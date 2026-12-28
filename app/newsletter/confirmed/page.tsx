@@ -6,8 +6,8 @@ export const metadata = {
 };
 const states = {
   ok: [
-    "Welcome to Field Notes.",
-    "Your email is confirmed. While you wait for the next issue, pick a project to build and find the tools to get started.",
+    "You’re on the list.",
+    "Your email is confirmed. While you wait for the first issue, download two guides to help plan your next build.",
   ],
   expired: [
     "This link has expired.",
@@ -36,19 +36,25 @@ export default async function Page({
     ? states[status as keyof typeof states]
     : states.invalid;
   return (
-    <AccountPage image="modal.webp">
+    <AccountPage>
       <h1>{heading}</h1>
       <p>{detail}</p>
       {status === "ok" ? (
         <>
           <Confirmed />
-          <a className="btn primary" href="/api/newsletter/download" download>
-            Get the project index (CSV)
+          <div className="nl-downloads">
+            <a href="/api/newsletter/download" download>
+              <strong>Project index</strong>
+              <span>CSV</span>
+            </a>
+            <a href="/api/newsletter/download?tools=1" download>
+              <strong>Tool guide</strong>
+              <span>Markdown</span>
+            </a>
+          </div>
+          <a className="btn primary" href="/newsletter/archive">
+            Read the archive
           </a>
-          <a className="btn" href="/api/newsletter/download?tools=1" download>
-            Get the tool guide (Markdown)
-          </a>
-          <br />
           <a
             className="nl-share"
             href="mailto:?subject=ShipAtoms%20Field%20Notes&body=https%3A%2F%2Fshipatoms.com%2F%23newsletter"

@@ -5,7 +5,7 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <AccountPage image="feature-blog.webp">
+    <AccountPage>
       <h1>Email preferences</h1>
       <p>
         Use the unsubscribe link in your latest Field Notes email to change your

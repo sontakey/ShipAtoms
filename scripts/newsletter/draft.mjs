@@ -1,4 +1,5 @@
 import { weekly } from "../daily-rank.mjs";
+import sharp from "sharp";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { mail } from "../../lib/newsletter/mail.mjs";
@@ -53,6 +54,52 @@ const tools = [
 ];
 const [tool, path, note] = tools[index % tools.length];
 // Optional seven Chicago calendar days ending on the requested edition.
+const editions = read("data/daily/editions.json");
+const products = read("data/products.json");
+function projectArt(project, device) {
+  const selected =
+    device ||
+    editions
+      .flatMap((e) => e.items)
+      .find((item) => project && item.project === project && item.device)
+      ?.device;
+  const board = selected
+    ? products.find((p) => p.slug === selected)
+    : products.find((p) => project && p.relatedProjects?.includes(project));
+  if (board?.image?.path) return [board.image.path, board.image.alt];
+  if (project)
+    return [
+      "/projects/" + project + ".webp",
+      projects.find((p) => p.slug === project)?.name || project,
+    ];
+}
+
+// Keep email clients independent of WebP support. Publish new JPEGs with the issue.
+async function photo(source) {
+  if (!source) return;
+  const [path, alt] = source;
+  if (!fs.existsSync("public" + path)) return;
+  const file = path
+    .slice(1)
+    .replaceAll("/", "-")
+    .replace(/\.webp$/, ".jpg");
+  const image = sharp("public" + path);
+  if (path.startsWith("/blog/"))
+    image.resize({ width: 1056, withoutEnlargement: true });
+  else
+    image.resize(960, 416, { fit: "contain", background: "#f1f6f2" }).extend({
+      top: 40,
+      bottom: 40,
+      left: 48,
+      right: 48,
+      background: "#f1f6f2",
+    });
+  await image
+    .flatten({ background: "#f1f6f2" })
+    .jpeg({ quality: 90 })
+    .toFile("public/images/newsletter/" + file);
+  return { file, alt };
+}
 const roundup = [];
 if (process.argv.includes("--daily")) {
   const end =
@@ -60,49 +107,71 @@ if (process.argv.includes("--daily")) {
     new Intl.DateTimeFormat("en-CA", {
       timeZone: "America/Chicago",
     }).format(new Date());
-  for (const { date, item, index } of weekly(
-    read("data/daily/editions.json"),
-    end,
-  )) {
+  for (const { date, item, index } of weekly(editions, end)) {
     roundup.push([
       item.category.toUpperCase() + " · " + date,
       item.name,
       "/trends/daily/" + date + "#pick-" + (index + 1),
       item.what + " " + item.hack,
+      projectArt(item.project, item.device),
     ]);
   }
   if (!roundup.length) throw Error("No daily editions in the requested week");
 }
-const links = [
-  ...roundup,
-  ...(roundup.length
-    ? []
-    : [
-        ["READ", post.title, "/blog/" + post.slug, post.description],
-        [
-          "DIRECTORY",
-          project.name,
-          "/projects/" + project.slug,
-          project.category + " / Updated " + project.pushed,
-        ],
-        [
-          "SOURCE",
-          repo.repo,
-          repo.url,
-          "Explore the repository and check its license before adapting the design.",
-        ],
-      ]),
-  ["BENCH TOOL", tool, "/tools/" + path, note],
-].map(([label, title, path, detail]) => {
-  const url = new URL(path, "https://shipatoms.com");
-  url.search = new URLSearchParams({
-    utm_source: "shipatoms",
-    utm_medium: "email",
-    utm_campaign: slug,
-    utm_content: label.toLowerCase().replace(" ", "-"),
-  });
-  return [label, title, url.href, detail];
-});
+const usedImages = new Set();
+const links = await Promise.all(
+  [
+    ...roundup,
+    ...(roundup.length
+      ? []
+      : [
+          [
+            "READ",
+            post.title,
+            "/blog/" + post.slug,
+            post.description,
+            ["/blog/" + post.slug + ".webp", "Illustration for " + post.title],
+          ],
+          [
+            "DIRECTORY",
+            project.name,
+            "/projects/" + project.slug,
+            project.summary || project.category,
+            projectArt(project.slug),
+          ],
+          [
+            "SOURCE",
+            repo.repo,
+            repo.url,
+            repo.summary ||
+              "Explore the repository and check its license before adapting the design.",
+            projectArt(repo.slug),
+          ],
+        ]),
+    [
+      "BENCH TOOL",
+      tool,
+      "/tools/" + path,
+      note,
+      path === "esp32-pinout"
+        ? projectArt(null, "espressif-esp32-s3-devkitc-1-n8r8")
+        : undefined,
+    ],
+  ].map(async ([label, title, path, detail, source]) => {
+    const url = new URL(path, "https://shipatoms.com");
+    url.search = new URLSearchParams({
+      utm_source: "shipatoms",
+      utm_medium: "email",
+      utm_campaign: slug,
+      utm_content: label.toLowerCase().replace(" ", "-"),
+    });
+    // A board may appear in a project and the pinout tool in the same issue.
+    if (!source || usedImages.has(source[0]))
+      return [label, title, url.href, detail];
+    usedImages.add(source[0]);
+    return [label, title, url.href, detail, await photo(source)];
+  }),
+);
 const issue = mail(
   roundup.length
     ? "Field Notes / This week in AI hardware"
@@ -111,9 +180,7 @@ const issue = mail(
     ? roundup.map((r) => r[1]).join(", ")
     : "A build to study and a tool to try this week.",
   roundup.length
-    ? "This week’s highest-scoring builds span " +
-        [...new Set(roundup.map((r) => r[0].split(" · ")[0]))].join(", ") +
-        ". Each project appears once, with an experiment you can try and a link to the evidence."
+    ? "Pick a build that catches your eye. Each one comes with a small experiment to help you understand how it works."
     : "What would you test before ordering ten boards? Pick one risky detail, like the clearance around an ESP32 antenna, and check it on the bench first.",
   links,
   "{{{RESEND_UNSUBSCRIBE_URL}}}",
