@@ -1,4 +1,5 @@
 const titles: Record<string, string> = {
+  "/collections/ai-eink-gadgets": "AI e-ink displays and ambient desk gadgets",
   "/collections/ai-lab-instruments": "AI lab instruments and automated workbenches",
   "/collections/ai-drones-rovers": "Open-source AI drones and autonomous rovers",
   "/collections/ai-smart-home": "AI home automation and local smart-home hardware",

@@ -2261,5 +2261,384 @@
         "google/openhtf"
       ]
     }
+  ],
+  "ai-eink-gadgets": [
+    {
+      "repo": "fatihak/InkyPi",
+      "name": "InkyPi",
+      "track": "Daily briefing",
+      "platform": "Pi Zero 2 W",
+      "summary": "Turn a Pi Zero 2 W and a Pimoroni Inky Impression into a morning frame. The clock and image playlist work without AI. The optional text plugin sends your prompt to OpenAI and needs an API key.",
+      "start": "Schedule a clock followed by an uploaded note. Time the redraw and check that the note is legible from your chair before adding more screens.",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/fatihak/InkyPi/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 4325,
+      "updated": "2026-11-04",
+      "links": [
+        "/products/raspberry-pi-zero-2-w",
+        "/collections/ai-smart-home"
+      ],
+      "image": "/card-media/ink-inkypi.webp",
+      "imageAlt": "InkyPi clock in the project’s wooden frame",
+      "imageSource": "https://raw.githubusercontent.com/fatihak/InkyPi/HEAD/docs/images/inky_clock.jpg",
+      "logo": "/ai-categories/ink-inkypi-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/fatihak/InkyPi/HEAD/src/static/images/inkypi.png",
+      "relatedRepos": [
+        "FrameOS/frameos",
+        "aceinnolab/Inkycal"
+      ]
+    },
+    {
+      "repo": "FrameOS/frameos",
+      "name": "FrameOS",
+      "track": "AI briefing",
+      "platform": "Inky Frame 7.3",
+      "summary": "The FrameOS scene ‘The news, painted’ turns several RSS headlines into one illustrated daily briefing. An Inky Frame can display the result from a server. This scene uses paid OpenAI services and may omit an important story.",
+      "start": "Inspect the sample artwork and its caption. Compare the selected headlines with the source feed. Try the plain news scene first if you want to avoid model calls.",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/FrameOS/frameos/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 540,
+      "updated": "2026-12-28",
+      "links": [
+        "/products/pimoroni-inky-frame-7-3",
+        "/collections/local-ai-devices"
+      ],
+      "image": "/ai-categories/ink-frameos.webp",
+      "imageAlt": "FrameOS sample output from The news, painted",
+      "imageSource": "https://raw.githubusercontent.com/FrameOS/frameos/HEAD/repo/scenes/samples/The%20news,%20painted/image.jpg",
+      "logo": "/ai-categories/ink-frameos-mark.webp",
+      "logoSource": "https://github.com/FrameOS.png",
+      "relatedRepos": [
+        "fatihak/InkyPi",
+        "dmellok/tesserae"
+      ]
+    },
+    {
+      "repo": "aceinnolab/Inkycal",
+      "name": "Inkycal",
+      "track": "Calendar",
+      "platform": "Pi Zero 2 W",
+      "summary": "Combine an iCalendar feed and RSS headlines on a Pi Zero 2 W with a supported 7.5-inch panel. The Pi lays out the page locally. Long titles can crowd out the next appointment.",
+      "start": "Add a test calendar with one all-day event and one timed event. Check the time zone and remaining space before adding a news feed.",
+      "license": "GPL-3.0-only",
+      "licenseUrl": "https://github.com/aceinnolab/Inkycal/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 1484,
+      "updated": "2026-12-21",
+      "links": [
+        "/products/raspberry-pi-zero-2-w",
+        "/collections/ai-smart-home"
+      ],
+      "image": "/ai-categories/ink-inkycal.webp",
+      "imageAlt": "Framed Inkycal community build by Dan",
+      "imageSource": "https://raw.githubusercontent.com/aceinnolab/Inkycal/HEAD/docs/docs/assets/community/hall-of-fame/dan_inkycal_1.jpg",
+      "logo": "/ai-categories/ink-inkycal-mark.webp",
+      "logoSource": "https://inkycal.aceinnolab.com/static/images/inkycal_logo.png",
+      "relatedRepos": [
+        "fatihak/InkyPi",
+        "mendhak/waveshare-epaper-display"
+      ]
+    },
+    {
+      "repo": "dmellok/tesserae",
+      "name": "Tesserae",
+      "track": "Dashboard",
+      "platform": "TRMNL OG",
+      "summary": "Arrange RSS headlines in a browser and let a self-hosted server render the page for a TRMNL OG. An AI assistant can also arrange widgets through MCP. The frame still depends on the server for fresh data.",
+      "start": "Preview one RSS widget with three headlines. Try the longest title in the feed at the actual screen width before pairing the frame.",
+      "license": "AGPL-3.0-or-later",
+      "licenseUrl": "https://github.com/dmellok/tesserae/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 1428,
+      "updated": "2026-12-28",
+      "links": [
+        "/projects/usetrmnl--trmnl-firmware",
+        "/collections/ai-smart-home"
+      ],
+      "image": "/ai-categories/ink-tesserae.webp",
+      "imageAlt": "Tesserae RSS widget with Hacker News headlines",
+      "imageSource": "https://raw.githubusercontent.com/dmellok/tesserae/HEAD/docs/screenshots/widgets/news_rss.png",
+      "logo": "/ai-categories/ink-tesserae-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/dmellok/tesserae/HEAD/static/brand/favicon-32.png",
+      "relatedRepos": [
+        "FrameOS/frameos",
+        "usetrmnl/trmnl-firmware"
+      ]
+    },
+    {
+      "repo": "mendhak/waveshare-epaper-display",
+      "name": "Waveshare E-Paper Display",
+      "track": "Calendar",
+      "platform": "Raspberry Pi 4",
+      "summary": "Pair a Raspberry Pi with a Waveshare 7.5-inch HAT for a clock, forecast and shared agenda. The software accepts CalDAV and ICS, but calendar providers handle recurring events differently.",
+      "start": "Add a private test feed to config.toml. Move one meeting and check the next refresh. Try privacy mode before hanging the frame in a shared room.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mendhak/waveshare-epaper-display/blob/master/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 529,
+      "updated": "2026-12-24",
+      "links": [
+        "/products/raspberry-pi-pi-4-model-b",
+        "/projects/mendhak--waveshare-epaper-display"
+      ],
+      "image": "/ai-categories/ink-waveshare.webp",
+      "imageAlt": "Mendhak’s framed Waveshare agenda and forecast",
+      "imageSource": "https://raw.githubusercontent.com/mendhak/waveshare-epaper-display/HEAD/docs/screenshots/display.png",
+      "logo": "/ai-categories/ink-waveshare-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/waveshareteam/e-Paper/HEAD/waveshare_logo.png",
+      "relatedRepos": [
+        "aceinnolab/Inkycal",
+        "lmarzen/esp32-weather-epd"
+      ]
+    },
+    {
+      "repo": "lmarzen/esp32-weather-epd",
+      "name": "ESP32 Weather Display",
+      "track": "Weather",
+      "platform": "FireBeetle 2 ESP32-E",
+      "summary": "An ESP32 wakes, fetches a forecast and sleeps while a 7.5-inch panel holds the image. The reference build uses a DESPI-C02 adapter. OpenWeather One Call requires a subscription and usage can incur charges.",
+      "start": "Compare the configured sleep interval with the forecast update rate. Count how often the radio would wake in a day at 30 minutes versus two hours.",
+      "license": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/lmarzen/esp32-weather-epd/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 6422,
+      "updated": "2026-07-22",
+      "links": [
+        "/projects/lmarzen--esp32-weather-epd",
+        "/collections/ai-lab-instruments"
+      ],
+      "image": "/ai-categories/ink-weather.webp",
+      "imageAlt": "Luke Marzen’s assembled weather station in its wooden stand",
+      "imageSource": "https://raw.githubusercontent.com/lmarzen/esp32-weather-epd/HEAD/showcase/assembled-demo-raleigh-front.jpg",
+      "logo": "/ai-categories/ink-esp-mark.webp",
+      "logoSource": "https://github.com/espressif.png",
+      "relatedRepos": [
+        "mendhak/waveshare-epaper-display",
+        "usetrmnl/trmnl-firmware"
+      ]
+    },
+    {
+      "repo": "usetrmnl/trmnl-firmware",
+      "name": "TRMNL Firmware",
+      "track": "Low power",
+      "platform": "TRMNL OG",
+      "summary": "The ESP32-C3 in a TRMNL OG downloads a finished screen over Wi-Fi, draws it and returns to deep sleep. The server decides what to show. More frequent updates cost battery life.",
+      "start": "Read the full-cycle power plot and find the wake period. Set a longer refresh interval and check which information becomes too old to be useful.",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/usetrmnl/trmnl-firmware/blob/main/LICENSE",
+      "maturity": "Production",
+      "beginner": true,
+      "stars": 1243,
+      "updated": "2026-12-27",
+      "links": [
+        "/projects/usetrmnl--trmnl-firmware",
+        "/collections/ai-lab-instruments"
+      ],
+      "image": "/ai-categories/ink-trmnl.webp",
+      "imageAlt": "Official TRMNL OG weekly calendar",
+      "imageSource": "https://trmnl.com/assets/home/lineup-og-14919f6c.jpg",
+      "logo": "/ai-categories/ink-trmnl-mark.webp",
+      "logoSource": "https://trmnl.com/assets/trmnl--logo-black-f77f9f0e.svg",
+      "relatedRepos": [
+        "dmellok/tesserae",
+        "lanrat/homeplate"
+      ]
+    },
+    {
+      "repo": "lanrat/homeplate",
+      "name": "HomePlate",
+      "track": "Home dashboard",
+      "platform": "Inkplate 6",
+      "summary": "Show a Home Assistant screenshot on an Inkplate 6. HomePlate can skip a redraw when the image server reports no change. A static screenshot cannot operate the switches it shows.",
+      "start": "Start with the Info activity and check the battery reading. Then display a dashboard with one sensor and measure the delay after its value changes.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/lanrat/homeplate/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 334,
+      "updated": "2026-12-17",
+      "links": [
+        "/projects/solderedelectronics--inkplate-6-hardware",
+        "/collections/ai-smart-home"
+      ],
+      "image": "/ai-categories/ink-homeplate.webp",
+      "imageAlt": "HomePlate showing a Home Assistant dashboard",
+      "imageSource": "https://raw.githubusercontent.com/lanrat/homeplate/HEAD/screenshots/hass.jpeg",
+      "logo": "/ai-categories/ink-homeplate-mark.webp",
+      "logoSource": "https://github.com/SolderedElectronics.png",
+      "relatedRepos": [
+        "usetrmnl/trmnl-firmware",
+        "dmellok/tesserae"
+      ]
+    },
+    {
+      "repo": "Xinyuan-LilyGO/LilyGo-EPD47",
+      "name": "LILYGO T5 E-Paper S3",
+      "track": "Display driver",
+      "platform": "LILYGO T5 S3",
+      "summary": "Draw directly on the 4.7-inch T5 with an ESP32-S3 and a 960 by 540 display. This example targets the S3 board. The original ESP32 version needs a different setup.",
+      "start": "Enable OPI PSRAM and run drawExample. Check the lines and circles before trying the demo’s sleep test. Use the Arduino core version listed for this branch.",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/blob/esp32s3/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 576,
+      "updated": "2026-12-11",
+      "links": [
+        "/projects/xinyuan-lilygo--lilygo-epd47",
+        "/collections/esp32-s3"
+      ],
+      "image": "/ai-categories/ink-t5.webp",
+      "imageAlt": "LILYGO T5 4.7-inch e-paper display showing a forecast",
+      "imageSource": "https://cdn.shopify.com/s/files/1/0617/7190/7253/files/LILYGO-T5-E-PAPER_7.jpg?v=1715581318",
+      "logo": "/ai-categories/ink-t5-mark.webp",
+      "logoSource": "https://github.com/Xinyuan-LilyGO.png",
+      "relatedRepos": [
+        "vroland/epdiy",
+        "puritysb/AgentDeck"
+      ]
+    },
+    {
+      "repo": "vroland/epdiy",
+      "name": "EPDiy",
+      "track": "Panel bring-up",
+      "platform": "EPDiy V7",
+      "summary": "Drive a bare parallel e-paper panel with an ESP32-S3 controller. The V7 board supports several panels, but matching the connector alone does not establish electrical compatibility.",
+      "start": "Find your exact panel in the support table. Check the pin count and board revision, then use the diagnostic example before building a dashboard.",
+      "license": "LGPL-3.0 firmware · CC BY-SA 4.0 hardware",
+      "licenseUrl": "https://github.com/vroland/epdiy/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 2014,
+      "updated": "2026-12-23",
+      "links": [
+        "/projects/vroland--epdiy",
+        "/collections/ai-lab-instruments"
+      ],
+      "image": "/ai-categories/ink-epdiy.webp",
+      "imageAlt": "EPDiy controller board from the hardware documentation",
+      "imageSource": "https://raw.githubusercontent.com/vroland/epdiy/HEAD/doc/source/img/board_p1.jpg",
+      "logo": "/ai-categories/ink-esp-mark.webp",
+      "logoSource": "https://github.com/espressif.png",
+      "relatedRepos": [
+        "Xinyuan-LilyGO/LilyGo-EPD47",
+        "lmarzen/esp32-weather-epd"
+      ]
+    },
+    {
+      "repo": "joukos/PaperTTY",
+      "name": "PaperTTY",
+      "track": "Terminal",
+      "platform": "Raspberry Pi",
+      "summary": "Mirror a Linux text console on a small Waveshare SPI panel. This older reference targets Raspbian Stretch. Current Python environments may need work, and rapid scrolling is hard to follow.",
+      "start": "Run papertty list and match the panel revision. Start with a single static image before switching to terminal mode and comparing redraw times.",
+      "license": "CC0-1.0 · GPL-3.0 drivers",
+      "licenseUrl": "https://github.com/joukos/PaperTTY#readme",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 1049,
+      "updated": "2024-04-11",
+      "links": [
+        "/products/raspberry-pi-pi-4-model-b",
+        "/collections/ai-lab-instruments"
+      ],
+      "image": "/ai-categories/ink-terminal.webp",
+      "imageAlt": "PaperTTY showing a VNC desktop on a small e-paper panel",
+      "imageSource": "https://raw.githubusercontent.com/joukos/PaperTTY/HEAD/pics/vnc.jpg",
+      "logo": "/ai-categories/ink-waveshare-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/waveshareteam/e-Paper/HEAD/waveshare_logo.png",
+      "relatedRepos": [
+        "mendhak/waveshare-epaper-display",
+        "pimoroni/badger2040"
+      ]
+    },
+    {
+      "repo": "puritysb/AgentDeck",
+      "name": "AgentDeck",
+      "track": "AI activity",
+      "platform": "TRMNL OG",
+      "summary": "Put the status of coding assistants on a TRMNL display. AgentDeck reports which sessions are busy or waiting for input. The agents run on the host and a sleeping screen can miss a short task.",
+      "start": "Pair one display with the local dashboard. Watch a session change from working to idle and compare the timestamps with the host.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/puritysb/AgentDeck/blob/master/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 323,
+      "updated": "2026-12-28",
+      "links": [
+        "/projects/usetrmnl--trmnl-firmware",
+        "/collections/local-ai-devices"
+      ],
+      "image": "/ai-categories/ink-agentdeck.webp",
+      "imageAlt": "AgentDeck’s TRMNL status screen for coding sessions",
+      "imageSource": "https://raw.githubusercontent.com/puritysb/AgentDeck/HEAD/docs/media/current/trmnl_75-working.png",
+      "logo": "/ai-categories/ink-agentdeck-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/puritysb/AgentDeck/HEAD/docs/media/agentdeck-icon.png",
+      "relatedRepos": [
+        "usetrmnl/trmnl-firmware",
+        "awwaiid/ghostwriter"
+      ]
+    },
+    {
+      "repo": "awwaiid/ghostwriter",
+      "name": "Ghostwriter",
+      "track": "AI handwriting",
+      "platform": "reMarkable 2",
+      "summary": "A vision model reads a handwritten prompt on a reMarkable 2 and draws a reply on the page. The tablet needs a remote model key. Anything visible in the submitted image can leave the device.",
+      "start": "Study the repository’s tic-tac-toe example. Mark the legal next moves yourself, then compare the model’s pen position with the grid. Use a blank test notebook for your own trials.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/awwaiid/ghostwriter/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 576,
+      "updated": "2026-11-12",
+      "links": [
+        "/collections/local-ai-devices"
+      ],
+      "image": "/ai-categories/ink-ghostwriter.webp",
+      "imageAlt": "Tic-tac-toe example from Ghostwriter’s Claude tests",
+      "imageSource": "https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/claude-tic-tac-toe-1.png",
+      "logo": "/ai-categories/ink-ghostwriter-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/awwaiid/ghostwriter/HEAD/docs/chihuahua-logo.png",
+      "relatedRepos": [
+        "puritysb/AgentDeck",
+        "FrameOS/frameos"
+      ]
+    },
+    {
+      "repo": "pimoroni/badger2040",
+      "name": "Badger 2040",
+      "track": "Desk checklist",
+      "platform": "Badger 2040",
+      "summary": "Stand a Pimoroni Badger 2040 beside your keyboard as a button-operated checklist. The MicroPython example reads a local text file. It has no calendar sync to keep tasks current.",
+      "start": "Put three short tasks in checklist.txt. Open List, move between items with the buttons and press B to check one off. Test the longest line at arm’s length.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/pimoroni/badger2040/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 231,
+      "updated": "2025-09-04",
+      "links": [
+        "/products/pimoroni-badger-2040",
+        "/collections/open-wearables"
+      ],
+      "image": "/products/pimoroni-badger-2040.webp",
+      "imageAlt": "Pimoroni Badger 2040 display board",
+      "imageSource": "https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/pimoroni_badger2040.jpg",
+      "logo": "/ai-categories/ink-badger-mark.webp",
+      "logoSource": "https://github.com/pimoroni.png",
+      "relatedRepos": [
+        "aceinnolab/Inkycal",
+        "joukos/PaperTTY"
+      ]
+    }
   ]
 }

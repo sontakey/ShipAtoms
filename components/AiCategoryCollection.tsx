@@ -5,13 +5,17 @@ import { useBrowseState } from "./useBrowseState";
 import { CollectionNav } from "./CollectionNav";
 import { facetCounts, FilterBar, FilterSelect, NoMatches } from "./Filters";
 import { SearchField } from "./PageKit";
-import type { AiProject } from "@/lib/ai-categories";
+import { distinctCardLabels, type AiProject } from "@/lib/ai-categories";
 import styles from "./AiCategoryCollection.module.css";
 
 const cardId = (repo: string) => repo.toLowerCase().replace("/", "--");
 const facets = ["track", "platform", "maturity", "license"] as const;
 const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
-const collectionLabels: Record<string, string> = {
+const linkLabels: Record<string, string> = {
+  "/software/openocd-org--openocd": "OpenOCD guide",
+  "/software/raspberrypi--debugprobe": "Pi Debug Probe",
+  "/collections/ai-smart-home": "Smart home",
+  "/collections/ai-lab-instruments": "Lab instruments",
   "/mcp": "MCP guide",
   "/pcb-tools": "PCB tools",
   "/collections/ai-hardware-design": "Hardware design",
@@ -151,8 +155,9 @@ export default function AiCategoryCollection({
             <div className={styles.body}>
               <small className={styles.metadata}>
                 {r === rows[0] && <span>Start here</span>}
-                <span>{r.track}</span>
-                <span>{r.platform}</span>
+                {distinctCardLabels(r.track, r.platform).map(label => (
+                  <span key={label}>{label}</span>
+                ))}
               </small>
               <h2>{r.name}</h2>
               <p>{r.summary}</p>
@@ -170,7 +175,7 @@ export default function AiCategoryCollection({
                 <a href={"https://github.com/" + r.repo}>GitHub</a>
                 {r.links.map((url) => (
                   <a key={url} href={url}>
-                    {collectionLabels[url] || labels[url.split("/")[1]]}
+                    {linkLabels[url] || labels[url.split("/")[1]]}
                   </a>
                 ))}
                 {"relatedRepos" in r && r.relatedRepos.map((repo) => {

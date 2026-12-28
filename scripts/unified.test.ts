@@ -1,3 +1,4 @@
+import { distinctCardLabels } from "../lib/ai-categories";
 import { cardMedia } from "../lib/cardMedia";
 import trends from "../data/trends.json";
 import test from "node:test";
@@ -309,4 +310,10 @@ test("Every curated trend uses local media and named catalog cards reuse it", ()
     assert.equal(row.image, cardMedia(row.href));
     assert.equal(row.image, cardMedia("https://github.com/" + slug.replace("--", "/")));
   }
+});
+
+test("AI card labels retain device names without repeating equivalent tracks", () => {
+  assert.deepEqual(distinctCardLabels("Logic analysis", "Logic analyzer"), ["Logic analyzer"]);
+  assert.deepEqual(distinctCardLabels("E-ink", "E ink"), ["E ink"]);
+  assert.deepEqual(distinctCardLabels("Debug", "CMSIS-DAP"), ["Debug", "CMSIS-DAP"]);
 });

@@ -168,7 +168,9 @@ main :global(.unified):has(> .library) :global(.trail) {
 .library[data-guided] .art img:is(
   [src$="home-frigate-hass-integration.webp"], [src$="air-qgc.webp"], [src$="air-nvblox.webp"],
   [src$="lab-pulseview.webp"], [src$="lab-rigol.webp"],
-  [src$="lab-joulescope.webp"], [src$="lab-openpnp.webp"]
+  [src$="lab-joulescope.webp"], [src$="lab-openpnp.webp"],
+  [src$="ink-frameos.webp"], [src$="ink-ghostwriter.webp"],
+  [src$="ink-agentdeck.webp"], [src$="ink-tesserae.webp"]
 ) {
   width: auto;
   max-width: min(65%, calc(100% - 108px));
@@ -193,4 +195,11 @@ main :global(.unified):has(> .library) :global(.trail) {
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 43% 75% at 37% 52%, #a2c5b567, transparent);
+}
+
+:global([data-theme="dark"]) .library[data-collection="ai-eink-gadgets"] .art :global(.scene-backdrop)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 42% 70% at 37% 52%, #a2c5b549, transparent);
 }

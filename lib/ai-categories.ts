@@ -1,6 +1,15 @@
 import type data from "@/data/ai-categories.json";
 export type AiSlug = keyof typeof data;
 export type AiProject = (typeof data)[AiSlug][number];
+// Collapse display-only synonyms without merging the independent filter facets.
+export function distinctCardLabels(track: string, platform: string) {
+  const normalize = (label: string) => label.toLowerCase()
+    .replace(/[- ]+/g, " ")
+    .replace(/\banaly[sz]ers?$/, "analysis")
+    .trim();
+  return normalize(track) === normalize(platform) ? [platform] : [track, platform];
+}
+
 export const aiCategories = [
   {
     slug: "edge-ai-vision",
@@ -44,6 +53,24 @@ export const aiCategories = [
       ["/pcb-tools", "PCB tools"],
       ["/physical-ai", "Physical AI"],
       ["/compare/ai-schematic-generators", "Schematic generators"],
+    ],
+  },
+  {
+    slug: "ai-eink-gadgets",
+    name: "AI E-Ink & Ambient Desk Gadgets",
+    summary:
+      "Build a morning display with InkyPi. Learn when to refresh the screen, which feeds can stay local and where an AI briefing needs a cloud service.",
+    firstBuild: "Make a morning frame",
+    steps: [
+      "With a Pi Zero 2 W powered off, fit a supported Inky Impression display. Boot from a fresh Raspberry Pi OS card and install InkyPi.",
+      "Open the web interface from the same network. Display the clock and time one full refresh.",
+      "Upload a high-contrast note and schedule it after the clock in a morning playlist. Neither screen needs a model key.",
+      "Read the note from your desk. Enlarge any hard-to-read text and choose an interval that leaves time to read it between redraws.",
+    ],
+    related: [
+      ["/collections/ai-smart-home", "Smart home"],
+      ["/collections/local-ai-devices", "Local AI"],
+      ["/catalog?topic=ai-eink-gadgets#atlas", "Project map"],
     ],
   },
   {
