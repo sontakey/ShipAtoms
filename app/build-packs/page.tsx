@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
 import { packProjects, packData } from "@/lib/buildPacks";
@@ -24,6 +25,7 @@ export default function Page() {
     .sort((a, b) => Number(b.checked) - Number(a.checked));
   return (
     <CollectionPage path="/build-packs">
+      <Schema path="/build-packs" />
       <SectionNav label="Build resources">
         <a href="#packs">Browse packs</a>
         <a href="/build-finder">Build finder</a>

@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { ActionLink } from "@/components/ShellKit";
 import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
@@ -11,6 +12,7 @@ export const metadata = pageInfo("/software/solidcraft");
 export default function Page() {
   return (
     <article className="wrap blockpad illustrated">
+      <Schema path="/software/solidcraft" />
       <Breadcrumb parent={["/catalog", "Catalog"]}>SolidCraft</Breadcrumb>
       <PageHero
         art="featured-software"

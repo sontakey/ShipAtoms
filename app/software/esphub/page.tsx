@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { Panel } from "@/components/LibraryKit";
@@ -6,6 +7,7 @@ export const metadata = pageInfo("/software/esphub");
 export default function Page() {
   return (
     <article className="wrap blockpad illustrated">
+      <Schema path="/software/esphub" />
       <Breadcrumb parent={["/catalog", "Catalog"]}>EspHub</Breadcrumb>
       <PageHero art="featured-hero" summary={metadata.description}>
         EspHub

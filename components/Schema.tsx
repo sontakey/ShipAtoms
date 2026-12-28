@@ -29,7 +29,8 @@ export function Schema({
   const crumb = {
     "@type": "BreadcrumbList",
     itemListElement: ["", ...parts].map((_, i) => {
-      const href = i ? "/" + parts.slice(0, i).join("/") : "/";
+      const prefix = i ? "/" + parts.slice(0, i).join("/") : "/";
+      const href = prefix === "/newsletter/issues" ? "/newsletter/archive" : prefix;
       return {
         "@type": "ListItem",
         position: i + 1,

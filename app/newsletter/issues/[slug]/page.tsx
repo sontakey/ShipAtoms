@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { Breadcrumb } from "@/components/PageKit";
 import { Cover } from "../../Preview";
 import Subscribe from "@/components/Subscribe";
@@ -17,6 +18,7 @@ export default async function Page({ params }: Props) {
   const i = issues.find((x) => x.slug === slug) ?? notFound();
   return (
     <article className="wrap notes issue">
+      <Schema path={issuePath(i.slug)} />
       <Breadcrumb parent={["/newsletter/archive", "Field Notes archive"]}>Issue {i.number}</Breadcrumb>
       <div className="note-card">
         <Cover slug={i.slug} />

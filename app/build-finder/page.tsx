@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
 import { pageInfo } from "@/lib";
@@ -19,6 +20,7 @@ export const metadata = pageInfo("/build-finder");
 export default function Page() {
   return (
     <CollectionPage path="/build-finder">
+      <Schema path="/build-finder" />
       <SectionNav label="Build resources">
         <a href="#bench">My bench</a>
         <a href="#results">Results</a>

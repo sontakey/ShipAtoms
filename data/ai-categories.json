@@ -15,7 +15,6 @@
       "updated": "2026-12-22",
       "links": [
         "/projects/raspberrypi--picamera2",
-        "/software/raspberrypi--picamera2",
         "/products/raspberry-pi-5"
       ],
       "image": "/ai-categories/picamera2.webp",
@@ -36,7 +35,6 @@
       "updated": "2026-12-02",
       "links": [
         "/projects/espressif--esp32-camera",
-        "/software/espressif--esp32-camera",
         "/products/ai-thinker-ai-thinker-esp32-cam"
       ],
       "image": "/ai-categories/esp32-camera.webp",
@@ -56,8 +54,7 @@
       "stars": 50,
       "updated": "2025-06-06",
       "links": [
-        "/projects/seeed-studio--seeed_arduino_sscma",
-        "/software/seeed-studio--seeed_arduino_sscma"
+        "/projects/seeed-studio--seeed_arduino_sscma"
       ],
       "image": "/ai-categories/seeed-reference.webp",
       "imageAlt": "Seeed camera web server showing detection boxes and sensor controls",
@@ -130,8 +127,7 @@
       "stars": 2197,
       "updated": "2026-11-04",
       "links": [
-        "/projects/espressif--esp-who",
-        "/software/espressif--esp-who"
+        "/projects/espressif--esp-who"
       ],
       "image": "/ai-categories/esp-who.webp",
       "imageSource": "https://raw.githubusercontent.com/espressif/esp-who/master/docs/_static/get-started/ESP32-S3-EYE-isometric.png"
@@ -150,8 +146,7 @@
       "stars": 1267,
       "updated": "2026-12-25",
       "links": [
-        "/projects/espressif--esp-dl",
-        "/software/espressif--esp-dl"
+        "/projects/espressif--esp-dl"
       ],
       "image": "/ai-categories/esp-dl.webp",
       "imageSource": "https://avatars.githubusercontent.com/u/9460735?v=4"
@@ -728,8 +723,7 @@
       "stars": 4309,
       "updated": "2026-10-14",
       "links": [
-        "/projects/atopile--atopile",
-        "/software/atopile--atopile"
+        "/projects/atopile--atopile"
       ],
       "image": "/ai-categories/atopile.webp",
       "imageSource": "https://raw.githubusercontent.com/atopile/atopile/main/assets/tool.jpeg"
@@ -748,8 +742,7 @@
       "stars": 3256,
       "updated": "2026-12-26",
       "links": [
-        "/projects/tscircuit--tscircuit",
-        "/software/tscircuit--tscircuit"
+        "/projects/tscircuit--tscircuit"
       ],
       "image": "/ai-categories/tscircuit.webp",
       "imageSource": "https://raw.githubusercontent.com/tscircuit/tscircuit/main/docs/showcase/rp2040-motor-controller.jpg"
@@ -840,8 +833,7 @@
       "stars": 4343,
       "updated": "2026-12-27",
       "links": [
-        "/projects/build123d--build123d",
-        "/software/build123d--build123d"
+        "/projects/build123d--build123d"
       ],
       "image": "/ai-categories/build123d.webp",
       "imageSource": "https://github.com/build123d/build123d/raw/main/docs/examples/assets/toy_truck.png"
@@ -860,8 +852,7 @@
       "stars": 6482,
       "updated": "2026-12-21",
       "links": [
-        "/projects/cadquery--cadquery",
-        "/software/cadquery--cadquery"
+        "/projects/cadquery--cadquery"
       ],
       "image": "/ai-categories/cadquery.webp",
       "imageSource": "https://avatars.githubusercontent.com/u/36305429?v=4"
@@ -880,8 +871,7 @@
       "stars": 11036,
       "updated": "2026-12-27",
       "links": [
-        "/projects/openscad--openscad",
-        "/software/openscad--openscad"
+        "/projects/openscad--openscad"
       ],
       "image": "/ai-categories/openscad.webp",
       "imageSource": "https://avatars.githubusercontent.com/u/466370?v=4"

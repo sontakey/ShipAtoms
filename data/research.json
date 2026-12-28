@@ -646,5 +646,131 @@
     "code": "",
     "codeLicense": "",
     "dataLicense": "Apache-2.0"
+  },
+  {
+    "slug": "deeppcb",
+    "name": "DeepPCB",
+    "kind": "Benchmark",
+    "topic": "Board",
+    "summary": "DeepPCB grades AI layouts of 14 board sections cut from 11 open-source designs. Passing KiCad's design rule check turned out to be much easier than meeting the engineering criteria.",
+    "check": "Open a rollout that passed the design rule check and failed the review. Measure the distance from each decoupling capacitor to the pin it serves, and compare it with the original designer's placement.",
+    "paper": "2612.22897",
+    "title": "DeepPCB: Can AI Models Function as Practical PCB Co-Designers?",
+    "paperLicense": "CC BY 4.0",
+    "dataset": "https://github.com/arx-lab/deeppcb",
+    "verified": "2026-12-28",
+    "authors": [
+      "Loren Ashfield",
+      "Daniel Rupawalla"
+    ],
+    "date": "2026-12-14",
+    "projects": [
+      "mixelpixx--kicad-mcp-server",
+      "seeed-studio--kicad-mcp-server"
+    ],
+    "method": "Each task starts from a real KiCad project with one section cleared, plus a written layout brief. The sections cover decoupling beside a ball grid array, a buck converter, a crystal oscillator, DDR length matching, an isolation barrier, a Kelvin sense connection and other recurring circuits. Electrical engineers wrote 107 placement and routing criteria. Six models attempted each task eight times, and the released repository includes the tasks, rollouts, transcripts and an offline script that recounts the recorded grades.",
+    "limits": "Of 672 layouts, 652 were fully connected and passed the design rule check, but only 206 met every applicable engineering criterion. The best model met all criteria in 44 percent of its attempts. These figures describe 14 sections and six models, not board design in general. The Apache-2.0 repository license covers the benchmark code, while each task keeps the license of the open-source board it was cut from.",
+    "exercise": "Run the offline results check, then pick the crystal oscillator task. List the criteria it failed most often across models, and write each one as a placement rule you could check by hand in KiCad before trusting an automated layout.",
+    "code": "https://github.com/arx-lab/deeppcb",
+    "codeLicense": "Apache-2.0",
+    "dataLicense": "Not stated"
+  },
+  {
+    "slug": "pcbworld",
+    "name": "PCBWorld",
+    "kind": "Benchmark",
+    "topic": "Board",
+    "summary": "PCBWorld lets a routing agent work a real KiCad board step by step, using KiCad's own design rule checker as feedback. It compares reinforcement learning, language model agents and classic autorouters on the same boards.",
+    "check": "Compare clean pass rates, not just routed wire length. A board can connect most nets and still fail a clearance or width rule that the checker reports.",
+    "paper": "2607.05915",
+    "title": "PCBWorld: A Benchmark Environment for Engine-Grounded PCB Routing Automation",
+    "paperLicense": "CC0-1.0",
+    "dataset": "",
+    "verified": "2026-12-28",
+    "authors": [
+      "Hyungseok Song",
+      "Junseok Park",
+      "Won-Seok Choi",
+      "Seohui Bae",
+      "Han-Seul Jeong",
+      "Youngjoon Park",
+      "Soonyoung Lee"
+    ],
+    "date": "2026-07-07",
+    "projects": [
+      "freerouting--freerouting",
+      "mixelpixx--kicad-mcp-server"
+    ],
+    "method": "The environment wraps KiCad's push-and-shove router as a Gymnasium environment, so an agent selects nets, starts routes, draws tracks and places vias through the engine's native operations. PCBWorld-Bench supplies synthetic board generators and 679 real open-source boards in native KiCad format, split into test sets of increasing difficulty. Eight engine-checked metrics score any finished board, whichever method produced it.",
+    "limits": "Results depend on the chosen split. Later work on the same benchmark reports clean pass rates from 100 percent on easier splits down to 40 percent on the hardest real-board split, so one headline number hides the gap. The environment code is BSD-3-Clause, but the routing engine submodule derived from KiCad 9.0.8 is GPL-3.0. The paper was accepted at AAAI 2027.",
+    "exercise": "Route one small board with Freerouting, then open it in KiCad and run the design rule check yourself. Record unrouted nets and rule violations separately, which is the distinction PCBWorld's metrics are built around.",
+    "code": "https://github.com/LGAI-Research/PCBWorld",
+    "codeLicense": "BSD-3-Clause",
+    "dataLicense": ""
+  },
+  {
+    "slug": "benchcad",
+    "name": "BenchCAD",
+    "kind": "Benchmark",
+    "topic": "CAD",
+    "summary": "BenchCAD tests whether a model can read and write CadQuery programs for industrial parts such as bevel gears, springs and twist drills. Scores come from executing the code and comparing solids, not from a judge model.",
+    "check": "Look at the generated part's dimensions, not only its silhouette. A gear with the right outline and the wrong tooth count can still score a moderate overlap.",
+    "paper": "2605.10865",
+    "title": "BenchCAD: A Comprehensive, Industry-Standard Benchmark for Programmatic CAD",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "https://huggingface.co/datasets/BenchCAD/BenchCAD",
+    "verified": "2026-12-28",
+    "authors": [
+      "Haozhe Zhang",
+      "Kaichen Liu",
+      "Miaomiao Chen",
+      "Lei Li",
+      "Shaojie Yang",
+      "Cheng Peng",
+      "Hanjie Chen"
+    ],
+    "date": "2026-05-11",
+    "projects": [
+      "cadquery--cadquery",
+      "rishigundakaram--cadquery-mcp-server"
+    ],
+    "method": "The benchmark holds 17,900 execution-verified CadQuery programs across 106 industrial part families drawn from 47 engineering standards. It splits ability into four tasks: writing code from rendered views, editing existing code from an instruction, and answering numeric questions from views or from code. Generation is graded by voxel overlap between the executed solid and the reference solid, and numeric answers by a symmetric ratio accuracy.",
+    "limits": "Voxel overlap rewards overall shape and can hide a wrong hole size, thread or tolerance that decides whether a part fits. The parts are standard mechanical components, so results say less about freeform enclosures or assemblies. This entry covers the first BenchCAD paper; later BenchCAD 2 releases add assembly tasks and are scored separately.",
+    "exercise": "Take one CadQuery gear or spring example, change a single parameter such as tooth count or wire diameter, and render both versions. Note how small the visual difference is, then decide which measurement a checker should compare.",
+    "code": "https://github.com/BenchCAD/BenchCAD-main",
+    "codeLicense": "MIT",
+    "dataLicense": "CC BY 4.0"
+  },
+  {
+    "slug": "cadbench",
+    "name": "CADBench",
+    "kind": "Benchmark",
+    "topic": "CAD",
+    "summary": "CADBench gathers 18,000 samples for recovering editable CAD programs from meshes and renders. It shows how much easier clean meshes are for specialized models than realistic images are for general vision-language models.",
+    "check": "Check whether a reconstructed program is editable and compact, not only whether its shape matches. A long program that traces the surface can match geometry while being hard to modify.",
+    "paper": "2605.10873",
+    "title": "CADBench: A Multimodal Benchmark for AI-Assisted CAD Program Generation",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-28",
+    "authors": [
+      "Anna C. Doris",
+      "Jacob Thomas Sony",
+      "Ghadi Nehme",
+      "Era Syla",
+      "Amin Heyrani Nobari",
+      "Faez Ahmed"
+    ],
+    "date": "2026-05-11",
+    "projects": [
+      "cadquery--cadquery",
+      "build123d--build123d"
+    ],
+    "method": "The benchmark draws on DeepCAD, the Fusion 360 Gallery, ABC, MCB and Objaverse, grouped into six families. Inputs include clean meshes, noisy meshes, single-view renders, photorealistic renders and multi-view renders. Six metrics cover geometric fidelity, executability and program compactness. The authors generated more than 1.4 million CAD programs from eleven specialized and general vision-language systems.",
+    "limits": "Under idealized inputs, specialized mesh-to-CAD models substantially outperformed code-generating vision-language models, so results depend heavily on the input modality. The evaluation code is MIT, but the benchmark data keeps the licenses of its sources, including a non-commercial research license for the Fusion 360 Gallery portion and per-object terms for Objaverse.",
+    "exercise": "Export a simple printed part as an STL and as a phone photo. Try to describe its construction steps from each input, and note which features, such as hidden holes, the photo does not reveal.",
+    "code": "https://github.com/anniedoris/CADBench",
+    "codeLicense": "MIT",
+    "dataLicense": ""
   }
 ]

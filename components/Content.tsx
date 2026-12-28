@@ -401,6 +401,19 @@ export function Project({ slug }: { slug: string }) {
   if (p.robotArt)
     return (
       <article className="wrap hardware-catalog">
+        <Schema
+          path={card.href}
+          objects={[
+            {
+              "@type": "SoftwareSourceCode",
+              name: p.name,
+              description: p.summary,
+              codeRepository: p.url,
+              url: base + card.href,
+              image: base + card.img,
+            },
+          ]}
+        />
         <Breadcrumb parent={["/microduck", "Microduck"]}>{p.name}</Breadcrumb>
         <div className="bc-hero duckArt">
           <DetailIntro

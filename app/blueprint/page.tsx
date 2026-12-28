@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import Subscribe from "@/components/Subscribe";
 import { products, software, productPath, repoPath } from "@/lib/bench";
@@ -84,6 +85,7 @@ export default function Page() {
   });
   return (
     <article className="wrap blockpad illustrated workbench">
+      <Schema path="/blueprint" />
       <Breadcrumb>Blueprint</Breadcrumb>
       <PageHero
         art="featured-projects"

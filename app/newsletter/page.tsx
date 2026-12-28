@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { Breadcrumb } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
 import Subscribe from "@/components/Subscribe";
@@ -11,6 +12,7 @@ export default function Page() {
   const [latest] = issues;
   return (
     <section className="wrap notes nl-home">
+      <Schema path="/newsletter" />
       <Breadcrumb>Field Notes</Breadcrumb>
       <Subscribe source="hero" />
       <div className="delivery-route">

@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { ActionLink } from "@/components/ShellKit";
 import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
@@ -8,6 +9,7 @@ export const metadata = pageInfo("/software/pcbx");
 export default function Page() {
   return (
     <article className="wrap blockpad illustrated">
+      <Schema path="/software/pcbx" />
       <Breadcrumb parent={["/catalog", "Catalog"]}>PCBX</Breadcrumb>
       <PageHero
         art="featured-software"

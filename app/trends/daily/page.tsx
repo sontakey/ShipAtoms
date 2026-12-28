@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import ShareBar from "@/components/ShareBar";
 import FilteredArchive from "./Archive";
 import { CollectionPage } from "@/components/Content";
@@ -10,6 +11,7 @@ export const metadata = pageInfo(path);
 export default function Archive() {
   return (
     <CollectionPage path={path}>
+      <Schema path={path} />
       <SectionNav label="Daily five">
         <a href={path + "/" + editions[0].date}>Latest edition</a>
         <a href="#archive">Archive</a>

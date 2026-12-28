@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
 import { Panel } from "@/components/LibraryKit";
@@ -30,6 +31,7 @@ export default async function Edition({ params }: Props) {
     newer = editions[index - 1];
   return (
     <CollectionPage path={path + date}>
+      <Schema path={path + date} />
       <SectionNav label="Daily five">
         <a href="/trends/daily">Archive</a>
         {older && (

@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { PageHero, Breadcrumb } from "@/components/PageKit";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
@@ -7,6 +8,7 @@ export const metadata = pageInfo("/newsletter/archive");
 export default function Page() {
   return (
     <section className="wrap notes">
+      <Schema path="/newsletter/archive" />
       <Breadcrumb parent={["/newsletter", "Field Notes"]}>Archive</Breadcrumb>
       <PageHero
         art="blog"

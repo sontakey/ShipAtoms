@@ -8,6 +8,16 @@ const config: NextConfig = {
       permanent: false,
     };
     return Object.entries({
+      "/software/raspberrypi--picamera2": "/projects/raspberrypi--picamera2",
+      "/software/espressif--esp32-camera": "/projects/espressif--esp32-camera",
+      "/software/seeed-studio--seeed_arduino_sscma": "/projects/seeed-studio--seeed_arduino_sscma",
+      "/software/espressif--esp-who": "/projects/espressif--esp-who",
+      "/software/espressif--esp-dl": "/projects/espressif--esp-dl",
+      "/software/atopile--atopile": "/projects/atopile--atopile",
+      "/software/tscircuit--tscircuit": "/projects/tscircuit--tscircuit",
+      "/software/build123d--build123d": "/projects/build123d--build123d",
+      "/software/cadquery--cadquery": "/projects/cadquery--cadquery",
+      "/software/openscad--openscad": "/projects/openscad--openscad",
       "/library": "/esp32-projects",
       "/projects": "/directory",
       "/tools/tolerance-insert": "/tools/heat-set-insert-calculator",

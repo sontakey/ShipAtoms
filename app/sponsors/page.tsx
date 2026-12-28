@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { ActionLink } from "@/components/ShellKit";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { Panel, SectionHeading, CardGrid } from "@/components/LibraryKit";
@@ -32,6 +33,7 @@ const formats = [
 export default function Sponsors() {
   return (
     <article className={`wrap ${styles.page}`}>
+      <Schema path="/sponsors" />
       <Breadcrumb>Sponsorships</Breadcrumb>
       <PageHero
         art="projects"
