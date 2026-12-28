@@ -136,7 +136,13 @@ if (!process.argv[2]) {
     const message = calls[0][2];
     assert.equal(calls[0][1], "emails");
     assert(message.html.includes("Test address"));
-    const [link, unsubscribe] = message.text.match(/https:\S+/g);
+    const urls = message.text.match(/https:\S+/g);
+    const action = (name) =>
+      urls.find((url) => url.startsWith(origin + "/api/newsletter/" + name + "?token="));
+    const link = action("confirm");
+    const unsubscribe = action("unsubscribe");
+    assert(link && unsubscribe);
+    assert(message.html.includes(link) && message.html.includes(unsubscribe));
     assert.equal(message.headers["List-Unsubscribe"], "<" + unsubscribe + ">");
     const confirm = async (url) => (await GET(new Request(url))).headers;
     assert.match((await confirm(link + "x")).get("location"), /invalid/);
