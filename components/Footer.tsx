@@ -1,3 +1,4 @@
+import Kinetic from "./Kinetic";
 import { FooterGroup } from "./FooterGroup";
 import { platforms } from "@/lib/platforms";
 import { Brand } from "./Navigation";
@@ -122,18 +123,19 @@ export default function Footer() {
         <Subscribe source="footer" />
       </div>
       <div className={styles.intro}>
-        <Brand />
-        <p>
-          Find open hardware projects, compare design tools, and learn how to
-          make boards and mechanical parts.
-        </p>
-        <img
-          className={styles.cast}
-          src="/brand/footer-cast.svg"
-          width="280"
-          height="128"
-          alt=""
-        />
+        <div>
+          <Brand />
+          <h2>
+            From bits
+            <br />
+            to atoms<span>.</span>
+          </h2>
+          <p>
+            Explore open hardware, compare design tools and learn to build your
+            own boards and parts.
+          </p>
+        </div>
+        <Kinetic kind="cast" />
       </div>
       <nav aria-label="Footer" className={styles.groups}>
         {groups.map(({ title, icon, links }) => (
@@ -166,12 +168,13 @@ export default function Footer() {
         {platforms.map((p) => (
           <a key={p.slug} href={"/platforms/" + p.slug}>
             <img
-              src={"/logos/" + p.slug + ".png"}
-              alt={p.name}
-              width="86"
+              src={`/logos/${p.slug}.${["arduino", "adafruit"].includes(p.slug) ? "svg" : "png"}`}
+              alt=""
+              width="42"
               height="34"
               loading="lazy"
             />
+            {p.name}
           </a>
         ))}
       </nav>

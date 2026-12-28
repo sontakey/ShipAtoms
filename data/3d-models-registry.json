@@ -171,10 +171,10 @@
   },
   {
     "slug": "footer-cast",
-    "name": "Terraced cast",
+    "name": "Ceramic loop",
     "kind": "abstract-brand",
-    "modulePath": "public/brand/footer-cast.svg",
-    "description": "Static isometric illustration of mint ceramic and frosted glass voxels in the shared footer."
+    "modulePath": "scripts/footer-cast.py",
+    "description": "Original twisted ring of 528 ceramic and frosted glass voxels. Blender Cycles studio passes in public/brand/footer-cast-base.webp and public/brand/footer-cast-rim.webp, blended in Kinetic."
   },
   {
     "slug": "courier",

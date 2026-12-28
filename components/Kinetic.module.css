@@ -45,3 +45,39 @@
     min-height: 90px;
   }
 }
+
+.cast {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  width: min(100%, 510px);
+  justify-self: center;
+}
+.cast::before {
+  content: "";
+  position: absolute;
+  inset: 74% 12% 1%;
+  background: radial-gradient(ellipse, #10382b45, transparent 70%);
+}
+.cast img {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+}
+.cast img + img {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cast img + img {
+    animation: studio 7s ease-in-out infinite alternate paused;
+  }
+  .cast[data-playing] img + img {
+    animation-play-state: running;
+  }
+}
+@keyframes studio {
+  to {
+    opacity: 0.85;
+  }
+}

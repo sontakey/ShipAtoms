@@ -26,25 +26,59 @@ function reconcile() {
     });
 }
 
-export default function Kinetic({ kind }: { kind: Kind }) {
+export default function Kinetic({ kind }: { kind: Kind | "cast" }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const host = ref.current!;
     if (!window.IntersectionObserver) return;
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) visible.set(host, kind);
+    // The studio render has two baked light passes and needs no WebGL context.
+    let inView = false;
+    const update = () => {
+      if (kind === "cast") {
+        host.toggleAttribute("data-playing", inView && !document.hidden);
+        return;
+      }
+      if (inView) visible.set(host, kind);
       else visible.delete(host);
       reconcile();
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
     });
     io.observe(host);
-    document.addEventListener("visibilitychange", reconcile);
+    document.addEventListener("visibilitychange", update);
     return () => {
       io.disconnect();
-      document.removeEventListener("visibilitychange", reconcile);
+      document.removeEventListener("visibilitychange", update);
       visible.delete(host);
       reconcile();
     };
   }, [kind]);
+  if (kind === "cast")
+    return (
+      <span
+        ref={ref}
+        className={styles.cast}
+        data-kinetic="cast"
+        aria-hidden="true"
+      >
+        <img
+          src="/brand/footer-cast-base.webp"
+          width="1180"
+          height="820"
+          loading="lazy"
+          alt=""
+        />
+        <img
+          src="/brand/footer-cast-rim.webp"
+          width="1180"
+          height="820"
+          loading="lazy"
+          alt=""
+        />
+      </span>
+    );
   return (
     <span
       ref={ref}

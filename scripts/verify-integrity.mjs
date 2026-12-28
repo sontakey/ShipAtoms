@@ -68,11 +68,12 @@ export function verify(
     slugs.add(m.slug);
     modules.add(m.modulePath);
     if (m.kind === "abstract-brand") {
-      const footerArt = m.slug === "footer-cast" && m.modulePath === "public/brand/footer-cast.svg";
-      if (
-        !valid(m.description) ||
-        !footerArt && !/^lib\/(daylight|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath)
-      )
+      const footerArt =
+        m.slug === "footer-cast" && m.modulePath === "scripts/footer-cast.py";
+      const approved = footerArt
+        ? ["base", "rim"].every((pass) => file(`public/brand/footer-cast-${pass}.webp`))
+        : /^lib\/(daylight|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath);
+      if (!valid(m.description) || !approved)
         error("unapproved abstract-brand module");
       if (m.rendererPath) {
         if (m.rendererPath !== "lib/renderer.ts" || !file(m.rendererPath))

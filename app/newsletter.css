@@ -1201,3 +1201,43 @@ aside.dispatch[data-source] h1 {
     margin-top: 25px;
   }
 }
+
+/* At the end of a page the footer sculpture supplies the illustration. */
+:is(.nl-tail, footer #newsletter) aside.dispatch[data-source] {
+  border-radius: 18px;
+  margin-block: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+:is(.nl-tail, footer #newsletter) .dispatch-grid {
+  display: block;
+}
+:is(.nl-tail, footer #newsletter) .dispatch-grid::before,
+:is(.nl-tail, footer #newsletter) .dispatch-scene {
+  display: none;
+}
+:is(.nl-tail, footer #newsletter) .dispatch-body {
+  padding: clamp(20px, 4cqw, 48px);
+}
+:is(.nl-tail, footer #newsletter) aside.dispatch[data-source] :is(h2, h3) {
+  font-size: clamp(28px, 3.1cqw, 42px);
+  letter-spacing: -0.04em;
+  word-spacing: 0.05em;
+  margin: 14px 0 10px;
+}
+:is(.nl-tail, footer #newsletter) aside.dispatch[data-source] p[role="status"] {
+  font-size: 16px;
+}
+@container (min-width: 860px) {
+  :is(.nl-tail, footer #newsletter) .dispatch-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6cqw;
+  }
+  :is(.nl-tail, footer #newsletter) :is(.dispatch-fields, .dispatch-actions) {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: center;
+    margin: 0;
+  }
+}
