@@ -222,3 +222,22 @@ test("Project variants and approval boundaries stay separate", async () => {
   ])
     assert.ok(partial.includes(label));
 });
+
+import { packData } from "../lib/buildPacks";
+import { accountsBySlug } from "../lib/source";
+
+test("Project packs distinguish printer targets, CAD, simulation and electronics", async () => {
+  const printing = "mfranzon--print3d";
+  assert.equal(accountsBySlug.get("mfranzon")?.field, "3D Printing & Motion");
+  assert.equal(packData(printing)?.targetLabel, "Printers");
+  assert.match(await (await readPack(printing)).text(), /Printers\n- Bambu Studio/);
+  for (const slug of [printing, "mrwheel--yapp_box", "pollen-robotics--microduck_rl"]) {
+    assert.equal(packData(slug)?.electronics, false);
+    assert.doesNotMatch(await (await readPack(slug)).text(),
+      /project wiring|schematic|pinout|selected signals|board reference/i);
+  }
+  const knob = "scottbez1--smartknob";
+  assert.equal(packData(knob)?.targetLabel, "Board");
+  assert.match(await (await readPack(knob)).text(), /Selected signals\nView firmware GPIO/);
+  assert.equal(packData("marlinfirmware--marlin")?.electronics, true);
+});

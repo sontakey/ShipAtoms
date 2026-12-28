@@ -607,7 +607,7 @@ export function Project({ slug }: { slug: string }) {
       <aside className="byline">
         <Avatar name={account.name} url={account.avatar_url} />
         <div>
-          <small>{account.field}</small>
+          <small>{p.groups.includes("Additive") ? p.category : account.field}</small>
           <div className="accountLabel">
             <a href={account.href}>
               {account.name} · @{account.login}
