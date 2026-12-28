@@ -1,3 +1,5 @@
+import { featured, wearablePath, wearables } from "@/lib/wearables";
+import { visual } from "@/lib/catalog";
 import {Table} from "./Table";
 export {Table};
 import { DailyLinks } from "./DailyTeaser";
@@ -449,7 +451,8 @@ export function Project({ slug }: { slug: string }) {
   const path = card.href;
   const members = platformsFor(p);
   const platform = members[0];
-  const category =
+  const design = featured.find(x => x.slug === slug);
+  const category = design ? wearablePath :
     platform && p.category === platform.name
       ? "/platforms/" + platform.slug
       : p.category_slug
@@ -546,6 +549,7 @@ export function Project({ slug }: { slug: string }) {
         <DetailIntro title={p.name} summary={summary} context={<a className="eyebrow" href={category}>
             ← {p.category}
           </a>}>
+          {design && <p><strong>{design.status}</strong></p>}
           <a className="btn primary" href={p.url}>
             <Icon kind="github" /> View on GitHub <Arrow />
           </a>
@@ -586,9 +590,19 @@ export function Project({ slug }: { slug: string }) {
           </div>
         </DetailIntro>
         <Scene variant="frame" eager art={foreground(card.img) ? sceneFor(p.name+" "+p.category) : "featured-projects"}>
-          {foreground(card.img) && <Photo priority src={card.img} alt={p.name + (card.img.startsWith("/products/") ? " board" : " repository preview")} />}
+          {foreground(card.img) && <Photo priority src={card.img} alt={design ? design.name + " · " + design.credit : p.name + (card.img.startsWith("/products/") ? " board" : " repository preview")} />}
         </Scene>
       </div>
+      {design && <section className="study">
+        <small><a href={visual[slug].url}>{design.credit}</a> · resized WebP · {slug === "mattt21--torc" ? "CC BY 4.0" : "CC BY-SA 4.0"}</small>
+        <SectionHeading>Inside the design</SectionHeading>
+        <p>{design.detail}</p>
+        {design.name === "Atrium" && <p><a href="https://localforge.in">Local Forge</a> · <a href="https://certification.oshwa.org/in000108.html">OSHWA IN000108</a> was certified on 14 November 2026 for openness only. Certification does not assess safety or quality.</p>}
+        <p>{design.created && "Created " + design.created + " · "}{p.stars} GitHub stars on 27 Dec 2026.</p>
+        <p>{design.name === "Torc" ? "Hardware uses CERN-OHL-S-2.0, firmware uses Apache-2.0 and documentation and images use CC BY 4.0." : "hardware/ and mechanical/ use CERN-OHL-S-2.0. Firmware and app" + (design.name === "LOOPØ" ? ", including sdk/ and protocol/," : "") + " use Apache-2.0. Documentation and images use CC BY-SA 4.0."}</p>
+        <div className="pills">{featured.filter(x=>x.slug!==slug).map(x=><a key={x.slug} href={"/projects/"+x.slug}>Compare {x.name}</a>)}<a href={wearablePath+"#learn"}>Follow the build path</a></div>
+      </section>}
+      {!design && wearables.some(x=>x.slug===slug) && <a href={wearablePath}>Compare open-source wearables</a>}
       <aside className="byline">
         <Avatar name={account.name} url={account.avatar_url} />
         <div>

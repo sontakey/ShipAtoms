@@ -59,5 +59,161 @@
       "docs": "https://yeq6x.github.io/stackchan-strider/",
       "demo": "https://yeq6x.github.io/stackchan-strider/viewer.html"
     }
+  },
+  "het-bhavsar--loop0": {
+    "tagline": "A screenless wristband stores raw pulse, ECG, motion and skin temperature samples for Bluetooth transfer without an account or subscription. The first band has not been built.",
+    "overview": [
+      "The interesting constraint is disconnection. A band that records without a nearby phone needs enough storage to keep samples in order until the next sync."
+    ],
+    "features": [
+      {
+        "title": "Signal timing",
+        "detail": "Compare wrist motion with the pulse trace to spot movement at the same time as a peak."
+      },
+      {
+        "title": "Separate charger",
+        "detail": "Review the charging pack and pod drawings together before changing the strap."
+      }
+    ],
+    "howItWorks": [
+      "The optical front end samples reflected light. Motion and temperature add context to that waveform.",
+      "The band buffers records locally. The protocol describes how the phone can retrieve them later."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Apollo4 Blue Plus"
+      ],
+      "prerequisites": [
+        "EasyEDA project viewer",
+        "A copy of the protocol and SDK sources"
+      ],
+      "notes": "Host tests cannot establish optical contact, real battery life or radio reliability."
+    },
+    "setupAndUsage": [
+      "Open hardware/parts-list.md and locate the optical front end.",
+      "Read docs/testing.md to identify which tests use chip models.",
+      "Use a synthetic record to trace the same field through the SDK and phone app."
+    ],
+    "useCases": [
+      "Estimate a storage budget from bytes per record and samples per second.",
+      "Sketch a Bluetooth interruption and check how missing records would be detected."
+    ],
+    "alternatives": "Torc documents an evaluation-board route for studying live signals.",
+    "limitations": [
+      "Host tests cannot establish optical contact, real battery life or radio reliability."
+    ],
+    "faqs": [
+      {
+        "q": "Can I flash a proven wristband image?",
+        "a": "No. The firmware has compiled, but it has never run on the target chip."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Het-Bhavsar/loop0/blob/dcad66987ef99101ea2cccfa4a000bdb66a02e0e/docs/testing.md"
+    }
+  },
+  "het-bhavsar--atrium": {
+    "tagline": "A temple pod from Local Forge tracks changes in reflected light to study pulse, beat intervals and sleep alongside skin temperature. No engineering validation units have been built.",
+    "overview": [
+      "A sensor at the temple leaves little room for the antenna, battery and optical window. Start with their relative positions before changing the electronics."
+    ],
+    "features": [
+      {
+        "title": "Pod geometry",
+        "detail": "The flex joins two boards inside a space about 5.45 mm thick."
+      },
+      {
+        "title": "Pulse intervals",
+        "detail": "Heart rate variability depends on timing differences between beats. Motion can distort those intervals."
+      }
+    ],
+    "howItWorks": [
+      "The optical module senses light scattered back from superficial tissue. The motion sensor helps identify movement during recording.",
+      "The Zephyr code and Flutter app provide two places to check how sample timing is represented."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "nRF52832"
+      ],
+      "prerequisites": [
+        "EasyEDA Pro viewer",
+        "Mechanical drawings and a STEP viewer"
+      ],
+      "notes": "The pod has no validation units yet. Four days of operation remains an estimate."
+    },
+    "setupAndUsage": [
+      "Read the board notes in hardware/README.md.",
+      "Match the window position in mechanical/README.md to the sensor location.",
+      "Read firmware/tests/fw.sh before setting up the documented Docker tests."
+    ],
+    "useCases": [
+      "Make a paper outline to check the pod scale.",
+      "Budget the percentage of each minute that the optical emitter can stay on."
+    ],
+    "alternatives": "LOOPØ places the sensor on the wrist and adds ECG.",
+    "limitations": [
+      "The pod has no validation units yet. Four days of operation remains an estimate."
+    ],
+    "faqs": [
+      {
+        "q": "Does it measure circulation in the brain?",
+        "a": "No. The short distance between emitter and detector limits the light path to shallow tissue."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Het-Bhavsar/Atrium/blob/b77a61528091f47c3b5bae9a2140b3fa8c2caf98/mechanical/README.md"
+    }
+  },
+  "mattt21--torc": {
+    "tagline": "An open health band pairs electrical and optical signals with skin conductance, temperature and motion. Evaluation boards ran together, but the Rev D band board has not been fabricated.",
+    "overview": [
+      "The project separates a bench experiment from a miniaturized design. Use the bench report to decide what a first board would have to reproduce."
+    ],
+    "features": [
+      {
+        "title": "Evaluation kit",
+        "detail": "The wiring guide identifies the development hardware behind the reported sensor checks."
+      },
+      {
+        "title": "Board layout",
+        "detail": "Inspect six copper layers in the Rev D KiCad design before making assumptions about routing space."
+      }
+    ],
+    "howItWorks": [
+      "The evaluation boards let the firmware query several sensors in one run. That tests communication and acquisition.",
+      "Moving those circuits onto a wrist-sized board changes grounding, radio placement and the path between light sources and skin."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "nRF54L15"
+      ],
+      "prerequisites": [
+        "KiCad for layout review",
+        "Host C compiler for the optional logic tests"
+      ],
+      "notes": "The 19 passing checks cover evaluation boards. The Rev D layout is unfabricated and planned metrics remain unvalidated."
+    },
+    "setupAndUsage": [
+      "Read firmware/band/KIT_WIRING.md and list the evaluation boards.",
+      "Match each entry in docs/bench/stage2-full-stack.md to the equipment it used.",
+      "Inspect hardware/band/band-d/kicad/band-d.kicad_pcb and mark checks to repeat after assembly."
+    ],
+    "useCases": [
+      "Separate a sensor identity check from a measurement accuracy test.",
+      "Plan a repeatable board bring-up log."
+    ],
+    "alternatives": "LOOPØ includes mechanical source for studying case fit.",
+    "limitations": [
+      "The 19 passing checks cover evaluation boards. The Rev D layout is unfabricated and planned metrics remain unvalidated."
+    ],
+    "faqs": [
+      {
+        "q": "Does the project already measure blood pressure trends?",
+        "a": "No. The research notes describe future work. A recorded pulse alone does not establish blood pressure accuracy."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/mattt21/torc/blob/2a2cc29e881d4f12f79f0eae2a9cffef55350f8c/docs/bench/stage2-full-stack.md"
+    }
   }
 }

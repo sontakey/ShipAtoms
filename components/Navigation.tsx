@@ -4,6 +4,7 @@ import { Command, openSearch } from "./Command";
 const nav: Record<string, string[][]> = {
   Board: [
     ["PCB viewers and converters", "Open a schematic or translate a layout", "pcb-tools"],
+    ["Open-Source Wearables", "Compare designs and build a first prototype", "collections/open-wearables"],
     ["Hardware lessons", "Program robot motion and expressions", "lessons"],
     ["Hardware studio", "Inspect hardware and try Microduck in 3D", "showcase"],
     ["Microduck", "Try the 3D robot and explore biped builds", "microduck"],

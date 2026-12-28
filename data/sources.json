@@ -14939,5 +14939,97 @@
     "limited": "",
     "video": null,
     "license": "MIT"
+  },
+  "het-bhavsar--loop0": {
+    "features": {
+      "Connectivity": [
+        "Bluetooth LE"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Het-Bhavsar",
+    "org": false,
+    "repo": "Het-Bhavsar/loop0",
+    "sha": "dcad66987ef99101ea2cccfa4a000bdb66a02e0e",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Apollo4 Blue Plus"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "hardware",
+      "firmware",
+      "mechanical",
+      "app"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "CERN-OHL-S-2.0 / Apache-2.0 / CC BY-SA 4.0"
+  },
+  "het-bhavsar--atrium": {
+    "features": {
+      "Connectivity": [
+        "Bluetooth LE"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "Het-Bhavsar",
+    "org": false,
+    "repo": "Het-Bhavsar/Atrium",
+    "sha": "b77a61528091f47c3b5bae9a2140b3fa8c2caf98",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "nRF52832"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "hardware",
+      "firmware",
+      "mechanical",
+      "app"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "CERN-OHL-S-2.0 / Apache-2.0 / CC BY-SA 4.0"
+  },
+  "mattt21--torc": {
+    "features": {
+      "Connectivity": [
+        "Bluetooth LE"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mattt21",
+    "org": false,
+    "repo": "mattt21/torc",
+    "sha": "2a2cc29e881d4f12f79f0eae2a9cffef55350f8c",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "nRF54L15"
+    ],
+    "files": {
+      "License": "LICENSE.md",
+      "KiCad board": "hardware/band/band-d/kicad/band-d.kicad_pcb"
+    },
+    "folders": [
+      "hardware",
+      "firmware"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "CERN-OHL-S-2.0 / Apache-2.0 / CC BY 4.0"
   }
 }

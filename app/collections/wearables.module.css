@@ -1,0 +1,56 @@
+.grid,
+.steps {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  margin-block: 1.5rem;
+  align-items: start;
+}
+.grid > section {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.grid img {
+  width: 100%;
+  aspect-ratio: 2/1;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.grid figure {
+  margin: 0 0 1rem;
+}
+.grid figcaption {
+  font-size: 0.8rem;
+}
+.steps details {
+  border-top: 1px solid var(--line);
+  padding-block: 0.75rem;
+}
+.steps summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.grid p,
+.steps p {
+  margin-block: 0.8rem;
+  line-height: 1.6;
+}
+.filters.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.filters label {
+  display: grid;
+  gap: 0.3rem;
+  flex: 1 1 9rem;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.filters select {
+  width: 100%;
+  min-width: 0;
+}

@@ -5234,5 +5234,39 @@
     "field": "Fab APIs & MCPs",
     "summary": "Marco Franzon is CTO at Dualistic in Verona, Italy. He develops print3d, a Hermes Agent plugin for checking and slicing 3D designs.",
     "description": "Marco Franzon is CTO at Dualistic in Verona, Italy. He develops print3d, a Hermes Agent plugin for checking and slicing 3D designs."
+  },
+  "het-bhavsar": {
+    "login": "Het-Bhavsar",
+    "name": "Het Bhavsar",
+    "type": "User",
+    "avatar_url": "https://avatars.githubusercontent.com/u/72739657?v=4",
+    "bio": null,
+    "blog": "www.hetbhavsar.com",
+    "location": null,
+    "company": "HomeMate Smart Private Limited",
+    "twitter_username": "Hetbhavsar_",
+    "followers": 33,
+    "public_repos": 14,
+    "html_url": "https://github.com/Het-Bhavsar",
+    "field": "Wearable electronics",
+    "summary": "Het Bhavsar designed LOOPØ for wrist sensing and Atrium for temple sensing. Compare how the two designs place their optical windows and route data to a phone.",
+    "description": "Het Bhavsar designed LOOPØ for wrist sensing and Atrium for temple sensing. Compare how the two designs place their optical windows and route data to a phone."
+  },
+  "mattt21": {
+    "login": "mattt21",
+    "name": "Matt Tawil",
+    "type": "User",
+    "avatar_url": "https://avatars.githubusercontent.com/u/20213983?v=4",
+    "bio": null,
+    "blog": "",
+    "location": null,
+    "company": null,
+    "twitter_username": null,
+    "followers": 11,
+    "public_repos": 41,
+    "html_url": "https://github.com/mattt21",
+    "field": "Wearable electronics",
+    "summary": "Matt Tawil and contributors document Torc from evaluation board wiring through a six-layer wristband PCB.",
+    "description": "Matt Tawil and contributors document Torc from evaluation board wiring through a six-layer wristband PCB."
   }
 }

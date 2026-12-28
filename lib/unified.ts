@@ -1,4 +1,5 @@
 import { pcbTools, pcbProfiles, pcbHub } from "./pcb";
+import { wearables } from "./wearables";
 import { foreground } from "./sceneFor";
 import { date as articleDate } from "./blog";
 import { projectCard } from "./catalog";
@@ -149,7 +150,7 @@ const rows: Item[] = [
       p.slug,
       p.repo,
       p.summary,
-      [p.category, ...(s ? [s.category, ...s.topics] : [])],
+      [p.category, ...(p.category !== "Open-Source Wearables" && wearables.some(w=>w.slug===p.slug) ? ["Open-Source Wearables"] : []), ...(s ? [s.category, ...s.topics] : [])],
       p.pushed,
       p.stars,
       devices,

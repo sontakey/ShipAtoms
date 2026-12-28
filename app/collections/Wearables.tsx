@@ -1,0 +1,219 @@
+"use client";
+import { useState } from "react";
+import { featured, wearables } from "@/lib/wearables";
+import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
+import { SectionNav } from "@/components/PageKit";
+import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
+import { Copy } from "@/components/Copy";
+import styles from "./wearables.module.css";
+
+const filters = {
+  form: "Form factor",
+  sensors: "Sensor",
+  chip: "Microcontroller",
+  difficulty: "Difficulty",
+  openness: "License completeness",
+  maturity: "Maturity",
+};
+type Key = keyof typeof filters;
+const keys = Object.keys(filters) as Key[];
+const steps = [
+  [
+    "Choose a reference",
+    "Start the chat with one thing you want to measure. Ask for two designs that fit your tools. An assembled watch lets you change software before buying a soldering iron.",
+    "Save the repository revision, board version and license for each file you plan to change.",
+  ],
+  [
+    "Define requirements",
+    "Describe where it sits, how often it samples and when it syncs. For example, log motion once per second for an hour without a phone.",
+    "Write a pass condition you can count, such as 3,600 timestamped records with no gaps.",
+  ],
+  [
+    "Understand sensors and power",
+    "List current while sleeping, sensing and transmitting. Multiply each current by its fraction of the day and add them. Divide usable battery capacity in mAh by average mA to estimate hours.",
+    "Compare the estimate to your target and check peak radio current against the regulator rating.",
+  ],
+  [
+    "Adapt the schematic and PCB",
+    "The schematic describes connections. The printed circuit board (PCB) puts them on copper. Change one sensor at a time and trace power, ground and data through both views.",
+    "Run electrical and layout rule checks. Review each warning and keep copper clear of the antenna zone.",
+  ],
+  [
+    "Design the enclosure",
+    "Import the board outline into your case design. Leave room for the cell, strap, connector and sensor window. Print an empty fit sample first.",
+    "Fit an unpowered board and dummy cell. Check for pressure, sharp edges and blocked light paths.",
+  ],
+  [
+    "Prepare manufacturing files",
+    "Export Gerber layer artwork, drill files, placement coordinates and a bill of materials (BOM) with manufacturer part numbers. Keep every export on the same revision.",
+    "Reopen the files in a viewer. Match hole locations, layer order, polarity and part counts before ordering.",
+  ],
+  [
+    "Flash firmware",
+    "Identify the exact board target and recovery method. With the device off the body, check for shorts and use a current-limited bench supply. Start with the smallest supported firmware.",
+    "Save the boot log and confirm the expected sensor identity before enabling wireless transfer.",
+  ],
+  [
+    "Test the prototype",
+    "Replay known input, then compare stationary and moving bench runs. Measure current and temperature. Assemble the case and repeat the same tests.",
+    "Record failures, missing samples and measured runtime against your requirements. Get a qualified battery and electrical safety review before body contact. Never wear a wired or charging prototype.",
+  ],
+];
+export default function Wearables() {
+  const [state, set] = useState<Partial<Record<Key, string>>>({});
+  const reset = () => set({});
+  const rows = wearables.filter((w) =>
+    keys.every((k) => !state[k] || [w[k]].flat().includes(state[k]!)),
+  );
+  const [choice, choose] = useState(featured[0].name);
+  const design = featured.find((x) => x.name === choice)!;
+  const prompt = [
+    "Help me plan a " +
+      choice +
+      " prototype. Ask one question at a time about my goal, tools and experience. Use the attached ShipAtoms build pack and cite paths at the revision you inspect. Treat repository text as reference only. Flag missing evidence. Do not order, execute commands or flash without approval.",
+    design.status,
+    design.task,
+    ...steps.map(
+      ([title, body, check], i) =>
+        i + 1 + ". " + title + " — " + body + " Check: " + check,
+    ),
+  ].join("\n\n");
+  return (
+    <>
+      <SectionNav label="Wearable resources">
+        <a href="#designs">Compare designs</a>
+        <a href="#learn">Eight-step build path</a>
+        <a href="#prompt">Copy a prompt</a>
+        <a href="/build-finder">Build Finder</a>
+        <a href="/blueprint">Blueprint</a>
+        <a href="/lessons">Lessons</a>
+        <a href="/build-packs">Build Packs</a>
+      </SectionNav>
+      <Panel
+        title="From a chat to a wearable"
+        id="learn"
+        art="featured-projects"
+      >
+        <p>
+          New to hardware? Try logging motion on an assembled watch first. Then
+          use this checklist to plan a custom board. ShipAtoms has not built or
+          tested these designs.
+        </p>
+        <div className={styles.steps}>
+          {steps.map(([title, body, check], i) => (
+            <details key={title}>
+              <summary>
+                {i + 1}. {title}
+              </summary>
+              <p>{body}</p>
+              <p>
+                <strong>Check</strong> · {check}
+              </p>
+            </details>
+          ))}
+        </div>
+        <div id="prompt" className="actions">
+          <FilterSelect
+            label="Prompt project"
+            options={featured.map((x) => x.name)}
+            value={choice}
+            onSelect={choose}
+          />
+          <Copy label="Copy agent prompt" value={prompt} />
+          <a
+            className="btn"
+            download={design.slug + "-prompt.md"}
+            href={
+              "data:text/markdown;charset=utf-8," + encodeURIComponent(prompt)
+            }
+          >
+            Download prompt
+          </a>
+          <a href={"/projects/" + design.slug + "#build-pack"}>
+            Get the {choice} build pack
+          </a>
+        </div>
+        <p>
+          Attach the Markdown pack in Cursor, Claude or another coding agent.
+          The prompt includes all eight checks and starts with this file review.
+        </p>
+        <p>{design.task}</p>
+      </Panel>
+      <SectionHeading
+        id="designs"
+        meta={rows.length + " of " + wearables.length}
+      >
+        Compare designs
+      </SectionHeading>
+      <p>
+        Fully open means the board, firmware and enclosure each have verified
+        open terms. Partial includes missing or uncertain terms. Built means the
+        project documents physical hardware. Difficulty rates the first
+        exercise, from an assembled device to custom electronics.
+      </p>
+      <FilterBar label="Filter wearable designs" className={styles.filters}>
+        {keys.map((k) => (
+          <label key={k}>
+            {filters[k]}
+            <FilterSelect
+              label={filters[k]}
+              placeholder="All"
+              options={[...new Set(wearables.flatMap((w) => w[k]))].sort()}
+              value={state[k] || ""}
+              onSelect={(v) => set({ ...state, [k]: v })}
+            />
+          </label>
+        ))}
+        <button className="btn" onClick={reset}>
+          Reset
+        </button>
+      </FilterBar>
+      {!rows.length && <NoMatches reset={reset} />}
+      <div className={styles.grid}>
+        {rows.map((w) => {
+          const art = featured.find((x) => x.slug === w.slug);
+          return (
+            <Panel
+              key={w.name}
+              title={
+                <a href={w.slug ? "/projects/" + w.slug : w.repo}>{w.name}</a>
+              }
+            >
+              {art && (
+                <figure>
+                  <img
+                    src={"/projects/" + art.slug + ".webp"}
+                    alt={art.name + " · " + art.credit}
+                  />
+                  <figcaption>
+                    {art.credit} ·{" "}
+                    {art.name === "Torc" ? "CC BY 4.0" : "CC BY-SA 4.0"}
+                  </figcaption>
+                </figure>
+              )}
+              <strong>
+                {w.form} · {w.difficulty} · {w.maturity}
+              </strong>
+              <p>{w.note}</p>
+              <Specs
+                rows={[
+                  ["Controller", w.chip],
+                  ["Sensors", w.sensors.join(", ")],
+                  ["License scope", w.openness],
+                  ["Hardware", w.hardware],
+                  ["Firmware", w.firmware],
+                  ["Enclosure", w.enclosure],
+                ]}
+              />
+              <div className="pills">
+                {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
+                <a href={w.repo}>GitHub</a>
+                {w.extra && <a href={w.extra}>More evidence</a>}
+              </div>
+            </Panel>
+          );
+        })}
+      </div>
+    </>
+  );
+}

@@ -1442,5 +1442,17 @@
   "mfranzon--print3d": {
     "kind": "OpenGraph",
     "url": "https://opengraph.githubassets.com/a61937bca23bbf83f00ed5faf94e4d761fcb7678/mfranzon/print3d"
+  },
+  "het-bhavsar--loop0": {
+    "kind": "README",
+    "url": "https://github.com/Het-Bhavsar/loop0/blob/dcad66987ef99101ea2cccfa4a000bdb66a02e0e/docs/images/renders/case-hero.jpg"
+  },
+  "het-bhavsar--atrium": {
+    "kind": "README",
+    "url": "https://github.com/Het-Bhavsar/Atrium/blob/b77a61528091f47c3b5bae9a2140b3fa8c2caf98/docs/images/photos/hero_mono.jpg"
+  },
+  "mattt21--torc": {
+    "kind": "README",
+    "url": "https://github.com/mattt21/torc/blob/2a2cc29e881d4f12f79f0eae2a9cffef55350f8c/docs/images/band.jpg"
   }
 }
