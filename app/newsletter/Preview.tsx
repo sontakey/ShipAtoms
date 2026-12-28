@@ -3,6 +3,7 @@ import { issues, issuePath } from "@/lib/newsletter/issues";
 import { Arrow } from "@/components/Arrow";
 
 const first = "2026-12-27-field-notes-01";
+const second = "2026-12-28-field-notes-02";
 export function Cover({ slug }: { slug: string }) {
   return (
     <div
@@ -11,7 +12,9 @@ export function Cover({ slug }: { slug: string }) {
       aria-label={
         slug === first
           ? "M5Stack StackChan on a miniature display stage"
-          : undefined
+          : slug === second
+            ? "Microduck, a small biped robot from Pollen Robotics"
+            : undefined
       }
     >
       {slug === first && <NewsletterArt art="cover" />}
@@ -20,7 +23,11 @@ export function Cover({ slug }: { slug: string }) {
         alt=""
         width="1200"
         height="900"
-        src={`/images/newsletter/${slug === first ? "cover" : "stage"}.webp`}
+        src={
+          slug === second
+            ? "/images/newsletter/fn02-microduck.jpg"
+            : `/images/newsletter/${slug === first ? "cover" : "stage"}.webp`
+        }
       />
     </div>
   );
@@ -43,7 +50,7 @@ export function Preview({ issue }: { issue: (typeof issues)[number] }) {
   );
 }
 export function Picks({ slug }: { slug: string }) {
-  if (slug !== first) return null;
+  if (slug !== first && slug !== second) return null;
   return (
     <div className="nl-picks">
       <a href="/projects/openai--openai-live-esp32">
