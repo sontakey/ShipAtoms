@@ -95,17 +95,17 @@ function flat(canvas: HTMLCanvasElement) {
 type Surface = HTMLCanvasElement & { renderedFrames: number };
 type Driver = {
   resize(w: number, h: number): void;
-  render(f: Frame, mode: number): void;
+  render(f: Frame): void;
   dispose(): void;
 };
 const surface = () =>
   Object.assign(document.createElement("canvas"), { renderedFrames: 0 });
 function record(
   canvas: Surface,
-  { instances, draws }: { instances: number; draws: number },
+  { vertices, draws }: { vertices: number; draws: number },
 ) {
-  if (canvas.dataset.instances !== String(instances))
-    canvas.dataset.instances = String(instances);
+  if (canvas.dataset.vertices !== String(vertices))
+    canvas.dataset.vertices = String(vertices);
   if (!canvas.dataset.draws) canvas.dataset.draws = String(draws);
   canvas.renderedFrames++;
 }
@@ -144,14 +144,14 @@ async function threaded(signal: AbortSignal) {
   }
   // Coalesce frames under load. Always deliver the last pointer or resize update.
   let busy = false,
-    queued: { frame: Frame; mode: number } | undefined;
-  function render(frame: Frame, mode: number) {
+    queued: Frame | undefined;
+  function render(frame: Frame) {
     if (busy) {
-      queued = { frame, mode };
+      queued = frame;
       return;
     }
     busy = true;
-    worker.postMessage({ frame, mode });
+    worker.postMessage({ frame });
   }
   worker.onmessage = ({ data }) => {
     if (data.closed) {
@@ -163,7 +163,7 @@ async function threaded(signal: AbortSignal) {
     if (queued) {
       const next = queued;
       queued = undefined;
-      render(next.frame, next.mode);
+      render(next);
     }
   };
   const driver: Driver = {
@@ -210,8 +210,8 @@ async function create(
         driver: {
           resize: remote.resize,
           dispose: remote.dispose,
-          render(f, mode) {
-            record(canvas, remote.draw(f, mode));
+          render(f) {
+            record(canvas, remote.draw(f));
           },
         },
       };
@@ -221,17 +221,17 @@ async function create(
   }
   const canvas = surface();
   const ctx = flat(canvas);
-  let previous = -1;
+  let initialized = false;
   canvas.dataset.renderer = "Canvas2D";
   return {
     canvas,
     driver: {
       resize: ctx.resize,
       dispose: ctx.dispose,
-      render(f, mode) {
-        if (previous !== mode) {
-          canvas.dataset.instances = String(ctx.set(!!f.hero));
-          previous = mode;
+      render(f) {
+        if (!initialized) {
+          canvas.dataset.vertices = String(ctx.set(!!f.hero));
+          initialized = true;
         }
         ctx.render(f);
         canvas.renderedFrames++;
@@ -296,7 +296,7 @@ export async function mount(
     const still = s.pause || s.drag || (pipeline && fallback);
     if (!still) angle += dt * 0.00027;
     f.yaw = s.yaw + Math.sin(angle) * 0.32;
-    f.pitch = s.pitch - (f.light && f.hero ? 0.095 : 0);
+    f.pitch = s.pitch - (f.hero ? 0.095 : 0);
     if (f.hero) {
       if (!still) elapsed = (elapsed + dt) % 20000;
       // Hold for three seconds, then ease for two, including fab back to PCB.
@@ -322,7 +322,7 @@ export async function mount(
         (1 - age) ** 2 *
         (ripple ? 1 : Math.cos(age * 7));
       impactAge += dt;
-      driver.render(f, 0);
+      driver.render(f);
       if (!still || age < 1) draw();
       return;
     }
@@ -343,7 +343,7 @@ export async function mount(
     f.scale = Math.min(f.w / (9.15 + 1.7 * wide), f.h / (7.95 + 2.85 * wide));
     const index = step < 0.71 ? "0" : step < 1.43 ? "1" : "2";
     if (host.dataset.beat !== index) host.dataset.beat = index;
-    driver.render(f, 1);
+    driver.render(f);
     if (!still && elapsed < 4950) draw();
   }
   function draw() {

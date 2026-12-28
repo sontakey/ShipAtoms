@@ -35,10 +35,17 @@ main :is(.bc-grid, .uGrid) .scene-frame > img {
   inset: 0;
   object-position: center;
 }
-main :is(.bc-grid, .uGrid) .scene-frame > img:is(
-  [src$="/huggingface--lerobot.webp"], [src$="/nawfalmotii79--plfm_radar.webp"]
-) {
-  padding: 3%;
+/* Size the image box to its intrinsic ratio so the corner radius follows
+   the actual artwork, including wide banners and portrait photographs. */
+main :is(.library-panel .project-thumb, .bc-grid .scene-frame, .uGrid .scene-frame)
+  > img:is([src^="/projects/"], [src^="/card-media/"]):not([src$="/darkflippers--unleashed-firmware.webp"]) {
+  width: auto;
+  height: auto;
+  max-width: 92%;
+  max-height: 88%;
+  margin: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #05231812;
 }
 
 /* Match the background of opaque screenshots, including portrait displays. */
@@ -71,13 +78,14 @@ main img[src$="/google-deepmind--mujoco.webp"] {
   padding: min(5%, 16px);
 }
 main :is(.project-thumb, .scene-frame, .card .media) > img:is(
+  [src$="/pollen-robotics--microduck.webp"],
+  [src$="/kittycad--modeling-app.webp"],
   [src$="/raullenchai--esp32-thinks.webp"], [src$="/arendst--tasmota.webp"],
   [src$="/joey-zhou--xiaozhi-esp32-server-java.webp"], [src$="/flipperdevices--flipperzero-firmware.webp"]
 ) {
   background: white;
 }
 main :is(.library-panel .project-thumb, .bc-grid .scene-frame, .uGrid .scene-frame) > img:is(
-  [src$="/lvgl--lvgl.webp"], [src$="/genesis-embodied-ai--genesis-world.webp"],
   [src$="/darkflippers--unleashed-firmware.webp"]
 ) {
   object-fit: cover;

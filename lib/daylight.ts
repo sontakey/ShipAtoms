@@ -287,7 +287,14 @@ export function daylight(pipeline: boolean) {
     .mul(-0.028)
     .add(positionLocal.z.mul(-0.018))
     .add(0.99);
-  mat.colorNode = attribute("finish", "vec3")
+  // Keep the same machined surfaces and edge reflections in both themes.
+  // At night, tint the metal and lift green traces without additive bloom.
+  const nightFinish = uniform(0);
+  const finish = attribute("finish", "vec3");
+  const trace = finish.g.sub(finish.r).max(0);
+  const phosphor = finish.mul(vec3(0.38, 0.64, 0.52))
+    .add(vec3(0.12, 0.65, 0.14).mul(trace));
+  mat.colorNode = finish.add(phosphor.sub(finish).mul(nightFinish))
     .mul(key.mul(0.48).add(0.56))
     .mul(occlusion)
     .mul(softbox)
@@ -298,6 +305,7 @@ export function daylight(pipeline: boolean) {
   return {
     mesh,
     update(f: Frame) {
+      nightFinish.value = f.light ? 0 : 1;
       mesh.rotation.set(f.pitch, f.yaw, 0, "XYZ");
       if (f.hero) {
         weights.value.fromArray(f.hero.weights);

@@ -17476,3 +17476,366 @@ https://github.com/TokitoAI/tokito-mcp/blob/07a3035cd79e077ccceefdd16259f64536c2
 luciocs/sarandip-device
 https://github.com/luciocs/sarandip-device/blob/da6bb83d6453f155ac884954158fc2c02e57990b/NOTICE
 Copyright 2026 The Sarandip authors
+
+Additional project artwork converted to WebP on 2026-12-28
+
+raullenchai--esp32-thinks.webp | raullenchai/esp32-thinks | Repository image
+https://github.com/user-attachments/assets/ee7031ee-0ad3-4559-ad28-30c26c858a9c
+Repository license: https://github.com/raullenchai/esp32-thinks/blob/8891cb28239c7748e34b4258b7eb9434142a9815/LICENSE
+README: https://github.com/raullenchai/esp32-thinks/blob/8891cb28239c7748e34b4258b7eb9434142a9815/README.md
+
+pollen-robotics--microduck.webp | pollen-robotics/microduck | Repository image
+https://github.com/user-attachments/assets/c2f7c245-8217-46a1-8d1e-e0ba967cd969
+Repository license: https://github.com/pollen-robotics/microduck/blob/40f02ee9a4d21d5dd97a4194ff83a688341cf137/LICENSE
+README: https://github.com/pollen-robotics/microduck/blob/40f02ee9a4d21d5dd97a4194ff83a688341cf137/README.md
+
+apirrone--open_duck_mini.webp | apirrone/Open_Duck_Mini | Repository image
+https://github.com/user-attachments/assets/2a407765-70ad-48dd-8a5d-488f82503716
+Repository license: https://github.com/apirrone/Open_Duck_Mini/blob/b23317a485b3cec7d8417f352478778b3475173c/LICENSE
+README: https://github.com/apirrone/Open_Duck_Mini/blob/b23317a485b3cec7d8417f352478778b3475173c/README.md
+
+jonathanmuller--nomodem.webp | jonathanmuller/NoModem | Repository image
+https://raw.githubusercontent.com/jonathanmuller/NoModem/e3284ac0e6c54d3af9e955169f1d4d141df86159/docs/img/s3-board.jpg
+Repository license: https://github.com/jonathanmuller/NoModem/blob/e3284ac0e6c54d3af9e955169f1d4d141df86159/LICENSE
+
+vector-wangel--xlerobot.webp | Vector-Wangel/XLeRobot | Repository mark
+https://raw.githubusercontent.com/Vector-Wangel/XLeRobot/7af6d56384391a04f5e9ec4978639eb59c0bf113/docs/zh/source/_static/XLeRobot.png
+Repository license: https://github.com/Vector-Wangel/XLeRobot/blob/7af6d56384391a04f5e9ec4978639eb59c0bf113/LICENSE
+
+picovoice--porcupine.webp | Picovoice/porcupine | Repository mark
+https://raw.githubusercontent.com/Picovoice/porcupine/32e848ffbae3880f72d52fa187d20c9eab1dc5d5/demo/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/pv_circle_512-1024.png
+Repository license: https://github.com/Picovoice/porcupine/blob/32e848ffbae3880f72d52fa187d20c9eab1dc5d5/LICENSE
+
+enactic--openarm.webp | enactic/openarm | Repository image
+https://raw.githubusercontent.com/enactic/openarm/205dbebd9533a78020a8144d57490ccab85a3d91/website/assets/img/hardware/openarm_and_cell.png
+Repository license: https://github.com/enactic/openarm/blob/205dbebd9533a78020a8144d57490ccab85a3d91/LICENSE
+
+bitcraze--crazyflie-firmware.webp | bitcraze/crazyflie-firmware | Repository image
+https://raw.githubusercontent.com/bitcraze/crazyflie-firmware/570b31b99b279892078309bc63ea3d5ecb11fd63/docs/images/rpm-board.jpg
+Repository license: https://github.com/bitcraze/crazyflie-firmware/blob/570b31b99b279892078309bc63ea3d5ecb11fd63/LICENSE.txt
+
+kittycad--modeling-app.webp | KittyCAD/modeling-app | Repository mark
+https://raw.githubusercontent.com/KittyCAD/modeling-app/2673bb88b548bf87ccdd06c4d1edec93266cd1e9/public/zma-logomark-outlined.png
+Repository license: https://github.com/KittyCAD/modeling-app/blob/2673bb88b548bf87ccdd06c4d1edec93266cd1e9/LICENSE
+
+meshtastic--python.webp | meshtastic/python | Repository mark
+https://raw.githubusercontent.com/meshtastic/python/3ad7c992c820376af6a74342337924f704e51393/.github/meshtastic_logo.png
+Repository license: https://github.com/meshtastic/python/blob/3ad7c992c820376af6a74342337924f704e51393/LICENSE.md
+
+nvidia-cosmos--cosmos-reason2.webp | nvidia-cosmos/cosmos-reason2 | Repository image
+https://raw.githubusercontent.com/nvidia-cosmos/cosmos-reason2/a3b4a1db4065fe13c4b1f4d2fb8605bad647f4b9/assets/sample.png
+Repository license: https://github.com/nvidia-cosmos/cosmos-reason2/blob/a3b4a1db4065fe13c4b1f4d2fb8605bad647f4b9/LICENSE
+
+adafruit--adafruit_bno055.webp | adafruit/Adafruit_BNO055 | Repository image
+https://raw.githubusercontent.com/adafruit/Adafruit_BNO055/1b1af096747d74d7a7b79b751cd70eefeee5813e/assets/board.jpg
+Repository license: https://github.com/adafruit/Adafruit_BNO055/blob/1b1af096747d74d7a7b79b751cd70eefeee5813e/LICENSE
+
+adafruit--adafruit_bme280_library.webp | adafruit/Adafruit_BME280_Library | Repository image
+https://raw.githubusercontent.com/adafruit/Adafruit_BME280_Library/ef712e95147de926b4545e379f6296ad271529b5/assets/board.jpg
+Repository license: https://github.com/adafruit/Adafruit_BME280_Library/blob/ef712e95147de926b4545e379f6296ad271529b5/LICENSE
+
+vycdev--kromacut.webp | vycdev/Kromacut | Repository mark
+https://raw.githubusercontent.com/vycdev/Kromacut/62ba9ce56751f63b27b4ee82ccba084113497906/assets/brand/logo.png
+Repository license: https://github.com/vycdev/Kromacut/blob/62ba9ce56751f63b27b4ee82ccba084113497906/LICENSE
+
+heyixuan2--bambu-studio-ai.webp | heyixuan2/bambu-studio-ai | Repository mark
+https://raw.githubusercontent.com/heyixuan2/bambu-studio-ai/96d6fc850661227338012fc6df68fe98183ca43b/docs/assets/readme-header.svg
+Repository license: https://github.com/heyixuan2/bambu-studio-ai/blob/96d6fc850661227338012fc6df68fe98183ca43b/LICENSE
+
+adafruit--adafruit_bmp280_library.webp | adafruit/Adafruit_BMP280_Library | Repository image
+https://raw.githubusercontent.com/adafruit/Adafruit_BMP280_Library/4af9a4e49a7e2134def094aa0b7dc5a94387155c/assets/board.jpg
+Repository license: https://github.com/adafruit/Adafruit_BMP280_Library/blob/4af9a4e49a7e2134def094aa0b7dc5a94387155c/LICENSE.txt
+
+adafruit--adafruit_ina219.webp | adafruit/Adafruit_INA219 | Repository image
+https://raw.githubusercontent.com/adafruit/Adafruit_INA219/ce59837b4a8feccd767c67d26806a0bd89d1d8eb/assets/board.jpg
+Repository license: https://github.com/adafruit/Adafruit_INA219/blob/ce59837b4a8feccd767c67d26806a0bd89d1d8eb/license.txt
+
+adafruit--adafruit_mpu6050.webp | adafruit/Adafruit_MPU6050 | Repository image
+https://raw.githubusercontent.com/adafruit/Adafruit_MPU6050/502a7caccda630a151dfb03ecbdd4b8452809ef7/assets/board.jpg
+Repository license: https://github.com/adafruit/Adafruit_MPU6050/blob/502a7caccda630a151dfb03ecbdd4b8452809ef7/license.txt
+
+opentac--opentac.webp | opentac/opentac | Repository image
+https://raw.githubusercontent.com/opentac/opentac/19459bd15d2fba60bbb7c65d4b4847f790d00e3b/opentac/cad/web/example-thumbnails/robotiq_2f85_pad.png
+Repository license: https://github.com/opentac/opentac/blob/19459bd15d2fba60bbb7c65d4b4847f790d00e3b/LICENSE
+
+adafruit--adafruit_lis3dh.webp | adafruit/Adafruit_LIS3DH | Repository image
+https://raw.githubusercontent.com/adafruit/Adafruit_LIS3DH/0d91102b20c087c2e0bfb3124fcb6f389f55ed10/assets/image.jpg
+Repository license: https://github.com/adafruit/Adafruit_LIS3DH/blob/0d91102b20c087c2e0bfb3124fcb6f389f55ed10/license.txt
+
+beancookie--xiaoclaw.webp | beancookie/xiaoclaw | Repository mark
+https://raw.githubusercontent.com/beancookie/xiaoclaw/55550bd461a5f760c256f59f32cbe2200a87e2c9/website/assets/logo.jpg
+Repository license: https://github.com/beancookie/xiaoclaw/blob/55550bd461a5f760c256f59f32cbe2200a87e2c9/LICENSE
+
+raullenchai--esp32-thinks
+MIT License
+
+Copyright (c) 2026 raullenchai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+kittycad--modeling-app
+The MIT License (MIT)
+
+Copyright (c) 2023 The Zoo Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+adafruit--adafruit_bno055
+MIT License
+
+Copyright (c) 2018 Adafruit Industries
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+adafruit--adafruit_bme280_library
+Copyright (c) 2015, Limor Fried & Kevin Townsend for Adafruit Industries
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+ * Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+ * Neither the name of Adafruit Industries nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+heyixuan2--bambu-studio-ai
+MIT License
+
+Copyright (c) 2026 Yixuan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+adafruit--adafruit_bmp280_library
+MIT License
+
+Copyright (c) Adafruit Industries
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+adafruit--adafruit_ina219
+Software License Agreement (BSD License)
+
+Copyright (c) 2012, Adafruit Industries
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holders nor the
+names of its contributors may be used to endorse or promote products
+derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+adafruit--adafruit_mpu6050
+Software License Agreement (BSD License)
+
+Copyright (c) 2019 Bryan Siepert for Adafruit Industries
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holders nor the
+names of its contributors may be used to endorse or promote products
+derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+opentac--opentac
+MIT License
+
+Copyright (c) 2026 The OpenTac authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+adafruit--adafruit_lis3dh
+Software License Agreement (BSD License)
+
+Copyright (c) 2012, Adafruit Industries
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holders nor the
+names of its contributors may be used to endorse or promote products
+derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+beancookie--xiaoclaw
+MIT License
+
+Copyright (c) 2025 Shenzhen Xinzhi Future Technology Co., Ltd.
+Copyright (c) 2025 Project Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

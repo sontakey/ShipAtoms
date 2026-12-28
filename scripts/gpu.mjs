@@ -202,7 +202,7 @@ try {
       );
       if (variant !== "canvas") {
         assert.equal(row.hero.draws, "1");
-        assert.ok(+row.hero.instances >= 10000);
+        assert.ok(+row.hero.vertices >= 10000);
       }
       if (variant === "auto") {
         await shots("bits");

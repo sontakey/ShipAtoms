@@ -118,7 +118,7 @@ async function run(width, light = false) {
       const canvas = page.locator(".main-view canvas");
       await canvas.waitFor();
       const stats = await canvas.evaluate((c) => ({ ...c.dataset }));
-      assert.ok(+stats.instances >= 10000 && +stats.draws === 1);
+      assert.ok(+stats.vertices >= 10000 && +stats.draws === 1);
       if (mobile) await canvas.tap();
       else await canvas.click();
       await page.locator(".main-view .stage").press("ArrowLeft");

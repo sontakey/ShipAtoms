@@ -3,7 +3,7 @@ type Request =
   | { target: OffscreenCanvas; ratio: number }
   | { dispose: true }
   | { w: number; h: number }
-  | { frame: Frame; mode: number };
+  | { frame: Frame };
 let surface: ReturnType<typeof layer>;
 self.onmessage = async ({ data }: MessageEvent<Request>) => {
   if ("target" in data) {
@@ -22,5 +22,5 @@ self.onmessage = async ({ data }: MessageEvent<Request>) => {
     surface.dispose();
     self.postMessage({ closed: true });
   } else if ("w" in data) surface.resize(data.w, data.h);
-  else self.postMessage(surface.draw(data.frame, data.mode));
+  else self.postMessage(surface.draw(data.frame));
 };

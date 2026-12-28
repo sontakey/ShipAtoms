@@ -53,18 +53,6 @@ const plex = localFont({
   fallback: ["ui-monospace", "Menlo", "Consolas", "monospace"],
   adjustFontFallback: false,
 });
-const switzer = localFont({
-  src: [
-    { path: "../public/fonts/switzer-400.woff2", weight: "400" },
-    { path: "../public/fonts/switzer-500.woff2", weight: "500" },
-    { path: "../public/fonts/switzer-600.woff2", weight: "600" },
-    { path: "../public/fonts/switzer-700.woff2", weight: "700" },
-  ],
-  display: "swap",
-  fallback: ["Arial", "Helvetica", "sans-serif"],
-  adjustFontFallback: false,
-  preload: true,
-});
 import { RouteArrival } from "@/components/RouteArrival";
 import Navigation from "@/components/Navigation";
 import { Events } from "@/components/Events";
@@ -124,6 +112,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
+        {/* Leave intermediate weights to CSS so the scene and guide text
+            don't wait behind four high-priority font requests. */}
+        <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/switzer-500.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <meta name="theme-color" content="#f8faf8" suppressHydrationWarning />
         <meta name="color-scheme" content="light" suppressHydrationWarning />
         <script
@@ -135,7 +127,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: homeScene }} />
         <script dangerouslySetInnerHTML={{ __html: analytics }} />
       </head>
-      <body className={switzer.className + " " + plex.variable}>
+      <body className={plex.variable}>
         <Navigation />
         <Events />
         <RouteArrival />
