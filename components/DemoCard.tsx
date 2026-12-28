@@ -89,6 +89,7 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
       <button
         type="button"
         className={s.media}
+        data-play-position={d.playPosition}
         ref={trigger}
         onClick={play}
         aria-label={"Play " + d.title}
@@ -123,7 +124,7 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
       </button>
       <div className={s.copy}>
         <h3>{d.title}</h3>
-        <p title={d.summary}>{d.summary}</p>
+        <p>{d.summary}</p>
         {d.resources.length > 0 && (
           <div className={s.resources}>
             {d.resources.map((r) => (
@@ -156,7 +157,7 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
           </button>
         </div>
         <strong>{d.title}</strong>
-        <p>{d.summary}</p>
+        <p>{d.detail || d.summary}</p>
         <div role="status">{status}</div>
         <div ref={host} />
       </dialog>

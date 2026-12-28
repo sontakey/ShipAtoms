@@ -2,7 +2,17 @@ import raw from "@/data/x-demos.json";
 import { index } from "@/lib";
 import collections from "@/data/ai-categories.json";
 
-export type Demo = (typeof raw)[number] & {
+type DemoRecord = Omit<
+  (typeof raw)[number],
+  "projects" | "categories" | "platforms" | "detail" | "playPosition"
+> & {
+  projects: string[];
+  categories: string[];
+  platforms: string[];
+  detail?: string;
+  playPosition?: string;
+};
+export type Demo = DemoRecord & {
   resources: { href: string; name: string }[];
 };
 

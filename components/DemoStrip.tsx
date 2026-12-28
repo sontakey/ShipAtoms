@@ -30,7 +30,7 @@ export function DemoStrip({
         ? "/demos?platforms=" + platform
         : "/demos";
   return (
-    <section className={s.strip}>
+    <section className={home ? s.strip + " " + s.home : s.strip}>
       {home && <span className={s.kicker}>Real demos from X</span>}
       <ShelfHeading
         href={href}

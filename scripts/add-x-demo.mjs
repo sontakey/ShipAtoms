@@ -26,6 +26,8 @@ const schema = z.strictObject({
   mediaType: z.literal("video"),
   title: label,
   summary: label,
+  detail: label.optional(),
+  playPosition: z.literal("corner").optional(),
   durationSec: number.positive(),
   width: number.positive(),
   height: number.positive(),

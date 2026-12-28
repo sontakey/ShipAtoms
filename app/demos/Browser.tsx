@@ -32,6 +32,7 @@ export default function Browser({
         [
           d.title,
           d.summary,
+          d.detail,
           d.creatorName,
           "@" + d.creatorHandle,
           ...d.projects,
