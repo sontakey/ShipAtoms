@@ -447,7 +447,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Smart NFC & ink-Display Card"
+  "summary": "Customize an NFC card's e-paper display with the companion app and explore the STM32L051 and ST25DV circuit."
  },
  {
   "repo": "peng-zhihui/HoloCubic",
@@ -1266,7 +1266,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "An E-Ink PDA device using the ESP32 S3."
+  "summary": "Edit text files on an ESP32-S3 handheld that pairs a slow-refresh E Ink panel with a faster OLED display."
  },
  {
   "repo": "luc-github/ESP3D",
@@ -1370,7 +1370,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "A port of Grbl CNC Firmware for ESP32"
+  "summary": "Study how Grbl drives a CNC machine on the ESP32 and compare the original port with its successor, FluidNC."
  },
  {
   "repo": "stack-chan/stack-chan",
@@ -3394,7 +3394,7 @@
   "name": "ESP32Lib",
   "url": "https://github.com/bitluni/ESP32Lib",
   "stars": 546,
-  "license": "Unknown",
+  "license": "CC-BY-SA-4.0",
   "pushed": "2026-12-18",
   "category": "Robotics, Drones, Cameras & Audio/Synths/MIDI",
   "category_slug": "robotics-cameras-audio",
@@ -3411,7 +3411,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Open-source ESP32 robotics, quads & drones project (bitluni/ESP32Lib)."
+  "summary": "Build an ESP32 game with VGA sprites, sound and controller input using this Arduino library."
  },
  {
   "repo": "StarmoonAI/Starmoon",
@@ -3928,7 +3928,7 @@
   "name": "ESP32CompositeVideo",
   "url": "https://github.com/bitluni/ESP32CompositeVideo",
   "stars": 443,
-  "license": "Unknown",
+  "license": "CC0-1.0",
   "pushed": "2021-11-11",
   "category": "Creative, Viral & Single-Purpose Physical Builds",
   "category_slug": "creative-viral",
@@ -4208,7 +4208,7 @@
   "name": "BSB-LAN",
   "url": "https://github.com/fredlcore/BSB-LAN",
   "stars": 387,
-  "license": "Unknown",
+  "license": "CC-BY-NC-SA-4.0",
   "pushed": "2026-12-24",
   "category": "Energy, Solar, Automotive, CAN-Bus & Industrial/Lab Tools",
   "category_slug": "energy-automotive-industrial",

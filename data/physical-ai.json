@@ -55,9 +55,9 @@
     ],
     "source": "https://github.com/peng-zhihui/Dummy-Robot",
     "href": "/projects/peng-zhihui--dummy-robot",
-    "license": "Unknown",
+    "license": "No repository-wide license stated",
     "openness": [
-      "Unknown"
+      "Published designs"
     ],
     "summary": "Study how a compact articulated arm packs motors into its joints. Trace a single link from its drawing to the assembly.",
     "exercise": "Check the swept volume of the elbow against the base before routing a cable.",
@@ -953,9 +953,9 @@
     ],
     "source": "https://github.com/droid-dataset/droid",
     "href": "/physical-ai/droid",
-    "license": "Unknown",
+    "license": "No repository-wide license stated",
     "openness": [
-      "Unknown"
+      "Source-available"
     ],
     "summary": "Study how people collect manipulation demonstrations in real spaces. Follow a camera view through the recording setup.",
     "exercise": "Look for occlusion at the instant an object leaves the table.",
@@ -1542,9 +1542,9 @@
     ],
     "source": "https://github.com/ros2/ros2",
     "href": "/physical-ai/ros2",
-    "license": "Unknown",
+    "license": "Apache-2.0 by default, varies by package",
     "openness": [
-      "Unknown"
+      "Open software"
     ],
     "summary": "Connect robot programs using named message streams. Run a publisher and subscriber before adding hardware.",
     "exercise": "List message types at both ends when a visible topic delivers no data.",

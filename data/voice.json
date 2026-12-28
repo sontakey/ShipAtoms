@@ -6892,7 +6892,7 @@
       "ESP32-S3"
     ],
     "processing": "Cloud",
-    "explanation": "Wit.ai turns text into audio online.",
+    "explanation": "Wit.ai converts text to speech online and streams the audio back to the board.",
     "license": "MIT",
     "archived": false,
     "revision": "27923670351b8a7be269900184960b889dbf0017",
@@ -7550,7 +7550,7 @@
       "STM32F411"
     ],
     "processing": "On device",
-    "explanation": "TinyKW runs inference on the STM32.",
+    "explanation": "TinyKW listens for keywords on the STM32F411 using samples from the digital microphone.",
     "license": "MIT code, Apache-2.0 TinyKW",
     "archived": false,
     "revision": "5c24c7569d210c5794a393be9d66423ee99d0552",
@@ -7825,7 +7825,7 @@
       "XIAO ESP32S3 Sense"
     ],
     "processing": "Cloud",
-    "explanation": "Gemini processes requests online.",
+    "explanation": "The XIAO sends transcribed speech to Gemini online, then turns the reply into audio.",
     "license": "No license specified",
     "archived": false,
     "revision": "3be1f33e142505f0e61e1eb4fcb577152c1fc82a",

@@ -24,7 +24,8 @@ main .page-hero .hero-identity h1 {
   min-width: 0;
   font-size: clamp(32px, 6.1cqw, 74px);
   line-height: 1.04;
-  letter-spacing: -0.048em;
+  letter-spacing: -0.035em;
+  word-spacing: 0.105em;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }

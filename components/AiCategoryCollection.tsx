@@ -65,6 +65,7 @@ export default function AiCategoryCollection({
         clearSearch={() => change({ q: "" })}
         reset={reset}
         count={results.length}
+        total={rows.length}
         noun="projects"
         search={
           <SearchField
@@ -101,7 +102,9 @@ export default function AiCategoryCollection({
               <img
                 src={r.image}
                 alt={
-                  r.imageSource.startsWith("/products/")
+                  "imageAlt" in r && typeof r.imageAlt === "string"
+                    ? r.imageAlt
+                    : r.imageSource.startsWith("/products/")
                     ? "Official board reference for " + r.name
                     : r.name + " project reference"
                 }

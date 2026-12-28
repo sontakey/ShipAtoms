@@ -9,17 +9,17 @@ const covers: Record<string, string> = {
   "edge-ai-vision": "/products/ai-thinker-ai-thinker-esp32-cam.webp",
   "local-ai-devices": "/products/raspberry-pi-zero-2-w.webp",
   "ai-smart-glasses": "/projects/basedhardware--openglass.webp",
-  "ai-hardware-design": "/projects/emirmrkaljevic--mesh2cad.webp",
+  "ai-hardware-design": "/card-media/mesh2cad-demo.webp",
 };
 export const metadata = pageInfo("/collections");
 export default function Collections() {
   return (
     <>
       <Schema path={"/collections"} />
-      <div className="wrap unified">
+      <div className="wrap unified illustrated">
         <a href="/catalog">Unified catalog</a>
         <PageHero
-          art="featured-collections"
+          art="featured-hero"
           summary="Pick a hardware experiment, explore the code and compare community builds."
         >
           Hardware collections

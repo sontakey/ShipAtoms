@@ -244,6 +244,7 @@ export function FilterBar({
   search,
   sort,
   count,
+  total,
   reset,
   noun = "results",
   term,
@@ -256,6 +257,7 @@ export function FilterBar({
   search?: ReactNode;
   sort?: ReactElement<SelectProps>;
   count?: number;
+  total?: number;
   reset: () => void;
   noun?: string;
   term?: string;
@@ -449,7 +451,11 @@ export function FilterBar({
       </dialog>
       {count !== undefined && (
         <div className="browse-summary">
-          <ResultCount count={count} noun={noun} />
+          {total === undefined ? (
+            <ResultCount count={count} noun={noun} />
+          ) : (
+            <small><span role="status" aria-label={noun}>{count} of {total}</span></small>
+          )}
           {help && (
             <details>
               <summary>{help.label}</summary>

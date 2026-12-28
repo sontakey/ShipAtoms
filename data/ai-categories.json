@@ -506,8 +506,9 @@
       "stars": 475,
       "updated": "2026-06-09",
       "links": [],
-      "image": "/ai-categories/evendemoapp.webp",
-      "imageSource": "https://avatars.githubusercontent.com/u/185930332?v=4"
+      "image": "/ai-categories/even-g1.webp",
+      "imageAlt": "Even G1 smart glasses, shown by Even Realities",
+      "imageSource": "https://cdn.sanity.io/images/wfyhg2qw/production/5467c59fc9e94a4637c5be4b9c01333aae9838f0-1200x630.jpg"
     },
     {
       "repo": "Mentra-Community/MentraOS",
@@ -686,7 +687,7 @@
       "links": [
         "/projects/emirmrkaljevic--mesh2cad"
       ],
-      "image": "/ai-categories/mesh2cad.webp",
+      "image": "/card-media/mesh2cad-demo.webp",
       "imageSource": "https://raw.githubusercontent.com/emirmrkaljevic/mesh2cad/main/docs/demo.gif"
     },
     {

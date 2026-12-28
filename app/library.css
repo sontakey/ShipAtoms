@@ -258,6 +258,7 @@ main .resource-copy strong {
   font-weight: 500;
   line-height: 1.17;
   color: var(--text, #f4f6f4);
+  word-spacing: 0.07em;
   letter-spacing: -0.026em;
 }
 .resource-copy > span {
