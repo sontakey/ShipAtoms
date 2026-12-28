@@ -7,7 +7,7 @@ export const metadata = {
 const states = {
   ok: [
     "You’re on the list.",
-    "Your email is confirmed. While you wait for the first issue, download two guides to help plan your next build.",
+    "Your email is confirmed. Field Notes arrives every Monday. Download the project index and tool guide to plan your next build.",
   ],
   expired: [
     "This link has expired.",
@@ -15,7 +15,7 @@ const states = {
   ],
   invalid: [
     "This link isn't valid.",
-    "It may have been used already. Check your latest email or request a new link.",
+    "The link may be incomplete. Check your latest email or request a new link.",
   ],
   preferences: [
     "Check your email preferences.",
@@ -57,14 +57,16 @@ export default async function Page({
           </a>
           <a
             className="nl-share"
-            href="mailto:?subject=ShipAtoms%20Field%20Notes&body=https%3A%2F%2Fshipatoms.com%2F%23newsletter"
+            href="mailto:?subject=ShipAtoms%20Field%20Notes&body=https%3A%2F%2Fshipatoms.com%2Fnewsletter"
           >
             Share Field Notes
           </a>
         </>
       ) : (
-        <a className="btn primary" href="/#newsletter">
-          Back to ShipAtoms
+        <a className="btn primary" href="/newsletter">
+          {status === "expired" || status === "invalid"
+            ? "Request a fresh link"
+            : "Back to Field Notes"}
         </a>
       )}
     </AccountPage>

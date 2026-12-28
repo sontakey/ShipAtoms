@@ -113,7 +113,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body className={switzer.className + " " + plex.variable}>
         <Navigation />
         <Events />
-        <main>{children}<div className="wrap nl-tail"><Subscribe source="content" sharedScene /></div></main>
+        <main>{children}<div className="wrap nl-tail"><Subscribe source="content" /></div></main>
         <Footer />
       </body>
     </html>

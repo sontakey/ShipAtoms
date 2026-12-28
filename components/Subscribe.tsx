@@ -5,12 +5,10 @@ import Signup, { Prompts } from "./Signup";
 export default function Subscribe({
   source,
   closing = false,
-  sharedScene = false,
   topic = "hardware",
 }: {
   source: string;
   closing?: boolean;
-  sharedScene?: boolean;
   topic?: string;
 }) {
   const legacy =
@@ -38,7 +36,6 @@ export default function Subscribe({
     <>
       <Signup
         tool={topic === "tool"}
-        sharedScene={sharedScene}
         closing={closing}
         source={source}
         legacy={legacy}

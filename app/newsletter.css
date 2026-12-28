@@ -71,7 +71,6 @@ html:has(.nl-dialog:modal) {
   .nl-dialog[open].leaving {
     animation: notes-out 0.16s ease-in forwards;
   }
-  .nl-art,
   .note-card,
   .nl-picks a,
   .subscribe[data-source] button,
@@ -85,9 +84,6 @@ html:has(.nl-dialog:modal) {
     transform: scale(0.97);
   }
   @media (hover: hover) {
-    .subscribe:hover .nl-art {
-      transform: scale(1.018);
-    }
     .notes a:hover .link-arrow {
       transform: translate(2px, -2px);
     }
@@ -314,308 +310,6 @@ aside.subscribe[data-source] {
 .issue section h2 a:hover {
   text-decoration: underline;
 }
-aside.subscribe[data-source] {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  position: relative;
-  isolation: isolate;
-  container-type: inline-size;
-  margin: 36px 0;
-  padding: 0;
-  text-align: left;
-}
-.nl-picture {
-  order: 3;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-}
-.nl-copy,
-.nl-fields {
-  margin-inline: 5%;
-  width: 45%;
-  max-width: 560px;
-}
-.nl-copy {
-  padding-top: clamp(36px, 5cqw, 70px);
-}
-.nl-copy:last-child {
-  padding-bottom: 64px;
-}
-.nl-fields {
-  padding: 26px 0 clamp(36px, 5cqw, 70px);
-}
-.subscribe[data-source] small {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.subscribe[data-source] small:before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fa883c;
-  box-shadow: 0 0 0 4px #ef893222;
-}
-.subscribe[data-source] :is(h1, h2, h3) {
-  color: inherit;
-  font-size: clamp(32px, 4cqw, 52px);
-  line-height: 1.04;
-  letter-spacing: -0.05em;
-  margin: 18px 0;
-  text-wrap: balance;
-}
-.subscribe[data-source] p[role="status"] {
-  max-width: 43ch;
-  font-size: clamp(16px, 1.65cqw, 20px);
-}
-.subscribe[data-scene="hero"] h1 {
-  font-size: clamp(42px, 5.25cqw, 66px);
-}
-.nl-home .subscribe[data-source] {
-  margin: 0;
-}
-.subscribe[data-scene="hero"] .nl-picture {
-  background: url(/images/newsletter/hero.webp) center/cover;
-}
-[data-theme="dark"] .subscribe[data-scene="hero"] .nl-picture {
-  background-image: url(/images/newsletter/hero-dark.webp);
-}
-html[data-theme] aside.subscribe[data-scene="closing"] {
-  animation: none;
-  background: #07110f;
-  --paper: #07110f;
-  --ink: #f3fff7;
-  --accent: #97eac1;
-  --sub: #c2d5ca;
-  --edge: #1f4036;
-}
-.subscribe[data-scene="inline"] .nl-art {
-  object-position: 85% 55%;
-  transform-origin: right;
-}
-[data-theme="dark"] .subscribe[data-scene="inline"] .nl-picture {
-  left: 58%;
-}
-.subscribe[data-scene^="feature"] .nl-picture {
-  left: 58%;
-}
-.subscribe[data-scene^="feature"] .nl-art {
-  object-position: center 64%;
-}
-.subscribe[data-source] form {
-  display: flex;
-  flex-flow: row wrap;
-  gap: 5px;
-  padding: 5px;
-  border: 1px solid #78998d73;
-  border-radius: 16px;
-  background: #fffffff2;
-  box-shadow: 0 6px 20px #113e2912;
-  align-items: center;
-}
-.subscribe[data-source] input[type="email"] {
-  background: transparent;
-  min-width: 0;
-  flex: 1 1 130px;
-  height: 48px;
-  color: #102e25;
-  border: none;
-  border-radius: 11px;
-  padding: 0 12px;
-  font: 16px system-ui;
-}
-.subscribe[data-source] input::placeholder {
-  color: #566961;
-}
-.subscribe[data-source] .btn.primary {
-  background: #006746;
-  color: white;
-  font: 600 16px system-ui;
-  min-height: 48px;
-  border: none;
-  border-radius: 11px;
-  letter-spacing: -0.02em;
-  padding: 0 20px;
-  flex: 0 0 auto;
-}
-.subscribe[data-source] .btn.primary:hover {
-  background: #005639;
-}
-.subscribe[data-source] .nl-fields p {
-  margin: 12px 0 0;
-  font: 13px/1.5 system-ui;
-  color: var(--sub);
-}
-.subscribe[data-source] .nl-fields [role="alert"] {
-  color: var(--ink);
-  font-weight: 600;
-}
-.subscribe[data-source] :is(input, button):focus-visible {
-  outline: 2px solid #006746;
-  outline-offset: 1px;
-}
-.nl-dialog aside.subscribe[data-source] {
-  margin: 0;
-  border: none;
-}
-.nl-dialog .nl-picture {
-  right: 54%;
-}
-.nl-dialog .nl-copy,
-.nl-dialog .nl-fields {
-  width: 44%;
-  margin-left: 51%;
-}
-.nl-dialog .nl-copy {
-  padding-top: 62px;
-}
-.nl-dialog .subscribe[data-source] h2 {
-  font-size: clamp(40px, 5cqw, 54px);
-}
-.nl-list {
-  display: grid;
-  gap: 12px;
-  margin: 24px 0 4px;
-  font-size: 16px;
-}
-.nl-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-.nl-list li:before {
-  content: "";
-  width: 11px;
-  height: 6px;
-  flex: none;
-  border: solid var(--accent);
-  border-width: 0 0 2px 2px;
-  transform: rotate(-45deg) translateY(-3px);
-}
-@container (min-width:741px) {
-  [data-theme="dark"] .subscribe[data-scene="hero"] .nl-picture {
-    background-size: 85% auto;
-    background-position: right center;
-    background-repeat: no-repeat;
-    mask-image: linear-gradient(90deg, transparent 18%, black 45%);
-  }
-  .subscribe[data-scene="hero"] .nl-fields {
-    width: 40%;
-  }
-  .subscribe[data-scene="closing"] .nl-picture img {
-    object-fit: contain;
-    object-position: right center;
-  }
-  .subscribe[data-scene="closing"] .nl-picture {
-    inset: 4% 0;
-  }
-  .subscribe[data-scene="closing"] .nl-fields {
-    width: 42%;
-  }
-}
-[data-theme="dark"] aside.subscribe[data-scene="hero"] {
-  background: #07130f;
-}
-.subscribe[data-scene] .nl-picture img {
-  border-radius: 0;
-  margin: 0;
-}
-@container (max-width:740px) {
-  [data-theme="dark"] .subscribe[data-scene="inline"] .nl-picture {
-    left: 0;
-  }
-
-  .subscribe[data-scene="feature-hero"] .nl-picture {
-    height: 85cqw;
-  }
-
-  .subscribe[data-source] .nl-copy,
-  .subscribe[data-source] .nl-fields {
-    width: auto;
-    max-width: none;
-    margin-inline: 24px;
-  }
-  .subscribe[data-source] .nl-copy {
-    padding-top: 28px;
-  }
-  .subscribe[data-source] .nl-fields {
-    padding: 18px 0 0;
-  }
-  .subscribe[data-source] .nl-picture {
-    inset: auto 0 0;
-    height: clamp(200px, 74cqw, 440px);
-    position: relative;
-    mask-image: linear-gradient(transparent, black 14%);
-  }
-  .subscribe[data-source] .nl-picture img {
-    object-position: 94% 56%;
-    width: 156%;
-    max-width: none;
-    left: auto;
-    right: 0;
-  }
-  .subscribe[data-scene="hero"] .nl-picture {
-    background-size: 163% auto;
-    background-position: right 52%;
-    background-image: url(/images/newsletter/hero-sm.webp);
-  }
-  [data-theme="dark"] .subscribe[data-source="hero"] .nl-picture {
-    background-image: url(/images/newsletter/hero-dark-sm.webp);
-  }
-  .subscribe[data-scene^="feature"] .nl-picture img {
-    width: 100%;
-    object-position: center 65%;
-  }
-  .subscribe[data-scene="inline"] .nl-picture img {
-    width: 230%;
-    right: -8%;
-  }
-  .subscribe[data-source] :is(h1, h2, h3) {
-    font-size: clamp(32px, 9.6cqw, 48px);
-    margin: 14px 0;
-  }
-  .subscribe[data-source] .nl-fields p {
-    font-size: 12px;
-  }
-  .subscribe[data-source] .btn.primary {
-    padding-inline: 12px;
-    font-size: 15px;
-  }
-  .subscribe[data-source] input[type="email"] {
-    flex: 1 1 103px;
-    padding: 0 7px;
-    font-size: 16px;
-  }
-  .nl-dialog .subscribe[data-source] .nl-picture {
-    order: -1;
-    height: clamp(90px, 16dvh, 148px);
-    mask: none;
-    background: var(--paper);
-  }
-  .nl-dialog .subscribe[data-source] .nl-picture img {
-    width: 100%;
-    object-fit: cover;
-    object-position: 50% 57%;
-  }
-  .nl-dialog .subscribe[data-source] .nl-copy {
-    padding-top: 16px;
-  }
-  .nl-dialog .subscribe[data-source] h2 {
-    margin: 7px 0;
-    font-size: clamp(25px, 7.2cqw, 34px);
-  }
-  .nl-dialog .subscribe[data-source] .nl-fields {
-    padding-block: 12px max(16px, env(safe-area-inset-bottom));
-  }
-  .nl-dialog .nl-list {
-    display: none;
-  }
-}
 @media (max-width: 800px) {
   .notes.wrap {
     padding-block: 18px 40px;
@@ -674,21 +368,6 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
     border-radius: 24px 24px 0 0;
   }
 }
-@container (max-width:318px) {
-  .subscribe[data-source] .btn.primary {
-    width: 100%;
-  }
-  .subscribe[data-source] .nl-copy,
-  .subscribe[data-source] .nl-fields {
-    margin-inline: 17px;
-  }
-}
-@container (min-width:480px) and (max-width:740px) {
-  .subscribe[data-scene="hero"] .nl-picture {
-    background-size: 148% auto;
-  }
-}
-
 .nl-dialog[data-mobile="true"] {
   z-index: 120;
   max-height: 65dvh;
@@ -696,54 +375,6 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
   border: 1px solid var(--edge);
   box-shadow: 0 -12px 44px #00190f26;
 }
-.nl-dialog .subscribe[data-source] {
-  animation: none;
-}
-.nl-dialog .nl-close {
-  background: var(--paper);
-}
-.subscribe[data-source] .nl-fields form {
-  margin: 0;
-  width: 100%;
-  box-sizing: border-box;
-}
-.subscribe[data-source] .nl-fields p {
-  max-width: none;
-}
-.subscribe[data-source] .nl-shared .scene {
-  border-radius: 0;
-}
-.subscribe[data-source] .nl-shared .scene::before {
-  background-size: auto 140%;
-  background-position: 95% 90%;
-}
-@container (min-width:550px) and (max-width:740px) {
-  .subscribe[data-scene="feature-blog"] :is(.nl-copy, .nl-fields) {
-    width: 56%;
-    margin-inline: 4%;
-  }
-  .subscribe[data-scene="feature-blog"] .nl-picture {
-    position: absolute;
-    inset: 0 0 0 64%;
-    height: auto;
-    mask: none;
-  }
-  .subscribe[data-scene="feature-blog"] .nl-fields {
-    padding-bottom: 28px;
-  }
-  .subscribe[data-scene="feature-blog"] h3 {
-    font-size: 30px;
-  }
-}
-@container (max-width:549px) {
-  .subscribe[data-scene="feature-blog"] .nl-picture {
-    height: 49cqw;
-  }
-  .subscribe[data-source] .nl-shared {
-    height: 55cqw;
-  }
-}
-
 /* Local, centered editions of the approved scenes. The shared Scene observer
    loads just the visible theme. Only the light catalog scene uses its site crop. */
 .nl-robot {
@@ -823,89 +454,6 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
 [data-theme="dark"] .nl-benefits .scene[data-visible]::before {
   inset: 3% 0;
 }
-[data-theme="dark"] .nl-picture .scene[data-visible]::before {
-  inset: 4% 0;
-}
-[data-theme="dark"] .nl-dialog .nl-picture .scene[data-visible]::before {
-  inset: 0;
-}
-@container (max-width:740px) {
-  [data-theme="dark"]
-    .subscribe:is([data-scene^="feature"], [data-scene="inline"])
-    .nl-picture {
-    mask: none;
-  }
-  [data-theme="dark"] .subscribe[data-scene="feature-hero"] .nl-picture {
-    height: clamp(208px, 72cqw, 330px);
-  }
-  [data-theme="dark"] .subscribe[data-source] .nl-shared {
-    height: clamp(200px, 65cqw, 320px);
-  }
-  [data-theme="dark"] .subscribe[data-scene="inline"] .nl-picture {
-    height: clamp(178px, 59cqw, 300px);
-  }
-  .subscribe[data-scene="closing"] .nl-picture img {
-    width: 148%;
-    object-fit: cover;
-    object-position: right center;
-  }
-  [data-theme="light"] .subscribe[data-source] .nl-shared .scene::before {
-    background-size: auto 166%;
-    background-position: right 94%;
-  }
-}
-@container (min-width:741px) {
-  [data-theme="light"] .subscribe[data-source] .nl-shared .scene::before {
-    background-size: auto 150%;
-    background-position: right 90%;
-  }
-}
-
-/* Scene is a container too, so select the sheet crop by viewport. */
-@media (max-width: 760px) {
-  [data-theme="dark"] .nl-dialog .nl-picture .scene[data-visible]::before {
-    background-size: auto 167%;
-    background-position: 50% 55%;
-  }
-}
-[data-theme="dark"] .nl-picture .scene[data-art="field-blog"][data-visible]::before {
-  background-size: min(130%, 490px) auto;
-}
-@container (min-width:550px) and (max-width:740px) {
-  [data-theme="dark"] .subscribe[data-scene="feature-blog"] .nl-picture {
-    left: 61%;
-  }
-}
-@container (max-width:740px) {
-  [data-theme="dark"] .subscribe[data-scene="hero"] .nl-picture {
-    background-size: 155% auto;
-  }
-}
-
-/* A faded envelope in the copy margin leaves the issue illustration unobstructed. */
-.nl-home .subscribe[data-source="hero"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: 0 auto auto 0;
-  width: min(32%, 330px);
-  aspect-ratio: 1.5;
-  background: var(--art-newsletter) right bottom / cover no-repeat;
-  transform: rotate(180deg);
-  opacity: .16;
-  mask-image: radial-gradient(ellipse 78% 80% at right bottom, black 20%, transparent);
-}
-
-@media (max-width: 760px) {
-  [data-theme="dark"] .subscribe[data-scene="feature-blog"] .nl-picture .scene[data-visible]::before {
-    background-size: contain;
-  }
-}
-[data-theme="dark"] .nl-picture .scene[data-art="field-robots"][data-visible]::before {
-  background-size: auto 130%;
-}
-
 .nl-page {
   background: var(--field);
   padding: 18px;
@@ -915,15 +463,18 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
 }
 .nl-page small {
   color: var(--green);
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
 }
 .nl-page .nl-mailbox {
   padding: 0;
   aspect-ratio: 967 / 818;
   border-radius: 16px;
-  background: center / cover no-repeat url("/images/newsletter/email-mailbox.jpg");
+  background: center / cover no-repeat
+    url("/images/newsletter/email-mailbox.jpg");
 }
-[data-theme="dark"] .nl-page { background: #000; }
+[data-theme="dark"] .nl-page {
+  background: #000;
+}
 .nl-downloads {
   margin-bottom: 24px;
   padding: 0 18px;
@@ -938,8 +489,12 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
   margin: 0;
   text-decoration: none;
 }
-.nl-downloads a + a { border-top: 1px solid var(--edge); }
-.nl-downloads a:hover strong { text-decoration: underline; }
+.nl-downloads a + a {
+  border-top: 1px solid var(--edge);
+}
+.nl-downloads a:hover strong {
+  text-decoration: underline;
+}
 .nl-downloads span {
   font: 12px var(--mono);
   color: var(--sub);
@@ -950,9 +505,325 @@ html[data-theme] aside.subscribe[data-scene="closing"] {
   text-underline-offset: 4px;
 }
 @media (max-width: 820px) {
-  .nl-page { margin-block: 20px; grid-template-columns: 1fr; }
-  .nl-page > div:first-child { padding: 24px 4px 4px; }
-  .nl-page .btn { width: 100%; margin: 0 0 14px; }
-  .nl-page .nl-mailbox { grid-row: 1; }
-  .nl-page .nl-share { display: block; text-align: center; margin: 4px 0; }
+  .nl-page {
+    margin-block: 20px;
+    grid-template-columns: 1fr;
+  }
+  .nl-page > div:first-child {
+    padding: 24px 4px 4px;
+  }
+  .nl-page .btn {
+    width: 100%;
+    margin: 0 0 14px;
+  }
+  .nl-page .nl-mailbox {
+    grid-row: 1;
+  }
+  .nl-page .nl-share {
+    display: block;
+    text-align: center;
+    margin: 4px 0;
+  }
+}
+
+/* Field Notes subscription and delivery cards */
+html[data-theme] :is(.nl-page, aside.dispatch[data-source]) {
+  --ink: #0a0f0a;
+  --accent: #15803d;
+  --sub: #425449;
+  --edge: #d2ded4;
+  --paper: #f8faf8;
+  --field: #fff;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  box-shadow: 0 10px 36px #142e1d08;
+}
+html[data-theme="dark"] :is(.nl-page, aside.dispatch[data-source]) {
+  --ink: #f8faf8;
+  --accent: #7cff6b;
+  --sub: #b6c4b9;
+  --edge: #29372d;
+  --paper: #0b130e;
+  --field: #000;
+}
+aside.subscribe.dispatch[data-source] {
+  display: block;
+  container-type: inline-size;
+  padding: 0;
+  text-align: left;
+  margin: 32px 0;
+  border-radius: 24px;
+}
+:is(.nl-home, .nl-dialog) aside.subscribe.dispatch[data-source] {
+  margin: 0;
+}
+.dispatch-grid {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+}
+.dispatch-body {
+  padding: clamp(24px, 4.6cqw, 66px);
+  min-width: 0;
+}
+.dispatch small,
+.nl-page small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+}
+.dispatch small:before,
+.nl-page small:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fb914f;
+  box-shadow: 0 0 0 4px #fa883c20;
+}
+aside.dispatch[data-source] :is(h1, h2, h3),
+.nl-page h1 {
+  font-size: clamp(32px, 4cqw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1.03;
+  margin: 18px 0 14px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+aside.dispatch[data-source] h1 {
+  font-size: clamp(39px, 5.7cqw, 80px);
+}
+aside.dispatch[data-source] p[role="status"] {
+  font-size: clamp(16px, 1.6cqw, 20px);
+  color: var(--sub);
+  margin: 0;
+  max-width: 46ch;
+}
+.dispatch-fields {
+  margin-top: 24px;
+}
+.dispatch-fields label {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+aside.dispatch[data-source] form {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 9px;
+  width: 100%;
+}
+aside.dispatch[data-source] input[type="email"] {
+  min-width: 0;
+  flex: 1 1 160px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  height: 52px;
+  padding: 0 14px;
+  background: var(--paper);
+  border: 1px solid #7d9182;
+  border-radius: 12px;
+}
+.dispatch input::placeholder {
+  color: var(--sub);
+}
+aside.dispatch[data-source] .btn.primary,
+.nl-page .btn.primary {
+  background: var(--accent);
+  color: var(--field);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  min-height: 52px;
+  gap: 12px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: none;
+}
+.dispatch .btn:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+aside.dispatch[data-source] .dispatch-fields p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 11px 0 0;
+  color: var(--sub);
+}
+aside.dispatch[data-source] .dispatch-fields p[role="alert"] {
+  color: #b42318;
+}
+[data-theme="dark"]
+  aside.dispatch[data-source]
+  .dispatch-fields
+  p[role="alert"] {
+  color: #ffad99;
+}
+.dispatch-actions,
+.dispatch-sample {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.dispatch-body :is(a, button:not(.btn)) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#latest {
+  scroll-margin-top: 100px;
+}
+.dispatch-scene {
+  position: relative;
+  margin: 16px 16px 16px 0;
+  overflow: hidden;
+  border-radius: 16px;
+  isolation: isolate;
+}
+.dispatch-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.dispatch-scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dispatch-cube {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nl-dialog .dispatch-scene {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 16px 0 16px 16px;
+}
+.nl-dialog .dispatch-grid {
+  grid-template-columns: 40% 60%;
+}
+.nl-dialog .dispatch-body {
+  padding-top: 56px;
+}
+.nl-dialog .nl-close {
+  z-index: 3;
+}
+.nl-page h1 {
+  font-size: clamp(34px, 4vw, 60px);
+}
+.nl-page p {
+  margin-bottom: 24px;
+}
+@container (max-width:740px) {
+  .dispatch-grid,
+  .nl-dialog .dispatch-grid {
+    grid-template-columns: 100%;
+  }
+  .dispatch-body {
+    padding: 26px 22px 22px;
+  }
+  .dispatch-scene {
+    margin: 0 12px 12px;
+    max-width: 390px;
+    justify-self: center;
+  }
+  .nl-dialog .dispatch-scene {
+    display: none;
+  }
+  .nl-dialog .dispatch-body {
+    padding: 24px 20px;
+  }
+  .nl-dialog .dispatch-body small {
+    padding-right: 32px;
+  }
+  .dispatch-body small {
+    font-size: 11px;
+  }
+  .dispatch-fields {
+    margin-top: 18px;
+  }
+}
+@container (max-width:410px) {
+  .dispatch-fields .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dispatch[data-seen] .dispatch-scene {
+    animation: dispatch-enter 0.55s ease-out both;
+  }
+  .dispatch[data-seen] .dispatch-cube {
+    animation: dispatch-float 4s ease-in-out infinite alternate;
+  }
+  .dispatch[data-seen] .dispatch-cube + .dispatch-cube {
+    animation-delay: -2s;
+  }
+  .dispatch[data-seen] .dispatch-satellite {
+    transform-origin: 150px 150px;
+    animation: dispatch-orbit 13s linear infinite;
+  }
+  .dispatch[data-seen]:not([data-playing])
+    :is(.dispatch-scene, .dispatch-cube, .dispatch-satellite) {
+    animation-play-state: paused;
+  }
+  .dispatch :is(input, .btn, .link-arrow) {
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .dispatch input:focus {
+    box-shadow: 0 0 0 5px #25b26426;
+  }
+  .dispatch :is(a, .btn):is(:hover, :focus-visible) .link-arrow {
+    transform: translateX(3px);
+  }
+  .dispatch .btn:active {
+    transform: scale(0.98);
+  }
+  .dispatch[data-seen]:not([data-playing]) .dispatch-actions {
+    animation-play-state: paused;
+  }
+  .dispatch-actions {
+    animation: dispatch-enter 0.32s ease-out;
+  }
+}
+@keyframes dispatch-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dispatch-float {
+  to {
+    transform: translateY(-9px) rotate(10deg);
+  }
+}
+@keyframes dispatch-orbit {
+  to {
+    transform: rotate(360deg);
+  }
 }

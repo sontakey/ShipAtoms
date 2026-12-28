@@ -6,7 +6,7 @@ The public landing page at /newsletter, /newsletter/archive and every /newslette
 
 The main layout adds an inline card after page content unless a dedicated form or status page already exists. This covers home, directory, catalog, project, product, software, collection, platform, device and showcase pages, blog, trends, pinouts, flash and MCP. The footer keeps its navigation link and shows a signup above its links when separated from the inline placement by other homepage content.
 
-NEWSLETTER_PROMPTS=1 enables a desktop dialog or nonmodal mobile sheet outside /newsletter. Triggers are 25 focused seconds, scrolling past 55% or leaving the top after scrolling on desktop. The prompt skips crawlers and subscribers, appears once per session and stays dismissed for 30 days. Form and prompt events use eventHit without email addresses or tokens.
+NEWSLETTER_PROMPTS=1 enables a desktop dialog or nonmodal mobile sheet outside /newsletter. Triggers are 35 focused seconds after scrolling, or after at least 10 engaged seconds when scrolling past 55% or leaving the top on desktop. The prompt skips crawlers and subscribers, appears once per session and stays dismissed for 30 days after closing or submitting. Visible forms suppress prompts. The existing confirmation cookie shows an already-subscribed view with an alternate-address option. API responses remain neutral. Decorative CSS motion pauses offscreen or in hidden tabs and respects reduced motion. Form and prompt events use eventHit without email addresses or tokens.
 
 ## Resend production
 

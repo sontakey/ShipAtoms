@@ -20,12 +20,17 @@ export default async function Page({
         {status === "ok"
           ? "We've stopped sending Field Notes to this address. You can still read every issue in the archive."
           : status === "error"
-            ? "Please try again in a few minutes."
+            ? "We couldn’t save this change. Try the link again in a few minutes."
             : "Open the unsubscribe link in your latest email."}
       </p>
       <a className="btn primary" href="/newsletter/archive">
         Read the archive
       </a>
+      {status !== "ok" && (
+        <a className="nl-share" href="/newsletter/preferences">
+          Email preferences
+        </a>
+      )}
     </AccountPage>
   );
 }

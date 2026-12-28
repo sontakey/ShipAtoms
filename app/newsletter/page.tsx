@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <section className="wrap notes nl-home">
       <Subscribe source="hero" />
-      <h2>Latest issue</h2>
+      <h2 id="latest">Latest issue</h2>
       <Preview issue={latest} />
       <Picks slug={latest.slug} />
       <h2>Inside Field Notes</h2>

@@ -8,8 +8,9 @@ export default function Page() {
     <AccountPage>
       <h1>Email preferences</h1>
       <p>
-        Use the unsubscribe link in your latest Field Notes email to change your
-        subscription.
+        Field Notes arrives once a week on Mondays. To stop delivery, use the
+        unsubscribe link at the bottom of your latest issue. This only changes
+        Field Notes.
       </p>
       <a className="btn primary" href="/newsletter/archive">
         Read the archive

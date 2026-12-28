@@ -29,14 +29,14 @@ export default function Prompt({
     const handleKey = (e: KeyboardEvent) => {
       if (!mobile && e.key === "Tab") {
         const controls = d.querySelectorAll<HTMLElement>(
-          "button:enabled, input[type=email], iframe",
+          "a[href], button:enabled, input[type=email], iframe",
         );
         const first = controls[0],
           last = controls[controls.length - 1];
         const active = document.activeElement;
         if (
           active === d ||
-          active?.matches(".nl-start") ||
+          active?.matches("[tabindex='-1']") ||
           active === (e.shiftKey ? first : last)
         ) {
           e.preventDefault();
