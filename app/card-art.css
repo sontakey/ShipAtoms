@@ -24,7 +24,21 @@ main :is(.project-thumb, .scene-frame, .card .media) > img:is([src^="/projects/"
   margin: 0;
   padding: 0;
   object-fit: contain;
+  object-position: center;
   filter: none;
+}
+
+/* Let the frame set both dimensions independently of each image's intrinsic
+   aspect ratio, including before a lazy image has decoded. */
+main :is(.bc-grid, .uGrid) .scene-frame > img {
+  position: absolute;
+  inset: 0;
+  object-position: center;
+}
+main :is(.bc-grid, .uGrid) .scene-frame > img:is(
+  [src$="/huggingface--lerobot.webp"], [src$="/nawfalmotii79--plfm_radar.webp"]
+) {
+  padding: 3%;
 }
 
 /* Match the background of opaque screenshots, including portrait displays. */
@@ -63,9 +77,8 @@ main :is(.project-thumb, .scene-frame, .card .media) > img:is(
   background: white;
 }
 main :is(.library-panel .project-thumb, .bc-grid .scene-frame, .uGrid .scene-frame) > img:is(
-  [src$="/78--xiaozhi-esp32.webp"], [src$="/openinterpreter--01.webp"],
   [src$="/lvgl--lvgl.webp"], [src$="/genesis-embodied-ai--genesis-world.webp"],
-  [src$="/wrong-nebula--sculta.webp"], [src$="/micropython--micropython.webp"]
+  [src$="/darkflippers--unleashed-firmware.webp"]
 ) {
   object-fit: cover;
 }

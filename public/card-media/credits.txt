@@ -1,6 +1,6 @@
 Project images and marks
 
-Credit belongs to the projects and contributors listed below. Source links point to the original artwork. On 2026-12-28 On 2026-12-28 On 2026-12-28 ShipAtoms converted the images to static WebP thumbnails, removing transparent margins on logos. Original license terms apply. The listed licenses describe the repositories and do not grant additional rights in trademarks, website logos or third-party material. Marks identify the projects and do not imply endorsement.
+Credit belongs to the projects and contributors listed below. Source links point to the original artwork. On 2026-12-28 ShipAtoms converted the images to static WebP thumbnails, removing transparent margins on logos and extending the orange background of the DarkFlippers banner. Original license terms apply. The listed licenses describe the repositories and do not grant additional rights in trademarks, website logos or third-party material. Marks identify the projects and do not imply endorsement.
 
 ahujasid--mcp-for-blender.webp | ahujasid/mcp-for-blender | Official logo
 https://raw.githubusercontent.com/ahujasid/mcp-for-blender/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/assets/logo-banner.svg

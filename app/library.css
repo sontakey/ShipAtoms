@@ -673,8 +673,11 @@ main .project-thumb img {
   border-radius: 11px;
   filter: drop-shadow(0 2px 3px #08271118);
 }
-main .project-thumb .media-credit {position:absolute; bottom:0; background:var(--panel);padding:2px 4px;}
-main .project-thumb:has(.media-credit) img {padding-bottom:20px;}
+main .project-thumb:has(.media-credit) {
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: 4px;
+}
+main .project-thumb .media-credit {background:var(--panel);padding:2px 4px;}
 main .rotationGrid article:has(.project-thumb) { height:auto; }
 main .rotationGrid .project-thumb {height:clamp(96px,10vw,132px);margin-bottom:10px;}
 main .rotationGrid article .spotName {white-space:normal;overflow-wrap:anywhere;}
