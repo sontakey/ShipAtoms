@@ -241,7 +241,7 @@ export default function Atlas({
   }
   return (
     <section id="atlas" aria-label="Project map">
-      <header>
+      <div className="atlasHeading">
         <div>
           <h2>Project map</h2>
           <p>
@@ -251,7 +251,7 @@ export default function Atlas({
         </div>
         {facet("topic")}
         {facet("device")}
-      </header>
+      </div>
       <div className="atlasBody">
         <div>
           <div className="atlasTools">

@@ -6,7 +6,7 @@
   scroll-margin-top: 100px;
   background: var(--panel);
 }
-#atlas header,
+#atlas .atlasHeading,
 .atlasTools,
 .atlasPager,
 .atlasKey li {
@@ -15,14 +15,14 @@
   gap: 10px;
   justify-content: space-between;
 }
-#atlas header {
+#atlas .atlasHeading {
   position: static;
   height: auto;
   padding: 20px 24px;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
-#atlas header div {
+#atlas .atlasHeading div {
   margin-right: auto;
 }
 #atlas h2 {
@@ -182,10 +182,10 @@ main .unified #atlas .atlasNode {
   }
 }
 @media (max-width: 700px) {
-  #atlas header {
+  #atlas .atlasHeading {
     padding: 14px;
   }
-  #atlas header div {
+  #atlas .atlasHeading div {
     width: 100%;
   }
   #atlas select {
