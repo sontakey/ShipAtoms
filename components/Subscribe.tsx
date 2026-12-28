@@ -34,17 +34,19 @@ export default function Subscribe({
       </aside>
     );
   return (
-    <>
-      <Signup
-        tool={topic === "tool"}
-        closing={closing}
-        source={source}
-        legacy={legacy}
-        mock={local}
-      />
-      {source === "footer" &&
-        ready &&
-        process.env.NEWSLETTER_PROMPTS === "1" && <Prompts mock={local} />}
-    </>
+    <Signup
+      tool={topic === "tool"}
+      closing={closing}
+      source={source}
+      legacy={legacy}
+      mock={local}
+    />
   );
+}
+
+// The footer signup can be hidden when a page has its own form.
+export function NewsletterPrompts() {
+  return ready && process.env.NEWSLETTER_PROMPTS === "1" ? (
+    <Prompts mock={local} />
+  ) : null;
 }

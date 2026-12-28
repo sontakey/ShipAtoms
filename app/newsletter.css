@@ -1202,19 +1202,12 @@ aside.dispatch[data-source] h1 {
   }
 }
 
-/* At the end of a page the footer sculpture supplies the illustration. */
+/* Keep the end card compact and the footer sculpture independent. */
 :is(.nl-tail, footer #newsletter) aside.dispatch[data-source] {
   border-radius: 18px;
   margin-block: 24px;
   background: var(--panel);
   border: 1px solid var(--line);
-}
-:is(.nl-tail, footer #newsletter) .dispatch-grid {
-  display: block;
-}
-:is(.nl-tail, footer #newsletter) .dispatch-grid::before,
-:is(.nl-tail, footer #newsletter) .dispatch-scene {
-  display: none;
 }
 :is(.nl-tail, footer #newsletter) .dispatch-body {
   padding: clamp(20px, 4cqw, 48px);
@@ -1228,11 +1221,20 @@ aside.dispatch[data-source] h1 {
 :is(.nl-tail, footer #newsletter) aside.dispatch[data-source] p[role="status"] {
   font-size: 16px;
 }
-@container (min-width: 860px) {
+@container (min-width: 980px) {
+  :is(.nl-tail, footer #newsletter) .dispatch-grid {
+    grid-template-columns: 100%;
+  }
+  :is(.nl-tail, footer #newsletter) .dispatch-scene[data-art] {
+    grid-area: 1 / 1;
+    width: 22cqw;
+    margin: 0;
+  }
   :is(.nl-tail, footer #newsletter) .dispatch-body {
+    grid-area: 1 / 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 6cqw;
+    column-gap: 22cqw;
   }
   :is(.nl-tail, footer #newsletter) :is(.dispatch-fields, .dispatch-actions) {
     grid-column: 2;

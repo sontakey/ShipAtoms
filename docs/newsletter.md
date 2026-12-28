@@ -67,3 +67,5 @@ Both draft modes also write email-ready JPEGs into public/images/newsletter. The
 DispatchScene uses theme-specific WebP layers and SVG orbits. The post images retain the full mailbox, robot and plane from modal.webp and night-modal.webp. The email keeps email-mailbox.jpg. Bench and joint layers come from inline.webp and night-inline.webp with a separate pivot for each theme. No WebGL context is needed. Keep the static composition intact for reduced motion. The delivery steps and latest-issue links on the landing page use the shared archive data.
 
 Run `BASE=http://127.0.0.1:3348 node scripts/newsletter/signup-ui.mjs` against the local mock build. It intercepts signup POSTs in Chrome and checks feedback, retry, focus and the returning subscriber state at four widths.
+
+Run `BASE=http://127.0.0.1:3348 node scripts/newsletter/placements.mjs` with prompts enabled to verify the article dialog, dismissal, animation frames and reduced motion on the guides and homepage cards. Set SIGNUP_SHOTS to a directory to keep the captures. Mount NewsletterPrompts alongside the footer because article pages hide the footer signup container.

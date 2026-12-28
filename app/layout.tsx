@@ -1,4 +1,4 @@
-import Subscribe from "@/components/Subscribe";
+import Subscribe, { NewsletterPrompts } from "@/components/Subscribe";
 import "./globals.css";
 import "./studio.css";
 import "./build.css";
@@ -120,6 +120,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <RouteArrival />
         <main id="main-content" tabIndex={-1}>{children}<div className="wrap nl-tail"><Subscribe source="content" /></div></main>
         <Footer />
+        <NewsletterPrompts />
       </body>
     </html>
   );
