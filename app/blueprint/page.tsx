@@ -96,6 +96,7 @@ export default function Page() {
         <a href="/build-finder">Build finder</a>
         <a href="/compare/ai-schematic-generators">AI schematic generators</a>
         <a href="/newsletter">Field Notes</a>
+        <a href="/physical-ai">Physical AI</a>
       </SectionNav>
       <Builder plans={plans} />
       <Subscribe source="content" topic="tool" />

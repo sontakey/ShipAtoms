@@ -176,6 +176,7 @@ export default function Navigation() {
               )}
             </div>
           ))}
+          <a href="/physical-ai">Physical AI</a>
           <a href="/catalog">Catalog</a>
           <a href="/tools">Tools</a>
         </nav>

@@ -1922,3 +1922,13 @@ main:has(.nl-page,.notes) + footer #newsletter,
 
 :root { --hardware-wash: radial-gradient(ellipse at 65% 50%, #36b57726, transparent 72%); }
 .scene[data-art="abstract"][data-visible]::before { background: var(--hardware-wash); }
+
+/* Keep the complete desktop navigation on one line above the menu breakpoint. */
+@media (min-width: 921px) and (max-width: 1160px) {
+  header nav { gap: 1.5vw; white-space: nowrap; }
+  header .search kbd { display: none; }
+}
+@media (min-width: 921px) and (max-width: 1030px) {
+  header .search span { display: none; }
+  header .brand { width: 150px; }
+}

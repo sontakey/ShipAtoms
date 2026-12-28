@@ -188,6 +188,7 @@ export default function Page() {
         illustrate joint motion. Use the simulator to test balance.
       </p>
       <nav className="mdLinks">
+        <a href="/physical-ai">Physical AI</a>
         {[
           ["hardware", "Getting started"],
           ["hacks", "Tutorials"],

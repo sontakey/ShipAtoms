@@ -114,3 +114,21 @@ test("Discovery facets resolve actual catalog pages and reciprocal links", () =>
         assert.ok(related(peer.href).some((x) => x.href === href));
     }
 });
+
+import physical from "../data/physical-ai.json";
+import { guides, physicalPages } from "../lib/physical-ai";
+test("Physical AI reuses canonical records and indexes every new guide", () => {
+  const routes = new Set(pages.map(x => x.href));
+  assert.equal(new Set(physical.map(x => x.href)).size, physical.length);
+  assert.equal(guides.length + 2, physicalPages.length);
+  for (const entry of physical) {
+    assert.ok(routes.has(entry.href), entry.href);
+    assert.equal(new URL(entry.source).protocol, "https:");
+    const href = entry.href === "/microduck" ? "/products/pollen-robotics-microduck" : entry.href;
+    assert.ok(items.some(x => x.href === href && match(x, { topic: "physical-ai" })), href);
+    assert.ok(entry.hardware.length && entry.openness.length && entry.license);
+  }
+  for (const device of ["SO-101","Jetson","Raspberry Pi","ESP32","Microduck","Reachy Mini","StackChan"]) {
+    assert.ok(physical.filter(x => x.hardware.includes(device)).length >= 2, device);
+  }
+});

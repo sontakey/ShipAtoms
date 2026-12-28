@@ -1,0 +1,2362 @@
+[
+  {
+    "name": "SO-100 and SO-101",
+    "slug": "so-arm100",
+    "type": "Arm",
+    "difficulty": "Beginner",
+    "hardware": [
+      "SO-100",
+      "SO-101",
+      "Feetech STS3215",
+      "3D printer",
+      "Servo arm"
+    ],
+    "source": "https://github.com/TheRobotStudio/SO-ARM100",
+    "href": "/physical-ai/so-arm100",
+    "license": "Apache-2.0 repository including arm designs",
+    "openness": [
+      "Open hardware"
+    ],
+    "summary": "Plan a desktop arm with printed links and bus servos. Match each part to the SO-100 or SO-101 leader or follower before slicing.",
+    "exercise": "Print one horn interface first. Check the spline fit and cable exit before committing to a whole set.",
+    "check": "Check joint order, direction and travel with motor power isolated. A valid plan keeps every link clear of the table."
+  },
+  {
+    "name": "LeRobot",
+    "slug": "lerobot",
+    "type": "Learning framework",
+    "difficulty": "Beginner",
+    "hardware": [
+      "SO-101",
+      "LeKiwi",
+      "HopeJR",
+      "Koch",
+      "OpenArm",
+      "Unitree G1",
+      "Workstation"
+    ],
+    "source": "https://github.com/huggingface/lerobot",
+    "href": "/projects/huggingface--lerobot",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore a recorded LeRobot episode for an SO-101 arm before training. Compare the camera frames to the joint readings.",
+    "exercise": "Use the episode viewer to compare the camera image and joint readings at the instant the gripper closes.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "Dummy Robot",
+    "slug": "dummy-robot",
+    "type": "Arm",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Servo arm"
+    ],
+    "source": "https://github.com/peng-zhihui/Dummy-Robot",
+    "href": "/projects/peng-zhihui--dummy-robot",
+    "license": "Unknown",
+    "openness": [
+      "Unknown"
+    ],
+    "summary": "Study how a compact articulated arm packs motors into its joints. Trace a single link from its drawing to the assembly.",
+    "exercise": "Check the swept volume of the elbow against the base before routing a cable.",
+    "check": "Check joint order, direction and travel with motor power isolated. A valid plan keeps every link clear of the table."
+  },
+  {
+    "name": "ManiSkill",
+    "slug": "maniskill",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/mani-skill/ManiSkill",
+    "href": "/physical-ai/maniskill",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Practice manipulation tasks in parallel simulated environments. Inspect a single reset before batching trials.",
+    "exercise": "Save the initial object pose alongside each score so you can replay a failed grasp.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "TurtleBot3",
+    "slug": "turtlebot3",
+    "type": "Mobile robot",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "TurtleBot3",
+      "DYNAMIXEL",
+      "Wheeled base"
+    ],
+    "source": "https://github.com/ROBOTIS-GIT/turtlebot3",
+    "href": "/physical-ai/turtlebot3",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Learn how a small mobile base exposes its wheels and range scan to ROS. Follow one velocity request through the driver.",
+    "exercise": "With motors disabled, check that an object on the left appears on the left of the scan.",
+    "check": "Include a lost-command trial. Verify zero requested speed before lowering the wheels."
+  },
+  {
+    "name": "TurtleBot3 Simulations",
+    "slug": "turtlebot3-simulations",
+    "type": "Simulator",
+    "difficulty": "Beginner",
+    "hardware": [
+      "TurtleBot3",
+      "Workstation"
+    ],
+    "source": "https://github.com/ROBOTIS-GIT/turtlebot3_simulations",
+    "href": "/physical-ai/turtlebot3-simulations",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Test a virtual TurtleBot before connecting a real base. Drive a square and compare the reported finish to the start.",
+    "exercise": "Repeat with slower turns to separate steering error from straight-line drift.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "Create 3 examples",
+    "slug": "create3-examples",
+    "type": "Mobile robot",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Create 3",
+      "Wheeled base"
+    ],
+    "source": "https://github.com/iRobotEducation/create3_examples",
+    "href": "/physical-ai/create3-examples",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Read a working example of how a program talks to an iRobot base. Identify the message that requests motion.",
+    "exercise": "Log the stop request with the wheels clear of the floor and confirm the reported speed returns to zero.",
+    "check": "Include a lost-command trial. Verify zero requested speed before lowering the wheels."
+  },
+  {
+    "name": "Linorobot2",
+    "slug": "linorobot2",
+    "type": "Mobile robot",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Wheeled base"
+    ],
+    "source": "https://github.com/linorobot/linorobot2",
+    "href": "/physical-ai/linorobot2",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Plan a custom wheeled robot around a supported drive layout. Compare the wheel arrangement to the controller configuration.",
+    "exercise": "Measure actual rolling circumference under load before correcting distance estimates.",
+    "check": "Include a lost-command trial. Verify zero requested speed before lowering the wheels."
+  },
+  {
+    "name": "DiffBot",
+    "slug": "diffbot",
+    "type": "Mobile robot",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Wheeled base"
+    ],
+    "source": "https://github.com/ros-mobile-robots/diffbot",
+    "href": "/physical-ai/diffbot",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore differential steering with a two-wheel robot. Predict which way it turns when the left wheel moves faster.",
+    "exercise": "Replay equal wheel speeds in simulation and look for a sign error if the body spins.",
+    "check": "Include a lost-command trial. Verify zero requested speed before lowering the wheels."
+  },
+  {
+    "name": "F1TENTH system",
+    "slug": "f1tenth-system",
+    "type": "Mobile robot",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "F1TENTH",
+      "Wheeled base"
+    ],
+    "source": "https://github.com/f1tenth/f1tenth_system",
+    "href": "/physical-ai/f1tenth-system",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Follow the drivers that connect sensing, steering and speed on a small race car. Map their message names before enabling power.",
+    "exercise": "Check the steering center with propulsion disconnected and mark the neutral position.",
+    "check": "Include a lost-command trial. Verify zero requested speed before lowering the wheels."
+  },
+  {
+    "name": "Stanford Quadruped",
+    "slug": "stanfordquadruped",
+    "type": "Quadruped",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Stanford Pupper",
+      "Raspberry Pi",
+      "Legged robot"
+    ],
+    "source": "https://github.com/stanfordroboticsclub/StanfordQuadruped",
+    "href": "/physical-ai/stanfordquadruped",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study the leg controller behind Stanford Pupper. Follow one foot target back to the three joint commands.",
+    "exercise": "Mirror the target across the body in simulation and check the joint signs on the other leg.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Mini Pupper",
+    "slug": "minipupper",
+    "type": "Quadruped",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Mini Pupper",
+      "Raspberry Pi",
+      "Legged robot"
+    ],
+    "source": "https://github.com/mangdangroboticsclub/minipupper",
+    "href": "/software/mangdangroboticsclub--minipupper",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Compare navigation and learned movement on a small four-legged platform. Choose a tutorial for your board revision.",
+    "exercise": "Record a stationary sensor trace before walking so you can spot vibration artifacts.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "OpenCat",
+    "slug": "opencat-quadruped-robot",
+    "type": "Quadruped",
+    "difficulty": "Advanced",
+    "hardware": [
+      "OpenCat",
+      "Legged robot"
+    ],
+    "source": "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot",
+    "href": "/software/petoicamp--opencat-quadruped-robot",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Learn how a robot pet stores and sequences joint poses. Decode one skill into a table before trying it.",
+    "exercise": "Check left and right leg order against the assembly diagram with power disconnected.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Spot Mini Mini",
+    "slug": "spot-mini-mini",
+    "type": "Quadruped",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Legged robot"
+    ],
+    "source": "https://github.com/OpenQuadruped/spot_mini_mini",
+    "href": "/physical-ai/spot-mini-mini",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore how a curved foot path changes a simulated gait. Draw the swing and stance portions separately.",
+    "exercise": "Change only the step height and compare ground clearance at the midpoint.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "CHAMP",
+    "slug": "champ",
+    "type": "Quadruped",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Legged robot"
+    ],
+    "source": "https://github.com/chvmp/champ",
+    "href": "/physical-ai/champ",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Connect a quadruped description to a walking controller. Check the order of the leg joints in the model.",
+    "exercise": "Plot the four contact times over one cycle to see when the body has support.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Microduck",
+    "slug": "microduck",
+    "type": "Biped",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Microduck",
+      "Legged robot"
+    ],
+    "source": "https://github.com/pollen-robotics/microduck",
+    "href": "/microduck",
+    "license": "Apache-2.0 software, hardware reuse terms unknown",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore a tiny walking biped and its control software. Try the interactive poses before studying the working robot.",
+    "exercise": "Compare the neutral stance to your horn alignment with power off.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Microduck RL",
+    "slug": "microduck-rl",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Microduck",
+      "Jetson",
+      "DYNAMIXEL",
+      "Workstation"
+    ],
+    "source": "https://github.com/pollen-robotics/microduck_rl",
+    "href": "/software/pollen-robotics--microduck_rl",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Train a virtual duck to balance using rewards. Inspect observation order before exporting a policy.",
+    "exercise": "Replay a standing trial with a small sensor offset and compare falls.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "K-Bot",
+    "slug": "kbot",
+    "type": "Humanoid",
+    "difficulty": "Advanced",
+    "hardware": [
+      "K-Bot",
+      "Legged robot"
+    ],
+    "source": "https://github.com/kscalelabs/kbot",
+    "href": "/physical-ai/kbot",
+    "license": "CERN-OHL-S hardware and GPL-3.0 code per README, root MIT metadata conflicts",
+    "openness": [
+      "Open hardware",
+      "Open software"
+    ],
+    "summary": "Study an open humanoid design one joint at a time. Trace the mechanical interface from the actuator to the frame.",
+    "exercise": "Build a clearance drawing of a bent knee before planning a full leg.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Unitree RL Gym",
+    "slug": "unitree-rl-gym",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Unitree G1",
+      "Workstation"
+    ],
+    "source": "https://github.com/unitreerobotics/unitree_rl_gym",
+    "href": "/physical-ai/unitree-rl-gym",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore learned locomotion for Unitree robots. Compare the joint names in a training task with its deployment configuration.",
+    "exercise": "Replay a policy in simulation and flag targets outside the joint limits.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "ROBOTIS OP3",
+    "slug": "robotis-op3",
+    "type": "Humanoid",
+    "difficulty": "Advanced",
+    "hardware": [
+      "ROBOTIS OP3",
+      "Legged robot"
+    ],
+    "source": "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3",
+    "href": "/physical-ai/robotis-op3",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore the ROS packages behind a humanoid robot. Identify the difference between a stored pose and a walking command.",
+    "exercise": "Compare the left and right ankle entries in the initial pose before attempting motion.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Crazyflie firmware",
+    "slug": "crazyflie-firmware",
+    "type": "Drone",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Crazyflie",
+      "Flight controller"
+    ],
+    "source": "https://github.com/bitcraze/crazyflie-firmware",
+    "href": "/physical-ai/crazyflie-firmware",
+    "license": "GPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Trace how a palm-sized quadcopter turns a sensor reading into a stabilization correction. Remove propellers for bench work.",
+    "exercise": "Log the estimated attitude while gently tilting the unpowered motor assembly.",
+    "check": "Use simulation for failure tests. Remove propellers and verify disarm behavior before powered bench work."
+  },
+  {
+    "name": "Crazyflie Python library",
+    "slug": "crazyflie-lib-python",
+    "type": "Drone",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Crazyflie",
+      "Flight controller"
+    ],
+    "source": "https://github.com/bitcraze/crazyflie-lib-python",
+    "href": "/physical-ai/crazyflie-lib-python",
+    "license": "GPL-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Use a host computer to read a Crazyflie log variable. Establish a reliable telemetry connection before flight.",
+    "exercise": "Timestamp each packet and chart the gaps while the propellers are removed.",
+    "check": "Use simulation for failure tests. Remove propellers and verify disarm behavior before powered bench work."
+  },
+  {
+    "name": "PX4 Autopilot",
+    "slug": "px4-autopilot",
+    "type": "Drone",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Flight controller"
+    ],
+    "source": "https://github.com/PX4/PX4-Autopilot",
+    "href": "/physical-ai/px4-autopilot",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Learn flight modes in a software simulation. Trace how the autopilot decides whether it can arm.",
+    "exercise": "Simulate losing the control link and record which recovery mode takes over.",
+    "check": "Use simulation for failure tests. Remove propellers and verify disarm behavior before powered bench work."
+  },
+  {
+    "name": "ArduPilot",
+    "slug": "ardupilot",
+    "type": "Drone",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Flight controller"
+    ],
+    "source": "https://github.com/ArduPilot/ardupilot",
+    "href": "/physical-ai/ardupilot",
+    "license": "GPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Compare the control loops of a rover and a copter. Start with a simulated vehicle and inspect its preflight checks.",
+    "exercise": "Replay a mission log and find the first change in mode after a simulated fault.",
+    "check": "Use simulation for failure tests. Remove propellers and verify disarm behavior before powered bench work."
+  },
+  {
+    "name": "Betaflight",
+    "slug": "betaflight",
+    "type": "Drone",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Flight controller"
+    ],
+    "source": "https://github.com/betaflight/betaflight",
+    "href": "/physical-ai/betaflight",
+    "license": "GPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study how a flight controller maps radio input to motor outputs. Check the board target against the actual controller.",
+    "exercise": "With props removed, verify receiver channels and the disarm switch before any motor test.",
+    "check": "Use simulation for failure tests. Remove propellers and verify disarm behavior before powered bench work."
+  },
+  {
+    "name": "Crazyswarm",
+    "slug": "crazyswarm",
+    "type": "Drone",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Crazyflie",
+      "Flight controller"
+    ],
+    "source": "https://github.com/learnsyslab/crazyswarm",
+    "href": "/physical-ai/crazyswarm",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Coordinate multiple virtual quadcopters from one program. Check unique IDs and initial positions first.",
+    "exercise": "Plot two paths on the same timeline and measure their closest approach in simulation.",
+    "check": "Use simulation for failure tests. Remove propellers and verify disarm behavior before powered bench work."
+  },
+  {
+    "name": "Reachy Mini",
+    "slug": "reachy-mini",
+    "type": "Desktop robot",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Reachy Mini",
+      "Desktop robot",
+      "Raspberry Pi"
+    ],
+    "source": "https://github.com/pollen-robotics/reachy_mini",
+    "href": "/products/pollen-robotics-reachy-mini",
+    "license": "Apache-2.0 SDK, CC BY-NC-SA hardware",
+    "openness": [
+      "Open software",
+      "Published designs"
+    ],
+    "summary": "Connect a desktop robot to a camera-driven behavior. Turn a detected face position into a small requested head angle.",
+    "exercise": "Cover the camera and verify that missing observations cancel the request.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "StackChan",
+    "slug": "stackchan",
+    "type": "Desktop robot",
+    "difficulty": "Beginner",
+    "hardware": [
+      "StackChan",
+      "ESP32",
+      "ESP32-S3",
+      "Desktop robot",
+      "Camera"
+    ],
+    "source": "https://github.com/m5stack/StackChan",
+    "href": "/products/m5stack-stackchan",
+    "license": "Public firmware, reuse license unknown",
+    "openness": [
+      "Unknown"
+    ],
+    "summary": "Give a desktop companion a readable expression. Test face changes on the display before adding head motion.",
+    "exercise": "Log the detected event and the expression together to catch repeated triggers.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Desk Robot",
+    "slug": "desk-robot",
+    "type": "Desktop robot",
+    "difficulty": "Beginner",
+    "hardware": [
+      "ESP32",
+      "Desktop robot"
+    ],
+    "source": "https://github.com/cgro00/desk-robot",
+    "href": "/projects/cgro00--desk-robot",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study a desktop assistant with a camera, voice and an ESP32 body. Trace the path from an input to a facial expression.",
+    "exercise": "Mute the speaker during a microphone test to isolate acoustic feedback.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "robomimic",
+    "slug": "robomimic",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/ARISE-Initiative/robomimic",
+    "href": "/physical-ai/robomimic",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Train a controller from recorded examples. Inspect a demonstration before choosing the observations the policy will see.",
+    "exercise": "Hold out complete demonstrations so adjacent frames cannot leak into both splits.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "RLkit",
+    "slug": "rlkit",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/rail-berkeley/rlkit",
+    "href": "/physical-ai/rlkit",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study reinforcement learning algorithms in a shared codebase. Follow one transition from collection to the replay buffer.",
+    "exercise": "Check how a time limit differs from a task ending in success.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "Stable Baselines3",
+    "slug": "stable-baselines3",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/DLR-RM/stable-baselines3",
+    "href": "/physical-ai/stable-baselines3",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Train a baseline policy in a simple control environment. Use a separate evaluation environment to measure progress.",
+    "exercise": "Keep evaluation seeds fixed when comparing two reward functions.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "Gymnasium",
+    "slug": "gymnasium",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/Farama-Foundation/Gymnasium",
+    "href": "/physical-ai/gymnasium",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Wrap a simulated device in a standard training interface. Specify allowed sensor values and actions before writing the loop.",
+    "exercise": "Run random actions in simulation and check that every returned observation fits its declared bounds.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "RSL RL",
+    "slug": "rsl-rl",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/leggedrobotics/rsl_rl",
+    "href": "/physical-ai/rsl-rl",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study parallel training for robot controllers. Inspect one rollout before increasing the number of environments.",
+    "exercise": "Compare reward terms separately to catch a controller that earns points by standing still.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "CleanRL",
+    "slug": "cleanrl",
+    "type": "Learning framework",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/vwxyzjn/cleanrl",
+    "href": "/physical-ai/cleanrl",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Read a learning algorithm in one file. Trace where observations become actions and how the result updates the model.",
+    "exercise": "Repeat a short run with a second seed before attributing a change to your edit.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "OpenVLA",
+    "slug": "openvla",
+    "type": "Robot model",
+    "difficulty": "Advanced",
+    "hardware": [
+      "GPU"
+    ],
+    "source": "https://github.com/openvla/openvla",
+    "href": "/physical-ai/openvla",
+    "license": "MIT code, downloadable weights subject to upstream Llama terms",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study a vision-language-action model that turns a picture and a request into robot actions. Begin with a stored image.",
+    "exercise": "Check the action normalization for the target robot before interpreting a displacement.",
+    "check": "Save the observation, requested action and units together. Reject any output that does not match the robot’s control interface."
+  },
+  {
+    "name": "Octo",
+    "slug": "octo",
+    "type": "Robot model",
+    "difficulty": "Advanced",
+    "hardware": [
+      "GPU"
+    ],
+    "source": "https://github.com/octo-models/octo",
+    "href": "/physical-ai/octo",
+    "license": "MIT code, weights not assessed",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore a generalist policy conditioned on a task. Compare a language instruction with a goal image for the same scene.",
+    "exercise": "Inspect the observation history and padding mask before interpreting the first predicted action.",
+    "check": "Save the observation, requested action and units together. Reject any output that does not match the robot’s control interface."
+  },
+  {
+    "name": "OpenPI",
+    "slug": "openpi",
+    "type": "Robot model",
+    "difficulty": "Advanced",
+    "hardware": [
+      "GPU"
+    ],
+    "source": "https://github.com/Physical-Intelligence/openpi",
+    "href": "/physical-ai/openpi",
+    "license": "Apache-2.0 code, weights not assessed",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore the pi family of robot policies. Match the checkpoint to an example input and its expected camera views.",
+    "exercise": "Swap two recorded views offline and check whether your input validator catches the mistake.",
+    "check": "Save the observation, requested action and units together. Reject any output that does not match the robot’s control interface."
+  },
+  {
+    "name": "NVIDIA Isaac GR00T",
+    "slug": "isaac-gr00t",
+    "type": "Robot model",
+    "difficulty": "Advanced",
+    "hardware": [
+      "GPU"
+    ],
+    "source": "https://github.com/NVIDIA/Isaac-GR00T",
+    "href": "/physical-ai/isaac-gr00t",
+    "license": "Apache-2.0 code, NVIDIA Open Model License for N1.7 weights",
+    "openness": [
+      "Open weights",
+      "Open software"
+    ],
+    "summary": "Study a humanoid model that uses language and sensor observations. Identify the embodiment configuration for a sample recording.",
+    "exercise": "Compare predicted action dimensions to the joint groups before sending anything to a controller.",
+    "check": "Save the observation, requested action and units together. Reject any output that does not match the robot’s control interface."
+  },
+  {
+    "name": "Diffusion Policy",
+    "slug": "diffusion-policy",
+    "type": "Robot model",
+    "difficulty": "Advanced",
+    "hardware": [
+      "GPU"
+    ],
+    "source": "https://github.com/real-stanford/diffusion_policy",
+    "href": "/physical-ai/diffusion-policy",
+    "license": "MIT code, weights not assessed",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Learn how a model refines noise into a sequence of movements. Start with the two-dimensional Push-T task.",
+    "exercise": "Plot the full predicted path and highlight just the actions executed before the next observation.",
+    "check": "Save the observation, requested action and units together. Reject any output that does not match the robot’s control interface."
+  },
+  {
+    "name": "Action Chunking Transformer",
+    "slug": "act",
+    "type": "Robot model",
+    "difficulty": "Advanced",
+    "hardware": [
+      "ALOHA",
+      "GPU"
+    ],
+    "source": "https://github.com/tonyzhaozh/act",
+    "href": "/physical-ai/act",
+    "license": "MIT code, weights not assessed",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Predict a short sequence of arm actions from demonstrations. Inspect how overlapping predictions are combined.",
+    "exercise": "Plot gripper targets around contact with and without temporal averaging.",
+    "check": "Save the observation, requested action and units together. Reject any output that does not match the robot’s control interface."
+  },
+  {
+    "name": "MuJoCo",
+    "slug": "mujoco",
+    "type": "Simulator",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation",
+      "Reachy Mini",
+      "Microduck",
+      "OpenArm"
+    ],
+    "source": "https://github.com/google-deepmind/mujoco",
+    "href": "/physical-ai/mujoco",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Simulate joints, friction and contact before printing a mechanism. Start with a hinged link under gravity.",
+    "exercise": "Turn on contact visualization and check for collisions while the joint is at rest.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "MuJoCo Menagerie",
+    "slug": "mujoco-menagerie",
+    "type": "Simulator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/google-deepmind/mujoco_menagerie",
+    "href": "/physical-ai/mujoco-menagerie",
+    "license": "Varies by model directory",
+    "openness": [
+      "Unknown"
+    ],
+    "summary": "Choose an existing robot description for a physics test. Check its joint conventions and individual asset license.",
+    "exercise": "Compare the model’s neutral pose with the reference image before attaching a controller.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "Webots",
+    "slug": "webots",
+    "type": "Simulator",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/cyberbotics/webots",
+    "href": "/physical-ai/webots",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Build a virtual arena with a robot and obstacles. Read one simulated sensor from a controller.",
+    "exercise": "Place a wall at two known distances and compare the sensor response.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "Gazebo Sim",
+    "slug": "gz-sim",
+    "type": "Simulator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/gazebosim/gz-sim",
+    "href": "/physical-ai/gz-sim",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Test a robot in a world with simulated sensors. Follow the clock and a camera topic through one run.",
+    "exercise": "Pause physics and check that your controller uses simulation time.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "Bullet Physics",
+    "slug": "bullet3",
+    "type": "Simulator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/bulletphysics/bullet3",
+    "href": "/physical-ai/bullet3",
+    "license": "zlib with file exceptions",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study rigid bodies and collision shapes in a small physics scene. Drop one part onto a flat surface.",
+    "exercise": "Compare a simple collision box with the visible mesh to find unexplained gaps.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "Isaac Lab",
+    "slug": "isaaclab",
+    "type": "Simulator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/isaac-sim/IsaacLab",
+    "href": "/physical-ai/isaaclab",
+    "license": "BSD-3-Clause framework, Apache-2.0 Mimic, separate asset and simulator terms",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Set up a robot learning task with repeated virtual scenes. Inspect the reset conditions before launching parallel training.",
+    "exercise": "Verify that resetting one environment leaves its neighbors unchanged.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "Genesis World",
+    "slug": "genesis-world",
+    "type": "Simulator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/Genesis-Embodied-AI/genesis-world",
+    "href": "/physical-ai/genesis-world",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore robot simulation with different physical materials. Start with a single rigid object and a floor.",
+    "exercise": "Change friction alone and compare sliding distance from the same initial speed.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "DeepMind Control",
+    "slug": "dm-control",
+    "type": "Simulator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/google-deepmind/dm_control",
+    "href": "/physical-ai/dm-control",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Use MuJoCo control tasks to compare policies on a common problem. Inspect the observation dictionary first.",
+    "exercise": "Save the same starting state for a random policy and your trained controller.",
+    "check": "Reset to the same starting state twice. Investigate any difference in the result before tuning the controller."
+  },
+  {
+    "name": "Open X-Embodiment",
+    "slug": "open-x-embodiment",
+    "type": "Dataset",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/google-deepmind/open_x_embodiment",
+    "href": "/physical-ai/open-x-embodiment",
+    "license": "Apache-2.0 code, CC BY 4.0 project materials, check each contributing dataset",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Compare demonstrations collected on different robots. Read the dataset-specific action definitions before combining examples.",
+    "exercise": "Check whether a gripper value means open or closed in each source.",
+    "check": "Inspect one complete episode from start to finish. Keep test episodes separate from training examples."
+  },
+  {
+    "name": "DROID",
+    "slug": "droid",
+    "type": "Dataset",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/droid-dataset/droid",
+    "href": "/physical-ai/droid",
+    "license": "Unknown",
+    "openness": [
+      "Unknown"
+    ],
+    "summary": "Study how people collect manipulation demonstrations in real spaces. Follow a camera view through the recording setup.",
+    "exercise": "Look for occlusion at the instant an object leaves the table.",
+    "check": "Inspect one complete episode from start to finish. Keep test episodes separate from training examples."
+  },
+  {
+    "name": "BridgeData V2 training",
+    "slug": "bridge-data-v2",
+    "type": "Dataset",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/rail-berkeley/bridge_data_v2",
+    "href": "/physical-ai/bridge-data-v2",
+    "license": "MIT code, dataset terms vary or unknown",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore training code for everyday manipulation data. Compare goal-conditioned imitation with a diffusion policy.",
+    "exercise": "Keep the same goal images for both methods and tally failed approaches.",
+    "check": "Inspect one complete episode from start to finish. Keep test episodes separate from training examples."
+  },
+  {
+    "name": "LIBERO",
+    "slug": "libero",
+    "type": "Dataset",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+    "href": "/physical-ai/libero",
+    "license": "MIT code, dataset terms vary or unknown",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Test whether a robot retains earlier skills after learning new tasks. Choose a short sequence from a benchmark suite.",
+    "exercise": "Evaluate the first task again after each new one and plot lost successes.",
+    "check": "Inspect one complete episode from start to finish. Keep test episodes separate from training examples."
+  },
+  {
+    "name": "RLDS",
+    "slug": "rlds",
+    "type": "Dataset tools",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/google-research/rlds",
+    "href": "/physical-ai/rlds",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Read the archived specification and tools for storing learning episodes. Identify the first and last step markers.",
+    "exercise": "Count complete episodes before sampling frames so truncated trials stay visible.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "ROS keyboard teleoperation",
+    "slug": "teleop-twist-keyboard",
+    "type": "Teleoperation",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Controller"
+    ],
+    "source": "https://github.com/ros2/teleop_twist_keyboard",
+    "href": "/physical-ai/teleop-twist-keyboard",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Translate keyboard input into velocity messages. Watch the messages with the drive disconnected.",
+    "exercise": "Check how long the last nonzero command persists after you release a key.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "ROS joystick teleoperation",
+    "slug": "teleop-twist-joy",
+    "type": "Teleoperation",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Controller"
+    ],
+    "source": "https://github.com/ros2/teleop_twist_joy",
+    "href": "/physical-ai/teleop-twist-joy",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Map controller axes to motion commands. Check the enable button with the motors disabled.",
+    "exercise": "Release the stick and inspect the neutral value for drift.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "ALOHA bimanual rig",
+    "slug": "aloha",
+    "type": "Arm",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "ALOHA",
+      "DYNAMIXEL",
+      "Servo arm"
+    ],
+    "source": "https://github.com/tonyzhaozh/aloha",
+    "href": "/physical-ai/aloha",
+    "license": "MIT code, assembly tutorial published, hardware terms unknown",
+    "openness": [
+      "Open software",
+      "Published designs"
+    ],
+    "summary": "Build a two-arm teleoperation rig with the linked assembly tutorial. Identify how the leader arms guide the followers to record a demonstration.",
+    "exercise": "Plot both grippers on one timeline to locate a handoff.",
+    "check": "Check joint order, direction and travel with motor power isolated. A valid plan keeps every link clear of the table."
+  },
+  {
+    "name": "Open-TeleVision",
+    "slug": "television",
+    "type": "Teleoperation",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Controller"
+    ],
+    "source": "https://github.com/OpenTeleVision/TeleVision",
+    "href": "/physical-ai/television",
+    "license": "Apache-2.0, separate dependencies",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore immersive robot control from tracked hand poses. Inspect coordinate transforms before connecting a robot.",
+    "exercise": "Replay a rightward hand movement and check that the virtual hand moves right.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "SERL",
+    "slug": "serl",
+    "type": "Learning framework",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/rail-berkeley/serl",
+    "href": "/physical-ai/serl",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Learn how human corrections can guide reinforcement learning. Separate operator interventions from autonomous actions in a log.",
+    "exercise": "Compare intervention counts across repeated simulated trials.",
+    "check": "Save the configuration and compare against a simple baseline on the same unseen trials."
+  },
+  {
+    "name": "Jetson Inference",
+    "slug": "jetson-inference",
+    "type": "Edge AI",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Jetson",
+      "Embedded board"
+    ],
+    "source": "https://github.com/dusty-nv/jetson-inference",
+    "href": "/software/dusty-nv--jetson-inference",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Run camera inference examples on Jetson. Begin with a saved frame before opening a live stream.",
+    "exercise": "Measure capture and inference time separately to locate delay.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "Picamera2",
+    "slug": "picamera2",
+    "type": "Edge AI",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Raspberry Pi",
+      "Camera",
+      "Embedded board"
+    ],
+    "source": "https://github.com/raspberrypi/picamera2",
+    "href": "/projects/raspberrypi--picamera2",
+    "license": "BSD-2-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Capture a frame from a Raspberry Pi camera in Python. Check the requested format against the returned array.",
+    "exercise": "Use a red object to detect swapped color channels.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "rpicam-apps",
+    "slug": "rpicam-apps",
+    "type": "Edge AI",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Raspberry Pi",
+      "Camera",
+      "Embedded board"
+    ],
+    "source": "https://github.com/raspberrypi/rpicam-apps",
+    "href": "/projects/raspberrypi--rpicam-apps",
+    "license": "BSD-2-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Check a Raspberry Pi camera from the command line before writing a controller. Save a still and inspect its orientation.",
+    "exercise": "Repeat after reboot and confirm the same camera is selected.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "LiteRT for Microcontrollers",
+    "slug": "tflite-micro",
+    "type": "Edge AI",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Embedded board"
+    ],
+    "source": "https://github.com/tensorflow/tflite-micro",
+    "href": "/physical-ai/tflite-micro",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Run a small model on a microcontroller. Check which operations and memory buffers the example uses.",
+    "exercise": "Compare a fixed test input on the board and desktop before using live sensor data.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "ESP-DL",
+    "slug": "esp-dl",
+    "type": "Edge AI",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "ESP32",
+      "ESP32-S3",
+      "Embedded board"
+    ],
+    "source": "https://github.com/espressif/esp-dl",
+    "href": "/projects/espressif--esp-dl",
+    "license": "MIT code, check each model separately",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Deploy a neural network on a supported Espressif chip. Match model conversion settings to the chip target.",
+    "exercise": "Compare quantized outputs to a saved reference on a handful of difficult inputs.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "ESP-WHO",
+    "slug": "esp-who",
+    "type": "Edge AI",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "ESP32",
+      "ESP32-S3",
+      "Camera",
+      "Embedded board"
+    ],
+    "source": "https://github.com/espressif/esp-who",
+    "href": "/projects/espressif--esp-who",
+    "license": "Espressif MIT restricted to Espressif products",
+    "openness": [
+      "Source-available"
+    ],
+    "summary": "Try face detection on supported Espressif hardware. Check the board camera configuration before compiling.",
+    "exercise": "Use a blank scene to count false detections before linking a face to an action.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "DepthAI Core",
+    "slug": "depthai-core",
+    "type": "Edge AI",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "OAK",
+      "Camera",
+      "Embedded board"
+    ],
+    "source": "https://github.com/luxonis/depthai-core",
+    "href": "/physical-ai/depthai-core",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Build a vision pipeline for an OAK device. Identify which processing runs on the camera and which runs on the host.",
+    "exercise": "Match frame sequence numbers before combining depth and color.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "RealSense SDK",
+    "slug": "librealsense",
+    "type": "Sensor",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "RealSense",
+      "Camera"
+    ],
+    "source": "https://github.com/realsenseai/librealsense",
+    "href": "/physical-ai/librealsense",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Read depth and color from a supported camera. Check the depth scale before turning pixels into distances.",
+    "exercise": "Measure a flat target and compare its center with the edges.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "ROS image pipeline",
+    "slug": "image-pipeline",
+    "type": "Sensor",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Camera"
+    ],
+    "source": "https://github.com/ros-perception/image_pipeline",
+    "href": "/physical-ai/image-pipeline",
+    "license": "BSD-3-Clause and Apache-2.0 by file",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Calibrate and rectify robot camera images. Compare the raw view with the corrected stream.",
+    "exercise": "Check whether a straight edge near the frame border still bends.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "AprilTag",
+    "slug": "apriltag",
+    "type": "Sensor",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Camera"
+    ],
+    "source": "https://github.com/AprilRobotics/apriltag",
+    "href": "/physical-ai/apriltag",
+    "license": "BSD-2-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Use a printed marker to estimate position and orientation. Measure the actual tag size after printing.",
+    "exercise": "Keep the marker still and chart pose jitter as the viewing angle changes.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "OpenCV",
+    "slug": "opencv",
+    "type": "Sensor",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Camera"
+    ],
+    "source": "https://github.com/opencv/opencv",
+    "href": "/physical-ai/opencv",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Prototype a visual trigger from camera frames. Start with a colored object against a plain background.",
+    "exercise": "Record a second clip in shadow and count missed detections.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "ORB-SLAM3",
+    "slug": "orb-slam3",
+    "type": "Sensor",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Camera"
+    ],
+    "source": "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+    "href": "/physical-ai/orb-slam3",
+    "license": "GPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Estimate camera movement from visual features. Replay a supported recording before trying a live camera.",
+    "exercise": "Return to the starting view and inspect the trajectory for drift.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "RPLIDAR ROS",
+    "slug": "rplidar-ros",
+    "type": "Sensor",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "RPLIDAR",
+      "Range sensor"
+    ],
+    "source": "https://github.com/Slamtec/rplidar_ros",
+    "href": "/physical-ai/rplidar-ros",
+    "license": "BSD-2-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Publish a rotating laser scan to ROS. Check the frame name and orientation before making a map.",
+    "exercise": "Move one target across the front and verify the scan rotates in the expected direction.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "RPLIDAR SDK",
+    "slug": "rplidar-sdk",
+    "type": "Sensor",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "RPLIDAR",
+      "Range sensor"
+    ],
+    "source": "https://github.com/Slamtec/rplidar_sdk",
+    "href": "/physical-ai/rplidar-sdk",
+    "license": "BSD-2-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Read scan samples directly from a supported lidar. Inspect distance units and sample quality before filtering.",
+    "exercise": "Plot one revolution and mark invalid returns separately from clear space.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "Pololu VL53L1X",
+    "slug": "vl53l1x-arduino",
+    "type": "Sensor",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Arduino",
+      "VL53L1X",
+      "Range sensor"
+    ],
+    "source": "https://github.com/pololu/vl53l1x-arduino",
+    "href": "/physical-ai/vl53l1x-arduino",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Read a time-of-flight range sensor from Arduino. Compare two known distances before using a stop threshold.",
+    "exercise": "Unplug only with power off, then boot without the sensor and check for a safe timeout.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "Adafruit VL53L0X",
+    "slug": "adafruit-vl53l0x",
+    "type": "Sensor",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Arduino",
+      "VL53L0X",
+      "Range sensor"
+    ],
+    "source": "https://github.com/adafruit/Adafruit_VL53L0X",
+    "href": "/software/adafruit--adafruit_vl53l0x",
+    "license": "MIT per README",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Measure distance over a short optical path. Inspect the range status alongside each reading.",
+    "exercise": "Compare a dark target and a bright one at the same distance.",
+    "check": "Log a known reference and a missing reading. Make sure the controller distinguishes them."
+  },
+  {
+    "name": "DYNAMIXEL SDK",
+    "slug": "dynamixelsdk",
+    "type": "Actuator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "DYNAMIXEL",
+      "Motor driver",
+      "TurtleBot3",
+      "ALOHA",
+      "Koch"
+    ],
+    "source": "https://github.com/ROBOTIS-GIT/DynamixelSDK",
+    "href": "/physical-ai/dynamixelsdk",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Communicate with a smart servo over its bus. Match the protocol and control table to the exact motor.",
+    "exercise": "Read one ID and present position with torque disabled before attempting a write.",
+    "check": "Verify voltage, current limits and connector polarity from the exact part documentation. Keep a physical disconnect within reach."
+  },
+  {
+    "name": "SimpleFOC",
+    "slug": "arduino-foc",
+    "type": "Actuator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Arduino",
+      "Motor driver"
+    ],
+    "source": "https://github.com/simplefoc/Arduino-FOC",
+    "href": "/physical-ai/arduino-foc",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Learn how rotor position informs brushless motor control. Check sensor direction with the power stage disabled.",
+    "exercise": "Plot a slow manual rotation with motor power isolated and inspect angle wraparound.",
+    "check": "Verify voltage, current limits and connector polarity from the exact part documentation. Keep a physical disconnect within reach."
+  },
+  {
+    "name": "ODrive firmware",
+    "slug": "odrive",
+    "type": "Actuator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "ODrive",
+      "Motor driver"
+    ],
+    "source": "https://github.com/odriverobotics/ODrive",
+    "href": "/physical-ai/odrive",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Read the public motor-control firmware and identify which board generation it supports. Check encoder settings before power-up.",
+    "exercise": "Compare the configured encoder counts to one measured turn with the drive disabled.",
+    "check": "Verify voltage, current limits and connector polarity from the exact part documentation. Keep a physical disconnect within reach."
+  },
+  {
+    "name": "VESC firmware",
+    "slug": "bldc",
+    "type": "Actuator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "VESC",
+      "Motor driver"
+    ],
+    "source": "https://github.com/vedderb/bldc",
+    "href": "/physical-ai/bldc",
+    "license": "GPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore electric motor control through the VESC firmware. Trace where the controller applies current limits.",
+    "exercise": "Check that a lost command has a defined timeout before connecting a load.",
+    "check": "Verify voltage, current limits and connector polarity from the exact part documentation. Keep a physical disconnect within reach."
+  },
+  {
+    "name": "Adafruit PWM Servo Driver",
+    "slug": "adafruit-pwm-servo-driver-library",
+    "type": "Actuator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Arduino",
+      "Motor driver"
+    ],
+    "source": "https://github.com/adafruit/Adafruit-PWM-Servo-Driver-Library",
+    "href": "/software/adafruit--adafruit-pwm-servo-driver-library",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Control multiple servo signal channels from one board. Separate signal timing from servo power requirements.",
+    "exercise": "Use a scope or logic analyzer to check a single pulse train before attaching a servo.",
+    "check": "Verify voltage, current limits and connector polarity from the exact part documentation. Keep a physical disconnect within reach."
+  },
+  {
+    "name": "Arduino Servo",
+    "slug": "servo",
+    "type": "Actuator",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Arduino",
+      "Motor driver"
+    ],
+    "source": "https://github.com/arduino-libraries/Servo",
+    "href": "/physical-ai/servo",
+    "license": "LGPL-2.1",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Generate servo pulses from a supported Arduino board. Check timer conflicts before adding other peripherals.",
+    "exercise": "Verify the neutral pulse without a horn attached and stay inside the servo datasheet limits.",
+    "check": "Verify voltage, current limits and connector polarity from the exact part documentation. Keep a physical disconnect within reach."
+  },
+  {
+    "name": "ROS 2",
+    "slug": "ros2",
+    "type": "Control",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Onboard computer"
+    ],
+    "source": "https://github.com/ros2/ros2",
+    "href": "/physical-ai/ros2",
+    "license": "Unknown",
+    "openness": [
+      "Unknown"
+    ],
+    "summary": "Connect robot programs using named message streams. Run a publisher and subscriber before adding hardware.",
+    "exercise": "List message types at both ends when a visible topic delivers no data.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "ros2_control",
+    "slug": "ros2-control",
+    "type": "Control",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Onboard computer"
+    ],
+    "source": "https://github.com/ros-controls/ros2_control",
+    "href": "/physical-ai/ros2-control",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Separate controller logic from the physical driver. Test joint commands with mock hardware first.",
+    "exercise": "Compare requested and reported joint names to catch a missing interface.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "MoveIt 2",
+    "slug": "moveit2",
+    "type": "Control",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Onboard computer"
+    ],
+    "source": "https://github.com/moveit/moveit2",
+    "href": "/physical-ai/moveit2",
+    "license": "BSD-3-Clause",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Plan arm motion around obstacles. Add the table to the planning scene before requesting a grasp.",
+    "exercise": "Inspect the entire planned path for elbow collisions, including the return trip.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Nav2",
+    "slug": "navigation2",
+    "type": "Control",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Onboard computer"
+    ],
+    "source": "https://github.com/ros-navigation/navigation2",
+    "href": "/physical-ai/navigation2",
+    "license": "Apache-2.0, BSD-3-Clause and LGPL-2.1+ by package",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Plan a route for a mobile robot from a map and sensor data. Inspect the footprint used for collision checking.",
+    "exercise": "Test a narrow simulated doorway with the full body width included.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "SLAM Toolbox",
+    "slug": "slam-toolbox",
+    "type": "Control",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Onboard computer"
+    ],
+    "source": "https://github.com/SteveMacenski/slam_toolbox",
+    "href": "/physical-ai/slam-toolbox",
+    "license": "LGPL-2.1",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Build a map from laser scans while estimating robot position. Start with a short recorded loop.",
+    "exercise": "Look for doubled walls where the route rejoins the starting point.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "robot_localization",
+    "slug": "robot-localization",
+    "type": "Control",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Onboard computer"
+    ],
+    "source": "https://github.com/cra-ros-pkg/robot_localization",
+    "href": "/physical-ai/robot-localization",
+    "license": "BSD variants by file",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Combine wheel and motion sensor readings into one position estimate. Check frames and units before fusion.",
+    "exercise": "Replay a stationary segment and inspect reported velocity for bias.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "micro-ROS for Arduino",
+    "slug": "micro-ros-arduino",
+    "type": "Control",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Arduino",
+      "Onboard computer"
+    ],
+    "source": "https://github.com/micro-ROS/micro_ros_arduino",
+    "href": "/physical-ai/micro-ros-arduino",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Link an embedded controller to ROS through an agent. Publish a counter before transmitting sensor readings.",
+    "exercise": "Restart the agent with motor power off and verify that stale commands are discarded.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "OpenSCAD",
+    "slug": "openscad",
+    "type": "Design",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/openscad/openscad",
+    "href": "/projects/openscad--openscad",
+    "license": "GPL-2.0 with exception",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Describe a printable bracket with dimensions in code. Make hole spacing a parameter you can change from chat.",
+    "exercise": "Print a narrow strip containing only the mounting holes to test fit.",
+    "check": "Compare a dimension in the export with the original drawing. Keep the editable source with the reviewed revision."
+  },
+  {
+    "name": "CadQuery",
+    "slug": "cadquery",
+    "type": "Design",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/CadQuery/cadquery",
+    "href": "/projects/cadquery--cadquery",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Generate a solid enclosure in Python. Start with the board outline and a clearance volume for connectors.",
+    "exercise": "Export a section through the USB port to check the plug body fits.",
+    "check": "Compare a dimension in the export with the original drawing. Keep the editable source with the reviewed revision."
+  },
+  {
+    "name": "build123d",
+    "slug": "build123d",
+    "type": "Design",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/build123d/build123d",
+    "href": "/projects/build123d--build123d",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Construct mechanical parts from Python sketches and operations. Define a shared origin for the board and lid.",
+    "exercise": "Change the wall thickness and check that screw centers stay fixed.",
+    "check": "Compare a dimension in the export with the original drawing. Keep the editable source with the reviewed revision."
+  },
+  {
+    "name": "KiCad",
+    "slug": "kicad-source-mirror",
+    "type": "Design",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/KiCad/kicad-source-mirror",
+    "href": "/software/kicad--kicad-source-mirror",
+    "license": "GPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Turn a checked wiring diagram into a schematic and circuit board. Assign footprints from manufacturer drawings.",
+    "exercise": "Print the layout at actual size and place connectors on the paper before fabrication.",
+    "check": "Compare a dimension in the export with the original drawing. Keep the editable source with the reviewed revision."
+  },
+  {
+    "name": "FreeCAD",
+    "slug": "freecad",
+    "type": "Design",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/FreeCAD/FreeCAD",
+    "href": "/physical-ai/freecad",
+    "license": "LGPL-2.1",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Design an editable robot body using constrained sketches. Define mounting points before shaping the shell.",
+    "exercise": "Change the motor diameter and see which constraints break.",
+    "check": "Compare a dimension in the export with the original drawing. Keep the editable source with the reviewed revision."
+  },
+  {
+    "name": "PrusaSlicer",
+    "slug": "prusaslicer",
+    "type": "Manufacturing",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "3D printer"
+    ],
+    "source": "https://github.com/prusa3d/PrusaSlicer",
+    "href": "/projects/prusa3d--prusaslicer",
+    "license": "AGPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Prepare a bracket for printing. Examine the layers around a horizontal bolt hole before exporting machine instructions.",
+    "exercise": "Rotate the part and compare support trapped inside the hole.",
+    "check": "Check the machine profile and preview the toolpath. Stop if the travel extends beyond the work area."
+  },
+  {
+    "name": "Bambu Studio",
+    "slug": "bambustudio",
+    "type": "Manufacturing",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "3D printer"
+    ],
+    "source": "https://github.com/bambulab/BambuStudio",
+    "href": "/projects/bambulab--bambustudio",
+    "license": "AGPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Arrange printed robot parts on a build plate. Select the exact printer and nozzle before previewing.",
+    "exercise": "Scrub through the first layers to find thin tabs with little bed contact.",
+    "check": "Check the machine profile and preview the toolpath. Stop if the travel extends beyond the work area."
+  },
+  {
+    "name": "OrcaSlicer",
+    "slug": "orcaslicer",
+    "type": "Manufacturing",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "3D printer"
+    ],
+    "source": "https://github.com/OrcaSlicer/OrcaSlicer",
+    "href": "/projects/orcaslicer--orcaslicer",
+    "license": "AGPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Tune a print profile for a mechanical fit. Use a small calibration piece before slicing a full chassis.",
+    "exercise": "Change one clearance at a time and label each test piece.",
+    "check": "Check the machine profile and preview the toolpath. Stop if the travel extends beyond the work area."
+  },
+  {
+    "name": "Klipper",
+    "slug": "klipper",
+    "type": "Manufacturing",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "3D printer"
+    ],
+    "source": "https://github.com/Klipper3d/klipper",
+    "href": "/projects/klipper3d--klipper",
+    "license": "GPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study how a host and printer controller coordinate movement. Check the configuration for your exact board.",
+    "exercise": "Verify endstop states without motion before running a homing sequence.",
+    "check": "Check the machine profile and preview the toolpath. Stop if the travel extends beyond the work area."
+  },
+  {
+    "name": "Marlin",
+    "slug": "marlin",
+    "type": "Manufacturing",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "3D printer"
+    ],
+    "source": "https://github.com/MarlinFirmware/Marlin",
+    "href": "/projects/marlinfirmware--marlin",
+    "license": "GPL-3.0",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Configure printer firmware for a specific controller and machine. Compare pin mappings to the board schematic.",
+    "exercise": "Check room-temperature readings before enabling heaters and keep thermal protection enabled.",
+    "check": "Check the machine profile and preview the toolpath. Stop if the travel extends beyond the work area."
+  },
+  {
+    "name": "Jetson Orin Nano Super Developer Kit",
+    "slug": "jetson",
+    "type": "Edge AI",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Jetson",
+      "Embedded board"
+    ],
+    "source": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+    "href": "/products/nvidia-jetson-orin-nano-super-developer-kit",
+    "license": "Proprietary hardware",
+    "openness": [
+      "Proprietary"
+    ],
+    "summary": "Plan onboard vision processing for a robot. List camera, storage and power connections before designing a mount.",
+    "exercise": "Measure end-to-end delay with a recorded clip before assigning a motor deadline.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "SmolVLA",
+    "slug": "smolvla-base",
+    "type": "Robot model",
+    "difficulty": "Advanced",
+    "hardware": [
+      "GPU"
+    ],
+    "source": "https://huggingface.co/lerobot/smolvla_base",
+    "href": "/physical-ai/smolvla-base",
+    "license": "Apache-2.0 weights",
+    "openness": [
+      "Open weights"
+    ],
+    "summary": "Inspect a compact vision-language-action checkpoint for LeRobot. Match the camera keys and state vector to a sample episode.",
+    "exercise": "Replay the same frame with two instructions and compare the requested movement offline.",
+    "check": "Save the observation, requested action and units together. Reject any output that does not match the robot’s control interface."
+  },
+  {
+    "name": "Push-T demonstrations",
+    "slug": "pusht",
+    "type": "Dataset",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://huggingface.co/datasets/lerobot/pusht",
+    "href": "/physical-ai/pusht",
+    "license": "MIT code, dataset terms vary or unknown",
+    "openness": [
+      "Open data"
+    ],
+    "summary": "Study recorded pushes of a T-shaped block. Compare the path of the pusher to the orientation of the block.",
+    "exercise": "Mark first contact and plot how far the block moves after the pusher stops.",
+    "check": "Inspect one complete episode from start to finish. Keep test episodes separate from training examples."
+  },
+  {
+    "name": "ALOHA cube transfer data",
+    "slug": "aloha-sim-transfer-cube-human",
+    "type": "Dataset",
+    "difficulty": "Beginner",
+    "hardware": [
+      "ALOHA simulation",
+      "Workstation"
+    ],
+    "source": "https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_human",
+    "href": "/physical-ai/aloha-sim-transfer-cube-human",
+    "license": "MIT code, dataset terms vary or unknown",
+    "openness": [
+      "Open data"
+    ],
+    "summary": "Inspect human demonstrations of a simulated two-arm handoff. Track which gripper holds the cube at each step.",
+    "exercise": "Find the frame where both grippers touch the cube and compare it across trials.",
+    "check": "Inspect one complete episode from start to finish. Keep test episodes separate from training examples."
+  },
+  {
+    "name": "ALOHA insertion data",
+    "slug": "aloha-sim-insertion-human",
+    "type": "Dataset",
+    "difficulty": "Beginner",
+    "hardware": [
+      "ALOHA simulation",
+      "Workstation"
+    ],
+    "source": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human",
+    "href": "/physical-ai/aloha-sim-insertion-human",
+    "license": "MIT code, dataset terms vary or unknown",
+    "openness": [
+      "Open data"
+    ],
+    "summary": "Explore simulated two-arm insertion demonstrations. Separate approach, alignment and contact in the recording.",
+    "exercise": "Compare the final approach direction across episodes before averaging actions.",
+    "check": "Inspect one complete episode from start to finish. Keep test episodes separate from training examples."
+  },
+  {
+    "name": "LeKiwi",
+    "slug": "lekiwi",
+    "type": "Mobile robot",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "LeKiwi",
+      "Raspberry Pi",
+      "Raspberry Pi 5",
+      "SO-101",
+      "Camera"
+    ],
+    "source": "https://github.com/SIGRobotics-UIUC/LeKiwi",
+    "href": "/physical-ai/lekiwi",
+    "license": "Apache-2.0 repository designs, external CAD terms unknown",
+    "openness": [
+      "Open hardware"
+    ],
+    "summary": "Match the printed mobile base to its simulation description before adding a manipulator.",
+    "exercise": "Mark wheel directions on a paper plan and test each direction with the base lifted.",
+    "check": "Include a lost-command trial. Verify zero requested speed before lowering the wheels."
+  },
+  {
+    "name": "XLeRobot",
+    "slug": "xlerobot",
+    "type": "Mobile robot",
+    "difficulty": "Advanced",
+    "hardware": [
+      "XLeRobot",
+      "SO-101",
+      "SO-100"
+    ],
+    "source": "https://github.com/Vector-Wangel/XLeRobot",
+    "href": "/physical-ai/xlerobot",
+    "license": "Apache-2.0 repository files, check external parts separately",
+    "openness": [
+      "Open hardware",
+      "Open software"
+    ],
+    "summary": "Plan a dual-arm mobile build from printed parts. Compare the frame revision with the assembly tutorial.",
+    "exercise": "Draw both reach envelopes and mark the region where the grippers could collide.",
+    "check": "Include a lost-command trial. Verify zero requested speed before lowering the wheels."
+  },
+  {
+    "name": "Berkeley Humanoid Lite",
+    "slug": "berkeley-humanoid-lite",
+    "type": "Humanoid",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Berkeley Humanoid Lite",
+      "3D printer"
+    ],
+    "source": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
+    "href": "/physical-ai/berkeley-humanoid-lite",
+    "license": "MIT code, CC BY-SA 4.0 repository assets",
+    "openness": [
+      "Open hardware",
+      "Open software"
+    ],
+    "summary": "Study a printable humanoid mechanism using its released CAD and simulation files. Start with one actuator assembly.",
+    "exercise": "Measure the printed bearing seat before making a complete set of leg parts.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Open Duck Mini",
+    "slug": "open-duck-mini",
+    "type": "Biped",
+    "difficulty": "Advanced",
+    "hardware": [
+      "Open Duck Mini",
+      "Raspberry Pi"
+    ],
+    "source": "https://github.com/apirrone/Open_Duck_Mini",
+    "href": "/products/open-duck-mini",
+    "license": "Apache-2.0 repository, external CAD terms unknown",
+    "openness": [
+      "Open software",
+      "Published designs"
+    ],
+    "summary": "Follow a compact biped from its body design to deployment on a Raspberry Pi Zero 2 W.",
+    "exercise": "Compare the assembled leg to the exact model used for policy training.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "HopeJR",
+    "slug": "hopejr",
+    "type": "Humanoid",
+    "difficulty": "Advanced",
+    "hardware": [
+      "HopeJR",
+      "3D printer"
+    ],
+    "source": "https://github.com/TheRobotStudio/HOPEJr",
+    "href": "/physical-ai/hopejr",
+    "license": "Public design files, reuse license unknown",
+    "openness": [
+      "Published designs",
+      "Unknown"
+    ],
+    "summary": "Explore a humanoid with dexterous hands. Open the robot description and trace one finger joint to the palm.",
+    "exercise": "Check the closed-hand envelope before adding a grasped object to the simulation.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Universal Manipulation Interface (UMI)",
+    "slug": "universal-manipulation-interface-umi",
+    "type": "Teleoperation",
+    "difficulty": "Advanced",
+    "hardware": [
+      "UMI",
+      "Camera"
+    ],
+    "source": "https://github.com/real-stanford/universal_manipulation_interface",
+    "href": "/physical-ai/universal-manipulation-interface-umi",
+    "license": "MIT repository, external hardware terms unknown",
+    "openness": [
+      "Open software",
+      "Published designs"
+    ],
+    "summary": "Record manipulation with a handheld gripper before a robot enters the scene. Inspect the camera view during a grasp.",
+    "exercise": "Mark when the fingers close and compare it with the recorded gripper width.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "NVIDIA Cosmos Predict2",
+    "slug": "nvidia-cosmos-predict2",
+    "type": "World model",
+    "difficulty": "Advanced",
+    "hardware": [
+      "GPU"
+    ],
+    "source": "https://github.com/nvidia-cosmos/cosmos-predict2",
+    "href": "/physical-ai/nvidia-cosmos-predict2",
+    "license": "Apache-2.0 code, NVIDIA Open Model License weights",
+    "openness": [
+      "Open software",
+      "Open weights"
+    ],
+    "summary": "Explore predicted video of a physical scene. Use the output to propose test cases rather than certify motion.",
+    "exercise": "Compare a generated sequence with a real recording and mark implausible object contact.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "SolidCraft",
+    "slug": "solidcraft",
+    "type": "Design",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation",
+      "Raspberry Pi"
+    ],
+    "source": "https://github.com/tangency-labs/solidcraft",
+    "href": "/software/solidcraft",
+    "license": "MIT OR Apache-2.0 code, separate brand terms",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Design a parametric case around a board. Start with the Raspberry Pi enclosure example.",
+    "exercise": "Change one dimension and inspect the lid clearance.",
+    "check": "Compare a dimension in the export with the original drawing. Keep the editable source with the reviewed revision."
+  },
+  {
+    "name": "print3d",
+    "slug": "print3d",
+    "type": "Manufacturing",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "3D printer"
+    ],
+    "source": "https://github.com/mfranzon/print3d",
+    "href": "/projects/mfranzon--print3d",
+    "license": "MIT plugin, external asset terms vary",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Describe a bracket to an agent and inspect the resulting sliced project.",
+    "exercise": "Confirm the printer, nozzle and material before exporting.",
+    "check": "Check the machine profile and preview the toolpath. Stop if the travel extends beyond the work area."
+  },
+  {
+    "name": "KiCad MCP Server",
+    "slug": "kicad-mcp-server",
+    "type": "Design",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+    "href": "/projects/mixelpixx--kicad-mcp-server",
+    "license": "MIT server",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Use an AI assistant to inspect a circuit board. Start on a copy with a read-only request for connector names.",
+    "exercise": "Compare the answer to the schematic before accepting edits.",
+    "check": "Compare a dimension in the export with the original drawing. Keep the editable source with the reviewed revision."
+  },
+  {
+    "name": "OpenArm",
+    "slug": "openarm",
+    "type": "Arm",
+    "difficulty": "Advanced",
+    "hardware": [
+      "OpenArm",
+      "Servo arm"
+    ],
+    "source": "https://github.com/enactic/openarm",
+    "href": "/physical-ai/openarm",
+    "license": "CERN-OHL-S-2.0 hardware, Apache-2.0 control packages",
+    "openness": [
+      "Open hardware",
+      "Open software"
+    ],
+    "summary": "Explore a humanoid arm with separate mechanical, bus and simulation projects. Match the hardware generation first.",
+    "exercise": "Check each joint name against the control package for the same version.",
+    "check": "Check joint order, direction and travel with motor power isolated. A valid plan keeps every link clear of the table."
+  },
+  {
+    "name": "Koch v1.1",
+    "slug": "koch-v1-1",
+    "type": "Arm",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Koch",
+      "Servo arm",
+      "3D printer",
+      "DYNAMIXEL"
+    ],
+    "source": "https://github.com/jess-moss/koch-v1-1",
+    "href": "/physical-ai/koch-v1-1",
+    "license": "Apache-2.0 repository including printable parts",
+    "openness": [
+      "Open hardware"
+    ],
+    "summary": "Build a leader and follower pair from the matching printed arm files. Sort the brackets by assembly first.",
+    "exercise": "Dry-fit the shoulder screws and check that the joint can clear the screw heads.",
+    "check": "Check joint order, direction and travel with motor power isolated. A valid plan keeps every link clear of the table."
+  },
+  {
+    "name": "Crazyflie 2.1+",
+    "slug": "crazyflie-2-1",
+    "type": "Drone",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Crazyflie",
+      "Flight controller"
+    ],
+    "source": "https://www.bitcraze.io/products/crazyflie-2-1-plus/",
+    "href": "/physical-ai/crazyflie-2-1",
+    "license": "Vendor schematics published, hardware reuse terms unknown",
+    "openness": [
+      "Published designs"
+    ],
+    "summary": "Trace the expansion connector on a small quadcopter using the vendor diagrams. Keep the propellers off during bench work.",
+    "exercise": "Match deck orientation and power pins to the datasheet before fitting a sensor.",
+    "check": "Use simulation for failure tests. Remove propellers and verify disarm behavior before powered bench work."
+  },
+  {
+    "name": "Raspberry Pi 5",
+    "slug": "raspberry-pi-5",
+    "type": "Edge AI",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Raspberry Pi",
+      "Raspberry Pi 5"
+    ],
+    "source": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+    "href": "/products/raspberry-pi-5",
+    "license": "Proprietary board, software terms separate",
+    "openness": [
+      "Proprietary"
+    ],
+    "summary": "Plan a camera-equipped robot computer. Check the camera cable, supply and cooling space against the product brief.",
+    "exercise": "Capture a still before adding vision software.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "ESP32-S3-DevKitC-1",
+    "slug": "esp32-s3-devkitc-1",
+    "type": "Edge AI",
+    "difficulty": "Beginner",
+    "hardware": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html",
+    "href": "/products/espressif-esp32-s3-devkitc-1-n8r8",
+    "license": "Reference schematic, board reuse terms unknown",
+    "openness": [
+      "Published designs"
+    ],
+    "summary": "Read the module marking and map the available headers before assigning a sensor.",
+    "exercise": "Check reserved pins for your memory variant.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "XIAO ESP32S3 Sense",
+    "slug": "xiao-esp32s3-sense",
+    "type": "Edge AI",
+    "difficulty": "Beginner",
+    "hardware": [
+      "ESP32",
+      "ESP32-S3",
+      "Camera"
+    ],
+    "source": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+    "href": "/products/seeed-studio-xiao-esp32s3-sense",
+    "license": "Design resources published, hardware license unknown",
+    "openness": [
+      "Published designs"
+    ],
+    "summary": "Prototype a small camera node on a compact board. Identify the expansion connector first.",
+    "exercise": "Check camera orientation before printing a mount.",
+    "check": "Measure the slowest response as well as the average. Discard late readings instead of acting on an old frame."
+  },
+  {
+    "name": "Feetech STS3215",
+    "slug": "feetech-sts3215",
+    "type": "Actuator",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Feetech STS3215",
+      "SO-101",
+      "SO-100"
+    ],
+    "source": "https://github.com/TheRobotStudio/SO-ARM100#sourcing-parts",
+    "href": "/physical-ai/feetech-sts3215",
+    "license": "Hardware terms unknown, SO arm parts list is the reference",
+    "openness": [
+      "Unknown"
+    ],
+    "summary": "Select a bus servo by the exact part code in the arm bill of materials. Match the gear ratio and voltage to each joint.",
+    "exercise": "Label the servos while disconnected. Confirm the supply rating before connecting one at a time.",
+    "check": "Verify voltage, current limits and connector polarity from the exact part documentation. Keep a physical disconnect within reach."
+  },
+  {
+    "name": "PCBX",
+    "slug": "pcbx",
+    "type": "Design",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Workstation"
+    ],
+    "source": "https://pcbx.tools/capabilities.json",
+    "href": "/software/pcbx",
+    "license": "Hosted service, license unknown",
+    "openness": [
+      "Unknown"
+    ],
+    "summary": "Inspect robot PCB files and check the supported conversion formats.",
+    "exercise": "Compare the drill map and board outline before and after conversion.",
+    "check": "Compare a dimension in the export with the original drawing. Keep the editable source with the reviewed revision."
+  },
+  {
+    "name": "StackChan BSP",
+    "slug": "stackchan-bsp",
+    "type": "Control",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "StackChan",
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "source": "https://github.com/m5stack/StackChan-BSP",
+    "href": "/software/m5stack--stackchan-bsp",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Study the board support package for StackChan K151 before writing an Arduino behavior.",
+    "exercise": "Verify a display-only example before activating the base.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Microduck Emotions",
+    "slug": "microduck-emotions",
+    "type": "Control",
+    "difficulty": "Beginner",
+    "hardware": [
+      "Microduck"
+    ],
+    "source": "https://github.com/pollen-robotics/microduck_emotions",
+    "href": "/software/pollen-robotics--microduck_emotions",
+    "license": "Apache-2.0 repository",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Compare recorded gestures that pair movement and sound.",
+    "exercise": "Watch the previews and note the timing of the first motion.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Reachy Mini Conversation",
+    "slug": "reachy-mini-conversation",
+    "type": "Desktop robot",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Reachy Mini"
+    ],
+    "source": "https://github.com/pollen-robotics/reachy_mini_conversation_app",
+    "href": "/physical-ai/reachy-mini-conversation",
+    "license": "Apache-2.0 app, model and service terms separate",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Explore voice activity detection in a desktop conversation app. Review audio destinations before using a microphone.",
+    "exercise": "Use a consented recording to check when a pause ends a turn. Keep movement disabled during the audio test.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "Jetson.GPIO",
+    "slug": "jetson-gpio",
+    "type": "Control",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "Jetson"
+    ],
+    "source": "https://github.com/NVIDIA/jetson-gpio",
+    "href": "/physical-ai/jetson-gpio",
+    "license": "MIT",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Read a switch from a supported Jetson header. Check the board numbering mode and input voltage first.",
+    "exercise": "Log button transitions and look for duplicate events before attaching any output.",
+    "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  }
+]

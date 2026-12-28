@@ -26,6 +26,7 @@ export default function Page() {
         <a href="#automation">Automation</a>
         <a href="/catalog?topic=pcb">PCB tools</a>
         <a href="/catalog?topic=eda">EDA tools</a>
+        <a href="/physical-ai">Physical AI</a>
       </SectionNav>
       <Panel title="What can you do with PCBX?">
         <p>

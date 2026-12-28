@@ -1,0 +1,81 @@
+.pa {
+  padding-bottom: 56px;
+  overflow-wrap: anywhere;
+}
+.pa section[id] {
+  scroll-margin-top: 96px;
+}
+.pa p {
+  line-height: 1.6;
+}
+.pa .filter-bar {
+  margin: 20px 0;
+}
+.pa .filter-bar select {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  flex: 1 1 150px;
+}
+.pa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+.pa-grid article {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  gap: 10px;
+  border: 1px solid var(--surface-edge);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--tint), var(--panel) 65%);
+}
+.pa-grid small,
+.pa-foot {
+  font: 13px/1.55 var(--mono);
+  color: var(--dim);
+}
+.pa-grid small,
+.pa-foot a {
+  color: var(--green);
+}
+.pa-grid h3 {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 650;
+}
+.pa-grid h3 a {
+  color: inherit;
+}
+.pa-grid h3 a:hover,
+.pa-foot a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pa-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.pa .library-panel p {
+  max-width: 75ch;
+  margin: 12px 0;
+}
+.pa blockquote {
+  border-left: 3px solid var(--green);
+  padding: 12px 18px;
+  margin: 16px 0;
+  background: var(--tint);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .pa-grid article {
+    transition:
+      transform 0.18s,
+      border-color 0.18s;
+  }
+  .pa-grid article:hover {
+    transform: translateY(-3px);
+    border-color: var(--green);
+  }
+}

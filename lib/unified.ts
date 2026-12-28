@@ -1,3 +1,5 @@
+import physical from "@/data/physical-ai.json";
+import { guides } from "./physical-ai";
 import { wearables } from "./wearables";
 import { foreground } from "./sceneFor";
 import { date as articleDate } from "./blog";
@@ -97,7 +99,22 @@ function make(
   );
   return { href, name, summary, date, score, terms, image, ...f };
 }
+function physicalType(x: (typeof guides)[number]): keyof typeof types {
+  if (["crazyflie-2-1", "feetech-sts3215"].includes(x.slug)) return "hardware";
+  if (["Robot model", "Dataset", "World model"].includes(x.type)) return "research";
+  if (["Arm", "Humanoid"].includes(x.type) ||
+      ["lekiwi", "xlerobot", "stanfordquadruped", "linorobot2", "diffbot",
+       "universal-manipulation-interface-umi"].includes(x.slug)) return "project";
+  return "software";
+}
 const rows: Item[] = [
+  ...guides.map(x => ({
+    ...make(
+      physicalType(x), x.slug, x.name, x.summary, ["Physical AI", x.type],
+      "2026-12-27", 0, [], [x.difficulty, ...x.openness], [], [], [x.license],
+    ),
+    href: x.href,
+  })),
   make("software","solidcraft","SolidCraft","Design a parametric enclosure, adjust its dimensions and export it for CAD or 3D printing.",["CAD","3D Printing","Tools","MCP"],"2026-12-27",23226,[],["Tangency Labs Rust STEP 3MF solidcraft-cli"],[],[],["MIT","Apache-2.0"]),
   make("software","pcbx","PCBX","View and convert current and legacy PCB layouts and schematics in your browser.",["PCB","EDA","Tools","MCP"],"2026-12-27",0,[],["KiCad Altium Gerber EAGLE OrCAD Protel P-CAD converter"]),
   make("software","esphub","EspHub","Build and roll back ESP32 firmware over the air with an MCP server.",["ESP32","Tools","MCP"],"2026-12-27",0,[],[],["Espressif"],["ESP32"]),
@@ -203,6 +220,15 @@ const rows: Item[] = [
     href: "/blog/" + p.slug,
   })),
 ];
+for (const entry of physical) {
+  // The interactive Microduck hub already has a hardware record in the catalog.
+  const href = entry.href === "/microduck" ? "/products/pollen-robotics-microduck" : entry.href;
+  const row = rows.find(r => r.href === href);
+  if (row && !row.topic.includes("physical-ai")) {
+    row.topic.push("physical-ai");
+    row.terms += norm("Physical AI " + entry.name);
+  }
+}
 export const items = rows.sort((a, b) => b.score - a.score);
 const graph = new Map(items.map((x) => [x.href, new Set<string>()]));
 function connect(a: string, b: string) {

@@ -139,9 +139,11 @@ export function furtherReading(path: string) {
 }
 export const pageSize = 60;
 
+import {physicalPages} from "./physical-ai"
 import {catalogPages} from "./unified"
 export const pages = [
  ...catalogPages,
+ ...physicalPages,
  ...logPages,
   {
     name: "Daily five",

@@ -30,6 +30,7 @@ export function Connections({ href }: { href: string }) {
     <section className="wrap unified">
       <SectionHeading id="explore-catalog">Explore the catalog</SectionHeading>
       <div className="uLinks">
+        {x.topic.includes("physical-ai") && <a href="/physical-ai">Physical AI build guide</a>}
         {x.topic.includes("microduck") && (
           <a href="/microduck">Microduck playground</a>
         )}

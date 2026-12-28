@@ -62,6 +62,7 @@ export default function Explorer({
     <div className="wrap unified">
       <PageHero art="featured-collections" summary="Filter by chip, platform or project type to find hardware and the code that runs on it.">Unified catalog</PageHero>
       <SectionNav label="Catalog destinations">
+        <a href="/physical-ai">Physical AI</a>
         <a href="/showcase">Hardware studio</a>
         <a href="/collections">Collections</a>
         <a href="/microduck">Microduck in 3D</a>

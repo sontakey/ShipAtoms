@@ -81,6 +81,7 @@ export default function Wearables() {
   return (
     <>
       <SectionNav label="Wearable resources">
+        <a href="/physical-ai">Physical AI</a>
         <a href="#designs">Compare designs</a>
         <a href="#learn">Eight-step build path</a>
         <a href="#prompt">Copy a prompt</a>

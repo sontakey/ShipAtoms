@@ -36,6 +36,7 @@ export default function Page() {
         <a href="#automation">GUI, CLI or MCP</a>
         <a href="#limits">Check the model</a>
         <a href="#cad">Related CAD tools</a>
+        <a href="/physical-ai">Physical AI</a>
       </SectionNav>
       <Panel title="What makes a design parametric?">
         <p>

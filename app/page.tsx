@@ -1,3 +1,4 @@
+import { LearningCTA } from "@/components/LibraryKit";
 import { DailyTeaser } from "@/components/DailyTeaser";
 import { Scene } from "@/components/Scene";
 import { ShelfHeading } from "@/components/PageKit";
@@ -29,6 +30,9 @@ export default function Home() {
       <Schema path="/" />
       <Hero />
       <div className="wrap">
+        <LearningCTA href="/physical-ai" title="Build your first physical AI device" art="featured-robots">
+          Describe a robot in chat, design its circuit board and printed body, then teach it to move.
+        </LearningCTA>
         <section className="shelf" id="projects">
           <a href="/blueprint"><strong>Turn your idea into a hardware blueprint</strong> <Arrow /></a> ·{" "}<a href="/catalog">Explore the unified catalog</a> ·{" "}
           <a href="/microduck">Play with Microduck in 3D</a> ·{" "}
