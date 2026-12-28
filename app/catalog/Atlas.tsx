@@ -82,7 +82,7 @@ function MapFilter(
 
 // Reserve each island's projected silhouette and its measured caption.
 // Pack downwards only where the horizontal ranges actually overlap.
-function useTerrain(nodes: Node[], compact: boolean) {
+function useTerrain(nodes: Node[], compact: boolean, active: string) {
   const ref = useRef<HTMLDivElement>(null);
   const [metrics, set] = useState({ width: 0, labels: [] as number[][] });
   const key = JSON.stringify(nodes.map((n) => n.id));
@@ -108,21 +108,37 @@ function useTerrain(nodes: Node[], compact: boolean) {
     return () => observer.disconnect();
   }, [key, compact]);
   const w = metrics.width || (compact ? 350 : 820);
-  const boxes: { x: number; y: number; width: number; height: number }[] = [];
+  const boxes: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    offset: number;
+  }[] = [];
   const occupied: { x: number; r: number; end: number }[] = [];
   for (const [i, n] of nodes.entries()) {
     const [width, height] = metrics.labels[i] || [w * 0.2, 44];
     const x = (w * n.x) / 100;
     const scale = compact ? 1.66 : 1;
-    const r = Math.max(width / 2, w * scale * (n.kind === 0 ? 0.112 : 0.074));
-    const top = w * scale * (n.kind === 0 ? 0.112 : 0.077);
-    const offset = w * scale * (n.kind === 0 ? 0.098 : 0.066) + 7;
+    const r = Math.max(width / 2, w * scale * (n.kind === 0 ? 0.104 : 0.074));
+    // Include the tallest antenna and the full vertical float at the top edge.
+    const top = w * scale * (n.kind === 0 ? 0.125 : 0.077);
+    // Share the projected front edge between the caption and the path mask.
+    const front =
+      n.kind === 0
+        ? 0.091
+        : n.kind === 2
+          ? 0.05
+          : n.id === active
+            ? 0.059
+            : 0.044;
+    const offset = w * scale * front + 8;
     let center = top + (n.y * w) / 100 + 6;
     for (const other of occupied)
       if (Math.abs(other.x - x) < other.r + r + 7)
         center = Math.max(center, other.end + top + 13);
     const y = center + offset;
-    boxes.push({ x: x - width / 2, y, width, height });
+    boxes.push({ x: x - width / 2, y, width, height, offset });
     occupied.push({ x, r, end: y + height });
     n.y = center;
   }
@@ -256,7 +272,7 @@ export default function Atlas({
               ? [25, 75][i]
               : 50
           : entries.length === 4
-            ? [13, 37, 63, 87][i]
+            ? [16, 38.5, 61.5, 84][i]
             : entries.length === 3
               ? [20, 50, 80][i]
               : entries.length === 2
@@ -311,7 +327,7 @@ export default function Atlas({
       edges.push({ a, b: middle[i], lit: p === focused });
   });
   const active = focused?.href || "";
-  const terrain = useTerrain(nodes, compact);
+  const terrain = useTerrain(nodes, compact, active);
   const signature = JSON.stringify(nodes);
   const blocks = useMemo(
     () => landscape(JSON.parse(signature), compact, active),
@@ -492,7 +508,7 @@ export default function Atlas({
               </div>
             ))}
             <VoxelField blocks={blocks} paused={pause} />
-            {nodes.map((n) => {
+            {nodes.map((n, index) => {
               const list = [roots, middle, bottom][n.kind];
 
               return (
@@ -522,10 +538,11 @@ export default function Atlas({
                         ? list.length === 1 || (list.length === 3 && n.x === 50)
                           ? 74
                           : 45
-                        : Math.min(
-                            40,
-                            list.length === 3 ? 28 : 100 / list.length - 2,
-                          )) + "%",
+                        : list.length === 3
+                          ? 28
+                          : list.length === 4
+                            ? 21
+                            : 40) + "%",
                   }}
                   onClick={() =>
                     n.kind === 1
@@ -533,7 +550,11 @@ export default function Atlas({
                       : narrow(n.kind ? "device" : "topic", n.id)
                   }
                 >
-                  <span>
+                  <span
+                    style={{
+                      top: `calc(50% + ${terrain.boxes[index].offset}px)`,
+                    }}
+                  >
                     <FullName name={n.name} />
                     {n.count > 0 && <small>{n.count} builds</small>}
                   </span>

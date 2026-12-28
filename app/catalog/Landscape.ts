@@ -128,7 +128,7 @@ export function landscape(nodes: Landmark[], small: boolean, active: string) {
             cube(
               i * 0.69,
               0.54 + j * 0.69,
-              -0.8,
+              -0.3,
               j === 3 || Math.abs(i) === 2 || !j
                 ? ink
                 : i === 1 && j === 2

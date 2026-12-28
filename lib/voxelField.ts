@@ -54,7 +54,13 @@ export function mount(canvas: HTMLCanvasElement, blocks: Block[]) {
     camera.bottom = -camera.top;
     camera.updateProjectionMatrix();
     blocks.forEach(([x, y, z, s, tint, a = 0, b = 0], i) => {
-      const old = from[i];
+      // A changed anchor can belong to another island or a resized plot.
+      // Grow in place instead of flying through unrelated labels or edges.
+      const previous = from[i];
+      const old =
+        previous && previous[5] === a && previous[6] === b
+          ? previous
+          : undefined;
       const blend = (p: number, j: number) =>
         old && t < 1 ? p + ((old[j] as number) - p) * (1 - ease) : p;
       const center = ((a + b) / 2) * (aspect - 1);
