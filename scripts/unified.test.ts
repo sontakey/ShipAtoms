@@ -230,3 +230,25 @@ test("Voice filters, project routes and reviewed source revisions agree", () => 
   assert.equal(watcher.processing, "Configurable");
   assert.match(watcher.explanation, /transcription, chat and speech synthesis/);
 });
+
+import { deviceFilters, licenseFamily } from "../lib/voiceFilters";
+test("voice filters combine aliases without inferring chips for mixed families", () => {
+  for (const [alias, device] of [
+    ["AtomS3", "M5Stack AtomS3"],
+    ["AtomS3R", "M5Stack AtomS3R"],
+    ["M5StickS3", "M5Stack StickS3"],
+  ]) {
+    assert.deepEqual(deviceFilters([alias, device]), [device, "ESP32-S3"]);
+  }
+  assert.ok(deviceFilters(["XIAO ESP32S3 Sense"]).includes("ESP32-S3"));
+  assert.deepEqual(deviceFilters(["ESP32", "StackChan"]), [
+    "ESP32",
+    "StackChan",
+  ]);
+  for (const label of ["MIT", "MIT (README badge)", "MIT code"])
+    assert.equal(licenseFamily(label), "MIT");
+  assert.equal(
+    licenseFamily("MIT examples, restricted library and models"),
+    "Restricted or custom",
+  );
+});

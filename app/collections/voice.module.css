@@ -19,3 +19,47 @@
     transform: translateY(-2px);
   }
 }
+.collection :global(.section-nav) {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+main .collection :global(.section-nav) a {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.learn details {
+  border-bottom: 1px solid var(--line);
+}
+.learn summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 600;
+  color: var(--green);
+}
+.learn {
+  margin-bottom: 2.25rem;
+}
+.collection :is(details, section, h2) {
+  scroll-margin-top: 6rem;
+}
+.cards.cards {
+  align-items: stretch;
+}
+.collection .cards > section:has(> :global(.scene)) {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
+  isolation: isolate;
+}
+.collection .cards > section > :global(.scene-backdrop) {
+  mask-image: linear-gradient(125deg, transparent 34%, #0003 69%, #000a);
+}
+.cards > section > p:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.cards a:global(.btn) {
+  align-self: start;
+}

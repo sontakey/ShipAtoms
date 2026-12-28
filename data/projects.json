@@ -16392,5 +16392,4022 @@
    "Voice"
   ],
   "summary": "Run a Picovoice recipe that converts spoken commands directly into structured actions without producing a transcript."
+ },
+ {
+  "repo": "Syfyivan/douli-esp32",
+  "slug": "syfyivan--douli-esp32",
+  "name": "Douli",
+  "url": "https://github.com/Syfyivan/douli-esp32",
+  "stars": 203,
+  "license": "No license specified",
+  "pushed": "2026-12-14",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Interrupt a talking pet mid-sentence or ask it to correct a remembered preference."
+ },
+ {
+  "repo": "akdeb/OpenToys",
+  "slug": "akdeb--opentoys",
+  "name": "OpenToys",
+  "url": "https://github.com/akdeb/OpenToys",
+  "stars": 177,
+  "license": "MIT (README)",
+  "pushed": "2026-10-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a talking toy with a local alternative to ElatoAI's hosted voice pipeline."
+ },
+ {
+  "repo": "ruanrongman/IntelliConnect",
+  "slug": "ruanrongman--intelliconnect",
+  "name": "IntelliConnect",
+  "url": "https://github.com/ruanrongman/IntelliConnect",
+  "stars": 162,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-24",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Manage streaming conversations, device pairing and telemetry from one IoT backend."
+ },
+ {
+  "repo": "fabriciowth/cozmo-esp32",
+  "slug": "fabriciowth--cozmo-esp32",
+  "name": "Cozmo ESP32",
+  "url": "https://github.com/fabriciowth/cozmo-esp32",
+  "stars": 123,
+  "license": "MIT",
+  "pushed": "2026-10-28",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Coordinate an OLED robot face with a spoken exchange through a browser."
+ },
+ {
+  "repo": "zenhall/dazhi-ai",
+  "slug": "zenhall--dazhi-ai",
+  "name": "Dazhi AI",
+  "url": "https://github.com/zenhall/dazhi-ai",
+  "stars": 41,
+  "license": "MIT (README badge)",
+  "pushed": "2025-07-05",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Use an Arduino sketch to combine spoken questions and images without maintaining a relay server."
+ },
+ {
+  "repo": "andrisgauracs/whistle-esp32",
+  "slug": "andrisgauracs--whistle-esp32",
+  "name": "Whistle",
+  "url": "https://github.com/andrisgauracs/whistle-esp32",
+  "stars": 272,
+  "license": "Apache-2.0",
+  "pushed": "2026-10-21",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Turn a spoken color request into an LED change and inspect the transcript produced on the S3."
+ },
+ {
+  "repo": "tigerbryan/openclaw-xiaozhi",
+  "slug": "tigerbryan--openclaw-xiaozhi",
+  "name": "OpenClaw for XiaoZhi",
+  "url": "https://github.com/tigerbryan/openclaw-xiaozhi",
+  "stars": 27,
+  "license": "MIT (README)",
+  "pushed": "2026-02-08",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Route a XiaoZhi microphone to OpenClaw through an OpenAI-compatible bridge."
+ },
+ {
+  "repo": "Nachtfux/claude-pocket",
+  "slug": "nachtfux--claude-pocket",
+  "name": "Claude Pocket",
+  "url": "https://github.com/Nachtfux/claude-pocket",
+  "stars": 22,
+  "license": "MIT",
+  "pushed": "2026-11-23",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Press OK to ask Claude a question and hear the answer on a handheld keyboard."
+ },
+ {
+  "repo": "tangeai/xiaotai-esp32",
+  "slug": "tangeai--xiaotai-esp32",
+  "name": "Xiaotai",
+  "url": "https://github.com/tangeai/xiaotai-esp32",
+  "stars": 20,
+  "license": "MIT",
+  "pushed": "2026-12-11",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Switch a touchscreen companion between AI conversation, intercom and WeChat calls."
+ },
+ {
+  "repo": "coderzc/open-xiaoai-bridge",
+  "slug": "coderzc--open-xiaoai-bridge",
+  "name": "Open-XiaoAI Bridge",
+  "url": "https://github.com/coderzc/open-xiaoai-bridge",
+  "stars": 526,
+  "license": "MIT",
+  "pushed": "2026-12-26",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Connect a Xiaomi speaker to an external agent through a configurable voice gateway."
+ },
+ {
+  "repo": "earlephilhower/ESP8266SAM",
+  "slug": "earlephilhower--esp8266sam",
+  "name": "ESP8266SAM",
+  "url": "https://github.com/earlephilhower/ESP8266SAM",
+  "stars": 357,
+  "license": "Unclear SAM rights",
+  "pushed": "2026-12-24",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Generate synthetic speech through a DAC or direct speaker output on a small board."
+ },
+ {
+  "repo": "RealCorebb/bbTalkie",
+  "slug": "realcorebb--bbtalkie",
+  "name": "bbTalkie",
+  "url": "https://github.com/RealCorebb/bbTalkie",
+  "stars": 345,
+  "license": "MIT",
+  "pushed": "2026-04-13",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Explore how a miniature intercom uses speech activity and keywords for hands-free operation."
+ },
+ {
+  "repo": "ArminJo/Talkie",
+  "slug": "arminjo--talkie",
+  "name": "Talkie",
+  "url": "https://github.com/ArminJo/Talkie",
+  "stars": 279,
+  "license": "GPL-3.0",
+  "pushed": "2026-06-22",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Play compact synthesized phrases from an Arduino speech vocabulary."
+ },
+ {
+  "repo": "sunsky007007-tech/sky-memo",
+  "slug": "sunsky007007-tech--sky-memo",
+  "name": "SKY Memo",
+  "url": "https://github.com/sunsky007007-tech/sky-memo",
+  "stars": 274,
+  "license": "MIT",
+  "pushed": "2026-12-03",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Record a pocket note with the BOOT button and follow its transcription and categorization."
+ },
+ {
+  "repo": "LuwuDynamics/rig_omni",
+  "slug": "luwudynamics--rig_omni",
+  "name": "RIG-Omni",
+  "url": "https://github.com/LuwuDynamics/rig_omni",
+  "stars": 191,
+  "license": "Apache-2.0 (README)",
+  "pushed": "2026-10-01",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine animated robot movements with a wake phrase and interruptible audio capture."
+ },
+ {
+  "repo": "bryant24hao/ClawPuter",
+  "slug": "bryant24hao--clawputer",
+  "name": "ClawPuter",
+  "url": "https://github.com/bryant24hao/ClawPuter",
+  "stars": 161,
+  "license": "MIT",
+  "pushed": "2026-03-19",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Speak to a pixel-art companion using the Fn key on the Cardputer."
+ },
+ {
+  "repo": "Lee-Stone/esp32s3-lvgl-terminal",
+  "slug": "lee-stone--esp32s3-lvgl-terminal",
+  "name": "LVGL Voice Terminal",
+  "url": "https://github.com/Lee-Stone/esp32s3-lvgl-terminal",
+  "stars": 145,
+  "license": "MIT",
+  "pushed": "2026-11-22",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Switch a touchscreen terminal from its serial console and weather screen to XiaoZhi chat."
+ },
+ {
+  "repo": "xinnan-tech/voiceprint-api",
+  "slug": "xinnan-tech--voiceprint-api",
+  "name": "3D-Speaker Voiceprint API",
+  "url": "https://github.com/xinnan-tech/voiceprint-api",
+  "stars": 134,
+  "license": "Apache-2.0",
+  "pushed": "2025-07-16",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Register or remove speaker profiles and match incoming speech for a XiaoZhi server."
+ },
+ {
+  "repo": "ubopod/ubo_app",
+  "slug": "ubopod--ubo_app",
+  "name": "Ubo App",
+  "url": "https://github.com/ubopod/ubo_app",
+  "stars": 95,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-25",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Add voice controls to a Pi kiosk and compare local recognizers with cloud services."
+ },
+ {
+  "repo": "alkhimey/esp32-flite",
+  "slug": "alkhimey--esp32-flite",
+  "name": "Flite for ESP32",
+  "url": "https://github.com/alkhimey/esp32-flite",
+  "stars": 79,
+  "license": "No license specified",
+  "pushed": "2021-05-08",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Try a compact port of the Flite synthesizer to add spoken prompts to firmware."
+ },
+ {
+  "repo": "Tsixom0/Tsixom-Watch-Buddy-for-waveshare-esp32-s3-2.06-touch-amoled",
+  "slug": "tsixom0--tsixom-watch-buddy-for-waveshare-esp32-s3-2.06-touch-amoled",
+  "name": "Tsixom Watch Buddy",
+  "url": "https://github.com/Tsixom0/Tsixom-Watch-Buddy-for-waveshare-esp32-s3-2.06-touch-amoled",
+  "stars": 71,
+  "license": "No license specified",
+  "pushed": "2026-06-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine a spoken assistant with a custom watch display and power management."
+ },
+ {
+  "repo": "beasaltfish/bot-reborn",
+  "slug": "beasaltfish--bot-reborn",
+  "name": "Bot Reborn",
+  "url": "https://github.com/beasaltfish/bot-reborn",
+  "stars": 67,
+  "license": "MIT",
+  "pushed": "2026-12-01",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Reuse a phone as the face of a robot with a separate motion controller."
+ },
+ {
+  "repo": "moyu929/xiaozhi-zhiban",
+  "slug": "moyu929--xiaozhi-zhiban",
+  "name": "XiaoZhi for Zhiban",
+  "url": "https://github.com/moyu929/xiaozhi-zhiban",
+  "stars": 65,
+  "license": "MIT",
+  "pushed": "2026-10-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Repurpose a GS705B educational robot as a speaking XiaoZhi terminal."
+ },
+ {
+  "repo": "summer-exe/deskbot",
+  "slug": "summer-exe--deskbot",
+  "name": "Deskbot",
+  "url": "https://github.com/summer-exe/deskbot",
+  "stars": 58,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Customize a desk robot's wake name, spoken personality and animated face."
+ },
+ {
+  "repo": "QuecPython/solution-xiaozhiAI",
+  "slug": "quecpython--solution-xiaozhiai",
+  "name": "QuecPython XiaoZhi",
+  "url": "https://github.com/QuecPython/solution-xiaozhiAI",
+  "stars": 54,
+  "license": "Apache (README, version unspecified)",
+  "pushed": "2026-01-08",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Try barge-in and keyword activation on a cellular QuecPython board."
+ },
+ {
+  "repo": "HBConline/xiaochen-voice",
+  "slug": "hbconline--xiaochen-voice",
+  "name": "Xiaochen Voice",
+  "url": "https://github.com/HBConline/xiaochen-voice",
+  "stars": 50,
+  "license": "No license specified",
+  "pushed": "2026-11-20",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a home voice controller that separates wake detection from language inference."
+ },
+ {
+  "repo": "lokutor-ai/ito",
+  "slug": "lokutor-ai--ito",
+  "name": "Ito",
+  "url": "https://github.com/lokutor-ai/ito",
+  "stars": 46,
+  "license": "GPL-3.0",
+  "pushed": "2026-11-11",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Stream synthesized speech as a small microcontroller receives text."
+ },
+ {
+  "repo": "zhou19830318/xiaozhi_micropython",
+  "slug": "zhou19830318--xiaozhi_micropython",
+  "name": "MicroPython XiaoZhi",
+  "url": "https://github.com/zhou19830318/xiaozhi_micropython",
+  "stars": 41,
+  "license": "No license specified",
+  "pushed": "2025-04-19",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Compare speech recognition and voice adapters from a MicroPython client."
+ },
+ {
+  "repo": "bestxiangest/Intelligent-Guide-Cane",
+  "slug": "bestxiangest--intelligent-guide-cane",
+  "name": "Voice Guide Cane",
+  "url": "https://github.com/bestxiangest/Intelligent-Guide-Cane",
+  "stars": 39,
+  "license": "No license specified",
+  "pushed": "2026-04-30",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3",
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Study an experimental cane with camera input and spoken feedback. Do not rely on the prototype for navigation."
+ },
+ {
+  "repo": "qiujun8023/slate",
+  "slug": "qiujun8023--slate",
+  "name": "Slate",
+  "url": "https://github.com/qiujun8023/slate",
+  "stars": 39,
+  "license": "MIT",
+  "pushed": "2026-10-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Pair a spoken description with an image on a 400 by 300 e-paper display."
+ },
+ {
+  "repo": "justhalfbit/xiaozhi-thinksmart-client",
+  "slug": "justhalfbit--xiaozhi-thinksmart-client",
+  "name": "XiaoZhi for ThinkSmart View",
+  "url": "https://github.com/justhalfbit/xiaozhi-thinksmart-client",
+  "stars": 38,
+  "license": "MIT",
+  "pushed": "2026-11-07",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Give a Lenovo display a custom wake phrase, echo cancellation and a spoken interface."
+ },
+ {
+  "repo": "boskikak/Hexa-Voice-assistant",
+  "slug": "boskikak--hexa-voice-assistant",
+  "name": "Hexa Voice Assistant",
+  "url": "https://github.com/boskikak/Hexa-Voice-assistant",
+  "stars": 35,
+  "license": "No license specified",
+  "pushed": "2026-06-01",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine stereo playback, a configurable wake phrase and a low-resolution LED clock."
+ },
+ {
+  "repo": "Z-Teddy/Gimbal-AI-Assistant",
+  "slug": "z-teddy--gimbal-ai-assistant",
+  "name": "Gimbal AI Assistant",
+  "url": "https://github.com/Z-Teddy/Gimbal-AI-Assistant",
+  "stars": 34,
+  "license": "MIT",
+  "pushed": "2026-08-10",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Make a camera gimbal react to speech while tracking a subject."
+ },
+ {
+  "repo": "michaellee8/esp32-bluetooth-voice-agent",
+  "slug": "michaellee8--esp32-bluetooth-voice-agent",
+  "name": "Bluetooth Voice Agent",
+  "url": "https://github.com/michaellee8/esp32-bluetooth-voice-agent",
+  "stars": 34,
+  "license": "No license specified",
+  "pushed": "2026-07-13",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Experiment with a Bluetooth audio link to a full-duplex conversation service."
+ },
+ {
+  "repo": "norsizu/aura-lily",
+  "slug": "norsizu--aura-lily",
+  "name": "Aura Lily",
+  "url": "https://github.com/norsizu/aura-lily",
+  "stars": 33,
+  "license": "MIT",
+  "pushed": "2026-12-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Give a desktop companion a daily routine and a changing scene on a reflective display."
+ },
+ {
+  "repo": "Gitshaoxiang/xiaozhi-esp32-avatar",
+  "slug": "gitshaoxiang--xiaozhi-esp32-avatar",
+  "name": "XiaoZhi Avatar",
+  "url": "https://github.com/Gitshaoxiang/xiaozhi-esp32-avatar",
+  "stars": 32,
+  "license": "MIT",
+  "pushed": "2025-07-31",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Put an animated voice interface on a small AtomS3R with an audio base."
+ },
+ {
+  "repo": "hoorayman/xiaozhi-pi-mochi",
+  "slug": "hoorayman--xiaozhi-pi-mochi",
+  "name": "Pi Agent Mochi",
+  "url": "https://github.com/hoorayman/xiaozhi-pi-mochi",
+  "stars": 31,
+  "license": "No license specified",
+  "pushed": "2026-06-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Connect a XiaoZhi speaker to the pi-agent extension system through a dedicated backend."
+ },
+ {
+  "repo": "Unieggy/voice-controlled-ground-aerial-robot",
+  "slug": "unieggy--voice-controlled-ground-aerial-robot",
+  "name": "Voice-Controlled Vehicle",
+  "url": "https://github.com/Unieggy/voice-controlled-ground-aerial-robot",
+  "stars": 30,
+  "license": "No license specified",
+  "pushed": "2026-06-16",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Trace a spoken instruction from a microphone through a controller to a vehicle. Test with the wheels raised."
+ },
+ {
+  "repo": "eriktaveras/pana-companion",
+  "slug": "eriktaveras--pana-companion",
+  "name": "Pana Companion",
+  "url": "https://github.com/eriktaveras/pana-companion",
+  "stars": 30,
+  "license": "MIT",
+  "pushed": "2026-10-31",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Add an animated face and spoken responses to an agent on a round display."
+ },
+ {
+  "repo": "ivanxia1988/ai-phone-bridge",
+  "slug": "ivanxia1988--ai-phone-bridge",
+  "name": "AI Phone Bridge",
+  "url": "https://github.com/ivanxia1988/ai-phone-bridge",
+  "stars": 28,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Switch a physical audio bridge between Doubao and OpenAI realtime conversations."
+ },
+ {
+  "repo": "KiWi233333/esp-sr-model-tool",
+  "slug": "kiwi233333--esp-sr-model-tool",
+  "name": "ESP-SR Model Tool",
+  "url": "https://github.com/KiWi233333/esp-sr-model-tool",
+  "stars": 27,
+  "license": "Apache-2.0",
+  "pushed": "2025-05-03",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Prepare and flash a wake-word model for a supported Espressif speech project."
+ },
+ {
+  "repo": "styles01/hermes-watch",
+  "slug": "styles01--hermes-watch",
+  "name": "Hermes Watch",
+  "url": "https://github.com/styles01/hermes-watch",
+  "stars": 26,
+  "license": "AGPL-3.0",
+  "pushed": "2026-10-10",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Hold a button to talk to an agent and read the response on a round watch display."
+ },
+ {
+  "repo": "malonestar/AImy",
+  "slug": "malonestar--aimy",
+  "name": "AImy",
+  "url": "https://github.com/malonestar/AImy",
+  "stars": 24,
+  "license": "No license specified",
+  "pushed": "2026-02-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Give a Pi a camera and a voice for conversations without internet access."
+ },
+ {
+  "repo": "garavitgabriel/agent-charm",
+  "slug": "garavitgabriel--agent-charm",
+  "name": "Agent Charm",
+  "url": "https://github.com/garavitgabriel/agent-charm",
+  "stars": 22,
+  "license": "MIT",
+  "pushed": "2026-10-05",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Turn a spoken request into a short screen card and a two-sentence reply."
+ },
+ {
+  "repo": "cyberai8/cyberkit",
+  "slug": "cyberai8--cyberkit",
+  "name": "CyberVoc",
+  "url": "https://github.com/cyberai8/cyberkit",
+  "stars": 21,
+  "license": "MIT",
+  "pushed": "2026-09-30",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Study how a dedicated board profile ties microphone capture, wake detection and playback together."
+ },
+ {
+  "repo": "happychriss/edgeML_esp32_audio_sampling",
+  "slug": "happychriss--edgeml_esp32_audio_sampling",
+  "name": "Spoken Digit Recognition",
+  "url": "https://github.com/happychriss/edgeML_esp32_audio_sampling",
+  "stars": 20,
+  "license": "No license specified",
+  "pushed": "2021-02-19",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Follow a continuous stream of microphone samples through feature extraction to a prediction from zero to nine."
+ },
+ {
+  "repo": "heavenchenggong/stackchan-claude-bridge",
+  "slug": "heavenchenggong--stackchan-claude-bridge",
+  "name": "StackChan Claude Bridge",
+  "url": "https://github.com/heavenchenggong/stackchan-claude-bridge",
+  "stars": 17,
+  "license": "MIT",
+  "pushed": "2026-09-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Give a language model control of a robot’s gaze, expression and LED ring during a conversation."
+ },
+ {
+  "repo": "Gyanano/LLM_Assistant",
+  "slug": "gyanano--llm_assistant",
+  "name": "Spark Voice Assistant",
+  "url": "https://github.com/Gyanano/LLM_Assistant",
+  "stars": 17,
+  "license": "MIT (README)",
+  "pushed": "2024-05-19",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-C3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Trace the boundaries between speech recognition and a chat model in a modular C3 build."
+ },
+ {
+  "repo": "Michae1o/fairy-stackchan",
+  "slug": "michae1o--fairy-stackchan",
+  "name": "Fairy StackChan",
+  "url": "https://github.com/Michae1o/fairy-stackchan",
+  "stars": 16,
+  "license": "MIT",
+  "pushed": "2026-10-06",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Pair two wake phrases with animated reactions and a custom speaking voice."
+ },
+ {
+  "repo": "VladimirV01/voice-remote",
+  "slug": "vladimirv01--voice-remote",
+  "name": "Home Assistant Voice Remote",
+  "url": "https://github.com/VladimirV01/voice-remote",
+  "stars": 16,
+  "license": "No license specified",
+  "pushed": "2023-09-16",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Use an Atom Echo as a small remote for a Home Assistant voice pipeline."
+ },
+ {
+  "repo": "s1z0v/s1-adv",
+  "slug": "s1z0v--s1-adv",
+  "name": "S1 ADV",
+  "url": "https://github.com/s1z0v/s1-adv",
+  "stars": 15,
+  "license": "MIT",
+  "pushed": "2026-12-03",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Alternate between keyboard chat and push-to-talk on a pocket OpenClaw terminal."
+ },
+ {
+  "repo": "openensemble/openensemble",
+  "slug": "openensemble--openensemble",
+  "name": "OpenEnsemble",
+  "url": "https://github.com/openensemble/openensemble",
+  "stars": 15,
+  "license": "AGPL-3.0",
+  "pushed": "2026-11-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Set up separate workspaces for people sharing a voice system and connect hardware satellites."
+ },
+ {
+  "repo": "DenissStepanjuk/ESP32.INMP441.speech-recognition",
+  "slug": "denissstepanjuk--esp32.inmp441.speech-recognition",
+  "name": "INMP441 Speech Recognition",
+  "url": "https://github.com/DenissStepanjuk/ESP32.INMP441.speech-recognition",
+  "stars": 14,
+  "license": "No license specified",
+  "pushed": "2025-11-28",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Experiment with neural speech recognition using an I2S microphone and TensorFlow Lite."
+ },
+ {
+  "repo": "frogchou/xiaozhi-openclaw",
+  "slug": "frogchou--xiaozhi-openclaw",
+  "name": "OpenClaw WebSocket Bridge",
+  "url": "https://github.com/frogchou/xiaozhi-openclaw",
+  "stars": 14,
+  "license": "No license specified",
+  "pushed": "2026-03-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Route recognized speech into an OpenClaw conversation and send the answer back for playback."
+ },
+ {
+  "repo": "giacomo/esp32-c6-touch",
+  "slug": "giacomo--esp32-c6-touch",
+  "name": "SmartRadio",
+  "url": "https://github.com/giacomo/esp32-c6-touch",
+  "stars": 14,
+  "license": "MIT (README)",
+  "pushed": "2026-01-04",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-C6"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Switch between internet radio and a spoken question on a touch display."
+ },
+ {
+  "repo": "aserhat81/kivil",
+  "slug": "aserhat81--kivil",
+  "name": "Kıvıl",
+  "url": "https://github.com/aserhat81/kivil",
+  "stars": 14,
+  "license": "MIT",
+  "pushed": "2026-07-21",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Ask a small desktop companion about calendar events and computer status."
+ },
+ {
+  "repo": "maxgrev/maestro",
+  "slug": "maxgrev--maestro",
+  "name": "Maestro",
+  "url": "https://github.com/maxgrev/maestro",
+  "stars": 13,
+  "license": "GPL-3.0",
+  "pushed": "2026-11-10",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Send a request from a watch to a coding agent on a Mac and listen to the result."
+ },
+ {
+  "repo": "kiwi926/ESP32S3_AI_voice_assistant",
+  "slug": "kiwi926--esp32s3_ai_voice_assistant",
+  "name": "Baidu Voice Assistant",
+  "url": "https://github.com/kiwi926/ESP32S3_AI_voice_assistant",
+  "stars": 13,
+  "license": "No license specified",
+  "pushed": "2024-08-26",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a spoken interaction loop around an S3 and Baidu speech services."
+ },
+ {
+  "repo": "MarcoFre/ESP32-S3-AI-Smart-Speaker",
+  "slug": "marcofre--esp32-s3-ai-smart-speaker",
+  "name": "Waveshare Assist Speaker",
+  "url": "https://github.com/MarcoFre/ESP32-S3-AI-Smart-Speaker",
+  "stars": 13,
+  "license": "No license specified",
+  "pushed": "2026-09-08",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Configure an integrated audio board as an ESPHome smart speaker."
+ },
+ {
+  "repo": "OHF-Voice/integration-voice-incubator",
+  "slug": "ohf-voice--integration-voice-incubator",
+  "name": "Voice Incubator",
+  "url": "https://github.com/OHF-Voice/integration-voice-incubator",
+  "stars": 12,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-16",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Experiment with custom commands and voice satellites in Home Assistant."
+ },
+ {
+  "repo": "airuyoshii-ai/makotalk-arduino",
+  "slug": "airuyoshii-ai--makotalk-arduino",
+  "name": "MakoTalk",
+  "url": "https://github.com/airuyoshii-ai/makotalk-arduino",
+  "stars": 11,
+  "license": "MakoTalk Community License 1.0 (noncommercial)",
+  "pushed": "2026-11-24",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Synthesize Japanese speech from kana and adjust how the voice sounds."
+ },
+ {
+  "repo": "RobVanProd/stackchan_alive",
+  "slug": "robvanprod--stackchan_alive",
+  "name": "StackChan Alive",
+  "url": "https://github.com/RobVanProd/stackchan_alive",
+  "stars": 11,
+  "license": "Apache-2.0",
+  "pushed": "2026-10-06",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Animate a robot’s mouth and motion in response to speech cues."
+ },
+ {
+  "repo": "m5stack/XiaoZhi-Card",
+  "slug": "m5stack--xiaozhi-card",
+  "name": "XiaoZhi Card",
+  "url": "https://github.com/m5stack/XiaoZhi-Card",
+  "stars": 11,
+  "license": "MIT",
+  "pushed": "2026-11-07",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Explore how an e-paper display changes the interface of a voice assistant."
+ },
+ {
+  "repo": "feroxes/pytaichenko",
+  "slug": "feroxes--pytaichenko",
+  "name": "Pytaichenko",
+  "url": "https://github.com/feroxes/pytaichenko",
+  "stars": 11,
+  "license": "MIT",
+  "pushed": "2026-11-13",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a speaker that starts a realtime conversation when it hears its name."
+ },
+ {
+  "repo": "hedykan/FeiyuOS",
+  "slug": "hedykan--feiyuos",
+  "name": "FeiyuOS",
+  "url": "https://github.com/hedykan/FeiyuOS",
+  "stars": 10,
+  "license": "MIT",
+  "pushed": "2026-12-02",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Run an agent loop and terminal tools directly on a handheld computer."
+ },
+ {
+  "repo": "jobitjoseph/WitAITTS",
+  "slug": "jobitjoseph--witaitts",
+  "name": "WitAI TTS",
+  "url": "https://github.com/jobitjoseph/WitAITTS",
+  "stars": 10,
+  "license": "MIT",
+  "pushed": "2025-12-30",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Stream generated speech into an embedded project without storing a complete audio file."
+ },
+ {
+  "repo": "ayanokoji-kun-engr/Dasai-mochi-dextop-buddy",
+  "slug": "ayanokoji-kun-engr--dasai-mochi-dextop-buddy",
+  "name": "Mochi Desktop Buddy",
+  "url": "https://github.com/ayanokoji-kun-engr/Dasai-mochi-dextop-buddy",
+  "stars": 10,
+  "license": "MIT",
+  "pushed": "2026-06-01",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-C3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Ask a desk companion a question with a button and switch providers through its Wi-Fi setup page."
+ },
+ {
+  "repo": "hackers365/xiaozhi_openclaw",
+  "slug": "hackers365--xiaozhi_openclaw",
+  "name": "XiaoZhi OpenClaw Relay",
+  "url": "https://github.com/hackers365/xiaozhi_openclaw",
+  "stars": 10,
+  "license": "MIT (README)",
+  "pushed": "2026-03-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Pass transcribed requests to OpenClaw and return its text to the speaker’s speech service."
+ },
+ {
+  "repo": "coloz/xiaozhi-library",
+  "slug": "coloz--xiaozhi-library",
+  "name": "XiaoZhi Arduino Library",
+  "url": "https://github.com/coloz/xiaozhi-library",
+  "stars": 9,
+  "license": "MIT",
+  "pushed": "2026-03-14",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Integrate XiaoZhi voice sessions into an Arduino sketch using a port of the ESP-IDF framework."
+ },
+ {
+  "repo": "pluto-xm/xiaozhi-esp32-server",
+  "slug": "pluto-xm--xiaozhi-esp32-server",
+  "name": "Pluto XiaoZhi Server",
+  "url": "https://github.com/pluto-xm/xiaozhi-esp32-server",
+  "stars": 9,
+  "license": "MIT",
+  "pushed": "2025-02-05",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Try interruptible conversations and recognition in five languages including Cantonese."
+ },
+ {
+  "repo": "Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker",
+  "slug": "seeed-projects--xiaozhi_esp32s3_respeaker",
+  "name": "XiaoZhi reSpeaker",
+  "url": "https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker",
+  "stars": 8,
+  "license": "MIT",
+  "pushed": "2026-01-28",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine a four-microphone array with a voice client for far-field pickup."
+ },
+ {
+  "repo": "komo-fr/llm-pico-car",
+  "slug": "komo-fr--llm-pico-car",
+  "name": "LLM Pico Car",
+  "url": "https://github.com/komo-fr/llm-pico-car",
+  "stars": 8,
+  "license": "No license specified",
+  "pushed": "2026-02-22",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Compare how a car responds to spoken, written and visual instructions with its wheels raised."
+ },
+ {
+  "repo": "han0519/desktop-robot-companion",
+  "slug": "han0519--desktop-robot-companion",
+  "name": "Cardboard Desk Companion",
+  "url": "https://github.com/han0519/desktop-robot-companion",
+  "stars": 8,
+  "license": "MIT",
+  "pushed": "2026-10-24",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Make a cardboard robot nod, turn and animate its lights as it speaks."
+ },
+ {
+  "repo": "margrop/tmallgenie-xiaozhi-bridge",
+  "slug": "margrop--tmallgenie-xiaozhi-bridge",
+  "name": "Tmall Genie Voice Bridge",
+  "url": "https://github.com/margrop/tmallgenie-xiaozhi-bridge",
+  "stars": 8,
+  "license": "MIT",
+  "pushed": "2026-12-25",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Reuse a stock speaker with a private XiaoZhi server without replacing its firmware."
+ },
+ {
+  "repo": "zbruceli/kai",
+  "slug": "zbruceli--kai",
+  "name": "Kai",
+  "url": "https://github.com/zbruceli/kai",
+  "stars": 8,
+  "license": "MIT",
+  "pushed": "2026-11-11",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Carry a clip-on voice interface to a Hermes agent running at home."
+ },
+ {
+  "repo": "NotADevIAmaMeatPopsicle/Echo-Assistant",
+  "slug": "notadeviamameatpopsicle--echo-assistant",
+  "name": "Echo Assistant",
+  "url": "https://github.com/NotADevIAmaMeatPopsicle/Echo-Assistant",
+  "stars": 8,
+  "license": "GPL-3.0",
+  "pushed": "2026-10-08",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Share speech models across several endpoints with independent screens and speakers."
+ },
+ {
+  "repo": "fredericalix/my-botstack",
+  "slug": "fredericalix--my-botstack",
+  "name": "My BotStack",
+  "url": "https://github.com/fredericalix/my-botstack",
+  "stars": 8,
+  "license": "MIT",
+  "pushed": "2026-10-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Tap a desktop robot to start a live conversation with an animated face."
+ },
+ {
+  "repo": "bnina-ayoub/JARVIS-Home-Assistant",
+  "slug": "bnina-ayoub--jarvis-home-assistant",
+  "name": "Jarvis Home Assistant",
+  "url": "https://github.com/bnina-ayoub/JARVIS-Home-Assistant",
+  "stars": 7,
+  "license": "MIT (README)",
+  "pushed": "2026-09-19",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Connect spoken commands and synthesized confirmations to home automation."
+ },
+ {
+  "repo": "20710747/JieLi-AC7916-XiaoZhi",
+  "slug": "20710747--jieli-ac7916-xiaozhi",
+  "name": "JieLi XiaoZhi",
+  "url": "https://github.com/20710747/JieLi-AC7916-XiaoZhi",
+  "stars": 7,
+  "license": "Apache-2.0",
+  "pushed": "2025-10-31",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Explore voice detection and interruptible listening with one or two microphones."
+ },
+ {
+  "repo": "QuecPython/AIChatbot-Xiaozhi-Mqtt",
+  "slug": "quecpython--aichatbot-xiaozhi-mqtt",
+  "name": "QuecPython XiaoZhi",
+  "url": "https://github.com/QuecPython/AIChatbot-Xiaozhi-Mqtt",
+  "stars": 7,
+  "license": "Apache-2.0",
+  "pushed": "2025-11-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Build a cellular voice client that supports wake phrases and interrupted replies."
+ },
+ {
+  "repo": "gttealainctorw/Perpetro-Xiao",
+  "slug": "gttealainctorw--perpetro-xiao",
+  "name": "PerPetro XIAO",
+  "url": "https://github.com/gttealainctorw/Perpetro-Xiao",
+  "stars": 7,
+  "license": "MIT",
+  "pushed": "2026-12-13",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Teach a four-legged robot to respond to a wake phrase and 58 English commands."
+ },
+ {
+  "repo": "smtbhd32/The-ESP32-ChatGPT-Powered-Voice-Speaker",
+  "slug": "smtbhd32--the-esp32-chatgpt-powered-voice-speaker",
+  "name": "ChatGPT Voice Speaker",
+  "url": "https://github.com/smtbhd32/The-ESP32-ChatGPT-Powered-Voice-Speaker",
+  "stars": 7,
+  "license": "MIT (README)",
+  "pushed": "2024-12-28",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Connect a microphone and speaker to a board for spoken ChatGPT queries."
+ },
+ {
+  "repo": "lotsbiss/LtVoxMini",
+  "slug": "lotsbiss--ltvoxmini",
+  "name": "LtVoxMini",
+  "url": "https://github.com/lotsbiss/LtVoxMini",
+  "stars": 7,
+  "license": "No license specified",
+  "pushed": "2026-12-25",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3",
+   "ESP32-C3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Stream Chinese and English text as 24 kHz audio with a choice of three voices."
+ },
+ {
+  "repo": "jd-opensource/jd-aiot-module",
+  "slug": "jd-opensource--jd-aiot-module",
+  "name": "JD AIoT Voice Module",
+  "url": "https://github.com/jd-opensource/jd-aiot-module",
+  "stars": 7,
+  "license": "GPL-2.0",
+  "pushed": "2026-12-21",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Add spoken dialogue, alarms and audio playback to a second controller over UART."
+ },
+ {
+  "repo": "Metehan2018/bilge-xiaozhi-esp32-stack",
+  "slug": "metehan2018--bilge-xiaozhi-esp32-stack",
+  "name": "Bilge Robot Server",
+  "url": "https://github.com/Metehan2018/bilge-xiaozhi-esp32-stack",
+  "stars": 7,
+  "license": "No license specified",
+  "pushed": "2026-12-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Configure three cooperating services for a speaking ESP32 robot."
+ },
+ {
+  "repo": "korexil/gpu-duet",
+  "slug": "korexil--gpu-duet",
+  "name": "GPU Duet",
+  "url": "https://github.com/korexil/gpu-duet",
+  "stars": 7,
+  "license": "Apache-2.0",
+  "pushed": "2026-10-17",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Schedule language generation and speech synthesis on a single 8 GB GPU."
+ },
+ {
+  "repo": "openensemble/voice-device-firmware",
+  "slug": "openensemble--voice-device-firmware",
+  "name": "OpenEnsemble Voice Satellite",
+  "url": "https://github.com/openensemble/voice-device-firmware",
+  "stars": 7,
+  "license": "AGPL-3.0",
+  "pushed": "2026-11-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a far-field satellite with an array microphone and local wake words."
+ },
+ {
+  "repo": "Zeyad-101/BMO-AI-assistant",
+  "slug": "zeyad-101--bmo-ai-assistant",
+  "name": "BMO Voice Assistant",
+  "url": "https://github.com/Zeyad-101/BMO-AI-assistant",
+  "stars": 7,
+  "license": "MIT",
+  "pushed": "2026-05-07",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a conversational desk companion with a microphone and spoken replies."
+ },
+ {
+  "repo": "crowpilot/M5stack-zundamon",
+  "slug": "crowpilot--m5stack-zundamon",
+  "name": "M5Stack Zundamon",
+  "url": "https://github.com/crowpilot/M5stack-zundamon",
+  "stars": 6,
+  "license": "MIT code, separate asset terms",
+  "pushed": "2026-10-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Speak a registered Japanese phrase and hear a synthesized response from a Core2."
+ },
+ {
+  "repo": "mryndzionek/esp32s3_eye_kws_demo",
+  "slug": "mryndzionek--esp32s3_eye_kws_demo",
+  "name": "S3 Eye Keyword Spotting",
+  "url": "https://github.com/mryndzionek/esp32s3_eye_kws_demo",
+  "stars": 6,
+  "license": "MIT",
+  "pushed": "2024-08-24",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Study the audio path of a FastGRNN keyword detector on an S3 camera board."
+ },
+ {
+  "repo": "Ayu-dxt777/tinyml-esp32s3",
+  "slug": "ayu-dxt777--tinyml-esp32s3",
+  "name": "TinyML Wake Detector",
+  "url": "https://github.com/Ayu-dxt777/tinyml-esp32s3",
+  "stars": 6,
+  "license": "MIT (README)",
+  "pushed": "2026-03-09",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Follow a small neural network from training to a listening S3."
+ },
+ {
+  "repo": "spianmo/PixelBoxProject",
+  "slug": "spianmo--pixelboxproject",
+  "name": "PixelBox",
+  "url": "https://github.com/spianmo/PixelBoxProject",
+  "stars": 6,
+  "license": "MIT",
+  "pushed": "2026-11-11",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Prototype animated voice apps in TypeScript and update them on a physical pixel display."
+ },
+ {
+  "repo": "leohuang8688/XiaozhiClaw",
+  "slug": "leohuang8688--xiaozhiclaw",
+  "name": "XiaozhiClaw",
+  "url": "https://github.com/leohuang8688/XiaozhiClaw",
+  "stars": 6,
+  "license": "MIT (README)",
+  "pushed": "2026-03-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Connect a physical XiaoZhi speaker to OpenClaw agents for live conversation."
+ },
+ {
+  "repo": "nonasking/daijin",
+  "slug": "nonasking--daijin",
+  "name": "Daijin",
+  "url": "https://github.com/nonasking/daijin",
+  "stars": 6,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-22",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Tap a companion’s head to start a voice exchange with Claude."
+ },
+ {
+  "repo": "LanternCX/ZhiGrip",
+  "slug": "lanterncx--zhigrip",
+  "name": "ZhiGrip",
+  "url": "https://github.com/LanternCX/ZhiGrip",
+  "stars": 6,
+  "license": "GPL-3.0",
+  "pushed": "2025-12-08",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Study how a spoken object request becomes a visual search and a robot grasp."
+ },
+ {
+  "repo": "mohutubiao/vision-car",
+  "slug": "mohutubiao--vision-car",
+  "name": "Vision Car",
+  "url": "https://github.com/mohutubiao/vision-car",
+  "stars": 6,
+  "license": "MIT",
+  "pushed": "2026-12-20",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine camera input and voice commands on a rover with a small OLED display."
+ },
+ {
+  "repo": "panpanweijie/cardputer-adv-sport-companion",
+  "slug": "panpanweijie--cardputer-adv-sport-companion",
+  "name": "Cardputer Sport Companion",
+  "url": "https://github.com/panpanweijie/cardputer-adv-sport-companion",
+  "stars": 6,
+  "license": "MIT",
+  "pushed": "2026-07-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Use voice chat alongside GPS routes and workout records on a handheld display."
+ },
+ {
+  "repo": "PeppeMinniti/alexo",
+  "slug": "peppeminniti--alexo",
+  "name": "Alexo",
+  "url": "https://github.com/PeppeMinniti/alexo",
+  "stars": 6,
+  "license": "MIT",
+  "pushed": "2026-09-06",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Wake a home assistant by name and send a question to a machine on the LAN."
+ },
+ {
+  "repo": "cwe6279/clara-code",
+  "slug": "cwe6279--clara-code",
+  "name": "Clara Code",
+  "url": "https://github.com/cwe6279/clara-code",
+  "stars": 6,
+  "license": "No license specified",
+  "pushed": "2026-12-14",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Speak a coding task into a small board and follow the reply from Claude Code."
+ },
+ {
+  "repo": "T-Mohamed-Shafeek/Portable-IoT-Based-Voice-Assistant-Using-ESP32-and-Gemini-AI",
+  "slug": "t-mohamed-shafeek--portable-iot-based-voice-assistant-using-esp32-and-gemini-ai",
+  "name": "Portable Gemini Assistant",
+  "url": "https://github.com/T-Mohamed-Shafeek/Portable-IoT-Based-Voice-Assistant-Using-ESP32-and-Gemini-AI",
+  "stars": 6,
+  "license": "MIT",
+  "pushed": "2024-10-10",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a portable question-and-answer device with separate transcription and chat services."
+ },
+ {
+  "repo": "xgpxg/esp32-voice-assistant-demo",
+  "slug": "xgpxg--esp32-voice-assistant-demo",
+  "name": "Bailian Conversation Demo",
+  "url": "https://github.com/xgpxg/esp32-voice-assistant-demo",
+  "stars": 6,
+  "license": "No license specified",
+  "pushed": "2026-02-14",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Wire a small S3 robot and try a voice exchange with Alibaba’s model platform."
+ },
+ {
+  "repo": "alexpg05/stm32f411-keyword-spotting",
+  "slug": "alexpg05--stm32f411-keyword-spotting",
+  "name": "STM32 TinyKW",
+  "url": "https://github.com/alexpg05/stm32f411-keyword-spotting",
+  "stars": 5,
+  "license": "MIT code, Apache-2.0 TinyKW",
+  "pushed": "2026-11-26",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Explore keyword detection on a Cortex-M4 using a prebuilt recognition library."
+ },
+ {
+  "repo": "worthant/edge-ai-voice-recognition",
+  "slug": "worthant--edge-ai-voice-recognition",
+  "name": "Edge Voice Recognition",
+  "url": "https://github.com/worthant/edge-ai-voice-recognition",
+  "stars": 5,
+  "license": "No license specified",
+  "pushed": "2026-08-25",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Trace a command from digital microphone samples to one of twelve model classes."
+ },
+ {
+  "repo": "kuteo-git/robot-esp32",
+  "slug": "kuteo-git--robot-esp32",
+  "name": "Vietnamese Voice Robot",
+  "url": "https://github.com/kuteo-git/robot-esp32",
+  "stars": 5,
+  "license": "No license specified",
+  "pushed": "2026-12-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Host a Vietnamese-speaking companion and connect it to home automation."
+ },
+ {
+  "repo": "wireless-tag-com/ZXAIEC43A",
+  "slug": "wireless-tag-com--zxaiec43a",
+  "name": "WTAIEC43A Voice SDK",
+  "url": "https://github.com/wireless-tag-com/ZXAIEC43A",
+  "stars": 5,
+  "license": "No license specified",
+  "pushed": "2025-09-01",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-C3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Split listening and network duties between a speech chip and a C3."
+ },
+ {
+  "repo": "AndyYuen/voice-assistant-with-web",
+  "slug": "andyyuen--voice-assistant-with-web",
+  "name": "Module LLM Web Assistant",
+  "url": "https://github.com/AndyYuen/voice-assistant-with-web",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2025-04-30",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Inspect the output of a standalone voice assistant through a companion web interface."
+ },
+ {
+  "repo": "Xorlent/ESP32AI",
+  "slug": "xorlent--esp32ai",
+  "name": "ESP32AI Voice Commands",
+  "url": "https://github.com/Xorlent/ESP32AI",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2026-05-09",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Use an I2S microphone and an Arduino library to turn spoken instructions into commands."
+ },
+ {
+  "repo": "nickjizheng/Visionbridge-AI-Glasses",
+  "slug": "nickjizheng--visionbridge-ai-glasses",
+  "name": "VisionBridge",
+  "url": "https://github.com/nickjizheng/Visionbridge-AI-Glasses",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2026-10-30",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Ask about a camera image through a wearable interface with dual microphones."
+ },
+ {
+  "repo": "tuanpmt/vtts",
+  "slug": "tuanpmt--vtts",
+  "name": "vtts",
+  "url": "https://github.com/tuanpmt/vtts",
+  "stars": 5,
+  "license": "PolyForm Noncommercial 1.0.0, CC BY-NC 4.0 models",
+  "pushed": "2026-12-11",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-P4"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Give a microcontroller bilingual speech output without streaming from a server."
+ },
+ {
+  "repo": "Iroha-P/MiniBox",
+  "slug": "iroha-p--minibox",
+  "name": "MiniBox",
+  "url": "https://github.com/Iroha-P/MiniBox",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2026-06-08",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Try character dialogue with a custom speaking voice on a XiaoZhi endpoint."
+ },
+ {
+  "repo": "Eating-King-Git/paper-hajimi",
+  "slug": "eating-king-git--paper-hajimi",
+  "name": "Paper Hajimi",
+  "url": "https://github.com/Eating-King-Git/paper-hajimi",
+  "stars": 5,
+  "license": "GPL-3.0",
+  "pushed": "2026-11-15",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Make a cardboard robot respond to speech with expressions and servo motion."
+ },
+ {
+  "repo": "highjeremy19-gpt/ESP32-S3-RLCD-4.2-Xiaozhi-Media",
+  "slug": "highjeremy19-gpt--esp32-s3-rlcd-4.2-xiaozhi-media",
+  "name": "RLCD XiaoZhi",
+  "url": "https://github.com/highjeremy19-gpt/ESP32-S3-RLCD-4.2-Xiaozhi-Media",
+  "stars": 5,
+  "license": "GPL-2.0",
+  "pushed": "2026-12-13",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Control radio playback, notes and timers by voice on a reflective display."
+ },
+ {
+  "repo": "LucaZhang7784/stackchan-fusion",
+  "slug": "lucazhang7784--stackchan-fusion",
+  "name": "StackChan Fusion",
+  "url": "https://github.com/LucaZhang7784/stackchan-fusion",
+  "stars": 5,
+  "license": "No license specified",
+  "pushed": "2026-11-14",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Ask a desktop robot to dispatch work to a coding agent or report progress."
+ },
+ {
+  "repo": "Jonaaaa/StackChan-LocalAI",
+  "slug": "jonaaaa--stackchan-localai",
+  "name": "StackChan LocalAI",
+  "url": "https://github.com/Jonaaaa/StackChan-LocalAI",
+  "stars": 5,
+  "license": "CC BY-NC 4.0",
+  "pushed": "2026-07-16",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Give a desktop robot a private speech pipeline built around Qwen and Kokoro."
+ },
+ {
+  "repo": "rafacm/vinga",
+  "slug": "rafacm--vinga",
+  "name": "Vinga",
+  "url": "https://github.com/rafacm/vinga",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2026-10-10",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Define several voice agents on one conversation server and connect XiaoZhi clients."
+ },
+ {
+  "repo": "vietanhdev/bap",
+  "slug": "vietanhdev--bap",
+  "name": "Bap",
+  "url": "https://github.com/vietanhdev/bap",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2026-11-19",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Double-tap a Watcher to talk, set an alarm or save a note."
+ },
+ {
+  "repo": "siddharaj93/Complete-AI-assistant-on-a-tiny-microcontroller---XIAO-ESP32-S3-sense",
+  "slug": "siddharaj93--complete-ai-assistant-on-a-tiny-microcontroller---xiao-esp32-s3-sense",
+  "name": "XIAO Gemini Companion",
+  "url": "https://github.com/siddharaj93/Complete-AI-assistant-on-a-tiny-microcontroller---XIAO-ESP32-S3-sense",
+  "stars": 5,
+  "license": "No license specified",
+  "pushed": "2025-10-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine speech input and Gemini responses in a compact Sense build."
+ },
+ {
+  "repo": "AnshMNSoni/voxcal",
+  "slug": "anshmnsoni--voxcal",
+  "name": "VoxCal",
+  "url": "https://github.com/AnshMNSoni/voxcal",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2026-11-05",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Create and update calendar events with a spoken request through an automation workflow."
+ },
+ {
+  "repo": "vikramsinghvirdi/Hero-ESP32",
+  "slug": "vikramsinghvirdi--hero-esp32",
+  "name": "Hero",
+  "url": "https://github.com/vikramsinghvirdi/Hero-ESP32",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2026-08-07",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Wake a pocket companion by saying its name and watch its display respond."
+ },
+ {
+  "repo": "idevloop/AI_Pin-Wearable_Voice_Assistant_XIAO_ESP32S3_Sense",
+  "slug": "idevloop--ai_pin-wearable_voice_assistant_xiao_esp32s3_sense",
+  "name": "AI Pin",
+  "url": "https://github.com/idevloop/AI_Pin-Wearable_Voice_Assistant_XIAO_ESP32S3_Sense",
+  "stars": 5,
+  "license": "MIT",
+  "pushed": "2026-07-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Adapt a XiaoZhi board profile for a wearable microphone and camera."
+ },
+ {
+  "repo": "rgnyldz/rgnlabs-boilerplate-esp32-s3-voice-assistant",
+  "slug": "rgnyldz--rgnlabs-boilerplate-esp32-s3-voice-assistant",
+  "name": "RGNLabs Voice Starter",
+  "url": "https://github.com/rgnyldz/rgnlabs-boilerplate-esp32-s3-voice-assistant",
+  "stars": 5,
+  "license": "No license specified",
+  "pushed": "2026-08-11",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Start a custom Home Assistant satellite from a minimal ESPHome configuration."
+ },
+ {
+  "repo": "hudrucan/xiaozhi-desk-robot",
+  "slug": "hudrucan--xiaozhi-desk-robot",
+  "name": "XiaoZhi Desk Robot",
+  "url": "https://github.com/hudrucan/xiaozhi-desk-robot",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-10-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Switch between spoken and typed chat and play notifications through a desk robot."
+ },
+ {
+  "repo": "hhchhc1/hanma-p4",
+  "slug": "hhchhc1--hanma-p4",
+  "name": "Hanma P4",
+  "url": "https://github.com/hhchhc1/hanma-p4",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-07-10",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-P4"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine live voice interaction with sensor readings and home controls on a P4 terminal."
+ },
+ {
+  "repo": "snkyw1/smart-puppy",
+  "slug": "snkyw1--smart-puppy",
+  "name": "Smart Puppy",
+  "url": "https://github.com/snkyw1/smart-puppy",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-05-28",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Pair a robot puppy’s servo movements with voice chat and music playback."
+ },
+ {
+  "repo": "bmetallica/JARVIS",
+  "slug": "bmetallica--jarvis",
+  "name": "JARVIS Voice Satellites",
+  "url": "https://github.com/bmetallica/JARVIS",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-10-29",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Add speaker identity and conversation memory to a network of home satellites."
+ },
+ {
+  "repo": "dariushkashiri0/Simurgh",
+  "slug": "dariushkashiri0--simurgh",
+  "name": "Simurgh",
+  "url": "https://github.com/dariushkashiri0/Simurgh",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-12-16",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Follow a microphone recording from an S3 companion to an AI reply."
+ },
+ {
+  "repo": "0x03c1/claude-atom",
+  "slug": "0x03c1--claude-atom",
+  "name": "Claude Atom",
+  "url": "https://github.com/0x03c1/claude-atom",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-10-21",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Hold a button on an Atom with an Echo Base to ask Claude a question."
+ },
+ {
+  "repo": "AnkitVats21/waveshare",
+  "slug": "ankitvats21--waveshare",
+  "name": "Gemini Music Box",
+  "url": "https://github.com/AnkitVats21/waveshare",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-12-12",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Start a conversation with a wake word on a voice-controlled music player."
+ },
+ {
+  "repo": "LingCoreX-AI/LingASR",
+  "slug": "lingcorex-ai--lingasr",
+  "name": "LingASR Preview",
+  "url": "https://github.com/LingCoreX-AI/LingASR",
+  "stars": 4,
+  "license": "MIT examples, restricted library and models",
+  "pushed": "2026-12-04",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Experiment with continuous Chinese speech recognition on a microcontroller."
+ },
+ {
+  "repo": "hydra-eng/VENUS",
+  "slug": "hydra-eng--venus",
+  "name": "VENUS",
+  "url": "https://github.com/hydra-eng/VENUS",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-02-07",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Connect spoken requests to Windows actions and home devices through a private bridge."
+ },
+ {
+  "repo": "neohcsX/ai-ball-face",
+  "slug": "neohcsx--ai-ball-face",
+  "name": "AI Ball Face",
+  "url": "https://github.com/neohcsX/ai-ball-face",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-12-22",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Drive an animated face from the conversation state of a spherical voice assistant."
+ },
+ {
+  "repo": "byjaps/esp32-max35-tv",
+  "slug": "byjaps--esp32-max35-tv",
+  "name": "Hermes Voice Panel",
+  "url": "https://github.com/byjaps/esp32-max35-tv",
+  "stars": 4,
+  "license": "MIT",
+  "pushed": "2026-10-30",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Use a dual-microphone display as a Home Assistant satellite for Hermes."
+ },
+ {
+  "repo": "podstawek/frustratedbox",
+  "slug": "podstawek--frustratedbox",
+  "name": "Frustrated Box",
+  "url": "https://github.com/podstawek/frustratedbox",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-08-20",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Build a Pi endpoint for a private conversation with a separate model host."
+ },
+ {
+  "repo": "JarvisMAX/xiaozhi-qa-service",
+  "slug": "jarvismax--xiaozhi-qa-service",
+  "name": "XiaoZhi QA Service",
+  "url": "https://github.com/JarvisMAX/xiaozhi-qa-service",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2025-06-26",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Send spoken questions, images or text to a standalone REST service."
+ },
+ {
+  "repo": "xrkseek/xiaozhi-Core",
+  "slug": "xrkseek--xiaozhi-core",
+  "name": "XRK XiaoZhi Core",
+  "url": "https://github.com/xrkseek/xiaozhi-Core",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-08-10",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Connect XiaoZhi firmware to XRK agents through a WebSocket adapter."
+ },
+ {
+  "repo": "koofio/emotionzhi",
+  "slug": "koofio--emotionzhi",
+  "name": "EmotionZhi",
+  "url": "https://github.com/koofio/emotionzhi",
+  "stars": 3,
+  "license": "Apache-2.0",
+  "pushed": "2025-09-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Synchronize character expressions with streamed voice replies and inspect the conversation log."
+ },
+ {
+  "repo": "coloz/xiaozhi-arduino",
+  "slug": "coloz--xiaozhi-arduino",
+  "name": "XiaoZhi Arduino Client",
+  "url": "https://github.com/coloz/xiaozhi-arduino",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-P4"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a voice session with optional display, board and audio adapters."
+ },
+ {
+  "repo": "mayukh4/unihiker-offline-ai",
+  "slug": "mayukh4--unihiker-offline-ai",
+  "name": "UNIHIKER Offline AI",
+  "url": "https://github.com/mayukh4/unihiker-offline-ai",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-08-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Fit a tap-to-talk assistant on a Linux board with less than half a gigabyte of usable memory."
+ },
+ {
+  "repo": "temm1e-labs/xiaozhi-tflite",
+  "slug": "temm1e-labs--xiaozhi-tflite",
+  "name": "XiaoZhi TFLite Wake Words",
+  "url": "https://github.com/temm1e-labs/xiaozhi-tflite",
+  "stars": 3,
+  "license": "Apache-2.0",
+  "pushed": "2026-05-17",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3",
+   "ESP32-P4"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Load a quantized microWakeWord model alongside XiaoZhi’s standard wake engines."
+ },
+ {
+  "repo": "amaldileep-tech/xiaozhi-n8n-ai-assistant",
+  "slug": "amaldileep-tech--xiaozhi-n8n-ai-assistant",
+  "name": "XiaoZhi n8n Assistant",
+  "url": "https://github.com/amaldileep-tech/xiaozhi-n8n-ai-assistant",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-08-06",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Route requests from a physical voice assistant into self-hosted automation workflows."
+ },
+ {
+  "repo": "pitkadev/duma",
+  "slug": "pitkadev--duma",
+  "name": "Duma",
+  "url": "https://github.com/pitkadev/duma",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-12-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Read and hear answers on a handheld keyboard computer with a phone-based setup flow."
+ },
+ {
+  "repo": "CavemanMakeDo/tdeck-agents",
+  "slug": "cavemanmakedo--tdeck-agents",
+  "name": "T-Deck Agents",
+  "url": "https://github.com/CavemanMakeDo/tdeck-agents",
+  "stars": 3,
+  "license": "GPL-3.0",
+  "pushed": "2026-12-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Distinguish up to six agents by their voices, colors and notification sounds."
+ },
+ {
+  "repo": "sky007007007/dingdong-mini2-xiaozhi",
+  "slug": "sky007007007--dingdong-mini2-xiaozhi",
+  "name": "DingDong Mini 2 XiaoZhi",
+  "url": "https://github.com/sky007007007/dingdong-mini2-xiaozhi",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-12-20",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Repurpose an MT8516 smart speaker as a XiaoZhi voice endpoint."
+ },
+ {
+  "repo": "mohit67890/open-bot-gadget",
+  "slug": "mohit67890--open-bot-gadget",
+  "name": "Open Bot Gadget",
+  "url": "https://github.com/mohit67890/open-bot-gadget",
+  "stars": 3,
+  "license": "Apache-2.0",
+  "pushed": "2026-10-03",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Run a companion server for round-screen devices with streaming transcription and sentence-by-sentence playback."
+ },
+ {
+  "repo": "Indelible-GTM/lotus",
+  "slug": "indelible-gtm--lotus",
+  "name": "Lotus",
+  "url": "https://github.com/Indelible-GTM/lotus",
+  "stars": 3,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-09",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "SDKs and backends",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a shared voice agent that follows a conversation with multiple people in a room."
+ },
+ {
+  "repo": "ristllin/Nimbus",
+  "slug": "ristllin--nimbus",
+  "name": "Nimbus",
+  "url": "https://github.com/ristllin/Nimbus",
+  "stars": 3,
+  "license": "PolyForm Noncommercial 1.0.0",
+  "pushed": "2026-12-28",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine a voice assistant with messaging and long-term memory on an SD card."
+ },
+ {
+  "repo": "MohammadFayasKhan/FayasAI",
+  "slug": "mohammadfayaskhan--fayasai",
+  "name": "FayasAI",
+  "url": "https://github.com/MohammadFayasKhan/FayasAI",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-07-18",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Touch an OLED companion to begin a question and follow its animated response."
+ },
+ {
+  "repo": "surrealier/ccoli",
+  "slug": "surrealier--ccoli",
+  "name": "Ccoli",
+  "url": "https://github.com/surrealier/ccoli",
+  "stars": 3,
+  "license": "AGPL-3.0",
+  "pushed": "2026-10-31",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Turn an Atom Echo into an Arduino voice terminal for a PC."
+ },
+ {
+  "repo": "themechanics7710/ZoMa-V2-Public",
+  "slug": "themechanics7710--zoma-v2-public",
+  "name": "ZoMa V2",
+  "url": "https://github.com/themechanics7710/ZoMa-V2-Public",
+  "stars": 3,
+  "license": "Custom noncommercial and copyleft terms",
+  "pushed": "2026-10-05",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a robot that combines a microphone array and camera with spoken responses."
+ },
+ {
+  "repo": "shreeharsh-patil/Esp-32-Node-MCU-Assistant",
+  "slug": "shreeharsh-patil--esp-32-node-mcu-assistant",
+  "name": "Shreeharsh Assistant",
+  "url": "https://github.com/shreeharsh-patil/Esp-32-Node-MCU-Assistant",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-12-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32",
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Pair a talking animated face with a backend that keeps API credentials off the board."
+ },
+ {
+  "repo": "3209235361-wq/Esp32-chat-assistant",
+  "slug": "3209235361-wq--esp32-chat-assistant",
+  "name": "WakeNet Chat Assistant",
+  "url": "https://github.com/3209235361-wq/Esp32-chat-assistant",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-12-23",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Trace one spoken question across a wake detector, transcription service, language model and synthesizer."
+ },
+ {
+  "repo": "UIseries/ai-robot",
+  "slug": "uiseries--ai-robot",
+  "name": "RK3506 Voice Robot",
+  "url": "https://github.com/UIseries/ai-robot",
+  "stars": 80,
+  "license": "MIT (conflicting copyright lines)",
+  "pushed": "2026-07-14",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Press a button to ask a question and read the agent’s answer on an LCD."
+ },
+ {
+  "repo": "shj4588/Phicomm_R1_XiaoZhi_Client",
+  "slug": "shj4588--phicomm_r1_xiaozhi_client",
+  "name": "Phicomm R1 Voice Client",
+  "url": "https://github.com/shj4588/Phicomm_R1_XiaoZhi_Client",
+  "stars": 63,
+  "license": "PolyForm Noncommercial 1.0.0",
+  "pushed": "2026-12-13",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Reuse a smart speaker for XiaoZhi conversations and spoken music requests."
+ },
+ {
+  "repo": "jewel-nath/robot-blueberry",
+  "slug": "jewel-nath--robot-blueberry",
+  "name": "Blueberry",
+  "url": "https://github.com/jewel-nath/robot-blueberry",
+  "stars": 46,
+  "license": "MIT",
+  "pushed": "2026-10-27",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Study a historical robot build that maps spoken instructions to coordinated arm and hand motions."
+ },
+ {
+  "repo": "xuan2261/r1-xiaozhi",
+  "slug": "xuan2261--r1-xiaozhi",
+  "name": "R1 XiaoZhi Dual Mode",
+  "url": "https://github.com/xuan2261/r1-xiaozhi",
+  "stars": 30,
+  "license": "MIT (README)",
+  "pushed": "2025-10-21",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Use a smart speaker’s LED strip to follow a conversation and switch servers on connection loss."
+ },
+ {
+  "repo": "astromikemerri/ESPGPT",
+  "slug": "astromikemerri--espgpt",
+  "name": "ESPGPT",
+  "url": "https://github.com/astromikemerri/ESPGPT",
+  "stars": 15,
+  "license": "GPL-2.0",
+  "pushed": "2025-04-07",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Follow a compact audio chat build from wiring diagram to Arduino sketch."
+ },
+ {
+  "repo": "circuitsmiles/ai-chat-bot-v0.1",
+  "slug": "circuitsmiles--ai-chat-bot-v0.1",
+  "name": "CircuitSmiles Voice Assistant",
+  "url": "https://github.com/circuitsmiles/ai-chat-bot-v0.1",
+  "stars": 10,
+  "license": "GPL-3.0",
+  "pushed": "2025-09-21",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Follow an OLED display through the stages of a Gemini conversation."
+ },
+ {
+  "repo": "kghrlabo/esp32_text_to_speech",
+  "slug": "kghrlabo--esp32_text_to_speech",
+  "name": "VoiceText Speaker",
+  "url": "https://github.com/kghrlabo/esp32_text_to_speech",
+  "stars": 9,
+  "license": "No license specified",
+  "pushed": "2018-04-30",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Speech components",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Read incoming alerts aloud through an ESP32 audio output."
+ },
+ {
+  "repo": "BTCUP99/jax-stopwatch",
+  "slug": "btcup99--jax-stopwatch",
+  "name": "Jax StopWatch",
+  "url": "https://github.com/BTCUP99/jax-stopwatch",
+  "stars": 9,
+  "license": "MIT",
+  "pushed": "2026-10-25",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Hold the watch button to send a task to Codex or another agent and hear the result."
+ },
+ {
+  "repo": "happychriss/ChatGPT_ESP32S3_RealtimeSpeech",
+  "slug": "happychriss--chatgpt_esp32s3_realtimespeech",
+  "name": "ESP-ADF Realtime Chat",
+  "url": "https://github.com/happychriss/ChatGPT_ESP32S3_RealtimeSpeech",
+  "stars": 6,
+  "license": "No license specified",
+  "pushed": "2025-01-24",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Experiment with voice activity detection and an I2S microphone in a single audio pipeline under development."
+ },
+ {
+  "repo": "vdlaptrinh/py_xiaozhi_vietnamese",
+  "slug": "vdlaptrinh--py_xiaozhi_vietnamese",
+  "name": "Vietnamese XiaoZhi for Pi",
+  "url": "https://github.com/vdlaptrinh/py_xiaozhi_vietnamese",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-04-26",
+  "category": "AI Voice Assistants",
+  "category_slug": "",
+  "chips": [],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "Voice"
+  ],
+  "summary": "Configure a USB microphone and speaker for a Vietnamese XiaoZhi client on a Pi."
+ },
+ {
+  "repo": "gabrielvaz/xiaozhi-ollie",
+  "slug": "gabrielvaz--xiaozhi-ollie",
+  "name": "Ollie",
+  "url": "https://github.com/gabrielvaz/xiaozhi-ollie",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-10-07",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Ask a Watcher about active coding sessions or send a request to a running agent."
+ },
+ {
+  "repo": "wuyeming/LeTalk",
+  "slug": "wuyeming--letalk",
+  "name": "LeTalk",
+  "url": "https://github.com/wuyeming/LeTalk",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2025-02-20",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Study the PCB, speaker and display connections of a custom XiaoZhi speaker."
+ },
+ {
+  "repo": "rilucca/xiaozhi-spotpear-diabetes",
+  "slug": "rilucca--xiaozhi-spotpear-diabetes",
+  "name": "Bolita Voice Dashboard",
+  "url": "https://github.com/rilucca/xiaozhi-spotpear-diabetes",
+  "stars": 3,
+  "license": "MIT",
+  "pushed": "2026-04-17",
+  "category": "AI Voice Assistants",
+  "category_slug": "ai-agents-voice",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Assistants",
+  "capabilities": [
+   "cap-audio-voice"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Combine a glucose display with Home Assistant voice controls on a round screen."
  }
 ]

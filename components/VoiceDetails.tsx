@@ -1,3 +1,4 @@
+import { deviceName } from "@/lib/voiceFilters";
 import { voiceBySlug, voicePath } from "@/lib/voice";
 import { Panel } from "./LibraryKit";
 export function VoiceDetails({ slug }: { slug: string }) {
@@ -15,7 +16,7 @@ export function VoiceDetails({ slug }: { slug: string }) {
         <strong>{v.processing}</strong> · {v.explanation}
       </p>
       <p>
-        {v.devices.join(", ")} · {v.license}
+        {v.devices.map(deviceName).join(", ")} · {v.license}
         {v.archived ? " · Archived" : ""}
       </p>
       <div className="pills">
@@ -30,7 +31,7 @@ export function VoiceDetails({ slug }: { slug: string }) {
         )}
         <a href={root + v.readme}>Reviewed README</a>
         {v.licenseFile && <a href={root + v.licenseFile}>License terms</a>}
-        {v.devices.map((d) => (
+        {v.devices.map(deviceName).map((d) => (
           <a key={d} href={voicePath + "?device=" + encodeURIComponent(d)}>
             {d} builds
           </a>

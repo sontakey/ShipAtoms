@@ -41,7 +41,7 @@
     "href": "/projects/78--xiaozhi-esp32",
     "slug": "78--xiaozhi-esp32",
     "repo": "78/xiaozhi-esp32",
-    "name": "xiaozhi-esp32",
+    "name": "XiaoZhi",
     "group": "Assistants",
     "summary": "XiaoZhi combines a talking companion with a display and device controls over MQTT or WebSocket.",
     "devices": [
@@ -102,7 +102,7 @@
     "href": "/projects/xinnan-tech--xiaozhi-esp32-server",
     "slug": "xinnan-tech--xiaozhi-esp32-server",
     "repo": "xinnan-tech/xiaozhi-esp32-server",
-    "name": "xiaozhi-esp32-server",
+    "name": "XiaoZhi ESP32 Server",
     "group": "SDKs and backends",
     "summary": "Run the server side of XiaoZhi and choose recognition, model and speech providers separately.",
     "devices": [
@@ -343,7 +343,7 @@
     "href": "/projects/explorerlowi--esp32_ai_llm",
     "slug": "explorerlowi--esp32_ai_llm",
     "repo": "Explorerlowi/ESP32_AI_LLM",
-    "name": "ESP32_AI_LLM",
+    "name": "ESP32 AI LLM",
     "group": "Assistants",
     "summary": "Compare wake activation and speech services in an ESP32 client with several model choices.",
     "devices": [
@@ -5691,5 +5691,3005 @@
     "revision": "500d0d3065ccd97db4a4b8aa88abca8aca49aa3b",
     "readme": "README.md",
     "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/syfyivan--douli-esp32",
+    "slug": "syfyivan--douli-esp32",
+    "repo": "Syfyivan/douli-esp32",
+    "name": "Douli",
+    "group": "Assistants",
+    "summary": "Interrupt a talking pet mid-sentence or ask it to correct a remembered preference.",
+    "devices": [
+      "Waveshare ESP32-S3-AUDIO",
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The S3 wakes and plays audio. A PC or Android host stores memories and contacts the selected model services.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "68e3fb3826d586d48de59f4cbcf290ffc1ac5c5f",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/akdeb--opentoys",
+    "slug": "akdeb--opentoys",
+    "repo": "akdeb/OpenToys",
+    "name": "OpenToys",
+    "group": "SDKs and backends",
+    "summary": "Build a talking toy with a local alternative to ElatoAI's hosted voice pipeline.",
+    "devices": [
+      "ESP32-S3",
+      "Apple silicon Mac"
+    ],
+    "processing": "Local server",
+    "explanation": "An Apple silicon Mac runs Whisper, MLX language models and Qwen3 speech synthesis for the S3 client.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "cd0c020f49701fa8d068e3a8456cad95cd95a02b",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/ruanrongman--intelliconnect",
+    "slug": "ruanrongman--intelliconnect",
+    "repo": "ruanrongman/IntelliConnect",
+    "name": "IntelliConnect",
+    "group": "SDKs and backends",
+    "summary": "Manage streaming conversations, device pairing and telemetry from one IoT backend.",
+    "devices": [
+      "XiaoZhi devices",
+      "ESP32"
+    ],
+    "processing": "Configurable",
+    "explanation": "The server routes speech to configured services including Alibaba and MiniMax. Optional local emotion analysis covers only one stage.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "3a67ffe844d8076ea807bfcfd2ddc4ac9e8d881e",
+    "readme": "readme.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/fabriciowth--cozmo-esp32",
+    "slug": "fabriciowth--cozmo-esp32",
+    "repo": "fabriciowth/cozmo-esp32",
+    "name": "Cozmo ESP32",
+    "group": "Assistants",
+    "summary": "Coordinate an OLED robot face with a spoken exchange through a browser.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The phone or computer streams audio to Deepgram. The ESP32 handles the robot interface.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "b4dd7e71ff1d8826c7b0c7526e60e90997227595",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/zenhall--dazhi-ai",
+    "slug": "zenhall--dazhi-ai",
+    "repo": "zenhall/dazhi-ai",
+    "name": "Dazhi AI",
+    "group": "Assistants",
+    "summary": "Use an Arduino sketch to combine spoken questions and images without maintaining a relay server.",
+    "devices": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The board contacts online APIs for Whisper transcription and ChatGPT responses.",
+    "license": "MIT (README badge)",
+    "archived": false,
+    "revision": "e665bf4255258ac97e54c5596592f1c8cd31fd1e",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/andrisgauracs--whistle-esp32",
+    "slug": "andrisgauracs--whistle-esp32",
+    "repo": "andrisgauracs/whistle-esp32",
+    "name": "Whistle",
+    "group": "Speech components",
+    "summary": "Turn a spoken color request into an LED change and inspect the transcript produced on the S3.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "On device",
+    "explanation": "The board transcribes speech offline and interprets commands in seven languages.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "383e0088d7140a89a9111aa985671190a9048aa3",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/tigerbryan--openclaw-xiaozhi",
+    "slug": "tigerbryan--openclaw-xiaozhi",
+    "repo": "tigerbryan/openclaw-xiaozhi",
+    "name": "OpenClaw for XiaoZhi",
+    "group": "SDKs and backends",
+    "summary": "Route a XiaoZhi microphone to OpenClaw through an OpenAI-compatible bridge.",
+    "devices": [
+      "ESP32-S3",
+      "XiaoZhi devices"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A separate host runs the bridge and Whisper recognition. The documented synthesis options include online providers.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "db23c167622d30b290a4f87924ca8803f293df14",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/nachtfux--claude-pocket",
+    "slug": "nachtfux--claude-pocket",
+    "repo": "Nachtfux/claude-pocket",
+    "name": "Claude Pocket",
+    "group": "Assistants",
+    "summary": "Press OK to ask Claude a question and hear the answer on a handheld keyboard.",
+    "devices": [
+      "M5Stack Cardputer ADV"
+    ],
+    "processing": "Cloud",
+    "explanation": "The device calls OpenAI for Whisper and speech synthesis and Anthropic for the reply.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "01a7bf521c129fd62d94c605b271ef71540e14af",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/tangeai--xiaotai-esp32",
+    "slug": "tangeai--xiaotai-esp32",
+    "repo": "tangeai/xiaotai-esp32",
+    "name": "Xiaotai",
+    "group": "Assistants",
+    "summary": "Switch a touchscreen companion between AI conversation, intercom and WeChat calls.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The AI service requires device binding and a connection to Xiaotai's cloud.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "781dcd4a176f4f5ea9b53eeb391b3133e85fd581",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/coderzc--open-xiaoai-bridge",
+    "slug": "coderzc--open-xiaoai-bridge",
+    "repo": "coderzc/open-xiaoai-bridge",
+    "name": "Open-XiaoAI Bridge",
+    "group": "SDKs and backends",
+    "summary": "Connect a Xiaomi speaker to an external agent through a configurable voice gateway.",
+    "devices": [
+      "Xiaomi smart speakers"
+    ],
+    "processing": "Configurable",
+    "explanation": "The bridge supports Ollama on a host as well as online model providers.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "89ce8bcb17444bb345ce560f4e80fec88952ed28",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/earlephilhower--esp8266sam",
+    "slug": "earlephilhower--esp8266sam",
+    "repo": "earlephilhower/ESP8266SAM",
+    "name": "ESP8266SAM",
+    "group": "Speech components",
+    "summary": "Generate synthetic speech through a DAC or direct speaker output on a small board.",
+    "devices": [
+      "ESP8266",
+      "ESP32"
+    ],
+    "processing": "On device",
+    "explanation": "Text parsing and audio generation run locally. The port inherits unresolved rights from the original synthesizer.",
+    "license": "Unclear SAM rights",
+    "archived": false,
+    "revision": "a0efb5095107a125c743c1cc95872b02d4d48990",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/realcorebb--bbtalkie",
+    "slug": "realcorebb--bbtalkie",
+    "repo": "RealCorebb/bbTalkie",
+    "name": "bbTalkie",
+    "group": "Speech components",
+    "summary": "Explore how a miniature intercom uses speech activity and keywords for hands-free operation.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "On device",
+    "explanation": "Onboard neural models detect speech and triggers. The radio carries the conversation between people.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "70761a323ec06457a221fbe3f8a0476a3c2717d1",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/arminjo--talkie",
+    "slug": "arminjo--talkie",
+    "repo": "ArminJo/Talkie",
+    "name": "Talkie",
+    "group": "Speech components",
+    "summary": "Play compact synthesized phrases from an Arduino speech vocabulary.",
+    "devices": [
+      "Arduino"
+    ],
+    "processing": "On device",
+    "explanation": "The library decodes stored speech data locally and needs no web service.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "revision": "b4272a1ba5ce5ef5701f9111da0ad95e3092ef9d",
+    "readme": "README.md",
+    "licenseFile": "LICENSE.txt"
+  },
+  {
+    "href": "/projects/sunsky007007-tech--sky-memo",
+    "slug": "sunsky007007-tech--sky-memo",
+    "repo": "sunsky007007-tech/sky-memo",
+    "name": "SKY Memo",
+    "group": "Speech components",
+    "summary": "Record a pocket note with the BOOT button and follow its transcription and categorization.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "Bailian receives the recorded speech. Offline access to saved notes does not make transcription local.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "aaabf7e138eae301c20aaaf68262d98cdaf76e80",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/luwudynamics--rig_omni",
+    "slug": "luwudynamics--rig_omni",
+    "repo": "LuwuDynamics/rig_omni",
+    "name": "RIG-Omni",
+    "group": "Assistants",
+    "summary": "Combine animated robot movements with a wake phrase and interruptible audio capture.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "Wake detection runs on the S3. The connected speech services handle recognition and synthesis.",
+    "license": "Apache-2.0 (README)",
+    "archived": false,
+    "revision": "c2b42cd73ef65f5cd2a158d6949f0273869454dc",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/bryant24hao--clawputer",
+    "slug": "bryant24hao--clawputer",
+    "repo": "bryant24hao/ClawPuter",
+    "name": "ClawPuter",
+    "group": "Assistants",
+    "summary": "Speak to a pixel-art companion using the Fn key on the Cardputer.",
+    "devices": [
+      "M5Stack Cardputer"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A local proxy forwards the recording to Groq's Whisper service for transcription.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "db282f19769face0536d8586dd1f3b1f43d6b490",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/lee-stone--esp32s3-lvgl-terminal",
+    "slug": "lee-stone--esp32s3-lvgl-terminal",
+    "repo": "Lee-Stone/esp32s3-lvgl-terminal",
+    "name": "LVGL Voice Terminal",
+    "group": "Assistants",
+    "summary": "Switch a touchscreen terminal from its serial console and weather screen to XiaoZhi chat.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The terminal exchanges audio with a XiaoZhi server. Check which backend the build uses.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "a2e59f643e1fdac3716cd99aa80b39a09bfe5fa6",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/xinnan-tech--voiceprint-api",
+    "slug": "xinnan-tech--voiceprint-api",
+    "repo": "xinnan-tech/voiceprint-api",
+    "name": "3D-Speaker Voiceprint API",
+    "group": "SDKs and backends",
+    "summary": "Register or remove speaker profiles and match incoming speech for a XiaoZhi server.",
+    "devices": [
+      "XiaoZhi devices"
+    ],
+    "processing": "Local server",
+    "explanation": "A separately hosted service compares voiceprints. Get consent before enrolling a speaker.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "9ffadb1854900b2f7fa7e78978a363457083754f",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/ubopod--ubo_app",
+    "slug": "ubopod--ubo_app",
+    "repo": "ubopod/ubo_app",
+    "name": "Ubo App",
+    "group": "Assistants",
+    "summary": "Add voice controls to a Pi kiosk and compare local recognizers with cloud services.",
+    "devices": [
+      "Raspberry Pi"
+    ],
+    "processing": "Configurable",
+    "explanation": "Vosk and Moonshine offer local recognition. Other integrations can send data to remote services.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "fe904ae6b716e40c2bdd305f635cbdd98550aed4",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/alkhimey--esp32-flite",
+    "slug": "alkhimey--esp32-flite",
+    "repo": "alkhimey/esp32-flite",
+    "name": "Flite for ESP32",
+    "group": "Speech components",
+    "summary": "Try a compact port of the Flite synthesizer to add spoken prompts to firmware.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "On device",
+    "explanation": "The ESP32 generates audio from text on the device.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "3475ee4c65958d86a5aaf4b119bbe6b208c022d4",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/tsixom0--tsixom-watch-buddy-for-waveshare-esp32-s3-2.06-touch-amoled",
+    "slug": "tsixom0--tsixom-watch-buddy-for-waveshare-esp32-s3-2.06-touch-amoled",
+    "repo": "Tsixom0/Tsixom-Watch-Buddy-for-waveshare-esp32-s3-2.06-touch-amoled",
+    "name": "Tsixom Watch Buddy",
+    "group": "Assistants",
+    "summary": "Combine a spoken assistant with a custom watch display and power management.",
+    "devices": [
+      "Waveshare ESP32-S3 Touch AMOLED 2.06"
+    ],
+    "processing": "Cloud",
+    "explanation": "The watch relies on network speech and AI providers including Deepgram.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "66ebb4c42922030794e952abcd52caec5f65b28d",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/beasaltfish--bot-reborn",
+    "slug": "beasaltfish--bot-reborn",
+    "repo": "beasaltfish/bot-reborn",
+    "name": "Bot Reborn",
+    "group": "Assistants",
+    "summary": "Reuse a phone as the face of a robot with a separate motion controller.",
+    "devices": [
+      "ESP32-S3",
+      "Android phone"
+    ],
+    "processing": "Configurable",
+    "explanation": "A Node server on a computer orchestrates voice turns through configurable OpenAI-compatible endpoints.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "a51edaafd580234748d517cde1d05bd210872e6d",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/moyu929--xiaozhi-zhiban",
+    "slug": "moyu929--xiaozhi-zhiban",
+    "repo": "moyu929/xiaozhi-zhiban",
+    "name": "XiaoZhi for Zhiban",
+    "group": "Assistants",
+    "summary": "Repurpose a GS705B educational robot as a speaking XiaoZhi terminal.",
+    "devices": [
+      "Zhiban 1X (GS705B)"
+    ],
+    "processing": "Cloud",
+    "explanation": "The replacement client sends conversation requests to a network service.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "20fbd97753b6803e5bbefc55a32d5fe64d1427f1",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/summer-exe--deskbot",
+    "slug": "summer-exe--deskbot",
+    "repo": "summer-exe/deskbot",
+    "name": "Deskbot",
+    "group": "Assistants",
+    "summary": "Customize a desk robot's wake name, spoken personality and animated face.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The realtime service receives audio before the firmware checks the returned transcript for the robot's name.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "1e1a80a3e0bfbbed5069594fa4bf2205e9b39421",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/quecpython--solution-xiaozhiai",
+    "slug": "quecpython--solution-xiaozhiai",
+    "repo": "QuecPython/solution-xiaozhiAI",
+    "name": "QuecPython XiaoZhi",
+    "group": "Assistants",
+    "summary": "Try barge-in and keyword activation on a cellular QuecPython board.",
+    "devices": [
+      "Quectel EC800MCNLE"
+    ],
+    "processing": "Cloud",
+    "explanation": "The client uses a WebSocket connection to the XiaoZhi platform for conversation.",
+    "license": "Apache (README, version unspecified)",
+    "archived": false,
+    "revision": "afc111a6425b1e25a2b32e243d824da018ad2209",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/hbconline--xiaochen-voice",
+    "slug": "hbconline--xiaochen-voice",
+    "repo": "HBConline/xiaochen-voice",
+    "name": "Xiaochen Voice",
+    "group": "Assistants",
+    "summary": "Build a home voice controller that separates wake detection from language inference.",
+    "devices": [
+      "ESP32-S3",
+      "Orange Pi"
+    ],
+    "processing": "Local server",
+    "explanation": "The S3 detects the trigger. An Orange Pi handles recognition and local Qwen inference.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "2fe49395c41620d58f9b589348ce4a3b8402ce1e",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/lokutor-ai--ito",
+    "slug": "lokutor-ai--ito",
+    "repo": "lokutor-ai/ito",
+    "name": "Ito",
+    "group": "Speech components",
+    "summary": "Stream synthesized speech as a small microcontroller receives text.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "On device",
+    "explanation": "The speech engine runs on the S3. A separate application supplies the words.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "revision": "d7c27659dbc5ace2f338b18e0db5fb88fd8ba838",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/zhou19830318--xiaozhi_micropython",
+    "slug": "zhou19830318--xiaozhi_micropython",
+    "repo": "zhou19830318/xiaozhi_micropython",
+    "name": "MicroPython XiaoZhi",
+    "group": "Assistants",
+    "summary": "Compare speech recognition and voice adapters from a MicroPython client.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "A companion service can use FunASR or connect to Baidu and other hosted providers.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "4060890db5ad92005f3c323fa1a99a6a15ad2e21",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/bestxiangest--intelligent-guide-cane",
+    "slug": "bestxiangest--intelligent-guide-cane",
+    "repo": "bestxiangest/Intelligent-Guide-Cane",
+    "name": "Voice Guide Cane",
+    "group": "Assistants",
+    "summary": "Study an experimental cane with camera input and spoken feedback. Do not rely on the prototype for navigation.",
+    "devices": [
+      "ESP32-S3",
+      "ESP32-CAM"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A Flask host coordinates speech with cloud services and the device's local functions.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "fb222c9699c4246d16623a37ef3a210a0a1392c8",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/qiujun8023--slate",
+    "slug": "qiujun8023--slate",
+    "repo": "qiujun8023/slate",
+    "name": "Slate",
+    "group": "Assistants",
+    "summary": "Pair a spoken description with an image on a 400 by 300 e-paper display.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The display receives audio or text through the configured speech and XiaoZhi services.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "13f99dfe9b16e6c3193d9d18c021354cb4dcc097",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/justhalfbit--xiaozhi-thinksmart-client",
+    "slug": "justhalfbit--xiaozhi-thinksmart-client",
+    "repo": "justhalfbit/xiaozhi-thinksmart-client",
+    "name": "XiaoZhi for ThinkSmart View",
+    "group": "Assistants",
+    "summary": "Give a Lenovo display a custom wake phrase, echo cancellation and a spoken interface.",
+    "devices": [
+      "Lenovo ThinkSmart View"
+    ],
+    "processing": "Configurable",
+    "explanation": "The screen detects the trigger locally and connects to a XiaoZhi backend for dialogue.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "e7ec0de8db6f7105d96a6964025651e1d3094e08",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/boskikak--hexa-voice-assistant",
+    "slug": "boskikak--hexa-voice-assistant",
+    "repo": "boskikak/Hexa-Voice-assistant",
+    "name": "Hexa Voice Assistant",
+    "group": "Assistants",
+    "summary": "Combine stereo playback, a configurable wake phrase and a low-resolution LED clock.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Local server",
+    "explanation": "ESPHome detects the trigger locally and delegates voice requests to the configured host.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "4335a154827df97876fa7782a95868f1fc48a6ae",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/z-teddy--gimbal-ai-assistant",
+    "slug": "z-teddy--gimbal-ai-assistant",
+    "repo": "Z-Teddy/Gimbal-AI-Assistant",
+    "name": "Gimbal AI Assistant",
+    "group": "Assistants",
+    "summary": "Make a camera gimbal react to speech while tracking a subject.",
+    "devices": [
+      "STM32",
+      "RK3588"
+    ],
+    "processing": "Local server",
+    "explanation": "The RK3588 processes vision and dialogue locally. The STM32 handles motion control.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "c6b94456fc84ddc4a52d5fc79d7de1b7f248fafe",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/michaellee8--esp32-bluetooth-voice-agent",
+    "slug": "michaellee8--esp32-bluetooth-voice-agent",
+    "repo": "michaellee8/esp32-bluetooth-voice-agent",
+    "name": "Bluetooth Voice Agent",
+    "group": "Assistants",
+    "summary": "Experiment with a Bluetooth audio link to a full-duplex conversation service.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Configurable",
+    "explanation": "The example sends speech to a third-party endpoint. The bridge can instead use a self-hosted MiniCPM model.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "f6a4a8e691982cd0fb624c3d8dc552ef8f6f815b",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/norsizu--aura-lily",
+    "slug": "norsizu--aura-lily",
+    "repo": "norsizu/aura-lily",
+    "name": "Aura Lily",
+    "group": "Assistants",
+    "summary": "Give a desktop companion a daily routine and a changing scene on a reflective display.",
+    "devices": [
+      "Waveshare ESP32-S3-RLCD-4.2"
+    ],
+    "processing": "Configurable",
+    "explanation": "An owner-operated server manages speech, state and model calls for the terminal.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "99b05687b04957aec4ee92efdba104060a906663",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/gitshaoxiang--xiaozhi-esp32-avatar",
+    "slug": "gitshaoxiang--xiaozhi-esp32-avatar",
+    "repo": "Gitshaoxiang/xiaozhi-esp32-avatar",
+    "name": "XiaoZhi Avatar",
+    "group": "Assistants",
+    "summary": "Put an animated voice interface on a small AtomS3R with an audio base.",
+    "devices": [
+      "M5Stack AtomS3R",
+      "ATOMIC Echo Base"
+    ],
+    "processing": "Configurable",
+    "explanation": "The device captures and plays audio while a XiaoZhi server handles conversation.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "762ec98eebe183afdc98d6b40a9fbadacfcc4958",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/hoorayman--xiaozhi-pi-mochi",
+    "slug": "hoorayman--xiaozhi-pi-mochi",
+    "repo": "hoorayman/xiaozhi-pi-mochi",
+    "name": "Pi Agent Mochi",
+    "group": "SDKs and backends",
+    "summary": "Connect a XiaoZhi speaker to the pi-agent extension system through a dedicated backend.",
+    "devices": [
+      "XiaoZhi devices",
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The server runs the agent loop and uses the configured speech and model providers.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "21a7fa382bb371361aac555320a189d3a8a5f87b",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/unieggy--voice-controlled-ground-aerial-robot",
+    "slug": "unieggy--voice-controlled-ground-aerial-robot",
+    "repo": "Unieggy/voice-controlled-ground-aerial-robot",
+    "name": "Voice-Controlled Vehicle",
+    "group": "Assistants",
+    "summary": "Trace a spoken instruction from a microphone through a controller to a vehicle. Test with the wheels raised.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The network speech path uses Deepgram and a hosted model to interpret requests.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "ed380ef558152066fa7cab688a6009ec0b5a234b",
+    "readme": "README.MD",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/eriktaveras--pana-companion",
+    "slug": "eriktaveras--pana-companion",
+    "repo": "eriktaveras/pana-companion",
+    "name": "Pana Companion",
+    "group": "Assistants",
+    "summary": "Add an animated face and spoken responses to an agent on a round display.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "A companion service handles model requests, with online providers available.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "811a695a75eb05dc34d6457410112999ec600723",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/ivanxia1988--ai-phone-bridge",
+    "slug": "ivanxia1988--ai-phone-bridge",
+    "repo": "ivanxia1988/ai-phone-bridge",
+    "name": "AI Phone Bridge",
+    "group": "Assistants",
+    "summary": "Switch a physical audio bridge between Doubao and OpenAI realtime conversations.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A PC connects the hardware to the selected online voice API.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "f6f9d8c61243a4afc52bc7358fbc1f636a2cc6b9",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/kiwi233333--esp-sr-model-tool",
+    "slug": "kiwi233333--esp-sr-model-tool",
+    "repo": "KiWi233333/esp-sr-model-tool",
+    "name": "ESP-SR Model Tool",
+    "group": "Speech components",
+    "summary": "Prepare and flash a wake-word model for a supported Espressif speech project.",
+    "devices": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "processing": "On device",
+    "explanation": "A computer prepares the model. Wake detection then runs on the board.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "6452a705aa94ce9af050f0f4776d402803416cbd",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/styles01--hermes-watch",
+    "slug": "styles01--hermes-watch",
+    "repo": "styles01/hermes-watch",
+    "name": "Hermes Watch",
+    "group": "Assistants",
+    "summary": "Hold a button to talk to an agent and read the response on a round watch display.",
+    "devices": [
+      "M5Stack StopWatch"
+    ],
+    "processing": "Configurable",
+    "explanation": "A gateway connects the watch to an agent such as Hermes. The selected model determines where prompts go.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "revision": "0764589a5c05c50ab4e48741b39b4675f6ec38f6",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/malonestar--aimy",
+    "slug": "malonestar--aimy",
+    "repo": "malonestar/AImy",
+    "name": "AImy",
+    "group": "Assistants",
+    "summary": "Give a Pi a camera and a voice for conversations without internet access.",
+    "devices": [
+      "Raspberry Pi 5",
+      "LLM 8850"
+    ],
+    "processing": "On device",
+    "explanation": "Vosk handles recognition locally and the attached accelerator runs model inference.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "d54bbac4eab62ed8681d0ff63726e5dac4b4b628",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/garavitgabriel--agent-charm",
+    "slug": "garavitgabriel--agent-charm",
+    "repo": "garavitgabriel/agent-charm",
+    "name": "Agent Charm",
+    "group": "Assistants",
+    "summary": "Turn a spoken request into a short screen card and a two-sentence reply.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A Python host runs faster-whisper and calls an agent. Edge TTS uses a network service.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "57e10ccfd2a4d4552762c3f60b05975db7fd108d",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/cyberai8--cyberkit",
+    "slug": "cyberai8--cyberkit",
+    "repo": "cyberai8/cyberkit",
+    "name": "CyberVoc",
+    "group": "Assistants",
+    "summary": "Study how a dedicated board profile ties microphone capture, wake detection and playback together.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "ESP-SR listens for the trigger. A XiaoZhi server handles the conversation.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "7ca8705d3056943e3cf8e7848c5636c5d6928e91",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/happychriss--edgeml_esp32_audio_sampling",
+    "slug": "happychriss--edgeml_esp32_audio_sampling",
+    "repo": "happychriss/edgeML_esp32_audio_sampling",
+    "name": "Spoken Digit Recognition",
+    "group": "Speech components",
+    "summary": "Follow a continuous stream of microphone samples through feature extraction to a prediction from zero to nine.",
+    "devices": [
+      "ESP32",
+      "LOLIN D32 Pro"
+    ],
+    "processing": "On device",
+    "explanation": "The trained convolutional network classifies digits on the ESP32.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "27bb35920b1a3444dd3d97c8f5216bcc600d961c",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/heavenchenggong--stackchan-claude-bridge",
+    "slug": "heavenchenggong--stackchan-claude-bridge",
+    "repo": "heavenchenggong/stackchan-claude-bridge",
+    "name": "StackChan Claude Bridge",
+    "group": "SDKs and backends",
+    "summary": "Give a language model control of a robot’s gaze, expression and LED ring during a conversation.",
+    "devices": [
+      "StackChan"
+    ],
+    "processing": "Configurable",
+    "explanation": "A bridge connects the robot to the selected external language model.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "55066f3567e97931939f565fe78238e2fa066b93",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/gyanano--llm_assistant",
+    "slug": "gyanano--llm_assistant",
+    "repo": "Gyanano/LLM_Assistant",
+    "name": "Spark Voice Assistant",
+    "group": "Assistants",
+    "summary": "Trace the boundaries between speech recognition and a chat model in a modular C3 build.",
+    "devices": [
+      "ESP32-C3"
+    ],
+    "processing": "Cloud",
+    "explanation": "Baidu transcribes the recording and iFlytek Spark generates the answer online.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "bbeb1e4ea98f68e045b2d9fe17fd7bcb16e65a3c",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/michae1o--fairy-stackchan",
+    "slug": "michae1o--fairy-stackchan",
+    "repo": "Michae1o/fairy-stackchan",
+    "name": "Fairy StackChan",
+    "group": "Assistants",
+    "summary": "Pair two wake phrases with animated reactions and a custom speaking voice.",
+    "devices": [
+      "StackChan"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The companion server combines GPT-SoVITS speech with DeepSeek responses.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "6ddd844caeb32d8cb69e1846e489c9f212e3c1b8",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/vladimirv01--voice-remote",
+    "slug": "vladimirv01--voice-remote",
+    "repo": "VladimirV01/voice-remote",
+    "name": "Home Assistant Voice Remote",
+    "group": "Assistants",
+    "summary": "Use an Atom Echo as a small remote for a Home Assistant voice pipeline.",
+    "devices": [
+      "M5Stack Atom Echo"
+    ],
+    "processing": "Configurable",
+    "explanation": "ESPHome sends microphone input to Home Assistant. Its configured pipeline can use local or hosted services.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "3dae38a0254c4c635b152c1c9d34cc0c0f68012c",
+    "readme": "README.MD",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/s1z0v--s1-adv",
+    "slug": "s1z0v--s1-adv",
+    "repo": "s1z0v/s1-adv",
+    "name": "S1 ADV",
+    "group": "Assistants",
+    "summary": "Alternate between keyboard chat and push-to-talk on a pocket OpenClaw terminal.",
+    "devices": [
+      "M5Stack Cardputer ADV"
+    ],
+    "processing": "Configurable",
+    "explanation": "The agent runs on a computer or server. Offline utilities work independently of voice chat.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "7fcda2e4bc45b63474937e26a491919eea0627e0",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/openensemble--openensemble",
+    "slug": "openensemble--openensemble",
+    "repo": "openensemble/openensemble",
+    "name": "OpenEnsemble",
+    "group": "SDKs and backends",
+    "summary": "Set up separate workspaces for people sharing a voice system and connect hardware satellites.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The host manages sessions and routes requests to configured providers.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "revision": "ca8c50db65b53ebdfc80778738d15a8b71c5be3e",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/denissstepanjuk--esp32.inmp441.speech-recognition",
+    "slug": "denissstepanjuk--esp32.inmp441.speech-recognition",
+    "repo": "DenissStepanjuk/ESP32.INMP441.speech-recognition",
+    "name": "INMP441 Speech Recognition",
+    "group": "Speech components",
+    "summary": "Experiment with neural speech recognition using an I2S microphone and TensorFlow Lite.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "On device",
+    "explanation": "The embedded model processes microphone samples on the ESP32.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "2d7a33057404ef2d6a4f698f86acdf088fa661e5",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/frogchou--xiaozhi-openclaw",
+    "slug": "frogchou--xiaozhi-openclaw",
+    "repo": "frogchou/xiaozhi-openclaw",
+    "name": "OpenClaw WebSocket Bridge",
+    "group": "SDKs and backends",
+    "summary": "Route recognized speech into an OpenClaw conversation and send the answer back for playback.",
+    "devices": [
+      "XiaoZhi devices"
+    ],
+    "processing": "Configurable",
+    "explanation": "A XiaoZhi server handles speech and a WebSocket bridge delegates replies to the chosen agent.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "3321151c78521c9a703296e179bae7672fa09715",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/giacomo--esp32-c6-touch",
+    "slug": "giacomo--esp32-c6-touch",
+    "repo": "giacomo/esp32-c6-touch",
+    "name": "SmartRadio",
+    "group": "Assistants",
+    "summary": "Switch between internet radio and a spoken question on a touch display.",
+    "devices": [
+      "ESP32-C6"
+    ],
+    "processing": "Cloud",
+    "explanation": "OpenAI services transcribe recordings, generate replies and synthesize speech.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "de2a92aefb6198295ce4bd90aff2b09ed9120282",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/aserhat81--kivil",
+    "slug": "aserhat81--kivil",
+    "repo": "aserhat81/kivil",
+    "name": "Kıvıl",
+    "group": "Assistants",
+    "summary": "Ask a small desktop companion about calendar events and computer status.",
+    "devices": [
+      "ESP32-S3",
+      "LILYGO T-Display-S3"
+    ],
+    "processing": "Local server",
+    "explanation": "A Windows bridge supports local recognition, Ollama responses and Piper speech.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "05c7b250fac7788b14a2742971907efc0757d87d",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/maxgrev--maestro",
+    "slug": "maxgrev--maestro",
+    "repo": "maxgrev/maestro",
+    "name": "Maestro",
+    "group": "Assistants",
+    "summary": "Send a request from a watch to a coding agent on a Mac and listen to the result.",
+    "devices": [
+      "M5Stack StopWatch",
+      "Apple silicon Mac"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The Mac handles Whisper and Kokoro locally. A connected coding agent can call cloud models.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "revision": "929c79f4b37dae9fd2fdf555dbb1d7c8f50a2577",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/kiwi926--esp32s3_ai_voice_assistant",
+    "slug": "kiwi926--esp32s3_ai_voice_assistant",
+    "repo": "kiwi926/ESP32S3_AI_voice_assistant",
+    "name": "Baidu Voice Assistant",
+    "group": "Assistants",
+    "summary": "Build a spoken interaction loop around an S3 and Baidu speech services.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The board captures audio and uses online Baidu APIs for speech processing.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "71d98207669a86f6eba2d8440d30ab1f819f3eaf",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/marcofre--esp32-s3-ai-smart-speaker",
+    "slug": "marcofre--esp32-s3-ai-smart-speaker",
+    "repo": "MarcoFre/ESP32-S3-AI-Smart-Speaker",
+    "name": "Waveshare Assist Speaker",
+    "group": "Assistants",
+    "summary": "Configure an integrated audio board as an ESPHome smart speaker.",
+    "devices": [
+      "Waveshare ESP32-S3-AUDIO"
+    ],
+    "processing": "Configurable",
+    "explanation": "Home Assistant supplies the speech pipeline and determines whether audio leaves the network.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "e2426f2fa2bade1d208fd23a7d7e0feb9be5924b",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/ohf-voice--integration-voice-incubator",
+    "slug": "ohf-voice--integration-voice-incubator",
+    "repo": "OHF-Voice/integration-voice-incubator",
+    "name": "Voice Incubator",
+    "group": "SDKs and backends",
+    "summary": "Experiment with custom commands and voice satellites in Home Assistant.",
+    "devices": [
+      "Home Assistant"
+    ],
+    "processing": "Local server",
+    "explanation": "The integration coordinates recognition and speech services on the home network.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "3b1e1b3881f58c6f67c3a441a654af3c838a850a",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/airuyoshii-ai--makotalk-arduino",
+    "slug": "airuyoshii-ai--makotalk-arduino",
+    "repo": "airuyoshii-ai/makotalk-arduino",
+    "name": "MakoTalk",
+    "group": "Speech components",
+    "summary": "Synthesize Japanese speech from kana and adjust how the voice sounds.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "On device",
+    "explanation": "The Arduino library produces audio directly on the S3.",
+    "license": "MakoTalk Community License 1.0 (noncommercial)",
+    "archived": false,
+    "revision": "1cb5f3ca27e3e0ae6b4d589fdc5091413c9e9916",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/robvanprod--stackchan_alive",
+    "slug": "robvanprod--stackchan_alive",
+    "repo": "RobVanProd/stackchan_alive",
+    "name": "StackChan Alive",
+    "group": "Assistants",
+    "summary": "Animate a robot’s mouth and motion in response to speech cues.",
+    "devices": [
+      "M5Stack CoreS3",
+      "StackChan"
+    ],
+    "processing": "Local server",
+    "explanation": "Local wake detection starts a session with a companion bridge running Whisper.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "a47c4919eb28502245ff1e551ab613678a97673b",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/m5stack--xiaozhi-card",
+    "slug": "m5stack--xiaozhi-card",
+    "repo": "m5stack/XiaoZhi-Card",
+    "name": "XiaoZhi Card",
+    "group": "Assistants",
+    "summary": "Explore how an e-paper display changes the interface of a voice assistant.",
+    "devices": [
+      "M5Stack XiaoZhi Card"
+    ],
+    "processing": "Configurable",
+    "explanation": "The card exchanges audio with a XiaoZhi service for conversation.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "44aa2f2b91c3e938932bb41f670e984cf752b731",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/feroxes--pytaichenko",
+    "slug": "feroxes--pytaichenko",
+    "repo": "feroxes/pytaichenko",
+    "name": "Pytaichenko",
+    "group": "Assistants",
+    "summary": "Build a speaker that starts a realtime conversation when it hears its name.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "ESP-SR detects the trigger on the board. OpenAI Realtime handles the conversation online.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "761f014e1982fb3310ad8dfae721e5b3441c7dc5",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/hedykan--feiyuos",
+    "slug": "hedykan--feiyuos",
+    "repo": "hedykan/FeiyuOS",
+    "name": "FeiyuOS",
+    "group": "Assistants",
+    "summary": "Run an agent loop and terminal tools directly on a handheld computer.",
+    "devices": [
+      "M5Stack Cardputer ADV"
+    ],
+    "processing": "Cloud",
+    "explanation": "The device calls Qwen for speech recognition and DeepSeek for reasoning.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "3048c4c1482ca2cb9044f494ff982363265a06fd",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/jobitjoseph--witaitts",
+    "slug": "jobitjoseph--witaitts",
+    "repo": "jobitjoseph/WitAITTS",
+    "name": "WitAI TTS",
+    "group": "Speech components",
+    "summary": "Stream generated speech into an embedded project without storing a complete audio file.",
+    "devices": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "Wit.ai turns text into audio online.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "27923670351b8a7be269900184960b889dbf0017",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/ayanokoji-kun-engr--dasai-mochi-dextop-buddy",
+    "slug": "ayanokoji-kun-engr--dasai-mochi-dextop-buddy",
+    "repo": "ayanokoji-kun-engr/Dasai-mochi-dextop-buddy",
+    "name": "Mochi Desktop Buddy",
+    "group": "Assistants",
+    "summary": "Ask a desk companion a question with a button and switch providers through its Wi-Fi setup page.",
+    "devices": [
+      "ESP32-C3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The chosen cloud provider processes the request and supplies the response.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "8cf5a16904cd0742d15d61d38767afb61b0e0081",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/hackers365--xiaozhi_openclaw",
+    "slug": "hackers365--xiaozhi_openclaw",
+    "repo": "hackers365/xiaozhi_openclaw",
+    "name": "XiaoZhi OpenClaw Relay",
+    "group": "SDKs and backends",
+    "summary": "Pass transcribed requests to OpenClaw and return its text to the speaker’s speech service.",
+    "devices": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "processing": "Configurable",
+    "explanation": "The bridge separates agent messaging from the configured speech services.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "dffa755afced741c53cc87d2e642d0b010efc2f0",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/coloz--xiaozhi-library",
+    "slug": "coloz--xiaozhi-library",
+    "repo": "coloz/xiaozhi-library",
+    "name": "XiaoZhi Arduino Library",
+    "group": "SDKs and backends",
+    "summary": "Integrate XiaoZhi voice sessions into an Arduino sketch using a port of the ESP-IDF framework.",
+    "devices": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The library connects to a server for recognition and spoken replies.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "58216f13d722707f86183eafaedc32b38d3ece68",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/pluto-xm--xiaozhi-esp32-server",
+    "slug": "pluto-xm--xiaozhi-esp32-server",
+    "repo": "pluto-xm/xiaozhi-esp32-server",
+    "name": "Pluto XiaoZhi Server",
+    "group": "SDKs and backends",
+    "summary": "Try interruptible conversations and recognition in five languages including Cantonese.",
+    "devices": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "processing": "Configurable",
+    "explanation": "The server supports FunASR recognition and online speech providers such as Edge TTS.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "62752a3fc7b24cafa678a32676b5ae2a9ed353ff",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/seeed-projects--xiaozhi_esp32s3_respeaker",
+    "slug": "seeed-projects--xiaozhi_esp32s3_respeaker",
+    "repo": "Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker",
+    "name": "XiaoZhi reSpeaker",
+    "group": "Assistants",
+    "summary": "Combine a four-microphone array with a voice client for far-field pickup.",
+    "devices": [
+      "ESP32-S3",
+      "reSpeaker XVF3800"
+    ],
+    "processing": "Cloud",
+    "explanation": "The array cleans up audio before the client sends it to XiaoZhi’s cloud service.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "c5b5f427fcef80d584e1e20c3771474d70f95d73",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/komo-fr--llm-pico-car",
+    "slug": "komo-fr--llm-pico-car",
+    "repo": "komo-fr/llm-pico-car",
+    "name": "LLM Pico Car",
+    "group": "Assistants",
+    "summary": "Compare how a car responds to spoken, written and visual instructions with its wheels raised.",
+    "devices": [
+      "Raspberry Pi Pico"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A PC interprets input and sends movement commands to the Pico. Model access depends on the controller setup.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "df2b9cbfe1bf6033aba724775090d04a91cfd90d",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/han0519--desktop-robot-companion",
+    "slug": "han0519--desktop-robot-companion",
+    "repo": "han0519/desktop-robot-companion",
+    "name": "Cardboard Desk Companion",
+    "group": "Assistants",
+    "summary": "Make a cardboard robot nod, turn and animate its lights as it speaks.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "Local wake detection or voice activity opens an Opus stream to the configured XiaoZhi service.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "bf2b1b22cf4c4b6d4ccf1232cf667e77425cc010",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/margrop--tmallgenie-xiaozhi-bridge",
+    "slug": "margrop--tmallgenie-xiaozhi-bridge",
+    "repo": "margrop/tmallgenie-xiaozhi-bridge",
+    "name": "Tmall Genie Voice Bridge",
+    "group": "SDKs and backends",
+    "summary": "Reuse a stock speaker with a private XiaoZhi server without replacing its firmware.",
+    "devices": [
+      "Tmall Genie X1",
+      "Tmall Genie C1"
+    ],
+    "processing": "Configurable",
+    "explanation": "A LAN gateway translates AliGenie traffic for a server with configurable AI providers.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "a1f546b6226eb2c74b0239ddefac4c6d8021f61e",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/zbruceli--kai",
+    "slug": "zbruceli--kai",
+    "repo": "zbruceli/kai",
+    "name": "Kai",
+    "group": "Assistants",
+    "summary": "Carry a clip-on voice interface to a Hermes agent running at home.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A home server connects the device to its agent and Gemini services.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "914facefb85620d77c1bd9a0f97a9d23362aa62b",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/notadeviamameatpopsicle--echo-assistant",
+    "slug": "notadeviamameatpopsicle--echo-assistant",
+    "repo": "NotADevIAmaMeatPopsicle/Echo-Assistant",
+    "name": "Echo Assistant",
+    "group": "Assistants",
+    "summary": "Share speech models across several endpoints with independent screens and speakers.",
+    "devices": [
+      "Raspberry Pi",
+      "ESP32"
+    ],
+    "processing": "Configurable",
+    "explanation": "A central server supports local recognition and remote AI providers.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "revision": "2087060e4db41915bebe6f75da6f38aa9e86a087",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/fredericalix--my-botstack",
+    "slug": "fredericalix--my-botstack",
+    "repo": "fredericalix/my-botstack",
+    "name": "My BotStack",
+    "group": "Assistants",
+    "summary": "Tap a desktop robot to start a live conversation with an animated face.",
+    "devices": [
+      "StackChan"
+    ],
+    "processing": "Cloud",
+    "explanation": "The robot uses xAI’s realtime service for spoken dialogue.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "074a4523df41a2c0b0d44f1c3de762f8e545e397",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/bnina-ayoub--jarvis-home-assistant",
+    "slug": "bnina-ayoub--jarvis-home-assistant",
+    "repo": "bnina-ayoub/JARVIS-Home-Assistant",
+    "name": "Jarvis Home Assistant",
+    "group": "Assistants",
+    "summary": "Connect spoken commands and synthesized confirmations to home automation.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The controller works with hosted speech and language APIs.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "b415e78b1cacdf9cd03540e5963cc264014d0960",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/20710747--jieli-ac7916-xiaozhi",
+    "slug": "20710747--jieli-ac7916-xiaozhi",
+    "repo": "20710747/JieLi-AC7916-XiaoZhi",
+    "name": "JieLi XiaoZhi",
+    "group": "SDKs and backends",
+    "summary": "Explore voice detection and interruptible listening with one or two microphones.",
+    "devices": [
+      "JieLi AC7916"
+    ],
+    "processing": "Configurable",
+    "explanation": "Local audio processing feeds a network conversation service through MQTT.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "39ed80d8c9553d76600aeeeb6d5963e4a845cebe",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/quecpython--aichatbot-xiaozhi-mqtt",
+    "slug": "quecpython--aichatbot-xiaozhi-mqtt",
+    "repo": "QuecPython/AIChatbot-Xiaozhi-Mqtt",
+    "name": "QuecPython XiaoZhi",
+    "group": "SDKs and backends",
+    "summary": "Build a cellular voice client that supports wake phrases and interrupted replies.",
+    "devices": [
+      "Quectel EC800MCNLE"
+    ],
+    "processing": "Configurable",
+    "explanation": "The module detects activation and connects to a XiaoZhi backend over MQTT.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "f8c9cacbc71377420979c26c0cc1ae69359d9e9f",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/gttealainctorw--perpetro-xiao",
+    "slug": "gttealainctorw--perpetro-xiao",
+    "repo": "gttealainctorw/Perpetro-Xiao",
+    "name": "PerPetro XIAO",
+    "group": "Speech components",
+    "summary": "Teach a four-legged robot to respond to a wake phrase and 58 English commands.",
+    "devices": [
+      "XIAO ESP32S3"
+    ],
+    "processing": "On device",
+    "explanation": "ESP-SR recognizes the fixed vocabulary offline on the robot.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "cf38903abc586e7950e3d8c2b7481a61c974ae6b",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/smtbhd32--the-esp32-chatgpt-powered-voice-speaker",
+    "slug": "smtbhd32--the-esp32-chatgpt-powered-voice-speaker",
+    "repo": "smtbhd32/The-ESP32-ChatGPT-Powered-Voice-Speaker",
+    "name": "ChatGPT Voice Speaker",
+    "group": "Assistants",
+    "summary": "Connect a microphone and speaker to a board for spoken ChatGPT queries.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Cloud",
+    "explanation": "The ESP32 relies on online OpenAI services for answers.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "3b5d7c5777c4f5c16df863c8c74a6c0051d0a6ce",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/lotsbiss--ltvoxmini",
+    "slug": "lotsbiss--ltvoxmini",
+    "repo": "lotsbiss/LtVoxMini",
+    "name": "LtVoxMini",
+    "group": "Speech components",
+    "summary": "Stream Chinese and English text as 24 kHz audio with a choice of three voices.",
+    "devices": [
+      "ESP32-S3",
+      "ESP32-C3"
+    ],
+    "processing": "On device",
+    "explanation": "The acoustic model and pronunciation dictionary run on the microcontroller.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "0b75469f183dcb5ec2428eed318567a3c0ac6060",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/jd-opensource--jd-aiot-module",
+    "slug": "jd-opensource--jd-aiot-module",
+    "repo": "jd-opensource/jd-aiot-module",
+    "name": "JD AIoT Voice Module",
+    "group": "Assistants",
+    "summary": "Add spoken dialogue, alarms and audio playback to a second controller over UART.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The S3 handles wake detection before starting a cloud conversation.",
+    "license": "GPL-2.0",
+    "archived": false,
+    "revision": "b0743858d42142a56411c0e60c82f9aea06f2cbe",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/metehan2018--bilge-xiaozhi-esp32-stack",
+    "slug": "metehan2018--bilge-xiaozhi-esp32-stack",
+    "repo": "Metehan2018/bilge-xiaozhi-esp32-stack",
+    "name": "Bilge Robot Server",
+    "group": "Assistants",
+    "summary": "Configure three cooperating services for a speaking ESP32 robot.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Local server",
+    "explanation": "The documented local setup runs speech recognition and Bilge inference off the robot.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "a44dfd6ad045eaeb4c3b875274be33f67dad336c",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/korexil--gpu-duet",
+    "slug": "korexil--gpu-duet",
+    "repo": "korexil/gpu-duet",
+    "name": "GPU Duet",
+    "group": "SDKs and backends",
+    "summary": "Schedule language generation and speech synthesis on a single 8 GB GPU.",
+    "devices": [
+      "ESP32-S3",
+      "XiaoZhi devices"
+    ],
+    "processing": "Local server",
+    "explanation": "A local GPU host alternates between the two models while the speaker plays the result.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "1fee7a8b5e22f26f694bb5c1ec9beccf7a7bd6ae",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/openensemble--voice-device-firmware",
+    "slug": "openensemble--voice-device-firmware",
+    "repo": "openensemble/voice-device-firmware",
+    "name": "OpenEnsemble Voice Satellite",
+    "group": "Assistants",
+    "summary": "Build a far-field satellite with an array microphone and local wake words.",
+    "devices": [
+      "XIAO ESP32S3",
+      "reSpeaker XVF3800"
+    ],
+    "processing": "Configurable",
+    "explanation": "The device detects activation and streams the conversation to OpenEnsemble.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "revision": "8c308a98b0e9c69bd84ad6b15fff6f66ea2f501b",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/zeyad-101--bmo-ai-assistant",
+    "slug": "zeyad-101--bmo-ai-assistant",
+    "repo": "Zeyad-101/BMO-AI-assistant",
+    "name": "BMO Voice Assistant",
+    "group": "Assistants",
+    "summary": "Build a conversational desk companion with a microphone and spoken replies.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Cloud",
+    "explanation": "OpenAI supplies the language model over the network.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "abdfdf6a5dd1975d6a251f240923fc7a66a41f45",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/crowpilot--m5stack-zundamon",
+    "slug": "crowpilot--m5stack-zundamon",
+    "repo": "crowpilot/M5stack-zundamon",
+    "name": "M5Stack Zundamon",
+    "group": "Assistants",
+    "summary": "Speak a registered Japanese phrase and hear a synthesized response from a Core2.",
+    "devices": [
+      "M5Stack Core2"
+    ],
+    "processing": "On device",
+    "explanation": "Kana recognition, phrase matching and speech synthesis run on the device with a limited vocabulary.",
+    "license": "MIT code, separate asset terms",
+    "archived": false,
+    "revision": "788d7f9ae3255792a857362c111482562969987b",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/mryndzionek--esp32s3_eye_kws_demo",
+    "slug": "mryndzionek--esp32s3_eye_kws_demo",
+    "repo": "mryndzionek/esp32s3_eye_kws_demo",
+    "name": "S3 Eye Keyword Spotting",
+    "group": "Speech components",
+    "summary": "Study the audio path of a FastGRNN keyword detector on an S3 camera board.",
+    "devices": [
+      "ESP32-S3-EYE"
+    ],
+    "processing": "On device",
+    "explanation": "The embedded recurrent model recognizes keywords locally.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "423575a4a6adf8375921b946be80b6378080e744",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/ayu-dxt777--tinyml-esp32s3",
+    "slug": "ayu-dxt777--tinyml-esp32s3",
+    "repo": "Ayu-dxt777/tinyml-esp32s3",
+    "name": "TinyML Wake Detector",
+    "group": "Speech components",
+    "summary": "Follow a small neural network from training to a listening S3.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "On device",
+    "explanation": "The board detects the target word without contacting a server.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "b366f8674804d7c658f40e1732bdc33983317fac",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/spianmo--pixelboxproject",
+    "slug": "spianmo--pixelboxproject",
+    "repo": "spianmo/PixelBoxProject",
+    "name": "PixelBox",
+    "group": "SDKs and backends",
+    "summary": "Prototype animated voice apps in TypeScript and update them on a physical pixel display.",
+    "devices": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The device handles audio and visuals while a configured realtime API handles dialogue.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "b691e344ced49f37ae7cdc801d72b2950658a8c0",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/leohuang8688--xiaozhiclaw",
+    "slug": "leohuang8688--xiaozhiclaw",
+    "repo": "leohuang8688/XiaozhiClaw",
+    "name": "XiaozhiClaw",
+    "group": "SDKs and backends",
+    "summary": "Connect a physical XiaoZhi speaker to OpenClaw agents for live conversation.",
+    "devices": [
+      "XiaoZhi devices"
+    ],
+    "processing": "Configurable",
+    "explanation": "The agent and speech services run outside the speaker and depend on the server configuration.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "743a4d74ef5bc9ae3395b4ca52189fd02e95a92f",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/nonasking--daijin",
+    "slug": "nonasking--daijin",
+    "repo": "nonasking/daijin",
+    "name": "Daijin",
+    "group": "Assistants",
+    "summary": "Tap a companion’s head to start a voice exchange with Claude.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A network relay connects recorded audio to hosted speech and agent services.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "7b9378ed97540bef55c10523dd1c800fab0849c3",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/lanterncx--zhigrip",
+    "slug": "lanterncx--zhigrip",
+    "repo": "LanternCX/ZhiGrip",
+    "name": "ZhiGrip",
+    "group": "SDKs and backends",
+    "summary": "Study how a spoken object request becomes a visual search and a robot grasp.",
+    "devices": [
+      "XiaoZhi devices"
+    ],
+    "processing": "Configurable",
+    "explanation": "A XiaoZhi server handles speech separately from the arm controller.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "revision": "4fe547b7705247a31812a9a73cbf1d701cf8156b",
+    "readme": "Readme.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/mohutubiao--vision-car",
+    "slug": "mohutubiao--vision-car",
+    "repo": "mohutubiao/vision-car",
+    "name": "Vision Car",
+    "group": "Assistants",
+    "summary": "Combine camera input and voice commands on a rover with a small OLED display.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "Local audio processing feeds a XiaoZhi server for dialogue and intent handling.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "959d42bd87983d317d4a469a8e6a6b150c2a4961",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/panpanweijie--cardputer-adv-sport-companion",
+    "slug": "panpanweijie--cardputer-adv-sport-companion",
+    "repo": "panpanweijie/cardputer-adv-sport-companion",
+    "name": "Cardputer Sport Companion",
+    "group": "Assistants",
+    "summary": "Use voice chat alongside GPS routes and workout records on a handheld display.",
+    "devices": [
+      "M5Stack Cardputer ADV"
+    ],
+    "processing": "Cloud",
+    "explanation": "XiaoZhi cloud services handle the spoken exchange.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "f5fc52b332be7f7c1af38cab236c7efb456a282f",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/peppeminniti--alexo",
+    "slug": "peppeminniti--alexo",
+    "repo": "PeppeMinniti/alexo",
+    "name": "Alexo",
+    "group": "Assistants",
+    "summary": "Wake a home assistant by name and send a question to a machine on the LAN.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Local server",
+    "explanation": "The local server runs Whisper, LM Studio and speech synthesis.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "2f51154e6b76a7c766455f659c7866b6e0b846d4",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/cwe6279--clara-code",
+    "slug": "cwe6279--clara-code",
+    "repo": "cwe6279/clara-code",
+    "name": "Clara Code",
+    "group": "Assistants",
+    "summary": "Speak a coding task into a small board and follow the reply from Claude Code.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A voice host handles conversation and relays jobs to a machine running Claude Code with online AI.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "2f4046e95a1e0896d9334830a994228c6518e5e8",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/t-mohamed-shafeek--portable-iot-based-voice-assistant-using-esp32-and-gemini-ai",
+    "slug": "t-mohamed-shafeek--portable-iot-based-voice-assistant-using-esp32-and-gemini-ai",
+    "repo": "T-Mohamed-Shafeek/Portable-IoT-Based-Voice-Assistant-Using-ESP32-and-Gemini-AI",
+    "name": "Portable Gemini Assistant",
+    "group": "Assistants",
+    "summary": "Build a portable question-and-answer device with separate transcription and chat services.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Cloud",
+    "explanation": "Deepgram and Gemini process the request online.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "92f7c4d9ca8f5cb9f6b72ae2a9eb7a96552baf40",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/xgpxg--esp32-voice-assistant-demo",
+    "slug": "xgpxg--esp32-voice-assistant-demo",
+    "repo": "xgpxg/esp32-voice-assistant-demo",
+    "name": "Bailian Conversation Demo",
+    "group": "Assistants",
+    "summary": "Wire a small S3 robot and try a voice exchange with Alibaba’s model platform.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The firmware connects over Wi-Fi to the Bailian service.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "7cfcb438e55c176cf248d69f0f248dc725cad1b1",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/alexpg05--stm32f411-keyword-spotting",
+    "slug": "alexpg05--stm32f411-keyword-spotting",
+    "repo": "alexpg05/stm32f411-keyword-spotting",
+    "name": "STM32 TinyKW",
+    "group": "Speech components",
+    "summary": "Explore keyword detection on a Cortex-M4 using a prebuilt recognition library.",
+    "devices": [
+      "STM32F411"
+    ],
+    "processing": "On device",
+    "explanation": "TinyKW runs inference on the STM32.",
+    "license": "MIT code, Apache-2.0 TinyKW",
+    "archived": false,
+    "revision": "5c24c7569d210c5794a393be9d66423ee99d0552",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/worthant--edge-ai-voice-recognition",
+    "slug": "worthant--edge-ai-voice-recognition",
+    "repo": "worthant/edge-ai-voice-recognition",
+    "name": "Edge Voice Recognition",
+    "group": "Speech components",
+    "summary": "Trace a command from digital microphone samples to one of twelve model classes.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "On device",
+    "explanation": "A model trained on Speech Commands runs on the S3.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "2b2326e8f97bdf8f0be1293dd4120ccc5a50eff3",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/kuteo-git--robot-esp32",
+    "slug": "kuteo-git--robot-esp32",
+    "repo": "kuteo-git/robot-esp32",
+    "name": "Vietnamese Voice Robot",
+    "group": "Assistants",
+    "summary": "Host a Vietnamese-speaking companion and connect it to home automation.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Configurable",
+    "explanation": "The self-hosted service can use Ollama or a remote OpenAI-compatible endpoint.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "ae89d29b305032f6f6229bedb2ed0be1ee8af08a",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/wireless-tag-com--zxaiec43a",
+    "slug": "wireless-tag-com--zxaiec43a",
+    "repo": "wireless-tag-com/ZXAIEC43A",
+    "name": "WTAIEC43A Voice SDK",
+    "group": "SDKs and backends",
+    "summary": "Split listening and network duties between a speech chip and a C3.",
+    "devices": [
+      "ESP32-C3",
+      "GX8006",
+      "WTAIEC43A"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The GX8006 detects the wake phrase locally before the board contacts a cloud platform.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "3fc2e16f6a71d97e9064d375b8699e4caf4122a3",
+    "readme": "readme.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/andyyuen--voice-assistant-with-web",
+    "slug": "andyyuen--voice-assistant-with-web",
+    "repo": "AndyYuen/voice-assistant-with-web",
+    "name": "Module LLM Web Assistant",
+    "group": "Assistants",
+    "summary": "Inspect the output of a standalone voice assistant through a companion web interface.",
+    "devices": [
+      "M5Stack Module LLM"
+    ],
+    "processing": "On device",
+    "explanation": "The attached LLM module performs speech recognition, reasoning and synthesis locally.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "151d9258635b6da773a42737f0232323621bf274",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/xorlent--esp32ai",
+    "slug": "xorlent--esp32ai",
+    "repo": "Xorlent/ESP32AI",
+    "name": "ESP32AI Voice Commands",
+    "group": "Speech components",
+    "summary": "Use an I2S microphone and an Arduino library to turn spoken instructions into commands.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Cloud",
+    "explanation": "The library sends audio to OpenAI Whisper for transcription.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "e9b811b14d000fdfbbcee456ba8b9baedce957d1",
+    "readme": "README.md",
+    "licenseFile": "LICENSE.txt"
+  },
+  {
+    "href": "/projects/nickjizheng--visionbridge-ai-glasses",
+    "slug": "nickjizheng--visionbridge-ai-glasses",
+    "repo": "nickjizheng/Visionbridge-AI-Glasses",
+    "name": "VisionBridge",
+    "group": "Assistants",
+    "summary": "Ask about a camera image through a wearable interface with dual microphones.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "A XiaoZhi service processes the multimodal request and returns speech to the glasses.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "e7c3ed4f79eae584caca265712181006cd704fd4",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/tuanpmt--vtts",
+    "slug": "tuanpmt--vtts",
+    "repo": "tuanpmt/vtts",
+    "name": "vtts",
+    "group": "Speech components",
+    "summary": "Give a microcontroller bilingual speech output without streaming from a server.",
+    "devices": [
+      "ESP32",
+      "ESP32-P4"
+    ],
+    "processing": "On device",
+    "explanation": "The board renders text with local voice models that have separate usage terms.",
+    "license": "PolyForm Noncommercial 1.0.0, CC BY-NC 4.0 models",
+    "archived": false,
+    "revision": "c7e1c59008875c30ccb690856ec44986c3e32fa2",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/iroha-p--minibox",
+    "slug": "iroha-p--minibox",
+    "repo": "Iroha-P/MiniBox",
+    "name": "MiniBox",
+    "group": "Assistants",
+    "summary": "Try character dialogue with a custom speaking voice on a XiaoZhi endpoint.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "Local GPT-SoVITS produces speech while the documented chat setup uses a cloud model.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "a15eca51874ff29327ad0619088e00679c2cf47f",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/eating-king-git--paper-hajimi",
+    "slug": "eating-king-git--paper-hajimi",
+    "repo": "Eating-King-Git/paper-hajimi",
+    "name": "Paper Hajimi",
+    "group": "Speech components",
+    "summary": "Make a cardboard robot respond to speech with expressions and servo motion.",
+    "devices": [
+      "ESP32-S3",
+      "ASRPRO"
+    ],
+    "processing": "On device",
+    "explanation": "An ASRPRO module recognizes preset commands offline.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "revision": "47b7dfd8674cc85f4d1aa7b8646052e8ab7b40e1",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/highjeremy19-gpt--esp32-s3-rlcd-4.2-xiaozhi-media",
+    "slug": "highjeremy19-gpt--esp32-s3-rlcd-4.2-xiaozhi-media",
+    "repo": "highjeremy19-gpt/ESP32-S3-RLCD-4.2-Xiaozhi-Media",
+    "name": "RLCD XiaoZhi",
+    "group": "Assistants",
+    "summary": "Control radio playback, notes and timers by voice on a reflective display.",
+    "devices": [
+      "ESP32-S3-RLCD-4.2"
+    ],
+    "processing": "Configurable",
+    "explanation": "The board runs the interface and connects to a XiaoZhi server for conversation.",
+    "license": "GPL-2.0",
+    "archived": false,
+    "revision": "0ab183eaad12c6013f34ab92aa6bb4be50c5adf2",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/lucazhang7784--stackchan-fusion",
+    "slug": "lucazhang7784--stackchan-fusion",
+    "repo": "LucaZhang7784/stackchan-fusion",
+    "name": "StackChan Fusion",
+    "group": "SDKs and backends",
+    "summary": "Ask a desktop robot to dispatch work to a coding agent or report progress.",
+    "devices": [
+      "StackChan",
+      "M5Stack CoreS3"
+    ],
+    "processing": "Configurable",
+    "explanation": "A local bridge connects the robot to agent tools whose providers may process requests remotely.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "4681c60b1c087de84af1099d09a806bca5bab2ac",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/jonaaaa--stackchan-localai",
+    "slug": "jonaaaa--stackchan-localai",
+    "repo": "Jonaaaa/StackChan-LocalAI",
+    "name": "StackChan LocalAI",
+    "group": "Assistants",
+    "summary": "Give a desktop robot a private speech pipeline built around Qwen and Kokoro.",
+    "devices": [
+      "StackChan"
+    ],
+    "processing": "Local server",
+    "explanation": "A local machine runs SenseVoice recognition, vLLM inference and Kokoro speech.",
+    "license": "CC BY-NC 4.0",
+    "archived": false,
+    "revision": "3e4f5daa7693cef8937194b17c13c16d31fd1f17",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/rafacm--vinga",
+    "slug": "rafacm--vinga",
+    "repo": "rafacm/vinga",
+    "name": "Vinga",
+    "group": "SDKs and backends",
+    "summary": "Define several voice agents on one conversation server and connect XiaoZhi clients.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The host can combine local models and speech tools with hosted APIs.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "49862c46ed3977b43dfa0d8c8f4030e97ecf8e6f",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/vietanhdev--bap",
+    "slug": "vietanhdev--bap",
+    "repo": "vietanhdev/bap",
+    "name": "Bap",
+    "group": "Assistants",
+    "summary": "Double-tap a Watcher to talk, set an alarm or save a note.",
+    "devices": [
+      "SenseCAP Watcher (ESP32-S3)"
+    ],
+    "processing": "Cloud",
+    "explanation": "The board connects directly to Gemini Live for speech and reasoning.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "f9cf58041e754648fca3b8008f8e71962914ba3c",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/siddharaj93--complete-ai-assistant-on-a-tiny-microcontroller---xiao-esp32-s3-sense",
+    "slug": "siddharaj93--complete-ai-assistant-on-a-tiny-microcontroller---xiao-esp32-s3-sense",
+    "repo": "siddharaj93/Complete-AI-assistant-on-a-tiny-microcontroller---XIAO-ESP32-S3-sense",
+    "name": "XIAO Gemini Companion",
+    "group": "Assistants",
+    "summary": "Combine speech input and Gemini responses in a compact Sense build.",
+    "devices": [
+      "XIAO ESP32S3 Sense"
+    ],
+    "processing": "Cloud",
+    "explanation": "Gemini processes requests online.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "3be1f33e142505f0e61e1eb4fcb577152c1fc82a",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/anshmnsoni--voxcal",
+    "slug": "anshmnsoni--voxcal",
+    "repo": "AnshMNSoni/voxcal",
+    "name": "VoxCal",
+    "group": "Assistants",
+    "summary": "Create and update calendar events with a spoken request through an automation workflow.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A local FastAPI gateway connects the device to n8n and hosted AI services.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "626696431fdf5269877190944fb41ed385af7775",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/vikramsinghvirdi--hero-esp32",
+    "slug": "vikramsinghvirdi--hero-esp32",
+    "repo": "vikramsinghvirdi/Hero-ESP32",
+    "name": "Hero",
+    "group": "Assistants",
+    "summary": "Wake a pocket companion by saying its name and watch its display respond.",
+    "devices": [
+      "XIAO ESP32S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "MultiNet recognizes the trigger offline. XiaoZhi cloud handles the conversation.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "617ce93f94af16f085bc404580dce94f5128b950",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/idevloop--ai_pin-wearable_voice_assistant_xiao_esp32s3_sense",
+    "slug": "idevloop--ai_pin-wearable_voice_assistant_xiao_esp32s3_sense",
+    "repo": "idevloop/AI_Pin-Wearable_Voice_Assistant_XIAO_ESP32S3_Sense",
+    "name": "AI Pin",
+    "group": "Assistants",
+    "summary": "Adapt a XiaoZhi board profile for a wearable microphone and camera.",
+    "devices": [
+      "XIAO ESP32S3 Sense"
+    ],
+    "processing": "Configurable",
+    "explanation": "The pin relies on a XiaoZhi service for spoken dialogue.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "a2f44493c40593d34b7f10bdf043655eb53d3881",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/rgnyldz--rgnlabs-boilerplate-esp32-s3-voice-assistant",
+    "slug": "rgnyldz--rgnlabs-boilerplate-esp32-s3-voice-assistant",
+    "repo": "rgnyldz/rgnlabs-boilerplate-esp32-s3-voice-assistant",
+    "name": "RGNLabs Voice Starter",
+    "group": "SDKs and backends",
+    "summary": "Start a custom Home Assistant satellite from a minimal ESPHome configuration.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "Home Assistant supplies recognition, intent processing and speech according to its pipeline.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "cf4ae6b61d4216746ef4e85c87c281ce073d3990",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/hudrucan--xiaozhi-desk-robot",
+    "slug": "hudrucan--xiaozhi-desk-robot",
+    "repo": "hudrucan/xiaozhi-desk-robot",
+    "name": "XiaoZhi Desk Robot",
+    "group": "Assistants",
+    "summary": "Switch between spoken and typed chat and play notifications through a desk robot.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "A wake phrase starts an Opus audio session with a XiaoZhi service.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "06b434cba469a19d943c2fa0ff9dcfc375cb80b8",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/hhchhc1--hanma-p4",
+    "slug": "hhchhc1--hanma-p4",
+    "repo": "hhchhc1/hanma-p4",
+    "name": "Hanma P4",
+    "group": "Assistants",
+    "summary": "Combine live voice interaction with sensor readings and home controls on a P4 terminal.",
+    "devices": [
+      "ESP32-P4"
+    ],
+    "processing": "Cloud",
+    "explanation": "Wake detection runs offline and the cloud handles streaming conversation.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "c940aa86575c5ffb1b6e7f3db8cbcfb0f30110e2",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/snkyw1--smart-puppy",
+    "slug": "snkyw1--smart-puppy",
+    "repo": "snkyw1/smart-puppy",
+    "name": "Smart Puppy",
+    "group": "Assistants",
+    "summary": "Pair a robot puppy’s servo movements with voice chat and music playback.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The firmware detects activation and uses a XiaoZhi server for dialogue.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "8b79f08ee605f9a3de4faa2238d15ae037e886a3",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/bmetallica--jarvis",
+    "slug": "bmetallica--jarvis",
+    "repo": "bmetallica/JARVIS",
+    "name": "JARVIS Voice Satellites",
+    "group": "Assistants",
+    "summary": "Add speaker identity and conversation memory to a network of home satellites.",
+    "devices": [
+      "ESP32-S3",
+      "Raspberry Pi"
+    ],
+    "processing": "Local server",
+    "explanation": "Local models provide transcription, reasoning and speech on a separate host.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "b6cb64d9f629b4ec88489feb59a8019496e127e7",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/dariushkashiri0--simurgh",
+    "slug": "dariushkashiri0--simurgh",
+    "repo": "dariushkashiri0/Simurgh",
+    "name": "Simurgh",
+    "group": "Assistants",
+    "summary": "Follow a microphone recording from an S3 companion to an AI reply.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The firmware uses hosted speech and language services including DeepSeek.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "a69bee404a9995e89993b5c5d92dea32c826a41f",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/0x03c1--claude-atom",
+    "slug": "0x03c1--claude-atom",
+    "repo": "0x03c1/claude-atom",
+    "name": "Claude Atom",
+    "group": "Assistants",
+    "summary": "Hold a button on an Atom with an Echo Base to ask Claude a question.",
+    "devices": [
+      "M5Stack AtomS3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A host receives Opus audio and runs Whisper before calling Anthropic.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "b43384d548f665fe79d92763b2b59f919fa2afb6",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/ankitvats21--waveshare",
+    "slug": "ankitvats21--waveshare",
+    "repo": "AnkitVats21/waveshare",
+    "name": "Gemini Music Box",
+    "group": "Assistants",
+    "summary": "Start a conversation with a wake word on a voice-controlled music player.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The S3 listens for activation locally and connects to Gemini for dialogue.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "1d897877398f43b427fb1cc5948ac176cf81a8c9",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/lingcorex-ai--lingasr",
+    "slug": "lingcorex-ai--lingasr",
+    "repo": "LingCoreX-AI/LingASR",
+    "name": "LingASR Preview",
+    "group": "Speech components",
+    "summary": "Experiment with continuous Chinese speech recognition on a microcontroller.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "On device",
+    "explanation": "The S3 recognizes speech offline using separately licensed models and libraries.",
+    "license": "MIT examples, restricted library and models",
+    "archived": false,
+    "revision": "6b44df222fbe34f272c505e4ac7659b6785b1983",
+    "readme": "README.md",
+    "licenseFile": "LICENSE.md"
+  },
+  {
+    "href": "/projects/hydra-eng--venus",
+    "slug": "hydra-eng--venus",
+    "repo": "hydra-eng/VENUS",
+    "name": "VENUS",
+    "group": "Assistants",
+    "summary": "Connect spoken requests to Windows actions and home devices through a private bridge.",
+    "devices": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "processing": "Local server",
+    "explanation": "A local computer runs the AI services for the ESP32 endpoint.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "46db0ba28defc56f4e2d2a546a6b276d348d2b34",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/neohcsx--ai-ball-face",
+    "slug": "neohcsx--ai-ball-face",
+    "repo": "neohcsX/ai-ball-face",
+    "name": "AI Ball Face",
+    "group": "Assistants",
+    "summary": "Drive an animated face from the conversation state of a spherical voice assistant.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The board draws expressions and exchanges audio with a XiaoZhi service.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "84b24d07d2e9db4c1e0c25fc85bc6834a0d637b8",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/byjaps--esp32-max35-tv",
+    "slug": "byjaps--esp32-max35-tv",
+    "repo": "byjaps/esp32-max35-tv",
+    "name": "Hermes Voice Panel",
+    "group": "Assistants",
+    "summary": "Use a dual-microphone display as a Home Assistant satellite for Hermes.",
+    "devices": [
+      "Spotpear ESP32-S3 MAX35-TV"
+    ],
+    "processing": "Configurable",
+    "explanation": "Speech recognition runs locally. The agent’s configured model determines where text goes.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "62ec33bc20fbcddf50d2119f603759429a2a1220",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/podstawek--frustratedbox",
+    "slug": "podstawek--frustratedbox",
+    "repo": "podstawek/frustratedbox",
+    "name": "Frustrated Box",
+    "group": "Assistants",
+    "summary": "Build a Pi endpoint for a private conversation with a separate model host.",
+    "devices": [
+      "Raspberry Pi"
+    ],
+    "processing": "Local server",
+    "explanation": "Local services run Whisper, language inference and Kokoro without cloud requests.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "7b8748e49fa8782bc51b3b6ca5e08103861d552c",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/jarvismax--xiaozhi-qa-service",
+    "slug": "jarvismax--xiaozhi-qa-service",
+    "repo": "JarvisMAX/xiaozhi-qa-service",
+    "name": "XiaoZhi QA Service",
+    "group": "SDKs and backends",
+    "summary": "Send spoken questions, images or text to a standalone REST service.",
+    "devices": [
+      "XiaoZhi devices"
+    ],
+    "processing": "Configurable",
+    "explanation": "The server performs voice activity detection and supports Ollama or hosted models.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "26db915666c32ab9a3e83fe9ba056d37d6be634f",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/xrkseek--xiaozhi-core",
+    "slug": "xrkseek--xiaozhi-core",
+    "repo": "xrkseek/xiaozhi-Core",
+    "name": "XRK XiaoZhi Core",
+    "group": "SDKs and backends",
+    "summary": "Connect XiaoZhi firmware to XRK agents through a WebSocket adapter.",
+    "devices": [
+      "ESP32",
+      "XiaoZhi devices"
+    ],
+    "processing": "Configurable",
+    "explanation": "The server routes audio through configured recognition, language and speech engines.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "82a090f6a0c2c3372e05b1b2a52ca23ff5d1d2bb",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/koofio--emotionzhi",
+    "slug": "koofio--emotionzhi",
+    "repo": "koofio/emotionzhi",
+    "name": "EmotionZhi",
+    "group": "Assistants",
+    "summary": "Synchronize character expressions with streamed voice replies and inspect the conversation log.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Configurable",
+    "explanation": "A server decodes Opus input and returns synthesized audio.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "45d5308d64e1e824df0c80ce3516b1087e4dd413",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/coloz--xiaozhi-arduino",
+    "slug": "coloz--xiaozhi-arduino",
+    "repo": "coloz/xiaozhi-arduino",
+    "name": "XiaoZhi Arduino Client",
+    "group": "SDKs and backends",
+    "summary": "Build a voice session with optional display, board and audio adapters.",
+    "devices": [
+      "ESP32",
+      "ESP32-P4"
+    ],
+    "processing": "Configurable",
+    "explanation": "The client manages the session while a configured server handles dialogue.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "f84b5b9ccebdcb50ec03d845b4530db576f33289",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/mayukh4--unihiker-offline-ai",
+    "slug": "mayukh4--unihiker-offline-ai",
+    "repo": "mayukh4/unihiker-offline-ai",
+    "name": "UNIHIKER Offline AI",
+    "group": "Assistants",
+    "summary": "Fit a tap-to-talk assistant on a Linux board with less than half a gigabyte of usable memory.",
+    "devices": [
+      "UNIHIKER M10"
+    ],
+    "processing": "On device",
+    "explanation": "Cross-compiled Whisper and llama.cpp run on the board without a network.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "12b64d4e325fa5e53dc7e8aa1c626b3639f2833d",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/temm1e-labs--xiaozhi-tflite",
+    "slug": "temm1e-labs--xiaozhi-tflite",
+    "repo": "temm1e-labs/xiaozhi-tflite",
+    "name": "XiaoZhi TFLite Wake Words",
+    "group": "Speech components",
+    "summary": "Load a quantized microWakeWord model alongside XiaoZhi’s standard wake engines.",
+    "devices": [
+      "ESP32-S3",
+      "ESP32-P4"
+    ],
+    "processing": "On device",
+    "explanation": "TensorFlow Lite Micro listens for the chosen phrase on the board.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "97ef0306603bdfa46235ff771289de41be587bea",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/amaldileep-tech--xiaozhi-n8n-ai-assistant",
+    "slug": "amaldileep-tech--xiaozhi-n8n-ai-assistant",
+    "repo": "amaldileep-tech/xiaozhi-n8n-ai-assistant",
+    "name": "XiaoZhi n8n Assistant",
+    "group": "SDKs and backends",
+    "summary": "Route requests from a physical voice assistant into self-hosted automation workflows.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "Linux and Docker host the automation layer. Speech and AI providers depend on the workflow.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "40dd51a426a9dafd7701fdfb43e3978a2f7510da",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/pitkadev--duma",
+    "slug": "pitkadev--duma",
+    "repo": "pitkadev/duma",
+    "name": "Duma",
+    "group": "Assistants",
+    "summary": "Read and hear answers on a handheld keyboard computer with a phone-based setup flow.",
+    "devices": [
+      "M5Stack Cardputer ADV"
+    ],
+    "processing": "Configurable",
+    "explanation": "The assistant supports hosted providers or a custom model server. Voice input depends on transcription support.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "72dd4cbe3ea5bb78c4017046c746a6673672d511",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/cavemanmakedo--tdeck-agents",
+    "slug": "cavemanmakedo--tdeck-agents",
+    "repo": "CavemanMakeDo/tdeck-agents",
+    "name": "T-Deck Agents",
+    "group": "Assistants",
+    "summary": "Distinguish up to six agents by their voices, colors and notification sounds.",
+    "devices": [
+      "LILYGO T-Deck",
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The host supports local speech tools and a choice of language model endpoints.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "revision": "772a8ca2095537d10f00c4ebdf791167e0163b15",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/sky007007007--dingdong-mini2-xiaozhi",
+    "slug": "sky007007007--dingdong-mini2-xiaozhi",
+    "repo": "sky007007007/dingdong-mini2-xiaozhi",
+    "name": "DingDong Mini 2 XiaoZhi",
+    "group": "Assistants",
+    "summary": "Repurpose an MT8516 smart speaker as a XiaoZhi voice endpoint.",
+    "devices": [
+      "DingDong Mini 2"
+    ],
+    "processing": "Cloud",
+    "explanation": "The converted speaker exchanges audio with xiaozhi.me online.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "b6082e529841ea81d78fc616fe6792744641b732",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/mohit67890--open-bot-gadget",
+    "slug": "mohit67890--open-bot-gadget",
+    "repo": "mohit67890/open-bot-gadget",
+    "name": "Open Bot Gadget",
+    "group": "SDKs and backends",
+    "summary": "Run a companion server for round-screen devices with streaming transcription and sentence-by-sentence playback.",
+    "devices": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "A self-hosted service supports local inference or hosted model providers.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "85e7a2d720607b3c676c6e8d40cb7b9af55aeaae",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/indelible-gtm--lotus",
+    "slug": "indelible-gtm--lotus",
+    "repo": "Indelible-GTM/lotus",
+    "name": "Lotus",
+    "group": "SDKs and backends",
+    "summary": "Build a shared voice agent that follows a conversation with multiple people in a room.",
+    "devices": [
+      "ESP32-S3",
+      "reSpeaker XVF3800"
+    ],
+    "processing": "Configurable",
+    "explanation": "A Mac or remote host runs Lotus and connects to the configured speech and model services.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "8f82bf867b3c8ff11b8bad92cfc306df1529a2dc",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/ristllin--nimbus",
+    "slug": "ristllin--nimbus",
+    "repo": "ristllin/Nimbus",
+    "name": "Nimbus",
+    "group": "Assistants",
+    "summary": "Combine a voice assistant with messaging and long-term memory on an SD card.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The board manages persistent state and contacts the chosen cloud AI provider.",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "archived": false,
+    "revision": "52ce8263892f415d4f97a8a738bbe7120cfd56cb",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/mohammadfayaskhan--fayasai",
+    "slug": "mohammadfayaskhan--fayasai",
+    "repo": "MohammadFayasKhan/FayasAI",
+    "name": "FayasAI",
+    "group": "Assistants",
+    "summary": "Touch an OLED companion to begin a question and follow its animated response.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Cloud",
+    "explanation": "Groq hosts transcription and model processing.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "62ea8a713eb07ca6a1b801bfc713c9e21a5f87f9",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/surrealier--ccoli",
+    "slug": "surrealier--ccoli",
+    "repo": "surrealier/ccoli",
+    "name": "Ccoli",
+    "group": "Assistants",
+    "summary": "Turn an Atom Echo into an Arduino voice terminal for a PC.",
+    "devices": [
+      "M5Stack Atom Echo",
+      "ESP32"
+    ],
+    "processing": "Configurable",
+    "explanation": "The PC can run Whisper and Ollama or connect to online AI providers.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "revision": "cfea348bf0d5d8a50789261db01b92f5d9cfd885",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/themechanics7710--zoma-v2-public",
+    "slug": "themechanics7710--zoma-v2-public",
+    "repo": "themechanics7710/ZoMa-V2-Public",
+    "name": "ZoMa V2",
+    "group": "Assistants",
+    "summary": "Build a robot that combines a microphone array and camera with spoken responses.",
+    "devices": [
+      "Raspberry Pi 4",
+      "ESP32"
+    ],
+    "processing": "Local server",
+    "explanation": "A Pi handles hardware input and output while a separate machine runs the AI pipeline.",
+    "license": "Custom noncommercial and copyleft terms",
+    "archived": false,
+    "revision": "98a35125248b289756a4bd7fb6201c3779715970",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/shreeharsh-patil--esp-32-node-mcu-assistant",
+    "slug": "shreeharsh-patil--esp-32-node-mcu-assistant",
+    "repo": "shreeharsh-patil/Esp-32-Node-MCU-Assistant",
+    "name": "Shreeharsh Assistant",
+    "group": "Assistants",
+    "summary": "Pair a talking animated face with a backend that keeps API credentials off the board.",
+    "devices": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The backend relays requests to Gemini in the cloud.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "abb0e296168bd31bd2c26d3727e22cae8df13962",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/3209235361-wq--esp32-chat-assistant",
+    "slug": "3209235361-wq--esp32-chat-assistant",
+    "repo": "3209235361-wq/Esp32-chat-assistant",
+    "name": "WakeNet Chat Assistant",
+    "group": "Assistants",
+    "summary": "Trace one spoken question across a wake detector, transcription service, language model and synthesizer.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Hybrid",
+    "explanation": "WakeNet runs locally. A FastAPI host calls DashScope, DeepSeek and Edge TTS.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "23dc1a0907fb474cf75947290c0471818c6d69cb",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/uiseries--ai-robot",
+    "slug": "uiseries--ai-robot",
+    "repo": "UIseries/ai-robot",
+    "name": "RK3506 Voice Robot",
+    "group": "Assistants",
+    "summary": "Press a button to ask a question and read the agent’s answer on an LCD.",
+    "devices": [
+      "Rockchip RK3506"
+    ],
+    "processing": "Configurable",
+    "explanation": "The board uploads the recording over Wi-Fi to a separate AI server.",
+    "license": "MIT (conflicting copyright lines)",
+    "archived": false,
+    "revision": "dd5346b5a480fdbfffe072d5b96565a924857130",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/shj4588--phicomm_r1_xiaozhi_client",
+    "slug": "shj4588--phicomm_r1_xiaozhi_client",
+    "repo": "shj4588/Phicomm_R1_XiaoZhi_Client",
+    "name": "Phicomm R1 Voice Client",
+    "group": "Assistants",
+    "summary": "Reuse a smart speaker for XiaoZhi conversations and spoken music requests.",
+    "devices": [
+      "Phicomm R1"
+    ],
+    "processing": "Configurable",
+    "explanation": "The client connects to a XiaoZhi server. Local playback controls do not make speech recognition offline.",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "archived": false,
+    "revision": "3c639c35e55f9d8edca242cba6ea447dd025e5c3",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/jewel-nath--robot-blueberry",
+    "slug": "jewel-nath--robot-blueberry",
+    "repo": "jewel-nath/robot-blueberry",
+    "name": "Blueberry",
+    "group": "Assistants",
+    "summary": "Study a historical robot build that maps spoken instructions to coordinated arm and hand motions.",
+    "devices": [
+      "Raspberry Pi",
+      "Arduino Mega"
+    ],
+    "processing": "Hybrid",
+    "explanation": "Porcupine listens for the wake word. The original design relies on legacy online assistant services and gTTS.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "d2c1fecea8a58f5ea2ff771013b991f025d872ed",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/xuan2261--r1-xiaozhi",
+    "slug": "xuan2261--r1-xiaozhi",
+    "repo": "xuan2261/r1-xiaozhi",
+    "name": "R1 XiaoZhi Dual Mode",
+    "group": "Assistants",
+    "summary": "Use a smart speaker’s LED strip to follow a conversation and switch servers on connection loss.",
+    "devices": [
+      "Phicomm R1"
+    ],
+    "processing": "Configurable",
+    "explanation": "Wake detection starts a request to the cloud or a self-hosted XiaoZhi server.",
+    "license": "MIT (README)",
+    "archived": false,
+    "revision": "668d0e1b0a357b1af617b42c836117c0444e7324",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/astromikemerri--espgpt",
+    "slug": "astromikemerri--espgpt",
+    "repo": "astromikemerri/ESPGPT",
+    "name": "ESPGPT",
+    "group": "Assistants",
+    "summary": "Follow a compact audio chat build from wiring diagram to Arduino sketch.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Cloud",
+    "explanation": "OpenAI provides transcription, ChatGPT responses and speech synthesis online.",
+    "license": "GPL-2.0",
+    "archived": false,
+    "revision": "ddd7615005d5cd01dcd82ebe7cf3d8903bfdcac7",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/circuitsmiles--ai-chat-bot-v0.1",
+    "slug": "circuitsmiles--ai-chat-bot-v0.1",
+    "repo": "circuitsmiles/ai-chat-bot-v0.1",
+    "name": "CircuitSmiles Voice Assistant",
+    "group": "Assistants",
+    "summary": "Follow an OLED display through the stages of a Gemini conversation.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A Python server calls Gemini and streams audio back to the board.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "revision": "3010c7e6064b7d357a8eed9c46da5ec8bc7e8b2f",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/kghrlabo--esp32_text_to_speech",
+    "slug": "kghrlabo--esp32_text_to_speech",
+    "repo": "kghrlabo/esp32_text_to_speech",
+    "name": "VoiceText Speaker",
+    "group": "Speech components",
+    "summary": "Read incoming alerts aloud through an ESP32 audio output.",
+    "devices": [
+      "ESP32"
+    ],
+    "processing": "Cloud",
+    "explanation": "The board requests synthesized audio from HOYA’s VoiceText Web API.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "7a095f4e78694a39f2673fb1644fd91100886dcb",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/btcup99--jax-stopwatch",
+    "slug": "btcup99--jax-stopwatch",
+    "repo": "BTCUP99/jax-stopwatch",
+    "name": "Jax StopWatch",
+    "group": "Assistants",
+    "summary": "Hold the watch button to send a task to Codex or another agent and hear the result.",
+    "devices": [
+      "M5Stack StopWatch"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A Mac transcribes audio with Whisper and speaks responses locally. Agents may send text to cloud providers.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "61baf9d8b0950a5d46fcac3446c1b6cb11d5d655",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/happychriss--chatgpt_esp32s3_realtimespeech",
+    "slug": "happychriss--chatgpt_esp32s3_realtimespeech",
+    "repo": "happychriss/ChatGPT_ESP32S3_RealtimeSpeech",
+    "name": "ESP-ADF Realtime Chat",
+    "group": "Assistants",
+    "summary": "Experiment with voice activity detection and an I2S microphone in a single audio pipeline under development.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Cloud",
+    "explanation": "The board detects speech and connects to OpenAI for realtime chat.",
+    "license": "No license specified",
+    "archived": false,
+    "revision": "9fe9321415f57f4b6f2af2ce0db6bff04ca15f12",
+    "readme": "README.md",
+    "licenseFile": null
+  },
+  {
+    "href": "/projects/vdlaptrinh--py_xiaozhi_vietnamese",
+    "slug": "vdlaptrinh--py_xiaozhi_vietnamese",
+    "repo": "vdlaptrinh/py_xiaozhi_vietnamese",
+    "name": "Vietnamese XiaoZhi for Pi",
+    "group": "Assistants",
+    "summary": "Configure a USB microphone and speaker for a Vietnamese XiaoZhi client on a Pi.",
+    "devices": [
+      "Raspberry Pi 4",
+      "Raspberry Pi 5"
+    ],
+    "processing": "Configurable",
+    "explanation": "The Pi opens a WebSocket connection to a conversation server.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "ef0863f11763005dcad1a427e17a99c2a9c3e9dd",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/gabrielvaz--xiaozhi-ollie",
+    "slug": "gabrielvaz--xiaozhi-ollie",
+    "repo": "gabrielvaz/xiaozhi-ollie",
+    "name": "Ollie",
+    "group": "Assistants",
+    "summary": "Ask a Watcher about active coding sessions or send a request to a running agent.",
+    "devices": [
+      "SenseCAP Watcher (ESP32-S3)"
+    ],
+    "processing": "Hybrid",
+    "explanation": "A Mac hosts the companion server and connects to coding tools such as Claude Code and Codex.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "7bc76db4a35dc66848927d2d6cb366b9fa164050",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/wuyeming--letalk",
+    "slug": "wuyeming--letalk",
+    "repo": "wuyeming/LeTalk",
+    "name": "LeTalk",
+    "group": "Assistants",
+    "summary": "Study the PCB, speaker and display connections of a custom XiaoZhi speaker.",
+    "devices": [
+      "ESP32-S3"
+    ],
+    "processing": "Configurable",
+    "explanation": "The supplied XiaoZhi firmware relies on a server for speech and chat.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "41544547926ccbb2dd67b00ddadc2cde7af7ceff",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/projects/rilucca--xiaozhi-spotpear-diabetes",
+    "slug": "rilucca--xiaozhi-spotpear-diabetes",
+    "repo": "rilucca/xiaozhi-spotpear-diabetes",
+    "name": "Bolita Voice Dashboard",
+    "group": "Assistants",
+    "summary": "Combine a glucose display with Home Assistant voice controls on a round screen.",
+    "devices": [
+      "ESP32-S3",
+      "Spotpear Bolita V2"
+    ],
+    "processing": "Configurable",
+    "explanation": "Home Assistant can run local speech services such as Piper. The separate glucose feed uses Dexcom’s cloud.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "0f3c96683e79eb3b6c8de7c63c58e6c91bd321ce",
+    "readme": "README.md",
+    "licenseFile": "LICENCE"
   }
 ]
