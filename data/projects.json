@@ -9658,5 +9658,86 @@
    "MCP"
   ],
   "pillar": "Slicers & toolpaths"
+ },
+ {
+  "repo": "Het-Bhavsar/loop0",
+  "slug": "het-bhavsar--loop0",
+  "name": "LOOPØ",
+  "url": "https://github.com/Het-Bhavsar/loop0",
+  "stars": 656,
+  "license": "CERN-OHL-S-2.0 / Apache-2.0 / CC BY-SA 4.0",
+  "pushed": "2026-12-27",
+  "category": "Open-Source Wearables",
+  "category_slug": "",
+  "chips": [
+   "Apollo4 Blue Plus"
+  ],
+  "hardware_type": "Custom PCB",
+  "capabilities": [
+   "cap-battery-portable",
+   "cap-bio-sensors",
+   "cap-ble"
+  ],
+  "has_cad": true,
+  "has_pcb": true,
+  "has_kicad": false,
+  "groups": [
+   "Wearables"
+  ],
+  "summary": "A screenless wristband stores raw pulse, ECG, motion and skin temperature samples for Bluetooth transfer without an account or subscription. The first band has not been built."
+ },
+ {
+  "repo": "Het-Bhavsar/Atrium",
+  "slug": "het-bhavsar--atrium",
+  "name": "Atrium",
+  "url": "https://github.com/Het-Bhavsar/Atrium",
+  "stars": 11,
+  "license": "CERN-OHL-S-2.0 / Apache-2.0 / CC BY-SA 4.0",
+  "pushed": "2026-12-05",
+  "category": "Open-Source Wearables",
+  "category_slug": "",
+  "chips": [
+   "nRF52832"
+  ],
+  "hardware_type": "Custom PCB",
+  "capabilities": [
+   "cap-battery-portable",
+   "cap-bio-sensors",
+   "cap-ble"
+  ],
+  "has_cad": true,
+  "has_pcb": true,
+  "has_kicad": false,
+  "groups": [
+   "Wearables"
+  ],
+  "summary": "A temple pod from Local Forge tracks changes in reflected light to study pulse, beat intervals and sleep alongside skin temperature. No engineering validation units have been built."
+ },
+ {
+  "repo": "mattt21/torc",
+  "slug": "mattt21--torc",
+  "name": "Torc",
+  "url": "https://github.com/mattt21/torc",
+  "stars": 92,
+  "license": "CERN-OHL-S-2.0 / Apache-2.0 / CC BY 4.0",
+  "pushed": "2026-12-26",
+  "category": "Open-Source Wearables",
+  "category_slug": "",
+  "chips": [
+   "nRF54L15"
+  ],
+  "hardware_type": "Custom PCB",
+  "capabilities": [
+   "cap-battery-portable",
+   "cap-bio-sensors",
+   "cap-ble"
+  ],
+  "has_cad": false,
+  "has_pcb": true,
+  "has_kicad": true,
+  "groups": [
+   "Wearables"
+  ],
+  "summary": "An open health band pairs electrical and optical signals with skin conductance, temperature and motion. Evaluation boards ran together, but the Rev D band board has not been fabricated."
  }
 ]

@@ -12,6 +12,7 @@ const groups = [
       ["Hardware products", "/products"],
       ["Software and firmware", "/software"],
       ["Hardware platforms", "/platforms"],
+      ["Open-Source Wearables", "/collections/open-wearables"],
       ["All projects", "/directory"],
       ["PCBs & boards", "/directory/board"],
       ["CAD & enclosures", "/directory/body"],

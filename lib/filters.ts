@@ -50,6 +50,13 @@ export function match(x: Item, s: State, skip?: Key) {
 }
 export const hubs = [
   {
+    slug: "open-wearables",
+    name: "Open-Source Wearables",
+    filter: { topic: "open-source-wearables" },
+    summary: "Compare watches, rings, bands and body sensors. Find out which files you can reuse and what has actually been built.",
+    guide: "Choose a reference design and follow eight checks from a first conversation to a physical prototype.",
+  },
+  {
     slug: "microduck",
     name: "Microduck & open-source bipeds",
     filter: { topic: "microduck" },

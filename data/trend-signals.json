@@ -481,6 +481,14 @@
       "checked": "2026-12-27"
     },
     {
+      "repo": "Het-Bhavsar/loop0",
+      "url": "https://github.com/Het-Bhavsar/loop0",
+      "stars": 656,
+      "pushed": "2026-12-27",
+      "score": 56,
+      "recent": true
+    },
+    {
       "repo": "dorianborian/sesame-robot",
       "url": "https://github.com/dorianborian/sesame-robot",
       "stars": 5409,
@@ -1109,6 +1117,14 @@
       "url": "https://github.com/Cognitohazard/ltspice-mcp",
       "stars": 129,
       "pushed": "2026-12-25",
+      "score": 45,
+      "recent": true
+    },
+    {
+      "repo": "mattt21/torc",
+      "url": "https://github.com/mattt21/torc",
+      "stars": 92,
+      "pushed": "2026-12-26",
       "score": 45,
       "recent": true
     },
@@ -3352,6 +3368,14 @@
       "stars": 12,
       "pushed": "2026-08-12",
       "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "Het-Bhavsar/Atrium",
+      "url": "https://github.com/Het-Bhavsar/Atrium",
+      "stars": 11,
+      "pushed": "2026-12-05",
+      "score": 10,
       "recent": false
     },
     {

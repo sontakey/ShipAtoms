@@ -1,3 +1,4 @@
+import Wearables from "../Wearables";
 import { LearningCTA } from "@/components/LibraryKit";
 import { PageHero, Breadcrumb } from "@/components/PageKit";
 import { Family } from "@/app/microduck/Play";
@@ -26,26 +27,43 @@ export default async function Collection({ params }: Props) {
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
         </Breadcrumb>
-        <PageHero art={slug === "microduck" ? "featured-collections" : slug === "stackchan" ? "featured-projects" : "collections"} summary={h.summary}>
+        <PageHero
+          art={
+            slug === "microduck"
+              ? "featured-collections"
+              : slug === "stackchan"
+                ? "featured-projects"
+                : "collections"
+          }
+          summary={h.summary}
+        >
           {h.name}
         </PageHero>
-        {slug === "stackchan" && <a href="/build-packs?q=stack">Compare StackChan build packs</a>}
-        <LearningCTA
-          art="featured-hero"
-          href={"/catalog?" + query(h.filter)}
-          title={"Explore all " + rows.length + " in the catalog"}
-        >
-          {h.guide}
-        </LearningCTA>
-        {slug === "microduck" && (
-          <a href="/microduck">Play with Microduck in 3D</a>
+        {slug === "open-wearables" ? (
+          <Wearables />
+        ) : (
+          <>
+            {slug === "stackchan" && (
+              <a href="/build-packs?q=stack">Compare StackChan build packs</a>
+            )}
+            <LearningCTA
+              art="featured-hero"
+              href={"/catalog?" + query(h.filter)}
+              title={"Explore all " + rows.length + " in the catalog"}
+            >
+              {h.guide}
+            </LearningCTA>
+            {slug === "microduck" && (
+              <a href="/microduck">Play with Microduck in 3D</a>
+            )}
+            {slug === "microduck" && (
+              <div className="mdHub">
+                <Family />
+              </div>
+            )}
+            <Groups rows={rows} />
+          </>
         )}
-        {slug === "microduck" && (
-          <div className="mdHub">
-            <Family />
-          </div>
-        )}
-        <Groups rows={rows} />
       </div>
     </>
   );

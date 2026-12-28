@@ -1,3 +1,4 @@
+import { featured } from "./wearables";
 // Each entry covers one documented target or workflow, never a whole product family.
 export type Guide = {
   checked: string;
@@ -24,6 +25,9 @@ function review(
   ];
 }
 export const additionalGuides = [
+  ...featured.map(x=>review(x.slug, x.status,
+    "Verify the board revision and signal voltages against hardware/README.md before making connections.",
+    x.task, [], "Stop at source review. Identify the target and recovery method before proposing a flash. Never connect worn electrodes to powered debugging equipment.", ...x.files)),
   review(
     "arendst--tasmota",
     "ESP32 device with a supported Tasmota template. Confirm the module revision.",
