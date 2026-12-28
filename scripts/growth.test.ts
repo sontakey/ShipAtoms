@@ -1,10 +1,11 @@
+import { card } from "@/lib/share-card";
 import test from "node:test";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 import { GET as svg } from "../app/badge/[project]/route";
 import { GET as png } from "../app/api/og/project/[slug]/route";
 import { POST } from "../app/api/submit/route";
-import { badge, card, artCache } from "../lib/share-art";
+import { badge, artCache } from "../lib/share-art";
 import { listings, bySlug } from "../lib/sharing";
 import { index, pageInfo } from "../lib";
 import images from "../data/share-images.json";
@@ -47,6 +48,7 @@ test("badges default to light and render distinct valid themes", async () => {
 test("XML metacharacters stay text in both formats", async () => {
   const name = `<&>"'`;
   for (const source of [badge(name, false), card({ ...p, name })]) {
+    if (source.includes("1200")) assert.doesNotMatch(source, /<text/);
     assert.ok(source.includes("&lt;&amp;&gt;&quot;&apos;"));
     await sharp(Buffer.from(source)).png().toBuffer();
   }

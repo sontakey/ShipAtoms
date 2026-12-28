@@ -1,6 +1,7 @@
+import { card } from "@/lib/share-card";
 import sharp from "sharp";
 import { bySlug } from "@/lib/sharing";
-import { card, artCache } from "@/lib/share-art";
+import { artCache } from "@/lib/share-art";
 export async function GET(
   _: Request,
   { params }: { params: Promise<{ slug: string }> },
