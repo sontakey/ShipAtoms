@@ -16,44 +16,85 @@ export function mount(canvas: HTMLCanvasElement, blocks: Block[]) {
   const sun = new T.DirectionalLight(0xfff2db, 2.1);
   sun.position.set(4, 9, 1);
   scene.add(sun, new T.HemisphereLight(0xffffff, 0x90b6af, 1.75));
-  const geo = new RoundedBoxGeometry(1, 1, 1, 2, 0.105),
-    mat = new T.MeshStandardMaterial({ roughness: 0.82 });
-  const mesh = new T.InstancedMesh(geo, mat, Math.max(256, blocks.length));
+  const geo = new RoundedBoxGeometry(1, 1, 1, 1, 0.105),
+    mat = new T.MeshLambertMaterial();
+  const mesh = new T.InstancedMesh(geo, mat, 1024);
   mesh.frustumCulled = false;
   scene.add(mesh);
   const transform = new T.Object3D(),
     color = new T.Color();
-  function draw() {
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0,
+    from = blocks,
+    start = 0,
+    time = 0,
+    last = 0,
+    frames = 0;
+  const host = canvas.parentElement!;
+  canvas.dataset.renderer = "WebGL2";
+  function request() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function draw(now: number) {
+    frame = 0;
+    if (document.hidden) return;
     const dark = document.documentElement.dataset.theme === "dark";
+    const still = motion.matches || host.dataset.paused === "true";
+    if (!still) time += Math.min(now - last, 40);
+    last = now;
+    const t = still ? 1 : Math.min(1, Math.max(0, (now - start) / 480)),
+      ease = 1 - (1 - t) ** 3;
     mesh.count = blocks.length;
-    blocks.forEach(([x, y, z, size, tint], i) => {
-      transform.position.set(x, y, z);
-      transform.scale.setScalar(size);
+    const aspect =
+      (canvas.clientHeight / Math.max(1, canvas.clientWidth)) * 1.5;
+    camera.top = 4 * aspect;
+    camera.bottom = -camera.top;
+    camera.updateProjectionMatrix();
+    blocks.forEach(([x, y, z, s, tint, a = 0, b = 0], i) => {
+      const old = from[i];
+      const blend = (p: number, j: number) =>
+        old && t < 1 ? p + ((old[j] as number) - p) * (1 - ease) : p;
+      const center = ((a + b) / 2) * (aspect - 1);
+      const lift = still ? 0 : 0.037 * Math.sin(time * 0.0019 + a + b);
+      transform.position.set(
+        blend(x, 0) + center,
+        blend(y, 1) + lift,
+        blend(z, 2) + center,
+      );
+      transform.scale.setScalar(old ? blend(s, 3) : s * ease);
       transform.updateMatrix();
       mesh.setMatrixAt(i, transform.matrix);
-      mesh.setColorAt(i, color.set(tint).multiplyScalar(dark ? 0.76 : 1));
+      mesh.setColorAt(i, color.set(tint).multiplyScalar(dark ? 0.84 : 1));
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     renderer.render(scene, camera);
     canvas.style.opacity = "1";
+    Object.assign(canvas, { renderedFrames: ++frames });
+    if (!still) request();
   }
   const resize = new ResizeObserver(() => {
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
-    draw();
+    request();
   });
   resize.observe(canvas);
-  const theme = new MutationObserver(draw);
+  const theme = new MutationObserver(request);
   theme.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-theme"],
   });
+  theme.observe(host, { attributes: true, attributeFilter: ["data-paused"] });
+  motion.addEventListener("change", request);
   return {
     update(next: Block[]) {
+      from = blocks;
       blocks = next;
-      draw();
+      start = performance.now();
+      request();
     },
     dispose() {
+      cancelAnimationFrame(frame);
+      motion.removeEventListener("change", request);
       resize.disconnect();
       theme.disconnect();
       mesh.dispose();

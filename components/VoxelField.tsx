@@ -1,7 +1,13 @@
 "use client";
 import { useEffect, useRef } from "react";
-export type Block = [number, number, number, number, string];
-export function VoxelField({ blocks }: { blocks: Block[] }) {
+export type Block = [number, number, number, number, string, number?, number?];
+export function VoxelField({
+  blocks,
+  paused = false,
+}: {
+  blocks: Block[];
+  paused?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const latest = useRef(blocks),
     update = useRef<((next: Block[]) => void) | undefined>(undefined);
@@ -11,6 +17,7 @@ export function VoxelField({ blocks }: { blocks: Block[] }) {
   }, [blocks]);
   useEffect(() => {
     const host = ref.current!;
+    if (!window.IntersectionObserver) return;
     let visible = false,
       epoch = 0,
       dispose: (() => void) | undefined;
@@ -65,10 +72,16 @@ export function VoxelField({ blocks }: { blocks: Block[] }) {
     <div
       ref={ref}
       className="voxelField"
+      data-paused={paused}
       aria-hidden="true"
       style={{ position: "absolute", inset: 0 }}
     >
-      <svg viewBox="-6 -4 12 8" width="100%" height="100%">
+      <svg
+        preserveAspectRatio="none"
+        viewBox="-6 -4 12 8"
+        width="100%"
+        height="100%"
+      >
         {[...blocks]
           .sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2])
           .map(([x, y, z, s, c], i) => (

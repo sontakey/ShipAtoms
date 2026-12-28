@@ -1,127 +1,264 @@
 #atlas {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  align-items: center;
   border: 1px solid var(--line);
   border-radius: 22px;
   overflow: hidden;
   margin: 20px 0;
   scroll-margin-top: 100px;
-  background:
-    radial-gradient(ellipse at 22% 55%, #6ada9a24, transparent 60%),
-    var(--panel);
+  background: var(--panel);
+}
+#atlas header,
+.atlasTools,
+.atlasPager,
+.atlasKey li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+#atlas header {
+  position: static;
+  height: auto;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#atlas header div {
+  margin-right: auto;
+}
+#atlas h2 {
+  font-size: 30px;
+  margin: 0;
+}
+#atlas p {
+  font-size: 15px;
+  margin: 6px 0;
+  color: var(--dim);
+}
+#atlas select {
+  width: 23%;
+  min-width: 0;
+  max-width: 260px;
+  font-size: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 10px;
+  background: var(--panel);
+  color: inherit;
+}
+.atlasBody {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(280px, 1fr);
+}
+.atlasBody > div {
+  background: radial-gradient(ellipse at 40% 25%, #71ddaa26, transparent 75%);
+  align-self: center;
 }
 .atlasPlot {
   position: relative;
   aspect-ratio: 1.5;
-  width: 100%;
-  background: radial-gradient(#79ae9255 0.8px, transparent 1px) center/18px 18px;
+  background: radial-gradient(#79ae9244 0.8px, transparent 1px) center/18px 18px;
 }
 .atlasPlot > svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  color: #62ad89;
+}
+main .unified #atlas .atlasNode {
+  position: absolute;
+  transform: translate(-50%, -38%);
+  height: 22%;
+  padding: 0 2px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  background: none;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+#atlas .atlasNode span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: clamp(11px, 1vw, 14px);
+  line-height: 1.17;
+  font-weight: 600;
+  padding: 4px 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+#atlas .atlasNode:is(:hover, [aria-pressed="true"]) span {
+  color: var(--green);
+  border-color: currentColor;
+}
+.atlasTools,
+.atlasPager {
+  font: 12px var(--mono);
+  padding: 10px 16px;
+  flex-wrap: wrap;
+}
+.atlasTools span:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: #45b889;
+}
+.atlasTools span:nth-child(2):before {
+  background: #ff995d;
+}
+.atlasTools span:nth-child(3):before {
+  background: #69b0b8;
+}
+.atlasTools span:nth-child(3) {
+  margin-right: auto;
 }
 #atlas button {
   cursor: pointer;
-  font: 500 13px var(--mono);
-  min-height: 40px;
-}
-#atlas .atlasPlot button {
-  position: absolute;
-  transform: translate(-50%, -95%);
-  width: 44px;
-  height: 48px;
-  padding-bottom: 22px;
-  font-weight: 600;
-  color: inherit;
+  font: 500 12px var(--mono);
+  min-height: 36px;
+  padding: 5px 10px;
 }
 .atlasKey {
   min-width: 0;
-  padding: 24px;
-}
-#atlas h2 {
-  font-size: 28px;
-  margin: 0 0 6px;
-}
-#atlas p {
-  font-size: 15px;
-  margin: 0 0 12px;
-}
-.atlasKey li button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  border-radius: 8px;
-  padding: 0 10px;
-}
-.atlasKey li span {
-  margin-right: 14px;
-  color: var(--green);
-}
-.atlasKey li button:is(:hover, [aria-pressed="true"]) {
-  background: #65be8926;
-}
-.atlasPath {
-  border-block: 1px solid var(--line);
-  padding: 10px;
+  padding: 18px;
+  border-left: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
-.atlasPath a {
-  display: block;
-  font-size: 14px;
+#atlas .atlasKey h3 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+#atlas .atlasKey a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
+}
+.atlasKey small {
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green);
+}
+.atlasPath {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.atlasPath > a,
+.atlasKey details a {
+  display: block;
+  text-decoration: underline;
+  font-size: 14px;
+}
+.atlasKey summary {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 9px 0;
+}
+.atlasKey li {
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
   padding: 3px 0;
 }
-.atlasPager {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font: 12px var(--mono);
+#atlas .atlasKey button[aria-pressed="true"] {
+  color: var(--green);
+  border-color: currentColor;
 }
-@media (max-width: 800px) {
-  #atlas {
+.atlasKey .atlasPager {
+  padding: 8px 0;
+}
+@media (max-width: 970px) {
+  .atlasBody {
     grid-template-columns: 100%;
   }
   .atlasKey {
-    padding: 16px;
-  }
-  #atlas .atlasPlot button {
-    padding-bottom: 12px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
-main .unified #atlas .atlasPlot button {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -73%);
-  text-shadow: 0 1px 4px var(--panel);
-}
-main .unified #atlas .atlasPlot button::before {
-  content: "";
-  position: absolute;
-  inset: 11px 9px;
-  border-radius: 50%;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  z-index: -1;
-}
-main .unified #atlas .atlasPlot button[data-active="true"]::before {
-  border: 2px solid #ec935b;
-}
-main .unified #atlas .atlasKey li button {
-  border: 0;
-  box-shadow: none;
-}
-@media (max-width: 800px) {
+@media (max-width: 700px) {
+  #atlas header {
+    padding: 14px;
+  }
+  #atlas header div {
+    width: 100%;
+  }
+  #atlas select {
+    width: calc(50% - 5px);
+  }
   .atlasPlot {
-    margin-top: 12px;
+    aspect-ratio: 0.86;
+  }
+  .atlasTools,
+  .atlasPager {
+    font-size: 11px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .atlasTools span:nth-child(3) {
+    margin-right: 0;
+  }
+  #atlas button {
+    padding: 4px 7px;
+  }
+  #atlas .atlasNode span {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .atlasTools {
+    justify-content: center;
+  }
+}
+#atlas .atlasNode span {
+  display: block;
+  max-width: 100%;
+  color: inherit;
+  font-family: inherit;
+}
+#atlas .atlasNode span b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.18;
+  font-weight: 500;
+}
+#atlas .atlasNode[aria-label^="Filter category"] b {
+  -webkit-line-clamp: 1;
+}
+#atlas .atlasNode[aria-label^="Filter category"] span {
+  font-size: 0;
+}
+#atlas .atlasNode[aria-label^="Filter category"] b {
+  font-size: 12px;
+}
+#atlas .atlasNode[aria-label^="Filter category"] span {
+  font-size: 11px;
+}
+.atlasOrbit {
+  position: absolute;
+  transform: translate(-50%, -24%);
+  aspect-ratio: 2.3;
+  border-radius: 50%;
+  border: 1px solid #5fc79d75;
+  box-shadow:
+    0 4px 9px #136a4730,
+    inset 0 0 0 4px #aafed133;
+  background: linear-gradient(140deg, #9ddfcb33, #eaffef33);
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .atlasTools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+  }
+  .atlasTools span {
+    padding-bottom: 5px;
   }
 }

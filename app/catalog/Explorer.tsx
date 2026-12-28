@@ -140,7 +140,13 @@ export default function Explorer({
         )}
       </FilterBar>
       {!embedded && !collection && (
-        <Atlas rows={rows} items={items} labels={labels} device={s.device} />
+        <Atlas
+          rows={rows}
+          items={items}
+          labels={labels}
+          state={s}
+          filter={update}
+        />
       )}
       {!rows.length && <NoMatches reset={() => update({})} />}
       <div className="uGrid">
