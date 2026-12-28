@@ -42,6 +42,15 @@ try {
       }, variant);
       await page.goto(base);
       const canvas = page.locator(".main-view canvas");
+      if (variant === "canvas") {
+        await page.locator(".main-view .buildFallback").waitFor();
+        await page.locator("#pipeline").evaluate((el) => el.scrollIntoView());
+        await page.locator(".assemblyStill").first().waitFor();
+        assert.equal(await page.locator(".assemblyStill:visible").count(), 3);
+        assert.equal(await canvas.count(), 0);
+        await page.close();
+        continue;
+      }
       await canvas.waitFor();
       await page.waitForTimeout(1200);
       async function sample(el, ms) {
@@ -89,7 +98,6 @@ try {
       await shots(variant);
       assert.ok(await canvas.evaluate((c) => c.renderedFrames > 0));
       if (variant === "webgl") assert.equal(row.hero.renderer, "WebGL2");
-      if (variant === "canvas") assert.equal(row.hero.renderer, "Canvas2D");
       if (variant === "auto") {
         assert.ok(row.hero.rendered > 0);
         await page.evaluate(() => {
@@ -116,75 +124,22 @@ try {
       }
       if (variant === "reduced") {
         assert.equal(row.hero.rendered, 0);
-        const {
-          x: left,
-          y: top,
-          width: w,
-          height: h,
-        } = await canvas.boundingBox();
-        const x = left + w / 2,
-          y = top + h / 2;
         const initial = await canvas.screenshot();
-        const scroll = await page.evaluate(() => scrollY);
-        if (width === 390) {
-          const cdp = await page.context().newCDPSession(page);
-          async function swipe(dx, dy) {
-            for (let i = 0; i <= 10; i++) {
-              await cdp.send("Input.dispatchTouchEvent", {
-                type: i ? "touchMove" : "touchStart",
-                touchPoints: [{ x: x + (dx * i) / 10, y: y + (dy * i) / 10 }],
-              });
-              await page.waitForTimeout(20);
-            }
-            await cdp.send("Input.dispatchTouchEvent", {
-              type: "touchEnd",
-              touchPoints: [],
-            });
-          }
-          await page.touchscreen.tap(x, y);
-          assert.ok((await sample(canvas, 250)).rendered > 1);
-          await page.waitForTimeout(900);
-          assert.ok(
-            initial.equals(await canvas.screenshot()),
-            "tap should settle",
-          );
-          await swipe(90, 0);
-          await page.waitForTimeout(750);
-          assert.equal(await page.evaluate(() => scrollY), scroll);
-          assert.ok(
-            !initial.equals(await canvas.screenshot()),
-            "horizontal drag should orbit",
-          );
-          await swipe(0, -120);
-        } else {
-          await page.mouse.move(x, y);
-          assert.ok((await sample(canvas, 150)).rendered > 1);
-          await page.waitForTimeout(650);
-          assert.ok(
-            initial.equals(await canvas.screenshot()),
-            "hover should settle",
-          );
-          await page.mouse.down();
-          await page.mouse.move(x + 90, y + 25, { steps: 8 });
-          await page.mouse.up();
-          await page.waitForTimeout(750);
-          assert.ok(
-            !initial.equals(await canvas.screenshot()),
-            "mouse drag should orbit",
-          );
-          await page.mouse.wheel(0, 140);
-        }
-        await page.waitForFunction((start) => scrollY > start + 30, scroll);
-        await page.waitForTimeout(350);
-        await page.locator(".main-view .stage").press("ArrowRight");
-        await page.waitForTimeout(200);
+        await canvas.hover();
+        await page.mouse.down();
+        await page.mouse.move(100, 350, { steps: 8 });
+        await page.mouse.up();
+        assert.ok(initial.equals(await canvas.screenshot()), "static hero");
         assert.equal((await sample(canvas, 200)).rendered, 0);
       }
       await page
         .locator("#pipeline")
         .evaluate((el) => el.scrollIntoView({ block: "center" }));
       const pipeline = page.locator(".process-view canvas");
-      assert.equal(await page.locator("#pipeline button, #pipeline .hint").count(), 0);
+      assert.equal(
+        await page.locator("#pipeline button, #pipeline .hint").count(),
+        0,
+      );
       if (variant === "reduced" || variant === "canvas") {
         await page.locator(".assemblyStill").first().waitFor();
         assert.equal(await page.locator(".assemblyStill:visible").count(), 3);
@@ -201,8 +156,8 @@ try {
         row.hero.renderer,
       );
       if (variant !== "canvas") {
-        assert.equal(row.hero.draws, "1");
-        assert.ok(+row.hero.vertices >= 10000);
+        assert.ok(+row.hero.draws <= 2);
+        assert.ok(+row.hero.vertices >= 5000);
       }
       if (variant === "auto") {
         await shots("bits");

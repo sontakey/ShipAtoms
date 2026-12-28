@@ -59,6 +59,14 @@ export async function initialize(
   forceWebGL: boolean,
   ratio: number,
 ) {
+  const { renderer, backend } = await studioRenderer(canvas, forceWebGL);
+  return { driver: gpu(renderer, ratio), backend };
+}
+
+export async function studioRenderer(
+  canvas: HTMLCanvasElement | OffscreenCanvas,
+  forceWebGL: boolean,
+) {
   const renderer = new T.WebGPURenderer({
     canvas,
     forceWebGL,
@@ -68,7 +76,7 @@ export async function initialize(
   try {
     await renderer.init();
     return {
-      driver: gpu(renderer, ratio),
+      renderer,
       backend: "isWebGPUBackend" in renderer.backend ? "WebGPU" : "WebGL2",
     };
   } catch (error) {

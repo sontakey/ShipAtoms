@@ -959,3 +959,88 @@ html[data-theme] .calculator .fabrows .caution,
 [data-theme="dark"] .assemblyStill[data-image="2"] {
   background-image: url(/assembly-dark2.webp);
 }
+
+main .main-view .stage,
+.main-view .stage:active {
+  cursor: default;
+  touch-action: auto;
+}
+main .main-view.viewer:before,
+[data-theme="light"] main .main-view.viewer:before {
+  background: radial-gradient(ellipse at 50% 55%, #63c79528, transparent 62%);
+}
+.main-view .stage:before {
+  display: none;
+}
+.buildFallback {
+  position: absolute;
+  inset: 15% 10%;
+  width: 80%;
+  height: 70%;
+  object-fit: contain;
+}
+.buildLabel {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #acedd0;
+}
+[data-theme="light"] .buildLabel {
+  color: #18543f;
+}
+.buildLabel > span {
+  font: 500 11px var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border: 1px solid #75ac9155;
+  background: #84c89f19;
+  border-radius: 30px;
+  padding: 7px 12px;
+}
+.buildLabel a {
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+}
+.buildLabel a:hover {
+  text-decoration: underline;
+}
+.glassDisc {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  width: min(89%, 52vh, 600px);
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #194f3a66, #79bda531 45%, #d1f6e856 90%);
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    0 3px 0 #a4d5bc50,
+    0 5px 0 #fff6,
+    0 13px 21px #32654822;
+}
+.glassDisc:after {
+  content: "";
+  position: absolute;
+  inset: 5% 2%;
+  border-radius: 50%;
+  border: 1px solid #fff6;
+}
+@media (max-width: 850px) {
+  .buildLabel {
+    top: 12px;
+    left: 12px;
+    gap: 8px;
+  }
+  .buildLabel a {
+    font-size: 12px;
+  }
+  .buildLabel > span {
+    font-size: 10px;
+    padding: 5px 9px;
+  }
+}

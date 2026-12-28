@@ -1,5 +1,12 @@
 [
   {
+    "slug": "construction",
+    "name": "Bits to atoms",
+    "kind": "abstract-brand",
+    "modulePath": "lib/heroBricks.ts",
+    "description": "Orbital bits and illustrative circuit. Product surfaces sampled from the four registered showcase assets by scripts/hero-bricks.mjs."
+  },
+  {
     "slug": "voxel-field",
     "name": "Catalog orbits",
     "kind": "abstract-brand",
@@ -52,6 +59,21 @@
   },
   {
     "slug": "pollen-robotics-reachy-mini",
+    "heroBricks": {
+      "assetPath": "public/models/bricks/pollen-robotics-reachy-mini.bin",
+      "sha256": "b33722d5632cb85da4e29e5c106983bc41470d3e3b04ed92999f1da378c8b8f8",
+      "referenceImagePath": "docs/model-verification/pollen-robotics-reachy-mini-hero.webp",
+      "referenceSha256": "cc1799184dc16e76445ae47f6372bbf151871700765c81f8a890307cc7a2f587",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0988/4640/9078/files/reachy-mini-wireless.png?v=1776692666",
+      "reviewedAt": "2026-12-28",
+      "views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back"
+      ],
+      "notes": "Paired lenses, upright articulated antennae in neutral pose and tapered base. Thin stems quantized to the grid."
+    },
     "name": "Reachy Mini",
     "kind": "product",
     "modulePath": "lib/hardwareViewer.ts",
@@ -80,6 +102,21 @@
   },
   {
     "slug": "m5stack-stackchan",
+    "heroBricks": {
+      "assetPath": "public/models/bricks/m5stack-stackchan.bin",
+      "sha256": "205033c8faf8d025e879aa23954041c743db917b7d535f48fcec26269670cc57",
+      "referenceImagePath": "docs/model-verification/m5stack-stackchan-hero.webp",
+      "referenceSha256": "9b2297faf7d44e3f334d97545ef1bd6a9e5b2781af8e2fefcd5538d3f796e768",
+      "sourceUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_04.webp",
+      "reviewedAt": "2026-12-28",
+      "views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back"
+      ],
+      "notes": "Front LCD with animated software face, teal side guide and two-part foot profile. Fine vent slots and printing fall below grid resolution."
+    },
     "name": "StackChan",
     "kind": "product",
     "modulePath": "lib/hardwareViewer.ts",
@@ -112,6 +149,21 @@
   },
   {
     "slug": "nvidia-jetson-orin-nano-super-developer-kit",
+    "heroBricks": {
+      "assetPath": "public/models/bricks/nvidia-jetson-orin-nano-super-developer-kit.bin",
+      "sha256": "c9e9f14b44fd00c9d89ad4209bc54fb945c0a78b9e4743b5dc35d02a36750b32",
+      "referenceImagePath": "docs/model-verification/nvidia-jetson-orin-nano-super-developer-kit-hero.webp",
+      "referenceSha256": "dc939b642f36a963ed9af930cd29726aacab953f75520917a80e9c71d01a84d5",
+      "sourceUrl": "https://www.nvidia.com/content/dam/en-zz/Solutions/autonomous-machines/embedded-systems/nano-super-developer-kit/jetson-orin-nano-super-developer-kit-bbm-iat-p.jpg",
+      "reviewedAt": "2026-12-28",
+      "views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back"
+      ],
+      "notes": "Carrier outline, stacked connectors and top fan checked. Fan blades and pin headers simplify at brick scale. Wendy Labs visualization."
+    },
     "name": "Jetson Orin Nano Super",
     "kind": "product",
     "modulePath": "lib/hardwareViewer.ts",
@@ -141,6 +193,21 @@
   },
   {
     "slug": "espressif-esp32-s3-box-3",
+    "heroBricks": {
+      "assetPath": "public/models/bricks/espressif-esp32-s3-box-3.bin",
+      "sha256": "ca54031e50ba15e08fc9f64644e2ac0b2f1d91fdf83a2401903d66419fc29c4c",
+      "referenceImagePath": "docs/model-verification/espressif-esp32-s3-box-3-hero.png",
+      "referenceSha256": "e7238f9059cc40e23c3a7f44fc0adaba3a50f237fbefc27e9e3b3e3eccebd7a8",
+      "sourceUrl": "https://raw.githubusercontent.com/espressif/esp-box/master/docs/_static/esp32_s3_box_3.png",
+      "reviewedAt": "2026-12-28",
+      "views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back"
+      ],
+      "notes": "Standalone case only, without the blue dock. White glass surround matched to Espressif photo. Animated LCD content, coarse home marking and simplified side cutouts."
+    },
     "name": "ESP32-S3-BOX-3",
     "kind": "product",
     "modulePath": "lib/hardwareViewer.ts",

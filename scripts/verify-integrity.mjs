@@ -72,7 +72,7 @@ export function verify(
         m.slug === "footer-cast" && m.modulePath === "scripts/footer-cast.py";
       const approved = footerArt
         ? ["base", "rim"].every((pass) => file(`public/brand/footer-cast-${pass}.webp`))
-        : /^lib\/(daylight|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath);
+        : /^lib\/(daylight|heroBricks|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath);
       if (!valid(m.description) || !approved)
         error("unapproved abstract-brand module");
       if (m.rendererPath) {
@@ -97,6 +97,15 @@ export function verify(
       )
     )
       error("missing officialReferenceUrls");
+    const bricks = m.heroBricks;
+    if (bricks) {
+      if (bricks.assetPath !== "public/models/bricks/" + m.slug + ".bin" ||
+          !file(bricks.assetPath) || hash(bricks.assetPath) !== bricks.sha256 ||
+          !file(bricks.referenceImagePath) || hash(bricks.referenceImagePath) !== bricks.referenceSha256 ||
+          !valid(bricks.notes) || !valid(bricks.sourceUrl) || !Array.isArray(bricks.views) || bricks.views.length < 2)
+        error("missing or changed hero bricks or reference");
+      else assets.add(bricks.assetPath);
+    }
     const v = m.verification ?? {};
     if (m.exactProductMatch !== true) error("expected exactProductMatch true");
     if (!valid(m.sourceProductVariant)) error("invalid sourceProductVariant");
@@ -139,7 +148,7 @@ export function verify(
   for (const dir of ["app", "components", "lib", "public"]) {
     for (const name of fs.readdirSync(dir, { recursive: true })) {
       const path = dir + "/" + name;
-      if (mesh.test(name) && !assets.has(path))
+      if ((mesh.test(name) || path.startsWith("public/models/bricks/")) && !assets.has(path) && file(path))
         errors.push(path + ": unregistered mesh");
       if (dir !== "public" && /\.[cm]?[jt]sx?$/.test(name))
         sources[path] = read(path);
@@ -158,7 +167,7 @@ export function verify(
       errors.push(path + ": unregistered Three.js module");
     if (
       path === "lib/hardware.ts" ||
-      (!["lib/daylight.ts", "lib/renderer.ts", "lib/kinetic.ts", "lib/voxelField.ts", "lib/lostVoxel.ts"].includes(path) &&
+      (!["lib/heroBricks.ts", "lib/daylight.ts", "lib/renderer.ts", "lib/kinetic.ts", "lib/voxelField.ts", "lib/lostVoxel.ts"].includes(path) &&
         /\b(?:RoundedBoxGeometry|new\s+(?:\w+\.)?\w*Geometry\s*\()/.test(
           source,
         ))
