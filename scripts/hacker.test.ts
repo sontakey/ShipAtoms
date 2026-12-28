@@ -241,3 +241,47 @@ test("Project packs distinguish printer targets, CAD, simulation and electronics
   assert.match(await (await readPack(knob)).text(), /Selected signals\nView firmware GPIO/);
   assert.equal(packData("marlinfirmware--marlin")?.electronics, true);
 });
+
+import { projectContext } from "../lib/buildPacks";
+
+test("Embedded software packs share board and scoped pinout across page, Markdown and prompt", async () => {
+  for (const [slug, signal] of [
+    ["waveshareteam--pico_epaper_code", "DIN goes to GP11 and clock to GP10. CS uses GP9, DC GP8, reset GP12 and BUSY GP13"],
+    ["waveshareteam--pico_captouch_epaper", "GP6 for SDA"],
+    ["adafruit--adafruit_circuitpython_pixel_framebuf", "board.D6 on an Adafruit NeoPixel Feather"],
+    ...["adafruit--circuitpython", "arduino--arduinocore-avr", "arduino--arduinocore-renesas",
+      "arduino--arduinocore-mbed", "raspberrypi--pico-sdk", "adafruit--adafruit-gfx-library"]
+      .map(slug => [slug, "Project wiring unverified. Check the schematic"]),
+  ]) {
+    const data = packData(slug)!;
+    assert.equal(data.targetLabel, "Board", slug);
+    assert.ok(data.hardware[0] && data.pinout?.includes(signal), slug);
+    const markdown = projectContext(slug)!;
+    assert.ok(markdown.includes("Board\n- " + data.hardware[0]), slug);
+    assert.ok(markdown.includes("### Pinout\n" + data.pinout), slug);
+    assert.equal(await (await readPack(slug)).text(), markdown);
+  }
+});
+
+test("Printer and host packs omit pinout while SmartKnob retains selected signals", async () => {
+  for (const [slug, label] of [
+    ["mfranzon--print3d", "Printers"],
+    ["prusa3d--prusaslicer", "Printers"],
+    ["orcaslicer--orcaslicer", "Requirements"],
+    ["waveshareteam--waveshare_roarm_sdk", "Requirements"],
+    ["scottbez1--smartknob", "Board"],
+  ]) {
+    const data = packData(slug)!;
+    const markdown = projectContext(slug)!;
+    assert.equal(data.targetLabel, label);
+    assert.ok(markdown.includes(label + "\n"));
+    assert.equal(await (await readPack(slug)).text(), markdown);
+    if (label === "Board") {
+      assert.match(data.pinout!, /^View firmware GPIO/);
+      assert.ok(markdown.includes("### Selected signals\n" + data.pinout));
+    } else {
+      assert.equal(data.pinout, undefined);
+      assert.doesNotMatch(markdown, /pinout|selected signals|project wiring/i);
+    }
+  }
+});

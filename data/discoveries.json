@@ -1,0 +1,6436 @@
+[
+  {
+    "repo": "raullenchai/esp32-thinks",
+    "href": "/projects/raullenchai--esp32-thinks",
+    "topics": [
+      "Voice assistants"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137194960843948367"
+  },
+  {
+    "repo": "hazelrc/InteractiveSmartKeychain",
+    "href": "/discoveries/hazelrc--interactivesmartkeychain",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137277068966850673",
+    "name": "InteractiveSmartKeychain",
+    "summary": "A touch-sensitive ESP32-C3 keychain gives animated eyes a tiny OLED face.",
+    "task": "Map one touch gesture to a blink and time the response.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 16,
+    "date": "2026-03-04",
+    "chips": [
+      "ESP32-C3"
+    ],
+    "devices": [],
+    "files": [
+      "InteractiveSmartKeychain.ino"
+    ]
+  },
+  {
+    "repo": "NawfalMotii79/PLFM_RADAR",
+    "href": "/discoveries/nawfalmotii79--plfm_radar",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137272859223589358",
+    "name": "PLFM_RADAR",
+    "summary": "A phased array combines several antenna signals to locate targets at 10.5 GHz.",
+    "task": "Sketch the spacing between adjacent elements and compare it with the wavelength.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 27752,
+    "date": "2026-12-09",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "1_Project_Description",
+      "2_Functional Diagram & Interconnection Matrices",
+      "3_Power Management",
+      "4_Schematics and Boards Layout",
+      "5_Simulations"
+    ]
+  },
+  {
+    "repo": "Swiss-Armed-Forces/theia_backend",
+    "href": "/discoveries/swiss-armed-forces--theia_backend",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137252507210641876",
+    "name": "theia_backend",
+    "summary": "This radar simulator turns synthetic detections into tracks.",
+    "task": "Plot two crossing targets and mark where their identities could swap.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 10,
+    "date": "2026-12-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "citation.cff",
+      "data",
+      "doc",
+      "poetry.lock",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "BasedHardware/omi",
+    "href": "/projects/basedhardware--omi",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136786577590460825"
+  },
+  {
+    "repo": "dinosaurmike/Orbit",
+    "href": "/discoveries/dinosaurmike--orbit",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2131027796860526647",
+    "name": "Orbit",
+    "summary": "Orbit gives an old Android phone a second life as an animated desk companion.",
+    "task": "Prop the phone at desk height and compare eye visibility at two viewing angles.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 68,
+    "date": "2026-12-17",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "TEST_CHECKLIST.md",
+      "app",
+      "build.gradle.kts",
+      "desk",
+      "docs"
+    ]
+  },
+  {
+    "repo": "openai/openai-live-esp32",
+    "href": "/projects/openai--openai-live-esp32",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136828791758664112"
+  },
+  {
+    "repo": "esp-mosaico/esp-mosaico-vibe",
+    "href": "/discoveries/esp-mosaico--esp-mosaico-vibe",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136499159306014968",
+    "name": "esp-mosaico-vibe",
+    "summary": "This starter workspace pairs ESP-Mosaico application development with a coding assistant.",
+    "task": "Build the starter unchanged and record the target before editing its configuration.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 128,
+    "date": "2026-12-16",
+    "chips": [
+      "ESP32-S31"
+    ],
+    "devices": [],
+    "files": [
+      "docs",
+      "mosaico.py",
+      "projects",
+      "requirements-ci.txt",
+      "submodule"
+    ]
+  },
+  {
+    "repo": "delphicchen/esp32_flight_radar",
+    "href": "/discoveries/delphicchen--esp32_flight_radar",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137141833960656986",
+    "name": "esp32_flight_radar",
+    "summary": "A touch display plots aircraft from ADS-B reports in the style of a radar scope.",
+    "task": "Compare one aircraft position with its timestamp to spot stale tracks.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 177,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "PLAN_ALARM.md",
+      "PLAN_ATC.md",
+      "PLAN_CLOCK.md",
+      "PLAN_CTRL.md",
+      "PLAN_MAPTILES.md"
+    ]
+  },
+  {
+    "repo": "WALL-E/ESP32-S31-MUSIC",
+    "href": "/discoveries/wall-e--esp32-s31-music",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136839095238492451",
+    "name": "ESP32-S31 Music",
+    "summary": "An ESP32-S31 sends music from USB storage to a Bluetooth speaker.",
+    "task": "Trace one file from the drive through decoding to the Bluetooth output.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 11,
+    "date": "2026-12-26",
+    "chips": [
+      "ESP32-S31"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "dependencies.lock",
+      "main",
+      "partitions.csv",
+      "sdkconfig"
+    ]
+  },
+  {
+    "repo": "open-sdr/openwifi",
+    "href": "/discoveries/open-sdr--openwifi",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137124992035021184",
+    "name": "openwifi",
+    "summary": "Openwifi implements Wi-Fi signal processing in programmable logic.",
+    "task": "Follow a received frame from the FPGA to the host driver.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 4946,
+    "date": "2026-11-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "GEMINI.md",
+      "QWEN.md",
+      "adi-linux",
+      "adi-linux-64",
+      "buildroot"
+    ]
+  },
+  {
+    "repo": "hridaya423/kelvin",
+    "href": "/discoveries/hridaya423--kelvin",
+    "topics": [
+      "PCB",
+      "KiCad",
+      "MCP"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137126802657354141",
+    "name": "Kelvin",
+    "summary": "Kelvin is an open-source PCB editor that reads and writes KiCad 10 files and includes a local MCP server so AI agents can edit boards, run checks and render the results.",
+    "task": "Open a copy of a KiCad 10 board, ask an agent to render it through Kelvin’s MCP server and compare one footprint with the original layout.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 1226,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "NOTICE",
+      "assets",
+      "build"
+    ]
+  },
+  {
+    "repo": "mattt21/torc",
+    "href": "/projects/mattt21--torc",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137106624095694940"
+  },
+  {
+    "repo": "justcallmekoko/ESP32Marauder",
+    "href": "/projects/justcallmekoko--esp32marauder",
+    "topics": [
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136760663384920186"
+  },
+  {
+    "repo": "BasedHardware/OpenGlass",
+    "href": "/projects/basedhardware--openglass",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136755882977583317"
+  },
+  {
+    "repo": "AYproject/XIAO-Robot-Lab",
+    "href": "/discoveries/ayproject--xiao-robot-lab",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136731565220888624",
+    "name": "XIAO-Robot-Lab",
+    "summary": "An Android phone supplies the face and voice for a small robot.",
+    "task": "Identify which commands leave the phone and which animations run locally.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 85,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "app",
+      "build.gradle.kts",
+      "docs",
+      "firmware",
+      "gradle.properties"
+    ]
+  },
+  {
+    "repo": "VectorSpaceHQ/VS_combat_robot",
+    "href": "/discoveries/vectorspacehq--vs_combat_robot",
+    "topics": [
+      "Robotics",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136460944851316761",
+    "name": "VS_combat_robot",
+    "summary": "This ESP32 design links a handheld radio controller to a combat robot.",
+    "task": "With motors disconnected, inspect the receiver response to a lost command stream.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-07-06",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "BoM.ods",
+      "arena",
+      "change_log.txt",
+      "chassis",
+      "common"
+    ]
+  },
+  {
+    "repo": "SPICExLAB/EITWatch_Hardware",
+    "href": "/discoveries/spicexlab--eitwatch_hardware",
+    "topics": [
+      "Wearables",
+      "PCB"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136362004084593043",
+    "name": "EITWatch_Hardware",
+    "summary": "EITWatch explores electrical impedance sensing in a watch form factor.",
+    "task": "Trace an electrode connection through the schematic to the measurement circuit.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-10-31",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "altium",
+      "bom",
+      "docs",
+      "fabrication",
+      "firmware"
+    ]
+  },
+  {
+    "repo": "HeroesLament/newmodem",
+    "href": "/discoveries/heroeslament--newmodem",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136165645834399859",
+    "name": "newmodem",
+    "summary": "This Rust experiment models the handset side of a 5G connection on an ESP32-S3.",
+    "task": "Draw the boundary between protocol code and the radio hardware it expects.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 560,
+    "date": "2026-12-20",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "ARE_WE_5G_YET.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "THIRD_PARTY.md",
+      "bench"
+    ]
+  },
+  {
+    "repo": "jonathanmuller/NoModem",
+    "href": "/projects/jonathanmuller--nomodem",
+    "topics": [
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136165645834399859"
+  },
+  {
+    "repo": "fsantagostinobietti/mymaglev",
+    "href": "/discoveries/fsantagostinobietti--mymaglev",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136101978107424990",
+    "name": "mymaglev",
+    "summary": "This levitation controller uses a Hall sensor to track a suspended magnet.",
+    "task": "Compare the sensor position in the drawings with the axis of the electromagnet.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 7,
+    "date": "2021-10-26",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "doc",
+      "maglev_controller",
+      "maglev_ui"
+    ]
+  },
+  {
+    "repo": "Ithegi/Kijani",
+    "href": "/discoveries/ithegi--kijani",
+    "topics": [
+      "Robotics",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136086980966731808",
+    "name": "Kijani",
+    "summary": "Kijani puts remote control and custom robot electronics on an ESP32 platform.",
+    "task": "Mark the motor supply and logic supply on the wiring plan.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 5,
+    "date": "2026-12-18",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "UNLICENCE",
+      "binary",
+      "data",
+      "dev_scripts",
+      "docs"
+    ]
+  },
+  {
+    "repo": "emrealtindag/ai-path",
+    "href": "/discoveries/emrealtindag--ai-path",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2135273913328566336",
+    "name": "ai-path",
+    "summary": "This flight curriculum connects mathematical models to autonomous aircraft control.",
+    "task": "Plot a simulated step response and measure how far it overshoots.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 667,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3d-vision",
+      "autonomy-flight",
+      "cs",
+      "embedded",
+      "math"
+    ]
+  },
+  {
+    "repo": "pumatrax/meshcore-sdr",
+    "href": "/discoveries/pumatrax--meshcore-sdr",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2135232889528971404",
+    "name": "meshcore-sdr",
+    "summary": "LibreSDR handles MeshCore radio traffic without a dedicated LoRa chip.",
+    "task": "Compare the signal path for repeater and companion modes.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 14,
+    "date": "2026-12-19",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "docs",
+      "src",
+      "tezuka",
+      "tools"
+    ]
+  },
+  {
+    "repo": "whstudio123/ChipCell",
+    "href": "/discoveries/whstudio123--chipcell",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2134962743996502093",
+    "name": "ChipCell",
+    "summary": "ChipCell explores how much of an LTE base station can run on one ESP32-S31.",
+    "task": "Separate the timing-sensitive radio tasks from the subscriber logic on paper.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 1288,
+    "date": "2026-12-22",
+    "chips": [
+      "ESP32-S31"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "NOTICE.md",
+      "NOTICE.zh-CN.md",
+      "ROADMAP.md",
+      "ROADMAP.zh-CN.md"
+    ]
+  },
+  {
+    "repo": "alphafox02/nomodem-relay",
+    "href": "/discoveries/alphafox02--nomodem-relay",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2134870912122200540",
+    "name": "nomodem-relay",
+    "summary": "This relay carries sensor data between Ethernet and an experimental LTE link.",
+    "task": "Follow one sample through the packet formats on each side.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 37,
+    "date": "2026-12-26",
+    "chips": [
+      "ESP32-S31"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "build_stamp.cmake",
+      "main",
+      "nomodem",
+      "partitions.csv"
+    ]
+  },
+  {
+    "repo": "miolini/iron5g",
+    "href": "/discoveries/miolini--iron5g",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2134866984823296077",
+    "name": "iron5g",
+    "summary": "Iron5G simulates both ends of a 5G radio link and its core network in Rust.",
+    "task": "Compare the events logged at the handset and base station for one simulated exchange.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 189,
+    "date": "2026-12-20",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "VERSION",
+      "crates",
+      "tools"
+    ]
+  },
+  {
+    "repo": "cyberbotics/webots",
+    "href": "/discoveries/cyberbotics--webots",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2134528292845973578",
+    "name": "webots",
+    "summary": "Webots lets you test robot controllers against virtual sensors and motors.",
+    "task": "Change wheel radius in a sample world and compare distance after ten revolutions.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 4849,
+    "date": "2026-12-25",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Contents",
+      "Makefile",
+      "bin",
+      "dependencies",
+      "distribution"
+    ]
+  },
+  {
+    "repo": "martin-ger/esp32_nat_router",
+    "href": "/projects/martin-ger--esp32_nat_router",
+    "topics": [
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2134305194108391743"
+  },
+  {
+    "repo": "riscfruit/FramePico2-Expansion-Card",
+    "href": "/discoveries/riscfruit--framepico2-expansion-card",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2134159142113718571",
+    "name": "FramePico2-Expansion-Card",
+    "summary": "This RP2354 development board fits two USB ports into an expansion card.",
+    "task": "Check connector clearance against the edge of the card outline.",
+    "license": "CERN-OHL-S-2.0",
+    "archived": false,
+    "stars": 10,
+    "date": "2026-12-19",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "images",
+      "pcb"
+    ]
+  },
+  {
+    "repo": "visnia-ai/snappy-and-harambot",
+    "href": "/discoveries/visnia-ai--snappy-and-harambot",
+    "topics": [
+      "Robotics",
+      "3D Printing"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2133910043473191045",
+    "name": "snappy-and-harambot",
+    "summary": "These printable robots use simple mechanisms to give small creatures expressive gestures.",
+    "task": "Trace the linkage that lifts the crab claw before printing the body.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 121,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "checks",
+      "docs",
+      "gym",
+      "parts",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "emwstudio/ESP32-ROOST",
+    "href": "/discoveries/emwstudio--esp32-roost",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2133265804556922894",
+    "name": "ESP32-ROOST",
+    "summary": "This balcony bird feeder combines ESP32 video capture with automated visit analysis.",
+    "task": "Compare a short visit with a moving shadow and note which triggers recording.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 33,
+    "date": "2026-12-18",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "docs",
+      "firmware",
+      "hub",
+      "ios",
+      "launchd"
+    ]
+  },
+  {
+    "repo": "chizaram-codes/differential-drive-robot",
+    "href": "/discoveries/chizaram-codes--differential-drive-robot",
+    "topics": [
+      "Robotics",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2133215495931474403",
+    "name": "differential-drive-robot",
+    "summary": "Two independently driven wheels steer this ESP32 robot between waypoints.",
+    "task": "Calculate the wheel distance needed for a quarter turn from the axle width.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-02",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "PARAMETERS.md",
+      "docs",
+      "firmware",
+      "hardware",
+      "platformio.ini"
+    ]
+  },
+  {
+    "repo": "fuwei007/Navbot-EN01",
+    "href": "/discoveries/fuwei007--navbot-en01",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2131092489465704524",
+    "name": "Navbot-EN01",
+    "summary": "NavBot combines wheels with articulated legs.",
+    "task": "Compare the digital assembly with the built robot at the wheel joints.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 477,
+    "date": "2026-09-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Docs",
+      "Hardware",
+      "Src",
+      "Tools"
+    ]
+  },
+  {
+    "repo": "letscontrolit/ESPEasy",
+    "href": "/projects/letscontrolit--espeasy",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2130359788844597393"
+  },
+  {
+    "repo": "britcruise9/GrowBot",
+    "href": "/discoveries/britcruise9--growbot",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2130345955539189927",
+    "name": "GrowBot",
+    "summary": "GrowBot pairs a phone with a Pico and two servos to learn through movement.",
+    "task": "Match the two servo leads in the build guide to the parts list.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 275,
+    "date": "2026-12-03",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "BOM.md",
+      "BUILD.md",
+      "PORTING.md",
+      "agent-harness",
+      "app"
+    ]
+  },
+  {
+    "repo": "Sonatrix/esp-quantize",
+    "href": "/discoveries/sonatrix--esp-quantize",
+    "topics": [
+      "Edge AI",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2130162790988226961",
+    "name": "esp-quantize",
+    "summary": "This workflow reduces model precision for inference on Espressif devices.",
+    "task": "Compare one validation sample before and after quantization.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-08",
+    "chips": [
+      "ESP32-P4",
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "pyproject.toml",
+      "requirements.txt",
+      "scripts"
+    ]
+  },
+  {
+    "repo": "RemiFM/USB-LiDAR-VL53L9",
+    "href": "/discoveries/remifm--usb-lidar-vl53l9",
+    "topics": [
+      "Embedded devices",
+      "PCB"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129906111725846636",
+    "name": "USB-LiDAR-VL53L9",
+    "summary": "A USB sensor combines a VL53L9 depth map with six axes of motion data.",
+    "task": "Draw the motion axes over the depth image and check their orientation.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2381,
+    "date": "2026-12-26",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "application",
+      "doc",
+      "firmware",
+      "pcb"
+    ]
+  },
+  {
+    "repo": "VictorLiu0725/pnc-diag-mcp",
+    "href": "/discoveries/victorliu0725--pnc-diag-mcp",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129824759458435461",
+    "name": "pnc-diag-mcp",
+    "summary": "This inspection tool checks timing in recorded robot navigation and lidar data.",
+    "task": "Compare the first and last timestamps of two sensor streams in a recording.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-14",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Dockerfile",
+      "NOTICE",
+      "THIRD_PARTY_NOTICES.md",
+      "configs",
+      "docs"
+    ]
+  },
+  {
+    "repo": "ctu-mrs/irbl",
+    "href": "/discoveries/ctu-mrs--irbl",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129812654755848440",
+    "name": "irbl",
+    "summary": "This planning algorithm distributes aircraft to maintain communications coverage.",
+    "task": "Remove one simulated aircraft and plot the resulting coverage gap.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-15",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "forest4.gif",
+      "ros_packages",
+      "tmux"
+    ]
+  },
+  {
+    "repo": "leggedrobotics/open3d_slam",
+    "href": "/discoveries/leggedrobotics--open3d_slam",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129802835407864013",
+    "name": "open3d_slam",
+    "summary": "This mapping system links successive 3D scans into a graph of robot poses.",
+    "task": "Replay a closed route and measure the gap between the first and last pose.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 646,
+    "date": "2026-10-01",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "documentation",
+      "open3d_catkin",
+      "open3d_slam",
+      "open3d_utils",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "KingKongRobotics/jumper-design",
+    "href": "/discoveries/kingkongrobotics--jumper-design",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129455362957021342",
+    "name": "jumper-design",
+    "summary": "These design assets define the look and surroundings of the Jumper crab robot.",
+    "task": "Compare the body outline with the moving leg envelope.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 97,
+    "date": "2026-09-30",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "NOTICE.md",
+      "ai",
+      "config",
+      "docs"
+    ]
+  },
+  {
+    "repo": "KingKongRobotics/jumper",
+    "href": "/discoveries/kingkongrobotics--jumper",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129454787632701655",
+    "name": "jumper",
+    "summary": "Jumper explores crab-like locomotion in a small robot.",
+    "task": "Sketch which feet support the body halfway through a stride.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 3392,
+    "date": "2026-10-30",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "assets",
+      "controller",
+      "deploy",
+      "docs"
+    ]
+  },
+  {
+    "repo": "Robbyant/lingbot-map",
+    "href": "/discoveries/robbyant--lingbot-map",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129448818077024308",
+    "name": "lingbot-map",
+    "summary": "LingBot-Map estimates scene geometry from sequences of camera views.",
+    "task": "Compare the same corner in two reconstructed views for drift.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 19739,
+    "date": "2026-12-10",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "assets",
+      "benchmark",
+      "demo.py",
+      "demo_render"
+    ]
+  },
+  {
+    "repo": "ZJU-FAST-Lab/ego-planner",
+    "href": "/discoveries/zju-fast-lab--ego-planner",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129246907184935242",
+    "name": "ego-planner",
+    "summary": "EGO-Planner computes local flight paths around obstacles.",
+    "task": "Place an obstacle in a simulated straight path and measure the closest approach.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 2792,
+    "date": "2025-03-08",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "modified_realsense2_camera.zip",
+      "pictures",
+      "src"
+    ]
+  },
+  {
+    "repo": "arturpuig/esp32-failsafe-watering",
+    "href": "/discoveries/arturpuig--esp32-failsafe-watering",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2129022832600645975",
+    "name": "esp32-failsafe-watering",
+    "summary": "This ESP32 watering controller uses soil moisture and fault checks to govern irrigation.",
+    "task": "With the pump disconnected, check how a missing sensor changes the output.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-02",
+    "chips": [
+      "ESP32-C3",
+      "ESP32-C6"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "components",
+      "host_test",
+      "main",
+      "sdkconfig.defaults"
+    ]
+  },
+  {
+    "repo": "hybridgroup/tinyflight",
+    "href": "/discoveries/hybridgroup--tinyflight",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128843343895646589",
+    "name": "tinyflight",
+    "summary": "TinyFlight uses TinyGo to implement a flight control loop.",
+    "task": "Follow a simulated roll error through to the motor mix.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 33,
+    "date": "2026-11-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "boards",
+      "devices",
+      "docs",
+      "firmware",
+      "go.mod"
+    ]
+  },
+  {
+    "repo": "samerps/KiTherm",
+    "href": "/discoveries/samerps--kitherm",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128721961308303702",
+    "name": "KiTherm",
+    "summary": "KiTherm estimates how heat spreads through a KiCad board.",
+    "task": "Double one component’s assumed dissipation and compare the simulated hot spot.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 154,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "THIRD_PARTY.md",
+      "case_studies",
+      "docs",
+      "examples",
+      "kitherm"
+    ]
+  },
+  {
+    "repo": "Axial-Compute/runout",
+    "href": "/discoveries/axial-compute--runout",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128708010134712355",
+    "name": "runout",
+    "summary": "Runout checks whether parts fit and can slide apart without colliding.",
+    "task": "Test a captive fastener along its removal path and record minimum clearance.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 183,
+    "date": "2026-12-08",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "MANIFEST.in",
+      "examples",
+      "pyproject.toml",
+      "src",
+      "tests"
+    ]
+  },
+  {
+    "repo": "memovai/mimiclaw",
+    "href": "/discoveries/memovai--mimiclaw",
+    "topics": [
+      "Edge AI",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128566839244714332",
+    "name": "mimiclaw",
+    "summary": "MimiClaw runs a personal assistant on a microcontroller.",
+    "task": "Map which tasks need a network connection and which stay on the chip.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 5881,
+    "date": "2026-12-19",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "assets",
+      "components",
+      "docs",
+      "experiments"
+    ]
+  },
+  {
+    "repo": "MirroS-Lab/EmbodiVerse",
+    "href": "/discoveries/mirros-lab--embodiverse",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128490406036078789",
+    "name": "EmbodiVerse",
+    "summary": "EmbodiVerse connects embodied agents to tasks across different robot forms.",
+    "task": "Compare the action fields for two bodies in the examples.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 567,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "assets",
+      "docs",
+      "embodiverse_client",
+      "examples",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "beam-bots/bb",
+    "href": "/discoveries/beam-bots--bb",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128408251553505652",
+    "name": "Beam Bots",
+    "summary": "Beam Bots describes robot behavior in Elixir.",
+    "task": "Trace how one actuator is represented in a robot definition.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 108,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "assets",
+      "bench",
+      "config",
+      "context7.json",
+      "documentation"
+    ]
+  },
+  {
+    "repo": "wrong-nebula/sculta",
+    "href": "/discoveries/wrong-nebula--sculta",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128382581238616475",
+    "name": "sculta",
+    "summary": "Sculta builds solid geometry from code without a graphical editor.",
+    "task": "Subtract a cylinder from a block and inspect the resulting bore.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 40532,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "Dockerfile",
+      "ROADMAP.md",
+      "assets"
+    ]
+  },
+  {
+    "repo": "chiragbadhe/ASTRO",
+    "href": "/discoveries/chiragbadhe--astro",
+    "topics": [
+      "Robotics",
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128190754485108959",
+    "name": "ASTRO",
+    "summary": "ASTRO combines a moving robot head with a conversational voice.",
+    "task": "Compare the start of a spoken phrase with the first facial movement.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 7,
+    "date": "2026-11-21",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CREDITS.md",
+      "astroos",
+      "brain",
+      "docs",
+      "hardware"
+    ]
+  },
+  {
+    "repo": "AI-FanGe/A-MicroRobot-that-can-Rollerskate",
+    "href": "/discoveries/ai-fange--a-microrobot-that-can-rollerskate",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128122108165468424",
+    "name": "Roller-skating microrobot",
+    "summary": "This tabletop robot learns to move on roller skates.",
+    "task": "Compare the support points of a stationary pose and a rolling pose.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 498,
+    "date": "2026-11-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "BOM.en.md",
+      "BOM.md",
+      "docs",
+      "hardware",
+      "index.html"
+    ]
+  },
+  {
+    "repo": "PetoiCamp/OpenCatEsp32-Quadruped-Robot",
+    "href": "/projects/petoicamp--opencatesp32-quadruped-robot",
+    "topics": [
+      "Robotics",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2128021200530280501"
+  },
+  {
+    "repo": "KoshiroRobot/KRC-Actuator",
+    "href": "/discoveries/koshirorobot--krc-actuator",
+    "topics": [
+      "Robotics",
+      "PCB",
+      "CAD"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2127823231533154347",
+    "name": "KRC-Actuator",
+    "summary": "A custom motor driver and cycloidal gearbox share one robot actuator.",
+    "task": "Count the lobes and pins in the CAD drawing to estimate the reduction.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 104,
+    "date": "2026-11-12",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "cad",
+      "firmware",
+      "host",
+      "pcb"
+    ]
+  },
+  {
+    "repo": "M17-Project/LinHT-hw",
+    "href": "/discoveries/m17-project--linht-hw",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2127654830084968843",
+    "name": "LinHT-hw",
+    "summary": "LinHT packages a software-defined radio in a Linux handheld.",
+    "task": "Trace the receive path from the antenna connector to the processor.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 260,
+    "date": "2026-12-11",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CNAME",
+      "Makefile",
+      "audio.kicad_sch",
+      "connectors.kicad_sch",
+      "display.kicad_sch"
+    ]
+  },
+  {
+    "repo": "cyyself/freeEUICC-HW",
+    "href": "/discoveries/cyyself--freeeuicc-hw",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2127589915361968463",
+    "name": "freeEUICC-HW",
+    "summary": "This project explores an ESP32 implementation of an embedded SIM interface.",
+    "task": "Compare the board contact labels with the interface diagram.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 304,
+    "date": "2026-12-22",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "THIRD_PARTY.md",
+      "certs",
+      "crates"
+    ]
+  },
+  {
+    "repo": "BoumedineBillal/esp32-pie-asr",
+    "href": "/discoveries/boumedinebillal--esp32-pie-asr",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2127367061659865167",
+    "name": "esp32-pie-asr",
+    "summary": "This ESP32-P4 recognizer converts streaming English audio into text locally.",
+    "task": "Repeat a short phrase with two pause lengths and compare transcript latency.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 64,
+    "date": "2026-12-11",
+    "chips": [
+      "ESP32-P4"
+    ],
+    "devices": [],
+    "files": [
+      "assets",
+      "benchmarks",
+      "components",
+      "docs",
+      "firmwares"
+    ]
+  },
+  {
+    "repo": "scottbez1/smartknob",
+    "href": "/projects/scottbez1--smartknob",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2127290887801864281"
+  },
+  {
+    "repo": "OpenSenseNova/SenseNova-RoboRSI",
+    "href": "/discoveries/opensensenova--sensenova-roborsi",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2126847081583395045",
+    "name": "SenseNova-RoboRSI",
+    "summary": "RoboRSI evaluates successive versions of an embodied agent.",
+    "task": "Hold the task and starting pose fixed while comparing two trials.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1490,
+    "date": "2026-12-04",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "assets",
+      "benchmarks",
+      "configs",
+      "docs",
+      "examples"
+    ]
+  },
+  {
+    "repo": "Atul-8/esp32c5-rf-gadget",
+    "href": "/discoveries/atul-8--esp32c5-rf-gadget",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2126729039079702667",
+    "name": "esp32c5-rf-gadget",
+    "summary": "This handheld ESP32-C5 instrument plots radio activity on a round display.",
+    "task": "Compare the two frequency scales and label the sweep boundaries.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 10,
+    "date": "2026-11-25",
+    "chips": [
+      "ESP32-C5"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "components",
+      "dependencies.lock",
+      "docs",
+      "examples"
+    ]
+  },
+  {
+    "repo": "dzaczek/phoneborg",
+    "href": "/discoveries/dzaczek--phoneborg",
+    "topics": [
+      "Edge AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2126723473645220264",
+    "name": "phoneborg",
+    "summary": "PhoneBorg pools older Android devices to run AI models.",
+    "task": "Compare inference time on one idle phone and a pair of phones.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 109,
+    "date": "2026-12-13",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "assets",
+      "controller",
+      "deploy",
+      "docs"
+    ]
+  },
+  {
+    "repo": "notvenky/eFlesh",
+    "href": "/discoveries/notvenky--eflesh",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2126615722315104537",
+    "name": "eFlesh",
+    "summary": "The eFlesh sensor gives robots a way to measure touch.",
+    "task": "Compare readings from a light central press and an edge press.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 457,
+    "date": "2025-10-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "arduino",
+      "characterization",
+      "env.yml",
+      "microstructure",
+      "slip_detection"
+    ]
+  },
+  {
+    "repo": "ExpressLRS/ExpressLRS",
+    "href": "/projects/expresslrs--expresslrs",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2136171466974797940"
+  },
+  {
+    "repo": "Ampixa/sanoTTS",
+    "href": "/projects/ampixa--sanotts",
+    "topics": [
+      "Voice assistants"
+    ],
+    "post": "https://x.com/yooztech/status/2136661577315373413"
+  },
+  {
+    "repo": "adafruit/circuitpython",
+    "href": "/projects/adafruit--circuitpython",
+    "topics": [],
+    "post": "https://x.com/ChrisPirillo/status/2132544017544167559"
+  },
+  {
+    "repo": "platformio/platformio-core",
+    "href": "/software/platformio--platformio-core",
+    "topics": [],
+    "post": "https://x.com/AKhomssi/status/2133459177552916584"
+  },
+  {
+    "repo": "zephyrproject-rtos/zephyr",
+    "href": "/software/zephyrproject-rtos--zephyr",
+    "topics": [],
+    "post": "https://x.com/AKhomssi/status/2133459177552916584"
+  },
+  {
+    "repo": "odriverobotics/ODrive",
+    "href": "/discoveries/odriverobotics--odrive",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/AKhomssi/status/2133459177552916584",
+    "name": "ODrive",
+    "summary": "ODrive controls motor motion through electronic feedback.",
+    "task": "Check the configured encoder counts against one mechanical revolution.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 3901,
+    "date": "2026-01-20",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Arduino",
+      "Dockerfile",
+      "Firmware",
+      "GUI",
+      "ODrive_Workspace.code-workspace"
+    ]
+  },
+  {
+    "repo": "espressif/esp-idf",
+    "href": "/software/espressif--esp-idf",
+    "topics": [],
+    "post": "https://x.com/AKhomssi/status/2133459177552916584"
+  },
+  {
+    "repo": "ros-navigation/navigation2",
+    "href": "/discoveries/ros-navigation--navigation2",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/AKhomssi/status/2133459177552916584",
+    "name": "navigation2",
+    "summary": "Nav2 turns a ROS 2 map and destination into motion commands.",
+    "task": "Set a wider robot footprint in simulation and compare doorway routes.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 5269,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Dockerfile",
+      "Doxyfile",
+      "codecov.yml",
+      "doc",
+      "nav2_amcl"
+    ]
+  },
+  {
+    "repo": "huggingface/lerobot",
+    "href": "/projects/huggingface--lerobot",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2125285796479688838"
+  },
+  {
+    "repo": "Mentra-Community/MentraOS",
+    "href": "/discoveries/mentra-community--mentraos",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/caydengineer/status/2136613397219393634",
+    "name": "MentraOS",
+    "summary": "MentraOS connects smart glasses to apps such as live captions.",
+    "task": "Map the path from microphone input to displayed text.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 2508,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "COLE_LOG_AUDIT_TODO.md",
+      "GithubCoverLight.png",
+      "benchmarks",
+      "bun.lock",
+      "bunfig.toml"
+    ]
+  },
+  {
+    "repo": "rayl15/OpenVision",
+    "href": "/discoveries/rayl15--openvision",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/itshan/status/2131325150306156795",
+    "name": "OpenVision",
+    "summary": "OpenVision routes smart glasses input through an iPhone to a choice of AI engines.",
+    "task": "Compare which image data leaves the phone in local and remote modes.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 277,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Config.xcconfig.example",
+      "Makefile",
+      "OpenVision.xcodeproj",
+      "OpenVision",
+      "OpenVisionTests"
+    ]
+  },
+  {
+    "repo": "robocurve/inspect-robots",
+    "href": "/discoveries/robocurve--inspect-robots",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/swiftalwyn13/status/2135192387211464995",
+    "name": "inspect-robots",
+    "summary": "This evaluation toolkit compares robot policies on simulated and physical tasks.",
+    "task": "Record the starting pose and success criterion for one benchmark.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 817,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "REVIEW.md",
+      "docs",
+      "examples",
+      "plans"
+    ]
+  },
+  {
+    "repo": "stack-chan/stack-chan",
+    "href": "/projects/stack-chan--stack-chan",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/hsianghui/status/2137242288422363243"
+  },
+  {
+    "repo": "LuwuDynamics/xgoduck_hardware",
+    "href": "/projects/luwudynamics--xgoduck_hardware",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/luwu_dynamics/status/2133096412313473275"
+  },
+  {
+    "repo": "enactic/openarm",
+    "href": "/discoveries/enactic--openarm",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2112580602612568082",
+    "name": "openarm",
+    "summary": "OpenArm provides a humanoid arm design for studying contact with objects.",
+    "task": "Trace the load path from the wrist back to the shoulder.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 3804,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "website"
+    ]
+  },
+  {
+    "repo": "TheRobotStudio/SO-ARM100",
+    "href": "/discoveries/therobotstudio--so-arm100",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/RoundtableSpace/status/2135461621820457093",
+    "name": "SO-ARM100",
+    "summary": "The SO-100 design shows how to assemble a small articulated arm.",
+    "task": "Check the servo orientation at the elbow against the assembly drawing.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 8687,
+    "date": "2026-11-20",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3DPRINT.md",
+      "CITATION.cff",
+      "Mini",
+      "Optional",
+      "SO100.md"
+    ]
+  },
+  {
+    "repo": "PetoiCamp/OpenCat-Quadruped-Robot",
+    "href": "/software/petoicamp--opencat-quadruped-robot",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/RoundtableSpace/status/2135461621820457093"
+  },
+  {
+    "repo": "apirrone/Open_Duck_Mini",
+    "href": "/projects/apirrone--open_duck_mini",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/RoundtableSpace/status/2135461621820457093"
+  },
+  {
+    "repo": "ob-f/OpenBot",
+    "href": "/discoveries/ob-f--openbot",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/RoundtableSpace/status/2135461621820457093",
+    "name": "OpenBot",
+    "summary": "OpenBot makes a smartphone the controller for a wheeled vehicle.",
+    "task": "Compare camera height with the nearest visible point on the floor.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 4001,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "DISCLAIMER.de-DE.md",
+      "DISCLAIMER.es-ES.md",
+      "DISCLAIMER.fr-FR.md",
+      "DISCLAIMER.ko-KR.md",
+      "DISCLAIMER.md"
+    ]
+  },
+  {
+    "repo": "Source-Robotics/PAROL6-Desktop-robot-arm",
+    "href": "/discoveries/source-robotics--parol6-desktop-robot-arm",
+    "topics": [
+      "Robotics",
+      "CAD",
+      "3D Printing"
+    ],
+    "post": "https://x.com/RoundtableSpace/status/2135461621820457093",
+    "name": "PAROL6-Desktop-robot-arm",
+    "summary": "PAROL6 combines printable links and firmware into a six-axis desktop arm.",
+    "task": "Match each printed joint housing to the corresponding parts list entry.",
+    "license": "CERN-OHL-S-2.0",
+    "archived": false,
+    "stars": 3768,
+    "date": "2026-12-01",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "BOM",
+      "Building instructions",
+      "CITATION.cff",
+      "Extras",
+      "Images"
+    ]
+  },
+  {
+    "repo": "AlexanderKoch-Koch/low_cost_robot",
+    "href": "/discoveries/alexanderkoch-koch--low_cost_robot",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "low_cost_robot",
+    "summary": "This low-cost arm project supplies files for building a robot manipulator.",
+    "task": "Measure the link lengths and estimate maximum horizontal reach.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 3437,
+    "date": "2024-09-21",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "dynamixel.py",
+      "hardware",
+      "pictures",
+      "requirements.txt",
+      "robot.py"
+    ]
+  },
+  {
+    "repo": "Vector-Wangel/XLeRobot",
+    "href": "/discoveries/vector-wangel--xlerobot",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "XLeRobot",
+    "summary": "XLeRobot puts two arms on a mobile base for household manipulation.",
+    "task": "Plot the area both grippers can reach without moving the base.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 5994,
+    "date": "2026-12-08",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "XLeVR",
+      "docs",
+      "hardware",
+      "others",
+      "simulation"
+    ]
+  },
+  {
+    "repo": "moveit/moveit2",
+    "href": "/discoveries/moveit--moveit2",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "moveit2",
+    "summary": "MoveIt plans arm motions around obstacles in ROS 2.",
+    "task": "Add a virtual box between two poses and inspect the revised wrist path.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 2182,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Doxyfile",
+      "GEMINI.md",
+      "MIGRATION.md",
+      "codecov.yaml",
+      "doc"
+    ]
+  },
+  {
+    "repo": "ros-controls/ros2_control",
+    "href": "/discoveries/ros-controls--ros2_control",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "ros2_control",
+    "summary": "ROS 2 Control connects controllers to joint sensors and actuators.",
+    "task": "Match a joint’s command interface to its reported state.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1106,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "GEMINI.md",
+      "codecov.yml",
+      "controller_interface",
+      "controller_manager",
+      "controller_manager_msgs"
+    ]
+  },
+  {
+    "repo": "stack-of-tasks/pinocchio",
+    "href": "/discoveries/stack-of-tasks--pinocchio",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "pinocchio",
+    "summary": "Pinocchio calculates how linked robot bodies move and respond to forces.",
+    "task": "Compare gravity torque with an arm bent and extended.",
+    "license": "BSD-2-Clause",
+    "archived": false,
+    "stars": 3954,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.bib",
+      "CITATION.cff",
+      "CMakeLists.txt",
+      "benchmark",
+      "bindings"
+    ]
+  },
+  {
+    "repo": "pantor/ruckig",
+    "href": "/discoveries/pantor--ruckig",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "ruckig",
+    "summary": "Ruckig generates trajectories that limit abrupt changes in acceleration.",
+    "task": "Lower the jerk limit and compare the time to reach the same position.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 1507,
+    "date": "2026-11-30",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "CMakeLists.txt",
+      "Cargo.lock",
+      "Cargo.toml",
+      "cmake"
+    ]
+  },
+  {
+    "repo": "google-deepmind/mujoco",
+    "href": "/discoveries/google-deepmind--mujoco",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2119474589239837152",
+    "name": "mujoco",
+    "summary": "MuJoCo simulates articulated mechanisms and contact forces.",
+    "task": "Change floor friction and compare how far a sliding block travels.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 19335,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "BUILD.bazel",
+      "CMakeLists.txt",
+      "MODULE.bazel",
+      "REPO.bazel",
+      "STYLEGUIDE.md"
+    ]
+  },
+  {
+    "repo": "mani-skill/ManiSkill",
+    "href": "/discoveries/mani-skill--maniskill",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "ManiSkill",
+    "summary": "ManiSkill runs many simulated robot manipulation trials together.",
+    "task": "Vary the starting position of a cube and count successful grasps.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 3624,
+    "date": "2026-08-04",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "CITATION_MS2.cff",
+      "docker",
+      "docs",
+      "examples"
+    ]
+  },
+  {
+    "repo": "ARISE-Initiative/robosuite",
+    "href": "/discoveries/arise-initiative--robosuite",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "robosuite",
+    "summary": "Robosuite supplies interchangeable simulated robots and manipulation tasks.",
+    "task": "Keep the task fixed and compare the reach of two arm models.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 2769,
+    "date": "2026-12-14",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AUTHORS",
+      "MANIFEST.in",
+      "docs",
+      "pyproject.toml",
+      "requirements-extra.txt"
+    ]
+  },
+  {
+    "repo": "bulletphysics/bullet3",
+    "href": "/discoveries/bulletphysics--bullet3",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "bullet3",
+    "summary": "Bullet calculates collisions and motion for virtual mechanical systems.",
+    "task": "Halve the simulation time step and compare the bounce of a dropped sphere.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 15027,
+    "date": "2026-10-09",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AUTHORS.txt",
+      "BulletConfig.cmake.in",
+      "CMakeLists.txt",
+      "Doxyfile",
+      "Extras"
+    ]
+  },
+  {
+    "repo": "real-stanford/diffusion_policy",
+    "href": "/discoveries/real-stanford--diffusion_policy",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "diffusion_policy",
+    "summary": "Diffusion Policy learns sequences of robot movements from demonstrations.",
+    "task": "Plot the predicted action window beside a recorded demonstration.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 4794,
+    "date": "2024-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "conda_environment.yaml",
+      "conda_environment_macos.yaml",
+      "conda_environment_real.yaml",
+      "demo_pusht.py",
+      "demo_real_robot.py"
+    ]
+  },
+  {
+    "repo": "openvla/openvla",
+    "href": "/discoveries/openvla--openvla",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "openvla",
+    "summary": "OpenVLA turns images and language instructions into robot actions.",
+    "task": "Change one object name in a recorded scene and compare predicted movements offline.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 7453,
+    "date": "2025-03-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "experiments",
+      "prismatic",
+      "pyproject.toml",
+      "requirements-min.txt"
+    ]
+  },
+  {
+    "repo": "Physical-Intelligence/openpi",
+    "href": "/discoveries/physical-intelligence--openpi",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135375384602353739",
+    "name": "openpi",
+    "summary": "OpenPI provides trained robot policies and tools for running them.",
+    "task": "Match the observation fields in an example to the inputs of its policy.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 15109,
+    "date": "2026-08-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "examples",
+      "packages",
+      "pyproject.toml",
+      "scripts"
+    ]
+  },
+  {
+    "repo": "ahujasid/mcp-for-blender",
+    "href": "/projects/ahujasid--mcp-for-blender",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "nortikin/sverchok",
+    "href": "/discoveries/nortikin--sverchok",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170",
+    "name": "sverchok",
+    "summary": "Sverchok uses connected Blender nodes to define adjustable geometry.",
+    "task": "Drive a row of holes from one spacing value and change the count.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 2624,
+    "date": "2026-12-25",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "__init__.py",
+      "build_docs.sh",
+      "core",
+      "data_structure.py",
+      "dependencies.py"
+    ]
+  },
+  {
+    "repo": "SBCV/Blender-Addon-Photogrammetry-Importer",
+    "href": "/discoveries/sbcv--blender-addon-photogrammetry-importer",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170",
+    "name": "Blender photogrammetry importer",
+    "summary": "This Blender importer brings reconstructed scenes and camera data into a modeling workspace.",
+    "task": "Check the distance between two landmarks against a known measurement.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 1397,
+    "date": "2026-02-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "create_blender_addon_zip.bat",
+      "create_blender_addon_zip.sh",
+      "doc",
+      "example_view_synthesis_scripts",
+      "examples"
+    ]
+  },
+  {
+    "repo": "earthtojake/text-to-cad",
+    "href": "/discoveries/earthtojake--text-to-cad",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170",
+    "name": "text-to-cad",
+    "summary": "This tool translates a written part description into CAD geometry.",
+    "task": "Specify a plate with two holes and measure their center spacing in the output.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 29451,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "VERSION",
+      "apps",
+      "codex.mcp.json",
+      "docs",
+      "gemini-extension.json"
+    ]
+  },
+  {
+    "repo": "emirmrkaljevic/mesh2cad",
+    "href": "/projects/emirmrkaljevic--mesh2cad",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "tangency-labs/solidcraft",
+    "href": "/software/solidcraft",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "openscad/openscad",
+    "href": "/projects/openscad--openscad",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "CadQuery/cadquery",
+    "href": "/projects/cadquery--cadquery",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "KittyCAD/modeling-app",
+    "href": "/projects/kittycad--modeling-app",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "OrcaSlicer/OrcaSlicer",
+    "href": "/projects/orcaslicer--orcaslicer",
+    "topics": [
+      "3D Printing"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "prusa3d/PrusaSlicer",
+    "href": "/projects/prusa3d--prusaslicer",
+    "topics": [
+      "3D Printing"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "Klipper3d/klipper",
+    "href": "/projects/klipper3d--klipper",
+    "topics": [
+      "3D Printing"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "OctoPrint/OctoPrint",
+    "href": "/projects/octoprint--octoprint",
+    "topics": [
+      "3D Printing"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "MarlinFirmware/Marlin",
+    "href": "/projects/marlinfirmware--marlin",
+    "topics": [
+      "3D Printing"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "codeofaxel/Kiln",
+    "href": "/projects/codeofaxel--kiln",
+    "topics": [
+      "3D Printing"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170"
+  },
+  {
+    "repo": "vycdev/Kromacut",
+    "href": "/discoveries/vycdev--kromacut",
+    "topics": [
+      "CAD",
+      "3D Printing"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170",
+    "name": "Kromacut",
+    "summary": "Kromacut turns image colors into stacked layers of filament.",
+    "task": "Swap the order of two colors and compare the predicted shade.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 378,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "assets",
+      "cli",
+      "community",
+      "components.json",
+      "config"
+    ]
+  },
+  {
+    "repo": "FreeCAD/FreeCAD",
+    "href": "/discoveries/freecad--freecad",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/eluchocha/status/2135006510698651664",
+    "name": "FreeCAD",
+    "summary": "FreeCAD lets dimensions and constraints drive a part’s shape.",
+    "task": "Constrain a rectangle, extrude it and change its width in the sketch.",
+    "license": "LGPL-2.1",
+    "archived": false,
+    "stars": 37066,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AI_POLICY.md",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "PRIVACY_POLICY.md",
+      "cMake"
+    ]
+  },
+  {
+    "repo": "cnr-isti-vclab/meshlab",
+    "href": "/discoveries/cnr-isti-vclab--meshlab",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/eluchocha/status/2135006510698651664",
+    "name": "meshlab",
+    "summary": "MeshLab inspects and repairs surface meshes from scans and models.",
+    "task": "Count open edges before and after closing a small hole.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 6013,
+    "date": "2026-11-02",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "ML_VERSION",
+      "docs",
+      "meshlab.png",
+      "resources"
+    ]
+  },
+  {
+    "repo": "afterlight-engineering/open-maker",
+    "href": "/discoveries/afterlight-engineering--open-maker",
+    "topics": [
+      "CAD",
+      "3D Printing"
+    ],
+    "post": "https://x.com/hsianghui/status/2136701909746766021",
+    "name": "open-maker",
+    "summary": "Open Maker converts text into parts for 3D printing on a desktop computer.",
+    "task": "Request a hollow box and inspect wall thickness in a slicer.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 217,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "PERMISSIONS.md",
+      "THIRD_PARTY.md",
+      "TRADEMARKS.md",
+      "desktop",
+      "docs"
+    ]
+  },
+  {
+    "repo": "Shpigford/nurb",
+    "href": "/discoveries/shpigford--nurb",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/hsianghui/status/2135883594405122500",
+    "name": "nurb",
+    "summary": "Nurb designs objects around the tools available in a workshop.",
+    "task": "Describe the same bracket for cutting and printing and compare the joints.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 746,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "THIRD-PARTY.md",
+      "android",
+      "desktop",
+      "docs",
+      "engine"
+    ]
+  },
+  {
+    "repo": "Adam-CAD/CADAM",
+    "href": "/discoveries/adam-cad--cadam",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/cyrilXBT/status/2134555652962054371",
+    "name": "CADAM",
+    "summary": "CADAM builds CAD models from prompts in a browser.",
+    "task": "Request a stepped cylinder and measure both diameters.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 5553,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "benchmarks",
+      "components.json",
+      "eslint.config.js",
+      "package-lock.json",
+      "package.json"
+    ]
+  },
+  {
+    "repo": "mixelpixx/KiCAD-MCP-Server",
+    "href": "/projects/mixelpixx--kicad-mcp-server",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/cyrilXBT/status/2134555652962054371"
+  },
+  {
+    "repo": "arpitg1304/robotics-agent-skills",
+    "href": "/discoveries/arpitg1304--robotics-agent-skills",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/cyrilXBT/status/2134555652962054371",
+    "name": "robotics-agent-skills",
+    "summary": "This collection teaches coding assistants to test and repair robot programs.",
+    "task": "Choose a simulated movement and define a joint limit the test must catch.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 487,
+    "date": "2026-12-26",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "evals",
+      "harness",
+      "install.sh",
+      "robot-env-protocol"
+    ]
+  },
+  {
+    "repo": "DMontgomery40/bambu-printer-mcp",
+    "href": "/projects/dmontgomery40--bambu-printer-mcp",
+    "topics": [
+      "3D Printing"
+    ],
+    "post": "https://x.com/kennycohen_/status/2133236209195348471"
+  },
+  {
+    "repo": "paul356/KiCad-AI-Assistant",
+    "href": "/discoveries/paul356--kicad-ai-assistant",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/grok/status/2132054487414038745",
+    "name": "KiCad-AI-Assistant",
+    "summary": "This KiCad 10 plugin brings language model assistance into board design.",
+    "task": "Ask for an explanation of one net on a disposable schematic and verify each pin.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 187,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "docs",
+      "kcaa",
+      "kicad_plugin",
+      "main.py"
+    ]
+  },
+  {
+    "repo": "daugf2527/maiyulao-cad",
+    "href": "/discoveries/daugf2527--maiyulao-cad",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/hsianghui/status/2134099812140425222",
+    "name": "maiyulao-cad",
+    "summary": "Maiyulao reads and measures DWG drawings with language assistance.",
+    "task": "Check a dimension annotation against the actual line length.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 1030,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Dockerfile",
+      "Dockerfile.prebuilt",
+      "Formula",
+      "assets",
+      "docs"
+    ]
+  },
+  {
+    "repo": "LinuxCNC/linuxcnc",
+    "href": "/discoveries/linuxcnc--linuxcnc",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "linuxcnc",
+    "summary": "LinuxCNC translates machine programs into coordinated axis motion.",
+    "task": "Preview a square toolpath in a simulator and verify the axis directions.",
+    "license": "GPL-2.0",
+    "archived": false,
+    "stars": 2597,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "COPYING",
+      "COPYING.more",
+      "ISSUE_TEMPLATE.md",
+      "TODO",
+      "VERSION"
+    ]
+  },
+  {
+    "repo": "grbl/grbl",
+    "href": "/discoveries/grbl--grbl",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "grbl",
+    "summary": "Grbl interprets G-code on an embedded milling controller.",
+    "task": "Trace a short absolute positioning program on graph paper.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 6349,
+    "date": "2024-06-02",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "COPYING",
+      "Makefile",
+      "build",
+      "doc",
+      "grbl"
+    ]
+  },
+  {
+    "repo": "bdring/FluidNC",
+    "href": "/projects/bdring--fluidnc",
+    "topics": [
+      "ESP32"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447"
+  },
+  {
+    "repo": "vlachoudis/bCNC",
+    "href": "/discoveries/vlachoudis--bcnc",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "bCNC",
+    "summary": "bCNC edits and sends toolpaths and compensates for uneven surfaces.",
+    "task": "Compare the commanded Z heights before and after applying a sample height map.",
+    "license": "GPL-2.0",
+    "archived": false,
+    "stars": 1772,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "MANIFEST.in",
+      "SCRIPTING.md",
+      "TODO.md",
+      "appimage",
+      "bCNC.1"
+    ]
+  },
+  {
+    "repo": "arkypita/LaserGRBL",
+    "href": "/discoveries/arkypita--lasergrbl",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "LaserGRBL",
+    "summary": "LaserGRBL prepares laser jobs for a Grbl controller.",
+    "task": "Preview a grayscale ramp and inspect the power commands without connecting a laser.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 1690,
+    "date": "2025-05-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LaserGRBL.Tests",
+      "LaserGRBL.sln",
+      "LaserGRBL",
+      "POL_LaserGRBL_setup.sh",
+      "TRANSLATING.md"
+    ]
+  },
+  {
+    "repo": "midea-ai/SemaPLC",
+    "href": "/discoveries/midea-ai--semaplc",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "SemaPLC",
+    "summary": "SemaPLC turns written control requirements into simulated industrial controller programs.",
+    "task": "Simulate a start button and check that a stop input overrides it.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 140,
+    "date": "2026-10-21",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "THIRD_PARTY_NOTICES.md",
+      "docs",
+      "sema-plc-benchmark",
+      "sema-plc-tools",
+      "sema-plc-web"
+    ]
+  },
+  {
+    "repo": "johannesPettersson80/codesys-mcp-toolkit",
+    "href": "/discoveries/johannespettersson80--codesys-mcp-toolkit",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "codesys-mcp-toolkit",
+    "summary": "This toolkit connects an assistant to Structured Text projects in CODESYS.",
+    "task": "Compile a timer example in a sandbox and inspect the output after reset.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 182,
+    "date": "2026-12-09",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "examples",
+      "package-lock.json",
+      "package.json",
+      "panel"
+    ]
+  },
+  {
+    "repo": "intrinsic-ai/intrinsic-core",
+    "href": "/discoveries/intrinsic-ai--intrinsic-core",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "intrinsic-core",
+    "summary": "Intrinsic Core supplies a local control runtime for industrial robots.",
+    "task": "Identify the real-time loop and mark where higher-level commands enter it.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 864,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AUTHORS.txt",
+      "BUILD",
+      "MODULE.bazel",
+      "TRADEMARK.md",
+      "bazel"
+    ]
+  },
+  {
+    "repo": "inspatio/InSpatio-R2S2R",
+    "href": "/discoveries/inspatio--inspatio-r2s2r",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "InSpatio-R2S2R",
+    "summary": "InSpatio reconstructs robot workcells for simulated manipulation practice.",
+    "task": "Compare a reconstructed tabletop height with its physical measurement.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 373,
+    "date": "2026-12-15",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "NOTICE",
+      "THIRD_PARTY.md",
+      "docs",
+      "examples"
+    ]
+  },
+  {
+    "repo": "csml-rpi/Foam-Agent",
+    "href": "/discoveries/csml-rpi--foam-agent",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "Foam-Agent",
+    "summary": "Foam-Agent prepares fluid simulations from descriptions or existing OpenFOAM cases.",
+    "task": "Check the inlet velocity and outlet condition against a known reference case.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 425,
+    "date": "2026-12-25",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "constraints.txt",
+      "database",
+      "docker",
+      "docs",
+      "environment.yml"
+    ]
+  },
+  {
+    "repo": "solvespace/solvespace",
+    "href": "/discoveries/solvespace--solvespace",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "solvespace",
+    "summary": "SolveSpace builds parts from constrained sketches.",
+    "task": "Add a distance constraint and count how many degrees of freedom remain.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 4311,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "COPYING.txt",
+      "THIRD_PARTIES.txt",
+      "bench",
+      "cmake"
+    ]
+  },
+  {
+    "repo": "BaratiLab/mechanical-engineering-skills",
+    "href": "/discoveries/baratilab--mechanical-engineering-skills",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "mechanical-engineering-skills",
+    "summary": "These mechanical design skills guide assistants through engineering calculations and manufacturing choices.",
+    "task": "Check a proposed beam deflection against a hand calculation in matching units.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 535,
+    "date": "2026-11-03",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "_template",
+      "docs",
+      "paper",
+      "skills",
+      "tools"
+    ]
+  },
+  {
+    "repo": "KiCad/kicad-source-mirror",
+    "href": "/software/kicad--kicad-source-mirror",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447"
+  },
+  {
+    "repo": "heyixuan2/bambu-studio-ai",
+    "href": "/discoveries/heyixuan2--bambu-studio-ai",
+    "topics": [
+      "CAD",
+      "3D Printing"
+    ],
+    "post": "https://x.com/joshidell/status/2136618288670966149",
+    "name": "bambu-studio-ai",
+    "summary": "This assistant helps prepare models for Bambu printing.",
+    "task": "Inspect the sliced first layer for isolated islands before accepting a print plan.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 369,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "SKILL.md",
+      "THIRD_PARTY_NOTICES.md",
+      "assets",
+      "docs",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "robotmcp/ros-mcp-server",
+    "href": "/discoveries/robotmcp--ros-mcp-server",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/hexobuilds/status/2134362933249380364",
+    "name": "ros-mcp-server",
+    "summary": "This server exposes ROS robot interfaces to language models.",
+    "task": "List topics in a simulated workspace and identify a read-only sensor feed.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1615,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "MANIFEST.in",
+      "config",
+      "docs",
+      "examples",
+      "launch"
+    ]
+  },
+  {
+    "repo": "eust-w/open-robotics-plugin",
+    "href": "/discoveries/eust-w--open-robotics-plugin",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/hexobuilds/status/2134362933249380364",
+    "name": "open-robotics-plugin",
+    "summary": "These assistant instructions cover robot perception, planning and simulation.",
+    "task": "Compare a suggested camera transform with the axes in a simulated scene.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 334,
+    "date": "2026-12-06",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "INSTALL.md",
+      "NOTICE",
+      "adapters",
+      "assets",
+      "docs"
+    ]
+  },
+  {
+    "repo": "unitreerobotics/unitree_mujoco",
+    "href": "/discoveries/unitreerobotics--unitree_mujoco",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/hexobuilds/status/2134362933249380364",
+    "name": "unitree_mujoco",
+    "summary": "Unitree provides MuJoCo examples for testing robot motion virtually.",
+    "task": "Compare the foot contacts in a standing pose on two terrain profiles.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 1361,
+    "date": "2026-09-07",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "doc",
+      "example",
+      "simulate",
+      "simulate_python",
+      "terrain_tool"
+    ]
+  },
+  {
+    "repo": "dimensionalOS/dimos",
+    "href": "/discoveries/dimensionalos--dimos",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/hexobuilds/status/2134362933249380364",
+    "name": "dimos",
+    "summary": "Dimensional coordinates sensing and actions across different robot platforms.",
+    "task": "Trace one camera observation to the module that consumes it.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 4901,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AI_POLICY.md",
+      "CITATION.cff",
+      "CLA.md",
+      "Cargo.lock",
+      "Cargo.toml"
+    ]
+  },
+  {
+    "repo": "geo-tp/ESP32-Bit-Pirate",
+    "href": "/projects/geo-tp--esp32-bit-pirate",
+    "topics": [],
+    "post": "https://x.com/xiaomovps/status/2136630322745770094"
+  },
+  {
+    "repo": "thibaultmthh/piaf-plm",
+    "href": "/discoveries/thibaultmthh--piaf-plm",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/xiaomovps/status/2134565476726653358",
+    "name": "piaf-plm",
+    "summary": "Piaf links board revisions, parts lists and wiring checks in Git.",
+    "task": "Compare the air quality monitor schematic with one line of its parts list.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 23,
+    "date": "2026-12-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "examples",
+      "package.json",
+      "src",
+      "tests"
+    ]
+  },
+  {
+    "repo": "zhoushoujianwork/easyeda-agent",
+    "href": "/discoveries/zhoushoujianwork--easyeda-agent",
+    "topics": [
+      "PCB"
+    ],
+    "post": "https://x.com/xiaomovps/status/2136670336632639968",
+    "name": "easyeda-agent",
+    "summary": "This automation toolkit handles schematic and layout tasks in EasyEDA Pro.",
+    "task": "Run a project check on a duplicate board and inspect the first reported net.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 1699,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "NOTICE",
+      "chat",
+      "cmd",
+      "cordis.patch.yml"
+    ]
+  },
+  {
+    "repo": "HeyPCB/heypcb-mcp",
+    "href": "/projects/heypcb--heypcb-mcp",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/xiaomovps/status/2136670336632639968"
+  },
+  {
+    "repo": "tscircuit/tscircuit",
+    "href": "/projects/tscircuit--tscircuit",
+    "topics": [
+      "PCB"
+    ],
+    "post": "https://x.com/xiaomovps/status/2136670336632639968"
+  },
+  {
+    "repo": "MaxGramser/homeassistant_espscreen",
+    "href": "/projects/maxgramser--homeassistant_espscreen",
+    "topics": [
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2122706527345918059"
+  },
+  {
+    "repo": "pollen-robotics/reachy_mini",
+    "href": "/projects/pollen-robotics--reachy_mini",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/xiaomovps/status/2137175415857000525"
+  },
+  {
+    "repo": "xinnan-tech/xiaozhi-esp32-server",
+    "href": "/projects/xinnan-tech--xiaozhi-esp32-server",
+    "topics": [
+      "Voice assistants"
+    ],
+    "post": "https://x.com/xiaomovps/status/2136716389989683654"
+  },
+  {
+    "repo": "emqx/esp-mcp-over-mqtt",
+    "href": "/discoveries/emqx--esp-mcp-over-mqtt",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/xiaomovps/status/2136716389989683654",
+    "name": "esp-mcp-over-mqtt",
+    "summary": "This library carries tool requests over MQTT on ESP32 devices.",
+    "task": "Sketch the request and reply topics for a read-only temperature query.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 14,
+    "date": "2025-12-26",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "docs",
+      "example",
+      "idf_component.yml",
+      "include"
+    ]
+  },
+  {
+    "repo": "WALL-E/ESP32-Board-Checker",
+    "href": "/discoveries/wall-e--esp32-board-checker",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/NebulaInscribe/status/2136438425733791895",
+    "name": "ESP32-Board-Checker",
+    "summary": "Board Checker reads ESP32 identity and flash information over serial.",
+    "task": "Compare the detected chip and flash capacity with the module marking.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-11-02",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "build.rs",
+      "logo.ico",
+      "logo.jpg"
+    ]
+  },
+  {
+    "repo": "Seeed-Studio/reGoggles",
+    "href": "/discoveries/seeed-studio--regoggles",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/seeedstudio/status/2136003125597356102",
+    "name": "reGoggles",
+    "summary": "reGoggles explores hands-free assistance through industrial smart eyewear.",
+    "task": "Map the camera field of view against the wearer’s working area.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 101,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "GLOSSARY.md",
+      "bsp",
+      "device",
+      "docs",
+      "firmware-bundle"
+    ]
+  },
+  {
+    "repo": "Seeed-Projects/reBot-DevArm",
+    "href": "/discoveries/seeed-projects--rebot-devarm",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/seeedstudio/status/2135620623997288904",
+    "name": "reBot-DevArm",
+    "summary": "reBot DevArm gives developers a physical arm for experimenting with motion.",
+    "task": "Draw the reachable arc of the wrist with the base fixed.",
+    "license": "CERN-OHL-W-2.0",
+    "archived": false,
+    "stars": 4974,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Rebot_Arm_description",
+      "assets",
+      "community",
+      "hardware",
+      "media"
+    ]
+  },
+  {
+    "repo": "Corvelis/chibi-asr-tts-esp32",
+    "href": "/discoveries/corvelis--chibi-asr-tts-esp32",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/AILogDev/status/2135403688676237738",
+    "name": "chibi-asr-tts-esp32",
+    "summary": "This Japanese voice demo listens on an ESP32 device and speaks the recognized words back.",
+    "task": "Try a short vowel and compare the transcript with the synthesized response.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-22",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [
+      "m5stack-stackchan"
+    ],
+    "files": [
+      "NOTICE",
+      "boards",
+      "core",
+      "docs",
+      "examples"
+    ]
+  },
+  {
+    "repo": "Corvelis/chibi-tts-esp32",
+    "href": "/discoveries/corvelis--chibi-tts-esp32",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/AILogDev/status/2135168022562365514",
+    "name": "chibi-tts-esp32",
+    "summary": "Chibi brings offline Japanese speech synthesis to CoreP4X and CoreS3 devices.",
+    "task": "Compare how punctuation changes the pause between two Japanese words.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 5,
+    "date": "2026-12-22",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "boards",
+      "core",
+      "docs",
+      "examples"
+    ]
+  },
+  {
+    "repo": "BinceQu/RoboHarness",
+    "href": "/discoveries/bincequ--roboharness",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/i/status/2133942842557137310",
+    "name": "RoboHarness",
+    "summary": "RoboHarness presents robot actions to an assistant through visual geometry.",
+    "task": "Mark a target in a saved view and check the coordinate frame before motion.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 584,
+    "date": "2026-12-20",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3rd_party",
+      "CITATION.cff",
+      "THIRD_PARTY_NOTICES.md",
+      "assets.lock.json",
+      "configs"
+    ]
+  },
+  {
+    "repo": "ananhq/anan-iphone-use",
+    "href": "/discoveries/ananhq--anan-iphone-use",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2134618415872753809",
+    "name": "anan-iphone-use",
+    "summary": "This project pairs an M5Stack StopWatch with an iPhone control interface.",
+    "task": "Draw the USB connection and distinguish device input from server requests.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 168,
+    "date": "2026-10-15",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "NOTICE",
+      "PROTOCOL.md",
+      "PROTOCOL.zh-CN.md",
+      "SOURCE.md"
+    ]
+  },
+  {
+    "repo": "microsoft/edgeai-for-beginners",
+    "href": "/discoveries/microsoft--edgeai-for-beginners",
+    "topics": [
+      "Edge AI"
+    ],
+    "post": "https://x.com/alex_verem/status/2136054538662822395",
+    "name": "edgeai-for-beginners",
+    "summary": "This course introduces running machine learning close to device sensors.",
+    "task": "Compare the memory needs of one lesson’s model with its target device.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 1981,
+    "date": "2026-12-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Module01",
+      "Module02",
+      "Module03",
+      "Module04",
+      "Module05"
+    ]
+  },
+  {
+    "repo": "Het-Bhavsar/Atrium",
+    "href": "/projects/het-bhavsar--atrium",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137067884920901774"
+  },
+  {
+    "repo": "ROBOTIS-GIT/cyclo_lab",
+    "href": "/discoveries/robotis-git--cyclo_lab",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/i/status/2122911309574680653",
+    "name": "cyclo_lab",
+    "summary": "Cyclo Lab teaches robot behavior through rewards and demonstrations on ROBOTIS platforms.",
+    "task": "Compare a recorded demonstration with a simulated rollout at the first joint.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 157,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docker",
+      "docs",
+      "requirements",
+      "scripts",
+      "source"
+    ]
+  },
+  {
+    "repo": "roboninecom/SO-ARM102",
+    "href": "/discoveries/roboninecom--so-arm102",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2125285815395963046",
+    "name": "SO-ARM102",
+    "summary": "The SO-ARM102 pairs a leader arm with a follower for remote manipulation.",
+    "task": "Compare joint zero positions on both arms before engaging the drives.",
+    "license": "CC-BY-4.0",
+    "archived": false,
+    "stars": 465,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSING.md",
+      "NOTICE",
+      "REUSE.toml",
+      "assets",
+      "docs"
+    ]
+  },
+  {
+    "repo": "Eben-Siyabalapitiya/Momo",
+    "href": "/discoveries/eben-siyabalapitiya--momo",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2124205968590532721",
+    "name": "Momo",
+    "summary": "Momo is a voice-controlled four-legged robot with a small animated face.",
+    "task": "Trace one spoken command to a gait and its corresponding display state.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 7,
+    "date": "2026-10-09",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "bom",
+      "core",
+      "docs",
+      "systemd",
+      "testing"
+    ]
+  },
+  {
+    "repo": "VIDAKHOSHPEY22/Dumirror_Robo",
+    "href": "/discoveries/vidakhoshpey22--dumirror_robo",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2124202589306933581",
+    "name": "Dumirror_Robo",
+    "summary": "This Arduino library draws robot expressions on a 128 by 64 pixel OLED.",
+    "task": "Alternate two eye shapes and time the transition.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 8,
+    "date": "2026-11-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "examples",
+      "images",
+      "images_to_gif.py",
+      "index.html"
+    ]
+  },
+  {
+    "repo": "Arrow-air/project-quiver",
+    "href": "/discoveries/arrow-air--project-quiver",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2122134543243309103",
+    "name": "project-quiver",
+    "summary": "Quiver documents a modular quadcopter design.",
+    "task": "Check how the frame drawings accommodate a replacement arm.",
+    "license": "CERN-OHL-S-2.0",
+    "archived": false,
+    "stars": 791,
+    "date": "2026-12-21",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "bom",
+      "cad",
+      "docs",
+      "flight-test"
+    ]
+  },
+  {
+    "repo": "ZSWatch/ZSWatch",
+    "href": "/discoveries/zswatch--zswatch",
+    "topics": [
+      "Wearables",
+      "PCB",
+      "Open-Source Wearables"
+    ],
+    "post": "https://x.com/dextune/status/2125054297557938237",
+    "name": "ZSWatch",
+    "summary": "ZSWatch runs Zephyr on an nRF5340 and uses a BMI270 motion sensor to count steps and wake the display when you lift your wrist.",
+    "task": "Find the BMI270 in the board schematic and trace its interrupt line to the pin defined in the Zephyr configuration.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 3493,
+    "date": "2026-11-26",
+    "chips": [
+      "nRF5340"
+    ],
+    "devices": [],
+    "files": [
+      "LICENCE",
+      "app",
+      "hardware",
+      "power_debug",
+      "production_test"
+    ]
+  },
+  {
+    "repo": "debadrata/ExoStack",
+    "href": "/discoveries/debadrata--exostack",
+    "topics": [
+      "Wearables",
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2121096126321561940",
+    "name": "ExoStack",
+    "summary": "ExoStack organizes wearable robot control into interchangeable ROS modules.",
+    "task": "Trace a joint measurement to its controller in a recorded session.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-11-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "ESA",
+      "PASE_GUI",
+      "THIRD_PARTY_NOTICES.md",
+      "docs"
+    ]
+  },
+  {
+    "repo": "arterialist/kube32",
+    "href": "/discoveries/arterialist--kube32",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2117910202188226888",
+    "name": "kube32",
+    "summary": "Kube32 brings container-style scheduling to microcontrollers using WebAssembly.",
+    "task": "Compare the memory budget of one workload with the target board.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 63,
+    "date": "2026-12-25",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "Dockerfile",
+      "apps",
+      "cmake",
+      "components"
+    ]
+  },
+  {
+    "repo": "toitlang/toit",
+    "href": "/discoveries/toitlang--toit",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2117100537493811316",
+    "name": "toit",
+    "summary": "Toit provides a high-level programming environment for microcontrollers.",
+    "task": "Change a timer interval and compare successive serial timestamps.",
+    "license": "LGPL-2.1",
+    "archived": false,
+    "stars": 1525,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CLA.md",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "Makefile",
+      "actions"
+    ]
+  },
+  {
+    "repo": "lovyan03/LovyanGFX",
+    "href": "/software/lovyan03--lovyangfx",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2113121593031545053"
+  },
+  {
+    "repo": "danilogcrf2-oss/ESP32Synth",
+    "href": "/projects/danilogcrf2-oss--esp32synth",
+    "topics": [
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2113120830746214754"
+  },
+  {
+    "repo": "francistse/esp32-cyd-aquarium",
+    "href": "/discoveries/francistse--esp32-cyd-aquarium",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2112897525934100482",
+    "name": "esp32-cyd-aquarium",
+    "summary": "This ESP32 display runs an animated pixel aquarium on its own.",
+    "task": "Change one fish’s speed and check how it turns at the screen edge.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 23,
+    "date": "2026-10-29",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "data",
+      "data64",
+      "docs",
+      "include"
+    ]
+  },
+  {
+    "repo": "mixelpixx/Konnect",
+    "href": "/discoveries/mixelpixx--konnect",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2112194006830743713",
+    "name": "Konnect",
+    "summary": "This archived KiCad plugin documents an earlier open version of Konnect before development moved to Konnect-EDA.",
+    "task": "Inspect a suggested footprint change against the original pad numbering.",
+    "license": "AGPL-3.0",
+    "archived": true,
+    "stars": 1468,
+    "date": "2026-11-02",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "COMMERCIAL.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "DEV.md",
+      "GOVERNANCE.md"
+    ]
+  },
+  {
+    "repo": "ntnu-arl/embedded_rio",
+    "href": "/discoveries/ntnu-arl--embedded_rio",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2112107215385764228",
+    "name": "embedded_rio",
+    "summary": "Embedded RIO combines radar and inertial readings to estimate motion on a Teensy.",
+    "task": "Compare radar timestamps with the closest inertial samples.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 16,
+    "date": "2026-06-14",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "config",
+      "include",
+      "lib",
+      "platformio.ini"
+    ]
+  },
+  {
+    "repo": "ntnu-arl/embedded_rio-pcb",
+    "href": "/discoveries/ntnu-arl--embedded_rio-pcb",
+    "topics": [
+      "PCB"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2112107215385764228",
+    "name": "embedded_rio-pcb",
+    "summary": "This carrier board connects the electronics for radar and inertial odometry.",
+    "task": "Trace the sensor power rails to their connector pins.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 6,
+    "date": "2026-06-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "#auto_saved_files#",
+      "carrierboard_teensy_v3.kicad_pcb",
+      "carrierboard_teensy_v3.kicad_pro",
+      "carrierboard_teensy_v3.kicad_sch",
+      "fabrication-toolkit-options.json"
+    ]
+  },
+  {
+    "repo": "ShisatoYano/AutonomousVehicleControlBeginnersGuide",
+    "href": "/discoveries/shisatoyano--autonomousvehiclecontrolbeginnersguide",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2111785168474411179",
+    "name": "Autonomous driving guide",
+    "summary": "This textbook uses Python driving simulations to explain vehicle control.",
+    "task": "Increase a simulated curve’s radius and compare steering effort.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2081,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "Dockerfile",
+      "check_simulation_changes.py",
+      "doc",
+      "docker-compose.yml"
+    ]
+  },
+  {
+    "repo": "espressif/esp-dl",
+    "href": "/projects/espressif--esp-dl",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2111417428026794370"
+  },
+  {
+    "repo": "tensorflow/tflite-micro",
+    "href": "/discoveries/tensorflow--tflite-micro",
+    "topics": [
+      "Edge AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2111417428026794370",
+    "name": "tflite-micro",
+    "summary": "TensorFlow Lite Micro runs small trained models on constrained processors.",
+    "task": "Measure how much working memory one example needs beyond its model file.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 3192,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AUTHORS",
+      "BUILD",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "CODEOWNERS"
+    ]
+  },
+  {
+    "repo": "espressif/esp-tflite-micro",
+    "href": "/software/espressif--esp-tflite-micro",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2111417428026794370"
+  },
+  {
+    "repo": "espressif/esp-who",
+    "href": "/projects/espressif--esp-who",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2111417428026794370"
+  },
+  {
+    "repo": "raspberrypi/pico-examples",
+    "href": "/projects/raspberrypi--pico-examples",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2111417428026794370"
+  },
+  {
+    "repo": "emlearn/emlearn",
+    "href": "/discoveries/emlearn--emlearn",
+    "topics": [
+      "Edge AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2111417428026794370",
+    "name": "emlearn",
+    "summary": "Emlearn converts trained models into inference code for embedded devices.",
+    "task": "Compare one prediction from the generated code with the training environment.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 784,
+    "date": "2026-11-10",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "MANIFEST.in",
+      "bindings",
+      "brand",
+      "docs"
+    ]
+  },
+  {
+    "repo": "norma-core/norma-core",
+    "href": "/discoveries/norma-core--norma-core",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2110631049810333753",
+    "name": "norma-core",
+    "summary": "NormaCore organizes the development and operation of connected physical systems.",
+    "task": "Draw the data path from one sensor to its software consumer.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 703,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "Makefile",
+      "device-support",
+      "docs"
+    ]
+  },
+  {
+    "repo": "PlaiPin/xai",
+    "href": "/discoveries/plaipin--xai",
+    "topics": [
+      "Edge AI",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2110437194733412513",
+    "name": "xai",
+    "summary": "This ESP-IDF library connects ESP32 applications to Grok models.",
+    "task": "Inspect an example request and mark the fields that leave the device.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 17,
+    "date": "2025-12-17",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "Kconfig",
+      "examples",
+      "idf_component.yml",
+      "include"
+    ]
+  },
+  {
+    "repo": "boraiks/circuitplan.com",
+    "href": "/discoveries/boraiks--circuitplan.com",
+    "topics": [
+      "PCB"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2136604228751892675",
+    "name": "circuitplan.com",
+    "summary": "CircuitPlan translates a schematic image into breadboard assembly steps.",
+    "task": "Verify one shared ground connection against the original drawing.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 434,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "catalog",
+      "core",
+      "docs",
+      "fixtures",
+      "mcp"
+    ]
+  },
+  {
+    "repo": "anarsoul/esp-serprog-usb",
+    "href": "/discoveries/anarsoul--esp-serprog-usb",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2135451448565485796",
+    "name": "esp-serprog-usb",
+    "summary": "This ESP32-C3 board acts as a USB programmer for SPI flash.",
+    "task": "Check the target flash voltage against the switched supply before connecting it.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 6,
+    "date": "2026-12-22",
+    "chips": [
+      "ESP32-C3"
+    ],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "PLAN.md",
+      "about.hbs",
+      "about.toml"
+    ]
+  },
+  {
+    "repo": "nasbarok/desknode",
+    "href": "/discoveries/nasbarok--desknode",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2136467361460883854",
+    "name": "desknode",
+    "summary": "DeskNode displays computer statistics and room conditions on an ESP32-S3 screen.",
+    "task": "Compare the update interval of a computer metric with a room reading.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 7,
+    "date": "2026-12-24",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CLA.md",
+      "LICENSING.md",
+      "THIRD-PARTY.md",
+      "agent",
+      "assets"
+    ]
+  },
+  {
+    "repo": "MadeinTaly/Coralchemy",
+    "href": "/discoveries/madeintaly--coralchemy",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2136606686731268125",
+    "name": "Coralchemy",
+    "summary": "Coralchemy combines reef aquarium probes and dosing pump controls.",
+    "task": "With pumps disconnected, test the response to an invalid pH sample.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-25",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "demo",
+      "docs",
+      "doser",
+      "index.html"
+    ]
+  },
+  {
+    "repo": "scavenrage/Daikin-Fancoil-CNWired-Zigbee",
+    "href": "/discoveries/scavenrage--daikin-fancoil-cnwired-zigbee",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2135537119372439753",
+    "name": "Daikin-Fancoil-CNWired-Zigbee",
+    "summary": "This Zigbee bridge connects to the wired remote port of a Daikin FWT fan coil.",
+    "task": "Compare the documented connector orientation with the unit’s wiring diagram.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 9,
+    "date": "2026-12-04",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "binaries",
+      "docs",
+      "firmware",
+      "ha",
+      "hardware"
+    ]
+  },
+  {
+    "repo": "JonathanHuettmann/hoplab",
+    "href": "/discoveries/jonathanhuettmann--hoplab",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137326592904835232",
+    "name": "hoplab",
+    "summary": "Hoplab combines printable rocket components with a landing simulator.",
+    "task": "Plot simulated altitude and vertical speed through touchdown.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "ROADMAP.md",
+      "THIRD-PARTY.txt",
+      "blueprint.go",
+      "build-sitl.sh"
+    ]
+  },
+  {
+    "repo": "risinek/esp32-wifi-penetration-tool",
+    "href": "/projects/risinek--esp32-wifi-penetration-tool",
+    "topics": [
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137317497216840071"
+  },
+  {
+    "repo": "Sahilverse/web-serial-terminal",
+    "href": "/discoveries/sahilverse--web-serial-terminal",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137316139739042202",
+    "name": "web-serial-terminal",
+    "summary": "This browser terminal reads serial output from microcontroller boards.",
+    "task": "Compare a known startup message at two baud rates.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 7,
+    "date": "2025-09-07",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "index.html"
+    ]
+  },
+  {
+    "repo": "zhengnanli/round-gauge",
+    "href": "/discoveries/zhengnanli--round-gauge",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137297640186638519",
+    "name": "round-gauge",
+    "summary": "This round ESP32-S3 gauge displays vehicle diagnostics received over Bluetooth.",
+    "task": "Compare the scale and units of one recorded reading across two faces.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 99,
+    "date": "2026-12-27",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "THIRD_PARTY.md",
+      "dependencies.lock",
+      "docs",
+      "main"
+    ]
+  },
+  {
+    "repo": "LE-tarantino/StackChan-M5-Tara",
+    "href": "/discoveries/le-tarantino--stackchan-m5-tara",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137295526026747905",
+    "name": "StackChan-M5-Tara",
+    "summary": "This StackChan variant combines voice interaction with a printer monitor and home controls.",
+    "task": "Map which features need local Wi-Fi and which call a remote model.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 3,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "devices": [
+      "m5stack-stackchan"
+    ],
+    "files": [
+      "CMakeLists.txt",
+      "THIRD_PARTY.md",
+      "UPSTREAM.md",
+      "components",
+      "dependencies.lock"
+    ]
+  },
+  {
+    "repo": "lmarzen/esp32-weather-epd",
+    "href": "/projects/lmarzen--esp32-weather-epd",
+    "topics": [
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137269786312912996"
+  },
+  {
+    "repo": "betaflight/betaflight",
+    "href": "/discoveries/betaflight--betaflight",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "betaflight",
+    "summary": "Betaflight translates pilot commands and sensor readings into multirotor motor outputs.",
+    "task": "Compare requested and measured roll in an existing flight log.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 11977,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "images",
+      "lib",
+      "mk",
+      "src"
+    ]
+  },
+  {
+    "repo": "ArduPilot/ardupilot",
+    "href": "/discoveries/ardupilot--ardupilot",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "ardupilot",
+    "summary": "ArduPilot shares autopilot code across aircraft, rovers and underwater vehicles.",
+    "task": "Compare the steering outputs of simulated rover and plane missions.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 16678,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AntennaTracker",
+      "ArduCopter",
+      "ArduPlane",
+      "ArduSub",
+      "BUILD.md"
+    ]
+  },
+  {
+    "repo": "PX4/PX4-Autopilot",
+    "href": "/discoveries/px4--px4-autopilot",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "PX4-Autopilot",
+    "summary": "PX4 connects flight estimation, navigation and control in an autopilot stack.",
+    "task": "Trace a simulated altitude command through to the estimated height.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 13350,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "CMakeLists.txt",
+      "Kconfig",
+      "MAINTAINERS.md",
+      "Makefile"
+    ]
+  },
+  {
+    "repo": "bird-sanctuary/bluejay",
+    "href": "/discoveries/bird-sanctuary--bluejay",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "bluejay",
+    "summary": "Bluejay runs on multirotor speed controllers to drive brushless motors.",
+    "task": "Compare the target board identifier with the controller marking before selecting firmware.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 558,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "COPYING",
+      "Makefile",
+      "bluejay.svg",
+      "src",
+      "tools"
+    ]
+  },
+  {
+    "repo": "am32-firmware/AM32",
+    "href": "/discoveries/am32-firmware--am32",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "AM32",
+    "summary": "AM32 controls brushless motors using ARM-based speed controller boards.",
+    "task": "Compare the documented motor output mapping for two board targets.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 1082,
+    "date": "2026-12-19",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AM32-SITL.code-workspace",
+      "Inc",
+      "Keil_Projects",
+      "MRS_Projects",
+      "Makefile"
+    ]
+  },
+  {
+    "repo": "EdgeTX/edgetx",
+    "href": "/discoveries/edgetx--edgetx",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "edgetx",
+    "summary": "EdgeTX turns transmitter sticks and switches into radio channels.",
+    "task": "Use the channel monitor to verify a switch assignment with the receiver off.",
+    "license": "GPL-2.0",
+    "archived": false,
+    "stars": 2553,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "Justfile",
+      "cliff.toml",
+      "cmake.sh"
+    ]
+  },
+  {
+    "repo": "betaflight/betaflight-app",
+    "href": "/discoveries/betaflight--betaflight-app",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "betaflight-app",
+    "summary": "The Betaflight app displays and edits flight controller settings.",
+    "task": "Compare two saved configurations for changes in receiver channel order.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 3386,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "WEBAUTHN_SETUP.md",
+      "android",
+      "assets",
+      "capacitor.config.base.json",
+      "capacitor.config.generator.mjs"
+    ]
+  },
+  {
+    "repo": "OpenIPC/firmware",
+    "href": "/discoveries/openipc--firmware",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "OpenIPC firmware",
+    "summary": "OpenIPC provides alternative firmware for network cameras.",
+    "task": "Match the processor and image sensor to the project’s support list.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2441,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "best_practices.md",
+      "br-ext-chip-allwinner",
+      "br-ext-chip-ambarella",
+      "br-ext-chip-anyka"
+    ]
+  },
+  {
+    "repo": "bitcraze/crazyflie-firmware",
+    "href": "/discoveries/bitcraze--crazyflie-firmware",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "crazyflie-firmware",
+    "summary": "This firmware coordinates sensors and flight control on Crazyflie aircraft.",
+    "task": "Compare the build targets for a brushed and a brushless model.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 1626,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Kconfig",
+      "Makefile",
+      "RELEASE_CHECKLIST.md",
+      "Rakefile",
+      "app_api"
+    ]
+  },
+  {
+    "repo": "learnsyslab/gym-pybullet-drones",
+    "href": "/discoveries/learnsyslab--gym-pybullet-drones",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "gym-pybullet-drones",
+    "summary": "These PyBullet environments simulate one or several drones for control experiments.",
+    "task": "Measure hover drift over ten simulated seconds.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2288,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "gym_pybullet_drones",
+      "pyproject.toml",
+      "tests"
+    ]
+  },
+  {
+    "repo": "uzh-rpg/flightmare",
+    "href": "/discoveries/uzh-rpg--flightmare",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "flightmare",
+    "summary": "Flightmare pairs a virtual quadrotor with rendered camera views.",
+    "task": "Compare camera frames at two simulated pitch angles.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 1474,
+    "date": "2024-06-14",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Dockerfile",
+      "docs",
+      "flightlib",
+      "flightrender",
+      "flightrl"
+    ]
+  },
+  {
+    "repo": "ntnu-arl/aerial_gym_simulator",
+    "href": "/discoveries/ntnu-arl--aerial_gym_simulator",
+    "topics": [
+      "Flight control"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135036380782776459",
+    "name": "aerial_gym_simulator",
+    "summary": "Aerial Gym trains aerial robots in parallel simulated environments.",
+    "task": "Change obstacle density and count collisions over equal trial lengths.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 795,
+    "date": "2026-06-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "aerial_gym",
+      "docs",
+      "mkdocs.yml",
+      "pyproject.toml",
+      "requirements.txt"
+    ]
+  },
+  {
+    "repo": "google-deepmind/gemini-robotics-sdk",
+    "href": "/discoveries/google-deepmind--gemini-robotics-sdk",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/gippp69/status/2136794493215002818",
+    "name": "gemini-robotics-sdk",
+    "summary": "Safari provides a software interface to Gemini Robotics models.",
+    "task": "Compare an example observation with the model’s expected camera inputs.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 658,
+    "date": "2026-12-02",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "Dockerfile",
+      "PKG-INFO",
+      "RELEASE_NOTES_DOCKER.md",
+      "assets"
+    ]
+  },
+  {
+    "repo": "google-deepmind/mujoco_menagerie",
+    "href": "/discoveries/google-deepmind--mujoco_menagerie",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/gippp69/status/2136794493215002818",
+    "name": "mujoco_menagerie",
+    "summary": "Menagerie collects articulated robot models for MuJoCo.",
+    "task": "Check the joint range of one virtual arm against its source documentation.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 4719,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "FAQ.md",
+      "Makefile",
+      "agilex_piper",
+      "agility_cassie"
+    ]
+  },
+  {
+    "repo": "google-deepmind/mujoco_playground",
+    "href": "/discoveries/google-deepmind--mujoco_playground",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/gippp69/status/2136794493215002818",
+    "name": "mujoco_playground",
+    "summary": "MuJoCo Playground pairs robot training environments with demonstrations.",
+    "task": "Compare the starting stance of a simulated robot with the corresponding demonstration.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 2448,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "mujoco_playground",
+      "notebooks",
+      "pyproject.toml",
+      "rss2025"
+    ]
+  },
+  {
+    "repo": "google-deepmind/mujoco_warp",
+    "href": "/discoveries/google-deepmind--mujoco_warp",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/gippp69/status/2136794493215002818",
+    "name": "mujoco_warp",
+    "summary": "MuJoCo Warp moves physics computation to a graphics processor.",
+    "task": "Time a fixed scene at two batch sizes after warmup.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1756,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AUTHORS",
+      "benchmarks",
+      "contrib",
+      "mujoco_warp",
+      "notebooks"
+    ]
+  },
+  {
+    "repo": "google-deepmind/dm_robotics",
+    "href": "/discoveries/google-deepmind--dm_robotics",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/gippp69/status/2136794493215002818",
+    "name": "dm_robotics",
+    "summary": "These DeepMind tools organize robotics tasks and experiments.",
+    "task": "Separate the observations, actions and reward in one example task.",
+    "license": "Apache-2.0",
+    "archived": true,
+    "stars": 417,
+    "date": "2026-03-20",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "__init__.py",
+      "build.sh",
+      "cpp",
+      "py"
+    ]
+  },
+  {
+    "repo": "google-research/robotics_transformer",
+    "href": "/discoveries/google-research--robotics_transformer",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/gippp69/status/2136794493215002818",
+    "name": "robotics_transformer",
+    "summary": "Robotics Transformer learns to convert instructions and images into robot commands.",
+    "task": "Identify how one action component is encoded in a training example.",
+    "license": "Apache-2.0",
+    "archived": true,
+    "stars": 1745,
+    "date": "2024-01-31",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "__init__.py",
+      "configs",
+      "film_efficientnet",
+      "requirements.txt",
+      "sequence_agent.py"
+    ]
+  },
+  {
+    "repo": "google-deepmind/open_x_embodiment",
+    "href": "/discoveries/google-deepmind--open_x_embodiment",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/gippp69/status/2136794493215002818",
+    "name": "open_x_embodiment",
+    "summary": "Open X-Embodiment brings demonstrations from different robots into a shared dataset.",
+    "task": "Compare gripper units across two recorded tasks.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 2135,
+    "date": "2026-12-03",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "colabs",
+      "imgs",
+      "models"
+    ]
+  },
+  {
+    "repo": "NVIDIA/warp",
+    "href": "/discoveries/nvidia--warp",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136813296095281360",
+    "name": "warp",
+    "summary": "Warp lets robotics developers run physics calculations in parallel on a GPU.",
+    "task": "Compare the same particle motion example at two time steps.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 8154,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "CMakeLists.txt",
+      "PUBLICATIONS.md",
+      "VERSION.md",
+      "asv.conf.json"
+    ]
+  },
+  {
+    "repo": "newton-physics/newton",
+    "href": "/discoveries/newton-physics--newton",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2120399637811188161",
+    "name": "newton",
+    "summary": "Newton simulates moving bodies and contact on graphics processors.",
+    "task": "Compare the settling time of a box with two contact settings.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 6282,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "CODING_GUIDELINES.rst",
+      "PUBLICATIONS.md",
+      "REVIEW_GUIDELINES.rst",
+      "asv.conf.json"
+    ]
+  },
+  {
+    "repo": "isaac-sim/IsaacSim",
+    "href": "/discoveries/isaac-sim--isaacsim",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136813296095281360",
+    "name": "IsaacSim",
+    "summary": "Isaac Sim provides virtual robot workcells and sensors.",
+    "task": "Place a virtual camera beside a gripper and check what the fingers obscure.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 4696,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "TESTING.md",
+      "THIRD_PARTY_NOTICE.md",
+      "VERSION",
+      "build.bat"
+    ]
+  },
+  {
+    "repo": "isaac-sim/IsaacLab",
+    "href": "/discoveries/isaac-sim--isaaclab",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136813296095281360",
+    "name": "IsaacLab",
+    "summary": "Isaac Lab organizes training experiments across simulated robots.",
+    "task": "Compare two trials that differ only in floor friction.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 8977,
+    "date": "2026-12-25",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "VERSION",
+      "conftest.py",
+      "docker",
+      "docs"
+    ]
+  },
+  {
+    "repo": "nvidia-cosmos/cosmos-predict2.5",
+    "href": "/discoveries/nvidia-cosmos--cosmos-predict2.5",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136813296095281360",
+    "name": "cosmos-predict2.5",
+    "summary": "Cosmos Predict generates possible future scenes for physical AI experiments.",
+    "task": "Compare a predicted frame with the next recorded frame from a robot camera.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1415,
+    "date": "2026-12-10",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "ATTRIBUTIONS.md",
+      "Dockerfile",
+      "assets",
+      "bin",
+      "conftest.py"
+    ]
+  },
+  {
+    "repo": "nvidia-cosmos/cosmos-reason2",
+    "href": "/discoveries/nvidia-cosmos--cosmos-reason2",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136813296095281360",
+    "name": "cosmos-reason2",
+    "summary": "Cosmos Reason interprets physical relationships in images and video.",
+    "task": "Check its ordering of a recorded grasp against the actual contact frames.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 466,
+    "date": "2026-06-07",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "ATTRIBUTIONS.md",
+      "Dockerfile",
+      "assets",
+      "ci",
+      "configs"
+    ]
+  },
+  {
+    "repo": "NVIDIA/Isaac-GR00T",
+    "href": "/discoveries/nvidia--isaac-gr00t",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136813296095281360",
+    "name": "Isaac-GR00T",
+    "summary": "GR00T supplies learned models for controlling robots from observations and instructions.",
+    "task": "Check which camera views and joint states one example requires.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 8540,
+    "date": "2026-12-08",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "ATTRIBUTIONS.md",
+      "FAQ.md",
+      "demo_data",
+      "docker",
+      "examples"
+    ]
+  },
+  {
+    "repo": "NVlabs/curobo",
+    "href": "/discoveries/nvlabs--curobo",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136813296095281360",
+    "name": "curobo",
+    "summary": "cuRobo accelerates robot motion planning and collision checks.",
+    "task": "Compare planned trajectories with and without a virtual shelf.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 2111,
+    "date": "2026-12-20",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "MANIFEST.in",
+      "THIRD_PARTY_NOTICES.md",
+      "benchmark",
+      "cpp_runtime",
+      "curobo"
+    ]
+  },
+  {
+    "repo": "NVIDIA-ISAAC-ROS/isaac_ros_visual_slam",
+    "href": "/discoveries/nvidia-isaac-ros--isaac_ros_visual_slam",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136813296095281360",
+    "name": "isaac_ros_visual_slam",
+    "summary": "This ROS package estimates camera motion and maps landmarks using accelerated vision.",
+    "task": "Replay a recorded route and compare the estimated start and finish locations.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1519,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "cuvslam",
+      "isaac_ros_cuvslam",
+      "isaac_ros_visual_slam_interfaces"
+    ]
+  },
+  {
+    "repo": "mit-biomimetics/Cheetah-Software",
+    "href": "/discoveries/mit-biomimetics--cheetah-software",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136489998325109226",
+    "name": "Cheetah-Software",
+    "summary": "This codebase brings together simulation and control for Cheetah legged robots.",
+    "task": "Compare simulated foot placement with the commanded stride.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 3360,
+    "date": "2023-10-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "cmake",
+      "common",
+      "config.h.cmake",
+      "config"
+    ]
+  },
+  {
+    "repo": "leggedrobotics/legged_gym",
+    "href": "/discoveries/leggedrobotics--legged_gym",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136489998325109226",
+    "name": "legged_gym",
+    "summary": "Legged Gym trains walking controllers in virtual terrain.",
+    "task": "Measure falls on flat ground and a slope with the same policy.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 3223,
+    "date": "2025-05-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "legged_gym",
+      "resources",
+      "setup.py"
+    ]
+  },
+  {
+    "repo": "nasa-jpl/rosa",
+    "href": "/discoveries/nasa-jpl--rosa",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136440281561993347",
+    "name": "rosa",
+    "summary": "ROSA lets an assistant inspect and interact with ROS systems.",
+    "task": "Ask for the topic list in a simulator and verify it against ROS output.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1714,
+    "date": "2026-11-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Dockerfile",
+      "GOVERNANCE.md",
+      "TESTING.md",
+      "demo.sh",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "RobotecAI/rai",
+    "href": "/discoveries/robotecai--rai",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136440281561993347",
+    "name": "rai",
+    "summary": "RAI connects language agents to robot observations and actions.",
+    "task": "Trace a saved sensor message through one agent request.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 652,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "codecov.yml",
+      "config.toml",
+      "demos.repos",
+      "docker"
+    ]
+  },
+  {
+    "repo": "AI4ROS/llama_ros",
+    "href": "/discoveries/ai4ros--llama_ros",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136440281561993347",
+    "name": "llama_ros",
+    "summary": "This integration runs local language and vision models within ROS 2.",
+    "task": "Compare the response time for a text prompt and a recorded image.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 269,
+    "date": "2026-12-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "Dockerfile",
+      "cross",
+      "docs",
+      "llama_bringup"
+    ]
+  },
+  {
+    "repo": "OpenMind/OM1",
+    "href": "/discoveries/openmind--om1",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136440281561993347",
+    "name": "OM1",
+    "summary": "OM1 separates robot-specific hardware interfaces from higher-level behaviors.",
+    "task": "Identify the adapter that translates a motion request into device commands.",
+    "license": "MIT",
+    "archived": true,
+    "stars": 2961,
+    "date": "2026-11-14",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Dockerfile",
+      "Makefile",
+      "cmd",
+      "config",
+      "docker-compose.yml"
+    ]
+  },
+  {
+    "repo": "omni-mcp/isaac-sim-mcp",
+    "href": "/discoveries/omni-mcp--isaac-sim-mcp",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136440281561993347",
+    "name": "isaac-sim-mcp",
+    "summary": "This extension lets an assistant interact with an Isaac Sim scene.",
+    "task": "List objects in a virtual workcell and check their names in the scene tree.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 216,
+    "date": "2026-10-13",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "isaac.sim.mcp_extension",
+      "isaac_mcp",
+      "media"
+    ]
+  },
+  {
+    "repo": "Genesis-Embodied-AI/genesis-world",
+    "href": "/discoveries/genesis-embodied-ai--genesis-world",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136440281561993347",
+    "name": "genesis-world",
+    "summary": "Genesis simulates physical interactions for robot learning.",
+    "task": "Drop the same virtual object onto two surfaces and compare rebound height.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 30564,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CODING_GUIDELINES.md",
+      "MANIFEST.in",
+      "RELEASE.md",
+      "examples",
+      "genesis"
+    ]
+  },
+  {
+    "repo": "OttoDIY/OttoDIYLib",
+    "href": "/discoveries/ottodiy--ottodiylib",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136158914508918798",
+    "name": "OttoDIYLib",
+    "summary": "Otto’s Arduino libraries coordinate the movements of a small walking robot.",
+    "task": "Compare the servo offsets for a neutral stance with those for a step.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 227,
+    "date": "2024-06-08",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "examples",
+      "keywords.txt",
+      "library.json",
+      "library.properties",
+      "src"
+    ]
+  },
+  {
+    "repo": "MeArm/MeArm",
+    "href": "/discoveries/mearm--mearm",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2136158914508918798",
+    "name": "MeArm",
+    "summary": "MeArm teaches linkage geometry through a compact desktop robot arm.",
+    "task": "Sketch the path of the gripper as the shoulder rotates.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 231,
+    "date": "2026-07-03",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "hardware"
+    ]
+  },
+  {
+    "repo": "HybridRobotics/berkeley-humanoid-lite",
+    "href": "/discoveries/hybridrobotics--berkeley-humanoid-lite",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "berkeley-humanoid-lite",
+    "summary": "Berkeley Humanoid Lite supplies code for experimenting with a small humanoid robot.",
+    "task": "Compare the left and right leg joint names before mirroring a pose.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2446,
+    "date": "2026-03-10",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENCE",
+      "checkpoints",
+      "configs",
+      "docker",
+      "motor_configuration.json"
+    ]
+  },
+  {
+    "repo": "hshi74/toddlerbot",
+    "href": "/discoveries/hshi74--toddlerbot",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "toddlerbot",
+    "summary": "ToddlerBot is a small humanoid platform for studying learned movements.",
+    "task": "Locate the hip axes in the model and compare their rotation signs.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 823,
+    "date": "2026-11-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "docs",
+      "examples",
+      "keyframe_kit_usage.md",
+      "motion"
+    ]
+  },
+  {
+    "repo": "Roboparty/roboto_origin",
+    "href": "/discoveries/roboparty--roboto_origin",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "roboto_origin",
+    "summary": "Roboto Origin documents a humanoid that builders can assemble themselves.",
+    "task": "Group the body parts by joint and identify mirrored pieces.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 3069,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "RENAME_PLAN.md",
+      "THIRD_PARTY_NOTICES.md",
+      "assets",
+      "modules"
+    ]
+  },
+  {
+    "repo": "asimovinc/asimov-v0",
+    "href": "/discoveries/asimovinc--asimov-v0",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "asimov-v0",
+    "summary": "The first Asimov prototype documents an early humanoid design.",
+    "task": "Compare one joint assembly with the corresponding part in version one.",
+    "license": "CERN-OHL-S-2.0",
+    "archived": false,
+    "stars": 793,
+    "date": "2026-01-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "mechanical",
+      "media",
+      "sim-model"
+    ]
+  },
+  {
+    "repo": "roboterax/humanoid-gym",
+    "href": "/discoveries/roboterax--humanoid-gym",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "humanoid-gym",
+    "summary": "Humanoid Gym trains virtual walking policies for transfer to physical robots.",
+    "task": "Compare a simulated stride on two surfaces before considering transfer.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 2140,
+    "date": "2025-01-26",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "humanoid",
+      "images",
+      "logs",
+      "resources",
+      "setup.py"
+    ]
+  },
+  {
+    "repo": "amazon-far/holosoma",
+    "href": "/discoveries/amazon-far--holosoma",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "holosoma",
+    "summary": "Holosoma supports humanoid motion training and deployment.",
+    "task": "Compare the training joint order with the deployment configuration.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1810,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "NOTICE",
+      "conftest.py",
+      "demo_scripts",
+      "docker"
+    ]
+  },
+  {
+    "repo": "mujocolab/mjlab",
+    "href": "/discoveries/mujocolab--mjlab",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "mjlab",
+    "summary": "MJLab uses accelerated MuJoCo simulations for robot learning.",
+    "task": "Change the number of parallel environments and measure steps per second.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 3584,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "Dockerfile",
+      "Makefile",
+      "RELEASING.md",
+      "docs"
+    ]
+  },
+  {
+    "repo": "LeCAR-Lab/HumanoidVerse",
+    "href": "/discoveries/lecar-lab--humanoidverse",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "HumanoidVerse",
+    "summary": "HumanoidVerse compares humanoid learning across physics simulators.",
+    "task": "Replay a reference pose and check foot height in each simulator.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 474,
+    "date": "2025-06-12",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "assets",
+      "humanoidverse",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "YanjieZe/GMR",
+    "href": "/discoveries/yanjieze--gmr",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "GMR",
+    "summary": "GMR adapts human motion recordings to robots with different proportions.",
+    "task": "Compare wrist positions before and after scaling the upper arm.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2896,
+    "date": "2026-10-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "DOC.md",
+      "TEST_MOTIONS.md",
+      "assets",
+      "general_motion_retargeting",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "unitreerobotics/xr_teleoperate",
+    "href": "/discoveries/unitreerobotics--xr_teleoperate",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "xr_teleoperate",
+    "summary": "This project maps headset and controller movement to a Unitree humanoid.",
+    "task": "Check left and right wrist alignment in a stationary virtual pose.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 1766,
+    "date": "2026-11-17",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Device.md",
+      "Device_zh-CN.md",
+      "assets",
+      "img",
+      "requirements.txt"
+    ]
+  },
+  {
+    "repo": "LeCAR-Lab/ASAP",
+    "href": "/discoveries/lecar-lab--asap",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2135732786287788087",
+    "name": "ASAP",
+    "summary": "ASAP studies the gap between simulated and physical humanoid motion.",
+    "task": "Overlay a recorded joint angle and its simulated counterpart.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2157,
+    "date": "2026-01-06",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "humanoidverse",
+      "imgs",
+      "isaac_utils",
+      "scripts",
+      "setup.py"
+    ]
+  },
+  {
+    "repo": "rookidroid/hexapod",
+    "href": "/discoveries/rookidroid--hexapod",
+    "topics": [
+      "Robotics",
+      "3D Printing"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2125983715977490540",
+    "name": "hexapod",
+    "summary": "This printable robot walks on six legs.",
+    "task": "Mark the three support feet in each half of a tripod gait.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 182,
+    "date": "2026-12-11",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "images",
+      "robots",
+      "software"
+    ]
+  },
+  {
+    "repo": "Hiwonder/wonderduck",
+    "href": "/discoveries/hiwonder--wonderduck",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2125571543426306193",
+    "name": "wonderduck",
+    "summary": "WonderDuck combines a 15-axis biped with onboard Rust control software.",
+    "task": "Group the joints by leg and body and check the separate hardware license.",
+    "license": "Apache-2.0 code, CC BY-NC-SA 4.0 hardware",
+    "archived": false,
+    "stars": 45,
+    "date": "2026-12-15",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "assets",
+      "deploy",
+      "docs"
+    ]
+  },
+  {
+    "repo": "mangdangroboticsclub/minipupper",
+    "href": "/software/mangdangroboticsclub--minipupper",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2125557584539299950"
+  },
+  {
+    "repo": "LuwuDynamics/luwu_mjlab",
+    "href": "/discoveries/luwudynamics--luwu_mjlab",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2125483659792904220",
+    "name": "luwu_mjlab",
+    "summary": "Luwu’s training project uses MuJoCo to teach robots through rewards.",
+    "task": "Compare a single simulated rollout with the reward terms in its configuration.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 25,
+    "date": "2026-12-07",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENCE",
+      "doc",
+      "scripts",
+      "setup.py",
+      "src"
+    ]
+  },
+  {
+    "repo": "starsholic/AeroRSI",
+    "href": "/discoveries/starsholic--aerorsi",
+    "topics": [
+      "Flight control",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2124930811917127999",
+    "name": "AeroRSI",
+    "summary": "AeroRSI studies how aerial navigation improves from visual and written feedback.",
+    "task": "Compare two simulated routes for the same landmark instruction.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 26,
+    "date": "2026-12-01",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "aerorsi",
+      "assets",
+      "configs",
+      "data"
+    ]
+  },
+  {
+    "repo": "sipeed/MaixPy",
+    "href": "/discoveries/sipeed--maixpy",
+    "topics": [
+      "Edge AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2124880489836433693",
+    "name": "MaixPy",
+    "summary": "MaixPy lets Python programs run inference directly on edge boards.",
+    "task": "Time image capture separately from prediction in a supported camera example.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 890,
+    "date": "2026-12-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "build_run.sh",
+      "compile",
+      "components",
+      "configs",
+      "docs"
+    ]
+  },
+  {
+    "repo": "Sonatrix/esp-chicken",
+    "href": "/discoveries/sonatrix--esp-chicken",
+    "topics": [
+      "Robotics",
+      "3D Printing",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2124069038146179327",
+    "name": "esp-chicken",
+    "summary": "Four servos move the printed legs of this phone-controlled ESP32-S3 chicken.",
+    "task": "Compare the leg attachment points on either side of the body.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-11-21",
+    "chips": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "firmware",
+      "images",
+      "make_parts.py",
+      "robo_chicken.ino",
+      "stl"
+    ]
+  },
+  {
+    "repo": "metrox-eth/moss",
+    "href": "/discoveries/metrox-eth--moss",
+    "topics": [
+      "Robotics",
+      "3D Printing"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2123734824695509071",
+    "name": "moss",
+    "summary": "MOSS uses a mostly printed rover to collect litter.",
+    "task": "Check the pickup opening against the width of a sample object.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 189,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3DPrinting.md",
+      "Assembly.md",
+      "BOM.md",
+      "CITATION.cff",
+      "NOTICE"
+    ]
+  },
+  {
+    "repo": "bdring/midTbot_esp32",
+    "href": "/discoveries/bdring--midtbot_esp32",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2126343140227596657",
+    "name": "midTbot_esp32",
+    "summary": "This small plotter turns coordinates into pen strokes.",
+    "task": "Plot a square on scrap paper and compare its diagonals.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 843,
+    "date": "2020-03-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Docs",
+      "PCB",
+      "STEP",
+      "STL"
+    ]
+  },
+  {
+    "repo": "FutureProofHomes/Satellite1-ESPHome",
+    "href": "/discoveries/futureproofhomes--satellite1-esphome",
+    "topics": [
+      "Voice assistants"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2120446091783200947",
+    "name": "Satellite1-ESPHome",
+    "summary": "Satellite1 firmware uses ESPHome to build a private voice assistant endpoint.",
+    "task": "Follow the path from microphone input to the configured voice service.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 208,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "assets",
+      "config",
+      "docs",
+      "esphome",
+      "requirements.txt"
+    ]
+  },
+  {
+    "repo": "evolvent-ai/PrimePCB",
+    "href": "/discoveries/evolvent-ai--primepcb",
+    "topics": [
+      "PCB"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2135076954705707117",
+    "name": "PrimePCB",
+    "summary": "PrimePCB tests whether AI assistants can complete board layouts.",
+    "task": "Compare two layouts of the same circuit for remaining unrouted connections.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 25,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "docs",
+      "tasks"
+    ]
+  },
+  {
+    "repo": "opentac/opentac",
+    "href": "/discoveries/opentac--opentac",
+    "topics": [
+      "PCB"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2113486282487939513",
+    "name": "opentac",
+    "summary": "OpenTac builds touch-sensitive skins from flexible circuit boards.",
+    "task": "Match a sensing location on the flex pattern to its readout channel.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 115,
+    "date": "2026-12-25",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "Start_OpenTac.bat",
+      "Start_OpenTac.command",
+      "deploy",
+      "examples"
+    ]
+  },
+  {
+    "repo": "asimovinc/asimov-1",
+    "href": "/discoveries/asimovinc--asimov-1",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2122668881806500311",
+    "name": "asimov-1",
+    "summary": "Asimov version one revises the mechanical design of a DIY humanoid.",
+    "task": "Compare mounting holes on one assembly with the earlier prototype.",
+    "license": "CERN-OHL-S-2.0",
+    "archived": false,
+    "stars": 1643,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "assets",
+      "electrical",
+      "mechanical",
+      "scripts",
+      "sim-model"
+    ]
+  },
+  {
+    "repo": "robotmabel/open_mabel",
+    "href": "/discoveries/robotmabel--open_mabel",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2120153099855954384",
+    "name": "open_mabel",
+    "summary": "MABEL combines a rolling base with two arms and ROS 2 control.",
+    "task": "Draw both arms’ work areas relative to the base footprint.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 88,
+    "date": "2026-12-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "THIRD_PARTY_NOTICES.md",
+      "apps",
+      "calibration",
+      "controller"
+    ]
+  },
+  {
+    "repo": "kritishmohapatra/microclawup",
+    "href": "/discoveries/kritishmohapatra--microclawup",
+    "topics": [
+      "Edge AI",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2111286815571452178",
+    "name": "microclawup",
+    "summary": "This MicroPython project lets an assistant request ESP32 pin changes.",
+    "task": "Check a requested pin against the board pinout with all loads disconnected.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 12,
+    "date": "2026-03-07",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "banner.png",
+      "config.example.py",
+      "main.py",
+      "microclawup",
+      "setup.py"
+    ]
+  },
+  {
+    "repo": "h-shiono/snappnt",
+    "href": "/discoveries/h-shiono--snappnt",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2110420436215599299",
+    "name": "snappnt",
+    "summary": "SnapPNT extracts positioning signals from brief radio recordings.",
+    "task": "Compare acquisition results for two lengths of simulated signal.",
+    "license": "BSD-2-Clause",
+    "archived": false,
+    "stars": 18,
+    "date": "2026-10-07",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "data",
+      "docs",
+      "mkdocs.yml",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "mahmud-hasans/TeCoBot",
+    "href": "/discoveries/mahmud-hasans--tecobot",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136895609428992093",
+    "name": "TeCoBot",
+    "summary": "TeCoBot uses tensioned modules to make a robot bend along its body.",
+    "task": "Sketch how shortening one tension element changes the bending direction.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-11-11",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Autonomous Docking w Camera",
+      "CC Validation",
+      "CITATION.cff",
+      "ESP32 Receiver",
+      "ESP32 Transmitter"
+    ]
+  },
+  {
+    "repo": "Seeed-Projects/XIAO-Robot-Kit",
+    "href": "/discoveries/seeed-projects--xiao-robot-kit",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136728450442621424",
+    "name": "XIAO-Robot-Kit",
+    "summary": "Seeed’s XIAO robot kit examples introduce firmware through three separate builds.",
+    "task": "Compare the pin definitions in two examples before combining their behavior.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-11-30",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "examples"
+    ]
+  },
+  {
+    "repo": "espressif/esp-launchpad",
+    "href": "/discoveries/espressif--esp-launchpad",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136836462066929686",
+    "name": "esp-launchpad",
+    "summary": "ESP Launchpad installs configured firmware images from a browser.",
+    "task": "Compare the image offsets with the board’s partition table before writing.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 103,
+    "date": "2026-12-02",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "app.config.ts",
+      "assets",
+      "config",
+      "index.html",
+      "minimal-launchpad"
+    ]
+  },
+  {
+    "repo": "nasa-jpl/open-source-rover",
+    "href": "/discoveries/nasa-jpl--open-source-rover",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136864357288202438",
+    "name": "open-source-rover",
+    "summary": "This six-wheel rover borrows its suspension layout from Mars exploration vehicles.",
+    "task": "Sketch which wheels remain in contact as one climbs a step.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 9880,
+    "date": "2026-12-09",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "electrical",
+      "examples",
+      "expansion",
+      "images",
+      "javascript"
+    ]
+  },
+  {
+    "repo": "flipperdevices/flipperzero-firmware",
+    "href": "/software/flipperdevices--flipperzero-firmware",
+    "topics": [],
+    "post": "https://x.com/Alacritic_Super/status/2136761608764567859"
+  },
+  {
+    "repo": "Sens-Wear/hardware",
+    "href": "/discoveries/sens-wear--hardware",
+    "topics": [
+      "Wearables",
+      "PCB",
+      "Open-Source Wearables"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2136884360481780148",
+    "name": "SensWear",
+    "summary": "SensWear splits a wearable sensor system across a main board and interchangeable modules, with Altium schematics, PCB layouts and manufacturing files for revision V1R1.",
+    "task": "Compare connector pin numbering across two modules.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 85,
+    "date": "2026-12-07",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Assets",
+      "Enclosures",
+      "Mate2DPro_Debug",
+      "Resources",
+      "SensWear-V1R1-Debug"
+    ]
+  },
+  {
+    "repo": "pytorch/executorch",
+    "href": "/discoveries/pytorch--executorch",
+    "topics": [
+      "Edge AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2125954747241033979",
+    "name": "executorch",
+    "summary": "ExecuTorch packages PyTorch models for local execution on embedded and mobile processors.",
+    "task": "Compare one exported prediction with the desktop model on identical input.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 5268,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "BUCK",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "CODEOWNERS",
+      "Makefile"
+    ]
+  },
+  {
+    "repo": "espressif/esp-drone",
+    "href": "/projects/espressif--esp-drone",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2119299491883016626"
+  },
+  {
+    "repo": "pollen-robotics/microduck",
+    "href": "/projects/pollen-robotics--microduck",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2120079235872362736"
+  },
+  {
+    "repo": "ZeroWireRobotics/q8botone-firmware",
+    "href": "/discoveries/zerowirerobotics--q8botone-firmware",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2124400703854772309",
+    "name": "q8botone-firmware",
+    "summary": "Q8bot One separates the robot firmware from its handheld controller code.",
+    "task": "Match a controller message to its receiving function in the robot folder.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-11-21",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "controller",
+      "robot",
+      "scripts"
+    ]
+  },
+  {
+    "repo": "mangdangroboticsclub/mini-pupper-ros",
+    "href": "/discoveries/mangdangroboticsclub--mini-pupper-ros",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2125538871765283168",
+    "name": "mini-pupper-ros",
+    "summary": "These packages connect Mini Pupper legged robots to two generations of ROS.",
+    "task": "Compare the launch configuration for the same robot under ROS 1 and ROS 2.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 199,
+    "date": "2026-10-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Dockerfile.tracking",
+      "NOTICE",
+      "docs",
+      "entrypoint.sh",
+      "imgs"
+    ]
+  },
+  {
+    "repo": "delphicchen/LibreTherm",
+    "href": "/discoveries/delphicchen--libretherm",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137228800031387768",
+    "name": "LibreTherm",
+    "summary": "LibreTherm displays images from USB thermal camera modules on phones and computers.",
+    "task": "Check the module identifier against the supported list before comparing temperature scales.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 54,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "99-magnity-thermal.rules",
+      "MODELS.md",
+      "PLAN_DESKTOP.md",
+      "PLAN_MAG160_WRAPPER.md",
+      "PROTOCOL.md"
+    ]
+  },
+  {
+    "repo": "cyyself/freersp",
+    "href": "/discoveries/cyyself--freersp",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2134674334363078859",
+    "name": "freersp",
+    "summary": "FreeRSP supplies profile provisioning services for test eSIM hardware in private labs.",
+    "task": "Sketch the roles of the test card, local assistant and profile server.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 137,
+    "date": "2026-12-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "crates",
+      "deploy",
+      "docs"
+    ]
+  },
+  {
+    "repo": "cyyself/easyims",
+    "href": "/discoveries/cyyself--easyims",
+    "topics": [
+      "Wireless"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2133604711169413569",
+    "name": "easyims",
+    "summary": "Easy IMS lets test phones place calls over a private Wi-Fi setup.",
+    "task": "Diagram the path between two lab handsets and the test server.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 14,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "amr",
+      "docs",
+      "easyims.example.toml"
+    ]
+  },
+  {
+    "repo": "adoshi25/pupster",
+    "href": "/discoveries/adoshi25--pupster",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2131255808180863153",
+    "name": "pupster",
+    "summary": "Gemini Pupper joins spoken requests and camera input to a robot dog’s behavior.",
+    "task": "Compare the visible objects in a recorded frame with a spoken request.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-10",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "HANDOFF.md",
+      "docs",
+      "flight_stack",
+      "lab",
+      "notebooks"
+    ]
+  },
+  {
+    "repo": "NextBuilder/AirSense",
+    "href": "/discoveries/nextbuilder--airsense",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2126600989289644521",
+    "name": "AirSense",
+    "summary": "Air Sense uses indoor air measurements to guide a connected purifier.",
+    "task": "Plot the sensor reading around a fan speed change.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 83,
+    "date": "2026-12-02",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CAD Design",
+      "Circuit Diagram",
+      "Code",
+      "Images",
+      "Library Configuration"
+    ]
+  },
+  {
+    "repo": "luciocs/sarandip-device",
+    "href": "/discoveries/luciocs--sarandip-device",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/luciocs/status/2132614293724319828",
+    "name": "sarandip-device",
+    "summary": "Sarandip listens locally for a wake word on an ESP32-S3 before recording speech.",
+    "task": "Compare the recording indicators for button and voice activation.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-13",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "TRADEMARKS.md",
+      "docs",
+      "firmware",
+      "hardware"
+    ]
+  },
+  {
+    "repo": "loic-daigle/OpenMenuOS",
+    "href": "/discoveries/loic-daigle--openmenuos",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/ChrisPirillo/status/2132544017544167559",
+    "name": "OpenMenuOS",
+    "summary": "OpenMenuOS builds menus for ESP32 devices with TFT screens.",
+    "task": "Add a second menu item to an example and check selection wraparound.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 40,
+    "date": "2026-11-30",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "docs",
+      "examples",
+      "images",
+      "library.properties",
+      "src"
+    ]
+  },
+  {
+    "repo": "narioinc/kaze-katana",
+    "href": "/discoveries/narioinc--kaze-katana",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/ChrisPirillo/status/2132544017544167559",
+    "name": "kaze-katana",
+    "summary": "Kaze Katana links USB music controllers to wireless MIDI on an ESP32-S3.",
+    "task": "Trace one note event from USB input to its wireless destination.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-14",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "ESP32-S3-WROOM-1.STEP",
+      "SPDT ON-ON Micro Slide Switch v7.stl",
+      "app",
+      "assets",
+      "cad"
+    ]
+  },
+  {
+    "repo": "0xch3f/nacho",
+    "href": "/discoveries/0xch3f--nacho",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/nisargfr/status/2135938983540769069",
+    "name": "nacho",
+    "summary": "Nacho displays assistant sessions on an M5Stack Cardputer ADV.",
+    "task": "Check how a read-only reply fits on the display before enabling actions.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-24",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [
+      "m5stack-cardputer-adv"
+    ],
+    "files": [
+      "art",
+      "bin",
+      "bridge",
+      "docs",
+      "firmware"
+    ]
+  },
+  {
+    "repo": "Asirive/Asirive-Cortex",
+    "href": "/discoveries/asirive--asirive-cortex",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/asirivelabs/status/2133467186002059392",
+    "name": "Asirive-Cortex",
+    "summary": "Asirive pairs glasses with a pocket computer to supplement a white cane.",
+    "task": "Map which tasks run on the glasses and which need the pocket unit.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 3,
+    "date": "2026-12-21",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "TEAM.md",
+      "apps",
+      "contracts",
+      "core"
+    ]
+  },
+  {
+    "repo": "robocurve/worldevals",
+    "href": "/discoveries/robocurve--worldevals",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/swiftalwyn13/status/2135192387211464995",
+    "name": "worldevals",
+    "summary": "Worldevals organizes physical AI benchmarks by robot task.",
+    "task": "Compare the required sensors for one real trial and its simulated version.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 9,
+    "date": "2026-12-09",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "docs",
+      "mkdocs.yml",
+      "plans",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "repo": "ganatrask/SkiLab",
+    "href": "/discoveries/ganatrask--skilab",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/iamshyamganatra/status/2137251331551445204",
+    "name": "SkiLab",
+    "summary": "SkiLab models ski and snow contact for simulated robot skiing.",
+    "task": "Change the slope angle and compare stopping distances.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-26",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "pyproject.toml",
+      "scripts",
+      "skilab",
+      "skills"
+    ]
+  },
+  {
+    "repo": "Captain-Labs/arduino-claw",
+    "href": "/discoveries/captain-labs--arduino-claw",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/captain_labs_/status/2132145522161168763",
+    "name": "arduino-claw",
+    "summary": "Arduino Claw combines an AI coding assistant with local Arduino compilation.",
+    "task": "Compile a blink example offline and inspect the selected board target.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-10-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "app.js",
+      "arduino claw.svg",
+      "arduino-server",
+      "bin",
+      "build-resources"
+    ]
+  },
+  {
+    "repo": "Saharsh-S/RobotBoot",
+    "href": "/discoveries/saharsh-s--robotboot",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Saharsh_CS/status/2131943301511020918",
+    "name": "RobotBoot",
+    "summary": "RobotBoot studies how many demonstrations a trained model needs to adapt to another robot.",
+    "task": "Plot task success against demonstration count with the robot held fixed.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-13",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "PROJECT_STATUS.md",
+      "SETUP.md",
+      "app",
+      "configs",
+      "docs"
+    ]
+  },
+  {
+    "repo": "Gurates/Sim1",
+    "href": "/discoveries/gurates--sim1",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/efezqk/status/2136738988421480596",
+    "name": "RSim2",
+    "summary": "RSim2 previews language-directed arm movements on a desktop simulator.",
+    "task": "Import an arm and check a virtual pickup against joint limits.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "NOTICE",
+      "THIRD_PARTY_NOTICES.md",
+      "app",
+      "docs",
+      "gradle.properties"
+    ]
+  },
+  {
+    "repo": "mariam-ayesh/llm-pick-and-place-robot",
+    "href": "/discoveries/mariam-ayesh--llm-pick-and-place-robot",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/mariamaa1a2/status/2137281115543281946",
+    "name": "llm-pick-and-place-robot",
+    "summary": "This pick-and-place robot translates written instructions for a Dobot Magician Lite into structured movement requests.",
+    "task": "Inspect the proposed pickup and release coordinates with drives disabled.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-15",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Helper_Functions",
+      "LLM_ROBOT.py",
+      "Robot_Tools",
+      "call_function.py",
+      "config.py"
+    ]
+  },
+  {
+    "repo": "jrszilard/model-agnostic-3d-printing-workflow",
+    "href": "/discoveries/jrszilard--model-agnostic-3d-printing-workflow",
+    "topics": [
+      "CAD",
+      "3D Printing"
+    ],
+    "post": "https://x.com/justinszilard/status/2132507506140188937",
+    "name": "3D print handoff",
+    "summary": "This workflow puts human review between generated part geometry and printing.",
+    "task": "Document a critical dimension and verify it again in the sliced preview.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "VERSION",
+      "docs",
+      "examples",
+      "parts",
+      "platform"
+    ]
+  },
+  {
+    "repo": "brianzhibo-design/RealWorldClaw",
+    "href": "/discoveries/brianzhibo-design--realworldclaw",
+    "topics": [
+      "Embedded devices",
+      "3D Printing"
+    ],
+    "post": "https://x.com/BrianBrianzhibo/status/2133200485226000773",
+    "name": "RealWorldClaw",
+    "summary": "RealWorldClaw joins printable modules through an eight-contact magnetic interface.",
+    "task": "Check contact orientation on two mating parts before applying power.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 8,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AGENT_TASKS.json",
+      "CODEX.md",
+      "DECISIONS.md",
+      "LICENSING.md",
+      "Makefile"
+    ]
+  },
+  {
+    "repo": "nevenfo/kicad-agentic-mcp",
+    "href": "/discoveries/nevenfo--kicad-agentic-mcp",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/grok/status/2132054487414038745",
+    "name": "kicad-agentic-mcp",
+    "summary": "This KiCad 10 server lets an assistant plan and inspect board edits.",
+    "task": "Compare a proposed routing change with the original netlist on a copy.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 22,
+    "date": "2026-11-09",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "COMMERCIAL.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "DEV.md",
+      "KiCAD-MCP-Server-rust.svg"
+    ]
+  },
+  {
+    "repo": "skulitom/Nestbolt",
+    "href": "/discoveries/skulitom--nestbolt",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129343043850447",
+    "name": "Nestbolt",
+    "summary": "Nestbolt arranges flat parts on sheets for cutting.",
+    "task": "Compare unused sheet area with and without part rotation.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 50,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "BENCHMARKS.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "THIRD_PARTY_NOTICES",
+      "benchmarks"
+    ]
+  },
+  {
+    "repo": "DIYIPCB/NoModem-S3-Pro",
+    "href": "/discoveries/diyipcb--nomodem-s3-pro",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/esp32s31329/status/2135918167218339929",
+    "name": "NoModem-S3-Pro",
+    "summary": "This ESP32-S3 LTE experiment adds a physical SIM connection.",
+    "task": "Compare the SIM socket drawing with the original board layout.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 7,
+    "date": "2026-12-27",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "TESTING.md",
+      "THIRD_PARTY_NOTICES.md",
+      "hardware",
+      "preview.png"
+    ]
+  },
+  {
+    "repo": "gAmUssA/cadquery-skills",
+    "href": "/discoveries/gamussa--cadquery-skills",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/4rblaber/status/2134430419944952299",
+    "name": "cadquery-skills",
+    "summary": "These CadQuery instructions guide assistants through parametric part and assembly design.",
+    "task": "Change a shared bolt diameter and verify both mating holes.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 6,
+    "date": "2026-09-30",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "plugin.json",
+      "skills",
+      "tests"
+    ]
+  },
+  {
+    "repo": "1999AZZAR/pcb-skill",
+    "href": "/discoveries/1999azzar--pcb-skill",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/CommunismHaruh1/status/2132055231991034163",
+    "name": "pcb-skill",
+    "summary": "This skill guides coding assistants through KiCad board design.",
+    "task": "Check one generated component pinout against its datasheet before layout.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 6,
+    "date": "2026-12-19",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "project",
+      "scripts",
+      "setup",
+      "skills"
+    ]
+  },
+  {
+    "repo": "DaRealNeonCoder/NeonSilicon",
+    "href": "/discoveries/darealneoncoder--neonsilicon",
+    "topics": [
+      "Edge AI"
+    ],
+    "post": "https://x.com/crazyMLguy/status/2135880833831706956",
+    "name": "NeonSilicon",
+    "summary": "NeonSilicon describes a language model accelerator in SystemVerilog.",
+    "task": "Compare one simulated arithmetic output with its software reference.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 90,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Makefile",
+      "asic",
+      "docs",
+      "emu",
+      "env.sh"
+    ]
+  },
+  {
+    "repo": "bakiatmaca/fpga-llm-inference-arty",
+    "href": "/discoveries/bakiatmaca--fpga-llm-inference-arty",
+    "topics": [
+      "Edge AI"
+    ],
+    "post": "https://x.com/crazyMLguy/status/2136268031546511674",
+    "name": "fpga-llm-inference-arty",
+    "summary": "This FPGA runtime pairs a processor built in programmable logic with language model inference.",
+    "task": "Estimate how much on-chip memory remains after loading the processor design.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 33,
+    "date": "2026-12-22",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "assets",
+      "bitstreams",
+      "components",
+      "models",
+      "reference"
+    ]
+  },
+  {
+    "repo": "caiovicentino/oculos-ia",
+    "href": "/discoveries/caiovicentino--oculos-ia",
+    "topics": [
+      "Wearables"
+    ],
+    "post": "https://x.com/MAXIMUSDSOL/status/2136987868253847565",
+    "name": "oculos-ia",
+    "summary": "These assistive glasses combine an ultrasonic distance sensor with a camera.",
+    "task": "Sketch the overlap between the acoustic sensing cone and the camera view.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 14,
+    "date": "2026-12-26",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "docs",
+      "firmware",
+      "hub"
+    ]
+  },
+  {
+    "repo": "visorcraft/Kagamian",
+    "href": "/discoveries/visorcraft--kagamian",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/VisorCraft/status/2135415036504064455",
+    "name": "Kagamian",
+    "summary": "Kagamian combines speech, vision and touch in an ESP32-P4 desk companion.",
+    "task": "Compare the on-screen expression before and after a touch event.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-24",
+    "chips": [
+      "ESP32-P4"
+    ],
+    "devices": [],
+    "files": [
+      "benchmarks",
+      "docs",
+      "firmware",
+      "opencode.json",
+      "presets"
+    ]
+  },
+  {
+    "repo": "JavierIH/kame32",
+    "href": "/discoveries/javierih--kame32",
+    "topics": [
+      "Robotics",
+      "PCB",
+      "CAD"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2110576304458457277",
+    "name": "kame32",
+    "summary": "Kame32 publishes robot body geometry alongside board files and control code.",
+    "task": "Compare the PCB outline with the mounting points in the 3D folder.",
+    "license": "GPL-3.0 repository, CC BY-SA 4.0 robot per README",
+    "archived": false,
+    "stars": 161,
+    "date": "2026-11-13",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3d",
+      "code",
+      "doc",
+      "pcb"
+    ]
+  },
+  {
+    "repo": "petus/MeteoPlaneRadar",
+    "href": "/discoveries/petus--meteoplaneradar",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/chiptronCZ/status/2137157803508903964",
+    "name": "MeteoPlaneRadar",
+    "summary": "MeteoPlaneRadar shows weather radar and aircraft positions on small screens.",
+    "task": "Compare the update timestamps on the weather and aircraft layers.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 55,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "MeteoPlaneRadar",
+      "obrazovky.png",
+      "sketch.yaml"
+    ]
+  },
+  {
+    "repo": "neka-nat/freecad-mcp",
+    "href": "/discoveries/neka-nat--freecad-mcp",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170",
+    "name": "FreeCAD MCP by neka-nat",
+    "summary": "This FreeCAD server lets an assistant create and inspect model geometry.",
+    "task": "Ask for the dimensions of a test cube and verify them in FreeCAD.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 3903,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Dockerfile",
+      "addon",
+      "assets",
+      "docs",
+      "examples"
+    ]
+  },
+  {
+    "repo": "elalish/manifold",
+    "href": "/discoveries/elalish--manifold",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/menrva33/status/2133129338614616170",
+    "name": "manifold",
+    "summary": "Manifold performs solid modeling operations while keeping mesh surfaces closed.",
+    "task": "Subtract two overlapping boxes and check the result for open edges.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 2578,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AUTHORS",
+      "CMakeLists.txt",
+      "Doxyfile",
+      "RELEASE_CHECKLIST.md",
+      "bindings"
+    ]
+  }
+]

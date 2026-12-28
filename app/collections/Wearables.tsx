@@ -7,6 +7,11 @@ import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
 
+const discoveryGuides: Record<string, string> = {
+  ZSWatch: "/discoveries/zswatch--zswatch",
+  SensWear: "/discoveries/sens-wear--hardware",
+};
+
 const filters = {
   type: "Project type",
   form: "Form factor",
@@ -91,6 +96,7 @@ export default function Wearables() {
         <a href="/blueprint">Blueprint</a>
         <a href="/lessons">Lessons</a>
         <a href="/build-packs">Build Packs</a>
+        <a href="/collections/x-hardware-discoveries?topic=wearables">More wearable discoveries</a>
       </SectionNav>
       <SectionHeading
         id="designs"
@@ -148,7 +154,7 @@ export default function Wearables() {
           return (
             <Panel
               key={w.name}
-              art={!art && w.type === "Modular development platform" ? "featured-projects" : undefined}
+              id={w.name === "ZSWatch" ? "zswatch" : undefined}
               title={
                 <a
                   href={
@@ -163,6 +169,15 @@ export default function Wearables() {
                 </a>
               }
             >
+              {w.name === "OpenGlass" ? (
+                <figure>
+                  <img src="/projects/basedhardware--openglass.webp" alt="OpenGlass clip mounted on glasses" />
+                  <figcaption>Original prototype · BasedHardware</figcaption>
+                </figure>
+              ) : !art && (
+                <div aria-hidden="true" className={styles.trace}
+                  data-kind={w.type === "Modular development platform" ? "board" : w.sensors.includes("Motion") ? "motion" : "signal"} />
+              )}
               {art && (
                 <figure>
                   <img
@@ -199,6 +214,9 @@ export default function Wearables() {
                     KiCad conversion
                   </a>
                 )}
+                {discoveryGuides[w.name] && (
+                  <a href={discoveryGuides[w.name]}>Project guide</a>
+                )}
                 {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
                 <a href={w.repo}>GitHub</a>
                 {w.extra && <a href={w.extra}>More evidence</a>}
@@ -210,8 +228,8 @@ export default function Wearables() {
       <Panel
         title="From a chat to a wearable"
         id="learn"
-        art="featured-projects"
       >
+        <div aria-hidden="true" className={styles.trace} data-kind="motion" />
         <p>
           New to hardware? Try logging motion on an assembled watch first. Then
           use this checklist to plan a custom board. ShipAtoms has not built or
@@ -259,6 +277,7 @@ export default function Wearables() {
         <p>{design.task}</p>
       </Panel>
       <Panel id="senswear" title="SensWear · modular development platform">
+        <div aria-hidden="true" className={styles.trace} data-kind="board" />
         <p>
           Sensera Technologies Oy in Finland designed one flexible hub for a
           ring or wristband. Start with the Bluetooth radio, motion sensor,

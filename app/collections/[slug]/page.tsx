@@ -1,3 +1,4 @@
+import styles from "../wearables.module.css";
 import Wearables from "../Wearables";
 import { LearningCTA } from "@/components/LibraryKit";
 import { PageHero, Breadcrumb } from "@/components/PageKit";
@@ -6,7 +7,8 @@ import "@/app/microduck/duck.css";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { Groups } from "@/components/Connections";
-import { items } from "@/lib/unified";
+import Explorer from "@/app/catalog/Explorer";
+import { items, labels } from "@/lib/unified";
 import { hubs, match, query } from "@/lib/filters";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -20,10 +22,18 @@ export default async function Collection({ params }: Props) {
   const { slug } = await params,
     h = hubs.find((x) => x.slug === slug)!;
   const rows = items.filter((x) => match(x, h.filter));
+  if (slug === "x-hardware-discoveries") return <>
+    <Schema path={"/collections/" + slug} />
+    <Explorer items={rows} labels={labels} collection={h} />
+    <details className="wrap unified">
+      <summary>Complete index by type ({rows.length})</summary>
+      <Groups rows={rows} />
+    </details>
+  </>;
   return (
     <>
       <Schema path={"/collections/" + slug} />
-      <div className="wrap unified">
+      <div className={slug === "open-wearables" ? "wrap unified " + styles.wear : "wrap unified"}>
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
         </Breadcrumb>

@@ -606,6 +606,10 @@ export function Project({ slug }: { slug: string }) {
       {!design && wearables.some(x=>x.slug===slug) && <a href={wearablePath}>Compare open-source wearables</a>}
       {slug === "basedhardware--openglass" && (
         <div className="pills">
+          <a href="/projects/het-bhavsar--atrium">Atrium · temple sensor placement</a>
+          <a href="/discoveries/mentra-community--mentraos">MentraOS · live captions</a>
+          <a href="/discoveries/rayl15--openvision">OpenVision · phone processing</a>
+          <a href="https://github.com/DresdenGman/QuietFrame">QuietFrame · when to interrupt</a>
           <a href="/projects/basedhardware--omi">Omi project guide</a>
           <a href="https://github.com/BasedHardware/omi/tree/main/omiGlass">Current omiGlass firmware</a>
           <a href="/products/seeed-studio-xiao-esp32s3-sense">XIAO ESP32-S3 Sense</a>
@@ -613,7 +617,7 @@ export function Project({ slug }: { slug: string }) {
           <a href="https://github.com/OpenSQZ/OpenGlass">Separate OpenSQZ Glass project</a>
         </div>
       )}
-      {slug === "basedhardware--omi" && <a href="/projects/basedhardware--openglass">Study the original OpenGlass prototype</a>}
+      {(slug === "basedhardware--omi" || slug === "het-bhavsar--atrium") && <a href="/projects/basedhardware--openglass">Study the original OpenGlass prototype</a>}
       <aside className="byline">
         <Avatar name={account.name} url={account.avatar_url} />
         <div>

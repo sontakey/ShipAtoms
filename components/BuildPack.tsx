@@ -16,15 +16,7 @@ export function BuildPack({ slug }: { slug: string }) {
           hardware[0] ||
           "Confirm the exact revision with the project author.",
     ],
-    ...(data.electronics
-      ? [
-          [
-            "Pinout",
-            g?.pins ||
-              "Project wiring unverified. Check the schematic before assigning pins.",
-          ],
-        ]
-      : []),
+    ...(data.pinout ? [["Pinout", data.pinout]] : []),
     [
       "Setup",
       g?.paths

@@ -25,6 +25,7 @@ export default function Page() {
         {pcbHub.name}
       </PageHero>
       <SectionNav label="PCB tools">
+        <a href="/collections/x-hardware-discoveries?topic=pcb">More PCB discoveries</a>
         <a href="#compare">Tool finder</a>
         <a href="#formats">Identify a file</a>
         <a href="#checks">Safe conversion</a>

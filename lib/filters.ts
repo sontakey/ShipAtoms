@@ -50,6 +50,13 @@ export function match(x: Item, s: State, skip?: Key) {
 }
 export const hubs = [
   {
+    slug: "x-hardware-discoveries",
+    name: "Hardware discoveries from X",
+    filter: { topic: "x-hardware-discoveries" },
+    summary: "Explore builds shared on X, from wearable sensors to robot arms. Filter by topic or chip, then open a project for a first experiment and source files.",
+    guide: "Compare the design with its original repository before choosing parts.",
+  },
+  {
     slug: "open-wearables",
     name: "Open-Source Wearables",
     filter: { topic: "open-source-wearables" },

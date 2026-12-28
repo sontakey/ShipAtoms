@@ -1,3 +1,4 @@
+import { discoveryPages } from "./discoveries";
 import { pcbPages } from "./pcb";
 import shareImages from "@/data/share-images.json";
 import { readableDay } from "./daily";
@@ -145,6 +146,7 @@ import {catalogPages} from "./unified"
 export const pages = [
  ...catalogPages,
  ...physicalPages,
+ ...discoveryPages,
  ...logPages,
   {
     name: "Daily five",

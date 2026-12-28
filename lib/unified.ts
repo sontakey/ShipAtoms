@@ -1,5 +1,6 @@
 import physical from "@/data/physical-ai.json";
 import { guides } from "./physical-ai";
+import { discoveries } from "./discoveries";
 import { pcbTools, pcbProfiles, pcbHub } from "./pcb";
 import { wearables } from "./wearables";
 import { foreground } from "./sceneFor";
@@ -249,6 +250,27 @@ for (const t of pcbTools.filter(t => t.existing)) {
   if (row) {
     row.terms += norm([t.name,t.category,...t.formats,...t.delivery,t.summary].join(" "));
     row.topic = unique([...row.topic,"pcb","eda"]);
+  }
+}
+const discoveryTopic = "X hardware discoveries";
+labels.topic[token(discoveryTopic)] = discoveryTopic;
+const canonical = new Map(rows.map(r => [r.href, r]));
+for (const d of discoveries) {
+  let row = canonical.get(d.href);
+  if (!row) {
+    if (!d.name || !d.summary) throw new Error("Missing catalog target " + d.href);
+    row = {
+      ...make("project", d.repo, d.name, d.summary, d.topics, d.date!, d.stars!,
+        d.devices!, [d.repo], [], d.chips!, [d.license!]),
+      href: d.href,
+    };
+    rows.push(row);
+  }
+  for (const topic of [discoveryTopic, ...d.topics]) {
+    const id = token(topic);
+    labels.topic[id] ??= topic;
+    if (!row.topic.includes(id)) row.topic.push(id);
+    row.terms += norm(topic);
   }
 }
 export const items = rows.sort((a, b) => b.score - a.score);

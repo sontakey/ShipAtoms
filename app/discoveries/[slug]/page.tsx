@@ -1,0 +1,93 @@
+import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
+import { DetailLayout, Panel, CardGrid } from "@/components/LibraryKit";
+import { Schema } from "@/components/Schema";
+import { pageInfo } from "@/lib";
+import { discoveryPath, guides } from "@/lib/discoveries";
+import { token } from "@/lib/filters";
+
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return guides.map((g) => ({ slug: g.href.split("/")[2] }));
+}
+export async function generateMetadata({ params }: Props) {
+  return pageInfo("/discoveries/" + (await params).slug);
+}
+export default async function Guide({ params }: Props) {
+  const href = "/discoveries/" + (await params).slug;
+  const g = guides.find((r) => r.href === href)!;
+  const peers = guides
+    .filter((r) => r !== g && r.topics[0] === g.topics[0])
+    .slice(0, 3);
+  return (
+    <article className="wrap blockpad illustrated">
+      <Schema path={href} />
+      <Breadcrumb parent={[discoveryPath, "Hardware discoveries"]}>
+        {g.name}
+      </Breadcrumb>
+      <PageHero
+        art="featured-projects"
+        summary={g.summary!}
+        details={
+          <span>
+            {g.topics.join(" · ")}
+            {g.archived && " · Archived repository"}
+          </span>
+        }
+      >
+        {g.name}
+      </PageHero>
+      <SectionNav label="Project resources">
+        <a href="#start">First experiment</a>
+        <a href="#source">Source and license</a>
+        <a href={"/catalog?topic=" + token(g.topics[0])}>
+          Explore {g.topics[0]}
+        </a>
+      </SectionNav>
+      <DetailLayout
+        aside={
+          <Panel title="Source and license" id="source">
+            <a href={"https://github.com/" + g.repo}>{g.repo}</a>
+            <p>{g.license}. Check the terms for each file before reuse.</p>
+            <a href={g.post}>Discovery post on X</a>
+          </Panel>
+        }
+      >
+        <Panel title="First experiment" id="start">
+          <p>{g.task}</p>
+          {g.files?.length ? (
+            <>
+              <h3>Inside the repository</h3>
+              <ul>
+                {g.files.map((f) => (
+                  <li key={f}>
+                    <a
+                      href={
+                        "https://github.com/" +
+                        g.repo +
+                        "/tree/HEAD/" +
+                        encodeURIComponent(f)
+                      }
+                    >
+                      {f}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </Panel>
+      </DetailLayout>
+      {["Mentra-Community/MentraOS", "rayl15/OpenVision"].includes(g.repo) && (
+        <p><a href="/projects/basedhardware--openglass">Compare OpenGlass and trace a camera frame over Bluetooth</a></p>
+      )}
+      <CardGrid
+        items={peers.map((p) => ({
+          href: p.href,
+          title: p.name!,
+          description: p.summary!,
+        }))}
+      />
+    </article>
+  );
+}
