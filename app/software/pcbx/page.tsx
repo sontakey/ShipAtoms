@@ -11,7 +11,11 @@ export default function Page() {
       <PageHero
         art="featured-software"
         summary={metadata.description}
-        details={<a href="https://pcbx.tools/">Open PCBX</a>}
+        details={
+          <div style={{ marginTop: 20 }}>
+            <a className="btn" href="https://pcbx.tools/">Open PCBX</a>
+          </div>
+        }
       >
         PCBX
       </PageHero>
@@ -23,27 +27,25 @@ export default function Page() {
         <a href="/catalog?topic=pcb">PCB tools</a>
         <a href="/catalog?topic=eda">EDA tools</a>
       </SectionNav>
-      <Panel title="Start with a board you can share">
+      <Panel title="What can you do with PCBX?">
         <p>
-          PCBX is a free online viewer and converter for printed circuit boards
-          and schematics. You can use the browser converter without an account.
-          If you inherit a Protel, P-CAD, OrCAD Layout or EAGLE project, start
-          by finding the power connector and tracing its supply pin to the first
-          capacitor. That gives you a connection to check after moving the
-          design into another editor. PCBX dates EAGLE’s shutdown to June 2026.
+          PCBX is a free online viewer and converter for printed circuit board
+          (PCB) layouts and schematics. You can open a design in your browser
+          without an account, inspect the board and export files for assembly,
+          fabrication or editing. It also reads older projects from Protel,
+          P-CAD, OrCAD Layout and EAGLE.
         </p>
         <p>
-          <strong>Keep confidential designs offline.</strong> PCBX uploads files
-          to its servers. Anyone with the job link can view, download or delete
-          the job. Keep the link private even when sharing a public design.
-          Links expire after seven days.
+          <strong>Keep confidential designs offline.</strong> PCBX uploads your
+          files to its servers. Anyone with the job link can view, download or delete
+          the job. Keep the link private until it expires after seven days.
         </p>
         <Specs
           rows={[
             ["Operator", "UAB DANNIE LT, Vilnius, Lithuania"],
             [
               "Source access",
-              "Treat this as a closed hosted service. We found no public source repository or open-source license.",
+              "PCBX is a hosted service. We found no public source repository or open-source license.",
             ],
             [
               "Upload limits",
@@ -59,21 +61,19 @@ export default function Page() {
           ]}
         />
       </Panel>
-      <Panel
-        id="exports"
-        title="Choose an export by the question you want to answer"
-      >
+      <Panel id="exports" title="Choose an export">
         <p>
-          For a first pass, find the same part reference, such as C1, in several
-          files. The bill of materials tells you what belongs there. The
-          placement file tells you where it goes.
+          Choose the output that matches your next step. For assembly, look up
+          a part such as C1 in both files. The bill of materials (BOM) tells
+          you which part to use, and the pick-and-place file shows where it goes.
         </p>
         <Table
           grouped
+          stackOnMobile
           headers={["Question", "Try this output", "What to inspect"]}
           rows={[
             [
-              "What should I fit?",
+              "Which parts go where?",
               "BOM and pick-and-place CSV",
               "Match the reference, value and footprint to the side, coordinates and rotation.",
             ],
@@ -106,14 +106,13 @@ export default function Page() {
           and output pair before planning a migration.
         </p>
       </Panel>
-      <Panel id="limits" title="What a format name can hide">
+      <Panel id="limits" title="Format limits">
         <p>
-          The homepage lists more destinations than the converter can fully
-          write. Read the{" "}
+          PCBX can read some formats that it cannot fully write. Check the{" "}
           <a href="https://pcbx.tools/capabilities.json">
             individual profile notes
           </a>{" "}
-          and the job’s list of preserved and lost features before downloading.
+          and review which features your job kept or lost before downloading.
         </p>
         <Specs
           rows={[
@@ -152,14 +151,14 @@ export default function Page() {
             board.
           </li>
           <li>
-            Compare nets and layer order with the original. Trace that supply
-            pin again, then inspect the outline and drill alignment before
-            sending files to a fabricator.
+            Compare nets and layer order with the original. Trace a connection,
+            such as the power connector’s supply pin to the first capacitor,
+            in both designs. Check the board outline and drill alignment.
           </li>
         </ol>
         <p>
-          A completed job or a downloadable ZIP certifies neither CAD accuracy
-          nor readiness for fabrication.
+          A successful export can still contain errors. Verify the design
+          before you send it to a fabricator.
         </p>
       </Panel>
       <Panel id="automation" title="Automate a conversion">
@@ -171,9 +170,9 @@ export default function Page() {
           as private.
         </p>
         <p>
-          Guests share two actions per UTC day across both interfaces.
+          As a guest, you get two actions per UTC day across the API and MCP combined.
           Conversion, translation and printing or publishing count toward that
-          limit. Registration provides access to a free key.
+          limit. Registered users can get a free key.
         </p>
         <CardGrid
           compact

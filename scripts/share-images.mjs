@@ -25,7 +25,7 @@ const cards = [
     "/software/pcbx",
     "featured-software",
     "PCBX",
-    "Read and convert legacy board files",
+    "View and convert PCB layouts and schematics",
   ],
   [
     "/software/esphub",

@@ -3,15 +3,18 @@ export function Table({
   rows,
   id = "specifications",
   grouped = false,
+  stackOnMobile = false,
 }: {
   headers: string[];
   rows: string[][];
   id?: string;
   grouped?: boolean;
+  stackOnMobile?: boolean;
 }) {
   return (
     <div
       className={grouped ? "tablewrap matrix" : "tablewrap"}
+      data-stack-mobile={stackOnMobile || undefined}
       tabIndex={grouped ? 0 : undefined}
       role={grouped ? "region" : undefined}
       aria-label={grouped ? "Comparison table" : undefined}
@@ -59,10 +62,20 @@ export function Table({
                               <path d="m2 8 4 4 8-9" />
                             </svg>
                           )}
+                        {stackOnMobile && (
+                          <span className="cell-label" aria-hidden="true">
+                            {headers[j]}
+                          </span>
+                        )}
                         {v}
                       </td>
                     ) : (
                       <th key={j} scope="row">
+                        {stackOnMobile && (
+                          <span className="cell-label" aria-hidden="true">
+                            {headers[j]}
+                          </span>
+                        )}
                         {v}
                       </th>
                     ),

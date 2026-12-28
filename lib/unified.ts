@@ -97,7 +97,7 @@ function make(
   return { href, name, summary, date, score, terms, image, ...f };
 }
 const rows: Item[] = [
-  make("software","pcbx","PCBX","View and convert legacy PCB layouts and schematics online.",["PCB","EDA","Tools","MCP"],"2026-12-27",0,[],["KiCad Altium Gerber EAGLE OrCAD Protel P-CAD converter"]),
+  make("software","pcbx","PCBX","View and convert current and legacy PCB layouts and schematics in your browser.",["PCB","EDA","Tools","MCP"],"2026-12-27",0,[],["KiCad Altium Gerber EAGLE OrCAD Protel P-CAD converter"]),
   make("software","esphub","EspHub","Build and roll back ESP32 firmware over the air with an MCP server.",["ESP32","Tools","MCP"],"2026-12-27",0,[],[],["Espressif"],["ESP32"]),
   ...products.map((b) =>
     make(
