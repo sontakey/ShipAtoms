@@ -5,6 +5,12 @@ import { exhibits } from "@/lib/showcases";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { hubs } from "@/lib/filters";
+const covers: Record<string, string> = {
+  "edge-ai-vision": "/products/ai-thinker-ai-thinker-esp32-cam.webp",
+  "local-ai-devices": "/products/raspberry-pi-zero-2-w.webp",
+  "ai-smart-glasses": "/projects/basedhardware--openglass.webp",
+  "ai-hardware-design": "/projects/emirmrkaljevic--mesh2cad.webp",
+};
 export const metadata = pageInfo("/collections");
 export default function Collections() {
   return (
@@ -14,15 +20,17 @@ export default function Collections() {
         <a href="/catalog">Unified catalog</a>
         <PageHero
           art="featured-collections"
-          summary="Start with a device, then follow its firmware, examples and community builds."
+          summary="Pick a hardware experiment, explore the code and compare community builds."
         >
-          Device collections
+          Hardware collections
         </PageHero>
         <CardGrid
           eagerCount={4}
           items={hubs.map((h) => ({
             href: "/collections/" + h.slug,
             title: h.name,
+            image: covers[h.slug],
+            photoArt: covers[h.slug] ? "collections" : undefined,
             description: h.summary,
           }))}
         />
