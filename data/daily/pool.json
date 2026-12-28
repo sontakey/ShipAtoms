@@ -160,5 +160,15 @@
     "hack": "Change a supply requirement in a sample design and see which check catches the mismatch. Compare that with the physical layout checks in KiCad.",
     "aliases": ["PCB/DC"],
     "related": "/directory/board"
+  },
+  {
+    "repo": "Gamer92000/echo-dot-assist",
+    "name": "Echo Dot Assist",
+    "category": "Voice",
+    "device": null,
+    "what": "An older Echo can keep its microphones and wake word detector while sending voice requests to Home Assistant. The author used Claude to write the software and tested it on a limited set of devices. Installing it can leave a speaker unusable.",
+    "hack": "Trace a voice command through the project diagram without modifying a speaker. Where does the Echo stop processing sound and Home Assistant take over?",
+    "aliases": ["echo-dot-assist"],
+    "related": "/collections/voice-assistants"
   }
 ]
