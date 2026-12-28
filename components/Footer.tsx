@@ -1,4 +1,6 @@
 import Kinetic from "./Kinetic";
+import { FooterGroup } from "./FooterGroup";
+import { HardwareThumb } from "@/components/ShellKit";
 import { cardMedia } from "@/lib/cardMedia";
 import { platforms } from "@/lib/platforms";
 import { Brand } from "./Navigation";
@@ -38,7 +40,8 @@ const groups = [
       ["Firmware flashers", "/flash"],
       ["Build packs", "/build-packs"],
       ["Build finder", "/build-finder"],
-      ["Hardware blueprint", "/blueprint"], ["Creator badges", "/badges"],
+      ["Hardware blueprint", "/blueprint"],
+      ["Creator badges", "/badges"],
       ["Hardware build planner", "/build-planner"],
       ["All tools", "/tools"],
       ["ESP32 build planner", "/esp32-build-planner"],
@@ -118,7 +121,9 @@ const topics = [
 export default function Footer() {
   return (
     <footer className={`wrap ${styles.footer}`}>
-      <div id="newsletter"><Subscribe source="footer" /></div>
+      <div id="newsletter">
+        <Subscribe source="footer" />
+      </div>
       <div className={styles.grid}>
         <div className={styles.intro}>
           <Brand />
@@ -130,29 +135,31 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer" className={styles.groups}>
           {groups.map(({ title, icon, links }) => (
-            <div key={title}>
-              <h2>
-                <Icon kind={icon} />
-                {title}
-              </h2>
-              <ul>
-                {links.map(([label, href]) => (
-                  <li key={href}>
-                    <a href={href}>
-                      {label === "GitHub" && <Icon kind="github" />}
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <FooterGroup
+              key={title}
+              title={
+                <>
+                  <Icon kind={icon} />
+                  {title}
+                </>
+              }
+            >
+              {links.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href}>
+                    {label === "GitHub" && <Icon kind="github" />}
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </FooterGroup>
           ))}
         </nav>
       </div>
       <nav className={styles.platforms} aria-label="Hardware platforms">
         {platforms.map((p) => (
           <a key={p.slug} href={"/platforms/" + p.slug}>
-            <img className="hardware-thumb" src={cardMedia("/platforms/"+p.slug)} alt="" width="52" height="38" loading="lazy" />
+            <HardwareThumb src={cardMedia("/platforms/" + p.slug)} />
             {p.name}
           </a>
         ))}
@@ -161,16 +168,13 @@ export default function Footer() {
         <h2 id="footer-reading">Guides & references</h2>
         <div className={styles.topics}>
           {topics.map(({ title, links }) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <ul>
-                {links.map(([label, href]) => (
-                  <li key={href}>
-                    <a href={href}>{label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <FooterGroup key={title} title={title} topic>
+              {links.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </FooterGroup>
           ))}
         </div>
       </nav>

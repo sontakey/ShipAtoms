@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ShellKit";
 import {
   Children,
   isValidElement,
@@ -509,9 +510,9 @@ export function NoMatches({ reset }: { reset: () => void }) {
         <strong>No matches</strong>
         <p>Try a shorter search or remove a filter.</p>
       </div>
-      <button type="button" className="btn" onClick={reset}>
+      <ActionButton type="button" onClick={reset}>
         Show all results
-      </button>
+      </ActionButton>
     </div>
   );
 }

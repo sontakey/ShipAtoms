@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import {
   Panel,
@@ -46,11 +47,11 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
               flexWrap: "wrap",
             }}
           >
-            <a className="btn primary" href={t.officialUrl}>
+            <ActionLink primary href={t.officialUrl}>
               {t.officialUrl === t.repoUrl
                 ? "View repository"
                 : "Visit tool site"}
-            </a>
+            </ActionLink>
             {t.activityFlag && (
               <strong style={{ fontSize: 15 }}>{t.maintenance}</strong>
             )}
@@ -100,8 +101,7 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
                 ["Result", t.output],
               ]}
             />
-            <a
-              className="btn"
+            <ActionLink
               style={{ marginTop: 20 }}
               href={
                 "/pcb-tools?category=" +
@@ -110,7 +110,7 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
               }
             >
               Compare this category
-            </a>
+            </ActionLink>
           </Panel>
           <Panel id="handling" title="Where your files go">
             <p>{t.privacyNote}</p>

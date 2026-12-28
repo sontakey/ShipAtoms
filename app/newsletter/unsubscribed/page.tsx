@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { AccountPage } from "../AccountPage";
 export const metadata = {
   title: "Unsubscribe | ShipAtoms",
@@ -23,9 +24,9 @@ export default async function Page({
             ? "We couldn’t save this change. Try the link again in a few minutes."
             : "Open the unsubscribe link in your latest email."}
       </p>
-      <a className="btn primary" href="/newsletter/archive">
+      <ActionLink primary href="/newsletter/archive">
         Read the archive
-      </a>
+      </ActionLink>
       {status !== "ok" && (
         <a className="nl-share" href="/newsletter/preferences">
           Email preferences

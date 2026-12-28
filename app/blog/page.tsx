@@ -1,4 +1,4 @@
-import { PageHero, LinkSection } from "@/components/PageKit";
+import { Breadcrumb, SectionNav, PageHero, LinkSection } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
 import { posts } from "@/lib/blog";
 import { downloads } from "@/lib/blog/downloads";
@@ -33,9 +33,7 @@ export default function Blog() {
         ]}
       />
       <div className="journal-head">
-        <div className="eyebrow">
-          ShipAtoms / Blog <a href="/blog/rss.xml">RSS feed</a>
-        </div>
+        <Breadcrumb>Blog</Breadcrumb>
         <PageHero
           art="featured-blog"
           summary={
@@ -43,7 +41,7 @@ export default function Blog() {
           }
         >
           Hardware field guides
-        </PageHero><div className="pills"><a href="/compare/ai-schematic-generators">Compare AI schematic generators</a></div>
+        </PageHero><SectionNav label="Blog resources"><a href="/blog/rss.xml">RSS feed</a><a href="/compare/ai-schematic-generators">Compare AI schematic generators</a></SectionNav>
       </div>
       <BlogFilter topics={posts.map((p) => p.topic)}>
         {posts.map((p, i) => (

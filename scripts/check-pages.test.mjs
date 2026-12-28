@@ -77,11 +77,13 @@ for (const adapter of [false, true]) {
         ]
           .map((key) => `<meta name="${key}" content="test">`)
           .join("") +
-        '<link rel="canonical" href="https://shipatoms.com/tools"><h1 class="page-hero">Tools</h1>';
+        '<link rel="canonical" href="https://shipatoms.com/tools"><nav aria-label="Breadcrumb"></nav><h1 class="page-hero">Tools</h1>';
       emit("tools.html", validHtml.replace("twitter:image", "missing"));
       assert.match(run().stderr, /missing twitter:image/);
       emit("tools.html", validHtml.replace("Tools | ShipAtoms", "Tools"));
       assert.match(run().stderr, /tools title: Tools/);
+      emit("tools.html", validHtml.replace("Breadcrumb", "Custom"));
+      assert.match(run().stderr, /shared Breadcrumb/);
       emit("tools.html", validHtml);
       const valid = run();
       assert.equal(valid.status, 0, valid.stderr);

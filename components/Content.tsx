@@ -1,3 +1,5 @@
+import { SectionNav, Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
+import { ActionLink } from "@/components/ShellKit";
 import { WearableMedia, WearableMark, WearableOwner } from "./WearableMedia";
 import { MediaCredit } from "@/components/MediaCredit";
 import { VoiceDetails } from "./VoiceDetails";
@@ -9,7 +11,6 @@ import { BuildPack } from "./BuildPack";
 import { BuildLogs } from "./BuildLogs";
 import { logs } from "@/lib/build-logs";
 import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
-import { Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
 import { packBoards } from "@/lib/buildPacks";
 import { Purchase } from "./Purchase";
 import { foreground, sceneFor } from "@/lib/sceneFor";
@@ -29,7 +30,7 @@ import { type Resource, checked } from "@/lib/resources";
 import { boards } from "@/lib/spec";
 import { index, base } from "@/lib";
 import { projects, projectCard, evidence, sitesList } from "@/lib/catalog";
-import { Badge } from "./Hero";
+
 import { Build, Contents, faqFor } from "./Build";
 import { Icon } from "./Icon";
 import { Avatar } from "./Avatar";
@@ -52,18 +53,13 @@ export function CollectionPage({ path, children }: { path: string; children: Rea
   );
 }
 
-export function Intro({ path, kind }: { path: string; kind?: string }) {
+export function Intro({ path }: { path: string }) {
   const page = index.get(path)!;
   const section = path.split("/")[1];
+  const parent = path.split("/").length > 2 ? index.get("/" + section) : undefined;
   return (
     <div className="intro">
-      {path === "/build-packs" || path === "/build-finder" || section === "build-logs" ? <Breadcrumb>{page.name}</Breadcrumb> : section === "trends" ? <Breadcrumb parent={["/trends", "Trends"]}>{page.name}</Breadcrumb> : section === "lessons" ? <Breadcrumb parent={path === "/lessons" ? undefined : ["/lessons", "Lessons"]}>{page.name}</Breadcrumb> : section === "tools" && path !== "/tools" ? <Breadcrumb parent={["/tools", "Tools"]}>{page.name}</Breadcrumb> : <a
-        className="eyebrow"
-        href={path.split("/").length > 2 ? "/" + section : "/"}
-      >
-        <Badge />
-        {kind || "ShipAtoms / " + section.replaceAll("-", " ")}
-      </a>}
+      <Breadcrumb parent={parent ? [parent.href, parent.name] : undefined}>{page.name}</Breadcrumb>
       <PageHero art={section === "directory" ? "featured-projects" : sceneFor(path)} summary={page.summary}>{page.name}</PageHero>
     </div>
   );
@@ -141,18 +137,9 @@ export function Article({ r }: { r: Resource }) {
     <article className={docs ? "reading" : "wrap reading"}>
       <Schema path={path} objects={schema} />
 
-      <Intro
-        path={path}
-        kind={
-          compare
-            ? "Compare / Quick answer"
-            : guide
-              ? "Guides / TL;DR"
-              : undefined
-        }
-      />
+      <Intro path={path} />
       {["gerbers", "cpl-pick-and-place", "erc-drc", "dfm-dfa", "layers", "prompt-to-pcb", "kicad-vs-altium-monkey", "pcb-fab-capabilities-matrix", "pcb-trace-width-current-chart"].includes(r.slug) && (
-        <a className="btn" href="/pcb-tools">Compare PCB viewers and converters</a>
+        <ActionLink href="/pcb-tools">Compare PCB viewers and converters</ActionLink>
       )}
       {tool && (
         <Contents
@@ -409,6 +396,7 @@ export function Project({ slug }: { slug: string }) {
   if (p.robotArt)
     return (
       <article className="wrap hardware-catalog">
+        <Breadcrumb parent={["/microduck", "Microduck"]}>{p.name}</Breadcrumb>
         <div className="bc-hero duckArt">
           <DetailIntro
             context={<small>Microduck ecosystem / {p.groups[1]}</small>}
@@ -419,11 +407,11 @@ export function Project({ slug }: { slug: string }) {
               {p.stars.toLocaleString("en-US")} stars · {p.license} license ·
               Dec 27, 2026
             </p>
-            <div className="pills">
+            <SectionNav label="Related resources">
               <a href={p.url}>{p.repo}</a>
               <a href="/microduck">Explore Microduck</a>
               {logs.some(l=>l.project===slug) && <a href="#build-logs">Build logs</a>}
-            </div>
+            </SectionNav>
           </DetailIntro>
           <img
             src={card.img}
@@ -553,9 +541,9 @@ export function Project({ slug }: { slug: string }) {
             ← {p.category}
           </a>}>
           {design && <p><strong>{design.status}</strong></p>}
-          <a className="btn primary" href={p.url}>
+          <ActionLink primary href={p.url}>
             <Icon kind="github" /> View on GitHub <Arrow />
-          </a>
+          </ActionLink>
           <div className="actions">
             {platform && (
               <>
@@ -604,12 +592,12 @@ export function Project({ slug }: { slug: string }) {
         {design.name === "Atrium" && <p><a href="https://localforge.in">Local Forge</a> · <a href="https://certification.oshwa.org/in000108.html">OSHWA IN000108</a> was certified on 14 November 2026 for openness only. Certification does not assess safety or quality.</p>}
         <p>{design.created && "Created " + design.created + " · "}{p.stars} GitHub stars on 27 Dec 2026.</p>
         <p>{design.name === "Torc" ? "Hardware uses CERN-OHL-S-2.0, firmware uses Apache-2.0 and documentation and images use CC BY 4.0." : "hardware/ and mechanical/ use CERN-OHL-S-2.0. Firmware and app" + (design.name === "LOOPØ" ? ", including sdk/ and protocol/," : "") + " use Apache-2.0. Documentation and images use CC BY-SA 4.0."}</p>
-        <div className="pills">{featured.filter(x=>x.slug!==slug).map(x=><a key={x.slug} href={"/projects/"+x.slug}>Compare {x.name}</a>)}<a href={wearablePath+"#learn"}>Follow the build path</a></div>
+        <SectionNav label="Related resources">{featured.filter(x=>x.slug!==slug).map(x=><a key={x.slug} href={"/projects/"+x.slug}>Compare {x.name}</a>)}<a href={wearablePath+"#learn"}>Follow the build path</a></SectionNav>
       </section>}
-      {slug === "heypcb--senswear-kicad" && <div className="pills"><a href={wearablePath+"#senswear"}>Original SensWear platform and SDKs</a><a href="https://github.com/Sens-Wear/hardware">Original Altium designs</a></div>}
+      {slug === "heypcb--senswear-kicad" && <SectionNav label="Related resources"><a href={wearablePath+"#senswear"}>Original SensWear platform and SDKs</a><a href="https://github.com/Sens-Wear/hardware">Original Altium designs</a></SectionNav>}
       {!design && wearables.some(x=>x.slug===slug) && <a href={wearablePath}>Compare open-source wearables</a>}
       {slug === "basedhardware--openglass" && (
-        <div className="pills">
+        <SectionNav label="Related resources">
           <a href="/projects/het-bhavsar--atrium">Atrium · temple sensor placement</a>
           <a href="/discoveries/mentra-community--mentraos">MentraOS · live captions</a>
           <a href="/discoveries/rayl15--openvision">OpenVision · phone processing</a>
@@ -619,7 +607,7 @@ export function Project({ slug }: { slug: string }) {
           <a href="/products/seeed-studio-xiao-esp32s3-sense">XIAO ESP32-S3 Sense</a>
           <a href="/products/seeed-studio-xiao-esp32s3">Compare the base XIAO ESP32-S3</a>
           <a href="https://github.com/OpenSQZ/OpenGlass">Separate OpenSQZ Glass project</a>
-        </div>
+        </SectionNav>
       )}
       {(slug === "basedhardware--omi" || slug === "het-bhavsar--atrium") && <a href="/projects/basedhardware--openglass">Study the original OpenGlass prototype</a>}
       <aside className="byline">
@@ -668,13 +656,13 @@ export function Project({ slug }: { slug: string }) {
       {compatible.length > 0 && (
         <section className="study">
           <SectionHeading>Hardware for this repository</SectionHeading>
-          <div className="pills">
+          <SectionNav label="Related resources">
             {compatible.map((b) => (
               <a key={b.slug} href={productPath(b)}>
                 {b.brand} {b.name}
               </a>
             ))}
-          </div>
+          </SectionNav>
           <a href="/software">Browse software and firmware</a>
         </section>
       )}

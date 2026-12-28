@@ -1,4 +1,4 @@
-import { PageHero, SectionNav } from "@/components/PageKit";
+import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { pageInfo } from "@/lib";
 import { projects } from "@/lib/catalog";
 import { sources } from "@/lib/source";
@@ -36,10 +36,7 @@ export default function Page() {
           },
         ]}
       />
-      <div className="eyebrow">
-        <a href="/products">Products</a> · <a href="/software">Software</a> ·{" "}
-        <a href="/platforms">Platforms</a> / Build planner
-      </div>
+      <Breadcrumb>Build planner</Breadcrumb>
       <PageHero
         art="manufacturing"
         summary={
@@ -56,7 +53,7 @@ export default function Page() {
       >
         Plan a hardware build
       </PageHero>
-      <SectionNav label="Project discovery"><a href="/build-finder">Find builds for hardware you own</a><a href="/blueprint">Idea-to-Hardware Blueprint</a></SectionNav>
+      <SectionNav label="Project discovery"><a href="/products">Products</a><a href="/software">Software</a><a href="/platforms">Platforms</a><a href="/build-finder">Find builds for hardware you own</a><a href="/blueprint">Idea-to-Hardware Blueprint</a></SectionNav>
       <Planner options={options} />
     </div>
   );

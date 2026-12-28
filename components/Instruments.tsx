@@ -1,4 +1,5 @@
 "use client";
+import { ChoiceStrip, ActionButton } from "@/components/ShellKit";
 import { SearchField } from "./PageKit";
 import { Logo } from "@/components/Logo";
 import { Arrow } from "@/components/Arrow";
@@ -17,8 +18,7 @@ export function Copy({
   const [done, set] = useState("");
   return (
     <>
-      <button
-        className="btn"
+      <ActionButton
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(text);
@@ -31,7 +31,7 @@ export function Copy({
         }}
       >
         {done || label}
-      </button>
+      </ActionButton>
       {done === "Select below" && (
         <textarea
           aria-label={label}
@@ -45,25 +45,6 @@ export function Copy({
 }
 export function eventHit(name: string) {
   window.dispatchEvent(new CustomEvent("shipatoms", { detail: name }));
-}
-function Seg({
-  items,
-  value,
-  onChange,
-}: {
-  items: string[];
-  value: number;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <div className="seg">
-      {items.map((x, i) => (
-        <button key={x} aria-pressed={i === value} onClick={() => onChange(i)}>
-          {x}
-        </button>
-      ))}
-    </div>
-  );
 }
 function Insert() {
   const [a, choose] = useState(2),
@@ -86,13 +67,13 @@ function Insert() {
       <div className="instrument calculator">
         <div className="inputs">
           <h2>Insert size</h2>
-          <Seg
+          <ChoiceStrip label="Insert size"
             items={insertRows.map((r) => r[0])}
             value={a}
             onChange={choose}
           />
           <h2>Print process</h2>
-          <Seg
+          <ChoiceStrip label="Print process"
             items={processes.map((r) => r[0])}
             value={b}
             onChange={(i) => {
@@ -244,7 +225,7 @@ function Pinout() {
     <div className="instrument">
       <div>
         <h2>Choose a board</h2>
-        <Seg
+        <ChoiceStrip label="Board"
           items={["ESP32", "ESP32-S3", "ESP32-C3"]}
           value={i}
           onChange={(k) => {

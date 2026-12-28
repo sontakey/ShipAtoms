@@ -156,7 +156,6 @@ dialog .scene-capture {
     .feature,
     .pf-grid > a,
     .learn-cta,
-    .pills a,
     .btn,
     header nav a,
     header button,
@@ -175,7 +174,6 @@ dialog .scene-capture {
   :is(
     button:enabled,
     .btn,
-    .pills a,
     .uCard,
     .bc-link,
     .card,
@@ -197,7 +195,6 @@ dialog .scene-capture {
       translate: 0 -2px;
     }
     :is(
-      .pills a,
       .btn,
       .dropdown a,
       .seg button,

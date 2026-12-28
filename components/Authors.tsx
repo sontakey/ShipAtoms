@@ -79,8 +79,10 @@ export function Authors({ slug }: { slug?: string }) {
                 </a>
               </div>
               <small>
-                {a.public_repos != null && a.public_repos + " public repositories · "}
-                {a.followers != null && a.followers.toLocaleString("en-US") + " followers"}
+                {a.public_repos != null &&
+                  a.public_repos + " public repositories · "}
+                {a.followers != null &&
+                  a.followers.toLocaleString("en-US") + " followers"}
               </small>
             </div>
           }
@@ -168,24 +170,41 @@ export function Authors({ slug }: { slug?: string }) {
       <AuthorMap nodes={nodes} />
       <section id="directory">
         <SectionHeading meta={authors.length}>All authors</SectionHeading>
-        <div className="registry">
-          {authors.map((a) => (
-            <div key={a.slug}>
-              <a href={a.href} className="author-link">
-                <span aria-hidden="true">{Array.from(a.name)[0]}</span>
+        {Array.from({ length: Math.ceil(authors.length / 24) }, (_, i) => {
+          const group = authors.slice(i * 24, (i + 1) * 24);
+          return (
+            <details
+              key={group[0].slug}
+              className="directory-batch"
+              open={i === 0}
+            >
+              <summary>
+                Authors {i * 24 + 1}–{i * 24 + group.length}{" "}
                 <span>
-                  <strong>{a.name}</strong>@{a.login}
+                  @{group[0].login} – @{group[group.length - 1].login}
                 </span>
-              </a>
-              <p>{a.bio || a.summary}</p>
-              {a.works.map((p) => (
-                <a href={"/projects/" + p.slug} key={p.slug}>
-                  {p.name}
-                </a>
-              ))}
-            </div>
-          ))}
-        </div>
+              </summary>
+              <div className="registry">
+                {group.map((a) => (
+                  <div key={a.slug}>
+                    <a href={a.href} className="author-link">
+                      <span aria-hidden="true">{Array.from(a.name)[0]}</span>
+                      <span>
+                        <strong>{a.name}</strong>@{a.login}
+                      </span>
+                    </a>
+                    <p>{a.bio || a.summary}</p>
+                    {a.works.map((p) => (
+                      <a href={"/projects/" + p.slug} key={p.slug}>
+                        {p.name}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </details>
+          );
+        })}
       </section>
     </article>
   );

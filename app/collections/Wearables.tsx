@@ -1,4 +1,6 @@
 "use client";
+import { SectionNav, SearchField } from "@/components/PageKit";
+import { ActionLink } from "@/components/ShellKit";
 import { CollectionNav } from "@/components/CollectionNav";
 import { useBrowseState } from "@/components/useBrowseState";
 import { useState } from "react";
@@ -9,7 +11,6 @@ import {
   FilterSelect,
   NoMatches,
 } from "@/components/Filters";
-import { SearchField } from "@/components/PageKit";
 import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
 import { WearableMark,WearableMedia,WearableOwner } from "@/components/WearableMedia";
 import { Copy } from "@/components/Copy";
@@ -232,7 +233,7 @@ export default function Wearables() {
                     ]}
                   />
                 </details>
-                <div className="pills">
+                <SectionNav label="Design references">
                   {w.name.startsWith("SensWear") && (
                     <a href="#senswear">Original platform</a>
                   )}
@@ -247,7 +248,7 @@ export default function Wearables() {
                   {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
                   <a href={w.repo}>GitHub</a>
                   {w.extra && <a href={w.extra}>More evidence</a>}
-                </div>
+                </SectionNav>
               </div>
             </Panel>
           );
@@ -282,15 +283,14 @@ export default function Wearables() {
             onSelect={choose}
           />
           <Copy label="Copy agent prompt" value={prompt} />
-          <a
-            className="btn"
+          <ActionLink
             download={design.slug + "-prompt.md"}
             href={
               "data:text/markdown;charset=utf-8," + encodeURIComponent(prompt)
             }
           >
             Download prompt
-          </a>
+          </ActionLink>
           <a href={"/projects/" + design.slug + "#build-pack"}>
             Get the {choice} build pack
           </a>
@@ -318,7 +318,7 @@ export default function Wearables() {
           with a MAX30208 temperature reading. Verify units and timestamps
           before plotting either signal.
         </p>
-        <div className="pills">
+        <SectionNav label="SensWear platform">
           <a href="https://sens-wear.com/">Platform overview</a>
           <a href="https://github.com/Sens-Wear">Sensera on GitHub</a>
           <a href="https://certification.oshwa.org/fi000005.html">
@@ -327,7 +327,7 @@ export default function Wearables() {
           <a href="/projects/heypcb--senswear-kicad">
             Study the KiCad conversion
           </a>
-        </div>
+        </SectionNav>
         <p>
           MIT repositories cover the original Altium hardware, Zephyr firmware,
           apps and SDKs. The{" "}
@@ -338,7 +338,7 @@ export default function Wearables() {
           remain unverified. The separate KiCad conversion covers layouts only
           and has not been fabricated.
         </p>
-        <div className="pills">
+        <SectionNav label="SensWear repositories">
           {[
             "hardware",
             "firmware",
@@ -352,7 +352,7 @@ export default function Wearables() {
               {repo}
             </a>
           ))}
-        </div>
+        </SectionNav>
       </Panel>
     </div>
   );

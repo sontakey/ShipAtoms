@@ -1,10 +1,10 @@
+import { Breadcrumb, PageHero } from "@/components/PageKit";
 import {
   CardGrid,
   Specs,
   Panel,
   SectionHeading,
 } from "@/components/LibraryKit";
-import { PageHero } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
 import { fields, files, rows, verified } from "@/lib/public-catalog";
 import { projects } from "@/lib/catalog";
@@ -33,8 +33,8 @@ export default function Data() {
           },
         ]}
       />
-      <small>Catalog snapshot / {verified}</small>
-      <PageHero
+      <Breadcrumb>Data</Breadcrumb>
+      <PageHero details={<small>Catalog snapshot / {verified}</small>}
         art="devices-alt"
         summary={
           <>

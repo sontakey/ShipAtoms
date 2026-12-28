@@ -8,6 +8,7 @@ import "./newsletter.css";
 import "./page-kit.css";
 import "./library.css";
 import "./browse.css";
+import "./shell.css";
 import localFont from "next/font/local";
 const plex = localFont({
   src: [
@@ -113,7 +114,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body className={switzer.className + " " + plex.variable}>
         <Navigation />
         <Events />
-        <main>{children}<div className="wrap nl-tail"><Subscribe source="content" /></div></main>
+        <main id="main-content" tabIndex={-1}>{children}<div className="wrap nl-tail"><Subscribe source="content" /></div></main>
         <Footer />
       </body>
     </html>

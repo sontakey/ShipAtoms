@@ -1,4 +1,5 @@
 "use client";
+import { HardwareThumb } from "@/components/ShellKit";
 import { MediaCredit } from "./MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
 import { SearchField } from "./PageKit";
@@ -105,14 +106,7 @@ export function Command() {
               href={url}
             >
               {cardMedia(url) && (
-                <img
-                  className="hardware-thumb"
-                  src={cardMedia(url)}
-                  loading="lazy"
-                  width="52"
-                  height="38"
-                  alt=""
-                />
+                <HardwareThumb src={cardMedia(url)} />
               )}
               <span>
                 {title}

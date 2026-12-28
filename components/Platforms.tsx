@@ -1,3 +1,4 @@
+import { HardwareThumb } from "@/components/ShellKit";
 import { Purchase } from "@/components/Purchase";
 import {
   Specs,
@@ -77,7 +78,7 @@ function boardLink(name: string) {
   const p = platforms.find((x) => x.boards.some(([n]) => n === name))!;
   const board = devices.find(d => d.platformSlug === p.slug && d.name === name)!;
   return <a href={"/platforms/" + p.slug + "#" + boardId(name)}>
-    <img className="hardware-thumb" width="76" height="52" loading="lazy" src={board.image.path} alt=""/>{name}</a>;
+    <HardwareThumb src={board.image.path} wide />{name}</a>;
 }
 function catalog(item: Platform) {
   return projects.filter((p) => platformsFor(p).includes(item));
@@ -156,13 +157,13 @@ function BoardGuide({ item }: { item: Platform }) {
       <section id="boards">
         <SectionHeading>Choosing a {item.name} board</SectionHeading>
         <p>{guide.choice}</p>
-        <div className="pills">
+        <SectionNav label="Related resources">
           {item.boards.map(([name]) => (
             <a key={name} href={"#" + boardId(name)}>
               {name}
             </a>
           ))}
-        </div>
+        </SectionNav>
         <div className="pf-grid">
           {item.boards.map(([name, , url]) => {
             const device = devices.find(
@@ -362,7 +363,7 @@ export function Platforms({ slug }: { slug?: string }) {
             specific model, repository revision and license before adapting an
             example. Each project lists its own requirements.
           </p>
-          <div className="pills">
+          <SectionNav label="Related resources">
             <a
               href={
                 "/directory?platform=" +
@@ -372,17 +373,17 @@ export function Platforms({ slug }: { slug?: string }) {
             >
               Filter {item.name} projects in the directory
             </a>
-          </div>
+          </SectionNav>
           <Cards items={works.map(projectCard)} />
           <Purchase boards={devices.filter(p => p.platformSlug === item.slug)} />
         </>
       ) : (
         <Compare />
       )}
-      <div className="pills">
+      <SectionNav label="Related resources">
         <a href="/esp32-projects">ESP32 projects</a>
         <a href="/esp32-build-planner">ESP32 build planner</a>
-      </div>
+      </SectionNav>
     </div>
   );
 }

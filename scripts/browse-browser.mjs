@@ -47,6 +47,8 @@ import { mkdirSync } from "node:fs";
         await page.mouse.move(1, 1);
         await shot("initial");
         const rail = page.locator(".section-nav");
+        assert.equal(await rail.locator("div").first().evaluate(el => el.scrollLeft), 0);
+        assert(await rail.getByLabel("Previous links").isHidden());
         for (const slug of ["stackchan", "microduck"]) {
           const link = rail.locator('a[href="/collections/' + slug + '"]');
           assert(
@@ -103,6 +105,14 @@ import { mkdirSync } from "node:fs";
           "az",
         );
         await page.getByText("Clear all", { exact: true }).click();
+        await input.fill("ESP32-S3");
+        await shot("search");
+        if (width === 320) {
+          const field = await input.boundingBox();
+          const clear = await page.getByLabel("Clear search", { exact: true }).boundingBox();
+          assert(field.width >= 145 && clear.x + clear.width <= field.x + field.width - 4);
+          assert(await page.locator(".browse-tools .browse-search > svg").isHidden());
+        }
         await input.fill("zzzznomatch");
         await page.locator(".no-matches").waitFor();
         await page.getByLabel("Clear search", { exact: true }).click();

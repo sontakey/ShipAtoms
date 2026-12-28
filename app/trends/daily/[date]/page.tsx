@@ -68,7 +68,7 @@ export default async function Edition({ params }: Props) {
                   <strong>Try this</strong>
                   <p>{i.hack}</p>
                 </div>
-                <div className="pills">
+                <SectionNav label="Project links">
                   {i.project && (
                     <a href={"/projects/" + i.project}>Project guide</a>
                   )}
@@ -79,7 +79,7 @@ export default async function Edition({ params }: Props) {
                   {"guide" in i && typeof i.guide === "string" && (
                     <a href={i.guide}>Developer guide</a>
                   )}
-                </div>
+                </SectionNav>
                 <details>
                   <summary>
                     Evidence · {i.score} points

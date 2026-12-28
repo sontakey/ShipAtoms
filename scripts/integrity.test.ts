@@ -138,3 +138,12 @@ test("new directories must use the shared browsing controls", () => {
   for (const part of ["SearchField", "FilterSelect", "FilterBar"])
     assert.ok(errors.some((e:string) => e.includes(path) && e.includes(part)));
 });
+
+test("page shell markup stays in its shared component", () => {
+  const path = "app/example/page.tsx";
+  const errors = verify(registry, {
+    [path]: '<header/><nav aria-label="Breadcrumb"/><a className="btn primary"/><a className="card"/><div className="resource-grid"/><footer/>',
+  });
+  for (const owner of ["Navigation", "Footer", "PageKit", "ShellKit", "Cards", "LibraryKit"])
+    assert.ok(errors.some((e: string) => e.includes(path) && e.includes(owner)));
+});

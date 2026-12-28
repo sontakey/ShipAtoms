@@ -1,6 +1,6 @@
+import { SectionNav, ShelfHeading } from "@/components/PageKit";
 import { readableDay } from "@/lib/daily";
 import editions from "@/data/daily/editions.json";
-import { ShelfHeading } from "./PageKit";
 import { DailyCover } from "./DailyCover";
 export function DailyTeaser() {
   const { date, items } = editions[0];
@@ -31,10 +31,10 @@ export function DailyLinks({ path }: { path: string }) {
   return appearances.length ? (
     <section>
       <h2>Featured in Daily five</h2>
-      <div className="pills">
+      <SectionNav label="Daily five editions">
         {appearances.slice(0, 5)}
         <a href="/trends/daily">All editions</a>
-      </div>
+      </SectionNav>
     </section>
   ) : null;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ShellKit";
 import { Arrow } from "@/components/Arrow";
 import { useState } from "react";
 import { current } from "@/lib/spec";
@@ -77,9 +78,9 @@ export function Chart({
             ))}
           </select>
         </label>
-        <button className="btn" onClick={() => window.print()}>
+        <ActionButton onClick={() => window.print()}>
           Print <Arrow />
-        </button>
+        </ActionButton>
       </div>
       {trace && <TraceWidth />}
       {rows.map((r) => (

@@ -76,7 +76,7 @@
   cursor: pointer;
   font-weight: 600;
 }
-.grid .body > :global(.pills) {
+.grid .body > :global(.section-nav) {
   margin: 0;
   align-content: start;
 }

@@ -1,6 +1,7 @@
+import { Breadcrumb, DetailIntro } from "@/components/PageKit";
+import { ActionLink } from "@/components/ShellKit";
 import ShareBar from "@/components/ShareBar";
 import { SectionHeading } from "@/components/LibraryKit";
-import { DetailIntro } from "@/components/PageKit";
 import { Scene } from "@/components/Scene";
 import { Connections } from "@/components/Connections";
 import { Photo } from "@/components/Photo";
@@ -233,9 +234,7 @@ export default async function Page({ params }: Props) {
             title={p.title}
             summary={p.intro}
             context={
-              <div className="eyebrow">
-                <a href="/blog">Field notes</a> / {p.topic}
-              </div>
+              <Breadcrumb parent={["/blog", "Blog"]}>{p.topic}</Breadcrumb>
             }
           >
             <div className="journal-byline">
@@ -308,13 +307,13 @@ export default async function Page({ params }: Props) {
                 .
               </p>
             )}
-            <a
-              className="btn primary"
+            <ActionLink
+              primary
               href={p.cta}
               data-blog-event="blog_cta_click"
             >
               {p.label} <Arrow />
-            </a>
+            </ActionLink>
             <Subscribe
               topic={
                 (

@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { Scene } from "./Scene";
 import { ready, local } from "@/lib/newsletter/transport.mjs";
 import { Arrow } from "./Arrow";
@@ -27,9 +28,9 @@ export default function Subscribe({
           )}
           <p>Email signups aren’t open yet.</p>
         </div>
-        <a className="btn" href="/guides">
+        <ActionLink href="/guides">
           Read the guides <Arrow />
-        </a>
+        </ActionLink>
       </aside>
     );
   return (

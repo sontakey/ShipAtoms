@@ -73,7 +73,7 @@ main .browse-search input::-webkit-search-cancel-button {
 }
 main .browse-search button {
   position: absolute;
-  right: 0;
+  right: 4px;
   top: 0;
   background: none;
   border: 0;
@@ -413,7 +413,7 @@ main .browse-search input {
   padding-inline: 34px 6px;
 }
 main .browse-search:has(button) input {
-  padding-right: 32px;
+  padding-right: 40px;
 }
 .browse-sort > span {
   display: none;
@@ -553,9 +553,7 @@ main .facet .facet-more {
   main .browse .browse-trigger {
     padding-inline: 8px;
   }
-  main .section-nav > button:first-child:disabled {
-    display: none;
-  }
+
 }
 @media (max-width: 360px) {
   main .browse-trigger svg {
@@ -741,4 +739,14 @@ main .browse:has(.browse-summary details[open]) {
     flex: none;
     min-width: 220px;
   }
+}
+
+main .section-nav > button:first-child:disabled { display: none; }
+@media (max-width: 420px) {
+  main .browse-search:has(button) > svg { display: none; }
+  main .browse-search:has(button) input { padding-inline: 9px 39px; }
+  main .browse-sort > svg { display: none; }
+}
+@media (max-width: 420px) {
+  main .browse-sort { width: 48px; }
 }

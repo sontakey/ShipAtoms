@@ -1,3 +1,4 @@
+import { SectionNav } from "@/components/PageKit";
 import { BuildLogs } from "./BuildLogs";
 import { logs } from "@/lib/build-logs";
 import { SectionHeading, CardGrid, Questions } from "@/components/LibraryKit";
@@ -11,14 +12,14 @@ import { index } from "@/lib";
 type Project = (typeof projects)[number];
 export function Contents({ items }: { items: string[][] }) {
   return (
-    <nav className="contents" aria-label="Table of contents">
+    <SectionNav label="Table of contents">
       {items.map(([id, label], i) => (
         <a href={"#" + id} key={id}>
-          <span>{String(i + 1).padStart(2, "0")}</span>
+          <span>{String(i + 1).padStart(2, "0")}</span>{" "}
           {label}
         </a>
       ))}
-    </nav>
+    </SectionNav>
   );
 }
 export function Connections({
@@ -351,7 +352,7 @@ export function Build({ p }: { p: Project }) {
           <SectionHeading>Software setup</SectionHeading>
           <p>{repo.usage}</p>
           {repo.compatibilityNote && <p>{repo.compatibilityNote}</p>}
-          <div className="pills">
+          <SectionNav label="Related resources">
             <a href={repo.url + "#readme"}>Upstream README</a>
             {sdkByProject[p.slug] && (
               <a href={"/software/" + sdkByProject[p.slug]}>
@@ -364,7 +365,7 @@ export function Build({ p }: { p: Project }) {
                 {board.name}
               </a>
             ))}
-          </div>
+          </SectionNav>
         </section>
       )}
       <section id="files">

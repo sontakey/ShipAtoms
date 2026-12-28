@@ -1,5 +1,5 @@
+import { Breadcrumb, PageHero } from "@/components/PageKit";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
-import { PageHero } from "@/components/PageKit";
 import { products } from "@/lib/bench";
 import { exhibits } from "@/lib/showcases";
 import { Schema } from "@/components/Schema";
@@ -17,7 +17,7 @@ export default function Collections() {
     <>
       <Schema path={"/collections"} />
       <div className="wrap unified illustrated">
-        <a href="/catalog">Unified catalog</a>
+        <Breadcrumb parent={["/catalog", "Catalog"]}>Collections</Breadcrumb>
         <PageHero
           kinetic="lattice"
           art="featured-hero"

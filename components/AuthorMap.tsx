@@ -1,4 +1,5 @@
 "use client";
+import { ActionLink } from "@/components/ShellKit";
 import { useBrowseState } from "./useBrowseState";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
@@ -466,9 +467,9 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
                   </a>
                 )}
               </div>
-              <a className="btn primary" href={"/authors/" + active.id}>
+              <ActionLink primary href={"/authors/" + active.id}>
                 Open author profile
-              </a>
+              </ActionLink>
               <h3>Projects</h3>
               {active.works.map((w) => (
                 <a key={w.slug} href={"/projects/" + w.slug}>

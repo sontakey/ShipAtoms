@@ -1,3 +1,4 @@
+import { Breadcrumb, SectionNav } from "@/components/PageKit";
 import { Purchase } from "@/components/Purchase";
 import { BuildPack } from "@/components/BuildPack";
 import { SectionHeading } from "@/components/LibraryKit";
@@ -180,6 +181,7 @@ export default function Page() {
           },
         ]}
       />
+      <Breadcrumb>Microduck</Breadcrumb>
       <Hero />
       <a href="/build-finder?device=pollen-robotics-microduck">Find Microduck projects and software</a>
       <a href="/lessons/microduck">Inspect all 14 joints and program a gait</a>
@@ -189,7 +191,7 @@ export default function Page() {
         <a href="/models/microduck/ATTRIBUTION.txt">Apache-2.0</a>. These poses
         illustrate joint motion. Use the simulator to test balance.
       </p>
-      <nav className="mdLinks">
+      <SectionNav label="Microduck guide">
         <a href="/physical-ai">Physical AI</a>
         {[
           ["hardware", "Getting started"],
@@ -204,7 +206,7 @@ export default function Page() {
           </a>
         ))}
         <a href="/collections/microduck">Microduck collection</a>
-      </nav>
+      </SectionNav>
       <section id="hardware">
         {banner("specs", "01 / Getting started", "Your first experiment")}
         <p>

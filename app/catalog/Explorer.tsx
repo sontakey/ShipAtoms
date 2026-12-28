@@ -1,9 +1,9 @@
 "use client";
+import { Breadcrumb, PageHero, SearchField } from "@/components/PageKit";
 import Atlas from "./Atlas";
 import { CollectionNav } from "@/components/CollectionNav";
 import { MediaCredit } from "@/components/MediaCredit";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
-import { PageHero, SearchField } from "@/components/PageKit";
 import { illustrationFor, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { exhibitIndex } from "@/lib/showcases";
@@ -66,7 +66,8 @@ export default function Explorer({
   let illustration = 0;
   return (
     <div className={embedded ? "unified" : "wrap unified"}>
-      {!embedded && (
+      {!embedded && (<>
+        <Breadcrumb parent={collection ? ["/collections", "Collections"] : undefined}>{collection?.name ?? "Catalog"}</Breadcrumb>
         <PageHero
           art="featured-collections"
           summary={
@@ -75,7 +76,7 @@ export default function Explorer({
           }
         >
           {collection?.name ?? "Unified catalog"}
-        </PageHero>
+        </PageHero></>
       )}
       <CollectionNav current={collection?.slug} label="Catalog destinations">
         <a href="/catalog#atlas">Project map</a>

@@ -112,13 +112,6 @@ main .no-matches .scene-backdrop {
 main .library-panel:has(> .scene) {
   padding-right: clamp(22px, 6vw, 84px);
 }
-main .library-panel .pills {
-  gap: 6px;
-}
-main .library-panel .pills a {
-  overflow-wrap: anywhere;
-  max-width: 100%;
-}
 main .agentbar {
   margin-top: 18px;
   background: var(--tint);
@@ -449,21 +442,6 @@ main .reading-next {
 }
 
 /* Navigation and compact links use the same rhythm as the larger destinations. */
-.map-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 24px 0 36px;
-}
-.map-jump a {
-  padding: 10px 14px;
-  font: 500 13px/1.55 var(--mono);
-  text-transform: capitalize;
-  color: var(--green);
-  border-radius: 8px;
-  background: var(--tint);
-  border: 1px solid var(--surface-edge);
-}
 .map section {
   scroll-margin-top: 90px;
 }

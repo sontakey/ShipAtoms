@@ -1,5 +1,5 @@
+import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { CardGrid } from "@/components/LibraryKit";
-import { PageHero, SectionNav } from "@/components/PageKit";
 import { sceneFor } from "@/lib/sceneFor";
 import { Schema } from "./Schema";
 import { pages, index, base } from "@/lib";
@@ -26,6 +26,7 @@ export function Hub({
         ]}
       />
       <div className="hubIntro">
+        <Breadcrumb>{p.name}</Breadcrumb>
         <PageHero
           art={path === "/trends" ? "trends" : sceneFor(path)}
           summary={p.summary}

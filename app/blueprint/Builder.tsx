@@ -1,4 +1,5 @@
 "use client";
+import { ResourcePhoto } from "@/components/ShellKit";
 import { cardMedia } from "@/lib/cardMedia";
 import { useEffect, useState } from "react";
 import { FilterBar, FilterSelect } from "@/components/Filters";
@@ -178,7 +179,7 @@ export default function Builder({ plans }: { plans: Plan[] }) {
         >
           <p>
             <a className="plan-board" href={p.href}>
-              <img className="resource-photo" src={cardMedia(p.href)} width="320" height="160" loading="lazy" alt="" />
+              <ResourcePhoto src={cardMedia(p.href)} />
               {p.board.replace(/-(?=\d+\.\d+$)/, "‑")}
             </a>
             <span className="plan-specs">{p.specs}</span>

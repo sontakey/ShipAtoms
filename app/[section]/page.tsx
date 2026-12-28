@@ -1,3 +1,4 @@
+import { HardwareThumb } from "@/components/ShellKit";
 import { cardMedia } from "@/lib/cardMedia";
 import { LogIndex } from "@/components/BuildLogs";
 import { SectionHeading, LearningCTA, Panel } from "@/components/LibraryKit";
@@ -39,13 +40,13 @@ function SiteMap() {
   const sections = Object.keys(groups).filter((key) => key !== "site-map");
   return (
     <>
-      <nav className="map-jump" aria-label="Jump to section">
+      <SectionNav label="Jump to section">
         {sections.map((key) => (
           <a key={key} href={"#" + key}>
             {key.replaceAll("-", " ")}
           </a>
         ))}
-      </nav>
+      </SectionNav>
       <div className="map">
         {sections.map((key) => (
           <section id={key} key={key}>
@@ -55,7 +56,7 @@ function SiteMap() {
             {(groups[key === "projects" ? "site-map" : key] || []).map(
               (page) => (
                 <a key={page.href} href={page.href}>
-                  {cardMedia(page.href) && <img className="hardware-thumb" src={cardMedia(page.href)} width="52" height="38" loading="lazy" alt="" />}
+                  {cardMedia(page.href) && <HardwareThumb src={cardMedia(page.href)} />}
                   {page.name} <Arrow />
                 </a>
               ),
@@ -206,8 +207,8 @@ export default async function Page({ params }: Props) {
         )}
         {items ? (
           <>
-            <Spotlight items={items} />
             <Finder items={items} priorityRow={s !== "vibe-manufacturing"} />
+            <Spotlight items={items} />
           </>
         ) : s === "tools" ? (
           <Features tools priorityRow />

@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { Panel, SectionHeading, CardGrid } from "@/components/LibraryKit";
 import { pageInfo } from "@/lib";
@@ -75,13 +76,12 @@ export default function Sponsors() {
           We arrange placements individually. Tell Sameer what readers could
           build, where to find the documentation and when you’d like to publish.
         </p>
-        <a
-          className="btn"
+        <ActionLink
           data-inquiry="sponsorship"
           href="mailto:sontakey@gmail.com?subject=ShipAtoms%20sponsorship"
         >
           Email Sameer about sponsorship
-        </a>
+        </ActionLink>
       </Panel>
     </article>
   );

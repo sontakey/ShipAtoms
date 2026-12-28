@@ -1,4 +1,5 @@
 "use client";
+import { ResourcePhoto, ActionLink, ActionButton } from "@/components/ShellKit";
 import { CollectionNav } from "@/components/CollectionNav";
 import { MediaCredit } from "@/components/MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
@@ -181,14 +182,7 @@ export default function Voice() {
               title={<a href={x.href}>{x.name}</a>}
             >
               {cardMedia(x.href) && (
-                <img
-                  className="resource-photo"
-                  width="320"
-                  height="160"
-                  src={cardMedia(x.href)}
-                  loading="lazy"
-                  alt=""
-                />
+                <ResourcePhoto src={cardMedia(x.href)} />
               )}
               <MediaCredit href={x.href} src={cardMedia(x.href)} />
               <small>
@@ -203,18 +197,18 @@ export default function Voice() {
                 {[...new Set(x.devices.map(deviceName))].join(", ")}
               </small>
               <p>
-                <a className="btn primary" href={x.href}>
+                <ActionLink primary href={x.href}>
                   Explore project
-                </a>
+                </ActionLink>
               </p>
             </Panel>
           ))}
         </div>
         {!rows.length && <NoMatches reset={() => change(empty)} />}
         {limit < rows.length && (
-          <button className="btn primary" onClick={() => more(limit + 18)}>
+          <ActionButton primary onClick={() => more(limit + 18)}>
             Show more projects
-          </button>
+          </ActionButton>
         )}
       </div>
       <div className={voice.learn}>

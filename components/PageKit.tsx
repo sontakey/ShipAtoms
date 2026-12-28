@@ -8,6 +8,7 @@ import { Arrow } from "./Arrow";
 type Content = { children: ReactNode };
 
 export function PageHero({
+  image,
   kinetic,
   art,
   children,
@@ -17,6 +18,7 @@ export function PageHero({
 }: Content & {
   art: string;
   summary?: ReactNode;
+  image?: string;
   kinetic?: "lattice" | "orbit";
   portrait?: ReactNode;
   details?: ReactNode;
@@ -35,6 +37,7 @@ export function PageHero({
         {summary && <p>{summary}</p>}
         {details}
       </div>
+      {image && <img className="hero-product" alt="" src={image} width="320" height="220" />}
       {kinetic && <Kinetic kind={kinetic} />}
     </div>
   );

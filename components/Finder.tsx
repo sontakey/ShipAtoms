@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ShellKit";
 import { useBrowseState } from "@/components/useBrowseState";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
@@ -139,9 +140,9 @@ export default function Finder({
       {!list.length && <NoMatches reset={resetFilters} />}
       <Cards items={list.slice(0, n)} priorityRow={priorityRow} />
       {n < list.length && (
-        <button className="btn mt-8" onClick={() => more(n + 24)}>
+        <ActionButton className="mt-8" onClick={() => more(n + 24)}>
           Show more ↓
-        </button>
+        </ActionButton>
       )}
     </>
   );

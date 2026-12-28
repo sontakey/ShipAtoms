@@ -16,6 +16,17 @@ export function browseErrors(path, source) {
   )
     return [];
   const problems = [];
+  const shared = [
+    ["Navigation", /<header\b/],
+    ["Footer", /<footer\b/],
+    ["PageKit", /aria-label=["']Breadcrumb["']|className=["'](?:trail|hero-identity|scene scene-banner page-hero)["']/],
+    ["LibraryKit", /className=["'](?:resource-link|resource-grid|library-panel)["']/],
+    ["Cards", /className=["']card["']/],
+    ["ShellKit", /className=["'](?:btn|seg|resource-photo|hardware-thumb)(?:\s|["'])/],
+  ];
+  for (const [owner, pattern] of shared)
+    if (path !== `components/${owner}.tsx` && pattern.test(source))
+      problems.push(`use ${owner} for shared page UI`);
   if (
     path !== "components/PageKit.tsx" &&
     /<input\b[^>]*\b(?:type\s*=\s*\{?\s*["']search["']|placeholder\s*=\s*["']Search\b)/i.test(
@@ -26,7 +37,7 @@ export function browseErrors(path, source) {
   if ((source.match(/<select\b/g) || []).length > (instruments.get(path) || 0))
     problems.push("use FilterSelect");
   if (
-    /<button\b[^>]*>\s*(?:Clear all|Reset filters|Filters\s*[+{])|>\s*No matches\s*<|\{[\w.]+\.length\}\s+results\b|className=["'](?:filter-bar|uLinks|uToggle|uBar|section-nav)["']/.test(
+    /<button\b[^>]*>\s*(?:Clear all|Reset filters|Filters\s*[+{])|>\s*No matches\s*<|\{[\w.]+\.length\}\s+results\b|className=["'](?:filter-bar|uLinks|uToggle|uBar|pills|map-jump|section-nav)["']/.test(
       source,
     ) &&
     path !== "components/PageKit.tsx"

@@ -1,3 +1,4 @@
+import { SectionNav } from "@/components/PageKit";
 import { deviceName } from "@/lib/voiceFilters";
 import { voiceBySlug, voicePath } from "@/lib/voice";
 import { Panel } from "./LibraryKit";
@@ -19,7 +20,7 @@ export function VoiceDetails({ slug }: { slug: string }) {
         {v.devices.map(deviceName).join(", ")} · {v.license}
         {v.archived ? " · Archived" : ""}
       </p>
-      <div className="pills">
+      <SectionNav label="Related resources">
         <a href={voicePath}>Compare AI voice assistants</a>
         {slug === "raullenchai--esp32-thinks" && (
           <a href="/projects/meta--muse-gadget-sdk">
@@ -45,7 +46,7 @@ export function VoiceDetails({ slug }: { slug: string }) {
             </a>
           ))}
         <a href="/collections/stackchan">StackChan robots</a>
-      </div>
+      </SectionNav>
     </Panel>
   );
 }

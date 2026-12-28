@@ -1,3 +1,4 @@
+import { ActionLink, HardwareThumb } from "@/components/ShellKit";
 import { cardMedia } from "@/lib/cardMedia";
 import { SectionNav } from "./PageKit";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
@@ -36,9 +37,9 @@ export function Connections({ href }: { href: string }) {
           <a href="/physical-ai">Physical AI build guide</a>
         )}
         {x.topic.includes("pcb") && (
-          <a className="btn" href="/pcb-tools">
+          <ActionLink href="/pcb-tools">
             PCB viewers and converters
-          </a>
+          </ActionLink>
         )}
         {x.topic.includes("microduck") && (
           <a href="/microduck">Microduck playground</a>
@@ -54,14 +55,7 @@ export function Connections({ href }: { href: string }) {
           .filter((p) => x.brand.includes(p.slug))
           .map((p) => (
             <a key={p.slug} href={"/platforms/" + p.slug}>
-              <img
-                className="hardware-thumb"
-                src={cardMedia("/platforms/" + p.slug)}
-                alt=""
-                width="52"
-                height="38"
-                loading="lazy"
-              />
+              <HardwareThumb src={cardMedia("/platforms/" + p.slug)} />
               {p.name} guide
             </a>
           ))}

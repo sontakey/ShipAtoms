@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/PageKit";
 import { pageInfo } from "@/lib";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
@@ -8,12 +9,8 @@ export default function Page() {
   return (
     <div className="wrap planner">
       <Schema path="/esp32-build-planner" />
-      <a className="eyebrow" href="/esp32-projects">
-        ← ESP32 projects
-      </a>
-      <a className="eyebrow" href="/build-planner">
-        Other hardware platforms →
-      </a>
+      <Breadcrumb parent={["/esp32-projects", "ESP32 projects"]}>Build planner</Breadcrumb>
+      <a href="/build-planner">Other hardware platforms →</a>
       <Planner />
       <SectionHeading>Explore the example builds</SectionHeading>
       <CardGrid

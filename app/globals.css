@@ -486,14 +486,12 @@ h3 {
   object-fit: contain;
   filter: brightness(0) invert(1);
 }
-.pills,
 .seg {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
   margin: 24px 0;
 }
-.pills a,
 .seg button,
 summary {
   border: 1px solid var(--line);
@@ -514,7 +512,6 @@ summary {
   background: #122317;
 }
 @media (hover: hover) and (pointer: fine){
-.pills a:hover,
 .seg button:hover,
 summary:hover {
   border-color: #446447;
@@ -1126,10 +1123,6 @@ footer {
   .tablewrap {
     overscroll-behavior-x: contain;
   }
-  .pills a {
-    max-width: 100%;
-    text-align: left;
-  }
 }
 @media print {
   header,
@@ -1565,8 +1558,7 @@ input::placeholder {
 [data-theme="light"]
   :is(
     .seg button:hover,
-    .dropdown a:hover,
-    .pills a:hover
+    .dropdown a:hover
   ) {
   background: var(--selected);
   color: var(--green);
@@ -1643,7 +1635,6 @@ input::placeholder {
   color: #7cff6b;
 }
 @media (hover: hover) and (pointer: fine){
-[data-theme="light"] .pills a:hover,
 [data-theme="light"] .theme:hover {
   color: var(--green);
 }

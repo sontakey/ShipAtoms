@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ShellKit";
 import { PageHero } from "@/components/PageKit";
 import { useEffect, useState } from "react";
 import { plans, curated } from "@/lib/planner/examples";
@@ -64,9 +65,9 @@ export default function Planner() {
               spellCheck="false"
               autoCapitalize="none"
             />
-            <button className="btn" disabled={busy}>
+            <ActionButton type="submit" disabled={busy}>
               {busy ? "Checking…" : "Import"} <Arrow />
-            </button>
+            </ActionButton>
           </div>
         </form>
       </div>
@@ -153,7 +154,7 @@ function Report({ plan: p }: { plan: Plan }) {
           </a>
         </div>
         <div className="bp-download">
-          <button className="btn primary" onClick={download}>
+          <ActionButton primary onClick={download}>
             Download build package{" "}
             <svg
               width="18"
@@ -166,7 +167,7 @@ function Report({ plan: p }: { plan: Plan }) {
             >
               <path d="M9 1v11m-5-5 5 5 5-5M2 12v4h14v-4" />
             </svg>
-          </button>
+          </ActionButton>
           <small>
             {failed
               ? "Download failed. Please retry."

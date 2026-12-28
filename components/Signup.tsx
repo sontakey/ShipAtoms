@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ShellKit";
 import { Arrow } from "./Arrow";
 import { useState, useEffect, useRef, useId, lazy, Suspense } from "react";
 import { eventHit } from "./Instruments";
@@ -256,7 +257,7 @@ export default function Signup({
                     }
                   }}
                 />
-                <button type="submit" className="btn primary" disabled={busy}>
+                <ActionButton type="submit" primary disabled={busy}>
                   {busy ? (
                     "Sending..."
                   ) : (
@@ -264,7 +265,7 @@ export default function Signup({
                       Subscribe free <Arrow />
                     </>
                   )}
-                </button>
+                </ActionButton>
                 {challenge && <div ref={box} style={{ width: "100%" }} />}
               </form>
               {error && <p role="alert">{error}</p>}

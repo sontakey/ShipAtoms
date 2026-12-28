@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { AccountPage } from "../AccountPage";
 import { Confirmed } from "@/components/Signup";
 export const metadata = {
@@ -52,9 +53,9 @@ export default async function Page({
               <span>Markdown</span>
             </a>
           </div>
-          <a className="btn primary" href="/newsletter/archive">
+          <ActionLink primary href="/newsletter/archive">
             Read the archive
-          </a>
+          </ActionLink>
           <a
             className="nl-share"
             href="mailto:?subject=ShipAtoms%20Field%20Notes&body=https%3A%2F%2Fshipatoms.com%2Fnewsletter"
@@ -63,11 +64,11 @@ export default async function Page({
           </a>
         </>
       ) : (
-        <a className="btn primary" href="/newsletter">
+        <ActionLink primary href="/newsletter">
           {status === "expired" || status === "invalid"
             ? "Request a fresh link"
             : "Back to Field Notes"}
-        </a>
+        </ActionLink>
       )}
     </AccountPage>
   );

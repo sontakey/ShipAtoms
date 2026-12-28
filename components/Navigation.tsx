@@ -1,4 +1,5 @@
 "use client";
+import { HardwareThumb } from "@/components/ShellKit";
 import { cardMedia } from "@/lib/cardMedia";
 import { useState, useEffect, useRef } from "react";
 import { Command, openSearch } from "./Command";
@@ -153,9 +154,10 @@ export default function Navigation() {
   }, []);
   return (
     <header ref={el}>
+      <a className="skip-content" href="#main-content">Skip to content</a>
       <div className="wrap row">
         <Brand />
-        <nav
+        <nav aria-label="Main"
           className={mobile ? "expanded" : ""}
           onKeyDown={(event) => {
             if (event.key !== "Escape") return;
@@ -195,14 +197,7 @@ export default function Navigation() {
                   {nav[k].map(([title, desc, url]) => (
                     <a href={"/" + url} key={url}>
                       {(examples[url] || cardMedia("/" + url)) && (
-                        <img
-                          className="hardware-thumb"
-                          width="52"
-                          height="38"
-                          loading="lazy"
-                          src={examples[url] || cardMedia("/" + url)}
-                          alt=""
-                        />
+                        <HardwareThumb src={examples[url] || cardMedia("/" + url)} />
                       )}
                       {title}
                       <p>{desc}</p>

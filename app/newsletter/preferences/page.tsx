@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { AccountPage } from "../AccountPage";
 export const metadata = {
   title: "Field Notes preferences",
@@ -12,9 +13,9 @@ export default function Page() {
         unsubscribe link at the bottom of your latest issue. This only changes
         Field Notes.
       </p>
-      <a className="btn primary" href="/newsletter/archive">
+      <ActionLink primary href="/newsletter/archive">
         Read the archive
-      </a>
+      </ActionLink>
     </AccountPage>
   );
 }

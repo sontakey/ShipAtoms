@@ -109,8 +109,8 @@ export default async function Page({ params }: Props) {
       )}
 
       <>
-        <Spotlight items={items} />
         <Finder items={items} priorityRow={section !== "directory"} />
+        <Spotlight items={items} />
       </>
       <Related
         hrefs={[

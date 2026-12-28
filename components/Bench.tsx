@@ -1,3 +1,4 @@
+import { SectionNav, DetailIntro, PageHero, Breadcrumb } from "@/components/PageKit";
 import { VoiceDetails } from "./VoiceDetails";
 import { DailyLinks } from "./DailyTeaser";
 import { BuildLogs } from "./BuildLogs";
@@ -12,7 +13,6 @@ import {
 } from "@/components/LibraryKit";
 import { BuildPack } from "./BuildPack";
 import { ContextBar } from "./Copy";
-import { DetailIntro, PageHero, Breadcrumb } from "@/components/PageKit";
 import HardwareModelViewer from "./HardwareModelViewer";
 import { hardwareModel, showPhotoCaption } from "@/lib/hardwareModels";
 import { sceneFor } from "@/lib/sceneFor";
@@ -124,13 +124,10 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
       >
         {title}
       </PageHero>
-      {hardware && (
-        <>
-          <a href="/showcase">Explore the hardware studio</a> ·{" "}
-        </>
-      )}
-      {!hardware && <a className="btn" href="/pcb-tools">PCB viewers and converters</a>}
-      <a href="/catalog">Search the unified catalog</a>
+      <SectionNav label="Catalog resources">
+        {hardware ? <a href="/showcase">Hardware studio</a> : <a href="/pcb-tools">PCB viewers and converters</a>}
+        <a href="/catalog">Search the unified catalog</a>
+      </SectionNav>
       <Directory
         rows={rows}
         labels={hardware ? Object.values(specs) : undefined}
@@ -240,7 +237,7 @@ export function ProductPage({ p }: { p: Product }) {
             </small>
           }
         >
-          <div className="pills">
+          <SectionNav label="Related resources">
             <a href={"/build-finder?device=" + p.slug}>Find builds with this device</a>
             {p.slug === "m5stack-stackchan" && <a href="/lessons/stackchan">Edit the face display</a>}
             {p.slug === "pollen-robotics-microduck" && <a href="/lessons/microduck">Program motion</a>}
@@ -269,7 +266,7 @@ export function ProductPage({ p }: { p: Product }) {
             <a href={"/products?compare=" + p.slug}>
               Compare {p.collection === "microduck" ? "robots" : "board"}
             </a>
-          </div>
+          </SectionNav>
         </DetailIntro>
         <figure>
           {exhibit ? (
@@ -301,7 +298,7 @@ export function ProductPage({ p }: { p: Product }) {
           </div>
           <h2>Why hackers love it</h2>
           <p>{exhibit.story}</p>
-          <div className="pills">
+          <SectionNav label="Related resources">
             <a href="/showcase">Hardware studio</a>
             <a href={"/catalog?q=" + encodeURIComponent(exhibit.name)}>
               Search catalog
@@ -320,13 +317,13 @@ export function ProductPage({ p }: { p: Product }) {
             >
               Device collections
             </a>
-          </div>
+          </SectionNav>
         </>
       )}
       {exhibit && (
         <div className="sa-starters">
           <h2>Starter builds</h2>
-          <div className="pills">
+          <SectionNav label="Related resources">
             {p.relatedProjects
               .slice(0, 3)
               .map((slug) => projects.find((r) => r.slug === slug))
@@ -349,7 +346,7 @@ export function ProductPage({ p }: { p: Product }) {
                     </a>
                   ),
               )}
-          </div>
+          </SectionNav>
         </div>
       )}
       <DetailLayout
@@ -445,13 +442,13 @@ export function RepoPage({ s }: { s: Repo }) {
       <PageHero art={sceneFor("/software/" + s.repo)} summary={s.description}>
         {s.repo}
       </PageHero>
-      <div className="pills">
+      <SectionNav label="Related resources">
         <a href={s.url}>Source on GitHub</a>
         <a href={s.url + "#readme"}>Readme</a>
         {/^https?:\/\//.test(s.homepage) && (
           <a href={s.homepage}>Project site</a>
         )}
-      </div>
+      </SectionNav>
       <VoiceDetails slug={s.slug} />
       {s.slug === "pollen-robotics--microduck_rl" && <BuildPack slug={s.slug} />}
       <DetailLayout
@@ -477,7 +474,7 @@ export function RepoPage({ s }: { s: Repo }) {
           {s.guideSections.length > 0 && (
             <>
               <h3>Upstream documentation</h3>
-              <div className="pills">
+              <SectionNav label="Related resources">
                 {s.guideSections.map((t) => (
                   <a
                     key={t}
@@ -497,7 +494,7 @@ export function RepoPage({ s }: { s: Repo }) {
                     {t}
                   </a>
                 ))}
-              </div>
+              </SectionNav>
             </>
           )}
         </Panel>

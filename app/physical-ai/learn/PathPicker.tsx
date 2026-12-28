@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ShellKit";
 import { Children, useState, type ReactNode } from "react";
 import { FilterChips } from "@/components/Filters";
 const paths = [
@@ -54,12 +55,11 @@ export function PathPicker({ children }: { children: ReactNode }) {
             <p>{plan}</p>
             <a href={href}>Open exercise →</a>
             {kit !== "Computer only" && (
-              <button
-                className="btn"
+              <ActionButton
                 onClick={() => choose(paths.find((p) => p[1] === kit)![0])}
               >
                 Switch to the {kit} build
-              </button>
+              </ActionButton>
             )}
             <details>
               <summary>See the {robot} build</summary>

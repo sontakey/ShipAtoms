@@ -1,4 +1,5 @@
 "use client";
+import { ResourcePhoto } from "@/components/ShellKit";
 import { MediaCredit } from "@/components/MediaCredit";
 import { useBrowseState } from "@/components/useBrowseState";
 import { SearchField } from "@/components/PageKit";
@@ -251,14 +252,7 @@ export function Directory({ rows }: { rows: Resource[] }) {
               src={r.photo && "/products/" + r.photo}
             />
             {r.photo && (
-              <img
-                className="resource-photo"
-                src={"/products/" + r.photo + ".webp"}
-                width="320"
-                height="160"
-                loading="lazy"
-                alt=""
-              />
+              <ResourcePhoto src={"/products/" + r.photo + ".webp"} />
             )}
             <small>
               {r.stars.toLocaleString("en-US")} stars ·{" "}

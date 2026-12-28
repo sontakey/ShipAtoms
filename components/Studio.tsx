@@ -1,4 +1,5 @@
 "use client";
+import { Breadcrumb } from "@/components/PageKit";
 import { useState, useRef } from "react";
 import { exhibits } from "@/lib/showcases";
 import { Viewer } from "@/app/microduck/Play";
@@ -81,9 +82,10 @@ export default function Studio({ product, photoCredit }: { product?: number; pho
   if (!hub) return stage;
   return (
     <div className="wrap sa-hub">
+      <Breadcrumb>Hardware studio</Breadcrumb>
       <div className="sa-title">
         <h1>Hardware studio</h1>
-        <span>SHIPATOMS / {exhibits.length} DEVICES</span>
+        <span>{exhibits.length} DEVICES</span>
       </div>
       <div className="sa-layout">
         <div>{stage}</div>

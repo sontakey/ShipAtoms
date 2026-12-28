@@ -1,3 +1,4 @@
+import { cardMedia } from "@/lib/cardMedia";
 import AiCategoryCollection from "@/components/AiCategoryCollection";
 import aiProjects from "@/data/ai-categories.json";
 import { aiCategories } from "@/lib/ai-categories";
@@ -59,6 +60,7 @@ export default async function Collection({ params }: Props) {
           {h.name}
         </Breadcrumb>
         <PageHero
+          image={slug === "open-wearables" ? undefined : cardMedia("/collections/" + slug)}
           art={
             slug === "open-wearables" ? "featured-robots" : slug === "microduck"
               ? "featured-collections"
@@ -68,7 +70,7 @@ export default async function Collection({ params }: Props) {
           }
           summary={h.summary}
         >
-          {h.name} collection
+          {slug === "stackchan" ? "StackChan projects" : h.name}
         </PageHero>
         {slug === "voice-assistants" ? (
           <>

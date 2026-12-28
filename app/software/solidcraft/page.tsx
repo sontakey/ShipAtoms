@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { Panel, Specs, Questions, CardGrid } from "@/components/LibraryKit";
@@ -16,15 +17,15 @@ export default function Page() {
         summary={metadata.description}
         details={
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
-            <a className="btn" style={{ flex: "1 1 230px", gap: 8 }} href="https://docs.solidcraft.io/">
+            <ActionLink style={{ flex: "1 1 230px", gap: 8 }} href="https://docs.solidcraft.io/">
               <Icon kind="docs" />Documentation
-            </a>
-            <a className="btn" style={{ flex: "1 1 140px", gap: 8 }} href="https://solidcraft.io/">
+            </ActionLink>
+            <ActionLink style={{ flex: "1 1 140px", gap: 8 }} href="https://solidcraft.io/">
               <Icon kind="website" />Website
-            </a>
-            <a className="btn" style={{ flex: "1 1 140px", gap: 8 }} href="https://github.com/tangency-labs/solidcraft">
+            </ActionLink>
+            <ActionLink style={{ flex: "1 1 140px", gap: 8 }} href="https://github.com/tangency-labs/solidcraft">
               <Icon kind="github" />GitHub
-            </a>
+            </ActionLink>
           </div>
         }
       >

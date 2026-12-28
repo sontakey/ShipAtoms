@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { pageInfo, base } from "@/lib";
 import { hub, learn } from "@/lib/physical-ai";
 import entries from "@/data/physical-ai.json";
@@ -33,9 +34,9 @@ export default function Hub() {
         details={
           <>
             <div className="pa-actions">
-              <a className="btn pa-primary" href={learn}>
+              <ActionLink className="pa-primary" href={learn}>
                 Build your first robot <span>→</span>
-              </a>
+              </ActionLink>
               <a href="#directory">Browse {entries.length} resources</a>
             </div>
             <SignalLoop />

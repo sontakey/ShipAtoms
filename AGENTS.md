@@ -42,3 +42,14 @@ Use `FilterBar` from `components/Filters.tsx` for directories. Pass a descriptiv
 Pass optional help with a label and body for an expandable guide beside the result count. Use presets for named combinations of filters inside the sheet. The toolbar owns the modal sheet, searchable option groups, keyboard focus, scroll lock, `ActiveFilters` and `ResultCount`. Use `NoMatches` with the same reset action when no rows match. Use `FilterChips` for a single short choice list. Keep actual matching, images and ranking in the directory. Use `useBrowseState` for flat URL keys, or preserve an existing route codec for aliases and numeric sort values. Replace history while typing and push discrete choices. Test shared links, reload, Back and Forward.
 
 Styles live in `app/browse.css`. The integrity check runs `scripts/browse-guard.mjs` during verification and builds. Use the shared components instead of custom search inputs, selects, result summaries and navigation rows. Document and test any exception for a non-browsing instrument. Check 320px, 390px and desktop in both themes, including open filters, keyboard dismissal, active chips, empty results and overflow.
+## ShipAtoms page shell
+
+Use Navigation and Footer once in the root layout. The skip link targets main-content. FooterGroup keeps links in the server HTML and collapses each link group on small screens.
+
+Use Breadcrumb from PageKit above PageHero, with an optional [href, label] parent. CollectionPage and Article already provide this through Intro. Use DetailIntro for independent lead media. Keep the route title concise and put source, date and count metadata in details. Use SectionNav for sibling destinations and jump links, and CollectionNav for collections. The rail manages its own overflow arrows. Keep anchors in source order.
+
+Use ActionLink from ShellKit for navigation or downloads and ActionButton for commands. Both accept primary and native attributes. Set type="submit" explicitly in forms. ChoiceStrip is a labelled group of mutually exclusive pressed buttons for instrument modes. Keep search and facets in FilterBar.
+
+Use Cards for projects and CardGrid with ResourceCard for related material. Use HardwareThumb for small hardware link previews and ResourcePhoto for wide or square card media. Pair decorative media with visible link text. Pass verified repository or manufacturer assets and retain MediaCredit. Omit an unverified image. Preserve the dedicated interactive viewer and wearable media components.
+
+Use app/shell.css for shared surface and motion changes. Run npm run verify:integrity and npm test for the markup guard. Check narrow screens with populated search, the start and end of rails, footer disclosure, keyboard focus, both themes and reduced motion.

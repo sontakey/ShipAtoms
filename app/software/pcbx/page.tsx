@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { Panel, Specs, Questions, CardGrid } from "@/components/LibraryKit";
@@ -13,7 +14,7 @@ export default function Page() {
         summary={metadata.description}
         details={
           <div style={{ marginTop: 20 }}>
-            <a className="btn" href="https://pcbx.tools/">Open PCBX</a>
+            <ActionLink href="https://pcbx.tools/">Open PCBX</ActionLink>
           </div>
         }
       >

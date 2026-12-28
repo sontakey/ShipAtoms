@@ -1,4 +1,5 @@
 "use client";
+import { ActionLink, ActionButton } from "@/components/ShellKit";
 import { useEffect, useState } from "react";
 import { platforms } from "@/lib/platforms";
 import { builds, reviewedBuild } from "@/lib/planner/platform-builds";
@@ -221,13 +222,12 @@ export default function Planner({ options }: { options: Option[] }) {
               </label>
             </div>
           ))}
-          <a
-            className="btn"
+          <ActionLink
             download={slug + "-plan.txt"}
             href={"data:text/plain;charset=utf-8," + encodeURIComponent(plan)}
           >
             Save checklist ↓
-          </a>
+          </ActionLink>
           <p>
             <a href={share}>Plan link</a> ·{" "}
             <button
@@ -268,8 +268,7 @@ export default function Planner({ options }: { options: Option[] }) {
               <a href={"/projects/" + b.slug}>{b.board}</a>
             </p>
             <p>{b.verify[0]}</p>
-            <button
-              className="btn"
+            <ActionButton
               onClick={() => {
                 select(options.find((p) => p.slug === b.slug)!);
                 document
@@ -278,7 +277,7 @@ export default function Planner({ options }: { options: Option[] }) {
               }}
             >
               Load {b.title}
-            </button>
+            </ActionButton>
           </div>
         ))}
       </div>

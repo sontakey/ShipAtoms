@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
 import { PathPicker } from "./PathPicker";
 import { base, pageInfo } from "@/lib";
@@ -111,9 +112,9 @@ export default function Learn() {
         details={
           <>
             <div className="pa-actions">
-              <a href="#starters" className="btn pa-primary">
+              <ActionLink href="#starters" className="pa-primary">
                 Choose a starter build <span>↓</span>
-              </a>
+              </ActionLink>
               <a href="#step-1">Start at step one</a>
             </div>
             <RobotScene art="learning-hero" />

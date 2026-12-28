@@ -1,3 +1,4 @@
+import { ActionLink } from "@/components/ShellKit";
 import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
 import { media, ResourceMedia } from "../Media";
 import lessons from "@/data/physical-lessons.json";
@@ -105,9 +106,9 @@ export default async function Guide({ params }: Props) {
         details={
           <>
             <div className="pa-actions">
-              <a className="btn pa-primary" href="#experiment">
+              <ActionLink className="pa-primary" href="#experiment">
                 Try the experiment <span>→</span>
-              </a>
+              </ActionLink>
               <small>
                 {x.type} · {x.difficulty}
               </small>

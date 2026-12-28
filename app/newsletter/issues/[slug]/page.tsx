@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/PageKit";
 import { Cover } from "../../Preview";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
@@ -16,7 +17,7 @@ export default async function Page({ params }: Props) {
   const i = issues.find((x) => x.slug === slug) ?? notFound();
   return (
     <article className="wrap notes issue">
-      <a href="/newsletter/archive">Field Notes archive</a>
+      <Breadcrumb parent={["/newsletter/archive", "Field Notes archive"]}>Issue {i.number}</Breadcrumb>
       <div className="note-card">
         <Cover slug={i.slug} />
         <div>

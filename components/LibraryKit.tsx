@@ -1,3 +1,4 @@
+import { ResourcePhoto } from "@/components/ShellKit";
 import { MediaCredit } from "@/components/MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
 import type { ReactNode } from "react";
@@ -118,14 +119,7 @@ export function ResourceCard({
   const { href, title, description, meta, art, download } = item;
   const image = item.image || cardMedia(href);
   const photo = image && (
-    <img
-      loading={eager ? "eager" : "lazy"}
-      className="resource-photo"
-      alt=""
-      width="120"
-      height="120"
-      src={image}
-    />
+    <ResourcePhoto src={image} square eager={eager} />
   );
   return (
     <a className="resource-link" href={href} download={download}>

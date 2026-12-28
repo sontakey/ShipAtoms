@@ -1,4 +1,4 @@
-import { PageHero } from "@/components/PageKit";
+import { Breadcrumb, PageHero } from "@/components/PageKit";
 import { ResearchIndex } from "@/components/ResearchIndex";
 import records from "@/data/research.json";
 import { base, pageInfo } from "@/lib";
@@ -22,8 +22,8 @@ export default function Research() {
           },
         ]}
       />
-      <small>FIELD LIBRARY / {records.length} RECORDS</small>
-      <PageHero
+      <Breadcrumb>Research</Breadcrumb>
+      <PageHero details={<small>FIELD LIBRARY / {records.length} RECORDS</small>}
         kinetic="orbit"
         art="research"
         summary={

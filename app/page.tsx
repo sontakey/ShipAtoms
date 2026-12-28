@@ -1,7 +1,8 @@
+import { SectionNav, ShelfHeading } from "@/components/PageKit";
+import { ActionLink } from "@/components/ShellKit";
 import { LearningCTA } from "@/components/LibraryKit";
 import { DailyTeaser } from "@/components/DailyTeaser";
 import { Scene } from "@/components/Scene";
-import { ShelfHeading } from "@/components/PageKit";
 import Subscribe from "@/components/Subscribe";
 import { Spotlight } from "@/components/Spotlight";
 import { HomeLibrary } from "@/components/Rotation";
@@ -48,7 +49,7 @@ export default function Home() {
           <HomeLibrary
             previews={sorts.map((s) => ranked(all, s).slice(0, 3))}
           />
-          <div className="pills">
+          <SectionNav label="Project library">
             <a href="/products">Products</a>
             <a href="/software">Software</a>
             <a href="/platforms">Hardware platforms</a>
@@ -59,16 +60,16 @@ export default function Home() {
               Additive manufacturing · {group("Additive").length}
             </a>
             <a href="/fab-mcps">MCPs · {group("MCP").length}</a>
-          </div>
+          </SectionNav>
         </section>
         <section className="shelf">
           <h2>Hardware hacker tools</h2>
-          <div className="pills">
+          <SectionNav label="Hardware tools">
             <a href="/trends">AI hardware trends</a>
             <a href="/mcp">ShipAtoms MCP</a>
             <a href="/pinouts">Pinouts & wiring</a>
             <a href="/flash">Firmware flashers</a>
-          </div>
+          </SectionNav>
         </section>
         <DailyTeaser />
         <PlatformShelf />
@@ -122,12 +123,12 @@ export default function Home() {
                 board change.
               </p>
               <div className="flex gap-3 flex-wrap">
-                <a className="btn primary" href="/guides/code-first-eda">
+                <ActionLink primary href="/guides/code-first-eda">
                   Read the guide
-                </a>
-                <a className="btn" href="/compare">
+                </ActionLink>
+                <ActionLink href="/compare">
                   Compare tools
-                </a>
+                </ActionLink>
               </div>
             </div>
             <Scene art="featured-projects" variant="frame" />

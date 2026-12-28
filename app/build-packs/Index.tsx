@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ShellKit";
 import { useBrowseState } from "@/components/useBrowseState";
 import { useState } from "react";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
@@ -79,9 +80,9 @@ export default function Index({ rows }: { rows: Row[] }) {
         <NoMatches reset={() => change(empty)} />
       )}
       {results.length > count && (
-        <button className="btn" onClick={() => show(count + 24)}>
+        <ActionButton onClick={() => show(count + 24)}>
           Show more packs
-        </button>
+        </ActionButton>
       )}
     </div>
   );

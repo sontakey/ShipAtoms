@@ -220,6 +220,11 @@ for (const path of paths) {
     html.match(
       /class="[^"]*\b(page-hero|detail-intro|nl-cover|note-card)\b/,
     )?.[1] ?? "specialized";
+  assert.equal(
+    (html.match(/<nav\b[^>]*aria-label="Breadcrumb"/g) || []).length,
+    path === "/" ? 0 : 1,
+    path + " must use one shared Breadcrumb outside the homepage",
+  );
   const dedicated = ["/", "/showcase", "/microduck"].includes(path);
   if (
     !dedicated &&

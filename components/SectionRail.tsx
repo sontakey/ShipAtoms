@@ -35,7 +35,7 @@ export function SectionRail({
         disabled={back ? edges.start : edges.end}
         onClick={() => {
           const el = rail.current!;
-          // The back arrow takes space only after the first scroll on mobile.
+          // The back arrow takes space only after the first scroll.
           const step = (el.parentElement?.clientWidth ?? el.clientWidth) * 0.7;
           el.scrollBy({ left: back ? -step : step });
         }}

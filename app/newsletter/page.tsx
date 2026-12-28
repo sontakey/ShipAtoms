@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/PageKit";
 import NewsletterArt from "@/components/NewsletterArt";
 import Subscribe from "@/components/Subscribe";
 import { pageInfo } from "@/lib";
@@ -26,6 +27,7 @@ export default function Page() {
   const [latest] = issues;
   return (
     <section className="wrap notes nl-home">
+      <Breadcrumb>Field Notes</Breadcrumb>
       <Subscribe source="hero" />
       <h2 id="latest">Latest issue</h2>
       <Preview issue={latest} />
