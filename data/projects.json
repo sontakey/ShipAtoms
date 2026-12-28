@@ -9740,4 +9740,31 @@
   ],
   "summary": "An open health band pairs electrical and optical signals with skin conductance, temperature and motion. Evaluation boards ran together, but the Rev D band board has not been fabricated."
  }
+,
+ {
+  "repo": "BasedHardware/OpenGlass",
+  "slug": "basedhardware--openglass",
+  "name": "OpenGlass",
+  "url": "https://github.com/BasedHardware/OpenGlass",
+  "stars": 4294,
+  "license": "MIT",
+  "pushed": "2025-09-22",
+  "category": "Wearables, Smartwatches, Badges & Health/Bio Sensors",
+  "category_slug": "wearables-health",
+  "chips": [
+   "ESP32-S3"
+  ],
+  "hardware_type": "Development board",
+  "capabilities": [
+   "cap-ble",
+   "cap-battery-portable"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Trace a camera frame from a XIAO ESP32-S3 Sense to a browser. BasedHardware no longer supports this MIT prototype. Development moved to Omi (omiGlass)."
+ }
 ]

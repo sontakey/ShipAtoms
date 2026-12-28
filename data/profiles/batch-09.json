@@ -216,4 +216,65 @@
       "docs": "https://github.com/mattt21/torc/blob/2a2cc29e881d4f12f79f0eae2a9cffef55350f8c/docs/bench/stage2-full-stack.md"
     }
   }
+,
+  "basedhardware--openglass": {
+    "tagline": "BasedHardware no longer supports this MIT smart glasses prototype. Development moved to Omi (omiGlass). Study the original camera clip and its browser client here.",
+    "overview": [
+      "The printed mount puts a camera beside the lens. There is no display in the original parts list. Think of the glasses as a wireless input device for a browser.",
+      "Start with a printed word on an empty desk. A legible frame tests optics and transport before any model tries to describe it."
+    ],
+    "features": [
+      {
+        "title": "Camera and microphone",
+        "detail": "The Sense expansion board supplies the inputs. The base XIAO alone lacks them."
+      },
+      {
+        "title": "Browser receiver",
+        "detail": "Inspect the Bluetooth connection separately from the model calls so a failed request cannot be mistaken for a camera fault."
+      }
+    ],
+    "howItWorks": [
+      "In firmware/firmware.ino, find the camera configuration and the Bluetooth Low Energy characteristics. Follow a notification from the board to the receiving client.",
+      "In sources/modules/useDevice.ts the browser asks you to select a device and connects to its GATT server. Follow the image into sources/agent/imageDescription.ts and inspect what would leave the browser before enabling a provider."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Seeed Studio XIAO ESP32-S3 Sense with camera and microphone",
+        "Printed clip from the README mount file"
+      ],
+      "prerequisites": [
+        "Arduino IDE with ESP32 board support",
+        "A Web Bluetooth capable browser and the Expo client source"
+      ],
+      "notes": "Start on USB power off the body. The original parts list names a 3.7 V 250 mAh LP502030 cell. Check polarity, protection and strain relief independently. Never charge while wearing."
+    },
+    "setupAndUsage": [
+      "Review the pinned revision and firmware/readme.md. Select XIAO_ESP32S3 and enable OPI PSRAM as specified in the original instructions.",
+      "Keep the microphone disabled for a camera-only test. Flash on the bench and inspect the serial log for camera initialization errors.",
+      "Review the dependencies and sources/keys.ts before starting the Expo web client on localhost. Keep credentials out of browser code and commits. Leave remote calls disabled for the first test.",
+      "Pair with OpenGlass and inspect a received frame locally. Cover the lens and repeat. If the image stays unchanged, check for stale frames before changing the prompt."
+    ],
+    "useCases": [
+      "Compare text legibility at two clip angles with lighting held constant.",
+      "Log arrival times for ten frames and compare delays with the receiver near and far from the board."
+    ],
+    "alternatives": "Use omiGlass in BasedHardware/omi for current development. OpenSQZ/OpenGlass is an unrelated research project with its own hardware and software.",
+    "limitations": [
+      "The original client depends on Web Bluetooth and historical model integrations. Current compatibility has not been tested here.",
+      "Ask permission before capturing people or conversations. Use synthetic test scenes and delete recordings after the exercise."
+    ],
+    "faqs": [
+      {
+        "q": "Does the MIT license cover every part?",
+        "a": "The repository is MIT licensed. Check the separately hosted mount file and board documentation for their own reuse terms."
+      },
+      {
+        "q": "Can I flash omiGlass onto this clip?",
+        "a": "Do not assume matching pin assignments or camera modules. Compare the current board target and wiring first."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/BasedHardware/OpenGlass/blob/19f077757813265515b83e291807ce34a60751e8/firmware/readme.md"
+    }
+  }
 }

@@ -38,6 +38,7 @@ const references: Record<string, string[]> = {
   ],
   "seeed-studio": [
     "basedhardware--omi",
+    "basedhardware--openglass",
     "cgro00--desk-robot",
     "koosoli--esphomedesigner",
     "maxgramser--homeassistant_espscreen",

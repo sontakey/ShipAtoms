@@ -604,6 +604,16 @@ export function Project({ slug }: { slug: string }) {
       </section>}
       {slug === "heypcb--senswear-kicad" && <div className="pills"><a href={wearablePath+"#senswear"}>Original SensWear platform and SDKs</a><a href="https://github.com/Sens-Wear/hardware">Original Altium designs</a></div>}
       {!design && wearables.some(x=>x.slug===slug) && <a href={wearablePath}>Compare open-source wearables</a>}
+      {slug === "basedhardware--openglass" && (
+        <div className="pills">
+          <a href="/projects/basedhardware--omi">Omi project guide</a>
+          <a href="https://github.com/BasedHardware/omi/tree/main/omiGlass">Current omiGlass firmware</a>
+          <a href="/products/seeed-studio-xiao-esp32s3-sense">XIAO ESP32-S3 Sense</a>
+          <a href="/products/seeed-studio-xiao-esp32s3">Compare the base XIAO ESP32-S3</a>
+          <a href="https://github.com/OpenSQZ/OpenGlass">Separate OpenSQZ Glass project</a>
+        </div>
+      )}
+      {slug === "basedhardware--omi" && <a href="/projects/basedhardware--openglass">Study the original OpenGlass prototype</a>}
       <aside className="byline">
         <Avatar name={account.name} url={account.avatar_url} />
         <div>

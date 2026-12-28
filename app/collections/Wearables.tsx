@@ -80,7 +80,7 @@ export default function Wearables() {
     ),
   ].join("\n\n");
   return (
-    <>
+    <div className={styles.directory}>
       <SectionNav label="Wearable resources">
         <a href="#designs">Compare designs</a>
         <a href="#senswear">SensWear platform</a>
@@ -91,6 +91,121 @@ export default function Wearables() {
         <a href="/lessons">Lessons</a>
         <a href="/build-packs">Build Packs</a>
       </SectionNav>
+      <SectionHeading
+        id="designs"
+        meta={rows.length + " of " + wearables.length}
+      >
+        Compare designs
+      </SectionHeading>
+      <details className={styles.key}>
+        <summary>How to read the ratings</summary>
+        <p>Fully open means the board, firmware and enclosure each have verified
+        open terms. Partial includes missing or uncertain terms. Built means the
+        project documents physical hardware. Designed is the lowest confirmed
+        stage where build evidence is unclear. Difficulty rates the first
+        exercise, from an assembled device to custom electronics.
+        </p>
+      </details>
+      <div className="pills">
+        <button
+          className="btn"
+          onClick={() => set({ type: "Modular development platform" })}
+        >
+          Modular platforms
+        </button>
+        <button
+          className="btn"
+          onClick={() => set({ difficulty: "Beginner", maturity: "Built" })}
+        >
+          Built beginner projects
+        </button>
+        <button className="btn" onClick={() => set({ openness: "Fully open" })}>
+          Fully open designs
+        </button>
+      </div>
+      <FilterBar label="Filter wearable designs" className={styles.filters}>
+        {keys.map((k) => (
+          <label key={k}>
+            {filters[k]}
+            <FilterSelect
+              label={filters[k]}
+              placeholder="All"
+              options={[...new Set(wearables.flatMap((w) => w[k]))].sort()}
+              value={state[k] || ""}
+              onSelect={(v) => set({ ...state, [k]: v })}
+            />
+          </label>
+        ))}
+        <button className="btn" onClick={reset}>
+          Reset
+        </button>
+      </FilterBar>
+      {!rows.length && <NoMatches reset={reset} />}
+      <div className={styles.grid}>
+        {rows.map((w) => {
+          const art = featured.find((x) => x.slug === w.slug);
+          return (
+            <Panel
+              key={w.name}
+              art={!art && w.type === "Modular development platform" ? "featured-projects" : undefined}
+              title={
+                <a
+                  href={
+                    w.name === "SensWear"
+                      ? "#senswear"
+                      : w.slug
+                        ? "/projects/" + w.slug
+                        : w.repo
+                  }
+                >
+                  {w.name}
+                </a>
+              }
+            >
+              {art && (
+                <figure>
+                  <img
+                    src={"/projects/" + art.slug + ".webp"}
+                    alt={art.name + " · " + art.credit}
+                  />
+                  <figcaption>
+                    {art.credit} ·{" "}
+                    {art.name === "Torc" ? "CC BY 4.0" : "CC BY-SA 4.0"}
+                  </figcaption>
+                </figure>
+              )}
+              <strong>
+                {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
+              </strong>
+              <p>{w.note}</p>
+              <Specs
+                rows={[
+                  ["Type", w.type],
+                  ["Controller", w.chip.join(" / ")],
+                  ["Sensors", w.sensors.join(", ")],
+                  ["License scope", w.openness],
+                  ["Hardware", w.hardware],
+                  ["Firmware", w.firmware],
+                  ["Enclosure", w.enclosure],
+                ]}
+              />
+              <div className="pills">
+                {w.name.startsWith("SensWear") && (
+                  <a href="#senswear">Original platform</a>
+                )}
+                {w.name === "SensWear" && (
+                  <a href="/projects/heypcb--senswear-kicad">
+                    KiCad conversion
+                  </a>
+                )}
+                {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
+                <a href={w.repo}>GitHub</a>
+                {w.extra && <a href={w.extra}>More evidence</a>}
+              </div>
+            </Panel>
+          );
+        })}
+      </div>
       <Panel
         title="From a chat to a wearable"
         id="learn"
@@ -101,6 +216,7 @@ export default function Wearables() {
           use this checklist to plan a custom board. ShipAtoms has not built or
           tested these designs.
         </p>
+        <a href="#designs">Back to designs</a>
         <div className={styles.steps}>
           {steps.map(([title, body, check], i) => (
             <details key={title}>
@@ -191,118 +307,6 @@ export default function Wearables() {
           ))}
         </div>
       </Panel>
-      <SectionHeading
-        id="designs"
-        meta={rows.length + " of " + wearables.length}
-      >
-        Compare designs
-      </SectionHeading>
-      <p>
-        Fully open means the board, firmware and enclosure each have verified
-        open terms. Partial includes missing or uncertain terms. Built means the
-        project documents physical hardware. Designed is the lowest confirmed
-        stage where build evidence is unclear. Difficulty rates the first
-        exercise, from an assembled device to custom electronics.
-      </p>
-      <div className="pills">
-        <button
-          className="btn"
-          onClick={() => set({ type: "Modular development platform" })}
-        >
-          Modular platforms
-        </button>
-        <button
-          className="btn"
-          onClick={() => set({ difficulty: "Beginner", maturity: "Built" })}
-        >
-          Built beginner projects
-        </button>
-        <button className="btn" onClick={() => set({ openness: "Fully open" })}>
-          Fully open designs
-        </button>
-      </div>
-      <FilterBar label="Filter wearable designs" className={styles.filters}>
-        {keys.map((k) => (
-          <label key={k}>
-            {filters[k]}
-            <FilterSelect
-              label={filters[k]}
-              placeholder="All"
-              options={[...new Set(wearables.flatMap((w) => w[k]))].sort()}
-              value={state[k] || ""}
-              onSelect={(v) => set({ ...state, [k]: v })}
-            />
-          </label>
-        ))}
-        <button className="btn" onClick={reset}>
-          Reset
-        </button>
-      </FilterBar>
-      {!rows.length && <NoMatches reset={reset} />}
-      <div className={styles.grid}>
-        {rows.map((w) => {
-          const art = featured.find((x) => x.slug === w.slug);
-          return (
-            <Panel
-              key={w.name}
-              title={
-                <a
-                  href={
-                    w.name === "SensWear"
-                      ? "#senswear"
-                      : w.slug && w.name !== "OpenGlass"
-                        ? "/projects/" + w.slug
-                        : w.repo
-                  }
-                >
-                  {w.name}
-                </a>
-              }
-            >
-              {art && (
-                <figure>
-                  <img
-                    src={"/projects/" + art.slug + ".webp"}
-                    alt={art.name + " · " + art.credit}
-                  />
-                  <figcaption>
-                    {art.credit} ·{" "}
-                    {art.name === "Torc" ? "CC BY 4.0" : "CC BY-SA 4.0"}
-                  </figcaption>
-                </figure>
-              )}
-              <strong>
-                {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
-              </strong>
-              <p>{w.note}</p>
-              <Specs
-                rows={[
-                  ["Type", w.type],
-                  ["Controller", w.chip.join(" / ")],
-                  ["Sensors", w.sensors.join(", ")],
-                  ["License scope", w.openness],
-                  ["Hardware", w.hardware],
-                  ["Firmware", w.firmware],
-                  ["Enclosure", w.enclosure],
-                ]}
-              />
-              <div className="pills">
-                {w.name.startsWith("SensWear") && (
-                  <a href="#senswear">Original platform</a>
-                )}
-                {w.name === "SensWear" && (
-                  <a href="/projects/heypcb--senswear-kicad">
-                    KiCad conversion
-                  </a>
-                )}
-                {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
-                <a href={w.repo}>GitHub</a>
-                {w.extra && <a href={w.extra}>More evidence</a>}
-              </div>
-            </Panel>
-          );
-        })}
-      </div>
-    </>
+    </div>
   );
 }
