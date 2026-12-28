@@ -173,12 +173,15 @@ import { discoveries, discoveryPath } from "../lib/discoveries";
 test("X discoveries resolve once and reuse canonical catalog targets", () => {
   const paths = new Set(pages.map(p => p.href));
   assert.ok(paths.has(discoveryPath));
+  // The wiki joins live metadata to the export by pathname, ignoring fragments.
+  const pathnames = items.map(x => new URL(x.href, "https://shipatoms.com").pathname.replace(/\/+$/, ""));
+  assert.equal(new Set(pathnames).size, items.length);
   const rows = items.filter(x => match(x, {topic: "x-hardware-discoveries"}));
   assert.equal(rows.length, discoveries.length);
   assert.equal(new Set(discoveries.map(d => d.repo.toLowerCase())).size, rows.length);
   for (const d of discoveries) {
     assert.match(d.post, /^https:\/\/x\.com\/[^/]+\/status\/\d+/);
-    assert.ok(paths.has(d.href.split("#")[0]), d.href);
+    assert.ok(paths.has(d.href), d.href);
     assert.equal(rows.filter(x => x.href === d.href).length, 1, d.repo);
     if (d.href.startsWith("/discoveries/")) {
       assert.ok(d.summary && d.task && d.files?.length && d.license, d.repo);

@@ -225,12 +225,14 @@
     "repo": "hridaya423/kelvin",
     "href": "/discoveries/hridaya423--kelvin",
     "topics": [
-      "PCB"
+      "PCB",
+      "KiCad",
+      "MCP"
     ],
     "post": "https://x.com/Alacritic_Super/status/2137126802657354141",
-    "name": "kelvin",
-    "summary": "Kelvin brings circuit board editing to a Rust application.",
-    "task": "Open a copy of a board and check one footprint against its pad dimensions.",
+    "name": "Kelvin",
+    "summary": "Kelvin is an open-source PCB editor that reads and writes KiCad 10 files and includes a local MCP server so AI agents can edit boards, run checks and render the results.",
+    "task": "Open a copy of a KiCad 10 board, ask an agent to render it through Kelvin’s MCP server and compare one footprint with the original layout.",
     "license": "GPL-3.0",
     "archived": false,
     "stars": 1226,
@@ -3304,20 +3306,23 @@
   },
   {
     "repo": "ZSWatch/ZSWatch",
-    "href": "/collections/open-wearables#zswatch",
+    "href": "/discoveries/zswatch--zswatch",
     "topics": [
       "Wearables",
-      "PCB"
+      "PCB",
+      "Open-Source Wearables"
     ],
     "post": "https://x.com/dextune/status/2125054297557938237",
     "name": "ZSWatch",
-    "summary": "ZSWatch pairs smartwatch electronics with Zephyr firmware.",
-    "task": "Trace a button from the board schematic to its firmware definition.",
+    "summary": "ZSWatch runs Zephyr on an nRF5340 and uses a BMI270 motion sensor to count steps and wake the display when you lift your wrist.",
+    "task": "Find the BMI270 in the board schematic and trace its interrupt line to the pin defined in the Zephyr configuration.",
     "license": "GPL-3.0",
     "archived": false,
     "stars": 3493,
     "date": "2026-11-26",
-    "chips": [],
+    "chips": [
+      "nRF5340"
+    ],
     "devices": [],
     "files": [
       "LICENCE",
@@ -5553,14 +5558,15 @@
   },
   {
     "repo": "Sens-Wear/hardware",
-    "href": "/collections/open-wearables#senswear",
+    "href": "/discoveries/sens-wear--hardware",
     "topics": [
       "Wearables",
-      "PCB"
+      "PCB",
+      "Open-Source Wearables"
     ],
     "post": "https://x.com/Alacritic_Super/status/2136884360481780148",
     "name": "SensWear",
-    "summary": "SensWear supplies Altium board designs and reusable parts for modular wearable sensing.",
+    "summary": "SensWear splits a wearable sensor system across a main board and interchangeable modules, with Altium schematics, PCB layouts and manufacturing files for revision V1R1.",
     "task": "Compare connector pin numbering across two modules.",
     "license": "MIT",
     "archived": false,

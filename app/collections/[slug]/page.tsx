@@ -23,7 +23,11 @@ export default async function Collection({ params }: Props) {
   const rows = items.filter((x) => match(x, h.filter));
   if (slug === "x-hardware-discoveries") return <>
     <Schema path={"/collections/" + slug} />
-    <Explorer items={rows} labels={labels} collection={h}/>
+    <Explorer items={rows} labels={labels} collection={h} />
+    <details className="wrap unified">
+      <summary>Complete index by type ({rows.length})</summary>
+      <Groups rows={rows} />
+    </details>
   </>;
   return (
     <>

@@ -7,6 +7,11 @@ import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
 
+const discoveryGuides: Record<string, string> = {
+  ZSWatch: "/discoveries/zswatch--zswatch",
+  SensWear: "/discoveries/sens-wear--hardware",
+};
+
 const filters = {
   type: "Project type",
   form: "Form factor",
@@ -199,6 +204,9 @@ export default function Wearables() {
                   <a href="/projects/heypcb--senswear-kicad">
                     KiCad conversion
                   </a>
+                )}
+                {discoveryGuides[w.name] && (
+                  <a href={discoveryGuides[w.name]}>Project guide</a>
                 )}
                 {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
                 <a href={w.repo}>GitHub</a>

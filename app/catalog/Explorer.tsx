@@ -22,7 +22,7 @@ export default function Explorer({
   labels,
   collection,
 }: {
-  collection?: {name: string; summary: string};
+  collection?: {name: string; summary: string; filter: State};
   items: Item[];
   labels: Record<Key, Record<string, string>>;
 }) {
@@ -64,7 +64,7 @@ export default function Explorer({
     <div className="wrap unified">
       <PageHero art="featured-collections" summary={collection?.summary ?? "Filter by chip, platform or project type to find hardware and the code that runs on it."}>{collection?.name ?? "Unified catalog"}</PageHero>
       <SectionNav label="Catalog destinations">
-        {collection && <a href="/catalog">Unified catalog</a>}
+        {collection && <a href={"/catalog?" + query(collection.filter)}>View collection in catalog</a>}
         <a href="/showcase">Hardware studio</a>
         <a href="/pcb-tools">PCB viewers and converters</a>
         <a href="/collections">Collections</a>
