@@ -85,7 +85,7 @@ export const hubs = [
     name: "StackChan",
     filter: { device: "m5stack-stackchan" },
     summary:
-      "Start with the M5Stack K151 and its CoreS3 head. Compare factory firmware, JavaScript behaviors, voice servers and mechanical upgrades.",
+      "StackChan is a small, open-source desk robot with a moving head and an animated face. Compare firmware and voice projects for the M5Stack K151 and custom builds.",
     guide:
       "For a first test, use StackChan-BSP to check touch and movement. Choose m5stack/StackChan for the factory app and controller, or stack-chan/stack-chan to try a MOD in the simulator. Dotty moves speech processing to your own host. Older M5GoBottom builds need a separate wiring check.",
   },

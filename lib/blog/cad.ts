@@ -1,4 +1,4 @@
-export default `Text to CAD turns a written description into a model you can inspect and revise. Ask for editable source when dimensions will change, a STEP solid for exchanging geometry and an STL mesh when the slicer needs triangles. Check the exported part against the object it has to fit.
+export default `Prompt to CAD, also called text to CAD, turns a written description into a model you can inspect and revise. Ask for editable source when dimensions will change, a STEP solid for exchanging geometry and an STL mesh when the slicer needs triangles. Check the exported part against the object it has to fit.
 
 ! [BenchCAD 2.0](@bench) reported 0.59 out of 1 for the best model on 100 held-out Core tasks. The tasks extend beyond modeling individual parts.
 ! Among zero-scoring assembly part types for three models, [the authors found](@bench) that 83–96% had the right shape in the wrong place. This is a conditional result, not an error rate for all parts.
@@ -41,6 +41,14 @@ If you receive only a mesh, ask whether a rebuild from dimensions would be quick
 
 ## tools | Should I use Zoo, OpenSCAD, CadQuery or build123d?
 
+Zoo takes prompts directly. The other three tools run source code that you or an assistant write. For the cable guide, choose by the change you expect to make next.
+
+| AI CAD workflow | Editable source and output | Best use |
+| [Zoo (KittyCAD)](@zoo) | Editable KCL geometry | Describe a change in words and inspect the generated features |
+| [build123d](@build) | Python source, STEP or STL | Generate several guide widths from one set of mounting dimensions |
+| [OpenSCAD](@scad) | SCAD source and STL mesh | Cut a slot from a plate and print a quick fit check |
+| [CadQuery](@cad) | Python source, STEP or STL | Select a mounting face and exchange a solid with another CAD tool |
+
 If you ask [ChatGPT](@chat) for a draft, ask for a small section of [OpenSCAD source](@scad) that you can read. Start with the rail and one hole. Check the units and the hole center in the modeler before adding the second hole. For a text to STL workflow, save that source alongside the mesh. It gives you a way to correct a dimension after the first print.
 
 Choose the environment in which you can catch a bad edit. [Zoo’s Zookeeper description](@zoo) covers creating editable KCL geometry and using imported shapes as references. The distinction matters if you bring in a supplier model. Ask which body was generated and which remains a read-only reference.
@@ -77,10 +85,10 @@ For repeat orders, assign each variant a stable identifier. A filename such as w
 
 ## faq | Frequently asked questions
 
-? Can ChatGPT do CAD design? | It can help draft a modeling brief or instructions for a script. Open and measure the result in a CAD program. The written response cannot establish whether the part fits.
+? Can ChatGPT do CAD design? | Yes. Ask ChatGPT to draft a short OpenSCAD script with named dimensions for the slot and holes. Open and measure the result in a CAD program. The written response cannot establish whether the part fits.
 ? Is there any AI that can do CAD? | Yes. Zoo describes an AI modeling assistant that generates editable KCL geometry. Try moving one feature while keeping the mounting holes fixed to test whether the result suits your job.
 ? Can a text-to-CAD tool export STL and STEP? | Export options depend on the actual tool and model. Request both if you need a print mesh and a solid for assembly review. Open each independently.
-? Can I use a free CAD library from GitHub? | Review the upstream project license, installation instructions and examples. A public modeling library does not include a hosted AI service by default.
-? Does a smooth STL preview mean the hole is circular? | A dense mesh can look smooth. Check a section through the hole and keep the source model if the diameter has to remain editable.
+? What is CAD in AI? | CAD means computer-aided design. In an AI CAD workflow, a model translates instructions into geometry or code that a design tool can rebuild.
+? Is AI replacing CAD? | AI can draft a part, but you still need CAD tools to inspect dimensions and check assemblies. The BenchCAD placement errors show why even a correctly shaped part needs a position check.
 ? What is the best test of a parametric design? | Change one input and measure everything that should have stayed fixed. Repeat with an extreme but permitted value before generating a batch.`
 

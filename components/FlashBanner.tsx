@@ -9,7 +9,7 @@ export function FlashBanner({ vendor }: { vendor: string }) {
     <Panel title="Firmware Hub" art="featured-software">
       <p>
         Match your {boards[0].brand} board to a release and check the USB setup
-        before you write.
+        in the <a href="/flash">ESP32 Web Flasher</a>.
       </p>
       <ActionLink primary href={"/flash?vendor=" + vendor}>
         Flash in browser

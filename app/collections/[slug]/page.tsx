@@ -1,3 +1,5 @@
+import { faqSchema } from "@/components/BuildReference";
+import { StackChan, stackQuestions } from "../StackChan";
 import { DemoStrip } from "@/components/DemoStrip";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { directory, licenses, overview } from "@/lib/voiceDirectory";
@@ -65,7 +67,10 @@ export default async function Collection({ params }: Props) {
   </>;
   return (
     <>
-      <Schema path={"/collections/" + slug} />
+      <Schema path={"/collections/" + slug} objects={slug === "stackchan" ? [
+        { "@type": "CollectionPage", name: h.name, dateModified: "2026-12-28" },
+        faqSchema(stackQuestions),
+      ] : []} />
       <div className={slug === "open-wearables" ? "wrap unified illustrated " + styles.wear : slug === "voice-assistants" ? "wrap unified illustrated" : "wrap unified"}>
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
@@ -81,7 +86,7 @@ export default async function Collection({ params }: Props) {
           }
           summary={h.summary}
         >
-          {slug === "stackchan" ? "StackChan projects" : h.name}
+          {slug === "stackchan" ? "StackChan projects for M5Stack" : h.name}
         </PageHero>
         <CategoryTrendingStrip group={slug} />
         <DemoStrip category={slug} />
@@ -101,7 +106,10 @@ export default async function Collection({ params }: Props) {
           <>
             <Explorer embedded items={rows} labels={labels} collection={h}/>
             {slug === "stackchan" && (
-              <a href="/build-packs?q=stack">Compare StackChan build packs</a>
+              <>
+                <StackChan />
+                <a href="/build-packs?q=stack">Compare StackChan build packs</a>
+              </>
             )}
             <LearningCTA
               art="featured-hero"

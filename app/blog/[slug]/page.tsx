@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props) {
       ...info.openGraph,
       type: "article",
       publishedTime: date,
-      modifiedTime: date,
+      modifiedTime: p.modified,
       images,
     },
     twitter: {
@@ -161,7 +161,7 @@ export default async function Page({ params }: Props) {
     url,
     image: base + p.hero,
     datePublished: date,
-    dateModified: date,
+    dateModified: p.modified,
     author: org,
     publisher: org,
     articleSection: p.topic,
@@ -204,6 +204,7 @@ export default async function Page({ params }: Props) {
                   timeZone: "UTC",
                 }).format(new Date(date))}
               </time>{" "}
+              {p.modified !== date && <>· Updated <time dateTime={p.modified}>28 Dec 2026</time>{" "}</>}
               · <a href={p.md}>Markdown ↓</a>
             </div>
           </DetailIntro>

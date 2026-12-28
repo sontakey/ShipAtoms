@@ -1,6 +1,6 @@
 import hub from "@/data/flash-hub.json";
 import { flashBoards, type Board } from "@/lib/flash-boards";
-import { appPath, projects, vendors } from "@/lib/flash";
+import { methods, appPath, projects, vendors } from "@/lib/flash";
 import { base, index } from "@/lib";
 import { PageHero, SectionNav, Breadcrumb } from "@/components/PageKit";
 import { CardGrid, SectionHeading, Panel } from "@/components/LibraryKit";
@@ -9,6 +9,30 @@ import { Schema } from "@/components/Schema";
 import { Purchase } from "@/components/Purchase";
 import Flash, { CustomFlash, Submit } from "./Flash";
 import "./flash.css";
+
+import { BuildReference, faqSchema } from "@/components/BuildReference";
+
+const questions = [
+  ["How do I flash an ESP32 online?", "Connect the board with a USB data cable. In desktop Chrome or Edge, choose a direct install for the exact board, select its serial port and follow the prompts. Back up settings first, since writing firmware can erase them."],
+  ["Can an ESP32 be flashed wirelessly?", "Yes, if the running firmware already supports over-the-air (OTA) updates and the flash layout has room for the new app. A blank board needs an initial installation, usually over USB."],
+  ["How do I flash an ESP32 over Wi-Fi?", "Use the update procedure for the firmware already on the board. If it offers a web updater, open the device address and supply the matching OTA image. A merged USB image can include a bootloader and partition table, so do not use it as an app update."],
+] as const;
+
+function FirmwareComparison() {
+  const rows = ["desk", "quota", "watch", "uiflow", "proxy", "stack", "radio"].map(key => {
+    const project = projects[key];
+    const entries = hub.entries.filter(e => e.project === key);
+    const boards = flashBoards.filter(b => entries.some(e => e.board === b.slug));
+    return [project.name, boards.map(b => b.name).join(", "),
+      [...new Set(entries.map(e => methods[e.mode]))].join(", "), project.license, appPath(project)];
+  });
+  return (
+    <BuildReference title="Compare ESP32 firmware" headers={["Firmware and guide", "Supported boards in this hub", "Install method", "License"]}
+      rows={rows} items={questions}>
+      <p>Check Espressif’s <a href="https://github.com/espressif/esptool-js">browser flashing instructions</a> and <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">OTA partition guide</a> before switching update methods.</p>
+    </BuildReference>
+  );
+}
 
 export function Directory({ board }: { board?: Board }) {
   const path = board ? "/flash/" + board.slug : "/flash";
@@ -46,6 +70,7 @@ export function Directory({ board }: { board?: Board }) {
           {
             "@type": "CollectionPage",
             name: info.name,
+            ...(!board && { dateModified: "2026-12-28" }),
             url: base + path,
             description: info.summary,
             mainEntity: {
@@ -68,6 +93,7 @@ export function Directory({ board }: { board?: Board }) {
               })),
             },
           },
+          ...(!board ? [faqSchema(questions)] : []),
         ]}
       />
       <div className="illustrated">
@@ -93,7 +119,7 @@ export function Directory({ board }: { board?: Board }) {
             </div>
           }
         >
-          {info.name}
+          {board ? info.name : "ESP32 Web Flasher and Firmware Hub"}
         </PageHero>
         <SectionNav label="Firmware resources">
           {board ? (
@@ -213,6 +239,7 @@ export function Directory({ board }: { board?: Board }) {
           />
         </section>
       )}
+      {!board && <FirmwareComparison />}
       {!board && <Submit />}
       {!!reading.length && (
         <section>

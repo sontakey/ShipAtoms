@@ -28,7 +28,7 @@ Make a deliberately plain assembly. Model the board as a slab, add the few compo
 
 A keep-out is simply space you intend to leave empty. Subtract the plug travel volume from the wall. Then hide the plug and look at what remains. A slot running into a lid rail is a useful warning. You can move the parting line, change the rail or accept a larger box. Increasing the width of the entire enclosure might leave the conflict exactly where it was.
 
-For a parametric example, inspect [cq-enclosure](@mould) and its [ShipAtoms project record](/projects/szymswiat--cq-enclosure). Identify which inputs control the interior. Change a single dimension and see where the supports go. If you use [text to CAD](/blog/text-to-cad), ask for the enclosure and the reference board as separate objects. Keep the subtraction tools editable.
+For a parametric example, inspect [cq-enclosure](@mould) and its [ShipAtoms project record](/projects/szymswiat--cq-enclosure). Identify which inputs control the interior. Change a single dimension and see where the supports go. If you use [AI CAD and prompt to CAD](/blog/text-to-cad), ask for the enclosure and the reference board as separate objects. Keep the subtraction tools editable.
 
 ## gap | How much clearance should you leave around a board?
 

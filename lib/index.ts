@@ -193,7 +193,7 @@ export const pages = [
     name: "Firmware Hub",
     href: "/flash",
     summary:
-      "Explore open-source ESP32 firmware by board. Flash a verified release over USB or write your own .bin locally.",
+      "Flash ESP32 firmware over USB in Chrome or Edge. Choose your Waveshare, M5Stack or other board below, or load your own .bin file.",
     section: "hacker-tools",
   },
   {
