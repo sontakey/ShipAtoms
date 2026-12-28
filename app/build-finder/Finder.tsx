@@ -280,7 +280,7 @@ export default function Finder({ data }: { data: Inventory }) {
         ) : null,
       )}
       {term && !boards.length && !visible.some((g) => g.list.length) && (
-        <NoMatches reset={clear} />
+        <NoMatches term={query} reset={clear} />
       )}
       <div id="results">
         <SectionHeading

@@ -153,7 +153,7 @@ export default function Directory({ catalog }: { catalog: Matches }) {
         </details>
       ) : null}
       {!rows.length ? (
-        <NoMatches reset={() => change({})} />
+        <NoMatches term={state.q} reset={() => change({})} />
       ) : (
         <div className="pa-grid">
           {rows.map((x) => (

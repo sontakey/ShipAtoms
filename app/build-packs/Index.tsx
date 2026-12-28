@@ -77,7 +77,7 @@ export default function Index({ rows }: { rows: Row[] }) {
           }))}
         />
       ) : (
-        <NoMatches reset={() => change(empty)} />
+        <NoMatches term={q} reset={() => change(empty)} />
       )}
       {results.length > count && (
         <ActionButton onClick={() => show(count + 24)}>

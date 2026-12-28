@@ -104,7 +104,7 @@ export default function Directory() {
         ))}
       </FilterBar>
       {rows.length === 0 ? (
-        <NoMatches reset={reset} />
+        <NoMatches term={filters.q} reset={reset} />
       ) : (
         <div className="pcb-list">
           <div className="pcb-labels" aria-hidden="true">

@@ -186,7 +186,7 @@ export default function Wearables() {
           />
         ))}
       </FilterBar>
-      {!rows.length && <NoMatches reset={reset} />}
+      {!rows.length && <NoMatches term={state.q} reset={reset} />}
       <div className={styles.grid}>
         {rows.map((w) => {
           return (

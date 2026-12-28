@@ -258,7 +258,7 @@ export default function Directory({
           <a href="#comparison">View comparison ({ids.length})</a>
         )}
       </div>
-      {!results.length && <NoMatches reset={resetFilters} />}
+      {!results.length && <NoMatches term={query} reset={resetFilters} />}
       <BenchGrid
         items={results}
         priority

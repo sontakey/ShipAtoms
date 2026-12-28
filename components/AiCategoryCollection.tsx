@@ -194,7 +194,7 @@ export default function AiCategoryCollection({
           </article>
         ))}
       </div>
-      {!results.length && <NoMatches reset={reset} />}
+      {!results.length && <NoMatches term={q} reset={reset} />}
     </section>
   );
 }

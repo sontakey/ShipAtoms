@@ -1,6 +1,6 @@
 "use client";
 import { HardwareThumb } from "@/components/ShellKit";
-import { SearchSignal } from "./SearchSignal";
+import { NoMatches } from "./Filters";
 import { MediaCredit } from "./MediaCredit";
 import { SearchField } from "./PageKit";
 import { useEffect, useRef, useState } from "react";
@@ -101,9 +101,20 @@ export function Command() {
           />
           <button onClick={() => dialog.current?.close()}>Esc</button>
         </div>
-        <span className="sr-only" role="status" id="search-selection">
-          {results.length > 0 && results[active] &&
-            results[active][0] + ", " + (active + 1) + " of " + results.length}
+        <span
+          className="sr-only"
+          role="status"
+          aria-live="polite"
+          id="search-selection"
+        >
+          {items.length && !results.length
+            ? "0 results"
+            : results[active] &&
+              results[active][0] +
+                ", " +
+                (active + 1) +
+                " of " +
+                results.length}
         </span>
         <div className="matches">
           {results.map(([title, url, section], i) => (
@@ -122,16 +133,24 @@ export function Command() {
               <small>{section === "static" ? "index" : section}</small>
             </a>
           ))}
-          {!results.length && (
-            <p role="status">
-              {!error && items.length > 0 && <SearchSignal />}
-              {error
-                ? "Search unavailable. Try the directory."
-                : items.length
-                  ? "No matching pages."
+          {!results.length &&
+            (items.length ? (
+              <NoMatches
+                term={q}
+                index={items}
+                reset={() => {
+                  query("");
+                  pick(0);
+                  field.current?.focus();
+                }}
+              />
+            ) : (
+              <p role="status">
+                {error
+                  ? "Search unavailable. Try the directory."
                   : "Loading index…"}
-            </p>
-          )}
+              </p>
+            ))}
         </div>
         <a
           href={

@@ -718,3 +718,30 @@ main .project-concept {
   font: 500 14px/1.4 var(--mono);
   color: var(--green);
 }
+
+.command .no-matches { padding: 16px; }
+.command .no-matches button { width: auto; }
+.no-matches .recovery-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  clear: both;
+}
+.recovery-links small {
+  flex-basis: 100%;
+  color: var(--dim);
+}
+.no-matches .recovery-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+.recovery-links a:is(:hover,:focus-visible) { text-decoration: underline; }
+.no-matches :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }

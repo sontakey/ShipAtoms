@@ -149,7 +149,7 @@ export default function Explorer({
           filter={update}
         />
       )}
-      {!rows.length && <NoMatches reset={() => update({})} />}
+      {!rows.length && <NoMatches term={s.q} reset={() => update({})} />}
       <div className="uGrid">
         {rows.slice(0, limit).map((x, position) => (
           <a

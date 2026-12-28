@@ -4,12 +4,14 @@ import {
   Children,
   isValidElement,
   useRef,
+  useMemo,
   useEffect,
   useState,
   type ReactNode,
   type ReactElement,
 } from "react";
 import { SearchField } from "./PageKit";
+import { recovery } from "@/lib/recovery";
 import { SearchSignal } from "./SearchSignal";
 
 export function facetCounts<T>(
@@ -74,7 +76,7 @@ export function ResultCount({
   noun?: string;
 }) {
   return (
-    <small role="status">
+    <small role="status" aria-live="polite">
       {count} {count === 1 ? noun.replace(/s$/, "") : noun}
     </small>
   );
@@ -222,7 +224,11 @@ function FacetGroup({
           </button>
         ))}
       </div>
-      {!matches.length && <small role="status">No options found</small>}
+      {!matches.length && (
+        <small role="status" aria-live="polite">
+          No options found
+        </small>
+      )}
       {!text && choices.length > 6 && (
         <button
           className="facet-more"
@@ -453,7 +459,11 @@ export function FilterBar({
           {total === undefined ? (
             <ResultCount count={count} noun={noun} />
           ) : (
-            <small><span role="status" aria-label={noun}>{count} of {total}</span></small>
+            <small>
+              <span role="status" aria-label={noun}>
+                {count} of {total}
+              </span>
+            </small>
           )}
           {help && (
             <details>
@@ -500,17 +510,60 @@ export function FilterChips({
   );
 }
 
-export function NoMatches({ reset }: { reset: () => void }) {
+export function NoMatches({
+  reset,
+  term = "",
+  index,
+}: {
+  reset: () => void;
+  term?: string;
+  index?: string[][];
+}) {
+  const [rows, setRows] = useState<string[][]>([]);
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => setQuery(term.trim()), 150);
+    return () => clearTimeout(timer);
+  }, [term]);
+  const load = !index && !!query;
+  useEffect(() => {
+    if (!load) return;
+    const controller = new AbortController();
+    fetch("/api/search", { signal: controller.signal })
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data)) setRows(data);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [load]);
+  const { pages, collections } = useMemo(
+    () => recovery(query, index ?? rows),
+    [query, index, rows],
+  );
   return (
     <div className="no-matches">
       <SearchSignal />
-      <div role="status">
-        <strong>No matches</strong>
-        <p>Try a shorter search or remove a filter.</p>
-      </div>
+      <strong>No matches</strong>
+      <p>Try a shorter search or start over.</p>
       <ActionButton type="button" onClick={reset}>
-        Show all results
+        {index ? "Clear search" : "Show all results"}
       </ActionButton>
+      {[
+        { heading: "Nearby pages", links: pages },
+        { heading: "Collections", links: collections },
+      ].map(({ heading, links }) =>
+        links.length ? (
+          <div key={heading} className="recovery-links">
+            <small>{heading}</small>
+            {links.map(({ label, href }) => (
+              <a href={href} key={href}>
+                {label}
+              </a>
+            ))}
+          </div>
+        ) : null,
+      )}
     </div>
   );
 }

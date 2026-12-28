@@ -57,7 +57,7 @@ export function ResearchIndex({ rows }: { rows: Row[] }) {
         ))}
       </FilterBar>
 
-      {!found.length && <NoMatches reset={resetFilters} />}
+      {!found.length && <NoMatches term={query} reset={resetFilters} />}
       <CardGrid
         items={found.map((r) => ({
           href: "/research/" + r.slug,

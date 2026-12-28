@@ -317,3 +317,29 @@ test("AI card labels retain device names without repeating equivalent tracks", (
   assert.deepEqual(distinctCardLabels("E-ink", "E ink"), ["E ink"]);
   assert.deepEqual(distinctCardLabels("Debug", "CMSIS-DAP"), ["Debug", "CMSIS-DAP"]);
 });
+
+import { recovery } from "../lib/recovery";
+
+test("search recovery ranks indexed destinations and keeps fallback collections", () => {
+  const rows = [
+    ["StackChan collection", "/collections/stackchan"],
+    [
+      "AI Tools for Hardware Design collection",
+      "/collections/ai-hardware-design",
+    ],
+    ["KiCad", "/pcb-tools/kicad"],
+    ["KiCad duplicate", "/pcb-tools/kicad"],
+    ["KiCad", "//external.invalid"],
+  ];
+  assert.equal(recovery("StakChan", rows).collections[0].label, "StackChan");
+  for (const q of ["kiacd", "kicaad", "kicd", "kicab"]) {
+    const result = recovery(q, rows);
+    assert.deepEqual(
+      result.pages.map((p) => p.label),
+      ["KiCad"],
+    );
+    assert.equal(result.collections[0].href, "/collections/ai-hardware-design");
+  }
+  assert.equal(recovery("zzzzzzz", rows).pages.length, 0);
+  assert.equal(recovery("zzzzzzz", rows).collections.length, 2);
+});

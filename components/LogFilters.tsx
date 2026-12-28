@@ -54,7 +54,7 @@ export default function LogFilters({ runs }: { runs: Run[] }) {
       {items.length ? (
         <CardGrid items={items} />
       ) : (
-        <NoMatches reset={() => update(empty)} />
+        <NoMatches term={filters.q} reset={() => update(empty)} />
       )}
     </section>
   );

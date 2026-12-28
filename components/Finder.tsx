@@ -137,7 +137,7 @@ export default function Finder({
         )}
       </FilterBar>
 
-      {!list.length && <NoMatches reset={resetFilters} />}
+      {!list.length && <NoMatches term={q} reset={resetFilters} />}
       <Cards items={list.slice(0, n)} priorityRow={priorityRow} />
       {n < list.length && (
         <ActionButton className="mt-8" onClick={() => more(n + 24)}>

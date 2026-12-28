@@ -253,7 +253,7 @@ export default function Voice({
           ) : (
             <p role="status">Loading projects…</p>
           ))}
-        {!pending && !rows.length && <NoMatches reset={() => change(empty)} />}
+        {!pending && !rows.length && <NoMatches term={filters.q} reset={() => change(empty)} />}
         {!pending && limit < count && (
           <ActionButton primary onClick={() => more(limit + 18)}>
             Show more projects

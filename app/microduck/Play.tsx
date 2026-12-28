@@ -269,7 +269,7 @@ export function Directory({ rows }: { rows: Resource[] }) {
           </article>
         ))}
       </div>
-      {!list.length && <NoMatches reset={reset} />}
+      {!list.length && <NoMatches term={q} reset={reset} />}
     </>
   );
 }

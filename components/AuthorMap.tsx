@@ -486,7 +486,7 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
               ))}
             </>
           ) : (
-            <NoMatches reset={resetAuthors} />
+            <NoMatches term={query} reset={resetAuthors} />
           )}
         </aside>
       </div>
