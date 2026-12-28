@@ -1004,8 +1004,8 @@
         "/collections/open-wearables"
       ],
       "image": "/ai-categories/tiny-example-1.webp",
-      "imageAlt": "LSM6DSOX placement in the door motion example",
-      "imageSource": "https://raw.githubusercontent.com/STMicroelectronics/st-mems-machine-learning-core/HEAD/examples/door_opening_closing_still/lsm6dsox/images/sensor_on_door.jpg",
+      "imageAlt": "Adafruit breakout with the ST LSM6DSOX motion sensor",
+      "imageSource": "https://cdn-shop.adafruit.com/970x728/4438-05.jpg",
       "logo": "/ai-categories/tiny-st-mems-machine-learning-core.webp",
       "logoSource": "https://github.com/STMicroelectronics.png"
     },
@@ -1050,7 +1050,7 @@
         "/collections/esp32-s3"
       ],
       "image": "/ai-categories/tiny-example-3.webp",
-      "imageAlt": "Activity recognition exercises and accelerometer traces",
+      "imageAlt": "Wearable display from the activity recognition example",
       "imageSource": "https://raw.githubusercontent.com/emlearn/emlearn-micropython/HEAD/examples/har_trees/img/exercise-combined.jpg",
       "logo": "/ai-categories/tiny-emlearn-micropython.webp",
       "logoSource": "https://raw.githubusercontent.com/emlearn/emlearn-micropython/HEAD/brand/emlearn-micropython-logo-wordmark-wide-600px.png"
