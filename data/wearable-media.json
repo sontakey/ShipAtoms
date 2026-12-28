@@ -175,10 +175,10 @@
     "logoSource": "https://github.com/ultimaterobotics.png?size=120",
     "image": "/wearables/ultimaterobotics--uecg.webp",
     "imageType": "Sensor photo",
-    "source": "https://cdn.shopify.com/s/files/1/0572/6368/5696/files/uecg_wearable_ecg_sensor_colors.jpg?v=1747756711",
+    "source": "https://cdn.shopify.com/s/files/1/0572/6368/5696/files/uecg_multiple_ecg_sensors_pastel_colors.jpg?v=1747757535",
     "credit": "ultimaterobotics",
     "missing": null,
-    "backdrop": "linear-gradient(90deg, #545456, #61503a)"
+    "backdrop": "linear-gradient(90deg, #f2f6f8, #f2f6f8)"
   },
   "https://github.com/upsidedownlabs/BioAmp-EXG-Pill": {
     "name": "BioAmp EXG Pill",

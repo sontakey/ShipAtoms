@@ -1,4 +1,4 @@
-import { WearableMedia, WearableMark } from "./WearableMedia";
+import { WearableMedia, WearableMark, WearableOwner } from "./WearableMedia";
 import { MediaCredit } from "@/components/MediaCredit";
 import { VoiceDetails } from "./VoiceDetails";
 import { featured, wearablePath, wearables } from "@/lib/wearables";
@@ -549,7 +549,7 @@ export function Project({ slug }: { slug: string }) {
       />
       <Breadcrumb parent={["/directory", "Directory"]}>{p.name}</Breadcrumb>
       <div className="detailtop">
-        <DetailIntro title={wearable?.name ?? p.repo} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
+        <DetailIntro title={wearable?.name ?? p.repo} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} byline={wearable && <WearableOwner repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
             ← {p.category}
           </a>}>
           {design && <p><strong>{design.status}</strong></p>}

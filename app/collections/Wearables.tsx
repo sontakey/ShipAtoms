@@ -5,7 +5,11 @@ import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { MoreResources } from "@/components/MoreResources";
 import { SectionNav } from "@/components/PageKit";
 import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
-import { WearableMark, WearableMedia } from "@/components/WearableMedia";
+import {
+  WearableMark,
+  WearableMedia,
+  WearableOwner,
+} from "@/components/WearableMedia";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
 
@@ -164,54 +168,59 @@ export default function Wearables() {
               title={
                 <>
                   <WearableMark repo={w.repo} />
-                  <a
-                    href={
-                      w.name === "SensWear"
-                        ? "#senswear"
-                        : w.slug
-                          ? "/projects/" + w.slug
-                          : w.repo
-                    }
-                  >
-                    {w.name}
-                  </a>
+                  <span>
+                    <a
+                      href={
+                        w.name === "SensWear"
+                          ? "#senswear"
+                          : w.slug
+                            ? "/projects/" + w.slug
+                            : w.repo
+                      }
+                    >
+                      {w.name}
+                    </a>
+                    <WearableOwner repo={w.repo} />
+                  </span>
                 </>
               }
             >
-              <WearableMedia repo={w.repo} />
-              <strong>
-                {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
-              </strong>
-              <p>{w.note}</p>
-              <details className={styles.specs}>
-                <summary>Specs and licenses</summary>
-                <Specs
-                  rows={[
-                    ["Type", w.type],
-                    ["Controller", w.chip.join(" / ")],
-                    ["Sensors", w.sensors.join(", ")],
-                    ["License scope", w.openness],
-                    ["Hardware", w.hardware],
-                    ["Firmware", w.firmware],
-                    ["Enclosure", w.enclosure],
-                  ]}
-                />
-              </details>
-              <div className="pills">
-                {w.name.startsWith("SensWear") && (
-                  <a href="#senswear">Original platform</a>
-                )}
-                {w.name === "SensWear" && (
-                  <a href="/projects/heypcb--senswear-kicad">
-                    KiCad conversion
-                  </a>
-                )}
-                {discoveryGuides[w.name] && (
-                  <a href={discoveryGuides[w.name]}>Project guide</a>
-                )}
-                {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
-                <a href={w.repo}>GitHub</a>
-                {w.extra && <a href={w.extra}>More evidence</a>}
+              <div className={styles.body}>
+                <WearableMedia repo={w.repo} />
+                <strong>
+                  {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
+                </strong>
+                <p>{w.note}</p>
+                <details className={styles.specs}>
+                  <summary>Specs and licenses</summary>
+                  <Specs
+                    rows={[
+                      ["Type", w.type],
+                      ["Controller", w.chip.join(" / ")],
+                      ["Sensors", w.sensors.join(", ")],
+                      ["License scope", w.openness],
+                      ["Hardware", w.hardware],
+                      ["Firmware", w.firmware],
+                      ["Enclosure", w.enclosure],
+                    ]}
+                  />
+                </details>
+                <div className="pills">
+                  {w.name.startsWith("SensWear") && (
+                    <a href="#senswear">Original platform</a>
+                  )}
+                  {w.name === "SensWear" && (
+                    <a href="/projects/heypcb--senswear-kicad">
+                      KiCad conversion
+                    </a>
+                  )}
+                  {discoveryGuides[w.name] && (
+                    <a href={discoveryGuides[w.name]}>Project guide</a>
+                  )}
+                  {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
+                  <a href={w.repo}>GitHub</a>
+                  {w.extra && <a href={w.extra}>More evidence</a>}
+                </div>
               </div>
             </Panel>
           );

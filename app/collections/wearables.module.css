@@ -77,14 +77,21 @@
   align-items: stretch;
 }
 .grid > section:global(.library-panel) {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   padding: 18px;
   background: linear-gradient(
     150deg,
     color-mix(in srgb, var(--green) 6%, var(--panel)),
     var(--panel) 44%
   );
+}
+.body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 .grid :global(.section-heading) > span {
   display: flex;
@@ -100,12 +107,12 @@
 .grid figure figcaption {
   min-height: 3em;
 }
-.grid section > strong {
+.grid .body > strong {
   font-size: 0.87rem;
   line-height: 1.5;
   color: var(--green);
 }
-.grid section > p {
+.grid .body > p {
   flex: 1;
 }
 .specs {
@@ -117,7 +124,7 @@
   cursor: pointer;
   font-weight: 600;
 }
-.grid section > :global(.pills) {
+.grid .body > :global(.pills) {
   margin: 0;
   align-content: start;
 }

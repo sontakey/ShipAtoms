@@ -7,18 +7,21 @@ const references: Record<string, Entry> = media;
 export function WearableMark({ repo }: { repo: string }) {
   const { logo, logoType } = references[repo];
   const label = logoType + " · " + repo.split("/")[3];
-  const owner = logoType === "GitHub owner avatar";
+
   return logo ? (
-    <span className={styles.identity}>
-      <img
-        className={styles.mark}
-        src={logo}
-        alt={label}
-        title={label}
-        loading="lazy"
-      />
-      {owner && <small>by {repo.split("/")[3]}</small>}
-    </span>
+    <img
+      className={styles.mark}
+      src={logo}
+      alt={label}
+      title={label}
+      loading="lazy"
+    />
+  ) : null;
+}
+
+export function WearableOwner({ repo }: { repo: string }) {
+  return references[repo].logoType === "GitHub owner avatar" ? (
+    <small className={styles.owner}>by {repo.split("/")[3]}</small>
   ) : null;
 }
 

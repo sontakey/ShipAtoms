@@ -248,4 +248,4 @@ main .section-nav .resource-toggle {
   flex-wrap: wrap;
   margin-block: 18px;
 }
-main .detail-title > h1 { margin: 0; min-width: 0; }
+main .detail-title h1 { margin: 0; min-width: 0; }
