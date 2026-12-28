@@ -4,6 +4,7 @@ import { featured, wearables } from "@/lib/wearables";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { SectionNav } from "@/components/PageKit";
 import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
+import { WearableMark, WearableMedia } from "@/components/WearableMedia";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
 
@@ -96,7 +97,9 @@ export default function Wearables() {
         <a href="/blueprint">Blueprint</a>
         <a href="/lessons">Lessons</a>
         <a href="/build-packs">Build Packs</a>
-        <a href="/collections/x-hardware-discoveries?topic=wearables">More wearable discoveries</a>
+        <a href="/collections/x-hardware-discoveries?topic=wearables">
+          More wearable discoveries
+        </a>
       </SectionNav>
       <SectionHeading
         id="designs"
@@ -106,11 +109,12 @@ export default function Wearables() {
       </SectionHeading>
       <details className={styles.key}>
         <summary>How to read the ratings</summary>
-        <p>Fully open means the board, firmware and enclosure each have verified
-        open terms. Partial includes missing or uncertain terms. Built means the
-        project documents physical hardware. Designed is the lowest confirmed
-        stage where build evidence is unclear. Difficulty rates the first
-        exercise, from an assembled device to custom electronics.
+        <p>
+          Fully open means the board, firmware and enclosure each have verified
+          open terms. Partial includes missing or uncertain terms. Built means
+          the project documents physical hardware. Designed is the lowest
+          confirmed stage where build evidence is unclear. Difficulty rates the
+          first exercise, from an assembled device to custom electronics.
         </p>
       </details>
       <div className="pills">
@@ -150,61 +154,46 @@ export default function Wearables() {
       {!rows.length && <NoMatches reset={reset} />}
       <div className={styles.grid}>
         {rows.map((w) => {
-          const art = featured.find((x) => x.slug === w.slug);
           return (
             <Panel
               key={w.name}
               id={w.name === "ZSWatch" ? "zswatch" : undefined}
               title={
-                <a
-                  href={
-                    w.name === "SensWear"
-                      ? "#senswear"
-                      : w.slug
-                        ? "/projects/" + w.slug
-                        : w.repo
-                  }
-                >
-                  {w.name}
-                </a>
+                <>
+                  <WearableMark repo={w.repo} />
+                  <a
+                    href={
+                      w.name === "SensWear"
+                        ? "#senswear"
+                        : w.slug
+                          ? "/projects/" + w.slug
+                          : w.repo
+                    }
+                  >
+                    {w.name}
+                  </a>
+                </>
               }
             >
-              {w.name === "OpenGlass" ? (
-                <figure>
-                  <img src="/projects/basedhardware--openglass.webp" alt="OpenGlass clip mounted on glasses" />
-                  <figcaption>Original prototype · BasedHardware</figcaption>
-                </figure>
-              ) : !art && (
-                <div aria-hidden="true" className={styles.trace}
-                  data-kind={w.type === "Modular development platform" ? "board" : w.sensors.includes("Motion") ? "motion" : "signal"} />
-              )}
-              {art && (
-                <figure>
-                  <img
-                    src={"/projects/" + art.slug + ".webp"}
-                    alt={art.name + " · " + art.credit}
-                  />
-                  <figcaption>
-                    {art.credit} ·{" "}
-                    {art.name === "Torc" ? "CC BY 4.0" : "CC BY-SA 4.0"}
-                  </figcaption>
-                </figure>
-              )}
+              <WearableMedia repo={w.repo} />
               <strong>
                 {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
               </strong>
               <p>{w.note}</p>
-              <Specs
-                rows={[
-                  ["Type", w.type],
-                  ["Controller", w.chip.join(" / ")],
-                  ["Sensors", w.sensors.join(", ")],
-                  ["License scope", w.openness],
-                  ["Hardware", w.hardware],
-                  ["Firmware", w.firmware],
-                  ["Enclosure", w.enclosure],
-                ]}
-              />
+              <details className={styles.specs}>
+                <summary>Specs and licenses</summary>
+                <Specs
+                  rows={[
+                    ["Type", w.type],
+                    ["Controller", w.chip.join(" / ")],
+                    ["Sensors", w.sensors.join(", ")],
+                    ["License scope", w.openness],
+                    ["Hardware", w.hardware],
+                    ["Firmware", w.firmware],
+                    ["Enclosure", w.enclosure],
+                  ]}
+                />
+              </details>
               <div className="pills">
                 {w.name.startsWith("SensWear") && (
                   <a href="#senswear">Original platform</a>
@@ -225,11 +214,8 @@ export default function Wearables() {
           );
         })}
       </div>
-      <Panel
-        title="From a chat to a wearable"
-        id="learn"
-      >
-        <div aria-hidden="true" className={styles.trace} data-kind="motion" />
+      <Panel title="From a chat to a wearable" id="learn">
+        <div aria-hidden="true" className={styles.workbench} />
         <p>
           New to hardware? Try logging motion on an assembled watch first. Then
           use this checklist to plan a custom board. ShipAtoms has not built or
@@ -277,7 +263,9 @@ export default function Wearables() {
         <p>{design.task}</p>
       </Panel>
       <Panel id="senswear" title="SensWear · modular development platform">
-        <div aria-hidden="true" className={styles.trace} data-kind="board" />
+        <div className={styles.platform}>
+          <WearableMedia repo="https://github.com/Sens-Wear/hardware" />
+        </div>
         <p>
           Sensera Technologies Oy in Finland designed one flexible hub for a
           ring or wristband. Start with the Bluetooth radio, motion sensor,

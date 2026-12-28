@@ -1,3 +1,5 @@
+import { WearableMedia, WearableMark } from "@/components/WearableMedia";
+import media from "@/data/wearable-media.json";
 import physical from "@/data/physical-ai.json";
 import lessons from "@/data/physical-lessons.json";
 import { Copy } from "@/components/Copy";
@@ -20,6 +22,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function Guide({ params }: Props) {
   const href = "/discoveries/" + (await params).slug;
   const g = guides.find((r) => r.href === href)!;
+  const repo = "https://github.com/" + g.repo;
+  const wearable = Object.hasOwn(media, repo);
   const entry = physical.find(x => x.href === href);
   const lesson = entry && lessons[entry.slug as keyof typeof lessons];
   const peers = guides
@@ -33,6 +37,7 @@ export default async function Guide({ params }: Props) {
       </Breadcrumb>
       <PageHero
         art="featured-projects"
+        portrait={wearable && <WearableMark repo={repo} />}
         summary={lesson?.[0] ?? g.summary!}
         details={
           <span>
@@ -56,7 +61,8 @@ export default async function Guide({ params }: Props) {
       <DetailLayout
         aside={
           <Panel title="Source and license" id="source">
-            <a href={"https://github.com/" + g.repo}>{g.repo}</a>
+            {wearable && <WearableMedia repo={repo} />}
+            <a href={repo}>{g.repo}</a>
             <p>{g.license}. Check the terms for each file before reuse.</p>
             <a href={g.post}>Discovery post on X</a>
           </Panel>

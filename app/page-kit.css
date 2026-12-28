@@ -179,8 +179,8 @@ main .workbench :where(#plan,.planSteps) .scene-backdrop[data-visible]::before {
 .illustrated [data-art="featured-robots"] { --subject-y: 67%; }
 @media (max-width: 760px) {
   main .illustrated .page-hero { min-height: 0; margin-block: 8px; padding: 16px; }
-  .section-nav { flex-wrap: wrap; }
-  main .section-nav a { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .section-nav { flex-wrap: nowrap; }
+  main .section-nav a { white-space: nowrap; }
   main .illustrated .section-nav { margin-bottom: 8px; }
   main .illustrated .page-hero > div { width: 100%; }
   main .illustrated .hero-identity { padding-right: 37%; min-height: 106px; }

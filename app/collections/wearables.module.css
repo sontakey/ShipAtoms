@@ -11,18 +11,6 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
-.grid img {
-  width: 100%;
-  aspect-ratio: 2/1;
-  object-fit: contain;
-  border-radius: 12px;
-}
-.grid figure {
-  margin: 0 0 1rem;
-}
-.grid figcaption {
-  font-size: 0.8rem;
-}
 .steps details {
   border-top: 1px solid var(--line);
   padding-block: 0.75rem;
@@ -55,10 +43,6 @@
   min-width: 0;
 }
 
-.directory :global(.section-nav) {
-  flex-wrap: wrap;
-  gap: 6px;
-}
 .key {
   margin-block: 0.75rem;
 }
@@ -67,17 +51,10 @@
   cursor: pointer;
 }
 @media (max-width: 640px) {
-  .directory :global(.section-nav),
   .filters.filters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.4rem;
-  }
-  .directory :global(.section-nav) a {
-    white-space: normal;
-    text-align: center;
-    padding: 10px 3px;
-    font-size: 0.82rem;
   }
   .directory > :global(.pills) {
     display: flex;
@@ -91,61 +68,89 @@
     font-size: 0.85rem;
     min-height: 40px;
   }
-  .steps { gap: 0; }
+  .steps {
+    gap: 0;
+  }
 }
 
-/* Decorative traces sit outside the copy and carry no measurement data. */
-.trace, .wear :global(.page-hero) {
-  background-color: color-mix(in srgb, var(--green) 9%, var(--panel));
-  background-image: radial-gradient(color-mix(in srgb, var(--green) 22%, transparent) 1px, transparent 1px);
-  background-size: 13px 13px;
+.grid {
+  align-items: stretch;
 }
-.trace {
-  height: clamp(64px, 6vw, 94px);
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 18px;
-  --drawing: url(/wearables/signal.svg);
+.grid > section:global(.library-panel) {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--green) 6%, var(--panel)),
+    var(--panel) 44%
+  );
 }
-.trace[data-kind="board"] { --drawing: url(/wearables/board.svg); }
-.trace[data-kind="motion"] { --drawing: url(/wearables/motion.svg); }
-.trace::before, .wear :global(.page-hero) > div::after {
-  content: "";
-  display: block;
-  height: 100%;
-  background: linear-gradient(100deg, var(--green), #18ac8a 58%, var(--green));
-  mask: var(--drawing) center / auto 100% repeat-x;
+.grid :global(.section-heading) > span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 2.5em;
+  font-size: 21px;
+  line-height: 1.2;
 }
-.wear :global(.page-hero)[data-visible]::before { display: none; }
-.wear :global(.page-hero) > div {
-  position: static;
-  width: 60%;
+.grid figure {
+  min-height: 0;
 }
-.wear :global(.page-hero) > div::after {
-  --drawing: url(/wearables/motion.svg);
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 39%;
-  mask-size: auto 65%;
-  mask-repeat: no-repeat;
-  pointer-events: none;
+.grid figure figcaption {
+  min-height: 3em;
 }
-.grid figure img {
-  background: color-mix(in srgb, var(--green) 7%, var(--panel));
+.grid section > strong {
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--green);
 }
-@media (max-width: 760px) {
-  .wear :global(.page-hero) > div { width: 100%; }
-  .wear :global(.page-hero) > div::after {
-    position: static;
-    width: 100%;
-    height: 48px;
-    margin-top: 10px;
-    mask-size: 100% 100%;
+.grid section > p {
+  flex: 1;
+}
+.specs {
+  border-top: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.specs summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.grid section > :global(.pills) {
+  margin: 0;
+  align-content: start;
+}
+.directory > section {
+  margin-block: 22px;
+  display: flow-root;
+}
+.workbench {
+  background: url(/images/newsletter/inline-sm.webp) center / cover;
+  border-radius: 16px;
+  height: 160px;
+}
+:global([data-theme="dark"]) .workbench {
+  background-image: url(/images/newsletter/night-inline.webp);
+}
+.platform {
+  margin-bottom: 16px;
+}
+@media (min-width: 800px) {
+  .platform,
+  .workbench {
+    float: right;
+    width: 36%;
+    margin-left: 28px;
   }
-  .wear :global(.page-hero) :global(.hero-identity) { padding-right: 0; }
+  .steps {
+    clear: both;
+    padding-top: 18px;
+  }
 }
 @media (max-width: 640px) {
-  .directory :global(.section-nav) a:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .grid figure figcaption {
+    min-height: 0;
+    margin-bottom: 12px;
   }
 }
