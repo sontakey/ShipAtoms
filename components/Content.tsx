@@ -393,6 +393,17 @@ function evidenceLabel(path: string, paths: string[]) {
   return path;
 }
 
+function RepositoryTitle({ repo }: { repo: string }) {
+  const start = repo.indexOf("/") + 1;
+  if (!start) return repo;
+  return (
+    <>
+      <span className="repository-owner">{repo.slice(0, start)}</span>
+      {repo.slice(start)}
+    </>
+  );
+}
+
 export function Project({ slug }: { slug: string }) {
   const p = projects.find((p) => p.slug === slug)!,
     card = projectCard(p),
@@ -405,7 +416,7 @@ export function Project({ slug }: { slug: string }) {
         <div className="bc-hero duckArt">
           <DetailIntro
             context={<small>Microduck ecosystem / {p.groups[1]}</small>}
-            title={p.repo}
+            title={<RepositoryTitle repo={p.repo} />}
             summary={p.summary}
           >
             <p>
@@ -549,7 +560,7 @@ export function Project({ slug }: { slug: string }) {
       />
       <Breadcrumb parent={["/directory", "Directory"]}>{p.name}</Breadcrumb>
       <div className="detailtop">
-        <DetailIntro title={wearable?.name ?? p.repo} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} byline={wearable && <WearableOwner repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
+        <DetailIntro title={wearable?.name ?? <RepositoryTitle repo={p.repo} />} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} byline={wearable && <WearableOwner repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
             ← {p.category}
           </a>}>
           {design && <p><strong>{design.status}</strong></p>}

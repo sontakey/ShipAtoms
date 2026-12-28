@@ -344,3 +344,12 @@ main .reading-nav > button {
     background: transparent;
   }
 }
+
+.detail-intro h1 .repository-owner {
+  display: block;
+  margin-bottom: 0.4em;
+  font: 500 clamp(16px, 1.6vw, 22px)/1.35 var(--mono);
+  color: var(--dim);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}

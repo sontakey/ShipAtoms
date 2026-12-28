@@ -110,7 +110,7 @@ export function DetailIntro({
   identity?: ReactNode;
   byline?: ReactNode;
   context: ReactNode;
-  title: string;
+  title: ReactNode;
   summary: ReactNode;
 }) {
   return (
