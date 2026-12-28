@@ -1,3 +1,4 @@
+import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { ActionLink } from "@/components/ShellKit";
 import { pageInfo, base } from "@/lib";
 import { hub, learn } from "@/lib/physical-ai";
@@ -56,6 +57,7 @@ export default function Hub() {
         <a href="/collections/open-wearables">Wearables</a>
         <a href="/vibe-manufacturing">Vibe manufacturing</a>
       </SectionNav>
+      <CategoryTrendingStrip group="physical-ai" />
       <Directory catalog={deviceProjects()} />
       <SectionHeading>Choose a first experiment</SectionHeading>
       <div className="pa-photos">

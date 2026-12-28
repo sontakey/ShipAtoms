@@ -1,3 +1,4 @@
+import physical from "../data/physical-ai.json";
 import trends from "../data/trends.json";
 import { scoped } from "../lib/index";
 import { items } from "../lib/unified";
@@ -105,6 +106,18 @@ for (const [group, rows] of Object.entries(ai))
   }
 for (const s of software)
   entries.get(s.repo.toLowerCase())?.aliases.add("/software/" + s.slug);
+for (const t of physical) {
+  const repo = t.source.match(
+    /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)(?:[\/#]|$)/i,
+  )?.[1];
+  if (!repo) continue;
+  add(repo, t.name, t.href, "physical-ai");
+  const row = entries.get(repo.toLowerCase());
+  if (row) row.purpose ??= t.summary;
+}
+for (const t of discoveries)
+  if (t.topics.includes("Physical AI"))
+    entries.get(t.repo.toLowerCase())?.groups.add("physical-ai");
 for (const t of trends.items) {
   if (!t.url.startsWith("https://github.com/")) continue;
   const repo = t.url.slice("https://github.com/".length);

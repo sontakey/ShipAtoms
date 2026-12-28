@@ -1,4 +1,5 @@
 "use client";
+import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { useState, useEffect } from "react";
 import { ResourceMedia } from "./Media";
 import type { Matches } from "@/lib/physical-projects";
@@ -164,6 +165,7 @@ export default function Directory({ catalog }: { catalog: Matches }) {
               </small>
               <h3>{x.name}</h3>
               <p>{x.summary}</p>
+              <FreshnessBadge href={x.href} />
               <div className="pa-foot">
                 <div className="pa-tags">
                   {x.hardware.slice(0, 3).map((h) => (
