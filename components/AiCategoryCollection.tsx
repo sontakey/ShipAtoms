@@ -10,6 +10,8 @@ import styles from "./AiCategoryCollection.module.css";
 const facets = ["track", "platform", "maturity", "license"] as const;
 const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
 const collectionLabels: Record<string, string> = {
+  "/collections/edge-ai-vision": "Edge AI vision",
+  "/collections/tinyml-sensors": "TinyML",
   "/collections/voice-assistants": "Voice AI",
   "/collections/open-wearables": "Wearables",
   "/collections/local-ai-devices": "Local AI",
@@ -23,11 +25,13 @@ const labels: Record<string, string> = {
 };
 export default function AiCategoryCollection({
   current,
+  firstBuild,
   steps,
   rows,
   related,
 }: {
   current: string;
+  firstBuild?: string;
   steps?: string[];
   rows: AiProject[];
   related: string[][];
@@ -54,10 +58,10 @@ export default function AiCategoryCollection({
   if (sort === sorts[3])
     results.sort((a, b) => Number(b.beginner) - Number(a.beginner));
   return (
-    <section className={styles.library} data-collection={current}>
+    <section className={styles.library} data-collection={current} data-guided={steps ? "" : undefined}>
       {steps && (
         <details className={styles.path}>
-          <summary>First build · Teach the Nano a wave in {steps.length} steps</summary>
+          <summary>First build · {firstBuild} in {steps.length} steps</summary>
           <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
         </details>
       )}
@@ -101,8 +105,8 @@ export default function AiCategoryCollection({
         {facets.map((k) => (
           <FilterSelect
             key={k}
-            label={current === "tinyml-sensors" && k === "platform" ? "device" : k}
-            placeholder={current === "tinyml-sensors" && k === "platform" ? "Any device" : "Any " + k}
+            label={steps && k === "platform" ? "device" : k}
+            placeholder={steps && k === "platform" ? "Any device" : "Any " + k}
             options={Array.from(new Set(rows.map((r) => r[k]))).sort()}
             value={filters[k]}
             counts={facetCounts(matching(k), (r) => r[k])}
@@ -114,7 +118,7 @@ export default function AiCategoryCollection({
         {results.map((r, index) => (
           <article key={r.repo}>
             <div className={styles.art}>
-              {current === "tinyml-sensors" && (
+              {steps && (
                 <Scene art="featured-projects" variant="backdrop" eager={index < 3} />
               )}
               {"logo" in r && typeof r.logo === "string" && (

@@ -8,6 +8,7 @@ import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { hubs } from "@/lib/filters";
 const covers: Record<string, string> = {
+  "ai-smart-home": "/card-media/home-atom-echo.webp",
   "tinyml-sensors": "/card-media/tiny-nano-sense-rev2.webp",
   "edge-ai-vision": "/products/ai-thinker-ai-thinker-esp32-cam.webp",
   "local-ai-devices": "/products/raspberry-pi-zero-2-w.webp",

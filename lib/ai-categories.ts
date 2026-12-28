@@ -47,7 +47,26 @@ export const aiCategories = [
     ],
   },
   {
+    slug: "ai-smart-home",
+    firstBuild: "Control a lamp by voice",
+    steps: [
+      "Choose one lamp in Home Assistant, give it a short name and expose it to Assist.",
+      "Test the command in Assist with text. Fix any naming conflicts before adding audio.",
+      "Flash the Atom Echo firmware, add it to Home Assistant and select a local voice pipeline.",
+      "Ask for the lamp from across the room. Check the transcript to separate a missed wake word from a misunderstood command.",
+    ],
+    name: "AI Home Automation & Local Smart-Home Hardware",
+    summary:
+      "Learn which decisions can stay inside your home. Start with an Atom Echo and one lamp, then try room sensors and power forecasts.",
+    related: [
+      ["/collections/voice-assistants", "Voice AI"],
+      ["/collections/tinyml-sensors", "TinyML"],
+      ["/catalog?topic=ai-smart-home#atlas", "Project map"],
+    ],
+  },
+  {
     slug: "tinyml-sensors",
+    firstBuild: "Teach the Nano a wave",
     steps: [
       "Flash the Edge Impulse firmware and connect the Nano to Studio.",
       "Record ten waves and ten still periods at the same sampling rate.",
@@ -65,6 +84,7 @@ export const aiCategories = [
   },
 ] satisfies {
   slug: AiSlug;
+  firstBuild?: string;
   steps?: string[];
   name: string;
   summary: string;

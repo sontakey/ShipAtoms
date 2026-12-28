@@ -110,7 +110,7 @@ main :global(.unified):has(> .library) :global(.trail) {
 .path summary { cursor: pointer; font-weight: 600; text-transform: none; }
 .path ol { padding-left: 22px; margin: 10px 0 0; }
 .path li + li { margin-top: 5px; }
-.library[data-collection="tinyml-sensors"] .art {
+.library[data-guided] .art {
   position: relative;
   isolation: isolate;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
@@ -121,7 +121,7 @@ main :global(.unified):has(> .library) :global(.trail) {
   background-size: auto 125%;
   background-position: right center;
 }
-.library[data-collection="tinyml-sensors"] .art img:not(.mark) {
+.library[data-guided] .art img:not(.mark) {
   position: relative;
   background: transparent;
   box-shadow: none;
@@ -145,9 +145,16 @@ main :global(.unified):has(> .library) :global(.trail) {
   border-radius: 9px;
 }
 
-:global([data-theme="dark"]) .library[data-collection="tinyml-sensors"] .art img:is(
+:global([data-theme="dark"]) .library[data-guided] .art img:is(
   [src$="tiny-example-2.webp"], [src$="tiny-example-7.webp"],
-  [src$="tiny-example-10.webp"], [src$="tiny-example-12.webp"]
+  [src$="tiny-example-10.webp"], [src$="tiny-example-12.webp"],
+  [src$="home-emhass.webp"]
 ) {
   filter: invert(1) hue-rotate(180deg);
+}
+
+:global([data-theme="dark"]) .library[data-collection="ai-smart-home"] .art img:is(
+  [src$="home-frigate-hass-integration.webp"], [src$="home-msr-2.webp"]
+) {
+  filter: brightness(1.28) drop-shadow(0 0 8px #baffdb52);
 }

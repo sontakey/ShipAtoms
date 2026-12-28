@@ -221,6 +221,8 @@ export default function Atlas({
     const primary = new Set(
       items.filter((p) => p.type.includes("project")).map((p) => p.topic[0]),
     );
+    // Smart-home projects retain their original primary category.
+    primary.add("ai-smart-home");
     const counts = facetCounts(
       items.filter((p) => p.type.includes("project") && match(p, state, k)),
       (p) => (k === "topic" ? p.topic.filter((t) => primary.has(t)) : p.device),

@@ -1,3 +1,4 @@
+import aiProjects from "@/data/ai-categories.json";
 import { cardMedia } from "./cardMedia";
 import physical from "@/data/physical-ai.json";
 import { guides } from "./physical-ai";
@@ -280,6 +281,14 @@ for (const entry of physical) {
     row.topic.push("physical-ai");
     row.terms += norm("Physical AI " + entry.name);
   }
+}
+// Give existing catalog records a topic without creating duplicate project pages.
+const homeLinks = new Set(aiProjects["ai-smart-home"].flatMap(p => p.links));
+labels.topic["ai-smart-home"] = "AI smart home";
+for (const row of rows) {
+  if (!homeLinks.has(row.href)) continue;
+  row.topic.push("ai-smart-home");
+  row.terms += norm("AI smart home automation Home Assistant");
 }
 export const items = rows.sort((a, b) => b.score - a.score);
 const graph = new Map(items.map((x) => [x.href, new Set<string>()]));
