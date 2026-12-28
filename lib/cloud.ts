@@ -1,6 +1,6 @@
 import { glyphs, width, height } from "./glyphs.mjs";
 import type { Frame } from "./renderer";
-import { sculpture, targets } from "./sculpture";
+import { targets } from "./sculpture";
 export interface Motion {
   effect: (x: number, y: number, ripple: boolean) => void;
   pause: boolean;
@@ -10,7 +10,7 @@ export interface Motion {
   step: number;
   draw: () => void;
 }
-type Model = ReturnType<typeof sculpture>;
+
 const dpr = () => Math.min(1.75, window.devicePixelRatio);
 function flat(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d")!;
@@ -23,7 +23,7 @@ function flat(canvas: HTMLCanvasElement) {
   ink.putImageData(pixels, 0, 0);
   const mask = ctx.createPattern(stamp, "repeat")!;
   mask.setTransform(new DOMMatrix().scale(dpr()));
-  let model: Model;
+
   let parts: Float32Array[];
   return {
     set(hero: boolean) {
@@ -31,8 +31,8 @@ function flat(canvas: HTMLCanvasElement) {
         parts = targets(14000);
         return parts[0].length / 4;
       }
-      model = sculpture(1);
-      return model.layers.length;
+      // The lesson displays a static render for each step on this backend.
+      return 0;
     },
     resize(w: number, h: number) {
       canvas.width = w * dpr();
@@ -81,24 +81,7 @@ function flat(canvas: HTMLCanvasElement) {
             side,
           );
         }
-      } else {
-        const { dots, colors, layers } = model;
-        for (let n = 0; n < layers.length; n++) {
-          const i = n * 3,
-            bit = f.phase < 0.5;
-          const x = bit ? model.lattice[i] : dots[i],
-            y = bit ? model.lattice[i + 1] : dots[i + 1] + layers[n] * f.spread,
-            z = bit ? model.lattice[i + 2] : dots[i + 2];
-          const side = scale * (bit ? 0.074 : 0.04);
-          ctx.globalAlpha = Math.min(1, colors[i + 1] * (bit ? 0.2 : 1.15));
-          ctx.fillRect(
-            canvas.width / 2 + (x * ca + z * sa) * scale,
-            canvas.height / 2 - (y * cb - (z * ca - x * sa) * sb) * scale,
-            side,
-            side,
-          );
-        }
-      }
+      } else return;
       if (f.light) return;
       ctx.globalCompositeOperation = "source-atop";
       ctx.fillStyle = mask;

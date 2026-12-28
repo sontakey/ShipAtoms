@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 export type Block = [number, number, number, number, string, number?, number?];
 // Quantize coplanar blocks to preserve their order across JS engines.
 function depth(b: Block) {
@@ -12,6 +12,7 @@ export function VoxelField({
   blocks: Block[];
   paused?: boolean;
 }) {
+  const [aspect, setAspect] = useState(1);
   const ref = useRef<HTMLDivElement>(null);
   const latest = useRef(blocks),
     update = useRef<((next: Block[]) => void) | undefined>(undefined);
@@ -59,6 +60,11 @@ export function VoxelField({
         })
         .catch(() => {});
     }
+    const resize = new ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect;
+      if (width && height) setAspect(width / (height * 1.5));
+    });
+    resize.observe(host);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       sync();
@@ -67,6 +73,7 @@ export function VoxelField({
     document.addEventListener("visibilitychange", sync);
     return () => {
       epoch++;
+      resize.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
       dispose?.();
@@ -88,10 +95,10 @@ export function VoxelField({
       >
         {[...blocks]
           .sort((a, b) => depth(a) - depth(b))
-          .map(([x, y, z, s, c], i) => (
+          .map(([x, y, z, s, c, a = 0, b = 0], i) => (
             <g
               key={i}
-              transform={`translate(${(x - z) / Math.sqrt(2)} ${(x + z - 2 * y) / Math.sqrt(6)}) scale(${s})`}
+              transform={`translate(${(x - z) / Math.sqrt(2)} ${(a + b + (x + z - a - b - 2 * y) * aspect) / Math.sqrt(6)}) scale(${s} ${s * aspect})`}
               fill={c}
             >
               <path d="M0 -.816 .707 -.408V.408L0 .816 -.707 .408V-.408Z" />

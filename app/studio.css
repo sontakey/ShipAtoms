@@ -855,3 +855,13 @@ html[data-theme] .calculator .fabrows .caution,
 #pipeline[data-lesson]{min-height:0;padding:38px 0}
 .assemblyPin{position:relative;top:auto;min-height:0}
 }
+
+.process-view[data-still=true] :is(.hint,.figure button){display:none}
+.process-view[data-still=true] .stage{cursor:default;touch-action:auto}
+.assemblyStill{position:absolute;inset:12% 5% 5%;background:center/contain no-repeat}
+.assemblyStill[data-image="0"]{background-image:url(/assembly-light0.webp)}
+.assemblyStill[data-image="1"]{background-image:url(/assembly-light1.webp)}
+.assemblyStill[data-image="2"]{background-image:url(/assembly-light2.webp)}
+[data-theme="dark"] .assemblyStill[data-image="0"]{background-image:url(/assembly-dark0.webp)}
+[data-theme="dark"] .assemblyStill[data-image="1"]{background-image:url(/assembly-dark1.webp)}
+[data-theme="dark"] .assemblyStill[data-image="2"]{background-image:url(/assembly-dark2.webp)}

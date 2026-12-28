@@ -11,6 +11,7 @@ export default function Viewer({
   progress?: number;
 }) {
   const pipeline = step !== undefined;
+  const [still, setStill] = useState(false);
   const [pause, stop] = useState(false);
   const ref = useRef<HTMLDivElement>(null),
     tip = useRef<HTMLElement>(null);
@@ -41,10 +42,16 @@ export default function Viewer({
     const observer = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       observer.disconnect();
-      import("@/lib/cloud").then(({ mount }) => {
-        if (!abort.signal.aborted)
-          return mount(host, state.current, pipeline, abort.signal);
-      });
+      import("@/lib/cloud")
+        .then(async ({ mount }) => {
+          if (!abort.signal.aborted)
+            await mount(host, state.current, pipeline, abort.signal);
+          if (pipeline && !abort.signal.aborted)
+            setStill(!!host.querySelector('canvas[data-renderer="Canvas2D"]'));
+        })
+        .catch(() => {
+          if (pipeline && !abort.signal.aborted) setStill(true);
+        });
     });
     observer.observe(host);
     return () => {
@@ -65,15 +72,20 @@ export default function Viewer({
     s.draw();
   }
   return (
-    <div className={pipeline ? "viewer process-view" : "viewer main-view"}>
+    <div
+      className={pipeline ? "viewer process-view" : "viewer main-view"}
+      data-still={still}
+    >
       <div
         className="stage"
         ref={ref}
-        tabIndex={0}
+        tabIndex={still ? -1 : 0}
         role="group"
-        aria-label={label + ". Drag or use arrow keys to orbit."}
+        aria-label={
+          still ? label : label + ". Drag or use arrow keys to orbit."
+        }
         onKeyDown={(e) => {
-          if (e.key.startsWith("Arrow")) {
+          if (!still && e.key.startsWith("Arrow")) {
             e.preventDefault();
             orbit(
               e.key === "ArrowLeft" ? -10 : e.key === "ArrowRight" ? 10 : 0,
@@ -82,7 +94,7 @@ export default function Viewer({
           }
         }}
         onPointerDown={(e) => {
-          if (!e.isPrimary || e.button !== 0) return;
+          if (still || !e.isPrimary || e.button !== 0) return;
           e.currentTarget.setPointerCapture(e.pointerId);
           Object.assign(state.current, {
             pointer: e.pointerId,
@@ -113,7 +125,7 @@ export default function Viewer({
           s.draw();
         }}
         onPointerMove={(e) => {
-          if (!e.isPrimary) return;
+          if (still || !e.isPrimary) return;
           const s = state.current;
           if (s.pointer === e.pointerId) {
             const dx = e.clientX - s.x,
@@ -144,7 +156,15 @@ export default function Viewer({
             Math.min(rect.height - 32, e.clientY - rect.top + 12) + "px";
         }}
       >
-        {pipeline && <small ref={tip}>{label}</small>}
+        {still ? (
+          <span
+            aria-hidden="true"
+            className="assemblyStill"
+            data-image={step}
+          />
+        ) : (
+          pipeline && <small ref={tip}>{label}</small>
+        )}
       </div>
       {pipeline && (
         <>
