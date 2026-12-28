@@ -1,0 +1,3399 @@
+[
+  {
+    "name": "PCBX",
+    "slug": "pcbx",
+    "href": "/software/pcbx",
+    "existing": true,
+    "category": "Design conversion",
+    "officialUrl": "https://pcbx.tools",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "No public license found",
+    "delivery": [
+      "Browser",
+      "API",
+      "MCP",
+      "CLI",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Upload",
+    "formats": [
+      "Altium",
+      "OrCAD",
+      "EAGLE",
+      "KiCad",
+      "P-CAD",
+      "Protel",
+      "Gerber"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Recover a legacy board or schematic and choose a target editor before exporting.",
+    "limitations": "Anyone with the job link can access the upload. Check sheet links after conversion.",
+    "verificationSources": [
+      "https://pcbx.tools"
+    ]
+  },
+  {
+    "name": "EDA42",
+    "slug": "eda42",
+    "href": "/software/eda42",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://eda42.cc",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "MCP",
+      "Hosted"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Upload",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Open a KiCad project and follow a connection from its schematic to the routed board.",
+    "limitations": "Give an agent read-only access for review and download a separate copy before editing.",
+    "verificationSources": [
+      "https://eda42.cc",
+      "https://eda42.cc/how-it-works",
+      "https://eda42.cc/privacy"
+    ]
+  },
+  {
+    "name": "gerber.tools",
+    "slug": "gerber-tools",
+    "href": "/software/gerber-tools",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://gerber.tools",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local or upload",
+    "formats": [
+      "Gerber",
+      "IPC-2581",
+      "ODB++",
+      "KiCad",
+      "Altium",
+      "EAGLE",
+      "PADS",
+      "EasyEDA"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Inspect a fabrication archive locally or submit native CAD for conversion.",
+    "limitations": "Native board uploads follow a different path from local Gerber viewing.",
+    "verificationSources": [
+      "https://gerber.tools",
+      "https://gerber.tools/privacy"
+    ]
+  },
+  {
+    "name": "BOMprice",
+    "slug": "bomprice",
+    "href": "/software/bomprice",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://bomprice.com",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Upload",
+    "formats": [
+      "BOM",
+      "CSV",
+      "XLSX"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Check which parts in a bill of materials match supplier records.",
+    "limitations": "Remove internal costs and customer identifiers before submitting a list.",
+    "verificationSources": [
+      "https://bomprice.com"
+    ]
+  },
+  {
+    "name": "Altium 365 Viewer",
+    "slug": "altium-365-viewer",
+    "href": "/software/altium-365-viewer",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://www.altium.com/viewer/",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Upload",
+    "formats": [
+      "Altium",
+      "EAGLE",
+      "Gerber",
+      "KiCad",
+      "ODB++"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Share a design review with someone who does not have the original editor.",
+    "limitations": "Check the sharing audience before sending a link to an uploaded design. KiCad support is in beta.",
+    "verificationSources": [
+      "https://www.altium.com/viewer/"
+    ]
+  },
+  {
+    "name": "ECAD Forge",
+    "slug": "ecad-forge",
+    "href": "/software/ecad-forge",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://ecadforge.app",
+    "repoUrl": "https://github.com/SunboX/ecadforge_app",
+    "license": "AGPL-3.0-or-later / commercial",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free under AGPL / commercial license available",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "Altium",
+      "KiCad",
+      "Gerber",
+      "Excellon",
+      "Circuit JSON"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Follow a highlighted net through a layout and export a cropped view for a review note.",
+    "limitations": "A cropped image loses the electrical context outside the selection.",
+    "verificationSources": [
+      "https://ecadforge.app",
+      "https://github.com/SunboX/ecadforge_app"
+    ]
+  },
+  {
+    "name": "MakerSuite 3D",
+    "slug": "makersuite-3d",
+    "href": "/software/makersuite-3d",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://pcbviewer.app/en",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "KiCad",
+      "Altium",
+      "EAGLE",
+      "EasyEDA",
+      "Gerber",
+      "PADS",
+      "P-CAD",
+      "Protel",
+      "Allegro"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Use the X-ray view to look under components on a board from another editor.",
+    "limitations": "Confirm package heights against drawings before using the model for enclosure work.",
+    "verificationSources": [
+      "https://pcbviewer.app/en"
+    ]
+  },
+  {
+    "name": "PCBView.io",
+    "slug": "pcbview-io",
+    "href": "/software/pcbview-io",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://pcbview.io",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "Altium",
+      "KiCad",
+      "EAGLE",
+      "Gerber",
+      "IPC-2581",
+      "ODB++",
+      "BOM",
+      "Pick and place"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Open design and assembly data together to locate a reference on the board.",
+    "limitations": "Match the placement file to the same board revision before checking rotations.",
+    "verificationSources": [
+      "https://pcbview.io"
+    ]
+  },
+  {
+    "name": "KiCad",
+    "slug": "kicad--kicad-source-mirror",
+    "href": "/software/kicad--kicad-source-mirror",
+    "existing": true,
+    "category": "Boards and schematics",
+    "officialUrl": "https://www.kicad.org/discover/",
+    "repoUrl": "https://github.com/KiCad/kicad-source-mirror",
+    "license": "GPL-3.0-or-later (main program)",
+    "source": "Open source",
+    "delivery": [
+      "Desktop",
+      "CLI"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "Gerber",
+      "Excellon",
+      "STEP",
+      "PDF",
+      "SVG"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Inspect fabrication plots in GerbView or use kicad-cli to export repeatable drawings and models from source.",
+    "limitations": "GerbView reads manufacturing artwork. Keep the schematic and PCB project for edits in pcbnew.",
+    "verificationSources": [
+      "https://www.kicad.org/discover/",
+      "https://github.com/KiCad/kicad-source-mirror",
+      "https://www.kicad.org/discover/gerber-viewer/",
+      "https://docs.kicad.org/9.0/en/cli/cli.html",
+      "https://www.kicad.org/about/licenses/",
+      "https://www.kicad.org/discover/3dviewer/"
+    ]
+  },
+  {
+    "name": "KiCanvas",
+    "slug": "kicanvas",
+    "href": "/software/kicanvas",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://kicanvas.org",
+    "repoUrl": "https://github.com/theacodes/kicanvas",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Library",
+      "Hosted"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Early alpha per README",
+    "summary": "Embed a browsable schematic or board in a project guide so readers can zoom into a circuit.",
+    "limitations": "A page that fetches a public design URL needs access to the linked files.",
+    "verificationSources": [
+      "https://github.com/theacodes/kicanvas",
+      "https://github.com/theacodes/kicanvas/blob/main/LICENSE.md",
+      "https://kicanvas.org"
+    ]
+  },
+  {
+    "name": "Huaqiu ECAD Viewer",
+    "slug": "huaqiu-ecad-viewer",
+    "href": "/software/huaqiu-ecad-viewer",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://www.eda.cn/ecadViewer/",
+    "repoUrl": "https://github.com/Huaqiu-Electronics/ecad-viewer",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "Altium"
+    ],
+    "maintenance": "Last repository push 2026-12-22 UTC",
+    "summary": "Review imported Altium designs in a web viewer derived from KiCanvas.",
+    "limitations": "Check pad visibility and compare any missing models against the original board.",
+    "verificationSources": [
+      "https://github.com/Huaqiu-Electronics/ecad-viewer",
+      "https://www.eda.cn/ecadViewer/"
+    ]
+  },
+  {
+    "name": "KiCad Android",
+    "slug": "kicad-android",
+    "href": "/software/kicad-android",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/deveshrai/kicad-android",
+    "repoUrl": "https://github.com/deveshrai/kicad-android",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Mobile"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-11-21 UTC",
+    "summary": "Take schematic, layout and 3D inspection onto an Android device.",
+    "limitations": "Check the port version before saving changes to a shared project.",
+    "verificationSources": [
+      "https://github.com/deveshrai/kicad-android"
+    ]
+  },
+  {
+    "name": "BoardRipper",
+    "slug": "boardripper",
+    "href": "/software/boardripper",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/AlexeyInwerp/BoardRipper",
+    "repoUrl": "https://github.com/AlexeyInwerp/BoardRipper",
+    "license": "AGPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Self-hosted"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "Boardview",
+      "GenCAD",
+      "PDF"
+    ],
+    "maintenance": "Last repository push 2026-12-26 UTC",
+    "summary": "Put a repair boardview beside the schematic to trace a suspect pad.",
+    "limitations": "Check the board revision printed on the device before probing.",
+    "verificationSources": [
+      "https://github.com/AlexeyInwerp/BoardRipper"
+    ]
+  },
+  {
+    "name": "EasyEDA GenCAD Viewer",
+    "slug": "easyeda-gencad-viewer",
+    "href": "/software/easyeda-gencad-viewer",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/easyeda/online-gencad-viewer",
+    "repoUrl": "https://github.com/easyeda/online-gencad-viewer",
+    "license": "Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "Browser"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "GenCAD"
+    ],
+    "maintenance": "Last repository push 2026-05-16 UTC",
+    "summary": "Inspect traces, vias and pads from a GenCAD .cad exchange file.",
+    "limitations": "The .cad suffix alone does not identify the originating format.",
+    "verificationSources": [
+      "https://github.com/easyeda/online-gencad-viewer"
+    ]
+  },
+  {
+    "name": "tscircuit PCB Viewer",
+    "slug": "tscircuit-pcb-viewer",
+    "href": "/software/tscircuit-pcb-viewer",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/tscircuit/pcb-viewer",
+    "repoUrl": "https://github.com/tscircuit/pcb-viewer",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Circuit JSON"
+    ],
+    "maintenance": "Last repository push 2026-12-12 UTC",
+    "summary": "Add an interactive board preview to a React application that already produces Circuit JSON.",
+    "limitations": "Translate native CAD into the expected JSON schema first.",
+    "verificationSources": [
+      "https://github.com/tscircuit/pcb-viewer"
+    ]
+  },
+  {
+    "name": "Trace Boardviewer",
+    "slug": "trace-boardviewer",
+    "href": "/software/trace-boardviewer",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/trace-boardviewer/trace-boardviewer",
+    "repoUrl": "https://github.com/trace-boardviewer/trace-boardviewer",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Boardview",
+      "KiCad",
+      "EAGLE",
+      "Altium",
+      "Allegro",
+      "GenCAD",
+      "PDF"
+    ],
+    "maintenance": "Last repository push 2026-12-16 UTC",
+    "summary": "Keep a repair layout next to its schematic and reference photos.",
+    "limitations": "Support for native layouts varies by version. Check connector numbering on a known board.",
+    "verificationSources": [
+      "https://github.com/trace-boardviewer/trace-boardviewer"
+    ]
+  },
+  {
+    "name": "OpenBoardView",
+    "slug": "openboardview",
+    "href": "/software/openboardview",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/OpenBoardView/OpenBoardView",
+    "repoUrl": "https://github.com/OpenBoardView/OpenBoardView",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Boardview"
+    ],
+    "maintenance": "Last repository push 2026-09-05 UTC",
+    "summary": "Locate test points and parts in a repair technician's .brd file.",
+    "limitations": "An EAGLE layout can use the same extension. Confirm the file family first.",
+    "verificationSources": [
+      "https://github.com/OpenBoardView/OpenBoardView",
+      "https://github.com/OpenBoardView/OpenBoardView/blob/master/LICENSE"
+    ]
+  },
+  {
+    "name": "PCBAtlas",
+    "slug": "pcbatlas",
+    "href": "/software/pcbatlas",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://www.astroformsoftware.com",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Desktop",
+      "Mobile"
+    ],
+    "pricing": "Free Apple review tier / Plus upgrade",
+    "filePrivacy": "Local device",
+    "formats": [
+      "Altium",
+      "Allegro",
+      "KiCad",
+      "Gerber",
+      "Excellon"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Carry local board revisions on a phone or Mac for bench inspection.",
+    "limitations": "Check which layers the app can edit before planning a layout change.",
+    "verificationSources": [
+      "https://www.astroformsoftware.com"
+    ]
+  },
+  {
+    "name": "Koppar Altium Viewer",
+    "slug": "koppar-altium-viewer",
+    "href": "/software/koppar-altium-viewer",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://tools.koppar.ai/altium-pcb-viewer",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Upload",
+    "formats": [
+      "Altium",
+      "SVG"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Inspect a PcbDoc layer by layer and isolate artwork for a review.",
+    "limitations": "A layer image omits editable component relationships. The service states a 24-hour deletion window.",
+    "verificationSources": [
+      "https://tools.koppar.ai/altium-pcb-viewer"
+    ]
+  },
+  {
+    "name": "LibrePCB",
+    "slug": "librepcb",
+    "href": "/software/librepcb",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/LibrePCB/LibrePCB",
+    "repoUrl": "https://github.com/LibrePCB/LibrePCB",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "LibrePCB"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Open a LibrePCB project to compare its circuit with the physical board before fabrication.",
+    "limitations": "Keep the full project directory when passing a design between machines.",
+    "verificationSources": [
+      "https://github.com/LibrePCB/LibrePCB"
+    ]
+  },
+  {
+    "name": "Horizon EDA",
+    "slug": "horizon-eda",
+    "href": "/software/horizon-eda",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/horizon-eda/horizon",
+    "repoUrl": "https://github.com/horizon-eda/horizon",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Horizon",
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-11-17 UTC",
+    "summary": "Work from the circuit through layout and plot manufacturing layers in one desktop suite.",
+    "limitations": "Preserve the design's library pool for later edits.",
+    "verificationSources": [
+      "https://github.com/horizon-eda/horizon"
+    ]
+  },
+  {
+    "name": "Xingrz GerberViewer",
+    "slug": "xingrz-gerberviewer",
+    "href": "/software/xingrz-gerberviewer",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://gerber.xingrz.me",
+    "repoUrl": "https://github.com/xingrz/GerberViewer",
+    "license": "Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "SVG",
+      "PNG"
+    ],
+    "maintenance": "Last repository push 2026-03-07 UTC",
+    "summary": "Render a fabrication layer as a scalable drawing or a bitmap for documentation.",
+    "limitations": "Keep the original plot for measurements because a resized bitmap changes scale.",
+    "verificationSources": [
+      "https://github.com/xingrz/GerberViewer",
+      "https://gerber.xingrz.me"
+    ]
+  },
+  {
+    "name": "VisualGerber",
+    "slug": "visualgerber",
+    "href": "/software/visualgerber",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://wespeakenglish.github.io/VisualGerber/",
+    "repoUrl": "https://github.com/WeSpeakEnglish/VisualGerber",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "Gerber",
+      "STEP",
+      "Excellon",
+      "Pick and place",
+      "ODB++"
+    ],
+    "maintenance": "Last repository push 2026-12-18 UTC",
+    "summary": "Inspect a board in 3D and export a STEP solid to check its outline in mechanical CAD.",
+    "limitations": "Set the board thickness to match the intended stack.",
+    "verificationSources": [
+      "https://github.com/WeSpeakEnglish/VisualGerber",
+      "https://wespeakenglish.github.io/VisualGerber/"
+    ]
+  },
+  {
+    "name": "GerberVS",
+    "slug": "gerbervs",
+    "href": "/software/gerbervs",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://github.com/miltonneal54/GerberVS",
+    "repoUrl": "https://github.com/miltonneal54/GerberVS",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Excellon"
+    ],
+    "maintenance": "Last repository push 2024-06-13 UTC",
+    "summary": "Overlay a drill program on copper artwork to find displaced holes.",
+    "limitations": "Check coordinate precision if every drill lands at the wrong scale.",
+    "verificationSources": [
+      "https://github.com/miltonneal54/GerberVS"
+    ]
+  },
+  {
+    "name": "GRX",
+    "slug": "grx",
+    "href": "/software/grx",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://grx.electronicloud.app/",
+    "repoUrl": "https://github.com/hpcreery/GRX",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-12-12 UTC",
+    "summary": "Inspect dense X2 or X3 artwork with a GPU-backed web viewer.",
+    "limitations": "Try a small layer first on a machine with limited graphics memory.",
+    "verificationSources": [
+      "https://github.com/hpcreery/GRX",
+      "https://grx.electronicloud.app/"
+    ]
+  },
+  {
+    "name": "Delta Gerber",
+    "slug": "delta-gerber",
+    "href": "/software/delta-gerber",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://deltaproto.com/opensource-gerber-viewer",
+    "repoUrl": "https://github.com/Delta-Proto/delta-gerber",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Library",
+      "Hosted"
+    ],
+    "pricing": "Free viewer and source code",
+    "filePrivacy": "Local or upload",
+    "formats": [
+      "Gerber",
+      "Excellon",
+      "SVG",
+      "PNG",
+      "STEP"
+    ],
+    "maintenance": "Last repository push 2026-12-25 UTC",
+    "summary": "Render copper and drill files in Java for an automated preview or open the web viewer.",
+    "limitations": "Keep the layer mapping alongside rendered files for reproducible reviews.",
+    "verificationSources": [
+      "https://deltaproto.com/opensource-gerber-viewer",
+      "https://github.com/Delta-Proto/delta-gerber"
+    ]
+  },
+  {
+    "name": "Gerberoid",
+    "slug": "gerberoid",
+    "href": "/software/gerberoid",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://github.com/zeldin/Gerberoid",
+    "repoUrl": "https://github.com/zeldin/Gerberoid",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Mobile"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2024-01-14 UTC",
+    "summary": "Check a fabrication layer on Android using a viewer based on KiCad's GerbView.",
+    "limitations": "Verify current Android compatibility before relying on it at the bench.",
+    "verificationSources": [
+      "https://github.com/zeldin/Gerberoid"
+    ]
+  },
+  {
+    "name": "QCamber",
+    "slug": "qcamber",
+    "href": "/software/qcamber",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://github.com/aitjcize/QCamber",
+    "repoUrl": "https://github.com/aitjcize/QCamber",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "ODB++"
+    ],
+    "maintenance": "Last repository push 2025-05-15 UTC",
+    "summary": "Inspect a Valor ODB++ job with a Qt desktop viewer.",
+    "limitations": "The project describes IPC-2581 as future work.",
+    "verificationSources": [
+      "https://github.com/aitjcize/QCamber"
+    ]
+  },
+  {
+    "name": "DeltaProto ODB++ Viewer",
+    "slug": "deltaproto-odbpp-viewer",
+    "href": "/software/deltaproto-odbpp-viewer",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://deltaproto.com/opensource-odbpp-viewer",
+    "repoUrl": "https://github.com/Delta-Proto/delta-odbpp",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Library",
+      "Hosted"
+    ],
+    "pricing": "Free viewer and source code",
+    "filePrivacy": "Local or upload",
+    "formats": [
+      "ODB++",
+      "Gerber",
+      "Excellon",
+      "SVG",
+      "PNG",
+      "BOM"
+    ],
+    "maintenance": "Last repository push 2026-12-10 UTC",
+    "summary": "Explore an ODB++ stack and extract component data in the hosted viewer or Java library.",
+    "limitations": "The hosted viewer uploads jobs for an initial look only. Gerber export is in beta. Verify production files separately.",
+    "verificationSources": [
+      "https://deltaproto.com/opensource-odbpp-viewer",
+      "https://github.com/Delta-Proto/delta-odbpp"
+    ]
+  },
+  {
+    "name": "ODB PCB Viewer",
+    "slug": "odb-pcb-viewer",
+    "href": "/software/odb-pcb-viewer",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://github.com/tonagerson/odb-pcb-viewer",
+    "repoUrl": "https://github.com/tonagerson/odb-pcb-viewer",
+    "license": "Unknown",
+    "source": "License unconfirmed",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "ODB++"
+    ],
+    "maintenance": "Last repository push 2026-10-21 UTC",
+    "summary": "Use this Qt application to follow tracks in a two-dimensional ODB++ layout.",
+    "limitations": "Confirm the selected step when a job contains both a panel and one board.",
+    "verificationSources": [
+      "https://github.com/tonagerson/odb-pcb-viewer"
+    ]
+  },
+  {
+    "name": "tracespace",
+    "slug": "tracespace",
+    "href": "/software/tracespace",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://github.com/tracespace/tracespace",
+    "repoUrl": "https://github.com/tracespace/tracespace",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "SVG"
+    ],
+    "maintenance": "Last repository push 2025-01-20 UTC",
+    "summary": "Generate SVG board illustrations from fabrication plots for a release page.",
+    "limitations": "Review filename-based layer assignments when using an unfamiliar export preset.",
+    "verificationSources": [
+      "https://github.com/tracespace/tracespace"
+    ]
+  },
+  {
+    "name": "gerbv",
+    "slug": "gerbv",
+    "href": "/software/gerbv",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://github.com/gerbv/gerbv",
+    "repoUrl": "https://github.com/gerbv/gerbv",
+    "license": "GPL-2.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop",
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Excellon"
+    ],
+    "maintenance": "Last repository push 2026-12-23 UTC",
+    "summary": "Open RS-274X layers and Excellon drills together or integrate the parser into another program.",
+    "limitations": "Check drill zero suppression if the hole pattern drifts from the pads.",
+    "verificationSources": [
+      "https://github.com/gerbv/gerbv"
+    ]
+  },
+  {
+    "name": "GerberLogix",
+    "slug": "gerberlogix",
+    "href": "/software/gerberlogix",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://www.easylogix.de/products_detail.php?prog_id=1",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free for non-commercial use",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Excellon"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Check Gerber traces against Excellon holes in a desktop review session.",
+    "limitations": "The free download is for non-commercial use.",
+    "verificationSources": [
+      "https://www.easylogix.de/products_detail.php?prog_id=1"
+    ]
+  },
+  {
+    "name": "Ucamco Reference Gerber Viewer",
+    "slug": "ucamco-reference-gerber-viewer",
+    "href": "/software/ucamco-reference-gerber-viewer",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://ucamco.com/en/software/cad-cam-viewers/gerber-viewer",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Compare an ambiguous plot against the reference viewer from the Gerber format maintainer.",
+    "limitations": "A correct rendering does not establish your fabricator's clearance limits.",
+    "verificationSources": [
+      "https://ucamco.com/en/software/cad-cam-viewers/gerber-viewer"
+    ]
+  },
+  {
+    "name": "ViewMate",
+    "slug": "viewmate",
+    "href": "/software/viewmate",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://www.pentalogix.com/t/software-products/viewmate",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free viewer / paid editions",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Review a Gerber job before releasing the plot set to a fabricator.",
+    "limitations": "Check the edition matrix before counting on editing features.",
+    "verificationSources": [
+      "https://www.pentalogix.com/t/software-products/viewmate"
+    ]
+  },
+  {
+    "name": "ZofzPCB",
+    "slug": "zofzpcb",
+    "href": "/software/zofzpcb",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://www.zofzpcb.com",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free viewer / paid STEP plugin",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "ODB++",
+      "IPC-2581",
+      "STEP"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Inspect the layer stack in three dimensions on Windows and look through the board at vias.",
+    "limitations": "Confirm the stack thickness before interpreting vertical distances.",
+    "verificationSources": [
+      "https://www.zofzpcb.com"
+    ]
+  },
+  {
+    "name": "EasyEDA Gerber Viewer",
+    "slug": "easyeda-gerber-viewer",
+    "href": "/software/easyeda-gerber-viewer",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://gerber-viewer.easyeda.com",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Preview exported Gerber artwork without opening the originating EasyEDA project.",
+    "limitations": "Use the separate Pro converter for native design migration.",
+    "verificationSources": [
+      "https://gerber-viewer.easyeda.com"
+    ]
+  },
+  {
+    "name": "PCBWay Gerber Viewer",
+    "slug": "pcbway-gerber-viewer",
+    "href": "/software/pcbway-gerber-viewer",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://www.pcbway.com/project/OnlineGerberViewer/",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Inspect the plots intended for a PCBWay fabrication handoff.",
+    "limitations": "Verify the board outline and all inner layers before releasing an order.",
+    "verificationSources": [
+      "https://www.pcbway.com/project/OnlineGerberViewer/"
+    ]
+  },
+  {
+    "name": "Loft Gerber Viewer",
+    "slug": "loft-gerber-viewer",
+    "href": "/software/loft-gerber-viewer",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://lofttools.com/tools/open-tools/gerber-viewer/",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "Gerber",
+      "Excellon",
+      "ODB++",
+      "IPC-2581",
+      "Pick and place"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Compare job revisions and overlay component positions on fabrication data.",
+    "limitations": "Check the centroid origin before diagnosing apparent placement errors.",
+    "verificationSources": [
+      "https://lofttools.com/tools/open-tools/gerber-viewer/"
+    ]
+  },
+  {
+    "name": "GerbView",
+    "slug": "gerbview",
+    "href": "/software/gerbview",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://www.gerbview.com",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Paid after evaluation",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Open a Gerber drawing and convert it for a recipient using a different drawing workflow.",
+    "limitations": "The evaluation period ends. Check the target format before committing to a license.",
+    "verificationSources": [
+      "https://www.gerbview.com"
+    ]
+  },
+  {
+    "name": "Gerbtrace",
+    "slug": "gerbtrace",
+    "href": "/software/gerbtrace",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://www.gerbtrace.com",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free tier / paid plans",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Excellon",
+      "BOM",
+      "Pick and place"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Combine plots, parts and placement data into a production handoff.",
+    "limitations": "Resolve unmatched reference designators before sharing the package.",
+    "verificationSources": [
+      "https://www.gerbtrace.com"
+    ]
+  },
+  {
+    "name": "Innerscene Gerber Viewer",
+    "slug": "innerscene-gerber-viewer",
+    "href": "/software/innerscene-gerber-viewer",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://www.innerscene.com/tools/gerber-viewer",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "Gerber",
+      "Excellon"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Examine a zipped set of Gerbers and drill files with local parsing by default.",
+    "limitations": "Recheck the upload policy before using features beyond local viewing.",
+    "verificationSources": [
+      "https://www.innerscene.com/tools/gerber-viewer"
+    ]
+  },
+  {
+    "name": "Siemens Vu2581",
+    "slug": "siemens-vu2581",
+    "href": "/software/siemens-vu2581",
+    "existing": false,
+    "category": "Fabrication viewers",
+    "officialUrl": "https://resources.sw.siemens.com/en-US/download-free-viewer-for-ipc-2581/",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "IPC-2581"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Measure distances and adjust net and pad visibility inside an IPC-2581 exchange file.",
+    "limitations": "Ask for the exchange file if the supplier only sent separate Gerbers.",
+    "verificationSources": [
+      "https://resources.sw.siemens.com/en-US/download-free-viewer-for-ipc-2581/"
+    ]
+  },
+  {
+    "name": "altium2kicad",
+    "slug": "altium2kicad",
+    "href": "/software/altium2kicad",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/thesourcerer8/altium2kicad",
+    "repoUrl": "https://github.com/thesourcerer8/altium2kicad",
+    "license": "GPL-2.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium",
+      "KiCad"
+    ],
+    "maintenance": "Archived on GitHub",
+    "summary": "Recover schematic and board data from an older Altium project with a Perl conversion workflow.",
+    "limitations": "The repository is archived. Check copper pours and library links in the destination version.",
+    "verificationSources": [
+      "https://github.com/thesourcerer8/altium2kicad"
+    ]
+  },
+  {
+    "name": "LC2KiCad",
+    "slug": "lc2kicad",
+    "href": "/software/lc2kicad",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/RigoLigoRLC/LC2KiCad",
+    "repoUrl": "https://github.com/RigoLigoRLC/LC2KiCad",
+    "license": "LGPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "EasyEDA",
+      "KiCad"
+    ],
+    "maintenance": "Archived on GitHub",
+    "summary": "Translate legacy LCEDA documents into KiCad 5 files with a C++ utility.",
+    "limitations": "The repository is archived and targets KiCad 5. Upgrade a copy in stages.",
+    "verificationSources": [
+      "https://github.com/RigoLigoRLC/LC2KiCad"
+    ]
+  },
+  {
+    "name": "EasyKiConverter",
+    "slug": "easykiconverter",
+    "href": "/software/easykiconverter",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/EasyKiconverter/EasyKiConverter",
+    "repoUrl": "https://github.com/EasyKiconverter/EasyKiConverter",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "EasyEDA",
+      "KiCad",
+      "Altium",
+      "Xpedition"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Bring an LCSC component into a target symbol and footprint library.",
+    "limitations": "Compare pin numbers and courtyard dimensions with the part drawing.",
+    "verificationSources": [
+      "https://github.com/EasyKiconverter/EasyKiConverter"
+    ]
+  },
+  {
+    "name": "dxf2svg2kicad",
+    "slug": "dxf2svg2kicad",
+    "href": "/software/dxf2svg2kicad",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://mondalaci.github.io/dxf2svg2kicad/",
+    "repoUrl": "https://github.com/mondalaci/dxf2svg2kicad",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "DXF",
+      "SVG",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2020-02-26 UTC",
+    "summary": "Move a DXF drawing through SVG into a KiCad board in the browser.",
+    "limitations": "Measure a known edge to catch unit changes during the two conversions.",
+    "verificationSources": [
+      "https://github.com/mondalaci/dxf2svg2kicad",
+      "https://mondalaci.github.io/dxf2svg2kicad/"
+    ]
+  },
+  {
+    "name": "easyeda2kicad6",
+    "slug": "easyeda2kicad6",
+    "href": "/software/easyeda2kicad6",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/yaybee/easyeda2kicad6",
+    "repoUrl": "https://github.com/yaybee/easyeda2kicad6",
+    "license": "MIT and Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "EasyEDA",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2021-03-14 UTC",
+    "summary": "Migrate EasyEDA layouts and schematics into KiCad 6.",
+    "limitations": "Check the supported source revision and rebuild footprint links before editing.",
+    "verificationSources": [
+      "https://github.com/yaybee/easyeda2kicad6"
+    ]
+  },
+  {
+    "name": "EAGLE to KiCad ULP",
+    "slug": "eagle-to-kicad-ulp",
+    "href": "/software/eagle-to-kicad-ulp",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/lachlanA/eagle-to-kicad",
+    "repoUrl": "https://github.com/lachlanA/eagle-to-kicad",
+    "license": "GPL-2.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "EAGLE",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2022-01-03 UTC",
+    "summary": "Run an EAGLE user language program to transfer schematic and library data.",
+    "limitations": "Keep a working EAGLE installation available for this script.",
+    "verificationSources": [
+      "https://github.com/lachlanA/eagle-to-kicad"
+    ]
+  },
+  {
+    "name": "translate2geda",
+    "slug": "translate2geda",
+    "href": "/software/translate2geda",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/erichVK5/translate2geda",
+    "repoUrl": "https://github.com/erichVK5/translate2geda",
+    "license": "GPL-2.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "EAGLE",
+      "KiCad",
+      "Gerber",
+      "BXL",
+      "gEDA"
+    ],
+    "maintenance": "Last repository push 2023-04-10 UTC",
+    "summary": "Reuse legacy component and artwork files in a gEDA workflow.",
+    "limitations": "Inspect symbol pin types after translating vendor library definitions.",
+    "verificationSources": [
+      "https://github.com/erichVK5/translate2geda"
+    ]
+  },
+  {
+    "name": "easyeda2kicad.py",
+    "slug": "upesy--easyeda2kicad.py",
+    "href": "/projects/upesy--easyeda2kicad.py",
+    "existing": true,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/uPesy/easyeda2kicad.py",
+    "repoUrl": "https://github.com/uPesy/easyeda2kicad.py",
+    "license": "AGPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "EasyEDA",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-04-08 UTC",
+    "summary": "Fetch an LCSC component and create a KiCad library entry for it.",
+    "limitations": "Verify the exact package suffix before assigning the footprint.",
+    "verificationSources": [
+      "https://github.com/uPesy/easyeda2kicad.py"
+    ]
+  },
+  {
+    "name": "AtoK",
+    "slug": "atok",
+    "href": "/software/atok",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/stevegrn/AtoK",
+    "repoUrl": "https://github.com/stevegrn/AtoK",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop",
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2021-04-09 UTC",
+    "summary": "Run a C# converter on an Altium PCB and inspect the result in KiCad.",
+    "limitations": "Check polygon boundaries and pad stacks before refilling copper.",
+    "verificationSources": [
+      "https://github.com/stevegrn/AtoK"
+    ]
+  },
+  {
+    "name": "Altium to Circuit JSON",
+    "slug": "altium-to-circuit-json",
+    "href": "/software/altium-to-circuit-json",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/tscircuit/altium-to-circuit-json",
+    "repoUrl": "https://github.com/tscircuit/altium-to-circuit-json",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium",
+      "Circuit JSON"
+    ],
+    "maintenance": "Last repository push 2026-12-07 UTC",
+    "summary": "Read Altium schematics and boards into tscircuit's exchange representation.",
+    "limitations": "Compare component IDs across sheets before combining documents.",
+    "verificationSources": [
+      "https://github.com/tscircuit/altium-to-circuit-json"
+    ]
+  },
+  {
+    "name": "Circuit JSON to Altium",
+    "slug": "circuit-json-to-altium",
+    "href": "/software/circuit-json-to-altium",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/tscircuit/circuit-json-to-altium",
+    "repoUrl": "https://github.com/tscircuit/circuit-json-to-altium",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Circuit JSON",
+      "Altium"
+    ],
+    "maintenance": "Last repository push 2026-12-08 UTC",
+    "summary": "Generate Altium project documents from structured circuit and layout data.",
+    "limitations": "Open both output documents and verify the schematic-to-board links.",
+    "verificationSources": [
+      "https://github.com/tscircuit/circuit-json-to-altium"
+    ]
+  },
+  {
+    "name": "Circuit JSON to Gerber",
+    "slug": "circuit-json-to-gerber",
+    "href": "/software/circuit-json-to-gerber",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/tscircuit/circuit-json-to-gerber",
+    "repoUrl": "https://github.com/tscircuit/circuit-json-to-gerber",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Circuit JSON",
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Plot manufacturing artwork from a programmatically defined circuit.",
+    "limitations": "Inspect the outline and confirm drill output separately.",
+    "verificationSources": [
+      "https://github.com/tscircuit/circuit-json-to-gerber"
+    ]
+  },
+  {
+    "name": "Circuit JSON to KiCad",
+    "slug": "circuit-json-to-kicad",
+    "href": "/software/circuit-json-to-kicad",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/tscircuit/circuit-json-to-kicad",
+    "repoUrl": "https://github.com/tscircuit/circuit-json-to-kicad",
+    "license": "MIT with component notices",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Circuit JSON",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-18 UTC",
+    "summary": "Turn generated circuit data into a project for review in KiCad.",
+    "limitations": "Resolve library references before updating the board from its schematic.",
+    "verificationSources": [
+      "https://github.com/tscircuit/circuit-json-to-kicad"
+    ]
+  },
+  {
+    "name": "KiCad to Circuit JSON",
+    "slug": "kicad-to-circuit-json",
+    "href": "/software/kicad-to-circuit-json",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/tscircuit/kicad-to-circuit-json",
+    "repoUrl": "https://github.com/tscircuit/kicad-to-circuit-json",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "Circuit JSON"
+    ],
+    "maintenance": "Last repository push 2026-12-16 UTC",
+    "summary": "Feed KiCad project data into a tscircuit renderer or analysis pipeline.",
+    "limitations": "Check footprint rotations after mapping coordinate systems.",
+    "verificationSources": [
+      "https://github.com/tscircuit/kicad-to-circuit-json"
+    ]
+  },
+  {
+    "name": "IPC-2581 to ODB++",
+    "slug": "ipc-2581-to-odbpp",
+    "href": "/software/ipc-2581-to-odbpp",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/Chentai-Kao/ipc2581_to_odb",
+    "repoUrl": "https://github.com/Chentai-Kao/ipc2581_to_odb",
+    "license": "GPL-2.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "IPC-2581",
+      "ODB++"
+    ],
+    "maintenance": "Last repository push 2013-09-03 UTC",
+    "summary": "Translate a manufacturing exchange file for a reviewer who reads ODB++ jobs.",
+    "limitations": "The author documents inconsistencies between the specification and readers. Compare layer counts.",
+    "verificationSources": [
+      "https://github.com/Chentai-Kao/ipc2581_to_odb"
+    ]
+  },
+  {
+    "name": "IPC-2581 to KiCad",
+    "slug": "ipc-2581-to-kicad",
+    "href": "/software/ipc-2581-to-kicad",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/mgburr/ipc2581-to-kicad",
+    "repoUrl": "https://github.com/mgburr/ipc2581-to-kicad",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Desktop",
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "IPC-2581",
+      "ODB++",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-02-16 UTC",
+    "summary": "Recover a KiCad layout from IPC-2581 XML or an ODB++ archive.",
+    "limitations": "A reconstructed layout still needs its schematic and rules checked independently.",
+    "verificationSources": [
+      "https://github.com/mgburr/ipc2581-to-kicad"
+    ]
+  },
+  {
+    "name": "interCAD Translator",
+    "slug": "intercad-translator",
+    "href": "/software/intercad-translator",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://www.intercad.com/en/solution/translator/translator-overview",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free trial",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium",
+      "OrCAD",
+      "PADS",
+      "Xpedition"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Look up a supported source and destination pair before translating between commercial editors.",
+    "limitations": "Check the version matrix separately for board and schematic translation.",
+    "verificationSources": [
+      "https://www.intercad.com/en/solution/translator/translator-overview"
+    ]
+  },
+  {
+    "name": "orcad2kicad",
+    "slug": "orcad2kicad",
+    "href": "/software/orcad2kicad",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://nerdvana.co.kr/en/orcad2kicad/",
+    "repoUrl": "https://github.com/nerdvanainc/orcad2kicad",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Desktop",
+      "CLI",
+      "MCP"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "OrCAD",
+      "EDIF",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-11-10 UTC",
+    "summary": "Move an OrCAD Capture design into KiCad 10 from DSN or EDIF and review electrical checks.",
+    "limitations": "Inspect global labels across sheets and confirm the DSN importer dependency.",
+    "verificationSources": [
+      "https://nerdvana.co.kr/en/orcad2kicad/",
+      "https://github.com/nerdvanainc/orcad2kicad"
+    ]
+  },
+  {
+    "name": "Teuniz EAGLE library converter",
+    "slug": "teuniz-eagle-library-converter",
+    "href": "/software/teuniz-eagle-library-converter",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://www.teuniz.net/eagle2kicad/",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "EAGLE",
+      "KiCad"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Convert XML libraries from EAGLE 6 or 7 to KiCad 5 without running EAGLE.",
+    "limitations": "This path takes .lbr libraries. A complete board needs a different importer.",
+    "verificationSources": [
+      "https://www.teuniz.net/eagle2kicad/"
+    ]
+  },
+  {
+    "name": "EasyEDA Pro Format Converter",
+    "slug": "easyeda-pro-format-converter",
+    "href": "/software/easyeda-pro-format-converter",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://prodocs.easyeda.com/en/import-export/easyeda-pro-format-converter/",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium",
+      "Allegro",
+      "OrCAD",
+      "EAGLE",
+      "KiCad",
+      "PADS",
+      "EasyEDA"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Check the import matrix and package an external design for EasyEDA Pro.",
+    "limitations": "The export choices are narrower than the list of import formats.",
+    "verificationSources": [
+      "https://prodocs.easyeda.com/en/import-export/easyeda-pro-format-converter/"
+    ]
+  },
+  {
+    "name": "pcb2svg",
+    "slug": "pcb2svg",
+    "href": "/software/pcb2svg",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/vlovo/pcb2svg",
+    "repoUrl": "https://github.com/vlovo/pcb2svg",
+    "license": "BSD-3-Clause",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "ODB++",
+      "SVG"
+    ],
+    "maintenance": "Last repository push 2023-10-11 UTC",
+    "summary": "Extract a single ODB++ layer as vector artwork from profile and feature files.",
+    "limitations": "Unpack the archive first. Only a subset of symbols is supported.",
+    "verificationSources": [
+      "https://github.com/vlovo/pcb2svg"
+    ]
+  },
+  {
+    "name": "odb2step",
+    "slug": "odb2step",
+    "href": "/software/odb2step",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/javidbavani/odb2step",
+    "repoUrl": "https://github.com/javidbavani/odb2step",
+    "license": "Unknown",
+    "source": "License unconfirmed",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "ODB++",
+      "STEP"
+    ],
+    "maintenance": "Last repository push 2026-07-31 UTC",
+    "summary": "Create a colored AP242 STEP model from an ODB++ archive on Windows.",
+    "limitations": "Check the layer elevations against the fabrication stack before testing fit.",
+    "verificationSources": [
+      "https://github.com/javidbavani/odb2step"
+    ]
+  },
+  {
+    "name": "Gerber2PDF",
+    "slug": "gerber2pdf",
+    "href": "/software/gerber2pdf",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/jpt13653903/Gerber2PDF",
+    "repoUrl": "https://github.com/jpt13653903/Gerber2PDF",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "PDF"
+    ],
+    "maintenance": "Last repository push 2026-12-24 UTC",
+    "summary": "Package fabrication plots into a PDF for a reviewer without a CAM viewer.",
+    "limitations": "Print at actual size and measure a reference feature before using a paper overlay.",
+    "verificationSources": [
+      "https://github.com/jpt13653903/Gerber2PDF"
+    ]
+  },
+  {
+    "name": "KiCad StepUp",
+    "slug": "kicad-stepup",
+    "href": "/software/kicad-stepup",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/easyw/kicadStepUpMod",
+    "repoUrl": "https://github.com/easyw/kicadStepUpMod",
+    "license": "AGPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "STEP",
+      "IGES"
+    ],
+    "maintenance": "Last repository push 2026-09-04 UTC",
+    "summary": "Bring the assembled board into FreeCAD and export a mechanical model for enclosure checks.",
+    "limitations": "Resolve missing component models before measuring connector clearances.",
+    "verificationSources": [
+      "https://github.com/easyw/kicadStepUpMod"
+    ]
+  },
+  {
+    "name": "pcb2blender",
+    "slug": "pcb2blender",
+    "href": "/software/pcb2blender",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/30350n/pcb2blender",
+    "repoUrl": "https://github.com/30350n/pcb2blender",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "Blender"
+    ],
+    "maintenance": "Last repository push 2026-04-21 UTC",
+    "summary": "Export a .pcb3d bundle from KiCad and import it into Blender for a product illustration.",
+    "limitations": "Check both plugin versions if the importer rejects the bundle.",
+    "verificationSources": [
+      "https://github.com/30350n/pcb2blender"
+    ]
+  },
+  {
+    "name": "gerber2blend",
+    "slug": "gerber2blend",
+    "href": "/software/gerber2blend",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/antmicro/gerber2blend",
+    "repoUrl": "https://github.com/antmicro/gerber2blend",
+    "license": "Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Blender"
+    ],
+    "maintenance": "Last repository push 2025-12-11 UTC",
+    "summary": "Build a Blender scene from the plots sent for fabrication.",
+    "limitations": "Bare manufacturing layers alone cannot establish component heights.",
+    "verificationSources": [
+      "https://github.com/antmicro/gerber2blend"
+    ]
+  },
+  {
+    "name": "PcbDraw",
+    "slug": "pcbdraw",
+    "href": "/software/pcbdraw",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/yaqwsx/PcbDraw",
+    "repoUrl": "https://github.com/yaqwsx/PcbDraw",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "SVG"
+    ],
+    "maintenance": "Last repository push 2026-12-26 UTC",
+    "summary": "Make a clean board drawing to annotate with pin names in a wiring guide.",
+    "limitations": "Check footprint artwork where the drawing library lacks a matching part.",
+    "verificationSources": [
+      "https://github.com/yaqwsx/PcbDraw"
+    ]
+  },
+  {
+    "name": "svg2mod",
+    "slug": "svg2mod",
+    "href": "/software/svg2mod",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/mtl/svg2mod",
+    "repoUrl": "https://github.com/mtl/svg2mod",
+    "license": "CC0-1.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "SVG",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2023-02-01 UTC",
+    "summary": "Turn an Inkscape drawing into KiCad footprint geometry for a logo or label.",
+    "limitations": "Check the narrowest strokes against the silkscreen minimum.",
+    "verificationSources": [
+      "https://github.com/mtl/svg2mod"
+    ]
+  },
+  {
+    "name": "Gingerbread",
+    "slug": "gingerbread",
+    "href": "/software/gingerbread",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://gingerbread.wntr.dev",
+    "repoUrl": "https://github.com/wntrblm/Gingerbread",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "Vector artwork"
+    ],
+    "maintenance": "Last repository push 2026-08-16 UTC",
+    "summary": "Start an artistic PCB from vector artwork in a browser.",
+    "limitations": "Inspect closed contours and keep decorative copper clear of exposed pads.",
+    "verificationSources": [
+      "https://github.com/wntrblm/Gingerbread",
+      "https://github.com/wntrblm/Gingerbread/blob/main/LICENSE.md",
+      "https://gingerbread.wntr.dev"
+    ]
+  },
+  {
+    "name": "PCBINQ Gerber to STEP",
+    "slug": "pcbinq-gerber-to-step",
+    "href": "/software/pcbinq-gerber-to-step",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://www.pcbinq.com/tools/gerber-to-step-file-converter-free-online-tool/",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "STEP"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Set board thickness and turn Gerber layers into a mechanical reference.",
+    "limitations": "Check cutouts and mounting hole diameters in the exported solid.",
+    "verificationSources": [
+      "https://www.pcbinq.com/tools/gerber-to-step-file-converter-free-online-tool/"
+    ]
+  },
+  {
+    "name": "KiRI",
+    "slug": "kiri",
+    "href": "/software/kiri",
+    "existing": false,
+    "category": "Revision comparison",
+    "officialUrl": "https://github.com/leoheck/kiri",
+    "repoUrl": "https://github.com/leoheck/kiri",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-06-22 UTC",
+    "summary": "Walk through a Git history visually to review both schematic and layout revisions.",
+    "limitations": "Keep the plotting environment consistent so font changes do not obscure circuit changes.",
+    "verificationSources": [
+      "https://github.com/leoheck/kiri"
+    ]
+  },
+  {
+    "name": "KiCad-Diff",
+    "slug": "kicad-diff",
+    "href": "/software/kicad-diff",
+    "existing": false,
+    "category": "Revision comparison",
+    "officialUrl": "https://github.com/Gasman2014/KiCad-Diff",
+    "repoUrl": "https://github.com/Gasman2014/KiCad-Diff",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-01 UTC",
+    "summary": "Compare plotted images of two pcbnew revisions to spot a moved track.",
+    "limitations": "A net rename may leave identical pixels. Read the text diff as well.",
+    "verificationSources": [
+      "https://github.com/Gasman2014/KiCad-Diff"
+    ]
+  },
+  {
+    "name": "KiCad Diff Visualizer",
+    "slug": "kicad-diff-visualizer",
+    "href": "/software/kicad-diff-visualizer",
+    "existing": false,
+    "category": "Revision comparison",
+    "officialUrl": "https://github.com/uchan-nos/kicad-diff-visualizer",
+    "repoUrl": "https://github.com/uchan-nos/kicad-diff-visualizer",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-21 UTC",
+    "summary": "Recover the changes between a KiCad backup and a saved layout or schematic.",
+    "limitations": "Select the right backup timestamp and make kicad-cli available.",
+    "verificationSources": [
+      "https://github.com/uchan-nos/kicad-diff-visualizer"
+    ]
+  },
+  {
+    "name": "KiDiff",
+    "slug": "kidiff",
+    "href": "/software/kidiff",
+    "existing": false,
+    "category": "Revision comparison",
+    "officialUrl": "https://github.com/INTI-CMNB/KiDiff",
+    "repoUrl": "https://github.com/INTI-CMNB/KiDiff",
+    "license": "GPL-2.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "PDF"
+    ],
+    "maintenance": "Last repository push 2026-09-21 UTC",
+    "summary": "Generate a review PDF for two board or schematic files, including through Git.",
+    "limitations": "Confirm both plots use the same sheet dimensions before interpreting shifted lines.",
+    "verificationSources": [
+      "https://github.com/INTI-CMNB/KiDiff"
+    ]
+  },
+  {
+    "name": "Kiff",
+    "slug": "kiff",
+    "href": "/software/kiff",
+    "existing": false,
+    "category": "Revision comparison",
+    "officialUrl": "https://github.com/michael-betz/kiff",
+    "repoUrl": "https://github.com/michael-betz/kiff",
+    "license": "Unknown",
+    "source": "License unconfirmed",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-10-14 UTC",
+    "summary": "Compare a working layout against a Git revision before committing a board change.",
+    "limitations": "Save editor changes to disk before comparing the working copy.",
+    "verificationSources": [
+      "https://github.com/michael-betz/kiff"
+    ]
+  },
+  {
+    "name": "Altium Library Diff",
+    "slug": "altium-library-diff",
+    "href": "/software/altium-library-diff",
+    "existing": false,
+    "category": "Revision comparison",
+    "officialUrl": "https://github.com/goshdarnharris/altium-lib-diff",
+    "repoUrl": "https://github.com/goshdarnharris/altium-lib-diff",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium"
+    ],
+    "maintenance": "Last repository push 2014-12-10 UTC",
+    "summary": "List added, removed and modified parts across two SchLib or PcbLib versions.",
+    "limitations": "Check changed footprints visually before propagating a library update.",
+    "verificationSources": [
+      "https://github.com/goshdarnharris/altium-lib-diff"
+    ]
+  },
+  {
+    "name": "GerbDiff",
+    "slug": "gerbdiff",
+    "href": "/software/gerbdiff",
+    "existing": false,
+    "category": "Revision comparison",
+    "officialUrl": "https://www.gerbdiff.com",
+    "repoUrl": "https://github.com/woodruffrb/gerbdiff-releases",
+    "license": "All rights reserved",
+    "source": "Proprietary",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free personal / paid commercial",
+    "filePrivacy": "Local device",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-12-19 UTC",
+    "summary": "Overlay two plot sets and use exclusive-or highlighting to isolate changed copper.",
+    "limitations": "Align origins and layer pairs first or the whole board can light up.",
+    "verificationSources": [
+      "https://github.com/woodruffrb/gerbdiff-releases",
+      "https://www.gerbdiff.com"
+    ]
+  },
+  {
+    "name": "KiCad Viewer",
+    "slug": "kicad-viewer",
+    "href": "/software/kicad-viewer",
+    "existing": false,
+    "category": "Revision comparison",
+    "officialUrl": "https://www.kicadviewer.com/pull-requests",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Mobile"
+    ],
+    "pricing": "Free sample / paid options",
+    "filePrivacy": "Local device",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Review a pull request on a phone by downloading the two design revisions from Git.",
+    "limitations": "Check repository permissions and the merge base before interpreting the comparison.",
+    "verificationSources": [
+      "https://www.kicadviewer.com/pull-requests"
+    ]
+  },
+  {
+    "name": "altium.js",
+    "slug": "altium-js",
+    "href": "/software/altium-js",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/gsuberland/altium_js",
+    "repoUrl": "https://github.com/gsuberland/altium_js",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium"
+    ],
+    "maintenance": "Last repository push 2025-05-20 UTC",
+    "summary": "Render a SchDoc in the browser to inspect a sheet without the full editor.",
+    "limitations": "Check multi-sheet connections separately from the rendered page.",
+    "verificationSources": [
+      "https://github.com/gsuberland/altium_js"
+    ]
+  },
+  {
+    "name": "Altium Schematic Parser",
+    "slug": "altium-schematic-parser",
+    "href": "/software/altium-schematic-parser",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/a3ng7n/Altium-Schematic-Parser",
+    "repoUrl": "https://github.com/a3ng7n/Altium-Schematic-Parser",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium",
+      "JSON"
+    ],
+    "maintenance": "Last repository push 2026-01-06 UTC",
+    "summary": "Extract SchDoc records into JSON for scripted checks of schematic properties.",
+    "limitations": "The documented Python range ends at 3.11.",
+    "verificationSources": [
+      "https://github.com/a3ng7n/Altium-Schematic-Parser"
+    ]
+  },
+  {
+    "name": "Altium Toolkit",
+    "slug": "altium-toolkit",
+    "href": "/software/altium-toolkit",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/SunboX/altium-toolkit",
+    "repoUrl": "https://github.com/SunboX/altium-toolkit",
+    "license": "GPL-3.0-or-later / commercial",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free under GPL / commercial license available",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Add schematic and layout rendering to a JavaScript application that reads native Altium documents.",
+    "limitations": "Test each document version against a reference plot.",
+    "verificationSources": [
+      "https://github.com/SunboX/altium-toolkit"
+    ]
+  },
+  {
+    "name": "altiumts",
+    "slug": "altiumts",
+    "href": "/software/altiumts",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/tscircuit/altiumts",
+    "repoUrl": "https://github.com/tscircuit/altiumts",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium"
+    ],
+    "maintenance": "Last repository push 2026-12-07 UTC",
+    "summary": "Parse and serialize Altium records in TypeScript for a custom document pipeline.",
+    "limitations": "Compare unknown records after a round trip before overwriting anything.",
+    "verificationSources": [
+      "https://github.com/tscircuit/altiumts"
+    ]
+  },
+  {
+    "name": "Altium SchDoc MCP",
+    "slug": "altium-schdoc-mcp",
+    "href": "/software/altium-schdoc-mcp",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/brandons-cs/altium-schdoc-mcp",
+    "repoUrl": "https://github.com/brandons-cs/altium-schdoc-mcp",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "MCP",
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium"
+    ],
+    "maintenance": "Last repository push 2026-04-09 UTC",
+    "summary": "Query a schematic from an assistant or terminal without an Altium installation.",
+    "limitations": "The parser is read-only. Check where the assistant sends extracted circuit data.",
+    "verificationSources": [
+      "https://github.com/brandons-cs/altium-schdoc-mcp"
+    ]
+  },
+  {
+    "name": "KiCAD MCP Server",
+    "slug": "mixelpixx--kicad-mcp-server",
+    "href": "/projects/mixelpixx--kicad-mcp-server",
+    "existing": true,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+    "repoUrl": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "MCP"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-28 UTC",
+    "summary": "Connect an assistant to KiCad for board inspection and design automation.",
+    "limitations": "Review write permissions and distinguish the repository license from companion products.",
+    "verificationSources": [
+      "https://github.com/mixelpixx/KiCAD-MCP-Server"
+    ]
+  },
+  {
+    "name": "KiCad MCP by lamaalrajih",
+    "slug": "kicad-mcp-by-lamaalrajih",
+    "href": "/software/kicad-mcp-by-lamaalrajih",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/lamaalrajih/kicad-mcp",
+    "repoUrl": "https://github.com/lamaalrajih/kicad-mcp",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "MCP"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "BOM"
+    ],
+    "maintenance": "Last repository push 2025-10-17 UTC",
+    "summary": "Ask an MCP client to analyze a KiCad bill of materials and export a parts list.",
+    "limitations": "Verify excluded parts and quantities against the assembly variant.",
+    "verificationSources": [
+      "https://github.com/lamaalrajih/kicad-mcp"
+    ]
+  },
+  {
+    "name": "Seeed KiCad MCP Server",
+    "slug": "seeed-studio--kicad-mcp-server",
+    "href": "/projects/seeed-studio--kicad-mcp-server",
+    "existing": true,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/Seeed-Studio/kicad-mcp-server",
+    "repoUrl": "https://github.com/Seeed-Studio/kicad-mcp-server",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "MCP"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-16 UTC",
+    "summary": "Trace a connection down to a pin through an assistant connected to KiCad.",
+    "limitations": "The server also supports editing. Limit access to a working copy.",
+    "verificationSources": [
+      "https://github.com/Seeed-Studio/kicad-mcp-server"
+    ]
+  },
+  {
+    "name": "Copper KiCad MCP",
+    "slug": "claynicholson--copper-kicad-mcp",
+    "href": "/projects/claynicholson--copper-kicad-mcp",
+    "existing": true,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/claynicholson/copper-kicad-mcp",
+    "repoUrl": "https://github.com/claynicholson/copper-kicad-mcp",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "MCP",
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-12-04 UTC",
+    "summary": "Produce board renders and fabrication files from a KiCad automation session.",
+    "limitations": "Review design-rule results and preview the final drill set outside the agent.",
+    "verificationSources": [
+      "https://github.com/claynicholson/copper-kicad-mcp"
+    ]
+  },
+  {
+    "name": "Blend2D Gerber Parser",
+    "slug": "blend2d-gerber-parser",
+    "href": "/software/blend2d-gerber-parser",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/hsiang-lee/gerber-parser",
+    "repoUrl": "https://github.com/hsiang-lee/gerber-parser",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-11-18 UTC",
+    "summary": "Render RS-274X files in a headless C++ process using Blend2D.",
+    "limitations": "Test aperture macros and negative polarity against known plots.",
+    "verificationSources": [
+      "https://github.com/hsiang-lee/gerber-parser"
+    ]
+  },
+  {
+    "name": "MakerPnP Gerber Parser",
+    "slug": "makerpnp-gerber-parser",
+    "href": "/software/makerpnp-gerber-parser",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/MakerPnP/gerber-parser",
+    "repoUrl": "https://github.com/MakerPnP/gerber-parser",
+    "license": "Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-10-08 UTC",
+    "summary": "Read Gerber commands into a Rust application using the companion types crate.",
+    "limitations": "Plan a separate drawing stage for visual inspection.",
+    "verificationSources": [
+      "https://github.com/MakerPnP/gerber-parser"
+    ]
+  },
+  {
+    "name": "GerberFileReader",
+    "slug": "gerberfilereader",
+    "href": "/software/gerberfilereader",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/tonyluken/GerberFileReader",
+    "repoUrl": "https://github.com/tonyluken/GerberFileReader",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2025-06-23 UTC",
+    "summary": "Read plot geometry in Java for custom measurement and analysis.",
+    "limitations": "Confirm the coordinate units before calculating distances.",
+    "verificationSources": [
+      "https://github.com/tonyluken/GerberFileReader"
+    ]
+  },
+  {
+    "name": "Altium Monkey",
+    "slug": "wavenumber-eng--altium_monkey",
+    "href": "/projects/wavenumber-eng--altium_monkey",
+    "existing": true,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/wavenumber-eng/altium_monkey",
+    "repoUrl": "https://github.com/wavenumber-eng/altium_monkey",
+    "license": "AGPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI",
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium"
+    ],
+    "maintenance": "Last repository push 2026-12-25 UTC",
+    "summary": "Script a review of an Altium document and render the result with altium-cruncher.",
+    "limitations": "Save a baseline rendering before using commands that change the design.",
+    "verificationSources": [
+      "https://github.com/wavenumber-eng/altium_monkey"
+    ]
+  },
+  {
+    "name": "KiCad Monkey",
+    "slug": "wavenumber-eng--kicad_monkey",
+    "href": "/projects/wavenumber-eng--kicad_monkey",
+    "existing": true,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/wavenumber-eng/kicad_monkey",
+    "repoUrl": "https://github.com/wavenumber-eng/kicad_monkey",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "CLI",
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-12 UTC",
+    "summary": "Read, render and export KiCad designs through the kicad-cruncher command line.",
+    "limitations": "Compare the generated layer list with your usual fabrication preset.",
+    "verificationSources": [
+      "https://github.com/wavenumber-eng/kicad_monkey"
+    ]
+  },
+  {
+    "name": "KiCad Pilot",
+    "slug": "ssbullock--kicad-pilot",
+    "href": "/software/ssbullock--kicad-pilot",
+    "existing": true,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/Ssbullock/kicad-pilot",
+    "repoUrl": "https://github.com/Ssbullock/kicad-pilot",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "MCP",
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-17 UTC",
+    "summary": "Inspect saved board data from an MCP client or from a panel inside KiCad.",
+    "limitations": "Review edits in a separate branch and check model-provider access.",
+    "verificationSources": [
+      "https://github.com/Ssbullock/kicad-pilot"
+    ]
+  },
+  {
+    "name": "kicad-pcb-api",
+    "slug": "kicad-pcb-api",
+    "href": "/software/kicad-pcb-api",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/xupeiwust/kicad-pcb-api",
+    "repoUrl": "https://github.com/xupeiwust/kicad-pcb-api",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2025-10-29 UTC",
+    "summary": "Read a .kicad_pcb file in Python and manipulate placement data directly.",
+    "limitations": "Reload the file in the editor after external changes to avoid stale saves.",
+    "verificationSources": [
+      "https://github.com/xupeiwust/kicad-pcb-api"
+    ]
+  },
+  {
+    "name": "kiutils",
+    "slug": "kiutils",
+    "href": "/software/kiutils",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/mvnmgrx/kiutils",
+    "repoUrl": "https://github.com/mvnmgrx/kiutils",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2024-07-10 UTC",
+    "summary": "Map KiCad 6 and later file structures to Python data classes for review scripts.",
+    "limitations": "Check that the installed parser understands new fields introduced by your editor.",
+    "verificationSources": [
+      "https://github.com/mvnmgrx/kiutils",
+      "https://pypi.org/pypi/kiutils/json"
+    ]
+  },
+  {
+    "name": "PyGerber",
+    "slug": "pygerber",
+    "href": "/software/pygerber",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/Argmaster/pygerber",
+    "repoUrl": "https://github.com/Argmaster/pygerber",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-12-25 UTC",
+    "summary": "Render X2 and X3 artwork in Python for automated visual checks.",
+    "limitations": "Include test plots for polarity and aperture blocks before batch rendering.",
+    "verificationSources": [
+      "https://github.com/Argmaster/pygerber",
+      "https://pypi.org/pypi/pygerber/json"
+    ]
+  },
+  {
+    "name": "Gerbonara",
+    "slug": "gerbonara",
+    "href": "/software/gerbonara",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://jaseg.de/projects/gerbonara/",
+    "repoUrl": "https://gitlab.com/gerbolyze/gerbonara/",
+    "license": "Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "Library",
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Excellon",
+      "SVG",
+      "IPC-356"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Use Python objects to inspect drill and plot geometry or render an SVG from the terminal.",
+    "limitations": "Verify layer identification when a fabricator uses custom file extensions.",
+    "verificationSources": [
+      "https://jaseg.de/projects/gerbonara/",
+      "https://gitlab.com/gerbolyze/gerbonara/",
+      "https://pypi.org/pypi/gerbonara/json"
+    ]
+  },
+  {
+    "name": "tsci export",
+    "slug": "tsci-export",
+    "href": "/software/tsci-export",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://docs.tscircuit.com/command-line/tsci-export",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Circuit JSON"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Export a tscircuit design as a zipped fabrication set from the command line.",
+    "limitations": "Open the generated archive and compare its outline to the source dimensions.",
+    "verificationSources": [
+      "https://docs.tscircuit.com/command-line/tsci-export"
+    ]
+  },
+  {
+    "name": "JLCSMT KiCad Converter",
+    "slug": "jlcsmt-kicad-converter",
+    "href": "/software/jlcsmt-kicad-converter",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://github.com/lucysrausch/jlcsmt-kicad-converter",
+    "repoUrl": "https://github.com/lucysrausch/jlcsmt-kicad-converter",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "BOM",
+      "CSV"
+    ],
+    "maintenance": "Last repository push 2019-09-27 UTC",
+    "summary": "Reshape a KiCad parts CSV for the JLC assembly workflow.",
+    "limitations": "Check unmatched part codes and repeated designators before submission.",
+    "verificationSources": [
+      "https://github.com/lucysrausch/jlcsmt-kicad-converter"
+    ]
+  },
+  {
+    "name": "InteractiveHtmlBom",
+    "slug": "interactivehtmlbom",
+    "href": "/software/interactivehtmlbom",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://github.com/openscopeproject/InteractiveHtmlBom",
+    "repoUrl": "https://github.com/openscopeproject/InteractiveHtmlBom",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "EAGLE",
+      "EasyEDA",
+      "Allegro",
+      "BOM"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Generate a clickable assembly checklist that highlights each part on the board.",
+    "limitations": "The HTML contains board data. Treat it as a design file when sharing.",
+    "verificationSources": [
+      "https://github.com/openscopeproject/InteractiveHtmlBom"
+    ]
+  },
+  {
+    "name": "GGEasy",
+    "slug": "ggeasy",
+    "href": "/software/ggeasy",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://github.com/XRay3D/GERBER_X3",
+    "repoUrl": "https://github.com/XRay3D/GERBER_X3",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "G-code"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Prepare milling paths from RS-274X artwork in a desktop CAM application.",
+    "limitations": "Simulate the cut and verify tool diameter and machine origin before milling.",
+    "verificationSources": [
+      "https://github.com/XRay3D/GERBER_X3"
+    ]
+  },
+  {
+    "name": "KiKit",
+    "slug": "yaqwsx--kikit",
+    "href": "/projects/yaqwsx--kikit",
+    "existing": true,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://github.com/yaqwsx/KiKit",
+    "repoUrl": "https://github.com/yaqwsx/KiKit",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Desktop",
+      "CLI",
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-26 UTC",
+    "summary": "Panelize a KiCad board using a plugin, command line or Python script.",
+    "limitations": "Check breakaway tabs against components and edge connectors.",
+    "verificationSources": [
+      "https://github.com/yaqwsx/KiKit"
+    ]
+  },
+  {
+    "name": "KiBot",
+    "slug": "inti-cmnb--kibot",
+    "href": "/projects/inti-cmnb--kibot",
+    "existing": true,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://github.com/INTI-CMNB/KiBot",
+    "repoUrl": "https://github.com/INTI-CMNB/KiBot",
+    "license": "AGPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "Gerber",
+      "BOM"
+    ],
+    "maintenance": "Last repository push 2026-12-23 UTC",
+    "summary": "Automate fabrication plots and assembly lists from the same saved KiCad revision.",
+    "limitations": "Pin the KiCad version and review the output configuration in continuous integration.",
+    "verificationSources": [
+      "https://github.com/INTI-CMNB/KiBot"
+    ]
+  },
+  {
+    "name": "pcb2gcode",
+    "slug": "pcb2gcode",
+    "href": "/software/pcb2gcode",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://github.com/pcb2gcode/pcb2gcode",
+    "repoUrl": "https://github.com/pcb2gcode/pcb2gcode",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "G-code"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Generate isolation, routing and drilling paths for a milling machine.",
+    "limitations": "Verify spindle settings and dry-run the paths above the stock.",
+    "verificationSources": [
+      "https://github.com/pcb2gcode/pcb2gcode"
+    ]
+  },
+  {
+    "name": "PCBA Partner Fabrication Toolkit",
+    "slug": "pcba-partner-fabrication-toolkit",
+    "href": "/software/pcba-partner-fabrication-toolkit",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://github.com/pcbapartner/pcba-fabrication-toolkit",
+    "repoUrl": "https://github.com/pcbapartner/pcba-fabrication-toolkit",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Local device",
+    "formats": [
+      "KiCad",
+      "Gerber",
+      "Excellon",
+      "BOM",
+      "Pick and place"
+    ],
+    "maintenance": "Last repository push 2026-10-15 UTC",
+    "summary": "Export a KiCad 10 job and compare parts and placement rows before handoff.",
+    "limitations": "Save the board first because the exporter reads the on-disk project.",
+    "verificationSources": [
+      "https://github.com/pcbapartner/pcba-fabrication-toolkit"
+    ]
+  },
+  {
+    "name": "GerberTools Panelizer",
+    "slug": "gerbertools-panelizer",
+    "href": "/software/gerbertools-panelizer",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://github.com/ThisIsNotRocketScience/GerberTools",
+    "repoUrl": "https://github.com/ThisIsNotRocketScience/GerberTools",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Last repository push 2026-03-26 UTC",
+    "summary": "Arrange existing plot sets into a panel when native projects are unavailable.",
+    "limitations": "Check the merged drill files and separation between neighboring boards.",
+    "verificationSources": [
+      "https://github.com/ThisIsNotRocketScience/GerberTools"
+    ]
+  },
+  {
+    "name": "HQDFM Gerber Viewer",
+    "slug": "hqdfm-gerber-viewer",
+    "href": "/software/hqdfm-gerber-viewer",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://www.nextpcb.com/free-online-gerber-viewer.html",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Upload",
+    "formats": [
+      "Gerber",
+      "Excellon"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Review a NextPCB fabrication archive and check automatically assigned layers.",
+    "limitations": "Compare flagged features with the selected process and copper weight.",
+    "verificationSources": [
+      "https://www.nextpcb.com/free-online-gerber-viewer.html"
+    ]
+  },
+  {
+    "name": "JLCDFM",
+    "slug": "jlcdfm",
+    "href": "/software/jlcdfm",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://jlcdfm.com",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Upload",
+    "formats": [
+      "Gerber"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Submit a zipped plot set for an automated manufacturability review.",
+    "limitations": "Resolve layer recognition errors before evaluating reported violations.",
+    "verificationSources": [
+      "https://jlcdfm.com"
+    ]
+  },
+  {
+    "name": "FlatCAM",
+    "slug": "flatcam",
+    "href": "/software/flatcam",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://flatcam.org",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Excellon",
+      "G-code"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Preview Gerbers and drill files together with the toolpaths for a milled prototype.",
+    "limitations": "Measure the tool offset and work origin before running the machine.",
+    "verificationSources": [
+      "https://flatcam.org"
+    ]
+  },
+  {
+    "name": "Salitronic Gerber Analyzer",
+    "slug": "salitronic-gerber-analyzer",
+    "href": "/software/salitronic-gerber-analyzer",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://salitronic.com/gerber_analyzer",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free for personal use",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "Gerber",
+      "Excellon",
+      "ODB++",
+      "IPC-2581",
+      "Pick and place"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Check artwork and explore how stack assumptions affect impedance or thermal estimates.",
+    "limitations": "Confirm material properties and stack dimensions with the fabricator.",
+    "verificationSources": [
+      "https://salitronic.com/gerber_analyzer"
+    ]
+  },
+  {
+    "name": "dfm.parts",
+    "slug": "dfm-parts",
+    "href": "/software/dfm-parts",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://dfm.parts",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Excellon"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Run a first manufacturability check on a Gerber and drill package.",
+    "limitations": "Request process-specific review for marginal clearances.",
+    "verificationSources": [
+      "https://dfm.parts"
+    ]
+  },
+  {
+    "name": "FreeDFM",
+    "slug": "freedfm",
+    "href": "/software/freedfm",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://www.advancedpcb.com/en-us/tools/free-dfm-filecheck/",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Upload",
+    "formats": [
+      "Gerber",
+      "Excellon"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Check for missing artwork and drill data in an AdvancedPCB design review.",
+    "limitations": "Recheck any proposed changes against the original net clearances.",
+    "verificationSources": [
+      "https://www.advancedpcb.com/en-us/tools/free-dfm-filecheck/"
+    ]
+  },
+  {
+    "name": "PCBEditor BOM Formatter",
+    "slug": "pcbeditor-bom-formatter",
+    "href": "/software/pcbeditor-bom-formatter",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://pcbeditor.com/tools/bom-formatter",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "BOM",
+      "CSV"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Group duplicate CSV parts into a cleaner assembly list locally in the browser.",
+    "limitations": "Review tolerance and package fields before accepting a merge.",
+    "verificationSources": [
+      "https://pcbeditor.com/tools/bom-formatter"
+    ]
+  },
+  {
+    "name": "HyphenHW BOM Check",
+    "slug": "hyphenhw-bom-check",
+    "href": "/software/hyphenhw-bom-check",
+    "existing": false,
+    "category": "Assembly and fabrication",
+    "officialUrl": "https://hyphenhw.com/check.html",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "BOM",
+      "CSV",
+      "XLSX",
+      "TSV"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Find gaps in supplier-facing part descriptions before circulating a spreadsheet.",
+    "limitations": "A complete row still needs a verified footprint and electrical rating.",
+    "verificationSources": [
+      "https://hyphenhw.com/check.html"
+    ]
+  },
+  {
+    "name": "Altium for Rust",
+    "slug": "altium-for-rust",
+    "href": "/software/altium-for-rust",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/pluots/altium",
+    "repoUrl": "https://github.com/pluots/altium",
+    "license": "Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium"
+    ],
+    "maintenance": "Alpha",
+    "summary": "Read binary schematic libraries and SchDoc records from Rust with the successor to PyAltium.",
+    "limitations": "The author calls this an alpha. The progress table leaves PcbDoc reading unchecked.",
+    "verificationSources": [
+      "https://github.com/pluots/altium"
+    ]
+  },
+  {
+    "name": "kicad-python",
+    "slug": "kicad-python",
+    "href": "/software/kicad-python",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://docs.kicad.org/kicad-python-main/",
+    "repoUrl": "https://gitlab.com/kicad/code/kicad-python",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Library"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Inspect a running editor with KiCad's official Python bindings for its interprocess API.",
+    "limitations": "Enable the API server in KiCad and match the bindings to the editor release.",
+    "verificationSources": [
+      "https://docs.kicad.org/kicad-python-main/",
+      "https://gitlab.com/kicad/code/kicad-python",
+      "https://pypi.org/pypi/kicad-python/json"
+    ]
+  },
+  {
+    "name": "Flux",
+    "slug": "flux",
+    "href": "/software/flux",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://www.flux.ai",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Free trial / paid plans",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Altium"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Import an Altium design and trace a suspect power rail through the circuit in a collaborative workspace.",
+    "limitations": "Verify that part values, displayed labels and the exported BOM agree after an edit.",
+    "verificationSources": [
+      "https://www.flux.ai",
+      "https://www.flux.ai/p/blog/first-spin-debug-imported-altium-board",
+      "https://www.flux.ai/pricing"
+    ]
+  },
+  {
+    "name": "fabPlane",
+    "slug": "fabplane--fabdesk",
+    "href": "/software/fabplane--fabdesk",
+    "existing": true,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/fabPlane/fabdesk",
+    "repoUrl": "https://github.com/fabPlane/fabdesk",
+    "license": "Apache-2.0 (original code)",
+    "source": "Open source",
+    "delivery": [
+      "Desktop",
+      "MCP"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Local device",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-27 UTC",
+    "summary": "Inspect a saved board, schematic and parts inventory offline with the fabPlane MCP server.",
+    "limitations": "Use review mode and check the connected assistant's data policy before sharing results.",
+    "verificationSources": [
+      "https://github.com/fabPlane/fabdesk"
+    ]
+  },
+  {
+    "name": "Gerbolyze",
+    "slug": "gerbolyze",
+    "href": "/software/gerbolyze",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/jaseg/gerbolyze",
+    "repoUrl": "https://github.com/jaseg/gerbolyze",
+    "license": "AGPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "Gerber",
+      "Excellon",
+      "SVG"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Add vector artwork to existing plots without rebuilding the original board project.",
+    "limitations": "Inspect filled areas and polarity after applying an overlay to a mask layer.",
+    "verificationSources": [
+      "https://github.com/jaseg/gerbolyze"
+    ]
+  },
+  {
+    "name": "PADS to KiCad",
+    "slug": "pads-to-kicad",
+    "href": "/software/pads-to-kicad",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://github.com/Elastino2/pads-to-kicad",
+    "repoUrl": "https://github.com/Elastino2/pads-to-kicad",
+    "license": "GPL-3.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free source code",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "PADS",
+      "KiCad"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Translate PADS ASCII schematic sheets into a multi-sheet KiCad project using Python.",
+    "limitations": "Confirm the source is an ASCII schematic and compare every hierarchical sheet connection.",
+    "verificationSources": [
+      "https://github.com/Elastino2/pads-to-kicad"
+    ]
+  },
+  {
+    "name": "KiCad GLB Library Viewer",
+    "slug": "kicad-glb-library-viewer",
+    "href": "/software/kicad-glb-library-viewer",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://huggingface.co/spaces/codepawl/kicad-3d-glb-viewer",
+    "repoUrl": null,
+    "license": "Unknown",
+    "source": "Unknown",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Unknown",
+    "filePrivacy": "Unknown",
+    "formats": [
+      "KiCad",
+      "GLB"
+    ],
+    "maintenance": "Unknown",
+    "summary": "Browse KiCad component models converted to GLB before choosing a package for visualization.",
+    "limitations": "This viewer browses a prepared model collection. It cannot validate a complete board assembly.",
+    "verificationSources": [
+      "https://huggingface.co/api/spaces/codepawl/kicad-3d-glb-viewer",
+      "https://huggingface.co/spaces/codepawl/kicad-3d-glb-viewer",
+      "https://huggingface.co/spaces/codepawl/kicad-3d-glb-viewer/raw/main/README.md"
+    ]
+  },
+  {
+    "name": "KiCad Footprint Converter",
+    "slug": "kicad-footprint-converter",
+    "href": "/software/kicad-footprint-converter",
+    "existing": false,
+    "category": "Design conversion",
+    "officialUrl": "https://huggingface.co/spaces/tomorrow56/kicad-footprint-converter",
+    "repoUrl": "https://huggingface.co/spaces/tomorrow56/kicad-footprint-converter/tree/main",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "Hosted"
+    ],
+    "pricing": "Source available free / API key required for self-hosting",
+    "filePrivacy": "Upload",
+    "formats": [
+      "KiCad",
+      "PDF",
+      "PNG",
+      "STEP"
+    ],
+    "maintenance": "Sleeping at review",
+    "summary": "Upload a package drawing to extract dimensions and generate a footprint and mechanical model.",
+    "limitations": "The Space uses AI image analysis. Verify pad pitch and pin one against the original datasheet.",
+    "verificationSources": [
+      "https://huggingface.co/api/spaces/tomorrow56/kicad-footprint-converter",
+      "https://huggingface.co/spaces/tomorrow56/kicad-footprint-converter",
+      "https://huggingface.co/spaces/tomorrow56/kicad-footprint-converter/raw/main/README.md",
+      "https://huggingface.co/spaces/tomorrow56/kicad-footprint-converter/tree/main"
+    ]
+  }
+]

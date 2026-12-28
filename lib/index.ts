@@ -1,3 +1,4 @@
+import { pcbPages } from "./pcb";
 import shareImages from "@/data/share-images.json";
 import { readableDay } from "./daily";
 import { logPages } from "./build-logs";
@@ -252,6 +253,7 @@ export const pages = [
     name:"Idea-to-Hardware Blueprint",href:"/blueprint",section:"static",summary:"Describe a build or choose a starting point. Get board specs, firmware and a bench checklist you can share."
   },
   {name:"AI schematic generators compared",href:"/compare/ai-schematic-generators",section:"static",summary:"Compare nine ways to design and check a circuit, from code-first EDA to local KiCad agents."},
+  ...pcbPages,
   {name:"PCBX",href:"/software/pcbx",section:"software",summary:"View and convert current and legacy PCB layouts and schematics in your browser."},
   {name:"EspHub",href:"/software/esphub",section:"software",summary:"An MCP server for ESP32 builds, wireless firmware updates and rollback."},
   {

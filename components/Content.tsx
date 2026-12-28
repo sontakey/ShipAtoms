@@ -147,6 +147,9 @@ export function Article({ r }: { r: Resource }) {
               : undefined
         }
       />
+      {["gerbers", "cpl-pick-and-place", "erc-drc", "dfm-dfa", "layers", "prompt-to-pcb", "kicad-vs-altium-monkey", "pcb-fab-capabilities-matrix", "pcb-trace-width-current-chart"].includes(r.slug) && (
+        <a className="btn" href="/pcb-tools">Compare PCB viewers and converters</a>
+      )}
       {tool && (
         <Contents
           items={[

@@ -1,0 +1,113 @@
+main .pcb-filters {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--surface-edge);
+  border-radius: 14px;
+}
+main .pcb-filters :is(input, select) {
+  width: 100%;
+  padding: 0 10px;
+}
+.pcb-list {
+  border-radius: 16px;
+  border: 1px solid var(--surface-edge);
+  background: var(--panel);
+  overflow: clip;
+}
+.pcb-labels,
+main a.pcb-row {
+  display: grid;
+  grid-template-columns: 2.1fr 1.2fr 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.pcb-labels,
+.pcb-row small {
+  font: 500 12px/1.5 var(--mono);
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pcb-labels {
+  background: var(--tint);
+  padding-block: 14px;
+}
+main a.pcb-row {
+  font-size: 15px;
+  line-height: 1.5;
+  border-top: 1px solid var(--surface-edge);
+  color: inherit;
+  text-decoration: none;
+}
+.pcb-row strong,
+.pcb-row b,
+.pcb-row em,
+.pcb-row small {
+  display: block;
+  font-style: normal;
+}
+.pcb-row strong {
+  font-size: 21px;
+  color: var(--green);
+  letter-spacing: -0.03em;
+  margin: 4px 0;
+}
+.pcb-row em {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.pcb-row span:not(:first-child) small {
+  display: none;
+}
+main a.pcb-row:is(:hover, :focus-visible) {
+  background: var(--tint);
+  outline-offset: -4px;
+}
+.pcb-steps {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.pcb-steps li {
+  margin: 12px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main a.pcb-row {
+    transition: background-color 0.18s;
+  }
+  .pcb-row strong span {
+    display: inline-block;
+    transition: transform 0.18s;
+  }
+  .pcb-row:hover strong span {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 1040px) {
+  main .pcb-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 750px) {
+  main .pcb-filters,
+  main a.pcb-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pcb-labels {
+    display: none;
+  }
+  main a.pcb-row {
+    padding: 16px;
+    gap: 14px;
+  }
+  .pcb-row span:not(:first-child) small {
+    display: block;
+  }
+  .pcb-row > span:nth-child(-n + 2) {
+    grid-column: 1/-1;
+  }
+  main .pcb-filters :is(input, select:last-child, .pcb-selected) {
+    grid-column: 1/-1;
+  }
+}

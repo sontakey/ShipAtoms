@@ -114,3 +114,22 @@ test("Discovery facets resolve actual catalog pages and reciprocal links", () =>
         assert.ok(related(peer.href).some((x) => x.href === href));
     }
 });
+
+import { pcbTools, pcbHub } from "../lib/pcb";
+import { digest } from "../lib/exports";
+test("PCB tools share canonical catalog records and discoverable profiles", async () => {
+  const paths = new Set(pages.map(p => p.href));
+  assert.equal(new Set(pcbTools.map(t => t.href)).size, pcbTools.length);
+  for (const t of pcbTools) {
+    assert.ok(paths.has(t.href), t.href);
+    assert.ok(t.verificationSources.includes(t.officialUrl), t.name);
+    const records = items.filter(x => x.href === t.href);
+    assert.equal(records.length, 1, t.name);
+    assert.ok(match(records[0], { topic: "pcb", q: t.name }), t.name);
+  }
+  for (const full of [false, true]) {
+    const body = await digest(full).text();
+    for (const p of [pcbHub, ...pcbTools])
+      assert.ok(body.includes("https://shipatoms.com" + p.href + ")"), p.href);
+  }
+});

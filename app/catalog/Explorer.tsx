@@ -63,6 +63,7 @@ export default function Explorer({
       <PageHero art="featured-collections" summary="Filter by chip, platform or project type to find hardware and the code that runs on it.">Unified catalog</PageHero>
       <SectionNav label="Catalog destinations">
         <a href="/showcase">Hardware studio</a>
+        <a href="/pcb-tools">PCB viewers and converters</a>
         <a href="/collections">Collections</a>
         <a href="/microduck">Microduck in 3D</a>
         {hubs.map((h) => (
