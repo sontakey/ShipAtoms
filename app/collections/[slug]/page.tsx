@@ -6,7 +6,8 @@ import "@/app/microduck/duck.css";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { Groups } from "@/components/Connections";
-import { items } from "@/lib/unified";
+import Explorer from "@/app/catalog/Explorer";
+import { items, labels } from "@/lib/unified";
 import { hubs, match, query } from "@/lib/filters";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -20,6 +21,10 @@ export default async function Collection({ params }: Props) {
   const { slug } = await params,
     h = hubs.find((x) => x.slug === slug)!;
   const rows = items.filter((x) => match(x, h.filter));
+  if (slug === "x-hardware-discoveries") return <>
+    <Schema path={"/collections/" + slug} />
+    <Explorer items={rows} labels={labels} collection={h}/>
+  </>;
   return (
     <>
       <Schema path={"/collections/" + slug} />

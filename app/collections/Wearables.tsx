@@ -82,6 +82,7 @@ export default function Wearables() {
   return (
     <div className={styles.directory}>
       <SectionNav label="Wearable resources">
+        <a href="/collections/x-hardware-discoveries?topic=wearables">More wearable discoveries</a>
         <a href="#designs">Compare designs</a>
         <a href="#senswear">SensWear platform</a>
         <a href="#learn">Eight-step build path</a>
@@ -147,6 +148,7 @@ export default function Wearables() {
           return (
             <Panel
               key={w.name}
+              id={w.name === "ZSWatch" ? "zswatch" : undefined}
               art={!art && w.type === "Modular development platform" ? "featured-projects" : undefined}
               title={
                 <a
