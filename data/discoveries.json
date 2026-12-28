@@ -6432,5 +6432,523 @@
       "RELEASE_CHECKLIST.md",
       "bindings"
     ]
+  },
+  {
+    "repo": "galbraithmedia1/HeatSight",
+    "href": "/discoveries/galbraithmedia1--heatsight",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137531371610361961",
+    "name": "HeatSight",
+    "summary": "HeatSight turns a Waveshare ESP32-S3 thermal camera module into a live thermal viewer, streaming images over Wi-Fi to native iPhone and Android apps.",
+    "task": "Open the ESP32-Firmware folder and list the sensor, Wi-Fi and streaming pieces before flashing a board.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "Android",
+      "ESP32-Firmware",
+      "README.md",
+      "docs"
+    ]
+  },
+  {
+    "repo": "Keven-Crick/esp32-space-observatory",
+    "href": "/discoveries/keven-crick--esp32-space-observatory",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137426623989469261",
+    "name": "ESP32 Space Observatory",
+    "summary": "ESP32 Space Observatory uses a Seeed XIAO ESP32-C6 and a sticker antenna as a receive-only station that decodes Starlink Direct to Cell, LTE and 5G NR satellite broadcasts and plots them on a live sky page.",
+    "task": "Run the observatory page in demo mode without hardware, then compare its synthetic satellite tracks with the decoder notes.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 477,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-C6"
+    ],
+    "devices": [],
+    "files": [
+      "README.md",
+      "decoders",
+      "firmware",
+      "hardware",
+      "observatory"
+    ]
+  },
+  {
+    "repo": "ESPARGOS/esp-sdr",
+    "href": "/discoveries/espargos--esp-sdr",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/xiaomovps/status/2137490239308378230",
+    "name": "ESP-SDR",
+    "summary": "ESP-SDR turns the Wi-Fi radio of an ESP32 board into a receive-only software-defined radio by capturing raw I/Q samples and sending them to a computer over USB or UART.",
+    "task": "Check firmware-targets.json for your ESP32 variant, then read the docs for how samples leave the board.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 2156,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32",
+      "ESP32-S3",
+      "ESP32-C3",
+      "ESP32-C6"
+    ],
+    "devices": [],
+    "files": [
+      "README.md",
+      "components",
+      "docs",
+      "main",
+      "tools"
+    ]
+  },
+  {
+    "repo": "WALL-E/ESP32-S31-JARVIS",
+    "href": "/discoveries/wall-e--esp32-s31-jarvis",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/NebulaInscribe/status/2137514038469009832",
+    "name": "ESP32-S31 JARVIS",
+    "summary": "ESP32-S31 JARVIS is voice-assistant firmware for the ESP32-S31 Function CoreBoard that talks to the XiaoZhi cloud service, wakes on a spoken phrase and can play music from a USB drive.",
+    "task": "Read the README sections on Wi-Fi portal setup and wake-word handling, and note that the repository has no license file.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S31"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "README.md",
+      "main",
+      "tools"
+    ]
+  },
+  {
+    "repo": "NurgalymSyzdykov/SO-ARM101_robotic_screwdriver",
+    "href": "/discoveries/nurgalymsyzdykov--so-arm101_robotic_screwdriver",
+    "topics": [
+      "Robotics",
+      "3D Printing"
+    ],
+    "post": "https://x.com/LeRobotHF/status/2137517298801930640",
+    "name": "SO-ARM101 robotic screwdriver",
+    "summary": "This SO-ARM101 attachment holds a screwdriver bit in a 3D-printed part driven by the arm's existing gripper motor, shown unscrewing a hard drive under teleoperation.",
+    "task": "Open the 3d_model folder and check how the printed holder mounts to the gripper before printing.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3d_model",
+      "LICENSE",
+      "README.md",
+      "pictures"
+    ]
+  },
+  {
+    "repo": "X-Square-Robot/xr-harness",
+    "href": "/discoveries/x-square-robot--xr-harness",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/XSquareRobot/status/2137464290093482328",
+    "name": "XR-Harness",
+    "summary": "XR-Harness is an open-source agent framework from X Square Robot that connects reasoning and planning with real-time robot execution.",
+    "task": "Read DEPLOY.md and sketch which module plans a task and which module sends actions to the robot.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 136,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "DEPLOY.md",
+      "README.md",
+      "docs",
+      "xr-brain",
+      "xr-cerebellum",
+      "xr-harness"
+    ]
+  },
+  {
+    "repo": "dexmal/opendm",
+    "href": "/discoveries/dexmal--opendm",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Dexmal_AI/status/2137473187172773952",
+    "name": "OpenDM",
+    "summary": "OpenDM publishes Dexmal's robot foundation models, including the 5B DM1-Flash policy that combines written reasoning with dexterous manipulation.",
+    "task": "Read the DM1-Flash notes in the README and list the inputs the policy expects before trying the playground.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 2614,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "README.md",
+      "docs",
+      "opendm",
+      "playground",
+      "script"
+    ]
+  },
+  {
+    "repo": "notef-neighbor/musedive-iphone",
+    "href": "/discoveries/notef-neighbor--musedive-iphone",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/YY20070110/status/2137482281325404453",
+    "name": "MuseDive for iPhone",
+    "summary": "MuseDive lets Muse operate an iPhone by voice, using an ESP32 board flashed as a Bluetooth keyboard and mouse while the phone shares its screen.",
+    "task": "Read the Firmware folder notes and the browser flasher instructions to see which ESP32 boards are supported.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 201,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32",
+      "ESP32-S3",
+      "ESP32-C3",
+      "ESP32-C6"
+    ],
+    "devices": [],
+    "files": [
+      "Firmware",
+      "README.md",
+      "Sources",
+      "docs"
+    ]
+  },
+  {
+    "repo": "Iam5tillLearning/OpenSource-Ai-Glasses",
+    "href": "/discoveries/iam5tilllearning--opensource-ai-glasses",
+    "topics": [
+      "Wearables",
+      "Open-Source Wearables"
+    ],
+    "post": "https://x.com/linyi64965449/status/2137458193152483757",
+    "name": "OpenSource AI Glasses",
+    "summary": "OpenSource AI Glasses is a standalone smart-glasses platform on embedded Linux, with an SDK, camera and audio streaming, Bluetooth LE and optional display support for RV1106B hardware.",
+    "task": "Read the hardware options in the README and note the compatibility warning for older reference hardware.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 512,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "README.md",
+      "SDK",
+      "docs",
+      "hardware",
+      "src"
+    ]
+  },
+  {
+    "repo": "siersidekick/SidekickOS",
+    "href": "/discoveries/siersidekick--sidekickos",
+    "topics": [
+      "Wearables",
+      "Open-Source Wearables",
+      "ESP32"
+    ],
+    "post": "https://x.com/linyi64965449/status/2137458193152483757",
+    "name": "SidekickOS",
+    "summary": "SidekickOS is open hardware and firmware for a clip that adds a camera, audio streaming and AI assistance to ordinary glasses, built around a XIAO ESP32S3 Sense.",
+    "task": "Compare the STEP model in the hardware folder with the printed STL and list the parts the clip holds.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 44,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "README.md",
+      "firmware",
+      "hardware",
+      "sidekickos-client"
+    ]
+  },
+  {
+    "repo": "underactive/pixel-agents-esp32",
+    "href": "/discoveries/underactive--pixel-agents-esp32",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/SIAxiom/status/2137454672000794759",
+    "name": "Pixel Agents ESP32",
+    "summary": "Pixel Agents ESP32 is a small standalone display that shows Claude Code, Codex and other coding agents as animated pixel-art characters in a virtual office.",
+    "task": "Read ARCHITECTURE.md to see how the companion program reports agent activity to the display.",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "archived": false,
+    "stars": 8,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "ARCHITECTURE.md",
+      "README.md",
+      "companion",
+      "firmware"
+    ]
+  },
+  {
+    "repo": "kirthivasan-mr/circuitforge",
+    "href": "/discoveries/kirthivasan-mr--circuitforge",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/kirthivasanmr/status/2137538590456635432",
+    "name": "CircuitForge",
+    "summary": "CircuitForge is a Windows PCB and schematic editor where a person and AI coding agents edit the same KiCad 10 project, with KiCad design-rule checks on every change.",
+    "task": "Open one sample project and trace how an agent change is checked by KiCad before it is saved.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "README.md",
+      "core",
+      "docs",
+      "samples",
+      "src"
+    ]
+  },
+  {
+    "repo": "modem-works/dream-recorder",
+    "href": "/discoveries/modem-works--dream-recorder",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/xiaomovps/status/2137473049712898216",
+    "name": "Dream Recorder",
+    "summary": "Dream Recorder is an open-source bedside device from Modem with published hardware, enclosure assets and software for recording spoken dreams.",
+    "task": "Read the bill of materials in the README and list the main components and approximate cost.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 1640,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3DAssets",
+      "README.md",
+      "docs",
+      "dream_recorder.py"
+    ]
+  },
+  {
+    "repo": "modem-works/terra",
+    "href": "/discoveries/modem-works--terra",
+    "topics": [
+      "Embedded devices",
+      "ESP32",
+      "3D Printing"
+    ],
+    "post": "https://x.com/xiaomovps/status/2137473049712898216",
+    "name": "TERRA",
+    "summary": "TERRA is an experimental open-source handheld companion for mindful walks, built on an ESP32 Feather with sensors, a round display, printable parts and a phone app.",
+    "task": "Read the assembly guide and match each listed component to the STL files.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 706,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "App",
+      "Arduino Code",
+      "README.md",
+      "STL Files",
+      "TERRA_ASSEMBLY GUIDE.pdf"
+    ]
+  },
+  {
+    "repo": "phosairobot/neural-constellation-arduino-agent",
+    "href": "/discoveries/phosairobot--neural-constellation-arduino-agent",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137530601288651118",
+    "name": "Neural Constellation",
+    "summary": "Neural Constellation shows AI coding-agent activity as glowing LED constellations on an ESP32-S3, using hooks from tools such as Claude Code and Codex.",
+    "task": "Read the collector folder to see how agent hook events reach the LED firmware.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "README.md",
+      "collector",
+      "integrations",
+      "platformio.ini",
+      "src"
+    ]
+  },
+  {
+    "repo": "KirinDenis/OWLOS-FLIGHT-RADAR",
+    "href": "/discoveries/kirindenis--owlos-flight-radar",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/SIAxiom/status/2137454672000794759",
+    "name": "OWLOS Flight Radar",
+    "summary": "OWLOS Flight Radar shows nearby aircraft on a radar scope or map on ESP32 boards with screens, including the Cheap Yellow Display, using free ADS-B data.",
+    "task": "Use the browser flasher notes to pick a supported board, then compare the radar and map views in the screenshots.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 105,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "README.md",
+      "firmware",
+      "server",
+      "site",
+      "web"
+    ]
+  },
+  {
+    "repo": "szara7678/roam",
+    "href": "/discoveries/szara7678--roam",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/SZara7678/status/2137504840188387632",
+    "name": "ROAM",
+    "summary": "ROAM is a browser robot-navigation simulator on real Seoul maps where you can switch robots, place obstacles, record a drive and compare a trained policy.",
+    "task": "Launch the simulator, record a short drive, and note which robot models are available.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "README.md",
+      "policy",
+      "robot-models.js",
+      "sim.js"
+    ]
+  },
+  {
+    "repo": "RoanBrand/espix",
+    "href": "/discoveries/roanbrand--espix",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/NebulaInscribe/status/2137535449472397623",
+    "name": "espix",
+    "summary": "espix is a small Unix-like operating system for ESP32 boards, with a shell, processes, SSH access and support for ESP32-S3 and ESP32-S31 boards.",
+    "task": "Check the boards folder for supported hardware and read how user programs are loaded.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 47,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3",
+      "ESP32-S31"
+    ],
+    "devices": [],
+    "files": [
+      "README.md",
+      "apps",
+      "boards",
+      "components",
+      "docs"
+    ]
+  },
+  {
+    "repo": "Fluddel94/InkTavla",
+    "href": "/discoveries/fluddel94--inktavla",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/seeedstudio/status/2137518934555230240",
+    "name": "InkTavla",
+    "summary": "InkTavla is open-source firmware for the Seeed TRMNL 7.5 inch e-ink DIY kit that renders transit departures, weather and calendar events on the device without a separate server.",
+    "task": "Read the PlatformIO configuration to see which data sources the firmware fetches.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 135,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "README.md",
+      "case",
+      "docs",
+      "platformio.ini",
+      "src"
+    ]
+  },
+  {
+    "repo": "meta/muse-gadget-sdk",
+    "href": "/projects/meta--muse-gadget-sdk",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/Ricky0yz/status/2137393350579769836"
+  },
+  {
+    "repo": "78/xiaozhi-esp32",
+    "href": "/projects/78--xiaozhi-esp32",
+    "topics": [
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/tranngocthuycom/status/2137451067306573893"
   }
 ]
