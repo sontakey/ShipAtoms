@@ -78,6 +78,9 @@ export default async function Guide({ params }: Props) {
           ) : null}
         </Panel>
       </DetailLayout>
+      {["Mentra-Community/MentraOS", "rayl15/OpenVision"].includes(g.repo) && (
+        <p><a href="/projects/basedhardware--openglass">Compare OpenGlass and trace a camera frame over Bluetooth</a></p>
+      )}
       <CardGrid
         items={peers.map((p) => ({
           href: p.href,

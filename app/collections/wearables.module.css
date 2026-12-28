@@ -93,3 +93,59 @@
   }
   .steps { gap: 0; }
 }
+
+/* Decorative traces sit outside the copy and carry no measurement data. */
+.trace, .wear :global(.page-hero) {
+  background-color: color-mix(in srgb, var(--green) 9%, var(--panel));
+  background-image: radial-gradient(color-mix(in srgb, var(--green) 22%, transparent) 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.trace {
+  height: clamp(64px, 6vw, 94px);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  --drawing: url(/wearables/signal.svg);
+}
+.trace[data-kind="board"] { --drawing: url(/wearables/board.svg); }
+.trace[data-kind="motion"] { --drawing: url(/wearables/motion.svg); }
+.trace::before, .wear :global(.page-hero) > div::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: linear-gradient(100deg, var(--green), #18ac8a 58%, var(--green));
+  mask: var(--drawing) center / auto 100% repeat-x;
+}
+.wear :global(.page-hero)[data-visible]::before { display: none; }
+.wear :global(.page-hero) > div {
+  position: static;
+  width: 60%;
+}
+.wear :global(.page-hero) > div::after {
+  --drawing: url(/wearables/motion.svg);
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 39%;
+  mask-size: auto 65%;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+.grid figure img {
+  background: color-mix(in srgb, var(--green) 7%, var(--panel));
+}
+@media (max-width: 760px) {
+  .wear :global(.page-hero) > div { width: 100%; }
+  .wear :global(.page-hero) > div::after {
+    position: static;
+    width: 100%;
+    height: 48px;
+    margin-top: 10px;
+    mask-size: 100% 100%;
+  }
+  .wear :global(.page-hero) :global(.hero-identity) { padding-right: 0; }
+}
+@media (max-width: 640px) {
+  .directory :global(.section-nav) a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

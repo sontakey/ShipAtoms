@@ -87,7 +87,6 @@ export default function Wearables() {
   return (
     <div className={styles.directory}>
       <SectionNav label="Wearable resources">
-        <a href="/collections/x-hardware-discoveries?topic=wearables">More wearable discoveries</a>
         <a href="#designs">Compare designs</a>
         <a href="#senswear">SensWear platform</a>
         <a href="#learn">Eight-step build path</a>
@@ -96,6 +95,7 @@ export default function Wearables() {
         <a href="/blueprint">Blueprint</a>
         <a href="/lessons">Lessons</a>
         <a href="/build-packs">Build Packs</a>
+        <a href="/collections/x-hardware-discoveries?topic=wearables">More wearable discoveries</a>
       </SectionNav>
       <SectionHeading
         id="designs"
@@ -154,7 +154,6 @@ export default function Wearables() {
             <Panel
               key={w.name}
               id={w.name === "ZSWatch" ? "zswatch" : undefined}
-              art={!art && w.type === "Modular development platform" ? "featured-projects" : undefined}
               title={
                 <a
                   href={
@@ -169,6 +168,15 @@ export default function Wearables() {
                 </a>
               }
             >
+              {w.name === "OpenGlass" ? (
+                <figure>
+                  <img src="/projects/basedhardware--openglass.webp" alt="OpenGlass clip mounted on glasses" />
+                  <figcaption>Original prototype · BasedHardware</figcaption>
+                </figure>
+              ) : !art && (
+                <div aria-hidden="true" className={styles.trace}
+                  data-kind={w.type === "Modular development platform" ? "board" : w.sensors.includes("Motion") ? "motion" : "signal"} />
+              )}
               {art && (
                 <figure>
                   <img
@@ -219,8 +227,8 @@ export default function Wearables() {
       <Panel
         title="From a chat to a wearable"
         id="learn"
-        art="featured-projects"
       >
+        <div aria-hidden="true" className={styles.trace} data-kind="motion" />
         <p>
           New to hardware? Try logging motion on an assembled watch first. Then
           use this checklist to plan a custom board. ShipAtoms has not built or
@@ -268,6 +276,7 @@ export default function Wearables() {
         <p>{design.task}</p>
       </Panel>
       <Panel id="senswear" title="SensWear · modular development platform">
+        <div aria-hidden="true" className={styles.trace} data-kind="board" />
         <p>
           Sensera Technologies Oy in Finland designed one flexible hub for a
           ring or wristband. Start with the Bluetooth radio, motion sensor,

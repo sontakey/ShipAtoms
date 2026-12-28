@@ -1,3 +1,4 @@
+import styles from "../wearables.module.css";
 import Wearables from "../Wearables";
 import { LearningCTA } from "@/components/LibraryKit";
 import { PageHero, Breadcrumb } from "@/components/PageKit";
@@ -32,7 +33,7 @@ export default async function Collection({ params }: Props) {
   return (
     <>
       <Schema path={"/collections/" + slug} />
-      <div className="wrap unified">
+      <div className={slug === "open-wearables" ? "wrap unified " + styles.wear : "wrap unified"}>
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
         </Breadcrumb>
