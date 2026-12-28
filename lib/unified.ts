@@ -97,6 +97,7 @@ function make(
   return { href, name, summary, date, score, terms, image, ...f };
 }
 const rows: Item[] = [
+  make("software","solidcraft","SolidCraft","Design a parametric enclosure, adjust its dimensions and export it for CAD or 3D printing.",["CAD","3D Printing","Tools","MCP"],"2026-12-27",23226,[],["Tangency Labs Rust STEP 3MF solidcraft-cli"],[],[],["MIT","Apache-2.0"]),
   make("software","pcbx","PCBX","View and convert current and legacy PCB layouts and schematics in your browser.",["PCB","EDA","Tools","MCP"],"2026-12-27",0,[],["KiCad Altium Gerber EAGLE OrCAD Protel P-CAD converter"]),
   make("software","esphub","EspHub","Build and roll back ESP32 firmware over the air with an MCP server.",["ESP32","Tools","MCP"],"2026-12-27",0,[],[],["Espressif"],["ESP32"]),
   ...products.map((b) =>
@@ -213,6 +214,15 @@ for (const topic of ["kicad","robotics"]) {
   const peers = items.filter(x => x.topic.includes(topic) && x.type[0] === "software");
   for (const a of peers) for (const b of peers) connect(a.href,b.href);
 }
+for (const peer of [
+  "/projects/build123d--build123d",
+  "/projects/cadquery--cadquery",
+  "/projects/openscad--openscad",
+  "/projects/kittycad--modeling-app",
+  "/projects/pzfreo--build123d-mcp",
+  "/projects/thinkartwork--print3d",
+  "/projects/mfranzon--print3d",
+]) connect("/software/solidcraft", peer);
 for (const peer of [
   "/projects/wavenumber-eng--altium_monkey",
   "/projects/wavenumber-eng--kicad_monkey",

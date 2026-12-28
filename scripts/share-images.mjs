@@ -22,6 +22,12 @@ const cards = [
     "Link your build from a README or site",
   ],
   [
+    "/software/solidcraft",
+    "featured-software",
+    "SolidCraft",
+    "Parametric CAD for a printed enclosure",
+  ],
+  [
     "/software/pcbx",
     "featured-software",
     "PCBX",
