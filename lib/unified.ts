@@ -97,6 +97,7 @@ function make(
   return { href, name, summary, date, score, terms, image, ...f };
 }
 const rows: Item[] = [
+  make("software","pcbx","PCBX","View and convert legacy PCB layouts and schematics online.",["PCB","EDA","Tools","MCP"],"2026-12-27",0,[],["KiCad Altium Gerber EAGLE OrCAD Protel P-CAD converter"]),
   make("software","esphub","EspHub","Build and roll back ESP32 firmware over the air with an MCP server.",["ESP32","Tools","MCP"],"2026-12-27",0,[],[],["Espressif"],["ESP32"]),
   ...products.map((b) =>
     make(
@@ -212,6 +213,13 @@ for (const topic of ["kicad","robotics"]) {
   const peers = items.filter(x => x.topic.includes(topic) && x.type[0] === "software");
   for (const a of peers) for (const b of peers) connect(a.href,b.href);
 }
+for (const peer of [
+  "/projects/wavenumber-eng--altium_monkey",
+  "/projects/wavenumber-eng--kicad_monkey",
+  "/software/kicad--kicad-source-mirror",
+  "/projects/mixelpixx--kicad-mcp-server",
+  "/blog/kicad-mcp",
+]) connect("/software/pcbx", peer);
 connect("/software/esphub","/software/espressif--esp-idf");
 for (const x of items)
   for (const d of x.device) connect(x.href, "/products/" + d);

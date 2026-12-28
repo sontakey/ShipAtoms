@@ -22,6 +22,12 @@ const cards = [
     "Link your build from a README or site",
   ],
   [
+    "/software/pcbx",
+    "featured-software",
+    "PCBX",
+    "Read and convert legacy board files",
+  ],
+  [
     "/software/esphub",
     "featured-hero",
     "EspHub",

@@ -99,6 +99,8 @@ test("Discovery facets resolve actual catalog pages and reciprocal links", () =>
       "rattusking--themind",
     ],
     cad: ["kaizensx--form-studio"],
+    pcb: ["pcbx"],
+    eda: ["pcbx"],
     esp32: ["esphub"],
   }))
     for (const slug of slugs) {

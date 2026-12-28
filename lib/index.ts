@@ -252,6 +252,7 @@ export const pages = [
     name:"Idea-to-Hardware Blueprint",href:"/blueprint",section:"static",summary:"Describe a build or choose a starting point. Get board specs, firmware and a bench checklist you can share."
   },
   {name:"AI schematic generators compared",href:"/compare/ai-schematic-generators",section:"static",summary:"Compare nine ways to design and check a circuit, from code-first EDA to local KiCad agents."},
+  {name:"PCBX",href:"/software/pcbx",section:"software",summary:"View legacy PCB and schematic files online, choose an export and check what changed before fabrication."},
   {name:"EspHub",href:"/software/esphub",section:"software",summary:"An MCP server for ESP32 builds, wireless firmware updates and rollback."},
   {
     name: "Hardware build planner",
