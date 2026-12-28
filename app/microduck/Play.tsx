@@ -108,7 +108,7 @@ export function Hero() {
     <section className="mdHero">
       <div className="mdIntro">
         <small>Pollen Robotics / Walking robot</small>
-        <h1>Microduck</h1>
+        <h1>Microduck guide</h1>
         <p>
           Explore the joints of a walking robot. Try a kick, trace the control
           loop, then train a gait in simulation.

@@ -42,7 +42,7 @@ export default function Blog() {
             <> Vibe manufacturing, from a first circuit to a part that fits. </>
           }
         >
-          Field notes
+          Hardware field guides
         </PageHero><div className="pills"><a href="/compare/ai-schematic-generators">Compare AI schematic generators</a></div>
       </div>
       <BlogFilter topics={posts.map((p) => p.topic)}>

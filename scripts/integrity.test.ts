@@ -109,3 +109,23 @@ test("withdrawn hardware stays on credited official photos", () => {
     ));
   }
 });
+
+import { pages, pageInfo } from "../lib/index";
+
+test("indexed page metadata is distinct and ready for search and sharing", () => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const { href } of pages) {
+    const { title, description, openGraph, twitter } = pageInfo(href);
+    assert.ok(title.length >= 15 && title.length <= 60, href + " " + title);
+    assert.ok(description.length >= 55 && description.length <= 155, href);
+    assert.ok(!titles.has(title.toLowerCase()), href + " " + title);
+    assert.ok(!descriptions.has(description.toLowerCase()), href + " " + description);
+    titles.add(title.toLowerCase());
+    descriptions.add(description.toLowerCase());
+    assert.equal(openGraph.url, "https://shipatoms.com" + href);
+    assert.ok(openGraph.title && openGraph.description && openGraph.images[0].url, href);
+    assert.ok(twitter.card && twitter.title && twitter.description && twitter.images[0], href);
+    assert.doesNotMatch([title, description, openGraph.title].join(" "), /[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u20E3]/u);
+  }
+});

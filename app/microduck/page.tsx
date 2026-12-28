@@ -11,7 +11,7 @@ const url = "https://pollen-robotics.com/microduck/",
   hf = "https://huggingface.co/",
   space = hf + "spaces/pollen-robotics/microduck-";
 const title =
-    "Microduck hacking guide · 3D joints, firmware and RL | ShipAtoms",
+    "Microduck guide to joints, firmware and RL | ShipAtoms",
   description =
     "Explore Pollen Robotics’ articulated Microduck model, learn how its 50 Hz controller works and find MuJoCo tutorials, printable builds and community hacks.";
 export const metadata = {

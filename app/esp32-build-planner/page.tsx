@@ -1,13 +1,9 @@
+import { pageInfo } from "@/lib";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import Planner from "./Planner";
 import "./planner.css";
-export const metadata = {
-  title: "ESP32 build planner | ShipAtoms",
-  description:
-    "Plan an ESP32 build from a public GitHub project. Check parts, find manufacturing files and download a revision-pinned package.",
-  alternates: { canonical: "/esp32-build-planner" },
-};
+export const metadata = pageInfo("/esp32-build-planner");
 export default function Page() {
   return (
     <div className="wrap planner">

@@ -49,7 +49,7 @@ export default async function Collection({ params }: Props) {
           }
           summary={h.summary}
         >
-          {h.name}
+          {h.name} collection
         </PageHero>
         {slug === "voice-assistants" ? (
           <>
