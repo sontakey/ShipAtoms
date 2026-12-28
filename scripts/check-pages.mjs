@@ -96,9 +96,44 @@ for (const slug of Object.values(media.devices))
   assert(existsSync("public/products/" + slug + ".webp"), slug);
 for (const slug of media.repositoryPreviews)
   assert(existsSync("public/projects/" + slug + ".webp"), slug);
+const seen = { title: new Map(), description: new Map(), h1: new Map() };
+const problems = [];
+function decode(value = "") {
+  const entities = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
+  return value.replace(/&(amp|quot|apos|lt|gt|nbsp|#x[\da-f]+|#\d+);/gi,
+    (_, key) => entities[key] ?? String.fromCodePoint(Number(key.slice(1).replace(/^x/i, "0x"))))
+    .replace(/\s+/g, " ").trim();
+}
+function checkSeo(path, html) {
+  const title = decode(html.match(/<title>(.*?)<\/title>/s)?.[1]);
+  const h1 = decode(html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g, ""));
+  const tags = {};
+  for (const [tag] of html.matchAll(/<meta\b[^>]*>/g)) {
+    const key = tag.match(/(?:name|property)="([^"]+)"/)?.[1];
+    if (key) tags[key] = decode(tag.match(/content="([^"]*)"/)?.[1]);
+  }
+  for (const key of ["og:title", "og:description", "og:image", "og:url",
+    "twitter:card", "twitter:title", "twitter:description", "twitter:image"])
+    if (!tags[key]) problems.push(path + " missing " + key);
+  if (!URL.canParse(tags["og:url"]) || new URL(tags["og:url"]).href !== new URL(path, "https://shipatoms.com").href)
+    problems.push(path + " incorrect og:url");
+  const description = tags.description || "";
+  if (title.length < 15 || title.length > 60) problems.push(path + " title: " + title);
+  if (description.length < 55 || description.length > 155)
+    problems.push(path + " description: " + description);
+  if (/[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u20E3]/u.test([title, ...Object.values(tags)].join(" ")))
+    problems.push(path + " emoji in metadata");
+  for (const [key, value] of Object.entries({ title, description, h1 })) {
+    const normalized = value.toLowerCase();
+    if (!value || seen[key].has(normalized))
+      problems.push(path + " duplicate or empty " + key + " with " + seen[key].get(normalized) + ": " + value);
+    seen[key].set(normalized, path);
+  }
+}
 const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
+  checkSeo(path, html);
   assert.doesNotMatch(html, /<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex/i, path);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);
   if (path === "/" || path === "/platforms") {
@@ -191,4 +226,5 @@ for (const path of paths) {
 }
 assert.match(read("_not-found.html"), /Page not found/);
 assert.match(read("_not-found.html"), /<title>Page not found[^<]*<\/title>/);
+assert.ok(!problems.length, problems.join("\n"));
 console.log(maps.length, "sitemaps,", paths.length, "pages", counts);

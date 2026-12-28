@@ -1,3 +1,4 @@
+import { searchTitle, searchDescription } from "./seo";
 import { discoveryPages } from "./discoveries";
 import { pcbPages } from "./pcb";
 import shareImages from "@/data/share-images.json";
@@ -323,7 +324,7 @@ export const pages = [
   },
   {
 href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware projects, bench tests and starter downloads.",section:"newsletter"},
-{href:"/newsletter/archive",name:"Field Notes archive",summary:"Read every issue of ShipAtoms Field Notes.",section:"newsletter"},
+{href:"/newsletter/archive",name:"Field Notes archive",summary:"Read every issue of ShipAtoms Field Notes for hardware projects and hands-on experiments.",section:"newsletter"},
 ...issues.map(i=>({href:issuePath(i.slug),name:i.title,summary:i.intro,section:"newsletter"})),
 {    href: "/blog",
     name: "Vibe manufacturing field notes",
@@ -349,9 +350,9 @@ href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware project
     name: s[0].toUpperCase() + s.slice(1) + " directory",
     summary: (
       {
-        board: "Schematics, firmware and board tools.",
-        body: "Mechanical CAD, enclosures and printing.",
-        fab: "Factory APIs, parts search and assembly.",
+        board: "Find tools for drawing schematics, designing circuit boards and writing firmware.",
+        body: "Explore mechanical CAD tools for designing enclosures and preparing parts for 3D printing.",
+        fab: "Find factory APIs, electronic parts search tools and PCB assembly services.",
       } as Record<string, string>
     )[s],
     href: "/directory/" + s,
@@ -363,7 +364,7 @@ href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware project
       (i * pageSize + 1) +
       "–" +
       Math.min(all.length, (i + 1) * pageSize),
-    summary: "Repository index and recorded project descriptions.",
+    summary: "Browse hardware repositories and project descriptions on page " + (i + 1) + " of " + Math.ceil(all.length / pageSize) + ".",
     href: "/sitemap-html/" + (i + 1),
     section: "site-map",
   })),
@@ -391,17 +392,17 @@ export function pageInfo(path: string) {
     "/products/m5stack-m5dial",
     "/products/seeed-studio-xiao-esp32s3-sense",
   ].includes(path) ? base + path + ".webp" : undefined;
+  const repo = path.startsWith("/projects/") ? projects.find((x) => "/projects/" + x.slug === path)?.repo : undefined;
+  const title = searchTitle(path, repo || p.name);
+  const description = searchDescription(path, p.summary);
   return {
-    ...(photo && { twitter: { card: "summary_large_image" as const, images: [photo] } }),
-    title:
-      (path.startsWith("/projects/")
-        ? projects.find((x) => "/projects/" + x.slug === path)?.repo
-        : p.name) + (path === "/" ? " — From bits to atoms" : " | ShipAtoms"),
-    description: p.summary.slice(0, 185),
+    twitter: { card: "summary_large_image" as const, title, description, images: [photo || base + "/opengraph-image.png"] },
+    title,
+    description,
     alternates: { canonical: base + path },
     openGraph: {
       title: p.name,
-      description: p.summary.slice(0, 185),
+      description,
       url: base + path,
       images: [
         photo ? { url: photo, alt: p.name, ...(card && { width: 1200, height: 630 }) } : { url: base + "/opengraph-image.png", width: 1200, height: 630 },

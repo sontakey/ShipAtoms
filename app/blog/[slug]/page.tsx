@@ -28,7 +28,6 @@ export async function generateMetadata({ params }: Props) {
   const images = [{ url: base + p.hero, alt: "ShipAtoms voxel illustration" }];
   return {
     ...info,
-    title: p.title,
     alternates: {
       ...info.alternates,
       types: { "text/markdown": p.md, "application/rss+xml": "/blog/rss.xml" },
@@ -43,7 +42,7 @@ export async function generateMetadata({ params }: Props) {
     twitter: {
       card: "summary_large_image",
       title: p.title,
-      description: p.description,
+      description: info.description,
       images,
     },
   };

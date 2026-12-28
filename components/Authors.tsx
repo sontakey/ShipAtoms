@@ -51,7 +51,7 @@ export function Authors({ slug }: { slug?: string }) {
           details={
             <div className="author-details">
               <small>
-                @{a.login} · {a.org ? "Organization" : "Individual"} · {a.field}
+                {a.name} · {a.org ? "Organization" : "Individual"} · {a.field}
               </small>
               {a.bio && <p>{a.bio}</p>}
               {(a.location || a.company) && (
@@ -85,7 +85,7 @@ export function Authors({ slug }: { slug?: string }) {
             </div>
           }
         >
-          {a.name}
+          Projects by @{a.login}
         </PageHero>
         <section>
           <SectionHeading meta={a.works.length}>Projects</SectionHeading>

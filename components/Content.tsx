@@ -412,7 +412,7 @@ export function Project({ slug }: { slug: string }) {
         <div className="bc-hero duckArt">
           <DetailIntro
             context={<small>Microduck ecosystem / {p.groups[1]}</small>}
-            title={p.name}
+            title={p.repo}
             summary={p.summary}
           >
             <p>
@@ -549,7 +549,7 @@ export function Project({ slug }: { slug: string }) {
       />
       <Breadcrumb parent={["/directory", "Directory"]}>{p.name}</Breadcrumb>
       <div className="detailtop">
-        <DetailIntro title={p.name} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
+        <DetailIntro title={wearable?.name ?? p.repo} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
             ← {p.category}
           </a>}>
           {design && <p><strong>{design.status}</strong></p>}

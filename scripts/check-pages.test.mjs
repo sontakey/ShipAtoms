@@ -60,10 +60,18 @@ for (const adapter of [false, true]) {
       assert.match(run().stderr, /llms-full.txt missing/);
       emit("llms-full.txt.body", "### " + link);
       assert.match(run().stderr, /Missing prerender.*tools\.html/);
-      emit(
-        "tools.html",
-        '<link rel="canonical" href="https://shipatoms.com/tools"><h1 class="page-hero">Tools</h1>',
-      );
+      const validHtml =
+        '<title>Tools | ShipAtoms</title>' +
+        '<meta name="description" content="Explore hardware tools for designing and testing circuit boards.">' +
+        '<meta property="og:url" content="https://shipatoms.com/tools">' +
+        ["og:title", "og:description", "og:image", "twitter:card", "twitter:title", "twitter:description", "twitter:image"]
+          .map(key => `<meta name="${key}" content="test">`).join("") +
+        '<link rel="canonical" href="https://shipatoms.com/tools"><h1 class="page-hero">Tools</h1>';
+      emit("tools.html", validHtml.replace("twitter:image", "missing"));
+      assert.match(run().stderr, /missing twitter:image/);
+      emit("tools.html", validHtml.replace("Tools | ShipAtoms", "Tools"));
+      assert.match(run().stderr, /tools title: Tools/);
+      emit("tools.html", validHtml);
       const valid = run();
       assert.equal(valid.status, 0, valid.stderr);
       writeFileSync(appRoutes, JSON.stringify({ "/live/page": "/live" }));
