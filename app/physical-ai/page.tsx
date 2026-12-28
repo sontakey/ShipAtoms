@@ -54,6 +54,7 @@ export default function Hub() {
         <a href="/collections/open-wearables">Wearables</a>
         <a href="/vibe-manufacturing">Vibe manufacturing</a>
       </SectionNav>
+      <Directory catalog={deviceProjects()} />
       <SectionHeading>Choose a first experiment</SectionHeading>
       <div className="pa-photos">
         <CardGrid
@@ -84,7 +85,6 @@ export default function Hub() {
       <p className="pa-credit">
         Official hardware references from Pollen Robotics and M5Stack.
       </p>
-      <Directory catalog={deviceProjects()} />
     </>
   );
 }

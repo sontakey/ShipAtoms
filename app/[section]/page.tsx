@@ -172,14 +172,14 @@ export default async function Page({ params }: Props) {
         {s === "esp32-projects" && (
           <details>
             <summary>Browse categories</summary>
-            <div className="pills">
+            <SectionNav label="Project categories">
               {categories.map((c) => (
                 <a key={c.slug} href={path + "/" + c.slug}>
                   {c.name} ·{" "}
                   {projects.filter((p) => p.category_slug === c.slug).length}
                 </a>
               ))}
-            </div>
+            </SectionNav>
           </details>
         )}
         {s === "fab-mcps" && (

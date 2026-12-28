@@ -73,7 +73,6 @@ main
     .resource-link,
     .learn-cta,
     .no-matches,
-    .filter-bar,
     .agentbar,
     .question-list,
     .hub .box,
@@ -349,30 +348,12 @@ main .learn-cta strong {
 main .learn-cta svg {
   display: inline-block;
 }
-main .filter-bar,
 main .filter-chips {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 9px;
   margin: 24px 0;
-}
-main .filter-bar {
-  padding: 14px;
-  background: var(--tint);
-}
-main .filter-bar > :is(select, input) {
-  flex: 1 1 132px;
-  min-width: 0;
-  font-size: 14px;
-  background: var(--panel);
-  color: inherit;
-  border: 1px solid var(--ui, var(--line));
-  border-radius: 8px;
-  min-height: 46px;
-}
-main .filter-bar > input {
-  flex: 2 1 234px;
 }
 main .filter-chips > button {
   min-height: 44px;
@@ -429,15 +410,6 @@ main .reading-next {
   .detail-layout,
   .about-panels {
     grid-template-columns: minmax(0, 1fr);
-  }
-  main .filter-bar > :is(input, select) {
-    font-size: 16px;
-  }
-  main .filter-bar > input {
-    flex-basis: 100%;
-  }
-  main .filter-bar > select {
-    flex-basis: calc(50% - 6px);
   }
   main .filter-chips {
     gap: 6px;
@@ -556,11 +528,7 @@ main .filter-chips button:focus-visible {
   outline-offset: 3px;
 }
 
-@media (max-width: 540px) {
-  main .log-filters > select {
-    flex-basis: 100%;
-  }
-}
+
 
 .run-guide {
   display: grid;
@@ -635,8 +603,8 @@ main .project-pack pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:2
 .pack-links {display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;font-size:14px}
 .pack-links a {text-decoration:underline;text-underline-offset:3px}
 .pack-index {padding-block:24px 64px}
-.pack-index .filter-bar {display:flex;flex-wrap:wrap;gap:12px}
-.pack-index .filter-bar :is(input,select) {min-width:0;max-width:100%;flex:1 1 220px}
+
+
 .pack-index .section-heading {margin-block:28px 16px}
 .pack-index > button {margin-top:22px}
 

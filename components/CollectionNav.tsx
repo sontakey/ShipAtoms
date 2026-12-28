@@ -1,0 +1,50 @@
+import type { ReactNode } from "react";
+import { hubs } from "@/lib/filters";
+import { SectionNav } from "./PageKit";
+
+const shortNames: Record<string, string> = {
+  stackchan: "StackChan",
+  microduck: "Microduck",
+  "open-wearables": "Wearables",
+  "voice-assistants": "Voice AI",
+  cardputer: "Cardputer",
+  "esp32-s3": "ESP32-S3",
+  "x-hardware-discoveries": "X discoveries",
+};
+export function CollectionNav({
+  current,
+  children,
+  label,
+}: {
+  current?: string;
+  children: ReactNode;
+  label: string;
+}) {
+  const order = Object.keys(shortNames);
+  function rank(slug: string) {
+    if (slug === current) return Infinity;
+    const index = order.indexOf(slug);
+    return index < 0 ? order.length : index;
+  }
+  return (
+    <SectionNav label={label}>
+      <a href="/collections" aria-label="All collections">
+        All
+      </a>
+      {[...hubs]
+        .sort((a, b) => rank(a.slug) - rank(b.slug))
+        .map((h) => (
+          <a
+            key={h.slug}
+            title={h.name}
+            aria-label={h.name}
+            href={"/collections/" + h.slug}
+            aria-current={current === h.slug ? "page" : undefined}
+          >
+            {shortNames[h.slug] || h.name}
+          </a>
+        ))}
+      {children}
+    </SectionNav>
+  );
+}

@@ -36,29 +36,6 @@
   margin-block: 0.8rem;
   line-height: 1.6;
 }
-.filters.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-.filters label {
-  display: grid;
-  gap: 0.3rem;
-  flex: 1 1 9rem;
-  min-width: 0;
-  font-size: 0.85rem;
-}
-.filters select {
-  width: 100%;
-  min-width: 0;
-}
-
-.directory :global(.section-nav) {
-  flex-wrap: wrap;
-  gap: 6px;
-}
 .key {
   margin-block: 0.75rem;
 }
@@ -67,30 +44,6 @@
   cursor: pointer;
 }
 @media (max-width: 640px) {
-  .directory :global(.section-nav),
-  .filters.filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
-  }
-  .directory :global(.section-nav) a {
-    white-space: normal;
-    text-align: center;
-    padding: 10px 3px;
-    font-size: 0.82rem;
-  }
-  .directory > :global(.pills) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .directory > :global(.pills) button,
-  .filters.filters select,
-  .filters.filters button {
-    padding: 8px;
-    font-size: 0.85rem;
-    min-height: 40px;
-  }
   .steps { gap: 0; }
 }
 
@@ -143,9 +96,4 @@
     mask-size: 100% 100%;
   }
   .wear :global(.page-hero) :global(.hero-identity) { padding-right: 0; }
-}
-@media (max-width: 640px) {
-  .directory :global(.section-nav) a:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
 }

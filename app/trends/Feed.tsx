@@ -1,4 +1,5 @@
 "use client";
+import { useBrowseState } from "@/components/useBrowseState";
 import { SectionHeading } from "@/components/LibraryKit";
 import { FilterChips } from "@/components/Filters";
 import { TrendRow } from "./TrendRow";
@@ -21,7 +22,7 @@ const posts = [
   })),
 ];
 export default function Feed() {
-  const [source, setSource] = useState("All"),
+  const [{ source }, change] = useBrowseState({ source: "All" }),
     [limit, setLimit] = useState(20);
   const items = posts.filter((m) => source === "All" || source === m.source);
   return (
@@ -37,7 +38,7 @@ export default function Feed() {
         options={sources}
         value={source}
         onSelect={(s) => {
-          setSource(s);
+          change({ source: s });
           setLimit(20);
         }}
       />

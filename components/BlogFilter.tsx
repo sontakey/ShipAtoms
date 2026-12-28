@@ -1,6 +1,7 @@
 "use client";
-import { FilterChips } from "@/components/Filters";
-import { Children, useState, type ReactNode } from "react";
+import { useBrowseState } from "@/components/useBrowseState";
+import { ResultCount, FilterChips } from "@/components/Filters";
+import { Children, type ReactNode } from "react";
 export default function BlogFilter({
   topics,
   children,
@@ -8,18 +9,19 @@ export default function BlogFilter({
   topics: string[];
   children: ReactNode;
 }) {
-  const [topic, setTopic] = useState("All");
+  const [{ topic }, change] = useBrowseState({ topic: "All" });
   return (
     <>
       <FilterChips
         label="Filter by topic"
         options={["All", "Board", "Body", "Fab"]}
         value={topic}
-        onSelect={setTopic}
+        onSelect={(topic) => change({ topic })}
       >
-        <span role="status">
-          {topics.filter((t) => topic === "All" || topic === t).length} articles
-        </span>
+        <ResultCount
+          noun="articles"
+          count={topics.filter((t) => topic === "All" || topic === t).length}
+        />
       </FilterChips>
       <div className={"journal-grid" + (topic === "All" ? " featured" : "")}>
         {Children.toArray(children).filter(

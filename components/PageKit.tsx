@@ -1,3 +1,4 @@
+import { SectionRail } from "./SectionRail";
 import { SectionHeading } from "@/components/LibraryKit";
 import { Scene } from "./Scene";
 import type { ReactNode, ComponentProps } from "react";
@@ -36,11 +37,7 @@ export function PageHero({
 }
 
 export function SectionNav({ label, children }: Content & { label: string }) {
-  return (
-    <nav className="section-nav" aria-label={label}>
-      {children}
-    </nav>
-  );
+  return <SectionRail label={label}>{children}</SectionRail>;
 }
 
 export function Breadcrumb({
@@ -84,7 +81,14 @@ export function SearchField({
   label = "Search catalog",
   ...props
 }: Omit<ComponentProps<"input">, "type" | "aria-label"> & { label?: string }) {
-  return <input {...props} aria-label={label} type="search" />;
+  return (
+    <input
+      {...props}
+      placeholder={props.placeholder || "Search"}
+      aria-label={label}
+      type="search"
+    />
+  );
 }
 
 export function DetailIntro({

@@ -69,9 +69,10 @@ try {
             links.add((m[1] || m[2]).replaceAll("&amp;", "&"));
         }
         await page.goto(base + "/products", { waitUntil: "networkidle" });
-        await page
-          .getByLabel("Brand", { exact: true })
-          .selectOption("Waveshare");
+        await page.locator(".browse-trigger").click();
+        await page.getByLabel("Find Brand").fill("Waveshare");
+        await page.getByRole("button",{name:/^Waveshare\b/}).click();
+        await page.locator(".browse-foot button:last-child").click();
         assert.equal(
           await page.locator(".bc-grid article").count(),
           JSON.parse(fs.readFileSync("data/products.json", "utf8")).filter(

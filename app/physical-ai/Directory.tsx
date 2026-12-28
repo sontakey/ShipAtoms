@@ -5,7 +5,12 @@ import type { Matches } from "@/lib/physical-projects";
 import { stage } from "./Signals";
 import entries from "@/data/physical-ai.json";
 import { SearchField } from "@/components/PageKit";
-import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
+import {
+  facetCounts,
+  FilterBar,
+  FilterSelect,
+  NoMatches,
+} from "@/components/Filters";
 import { SectionHeading } from "@/components/LibraryKit";
 const facets = {
   hardware: "Device",
@@ -48,25 +53,29 @@ export default function Directory({ catalog }: { catalog: Matches }) {
     set(next);
   }
   const terms = state.q?.toLowerCase().trim().split(/\s+/) ?? [];
-  const rows = entries.filter(
-    (x) =>
-      keys.every((k) => !state[k] || [x[k]].flat().includes(state[k]!)) &&
-      terms.every((t) =>
-        [
-          x.name,
-          x.type,
-          x.summary,
-          x.exercise,
-          x.source,
-          ...x.hardware,
-          ...x.openness,
-          x.license,
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(t),
-      ),
-  );
+  const matching = (skip?: keyof typeof facets) =>
+    entries.filter(
+      (x) =>
+        keys.every(
+          (k) => k === skip || !state[k] || [x[k]].flat().includes(state[k]!),
+        ) &&
+        terms.every((t) =>
+          [
+            x.name,
+            x.type,
+            x.summary,
+            x.exercise,
+            x.source,
+            ...x.hardware,
+            ...x.openness,
+            x.license,
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(t),
+        ),
+    );
+  const rows = matching();
   if (state.sort) rows.sort((a, b) => a.name.localeCompare(b.name));
   const device =
     state.hardware ||
@@ -74,76 +83,56 @@ export default function Directory({ catalog }: { catalog: Matches }) {
   const related = device ? catalog[device] : null;
   return (
     <section id="directory">
-      <SectionHeading
-        meta={
-          <span aria-live="polite">
-            {rows.length} of {entries.length}
-          </span>
+      <SectionHeading>Physical AI directory</SectionHeading>
+      <FilterBar
+        sort={
+          <FilterSelect
+            label="Sort"
+            options={["Name A–Z"]}
+            placeholder="Featured"
+            value={state.sort || ""}
+            onSelect={(sort) => change({ ...state, sort })}
+          />
+        }
+        help={{
+          label: "Filter guide",
+          body: (
+            <p>
+              Choose a device to find guides and related catalog projects.
+              Beginner means a guided inspection or demo. Intermediate involves
+              setup, wiring or code. Advanced covers training or integrating
+              moving systems. Hardware tags identify project connections and
+              suggested setups, not universal compatibility. Licenses cover
+              repository code unless specified. Check design files, weights and
+              data separately before reuse.
+            </p>
+          ),
+        }}
+        label="Find physical AI resources"
+        reset={() => change({})}
+        count={rows.length}
+        term={state.q}
+        clearSearch={() => change({ ...state, q: "" })}
+        search={
+          <SearchField
+            label="Search physical AI"
+            placeholder="Search"
+            value={state.q || ""}
+            onChange={(e) => change({ ...state, q: e.target.value }, true)}
+          />
         }
       >
-        Physical AI directory
-      </SectionHeading>
-      <p>Choose a device to find guides and related catalog projects.</p>
-      <details>
-        <summary>Difficulty, compatibility and licenses</summary>
-        <p>
-          Beginner means a guided inspection or demo. Intermediate involves
-          setup, wiring or code. Advanced covers training or integrating moving
-          systems. Hardware tags identify project connections and suggested
-          setups, not universal compatibility. Licenses cover repository code
-          unless specified. Check design files, weights and data separately
-          before reuse.
-        </p>
-      </details>
-      <FilterBar label="Find physical AI resources">
-        <SearchField
-          label="Search physical AI"
-          placeholder="Try gripper, camera or ROS"
-          value={state.q || ""}
-          onChange={(e) => change({ ...state, q: e.target.value }, true)}
-        />
-        <FilterSelect
-          label="Device"
-          options={options[0]}
-          placeholder="All devices"
-          value={state.hardware || ""}
-          onSelect={(hardware) => change({ ...state, hardware })}
-        />
-        <FilterSelect
-          label="Sort"
-          options={["Name A–Z"]}
-          placeholder="Featured"
-          value={state.sort || ""}
-          onSelect={(sort) => change({ ...state, sort })}
-        />
-        <details className="pa-more">
-          <summary>
-            Filters
-            {keys.slice(1).some((k) => state[k])
-              ? " (" + keys.slice(1).filter((k) => state[k]).length + ")"
-              : ""}
-          </summary>
-          <div>
-            {keys.map(
-              (k, i) =>
-                i > 0 && (
-                  <FilterSelect
-                    key={k}
-                    label={facets[k]}
-                    placeholder={facets[k]}
-                    options={options[i]}
-                    value={state[k] || ""}
-                    onSelect={(v) => change({ ...state, [k]: v })}
-                  />
-                ),
-            )}
-          </div>
-        </details>{" "}
-        {Object.values(state).some(Boolean) && (
-          <button className="btn" onClick={() => change({})}>
-            Reset
-          </button>
-        )}
+        {keys.map((k, i) => (
+          <FilterSelect
+            key={k}
+            counts={facetCounts(matching(k), (x) => x[k])}
+            label={facets[k]}
+            placeholder={"All · " + facets[k]}
+            options={options[i]}
+            value={state[k] || ""}
+            onSelect={(v) => change({ ...state, [k]: v })}
+          />
+        ))}
       </FilterBar>
       {related?.length ? (
         <details className="pa-related">

@@ -1,10 +1,11 @@
 "use client";
+import { useBrowseState } from "@/components/useBrowseState";
 import { FilterChips } from "@/components/Filters";
 import { TrendRow } from "./TrendRow";
-import { useState } from "react";
 import data from "@/data/trends.json";
 export default function Trends() {
-  const [track, set] = useState(0);
+  const [{ track: name }, change] = useBrowseState({ track: "All tracks" });
+  const track = data.tracks.indexOf(name) + 1;
   return (
     <>
       <div className="box">
@@ -15,7 +16,7 @@ export default function Trends() {
           label="Filter by track"
           options={["All tracks", ...data.tracks]}
           value={data.tracks[track - 1] || "All tracks"}
-          onSelect={(s) => set(data.tracks.indexOf(s) + 1)}
+          onSelect={(track) => change({ track })}
         />
         <p>
           Repositories rank by GitHub stars within each track on the snapshot

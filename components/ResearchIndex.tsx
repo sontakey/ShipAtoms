@@ -1,7 +1,7 @@
 "use client";
+import { useBrowseState } from "@/components/useBrowseState";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
-import { useState } from "react";
 import { CardGrid } from "./LibraryKit";
 type Row = {
   name: string;
@@ -13,9 +13,12 @@ type Row = {
   authors: string[];
 };
 export function ResearchIndex({ rows }: { rows: Row[] }) {
-  const [kind, choose] = useState(""),
-    [topic, pick] = useState(""),
-    [query, search] = useState("");
+  const [{ kind, topic, q: query }, change, resetFilters] = useBrowseState({
+    kind: "",
+    topic: "",
+    q: "",
+  });
+  const search = (q: string) => change({ q }, true);
   const found = rows.filter(
     (r) =>
       (kind === "" || r.kind === kind) &&
@@ -25,35 +28,35 @@ export function ResearchIndex({ rows }: { rows: Row[] }) {
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
-  const resetFilters = () => {
-    choose("");
-    pick("");
-    search("");
-  };
   return (
     <>
-      <FilterBar label="Filter research" className="research-filters">
-        <SearchField
-          label="Search research"
-          placeholder="Title, author or keyword"
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
+      <FilterBar
+        label="Filter research"
+        reset={resetFilters}
+        count={found.length}
+        term={query}
+        clearSearch={() => search("")}
+        search={
+          <SearchField
+            label="Search research"
+            placeholder="Search"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+        }
+      >
         {(["kind", "topic"] as const).map((field) => (
           <FilterSelect
             key={field}
             label={field}
             value={field === "kind" ? kind : topic}
             placeholder={field === "kind" ? "All types" : "All topics"}
-            onSelect={field === "kind" ? choose : pick}
+            onSelect={(v) => change({ [field]: v })}
             options={[...new Set(rows.map((r) => r[field]))]}
           />
         ))}
       </FilterBar>
-      <small role="status">
-        {found.length} of {rows.length} records
-      </small>{" "}
-      · <button onClick={resetFilters}>Reset filters</button>
+
       {!found.length && <NoMatches reset={resetFilters} />}
       <CardGrid
         items={found.map((r) => ({

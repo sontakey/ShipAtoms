@@ -1,4 +1,5 @@
 "use client";
+import { SearchField } from "./PageKit";
 import { Logo } from "@/components/Logo";
 import { Arrow } from "@/components/Arrow";
 import { Allowance } from "./Allowance";
@@ -264,9 +265,8 @@ function Pinout() {
         <p>{cautions[i]}</p>
         <label>
           Find a function or pin
-          <input
-            type="search"
-            placeholder="GPIO4, ADC, U0TXD…"
+          <SearchField
+            label="Find a function or pin" placeholder="GPIO4, ADC, U0TXD…"
             value={q}
             onChange={(e) => search(e.target.value)}
           />

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useBrowseState } from "@/components/useBrowseState";
 import { FilterBar, FilterSelect } from "@/components/Filters";
 import { Table } from "@/components/Table";
 const headers = [
@@ -95,28 +95,33 @@ const rows = [
   ],
 ];
 export default function Matrix() {
-  const [filter, pick] = useState(""),
-    [sort, order] = useState("Tool");
+  const [{ approach: filter, sort }, change, reset] = useBrowseState({
+    approach: "",
+    sort: "Tool",
+  });
   const col = headers.indexOf(sort);
   return (
     <>
-      <FilterBar label="Comparison controls">
+      <FilterBar
+        label="Comparison controls"
+        reset={reset}
+        sort={
+          <FilterSelect
+            label="Sort by"
+            options={headers}
+            value={sort}
+            onSelect={(sort) => change({ sort })}
+          />
+        }
+        count={rows.filter((r) => !filter || r[1] === filter).length}
+      >
         <FilterSelect
           label="Approach"
           placeholder="All approaches"
           options={[...new Set(rows.map((r) => r[1]))]}
           value={filter}
-          onSelect={pick}
+          onSelect={(approach) => change({ approach })}
         />
-        <label>
-          Sort by{" "}
-          <FilterSelect
-            label="Sort by"
-            options={headers}
-            value={sort}
-            onSelect={order}
-          />
-        </label>
       </FilterBar>
       <Table
         headers={headers}

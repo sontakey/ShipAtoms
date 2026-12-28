@@ -32,7 +32,7 @@ export default async function Collection({ params }: Props) {
     <div className="wrap unified">
       <Breadcrumb parent={["/collections", "All collections"]}>{h.name}</Breadcrumb>
       <PageHero art="featured-collections" summary={h.summary}>{h.name}</PageHero>
-      <AiCategoryCollection rows={aiProjects[category.slug]} related={category.related} />
+      <AiCategoryCollection current={slug} rows={aiProjects[category.slug]} related={category.related} />
     </div>
   </>;
   const rows = items.filter((x) => match(x, h.filter));
@@ -77,6 +77,7 @@ export default async function Collection({ params }: Props) {
           <Wearables />
         ) : (
           <>
+            <Explorer embedded items={rows} labels={labels} collection={h}/>
             {slug === "stackchan" && (
               <a href="/build-packs?q=stack">Compare StackChan build packs</a>
             )}
@@ -95,7 +96,7 @@ export default async function Collection({ params }: Props) {
                 <Family />
               </div>
             )}
-            <Groups rows={rows} />
+            <details><summary>Complete index by type ({rows.length})</summary><Groups rows={rows} /></details>
           </>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { cardMedia } from "@/lib/cardMedia";
+import { SectionNav } from "./PageKit";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { items, labels, related } from "@/lib/unified";
 import { keys, hubs, match, types, type Item } from "@/lib/filters";
@@ -30,7 +31,7 @@ export function Connections({ href }: { href: string }) {
   return (
     <section className="wrap unified">
       <SectionHeading id="explore-catalog">Explore the catalog</SectionHeading>
-      <div className="uLinks">
+      <SectionNav label="Related collections">
         {x.topic.includes("physical-ai") && (
           <a href="/physical-ai">Physical AI build guide</a>
         )}
@@ -71,7 +72,7 @@ export function Connections({ href }: { href: string }) {
             </a>
           )),
         )}
-      </div>
+      </SectionNav>
       <Groups rows={related(href)} />
     </section>
   );

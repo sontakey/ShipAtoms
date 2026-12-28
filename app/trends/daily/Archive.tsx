@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useBrowseState } from "@/components/useBrowseState";
 import { FilterChips } from "@/components/Filters";
 import { DailyCover } from "@/components/DailyCover";
 import type { PickPreview } from "@/lib/daily";
@@ -8,7 +8,7 @@ export default function Archive({
 }: {
   editions: { date: string; items: PickPreview[] }[];
 }) {
-  const [category, set] = useState("All");
+  const [{ category }, change] = useBrowseState({ category: "All" });
   const options = [
     "All",
     ...new Set(editions.flatMap((e) => e.items.map((i) => i.category))),
@@ -19,7 +19,7 @@ export default function Archive({
         label="Editions containing category"
         options={options}
         value={category}
-        onSelect={set}
+        onSelect={(category) => change({ category })}
       />
       {editions
         .filter(

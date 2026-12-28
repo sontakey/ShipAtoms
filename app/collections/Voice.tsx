@@ -1,12 +1,18 @@
 "use client";
+import { CollectionNav } from "@/components/CollectionNav";
 import { MediaCredit } from "@/components/MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
 import voice from "./voice.module.css";
 import { useEffect, useState } from "react";
 import { deviceName, deviceFilters, licenseFamily } from "@/lib/voiceFilters";
 import source from "@/data/voice.json";
-import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
-import { SectionNav, SearchField } from "@/components/PageKit";
+import {
+  facetCounts,
+  FilterBar,
+  FilterSelect,
+  NoMatches,
+} from "@/components/Filters";
+import { SearchField } from "@/components/PageKit";
 import { SectionHeading, Panel } from "@/components/LibraryKit";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
@@ -73,34 +79,42 @@ export default function Voice() {
     for (const [k, v] of Object.entries(next))
       if (v) url.searchParams.set(k, v);
       else url.searchParams.delete(k);
-    history.replaceState(history.state, "", url);
+    history[next.q !== filters.q ? "replaceState" : "pushState"](
+      history.state,
+      "",
+      url,
+    );
   }
-  const rows = entries.filter(
-    (x) =>
-      keys.every(
-        (k) =>
-          !filters[k] ||
-          (k === "device"
-            ? x.device.includes(filters[k])
-            : (k === "license" ? x.family : x[k]) === filters[k]),
-      ) &&
-      [
-        x.repo,
-        x.name,
-        ...x.devices,
-        ...x.device,
-        x.summary,
-        x.explanation,
-        x.processing,
-        x.license,
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(filters.q.trim().toLowerCase()),
-  );
+  const matching = (skip?: Key) =>
+    entries.filter(
+      (x) =>
+        keys.every(
+          (k) =>
+            k === skip ||
+            !filters[k] ||
+            (k === "device"
+              ? x.device.includes(filters[k])
+              : (k === "license" ? x.family : x[k]) === filters[k]),
+        ) &&
+        [
+          x.repo,
+          x.name,
+          ...x.devices,
+          ...x.device,
+          x.summary,
+          x.explanation,
+          x.processing,
+          x.license,
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(filters.q.trim().toLowerCase()),
+    );
+  const rows = matching();
+
   return (
     <div className={voice.collection}>
-      <SectionNav label="Voice resources">
+      <CollectionNav current="voice-assistants" label="Voice resources">
         <a href="#compare">Compare projects</a>
         <a href="#learn">First voice build</a>
         <a
@@ -115,8 +129,94 @@ export default function Voice() {
         <a href="/catalog?topic=ai-voice-assistants">Catalog</a>
         <a href="/esp32-projects">ESP32 projects</a>
         <a href="/physical-ai">Physical AI</a>
-        <a href="/collections/stackchan">StackChan</a>
-      </SectionNav>
+      </CollectionNav>
+      <div className={voice.directory}>
+        <SectionHeading id="compare">Compare projects</SectionHeading>
+        <FilterBar
+          help={{
+            label: "Filter guide",
+            body: (
+              <p>
+                Filter by the stage you want to build. A local server needs
+                another machine. Hybrid setups combine local and cloud services.
+                Check the exact license on each card, especially for models and
+                hardware.
+              </p>
+            ),
+          }}
+          label="Voice projects"
+          reset={() => change(empty)}
+          count={rows.length}
+          noun="projects"
+          term={filters.q}
+          clearSearch={() => change({ ...filters, q: "" })}
+          search={
+            <SearchField
+              label="Search voice projects"
+              placeholder="Search"
+              value={filters.q}
+              onChange={(e) => change({ ...filters, q: e.target.value })}
+            />
+          }
+        >
+          {keys.map((k) => (
+            <FilterSelect
+              key={k}
+              counts={facetCounts(matching(k), (x) =>
+                k === "license" ? x.family : x[k],
+              )}
+              label={labels[k]}
+              placeholder="All"
+              options={options(k)}
+              value={filters[k]}
+              onSelect={(v) => change({ ...filters, [k]: v })}
+            />
+          ))}
+        </FilterBar>{" "}
+        <div className={styles.grid + " " + voice.cards}>
+          {rows.slice(0, limit).map((x) => (
+            <Panel
+              art={artwork[x.group]}
+              key={x.slug}
+              title={<a href={x.href}>{x.name}</a>}
+            >
+              {cardMedia(x.href) && (
+                <img
+                  className="resource-photo"
+                  width="320"
+                  height="160"
+                  src={cardMedia(x.href)}
+                  loading="lazy"
+                  alt=""
+                />
+              )}
+              <MediaCredit href={x.href} src={cardMedia(x.href)} />
+              <small>
+                {x.group} · {x.license}
+                {x.archived ? " · Archived" : ""}
+              </small>
+              <p>{x.summary}</p>
+              <p>
+                <strong>{x.processing}</strong> · {x.explanation}
+              </p>
+              <small>
+                {[...new Set(x.devices.map(deviceName))].join(", ")}
+              </small>
+              <p>
+                <a className="btn primary" href={x.href}>
+                  Explore project
+                </a>
+              </p>
+            </Panel>
+          ))}
+        </div>
+        {!rows.length && <NoMatches reset={() => change(empty)} />}
+        {limit < rows.length && (
+          <button className="btn primary" onClick={() => more(limit + 18)}>
+            Show more projects
+          </button>
+        )}
+      </div>
       <div className={voice.learn}>
         <Panel
           title="From wake word to spoken reply"
@@ -185,86 +285,6 @@ export default function Voice() {
             ))}
           </div>
         </details>
-      </div>
-      <div className={voice.directory}>
-        <SectionHeading id="compare">Compare projects</SectionHeading>
-        <p>
-          Filter by the stage you want to build. A local server needs another
-          machine. Hybrid setups combine local and cloud services. Check the
-          exact license on each card, especially for models and hardware.
-        </p>
-        <FilterBar label="Voice projects" className={styles.filters}>
-          <label>
-            Search
-            <SearchField
-              label="Search voice projects"
-              placeholder="Try Whisper or Watcher"
-              value={filters.q}
-              onChange={(e) => change({ ...filters, q: e.target.value })}
-            />
-          </label>
-          {keys.map((k) => (
-            <label key={k}>
-              {labels[k]}
-              <FilterSelect
-                label={labels[k]}
-                placeholder="All"
-                options={options(k)}
-                value={filters[k]}
-                onSelect={(v) => change({ ...filters, [k]: v })}
-              />
-            </label>
-          ))}
-          <button className="btn" onClick={() => change(empty)}>
-            Reset
-          </button>
-        </FilterBar>
-        <p aria-live="polite">
-          {Math.min(limit, rows.length)} of {rows.length} projects
-        </p>
-        <div className={styles.grid + " " + voice.cards}>
-          {rows.slice(0, limit).map((x) => (
-            <Panel
-              art={artwork[x.group]}
-              key={x.slug}
-              title={<a href={x.href}>{x.name}</a>}
-            >
-              {cardMedia(x.href) && (
-                <img
-                  className="resource-photo"
-                  width="320"
-                  height="160"
-                  src={cardMedia(x.href)}
-                  loading="lazy"
-                  alt=""
-                />
-              )}
-              <MediaCredit href={x.href} src={cardMedia(x.href)} />
-              <small>
-                {x.group} · {x.license}
-                {x.archived ? " · Archived" : ""}
-              </small>
-              <p>{x.summary}</p>
-              <p>
-                <strong>{x.processing}</strong> · {x.explanation}
-              </p>
-              <small>
-                {[...new Set(x.devices.map(deviceName))].join(", ")}
-              </small>
-              <p>
-                <a className="btn primary" href={x.href}>
-                  Explore project
-                </a>
-              </p>
-            </Panel>
-          ))}
-        </div>
-        {!rows.length && <NoMatches reset={() => change(empty)} />}
-        {limit < rows.length && (
-          <button className="btn primary" onClick={() => more(limit + 18)}>
-            Show more projects
-          </button>
-        )}
       </div>
     </div>
   );

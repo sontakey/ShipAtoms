@@ -1,6 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
+import {
+  facetCounts,
+  FilterBar,
+  FilterSelect,
+  NoMatches,
+} from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
 import { SectionHeading } from "@/components/LibraryKit";
 import { pcbTools } from "@/lib/pcb";
@@ -41,56 +46,54 @@ export default function Directory() {
       if (value) url.searchParams.set(k, value);
       else url.searchParams.delete(k);
     }
-    history.replaceState(null, "", url);
+    history[f.q !== filters.q ? "replaceState" : "pushState"](null, "", url);
   }
   const reset = () => update({});
   const query = filters.q?.trim().toLowerCase() || "";
-  const rows = pcbTools.filter(
-    (t) =>
-      keys.every((k) => !filters[k] || [t[k]].flat().includes(filters[k])) &&
-      [
-        t.name,
-        t.summary,
-        t.category,
-        t.license,
-        t.repoUrl,
-        ...t.formats,
-        ...t.delivery,
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(query),
-  );
+  const matching = (skip?: keyof typeof facets) =>
+    pcbTools.filter(
+      (t) =>
+        keys.every(
+          (k) =>
+            k === skip || !filters[k] || [t[k]].flat().includes(filters[k]),
+        ) &&
+        [
+          t.name,
+          t.summary,
+          t.category,
+          t.license,
+          t.repoUrl,
+          ...t.formats,
+          ...t.delivery,
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(query),
+    );
+  const rows = matching();
+
   return (
     <section id="compare">
-      <SectionHeading
-        meta={
-          <span aria-live="polite">
-            {rows.length} of {pcbTools.length}
-          </span>
-        }
-        action={
-          <button
-            style={{ letterSpacing: "normal" }}
-            className="btn"
-            onClick={reset}
-          >
-            Reset filters
-          </button>
+      <SectionHeading>Find a tool</SectionHeading>
+      <FilterBar
+        label="Compare PCB tools"
+        reset={reset}
+        count={rows.length}
+        term={filters.q}
+        clearSearch={() => update({ ...filters, q: "" })}
+        search={
+          <SearchField
+            label="Search PCB tools"
+            placeholder="Search"
+            value={filters.q || ""}
+            onChange={(e) => update({ ...filters, q: e.target.value })}
+          />
         }
       >
-        Find a tool
-      </SectionHeading>
-      <FilterBar label="Compare PCB tools" className="pcb-filters">
-        <SearchField
-          label="Search PCB tools"
-          placeholder="Name, format or task"
-          value={filters.q || ""}
-          onChange={(e) => update({ ...filters, q: e.target.value })}
-        />
         {keys.map((k, i) => (
           <FilterSelect
             key={k}
+            counts={facetCounts(matching(k), (x) => x[k])}
             label={facets[k]}
             placeholder={k === "source" ? "Source" : facets[k]}
             className={filters[k] ? "pcb-selected" : undefined}

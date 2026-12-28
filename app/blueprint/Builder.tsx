@@ -47,7 +47,11 @@ export default function Builder({ plans }: { plans: Plan[] }) {
   function update(change: Partial<typeof state>) {
     const next = { ...state, ...change };
     set(next);
-    history.replaceState(null, "", "?" + new URLSearchParams(next));
+    history[
+      Object.keys(change).length === 1 && "q" in change
+        ? "replaceState"
+        : "pushState"
+    ](history.state, "", "?" + new URLSearchParams(next) + location.hash);
   }
   const { q, level, focus } = state;
   const scores = patterns.map(
@@ -120,14 +124,21 @@ export default function Builder({ plans }: { plans: Plan[] }) {
   ].join("\n\n");
   return (
     <>
-      <FilterBar label="Build constraints">
-        <SearchField
-          label="Describe your hardware idea"
-          placeholder="Try a battery-powered weather sensor"
-          maxLength={180}
-          value={q}
-          onChange={(e) => update({ q: e.target.value })}
-        />
+      <FilterBar
+        label="Build constraints"
+        reset={() => update({ q: "", level: levels[0], focus: "" })}
+        term={q}
+        clearSearch={() => update({ q: "" })}
+        search={
+          <SearchField
+            label="Describe your hardware idea"
+            placeholder="Search"
+            maxLength={180}
+            value={q}
+            onChange={(e) => update({ q: e.target.value })}
+          />
+        }
+      >
         <FilterSelect
           label="Skill level"
           options={levels}

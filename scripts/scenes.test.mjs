@@ -35,15 +35,21 @@ try {
     };
     await captureLog("build-logs", ".collection");
     const runs = page.locator("#runs");
+    await runs.locator(".browse-trigger").click();
     const record = "/build-logs/microduck-kinematics";
     for (const [label, value] of [
       ["device", "Microduck"],
       ["type", "Software test"],
       ["outcome", "Passed"],
     ]) {
-      await runs.getByLabel(label, { exact: true }).selectOption(value);
+      const group = runs.getByRole("group", { name: label, exact: true });
+      const search = group.getByRole("searchbox");
+      if (await search.count()) await search.fill(value);
+      else if (await group.locator(".facet-more").count()) await group.locator(".facet-more").click();
+      await group.getByRole("button", { name: value, exact: true }).click();
       assert.equal(new URL(page.url()).searchParams.get(label), value);
     }
+    await runs.locator(".browse-foot button:last-child").click();
     const logSearch = runs.getByRole("searchbox");
     await logSearch.fill("kinematics");
     await page.reload({ waitUntil: "networkidle" });

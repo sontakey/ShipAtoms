@@ -1,3 +1,4 @@
+import { browseErrors } from "./browse-guard.mjs";
 import fs from "node:fs";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
@@ -143,6 +144,7 @@ export function verify(
     }
   }
   for (const [path, source] of Object.entries(sources)) {
+    for (const msg of browseErrors(path, source)) errors.push(path + ": " + msg);
     if (/^(app|components)\//.test(path))
       for (const msg of shoppingErrors(source)) errors.push(path + ": " + msg);
     if (

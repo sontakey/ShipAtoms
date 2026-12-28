@@ -1,4 +1,7 @@
 "use client";
+import { useBrowseState } from "./useBrowseState";
+import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
+import { SearchField } from "@/components/PageKit";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "./Avatar";
 import { Icon } from "./Icon";
@@ -79,10 +82,12 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
     () => layout(nodes, columns),
     [nodes, columns],
   );
-  const [query, search] = useState(""),
-    [field, filter] = useState(""),
-    [mode, account] = useState("All"),
-    [id, select] = useState("peng-zhihui"),
+  const [{ q: query, field, mode }, change, reset] = useBrowseState({
+    q: "",
+    field: "",
+    mode: "All",
+  });
+  const [id, select] = useState("peng-zhihui"),
     [view, move] = useState(initial);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{
@@ -144,9 +149,7 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
     function hash() {
       const key = location.hash.replace(/^#owner-/, "");
       if (lookup.has(key)) {
-        search("");
-        filter("");
-        account("All");
+        reset();
         select(key);
       }
     }
@@ -158,51 +161,51 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
       window.removeEventListener("hashchange", hash);
     };
   }, [lookup]);
+  function resetAuthors() {
+    reset();
+    move(initial);
+  }
   return (
     <div className="atlas">
-      <div className="mapControls">
-        <input
-          type="search"
-          aria-label="Search authors, projects or chips"
-          placeholder="Search people, projects, chips…"
-          value={query}
-          onChange={(e) => {
-            search(e.target.value);
+      <FilterBar
+        label="Find authors"
+        count={matches.length}
+        noun="authors"
+        reset={resetAuthors}
+        term={query}
+        clearSearch={() => change({ q: "" })}
+        search={
+          <SearchField
+            label="Search authors, projects or chips"
+            value={query}
+            onChange={(e) => {
+              change({ q: e.target.value }, true);
+              move(initial);
+            }}
+          />
+        }
+      >
+        <FilterSelect
+          label="Account type"
+          value={mode}
+          options={modes}
+          onSelect={(v) => {
+            change({ mode: v });
             move(initial);
           }}
         />
-        <select
-          aria-label="Account type"
-          value={mode}
-          onChange={(e) => {
-            account(e.target.value);
+        <FilterSelect
+          label="Field"
+          value={field}
+          placeholder="All fields"
+          options={groups.map((g) => g.field)}
+          onSelect={(v) => {
+            change({ field: v });
             move(initial);
           }}
-        >
-          {modes.map((m) => (
-            <option key={m}>{m}</option>
-          ))}
-        </select>
-        <output aria-live="polite">
-          {matches.length} authors ·{" "}
-          {matches.reduce((n, a) => n + a.works.length, 0)} projects
-        </output>
-      </div>
-      <div className="fieldChips">
-        {["", ...groups.map((g) => g.field)].map((f, i) => (
-          <button
-            key={f}
-            aria-pressed={field === f}
-            onClick={() => {
-              filter(f);
-              move(initial);
-            }}
-          >
-            {i > 0 && <i style={{ background: colors[i - 1] }} />}
-            {f || "All fields"}
-          </button>
-        ))}
-      </div>
+        />
+      </FilterBar>
+      <small>{matches.reduce((n, a) => n + a.works.length, 0)} projects</small>
       <div className="mapGrid">
         <div className="chartArea">
           <div className="mapButtons">
@@ -482,7 +485,7 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
               ))}
             </>
           ) : (
-            <p>No matches. Try another chip or clear the filters.</p>
+            <NoMatches reset={resetAuthors} />
           )}
         </aside>
       </div>

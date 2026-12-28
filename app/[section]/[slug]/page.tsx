@@ -1,3 +1,4 @@
+import { SectionNav } from "@/components/PageKit";
 import { LogDetail } from "@/components/BuildLogs";
 import { logs } from "@/lib/build-logs";
 import { Connections } from "@/components/Connections";
@@ -101,10 +102,10 @@ export default async function Page({ params }: Props) {
         ]}
       />
       {section === "esp32-projects" && (
-        <div className="pills">
+        <SectionNav label="ESP32 resources">
           <a href="/collections/voice-assistants">AI voice assistants</a>
           <a href="/esp32-build-planner">Plan an ESP32 build</a>
-        </div>
+        </SectionNav>
       )}
 
       <>

@@ -129,3 +129,12 @@ test("indexed page metadata is distinct and ready for search and sharing", () =>
     assert.doesNotMatch([title, description, openGraph.title].join(" "), /[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u20E3]/u);
   }
 });
+
+test("new directories must use the shared browsing controls", () => {
+  const path = "app/new-directory/page.tsx";
+  const errors = verify(registry, {
+    [path]: '<input type="search" /><select /><button>Clear all</button>',
+  });
+  for (const part of ["SearchField", "FilterSelect", "FilterBar"])
+    assert.ok(errors.some((e:string) => e.includes(path) && e.includes(part)));
+});

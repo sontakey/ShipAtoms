@@ -1,6 +1,7 @@
 "use client";
 import { MediaCredit } from "./MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
+import { SearchField } from "./PageKit";
 import { useEffect, useRef, useState } from "react";
 export function openSearch() {
   window.dispatchEvent(new Event("open-search"));
@@ -64,9 +65,8 @@ export function Command() {
     >
       <div>
         <div className="row">
-          <input
-            type="search"
-            aria-label="Find a page"
+          <SearchField
+            label="Find a page"
             ref={field}
             placeholder="Search the hardware index"
             value={q}

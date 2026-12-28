@@ -141,8 +141,6 @@ dialog .scene-capture {
     rotate: 180deg;
   }
   :where(
-    .uLayout .visibleFilters,
-    .uLinks,
     .seg button[aria-pressed="true"],
     .filter-chips button[aria-pressed="true"],
     .bc-grid button[aria-pressed="true"]
@@ -178,7 +176,6 @@ dialog .scene-capture {
     button:enabled,
     .btn,
     .pills a,
-    .uLinks a,
     .uCard,
     .bc-link,
     .card,

@@ -1,4 +1,5 @@
 "use client";
+import { useBrowseState } from "@/components/useBrowseState";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
 import { recordEvent } from "./Events";
@@ -13,20 +14,19 @@ export default function Finder({
   items: Card[];
   priorityRow?: boolean;
 }) {
-  const [q, query] = useState(""),
-    [tag, set] = useState(""),
-    [platform, choosePlatform] = useState(""),
-    [chip, select] = useState(""),
-    [license, legal] = useState(""),
-    [n, more] = useState(12),
-    [sort, order] = useState("");
+  const [{ q, tag, platform, chip, license, sort: sortKey }, change, reset] =
+    useBrowseState({
+      q: "",
+      tag: "",
+      platform: "",
+      chip: "",
+      license: "",
+      sort: "",
+    });
+  const sort = sorts[Number(sortKey)] && sortKey ? sorts[Number(sortKey)] : "";
+  const [n, more] = useState(12);
+  const query = (q: string) => change({ q }, true);
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    query(params.get("q") || "");
-    order(sorts.slice(1)[Number(params.get("sort")) - 1] || "");
-    const target = params.get("platform");
-    if (target && items.some((c) => c.platforms?.includes(target)))
-      choosePlatform(target);
     if (location.hash === "#search") document.getElementById("search")?.focus();
   }, []);
   const { tags, hardware, licenses, families } = useMemo(() => {
@@ -99,37 +99,43 @@ export default function Finder({
   const resetFilters = () => {
     if (platform || tag || chip || license || sort)
       recordEvent("directory_filter", { filter_name: "reset" });
-    query("");
-    select("");
-    choosePlatform("");
-    legal("");
-    order("");
-    set("");
+    reset();
     more(12);
   };
   return (
     <>
-      <FilterBar label="Filter projects" className="filters">
-        <SearchField
-          id="search"
-          placeholder="Search projects, tools, MCPs…"
-          value={q}
-          onChange={(e) => {
-            query(e.target.value);
-            more(12);
-          }}
-        />
-        {filter("All filters", tags, tag, set)}
+      <FilterBar
+        label="Filter projects"
+        reset={resetFilters}
+        count={list.length}
+        term={q}
+        clearSearch={() => query("")}
+        search={
+          <SearchField
+            id="search"
+            placeholder="Search"
+            value={q}
+            onChange={(e) => {
+              query(e.target.value);
+              more(12);
+            }}
+          />
+        }
+        sort={filter(sorts[0], sorts.slice(1), sort, (sort) =>
+          change({ sort: sort ? String(sorts.indexOf(sort)) : "" }),
+        )}
+      >
+        {filter("All filters", tags, tag, (tag) => change({ tag }))}
         {families.length > 0 &&
-          filter("Platforms", families, platform, choosePlatform)}
-        {filter("Hardware", hardware, chip, select)}
-        {filter("Licenses", licenses, license, legal)}
-        {filter(sorts[0], sorts.slice(1), sort, order)}
+          filter("Platforms", families, platform, (platform) =>
+            change({ platform }),
+          )}
+        {filter("Hardware", hardware, chip, (chip) => change({ chip }))}
+        {filter("Licenses", licenses, license, (license) =>
+          change({ license }),
+        )}
       </FilterBar>
-      <div className="row results">
-        <small aria-live="polite">{list.length} results</small>
-        <button onClick={resetFilters}>Reset filters</button>
-      </div>
+
       {!list.length && <NoMatches reset={resetFilters} />}
       <Cards items={list.slice(0, n)} priorityRow={priorityRow} />
       {n < list.length && (

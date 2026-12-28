@@ -1,4 +1,5 @@
 "use client";
+import { useBrowseState } from "@/components/useBrowseState";
 import { SectionHeading, CardGrid } from "@/components/LibraryKit";
 import { FilterBar, FilterSelect } from "@/components/Filters";
 import { useState, useEffect } from "react";
@@ -82,7 +83,7 @@ const paths = [
 ];
 export default function Flash() {
   const [serial, setSerial] = useState<boolean | null>(null),
-    [chip, setChip] = useState("All");
+    [{ chip }, change] = useBrowseState({ chip: "All" });
   useEffect(
     () => setSerial(typeof navigator !== "undefined" && "serial" in navigator),
     [],
@@ -106,20 +107,27 @@ export default function Flash() {
       </div>
       <section id="installers">
         <SectionHeading>Official installers</SectionHeading>
-        <FilterBar label="Installer filters">
-          <label htmlFor="chip">Board family</label>
+        <FilterBar
+          label="Installer filters"
+          reset={() => change({ chip: "All" })}
+          count={
+            installers.filter(
+              (x) => chip === "All" || x[3].split(" ").includes(chip),
+            ).length
+          }
+        >
           <FilterSelect
             id="chip"
             label="Board family"
             value={chip}
-            onSelect={setChip}
+            onSelect={(chip) => change({ chip })}
             options={[
               "All",
               ...new Set(installers.flatMap((x) => x[3].split(" "))),
             ]}
           />
-          <small>LINKS CHECKED / 2026-12-27</small>
         </FilterBar>
+        <small>LINKS CHECKED / 2026-12-27</small>
         <CardGrid
           items={installers
             .filter((x) => chip === "All" || x[3].split(" ").includes(chip))

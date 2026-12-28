@@ -1,4 +1,5 @@
 "use client";
+import { FilterChips, FilterSelect, ResultCount } from "@/components/Filters";
 import { SectionHeading } from "@/components/LibraryKit";
 import { useState } from "react";
 import { boards, pinText } from "@/lib/wiring";
@@ -22,47 +23,43 @@ export default function Pinouts() {
   return (
     <>
       <div className="controls">
-        <select
-          aria-label="Board"
-          value={board}
-          onChange={(e) => {
-            setBoard(Number(e.target.value));
+        <FilterSelect
+          label="Board"
+          options={boards.map((x) => x.name)}
+          value={b.name}
+          onSelect={(value) => {
+            setBoard(boards.findIndex((x) => x.name === value));
             setActive(0);
             setRole(0);
           }}
-        >
-          {boards.map((x, i) => (
-            <option value={i} key={x.slug}>
-              {x.name}
-            </option>
-          ))}
-        </select>
+        />
         <Copy label="Copy Pinout for AI Agent" value={pinText(b)} />
       </div>
       <div className="controls">
-        {roles.map((r, i) => (
-          <button
-            key={r}
-            aria-pressed={role === i}
-            onClick={() => {
-              setRole(i);
-              const first = b.pins.findIndex(
-                (p) => [true, p.safe, p.strap, p.power, p.serial, p.adc][i],
-              );
-              if (first >= 0) setActive(first);
-            }}
-          >
-            {r}
-          </button>
-        ))}
+        <FilterChips
+          label="Pin function"
+          options={roles}
+          value={roles[role]}
+          onSelect={(r) => {
+            const i = roles.indexOf(r);
+            setRole(i);
+            const first = b.pins.findIndex(
+              (p) => [true, p.safe, p.strap, p.power, p.serial, p.adc][i],
+            );
+            if (first >= 0) setActive(first);
+          }}
+        />
       </div>
       <p aria-live="polite">
-        {
-          b.pins.filter(
-            (p) => [true, p.safe, p.strap, p.power, p.serial, p.adc][role],
-          ).length
-        }{" "}
-        matching contacts · Hover or select a pin to inspect it.
+        <ResultCount
+          noun="matching contacts"
+          count={
+            b.pins.filter(
+              (p) => [true, p.safe, p.strap, p.power, p.serial, p.adc][role],
+            ).length
+          }
+        />{" "}
+        · Hover or select a pin to inspect it.
       </p>
       <div className="split">
         <div className="box">

@@ -1,6 +1,8 @@
 "use client";
 import { MediaCredit } from "@/components/MediaCredit";
-import { FilterChips, NoMatches } from "@/components/Filters";
+import { useBrowseState } from "@/components/useBrowseState";
+import { SearchField } from "@/components/PageKit";
+import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { hardwareModel } from "@/lib/hardwareModels";
 import HardwareModelViewer from "@/components/HardwareModelViewer";
 import { useState, useEffect, useRef } from "react";
@@ -206,8 +208,11 @@ const groups = {
   Guides: "Tutorials & Lists",
 };
 export function Directory({ rows }: { rows: Resource[] }) {
-  const [filter, select] = useState("All"),
-    [q, search] = useState("");
+  const [{ group: filter, q }, change, reset] = useBrowseState({
+    group: "All",
+    q: "",
+  });
+  const search = (q: string) => change({ q }, true);
   const list = rows.filter(
     (r) =>
       (filter === "All" || r.group === filter) &&
@@ -217,22 +222,44 @@ export function Directory({ rows }: { rows: Resource[] }) {
   );
   return (
     <>
-      <FilterChips label="Filter resources" options={groups} value={filter} onSelect={select}/>
-      <div className="mdSearch">
-        <input
-          type="search"
-          placeholder="Search projects or licenses"
-          aria-label="Search projects or licenses"
-          value={q}
-          onChange={(e) => search(e.target.value)}
+      <FilterBar
+        label="Filter resources"
+        count={list.length}
+        reset={reset}
+        term={q}
+        clearSearch={() => search("")}
+        search={
+          <SearchField
+            label="Search projects or licenses"
+            value={q}
+            onChange={(e) => search(e.target.value)}
+          />
+        }
+      >
+        <FilterSelect
+          label="Resource type"
+          options={groups}
+          value={filter}
+          onSelect={(group) => change({ group })}
         />
-        <small aria-live="polite">{list.length} results</small>
-      </div>
+      </FilterBar>
       <div className="mdGrid">
         {list.map((r) => (
           <article key={r.repo}>
-            <MediaCredit href={r.href} src={r.photo && "/products/"+r.photo} />
-            {r.photo && <img className="resource-photo" src={"/products/"+r.photo+".webp"} width="320" height="160" loading="lazy" alt="" />}
+            <MediaCredit
+              href={r.href}
+              src={r.photo && "/products/" + r.photo}
+            />
+            {r.photo && (
+              <img
+                className="resource-photo"
+                src={"/products/" + r.photo + ".webp"}
+                width="320"
+                height="160"
+                loading="lazy"
+                alt=""
+              />
+            )}
             <small>
               {r.stars.toLocaleString("en-US")} stars ·{" "}
               {["Unverified", "See repository"].includes(r.license)
@@ -247,7 +274,7 @@ export function Directory({ rows }: { rows: Resource[] }) {
           </article>
         ))}
       </div>
-      {!list.length && <NoMatches reset={()=>{search("");select("All")}}/>}
+      {!list.length && <NoMatches reset={reset} />}
     </>
   );
 }

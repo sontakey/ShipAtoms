@@ -1,8 +1,15 @@
 "use client";
+import { CollectionNav } from "@/components/CollectionNav";
+import { useBrowseState } from "@/components/useBrowseState";
 import { useState } from "react";
 import { featured, wearables } from "@/lib/wearables";
-import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
-import { SectionNav } from "@/components/PageKit";
+import {
+  facetCounts,
+  FilterBar,
+  FilterSelect,
+  NoMatches,
+} from "@/components/Filters";
+import { SearchField } from "@/components/PageKit";
 import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
@@ -66,11 +73,33 @@ const steps = [
   ],
 ];
 export default function Wearables() {
-  const [state, set] = useState<Partial<Record<Key, string>>>({});
-  const reset = () => set({});
-  const rows = wearables.filter((w) =>
-    keys.every((k) => !state[k] || [w[k]].flat().includes(state[k]!)),
-  );
+  type State = Partial<Record<Key | "q", string>>;
+  const [state, change, reset] = useBrowseState<Record<string, string>>({
+    q: "",
+    ...Object.fromEntries(keys.map((k) => [k, ""])),
+  });
+  function set(next: State, typing = false) {
+    change(
+      Object.fromEntries(
+        [...keys, "q" as const].map((k) => [k, next[k] || ""]),
+      ),
+      typing,
+    );
+  }
+  const matching = (skip?: Key) =>
+    wearables.filter(
+      (w) =>
+        Object.values(w)
+          .flat()
+          .join(" ")
+          .toLowerCase()
+          .includes(state.q?.trim().toLowerCase() || "") &&
+        keys.every(
+          (k) => k === skip || !state[k] || [w[k]].flat().includes(state[k]!),
+        ),
+    );
+  const rows = matching();
+
   const [choice, choose] = useState(featured[0].name);
   const design = featured.find((x) => x.name === choice)!;
   const prompt = [
@@ -86,7 +115,7 @@ export default function Wearables() {
   ].join("\n\n");
   return (
     <div className={styles.directory}>
-      <SectionNav label="Wearable resources">
+      <CollectionNav current="open-wearables" label="Wearable resources">
         <a href="/physical-ai">Physical AI</a>
         <a href="#designs">Compare designs</a>
         <a href="#senswear">SensWear platform</a>
@@ -96,56 +125,64 @@ export default function Wearables() {
         <a href="/blueprint">Blueprint</a>
         <a href="/lessons">Lessons</a>
         <a href="/build-packs">Build Packs</a>
-        <a href="/collections/x-hardware-discoveries?topic=wearables">More wearable discoveries</a>
-      </SectionNav>
-      <SectionHeading
-        id="designs"
-        meta={rows.length + " of " + wearables.length}
+        <a href="/collections/x-hardware-discoveries?topic=wearables">
+          More wearable discoveries
+        </a>
+      </CollectionNav>
+      <SectionHeading id="designs">Compare designs</SectionHeading>
+      <FilterBar
+        help={{
+          label: "Ratings guide",
+          body: (
+            <p>
+              Fully open means the board, firmware and enclosure each have
+              verified open terms. Partial includes missing or uncertain terms.
+              Built means the project documents physical hardware. Designed is
+              the lowest confirmed stage where build evidence is unclear.
+              Difficulty rates the first exercise, from an assembled device to
+              custom electronics.
+            </p>
+          ),
+        }}
+        label="Filter wearable designs"
+        presets={[
+          {
+            name: "Modular platforms",
+            apply: () => set({ type: "Modular development platform" }),
+          },
+          {
+            name: "Built beginner projects",
+            apply: () => set({ difficulty: "Beginner", maturity: "Built" }),
+          },
+          {
+            name: "Fully open designs",
+            apply: () => set({ openness: "Fully open" }),
+          },
+        ]}
+        reset={reset}
+        count={rows.length}
+        noun="projects"
+        term={state.q}
+        clearSearch={() => set({ ...state, q: "" })}
+        search={
+          <SearchField
+            label="Search designs"
+            value={state.q || ""}
+            onChange={(e) => set({ ...state, q: e.target.value }, true)}
+          />
+        }
       >
-        Compare designs
-      </SectionHeading>
-      <details className={styles.key}>
-        <summary>How to read the ratings</summary>
-        <p>Fully open means the board, firmware and enclosure each have verified
-        open terms. Partial includes missing or uncertain terms. Built means the
-        project documents physical hardware. Designed is the lowest confirmed
-        stage where build evidence is unclear. Difficulty rates the first
-        exercise, from an assembled device to custom electronics.
-        </p>
-      </details>
-      <div className="pills">
-        <button
-          className="btn"
-          onClick={() => set({ type: "Modular development platform" })}
-        >
-          Modular platforms
-        </button>
-        <button
-          className="btn"
-          onClick={() => set({ difficulty: "Beginner", maturity: "Built" })}
-        >
-          Built beginner projects
-        </button>
-        <button className="btn" onClick={() => set({ openness: "Fully open" })}>
-          Fully open designs
-        </button>
-      </div>
-      <FilterBar label="Filter wearable designs" className={styles.filters}>
         {keys.map((k) => (
-          <label key={k}>
-            {filters[k]}
-            <FilterSelect
-              label={filters[k]}
-              placeholder="All"
-              options={[...new Set(wearables.flatMap((w) => w[k]))].sort()}
-              value={state[k] || ""}
-              onSelect={(v) => set({ ...state, [k]: v })}
-            />
-          </label>
+          <FilterSelect
+            key={k}
+            counts={facetCounts(matching(k), (x) => x[k])}
+            label={filters[k]}
+            placeholder="All"
+            options={[...new Set(wearables.flatMap((w) => w[k]))].sort()}
+            value={state[k] || ""}
+            onSelect={(v) => set({ ...state, [k]: v })}
+          />
         ))}
-        <button className="btn" onClick={reset}>
-          Reset
-        </button>
       </FilterBar>
       {!rows.length && <NoMatches reset={reset} />}
       <div className={styles.grid}>
@@ -171,12 +208,26 @@ export default function Wearables() {
             >
               {w.name === "OpenGlass" ? (
                 <figure>
-                  <img src="/projects/basedhardware--openglass.webp" alt="OpenGlass clip mounted on glasses" />
+                  <img
+                    src="/projects/basedhardware--openglass.webp"
+                    alt="OpenGlass clip mounted on glasses"
+                  />
                   <figcaption>Original prototype · BasedHardware</figcaption>
                 </figure>
-              ) : !art && (
-                <div aria-hidden="true" className={styles.trace}
-                  data-kind={w.type === "Modular development platform" ? "board" : w.sensors.includes("Motion") ? "motion" : "signal"} />
+              ) : (
+                !art && (
+                  <div
+                    aria-hidden="true"
+                    className={styles.trace}
+                    data-kind={
+                      w.type === "Modular development platform"
+                        ? "board"
+                        : w.sensors.includes("Motion")
+                          ? "motion"
+                          : "signal"
+                    }
+                  />
+                )
               )}
               {art && (
                 <figure>
@@ -225,10 +276,7 @@ export default function Wearables() {
           );
         })}
       </div>
-      <Panel
-        title="From a chat to a wearable"
-        id="learn"
-      >
+      <Panel title="From a chat to a wearable" id="learn">
         <div aria-hidden="true" className={styles.trace} data-kind="motion" />
         <p>
           New to hardware? Try logging motion on an assembled watch first. Then

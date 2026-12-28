@@ -32,66 +32,77 @@ export function RobotScene({
 }
 
 export function SignalLoop() {
+  const [expanded, expand] = useState(false);
   const [step, setStep] = useState("Sense");
   const [visible, show] = useState(true);
   const [distance, move] = useState(65);
   const stop = !visible || distance <= 30;
   return (
-    <RobotScene>
-      <div className="pa-console">
-        <FilterChips
-          label="Walk through one camera frame"
-          options={["Sense", "Think", "Act"]}
-          value={step}
-          onSelect={setStep}
-        />
-        <p aria-live="polite">
-          {step === "Sense"
-            ? visible
-              ? "The camera sees a marker " + distance + " cm ahead."
-              : "The camera lost the marker. Distance is unknown."
-            : step === "Think"
-              ? !visible
-                ? "No fresh reading. Reject the last command."
+    <>
+      <button
+        type="button"
+        className="pa-demo-toggle"
+        aria-expanded={expanded}
+        onClick={() => expand(!expanded)}
+      >
+        {expanded ? "Close rover demo" : "Try the rover demo"}
+      </button>
+      <RobotScene>
+        <div className="pa-console">
+          <FilterChips
+            label="Walk through one camera frame"
+            options={["Sense", "Think", "Act"]}
+            value={step}
+            onSelect={setStep}
+          />
+          <p aria-live="polite">
+            {step === "Sense"
+              ? visible
+                ? "The camera sees a marker " + distance + " cm ahead."
+                : "The camera lost the marker. Distance is unknown."
+              : step === "Think"
+                ? !visible
+                  ? "No fresh reading. Reject the last command."
+                  : stop
+                    ? "At or inside the 30 cm boundary. Request a stop."
+                    : "More than 30 cm away. Allow one 5 cm step."
                 : stop
-                  ? "At or inside the 30 cm boundary. Request a stop."
-                  : "More than 30 cm away. Allow one 5 cm step."
-              : stop
-                ? "Stopped. The controller blocks motion."
-                : "Ready. Advance 5 cm, then check the next frame."}
-        </p>
-        <div>
-          <button
-            onClick={() => {
-              show(!visible);
-              setStep("Sense");
-            }}
-          >
-            {visible ? "Cover camera" : "Uncover camera"}
-          </button>
-          <button
-            onClick={() => {
-              if (step === "Act") {
-                if (stop) {
-                  move(65);
-                  show(true);
-                } else move(distance - 5);
+                  ? "Stopped. The controller blocks motion."
+                  : "Ready. Advance 5 cm, then check the next frame."}
+          </p>
+          <div>
+            <button
+              onClick={() => {
+                show(!visible);
                 setStep("Sense");
-              } else setStep(step === "Sense" ? "Think" : "Act");
-            }}
-          >
-            {step === "Act"
-              ? stop
-                ? "Reset demo"
-                : "Move 5 cm"
-              : step === "Sense"
-                ? "Next · Think"
-                : "Next · Act"}{" "}
-            →
-          </button>
+              }}
+            >
+              {visible ? "Cover camera" : "Uncover camera"}
+            </button>
+            <button
+              onClick={() => {
+                if (step === "Act") {
+                  if (stop) {
+                    move(65);
+                    show(true);
+                  } else move(distance - 5);
+                  setStep("Sense");
+                } else setStep(step === "Sense" ? "Think" : "Act");
+              }}
+            >
+              {step === "Act"
+                ? stop
+                  ? "Reset demo"
+                  : "Move 5 cm"
+                : step === "Sense"
+                  ? "Next · Think"
+                  : "Next · Act"}{" "}
+              →
+            </button>
+          </div>
         </div>
-      </div>
-    </RobotScene>
+      </RobotScene>
+    </>
   );
 }
 

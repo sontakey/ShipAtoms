@@ -19,16 +19,6 @@
     transform: translateY(-2px);
   }
 }
-.collection :global(.section-nav) {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  max-width: 100%;
-  overscroll-behavior-inline: contain;
-}
-main .collection :global(.section-nav) a {
-  white-space: nowrap;
-  flex-shrink: 0;
-}
 .learn details {
   border-bottom: 1px solid var(--line);
 }

@@ -1,8 +1,9 @@
 "use client";
+import { useBrowseState } from "@/components/useBrowseState";
 import { useEffect, useState } from "react";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import { SearchField } from "@/components/PageKit";
-import { FilterBar, FilterSelect } from "@/components/Filters";
+import { NoMatches, FilterBar, FilterSelect } from "@/components/Filters";
 import {
   orders,
   restore,
@@ -107,11 +108,14 @@ function Results({
 export default function Finder({ data }: { data: Inventory }) {
   const { devices, groups, aliases, labels, legacy } = data;
   const [owned, set] = useState<string[]>([]),
-    [query, search] = useState(""),
-    [order, sort] = useState(orders[0]),
     [error, warn] = useState(false),
-    [brand, filter] = useState("Popular"),
     [limit, show] = useState(12);
+  const [{ q: query, brand, sort: order }, change] = useBrowseState({
+    q: "",
+    brand: "Popular",
+    sort: orders[0],
+  });
+  const sort = (sort: string) => change({ sort });
   useEffect(() => {
     const url = new URL(location.href),
       device = url.searchParams.get("device");
@@ -151,8 +155,7 @@ export default function Finder({ data }: { data: Inventory }) {
     }
   }
   function clear() {
-    search("");
-    filter("Popular");
+    change({ q: "", brand: "Popular" });
     show(12);
   }
   function reset() {
@@ -218,27 +221,34 @@ export default function Finder({ data }: { data: Inventory }) {
           reload.
         </p>
       )}
-      <FilterBar label="Find hardware">
-        <SearchField
-          label="Search hardware"
-          placeholder="Search boards, robots or sensors"
-          value={query}
-          onChange={(e) => {
-            search(e.target.value);
-            show(12);
-          }}
-        />
+      <FilterBar
+        label="Find hardware"
+        reset={clear}
+        count={boards.length}
+        term={query}
+        clearSearch={() => clear()}
+        search={
+          <SearchField
+            label="Search hardware"
+            placeholder="Search"
+            value={query}
+            onChange={(e) => {
+              change({ q: e.target.value }, true);
+              show(12);
+            }}
+          />
+        }
+      >
         <FilterSelect
           label="Browse by brand"
-          value={term ? "All devices" : brand}
+          value={brand}
           options={[
             "Popular",
             "All devices",
             ...Array.from(new Set(devices.map((d) => d.brand))).sort(),
           ]}
           onSelect={(v) => {
-            search("");
-            filter(v);
+            change({ q: "", brand: v });
             show(12);
           }}
         />
@@ -269,13 +279,8 @@ export default function Finder({ data }: { data: Inventory }) {
           </details>
         ) : null,
       )}
-      {term && (
-        <button onClick={clear}>
-          {!boards.length && !visible.some((g) => g.list.length)
-            ? "No matches · "
-            : ""}
-          Clear search
-        </button>
+      {term && !boards.length && !visible.some((g) => g.list.length) && (
+        <NoMatches reset={clear} />
       )}
       <div id="results">
         <SectionHeading
@@ -290,14 +295,18 @@ export default function Finder({ data }: { data: Inventory }) {
         >
           Build ideas
         </SectionHeading>
-        <FilterBar label="Sort results">
-          <FilterSelect
-            label="Sort by difficulty or build time"
-            value={order}
-            options={orders}
-            onSelect={sort}
-          />
-        </FilterBar>
+        <FilterBar
+          label="Sort results"
+          reset={() => sort(orders[0])}
+          sort={
+            <FilterSelect
+              label="Sort by difficulty or build time"
+              value={order}
+              options={orders}
+              onSelect={sort}
+            />
+          }
+        />
       </div>
       <details>
         <summary>How matches and estimates work</summary>

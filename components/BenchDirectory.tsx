@@ -1,7 +1,13 @@
 "use client";
 import { MediaCredit } from "@/components/MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
-import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
+import { useBrowseState } from "@/components/useBrowseState";
+import {
+  facetCounts,
+  FilterBar,
+  FilterSelect,
+  NoMatches,
+} from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
 import { illustrationFor, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
@@ -105,11 +111,16 @@ export default function Directory({
   rows: Entry[];
   labels?: string[];
 }) {
-  const [query, setQuery] = useState(""),
-    [filters, setFilters] = useState<Record<string, string>>({}),
-    [sort, setSort] = useState("Stars"),
-    [ids, setIds] = useState<string[]>([]);
   const fields = Object.keys(rows[0].filters);
+  const [filters, change, resetFilters] = useBrowseState<
+    Record<string, string>
+  >({
+    q: "",
+    sort: "Stars",
+    ...Object.fromEntries(fields.map((k) => [k, ""])),
+  });
+  const { q: query, sort } = filters;
+  const [ids, setIds] = useState<string[]>([]);
   useEffect(() => {
     function read() {
       const u = new URL(location.href);
@@ -122,7 +133,6 @@ export default function Directory({
           ),
         ].slice(0, 4),
       );
-      setQuery(u.searchParams.get("q") || "");
     }
     read();
     window.addEventListener("popstate", read);
@@ -137,13 +147,18 @@ export default function Directory({
   }
   const selected = ids.map((id) => rows.find((r) => r.slug === id)!);
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-  let results = rows.filter(
-    (r) =>
-      fields.every((k) => !filters[k] || r.filters[k].includes(filters[k])) &&
-      norm(
-        [r.tag, r.name, r.text, ...Object.values(r.filters).flat()].join(" "),
-      ).includes(norm(query)),
-  );
+  const matching = (skip?: string) =>
+    rows.filter(
+      (r) =>
+        fields.every(
+          (k) => k === skip || !filters[k] || r.filters[k].includes(filters[k]),
+        ) &&
+        norm(
+          [r.tag, r.name, r.text, ...Object.values(r.filters).flat()].join(" "),
+        ).includes(norm(query)),
+    );
+  const results = matching();
+
   if (!labels)
     results.sort((a, b) =>
       sort === "Stars"
@@ -152,39 +167,43 @@ export default function Directory({
           ? b.pushed!.localeCompare(a.pushed!)
           : a.name.localeCompare(b.name),
     );
-  const resetFilters = () => {
-    setQuery("");
-    setFilters({});
-  };
   return (
     <>
-      <FilterBar label="Filter catalog" className="bc-filters">
-        <SearchField
-          placeholder={
-            labels ? "Search boards or chips" : "Search repositories"
-          }
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+      <FilterBar
+        label="Filter catalog"
+        reset={resetFilters}
+        count={results.length}
+        term={query}
+        clearSearch={() => change({ q: "" })}
+        search={
+          <SearchField
+            placeholder="Search"
+            value={query}
+            onChange={(e) => change({ q: e.target.value }, true)}
+          />
+        }
+        sort={
+          labels ? undefined : (
+            <FilterSelect
+              label="Sort by"
+              value={sort}
+              onSelect={(sort) => change({ sort })}
+              options={["Stars", "Last push", "Name"]}
+            />
+          )
+        }
+      >
         {fields.map((k) => (
           <FilterSelect
             key={k}
+            counts={facetCounts(matching(k), (x) => x.filters[k])}
             label={k}
             placeholder={k}
             value={filters[k] || ""}
             options={[...new Set(rows.flatMap((r) => r.filters[k]))].sort()}
-            onSelect={(value) => setFilters({ ...filters, [k]: value })}
+            onSelect={(value) => change({ [k]: value })}
           />
         ))}
-        {!labels && (
-          <FilterSelect
-            label="Sort by"
-            value={sort}
-            onSelect={setSort}
-            options={["Stars", "Last push", "Name"]}
-          />
-        )}
-        <button onClick={resetFilters}>Clear filters</button>
       </FilterBar>
       {labels && ids.length > 0 && (
         <section id="comparison">
@@ -233,9 +252,6 @@ export default function Directory({
       )}
       <h2 className="sr-only">Catalog results</h2>
       <div className="bc-count" data-selected={ids.length > 0}>
-        <small>
-          {results.length} of {rows.length} results
-        </small>
         {!!ids.length && (
           <a href="#comparison">View comparison ({ids.length})</a>
         )}

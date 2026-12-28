@@ -1,17 +1,13 @@
 "use client";
-import { useState } from "react";
-import { FilterBar, FilterSelect, NoMatches } from "./Filters";
-import { SearchField, SectionNav } from "./PageKit";
+import { useBrowseState } from "./useBrowseState";
+import { CollectionNav } from "./CollectionNav";
+import { facetCounts, FilterBar, FilterSelect, NoMatches } from "./Filters";
+import { SearchField } from "./PageKit";
 import type { AiProject } from "@/lib/ai-categories";
 import styles from "./AiCategoryCollection.module.css";
 
 const facets = ["track", "platform", "maturity", "license"] as const;
-const sorts = [
-  "Recommended",
-  "Most stars",
-  "Last updated",
-  "Beginners first",
-];
+const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
 const labels: Record<string, string> = {
   products: "Board",
   software: "Software",
@@ -19,28 +15,30 @@ const labels: Record<string, string> = {
   discoveries: "Discovery",
 };
 export default function AiCategoryCollection({
+  current,
   rows,
   related,
 }: {
+  current: string;
   rows: AiProject[];
   related: string[][];
 }) {
-  const [q, search] = useState("");
-  const [filters, set] = useState<Record<string, string>>({});
-  const [sort, order] = useState(sorts[0]);
-  function reset() {
-    search("");
-    set({});
-    order(sorts[0]);
-  }
-  const results = rows.filter(
-    (r) =>
-      facets.every((k) => !filters[k] || r[k] === filters[k]) &&
-      [r.repo, r.name, r.platform, r.track, r.summary, r.start]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.trim().toLowerCase()),
-  );
+  const [filters, change, reset] = useBrowseState<Record<string, string>>({
+    q: "",
+    sort: sorts[0],
+    ...Object.fromEntries(facets.map((k) => [k, ""])),
+  });
+  const { q, sort } = filters;
+  const matching = (skip?: string) =>
+    rows.filter(
+      (r) =>
+        facets.every((k) => k === skip || !filters[k] || r[k] === filters[k]) &&
+        [r.repo, r.name, r.platform, r.track, r.summary, r.start]
+          .join(" ")
+          .toLowerCase()
+          .includes(q.trim().toLowerCase()),
+    );
+  const results = matching();
   if (sort === sorts[1]) results.sort((a, b) => b.stars - a.stars);
   if (sort === sorts[2])
     results.sort((a, b) => b.updated.localeCompare(a.updated));
@@ -48,50 +46,53 @@ export default function AiCategoryCollection({
     results.sort((a, b) => Number(b.beginner) - Number(a.beginner));
   return (
     <section className={styles.library}>
-      <SectionNav label="Related collections and platforms">
+      <CollectionNav
+        current={current}
+        label="Related collections and platforms"
+      >
         <a href="#projects">Projects</a>
-        {related.map(([url, label]) => (
-          <a key={url} href={url}>
-            {label}
-          </a>
+        {related
+          .filter(([url]) => !url.startsWith("/collections/"))
+          .map(([url, label]) => (
+            <a key={url} href={url}>
+              {label}
+            </a>
+          ))}
+      </CollectionNav>
+      <FilterBar
+        label="Browse projects"
+        term={q}
+        clearSearch={() => change({ q: "" })}
+        reset={reset}
+        count={results.length}
+        noun="projects"
+        search={
+          <SearchField
+            label="Search projects"
+            value={q}
+            onChange={(e) => change({ q: e.target.value }, true)}
+          />
+        }
+        sort={
+          <FilterSelect
+            label="Sort projects"
+            options={sorts}
+            value={sort}
+            onSelect={(sort) => change({ sort })}
+          />
+        }
+      >
+        {facets.map((k) => (
+          <FilterSelect
+            key={k}
+            label={k}
+            placeholder={"Any " + k}
+            options={Array.from(new Set(rows.map((r) => r[k]))).sort()}
+            value={filters[k]}
+            counts={facetCounts(matching(k), (r) => r[k])}
+            onSelect={(v) => change({ [k]: v })}
+          />
         ))}
-      </SectionNav>
-      <FilterBar label="Browse projects" className={styles.tools}>
-        <SearchField
-          label="Search projects"
-          placeholder="Search projects"
-          value={q}
-          onChange={(e) => search(e.target.value)}
-        />
-        <FilterSelect
-          label="Sort projects"
-          options={sorts}
-          value={sort}
-          onSelect={order}
-        />
-        <details>
-          <summary>
-            Filters ({Object.values(filters).filter(Boolean).length})
-          </summary>
-          <div>
-            {facets.map((k) => (
-              <FilterSelect
-                key={k}
-                label={k}
-                placeholder={"Any " + k}
-                options={Array.from(new Set(rows.map((r) => r[k]))).sort()}
-                value={filters[k] || ""}
-                onSelect={(v) => set({ ...filters, [k]: v })}
-              />
-            ))}
-          </div>
-        </details>
-        <span role="status">
-          {results.length} of {rows.length}
-        </span>
-        <button type="button" onClick={reset}>
-          Reset
-        </button>
       </FilterBar>
       <div id="projects" className={styles.grid}>
         {results.map((r) => (

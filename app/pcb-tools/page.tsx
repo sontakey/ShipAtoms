@@ -11,27 +11,20 @@ export default function Page() {
     <article className="wrap blockpad illustrated">
       <Schema path={pcbHub.href} />
       <Breadcrumb parent={["/catalog", "Catalog"]}>{pcbHub.name}</Breadcrumb>
-      <PageHero
-        art="featured-software"
-        summary={pcbHub.summary}
-        details={
-          <div style={{ paddingTop: 24 }}>
-            <a className="btn primary" href="#compare">
-              Compare {pcbTools.length} tools
-            </a>
-          </div>
-        }
-      >
+      <PageHero art="featured-software" summary={pcbHub.summary}>
         {pcbHub.name}
       </PageHero>
       <SectionNav label="PCB tools">
-        <a href="/collections/x-hardware-discoveries?topic=pcb">More PCB discoveries</a>
-        <a href="#compare">Tool finder</a>
+        <a href="/collections/x-hardware-discoveries?topic=pcb">
+          More PCB discoveries
+        </a>
+        <a href="#compare">Compare {pcbTools.length} tools</a>
         <a href="#formats">Identify a file</a>
         <a href="#checks">Safe conversion</a>
         <a href="/software/pcbx">PCBX guide</a>
         <a href="/mcp">MCP guide</a>
       </SectionNav>
+      <Directory />
       <nav className="pcb-start" aria-label="Start by task">
         <CardGrid
           items={[
@@ -51,7 +44,6 @@ export default function Page() {
           }))}
         />
       </nav>
-      <Directory />
       <Panel id="formats" title="What did you receive?">
         <Specs
           rows={[
