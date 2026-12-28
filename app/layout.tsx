@@ -12,6 +12,7 @@ import "./browse.css";
 import "./shell.css";
 import "./reading.css";
 import "./interactions.css";
+import "./card-art.css";
 import localFont from "next/font/local";
 // CSS picks these backgrounds only after the blocking stylesheets arrive.
 // Resolve the stored theme first so dark visits never preload light artwork.

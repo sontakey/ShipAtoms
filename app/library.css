@@ -673,21 +673,6 @@ main .project-thumb img {
   border-radius: 11px;
   filter: drop-shadow(0 2px 3px #08271118);
 }
-/* Dark wordmarks keep their original ink in either theme. */
-main :is(.scene-frame, .scene-tile, .project-thumb, .media, .uCard) img[src^="/card-media/"],
-main :is(.resource-photo, .hardware-thumb)[src^="/card-media/"] {
-  object-fit: contain;
-  background: linear-gradient(120deg, #f8faf8, #edf5ef);
-  border-radius: 10px;
-  padding: 10px;
-}
-main .project-thumb img[src$="/openai--openai-live-esp32.webp"] {
-  background: #000;
-  padding: 0;
-}
-main .project-thumb img[src^="/projects/"] {
-  padding: 0;
-}
 main .project-thumb .media-credit {position:absolute; bottom:0; background:var(--panel);padding:2px 4px;}
 main .project-thumb:has(.media-credit) img {padding-bottom:20px;}
 main .rotationGrid article:has(.project-thumb) { height:auto; }

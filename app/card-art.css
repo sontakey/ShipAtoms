@@ -1,0 +1,81 @@
+/* Use one clipping edge for the entire illustration. The outer card owns
+   the corner radius on full-bleed catalog links. */
+main :is(.bc-grid .bc-link, .uGrid .uCard) > .scene {
+  aspect-ratio: 16 / 9;
+  border-radius: 0 0 12px 12px;
+  flex: none;
+}
+main .bc-grid article {
+  border-radius: 14px;
+}
+main :is(.bc-grid, .uGrid) .scene-frame:has(> img:is([src^="/projects/"], [src^="/card-media/"]))::before {
+  content: none;
+}
+main :is(.project-thumb, .scene-frame, .card .media):has(> img:is([src^="/projects/"], [src^="/card-media/"])) {
+  background:
+    radial-gradient(ellipse at 50% 30%, var(--panel), transparent 85%),
+    color-mix(in srgb, var(--green) 9%, var(--panel));
+}
+main :is(.project-thumb, .scene-frame, .card .media) > img:is([src^="/projects/"], [src^="/card-media/"]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+  filter: none;
+}
+
+/* Match the background of opaque screenshots, including portrait displays. */
+main :is(.project-thumb, .scene-frame, .card .media) > img:is(
+  [src$="/openai--openai-live-esp32.webp"],
+  [src$="/ahujasid--mcp-for-blender.webp"]
+) {
+  background: #000;
+}
+main img[src$="/k2-fsa--sherpa-onnx.webp"] {
+  background: #0c1321;
+}
+main img[src$="/google-deepmind--mujoco.webp"] {
+  background: linear-gradient(105deg, #11358d, #101d41);
+}
+
+/* Dark ink marks need a light ground. Keep color and light marks on sage. */
+:is(main .project-thumb, main .scene-frame, main .card .media, .matches a, main .resource-link) > img:is(
+  [src$="/akdeb--elatoai.webp"], [src$="/iamankushpandit--esp_ai.webp"],
+  [src$="/qmk--qmk_firmware.webp"], [src$="/zephyrproject-rtos--zephyr.webp"],
+  [src$="/armbian--build.webp"], [src$="/hathach--tinyusb.webp"],
+  [src$="/toitlang--toit.webp"], [src$="/tuya--tuyaopen.webp"],
+  [src$="/emlearn--emlearn.webp"], [src$="/espressif--esp-rainmaker.webp"],
+  [src$="/espressif--esp-launchpad.webp"], [src$="/swiss-armed-forces--theia_backend.webp"],
+  [src$="/jonathanhuettmann--hoplab.webp"], [src$="/samerps--kitherm.webp"],
+  [src$="/px4--px4-autopilot.webp"], [src$="/build123d--build123d.webp"],
+  [src$="/klipper3d--klipper.webp"], [src$="/next-flip--momentum-firmware.webp"]
+) {
+  background: linear-gradient(140deg, #f8faf8, #dce9e1);
+  padding: min(5%, 16px);
+}
+main :is(.project-thumb, .scene-frame, .card .media) > img:is(
+  [src$="/raullenchai--esp32-thinks.webp"], [src$="/arendst--tasmota.webp"],
+  [src$="/joey-zhou--xiaozhi-esp32-server-java.webp"], [src$="/flipperdevices--flipperzero-firmware.webp"]
+) {
+  background: white;
+}
+main :is(.library-panel .project-thumb, .bc-grid .scene-frame, .uGrid .scene-frame) > img:is(
+  [src$="/78--xiaozhi-esp32.webp"], [src$="/openinterpreter--01.webp"],
+  [src$="/lvgl--lvgl.webp"], [src$="/genesis-embodied-ai--genesis-world.webp"],
+  [src$="/wrong-nebula--sculta.webp"], [src$="/micropython--micropython.webp"]
+) {
+  object-fit: cover;
+}
+main :is(.project-thumb, .scene-frame, .card .media) > img:is(
+  [src$="/freecad--freecad.webp"], [src$="/solidcraft.webp"],
+  [src$="/huangjunsen0406--py-xiaozhi.webp"], [src$="/wled--wled.webp"],
+  [src$="/espressif.webp"]
+) {
+  padding: min(5%, 16px);
+}
+main :is(.uCard, .bc-link):any-link {
+  text-decoration: none;
+}

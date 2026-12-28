@@ -15,3 +15,15 @@ export function thumbnailProps(
       : sizes,
   };
 }
+
+// The source diagram labels reach the top and bottom edges. The card
+// variants extend its side margins so that no annotations are clipped.
+export function cardThumbnailProps(src: string, sizes?: string) {
+  if (src === "/projects/78--xiaozhi-esp32.webp") {
+    return {
+      srcSet: "/thumbs/xiaozhi-diagram-400.webp 400w, /thumbs/xiaozhi-diagram-760.webp 760w",
+      sizes: sizes ?? "(max-width: 640px) 90vw, 360px",
+    };
+  }
+  return thumbnailProps(src, sizes);
+}

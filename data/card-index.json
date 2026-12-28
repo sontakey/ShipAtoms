@@ -400,7 +400,6 @@
     "xusenfeng--ai-chat-local",
     "robotis-git--cyclo_lab",
     "samerps--kitherm",
-    "brettkinny--dotty-stackchan",
     "iamankushpandit--esp_ai",
     "yossy79--koyori-tts-nano",
     "midea-ai--semaplc",
@@ -898,7 +897,7 @@
   ],
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",
-    "brettkinny--dotty-stackchan": "m5stack-cores3",
+    "brettkinny--dotty-stackchan": "m5stack-stackchan",
     "starmoonai--starmoon": "seeed-studio-xiao-esp32s3",
     "cgro00--desk-robot": "seeed-studio-xiao-esp32s3-sense",
     "josssphzhou--groki-bot": "m5stack-cores3",

@@ -1,4 +1,5 @@
 "use client";
+import { cardThumbnailProps } from "@/lib/thumbnails";
 import { MediaCredit } from "@/components/MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
 import { useBrowseState } from "@/components/useBrowseState";
@@ -59,6 +60,7 @@ export function BenchCard({
         {photo && (
           <img
             src={photo}
+            {...cardThumbnailProps(photo)}
             alt={i.alt || ""}
             loading={priority ? "eager" : "lazy"}
             width={i.width || 400}

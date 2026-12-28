@@ -400,7 +400,6 @@
     "xusenfeng--ai-chat-local": "https://raw.githubusercontent.com/XuSenfeng/ai-chat-local/de5fe7f23fbd4608317922a6111e6d142e8350f6/%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90/%E6%8F%92%E4%BB%B6/Screenshot_20250326_215027_com.jideos.jnotes.jpg",
     "robotis-git--cyclo_lab": "https://raw.githubusercontent.com/ROBOTIS-GIT/cyclo_lab/fa320afe4ff289077d6baaa8ef97024aff0c98d0/docs/images/ai-worker-gripper-comparison.jpg",
     "samerps--kitherm": "https://raw.githubusercontent.com/samerps/KiTherm/3a26685267a6e2d26a6ecc3cae2ccb5c46a2fa44/docs/logo/kitherm-logo-horizontal.svg",
-    "brettkinny--dotty-stackchan": "https://raw.githubusercontent.com/BrettKinny/dotty-stackchan/93cbdb6c8bbc4afd0db2db2a046da621492b630a/docs/assets/dashboard-light.png",
     "iamankushpandit--esp_ai": "https://raw.githubusercontent.com/iamankushpandit/esp_ai/48a2efe33f730a116d06aabc8c9f6823599a6c79/assets/ivy_ai_logo.svg",
     "yossy79--koyori-tts-nano": "https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/5c923f01cc77edd9ccd8f4e3f8e8b6beb5d91c88/docs/assets/koyori-nano.png",
     "midea-ai--semaplc": "https://raw.githubusercontent.com/midea-ai/SemaPLC/fea1b87a112bf947197f501168ee35771fdc6377/docs/images/demo.gif",
@@ -502,7 +501,7 @@
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",
-    "brettkinny--dotty-stackchan": "m5stack-cores3",
+    "brettkinny--dotty-stackchan": "m5stack-stackchan",
     "starmoonai--starmoon": "seeed-studio-xiao-esp32s3",
     "cgro00--desk-robot": "seeed-studio-xiao-esp32s3-sense",
     "josssphzhou--groki-bot": "m5stack-cores3",

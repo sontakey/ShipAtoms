@@ -200,7 +200,9 @@ test("on-demand voice directory preserves order, initial totals and exact projec
   assert.deepEqual(directory.map(row => row.href), voice.map(row => row.href));
   for (const facet of [overview.license, overview.group, overview.processing])
     assert.equal(Object.values(facet).reduce((n, count) => n + count, 0), voice.length);
-  for (const slug of ["brettkinny--dotty-stackchan", "huangjunsen0406--py-xiaozhi", "akdeb--elatoai"]) {
+  const dotty = voice.find(row => row.slug === "brettkinny--dotty-stackchan")!;
+  assert.equal(cardMedia(dotty.href), "/products/m5stack-stackchan.webp");
+  for (const slug of ["huangjunsen0406--py-xiaozhi", "akdeb--elatoai"]) {
     const entry = voice.find(row => row.slug === slug)!;
     assert.equal(cardMedia(entry.href), "/card-media/" + slug + ".webp");
   }

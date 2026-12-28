@@ -1,4 +1,5 @@
 "use client";
+import { cardThumbnailProps } from "@/lib/thumbnails";
 import { Breadcrumb, PageHero, SearchField } from "@/components/PageKit";
 import Atlas from "./Atlas";
 import { CollectionNav } from "@/components/CollectionNav";
@@ -173,6 +174,7 @@ export default function Explorer({
                   height={250}
                   loading={position < 3 ? "eager" : "lazy"}
                   src={x.image}
+                  {...cardThumbnailProps(x.image)}
                   alt=""
                 />
               )}

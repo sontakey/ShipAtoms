@@ -38,7 +38,9 @@
   isolation: isolate;
 }
 .collection .cards :global(.project-thumb) {
-  height: clamp(184px, 16vw, 212px);
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex: none;
   margin: 0;
 }
 .collection .cards :global(.section-heading) {
@@ -52,6 +54,8 @@
   padding-top: 1rem;
 }
 .collection .cards a:global(.btn) {
+  width: 100%;
+  justify-content: space-between;
   min-height: 44px;
   padding: 0 16px;
   gap: 12px;
