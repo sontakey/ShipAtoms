@@ -149,6 +149,9 @@ export function Article({ r }: { r: Resource }) {
               : undefined
         }
       />
+      {["gerbers", "cpl-pick-and-place", "erc-drc", "dfm-dfa", "layers", "prompt-to-pcb", "kicad-vs-altium-monkey", "pcb-fab-capabilities-matrix", "pcb-trace-width-current-chart"].includes(r.slug) && (
+        <a className="btn" href="/pcb-tools">Compare PCB viewers and converters</a>
+      )}
       {tool && (
         <Contents
           items={[
@@ -599,11 +602,22 @@ export function Project({ slug }: { slug: string }) {
         <p>{design.name === "Torc" ? "Hardware uses CERN-OHL-S-2.0, firmware uses Apache-2.0 and documentation and images use CC BY 4.0." : "hardware/ and mechanical/ use CERN-OHL-S-2.0. Firmware and app" + (design.name === "LOOPØ" ? ", including sdk/ and protocol/," : "") + " use Apache-2.0. Documentation and images use CC BY-SA 4.0."}</p>
         <div className="pills">{featured.filter(x=>x.slug!==slug).map(x=><a key={x.slug} href={"/projects/"+x.slug}>Compare {x.name}</a>)}<a href={wearablePath+"#learn"}>Follow the build path</a></div>
       </section>}
+      {slug === "heypcb--senswear-kicad" && <div className="pills"><a href={wearablePath+"#senswear"}>Original SensWear platform and SDKs</a><a href="https://github.com/Sens-Wear/hardware">Original Altium designs</a></div>}
       {!design && wearables.some(x=>x.slug===slug) && <a href={wearablePath}>Compare open-source wearables</a>}
+      {slug === "basedhardware--openglass" && (
+        <div className="pills">
+          <a href="/projects/basedhardware--omi">Omi project guide</a>
+          <a href="https://github.com/BasedHardware/omi/tree/main/omiGlass">Current omiGlass firmware</a>
+          <a href="/products/seeed-studio-xiao-esp32s3-sense">XIAO ESP32-S3 Sense</a>
+          <a href="/products/seeed-studio-xiao-esp32s3">Compare the base XIAO ESP32-S3</a>
+          <a href="https://github.com/OpenSQZ/OpenGlass">Separate OpenSQZ Glass project</a>
+        </div>
+      )}
+      {slug === "basedhardware--omi" && <a href="/projects/basedhardware--openglass">Study the original OpenGlass prototype</a>}
       <aside className="byline">
         <Avatar name={account.name} url={account.avatar_url} />
         <div>
-          <small>{account.field}</small>
+          <small>{p.groups.includes("Additive") ? p.category : account.field}</small>
           <div className="accountLabel">
             <a href={account.href}>
               {account.name} · @{account.login}

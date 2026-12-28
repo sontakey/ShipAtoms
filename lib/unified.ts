@@ -1,5 +1,6 @@
 import physical from "@/data/physical-ai.json";
 import { guides } from "./physical-ai";
+import { pcbTools, pcbProfiles, pcbHub } from "./pcb";
 import { wearables } from "./wearables";
 import { foreground } from "./sceneFor";
 import { date as articleDate } from "./blog";
@@ -115,6 +116,20 @@ const rows: Item[] = [
     ),
     href: x.href,
   })),
+  {
+    ...make("software", "pcb-tools", pcbHub.name, pcbHub.summary,
+      ["PCB", "EDA", "Tools"], "2026-12-27", 0, []),
+    href: pcbHub.href,
+  },
+  ...pcbProfiles.map((t) =>
+    make(
+      "software", t.slug, t.name, t.summary,
+      ["PCB", "EDA", t.category, ...(t.delivery.includes("MCP") ? ["MCP"] : [])],
+      "2026-12-27", 0, [],
+      [...t.formats, ...t.delivery, t.source, t.filePrivacy, t.repoUrl || ""],
+      [], [], t.license === "Unknown" ? [] : [t.license],
+    ),
+  ),
   make("software","solidcraft","SolidCraft","Design a parametric enclosure, adjust its dimensions and export it for CAD or 3D printing.",["CAD","3D Printing","Tools","MCP"],"2026-12-27",23226,[],["Tangency Labs Rust STEP 3MF solidcraft-cli"],[],[],["MIT","Apache-2.0"]),
   make("software","pcbx","PCBX","View and convert current and legacy PCB layouts and schematics in your browser.",["PCB","EDA","Tools","MCP"],"2026-12-27",0,[],["KiCad Altium Gerber EAGLE OrCAD Protel P-CAD converter"]),
   make("software","esphub","EspHub","Build and roll back ESP32 firmware over the air with an MCP server.",["ESP32","Tools","MCP"],"2026-12-27",0,[],[],["Espressif"],["ESP32"]),
@@ -227,6 +242,13 @@ for (const entry of physical) {
   if (row && !row.topic.includes("physical-ai")) {
     row.topic.push("physical-ai");
     row.terms += norm("Physical AI " + entry.name);
+  }
+}
+for (const t of pcbTools.filter(t => t.existing)) {
+  const row = rows.find(r => r.href === t.href);
+  if (row) {
+    row.terms += norm([t.name,t.category,...t.formats,...t.delivery,t.summary].join(" "));
+    row.topic = unique([...row.topic,"pcb","eda"]);
   }
 }
 export const items = rows.sort((a, b) => b.score - a.score);

@@ -128,6 +128,7 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
           <a href="/showcase">Explore the hardware studio</a> ·{" "}
         </>
       )}
+      {!hardware && <a className="btn" href="/pcb-tools">PCB viewers and converters</a>}
       <a href="/catalog">Search the unified catalog</a>
       <Directory
         rows={rows}

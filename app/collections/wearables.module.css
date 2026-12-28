@@ -54,3 +54,42 @@
   width: 100%;
   min-width: 0;
 }
+
+.directory :global(.section-nav) {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.key {
+  margin-block: 0.75rem;
+}
+.key summary {
+  color: var(--green);
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .directory :global(.section-nav),
+  .filters.filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .directory :global(.section-nav) a {
+    white-space: normal;
+    text-align: center;
+    padding: 10px 3px;
+    font-size: 0.82rem;
+  }
+  .directory > :global(.pills) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .directory > :global(.pills) button,
+  .filters.filters select,
+  .filters.filters button {
+    padding: 8px;
+    font-size: 0.85rem;
+    min-height: 40px;
+  }
+  .steps { gap: 0; }
+}

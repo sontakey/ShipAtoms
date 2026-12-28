@@ -48,6 +48,10 @@ export const authors = Array.from(new Set(pinned.map(owner)))
       }
     return {
       ...account,
+      // MCP describes the interface, not the field of a printing specialist.
+      field: works.every((p) =>
+        ["Slicers & toolpaths", "Printers & firmware"].includes(p.category),
+      ) ? "3D Printing & Motion" : account.field,
       slug,
       works,
       website,

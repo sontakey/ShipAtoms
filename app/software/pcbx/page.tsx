@@ -24,7 +24,8 @@ export default function Page() {
         <a href="#limits">Format limits</a>
         <a href="#checks">Safety checks</a>
         <a href="#automation">Automation</a>
-        <a href="/catalog?topic=pcb">PCB tools</a>
+        <a href="/pcb-tools">Compare PCB tools</a>
+        <a href="/catalog?topic=pcb">PCB catalog</a>
         <a href="/catalog?topic=eda">EDA tools</a>
         <a href="/physical-ai">Physical AI</a>
       </SectionNav>

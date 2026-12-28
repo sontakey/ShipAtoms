@@ -1,3 +1,4 @@
+import { pcbTools } from "./pcb";
 import { exhibits } from "./showcases";
 import {
   products,
@@ -39,6 +40,7 @@ export function xml(tag: string, child: string, paths: string[]) {
   );
 }
 export function digest(full: boolean) {
+  const pcb = new Map(pcbTools.map(t => [t.href, t]));
   const lines = [
     "# ShipAtoms",
     "",
@@ -75,7 +77,7 @@ export function digest(full: boolean) {
   for (const k of mapSections) {
     if (k === "projects" && !full) {
       for (const p of projects.filter(
-        (p) => p.robotArt && !software.some((s) => s.projectSlug === p.slug),
+        (p) => (p.robotArt || pcb.has("/projects/" + p.slug)) && !software.some((s) => s.projectSlug === p.slug),
       ))
         lines.push("- [" + p.repo + "](" + base + "/projects/" + p.slug + ")");
       lines.push("", "## Software with project guides");
@@ -127,6 +129,14 @@ export function digest(full: boolean) {
           );
       }
       if (full && (p.section === "software" || p.section === "projects")) {
+        const tool = pcb.get(p.href);
+        if (tool) lines.push(
+          "Input · " + tool.input, "Result · " + tool.output, tool.start,
+          tool.privacyNote,
+          tool.formats.join(", ") + " · " + tool.delivery.join(", "),
+          [tool.source, tool.license, tool.pricing, "Files · " + tool.filePrivacy, tool.maintenance].join(" · "),
+          tool.limitations, tool.officialUrl,
+        );
         const repo = software.find((item) => repoPath(item) === p.href);
         if (repo) lines.push(repo.description, repo.usage, repo.url);
       }

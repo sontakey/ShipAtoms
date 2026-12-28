@@ -15032,4 +15032,36 @@
     "video": null,
     "license": "CERN-OHL-S-2.0 / Apache-2.0 / CC BY 4.0"
   }
+,
+  "basedhardware--openglass": {
+    "features": {
+      "Connectivity": [
+        "Bluetooth LE"
+      ]
+    },
+    "demo": "https://youtu.be/DsM_-c2e1ew",
+    "boards": [
+      "XIAO_ESP32S3"
+    ],
+    "owner": "BasedHardware",
+    "org": true,
+    "repo": "BasedHardware/OpenGlass",
+    "sha": "19f077757813265515b83e291807ce34a60751e8",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "XIAO ESP32-S3 Sense"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "firmware",
+      "sources"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
+  }
 }

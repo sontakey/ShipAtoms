@@ -9,18 +9,22 @@ export function BuildPack({ slug }: { slug: string }) {
   const url = "/api/context/projects/" + slug;
   const items = [
     [
-      "Board",
+      data.targetLabel,
       g?.paths
         ? "Simulation, customer robot or Radxa Zero 3W prototype"
         : g?.board ||
           hardware[0] ||
           "Confirm the exact revision with the project author.",
     ],
-    [
-      "Pinout",
-      g?.pins ||
-        "Project wiring unverified. Check the schematic before assigning pins.",
-    ],
+    ...(data.electronics
+      ? [
+          [
+            "Pinout",
+            g?.pins ||
+              "Project wiring unverified. Check the schematic before assigning pins.",
+          ],
+        ]
+      : []),
     [
       "Setup",
       g?.paths
@@ -28,7 +32,7 @@ export function BuildPack({ slug }: { slug: string }) {
         : g?.setup ||
           setup[0] ||
           sw?.usage ||
-          "Match the parts list and build instructions to your revision.",
+          "Check the upstream setup instructions for your revision.",
     ],
   ];
   return (

@@ -132,3 +132,56 @@ test("Physical AI reuses canonical records and indexes every new guide", () => {
     assert.ok(physical.filter(x => x.hardware.includes(device)).length >= 2, device);
   }
 });
+import { pcbTools, pcbHub } from "../lib/pcb";
+import { digest } from "../lib/exports";
+test("PCB tools share canonical catalog records and discoverable profiles", async () => {
+  const paths = new Set(pages.map(p => p.href));
+  assert.equal(new Set(pcbTools.map(t => t.href)).size, pcbTools.length);
+  for (const t of pcbTools) {
+    assert.ok(paths.has(t.href), t.href);
+    assert.ok(t.verificationSources.includes(t.officialUrl), t.name);
+    const records = items.filter(x => x.href === t.href);
+    assert.equal(records.length, 1, t.name);
+    assert.ok(match(records[0], { topic: "pcb", q: t.name }), t.name);
+  }
+  for (const full of [false, true]) {
+    const body = await digest(full).text();
+    for (const p of [pcbHub, ...pcbTools])
+      assert.ok(body.includes("https://shipatoms.com" + p.href + ")"), p.href);
+  }
+});
+
+test("PCB guides distinguish documented workflows and dated activity", () => {
+  for (const t of pcbTools) {
+    for (const field of [t.start, t.input, t.output, t.limitations, t.privacyNote])
+      assert.ok(field.trim(), t.name);
+    if (t.activityFlag) assert.match(t.maintenance, /\d{4}-\d{2}-\d{2}/);
+    if (t.repoUrl) assert.ok(t.verificationSources.includes(t.repoUrl));
+    if (t.existing) assert.ok(items.find(x => x.href === t.href)?.topic.includes("pcb"));
+  }
+});
+import { featured, wearables, wearablePath } from "../lib/wearables";
+import { packData } from "../lib/buildPacks";
+
+test("Wearable sources, catalog links and first-build limits agree", () => {
+  assert.ok(pages.some(p => p.href === wearablePath));
+  assert.equal(new Set(wearables.map(w => w.repo)).size, wearables.length);
+  for (const w of wearables) {
+    if (w.slug) assert.ok(items.some(i => i.href === "/projects/" + w.slug &&
+      match(i, {topic: "open-source-wearables"})), w.name);
+    if (w.openness === "Fully open") {
+      for (const layer of [w.hardware,w.firmware,w.enclosure])
+        assert.match(layer, /^Open · (CERN-OHL|MIT|Apache|GPL|CC BY)/);
+    }
+  }
+  for (const d of featured) {
+    const w = wearables.find(w => w.slug === d.slug)!;
+    assert.notEqual(w.maturity, "Built");
+    assert.deepEqual(packData(d.slug)?.g?.sources, d.files);
+  }
+  const original = wearables.find(w => w.repo.endsWith("/Sens-Wear/hardware"))!;
+  assert.equal(original.type, "Modular development platform");
+  assert.deepEqual(original.form, ["Ring", "Wristband"]);
+  assert.equal(original.openness, "Partial");
+  assert.equal(wearables.find(w=>w.slug==="heypcb--senswear-kicad")?.extra,original.repo);
+});

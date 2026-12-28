@@ -64,6 +64,7 @@ export default function Explorer({
       <SectionNav label="Catalog destinations">
         <a href="/physical-ai">Physical AI</a>
         <a href="/showcase">Hardware studio</a>
+        <a href="/pcb-tools">PCB viewers and converters</a>
         <a href="/collections">Collections</a>
         <a href="/microduck">Microduck in 3D</a>
         {hubs.map((h) => (

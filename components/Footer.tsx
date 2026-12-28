@@ -10,6 +10,7 @@ const groups = [
     icon: "model",
     links: [
       ["Hardware products", "/products"],
+      ["PCB viewers and converters", "/pcb-tools"],
       ["Software and firmware", "/software"],
       ["Hardware platforms", "/platforms"],
       ["Physical AI", "/physical-ai"],

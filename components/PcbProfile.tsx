@@ -1,0 +1,165 @@
+import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
+import {
+  Panel,
+  Specs,
+  CardGrid,
+  DetailLayout,
+  SectionHeading,
+} from "@/components/LibraryKit";
+import { Schema } from "@/components/Schema";
+import { pcbTools, pcbHub, type PcbTool } from "@/lib/pcb";
+export function PcbProfile({ tool: t }: { tool: PcbTool }) {
+  const peers = pcbTools.filter((x) => x.href !== t.href);
+  const score = (x: PcbTool) =>
+    x.formats.filter((f) => t.formats.includes(f)).length * 2 +
+    Number(t.category === x.category);
+  const matches = peers
+    .filter((x) => score(x) > 0)
+    .sort((a, b) => score(b) - score(a));
+  const existing =
+    matches.find((x) => x.existing) ?? peers.find((x) => x.slug === "pcbx")!;
+  const related = [
+    ...matches.filter((x) => x !== existing).slice(0, 2),
+    existing,
+  ];
+  const sources = t.verificationSources.filter((url) => url !== t.officialUrl);
+  return (
+    <article className="wrap blockpad illustrated">
+      <Schema path={t.href} />
+      <Breadcrumb parent={[pcbHub.href, "PCB tools"]}>{t.name}</Breadcrumb>
+      <PageHero
+        art={
+          t.category === "Fabrication viewers"
+            ? "manufacturing"
+            : t.category === "Boards and schematics"
+              ? "devices"
+              : "featured-software"
+        }
+        summary={t.summary}
+        details={
+          <div
+            style={{
+              paddingTop: 24,
+              display: "flex",
+              gap: 12,
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
+          >
+            <a className="btn primary" href={t.officialUrl}>
+              {t.officialUrl === t.repoUrl
+                ? "View repository"
+                : "Visit tool site"}
+            </a>
+            {t.activityFlag && (
+              <strong style={{ fontSize: 15 }}>{t.maintenance}</strong>
+            )}
+          </div>
+        }
+      >
+        {t.name}
+      </PageHero>
+      <SectionNav label="Tool guide">
+        <a href="/pcb-tools">All PCB tools</a>
+        <a href="#review">Get started</a>
+        <a href="#files">Input and output</a>
+        <a href="#handling">File handling</a>
+        <a href="/pcb-tools#checks">Conversion guide</a>
+        {t.delivery.includes("MCP") && <a href="/mcp">MCP guide</a>}
+      </SectionNav>
+      <DetailLayout
+        aside={
+          <Panel id="details" title="Tool details">
+            <Specs
+              rows={[
+                ["Task", t.category],
+                ["Formats", t.formats.join(", ")],
+                ["Delivery", t.delivery.join(", ")],
+                ["File handling", t.filePrivacy],
+                ["Source", t.source],
+                ["License", t.license],
+                ["Cost", t.pricing],
+                ["Maintenance", t.maintenance],
+              ]}
+            />
+          </Panel>
+        }
+      >
+        <div style={{ display: "grid", gap: 20, minWidth: 0 }}>
+          <Panel id="review" title={"Get started with " + t.name}>
+            <p>{t.start}</p>
+            <p>
+              <strong>What to watch for. </strong>
+              {t.limitations}
+            </p>
+          </Panel>
+          <Panel id="files" title="Input and output">
+            <Specs
+              rows={[
+                ["Start with", t.input],
+                ["Result", t.output],
+              ]}
+            />
+            <a
+              className="btn"
+              style={{ marginTop: 20 }}
+              href={
+                "/pcb-tools?category=" +
+                encodeURIComponent(t.category) +
+                "#compare"
+              }
+            >
+              Compare this category
+            </a>
+          </Panel>
+          <Panel id="handling" title="Where your files go">
+            <p>{t.privacyNote}</p>
+            {t.delivery.includes("MCP") && (
+              <p>
+                Model Context Protocol (MCP) lets an assistant call this tool.
+                Start with a copy of a public project and check which folders
+                the client can read.
+              </p>
+            )}
+            {t.activityFlag && (
+              <p>
+                {t.maintenance}. Test the documented version on a copy before
+                using it with a current editor.
+              </p>
+            )}
+          </Panel>
+        </div>
+      </DetailLayout>
+      {sources.length > 0 && (
+        <>
+          <SectionHeading>Source notes</SectionHeading>
+          <CardGrid
+            compact
+            items={sources.map((url) => ({
+              href: url,
+              title:
+                url === t.repoUrl
+                  ? "Source repository"
+                  : url.includes("LICENSE")
+                    ? "License"
+                    : new URL(url).host,
+              description: new URL(url).pathname,
+            }))}
+          />
+        </>
+      )}
+      {related.length > 0 && (
+        <>
+          <SectionHeading>Related tools</SectionHeading>
+          <CardGrid
+            items={related.map((x) => ({
+              href: x.href,
+              title: x.name,
+              description: x.summary,
+            }))}
+          />
+        </>
+      )}
+    </article>
+  );
+}

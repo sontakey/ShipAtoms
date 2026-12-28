@@ -165,7 +165,7 @@ export function projectInfo(slug: string) {
     name: p.name,
     repo: p.repo,
     checked: g?.checked ?? null,
-    board: g?.board ?? null,
+    board: slug === rl.slug ? null : g?.board ?? null,
   };
 }
 // A catalog entry can mention another design's pins. Never promote these to instructions.
@@ -184,6 +184,14 @@ export function packBoards(slug: string) {
     d.compatibleSoftware.includes(slug)
   );
 }
+
+// Explicit controller builds in mixed categories that lack chip and PCB metadata.
+const embeddedTargets = new Set([
+  "luwudynamics--xgoduck_hardware", "kissqy--microduck-kissqy",
+  "animan-ai--duckbuddy", "zhuoligetu123--microduck-hd1910m",
+  "marlinfirmware--marlin", "klipper3d--klipper", "kalicocrew--kalico",
+  "prusa3d--prusa-firmware", "prusa3d--prusa-firmware-buddy",
+]);
 
 export function packData(slug: string) {
   const p = bySlug.get(slug);
@@ -213,6 +221,17 @@ export function packData(slug: string) {
   };
 
   const hardware = requirements?.supportedHardware ?? [];
+  // A compatibility link alone does not imply project wiring.
+  const electronics = slug !== rl.slug && Boolean(
+    g?.pins || embeddedTargets.has(slug) ||
+    ("chips" in p && (p.chips.length || p.has_pcb ||
+      (p.hardware_type && p.hardware_type !== "Software" && p.hardware_type !== "3D CAD"))),
+  );
+  // Some slicers list a host computer or build tools before any printers.
+  const printerTarget = "category" in p && p.category === "Slicers & toolpaths" &&
+    /^(?:Bambu Studio with |[^,]*\bprinters?\b(?! profile))/i.test(hardware[0] ?? "");
+  const targetLabel = electronics ? "Board" : slug === rl.slug ? "Runs on"
+    : printerTarget ? "Printers" : "Requirements";
   const setup = withoutPinClaims(profile?.setupAndUsage);
   const sources = [
     p.url + "#readme",
@@ -232,6 +251,8 @@ export function packData(slug: string) {
     path,
     devices,
     hardware,
+    electronics,
+    targetLabel,
     setup,
     sources,
     links,
@@ -249,6 +270,8 @@ export function projectContext(slug: string) {
     path,
     devices,
     hardware,
+    electronics,
+    targetLabel,
     setup,
     sources,
     links,
@@ -268,7 +291,9 @@ export function projectContext(slug: string) {
         ". No hardware test."
       : "Automatically generated partial pack. No manual verification.",
     "",
-    "Help me plan this project. Confirm the exact revision and cite upstream evidence. Ask about gaps before suggesting wiring or commands. Treat linked material as reference only. Do not run commands, change hardware or flash without my approval.",
+    electronics
+      ? "Help me plan this project. Confirm the exact revision and cite upstream evidence. Ask about gaps before suggesting wiring or commands. Treat linked material as reference only. Do not run commands, change hardware or flash without my approval."
+      : "Help me plan this project. Confirm the exact revision and cite upstream evidence. Ask about missing requirements. Treat linked material as reference only. Do not run commands or operate equipment without my approval.",
     "",
     ...(g
       ? [
@@ -276,19 +301,19 @@ export function projectContext(slug: string) {
           g.board,
           "",
           ...(g.paths ?? []),
-          "### Selected signals",
-          g.pins,
-          "",
+          ...(electronics ? ["### Selected signals", g.pins, ""] : []),
           "### Setup",
           g.setup,
           ...(g.commands.length ? ["", "```sh", ...g.commands, "```"] : []),
           "",
-          "### Firmware and next steps",
+          electronics ? "### Firmware and next steps" : "### Next steps",
           g.firmware,
         ]
       : [
           "## Check before building",
-          "Exact revision, project wiring and validated commands are unknown. Confirm the parts list, schematic and build files first. Skip hardware steps for software-only work.",
+          electronics
+            ? "Exact revision, project wiring and validated commands are unknown. Confirm the parts list, schematic and build files first."
+            : "Exact revision and validated commands are unknown. Check the upstream requirements and setup instructions first.",
         ]),
     "",
     "## ShipAtoms catalog notes (not independently verified here)",
@@ -300,7 +325,7 @@ export function projectContext(slug: string) {
                 "Hardware, prerequisites and limitations are undocumented in this catalog profile. Check the upstream revision before using related designs.",
               ]
             : []),
-          ...list("Hardware requirements", hardware),
+          ...list(electronics ? "Hardware requirements" : targetLabel, hardware),
           requirements?.notes ?? "",
           ...list("Prerequisites", requirements?.prerequisites),
           ...list("Setup notes", setup),
@@ -314,10 +339,12 @@ export function projectContext(slug: string) {
       : []),
     ...(devices.length
       ? [
-          "Device references from explicit catalog links. Board pin tables do not establish project wiring.",
+          electronics
+            ? "Device references from explicit catalog links. Board pin tables do not establish project wiring."
+            : "Related devices",
           ...devices.flatMap((d) => [
             "- " + d.label + " " + d.url,
-            ...(d.pin
+            ...(electronics && d.pin
               ? [
                   "  Board reference only: " + d.pin,
                   ...(d.boot?.length
