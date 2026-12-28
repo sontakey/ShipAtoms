@@ -1911,5 +1911,355 @@
         "NVIDIA-AI-IOT/jetbot"
       ]
     }
+  ],
+  "ai-lab-instruments": [
+    {
+      "repo": "sigrokproject/pulseview",
+      "name": "PulseView",
+      "track": "Logic analysis",
+      "platform": "Logic analyzer",
+      "summary": "See when a digital signal changes and measure the time between edges. Start with the built-in demo, then connect a sigrok-compatible USB logic analyzer. Digital traces hide the shape of a noisy edge.",
+      "start": "Place the cursors on the first and eleventh rising edges of a repeating signal. Divide the elapsed time by ten to get the average period of one cycle.",
+      "license": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/sigrokproject/pulseview/blob/master/COPYING",
+      "maturity": "Production",
+      "beginner": true,
+      "stars": 842,
+      "updated": "2025-11-10",
+      "links": [
+        "/products/raspberry-pi-pico",
+        "/projects/raspberrypi--pico-examples"
+      ],
+      "image": "/ai-categories/lab-pulseview.webp",
+      "imageAlt": "PulseView demo capture with time cursors",
+      "imageSource": "https://raw.githubusercontent.com/sigrokproject/pulseview/HEAD/manual/images/pv_cursors_markers.png",
+      "logo": "/ai-categories/lab-pulseview-mark.webp",
+      "logoSource": "https://github.com/sigrokproject.png",
+      "relatedRepos": [
+        "analogdevicesinc/scopy",
+        "pyocd/pyOCD"
+      ]
+    },
+    {
+      "repo": "analogdevicesinc/scopy",
+      "name": "Scopy",
+      "track": "Oscilloscope",
+      "platform": "ADALM2000",
+      "summary": "Use an Analog Devices ADALM2000 as a signal generator and oscilloscope. Seeing both ends of a loopback helps you spot setup mistakes, though it cannot independently verify calibration.",
+      "start": "With outputs off, connect W1 to 1+ and GND to 1-. Generate a 1 kHz, 2 V peak-to-peak sine wave. Check for a 1 ms period on channel 1.",
+      "license": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/analogdevicesinc/scopy/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 508,
+      "updated": "2026-12-23",
+      "links": [
+        "/collections/tinyml-sensors"
+      ],
+      "image": "/card-media/lab-scopy.webp",
+      "imageAlt": "Analog Devices ADALM2000 and leads",
+      "imageSource": "https://raw.githubusercontent.com/analogdevicesinc/scopy/HEAD/packages/m2k/plugins/m2k/resources/images/ADALM2000.png",
+      "logo": "/ai-categories/lab-scopy-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/analogdevicesinc/scopy/HEAD/gui/res/scopy.png",
+      "relatedRepos": [
+        "sigrokproject/pulseview",
+        "erebusnz/rigol-mcp"
+      ]
+    },
+    {
+      "repo": "erebusnz/rigol-mcp",
+      "name": "RIGOL MCP",
+      "track": "AI assistant",
+      "platform": "RIGOL DS1054Z",
+      "summary": "An AI assistant can request a live scope screenshot through this community bridge. A contributor tested the bridge with a RIGOL DS1054Z over USB. Other models support different operations, and the assistant can misread a trace.",
+      "start": "Connect one DS1054Z by USB. Ask for a screenshot without changing any settings. Compare the time scale in the reply with the front panel before trusting a period estimate.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/erebusnz/rigol-mcp/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 48,
+      "updated": "2026-12-06",
+      "links": [
+        "/mcp"
+      ],
+      "image": "/ai-categories/lab-rigol.webp",
+      "imageAlt": "RIGOL trace with cursors on adjacent peaks",
+      "imageSource": "https://raw.githubusercontent.com/erebusnz/rigol-mcp/HEAD/media/example.png",
+      "logo": "/ai-categories/lab-rigol-mcp-mark.webp",
+      "logoSource": "https://github.com/modelcontextprotocol.png",
+      "relatedRepos": [
+        "analogdevicesinc/scopy",
+        "pyvisa/pyvisa"
+      ]
+    },
+    {
+      "repo": "pyvisa/pyvisa",
+      "name": "PyVISA",
+      "track": "Automation",
+      "platform": "VISA instrument",
+      "summary": "Let Python identify a USB bench supply or meter before a test starts. PyVISA handles communication. Each instrument still needs a compatible backend and its own command set.",
+      "start": "Call list_resources() on a ResourceManager. Open one known instrument that supports *IDN? and query its identity. Check the serial number against the case before sending any settings.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/pyvisa/pyvisa/blob/main/LICENSE",
+      "maturity": "Production",
+      "beginner": true,
+      "stars": 987,
+      "updated": "2026-12-26",
+      "links": [
+        "/pcb-tools"
+      ],
+      "image": "/ai-categories/lab-supply.webp",
+      "imageAlt": "RIGOL DP932A programmable supply",
+      "imageSource": "https://www.rigolna.com/images/products/DP900.jpg",
+      "logo": "/ai-categories/lab-pyvisa-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/pyvisa/pyvisa/HEAD/docs/source/_static/logo-full.jpg",
+      "relatedRepos": [
+        "erebusnz/rigol-mcp",
+        "google/openhtf",
+        "eez-open/modular-psu"
+      ]
+    },
+    {
+      "repo": "google/openhtf",
+      "name": "OpenHTF",
+      "track": "Automation",
+      "platform": "RIGOL DM858",
+      "summary": "Turn a resistor measurement into a repeatable pass or fail test. Google’s example pairs a DM858 meter with a DP932E supply. Simulation checks the test logic but cannot catch loose probe contacts.",
+      "start": "Run the resistor tutorial in simulation. Compare the reported resistance with the allowed range of 5,320 to 5,880 ohms. Narrow the range to force a failure and read the report.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/google/openhtf/blob/master/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 740,
+      "updated": "2026-12-25",
+      "links": [
+        "/pcb-tools"
+      ],
+      "image": "/ai-categories/lab-meter.webp",
+      "imageAlt": "RIGOL DM858 bench multimeter",
+      "imageSource": "https://www.rigolna.com/images/products/multimeters/DM858/DM858.png",
+      "logo": "/ai-categories/lab-openhtf-mark.webp",
+      "logoSource": "https://github.com/google.png",
+      "relatedRepos": [
+        "pyvisa/pyvisa",
+        "labgrid-project/labgrid"
+      ]
+    },
+    {
+      "repo": "eez-open/modular-psu",
+      "name": "EEZ Bench Box 3",
+      "track": "Power",
+      "platform": "DCP405",
+      "summary": "Pair an assembled BB3 chassis with a DCP405 module for programmable DC power. A current limit can catch a wiring mistake, but it can also prevent a healthy board from starting.",
+      "start": "Leave the board disconnected. Set a low voltage and current limit with the output off, then verify the unloaded voltage with a meter. Switch off before connecting a load.",
+      "license": "TAPR-OHL-1.0 hardware",
+      "licenseUrl": "https://github.com/eez-open/modular-psu/blob/master/LICENSE.TXT",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 401,
+      "updated": "2026-10-11",
+      "links": [
+        "/pcb-tools",
+        "/collections/ai-hardware-design"
+      ],
+      "image": "/ai-categories/lab-bb3.webp",
+      "imageAlt": "EEZ DCP405 DC power module",
+      "imageSource": "https://raw.githubusercontent.com/eez-open/modular-psu/HEAD/dcp405/Images/DCP405_r3B3.jpg",
+      "logo": "/ai-categories/lab-modular-psu-mark.webp",
+      "logoSource": "https://github.com/eez-open.png",
+      "relatedRepos": [
+        "pyvisa/pyvisa",
+        "jetperch/pyjoulescope_ui"
+      ]
+    },
+    {
+      "repo": "jetperch/pyjoulescope_ui",
+      "name": "Joulescope UI",
+      "track": "Power",
+      "platform": "Joulescope JS220",
+      "summary": "Measure voltage and current together with a JS220 to see what a sleep cycle costs. A short capture can miss a rare radio burst and make battery life look better than it is.",
+      "start": "Record several wake cycles from a low-voltage board. Compare energy over equal intervals with and without a status LED blinking.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/jetperch/pyjoulescope_ui/blob/main/LICENSE.txt",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 112,
+      "updated": "2026-12-15",
+      "links": [
+        "/products/raspberry-pi-pico",
+        "/collections/tinyml-sensors"
+      ],
+      "image": "/ai-categories/lab-joulescope.webp",
+      "imageAlt": "Joulescope UI oscilloscope view",
+      "imageSource": "https://raw.githubusercontent.com/jetperch/pyjoulescope_ui/HEAD/docs/oscilloscope.png",
+      "logo": "/ai-categories/lab-pyjoulescope-ui-mark.webp",
+      "logoSource": "https://github.com/jetperch.png",
+      "relatedRepos": [
+        "eez-open/modular-psu",
+        "labgrid-project/labgrid"
+      ]
+    },
+    {
+      "repo": "pyocd/pyOCD",
+      "name": "pyOCD",
+      "track": "Debug",
+      "platform": "CMSIS-DAP",
+      "summary": "Use Python to identify a CMSIS-DAP probe and inspect a supported Arm microcontroller. A probe can appear over USB even if the target is unpowered or the chip description is missing.",
+      "start": "Run pyocd list with just the probe attached. Compare that result with pyocd info after connecting a supported target according to its pinout.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/pyocd/pyOCD/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 1502,
+      "updated": "2026-12-24",
+      "links": [
+        "/products/waveshare-rp2040-geek",
+        "/software/pyocd--pyocd"
+      ],
+      "image": "/products/waveshare-rp2040-geek.webp",
+      "imageAlt": "Waveshare RP2040-GEEK debug probe",
+      "imageSource": "https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/waveshare_rp2040_geek.jpg",
+      "logo": "/ai-categories/lab-pyocd-mark.webp",
+      "logoSource": "https://github.com/pyocd.png",
+      "relatedRepos": [
+        "openocd-org/openocd",
+        "probe-rs/probe-rs"
+      ]
+    },
+    {
+      "repo": "openocd-org/openocd",
+      "name": "OpenOCD",
+      "track": "Debug",
+      "platform": "Raspberry Pi Pico",
+      "summary": "OpenOCD connects a debugger to a board over JTAG or SWD. For an RP2040 Pico, use a probe that supports multidrop SWD. A generic JTAG configuration will not work here.",
+      "start": "Compare the CMSIS-DAP adapter file with the RP2040 target file. Start the server on a spare Pico and check the detection log before loading any firmware.",
+      "license": "GPL-2.0-or-later",
+      "licenseUrl": "https://github.com/openocd-org/openocd/blob/master/COPYING",
+      "maturity": "Production",
+      "beginner": false,
+      "stars": 2426,
+      "updated": "2026-12-24",
+      "links": [
+        "/products/raspberry-pi-pico",
+        "/software/openocd-org--openocd",
+        "/software/raspberrypi--debugprobe"
+      ],
+      "image": "/products/raspberry-pi-pico.webp",
+      "imageAlt": "Raspberry Pi Pico target board",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_oblique.jpg",
+      "logo": "/ai-categories/lab-openocd-mark.webp",
+      "logoSource": "https://github.com/raspberrypi.png",
+      "relatedRepos": [
+        "pyocd/pyOCD",
+        "probe-rs/probe-rs"
+      ]
+    },
+    {
+      "repo": "probe-rs/probe-rs",
+      "name": "probe-rs",
+      "track": "Debug",
+      "platform": "ESP32-C3",
+      "summary": "Use a USB JTAG connection to step through firmware on an ESP32-C3. On the DevKitM-1 the console connector goes through a serial bridge. Native USB needs its own wiring.",
+      "start": "Identify the native USB pins in the board guide first. With a supported debug connection, use probe-rs list and probe-rs info to check the probe and chip before flashing.",
+      "license": "Apache-2.0 OR MIT",
+      "licenseUrl": "https://github.com/probe-rs/probe-rs#license",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 3061,
+      "updated": "2026-12-28",
+      "links": [
+        "/products/espressif-esp32-c3-devkitm-1-n4",
+        "/software/probe-rs--probe-rs"
+      ],
+      "image": "/products/espressif-esp32-c3-devkitm-1-n4.webp",
+      "imageAlt": "Espressif ESP32-C3-DevKitM-1",
+      "imageSource": "https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/espressif_esp32c3_devkitm_1_n4.jpg",
+      "logo": "/ai-categories/lab-probe-rs-mark.webp",
+      "logoSource": "https://github.com/probe-rs.png",
+      "relatedRepos": [
+        "pyocd/pyOCD",
+        "openocd-org/openocd"
+      ]
+    },
+    {
+      "repo": "labgrid-project/labgrid",
+      "name": "labgrid",
+      "track": "Automation",
+      "platform": "Linux board",
+      "summary": "Repeat boot checks on a Linux board such as a Raspberry Pi 4 using a serial console and a test host. Remote power cycling requires a separate controllable switch.",
+      "start": "Start with the manual power driver and a suitable serial adapter. Record the boot prompt across three restarts. Match your own prompt before automating a pass or fail check.",
+      "license": "LGPL-2.1-or-later",
+      "licenseUrl": "https://github.com/labgrid-project/labgrid/blob/master/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 585,
+      "updated": "2026-12-17",
+      "links": [
+        "/products/raspberry-pi-pi-4-model-b"
+      ],
+      "image": "/products/raspberry-pi-pi-4-model-b.webp",
+      "imageAlt": "Raspberry Pi 4 Model B as an example test board",
+      "imageSource": "https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/raspberry_pi_4b.jpg",
+      "logo": "/ai-categories/lab-labgrid-mark.webp",
+      "logoSource": "https://raw.githubusercontent.com/labgrid-project/labgrid/HEAD/labgrid_logo.png",
+      "relatedRepos": [
+        "google/openhtf",
+        "jetperch/pyjoulescope_ui"
+      ]
+    },
+    {
+      "repo": "openpnp/openpnp",
+      "name": "OpenPnP",
+      "track": "Assembly",
+      "platform": "Pick-and-place machine",
+      "summary": "OpenPnP coordinates cameras, feeders and nozzles to place parts. A contact probe nozzle can measure part and feeder heights automatically. It measures touch, not electrical continuity.",
+      "start": "Open pnp-test.job.xml in the simulator. Follow one part from its feeder to the board and compare its final rotation with the placement file before moving a real machine.",
+      "license": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/openpnp/openpnp/blob/main/LICENSE.txt",
+      "maturity": "Production",
+      "beginner": true,
+      "stars": 2316,
+      "updated": "2026-12-20",
+      "links": [
+        "/pcb-tools",
+        "/collections/ai-hardware-design"
+      ],
+      "image": "/ai-categories/lab-openpnp.webp",
+      "imageAlt": "OpenPnP simulator interface from the project quick start",
+      "imageSource": "https://cloud.githubusercontent.com/assets/1182323/25058445/1c1ce4f8-213f-11e7-86f7-f30aea7d7425.png",
+      "logo": "/ai-categories/lab-openpnp-mark.webp",
+      "logoSource": "https://github.com/openpnp.png",
+      "relatedRepos": [
+        "opulo-inc/lumenpnp",
+        "google/openhtf"
+      ]
+    },
+    {
+      "repo": "opulo-inc/lumenpnp",
+      "name": "LumenPnP",
+      "track": "Assembly",
+      "platform": "LumenPnP",
+      "summary": "Opulo’s desktop machine places surface-mount parts on a circuit board. Its hardware files cover the frame and electronics. Feeders have separate designs, and placement still leaves soldering and inspection.",
+      "start": "With motion disabled, compare one feeder position in the matching OpenPnP configuration with the physical machine. Check the tape orientation and nozzle choice for one part.",
+      "license": "CERN-OHL-W-2.0 hardware",
+      "licenseUrl": "https://github.com/opulo-inc/lumenpnp/blob/main/LICENSE",
+      "maturity": "Production",
+      "beginner": false,
+      "stars": 3811,
+      "updated": "2026-10-14",
+      "links": [
+        "/pcb-tools",
+        "/collections/ai-hardware-design"
+      ],
+      "image": "/ai-categories/lab-lumen.webp",
+      "imageAlt": "Opulo LumenPnP v4.2",
+      "imageSource": "https://raw.githubusercontent.com/opulo-inc/lumenpnp/HEAD/img/4.2-iso-hero-medium-brighter.png",
+      "logo": "/ai-categories/lab-lumenpnp-mark.webp",
+      "logoSource": "https://github.com/opulo-inc.png",
+      "relatedRepos": [
+        "openpnp/openpnp",
+        "google/openhtf"
+      ]
+    }
   ]
 }
