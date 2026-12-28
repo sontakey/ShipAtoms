@@ -1,0 +1,58 @@
+.mark {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  background: white;
+  object-fit: contain;
+  border-radius: 12px;
+  flex: none;
+}
+.media {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 3 / 2;
+  background:
+    radial-gradient(ellipse at top right, #ffdfc5, transparent 55%), #deeee5;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+.stage img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stage span {
+  color: #204338;
+}
+.media figcaption {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-top: 9px;
+  color: var(--dim);
+}
+.media figcaption a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.owner {
+  display: block;
+  margin-top: 3px;
+  font: 500 11px/1.3 system-ui, sans-serif;
+  color: var(--dim);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.stage[data-layout="wide"] {
+  aspect-ratio: 10053 / 2534;
+}

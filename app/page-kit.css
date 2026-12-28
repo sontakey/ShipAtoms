@@ -179,8 +179,8 @@ main .workbench :where(#plan,.planSteps) .scene-backdrop[data-visible]::before {
 .illustrated [data-art="featured-robots"] { --subject-y: 67%; }
 @media (max-width: 760px) {
   main .illustrated .page-hero { min-height: 0; margin-block: 8px; padding: 16px; }
-
-
+  .section-nav { flex-wrap: nowrap; }
+  main .section-nav a { white-space: nowrap; }
   main .illustrated .section-nav { margin-bottom: 8px; }
   main .illustrated .page-hero > div { width: 100%; }
   main .illustrated .hero-identity { padding-right: 37%; min-height: 106px; }
@@ -202,3 +202,12 @@ main .workbench :where(#plan,.planSteps) .scene-backdrop[data-visible]::before {
   @keyframes scene-arrival { from { opacity: .35; translate: 0 8px; } }
   main .illustrated .page-hero:hover::before { translate: 0 -4px; }
 }
+
+.detail-title {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 18px;
+}
+main .detail-title h1 { margin: 0; min-width: 0; }

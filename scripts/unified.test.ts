@@ -165,8 +165,26 @@ test("PCB guides distinguish documented workflows and dated activity", () => {
     if (t.existing) assert.ok(items.find(x => x.href === t.href)?.topic.includes("pcb"));
   }
 });
+import { existsSync } from "node:fs";
+import wearableMedia from "../data/wearable-media.json";
 import { featured, wearables, wearablePath } from "../lib/wearables";
 import { packData } from "../lib/buildPacks";
+
+test("Every wearable has credited local media or a documented fallback", () => {
+  assert.deepEqual(Object.keys(wearableMedia).sort(), wearables.map(w => w.repo).sort());
+  for (const w of wearables) {
+    const m = wearableMedia[w.repo as keyof typeof wearableMedia];
+    assert.equal(m.name, w.name);
+    assert.ok(m.credit);
+    if (!m.image) assert.ok(m.missing);
+    if (!m.logo) assert.equal(m.logoType, "Shared fallback");
+    for (const [asset, source] of [[m.image, m.source], [m.logo, m.logoSource]]) {
+      if (!asset) continue;
+      assert.ok(existsSync("public" + asset), asset);
+      assert.ok(source?.startsWith("https://"), w.name);
+    }
+  }
+});
 
 test("Wearable sources, catalog links and first-build limits agree", () => {
   assert.ok(pages.some(p => p.href === wearablePath));

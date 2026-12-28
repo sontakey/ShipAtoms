@@ -47,13 +47,13 @@ export default async function Collection({ params }: Props) {
   return (
     <>
       <Schema path={"/collections/" + slug} />
-      <div className={slug === "open-wearables" ? "wrap unified " + styles.wear : "wrap unified"}>
+      <div className={slug === "open-wearables" ? "wrap unified illustrated " + styles.wear : "wrap unified"}>
         <Breadcrumb parent={["/collections", "All collections"]}>
           {h.name}
         </Breadcrumb>
         <PageHero
           art={
-            slug === "microduck"
+            slug === "open-wearables" ? "featured-robots" : slug === "microduck"
               ? "featured-collections"
               : slug === "stackchan"
                 ? "featured-projects"

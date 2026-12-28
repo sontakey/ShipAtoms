@@ -1,7 +1,7 @@
+import { WearableMedia, WearableMark, WearableOwner } from "./WearableMedia";
 import { MediaCredit } from "@/components/MediaCredit";
 import { VoiceDetails } from "./VoiceDetails";
 import { featured, wearablePath, wearables } from "@/lib/wearables";
-import { visual } from "@/lib/catalog";
 import {Table} from "./Table";
 export {Table};
 import { DailyLinks } from "./DailyTeaser";
@@ -453,6 +453,7 @@ export function Project({ slug }: { slug: string }) {
   const path = card.href;
   const members = platformsFor(p);
   const platform = members[0];
+  const wearable = wearables.find(x => x.slug === slug);
   const design = featured.find(x => x.slug === slug);
   const category = p.category === "AI Voice Assistants" ? "/collections/voice-assistants" : design ? wearablePath :
     platform && p.category === platform.name
@@ -548,7 +549,7 @@ export function Project({ slug }: { slug: string }) {
       />
       <Breadcrumb parent={["/directory", "Directory"]}>{p.name}</Breadcrumb>
       <div className="detailtop">
-        <DetailIntro title={p.repo} summary={summary} context={<a className="eyebrow" href={category}>
+        <DetailIntro title={wearable?.name ?? p.repo} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} byline={wearable && <WearableOwner repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
             ← {p.category}
           </a>}>
           {design && <p><strong>{design.status}</strong></p>}
@@ -590,15 +591,14 @@ export function Project({ slug }: { slug: string }) {
                 <a href="/blog/agent-native-hardware">Design for agents</a>
               )}
           </div>
-          <MediaCredit href={card.href} src={card.img} />
+          {!wearable && <MediaCredit href={card.href} src={card.img} />}
         </DetailIntro>
-        <Scene variant="frame" eager art={foreground(card.img) ? sceneFor(p.name+" "+p.category) : "featured-projects"}>
+        {wearable ? <WearableMedia repo={wearable.repo} priority /> : <Scene variant="frame" eager art={foreground(card.img) ? sceneFor(p.name+" "+p.category) : "featured-projects"}>
           {foreground(card.img) && <Photo priority src={card.img} alt={design ? design.name + " · " + design.credit : p.name + (card.img.startsWith("/products/") ? " board" : " repository preview")} />}
-        </Scene>
+        </Scene>}
       </div>
       <VoiceDetails slug={slug} />
       {design && <section className="study">
-        <small><a href={visual[slug].url}>{design.credit}</a> · resized WebP · {slug === "mattt21--torc" ? "CC BY 4.0" : "CC BY-SA 4.0"}</small>
         <SectionHeading>Inside the design</SectionHeading>
         <p>{design.detail}</p>
         {design.name === "Atrium" && <p><a href="https://localforge.in">Local Forge</a> · <a href="https://certification.oshwa.org/in000108.html">OSHWA IN000108</a> was certified on 14 November 2026 for openness only. Certification does not assess safety or quality.</p>}

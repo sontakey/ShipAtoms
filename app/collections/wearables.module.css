@@ -11,18 +11,6 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
-.grid img {
-  width: 100%;
-  aspect-ratio: 2/1;
-  object-fit: contain;
-  border-radius: 12px;
-}
-.grid figure {
-  margin: 0 0 1rem;
-}
-.grid figcaption {
-  font-size: 0.8rem;
-}
 .steps details {
   border-top: 1px solid var(--line);
   padding-block: 0.75rem;
@@ -36,64 +24,130 @@
   margin-block: 0.8rem;
   line-height: 1.6;
 }
-.key {
-  margin-block: 0.75rem;
+@media (max-width:640px){.steps{gap:0}}
+.grid {
+  align-items: stretch;
 }
-.key summary {
+.grid > section:global(.library-panel) {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 18px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--green) 6%, var(--panel)),
+    var(--panel) 44%
+  );
+}
+.body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.grid :global(.section-heading) > span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 2.5em;
+  font-size: 21px;
+  line-height: 1.2;
+}
+.grid figure {
+  min-height: 0;
+}
+.grid figure figcaption {
+  min-height: 3em;
+}
+.grid .body > strong {
+  font-size: 0.87rem;
+  line-height: 1.5;
   color: var(--green);
+}
+.grid .body > p {
+  flex: 1;
+}
+.specs {
+  border-top: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.specs summary {
+  padding: 14px 0;
   cursor: pointer;
+  font-weight: 600;
+}
+.grid .body > :global(.pills) {
+  margin: 0;
+  align-content: start;
+}
+.directory > section {
+  margin-block: 22px;
+  display: flow-root;
+}
+.workbench {
+  background: url(/images/newsletter/inline-sm.webp) center / contain no-repeat;
+  border-radius: 16px;
+  aspect-ratio: 16 / 9;
+}
+:global([data-theme="dark"]) .workbench {
+  background-image: url(/images/newsletter/night-inline.webp);
+  aspect-ratio: 812 / 493;
+}
+.platform {
+  margin-bottom: 16px;
+}
+@media (min-width: 800px) {
+  .platform {
+    float: right;
+    width: 54%;
+    margin-left: 28px;
+  }
+  .workbench {
+    float: right;
+    width: 36%;
+    margin-left: 28px;
+  }
+  .steps {
+    clear: both;
+    padding-top: 18px;
+  }
 }
 @media (max-width: 640px) {
-  .steps { gap: 0; }
+  .grid figure figcaption {
+    min-height: 0;
+    margin-bottom: 12px;
+  }
 }
 
-/* Decorative traces sit outside the copy and carry no measurement data. */
-.trace, .wear :global(.page-hero) {
-  background-color: color-mix(in srgb, var(--green) 9%, var(--panel));
-  background-image: radial-gradient(color-mix(in srgb, var(--green) 22%, transparent) 1px, transparent 1px);
-  background-size: 13px 13px;
+main .wear :global(.page-hero) {
+  background:
+    radial-gradient(ellipse at 96% 92%, #f5ab7640, transparent 36%),
+    radial-gradient(ellipse at 72% 30%, #68b89442, transparent 65%),
+    var(--panel);
 }
-.trace {
-  height: clamp(64px, 6vw, 94px);
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 18px;
-  --drawing: url(/wearables/signal.svg);
-}
-.trace[data-kind="board"] { --drawing: url(/wearables/board.svg); }
-.trace[data-kind="motion"] { --drawing: url(/wearables/motion.svg); }
-.trace::before, .wear :global(.page-hero) > div::after {
-  content: "";
-  display: block;
-  height: 100%;
-  background: linear-gradient(100deg, var(--green), #18ac8a 58%, var(--green));
-  mask: var(--drawing) center / auto 100% repeat-x;
-}
-.wear :global(.page-hero)[data-visible]::before { display: none; }
-.wear :global(.page-hero) > div {
-  position: static;
-  width: 60%;
-}
-.wear :global(.page-hero) > div::after {
-  --drawing: url(/wearables/motion.svg);
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 39%;
-  mask-size: auto 65%;
-  mask-repeat: no-repeat;
-  pointer-events: none;
-}
-.grid figure img {
-  background: color-mix(in srgb, var(--green) 7%, var(--panel));
+main .wear :global(.page-hero)[data-visible]::before {
+  inset: 0 2% 0 auto;
+  max-width: 42%;
+  width: 42%;
+  background-size: auto 184%;
+  background-position: 99% 57%;
+  mask-image: radial-gradient(
+    ellipse 51% 55% at 55% 50%,
+    black 78%,
+    transparent 100%
+  );
+  filter: var(--scene-tone, contrast(1.14) saturate(1.55));
 }
 @media (max-width: 760px) {
-  .wear :global(.page-hero) > div { width: 100%; }
-  .wear :global(.page-hero) > div::after {
-    position: static;
-    width: 100%;
-    height: 48px;
-    margin-top: 10px;
-    mask-size: 100% 100%;
+  main .wear :global(.page-hero)[data-visible]::before {
+    inset: 0 0 auto auto;
+    height: min(152px, 40vw);
+    width: 44%;
+    max-width: 44%;
+    background-size: auto 170%;
+    background-position: 96% 54%;
   }
-  .wear :global(.page-hero) :global(.hero-identity) { padding-right: 0; }
+  main .wear :global(.hero-identity) {
+    min-height: min(135px, 36vw);
+  }
 }
