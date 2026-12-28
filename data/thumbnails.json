@@ -1,13 +1,296 @@
 {
-  "/products/m5stack-stackchan.webp": "9b2297faf7d4",
-  "/products/m5stack-cardputer.webp": "fe23132e65c0",
-  "/products/pollen-robotics-microduck.webp": "68f529cb23ee",
-  "/products/reachy-mini-cutout.webp": "bad9d40d9fa7",
-  "/physical/learning.webp": "41f657394dd4",
-  "/physical/so101.webp": "62bfd194e885",
-  "/projects/peng-zhihui--dummy-robot.webp": "d09a6833f5ae",
-  "/projects/78--xiaozhi-esp32.webp": "39ec25357243",
-  "/projects/ruvnet--ruview.webp": "d2b3c9eae18a",
-  "/projects/raullenchai--esp32-thinks.webp": "41f1acfd93a8",
-  "/card-media/xinnan-tech--xiaozhi-esp32-server.webp": "5e349b8d4395"
+  "/products/m5stack-stackchan.webp": {
+    "hash": "9b2297faf7d4",
+    "width": 760,
+    "height": 850,
+    "small": 400
+  },
+  "/products/m5stack-cardputer.webp": {
+    "hash": "fe23132e65c0",
+    "width": 644,
+    "height": 495,
+    "small": 400
+  },
+  "/products/pollen-robotics-microduck.webp": {
+    "hash": "68f529cb23ee",
+    "width": 520,
+    "height": 638,
+    "small": 400
+  },
+  "/products/reachy-mini-cutout.webp": {
+    "hash": "bad9d40d9fa7",
+    "width": 1024,
+    "height": 1024,
+    "small": 400
+  },
+  "/physical/learning.webp": {
+    "hash": "41f657394dd4",
+    "width": 460,
+    "height": 311,
+    "small": 400
+  },
+  "/physical/so101.webp": {
+    "hash": "62bfd194e885",
+    "width": 613,
+    "height": 460,
+    "small": 400
+  },
+  "/projects/peng-zhihui--dummy-robot.webp": {
+    "hash": "d09a6833f5ae",
+    "width": 880,
+    "height": 660,
+    "small": 400
+  },
+  "/projects/78--xiaozhi-esp32.webp": {
+    "hash": "39ec25357243",
+    "width": 640,
+    "height": 427,
+    "small": 400
+  },
+  "/projects/ruvnet--ruview.webp": {
+    "hash": "d2b3c9eae18a",
+    "width": 880,
+    "height": 491,
+    "small": 400
+  },
+  "/projects/raullenchai--esp32-thinks.webp": {
+    "hash": "41f1acfd93a8",
+    "width": 880,
+    "height": 440,
+    "small": 400
+  },
+  "/card-media/xinnan-tech--xiaozhi-esp32-server.webp": {
+    "hash": "5e349b8d4395",
+    "width": 620,
+    "height": 253,
+    "small": 400
+  },
+  "/ai-categories/ai-on-the-edge-device.webp": {
+    "hash": "78ec7c4ef235",
+    "width": 400,
+    "height": 400,
+    "small": 280
+  },
+  "/ai-categories/atopile.webp": {
+    "hash": "13cddde390b6",
+    "width": 680,
+    "height": 386,
+    "small": 493
+  },
+  "/ai-categories/eda-agent.webp": {
+    "hash": "f88ef647ad12",
+    "width": 680,
+    "height": 383,
+    "small": 497
+  },
+  "/ai-categories/esp-who.webp": {
+    "hash": "8f71e06bf668",
+    "width": 246,
+    "height": 400,
+    "small": 172
+  },
+  "/ai-categories/esp32-camera.webp": {
+    "hash": "bd1afea1e7f1",
+    "width": 440,
+    "height": 400,
+    "small": 308
+  },
+  "/ai-categories/even-g1.webp": {
+    "hash": "a067488cbdd9",
+    "width": 900,
+    "height": 473,
+    "small": 533
+  },
+  "/ai-categories/freecad-mcp.webp": {
+    "hash": "3fad32316636",
+    "width": 649,
+    "height": 400,
+    "small": 454
+  },
+  "/ai-categories/frigate.webp": {
+    "hash": "09137585f17b",
+    "width": 555,
+    "height": 400,
+    "small": 389
+  },
+  "/ai-categories/jetson-inference.webp": {
+    "hash": "221313e96965",
+    "width": 680,
+    "height": 338,
+    "small": 563
+  },
+  "/ai-categories/kibot.webp": {
+    "hash": "1572213cddea",
+    "width": 617,
+    "height": 400,
+    "small": 432
+  },
+  "/ai-categories/kicad-reference.webp": {
+    "hash": "3beb42bab881",
+    "width": 960,
+    "height": 540,
+    "small": 498
+  },
+  "/ai-categories/kikit.webp": {
+    "hash": "257135eed2ce",
+    "width": 680,
+    "height": 361,
+    "small": 527
+  },
+  "/ai-categories/kiln.webp": {
+    "hash": "bbd648d13453",
+    "width": 621,
+    "height": 400,
+    "small": 435
+  },
+  "/ai-categories/llama2.c.webp": {
+    "hash": "4353d3221a7d",
+    "width": 400,
+    "height": 400,
+    "small": 280
+  },
+  "/ai-categories/localai.webp": {
+    "hash": "e3ad6a59fced",
+    "width": 680,
+    "height": 357,
+    "small": 533
+  },
+  "/ai-categories/maixpy.webp": {
+    "hash": "9e58e680ae26",
+    "width": 680,
+    "height": 383,
+    "small": 497
+  },
+  "/ai-categories/module-reference.webp": {
+    "hash": "9c1233da03a1",
+    "width": 680,
+    "height": 680,
+    "small": 280
+  },
+  "/ai-categories/ollama-reference.webp": {
+    "hash": "c1ee2b62962a",
+    "width": 935,
+    "height": 680,
+    "small": 385
+  },
+  "/ai-categories/openglass.webp": {
+    "hash": "e9be6a65d2d9",
+    "width": 680,
+    "height": 383,
+    "small": 497
+  },
+  "/ai-categories/picamera2.webp": {
+    "hash": "b64edb3ef6af",
+    "width": 603,
+    "height": 400,
+    "small": 422
+  },
+  "/ai-categories/rkllama.webp": {
+    "hash": "38189b847046",
+    "width": 665,
+    "height": 400,
+    "small": 466
+  },
+  "/ai-categories/seeed-reference.webp": {
+    "hash": "cc15f4a2bcbb",
+    "width": 960,
+    "height": 460,
+    "small": 584
+  },
+  "/ai-categories/seeed_grove_vision_ai_module_v2.webp": {
+    "hash": "ad6c18c7f923",
+    "width": 604,
+    "height": 399,
+    "small": 424
+  },
+  "/ai-categories/smartglassesmanager.webp": {
+    "hash": "75efd1392c23",
+    "width": 545,
+    "height": 400,
+    "small": 382
+  },
+  "/ai-categories/tiny-birdnet-analyzer.webp": {
+    "hash": "c57bc31ad034",
+    "width": 376,
+    "height": 310,
+    "small": 340
+  },
+  "/ai-categories/tiny-birdnet-go.webp": {
+    "hash": "2bdfbf1cd03d",
+    "width": 310,
+    "height": 310,
+    "small": 280
+  },
+  "/ai-categories/tiny-esp-tflite-micro.webp": {
+    "hash": "3507196edfd9",
+    "width": 443,
+    "height": 310,
+    "small": 400
+  },
+  "/ai-categories/tiny-example-1.webp": {
+    "hash": "d860539fe99d",
+    "width": 523,
+    "height": 398,
+    "small": 368
+  },
+  "/ai-categories/tiny-example-10.webp": {
+    "hash": "cd9eea09b1a6",
+    "width": 588,
+    "height": 433,
+    "small": 380
+  },
+  "/ai-categories/tiny-example-12.webp": {
+    "hash": "db9a6546a3b7",
+    "width": 970,
+    "height": 554,
+    "small": 490
+  },
+  "/ai-categories/tiny-example-3.webp": {
+    "hash": "6f64b3eaebb0",
+    "width": 388,
+    "height": 306,
+    "small": 355
+  },
+  "/ai-categories/tiny-example-4.webp": {
+    "hash": "608f5ed63e9d",
+    "width": 428,
+    "height": 310,
+    "small": 387
+  },
+  "/ai-categories/tiny-example-5.webp": {
+    "hash": "3507196edfd9",
+    "width": 443,
+    "height": 310,
+    "small": 400
+  },
+  "/ai-categories/tiny-openwakeword.webp": {
+    "hash": "127277b2a9f5",
+    "width": 382,
+    "height": 310,
+    "small": 345
+  },
+  "/ai-categories/tscircuit.webp": {
+    "hash": "93225786ba7a",
+    "width": 400,
+    "height": 400,
+    "small": 280
+  },
+  "/ai-categories/watcher-reference.webp": {
+    "hash": "736d50ec94a7",
+    "width": 960,
+    "height": 466,
+    "small": 577
+  },
+  "/ai-categories/whisper-reference.webp": {
+    "hash": "062133105d84",
+    "width": 687,
+    "height": 680,
+    "small": 283
+  },
+  "/ai-categories/whisplay-ai-chatbot.webp": {
+    "hash": "2bcaa2b1910a",
+    "width": 510,
+    "height": 356,
+    "small": 401
+  }
 }

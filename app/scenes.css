@@ -344,6 +344,8 @@ dialog .scene-capture {
   border-radius: 0;
 }
 .hero > .scene-backdrop[data-visible]::before {
+  /* The visible hero art is capped at 480 CSS pixels. */
+  background-image: image-set(var(--sm) 1x, var(--md) 2x);
   left: auto;
   width: min(33vw, 480px);
   background-size: cover;
@@ -453,4 +455,16 @@ main .scene-frame > img[src^="/platforms/"][src$=".svg"] {
 [data-theme="dark"] :is(.uGrid, .bc-grid, .cards) > :nth-child(even)
   :is(.scene-tile, .media:not(:has(img)) .scene-backdrop)[data-visible]::before {
   transform: scaleX(-1);
+}
+
+/* Match the theme-aware home preload at each mobile breakpoint. */
+@media (max-width: 640px) {
+  .hero + .wrap > .learn-cta .scene-backdrop[data-visible]::before {
+    background-image: image-set(var(--sm) 1x, var(--md) 2x);
+  }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero + .wrap > .learn-cta .scene-backdrop[data-visible]::before {
+    background-image: image-set(var(--md) 1x, var(--lg) 2x);
+  }
 }

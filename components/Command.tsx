@@ -2,7 +2,6 @@
 import { HardwareThumb } from "@/components/ShellKit";
 import { SearchSignal } from "./SearchSignal";
 import { MediaCredit } from "./MediaCredit";
-import { cardMedia } from "@/lib/cardMedia";
 import { SearchField } from "./PageKit";
 import { useEffect, useRef, useState } from "react";
 export function openSearch() {
@@ -18,6 +17,7 @@ export function SearchButton() {
 export function Command() {
   const dialog = useRef<HTMLDialogElement>(null),
     field = useRef<HTMLInputElement>(null);
+  const [media, setMedia] = useState<typeof import("@/lib/cardMedia")>();
   const [q, query] = useState(""),
     [items, set] = useState<string[][]>([]),
     [error, fail] = useState(false),
@@ -31,6 +31,8 @@ export function Command() {
       field.current!.focus();
       if (!items.length) {
         fail(false);
+        // Search stays usable even if the optional thumbnail index fails.
+        import("@/lib/cardMedia").then(setMedia).catch(() => {});
         fetch("/api/search", { signal: controller.signal })
           .then((r) => r.json())
           .then(set)
@@ -112,12 +114,10 @@ export function Command() {
               className={i === active ? "current" : ""}
               href={url}
             >
-              {cardMedia(url) && (
-                <HardwareThumb src={cardMedia(url)} />
-              )}
+              <HardwareThumb src={media?.cardMedia(url)} />
               <span>
                 {title}
-                <MediaCredit href={url} src={cardMedia(url)} />
+                <MediaCredit href={url} src={media?.cardMedia(url)} />
               </span>
               <small>{section === "static" ? "index" : section}</small>
             </a>

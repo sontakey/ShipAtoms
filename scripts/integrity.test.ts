@@ -152,22 +152,24 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import thumbnails from "../data/thumbnails.json";
-import { thumbnailSet } from "../lib/thumbnails";
+import { thumbnailProps } from "../lib/thumbnails";
 import { cardMedia } from "../lib/cardMedia";
 import voice from "../data/voice.json";
 import media from "../data/card-media.json";
 
 test("card derivatives track their source and preserve its proportions", async () => {
-  for (const [src, hash] of Object.entries(thumbnails)) {
+  for (const [src, {hash, small, width, height}] of Object.entries(thumbnails)) {
     const data = readFileSync("public" + src);
     assert.equal(createHash("sha256").update(data).digest("hex").slice(0, 12), hash, src);
     const original = await sharp(data).metadata();
     const thumb = await sharp("public/thumbs/" + hash + ".webp").metadata();
-    assert.equal(thumb.width, 400);
-    assert.ok(Math.abs(thumb.height - original.height * 400 / original.width) <= 1, src);
-    assert.equal(thumbnailSet(src), "/thumbs/" + hash + ".webp 1x, " + src + " 2x");
+    assert.equal(thumb.width, small);
+    assert.equal(original.width, width);
+    assert.equal(original.height, height);
+    assert.ok(Math.abs(thumb.height - original.height * small / original.width) <= 1, src);
+    assert.equal(thumbnailProps(src).srcSet, "/thumbs/" + hash + ".webp " + small + "w, " + src + " " + width + "w");
   }
-  assert.equal(thumbnailSet("/unlisted.webp"), undefined);
+  assert.deepEqual(thumbnailProps("/unlisted.webp"), {});
 });
 
 test("voice cards resolve actual catalog destinations and pinned repository media", () => {
@@ -178,5 +180,28 @@ test("voice cards resolve actual catalog destinations and pinned repository medi
     if (!url || !/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[a-f0-9]{40}\//.test(url)) continue;
     assert.ok(url.startsWith("https://raw.githubusercontent.com/" + entry.repo + "/" + entry.revision + "/"), entry.repo);
     assert.equal(cardMedia(entry.href), "/card-media/" + entry.slug + ".webp");
+  }
+});
+
+import index from "../data/card-index.json";
+import { directory, overview } from "../lib/voiceDirectory";
+
+test("compact browser media index matches provenance (node scripts/card-index.mjs)", () => {
+  assert.deepEqual(index, {
+    projects: Object.keys(media.projects),
+    logos: Object.keys(media.logos),
+    previews: [...new Set([...media.repositoryPreviews, ...media.githubCards])],
+    devices: media.devices,
+    links: media.links,
+  });
+});
+
+test("on-demand voice directory preserves order, initial totals and exact project images", () => {
+  assert.deepEqual(directory.map(row => row.href), voice.map(row => row.href));
+  for (const facet of [overview.license, overview.group, overview.processing])
+    assert.equal(Object.values(facet).reduce((n, count) => n + count, 0), voice.length);
+  for (const slug of ["brettkinny--dotty-stackchan", "huangjunsen0406--py-xiaozhi", "akdeb--elatoai"]) {
+    const entry = voice.find(row => row.slug === slug)!;
+    assert.equal(cardMedia(entry.href), "/card-media/" + slug + ".webp");
   }
 });

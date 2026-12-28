@@ -1,4 +1,4 @@
-import { thumbnailSet } from "@/lib/thumbnails";
+import { thumbnailProps } from "@/lib/thumbnails";
 import Kinetic from "./Kinetic";
 import { SectionRail } from "./SectionRail";
 import { SectionHeading } from "@/components/LibraryKit";
@@ -38,7 +38,7 @@ export function PageHero({
         {summary && <p>{summary}</p>}
         {details}
       </div>
-      {image && <img className="hero-product" alt="" src={image} srcSet={thumbnailSet(image)} width="320" height="220" />}
+      {image && <img className="hero-product" alt="" src={image} {...thumbnailProps(image, "320px")} width="320" height="220" />}
       {kinetic && <Kinetic kind={kinetic} />}
     </div>
   );

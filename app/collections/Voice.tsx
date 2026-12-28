@@ -4,7 +4,8 @@ import { CollectionNav } from "@/components/CollectionNav";
 import voice from "./voice.module.css";
 import { useEffect, useMemo, useState } from "react";
 import { deviceName, deviceFilters, licenseFamily } from "@/lib/voiceFilters";
-import type voices from "@/data/voice.json";
+import type { VoiceRow, overview } from "@/lib/voiceDirectory";
+import { Arrow } from "@/components/Arrow";
 import { ProjectThumb } from "@/components/ProjectThumb";
 import {
   facetCounts,
@@ -16,20 +17,6 @@ import { SearchField } from "@/components/PageKit";
 import { SectionHeading, Panel } from "@/components/LibraryKit";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
-type VoiceRow = Pick<
-  (typeof voices)[number],
-  | "href"
-  | "repo"
-  | "name"
-  | "group"
-  | "summary"
-  | "devices"
-  | "processing"
-  | "explanation"
-  | "license"
-  | "archived"
->;
-
 const labels = {
   group: "Project type",
   device: "Device",
@@ -43,36 +30,71 @@ const prompts = [
   "Help me choose a voice project. Ask which board revision, microphone, speaker amplifier and computer I have. Compare two compatible repositories and cite the README and license. Mark unknowns and show which data leaves the room.",
   "Review my chosen revision. Draw the audio path and a pin table from the board schematic. Check supply voltage, flash size and PSRAM. Plan a microphone loopback, a push-to-talk test and a network-off test. Explain rollback before proposing any flash command. Never request secrets.",
 ];
-export default function Voice({ source }: { source: VoiceRow[] }) {
+export default function Voice({
+  licenses,
+  initial,
+  overview: facets,
+  total,
+}: {
+  licenses: string[];
+  initial: VoiceRow[];
+  overview: typeof overview;
+  total: number;
+}) {
+  const [source, setSource] = useState(initial);
+  const [failed, setFailed] = useState(false);
+  const [filters, set] = useState(empty),
+    [limit, more] = useState(initial.length);
+  const complete = source.length === total;
+  const searching = Object.values(filters).some(Boolean);
+  const pending = !complete && (searching || limit > initial.length);
+  useEffect(() => {
+    if (!pending || failed) return;
+    const controller = new AbortController();
+    fetch("/api/voice-directory", { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Directory unavailable");
+        const rows = await response.json();
+        if (!Array.isArray(rows) || rows.length !== total)
+          throw new Error("Directory changed");
+        if (!controller.signal.aborted) setSource(rows);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [pending, failed, total]);
   const entries = useMemo(
     () =>
-      source.map((x) => ({
-        ...x,
-        device: deviceFilters(x.devices),
-        family: licenseFamily(x.license),
-      })),
+      source.map((x) => {
+        const device = deviceFilters(x.devices);
+        return {
+          ...x,
+          device,
+          search: [
+            x.repo,
+            x.name,
+            ...x.devices,
+            ...device,
+            x.summary,
+            x.explanation,
+            x.processing,
+            x.license,
+          ]
+            .join(" ")
+            .toLowerCase(),
+          family: licenseFamily(x.license),
+        };
+      }),
     [source],
   );
   const options = useMemo(
     () =>
       Object.fromEntries(
-        keys.map((key) => [
-          key,
-          [
-            ...new Set(
-              entries.flatMap((x) =>
-                key === "device"
-                  ? x.device
-                  : [key === "license" ? x.family : x[key]],
-              ),
-            ),
-          ].sort(),
-        ]),
+        keys.map((key) => [key, Object.keys(facets[key]).sort()]),
       ),
-    [entries],
+    [facets],
   );
-  const [filters, set] = useState(empty),
-    [limit, more] = useState(18);
   useEffect(() => {
     function read() {
       const params = new URLSearchParams(location.search);
@@ -83,7 +105,7 @@ export default function Voice({ source }: { source: VoiceRow[] }) {
         const value =
           key === "device"
             ? deviceName(v)
-            : key === "license" && source.some((x) => x.license === v)
+            : key === "license" && licenses.includes(v)
               ? licenseFamily(v)
               : v;
         if (options[key].includes(value)) next[key] = value;
@@ -94,7 +116,7 @@ export default function Voice({ source }: { source: VoiceRow[] }) {
     read();
     window.addEventListener("popstate", read);
     return () => window.removeEventListener("popstate", read);
-  }, [source, options]);
+  }, [options, licenses]);
   function change(next: typeof empty) {
     set(next);
     more(18);
@@ -108,6 +130,7 @@ export default function Voice({ source }: { source: VoiceRow[] }) {
       url,
     );
   }
+  const query = filters.q.trim().toLowerCase();
   const matching = (skip?: Key) =>
     entries.filter(
       (x) =>
@@ -118,22 +141,10 @@ export default function Voice({ source }: { source: VoiceRow[] }) {
             (k === "device"
               ? x.device.includes(filters[k])
               : (k === "license" ? x.family : x[k]) === filters[k]),
-        ) &&
-        [
-          x.repo,
-          x.name,
-          ...x.devices,
-          ...x.device,
-          x.summary,
-          x.explanation,
-          x.processing,
-          x.license,
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(filters.q.trim().toLowerCase()),
+        ) && x.search.includes(query),
     );
-  const rows = matching();
+  const rows = pending && searching ? [] : matching();
+  const count = searching ? rows.length : total;
 
   return (
     <div className={voice.collection}>
@@ -169,8 +180,8 @@ export default function Voice({ source }: { source: VoiceRow[] }) {
           }}
           label="Voice projects"
           reset={() => change(empty)}
-          count={rows.length}
-          total={entries.length}
+          count={pending && searching ? undefined : count}
+          total={total}
           noun="projects"
           term={filters.q}
           clearSearch={() => change({ ...filters, q: "" })}
@@ -186,9 +197,13 @@ export default function Voice({ source }: { source: VoiceRow[] }) {
           {keys.map((k) => (
             <FilterSelect
               key={k}
-              counts={facetCounts(matching(k), (x) =>
-                k === "license" ? x.family : x[k],
-              )}
+              counts={
+                !complete
+                  ? facets[k]
+                  : facetCounts(matching(k), (x) =>
+                      k === "license" ? x.family : x[k],
+                    )
+              }
               label={labels[k]}
               placeholder="All"
               options={options[k]}
@@ -198,9 +213,13 @@ export default function Voice({ source }: { source: VoiceRow[] }) {
           ))}
         </FilterBar>{" "}
         <div className={styles.grid + " " + voice.cards}>
-          {rows.slice(0, limit).map((x) => (
+          {rows.slice(0, limit).map((x, index) => (
             <Panel key={x.href} title={<a href={x.href}>{x.name}</a>}>
-              <ProjectThumb href={x.href} illustration={x.processing} />
+              <ProjectThumb
+                priority={index === 0}
+                href={x.href}
+                illustration={x.processing}
+              />
               <small>
                 {x.group} · {x.license}
                 {x.archived ? " · Archived" : ""}
@@ -213,15 +232,29 @@ export default function Voice({ source }: { source: VoiceRow[] }) {
                 {[...new Set(x.devices.map(deviceName))].join(", ")}
               </small>
               <p>
-                <ActionLink primary href={x.href}>
-                  Explore project
+                <ActionLink
+                  href={x.href}
+                  aria-label={"Explore project " + x.name}
+                >
+                  Explore project <Arrow />
                 </ActionLink>
               </p>
             </Panel>
           ))}
         </div>
-        {!rows.length && <NoMatches reset={() => change(empty)} />}
-        {limit < rows.length && (
+        {pending &&
+          (failed ? (
+            <p role="alert">
+              Could not load the project list.{" "}
+              <ActionButton onClick={() => setFailed(false)}>
+                Retry
+              </ActionButton>
+            </p>
+          ) : (
+            <p role="status">Loading projects…</p>
+          ))}
+        {!pending && !rows.length && <NoMatches reset={() => change(empty)} />}
+        {!pending && limit < count && (
           <ActionButton primary onClick={() => more(limit + 18)}>
             Show more projects
           </ActionButton>

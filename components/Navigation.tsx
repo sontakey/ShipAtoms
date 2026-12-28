@@ -1,9 +1,11 @@
 "use client";
 import { HardwareThumb } from "@/components/ShellKit";
-import { cardMedia } from "@/lib/cardMedia";
+import { collectionMedia } from "@/lib/collectionMedia";
 import { useState, useEffect, useRef } from "react";
 import { Command, openSearch } from "./Command";
 const examples: Record<string, string> = {
+  microduck: collectionMedia.microduck,
+  "collections/open-wearables": collectionMedia["open-wearables"],
   products: "/products/m5stack-cardputer-adv.webp",
   platforms: "/platform-photos/uno.webp",
   showcase: "/products/m5stack-stackchan.webp",
@@ -196,9 +198,7 @@ export default function Navigation() {
                 <div className="dropdown">
                   {nav[k].map(([title, desc, url]) => (
                     <a href={"/" + url} key={url}>
-                      {(examples[url] || cardMedia("/" + url)) && (
-                        <HardwareThumb src={examples[url] || cardMedia("/" + url)} />
-                      )}
+                      <HardwareThumb src={examples[url]} />
                       {title}
                       <p>{desc}</p>
                     </a>

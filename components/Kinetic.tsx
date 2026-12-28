@@ -68,6 +68,7 @@ export default function Kinetic({ kind }: { kind: Kind | "cast" }) {
           width="1180"
           height="820"
           loading="lazy"
+          fetchPriority="low"
           alt=""
         />
         <img
@@ -75,6 +76,7 @@ export default function Kinetic({ kind }: { kind: Kind | "cast" }) {
           width="1180"
           height="820"
           loading="lazy"
+          fetchPriority="low"
           alt=""
         />
       </span>

@@ -1,3 +1,4 @@
+import { thumbnailProps } from "@/lib/thumbnails";
 import { ReadingLayout, ReadingLinks, KeyFacts } from "./ReadingKit";
 import { learningLinks } from "@/lib/reading";
 import { SectionNav, Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
@@ -413,7 +414,9 @@ export function Project({ slug }: { slug: string }) {
           </DetailIntro>
           <img
             src={card.img}
-            alt="Related robot illustration"
+            {...thumbnailProps(card.img, "(max-width: 740px) 48vw, 288px")}
+            fetchPriority="high"
+            alt={slug === "pollen-robotics--microduck" ? "Pollen Robotics Microduck" : "Related robot illustration"}
             width="420"
             height="420"
           />

@@ -70,6 +70,9 @@ main .page-hero > div > small {
   margin-top: 12px;
   color: var(--dim);
 }
+main a.btn:any-link {
+  text-decoration: none;
+}
 main .section-nav.section-nav a,
 main .btn,
 main .seg button {

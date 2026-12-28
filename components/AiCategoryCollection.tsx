@@ -1,4 +1,5 @@
 "use client";
+import { thumbnailProps } from "@/lib/thumbnails";
 import { Scene } from "./Scene";
 import { useBrowseState } from "./useBrowseState";
 import { CollectionNav } from "./CollectionNav";
@@ -127,6 +128,8 @@ export default function AiCategoryCollection({
               )}
               <img
                 src={r.image}
+                {...thumbnailProps(r.image)}
+                fetchPriority={index === 0 ? "high" : undefined}
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
                 alt={

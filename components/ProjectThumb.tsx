@@ -1,4 +1,4 @@
-import { thumbnailSet } from "@/lib/thumbnails";
+import { thumbnailProps } from "@/lib/thumbnails";
 import { Scene } from "./Scene";
 import { cardMedia } from "@/lib/cardMedia";
 import { MediaCredit } from "./MediaCredit";
@@ -7,10 +7,12 @@ export function ProjectThumb({
   href,
   fallback,
   illustration,
+  priority = false,
 }: {
   href: string;
   fallback?: string;
   illustration?: string;
+  priority?: boolean;
 }) {
   const src = cardMedia(href) || fallback;
   if (!src) {
@@ -34,8 +36,9 @@ export function ProjectThumb({
     <span className="project-thumb">
       <img
         src={src}
-        srcSet={thumbnailSet(src)}
-        loading="lazy"
+        {...thumbnailProps(src, illustration ? undefined : "210px")}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding="async"
         width="260"
         height="144"

@@ -1,4 +1,4 @@
-import { thumbnailSet } from "@/lib/thumbnails";
+import { thumbnailProps } from "@/lib/thumbnails";
 import { MediaCredit } from "@/components/MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
 import refs from "@/data/physical-references.json";
@@ -51,7 +51,7 @@ export function ResourceMedia({
         loading="lazy"
         decoding="async"
         src={src}
-        srcSet={thumbnailSet(src)}
+        {...thumbnailProps(src)}
         alt={ref ? name + " hardware reference" : ""}
       />
       {compatible && <MediaCredit href={href} src={shared} />}

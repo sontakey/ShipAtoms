@@ -1,3 +1,4 @@
+import { directory, licenses, overview } from "@/lib/voiceDirectory";
 import artwork from "../collection-art.module.css";
 import { collectionArt } from "../art";
 import AiCategoryCollection from "@/components/AiCategoryCollection";
@@ -73,11 +74,7 @@ export default async function Collection({ params }: Props) {
         </PageHero>
         {slug === "voice-assistants" ? (
           <>
-            <Voice
-              source={voices.map(({ href, repo, name, group, summary, devices, processing, explanation, license, archived }) => ({
-                href, repo, name, group, summary, devices, processing, explanation, license, archived,
-              }))}
-            />
+            <Voice licenses={licenses} initial={directory.slice(0, 18)} overview={overview} total={directory.length} />
             <details className="blockpad">
               <summary>Complete voice project index ({voices.length})</summary>
               <ul>

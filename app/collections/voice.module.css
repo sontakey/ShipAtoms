@@ -38,7 +38,7 @@
   isolation: isolate;
 }
 .collection .cards :global(.project-thumb) {
-  height: 144px;
+  height: clamp(184px, 16vw, 212px);
   margin: 0;
 }
 .collection .cards :global(.section-heading) {
@@ -51,6 +51,19 @@
   margin-top: auto;
   padding-top: 1rem;
 }
-.cards a:global(.btn) {
-  align-self: start;
+.collection .cards a:global(.btn) {
+  min-height: 44px;
+  padding: 0 16px;
+  gap: 12px;
+  background: color-mix(in srgb, var(--green) 7%, var(--panel));
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 32%, var(--line));
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .collection .cards a:global(.btn):hover {
+    background: color-mix(in srgb, var(--green) 14%, var(--panel));
+    border-color: var(--green);
+  }
 }
