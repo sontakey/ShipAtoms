@@ -252,3 +252,23 @@ test("voice filters combine aliases without inferring chips for mixed families",
     "Restricted or custom",
   );
 });
+
+import { deviceProjects } from "../lib/physical-projects";
+test("Physical AI expands named devices with distinct catalog projects", () => {
+  const matches = deviceProjects();
+  assert.ok(matches.Microduck.some((x) => x.href.includes("microduck-replica")));
+  const stack = items.filter(
+    (x) => x.type.includes("project") && x.device.includes(device),
+  );
+  for (const item of stack)
+    assert.ok(matches.StackChan.some((x) => x.href === item.href), item.href);
+  for (const rows of Object.values(matches))
+    assert.equal(new Set(rows.map((x) => x.href)).size, rows.length);
+  for (const [name, fragment] of [
+    ["K-Bot", "deskbot"],
+    ["UMI", "dumirror"],
+    ["ODrive", "orcaslicer-mcp"],
+    ["Koch", "yokochen222"],
+  ])
+    assert.ok(!matches[name]?.some((x) => x.href.includes(fragment)));
+});

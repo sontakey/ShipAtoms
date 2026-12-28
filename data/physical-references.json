@@ -1,0 +1,118 @@
+{
+  "so-arm100": {
+    "path": "/physical/so101.webp",
+    "source": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/HEAD/media/SO101_Follower.webp"
+  },
+  "lekiwi": {
+    "path": "/physical/kiwi.webp",
+    "source": "https://raw.githubusercontent.com/SIGRobotics-UIUC/LeKiwi/HEAD/media/lekiwi_real.jpg"
+  },
+  "koch-v1-1": {
+    "path": "/physical/koch.webp",
+    "source": "https://raw.githubusercontent.com/jess-moss/koch-v1-1/HEAD/pictures/Follower_And_Leader_Arm.jpg"
+  },
+  "turtlebot3": {
+    "path": "/physical/tb.webp",
+    "source": "https://emanual.robotis.com/assets/images/platform/turtlebot3/overview/overview/turtlebot3_with_logo.png"
+  },
+  "stanfordquadruped": {
+    "path": "/physical/stan.webp",
+    "source": "https://github.com/stanfordroboticsclub/StanfordQuadruped/assets/1295426/96d09d2b-9d99-4a0b-b30b-6e317d7b286b"
+  },
+  "minipupper": {
+    "path": "/physical/mini.webp",
+    "source": "https://raw.githubusercontent.com/mangdangroboticsclub/minipupper/HEAD/docs/images/cover.jpg"
+  },
+  "opencat-quadruped-robot": {
+    "path": "/physical/cat.webp",
+    "source": "https://raw.githubusercontent.com/PetoiCamp/NonCodeFiles/master/gif/walk.gif"
+  },
+  "spot-mini-mini": {
+    "path": "/physical/spot.webp",
+    "source": "https://raw.githubusercontent.com/OpenQuadruped/spot_mini_mini/HEAD/spot_real/media/spot_hello.gif"
+  },
+  "robotis-op3": {
+    "path": "/physical/op3.webp",
+    "source": "https://raw.githubusercontent.com/ROBOTIS-GIT/emanual/master/assets/images/platform/op3/default_op3.jpg"
+  },
+  "aloha": {
+    "path": "/physical/rig.webp",
+    "source": "https://tonyzhaozh.github.io/aloha/resources/teleop_all.mp4"
+  },
+  "jetson": {
+    "path": "/physical/jetson.webp",
+    "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/autonomous-machines/embedded-systems/nano-super-developer-kit/jetson-orin-nano-super-developer-kit-bbm-iat-p.jpg"
+  },
+  "xlerobot": {
+    "path": "/physical/xle.webp",
+    "source": "https://github.com/user-attachments/assets/f9c454ee-2c46-42b4-a5d7-88834a1c95ab"
+  },
+  "berkeley-humanoid-lite": {
+    "path": "/physical/berkeley.webp",
+    "source": "https://lite.berkeley-humanoid.org/static/berkeley-humaonid-lite-cover.png"
+  },
+  "crazyflie-2-1": {
+    "path": "/physical/crazy.webp",
+    "source": "https://www.bitcraze.io/images/crazyflie2-1-plus/CF21_plus_585px.jpg"
+  },
+  "openarm": {
+    "path": "/physical/openarm.webp",
+    "source": "https://raw.githubusercontent.com/enactic/openarm/HEAD/website/assets/img/hardware/openarm_and_cell.png"
+  },
+  "kbot": {
+    "path": "/physical/kbot.webp",
+    "source": "https://raw.githubusercontent.com/kscalelabs/kbot/HEAD/assets/pics/e.webp"
+  },
+  "dummy-robot": {
+    "path": "/projects/peng-zhihui--dummy-robot.webp",
+    "source": "https://github.com/peng-zhihui/Dummy-Robot/raw/main/5.Docs/1.Images/dummy1.jpg"
+  },
+  "desk-robot": {
+    "path": "/card-media/cgro00--desk-robot.webp",
+    "source": "https://raw.githubusercontent.com/cgro00/desk-robot/7856b55e08e58a1dd959e05ed77231810ff04669/docs/rocky.jpg"
+  },
+  "microduck": {
+    "path": "/products/pollen-robotics-microduck.webp",
+    "source": "https://pollen-robotics.com/assets/microduck/squad.webp"
+  },
+  "reachy-mini": {
+    "path": "/products/pollen-robotics-reachy-mini.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0988/4640/9078/files/reachy-mini-wireless.png?v=1776692666"
+  },
+  "stackchan": {
+    "path": "/products/m5stack-stackchan.webp",
+    "source": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_04.webp"
+  },
+  "open-duck-mini": {
+    "path": "/products/open-duck-mini.webp",
+    "source": "https://github.com/user-attachments/assets/2a407765-70ad-48dd-8a5d-488f82503716"
+  },
+  "raspberry-pi-5": {
+    "path": "/products/raspberry-pi-5.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_SBC.jpg"
+  },
+  "esp32-s3-devkitc-1": {
+    "path": "/products/espressif-esp32-s3-devkitc-1-n8r8.webp",
+    "source": "https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/espressif_esp32s3_devkitc_1.jpg"
+  },
+  "xiao-esp32s3-sense": {
+    "path": "/products/seeed-studio-xiao-esp32s3-sense.webp",
+    "source": "https://github.com/adafruit/circuitpython-org/blob/c8c69d1df433ecf2c31f37a730aa578107bd3905/assets/images/boards/large/seeed_xiao_esp32s3_sense.jpg"
+  },
+  "diffbot": {
+    "path": "/physical/diffbot.webp",
+    "source": "https://raw.githubusercontent.com/ros-mobile-robots/ros-mobile-robots.github.io/main/docs/resources/diffbot/diffbot-front.png"
+  },
+  "vl53l1x-arduino": {
+    "path": "/physical/vl53l1x-arduino.webp",
+    "source": "https://a.pololu-files.com/picture/0J8677.600x480.jpg"
+  },
+  "adafruit-vl53l0x": {
+    "path": "/physical/adafruit-vl53l0x.webp",
+    "source": "https://cdn-shop.adafruit.com/970x728/3317-06.jpg"
+  },
+  "adafruit-pwm-servo-driver-library": {
+    "path": "/physical/adafruit-pwm-servo-driver-library.webp",
+    "source": "https://www.adafruit.com/images/480x360/815-05.jpg"
+  }
+}

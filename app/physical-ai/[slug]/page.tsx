@@ -1,3 +1,5 @@
+import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
+import { media, ResourceMedia } from "../Media";
 import lessons from "@/data/physical-lessons.json";
 import { Mark, stage } from "../Signals";
 import { base, pageInfo } from "@/lib";
@@ -101,14 +103,23 @@ export default async function Guide({ params }: Props) {
         }
         summary={intro}
         details={
-          <div className="pa-actions">
-            <a className="btn pa-primary" href="#experiment">
-              Try the experiment <span>→</span>
-            </a>
-            <small>
-              {x.type} · {x.difficulty}
-            </small>
-          </div>
+          <>
+            <div className="pa-actions">
+              <a className="btn pa-primary" href="#experiment">
+                Try the experiment <span>→</span>
+              </a>
+              <small>
+                {x.type} · {x.difficulty}
+              </small>
+            </div>
+            {media(slug, x.type).ref ? (
+              <div className="pa-loop">
+                <ResourceMedia {...x} />
+              </div>
+            ) : (
+              <RobotScene art={media(slug, x.type).art} />
+            )}
+          </>
         }
       >
         {x.name}
@@ -124,27 +135,6 @@ export default async function Guide({ params }: Props) {
       <DetailLayout
         aside={
           <Panel title="Reference">
-            {slug === "reachy-mini-conversation" || slug === "jetson-gpio" ? (
-              <figure>
-                <img
-                  className="pa-reference"
-                  src={
-                    slug === "jetson-gpio"
-                      ? "/products/nvidia-jetson-orin-nano-super-developer-kit.webp"
-                      : "/products/pollen-robotics-reachy-mini.webp"
-                  }
-                  alt={
-                    slug === "jetson-gpio"
-                      ? "Jetson Orin Nano Super development kit"
-                      : "Reachy Mini"
-                  }
-                />
-                <figcaption>
-                  Official hardware reference ·{" "}
-                  {slug === "jetson-gpio" ? "NVIDIA" : "Pollen Robotics"}
-                </figcaption>
-              </figure>
-            ) : null}
             <Specs
               rows={[
                 ["Setup", x.hardware.join(" · ")],
@@ -182,6 +172,15 @@ export default async function Guide({ params }: Props) {
           <Panel id="experiment" title="First experiment">
             <p>{x.exercise}</p>
             <p>{x.check}</p>
+            <Checklist
+              id={slug}
+              tasks={[
+                "Check the source revision and setup",
+                "Run the experiment with motion isolated",
+                "Record the result and the stop condition",
+              ]}
+            />
+            <KnowledgeCheck phase={stage(x.type)} />
             <blockquote>{prompt}</blockquote>
             <Copy label="Copy experiment prompt" value={prompt} />
           </Panel>
@@ -190,6 +189,30 @@ export default async function Guide({ params }: Props) {
       <SectionHeading>Continue building</SectionHeading>
       <CardGrid
         items={[
+          ...x.hardware
+            .slice(0, 2)
+            .map((tag) => ({
+              title: tag + " projects",
+              href: hub + "?hardware=" + encodeURIComponent(tag) + "#directory",
+            })),
+          ...entries
+            .filter(
+              (v) =>
+                [
+                  "mujoco",
+                  "lerobot",
+                  "solidcraft",
+                  "smolvla-base",
+                  "lekiwi",
+                ].includes(v.slug) &&
+                v.slug !== slug &&
+                !peers.includes(v),
+            )
+            .map((v) => ({
+              title: v.name,
+              href: v.href,
+              description: v.summary,
+            })),
           ...peers.map((v) => ({
             title: v.name,
             href: v.href,

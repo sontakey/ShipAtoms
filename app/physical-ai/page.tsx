@@ -3,7 +3,8 @@ import { hub, learn } from "@/lib/physical-ai";
 import entries from "@/data/physical-ai.json";
 import { Schema } from "@/components/Schema";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
-import { SignalLoop } from "./Signals";
+import { SignalLoop } from "@/components/RobotLab";
+import { deviceProjects } from "@/lib/physical-projects";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import Directory from "./Directory";
 export const metadata = pageInfo(hub);
@@ -28,7 +29,7 @@ export default function Hub() {
       <Breadcrumb>Physical AI</Breadcrumb>
       <PageHero
         art="abstract"
-        summary="Physical AI senses the world and acts on what it detects. With vibe manufacturing, you describe a robot in chat and use AI to design its board and printed body. Then you teach it to move."
+        summary="Physical AI senses the real world, makes decisions and acts. Learn to build these devices with vibe manufacturing, from a design in chat to a robot that moves."
         details={
           <>
             <div className="pa-actions">
@@ -83,7 +84,7 @@ export default function Hub() {
       <p className="pa-credit">
         Official hardware references from Pollen Robotics and M5Stack.
       </p>
-      <Directory />
+      <Directory catalog={deviceProjects()} />
     </>
   );
 }
