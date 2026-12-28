@@ -1,0 +1,81 @@
+#pcb-check h2 {
+  margin: 15px 0 24px;
+}
+.boardPair {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5%;
+  align-items: center;
+  margin-top: 20px;
+}
+.boardPrint {
+  background: radial-gradient(
+    ellipse at 52% 36%,
+    #296956,
+    #082e26 68%,
+    #041e18
+  );
+  padding: 4% 5% 6%;
+  border-radius: 26px;
+  text-align: center;
+}
+.boardPrint svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 11px 10px #00181166);
+}
+.boardPrint strong {
+  display: inline-block;
+  font: 500 14px var(--mono);
+  color: #ffc198;
+  padding-top: 14px;
+}
+.boardPrint strong[data-fixed="true"] {
+  color: #94ffbb;
+}
+.boardStudy h3 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  margin: 20px 0 12px;
+  line-height: 1.1;
+}
+.boardStudy p {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.boardStudy small {
+  display: block;
+  color: var(--dim);
+  font-size: 15px;
+  margin: 14px 0;
+}
+.boardStudy a {
+  color: var(--green);
+  font-weight: 600;
+}
+#pcb-check .seg {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .boardPair {
+    grid-template-columns: 100%;
+    gap: 18px;
+  }
+  .boardStudy p {
+    font-size: 16px;
+  }
+  #pcb-check .boardLab > .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 16px;
+  }
+  #pcb-check .seg button {
+    font-size: 13px;
+    padding: 8px 6px;
+    white-space: normal;
+  }
+  .boardStudy h3 {
+    margin-top: 14px;
+  }
+}

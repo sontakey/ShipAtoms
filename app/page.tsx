@@ -16,6 +16,7 @@ import { Schema } from "@/components/Schema";
 import { all, group, sitesList } from "@/lib/catalog";
 import { Cards } from "@/components/Cards";
 import { pageInfo } from "@/lib";
+import BoardLab from "@/components/BoardLab";
 import Pipeline from "@/components/Pipeline";
 import { pipeline } from "@/lib/resources";
 export const metadata = pageInfo("/");
@@ -90,6 +91,7 @@ export default function Home() {
           </a>
         </section>
         <Pipeline steps={pipeline} />
+        <BoardLab />
         <Subscribe source="content" />
         <section id="pillars" className="shelf">
           <ShelfHeading href="/directory" action="Directory">

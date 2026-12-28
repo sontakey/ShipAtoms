@@ -128,7 +128,7 @@ async function run(width, light = false) {
       await page.waitForTimeout(440);
       await shot(save("assembly"));
       await page.waitForTimeout(1450);
-      await page.locator(".step button").nth(1).click();
+      assert.equal(await page.locator("#pipeline button, #pipeline .hint").count(), 0);
       await page.waitForTimeout(960);
       await shot(save("pipeline"), "#pipeline");
       await shot(save("pillars"), "#pillars");

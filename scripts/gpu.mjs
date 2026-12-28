@@ -184,6 +184,14 @@ try {
         .locator("#pipeline")
         .evaluate((el) => el.scrollIntoView({ block: "center" }));
       const pipeline = page.locator(".process-view canvas");
+      assert.equal(await page.locator("#pipeline button, #pipeline .hint").count(), 0);
+      if (variant === "reduced" || variant === "canvas") {
+        await page.locator(".assemblyStill").first().waitFor();
+        assert.equal(await page.locator(".assemblyStill:visible").count(), 3);
+        results.push(row);
+        await page.close();
+        continue;
+      }
       await pipeline.waitFor();
       await page.waitForTimeout(300);
       row.offscreen = await sample(canvas, 200);
@@ -198,17 +206,12 @@ try {
       }
       if (variant === "auto") {
         await shots("bits");
-        for (const i of [1, 2]) {
-          await page.locator(".step button").nth(i).click();
-          if (i === 1) {
-            await page.waitForTimeout(310);
-            await shots("morph");
-          }
-          await page.waitForTimeout(1000);
-          await shots(i === 1 ? "gate" : "atoms");
-        }
-      } else await page.locator(".step button").nth(1).click();
-      await page.waitForTimeout(300);
+        await page.locator('[data-beat="1"]').waitFor();
+        await shots("gate");
+        await page.locator('[data-beat="2"]').waitFor();
+        await page.waitForTimeout(1400);
+        await shots("atoms");
+      }
       row.pipeline = await sample(
         pipeline,
         variant === "auto" || variant === "webgl" ? 2200 : 300,

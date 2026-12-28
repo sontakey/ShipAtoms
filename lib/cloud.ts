@@ -7,7 +7,7 @@ export interface Motion {
   drag: boolean;
   pitch: number;
   yaw: number;
-  step: number;
+
   draw: () => void;
 }
 
@@ -326,28 +326,25 @@ export async function mount(
       if (!still || age < 1) draw();
       return;
     }
-    step = still
-      ? s.step
-      : step +
-        Math.sign(s.step - step) * Math.min(Math.abs(s.step - step), dt / 330);
+    // Play once in under five seconds. Stop on the assembled object until
+    // the reader leaves the section. The complete lesson is always in the DOM.
+    elapsed = still ? 4950 : Math.min(4950, elapsed + dt);
+    const ramp = (t: number, d: number) =>
+      Math.min(1, Math.max(0, (elapsed - t) / d));
+    step =
+      0.76 * ramp(780, 1300) +
+      0.59 * ramp(2080, 1480) +
+      0.65 * ramp(3560, 1390);
     f.progress = step;
     f.phase = Math.min(step, 1);
-    f.spread = 1.63 - 1.3 * Math.max(0, step - 1);
-    f.scale = Math.min(
-      f.w / 10.25,
-      f.h /
-        (7.8 +
-          Math.max(0, f.spread - 1.2) * 1.85 +
-          Math.max(0, Math.abs(s.pitch) - 0.6) * 1.5),
-    );
-    if (f.w < 850) {
-      const extent =
-        (0.78 + f.spread) * Math.cos(f.pitch) +
-        4.66 * Math.abs(Math.sin(f.pitch));
-      f.scale = Math.min(f.scale, (f.h - 94) / (2 * extent));
-    }
+    f.yaw = -0.69 + 0.15 * Math.sin(step * 2.4);
+    // Leave room for the moving arch and both halves of the enclosure.
+    const wide = Math.min(1, ramp(1370, 600), 1 - ramp(4090, 860));
+    f.scale = Math.min(f.w / (9.15 + 1.7 * wide), f.h / (7.95 + 2.85 * wide));
+    const index = step < 0.71 ? "0" : step < 1.43 ? "1" : "2";
+    if (host.dataset.beat !== index) host.dataset.beat = index;
     driver.render(f, 1);
-    if (!still) draw();
+    if (!still && elapsed < 4950) draw();
   }
   function draw() {
     if (
@@ -364,10 +361,14 @@ export async function mount(
     last = 0;
     draw();
   }
-  const visibility = new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    resume();
-  });
+  const visibility = new IntersectionObserver(
+    ([e]) => {
+      visible = e.isIntersecting && (!pipeline || e.intersectionRatio >= 0.28);
+      if (pipeline && !e.isIntersecting) elapsed = 0;
+      resume();
+    },
+    { threshold: pipeline ? [0, 0.28] : [0] },
+  );
   const size = new ResizeObserver(() => {
     f.w = Math.max(1, host.clientWidth);
     f.h = Math.max(1, host.clientHeight);

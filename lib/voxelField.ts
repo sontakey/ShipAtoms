@@ -13,11 +13,14 @@ export function mount(canvas: HTMLCanvasElement, blocks: Block[]) {
     camera = new T.OrthographicCamera(-6, 6, 4, -4, 0.1, 100);
   camera.position.set(10, 10, 10);
   camera.lookAt(0, 0, 0);
-  const sun = new T.DirectionalLight(0xfff2db, 2.1);
-  sun.position.set(4, 9, 1);
-  scene.add(sun, new T.HemisphereLight(0xffffff, 0x90b6af, 1.75));
-  const geo = new RoundedBoxGeometry(1, 1, 1, 1, 0.105),
-    mat = new T.MeshLambertMaterial();
+  const sun = new T.DirectionalLight(0xffefdb, 2.05);
+  sun.position.set(-3, 9, 5);
+  const rim = new T.DirectionalLight(0xcaffef, 1.55);
+  rim.position.set(1, 4, -6);
+  scene.add(rim);
+  scene.add(sun, new T.HemisphereLight(0xffffff, 0xa8d4b9, 1.65));
+  const geo = new RoundedBoxGeometry(1, 1, 1, 2, 0.17),
+    mat = new T.MeshStandardMaterial({ roughness: 0.78, metalness: 0.025 });
   const mesh = new T.InstancedMesh(geo, mat, 1024);
   mesh.frustumCulled = false;
   scene.add(mesh);
@@ -55,7 +58,7 @@ export function mount(canvas: HTMLCanvasElement, blocks: Block[]) {
       const blend = (p: number, j: number) =>
         old && t < 1 ? p + ((old[j] as number) - p) * (1 - ease) : p;
       const center = ((a + b) / 2) * (aspect - 1);
-      const lift = still ? 0 : 0.037 * Math.sin(time * 0.0019 + a + b);
+      const lift = still ? 0 : 0.06 * Math.sin(time * 0.00165 + a + b);
       transform.position.set(
         blend(x, 0) + center,
         blend(y, 1) + lift,
@@ -64,7 +67,12 @@ export function mount(canvas: HTMLCanvasElement, blocks: Block[]) {
       transform.scale.setScalar(old ? blend(s, 3) : s * ease);
       transform.updateMatrix();
       mesh.setMatrixAt(i, transform.matrix);
-      mesh.setColorAt(i, color.set(tint).multiplyScalar(dark ? 0.84 : 1));
+      mesh.setColorAt(
+        i,
+        color
+          .set(tint)
+          .multiplyScalar((dark ? 0.73 : 1) * (y < -0.25 ? 0.72 : 1)),
+      );
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;

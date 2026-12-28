@@ -12,6 +12,7 @@ export function VoxelField({
   blocks: Block[];
   paused?: boolean;
 }) {
+  const [fallback, showFallback] = useState(false);
   const [aspect, setAspect] = useState(1);
   const ref = useRef<HTMLDivElement>(null);
   const latest = useRef(blocks),
@@ -22,7 +23,10 @@ export function VoxelField({
   }, [blocks]);
   useEffect(() => {
     const host = ref.current!;
-    if (!window.IntersectionObserver) return;
+    if (!window.IntersectionObserver) {
+      showFallback(true);
+      return;
+    }
     let visible = false,
       epoch = 0,
       dispose: (() => void) | undefined;
@@ -38,6 +42,7 @@ export function VoxelField({
           canvas.style.cssText =
             "position:absolute;inset:0;width:100%;height:100%;opacity:0";
           const lost = () => {
+            showFallback(true);
             host.dataset.ready = "";
             canvas.style.opacity = "0";
           };
@@ -55,10 +60,11 @@ export function VoxelField({
               host.dataset.ready = "";
             };
           } catch {
+            showFallback(true);
             canvas.remove();
           }
         })
-        .catch(() => {});
+        .catch(() => showFallback(true));
     }
     const resize = new ResizeObserver(([e]) => {
       const { width, height } = e.contentRect;
@@ -87,34 +93,36 @@ export function VoxelField({
       aria-hidden="true"
       style={{ position: "absolute", inset: 0 }}
     >
-      <svg
-        preserveAspectRatio="none"
-        viewBox="-6 -4 12 8"
-        width="100%"
-        height="100%"
-      >
-        {[...blocks]
-          .sort((a, b) => depth(a) - depth(b))
-          .map(([x, y, z, s, c, a = 0, b = 0], i) => (
-            <g
-              key={i}
-              transform={`translate(${(x - z) / Math.sqrt(2)} ${(a + b + (x + z - a - b - 2 * y) * aspect) / Math.sqrt(6)}) scale(${s} ${s * aspect})`}
-              fill={c}
-            >
-              <path d="M0 -.816 .707 -.408V.408L0 .816 -.707 .408V-.408Z" />
-              <path
-                fill="#123"
-                opacity=".24"
-                d="M0 0 .707 -.408V.408L0 .816Z"
-              />
-              <path
-                fill="white"
-                opacity=".24"
-                d="M0 0 -.707 -.408 0 -.816 .707 -.408Z"
-              />
-            </g>
-          ))}
-      </svg>
+      {fallback && (
+        <svg
+          preserveAspectRatio="none"
+          viewBox="-6 -4 12 8"
+          width="100%"
+          height="100%"
+        >
+          {[...blocks]
+            .sort((a, b) => depth(a) - depth(b))
+            .map(([x, y, z, s, c, a = 0, b = 0], i) => (
+              <g
+                key={i}
+                transform={`translate(${(x - z) / Math.sqrt(2)} ${(a + b + (x + z - a - b - 2 * y) * aspect) / Math.sqrt(6)}) scale(${s} ${s * aspect})`}
+                fill={c}
+              >
+                <path d="M0 -.816 .707 -.408V.408L0 .816 -.707 .408V-.408Z" />
+                <path
+                  fill="#123"
+                  opacity=".24"
+                  d="M0 0 .707 -.408V.408L0 .816Z"
+                />
+                <path
+                  fill="white"
+                  opacity=".24"
+                  d="M0 0 -.707 -.408 0 -.816 .707 -.408Z"
+                />
+              </g>
+            ))}
+        </svg>
+      )}
     </div>
   );
 }

@@ -471,6 +471,19 @@ export function assembly() {
     piece(2.45, 1.26, 0.21 + i * 0.31, 0.75, 0.07, 0.11, green);
   for (let i = -2; i <= 2; i++)
     piece(i * 0.38, 0.18, 2.5, 0.22, 0.26, 0.065, i === 0 ? peach : dark);
+  // Recessed seams, front vents and a two-tone switch give the final
+  // abstract enclosure a readable scale without modelling a named product.
+  for (const sign of [-1, 1]) {
+    for (let j = -3; j <= 3; j++)
+      piece(sign * 3.445, 0.16, j * 0.39, 0.035, 0.32, 0.17, dark, 0.012);
+    piece(0, 0.615, sign * 2.497, 6.24, 0.05, 0.025, 0x498074, 0.01);
+    for (const x of [-2.9, 2.9]) {
+      piece(x, -1.12, sign * 1.8, 0.56, 0.22, 0.58, dark, 0.08);
+      piece(x, 1.257, sign * 1.98, 0.18, 0.035, 0.18, 0x86a99b, 0.016);
+    }
+  }
+  piece(2.45, 1.498, -0.92, 0.33, 0.04, 0.105, ivory);
+  piece(-0.44, 1.233, 0, 4.54, 0.09, 3.28, 0x79ad9d, 0.12);
   const geo = new T.BufferGeometry();
   geo.setIndex(indices);
   for (const [key, data, size] of [
@@ -501,11 +514,11 @@ export function assembly() {
     smoothstep(1.26, 1.44, progress).oneMinus(),
   );
   const fit = smoothstep(1.32, 1.97, progress);
-  const close = smoothstep(1.27, 1.59, progress);
+  const close = smoothstep(1.42, 1.67, progress);
   const shell = pivot.w.equal(1),
     arch = pivot.w.equal(2);
   const shift = shell.select(
-    vec3(0, fit.oneMinus().mul(pivot.y.lessThan(0).select(-2.35, 2.35)), 0),
+    vec3(0, fit.oneMinus().mul(pivot.y.lessThan(0).select(-1.62, 1.62)), 0),
     vec3(scan.mul(7.1).sub(3.55), 0, 0),
   );
   const target = pivot.xyz
@@ -525,10 +538,18 @@ export function assembly() {
   const lit = finish
     .mul(assemble)
     .add(attribute("bitColor", "vec3").mul(assemble.oneMinus()))
-    .mul(key.mul(0.53).add(0.53))
+    .mul(key.mul(0.5).add(0.56))
+    .mul(smoothstep(-1.2, 1.2, pivot.y).mul(0.14).add(0.88))
+    .add(
+      normalView
+        .dot(vec3(0.36, 0.52, 0.77))
+        .max(0)
+        .pow(20)
+        .mul(0.155),
+    )
     .add(normalView.z.oneMinus().pow(4).mul(0.095));
   mat.colorNode = lit
-    .mul(night.mul(-0.19).add(1))
+    .mul(night.mul(-0.13).add(1))
     .add(vec3(0.01, 0.085, 0.032).mul(night));
   const mesh = new T.Mesh(geo, mat);
   mesh.frustumCulled = false;
@@ -540,7 +561,7 @@ export function assembly() {
       const built = Math.min(1, progress.value / 0.84);
       const scanAngle = Math.max(0, 1 - Math.abs(progress.value - 1) * 1.5);
       mesh.rotation.set(
-        f.pitch - 0.37 + 0.53 * built,
+        f.pitch - 0.37 + 0.56 * built,
         f.yaw + 0.35 - 0.48 * scanAngle,
         0,
         "XYZ",
