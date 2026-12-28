@@ -44,6 +44,7 @@ const switzer = localFont({
   adjustFontFallback: false,
   preload: true,
 });
+import { RouteArrival } from "@/components/RouteArrival";
 import Navigation from "@/components/Navigation";
 import { Events } from "@/components/Events";
 import Footer from "@/components/Footer";
@@ -115,6 +116,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body className={switzer.className + " " + plex.variable}>
         <Navigation />
         <Events />
+        <RouteArrival />
         <main id="main-content" tabIndex={-1}>{children}<div className="wrap nl-tail"><Subscribe source="content" /></div></main>
         <Footer />
       </body>

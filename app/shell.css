@@ -192,3 +192,13 @@ main .page-hero .hero-product {
     text-wrap: pretty;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  #main-content.route-arrival > :not(.nl-tail, script, style, link) {
+    animation: route-arrival 165ms ease-out;
+  }
+}
+@keyframes route-arrival {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
 import { VoxelField, type Block } from "@/components/VoxelField";
 import { FilterSelect, facetCounts } from "@/components/Filters";
@@ -368,7 +369,9 @@ export default function Atlas({
           <div aria-live="polite" className="atlasPath">
             <small>Selected project</small>
             <h3>
-              <a href={active}>{focused.name}</a>
+              <Link prefetch={false} href={active}>
+                {focused.name}
+              </Link>
             </h3>
             <p>{focused.summary}</p>
             <a href={roots.find((n) => focused.topic.includes(n.id))!.href}>
@@ -394,7 +397,9 @@ export default function Atlas({
           <ul>
             {middle.map((n) => (
               <li key={n.kind + n.id}>
-                <a href={n.href}>{n.name}</a>
+                <Link prefetch={false} href={n.href}>
+                  {n.name}
+                </Link>
                 <button
                   aria-pressed={active === n.id}
                   onClick={() => pick(n.id)}

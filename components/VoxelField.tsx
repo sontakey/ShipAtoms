@@ -1,6 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
 export type Block = [number, number, number, number, string, number?, number?];
+// Quantize coplanar blocks to preserve their order across JS engines.
+function depth(b: Block) {
+  return Math.round((b[0] + b[1] + b[2]) * 1e6);
+}
 export function VoxelField({
   blocks,
   paused = false,
@@ -83,7 +87,7 @@ export function VoxelField({
         height="100%"
       >
         {[...blocks]
-          .sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2])
+          .sort((a, b) => depth(a) - depth(b))
           .map(([x, y, z, s, c], i) => (
             <g
               key={i}
