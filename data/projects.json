@@ -9639,5 +9639,24 @@
   ],
   "pushed": "",
   "robotArt": "pollen-robotics-reachy-mini"
+ },
+ {
+  "repo": "mfranzon/print3d",
+  "slug": "mfranzon--print3d",
+  "name": "print3d",
+  "url": "https://github.com/mfranzon/print3d",
+  "stars": 684,
+  "license": "MIT",
+  "pushed": "2026-12-27",
+  "category": "Slicers & toolpaths",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "summary": "Hermes Agent plugin that checks Blender geometry and slices a design into a 3MF project for review.",
+  "groups": [
+   "Additive",
+   "MCP"
+  ],
+  "pillar": "Slicers & toolpaths"
  }
 ]

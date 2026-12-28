@@ -3826,5 +3826,76 @@
     "links": {
       "docs": "https://huggingface.co/docs/lerobot"
     }
+  },
+  "mfranzon--print3d": {
+    "tagline": "Start with an idea, an object photo or a shop listing. Marco Franzon’s print3d turns it into a sliced 3MF project you can inspect in your slicer.",
+    "overview": [
+      "Suppose you want a clip that fits over a shelf. A photo can show the shape of the lip. Measure its thickness and give the agent that dimension so you can check the opening against something real.",
+      "The Hermes Agent plugin pairs a skill with a Model Context Protocol (MCP) server. The agent writes a Blender script, and print3d runs the script and tests the result against the chosen printer. Claude Code, Codex, Cursor and Gemini CLI can also use the tools."
+    ],
+    "features": [
+      {
+        "title": "Mesh and bed checks",
+        "detail": "The plugin checks for non-manifold edges, thin sections and parts that exceed the build area. With supports off, it flags overhangs steeper than 45 degrees."
+      },
+      {
+        "title": "Shape and fit",
+        "detail": "Photo likeness checks compare the design with the reference. For assemblies, fit checks examine how the parts go together."
+      },
+      {
+        "title": "Slicing estimates",
+        "detail": "Review estimated print time and filament use before committing to a design."
+      }
+    ],
+    "howItWorks": [
+      "The agent translates your description and dimensions into Python that Blender runs to create the mesh.",
+      "print3d checks the geometry and invokes the slicer for your printer. It returns suggested fixes to the agent so the script can be revised and checked again.",
+      "Once checks pass, open the returned .3mf in the slicer. Inspect the layer preview, especially where thin walls or unsupported spans first appear."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Bambu Studio with Bambu Lab X2D (default, two nozzles), P2S, X1 Carbon or A1",
+        "ElegooSlicer with Elegoo Centauri Carbon or Centauri Carbon 2",
+        "PrusaSlicer 3.0 or later with Prusa CORE One, One+, One+ (Gen2), MK4S, MINI or MINI+"
+      ],
+      "prerequisites": [
+        "Blender 4.2 or later and uv",
+        "The matching slicer for your printer and a 0.4 mm nozzle"
+      ],
+      "notes": "Hermes refuses installation if Blender 4.2 or later is missing. PrusaSlicer 2.x is unsupported."
+    },
+    "setupAndUsage": [
+      "Install Blender, uv and the matching slicer. Follow the README for your client to install the Hermes plugin or configure the MCP server and skill.",
+      "Select your printer before generating the part. Include critical dimensions and identify surfaces that must fit together.",
+      "Review the generated Python before allowing execution. Compare the finished dimensions and sliced layers with your measurements."
+    ],
+    "useCases": [
+      "Turn a photo of a broken clip into a replacement design and check its opening against the measured shelf edge.",
+      "Compare filament and time estimates for two wall thicknesses.",
+      "Check the fit of a lid and base before printing either part."
+    ],
+    "alternatives": "SolidCraft (solidcraft-cli) is an optional engine for parametric parts and assemblies defined by boundary surfaces (B-rep). Experimental Sculta 0.5.1 handles a single part and can silently return the wrong size.",
+    "limitations": [
+      "The server is marked untrusted. Blender runs model scripts with your user permissions outside the Hermes terminal sandbox. Only run code you trust.",
+      "A likeness check cannot establish physical scale. Verify critical dimensions independently.",
+      "print3d makes no network calls itself. Its 3D view loads three.js from a content delivery network."
+    ],
+    "faqs": [
+      {
+        "q": "Does print3d start the print?",
+        "a": "No. It has no connection to the printer. You decide what to send after reviewing the 3MF in your slicer."
+      },
+      {
+        "q": "Is this ThinkArtWork’s Print3D?",
+        "a": "No. Marco Franzon’s Hermes plugin is a separate project. ThinkArtWork maintains its own MCP service."
+      },
+      {
+        "q": "Can I use OrcaSlicer?",
+        "a": "Version 0.2.0 lists Bambu Studio, ElegooSlicer and PrusaSlicer 3.0 or later. OrcaSlicer is a related slicer outside that list."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/mfranzon/print3d#readme"
+    }
   }
 }

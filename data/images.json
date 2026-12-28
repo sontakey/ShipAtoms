@@ -1438,5 +1438,9 @@
   "yeq6x--stackchan-strider": {
     "kind": "README",
     "url": "https://github.com/Yeq6X/stackchan-strider/raw/d434dcb0acd8c33072bb4bd9cef2b98621ebd26f/docs/walk.gif"
+  },
+  "mfranzon--print3d": {
+    "kind": "OpenGraph",
+    "url": "https://opengraph.githubassets.com/a61937bca23bbf83f00ed5faf94e4d761fcb7678/mfranzon/print3d"
   }
 }

@@ -14898,5 +14898,46 @@
     "limited": "",
     "video": null,
     "license": "MIT"
+  },
+  "mfranzon--print3d": {
+    "features": {
+      "Mechanics": [
+        "parametric"
+      ],
+      "Integration": [
+        "MCP server"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "mfranzon",
+    "org": false,
+    "repo": "mfranzon/print3d",
+    "sha": "a61937bca23bbf83f00ed5faf94e4d761fcb7678",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Blender",
+      "Bambu Studio",
+      "PrusaSlicer",
+      "Python",
+      "MCP"
+    ],
+    "files": {
+      "Python package": "pyproject.toml",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "docs",
+      "examples",
+      "scripts",
+      "skills",
+      "src",
+      "tests"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
   }
 }

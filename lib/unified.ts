@@ -98,10 +98,21 @@ function make(
   return { href, name, summary, date, score, terms, image, ...f };
 }
 const rows: Item[] = [
-  { ...make("software","pcb-tools",pcbHub.name,pcbHub.summary,["PCB","EDA","Tools"],"2026-12-27",0,[]), href:pcbHub.href },
-  ...pcbProfiles.map(t => make("software",t.slug,t.name,t.summary,
-    ["PCB","EDA",t.category,...(t.delivery.includes("MCP") ? ["MCP"] : [])],
-    "2026-12-27",0,[],[...t.formats,...t.delivery,t.source,t.filePrivacy,t.repoUrl || ""],[],[],t.license === "Unknown" ? [] : [t.license])),
+  {
+    ...make("software", "pcb-tools", pcbHub.name, pcbHub.summary,
+      ["PCB", "EDA", "Tools"], "2026-12-27", 0, []),
+    href: pcbHub.href,
+  },
+  ...pcbProfiles.map((t) =>
+    make(
+      "software", t.slug, t.name, t.summary,
+      ["PCB", "EDA", t.category, ...(t.delivery.includes("MCP") ? ["MCP"] : [])],
+      "2026-12-27", 0, [],
+      [...t.formats, ...t.delivery, t.source, t.filePrivacy, t.repoUrl || ""],
+      [], [], t.license === "Unknown" ? [] : [t.license],
+    ),
+  ),
+  make("software","solidcraft","SolidCraft","Design a parametric enclosure, adjust its dimensions and export it for CAD or 3D printing.",["CAD","3D Printing","Tools","MCP"],"2026-12-27",23226,[],["Tangency Labs Rust STEP 3MF solidcraft-cli"],[],[],["MIT","Apache-2.0"]),
   make("software","pcbx","PCBX","View and convert current and legacy PCB layouts and schematics in your browser.",["PCB","EDA","Tools","MCP"],"2026-12-27",0,[],["KiCad Altium Gerber EAGLE OrCAD Protel P-CAD converter"]),
   make("software","esphub","EspHub","Build and roll back ESP32 firmware over the air with an MCP server.",["ESP32","Tools","MCP"],"2026-12-27",0,[],[],["Espressif"],["ESP32"]),
   ...products.map((b) =>
@@ -226,12 +237,29 @@ for (const topic of ["kicad","robotics"]) {
   for (const a of peers) for (const b of peers) connect(a.href,b.href);
 }
 for (const peer of [
+  "/projects/build123d--build123d",
+  "/projects/cadquery--cadquery",
+  "/projects/openscad--openscad",
+  "/projects/kittycad--modeling-app",
+  "/projects/pzfreo--build123d-mcp",
+  "/projects/thinkartwork--print3d",
+  "/projects/mfranzon--print3d",
+]) connect("/software/solidcraft", peer);
+for (const peer of [
   "/projects/wavenumber-eng--altium_monkey",
   "/projects/wavenumber-eng--kicad_monkey",
   "/software/kicad--kicad-source-mirror",
   "/projects/mixelpixx--kicad-mcp-server",
   "/blog/kicad-mcp",
 ]) connect("/software/pcbx", peer);
+for (const peer of [
+  "thinkartwork--print3d",
+  "ahujasid--mcp-for-blender",
+  "bambulab--bambustudio",
+  "prusa3d--prusaslicer",
+  "orcaslicer--orcaslicer",
+  "dmontgomery40--bambu-printer-mcp",
+]) connect("/projects/mfranzon--print3d", "/projects/" + peer);
 connect("/software/esphub","/software/espressif--esp-idf");
 for (const x of items)
   for (const d of x.device) connect(x.href, "/products/" + d);
