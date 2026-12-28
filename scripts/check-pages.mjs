@@ -86,7 +86,7 @@ for (const file of ["llms.txt", "llms-full.txt"]) {
   assert.ok(!missing.length, file + " missing " + missing.length + " pages including " + missing[0]);
 }
 const media = JSON.parse(readFileSync("data/card-media.json", "utf8"));
-for (const group of [media.projects, media.logos, media.daily]) {
+for (const group of [media.projects, media.logos, media.daily, media.external ?? {}]) {
   for (const [key, source] of Object.entries(group)) {
     assert.match(source, /^https:\/\//);
     assert(existsSync("public/card-media/" + key + ".webp"), key);
@@ -94,7 +94,8 @@ for (const group of [media.projects, media.logos, media.daily]) {
 }
 for (const slug of Object.values(media.devices))
   assert(existsSync("public/products/" + slug + ".webp"), slug);
-for (const slug of media.repositoryPreviews)
+const previews = new Set([...media.repositoryPreviews, ...(media.githubCards ?? [])]);
+for (const slug of previews)
   assert(existsSync("public/projects/" + slug + ".webp"), slug);
 const seen = { title: new Map(), description: new Map(), h1: new Map() };
 const problems = [];
@@ -130,6 +131,8 @@ function checkSeo(path, html) {
     seen[key].set(normalized, path);
   }
 }
+for(const file of Object.values(media.links ?? {})) assert(existsSync("public"+file),file);
+const known = slug => media.projects[slug] || media.devices[slug] || media.logos[slug.split("--")[0]] || previews.has(slug);
 const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
@@ -154,6 +157,14 @@ for (const path of paths) {
       );
     }
   }
+  for (const [,body] of html.matchAll(/<article[^>]*>([\s\S]*?)<\/article>/g)) {
+    const spot = body.match(/class="spotName" href="\/projects\/([^"]+)"/)?.[1];
+    const trend = path === "/trends" && body.includes('class="trend-mark"') && body.match(/<h3><a href="([^"]+)"/)?.[1];
+    const slug = trend && trend.match(/^https:\/\/github.com\/([^/]+\/[^/]+)$/)?.[1]?.toLowerCase().replace("/","--");
+    if ((spot && known(spot)) || (trend && (media.links?.[trend] || (slug && known(slug)) || body.includes(">HW</small>")))) {
+      assert.match(body, /class="project-thumb"><img[^>]+src="\/(card-media|products|projects|platform-photos)\//,path+" missing thumbnail "+(spot || trend));
+    }
+  }
   for (const [, attrs, body] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
     if (
       !/class="[^"]*\b(resource-link|bc-link|uCard|card|plan-board)\b/.test(
@@ -162,13 +173,11 @@ for (const path of paths) {
     )
       continue;
     const project = attrs.match(
-      /href="\/(?:projects|software)\/([^"#?]+)"/,
+      /href="\/(?:projects|software|discoveries)\/([^"#?]+)"/,
     )?.[1];
     if (
       project &&
-      (media.projects[project] ||
-        media.devices[project] ||
-        media.logos[project.split("--")[0]])
+      known(project)
     ) {
       assert.match(
         body,
@@ -176,7 +185,7 @@ for (const path of paths) {
         path + " missing known project media " + project,
       );
     }
-    if (project && /<img[^>]*src="\/products\//.test(body))
+    if (project && !attrs.includes("/discoveries/") && /<img[^>]*src="\/products\//.test(body))
       assert.match(
         body,
         /Compatible hardware/,

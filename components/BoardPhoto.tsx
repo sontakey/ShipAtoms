@@ -16,7 +16,16 @@ export function BoardPhoto({ name }: { name: string }) {
           alt={image.alt}
         />
         <figcaption>
-          <a href={image.sourceUrl}>{image.author}</a> · {image.license}
+          {image.license === "Reuse terms unspecified" ? (
+            <details>
+              <summary>Photo credit</summary>
+              <a href={image.sourceUrl}>{image.author}</a> · {image.license}
+            </details>
+          ) : (
+            <>
+              <a href={image.sourceUrl}>{image.author}</a> · {image.license}
+            </>
+          )}
         </figcaption>
       </figure>
     );

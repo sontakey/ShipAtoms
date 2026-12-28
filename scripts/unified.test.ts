@@ -1,3 +1,5 @@
+import { cardMedia } from "../lib/cardMedia";
+import trends from "../data/trends.json";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { items, related } from "../lib/unified";
@@ -289,4 +291,22 @@ test("Physical AI expands named devices with distinct catalog projects", () => {
     ["Koch", "yokochen222"],
   ])
     assert.ok(!matches[name]?.some((x) => x.href.includes(fragment)));
+});
+
+test("Every curated trend uses local media and named catalog cards reuse it", () => {
+  for (const { url } of trends.items) {
+    const image = cardMedia(url);
+    assert.ok(image && existsSync("public" + image), url);
+  }
+  for (const slug of [
+    "ruvnet--ruview", "huggingface--lerobot", "wled--wled",
+    "xinnan-tech--xiaozhi-esp32-server", "freecad--freecad",
+    "wrong-nebula--sculta", "genesis-embodied-ai--genesis-world",
+    "micropython--micropython", "espressif--esp-idf",
+  ]) {
+    const row = items.find(x => x.href.endsWith("/" + slug));
+    assert.ok(row?.image, slug);
+    assert.equal(row.image, cardMedia(row.href));
+    assert.equal(row.image, cardMedia("https://github.com/" + slug.replace("--", "/")));
+  }
 });

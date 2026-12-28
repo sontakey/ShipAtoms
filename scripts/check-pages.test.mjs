@@ -19,11 +19,13 @@ for (const adapter of [false, true]) {
         JSON.stringify({
           projects: {},
           logos: {},
+          repositoryPreviews: ["example--demo"],
           devices: {},
           daily: {},
-          repositoryPreviews: [],
         }),
       );
+      mkdirSync(join(cwd, "public/projects"), { recursive: true });
+      writeFileSync(join(cwd, "public/projects/example--demo.webp"), "fixture");
       function emit(file, text) {
         const kind = file.endsWith(".html") ? "APP_PAGE" : "APP_ROUTE";
         const dir = adapter ? `route-cache/${kind}/hash/$` : "app";
@@ -61,11 +63,20 @@ for (const adapter of [false, true]) {
       emit("llms-full.txt.body", "### " + link);
       assert.match(run().stderr, /Missing prerender.*tools\.html/);
       const validHtml =
-        '<title>Tools | ShipAtoms</title>' +
+        "<title>Tools | ShipAtoms</title>" +
         '<meta name="description" content="Explore hardware tools for designing and testing circuit boards.">' +
         '<meta property="og:url" content="https://shipatoms.com/tools">' +
-        ["og:title", "og:description", "og:image", "twitter:card", "twitter:title", "twitter:description", "twitter:image"]
-          .map(key => `<meta name="${key}" content="test">`).join("") +
+        [
+          "og:title",
+          "og:description",
+          "og:image",
+          "twitter:card",
+          "twitter:title",
+          "twitter:description",
+          "twitter:image",
+        ]
+          .map((key) => `<meta name="${key}" content="test">`)
+          .join("") +
         '<link rel="canonical" href="https://shipatoms.com/tools"><h1 class="page-hero">Tools</h1>';
       emit("tools.html", validHtml.replace("twitter:image", "missing"));
       assert.match(run().stderr, /missing twitter:image/);
@@ -82,6 +93,11 @@ for (const adapter of [false, true]) {
         '<a class="resource-link" href="/products/example">Example</a><h1>Tools</h1>',
       );
       assert.match(run().stderr, /missing card photo/);
+      emit(
+        "tools.html",
+        '<article><a class="spotName" href="/projects/example--demo">Demo</a></article><h1>Tools</h1>',
+      );
+      assert.match(run().stderr, /missing thumbnail/);
       routes["/extra"] = { routeType: "page" };
       manifest();
       assert.match(run().stderr, /extra needs sitemap coverage/);

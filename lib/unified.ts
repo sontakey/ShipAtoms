@@ -102,7 +102,7 @@ function make(
       ...Object.values(f).flat(),
     ].join(" "),
   );
-  return { href, name, summary, date, score, terms, image, ...f };
+  return { href, name, summary, date, score, terms, image: image || cardMedia(href) || "", ...f };
 }
 function physicalType(x: (typeof guides)[number]): keyof typeof types {
   if (["crazyflie-2-1", "feetech-sts3215"].includes(x.slug)) return "hardware";
@@ -260,6 +260,7 @@ for (const d of discoveries) {
       ...make("project", d.repo, d.name, d.summary, d.topics, d.date!, d.stars!,
         d.devices!, [d.repo], [], d.chips!, [d.license!]),
       href: d.href,
+      image: cardMedia(d.href) || "",
     };
     rows.push(row);
   }

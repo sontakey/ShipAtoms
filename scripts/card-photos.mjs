@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 
 export async function checkPhotos(page) {
+  // Keep the newsletter dialog from covering the card under test.
+  await page.addInitScript(() =>
+    localStorage.setItem("sa-dismiss", String(Date.now() + 3600000)),
+  );
   const platforms = [
     "waveshare",
     "raspberry-pi",
@@ -11,6 +15,22 @@ export async function checkPhotos(page) {
     "lilygo",
   ];
   const routes = [
+    ...["/", "/directory/board", "/esp32-projects/wearables-health"].map(
+      (path) => [path, ".rotationGrid article", 1],
+    ),
+    ["/trends", ".hub .entry:not(#signals .entry)", 30],
+    ...[
+      "freecad--freecad",
+      "wrong-nebula--sculta",
+      "genesis-embodied-ai--genesis-world",
+      "wled--wled",
+      "micropython--micropython",
+      "espressif--esp-idf",
+    ].map((slug) => [
+      "/catalog?q=" + slug.split("--")[1],
+      '.uCard[href$="/' + slug + '"]',
+      1,
+    ]),
     ["/", 'a[href^="/platforms/"]:has(h3)', platforms.length],
     ["/platforms", '.pf-grid a[href^="/platforms/"]', platforms.length],
     ...platforms.map((id) => [
@@ -50,10 +70,11 @@ export async function checkPhotos(page) {
         assert(
           await img.evaluate(async (el) => {
             await el.decode();
+            await new Promise((resolve) => requestAnimationFrame(resolve));
             const r = el.getBoundingClientRect();
             const c = el
               .closest(
-                "article.pf-device, #directory article, .pa-grid article, a",
+                "article.pf-device, #directory article, .pa-grid article, .rotationGrid article, article.entry, a",
               )
               .getBoundingClientRect();
             return (
@@ -69,7 +90,7 @@ export async function checkPhotos(page) {
               r.bottom <= c.bottom &&
               el
                 .closest(
-                  "article.pf-device, #directory article, .pa-grid article, a",
+                  "article.pf-device, #directory article, .pa-grid article, .rotationGrid article, article.entry, a",
                 )
                 .contains(
                   document.elementFromPoint(

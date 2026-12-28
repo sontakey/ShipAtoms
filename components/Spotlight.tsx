@@ -1,3 +1,4 @@
+import { foreground } from "@/lib/sceneFor";
 import signals from "@/data/trend-signals.json";
 import type { Card } from "@/lib/catalog";
 import { Rotation } from "./Rotation";
@@ -12,6 +13,7 @@ export function Spotlight({ items }: { items: Card[] }) {
         ...s,
         name: c.name,
         href: c.href,
+        photo: foreground(c.img),
         mentions: signals.community
           .filter((m) => m.repos.some((r) => r === s.repo))
           .slice(0, 2),

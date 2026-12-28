@@ -1,3 +1,4 @@
+import { ProjectThumb } from "@/components/ProjectThumb";
 import type { ReactNode } from "react";
 
 export function TrendRow({
@@ -15,7 +16,10 @@ export function TrendRow({
 }) {
   return (
     <article className="entry">
-      <small>{rank}</small>
+      <div className="trend-mark">
+        <ProjectThumb href={href} />
+        <small>{rank}</small>
+      </div>
       <div>
         <h3>
           <a href={href}>{title}</a>

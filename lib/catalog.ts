@@ -63,6 +63,8 @@ const projectBoards: Record<string, string> = {
 export function projectCard(p: (typeof projects)[number]): Card {
   const members = platformsFor(p);
   const illustrated = members.some((x) => x.name === p.category);
+  const media = cardMedia("/projects/" + p.slug);
+  const hasPreview = !illustrated && p.category !== "AI Voice Assistants" && visual[p.slug]?.kind !== "fallback";
   const board = p.robotArt || projectBoards[p.slug];
   const facets = [
     ...members.map((x) => x.name),
@@ -82,9 +84,9 @@ export function projectCard(p: (typeof projects)[number]): Card {
     href: "/projects/" + p.slug,
     img: board
       ? `/products/${board}.webp`
-      : illustrated || p.category === "AI Voice Assistants" || visual[p.slug]?.kind === "fallback"
-        ? cardMedia("/projects/"+p.slug) || `/scenes/${scenes["featured-projects"]}-960.webp`
-        : `/projects/${p.slug}.webp`,
+      : media || (hasPreview
+        ? `/projects/${p.slug}.webp`
+        : `/scenes/${scenes["featured-projects"]}-960.webp`),
     summary: p.summary,
     facets,
     platforms: members.length ? members.map((x) => x.name) : undefined,
