@@ -89,7 +89,6 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
       <button
         type="button"
         className={s.media}
-        data-play-position={d.playPosition}
         ref={trigger}
         onClick={play}
         aria-label={"Play " + d.title}
@@ -137,7 +136,8 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
       </div>
       <div className={s.credit}>
         <a href={d.creatorUrl} target="_blank" rel="noopener noreferrer">
-          {d.creatorName} · @{d.creatorHandle}
+          {d.creatorName}
+          <span className={s.handle}>@{d.creatorHandle}</span>
         </a>
         <Watch demo={d} />
       </div>

@@ -82,7 +82,7 @@
   z-index: 1;
 }
 .play {
-  width: 48px;
+  width: 40px;
   color: #14372a;
   background: #f0fff4eb;
   border: 1px solid white;
@@ -261,7 +261,26 @@
     padding-inline: clamp(18px, 3cqw, 40px);
   }
 }
-.media[data-play-position="corner"] .play {
-  bottom: 12px;
-  left: 12px;
+.card .credit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.handle {
+  display: block;
+  margin-top: 2px;
+  color: var(--dim);
+  font-weight: 500;
+}
+@container (max-width: 300px) {
+  .card .credit {
+    padding-inline: 10px;
+    font-size: 0.79rem;
+  }
+  .copy {
+    padding-inline: 12px;
+  }
+  .card .copy p {
+    font-size: 0.875rem;
+  }
 }

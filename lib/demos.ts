@@ -4,13 +4,12 @@ import collections from "@/data/ai-categories.json";
 
 type DemoRecord = Omit<
   (typeof raw)[number],
-  "projects" | "categories" | "platforms" | "detail" | "playPosition"
+  "projects" | "categories" | "platforms" | "detail"
 > & {
   projects: string[];
   categories: string[];
   platforms: string[];
   detail?: string;
-  playPosition?: string;
 };
 export type Demo = DemoRecord & {
   resources: { href: string; name: string }[];
