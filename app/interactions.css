@@ -119,12 +119,11 @@ main .copy-action[data-done="true"] svg {
   dialog[open]::backdrop {
     animation: veil-in 155ms ease-out;
   }
-  dialog[open]:not(.browse-sheet) {
+  dialog[open]:not(.browse-sheet, .nl-dialog) {
     animation: dialog-in 180ms ease-out;
   }
   @keyframes dialog-in {
     from {
-      opacity: 0;
       translate: 0 5px;
     }
   }
