@@ -17510,8 +17510,8 @@ enactic--openarm.webp | enactic/openarm | Repository image
 https://raw.githubusercontent.com/enactic/openarm/205dbebd9533a78020a8144d57490ccab85a3d91/website/assets/img/hardware/openarm_and_cell.png
 Repository license: https://github.com/enactic/openarm/blob/205dbebd9533a78020a8144d57490ccab85a3d91/LICENSE
 
-bitcraze--crazyflie-firmware.webp | bitcraze/crazyflie-firmware | Repository image
-https://raw.githubusercontent.com/bitcraze/crazyflie-firmware/570b31b99b279892078309bc63ea3d5ecb11fd63/docs/images/rpm-board.jpg
+bitcraze--crazyflie-firmware.webp | bitcraze/crazyflie-firmware | Official project photo
+https://www.bitcraze.io/images/crazyflie2-1-plus/CF21_plus_585px.jpg
 Repository license: https://github.com/bitcraze/crazyflie-firmware/blob/570b31b99b279892078309bc63ea3d5ecb11fd63/LICENSE.txt
 
 kittycad--modeling-app.webp | KittyCAD/modeling-app | Repository mark
@@ -17554,8 +17554,8 @@ adafruit--adafruit_mpu6050.webp | adafruit/Adafruit_MPU6050 | Repository image
 https://raw.githubusercontent.com/adafruit/Adafruit_MPU6050/502a7caccda630a151dfb03ecbdd4b8452809ef7/assets/board.jpg
 Repository license: https://github.com/adafruit/Adafruit_MPU6050/blob/502a7caccda630a151dfb03ecbdd4b8452809ef7/license.txt
 
-opentac--opentac.webp | opentac/opentac | Repository image
-https://raw.githubusercontent.com/opentac/opentac/19459bd15d2fba60bbb7c65d4b4847f790d00e3b/opentac/cad/web/example-thumbnails/robotiq_2f85_pad.png
+opentac--opentac.webp | opentac/opentac | Official project photo
+https://opentac.github.io/assets/photos/skins.jpg
 Repository license: https://github.com/opentac/opentac/blob/19459bd15d2fba60bbb7c65d4b4847f790d00e3b/LICENSE
 
 adafruit--adafruit_lis3dh.webp | adafruit/Adafruit_LIS3DH | Repository image
@@ -17765,29 +17765,6 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-opentac--opentac
-MIT License
-
-Copyright (c) 2026 The OpenTac authors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
 adafruit--adafruit_lis3dh
 Software License Agreement (BSD License)
 
@@ -17839,3 +17816,94 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+platformio--platformio-core.webp | platformio/platformio-core | Official mark
+https://cdn.platformio.org/apple-touch-icon.png
+Repository license: https://github.com/platformio/platformio-core/blob/41055c1c52cfe3f201561cbad69f1ac00f6005c3/LICENSE
+
+openvla--openvla.webp | openvla/openvla | Official project diagram
+https://openvla.github.io/static/images/openvla_teaser.jpg
+Repository license: https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/LICENSE
+
+olikraus--u8g2.webp | olikraus/u8g2 | Official mark
+https://raw.githubusercontent.com/wiki/olikraus/u8g2/ref/u8g2_logo_transparent_orange.png
+Repository license: https://github.com/olikraus/u8g2/blob/761f68c0858aa370b4361d81ab8c4c452e76582e/LICENSE
+
+grbl--grbl.webp | grbl/grbl | Official mark
+https://raw.githubusercontent.com/gnea/gnea-Media/master/Grbl%20Logo/Grbl%20Logo%20250px.png
+Repository license: https://github.com/grbl/grbl/blob/9180094b72821ce68e33fdd779278a533a7bf40c/COPYING
+
+petoicamp--opencat-quadruped-robot.webp | PetoiCamp/OpenCat-Quadruped-Robot | Repository artwork
+https://raw.githubusercontent.com/PetoiCamp/NonCodeFiles/master/gif/walk.gif
+Repository license: https://github.com/PetoiCamp/OpenCat-Quadruped-Robot/blob/f4283c6bf7f8d2c0d8b50e1c434a334904f8db94/LICENSE
+
+expresslrs--expresslrs.webp | ExpressLRS/ExpressLRS | Repository artwork
+https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/banner.png
+Repository license: https://github.com/ExpressLRS/ExpressLRS/blob/ae3e588bd24490777c651413b37b9572468883c5/LICENSE
+
+bodmer--tft_espi.webp | Bodmer/TFT_eSPI | Repository artwork
+https://raw.githubusercontent.com/Bodmer/Github-images/main/aa_arc_240x240.png
+Repository license: https://github.com/Bodmer/TFT_eSPI/blob/16e37595040eac69cd628e4bffb56fc30cad6299/license.txt
+
+solvespace--solvespace.webp | solvespace/solvespace | Official mark
+https://raw.githubusercontent.com/solvespace/solvespace/1afc496f30933c004e023fff542ec4d10f5d3d48/res/cocoa/AppIcon.iconset/icon_512x512.png
+Repository license: https://github.com/solvespace/solvespace/blob/1afc496f30933c004e023fff542ec4d10f5d3d48/COPYING.txt
+
+letscontrolit--espeasy.webp | letscontrolit/ESPEasy | Official mark
+https://raw.githubusercontent.com/letscontrolit/ESPEasy/4a9e17326b94a316777f6cd50a017475963c7bb0/docs/source/ESPEasy/ESPEasyLogo_color.svg
+Repository license: https://github.com/letscontrolit/ESPEasy/blob/4a9e17326b94a316777f6cd50a017475963c7bb0/License.txt
+
+betaflight--betaflight-app.webp | betaflight/betaflight-app | Official mark
+https://raw.githubusercontent.com/betaflight/.github/main/profile/images/bf_logo.svg
+Repository license: https://github.com/betaflight/betaflight-app/blob/7fd0578f1c3d6d37e0b866db8249729664662a64/LICENSE
+
+heywillow--willow.webp | HeyWillow/willow | Official mark
+https://heywillow.io/images/logo-purple.svg
+Repository license: https://github.com/HeyWillow/willow/blob/415ba07007f49873649d36e0b384d72640f1cfac/LICENSE.md
+
+hybridrobotics--berkeley-humanoid-lite.webp | HybridRobotics/berkeley-humanoid-lite | Official project photo
+https://lite.berkeley-humanoid.org/static/berkeley-humaonid-lite-cover.png
+Repository license: https://github.com/HybridRobotics/berkeley-humanoid-lite/blob/984741a3623c93b0583ccfdc479f1f8b1c4d900e/LICENCE
+
+pollen-robotics--reachy_mini.webp | pollen-robotics/reachy_mini | Official project photo
+https://cdn.shopify.com/s/files/1/0988/4640/9078/files/reachy-mini-wireless.png?v=1776692666
+Repository license: https://github.com/pollen-robotics/reachy_mini/blob/67514b7b4e622db14cc9710f002a27bc70901f6d/LICENSE
+
+m5stack--stackchan.webp | m5stack/StackChan | Official project photo
+https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_04.webp
+Repository license not listed
+
+adafruit--adafruit-pwm-servo-driver-library.webp | adafruit/Adafruit-PWM-Servo-Driver-Library | Official project photo
+https://www.adafruit.com/images/480x360/815-05.jpg
+Repository license: https://github.com/adafruit/Adafruit-PWM-Servo-Driver-Library/blob/a98850b815bf9696c8ffdc2a0f89d657c52dd44b/license.txt
+
+bdring--fluidnc.webp | bdring/FluidNC | Official mark
+https://raw.githubusercontent.com/wiki/bdring/FluidNC/images/logos/FluidNC.svg
+Repository license: https://github.com/bdring/FluidNC/blob/5ab6bc50d6c12f7bdd3d048c29f0f6331ff5e926/LICENSE
+
+Software License Agreement (BSD License)
+
+Copyright (c) 2012, Adafruit Industries
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holders nor the
+names of its contributors may be used to endorse or promote products
+derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

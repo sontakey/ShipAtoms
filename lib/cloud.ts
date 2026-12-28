@@ -1,6 +1,4 @@
-import { glyphs, width, height } from "./glyphs.mjs";
 import type { Frame } from "./renderer";
-import { targets } from "./sculpture";
 export interface Motion {
   effect: (x: number, y: number, ripple: boolean) => void;
   pause: boolean;
@@ -14,79 +12,99 @@ export interface Motion {
 const dpr = () => Math.min(1.75, window.devicePixelRatio);
 function flat(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d")!;
-  const stamp = document.createElement("canvas");
-  stamp.width = width;
-  stamp.height = height;
-  const ink = stamp.getContext("2d")!;
-  const pixels = ink.createImageData(width, height);
-  pixels.data.set(glyphs());
-  ink.putImageData(pixels, 0, 0);
-  const mask = ctx.createPattern(stamp, "repeat")!;
-  mask.setTransform(new DOMMatrix().scale(dpr()));
-
-  let parts: Float32Array[];
   return {
-    set(hero: boolean) {
-      if (hero) {
-        parts = targets(14000);
-        return parts[0].length / 4;
-      }
-      // The lesson displays a static render for each step on this backend.
-      return 0;
-    },
     resize(w: number, h: number) {
       canvas.width = w * dpr();
       canvas.height = h * dpr();
     },
     render(f: Frame) {
-      const scale = f.scale * dpr(),
-        sa = Math.sin(f.yaw),
-        ca = Math.cos(f.yaw),
-        sb = Math.sin(f.pitch),
-        cb = Math.cos(f.pitch);
-      ctx.globalCompositeOperation = "source-over";
+      // The lesson uses its existing stills. Only the hero needs a CPU scene.
+      if (!f.hero) return;
+      const scale = f.scale * dpr();
+      const pitch = Math.sin(f.pitch) || 0.001;
+      const height = scale * Math.cos(f.pitch);
+      const gap = 2.24 - 0.52 * f.hero.weights[1] + f.hero.strength * 0.22;
+      const metal = f.light ? "#e7eeef" : "#79b29b";
+      const edge = f.light ? "#829396" : "#315c50";
+      const gold = f.light ? "#d4a360" : "#bcaa6c";
+      const ink = "#172c2a";
+      ctx.resetTransform();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = f.light ? "#057e57" : "#76ff71";
 
-      if (f.hero) {
-        const { weights, x, y, strength, wave } = f.hero;
-        const a = weights.findIndex((w) => w > 0),
-          b = weights.findLastIndex((w) => w > 0);
-        const from = parts[a],
-          to = parts[b],
-          t = a === b ? 0 : weights[b];
-        const side = 0.056 * scale;
-        for (let i = 0; i < from.length; i += 4) {
-          const X = from[i] * (1 - t) + to[i] * t,
-            Y = from[i + 1] * (1 - t) + to[i + 1] * t,
-            Z = from[i + 2] * (1 - t) + to[i + 2] * t;
-          let u = X * ca + Z * sa,
-            v = Y * cb - (Z * ca - X * sa) * sb;
-          if (strength) {
-            const d = Math.hypot(u - x, v - y);
-            const kick =
-              (strength * Math.max(0, 1 - Math.abs(d - wave) / 1.15)) /
-              (d + 0.14);
-            u += (u - x) * kick;
-            v += (v - y) * kick;
-          }
-          ctx.globalAlpha = Math.min(
-            1,
-            (from[i + 3] * (1 - t) + to[i + 3] * t) * 0.35,
-          );
-          ctx.fillRect(
-            canvas.width / 2 + u * scale,
-            canvas.height / 2 - v * scale,
-            side,
-            side,
-          );
+      // Project parallel planes in the same orbit as the GPU camera. Stack
+      // thin slices for solid sidewalls, reversing the order below the board.
+      function plane(y: number) {
+        ctx.setTransform(
+          scale,
+          0,
+          0,
+          scale * pitch,
+          canvas.width / 2,
+          canvas.height / 2 - height * y,
+        );
+        ctx.rotate(-f.yaw);
+      }
+      function rect(
+        x: number,
+        z: number,
+        w: number,
+        h: number,
+        color: string,
+        r = 0.05,
+      ) {
+        ctx.beginPath();
+        ctx.roundRect(x - w / 2, z - h / 2, w, h, r);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+      function layer(index: number) {
+        const y = index * gap;
+        const board = index === 0;
+        const w = board ? 7.1 : 7.3,
+          h = board ? 5.2 : 5.45;
+        const steps = Math.max(1, Math.ceil(height * 0.2));
+        for (let i = 0; i <= steps; i++) {
+          plane(y + (pitch < 0 ? -1 : 1) * (i / steps - 0.5) * 0.2);
+          ctx.beginPath();
+          ctx.roundRect(-w / 2, -h / 2, w, h, 0.22);
+          if (index === 1) ctx.roundRect(-3, -2.1, 6, 4.2, 0.18);
+          ctx.fillStyle = board
+            ? i === steps
+              ? f.light
+                ? "#11865c"
+                : "#298c51"
+              : "#145139"
+            : i === steps
+              ? metal
+              : edge;
+          ctx.fill("evenodd");
         }
-      } else return;
-      if (f.light) return;
-      ctx.globalCompositeOperation = "source-atop";
-      ctx.fillStyle = mask;
-      ctx.globalAlpha = 1;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (const s of [-1, 1]) {
+          for (const t of [-1, 1]) {
+            rect(s * 3.26, t * 2.33, 0.24, 0.24, gold, 0.12);
+            rect(s * 3.26, t * 2.33, 0.13, 0.13, ink, 0.065);
+            if (board) rect(s * 2.25, t * 1.52, 0.8, 0.62, ink);
+          }
+          if (!board) continue;
+          for (let i = -10; i <= 10; i++) {
+            rect(i * 0.25, s * 2.28, 0.12, 0.12, gold, 0.06);
+            rect(i * 0.125, s * 1.54, 0.035, 0.88, "#77b58c");
+          }
+          for (let i = -7; i <= 7; i++) {
+            rect(i * 0.13, s * 1.05, 0.065, 0.38, gold);
+            rect(s * 1.05, i * 0.13, 0.38, 0.065, gold);
+          }
+        }
+        if (board) {
+          rect(0, 0, 2.1, 2.1, ink, 0.12);
+          rect(0, 0, 1.77, 1.77, "#344642");
+          rect(0, 0, 0.72, 0.72, edge);
+        }
+      }
+      const front = pitch < 0 ? -1 : 1;
+      layer(-front);
+      layer(0);
+      layer(front);
     },
     dispose() {},
   };
@@ -221,7 +239,6 @@ async function create(
   }
   const canvas = surface();
   const ctx = flat(canvas);
-  let initialized = false;
   canvas.dataset.renderer = "Canvas2D";
   return {
     canvas,
@@ -229,10 +246,6 @@ async function create(
       resize: ctx.resize,
       dispose: ctx.dispose,
       render(f) {
-        if (!initialized) {
-          canvas.dataset.vertices = String(ctx.set(!!f.hero));
-          initialized = true;
-        }
         ctx.render(f);
         canvas.renderedFrames++;
       },

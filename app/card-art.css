@@ -44,8 +44,14 @@ main :is(.library-panel .project-thumb, .bc-grid .scene-frame, .uGrid .scene-fra
   max-width: 92%;
   max-height: 88%;
   margin: auto;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px #05231812;
+  /* Concentric shadows follow the intrinsic image box without reducing
+     its content area or obscuring annotations at the edges. */
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--panel) 68%, transparent),
+    0 0 0 5px color-mix(in srgb, var(--text) 7%, transparent),
+    0 5px 14px -2px #041e1640;
 }
 
 /* Match the background of opaque screenshots, including portrait displays. */
@@ -78,6 +84,8 @@ main img[src$="/google-deepmind--mujoco.webp"] {
   padding: min(5%, 16px);
 }
 main :is(.project-thumb, .scene-frame, .card .media) > img:is(
+  [src$="/bdring--fluidnc.webp"], [src$="/heywillow--willow.webp"],
+  [src$="/solvespace--solvespace.webp"], [src$="/olikraus--u8g2.webp"],
   [src$="/pollen-robotics--microduck.webp"],
   [src$="/kittycad--modeling-app.webp"],
   [src$="/raullenchai--esp32-thinks.webp"], [src$="/arendst--tasmota.webp"],
