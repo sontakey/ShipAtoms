@@ -9,7 +9,7 @@ export const metadata = pageInfo(learn);
 const paths = [
   [
     "Desktop arm",
-    "/physical-ai/so-arm100",
+    "/discoveries/therobotstudio--so-arm100",
     "Move a foam cube between two marks with an SO-101. Clamp the base and start with an empty gripper. Record a slow demonstration in LeRobot.",
     "List the printed links, matching leader and follower servos, bus adapter, supply and camera. Propose a test that catches a reversed joint before torque is enabled.",
   ],
@@ -59,7 +59,7 @@ const steps = [
     "Simulate the motion",
     "Load a matching robot description in a simulator. Set the joint limits from the reference. Replay a short path slowly. Add the desk as an obstacle and try a blocked path. A simulated success still needs a physical test.",
     "Write a simulation checklist for neutral pose, joint direction, collisions and a missing camera frame. State what the simulation cannot validate.",
-    "/physical-ai/mujoco",
+    "/discoveries/google-deepmind--mujoco",
     "Explore MuJoCo",
   ],
   [

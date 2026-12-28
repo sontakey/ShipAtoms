@@ -1,3 +1,6 @@
+import physical from "@/data/physical-ai.json";
+import lessons from "@/data/physical-lessons.json";
+import { Copy } from "@/components/Copy";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { DetailLayout, Panel, CardGrid } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
@@ -16,6 +19,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function Guide({ params }: Props) {
   const href = "/discoveries/" + (await params).slug;
   const g = guides.find((r) => r.href === href)!;
+  const entry = physical.find(x => x.href === href);
+  const lesson = entry && lessons[entry.slug as keyof typeof lessons];
   const peers = guides
     .filter((r) => r !== g && r.topics[0] === g.topics[0])
     .slice(0, 3);
@@ -27,7 +32,7 @@ export default async function Guide({ params }: Props) {
       </Breadcrumb>
       <PageHero
         art="featured-projects"
-        summary={g.summary!}
+        summary={lesson?.[0] ?? g.summary!}
         details={
           <span>
             {g.topics.join(" · ")}
@@ -39,6 +44,8 @@ export default async function Guide({ params }: Props) {
       </PageHero>
       <SectionNav label="Project resources">
         <a href="#start">First experiment</a>
+        {entry && <a href="/physical-ai">Physical AI</a>}
+        {entry && <a href="#physical">Robot build notes</a>}
         <a href="#source">Source and license</a>
         <a href={"/catalog?topic=" + token(g.topics[0])}>
           Explore {g.topics[0]}
@@ -53,6 +60,17 @@ export default async function Guide({ params }: Props) {
           </Panel>
         }
       >
+        {entry && lesson && (
+          <Panel title="Robot build notes" id="physical">
+            <small>{entry.type} · {entry.difficulty} · {entry.hardware.join(" · ")}</small>
+            <p>{entry.summary}</p>
+            <h3>Before you start</h3>
+            <p>{lesson[1]}</p>
+            <p>{entry.exercise} {entry.check}</p>
+            <Copy label="Copy experiment prompt" value={["Help me learn " + entry.name + " using " + entry.source, entry.exercise, entry.check, "Start with a simulation or a disconnected test. Cite the source revision and flag unknown limits."].join("\n")} />
+            <p><a href="/physical-ai/learn">Follow the beginner build path</a></p>
+          </Panel>
+        )}
         <Panel title="First experiment" id="start">
           <p>{g.task}</p>
           {g.files?.length ? (

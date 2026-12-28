@@ -12,7 +12,7 @@
       "Servo arm"
     ],
     "source": "https://github.com/TheRobotStudio/SO-ARM100",
-    "href": "/physical-ai/so-arm100",
+    "href": "/discoveries/therobotstudio--so-arm100",
     "license": "Apache-2.0 repository including arm designs",
     "openness": [
       "Open hardware"
@@ -72,7 +72,7 @@
       "Workstation"
     ],
     "source": "https://github.com/mani-skill/ManiSkill",
-    "href": "/physical-ai/maniskill",
+    "href": "/discoveries/mani-skill--maniskill",
     "license": "Apache-2.0",
     "openness": [
       "Open software"
@@ -397,7 +397,7 @@
       "Flight controller"
     ],
     "source": "https://github.com/bitcraze/crazyflie-firmware",
-    "href": "/physical-ai/crazyflie-firmware",
+    "href": "/discoveries/bitcraze--crazyflie-firmware",
     "license": "GPL-3.0",
     "openness": [
       "Open software"
@@ -434,7 +434,7 @@
       "Flight controller"
     ],
     "source": "https://github.com/PX4/PX4-Autopilot",
-    "href": "/physical-ai/px4-autopilot",
+    "href": "/discoveries/px4--px4-autopilot",
     "license": "BSD-3-Clause",
     "openness": [
       "Open software"
@@ -452,7 +452,7 @@
       "Flight controller"
     ],
     "source": "https://github.com/ArduPilot/ardupilot",
-    "href": "/physical-ai/ardupilot",
+    "href": "/discoveries/ardupilot--ardupilot",
     "license": "GPL-3.0",
     "openness": [
       "Open software"
@@ -470,7 +470,7 @@
       "Flight controller"
     ],
     "source": "https://github.com/betaflight/betaflight",
-    "href": "/physical-ai/betaflight",
+    "href": "/discoveries/betaflight--betaflight",
     "license": "GPL-3.0",
     "openness": [
       "Open software"
@@ -677,7 +677,7 @@
       "GPU"
     ],
     "source": "https://github.com/openvla/openvla",
-    "href": "/physical-ai/openvla",
+    "href": "/discoveries/openvla--openvla",
     "license": "MIT code, downloadable weights subject to upstream Llama terms",
     "openness": [
       "Open software"
@@ -713,7 +713,7 @@
       "GPU"
     ],
     "source": "https://github.com/Physical-Intelligence/openpi",
-    "href": "/physical-ai/openpi",
+    "href": "/discoveries/physical-intelligence--openpi",
     "license": "Apache-2.0 code, weights not assessed",
     "openness": [
       "Open software"
@@ -731,7 +731,7 @@
       "GPU"
     ],
     "source": "https://github.com/NVIDIA/Isaac-GR00T",
-    "href": "/physical-ai/isaac-gr00t",
+    "href": "/discoveries/nvidia--isaac-gr00t",
     "license": "Apache-2.0 code, NVIDIA Open Model License for N1.7 weights",
     "openness": [
       "Open weights",
@@ -750,7 +750,7 @@
       "GPU"
     ],
     "source": "https://github.com/real-stanford/diffusion_policy",
-    "href": "/physical-ai/diffusion-policy",
+    "href": "/discoveries/real-stanford--diffusion_policy",
     "license": "MIT code, weights not assessed",
     "openness": [
       "Open software"
@@ -790,7 +790,7 @@
       "OpenArm"
     ],
     "source": "https://github.com/google-deepmind/mujoco",
-    "href": "/physical-ai/mujoco",
+    "href": "/discoveries/google-deepmind--mujoco",
     "license": "Apache-2.0",
     "openness": [
       "Open software"
@@ -808,7 +808,7 @@
       "Workstation"
     ],
     "source": "https://github.com/google-deepmind/mujoco_menagerie",
-    "href": "/physical-ai/mujoco-menagerie",
+    "href": "/discoveries/google-deepmind--mujoco_menagerie",
     "license": "Varies by model directory",
     "openness": [
       "Unknown"
@@ -826,7 +826,7 @@
       "Workstation"
     ],
     "source": "https://github.com/cyberbotics/webots",
-    "href": "/physical-ai/webots",
+    "href": "/discoveries/cyberbotics--webots",
     "license": "Apache-2.0",
     "openness": [
       "Open software"
@@ -862,7 +862,7 @@
       "Workstation"
     ],
     "source": "https://github.com/bulletphysics/bullet3",
-    "href": "/physical-ai/bullet3",
+    "href": "/discoveries/bulletphysics--bullet3",
     "license": "zlib with file exceptions",
     "openness": [
       "Open software"
@@ -880,7 +880,7 @@
       "Workstation"
     ],
     "source": "https://github.com/isaac-sim/IsaacLab",
-    "href": "/physical-ai/isaaclab",
+    "href": "/discoveries/isaac-sim--isaaclab",
     "license": "BSD-3-Clause framework, Apache-2.0 Mimic, separate asset and simulator terms",
     "openness": [
       "Open software"
@@ -898,7 +898,7 @@
       "Workstation"
     ],
     "source": "https://github.com/Genesis-Embodied-AI/genesis-world",
-    "href": "/physical-ai/genesis-world",
+    "href": "/discoveries/genesis-embodied-ai--genesis-world",
     "license": "Apache-2.0",
     "openness": [
       "Open software"
@@ -934,7 +934,7 @@
       "Workstation"
     ],
     "source": "https://github.com/google-deepmind/open_x_embodiment",
-    "href": "/physical-ai/open-x-embodiment",
+    "href": "/discoveries/google-deepmind--open_x_embodiment",
     "license": "Apache-2.0 code, CC BY 4.0 project materials, check each contributing dataset",
     "openness": [
       "Open software"
@@ -1176,7 +1176,7 @@
       "Embedded board"
     ],
     "source": "https://github.com/tensorflow/tflite-micro",
-    "href": "/physical-ai/tflite-micro",
+    "href": "/discoveries/tensorflow--tflite-micro",
     "license": "Apache-2.0",
     "openness": [
       "Open software"
@@ -1466,7 +1466,7 @@
       "Motor driver"
     ],
     "source": "https://github.com/odriverobotics/ODrive",
-    "href": "/physical-ai/odrive",
+    "href": "/discoveries/odriverobotics--odrive",
     "license": "MIT",
     "openness": [
       "Open software"
@@ -1559,7 +1559,7 @@
       "Onboard computer"
     ],
     "source": "https://github.com/ros-controls/ros2_control",
-    "href": "/physical-ai/ros2-control",
+    "href": "/discoveries/ros-controls--ros2_control",
     "license": "Apache-2.0",
     "openness": [
       "Open software"
@@ -1577,7 +1577,7 @@
       "Onboard computer"
     ],
     "source": "https://github.com/moveit/moveit2",
-    "href": "/physical-ai/moveit2",
+    "href": "/discoveries/moveit--moveit2",
     "license": "BSD-3-Clause",
     "openness": [
       "Open software"
@@ -1595,7 +1595,7 @@
       "Onboard computer"
     ],
     "source": "https://github.com/ros-navigation/navigation2",
-    "href": "/physical-ai/navigation2",
+    "href": "/discoveries/ros-navigation--navigation2",
     "license": "Apache-2.0, BSD-3-Clause and LGPL-2.1+ by package",
     "openness": [
       "Open software"
@@ -1740,7 +1740,7 @@
       "Workstation"
     ],
     "source": "https://github.com/FreeCAD/FreeCAD",
-    "href": "/physical-ai/freecad",
+    "href": "/discoveries/freecad--freecad",
     "license": "LGPL-2.1",
     "openness": [
       "Open software"
@@ -1965,7 +1965,7 @@
       "SO-100"
     ],
     "source": "https://github.com/Vector-Wangel/XLeRobot",
-    "href": "/physical-ai/xlerobot",
+    "href": "/discoveries/vector-wangel--xlerobot",
     "license": "Apache-2.0 repository files, check external parts separately",
     "openness": [
       "Open hardware",
@@ -1985,7 +1985,7 @@
       "3D printer"
     ],
     "source": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
-    "href": "/physical-ai/berkeley-humanoid-lite",
+    "href": "/discoveries/hybridrobotics--berkeley-humanoid-lite",
     "license": "MIT code, CC BY-SA 4.0 repository assets",
     "openness": [
       "Open hardware",
@@ -2139,7 +2139,7 @@
       "Servo arm"
     ],
     "source": "https://github.com/enactic/openarm",
-    "href": "/physical-ai/openarm",
+    "href": "/discoveries/enactic--openarm",
     "license": "CERN-OHL-S-2.0 hardware, Apache-2.0 control packages",
     "openness": [
       "Open hardware",

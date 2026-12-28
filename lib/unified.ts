@@ -236,15 +236,6 @@ const rows: Item[] = [
     href: "/blog/" + p.slug,
   })),
 ];
-for (const entry of physical) {
-  // The interactive Microduck hub already has a hardware record in the catalog.
-  const href = entry.href === "/microduck" ? "/products/pollen-robotics-microduck" : entry.href;
-  const row = rows.find(r => r.href === href);
-  if (row && !row.topic.includes("physical-ai")) {
-    row.topic.push("physical-ai");
-    row.terms += norm("Physical AI " + entry.name);
-  }
-}
 for (const t of pcbTools.filter(t => t.existing)) {
   const row = rows.find(r => r.href === t.href);
   if (row) {
@@ -271,6 +262,15 @@ for (const d of discoveries) {
     labels.topic[id] ??= topic;
     if (!row.topic.includes(id)) row.topic.push(id);
     row.terms += norm(topic);
+  }
+}
+for (const entry of physical) {
+  // The interactive Microduck hub already has a hardware record in the catalog.
+  const href = entry.href === "/microduck" ? "/products/pollen-robotics-microduck" : entry.href;
+  const row = rows.find(r => r.href === href);
+  if (row && !row.topic.includes("physical-ai")) {
+    row.topic.push("physical-ai");
+    row.terms += norm("Physical AI " + entry.name);
   }
 }
 export const items = rows.sort((a, b) => b.score - a.score);

@@ -119,6 +119,11 @@ import physical from "../data/physical-ai.json";
 import { guides, physicalPages } from "../lib/physical-ai";
 test("Physical AI reuses canonical records and indexes every new guide", () => {
   const routes = new Set(pages.map(x => x.href));
+  for (const entry of physical) {
+    const existing = discoveries.find(d => d.href.startsWith("/discoveries/") &&
+      "https://github.com/" + d.repo.toLowerCase() === entry.source.toLowerCase());
+    if (existing) assert.equal(entry.href, existing.href);
+  }
   assert.equal(new Set(physical.map(x => x.href)).size, physical.length);
   assert.equal(guides.length + 2, physicalPages.length);
   for (const entry of physical) {
