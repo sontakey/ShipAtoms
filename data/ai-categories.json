@@ -1600,7 +1600,7 @@
       "name": "ArduPilot",
       "track": "Flight",
       "platform": "Pixhawk 6C",
-      "summary": "The same autopilot family supports aircraft and ground vehicles. A Pixhawk 6C can run Copter or Rover, but each needs its own firmware and vehicle setup.",
+      "summary": "ArduPilot supports aircraft and ground vehicles. A Pixhawk 6C can run Copter or Rover, but each needs its own firmware and vehicle setup.",
       "start": "Run sim_vehicle.py from ArduRover with the console and map enabled. Compare the heading in MAVProxy with the arrow on the map.",
       "license": "GPL-3.0-or-later",
       "licenseUrl": "https://github.com/ArduPilot/ardupilot/blob/master/COPYING.txt",
@@ -1877,8 +1877,8 @@
       "image": "/ai-categories/air-nvblox.webp",
       "imageAlt": "NVIDIA simulated scene and Nvblox reconstruction",
       "imageSource": "https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.2/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_sim_nvblox_humans.gif",
-      "logo": "/ai-categories/air-isaac-ros-nvblox-logo.webp",
-      "logoSource": "https://github.com/NVIDIA-ISAAC-ROS.png",
+      "logo": "/ai-categories/air-jetbot-logo.webp",
+      "logoSource": "https://github.com/NVIDIA-AI-IOT.png",
       "relatedRepos": [
         "ros-navigation/navigation2",
         "luxonis/depthai-ros"

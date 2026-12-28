@@ -153,10 +153,8 @@ main :global(.unified):has(> .library) :global(.trail) {
   filter: invert(1) hue-rotate(180deg);
 }
 
-:global([data-theme="dark"]) .library[data-collection="ai-smart-home"] .art img:is(
-  [src$="home-msr-2.webp"]
-) {
-  filter: drop-shadow(0 0 9px #baffdb52);
+.library[data-guided] .art img[src$="air-waveshare.webp"] {
+  height: 89%;
 }
 
 .grid article { scroll-margin-top: 100px; }

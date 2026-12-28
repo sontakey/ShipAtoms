@@ -1,6 +1,6 @@
 # Drones and rovers source review, 2026-12-28
 
-Repository documentation and hardware references reviewed. No physical flight or driving tests. Maturity describes the software, not a safety certification. Marks are repository owner avatars except for the ArduPilot wordmark from its wiki. Images are isolated or cropped from the linked sources.
+Repository documentation and hardware references reviewed. No physical flight or driving tests. Maturity describes the software, not a safety certification. Marks use repository owner avatars, the ArduPilot wiki wordmark and the official NVIDIA-AI-IOT mark shared by JetBot and Nvblox. Images are isolated or cropped from the linked sources.
 
 ## [PX4 Autopilot](https://github.com/PX4/PX4-Autopilot)
 
