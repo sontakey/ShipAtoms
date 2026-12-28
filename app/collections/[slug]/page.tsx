@@ -37,7 +37,7 @@ export default async function Collection({ params }: Props) {
     <div className={"wrap unified illustrated " + artwork.category}>
       <Breadcrumb parent={["/collections", "All collections"]}>{h.name}</Breadcrumb>
       <PageHero art={collectionArt(category.slug)} summary={h.summary}>{h.name}</PageHero>
-      <AiCategoryCollection current={slug} rows={aiProjects[category.slug]} related={category.related} />
+      <AiCategoryCollection current={slug} steps={category.steps} rows={aiProjects[category.slug]} related={category.related} />
     </div>
   </>;
   const rows = items.filter((x) => match(x, h.filter));

@@ -1,3 +1,4 @@
+import { tinymlLinks } from "@/lib/tinyml-links";
 import { WearableMedia, WearableMark } from "@/components/WearableMedia";
 import media from "@/data/wearable-media.json";
 import physical from "@/data/physical-ai.json";
@@ -49,6 +50,9 @@ export default async function Guide({ params }: Props) {
         {g.name}
       </PageHero>
       <SectionNav label="Project resources">
+        {tinymlLinks.has(href) && (
+          <a href="/collections/tinyml-sensors">TinyML for Audio &amp; Sensors</a>
+        )}
         <a href="#start">First experiment</a>
         {entry && <a href="/physical-ai">Physical AI</a>}
         {entry && <a href="#physical">Robot build notes</a>}

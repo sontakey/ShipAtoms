@@ -1,4 +1,5 @@
 "use client";
+import { Scene } from "./Scene";
 import { useBrowseState } from "./useBrowseState";
 import { CollectionNav } from "./CollectionNav";
 import { facetCounts, FilterBar, FilterSelect, NoMatches } from "./Filters";
@@ -8,6 +9,12 @@ import styles from "./AiCategoryCollection.module.css";
 
 const facets = ["track", "platform", "maturity", "license"] as const;
 const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
+const collectionLabels: Record<string, string> = {
+  "/collections/voice-assistants": "Voice AI",
+  "/collections/open-wearables": "Wearables",
+  "/collections/local-ai-devices": "Local AI",
+  "/collections/esp32-s3": "ESP32-S3",
+};
 const labels: Record<string, string> = {
   products: "Board",
   software: "Software",
@@ -16,10 +23,12 @@ const labels: Record<string, string> = {
 };
 export default function AiCategoryCollection({
   current,
+  steps,
   rows,
   related,
 }: {
   current: string;
+  steps?: string[];
   rows: AiProject[];
   related: string[][];
 }) {
@@ -45,7 +54,13 @@ export default function AiCategoryCollection({
   if (sort === sorts[3])
     results.sort((a, b) => Number(b.beginner) - Number(a.beginner));
   return (
-    <section className={styles.library}>
+    <section className={styles.library} data-collection={current}>
+      {steps && (
+        <details className={styles.path}>
+          <summary>First build · Teach the Nano a wave in {steps.length} steps</summary>
+          <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
+        </details>
+      )}
       <CollectionNav
         current={current}
         label="Related collections and platforms"
@@ -86,8 +101,8 @@ export default function AiCategoryCollection({
         {facets.map((k) => (
           <FilterSelect
             key={k}
-            label={k}
-            placeholder={"Any " + k}
+            label={current === "tinyml-sensors" && k === "platform" ? "device" : k}
+            placeholder={current === "tinyml-sensors" && k === "platform" ? "Any device" : "Any " + k}
             options={Array.from(new Set(rows.map((r) => r[k]))).sort()}
             value={filters[k]}
             counts={facetCounts(matching(k), (r) => r[k])}
@@ -99,6 +114,12 @@ export default function AiCategoryCollection({
         {results.map((r, index) => (
           <article key={r.repo}>
             <div className={styles.art}>
+              {current === "tinyml-sensors" && (
+                <Scene art="featured-projects" variant="backdrop" eager={index < 3} />
+              )}
+              {"logo" in r && typeof r.logo === "string" && (
+                <img className={styles.mark} src={r.logo} alt="" loading="lazy" />
+              )}
               <img
                 src={r.image}
                 loading={index === 0 ? "eager" : "lazy"}
@@ -135,7 +156,7 @@ export default function AiCategoryCollection({
                 <a href={"https://github.com/" + r.repo}>GitHub</a>
                 {r.links.map((url) => (
                   <a key={url} href={url}>
-                    {labels[url.split("/")[1]]}
+                    {collectionLabels[url] || labels[url.split("/")[1]]}
                   </a>
                 ))}
                 {r.repo.startsWith("BasedHardware/") && (

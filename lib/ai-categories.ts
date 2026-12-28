@@ -46,8 +46,26 @@ export const aiCategories = [
       ["/compare/ai-schematic-generators", "Schematic generators"],
     ],
   },
+  {
+    slug: "tinyml-sensors",
+    steps: [
+      "Flash the Edge Impulse firmware and connect the Nano to Studio.",
+      "Record ten waves and ten still periods at the same sampling rate.",
+      "Train on both labels, export the model and run it on the board.",
+      "Try a new wearer. Count missed waves and false triggers separately.",
+    ],
+    name: "TinyML for Audio & Sensors",
+    summary:
+      "Learn how a tiny model turns sound or motion into a decision on the device. Start with a wrist gesture on the Nano 33 BLE Sense.",
+    related: [
+      ["/collections/voice-assistants", "Voice AI"],
+      ["/collections/local-ai-devices", "Local AI"],
+      ["/collections/esp32-s3", "ESP32-S3"],
+    ],
+  },
 ] satisfies {
   slug: AiSlug;
+  steps?: string[];
   name: string;
   summary: string;
   related: string[][];

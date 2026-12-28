@@ -1,3 +1,4 @@
+import { tinymlLinks } from "@/lib/tinyml-links";
 import { ActionLink, HardwareThumb } from "@/components/ShellKit";
 import { cardMedia } from "@/lib/cardMedia";
 import { SectionNav } from "./PageKit";
@@ -33,6 +34,9 @@ export function Connections({ href }: { href: string }) {
     <section className="wrap unified">
       <SectionHeading id="explore-catalog">Explore the catalog</SectionHeading>
       <SectionNav label="Related collections">
+        {tinymlLinks.has(href) && (
+          <a href="/collections/tinyml-sensors">TinyML for Audio &amp; Sensors</a>
+        )}
         {x.topic.includes("physical-ai") && (
           <a href="/physical-ai">Physical AI build guide</a>
         )}
