@@ -62,6 +62,14 @@ const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);
+  if (path === "/" || path === "/platforms") {
+    const photos = JSON.parse(readFileSync("data/platform-photos.json", "utf8"));
+    for (const [slug, photo] of Object.entries(photos)) {
+      const card = html.split('data-platform="' + slug + '"')[1]?.split("</span>")[0];
+      assert(card?.includes('src="' + photo.path + '"'), path + " missing " + slug);
+      assert(photo.source.startsWith("https://") && readFileSync("public" + photo.path).length);
+    }
+  }
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert.ok(canonical, path);
   assert.equal(

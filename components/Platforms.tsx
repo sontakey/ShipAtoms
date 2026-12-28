@@ -87,7 +87,7 @@ function Compare() {
       <div className="pf-grid">
         {platforms.map((p, i) => (
           <a key={p.slug} href={"/platforms/" + p.slug}>
-            <PlatformArt platform={p} index={i} eager={i < 3} />
+            <PlatformArt platform={p} eager={i < 3} />
             <small>
               {p.boards.length} boards / {catalog(p).length} projects
             </small>

@@ -1,3 +1,4 @@
+import { checkPhotos } from "./card-photos.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const baseURL = process.env.BASE || "http://127.0.0.1:3792";
@@ -17,6 +18,7 @@ try {
     await page.route("**/*", (r) =>
       r.request().url().startsWith(baseURL) ? r.continue() : r.abort(),
     );
+    await checkPhotos(page);
     await page.goto("/build-logs", { waitUntil: "networkidle" });
     const captureLog = async (label, selector) => {
       if (!process.env.SCENE_SHOTS) return;

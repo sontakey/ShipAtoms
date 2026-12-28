@@ -12,11 +12,6 @@
   display: block;
   transition: border-color 0.15s;
 }
-.item img {
-  width: 100%;
-  aspect-ratio: 2.25;
-  object-fit: cover;
-}
 .item div,
 .plan {
   padding: 20px;
@@ -51,37 +46,73 @@
   display: inline-block;
 }
 @media (hover: hover) and (pointer: fine) {
-.item:hover,
-.plan:hover {
-  border-color: var(--green);
-}
+  .item:hover,
+  .plan:hover {
+    border-color: var(--green);
+  }
 }
 @media (max-width: 980px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.stage {
+  display: grid;
+  place-items: center;
+  height: clamp(150px, 14vw, 206px);
+  background:
+    radial-gradient(ellipse at top left, #fff9ee99, transparent 80%),
+    repeating-linear-gradient(30deg, transparent 0 20px, #15803d0a 20px 21px),
+    repeating-linear-gradient(-30deg, transparent 0 20px, #15803d0a 20px 21px),
+    #e7f5ec;
+  overflow: hidden;
+}
+:global([data-theme="dark"]) .stage {
+  background: radial-gradient(ellipse, #193525, #060b08);
+}
+.stage[data-platform="adafruit"] {
+  background: black;
+}
+.stage[data-platform] img {
+  grid-area: 1/1;
+  width: 84%;
+  height: 80%;
+  margin: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 5px #07211526);
+}
+.stage {
+  grid-template: 100% / 100%;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .stage img {
+    transition: transform 0.25s ease;
+  }
+  a:hover > .stage img {
+    transform: translateY(-3px) scale(1.045);
+  }
+}
 @media (max-width: 550px) {
   .grid {
-    grid-template-columns: 1fr;
     gap: 10px;
   }
-  .item {
-    display: flex;
-    align-items: center;
+  .stage {
+    height: 118px;
   }
-  .item img {
-    width: 31%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .item div {
+  .item div,
+  .plan {
     padding: 12px;
   }
   .grid h3 {
     margin: 4px 0;
+    font-size: 19px;
   }
   .grid p {
     font-size: 14px;
+  }
+}
+@media (max-width: 350px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
 }

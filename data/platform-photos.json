@@ -1,0 +1,58 @@
+{
+  "waveshare": {
+    "slug": "waveshare-esp32-s3-touch-lcd-4-3",
+    "alt": "Waveshare ESP32-S3-Touch-LCD-4.3",
+    "path": "/products/waveshare-esp32-s3-touch-lcd-4-3.webp",
+    "width": 960,
+    "height": 663,
+    "source": "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-4.3"
+  },
+  "raspberry-pi": {
+    "slug": "raspberry-pi-pico",
+    "alt": "Raspberry Pi Pico",
+    "path": "/platform-photos/pico.webp",
+    "width": 680,
+    "height": 286,
+    "source": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf#page=4"
+  },
+  "seeed-studio": {
+    "slug": "seeed-studio-xiao-samd21",
+    "alt": "Seeed Studio XIAO SAMD21",
+    "path": "/products/seeed-studio-xiao-samd21.webp",
+    "width": 335,
+    "height": 411,
+    "source": "https://files.seeedstudio.com/wiki/Seeeduino-XIAO/img/xiao-samd21-pre.jpg"
+  },
+  "adafruit": {
+    "slug": "adafruit-circuit-playground-express",
+    "alt": "Adafruit Circuit Playground Express",
+    "path": "/platform-photos/express.webp",
+    "width": 420,
+    "height": 420,
+    "source": "https://cdn-shop.adafruit.com/970x728/3333-01.jpg"
+  },
+  "arduino": {
+    "slug": "arduino-uno-r3",
+    "alt": "Arduino UNO R3",
+    "path": "/platform-photos/uno.webp",
+    "width": 550,
+    "height": 399,
+    "source": "https://store.arduino.cc/cdn/shop/files/A000066_03.front_1200x900.jpg"
+  },
+  "m5stack": {
+    "slug": "m5stack-cardputer-adv",
+    "alt": "M5Stack Cardputer-Adv",
+    "path": "/products/m5stack-cardputer-adv.webp",
+    "width": 951,
+    "height": 723,
+    "source": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1178/Cardputer-Adv_02.webp"
+  },
+  "lilygo": {
+    "slug": "lilygo-t-display-s3-amoled",
+    "alt": "LILYGO T-Display-S3 AMOLED",
+    "path": "/products/lilygo-t-display-s3-amoled.webp",
+    "width": 626,
+    "height": 662,
+    "source": "https://lilygo.cc/cdn/shop/products/T-Display-S3-AMOLED-lilygo_10.jpg"
+  }
+}

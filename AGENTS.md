@@ -4,6 +4,8 @@ ShipAtoms teaches hardware hacking. Lead with guides, resources, specifications,
 
 ## Hardware models and images
 
+Always show beautiful verified official images of the actual products wherever products or hardware platforms are shown. Check the model against the manufacturer, record the source and verify visible, unclipped imagery on mobile and desktop in both themes. Never substitute a generic device.
+
 Use an official open-source mesh with license and attribution or a verified state-of-the-art 3D model. Compare every real product side by side with official references from at least two angles. Save the reference under docs/model-verification and record source URLs, attribution, license, asset and reference SHA-256 hashes, date, angles and notes in data/3d-models-registry.json. Repeat review when assets change. Register abstract brand illustrations separately. Never ship speculative procedural product geometry or unverified AI-generated product photos. Use a verified official product photo when an accurate model is unavailable. Label photos as official hardware references.
 
 Before publishing any new or changed 3D product model, save and visually inspect a side-by-side image of the actual rendered live-style page at its default viewing angle and the official product photo. Check logos, screen graphics, colors, geometry and framing. Also inspect front, three-quarter, side and back views. If any detail is inaccurate, use the official photo and keep the model out of public serving.
