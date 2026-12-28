@@ -599,6 +599,7 @@ export function Project({ slug }: { slug: string }) {
         <p>{design.name === "Torc" ? "Hardware uses CERN-OHL-S-2.0, firmware uses Apache-2.0 and documentation and images use CC BY 4.0." : "hardware/ and mechanical/ use CERN-OHL-S-2.0. Firmware and app" + (design.name === "LOOPØ" ? ", including sdk/ and protocol/," : "") + " use Apache-2.0. Documentation and images use CC BY-SA 4.0."}</p>
         <div className="pills">{featured.filter(x=>x.slug!==slug).map(x=><a key={x.slug} href={"/projects/"+x.slug}>Compare {x.name}</a>)}<a href={wearablePath+"#learn"}>Follow the build path</a></div>
       </section>}
+      {slug === "heypcb--senswear-kicad" && <div className="pills"><a href={wearablePath+"#senswear"}>Original SensWear platform and SDKs</a><a href="https://github.com/Sens-Wear/hardware">Original Altium designs</a></div>}
       {!design && wearables.some(x=>x.slug===slug) && <a href={wearablePath}>Compare open-source wearables</a>}
       <aside className="byline">
         <Avatar name={account.name} url={account.avatar_url} />
