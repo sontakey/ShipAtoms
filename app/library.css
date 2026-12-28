@@ -594,8 +594,14 @@ body img.hardware-thumb {
   object-fit: contain;
   flex-shrink: 0;
 }
-main .board-reference {margin: 16px 0;}
-main .board-reference figcaption {font-size: 13px; overflow-wrap: anywhere;}
+main :is(.board-reference, .board-licensed) { margin: 16px 0 0; }
+main :is(.board-reference, .board-licensed) figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
 main .board-reference img,
 main .resource-link > img.resource-photo,
 main .mdGrid img.resource-photo,
@@ -678,14 +684,43 @@ main .project-thumb:has(.media-credit) {
   row-gap: 4px;
 }
 main .project-thumb .media-credit {background:var(--panel);padding:2px 4px;}
-main .rotationGrid article:has(.project-thumb) { height:auto; }
-main .rotationGrid .project-thumb {height:clamp(96px,10vw,132px);margin-bottom:10px;}
-main .rotationGrid article .spotName {white-space:normal;overflow-wrap:anywhere;}
 main .hub .entry:has(.project-thumb) {grid-template-columns:120px minmax(0,1fr) minmax(205px,23%);}
 .trend-mark {text-align:center;align-self:start;}
 .trend-mark small {display:block;margin-top:6px;}
 .trend-mark .project-thumb {height:84px;}
-main .board-reference summary {cursor:pointer; color:var(--dim);font:12px var(--mono);padding:6px 0;}
+main .board-reference summary {
+  display: flex;
+  width: fit-content;
+  min-height: 34px;
+  gap: 7px;
+  padding: 5px 8px;
+  margin-left: -8px;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-weight: 500;
+  text-transform: none;
+  white-space: nowrap;
+}
+.board-reference summary::-webkit-details-marker { display: none; }
+.board-reference summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.board-reference details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+main .board-reference details[open] summary,
+main .board-reference summary:is(:hover, :focus-visible) {
+  color: var(--green);
+}
+.board-reference details[open] summary { margin-bottom: 8px; }
+.board-reference details[open] { padding-bottom: 8px; }
 @media(max-width:900px){
   main .hub .entry:has(.project-thumb) {grid-template-columns:86px minmax(0,1fr);}
   main .hub .entry:has(.project-thumb) .stats {grid-column:1/-1;}

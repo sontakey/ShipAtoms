@@ -25,5 +25,11 @@ export function cardThumbnailProps(src: string, sizes?: string) {
       sizes: sizes ?? "(max-width: 640px) 90vw, 360px",
     };
   }
-  return thumbnailProps(src, sizes);
+  const image = thumbnails[src as keyof typeof thumbnails];
+  // Only crop near-frame artwork. Keep wide marks and tall diagrams intact.
+  const ratio = image ? image.width / image.height : 0;
+  return {
+    ...thumbnailProps(src, sizes),
+    "data-cover": ratio >= 1.76 && ratio <= 1.86 ? true : undefined,
+  };
 }

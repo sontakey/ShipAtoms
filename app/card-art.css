@@ -108,3 +108,43 @@ main :is(.project-thumb, .scene-frame, .card .media) > img:is(
 main :is(.uCard, .bc-link):any-link {
   text-decoration: none;
 }
+
+/* Spotlight and library cards share the same artwork and focal points. */
+main :is(.rotationGrid article .project-thumb, .cards .card .media) > img[data-cover]:is([src^="/projects/"], [src^="/card-media/"]) {
+  object-fit: cover;
+  padding: 0;
+}
+main :is(.rotationGrid article .project-thumb, .cards .card .media) > img:is(
+  [src$="/huggingface--lerobot.webp"], [src$="/wled--wled.webp"],
+  [src$="/ggml-org--whisper.cpp.webp"], [src$="/xinnan-tech--xiaozhi-esp32-server.webp"]
+) {
+  object-fit: contain;
+  background: #101827;
+  padding: 8%;
+}
+main :is(.rotationGrid article .project-thumb, .cards .card .media) > img[src$="/huggingface--lerobot.webp"] {
+  background: #ffedc7;
+}
+main :is(.rotationGrid article .project-thumb, .cards .card .media) > img[src$="/ggml-org--whisper.cpp.webp"] {
+  background: #000;
+}
+main :is(.rotationGrid article .project-thumb, .cards .card .media) > img[src$="/xinnan-tech--xiaozhi-esp32-server.webp"] {
+  background: linear-gradient(115deg, #338eff, #e4ecff);
+  padding: 0;
+}
+main .cards .card[href^="/projects/"] .caption p { -webkit-line-clamp: 2; }
+main .cards .card[href^="/projects/"]:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  main :is(.rotationGrid article, .cards .card[href^="/projects/"]) {
+    transition: transform 180ms, box-shadow 180ms, border-color 180ms;
+  }
+  main :is(.rotationGrid article, .cards .card[href^="/projects/"]):hover {
+    transform: translateY(-3px);
+    border-color: var(--green);
+  }
+}
+main .rotationGrid article:hover > .project-thumb img,
+main .cards .card[href^="/projects/"]:hover .media > img { transform: none; }

@@ -12,6 +12,7 @@ export function Spotlight({ items }: { items: Card[] }) {
       return {
         ...s,
         name: c.name,
+        summary: c.summary,
         href: c.href,
         photo: foreground(c.img),
         mentions: signals.community

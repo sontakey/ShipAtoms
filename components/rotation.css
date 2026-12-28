@@ -30,27 +30,23 @@
 .rotationGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 16px;
 }
 .rotation article {
   position: relative;
   isolation: isolate;
-  border-radius: 10px;
+  border-radius: 14px;
   border: 1px solid var(--line);
-  border-top: 2px solid var(--green);
   background: var(--panel);
-  height: 162px;
-  padding: 16px;
+  padding: 0 16px 16px;
   overflow: hidden;
 }
 .rotation article > * {
   display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .rotation article .spotName {
-  font: 500 19px/1.5 var(--mono);
+  font: 600 20px/1.25 Switzer, sans-serif;
   letter-spacing: -0.04em;
   margin-bottom: 6px;
   color: var(--text, #f4f6f4);
@@ -73,27 +69,43 @@
   }
 }
 @media (max-width: 680px) {
-  .rotation article {
-    padding: 10px;
-    height: 144px;
-    font-size: 11px;
-  }
-  .rotation article .spotName {
-    font-size: 15px;
-  }
+  .rotationGrid { grid-template-columns: 1fr; }
   .rotation .row {
     gap: 12px;
-  }
-  .rotation article div a {
-    font-size: 10px;
   }
   .filters select.projectOrder {
     width: 100%;
     grid-column: 1/-1;
   }
 }
-@media (max-width: 370px) {
-  .rotationGrid {
-    grid-template-columns: 1fr;
-  }
+main .rotationGrid .project-thumb {
+  margin: 0 -16px 16px;
+  aspect-ratio: 1.8;
+  border-radius: 0;
+  box-shadow: none;
+}
+.rotation article p {
+  font: 400 15px/1.45 Switzer, sans-serif;
+  margin: 0 0 14px;
+  min-height: 2.9em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.rotation article .spotName::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.rotation article a:not(.spotName) {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  line-height: 2;
+}
+.rotation article:has(.spotName:focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }

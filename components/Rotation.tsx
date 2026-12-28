@@ -9,6 +9,7 @@ import { Cards } from "./Cards";
 import "./rotation.css";
 type Featured = {
   name: string;
+  summary: string;
   photo: string;
   href: string;
   url: string;
@@ -53,6 +54,7 @@ export function Rotation({
             <a className="spotName" href={p.href} title={p.name}>
               {p.name}
             </a>
+            <p>{p.summary}</p>
             <a href={p.url}>GitHub {p.stars.toLocaleString("en-US")} stars</a>
             {p.pushed && <span>Pushed {p.pushed}</span>}
             <div>

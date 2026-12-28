@@ -18,7 +18,13 @@ export function BoardPhoto({ name }: { name: string }) {
         <figcaption>
           {image.license === "Reuse terms unspecified" ? (
             <details>
-              <summary>Photo credit</summary>
+              <summary>
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round">
+                  <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                Photo credit
+              </summary>
               <a href={image.sourceUrl}>{image.author}</a> · {image.license}
             </details>
           ) : (
@@ -32,7 +38,7 @@ export function BoardPhoto({ name }: { name: string }) {
   }
   const photo = photos[name as keyof typeof photos];
   return (
-    <figure style={{ marginBlock: "1rem" }}>
+    <figure className="board-licensed">
       <Scene variant="frame" art="platforms">
         <img
           loading="lazy"
@@ -50,7 +56,7 @@ export function BoardPhoto({ name }: { name: string }) {
           alt={name + " board"}
         />
       </Scene>
-      <figcaption style={{ fontSize: "0.8rem", marginTop: 8 }}>
+      <figcaption>
         <a href={photo.source} className="underline">
           {photo.title}
         </a>{" "}
