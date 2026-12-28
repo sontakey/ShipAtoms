@@ -47,6 +47,24 @@ export const aiCategories = [
     ],
   },
   {
+    slug: "ai-lab-instruments",
+    name: "AI Lab Instruments, Test Gear & Automated Workbenches",
+    summary:
+      "Measure a pulse, test a board and automate a bench check. Most tools use fixed rules. RIGOL MCP lets an AI assistant read a scope.",
+    firstBuild: "Measure a pulse in PulseView",
+    steps: [
+      "Open a new PulseView session and select the demo device. No hardware is needed.",
+      "Click Run, capture a few cycles and stop. Zoom in on a repeating digital signal.",
+      "Enable the cursors and place them at the start and end of one high pulse. Record its width.",
+      "Move the second cursor to the next rising edge. Divide the high time by this full period and multiply by 100 to find the duty cycle.",
+    ],
+    related: [
+      ["/pcb-tools", "PCB tools"],
+      ["/collections/ai-hardware-design", "Hardware design"],
+      ["/catalog?topic=ai-lab-instruments#atlas", "Project map"],
+    ],
+  },
+  {
     slug: "ai-drones-rovers",
     name: "Open-Source AI Drones & Autonomous Rovers",
     summary:

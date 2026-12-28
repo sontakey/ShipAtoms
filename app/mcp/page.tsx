@@ -10,6 +10,7 @@ export default function Page() {
       <ActionLink primary style={{ marginBlock: 20 }} href="/pcb-tools">
         Compare PCB viewers, converters and MCP servers
       </ActionLink>
+      <ActionLink href="/collections/ai-lab-instruments">Explore lab instruments and scope control</ActionLink>
       <Agents
         products={products.map(({ slug, name, brand }) => ({
           slug,

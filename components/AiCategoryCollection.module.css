@@ -166,7 +166,9 @@ main :global(.unified):has(> .library) :global(.trail) {
 }
 .metadata span { white-space: nowrap; }
 .library[data-guided] .art img:is(
-  [src$="home-frigate-hass-integration.webp"], [src$="air-qgc.webp"], [src$="air-nvblox.webp"]
+  [src$="home-frigate-hass-integration.webp"], [src$="air-qgc.webp"], [src$="air-nvblox.webp"],
+  [src$="lab-pulseview.webp"], [src$="lab-rigol.webp"],
+  [src$="lab-joulescope.webp"], [src$="lab-openpnp.webp"]
 ) {
   width: auto;
   max-width: min(65%, calc(100% - 108px));

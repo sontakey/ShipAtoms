@@ -12,6 +12,9 @@ const cardId = (repo: string) => repo.toLowerCase().replace("/", "--");
 const facets = ["track", "platform", "maturity", "license"] as const;
 const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
 const collectionLabels: Record<string, string> = {
+  "/mcp": "MCP guide",
+  "/pcb-tools": "PCB tools",
+  "/collections/ai-hardware-design": "Hardware design",
   "/collections/edge-ai-vision": "Edge AI vision",
   "/collections/tinyml-sensors": "TinyML",
   "/collections/voice-assistants": "Voice AI",
