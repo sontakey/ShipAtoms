@@ -5,7 +5,7 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <AccountPage>
+    <AccountPage label="Delivery">
       <h1>Email preferences</h1>
       <p>
         Field Notes arrives once a week on Mondays. To stop delivery, use the
