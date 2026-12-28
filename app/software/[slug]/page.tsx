@@ -1,3 +1,4 @@
+import { ShareKit } from "@/components/ShareKit";
 import { pcbProfiles } from "@/lib/pcb";
 import { PcbProfile } from "@/components/PcbProfile";
 import { Connections } from "@/components/Connections";
@@ -16,11 +17,18 @@ export async function generateMetadata({ params }: Params) {
 export default async function Page({ params }: Params) {
   const { slug } = await params;
   const tool = pcbProfiles.find((t) => t.slug === slug);
-  if (tool) return <PcbProfile tool={tool} />;
+
   return (
     <>
-      <RepoPage s={software.find((r) => r.slug === slug)!} />
-      <Connections href={"/software/" + slug} />
+      {tool ? (
+        <PcbProfile tool={tool} />
+      ) : (
+        <RepoPage s={software.find((r) => r.slug === slug)!} />
+      )}
+      <div className="wrap">
+        <ShareKit slug={slug} />
+      </div>
+      {!tool && <Connections href={"/software/" + slug} />}
     </>
   );
 }

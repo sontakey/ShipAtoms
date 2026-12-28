@@ -1,0 +1,52 @@
+import { bySlug } from "@/lib/sharing";
+import { Featured } from "./Featured";
+import { Copy } from "./Copy";
+import { ActionLink } from "./ShellKit";
+export function ShareKit({ slug }: { slug: string }) {
+  const p = bySlug.get(slug)!;
+  const url = "https://shipatoms.com" + p.href;
+  const image = "/api/og/project/" + slug;
+  const topic = [p.board, p.category].filter(Boolean).join(" / ");
+  const title = p.name + " (" + topic + ")";
+  return (
+    <div className="study my-8 min-w-0">
+      <Featured slug={slug} name={p.name} url={url} />
+      <details className="border-b border-[var(--line)] pb-5">
+        <summary className="cursor-pointer">Share kit for {p.name}</summary>
+        <img
+          loading="lazy"
+          className="my-5 rounded-xl w-full max-w-2xl"
+          src={image}
+          width="1200"
+          height="630"
+          alt={p.name + " social card"}
+        />
+        <div className="shareTools">
+          <Copy
+            label="Copy image link"
+            value={"https://shipatoms.com" + image}
+          />
+          <ActionLink href={image} download={slug + ".png"}>
+            Download card
+          </ActionLink>
+        </div>
+        <p>
+          Pick a community that fits your build. Add a detail about what you
+          tested before posting.
+        </p>
+        {Object.entries({
+          "X / Twitter": `I put together ${title}. Here’s the ShipAtoms page if you want to dig into the project: ${url}`,
+          "Reddit r/esp32": `I’m sharing ${title}. If you’ve worked on something similar with an ESP32, what would you test first?\n\n${url}`,
+          "Reddit r/embedded": `I’ve been working on ${title}. I’d like feedback on what another developer would need to reproduce it. What’s missing from the setup?\n\n${url}`,
+          "Show HN": `Show HN: ${p.name} – ${topic}\n\n${url}\n\nI made ${p.name}. I’d love to hear what you tried and where you got stuck.`,
+        }).map(([label, value]) => (
+          <div className="snippet" key={label}>
+            <h3>{label}</h3>
+            <p className="whitespace-pre-wrap break-words">{value}</p>
+            <Copy label={"Copy " + label} value={value} />
+          </div>
+        ))}
+      </details>
+    </div>
+  );
+}

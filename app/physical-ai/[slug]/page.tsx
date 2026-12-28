@@ -1,3 +1,4 @@
+import { ShareKit } from "@/components/ShareKit";
 import { droneLinks } from "@/lib/drone-links";
 import { ActionLink } from "@/components/ShellKit";
 import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
@@ -229,6 +230,7 @@ export default async function Guide({ params }: Props) {
           },
         ]}
       />
+      <div className="wrap"><ShareKit slug={slug}/></div>
     </>
   );
 }

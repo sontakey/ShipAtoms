@@ -37,6 +37,7 @@ export default function Badges() {
         Maintainer &amp; creator badges
       </PageHero>
       <SectionNav label="Project resources">
+        <a href="/badge">Get a project badge</a>
         <a href="/catalog">Find your listing</a>
         <a href="/blueprint">Plan a build</a>
       </SectionNav>

@@ -119,6 +119,8 @@ export default async function Page({ params }: Props) {
         <Schema path={path} objects={objects} />
         {s === "directory" && (
           <SectionNav label="Directory resources">
+            <a href="/submit">Submit your build</a>
+            <a href="/badge">Get a badge</a>
             <a href="/platforms">Compare hardware platforms</a>
             <a href="/build-planner">Plan a build</a>
           </SectionNav>

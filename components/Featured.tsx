@@ -2,10 +2,20 @@
 import { Copy } from "./Copy";
 import { useState } from "react";
 import { recordEvent, privacyOptOut } from "./Events";
-export function Featured({ url }: { url: string }) {
-  const [theme, setTheme] = useState("dark");
+export function Featured({
+  slug,
+  name,
+  url = "https://shipatoms.com" + (slug ? "/projects/" + slug : ""),
+}: {
+  slug?: string;
+  name?: string;
+  url?: string;
+}) {
+  const [theme, setTheme] = useState("light");
   url += "?ref=badge";
-  const src = "https://shipatoms.com/badges/" + theme + ".svg";
+  const path = (t: string) =>
+    slug ? "/badge/" + slug + ".svg?theme=" + t : "/badges/" + t + ".svg";
+  const src = "https://shipatoms.com" + path(theme);
   function track(action: string, variant: string, format: string) {
     if (!privacyOptOut()) recordEvent(action, { variant, format });
   }
@@ -15,11 +25,11 @@ export function Featured({ url }: { url: string }) {
         Featured on ShipAtoms · Get the badge
       </summary>
       <p>
-        Link to this page from your README or website. The image is static and
-        shared across projects.
+        Choose a background, then paste the snippet into your README or website
+        to link to {name || "this page"}.
       </p>
       <div className="flex flex-wrap gap-4">
-        {["dark", "light"].map((t) => (
+        {["light", "dark"].map((t) => (
           <button
             type="button"
             className="badge-option"
@@ -31,9 +41,10 @@ export function Featured({ url }: { url: string }) {
             }}
           >
             <img
-              src={"/badges/" + t + ".svg"}
-              width="210"
-              height="36"
+              src={path(t)}
+              width={slug ? 320 : 210}
+              height={slug ? 64 : 36}
+              className="max-w-full h-auto"
               alt={"Featured on ShipAtoms, " + t + " variant"}
             />
           </button>
@@ -46,7 +57,7 @@ export function Featured({ url }: { url: string }) {
           url +
           '"><img src="' +
           src +
-          '" alt="Featured on ShipAtoms" width="210" height="36"></a>',
+          '" alt="Featured on ShipAtoms"></a>',
       }).map(([format, value]) => (
         <div key={theme + format} className="snippet">
           <textarea

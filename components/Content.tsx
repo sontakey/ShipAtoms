@@ -1,3 +1,4 @@
+import { ShareKit } from "@/components/ShareKit";
 import { DemoStrip } from "@/components/DemoStrip";
 import { CollectionHighlights } from "@/components/CollectionHighlights";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
@@ -24,7 +25,7 @@ import { Scene } from "@/components/Scene";
 import "./bench.css";
 import { software, productPath } from "@/lib/bench";
 import { platformsFor } from "@/lib/membership";
-import { Featured } from "./Featured";
+
 import research from "@/data/research.json";
 import { posts } from "@/lib/blog";
 import { Photo } from "@/components/Photo";
@@ -459,6 +460,7 @@ export function Project({ slug }: { slug: string }) {
         </p>
         </ReadingLayout>
         <Purchase boards={compatible} />
+      <ShareKit slug={slug}/>
       </article>
     );
   const reading = posts
@@ -687,7 +689,7 @@ export function Project({ slug }: { slug: string }) {
       )}
       </Build>
       <DailyLinks path={path} />
-      <Featured url={base + path} />
+      <ShareKit slug={slug}/>
       {research.some((r) => r.projects.includes(slug)) && (
         <section className="study">
           <SectionHeading>Related research</SectionHeading>

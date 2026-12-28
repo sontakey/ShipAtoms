@@ -27,7 +27,6 @@ const config: NextConfig = {
       "/faq": "/about",
       "/recipes": "/guides",
       "/benchmarks": "/charts",
-      "/submit": "/about",
       "/glossary/gerber": "/glossary/gerbers",
       "/glossary/vibe-manufacturing": "/vibe-manufacturing",
       "/glossary/drc": "/glossary/erc-drc",

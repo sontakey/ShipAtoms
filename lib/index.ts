@@ -1,3 +1,4 @@
+import { byPath } from "./sharing";
 import { searchTitle, searchDescription } from "./seo";
 import { discoveryPages } from "./discoveries";
 import { pcbPages } from "./pcb";
@@ -294,6 +295,12 @@ export const pages = [
     section: "data",
   },
   {
+    href: "/badge", name: "Featured on ShipAtoms", summary: "Find your project and copy a light or dark README badge that links to its ShipAtoms page.", section: "badges",
+  },
+  {
+    href: "/submit", name: "Submit your build", summary: "Share a public hardware repository and teach other builders how to reproduce your work.", section: "badges",
+  },
+  {
     href: "/badges",
     name: "Project badges",
     summary:
@@ -403,7 +410,8 @@ export const index = new Map(pages.map((x) => [x.href, x]));
 export function pageInfo(path: string) {
   const p = index.get(path)!;
   const card = (shareImages as Record<string, string>)[path];
-  const photo = card ? base + card : [
+  const listing = byPath.get(path);
+  const photo = card ? base + card : listing ? base + "/api/og/project/" + listing.slug : [
     "/products/open-duck-mini",
     "/products/flipper-zero",
     "/products/m5stack-m5dial",
