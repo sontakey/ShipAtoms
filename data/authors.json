@@ -5217,5 +5217,22 @@
     "field": "Robotics & Actuation",
     "summary": "A printed walking base that turns the K151 head servo into a drive for four Jansen legs.",
     "description": "Yeq6X publishes printable mechanisms and browser controls for the StackChan Strider walking base."
+  },
+  "mfranzon": {
+    "login": "mfranzon",
+    "name": "Marco Franzon",
+    "type": "User",
+    "avatar_url": "https://avatars.githubusercontent.com/u/43796979?v=4",
+    "bio": "CTO @ dualistic &&\r\n\r\nDocker Captain\r\n",
+    "blog": "https://mfranzon.com/",
+    "location": "Verona, Italy",
+    "company": "Dualistic",
+    "twitter_username": "mfranz_on",
+    "followers": 255,
+    "public_repos": 114,
+    "html_url": "https://github.com/mfranzon",
+    "field": "Fab APIs & MCPs",
+    "summary": "Marco Franzon is CTO at Dualistic in Verona, Italy. He develops print3d, a Hermes Agent plugin for checking and slicing 3D designs.",
+    "description": "Marco Franzon is CTO at Dualistic in Verona, Italy. He develops print3d, a Hermes Agent plugin for checking and slicing 3D designs."
   }
 }

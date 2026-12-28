@@ -220,6 +220,14 @@ for (const peer of [
   "/projects/mixelpixx--kicad-mcp-server",
   "/blog/kicad-mcp",
 ]) connect("/software/pcbx", peer);
+for (const peer of [
+  "thinkartwork--print3d",
+  "ahujasid--mcp-for-blender",
+  "bambulab--bambustudio",
+  "prusa3d--prusaslicer",
+  "orcaslicer--orcaslicer",
+  "dmontgomery40--bambu-printer-mcp",
+]) connect("/projects/mfranzon--print3d", "/projects/" + peer);
 connect("/software/esphub","/software/espressif--esp-idf");
 for (const x of items)
   for (const d of x.device) connect(x.href, "/products/" + d);
