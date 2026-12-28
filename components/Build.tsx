@@ -185,13 +185,9 @@ export function Build({ p, children, compatible }: { p: Project; children: React
     faq = faqFor(p),
     f = s.files;
   const url = (path: string, kind = "blob") =>
-    p.url +
-    "/" +
-    kind +
-    "/" +
-    s.sha +
-    "/" +
-    path.split("/").map(encodeURIComponent).join("/");
+    /^https?:\/\//i.test(path)
+      ? path
+      : [p.url, kind, s.sha, ...path.split("/").map(encodeURIComponent)].join("/");
   const files = Object.entries(f).filter(([k]) => k !== "License");
   const refs = guides(p);
   const workflow = field[p.category_slug] || field[p.category];

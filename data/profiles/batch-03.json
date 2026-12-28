@@ -2289,7 +2289,7 @@
     ],
     "links": {
       "docs": "https://github.com/OtherCrashOverride/go-play/blob/c573693f91864e116c6ccd6a18becbb020506f3b/gnuboy-go/partitions.csv",
-      "manufacturer": "https://www.hardkernel.com/shop/odroid-go/"
+      "manufacturer": "https://github.com/hardkernel/ODROID-GO"
     }
   },
   "makerbase-mks--mks-tinybee": {

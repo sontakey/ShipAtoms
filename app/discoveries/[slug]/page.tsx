@@ -11,7 +11,7 @@ import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { DetailLayout, Panel, CardGrid } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
-import { discoveryPath, guides } from "@/lib/discoveries";
+import { discoveryPath, guides, repositoryEntryUrl } from "@/lib/discoveries";
 import { token } from "@/lib/filters";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -95,16 +95,7 @@ export default async function Guide({ params }: Props) {
               <ul>
                 {g.files.map((f) => (
                   <li key={f}>
-                    <a
-                      href={
-                        "https://github.com/" +
-                        g.repo +
-                        "/tree/HEAD/" +
-                        encodeURIComponent(f)
-                      }
-                    >
-                      {f}
-                    </a>
+                    <a href={repositoryEntryUrl(g.repo, f)}>{f}</a>
                   </li>
                 ))}
               </ul>

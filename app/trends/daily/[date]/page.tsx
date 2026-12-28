@@ -93,7 +93,7 @@ export default async function Edition({ params }: Props) {
                     typeof i.totalAt === "string" && (
                       <p>
                         <a
-                          href={"https://github.com/" + i.repo + "/stargazers"}
+                          href={"https://github.com/" + i.repo}
                         >
                           {i.cumulative.toLocaleString("en-US")} cumulative
                           GitHub stars

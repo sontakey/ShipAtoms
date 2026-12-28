@@ -136,6 +136,10 @@ const known = slug => media.projects[slug] || media.devices[slug] || media.logos
 const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
+  for (const [, href] of html.matchAll(/\bhref=["'](https?:\/\/github\.com\/[^"']+)["']/gi)) {
+    assert.doesNotMatch(href, /\/https?%3a\/\//i, path + " embeds a second URL in " + href);
+    assert.doesNotMatch(href, /\/stargazers\/?(?:[?#]|$)/i, path + " links to " + href);
+  }
   checkSeo(path, html);
   if (/^\/(blog|projects|guides)\/[^/]+$/.test(path) || html.includes('class="reading-layout"')) {
     const nav = html.match(/<nav class="reading-nav"[^>]*>([\s\S]*?)<\/nav>/g) || [];

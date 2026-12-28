@@ -269,7 +269,9 @@ export function digest(full: boolean) {
               sources[project.slug].licenseReview?.references || {},
             ).map(
               (path) =>
-                project.url + "/blob/" + sources[project.slug].sha + "/" + path,
+                /^https?:\/\//i.test(path)
+                  ? path
+                  : project.url + "/blob/" + sources[project.slug].sha + "/" + path,
             ),
             project.category,
             project.stars + " stars (snapshot)",
