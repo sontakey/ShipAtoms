@@ -10,6 +10,13 @@ export default function Pipeline({ steps }: { steps: string[][] }) {
       </div>
       <div className="assemblyStage">
         <Viewer pipeline />
+        <div className="assemblyBeat" aria-hidden="true">
+          {steps.map(([name], i) => (
+            <span key={name}>
+              0{i + 1} / {name}
+            </span>
+          ))}
+        </div>
       </div>
       <ol className="assemblySteps">
         {steps.map(([name, detail], i) => (
@@ -21,6 +28,9 @@ export default function Pipeline({ steps }: { steps: string[][] }) {
                 {name}
               </h3>
               <p>{detail}</p>
+              {i === 1 && (
+                <a href="/glossary/dfm-dfa">Explore manufacturing checks →</a>
+              )}
             </div>
           </li>
         ))}

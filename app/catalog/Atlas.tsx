@@ -8,80 +8,127 @@ import "./atlas.css";
 import { ActionButton, ResourcePhoto } from "@/components/ShellKit";
 import { MediaCredit } from "@/components/MediaCredit";
 import { landscape, type Landmark as Node } from "./Landscape";
-const short: Record<string, string> = {
-  "ai-voice-assistants": "Voice AI",
-  "e-ink-displays-desk-gadgets-smart-home": "Displays",
-  "printers-firmware": "3D printing",
-  "wireless-mesh-lora-rf-security-tools": "Mesh & radio",
-  "espressif-esp32-devkitc-v4-wroom-32e": "DevKitC V4",
-  "espressif-esp32-s3-devkitc-1-n8r8": "S3 DevKitC",
-  "espressif-esp32-s3-box-3": "S3 BOX 3",
-  "espressif-esp-eye": "ESP-EYE",
-  "espressif-esp32-lyrat": "ESP32 LyraT",
-  "ai-thinker-ai-thinker-esp32-cam": "ESP32 CAM",
-};
-// Each landmark owns a disjoint label lane. Use the full identifier in
-// the accessible link list whenever a long token cannot fit the lane.
-function caption(n: Node, index: number, compact: boolean) {
-  const name =
-    short[n.id] ||
-    (n.kind === 1
-      ? n.name.split("/").at(-1)!
-      : n.name.replace(/^Espressif /, ""));
-  const max = compact ? 12 : n.kind === 1 ? 15 : 20;
-  if (name === "genesis-world") return "Genesis";
-  if (name.length <= max) return name;
-  if (n.kind === 1 && name.includes("-")) {
-    const token = name.split("-").find((w) => w.length > 3 && w.length < max);
-    if (token) return token;
-  }
-  const first = name.split(/,| & /)[0];
-  if (first.length <= max) return first;
-  const words = name.split(" ");
-  if (
-    words.length > 1 &&
-    words.every((w) => w.length < max - 1) &&
-    name.length < max * 1.65
-  )
-    return name;
-  return ["Topic", "Build", "Device"][n.kind] + " " + (index + 1);
-}
-// Measure the actual font after layout, including after a resize or font swap.
-// Keep complete words on a second line, or use an indexed key for a long ID.
-function NodeCaption({
-  node,
-  index,
-  compact,
-}: {
-  node: Node;
-  index: number;
-  compact: boolean;
-}) {
-  const label = caption(node, index, compact).replaceAll("-", "\u2011");
-  const fallback = ["Topic", "Build", "Device"][node.kind] + " " + (index + 1);
-  const ref = useRef<HTMLSpanElement>(null);
+// Keep the exact catalog text and expose preferred breaks at owner,
+// model and module boundaries. Long compound names get extra word breaks.
+function FullName({ name }: { name: string }) {
+  const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
-    const lane = ref.current!;
-    const text = lane.querySelector("b")!;
-    function fit() {
-      text.textContent = label;
-      if (lane.scrollWidth > lane.clientWidth + 1) text.textContent = fallback;
+    const el = ref.current!;
+    function align() {
+      // At a wrap the line break itself separates the two groups. Keep the
+      // separator in copied text without painting a dangling hyphen.
+      const markers = Array.from(el.querySelectorAll("i"));
+      const wrapped = markers.map((m) => {
+        const previous = m.parentElement?.previousElementSibling;
+        return (
+          previous &&
+          previous.getBoundingClientRect().bottom <
+            m.getBoundingClientRect().top + 2
+        );
+      });
+      markers.forEach(
+        (m, i) => (m.style.visibility = wrapped[i] ? "hidden" : "visible"),
+      );
     }
-    fit();
-    const resize = new ResizeObserver(fit);
-    resize.observe(lane.parentElement!);
-    document.fonts.addEventListener("loadingdone", fit);
-    return () => {
-      resize.disconnect();
-      document.fonts.removeEventListener("loadingdone", fit);
-    };
-  }, [label, fallback]);
-  return (
-    <span ref={ref}>
-      <b>{label}</b>
-      {node.count > 0 && <small>{node.count} builds</small>}
-    </span>
+    const observer = new ResizeObserver(align);
+    observer.observe(el);
+    align();
+    return () => observer.disconnect();
+  }, [name]);
+  const parts = name.split(
+    /(?<=\/|_|\s)|(?=-WROOM|-N\d|-(?:ESP32|STM32|Arduino))/i,
   );
+  return (
+    <b ref={ref}>
+      {parts
+        .flatMap((part) => (part.length > 18 ? part.split(/(?=-)/) : [part]))
+        .map((part, i) => (
+          <span
+            key={i}
+            className={
+              part.includes("-") && !part.endsWith(" ")
+                ? "modelGroup"
+                : undefined
+            }
+          >
+            {part.startsWith("-") ? (
+              <>
+                <i>-</i>
+                {part.slice(1)}
+              </>
+            ) : (
+              part
+            )}
+            <wbr />
+          </span>
+        ))}
+    </b>
+  );
+}
+function MapFilter(
+  props: React.ComponentProps<typeof FilterSelect> & {
+    options: Record<string, string>;
+  },
+) {
+  return (
+    <label className="atlasFilter">
+      <span aria-hidden="true">
+        {props.options[props.value] || props.placeholder}
+      </span>
+      <FilterSelect {...props} />
+    </label>
+  );
+}
+
+// Reserve each island's projected silhouette and its measured caption.
+// Pack downwards only where the horizontal ranges actually overlap.
+function useTerrain(nodes: Node[], compact: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [metrics, set] = useState({ width: 0, labels: [] as number[][] });
+  const key = JSON.stringify(nodes.map((n) => n.id));
+  useLayoutEffect(() => {
+    const plot = ref.current;
+    if (!plot) return;
+    const labels = Array.from(
+      plot.querySelectorAll<HTMLElement>(".atlasNode>span"),
+    );
+    function measure() {
+      const next = {
+        width: plot!.clientWidth,
+        labels: labels.map((e) => [e.offsetWidth, e.offsetHeight]),
+      };
+      set((prev) =>
+        JSON.stringify(next) === JSON.stringify(prev) ? prev : next,
+      );
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(plot);
+    labels.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [key, compact]);
+  const w = metrics.width || (compact ? 350 : 820);
+  const boxes: { x: number; y: number; width: number; height: number }[] = [];
+  const occupied: { x: number; r: number; end: number }[] = [];
+  for (const [i, n] of nodes.entries()) {
+    const [width, height] = metrics.labels[i] || [w * 0.2, 44];
+    const x = (w * n.x) / 100;
+    const scale = compact ? 1.66 : 1;
+    const r = Math.max(width / 2, w * scale * (n.kind === 0 ? 0.112 : 0.074));
+    const top = w * scale * (n.kind === 0 ? 0.112 : 0.077);
+    const offset = w * scale * (n.kind === 0 ? 0.098 : 0.066) + 7;
+    let center = top + (n.y * w) / 100 + 6;
+    for (const other of occupied)
+      if (Math.abs(other.x - x) < other.r + r + 7)
+        center = Math.max(center, other.end + top + 13);
+    const y = center + offset;
+    boxes.push({ x: x - width / 2, y, width, height });
+    occupied.push({ x, r, end: y + height });
+    n.y = center;
+  }
+  const height = Math.max(1, ...occupied.map((o) => o.end)) + 14;
+  nodes.forEach((n) => (n.y = (n.y / height) * 100));
+  return { ref, height, w, boxes };
 }
 function Pager({
   page,
@@ -164,8 +211,8 @@ export default function Atlas({
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(p);
   }
-  const width = 3,
-    limit = compact ? 3 : 5;
+  const width = compact ? 3 : 4,
+    limit = compact ? 3 : 4;
   const sorted = [...groups].sort((a, b) => b[1].length - a[1].length);
   const sectors = Math.ceil(groups.size / width) || 1,
     offset = (sector % sectors) * width;
@@ -191,7 +238,7 @@ export default function Atlas({
     ]),
   ]
     .filter((d) => devices.has(d))
-    .slice(0, width);
+    .slice(0, compact ? 2 : 3);
   const nodes: Node[] = [],
     edges: { a: Node; b: Node; lit: boolean }[] = [];
   function row(kind: number, entries: [string, string, number, string][]) {
@@ -202,19 +249,33 @@ export default function Atlas({
         kind,
         count,
         href,
-        x:
-          50 +
-          (i - (entries.length - 1) / 2) *
-            Math.min(100 / entries.length, compact ? 32 : 31),
+        x: compact
+          ? entries.length === 3
+            ? [50, 24, 76][i]
+            : entries.length === 2
+              ? [25, 75][i]
+              : 50
+          : entries.length === 4
+            ? [13, 37, 63, 87][i]
+            : entries.length === 3
+              ? [20, 50, 80][i]
+              : entries.length === 2
+                ? [31, 69][i]
+                : 50,
         y:
-          (boards.length ? [20, 49, 79] : [27, 68])[kind] +
-          (kind === 1
-            ? i % 2
-              ? 4
-              : -1
-            : entries.length === 3 && i === 1
-              ? -3
-              : 1),
+          entries.length === 1 && kind === 0
+            ? 0
+            : compact
+              ? (kind === 0
+                  ? [0, 6, 14]
+                  : kind === 1
+                    ? [34, 60, 66]
+                    : [83, 94])[i]
+              : (kind === 0
+                  ? [11, 0, 4, 14]
+                  : kind === 1
+                    ? [42, 29, 35, 46]
+                    : [63, 55, 66])[i],
       };
       nodes.push(node);
       return node;
@@ -250,6 +311,7 @@ export default function Atlas({
       edges.push({ a, b: middle[i], lit: p === focused });
   });
   const active = focused?.href || "";
+  const terrain = useTerrain(nodes, compact);
   const signature = JSON.stringify(nodes);
   const blocks = useMemo(
     () => landscape(JSON.parse(signature), compact, active),
@@ -273,20 +335,16 @@ export default function Atlas({
       (p) => (k === "topic" ? p.topic.filter((t) => primary.has(t)) : p.device),
     );
     return (
-      <FilterSelect
+      <MapFilter
         value={state[k] || ""}
         label={k === "topic" ? "Map category" : "Map device"}
         placeholder={k === "topic" ? "All categories" : "All devices"}
         options={Object.fromEntries(
           Object.entries(labels[k])
             .filter(([id]) => counts[id] || state[k] === id)
-            .sort((a, b) => a[1].localeCompare(b[1]))
-            .map(([id, name]) => [
-              id,
-              compact && state[k] === id ? short[id] || name : name,
-            ]),
+            .sort((a, b) => a[1].localeCompare(b[1])),
         )}
-        counts={compact ? undefined : counts}
+
         onSelect={(v) => narrow(k, v)}
       />
     );
@@ -318,12 +376,12 @@ export default function Atlas({
             ← Overview
           </ActionButton>
           {state.topic && Object.keys(options).length > 0 && (
-            <FilterSelect
+            <MapFilter
               label="Explore subtopics"
               value={detail}
               placeholder="All subtopics"
               options={options}
-              counts={subtopics}
+
               onSelect={(v) => {
                 setSub(v);
                 flip(0);
@@ -368,26 +426,55 @@ export default function Atlas({
               </svg>
             </ActionButton>
           </div>
-          <div className="atlasPlot">
+          <div
+            className="atlasPlot"
+            ref={terrain.ref}
+            style={{ height: terrain.height }}
+          >
             <svg
               className="mapPaths"
               aria-hidden="true"
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
             >
-              {edges
-                .sort((a, b) => Number(a.lit) - Number(b.lit))
-                .map(({ a, b, lit }) => (
-                  <path
-                    key={a.kind + a.id + b.id}
-                    d={`M${a.x} ${a.y} C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}`}
-                    stroke={lit ? "var(--green)" : "var(--stream)"}
-                    strokeDasharray={lit ? "none" : "4 4"}
-                    fill="none"
-                    strokeWidth={lit ? 2 : 1.4}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                ))}
+              <defs>
+                <mask
+                  id="atlas-clearance"
+                  maskUnits="userSpaceOnUse"
+                  x="0"
+                  y="0"
+                  width="100"
+                  height="100"
+                >
+                  <rect width="100" height="100" fill="white" />
+                  {terrain.boxes.map((box, i) => (
+                    <rect
+                      key={i}
+                      x={((box.x - 10) * 100) / terrain.w}
+                      y={((box.y - 10) * 100) / terrain.height}
+                      width={((box.width + 20) * 100) / terrain.w}
+                      height={((box.height + 20) * 100) / terrain.height}
+                      rx="1"
+                      fill="black"
+                    />
+                  ))}
+                </mask>
+              </defs>
+              <g mask="url(#atlas-clearance)">
+                {edges
+                  .sort((a, b) => Number(a.lit) - Number(b.lit))
+                  .map(({ a, b, lit }) => (
+                    <path
+                      key={a.kind + a.id + b.id}
+                      d={`M${a.x} ${a.y} C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}`}
+                      stroke={lit ? "var(--green)" : "var(--stream)"}
+                      opacity={lit ? 0.84 : 0.42}
+                      fill="none"
+                      strokeWidth={lit ? 2 : 1.1}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  ))}
+              </g>
             </svg>
             {nodes.map((n) => (
               <div
@@ -406,7 +493,7 @@ export default function Atlas({
             <VoxelField blocks={blocks} paused={pause} />
             {nodes.map((n) => {
               const list = [roots, middle, bottom][n.kind];
-              const idx = list.indexOf(n);
+
               return (
                 <button
                   type="button"
@@ -429,7 +516,15 @@ export default function Atlas({
                   style={{
                     left: n.x + "%",
                     top: n.y + "%",
-                    width: Math.min(31, 100 / list.length - 1) + "%",
+                    width:
+                      (compact
+                        ? list.length === 1 || (list.length === 3 && n.x === 50)
+                          ? 74
+                          : 45
+                        : Math.min(
+                            40,
+                            list.length === 3 ? 28 : 100 / list.length - 2,
+                          )) + "%",
                   }}
                   onClick={() =>
                     n.kind === 1
@@ -437,7 +532,10 @@ export default function Atlas({
                       : narrow(n.kind ? "device" : "topic", n.id)
                   }
                 >
-                  <NodeCaption node={n} index={idx} compact={compact} />
+                  <span>
+                    <FullName name={n.name} />
+                    {n.count > 0 && <small>{n.count} builds</small>}
+                  </span>
                 </button>
               );
             })}
@@ -470,7 +568,7 @@ export default function Atlas({
             <small>PROJECT SPOTLIGHT</small>
             <h3>
               <Link prefetch={false} href={active}>
-                {focused.name}
+                <FullName name={focused.name} />
               </Link>
             </h3>
             <p>{focused.summary}</p>
@@ -499,15 +597,9 @@ export default function Atlas({
                   <div key={k}>
                     <small>{["Categories", "Projects", "Devices"][k]}</small>
                     <ul>
-                      {group.map((n, i) => (
+                      {group.map((n) => (
                         <li key={n.id}>
-                          <a href={n.href}>
-                            {["Topic", "Build", "Device"][k] +
-                              " " +
-                              (i + 1) +
-                              " · "}
-                            {n.name}
-                          </a>
+                          <a href={n.href}>{n.name}</a>
                         </li>
                       ))}
                     </ul>

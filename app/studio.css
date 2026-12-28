@@ -781,6 +781,7 @@ html[data-theme] .calculator .fabrows .caution,
   margin: 18px 0 24px;
 }
 .assemblyStage {
+  position:relative;
   grid-area: 1/2/3/3;
   min-width: 0;
 }
@@ -819,17 +820,30 @@ html[data-theme] .calculator .fabrows .caution,
   opacity: 0.74;
   transform: rotate(-18deg) scale(1.28);
 }
-#pipeline .stage:before {
-  content: "";
-  position: absolute;
-  left: 17%;
-  bottom: 12%;
-  width: 66%;
-  height: 14%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #153e3552, transparent 69%);
-  filter: blur(9px);
+/* Two translucent rims and a contact shadow under the assembly. */
+#pipeline .stage:before,#pipeline .stage:after{
+ content:"";position:absolute;left:8%;bottom:7%;width:84%;height:30%;border-radius:50%;pointer-events:none
 }
+#pipeline .stage:before{
+ background:linear-gradient(155deg,#ffffff94,#a6dccc35 53%,#ffffff9c);
+ border:1px solid #ffffffc9;
+ box-shadow:0 5px 0 #a3cdb954,0 7px 0 #ffffff99,0 20px 26px -10px #255e4838,inset 0 -8px 15px #87b8a843;
+}
+[data-theme=dark] #pipeline .stage:before{
+ background:linear-gradient(160deg,#67d6af47,#0e342b70 60%,#cafde738);
+ border-color:#95efc453;box-shadow:0 5px 0 #164239,0 6px 0 #9fecc876,0 17px 28px #0006,inset 0 -8px 20px #80ffd526
+}
+#pipeline .stage:after{
+ background:radial-gradient(ellipse,#062a22a3,transparent 65%);filter:blur(9px)
+}
+#pipeline .stage canvas{z-index:1}
+.assemblyBeat{position:absolute;top:5%;left:5%;z-index:2;font:500 clamp(11px,1vw,14px) var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.055em}
+.assemblyBeat span{display:none;align-items:center;gap:8px}
+.assemblyBeat span:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #69bd8126}
+.assemblyStage:has([data-beat="0"]) .assemblyBeat span:nth-child(1),
+.assemblyStage:has([data-beat="1"]) .assemblyBeat span:nth-child(2),
+.assemblyStage:has([data-beat="2"]) .assemblyBeat span:nth-child(3){display:flex}
+.assemblySteps a{display:inline-block;margin-top:8px;color:var(--green);font-weight:500;font-size:15px}
 #pipeline .assemblySteps {
   align-self: start;
   display: grid;

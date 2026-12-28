@@ -159,7 +159,6 @@ function Diagram({ id, fixed }: { id: number; fixed: boolean }) {
             <circle key={cy} cx="100" cy={cy} r="19" fill={gold} />
           ))}
           <path d="M428 82v134" stroke={color} strokeWidth="4" />
-          <path d={`M${x + 10} 150H428`} stroke={color} strokeWidth="4" />
           <path
             d="M383 88v120"
             stroke={color}

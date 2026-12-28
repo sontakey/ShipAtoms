@@ -415,6 +415,19 @@ export function assembly() {
         (i + j) % 3 ? green : 0x219876,
       );
     }
+  // A laminated edge, registration pads and two banks of bypass parts.
+  piece(0, -0.173, 0, 5.94, 0.08, 4.14, 0x124938, 0.038);
+  piece(0, -0.222, 0, 5.83, 0.035, 4.04, 0xd6af6a, 0.016);
+  for (const x of [-1, 1])
+    for (const z of [-1, 1]) {
+      piece(2.54 * x, 0.197, 1.76 * z, 0.43, 0.065, 0.43, gold, 0.03);
+      piece(2.54 * x, 0.233, 1.76 * z, 0.24, 0.028, 0.24, 0x10372e, 0.012);
+      for (let i = 0; i < 3; i++) {
+        const cx = (1.28 + i * 0.33) * x;
+        piece(cx, 0.23, 1.64 * z, 0.19, 0.135, 0.51, 0x96d8b6);
+        piece(cx, 0.285, 1.64 * z, 0.195, 0.14, 0.31, i === 1 ? dark : ivory);
+      }
+    }
   for (const sign of [-1, 1]) {
     for (let j = -3; j <= 3; j++) {
       piece(sign * 1.77, 0.193, j * 0.39, 1.5, 0.038, 0.056, sage);
@@ -428,9 +441,11 @@ export function assembly() {
     for (let i = -1; i <= 1; i++)
       piece(i * 0.53, 0.31, sign * 1.84, 0.42, 0.25, 0.3, ivory);
   }
+  piece(0, 0.245, 0, 2.22, 0.14, 1.99, 0x0d322b, 0.06);
   piece(0, 0.42, 0, 2.1, 0.48, 1.86, dark, 0.13);
+  piece(0, 0.656, 0, 1.42, 0.043, 1.09, 0x285b51, 0.02);
   for (let i = -2; i <= 2; i++)
-    piece(0, 0.675, i * 0.16, 0.89 - 0.14 * Math.abs(i), 0.04, 0.08, sage);
+    piece(0, 0.695, i * 0.16, 0.89 - 0.14 * Math.abs(i), 0.04, 0.08, sage);
   piece(-0.79, 0.68, 0.68, 0.14, 0.05, 0.14, peach);
   // The scanning arch moves across the board along its long axis.
   layer = 2;
@@ -441,12 +456,23 @@ export function assembly() {
   }
   for (let i = -6; i <= 6; i++)
     piece(0, 1.8, i * 0.417, 0.38, 0.38, 0.4, Math.abs(i) === 6 ? peach : sage);
+  for (const side of [-1, 1]) {
+    piece(0, -1.54, side * 2.57, 0.61, 0.08, 0.58, 0x6fd4b1);
+    piece(0, 1.98, side * 1.46, 0.21, 0.08, 1.12, ivory);
+    for (let j = 0; j < 3; j++)
+      piece(0.18, 0.92 - j * 0.46, side * 2.57, 0.05, 0.15, 0.19, 0xabffc4);
+  }
   piece(0, 1.54, 0, 0.13, 0.12, 4.72, 0xc4ff81);
   piece(0, 0.76, 0, 0.055, 0.075, 4.3, 0xffb478);
   // The two halves of a fictional desktop indicator close around the PCB.
   layer = 1;
   piece(0, -0.59, 0, 6.86, 0.7, 4.98, sage, 0.26);
   piece(0, -0.98, 0, 6.4, 0.17, 4.55, dark);
+  piece(0, -1.046, 0, 6.22, 0.15, 4.38, 0x75b699, 0.07);
+  for (const side of [-1, 1]) {
+    piece(side * 3.43, 0.616, 0, 0.056, 0.059, 4.5, 0x467967, 0.017);
+    piece(0, -0.23, side * 2.47, 6.19, 0.05, 0.05, 0x4c8670, 0.015);
+  }
   for (const sign of [-1, 1]) {
     piece(sign * 3.27, 0.24, 0, 0.32, 1.1, 4.86, sage, 0.14);
     piece(0, 0.24, sign * 2.33, 6.4, 1.1, 0.32, sage, 0.14);
