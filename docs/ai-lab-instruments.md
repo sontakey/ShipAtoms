@@ -62,7 +62,7 @@ Reviewed repository status, source, tests and upstream documentation. These are 
 
 ## Rejected candidates
 
-- GlasgowEmbedded/glasgow and blackmagic-debug/blackmagic were archived on GitHub. This review did not treat their mirrors as active upstreams.
+- [Glasgow](https://codeberg.org/GlasgowEmbedded/glasgow) and [Black Magic Probe](https://codeberg.org/blackmagic-debug/blackmagic) moved to Codeberg. We excluded the archived GitHub repositories because they no longer track current development.
 - apertus-open-source-cinema/pcb-prober last changed in 2020. OpenPnP has a current implementation for contact height probing.
 - nanovna-v2/NanoVNA-QT last changed in 2023 and focuses on RF characterization outside this first bench exercise.
 - jetperch/pyjoulescope overlaps the analyzer UI. The UI gives beginners a direct way to inspect a trace.

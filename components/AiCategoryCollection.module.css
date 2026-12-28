@@ -187,3 +187,10 @@ main :global(.unified):has(> .library) :global(.trail) {
 .library[data-guided] .art img[src$="home-emhass.webp"] {
   width: min(60%, calc(100% - 108px));
 }
+
+:global([data-theme="dark"]) .library[data-guided] .art:has(img[src$="lab-lumen.webp"]) :global(.scene-backdrop)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 43% 75% at 37% 52%, #a2c5b567, transparent);
+}
