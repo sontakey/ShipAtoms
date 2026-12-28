@@ -12,7 +12,7 @@ export function Schema({
     "@id": base + "/#org",
     name: "ShipAtoms",
     url: base,
-    logo: base + "/brand/shipatoms-mark.svg",
+    logo: base + "/brand/shipatoms-mark.svg?v=b1",
     founder: {
       "@type": "Person",
       name: "Sameer Sontakey",

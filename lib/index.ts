@@ -396,7 +396,7 @@ export function pageInfo(path: string) {
   const title = searchTitle(path, repo || p.name);
   const description = searchDescription(path, p.summary);
   return {
-    twitter: { card: "summary_large_image" as const, title, description, images: [photo || base + "/opengraph-image.png"] },
+    twitter: { card: "summary_large_image" as const, title, description, images: [photo || base + "/opengraph-image.png?v=b1"] },
     title,
     description,
     alternates: { canonical: base + path },
@@ -405,7 +405,7 @@ export function pageInfo(path: string) {
       description,
       url: base + path,
       images: [
-        photo ? { url: photo, alt: p.name, ...(card && { width: 1200, height: 630 }) } : { url: base + "/opengraph-image.png", width: 1200, height: 630 },
+        photo ? { url: photo, alt: p.name, ...(card && { width: 1200, height: 630 }) } : { url: base + "/opengraph-image.png?v=b1", width: 1200, height: 630 },
       ],
     },
     robots: !p.summary ? { index: false } : undefined,

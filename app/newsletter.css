@@ -568,11 +568,13 @@ aside.subscribe.dispatch[data-source] {
 .dispatch small:before,
 .nl-page small:before {
   content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fb914f;
-  box-shadow: 0 0 0 4px #fa883c20;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  background: center / contain no-repeat url("/brand/shipatoms-mark.svg?v=b1");
+}
+[data-theme="dark"] :is(.dispatch, .nl-page) small:before {
+  background-image: url("/brand/shipatoms-mark-dark.svg?v=b1");
 }
 aside.dispatch[data-source] :is(h1, h2, h3),
 .nl-page h1 {

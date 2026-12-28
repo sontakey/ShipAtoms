@@ -70,7 +70,10 @@ const data = (path, type) =>
   ";base64," +
   readFileSync("public/" + path).toString("base64");
 const browser = await chromium.launch({ channel: "chrome" });
-const paths = {};
+const paths = {
+  "/physical-ai": "/share/physical-ai.jpg?v=b1",
+  "/physical-ai/learn": "/share/physical-ai.jpg?v=b1",
+};
 mkdirSync("public/share", { recursive: true });
 try {
   const page = await browser.newPage({

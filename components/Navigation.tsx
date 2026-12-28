@@ -109,14 +109,14 @@ export function Brand() {
     <a className="brand" href="/">
       <img
         className="inkbrand"
-        src="/brand/shipatoms-ink.svg"
+        src="/brand/shipatoms-ink.svg?v=b1"
         width="175"
         height="38"
         alt="ShipAtoms"
       />
       <img
         className="darkbrand"
-        src="/brand/shipatoms-lockup.svg"
+        src="/brand/shipatoms-lockup.svg?v=b1"
         width="175"
         height="38"
         alt="ShipAtoms"

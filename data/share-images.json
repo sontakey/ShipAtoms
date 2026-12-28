@@ -1,14 +1,14 @@
 {
-  "/physical-ai": "/share/physical-ai.jpg",
-  "/physical-ai/learn": "/share/physical-ai.jpg",
-  "/blueprint": "/share/blueprint-a446dfb3.jpg",
-  "/compare/ai-schematic-generators": "/share/ai-schematic-generators-b270ccfa.jpg",
-  "/badges": "/share/badges-4b8acab7.jpg",
-  "/software/solidcraft": "/share/solidcraft-8c60ce75.jpg",
-  "/software/pcbx": "/share/pcbx-bcdd6664.jpg",
-  "/software/esphub": "/share/esphub-7f14499b.jpg",
-  "/build-finder": "/share/build-finder-e6ae992b.jpg",
-  "/build-planner": "/share/build-planner-4064215f.jpg",
-  "/catalog": "/share/catalog-9209d982.jpg",
-  "/trends/daily": "/share/daily-67707c01.jpg"
+  "/physical-ai": "/share/physical-ai.jpg?v=b1",
+  "/physical-ai/learn": "/share/physical-ai.jpg?v=b1",
+  "/blueprint": "/share/blueprint-69e06aad.jpg",
+  "/compare/ai-schematic-generators": "/share/ai-schematic-generators-f4c1373c.jpg",
+  "/badges": "/share/badges-ef65b500.jpg",
+  "/software/solidcraft": "/share/solidcraft-32e9a520.jpg",
+  "/software/pcbx": "/share/pcbx-0aa3e10a.jpg",
+  "/software/esphub": "/share/esphub-846b5b16.jpg",
+  "/build-finder": "/share/build-finder-e3896fcc.jpg",
+  "/build-planner": "/share/build-planner-cb0a1927.jpg",
+  "/catalog": "/share/catalog-9c23223b.jpg",
+  "/trends/daily": "/share/daily-6c87f5c6.jpg"
 }
