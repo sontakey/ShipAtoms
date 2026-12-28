@@ -823,8 +823,9 @@ html[data-theme="dark"] :is(aside.dispatch[data-source], .nl-page) {
   opacity: 0.55;
 }
 aside.dispatch[data-source] h1 {
-  font-size: clamp(52px, 8.3cqw, 104px);
-  letter-spacing: -0.07em;
+  font-size: clamp(min(16cqw, 52px), 8.3cqw, 104px);
+  letter-spacing: -0.045em;
+  word-spacing: 0.13em;
   line-height: 0.98;
 }
 .dispatch h1 em {

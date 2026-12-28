@@ -20,6 +20,19 @@ try {
     });
     await page.goto(base + "/newsletter");
     const hero = page.locator('[data-source="hero"]');
+    await page.evaluate(() => document.fonts.ready);
+    const spacing = await hero.locator("h1").evaluate((heading) => {
+      const first = document.createRange();
+      first.setStart(heading.firstChild, 0);
+      first.setEnd(heading.firstChild, "Field".length);
+      const field = first.getBoundingClientRect();
+      const notes = heading.querySelector("em").getBoundingClientRect();
+      return {
+        sameLine: Math.abs(field.top - notes.top) < 1,
+        gap: (notes.left - field.right) / parseFloat(getComputedStyle(heading).fontSize),
+      };
+    });
+    assert(spacing.sameLine && spacing.gap >= 0.22, "Field Notes word spacing at " + width);
     const email = hero.getByLabel("Email address");
     assert.equal(await email.getAttribute("autocomplete"), "email");
     await email.fill("reader@example.com");
