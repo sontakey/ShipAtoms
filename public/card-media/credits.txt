@@ -1,6 +1,6 @@
 Project images and marks
 
-Credit belongs to the projects and contributors listed below. Source links point to the original artwork. ShipAtoms converted the images to static WebP thumbnails, removing transparent margins on logos. Original license terms apply. The listed licenses describe the repositories and do not grant additional rights in trademarks, website logos or third-party material. Marks identify the projects and do not imply endorsement.
+Credit belongs to the projects and contributors listed below. Source links point to the original artwork. On 2026-12-28 On 2026-12-28 On 2026-12-28 ShipAtoms converted the images to static WebP thumbnails, removing transparent margins on logos. Original license terms apply. The listed licenses describe the repositories and do not grant additional rights in trademarks, website logos or third-party material. Marks identify the projects and do not imply endorsement.
 
 ahujasid--mcp-for-blender.webp | ahujasid/mcp-for-blender | Official logo
 https://raw.githubusercontent.com/ahujasid/mcp-for-blender/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/assets/logo-banner.svg
@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/zephyrproject-rtos/zephyr/475e36234317f55d8366
 Repository license: Apache-2.0 [6dc0e068dcf3]
 https://github.com/zephyrproject-rtos/zephyr/blob/475e36234317f55d8366e2942d2480e5bebf1ac1/LICENSE
 
-flipperdevices--flipperzero-firmware.webp | flipperdevices/flipperzero-firmware | Official logo
+flipperdevices--flipperzero-firmware.webp | flipperdevices/flipperzero-firmware | Repository image
 https://raw.githubusercontent.com/flipperdevices/flipperzero-firmware/7185455fe47e09ecb45457dc4cf73f3dba1c129d/.github/assets/light_theme_banner.png
 Repository license: GPL-3.0 [3743f7a4ab51]
 https://github.com/flipperdevices/flipperzero-firmware/blob/7185455fe47e09ecb45457dc4cf73f3dba1c129d/LICENSE
@@ -262,7 +262,7 @@ https://raw.githubusercontent.com/Mentra-Community/MentraOS/d303b425b3cfa02cf521
 Repository license: Apache-2.0 [59e42025fce5]
 https://github.com/Mentra-Community/MentraOS/blob/d303b425b3cfa02cf521892374ab44792944a49c/LICENSE
 
-google-deepmind--mujoco_playground.webp | google-deepmind/mujoco_playground | Official logo
+google-deepmind--mujoco_playground.webp | google-deepmind/mujoco_playground | Repository image
 https://raw.githubusercontent.com/google-deepmind/mujoco_playground/f295d3dd9d63c4f32fa79abc0a7e11e0da05c0a4/rss2025/assets/banner.png
 Repository license: Apache-2.0 [283ea6cc2997]
 https://github.com/google-deepmind/mujoco_playground/blob/f295d3dd9d63c4f32fa79abc0a7e11e0da05c0a4/LICENSE
@@ -317,7 +317,7 @@ https://raw.githubusercontent.com/tuya/TuyaOpen/dc43e13bfe29151ed8f0385cbacbb0ac
 Repository license: Apache-2.0 [5edd53ca643c]
 https://github.com/tuya/TuyaOpen/blob/dc43e13bfe29151ed8f0385cbacbb0ac80bdd637/LICENSE
 
-microsoft--edgeai-for-beginners.webp | microsoft/edgeai-for-beginners | Official logo
+microsoft--edgeai-for-beginners.webp | microsoft/edgeai-for-beginners | Repository image
 https://raw.githubusercontent.com/microsoft/edgeai-for-beginners/802bbeb00cf075e2092481eea5f0ed44f988a2d8/imgs/cover.png
 Repository license: MIT [ff82c90f8494]
 https://github.com/microsoft/edgeai-for-beginners/blob/802bbeb00cf075e2092481eea5f0ed44f988a2d8/LICENSE
@@ -617,7 +617,7 @@ https://raw.githubusercontent.com/Vottivott/microduck-playground/b2aea890f005952
 Repository license: Apache-2.0 [d5842e49d7fa]
 https://github.com/Vottivott/microduck-playground/blob/b2aea890f00595206fa9e6e4b34fe0e26221a60a/LICENSE
 
-afterlight-engineering--open-maker.webp | afterlight-engineering/open-maker | Official logo
+afterlight-engineering--open-maker.webp | afterlight-engineering/open-maker | Repository image
 https://raw.githubusercontent.com/afterlight-engineering/open-maker/820d37443e68787e094883135f8fe305448466ed/docs/brand/banner-day.webp
 Repository license: AGPL-3.0 [0f1981d1a64e]
 https://github.com/afterlight-engineering/open-maker/blob/820d37443e68787e094883135f8fe305448466ed/LICENSE
@@ -698,7 +698,7 @@ https://raw.githubusercontent.com/iamankushpandit/esp_ai/48a2efe33f730a116d06aab
 Repository license: GPL-3.0-or-later [3743f7a4ab51]
 https://github.com/iamankushpandit/esp_ai/blob/48a2efe33f730a116d06aabc8c9f6823599a6c79/LICENSE
 
-yossy79--koyori-tts-nano.webp | yossy79/Koyori-TTS-Nano | Official logo
+yossy79--koyori-tts-nano.webp | yossy79/Koyori-TTS-Nano | Repository image
 https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/5c923f01cc77edd9ccd8f4e3f8e8b6beb5d91c88/docs/assets/koyori-nano.png
 Repository license: Apache-2.0 [283ea6cc2997]
 https://github.com/yossy79/Koyori-TTS-Nano/blob/5c923f01cc77edd9ccd8f4e3f8e8b6beb5d91c88/LICENSE
@@ -858,7 +858,7 @@ https://raw.githubusercontent.com/Michae1o/fairy-stackchan/6ddd844caeb32d8cb69e1
 Repository license: MIT [5e698a652b87]
 https://github.com/Michae1o/fairy-stackchan/blob/6ddd844caeb32d8cb69e1846e489c9f212e3c1b8/LICENSE
 
-kmx415--waveshare-ai-speaker-assistant.webp | KMX415/waveshare-ai-speaker-assistant | Official logo
+kmx415--waveshare-ai-speaker-assistant.webp | KMX415/waveshare-ai-speaker-assistant | Repository image
 https://raw.githubusercontent.com/KMX415/waveshare-ai-speaker-assistant/1f2df17591b4bc4b284a1de8211a9cb01af79a91/docs/assets/banner.svg
 Repository license: MIT [cb3c3055843e]
 https://github.com/KMX415/waveshare-ai-speaker-assistant/blob/1f2df17591b4bc4b284a1de8211a9cb01af79a91/LICENSE
@@ -1033,7 +1033,7 @@ https://raw.githubusercontent.com/peyoba/jarvis-gateway/ec03e7c208bae00ad408e479
 Repository license: MIT [3e8fbbe79646]
 https://github.com/peyoba/jarvis-gateway/blob/ec03e7c208bae00ad408e4792fc86f5399469416/LICENSE
 
-narioinc--kaze-katana.webp | narioinc/kaze-katana | Official logo
+narioinc--kaze-katana.webp | narioinc/kaze-katana | Repository image
 https://raw.githubusercontent.com/narioinc/kaze-katana/5266ed2b189209529e63fb0924943f1546f36df5/assets/kaze-katana-banner.svg
 Repository license: Apache-2.0 [283ea6cc2997]
 https://github.com/narioinc/kaze-katana/blob/5266ed2b189209529e63fb0924943f1546f36df5/LICENSE
@@ -17345,3 +17345,163 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Asset-specific notices
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+The Toit logo (Toit contributors), MABEL illustration (The MABEL Authors) and MOSS photograph (Laurent Genoud) are licensed under CC BY 4.0. The source and modifications are listed above.
+
+embassy-rs/embassy
+https://github.com/embassy-rs/embassy/blob/f25d3408822fc351ba966bffe930d27a2032ea6e/NOTICE.md
+
+build123d/build123d
+https://github.com/build123d/build123d/blob/a57e0e9de57b6760ffa71b47b57fbf4bb48a6002/NOTICE
+Copyright 2022-2026 Roger Maitland and the build123d contributors
+
+Gamer92000/echo-dot-assist
+https://github.com/Gamer92000/echo-dot-assist/blob/aedf9eb098e99071f1000d43afe7b9f82d2f9957/NOTICE
+
+KingKongRobotics/jumper
+https://github.com/KingKongRobotics/jumper/blob/198686eac0d188815d0943e9fee50de415edc80a/NOTICE
+Copyright 2026 KingKong Robotics.
+
+zhoushoujianwork/easyeda-agent
+https://github.com/zhoushoujianwork/easyeda-agent/blob/cff9d75db1087ef217d785085cff50327ec8ac70/NOTICE
+Copyright (c) zhoushoujianwork and contributors
+
+MaxGramser/homeassistant_espscreen
+https://github.com/MaxGramser/homeassistant_espscreen/blob/824fe8d5981960b1254d574e9cd2cfbbca6c79a8/NOTICE
+Copyright (c) 2026 Max Gramser and contributors.
+
+toitlang/toit
+https://github.com/toitlang/toit/blob/ffd71f33a9b60f69d0f0ddd36fa2a92f895485be/other/logo/LICENSE
+
+whstudio123/ChipCell
+https://github.com/whstudio123/ChipCell/blob/7e934e4a6901b243a9d4ccabe1f371c827599d0b/NOTICE.md
+
+hridaya423/kelvin
+https://github.com/hridaya423/kelvin/blob/699b8a3172c6ade0bf581931fcd236dc9e7562ac/NOTICE
+Copyright (C) 2026 the Kelvin authors, https://github.com/hridaya423/kelvin
+
+RobotecAI/rai
+https://github.com/RobotecAI/rai/blob/0b19ba94a1c6420113b4767396b588e02f53656f/NOTICE
+Copyright 2024-2026 Robotec.ai sp. z o.o.
+
+inspatio/InSpatio-R2S2R
+https://github.com/inspatio/InSpatio-R2S2R/blob/4a076bbc238db27791240d719d78ae33aec5048a/NOTICE
+Copyright 2026 InSpatio
+
+eust-w/open-robotics-plugin
+https://github.com/eust-w/open-robotics-plugin/blob/64bcd9fbef88ff1136dba822cb0c8dc0ba98c04e/NOTICE
+Copyright 2026 open-robotics-plugin contributors
+
+rokbenko/roboglot
+https://github.com/rokbenko/roboglot/blob/a14f0354832d491436ad83ee707bd18a3cdfd34b/NOTICE
+Copyright 2026 Rok Benko and the Roboglot contributors
+
+Vottivott/microduck-playground
+https://github.com/Vottivott/microduck-playground/blob/b2aea890f00595206fa9e6e4b34fe0e26221a60a/NOTICE
+Copyright 2026 Hannes von Essen / Vottivott
+
+afterlight-engineering/open-maker
+https://github.com/afterlight-engineering/open-maker/blob/820d37443e68787e094883135f8fe305448466ed/TRADEMARKS.md
+Open Maker and its lamp mark belong to Afterlight Engineering. Used here to teach about the project.
+
+mangdangroboticsclub/mini-pupper-ros
+https://github.com/mangdangroboticsclub/mini-pupper-ros/blob/c3ad28ce3b368fce8c9eb11dca203332bc753a83/NOTICE
+Copyright 2022-2026 MANGDANG TECHNOLOGY CO., LIMITED
+
+metrox-eth/moss
+https://github.com/metrox-eth/moss/blob/2b48772bd018a1709c77217997042800cd275456/NOTICE
+MOSS — a small, mostly 3D-printed litter-picking rover
+Copyright 2026 Laurent Genoud (Show Robotics), Thailand.
+
+Code: Apache License, Version 2.0 (see LICENSE).
+Hardware design files authored by MOSS: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International, CC BY-NC-SA-4.0 (see LICENSE-HARDWARE), effective 2026-11-01.
+Documentation and media (*.md, media/): CC BY 4.0.
+
+ananhq/anan-iphone-use
+https://github.com/ananhq/anan-iphone-use/blob/745a90f9819d4ddb249176128c2b9b603343b163/NOTICE
+Copyright 2026 Haoran Wang
+
+iamankushpandit/esp_ai
+https://github.com/iamankushpandit/esp_ai/blob/48a2efe33f730a116d06aabc8c9f6823599a6c79/NOTICE.md
+Copyright (c) 2026 iamankushpandit. Ivy AI is the product name used by iamankushpandit.
+
+yossy79/Koyori-TTS-Nano
+https://github.com/yossy79/Koyori-TTS-Nano/blob/5c923f01cc77edd9ccd8f4e3f8e8b6beb5d91c88/NOTICE
+Copyright 2026 yossy and Koyori-TTS Nano contributors
+
+KingKongRobotics/jumper-design
+https://github.com/KingKongRobotics/jumper-design/blob/918d192857fcea1678c2a40b339501004a94d838/NOTICE
+Copyright 2026 KingKong Robotics.
+
+KingKongRobotics/jumper-design
+https://github.com/KingKongRobotics/jumper-design/blob/918d192857fcea1678c2a40b339501004a94d838/NOTICE.md
+
+kaizensx/form-studio
+https://github.com/kaizensx/form-studio/blob/1a0ae20a3535c9215758c9c271cfed22c27980a9/NOTICE
+Copyright (c) 2026 kaizensx.
+
+robotmabel/open_mabel
+https://github.com/robotmabel/open_mabel/blob/bc27966b579207d719858bc877f9591551d430af/LICENSE-DOCS.txt
+
+robotmabel/open_mabel
+https://github.com/robotmabel/open_mabel/blob/bc27966b579207d719858bc877f9591551d430af/NOTICE
+MABEL — Mobile Animated Bimanual Extensible Platform
+Copyright (c) 2026 The MABEL Authors
+
+This product includes software developed by The MABEL Authors, licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+Hardware design files (CAD, drawings, printed parts, sheet-metal and PCB
+sources) are licensed under the CERN Open Hardware Licence Version 2 —
+Strongly Reciprocal (see LICENSE-HARDWARE.txt). Documentation, photographs and
+illustrations are licensed under CC BY 4.0 (see LICENSE-DOCS.txt).
+
+starsholic/AeroRSI
+https://github.com/starsholic/AeroRSI/blob/5c9f71909ca58733a003fce32de9c81cf580b21f/NOTICE
+Copyright 2026 The AeroRSI Authors
+
+juansebsol/tiny-voice
+https://github.com/juansebsol/tiny-voice/blob/b2beb73194c01b80eeddfa8f85eb93bd66d7f08f/NOTICE
+Copyright 2026 Sebastian Solano (juansebsol)
+
+brianzhibo-design/RealWorldClaw
+https://github.com/brianzhibo-design/RealWorldClaw/blob/76e97cb770a085ac054bb41f7e323b819eb209f4/NOTICE
+Copyright (c) 2026 RealWorldClaw
+
+NelsenEW/rost2
+https://github.com/NelsenEW/rost2/blob/8ac0487eeb3742d6d233581a1e4e9c466e880860/NOTICE
+Copyright 2026 Nelsen Winata
+
+Corvelis/chibi-tts-esp32
+https://github.com/Corvelis/chibi-tts-esp32/blob/93ee60cf2e347ed137fdf0a6a70b13c210ab1895/NOTICE
+Copyright 2026 Sakasegawa
+
+MadeinTaly/Coralchemy
+https://github.com/MadeinTaly/Coralchemy/blob/60a853b651fc45aacee49428ed3d5b1554aba7de/NOTICE
+Copyright (c) 2026 MadeinTaly
+
+Asirive/Asirive-Cortex
+https://github.com/Asirive/Asirive-Cortex/blob/7442fb6c63a33656d6050dcb62f0d003eb0014b6/NOTICE
+Copyright (C) 2026 Haziq (@IRSPlays)
+
+fabPlane/fabdesk
+https://github.com/fabPlane/fabdesk/blob/5c01b8e411b82675f59eb14988887fa67fc7e255/NOTICE
+Copyright 2026 fabPlane contributors.
+
+VictorLiu0725/pnc-diag-mcp
+https://github.com/VictorLiu0725/pnc-diag-mcp/blob/c8c05b02b274e0c224efc05aa91618abb462c3ad/NOTICE
+Copyright 2026 VictorLiu0725
+
+Gurates/Sim1
+https://github.com/Gurates/Sim1/blob/8c810b318af2408e61477cbe673476b34d600027/NOTICE
+Copyright 2026 Gurates
+
+TokitoAI/tokito-mcp
+https://github.com/TokitoAI/tokito-mcp/blob/07a3035cd79e077ccceefdd16259f64536c20c69/NOTICE.md
+
+luciocs/sarandip-device
+https://github.com/luciocs/sarandip-device/blob/da6bb83d6453f155ac884954158fc2c02e57990b/NOTICE
+Copyright 2026 The Sarandip authors
