@@ -24,7 +24,7 @@
     "slug": "pollen-robotics-microduck",
     "heroBricks": {
       "assetPath": "public/models/bricks/pollen-robotics-microduck.bin",
-      "sha256": "3b9a2e447b1b918d6529463b911e14aa7d4471358d3f16056153532630290829",
+      "sha256": "4211634270743f6204d79f0c69d73357337318f48f833d67f16257168e47715f",
       "referenceImagePath": "docs/model-verification/microduck-reference.webp",
       "referenceSha256": "07697da85e127859b6b90d1d845a1ebc7269e3069833636c06a35ecc5e0e1991",
       "sourceUrl": "https://pollen-robotics.com/assets/microduck/squad.webp",
@@ -35,7 +35,7 @@
         "side",
         "back"
       ],
-      "notes": "Official Pollen simulator mesh assembled with kinematics.json in the standing pose. Single lens, orange jaw, neck, leg linkages and broad feet compared with the source. Hero uses simplified classic colors."
+      "notes": "Simulator standing pose and Pollen classic colors. The single lens, mouth, neck, paired leg linkages and feet follow the official mesh. Orange jaw retains the short projection of the simulator."
     },
     "name": "Microduck",
     "kind": "product",
@@ -76,7 +76,7 @@
     "slug": "pollen-robotics-reachy-mini",
     "heroBricks": {
       "assetPath": "public/models/bricks/pollen-robotics-reachy-mini.bin",
-      "sha256": "ed3f546780b14a63b1bbbc8aa4a491bc12b9ca8fe466c870bd85fb951b41d636",
+      "sha256": "940c1be91ec0499d69b4e586684f942eb9ed4f04f048ea359ac940218cd8e064",
       "referenceImagePath": "docs/model-verification/pollen-robotics-reachy-mini-hero.webp",
       "referenceSha256": "cc1799184dc16e76445ae47f6372bbf151871700765c81f8a890307cc7a2f587",
       "sourceUrl": "https://cdn.shopify.com/s/files/1/0988/4640/9078/files/reachy-mini-wireless.png?v=1776692666",
@@ -87,7 +87,7 @@
         "side",
         "back"
       ],
-      "notes": "Paired lenses, upright articulated antennae in neutral pose and tapered base. Thin stems quantized to the grid."
+      "notes": "Optical bridge, lenses and tapered body follow the original Pollen visualization. Antennae posed outward about their sockets. Neutral source pose has upright antennae."
     },
     "name": "Reachy Mini",
     "kind": "product",
@@ -119,7 +119,7 @@
     "slug": "m5stack-stackchan",
     "heroBricks": {
       "assetPath": "public/models/bricks/m5stack-stackchan.bin",
-      "sha256": "12df07542b300295d2a71fba6d3ca22f7fddebadb0c2d3e2e8f9dedc4b982d8a",
+      "sha256": "83d55cbe84241f70706f571c0d50d74086a26656755f12e02c9f17dd41f74e5e",
       "referenceImagePath": "docs/model-verification/m5stack-stackchan-hero.webp",
       "referenceSha256": "9b2297faf7d44e3f334d97545ef1bd6a9e5b2781af8e2fefcd5538d3f796e768",
       "sourceUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_04.webp",
@@ -130,7 +130,7 @@
         "side",
         "back"
       ],
-      "notes": "Square CoreS3 face, light bezel, side guide and recessed turntable checked against the original CAD at matching yaw and pitch. Fine vent slots and printing fall below grid resolution."
+      "notes": "CoreS3 shell and light guide use rounded cuts at the exact source part bounds. Square face, ports, vents and recessed base compared to M5Stack CAD. Animated LCD illustration omits printed legends."
     },
     "name": "StackChan",
     "kind": "product",
@@ -166,7 +166,7 @@
     "slug": "nvidia-jetson-orin-nano-super-developer-kit",
     "heroBricks": {
       "assetPath": "public/models/bricks/nvidia-jetson-orin-nano-super-developer-kit.bin",
-      "sha256": "5564202c502444d697684ebb7dae684fa7ee272501a987fe250ac4d5862cb1c6",
+      "sha256": "343ea32e80bc7dd5a4bdcf9534ef40cf4163f75116eaa050b73d52e0d9fcf11a",
       "referenceImagePath": "docs/model-verification/nvidia-jetson-orin-nano-super-developer-kit-hero.webp",
       "referenceSha256": "dc939b642f36a963ed9af930cd29726aacab953f75520917a80e9c71d01a84d5",
       "sourceUrl": "https://www.nvidia.com/content/dam/en-zz/Solutions/autonomous-machines/embedded-systems/nano-super-developer-kit/jetson-orin-nano-super-developer-kit-bbm-iat-p.jpg",
@@ -177,7 +177,7 @@
         "side",
         "back"
       ],
-      "notes": "Carrier outline, stacked connectors and top fan checked. Fan blades and pin headers simplify at brick scale. Wendy Labs visualization."
+      "notes": "Wendy Labs mesh. Original fan blades, housing, stacked ports and header retained with sage and emerald finishes. Internal fasteners and fine cable braid simplified."
     },
     "name": "Jetson Orin Nano Super",
     "kind": "product",

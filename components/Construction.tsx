@@ -55,11 +55,7 @@ export default function Construction() {
         >
           {name} <Arrow />
         </a>
-        {ready && (
-          <small>
-            <b>Example idea</b> “{thought}”
-          </small>
-        )}
+        {phase === "bits" && <small>“{thought}”</small>}
       </div>
     </div>
   );

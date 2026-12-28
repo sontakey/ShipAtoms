@@ -2,6 +2,7 @@
 import { devices } from "../lib/construction.ts";
 import { stand } from "../app/lessons/microduck/motion.ts";
 import { chromium } from "playwright";
+
 import fs from "node:fs";
 import registry from "../data/3d-models-registry.json" with { type: "json" };
 const browser = await chromium.launch({ channel: "chrome" });
@@ -89,180 +90,230 @@ try {
               : slug.startsWith("pollen")
                 ? 46
                 : 28) / Math.max(...size.toArray());
-        const center = bounds.getCenter(new T.Vector3()),
-          cells = new Map(),
-          skin = new Map(),
-          base = new Set(),
-          stems = new Map();
+        const center = bounds.getCenter(new T.Vector3());
+        const { MeshoptSimplifier: opt } =
+          await import("/three/examples/jsm/libs/meshopt_simplifier.module.js");
+        const { RoundedBoxGeometry } =
+          await import("/three/examples/jsm/geometries/RoundedBoxGeometry.js");
+        const { mergeVertices, toCreasedNormals } =
+          await import("/three/examples/jsm/utils/BufferGeometryUtils.js");
+        await opt.ready;
+        const reach = slug.endsWith("mini"),
+          jet = slug.startsWith("nvidia"),
+          stack = slug.startsWith("m5");
+        const output = [];
         scene.traverse((o) => {
           if (!o.isMesh) return;
-          const mat = o.material,
-            n = mat.name;
-          let color =
-            {
+          const n = o.material.name,
+            name = o.name;
+          let color = 0;
+          if (stack)
+            color = {
               M5White: 0,
-              M5PortRed: 3,
+              M5UsbDark: 1,
               M5TealBar: 2,
+              M5PortRed: 3,
               StackChanFace: 4,
-              Porcelain: 0,
-              Glass: 0,
-              LCD: 5,
-              Home: 3,
-            }[n] ??
-            (mat.color.r > 0.45
-              ? mat.color.b < 0.35
-                ? 6
-                : 0
-              : mat.color.r > 0.04
-                ? 7
-                : 1);
+              M5ServoBlack: 1,
+              M5DarkCharcoal: 7,
+            }[n];
           if (duck)
-            color = /mouth|jaw|bottom_head_shell|foot_|ankle_/.test(o.name)
+            color = /jaw|mouth|bottom_head|ankle_|foot_/.test(name)
               ? 3
-              : /noenoeil|sole/.test(o.name)
+              : /sole|noenoeil/.test(name)
                 ? 6
-                : /shell|upper_leg_|trunk_base/.test(o.name)
+                : /shell|upper_leg_|trunk_base/.test(name)
                   ? 0
-                  : /face_part|neck|leg\./.test(o.name)
+                  : /face_part/.test(name)
+                    ? 2
+                    : /neck|leg\.|plate|motion/.test(name)
+                      ? 7
+                      : 1;
+          if (reach) {
+            // Exterior shell and optical assembly of the desktop visualization.
+            if (
+              !/^Shell|^Metal.Black|^Glass_Eyes/.test(n) &&
+              !/^Cylinder0(3|4)/.test(name) &&
+              o.geometry.attributes.position.count > 20000
+            )
+              return;
+            color = n.startsWith("Shell.Black")
+              ? 1
+              : n === "Glass_Eyes"
+                ? 10
+                : n.startsWith("Shell")
+                  ? 0
+                  : n === "Metal.Black"
                     ? 7
-                    : 1;
-          if (duck && o.name === "face_part.stl") color = 2;
-          const g = o.geometry,
-            p = g.attributes.position,
-            vs = Array.from({ length: p.count }, (_, i) =>
-              o
-                .getVertexPosition(i, new T.Vector3())
-                .applyMatrix4(o.matrixWorld)
-                .sub(center)
-                .multiplyScalar(scale),
-            );
-          // Separate the rotor and heat sink even though both use the same dark material.
-          if (slug.startsWith("nvidia") && n === "Material") {
-            const box = new T.Box3().setFromPoints(vs);
-            if (box.max.y > 6 && box.min.y > 3) color = 7;
+                    : o.material.color.r > 0.5
+                      ? 0
+                      : 1;
           }
-          const v = (i) => vs[g.index ? g.index.getX(i) : i];
-          for (let i = 0; i < (g.index?.count ?? p.count); i += 3) {
-            const a = v(i),
-              b = v(i + 1),
-              c = v(i + 2),
-              steps =
-                Math.ceil(
-                  2 *
-                    Math.max(a.distanceTo(b), a.distanceTo(c), b.distanceTo(c)),
-                ) || 1;
-            for (let j = 0; j <= steps; j++)
-              for (let k = 0; k <= steps - j; k++) {
-                const point = a
-                  .clone()
-                  .multiplyScalar(1 - (j + k) / steps)
-                  .addScaledVector(b, j / steps)
-                  .addScaledVector(c, k / steps)
-                  .toArray();
-                const xyz = point.map(Math.round);
-                // At the turntable edge a shell and the dark base share cells.
-                // Keep the sampled base material on its upper surface.
-                if (slug.startsWith("m5stack") && xyz[1] < -9 && color === 7)
-                  base.add(xyz.join());
-                // The neutral antenna wires are thinner than the grid. Accumulate
-                // each wire's center instead of rendering both sides of a grid line.
-                if (slug.endsWith("reachy-mini") && point[1] > 11) {
-                  const key = xyz[1] * 10 + Math.sign(point[0]);
-                  const sum = stems.get(key) ?? new T.Vector4(0, 0, 0, 0);
-                  sum.add(new T.Vector4(...point, 1));
-                  stems.set(key, sum);
-                  continue;
-                }
-                skin.set(xyz.join(), [...xyz, color]);
-                for (let axis = 0; axis < 3; axis++)
-                  for (const sign of [-1, 1]) {
-                    const id = [
-                      axis,
-                      sign,
-                      xyz[(axis + 1) % 3],
-                      xyz[(axis + 2) % 3],
-                    ].join();
-                    const depth = point[axis] * sign;
-                    if (!cells.has(id) || cells.get(id).depth < depth)
-                      cells.set(id, { xyz, color, depth, axis });
-                  }
-              }
+          if (jet) {
+            color =
+              {
+                "Material.006": 0,
+                "Material.010": 6,
+                "Material.011": 6,
+                "Material.004": 5,
+                "Material.014": 3,
+              }[n] ?? 1;
+            if (name.startsWith("my_model7525")) color = 5;
+            if (name === "my_model5457") color = 11;
+            if (name === "my_model5462") color = 2;
+          }
+          const source = o.geometry;
+          const xyz = new Float32Array(source.attributes.position.count * 3);
+          const v = new T.Vector3();
+          for (let i = 0; i < xyz.length / 3; i++) {
+            o.getVertexPosition(i, v)
+              .applyMatrix4(o.matrixWorld)
+              .sub(center)
+              .multiplyScalar(scale);
+            // Pose each wire about its measured socket, retaining the stem length.
+            if (reach && /^Cylinder03[67]$/.test(name)) {
+              const sign = Math.sign(v.x),
+                pivot = new T.Vector3(sign * 6.45, 4.7, -4);
+              v.sub(pivot)
+                .applyAxisAngle(new T.Vector3(0, 0, 1), -sign * 0.36)
+                .add(pivot);
+            }
+            v.toArray(xyz, i * 3);
+          }
+          let g = new T.BufferGeometry();
+          g.setAttribute("position", new T.BufferAttribute(xyz, 3));
+          if (source.index) g.setIndex(source.index);
+          g.computeBoundingBox();
+          const extent = g.boundingBox.getSize(new T.Vector3()),
+            mid = g.boundingBox.getCenter(new T.Vector3());
+          // Omit sub-pixel fasteners, internal electronics and the fine cable braid.
+          if (extent.length() < 0.68 || (jet && name.startsWith("Retopo_")))
+            return;
+          if (
+            reach &&
+            !/^Shell|^Glass_Eyes|^Metal.Black/.test(n) &&
+            mid.y < -4 &&
+            extent.length() < 9
+          )
+            return;
+          if (stack && name.startsWith("Cube")) {
+            const r = Math.min(1.04, Math.min(...extent.toArray()) * 0.38);
+            g = new RoundedBoxGeometry(...extent.toArray(), 4, r).translate(
+              ...mid.toArray(),
+            );
+          }
+          g.deleteAttribute("normal");
+          g.deleteAttribute("uv");
+          g = mergeVertices(g, 0.0002);
+          const indices = g.index.array;
+          if (indices.length > 1200) {
+            const [reduced] = opt.simplify(
+              indices,
+              g.attributes.position.array,
+              3,
+              Math.floor((indices.length * 0.09) / 3) * 3,
+              0.0045,
+            );
+            g.setIndex(new T.BufferAttribute(reduced, 1));
+          }
+          g = toCreasedNormals(g, Math.PI / 4);
+          const { position: p, normal: q } = g.attributes;
+          for (let i = 0; i < p.count; i++) {
+            for (let j = 0; j < 3; j++) {
+              const x = Math.round(p.getComponent(i, j) * 1000);
+              output.push(x & 255, (x >> 8) & 255);
+            }
+            for (let j = 0; j < 3; j++)
+              output.push(Math.round(q.getComponent(i, j) * 127) & 255);
+            output.push(color);
           }
         });
         draco.dispose();
-        const surface = skin;
-        for (const { xyz, color } of [...cells.values()].sort((a, b) =>
-          slug.startsWith("nvidia")
-            ? Number(a.axis === 1) - Number(b.axis === 1)
-            : a.axis - b.axis,
-        ))
-          surface.set(xyz.join(), [...xyz, color]);
-        for (const key of base) surface.get(key)[3] = 7;
-        for (const sum of stems.values()) {
-          const xyz = sum
-            .divideScalar(sum.w)
-            .toArray()
-            .slice(0, 3)
-            .map(Math.round);
-          surface.set(xyz.join(), [...xyz, 7]);
+        // Bake a short-range ambient term in model space. Use the same triangle
+        // surface for every direction, including the underside and recessed ports.
+        const res = 120,
+          volume = new Uint8Array(res ** 3);
+        const factor = 100 / Math.max(...size.toArray()) / scale;
+        const indexAt = (x, y, z) =>
+          Math.round(60 + x) +
+          res * (Math.round(60 + y) + res * Math.round(60 + z));
+        const verts = [];
+        const record = new Uint8Array(output);
+        const data = new DataView(record.buffer);
+        for (let i = 0; i < record.length; i += 10)
+          for (let j = 0; j < 3; j++)
+            verts.push((data.getInt16(i + j * 2, true) * factor) / 1000);
+        for (let i = 0; i < verts.length; i += 9) {
+          const x = verts[i],
+            y = verts[i + 1],
+            z = verts[i + 2];
+          const a = verts[i + 3] - x,
+            b = verts[i + 4] - y,
+            c = verts[i + 5] - z;
+          const d = verts[i + 6] - x,
+            e = verts[i + 7] - y,
+            f = verts[i + 8] - z;
+          const n = Math.max(
+            1,
+            Math.ceil(1.5 * Math.max(Math.hypot(a, b, c), Math.hypot(d, e, f))),
+          );
+          for (let j = 0; j <= n; j++)
+            for (let k = 0; k <= n - j; k++)
+              volume[
+                indexAt(
+                  x + (a * j + d * k) / n,
+                  y + (b * j + e * k) / n,
+                  z + (c * j + f * k) / n,
+                )
+              ] = 1;
         }
-        // Six planar projections alone miss recessed walls between the head and
-        // turntable. Retain every triangle sample adjacent to exterior air.
-        const outside = new Set(),
-          queue = [[-29, -29, -29]],
-          exposed = new Map();
-        for (let i = 0; i < queue.length; i++) {
-          const p = queue[i];
-          for (let axis = 0; axis < 3; axis++)
-            for (const sign of [-1, 1]) {
-              const q = p.slice();
-              q[axis] += sign;
-              if (Math.abs(q[axis]) > 29) continue;
-              const id = q.join();
-              if (surface.has(id)) exposed.set(id, surface.get(id));
-              else if (!outside.has(id)) {
-                outside.add(id);
-                queue.push(q);
+        const rays = Array.from({ length: 36 }, (_, i) => {
+          const a = i * 2.39996,
+            y = (i + 0.5) / 18 - 1,
+            r = Math.sqrt(1 - y * y);
+          return [Math.cos(a) * r, y, Math.sin(a) * r];
+        });
+        const shaded = new Uint8Array((record.length / 10) * 11);
+        for (let i = 0; i < record.length / 10; i++) {
+          const origin = i * 10;
+          shaded.set(record.subarray(origin, origin + 10), i * 11);
+          const nx = data.getInt8(origin + 6) / 127,
+            ny = data.getInt8(origin + 7) / 127,
+            nz = data.getInt8(origin + 8) / 127;
+          const x = verts[i * 3] + nx * 1.3,
+            y = verts[i * 3 + 1] + ny * 1.3,
+            z = verts[i * 3 + 2] + nz * 1.3;
+          let occlusion = 0;
+          for (const [a, b, c] of rays) {
+            const dot = nx * a + ny * b + nz * c;
+            if (dot <= 0) continue;
+            for (let t = 1; t <= 9; t++) {
+              if (volume[indexAt(x + a * t, y + b * t, z + c * t)]) {
+                occlusion += dot * (1 - t / 10);
+                break;
               }
             }
-        }
-        // Greedily tile adjacent cells of one material. Never bridge an air gap.
-        const bricks = [];
-        for (const [x, y, z, color] of [...exposed.values()].sort(
-          (a, b) => a[1] - b[1] || a[2] - b[2] || a[0] - b[0],
-        )) {
-          if (!exposed.has([x, y, z].join())) continue;
-          const fits = (w, h, d) => {
-            for (let a = 0; a < w; a++)
-              for (let b = 0; b < h; b++)
-                for (let c = 0; c < d; c++)
-                  if (exposed.get([x + a, y + b, z + c].join())?.[3] !== color)
-                    return false;
-            return true;
-          };
-          let w = 1,
-            h = 1,
-            d = 1;
-          if (color !== 4) {
-            while (w < 3 && fits(w + 1, h, d)) w++;
-            while (h < 2 && fits(w, h + 1, d)) h++;
-            while (d < 3 && fits(w, h, d + 1)) d++;
           }
-          for (let a = 0; a < w; a++)
-            for (let b = 0; b < h; b++)
-              for (let c = 0; c < d; c++)
-                exposed.delete([x + a, y + b, z + c].join());
-          bricks.push([x, y, z, color, w, h, d]);
+          shaded[i * 11 + 10] = Math.round(
+            255 * Math.max(0.45, 1 - occlusion * 0.082),
+          );
         }
-        return bricks;
+        const bytes = shaded;
+
+        const stream = new Blob([bytes])
+          .stream()
+          .pipeThrough(new CompressionStream("gzip"));
+        const packed = new Uint8Array(await new Response(stream).arrayBuffer());
+        let encoded = "";
+        for (let i = 0; i < packed.length; i += 16384)
+          encoded += String.fromCharCode(...packed.subarray(i, i + 16384));
+        return { data: btoa(encoded), triangles: bytes.length / 33 };
       },
       { slug: m.slug, url: m.assetPath.slice(6), stand },
     );
-    console.log(m.slug, result.length);
-    fs.writeFileSync(
-      "public/models/bricks/" + m.slug + ".bin",
-      Buffer.from(result.flat()),
-    );
+    const bytes = Buffer.from(result.data, "base64");
+    console.log(m.slug, result.triangles, bytes.length);
+    fs.writeFileSync("public/models/bricks/" + m.slug + ".bin", bytes);
   }
 } finally {
   await browser.close();

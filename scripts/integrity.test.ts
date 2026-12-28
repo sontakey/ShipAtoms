@@ -1,3 +1,4 @@
+import { gunzipSync } from "node:zlib";
 import { devices } from "../lib/construction";
 import { hardwareModel, showPhotoCaption } from "../lib/hardwareModels";
 import test from "node:test";
@@ -209,27 +210,24 @@ test("on-demand voice directory preserves order, initial totals and exact projec
   }
 });
 
-test("hero bricks cover distinct cells of the registered devices", () => {
+test("hero surfaces have complete triangles and registered finishes", () => {
   const models = registry.filter((m) => m.heroBricks);
   assert.deepEqual(
     models.map((m) => m.slug).sort(),
     devices.map(([slug]) => slug).sort(),
   );
   for (const model of models) {
-    const bytes = new Int8Array(readFileSync(model.heroBricks!.assetPath));
-    assert.equal(bytes.length % 7, 0);
-    const cells = new Set<string>();
-    for (let i = 0; i < bytes.length; i += 7) {
-      const [x, y, z, color, w, h, d] = bytes.subarray(i, i + 7);
-      assert.ok(color >= 0 && color <= 7 && w > 0 && h > 0 && d > 0);
-      for (let a = x; a < x + w; a++)
-        for (let b = y; b < y + h; b++)
-          for (let c = z; c < z + d; c++) {
-            const key = [a, b, c].join();
-            assert.ok(!cells.has(key), model.slug + " overlaps at " + key);
-            cells.add(key);
-          }
+    const bytes = gunzipSync(readFileSync(model.heroBricks!.assetPath));
+    assert.ok(bytes.length > 0);
+    assert.equal(bytes.length % 33, 0);
+    const materials = new Set<number>();
+    for (let i = 0; i < bytes.length; i += 11) {
+      for (const axis of [0, 2, 4])
+        assert.ok(Math.abs(bytes.readInt16LE(i + axis)) < 30000);
+      assert.ok(bytes[i + 9] < 12);
+      assert.ok(bytes[i + 10] >= 114);
+      materials.add(bytes[i + 9]);
     }
-    assert.ok(cells.size > 0);
+    assert.ok(materials.size >= 3, model.slug);
   }
 });

@@ -156,7 +156,7 @@ try {
         row.hero.renderer,
       );
       if (variant !== "canvas") {
-        assert.ok(+row.hero.draws <= 2);
+        assert.ok(+row.hero.draws <= 3);
         assert.ok(+row.hero.vertices >= 5000);
       }
       if (variant === "auto") {
