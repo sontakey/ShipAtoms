@@ -7119,8 +7119,12 @@
   "verifiedDate": "2026-12-27",
   "usage": "Review a proposed placement on a branch. Run KiCad DRC after accepting changes.",
   "compatibleHardware": [],
-  "guideSections": [],
-  "compatibilityNote": ""
+  "guideSections": [
+   "Requirements",
+   "Quick Start",
+   "Screenshots"
+  ],
+  "compatibilityNote": "Use KiCad 9 or 10 with the IPC API enabled and Python 3.10 or newer. You can review placement in the editor before ordering a board."
  },
  {
   "slug": "kaizensx--form-studio",
@@ -7144,8 +7148,13 @@
   "verifiedDate": "2026-12-27",
   "usage": "Inspect the script and measure connector openings in the exported STEP model.",
   "compatibleHardware": [],
-  "guideSections": [],
-  "compatibilityNote": ""
+  "guideSections": [
+   "Install",
+   "The workspace",
+   "Review",
+   "Headless"
+  ],
+  "compatibilityNote": "For an enclosure, enable mechanical parts and CAD exchange. Compare the STEP dimensions with your board drawing before printing."
  },
  {
   "slug": "fabplane--fabdesk",
@@ -7169,8 +7178,12 @@
   "verifiedDate": "2026-12-27",
   "usage": "Open a copy of the board and compare changed nets before saving.",
   "compatibleHardware": [],
-  "guideSections": [],
-  "compatibilityNote": ""
+  "guideSections": [
+   "Install fabPlane",
+   "Start a PCB design",
+   "Inspect a KiCad board with an agent"
+  ],
+  "compatibilityNote": "The desktop app runs on macOS, Linux and Windows. You can inspect a saved KiCad board offline without connecting hardware."
  },
  {
   "slug": "nelsenew--rost2",
@@ -7193,8 +7206,12 @@
   "verifiedDate": "2026-12-27",
   "usage": "Compare node discovery with the standard CLI in the same ROS domain.",
   "compatibleHardware": [],
-  "guideSections": [],
-  "compatibilityNote": ""
+  "guideSections": [
+   "Switch to it",
+   "Without ROS installed",
+   "Limits"
+  ],
+  "compatibilityNote": "On Linux, rost2 uses UDP for discovery even on one machine. Its output follows ROS 2 Lyrical, so older distributions can show different names."
  },
  {
   "slug": "robotis-git--ai_sapiens",
@@ -7217,8 +7234,10 @@
   "verifiedDate": "2026-12-27",
   "usage": "Check the target robot and joint limits before enabling actuators.",
   "compatibleHardware": [],
-  "guideSections": [],
-  "compatibilityNote": ""
+  "guideSections": [
+   "K1 model revisions"
+  ],
+  "compatibilityNote": "These ROS 2 packages target the ROBOTIS AI Sapiens K1. Check the model revision before comparing joint positions because the default k1_rev2 uses revised coordinates."
  },
  {
   "slug": "tokitoai--tokito-mcp",
@@ -7242,8 +7261,13 @@
   "verifiedDate": "2026-12-27",
   "usage": "Cross-check each returned pin number against the exact package drawing.",
   "compatibleHardware": [],
-  "guideSections": [],
-  "compatibilityNote": ""
+  "guideSections": [
+   "Quick start",
+   "MCP face",
+   "REST face",
+   "Source data"
+  ],
+  "compatibilityNote": "Lookups use a snapshot of the KiCad symbol library. Check the recorded source commit if the pin names differ from your local copy."
  },
  {
   "slug": "cfscewed--kicad-agent",
@@ -7267,8 +7291,12 @@
   "verifiedDate": "2026-12-27",
   "usage": "Link only. No license detected. Obtain permission before copying, modifying or redistributing code.",
   "compatibleHardware": [],
-  "guideSections": [],
-  "compatibilityNote": ""
+  "guideSections": [
+   "What is where",
+   "Use",
+   "Tests"
+  ],
+  "compatibilityNote": "The documented setup targets KiCad 9 with Qwen running locally through llama.cpp. The agent and parts server run as separate services."
  },
  {
   "slug": "rattusking--themind",
@@ -7291,7 +7319,11 @@
   "verifiedDate": "2026-12-27",
   "usage": "Test a recorded interaction with motor outputs disconnected. Inspect what persists between sessions.",
   "compatibleHardware": [],
-  "guideSections": [],
-  "compatibilityNote": ""
+  "guideSections": [
+   "Connecting",
+   "Quickstart",
+   "Disconnecting"
+  ],
+  "compatibilityNote": "Use the ROS 2 node for sensor messages or the Python RobotMind interface for a bench simulation without ROS."
  }
 ]

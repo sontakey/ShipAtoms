@@ -85,7 +85,16 @@ for (const [rows, fields] of [
 }
 for (const rows of [boards, repos])
   assert.equal(new Set(rows.map((r) => r.slug)).size, rows.length);
-assert.equal(readdirSync("public/products").length, boards.length);
+// The Physical AI exercise uses a separate cutout of the Reachy Mini photo.
+assert.equal(
+  hash(readFileSync("public/products/reachy-mini-cutout.webp")),
+  "bad9d40d9fa71487f759fc783f22b0e48c9c73e1ca86b2d878412f65baa614de",
+  "Review the Physical AI cutout when its source changes",
+);
+assert.deepEqual(
+  readdirSync("public/products").sort(),
+  [...boards.map((p) => p.slug + ".webp"), "reachy-mini-cutout.webp"].sort(),
+);
 for (const p of boards) {
   for (const key of [
     "chip",
