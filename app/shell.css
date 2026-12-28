@@ -28,6 +28,9 @@ body > header .dropdown {
 }
 main nav.trail {
   display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
   flex-flow: row nowrap;
   max-width: 100%;
   gap: 9px;
@@ -39,6 +42,10 @@ main nav.trail {
 }
 main :is(.intro, .hubIntro, .nl-page) nav.trail {
   padding-top: 0;
+}
+main :is(.mdIntro, .notes) > nav.trail {
+  padding-block: 0;
+  margin-bottom: 8px;
 }
 main nav.trail a {
   flex: none;
@@ -100,21 +107,62 @@ main img.resource-photo {
   border-radius: 10px;
 }
 .directory-batch {
-  border-top: 1px solid var(--line);
+  margin-block: 8px;
 }
-.directory-batch summary {
-  padding: 15px 4px;
-  cursor: pointer;
-  font-weight: 600;
+.directory-batch > summary {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) 28px;
+  gap: 6px 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid var(--rim);
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: left;
+  text-transform: none;
+  font: inherit;
+  list-style: none;
 }
-.directory-batch summary span {
-  display: inline-block;
+.directory-batch > summary::-webkit-details-marker { display: none; }
+.directory-batch > summary strong { white-space: nowrap; font-weight: 600; }
+.directory-batch > summary span {
   color: var(--dim);
-  font: 12px/1.6 var(--mono);
+  font: 12px/1.5 var(--mono);
   overflow-wrap: anywhere;
 }
-.directory-batch[open] summary {
+.directory-batch > summary::after {
+  content: "+";
+  grid-column: -2;
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mist);
   color: var(--green);
+  font: 500 18px/1 var(--mono);
+}
+.directory-batch[open] > summary,
+.directory-batch > summary:hover {
+  background: var(--mist);
+  color: var(--green);
+  border-color: var(--green);
+}
+.directory-batch[open] > summary::after {
+  content: "−";
+  background: var(--panel);
+}
+@media (max-width: 760px) {
+  .directory-batch > summary {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    grid-template-rows: auto auto;
+    padding: 12px;
+    column-gap: 8px;
+  }
+  .directory-batch > summary span { grid-column: 1 / -1; }
+  .directory-batch > summary::after { grid-row: 1; }
 }
 @media (max-width: 760px) {
   main nav.trail {

@@ -1,4 +1,4 @@
-import { Breadcrumb, SectionNav } from "@/components/PageKit";
+import { SectionNav } from "@/components/PageKit";
 import { Purchase } from "@/components/Purchase";
 import { BuildPack } from "@/components/BuildPack";
 import { SectionHeading } from "@/components/LibraryKit";
@@ -181,7 +181,6 @@ export default function Page() {
           },
         ]}
       />
-      <Breadcrumb>Microduck</Breadcrumb>
       <Hero />
       <a href="/build-finder?device=pollen-robotics-microduck">Find Microduck projects and software</a>
       <a href="/lessons/microduck">Inspect all 14 joints and program a gait</a>

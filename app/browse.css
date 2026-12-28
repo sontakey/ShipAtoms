@@ -661,6 +661,9 @@ main .facet-options button span svg {
   }
 }
 
+@media (min-width: 761px) {
+  main .section-nav > button:first-child:enabled { margin-inline-end: 8px; }
+}
 main .section-nav[data-scroll="true"]:has(> button:last-child:enabled) > div {
   mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
 }

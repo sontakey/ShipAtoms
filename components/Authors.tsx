@@ -179,7 +179,7 @@ export function Authors({ slug }: { slug?: string }) {
               open={i === 0}
             >
               <summary>
-                Authors {i * 24 + 1}–{i * 24 + group.length}{" "}
+                <strong>Authors {i * 24 + 1}–{i * 24 + group.length}</strong>
                 <span>
                   @{group[0].login} – @{group[group.length - 1].login}
                 </span>

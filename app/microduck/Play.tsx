@@ -2,7 +2,7 @@
 import { ResourcePhoto } from "@/components/ShellKit";
 import { MediaCredit } from "@/components/MediaCredit";
 import { useBrowseState } from "@/components/useBrowseState";
-import { SearchField } from "@/components/PageKit";
+import { Breadcrumb, SearchField } from "@/components/PageKit";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { hardwareModel } from "@/lib/hardwareModels";
 import HardwareModelViewer from "@/components/HardwareModelViewer";
@@ -110,6 +110,7 @@ export function Hero() {
   return (
     <section className="mdHero">
       <div className="mdIntro">
+        <Breadcrumb>Microduck</Breadcrumb>
         <small>Pollen Robotics / Walking robot</small>
         <h1>Microduck guide</h1>
         <p>
