@@ -1,0 +1,358 @@
+{
+  "so-arm100": [
+    "SO-100 and SO-101 are desktop arms built from printed links and smart motors. You can guide a leader arm by hand while a follower copies the movement.",
+    "Choose a revision and a role before printing. A leader and follower may use different motor variants even when the cases look alike."
+  ],
+  "maniskill": [
+    "ManiSkill is a virtual practice space where a robot can learn to pick up, move and place objects.",
+    "Start with one task and one camera. Parallel training needs more computing resources than inspecting a scene."
+  ],
+  "turtlebot3": [
+    "TurtleBot3 is a small wheeled robot for learning how sensors, motors and navigation programs work together.",
+    "Identify the base model first. Its dimensions determine how much space the navigation software must leave around obstacles."
+  ],
+  "turtlebot3-simulations": [
+    "These packages put a virtual TurtleBot3 in a world where you can practice steering without owning the robot.",
+    "Match the simulated model to your intended base. Real wheels can slip even if a virtual turn is perfect."
+  ],
+  "create3-examples": [
+    "These sample programs show how to send instructions to an iRobot Create 3 educational mobile base and read its responses.",
+    "Read the examples without a robot first. Running a drive example requires a matching base or simulator and a clear stopping plan."
+  ],
+  "linorobot2": [
+    "Linorobot2 is a starting point for building a wheeled robot that maps a room and finds its way through it.",
+    "Pick the drive layout before configuring the wheels. A base that can move sideways needs a different motion calculation from a two-wheel base."
+  ],
+  "diffbot": [
+    "DiffBot is a two-wheel robot that turns by driving its left and right wheels at different speeds.",
+    "You can test the steering math on paper. Measure the distance between the wheel centers before calculating turn rates for a real base."
+  ],
+  "f1tenth-system": [
+    "This software connects the steering, motor controller and sensors of a small autonomous race car.",
+    "Identify your car’s controller and steering hardware before using a configuration from another vehicle."
+  ],
+  "stanfordquadruped": [
+    "Stanford Quadruped contains movement software for four-legged robots including Stanford Pupper. It coordinates individual feet to create a gait.",
+    "Start with a diagram of one leg. Joint directions can differ across the left and right sides of the body."
+  ],
+  "spot-mini-mini": [
+    "Spot Mini Mini is a quadruped simulation project that explores how changing the shape of a step affects walking.",
+    "Work in the virtual environment first. A smooth foot path alone does not show that the body stays balanced."
+  ],
+  "champ": [
+    "CHAMP is a walking controller for four-legged robots. It translates a desired body movement into timed steps.",
+    "Collect leg dimensions and joint directions before adapting the controller to a different body."
+  ],
+  "kbot": [
+    "K-Bot is a humanoid robot from K-Scale Labs. Its design gives builders a way to study the structure and control of a human-shaped machine.",
+    "Check the terms on the exact files you want to reuse. The README and root license metadata differ."
+  ],
+  "unitree-rl-gym": [
+    "Unitree RL Gym lets a virtual legged robot practice movements and learn from rewards before deployment.",
+    "Use the configuration for the exact robot. A trained controller expects specific sensors and a particular ordering of joints."
+  ],
+  "robotis-op3": [
+    "ROBOTIS OP3 is a small humanoid. These packages connect its joints to software for poses and walking.",
+    "A pose describes where joints should be. Moving safely between two poses also requires checking the path between them."
+  ],
+  "crazyflie-firmware": [
+    "Crazyflie firmware runs on the aircraft and uses sensor feedback to keep the quadcopter stable.",
+    "Identify the exact aircraft before building firmware. Keep propellers removed during all bench tests."
+  ],
+  "crazyflie-lib-python": [
+    "This Python library lets a computer communicate with a Crazyflie, read measurements and send requests.",
+    "Check the supported communication link. A successful connection by itself says nothing about the timing of incoming readings."
+  ],
+  "px4-autopilot": [
+    "PX4 is autopilot software that turns a flight plan or pilot input into commands for a vehicle.",
+    "Start with a simulated airframe. Check the selected flight mode and its requirements before testing a controller."
+  ],
+  "ardupilot": [
+    "ArduPilot is autopilot software for vehicles including aircraft, ground rovers and boats.",
+    "Choose one vehicle family for your first simulation. The same control input can have different meanings on different vehicles."
+  ],
+  "betaflight": [
+    "Betaflight is flight-controller firmware that connects a pilot’s radio inputs to a multirotor’s stabilization system.",
+    "Save the original board settings and identify the exact firmware target. Disconnect propulsion before inspecting radio setup."
+  ],
+  "crazyswarm": [
+    "Crazyswarm is a toolkit for coordinating groups of Crazyflie quadcopters on a shared timeline.",
+    "Begin with virtual vehicles. Coordinated real flight also needs reliable position tracking for each aircraft."
+  ],
+  "robomimic": [
+    "robomimic trains robots to copy actions from recorded examples. It lets you compare different ways of learning the same task.",
+    "Check that your recordings include the inputs the robot will actually receive when it runs on its own."
+  ],
+  "rlkit": [
+    "RLkit is a collection of programs for training an agent by giving it feedback on its choices.",
+    "Choose a small simulated task with a clear ending. Decide what counts as success before assigning rewards."
+  ],
+  "stable-baselines3": [
+    "Stable Baselines3 provides ready-made learning algorithms for problems where a program makes repeated decisions and earns rewards.",
+    "Pick an algorithm that accepts your action format. Choosing among buttons differs from setting a continuous motor speed."
+  ],
+  "gymnasium": [
+    "Gymnasium defines a common way for a learning program to interact with a simulated task, take a step and start again.",
+    "Write down the information available at each step and the actions the agent can choose."
+  ],
+  "rsl-rl": [
+    "RSL RL trains robot controllers by gathering experience from many simulated trials at once.",
+    "Check the size and order of the sensor inputs for one trial before scaling up."
+  ],
+  "cleanrl": [
+    "CleanRL presents learning algorithms in self-contained programs so you can follow a training run from beginning to end.",
+    "Pick one implementation and its matching example environment. Keep the default configuration as a comparison."
+  ],
+  "openvla": [
+    "OpenVLA is a model that takes a camera image and a written instruction and predicts an action for a robot arm.",
+    "The output depends on how the training robot encoded motion. Review the base model terms and action scaling before reuse."
+  ],
+  "octo": [
+    "Octo is a robot control model that can use a written goal or an example image to suggest what to do next.",
+    "Match the required camera views and recent observations to the chosen model version."
+  ],
+  "openpi": [
+    "OpenPI provides code and saved models for turning a robot’s observations and a task description into a sequence of actions.",
+    "Choose a model trained for a similar robot. Check the input conversion examples before adapting a new camera or arm."
+  ],
+  "isaac-gr00t": [
+    "Isaac GR00T is NVIDIA’s family of models for predicting robot actions from instructions and sensor data.",
+    "Match the model version to the robot configuration. The software and trained model have separate licenses."
+  ],
+  "diffusion-policy": [
+    "Diffusion Policy learns from examples and gradually turns a noisy guess into a short movement plan.",
+    "Start with the recorded task and its matching settings. Changing how often the robot moves changes the timing of the plan."
+  ],
+  "act": [
+    "Action Chunking Transformer learns from demonstrations and predicts several future movements together, such as reaching and then closing a gripper.",
+    "Keep the recording rate and joint order with the training examples. They determine how a predicted sequence plays back."
+  ],
+  "mujoco": [
+    "MuJoCo is a physics engine for testing how simulated objects move, touch and respond to forces.",
+    "Use a model with known dimensions and mass. A simulator can only test the physical assumptions you put into it."
+  ],
+  "mujoco-menagerie": [
+    "MuJoCo Menagerie collects ready-made robot descriptions for use in the MuJoCo physics engine.",
+    "Open the README and license in the specific model directory. Geometry, textures and code can have different reuse terms."
+  ],
+  "webots": [
+    "Webots is a robot simulator where you can build a scene, add virtual sensors and write a program to move a robot.",
+    "Use a sample world before importing a custom body. Sensor response depends on the settings in that world."
+  ],
+  "gz-sim": [
+    "Gazebo Sim is a virtual test space for robots, their surroundings and their sensors.",
+    "Check the simulator version and the plugins required by the example world before loading it."
+  ],
+  "bullet3": [
+    "Bullet is a physics library that calculates collisions and motion between objects in a virtual scene.",
+    "You need both a visual shape and a collision shape to compare what you see with what the simulation touches."
+  ],
+  "isaaclab": [
+    "Isaac Lab is a framework for training and testing robots in virtual environments, including many copies of one task.",
+    "Check the computing requirements for the chosen simulator. Some assets and dependencies have separate license terms."
+  ],
+  "genesis-world": [
+    "Genesis is a simulation platform for studying how robots interact with objects and materials.",
+    "Choose a simple scene with known units and a single material before adding more physical effects."
+  ],
+  "dm-control": [
+    "DeepMind Control supplies repeatable virtual control tasks built on MuJoCo, such as keeping an object balanced.",
+    "Use the same task settings for comparisons. Different starting positions can change how difficult a trial is."
+  ],
+  "open-x-embodiment": [
+    "Open X-Embodiment brings together robot demonstrations from multiple research groups and robot designs.",
+    "Check each contributing dataset’s terms and the meaning of its actions before combining recordings."
+  ],
+  "droid": [
+    "DROID is a collection of robot manipulation demonstrations in real environments. This repository describes the equipment and recording workflow.",
+    "Use the linked dataset viewer for a first look. Recreating the recording rig requires separate hardware."
+  ],
+  "bridge-data-v2": [
+    "This project provides training examples for BridgeData V2, a collection of robot arms moving everyday objects.",
+    "Review the training code and dataset permissions separately. Choose a task with a visible before-and-after change."
+  ],
+  "libero": [
+    "LIBERO is a simulated benchmark for checking whether a robot can learn new manipulation tasks while remembering earlier ones.",
+    "Keep the task order fixed when comparing methods. A different training sequence can change which skills are retained."
+  ],
+  "rlds": [
+    "RLDS describes how to store a sequence of observations, actions and outcomes from a learning task.",
+    "The repository is archived. Use it to interpret existing recordings and check compatibility before starting a new pipeline."
+  ],
+  "teleop-twist-keyboard": [
+    "This ROS 2 tool turns keyboard presses into requests for a robot to move or turn.",
+    "You can inspect requests without a robot. A separate drive controller must decide when an old request expires."
+  ],
+  "teleop-twist-joy": [
+    "This ROS 2 tool maps joystick axes and buttons to speed and steering requests.",
+    "First read the raw controller values. Button numbering and neutral positions vary between gamepads."
+  ],
+  "aloha": [
+    "ALOHA is a two-arm teaching rig. A person moves a pair of leader arms while follower arms perform the task and cameras record it.",
+    "Read the hardware assembly tutorial before selecting parts. The recording setup needs consistent cameras and a clear workspace for both arms."
+  ],
+  "television": [
+    "Open-TeleVision maps a person’s tracked hand and head movements into remote robot control.",
+    "Inspect a saved pose first. The operator and robot can use different origins and axis directions."
+  ],
+  "serl": [
+    "SERL is a learning framework that lets a person correct a robot during practice and feed those corrections back into training.",
+    "Define how control passes to the operator and how a correction is recorded before beginning a trial."
+  ],
+  "tflite-micro": [
+    "LiteRT for Microcontrollers runs small trained models on devices with limited memory.",
+    "Check the supported model operations and available working memory. The saved model size is only part of the memory needed."
+  ],
+  "depthai-core": [
+    "DepthAI Core helps build camera pipelines that share vision work between an OAK device and a host computer.",
+    "Check which camera and depth features your device provides before choosing an example."
+  ],
+  "librealsense": [
+    "The RealSense SDK lets software read color and depth images from compatible cameras.",
+    "Identify the camera model and depth units. A missing distance reading should never be treated as a clear path."
+  ],
+  "image-pipeline": [
+    "The ROS image pipeline turns camera data into corrected images that other robot programs can use.",
+    "You need calibration information for the camera and resolution you use. A different lens changes the correction."
+  ],
+  "apriltag": [
+    "AprilTag detects printed black-and-white markers. With camera calibration and a known marker size it can estimate where a marker sits in space.",
+    "A printer can resize a page automatically. Measure the printed tag using the project’s size convention."
+  ],
+  "opencv": [
+    "OpenCV is a library for working with images and video. It can help a robot locate an object by its color or shape.",
+    "Begin with saved images under several lighting conditions before trying live video."
+  ],
+  "orb-slam3": [
+    "ORB-SLAM3 follows visual landmarks to estimate where a moving camera has been and build a map along the way.",
+    "Use a recording with matching camera calibration. Empty walls and motion blur can hide useful landmarks."
+  ],
+  "rplidar-ros": [
+    "This driver sends scans from a supported RPLIDAR laser scanner into ROS for mapping and navigation.",
+    "Match the driver configuration to the scanner model and confirm which direction counts as forward."
+  ],
+  "rplidar-sdk": [
+    "The RPLIDAR SDK gives a program direct access to readings from a rotating laser scanner.",
+    "Check the connection settings for the specific scanner. Keep invalid measurements distinct from long distances."
+  ],
+  "vl53l1x-arduino": [
+    "Pololu’s Arduino library reads a VL53L1X sensor, which estimates distance from the travel time of light.",
+    "Check the breakout board’s supply and signal voltage before connecting it to a controller."
+  ],
+  "dynamixelsdk": [
+    "The DYNAMIXEL SDK sends commands to smart motors and reads information such as their current position.",
+    "Identify the motor’s electrical interface and communication protocol. Different models can assign different meanings to the same register."
+  ],
+  "arduino-foc": [
+    "SimpleFOC helps control brushless and stepper motors by coordinating electrical drive with rotor position.",
+    "Identify the driver, motor and position sensor before selecting an example. Keep the power stage disabled during sensor checks."
+  ],
+  "odrive": [
+    "This repository contains motor-control firmware for earlier ODrive hardware, useful for studying how encoder feedback controls movement.",
+    "Confirm that your board generation is covered by this repository before considering any firmware change."
+  ],
+  "bldc": [
+    "VESC firmware controls electric motors using commands and feedback from a compatible motor controller.",
+    "Confirm the hardware target and motor ratings independently. A configuration from another drive can set unsuitable limits."
+  ],
+  "servo": [
+    "The Arduino Servo library produces timed control pulses that tell a hobby servo where to move.",
+    "Check the board’s timer use and give the servo a suitable supply. A signal pin cannot supply motor power."
+  ],
+  "ros2": [
+    "ROS 2 is a set of tools that lets independent robot programs exchange readings, commands and status messages.",
+    "Start with matching software versions on one computer. Two programs need compatible message types to communicate."
+  ],
+  "ros2-control": [
+    "ros2_control connects motion controllers to hardware drivers through a common interface so you can test the same logic with simulated joints.",
+    "Map each joint to the values it reports and the commands it accepts, such as position or speed."
+  ],
+  "moveit2": [
+    "MoveIt 2 helps a robot arm find a path to a target while avoiding obstacles described in a virtual scene.",
+    "Include the robot body, tool and nearby objects. The planner cannot avoid an obstacle it does not know about."
+  ],
+  "navigation2": [
+    "Nav2 is a set of ROS 2 tools for finding a route and steering a mobile robot around obstacles.",
+    "Check the map, robot position and body outline together before attempting a route."
+  ],
+  "slam-toolbox": [
+    "SLAM Toolbox combines laser scans and movement estimates to build a map while tracking a robot’s position.",
+    "Use a recording that includes the sensor’s position on the base and the robot’s movement over time."
+  ],
+  "robot-localization": [
+    "robot_localization combines readings from different sensors into a single estimate of a robot’s motion and position.",
+    "Check timestamps, units and axis directions before combining measurements. Two sources may share the same underlying error."
+  ],
+  "micro-ros-arduino": [
+    "This library connects an Arduino-compatible microcontroller to ROS 2 through a companion program called an agent.",
+    "Check the supported board list and the communication method between the board and the agent."
+  ],
+  "freecad": [
+    "FreeCAD is an editable 3D design tool. You can build a robot enclosure from sketches and change its dimensions later.",
+    "Measure physical connectors and fasteners before designing around them. Leave space for plugs and tool access."
+  ],
+  "smolvla-base": [
+    "SmolVLA is a trained model for LeRobot that uses images, language and robot state to predict actions.",
+    "Read the model card for expected inputs. Different camera names or joint orders require explicit conversion."
+  ],
+  "pusht": [
+    "Push-T is a set of demonstrations showing how a pusher moves a T-shaped block toward a target on a flat surface.",
+    "Inspect the difference between the pusher’s position and the block’s position. Their paths diverge when contact ends."
+  ],
+  "aloha-sim-transfer-cube-human": [
+    "These human demonstrations show two virtual robot arms passing a cube between grippers.",
+    "Use the simulated recording to study timing. Physical grippers can have different friction and closing speeds."
+  ],
+  "aloha-sim-insertion-human": [
+    "These recordings show a person guiding simulated arms to align and fit two parts together.",
+    "Watch both arms during the approach. A small change in angle can affect whether the parts meet."
+  ],
+  "lekiwi": [
+    "LeKiwi is a three-wheeled robot with an SO-101 arm, a Raspberry Pi 5 and two cameras. Its wheels let it move sideways to line up a grasp.",
+    "Choose the wired or battery-powered build before ordering parts. The documented power variants use different supplies. Start with the virtual base and leave the arm parked."
+  ],
+  "xlerobot": [
+    "XLeRobot is a mobile robot with two arms and printable parts, designed for experimenting with tasks around the home.",
+    "Choose the base revision first. Check that the assembly instructions and printed parts belong to that version."
+  ],
+  "berkeley-humanoid-lite": [
+    "Berkeley Humanoid Lite is a human-shaped robot with printable mechanical parts and published digital models for studying movement.",
+    "Check the release associated with your files. A fit test on a single joint is cheaper than reprinting a leg."
+  ],
+  "hopejr": [
+    "HopeJR is a do-it-yourself humanoid with articulated hands. Its digital descriptions let you study individual joints before building the body.",
+    "Public files allow inspection, but the reuse license is unclear. Confirm permission before distributing modified designs."
+  ],
+  "universal-manipulation-interface-umi": [
+    "UMI is a handheld teaching tool. A person uses a camera-equipped gripper to show how to manipulate an object without operating a robot arm.",
+    "Check that the object stays visible throughout the demonstration. A robot learning from the recording still needs its own motion limits."
+  ],
+  "nvidia-cosmos-predict2": [
+    "Cosmos Predict2 is a family of models that generate possible future views of a scene from inputs such as images or video.",
+    "A generated sequence can contain impossible motion. Use it to suggest experiments and verify them separately in a simulator or on a controlled bench."
+  ],
+  "openarm": [
+    "OpenArm is a robot arm project with mechanical designs, control software and simulation examples for studying human-like arm movements.",
+    "Choose the hardware generation before downloading files. The mechanical designs and software packages have different licenses."
+  ],
+  "koch-v1-1": [
+    "Koch v1.1 is a printable teaching arm design. One arm records the movements of a person and a second arm follows along.",
+    "Use the parts list for each role. Similar-looking joints can require different motors or mounting hardware."
+  ],
+  "crazyflie-2-1": [
+    "Crazyflie 2.1+ is a small programmable quadcopter with an expansion connector for adding sensors.",
+    "Use the vendor’s diagrams for the exact board revision. Remove the propellers before connecting accessories or testing firmware."
+  ],
+  "feetech-sts3215": [
+    "The Feetech STS3215 is a smart servo used in SO arms. A shared communication cable lets the controller address motors individually.",
+    "The family name alone does not identify the voltage or gear ratio. Check the part code for the intended joint against the arm project’s parts list."
+  ],
+  "reachy-mini-conversation": [
+    "This app gives Reachy Mini a spoken conversation loop. It detects when someone is talking and coordinates voice responses with the robot.",
+    "Review the chosen speech service and audio handling before recording. Local voice detection does not guarantee that all processing stays on the device."
+  ],
+  "jetson-gpio": [
+    "Jetson.GPIO lets a Python program read switches or control digital signals through the header of a supported NVIDIA Jetson board.",
+    "Confirm the exact header pin and voltage for your board. Use a suitable driver between a signal pin and a motor."
+  ]
+}

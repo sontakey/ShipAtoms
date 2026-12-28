@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { Mark, stage } from "./Signals";
 import entries from "@/data/physical-ai.json";
 import { SearchField } from "@/components/PageKit";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
@@ -107,20 +108,28 @@ export default function Directory() {
       ) : (
         <div className="pa-grid">
           {rows.map((x) => (
-            <article key={x.href}>
+            <article key={x.href} data-stage={stage(x.type)}>
+              <Mark type={x.type} />
               <small>
                 {x.type} · {x.difficulty}
               </small>
-              <h3>
-                <a href={x.href}>{x.name}</a>
-              </h3>
+              <h3>{x.name}</h3>
               <p>{x.summary}</p>
               <div className="pa-foot">
                 <strong>{x.hardware.join(" · ")}</strong>
                 <br />
                 {x.openness.join(" + ")} · {x.license}
                 <br />
-                <a href={x.source}>Official source</a>
+                <div className="pa-actions">
+                  <a
+                    href={x.href}
+                    className="pa-guide"
+                    aria-label={"Open guide for " + x.name}
+                  >
+                    Open guide <span>→</span>
+                  </a>
+                  <a href={x.source}>Official source</a>
+                </div>
               </div>
             </article>
           ))}

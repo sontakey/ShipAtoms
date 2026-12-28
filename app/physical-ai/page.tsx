@@ -1,9 +1,10 @@
 import { pageInfo, base } from "@/lib";
-import { hub, learn, physicalPages } from "@/lib/physical-ai";
+import { hub, learn } from "@/lib/physical-ai";
 import entries from "@/data/physical-ai.json";
 import { Schema } from "@/components/Schema";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
-import { CardGrid, LearningCTA, SectionHeading } from "@/components/LibraryKit";
+import { SignalLoop } from "./Signals";
+import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import Directory from "./Directory";
 export const metadata = pageInfo(hub);
 export default function Hub() {
@@ -25,52 +26,62 @@ export default function Hub() {
         ]}
       />
       <Breadcrumb>Physical AI</Breadcrumb>
-      <PageHero art="featured-robots" summary={physicalPages[0].summary}>
+      <PageHero
+        art="abstract"
+        summary="Physical AI senses the world and acts on what it detects. With vibe manufacturing, you describe a robot in chat and use AI to design its board and printed body. Then you teach it to move."
+        details={
+          <>
+            <div className="pa-actions">
+              <a className="btn pa-primary" href={learn}>
+                Build your first robot <span>→</span>
+              </a>
+              <a href="#directory">Browse {entries.length} resources</a>
+            </div>
+            <SignalLoop />
+          </>
+        }
+      >
         Physical AI
       </PageHero>
       <SectionNav label="Physical AI">
-        <a href={learn}>Start building</a>
-        <a href="#directory">Browse {entries.length} resources</a>
+        <a href="/pcb-tools">PCB tools</a>
+        <a href="/software/solidcraft">CAD</a>
+        <a href="/additive-manufacturing">3D printing</a>
         <a href="/blueprint">Hardware Blueprint</a>
         <a href="/build-finder">Build Finder</a>
         <a href="/collections/open-wearables">Wearables</a>
         <a href="/vibe-manufacturing">Vibe manufacturing</a>
       </SectionNav>
-      <LearningCTA
-        href={learn}
-        art="featured-hero"
-        title="From a chat to a moving robot"
-      >
-        Vibe manufacturing means describing what you want to make and using AI
-        to design and build it. Try an arm, a rover or a walking duck in eight
-        steps.
-      </LearningCTA>
       <SectionHeading>Choose a first experiment</SectionHeading>
-      <CardGrid
-        eagerCount={3}
-        items={[
-          {
-            href: "/products/pollen-robotics-reachy-mini",
-            image: "/products/pollen-robotics-reachy-mini.webp",
-            title: "Follow a face",
-            description: "Use a camera to steer Reachy Mini’s gaze.",
-          },
-          {
-            href: "/products/m5stack-stackchan",
-            image: "/products/m5stack-stackchan.webp",
-            title: "Change an expression",
-            description: "Make StackChan react before enabling its motors.",
-          },
-          {
-            href: "/microduck",
-            image: "/products/pollen-robotics-microduck.webp",
-            title: "Balance a biped",
-            description:
-              "Try Microduck poses and inspect the walking build pack.",
-          },
-        ]}
-      />
-      <p>Official hardware references from Pollen Robotics and M5Stack.</p>
+      <div className="pa-photos">
+        <CardGrid
+          eagerCount={3}
+          items={[
+            {
+              href: "/products/pollen-robotics-reachy-mini",
+              image: "/products/reachy-mini-cutout.webp",
+              title: "Follow a face",
+              description: "Use a camera to steer Reachy Mini’s gaze.",
+            },
+            {
+              href: "/products/m5stack-stackchan",
+              image: "/products/m5stack-stackchan.webp",
+              title: "Change an expression",
+              description: "Make StackChan react before enabling its motors.",
+            },
+            {
+              href: "/microduck",
+              image: "/products/pollen-robotics-microduck.webp",
+              title: "Balance a biped",
+              description:
+                "Try Microduck poses and inspect the walking build pack.",
+            },
+          ]}
+        />
+      </div>
+      <p className="pa-credit">
+        Official hardware references from Pollen Robotics and M5Stack.
+      </p>
       <Directory />
     </>
   );

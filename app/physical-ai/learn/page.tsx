@@ -50,7 +50,7 @@ const steps = [
   ],
   [
     "Make and assemble",
-    "Run electrical and layout checks, then inspect the board layers and drill holes. Print a mounting coupon first. Dry-fit the body and check cables through the travel range. With power disconnected, inspect polarity and test for shorts. Keep motor power isolated during logic checks.",
+    "Run electrical and layout checks, then inspect the board layers and drill holes. Print a small test piece with just the mounting holes. This sample, called a coupon, lets you check the fit without printing the whole body. Assemble the body without glue and check cables through the travel range. With power disconnected, inspect polarity and test for shorts. Keep motor power isolated during logic checks.",
     "Review this parts list, board plot and slicer preview. Identify reversed connectors, trapped supports and pinch points. Give me an assembly order with checks.",
     "/software/pcbx",
     "Inspect PCB files",
@@ -64,7 +64,7 @@ const steps = [
   ],
   [
     "Teach or connect a model",
-    "Record good examples from several cube positions. Keep entire trials aside for testing. Use LeRobot to train an imitation policy or connect a compatible checkpoint. A vision-language-action model predicts movement from an image and a request. Check camera names, units and joint order before trusting the output.",
+    "Record good examples from several cube positions. Keep entire trials aside for testing. A policy is how a robot decides what to do next. Use LeRobot to teach one by example, or load a checkpoint, a saved version of a trained model. A vision-language-action model predicts movement from an image and a request. Check camera names, units and joint order before trusting the output.",
     "Compare my recorded observations with the model input specification. Show how to log predicted actions without forwarding them to motors.",
     "/projects/huggingface--lerobot",
     "Learn with LeRobot",
@@ -103,12 +103,21 @@ export default function Learn() {
         ]}
       />
       <Breadcrumb parent={[hub, "Physical AI"]}>Beginner path</Breadcrumb>
-      <PageHero art="featured-hero" summary={physicalPages[1].summary}>
+      <PageHero
+        art="featured-hero"
+        summary={physicalPages[1].summary}
+        details={
+          <div className="pa-actions">
+            <a href="#starters" className="btn pa-primary">
+              Choose a starter build <span>↓</span>
+            </a>
+            <a href="#step-1">Start at step one</a>
+          </div>
+        }
+      >
         {physicalPages[1].name}
       </PageHero>
       <SectionNav label="Learning path">
-        <a href="#starters">Pick a build</a>
-        <a href="#step-1">Eight steps</a>
         <a href="#pack">Build pack</a>
         <a href="/lessons/microduck">Try a virtual step</a>
         <a href="/directory/board">PCB tools</a>
@@ -140,13 +149,24 @@ export default function Learn() {
           </article>
         ))}
       </div>
-      {steps.map(([title, text, prompt, href, label], i) => (
-        <Panel key={title} id={"step-" + (i + 1)} title={i + 1 + ". " + title}>
-          <p>{text}</p>
-          <blockquote>{prompt}</blockquote>
-          <Copy label="Copy prompt" value={prompt} /> <a href={href}>{label}</a>
-        </Panel>
-      ))}
+      <SectionHeading>From idea to first movement</SectionHeading>
+      <ol className="pa-timeline">
+        {steps.map(([title, text, prompt, href, label], i) => (
+          <li key={title}>
+            <span aria-hidden="true">0{i + 1}</span>
+            <Panel key={title} id={"step-" + (i + 1)} title={title}>
+              <p>{text}</p>
+              <blockquote>
+                <strong>Ask your AI assistant</strong>
+                <br />
+                {prompt}
+              </blockquote>
+              <Copy label="Copy prompt" value={prompt} />{" "}
+              <a href={href}>{label}</a>
+            </Panel>
+          </li>
+        ))}
+      </ol>
       <SectionHeading id="pack">Microduck build pack</SectionHeading>
       <BuildPack slug="pollen-robotics--microduck" />
       <CardGrid
