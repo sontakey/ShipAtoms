@@ -1,0 +1,113 @@
+main .repair {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 18px 0 24px;
+  padding: 3% 0 3% 4%;
+  background:
+    radial-gradient(
+      ellipse at 73% 50%,
+      color-mix(in srgb, var(--led) 12%, transparent),
+      transparent 56%
+    ),
+    var(--panel);
+}
+main .repair .page-hero {
+  grid-area: 1/1;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  min-height: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+main .repair .page-hero::before,
+main .repair .page-hero::after {
+  display: none;
+}
+main .repair .page-hero > div {
+  width: 100%;
+}
+main .repair .hero-identity h1 {
+  font-size: clamp(40px, 5.4vw, 80px);
+  max-width: 8ch;
+}
+.repair canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.54;
+  background: center/contain no-repeat url(/repair-light.webp);
+}
+[data-theme="dark"] .repair canvas {
+  background-image: url(/repair-dark.webp);
+}
+.repair canvas[data-ready] {
+  background: none;
+}
+.repair-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  font-weight: 500;
+}
+main .repair-actions .rail-search {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border-radius: 10px;
+  background: var(--green);
+  color: var(--void);
+  padding: 12px 18px;
+  width: auto;
+  font: inherit;
+  cursor: pointer;
+}
+.repair-actions kbd {
+  font: 12px var(--mono);
+  color: inherit;
+}
+.repair-actions a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 820px) {
+  main .repair .hero-identity {
+    padding: 0;
+    min-height: 0;
+    margin-top: 12px;
+  }
+  main .repair {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 30px;
+  }
+  main .repair canvas {
+    max-width: 490px;
+  }
+  main .repair .page-hero {
+    padding: 0 6%;
+    text-align: center;
+  }
+  main .repair .hero-identity h1 {
+    max-width: none;
+    font-size: clamp(30px, 9vw, 48px);
+    margin: auto;
+  }
+  main .repair .page-hero > div > p {
+    margin: 12px auto 0;
+  }
+  .repair-actions {
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+    font-size: 15px;
+  }
+  .repair-actions kbd {
+    display: none;
+  }
+}

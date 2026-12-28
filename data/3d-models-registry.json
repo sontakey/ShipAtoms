@@ -7,6 +7,13 @@
     "description": "Abstract data markers and educational voxel diagrams. No product geometry."
   },
   {
+    "slug": "lost-voxel",
+    "name": "Missing piece",
+    "kind": "abstract-brand",
+    "modulePath": "lib/lostVoxel.ts",
+    "description": "Original voxel numerals and fictional repair robot for the missing page."
+  },
+  {
     "slug": "pollen-robotics-microduck",
     "name": "Microduck",
     "kind": "product",
