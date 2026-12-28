@@ -231,6 +231,14 @@
       "recent": true
     },
     {
+      "repo": "OHF-Voice/piper1-gpl",
+      "url": "https://github.com/OHF-Voice/piper1-gpl",
+      "stars": 6778,
+      "pushed": "2026-12-26",
+      "score": 64,
+      "recent": true
+    },
+    {
       "repo": "justcallmekoko/ESP32Marauder",
       "url": "https://github.com/justcallmekoko/ESP32Marauder",
       "stars": 13537,
@@ -376,6 +384,14 @@
       "recent": true
     },
     {
+      "repo": "Picovoice/porcupine",
+      "url": "https://github.com/Picovoice/porcupine",
+      "stars": 5039,
+      "pushed": "2026-12-23",
+      "score": 57,
+      "recent": true
+    },
+    {
       "repo": "espressif/esp-claw",
       "url": "https://github.com/espressif/esp-claw",
       "stars": 2472,
@@ -493,6 +509,14 @@
       "url": "https://github.com/dorianborian/sesame-robot",
       "stars": 5409,
       "pushed": "2026-12-22",
+      "score": 55,
+      "recent": true
+    },
+    {
+      "repo": "joey-zhou/xiaozhi-esp32-server-java",
+      "url": "https://github.com/joey-zhou/xiaozhi-esp32-server-java",
+      "stars": 1456,
+      "pushed": "2026-12-25",
       "score": 55,
       "recent": true
     },
@@ -713,6 +737,14 @@
       "recent": true
     },
     {
+      "repo": "espressif/esp-brookesia",
+      "url": "https://github.com/espressif/esp-brookesia",
+      "stars": 882,
+      "pushed": "2026-12-24",
+      "score": 51,
+      "recent": true
+    },
+    {
       "repo": "diodeinc/pcb",
       "url": "https://github.com/diodeinc/pcb",
       "stars": 560,
@@ -729,6 +761,14 @@
       "recent": true
     },
     {
+      "repo": "deepopen-com/daacoo",
+      "url": "https://github.com/deepopen-com/daacoo",
+      "stars": 207,
+      "pushed": "2026-12-27",
+      "score": 51,
+      "recent": true
+    },
+    {
       "repo": "bitaxeorg/ESP-Miner",
       "url": "https://github.com/bitaxeorg/ESP-Miner",
       "stars": 1018,
@@ -741,6 +781,14 @@
       "url": "https://github.com/Adolanium/hermes-gadget-sdk",
       "stars": 649,
       "pushed": "2026-12-24",
+      "score": 50,
+      "recent": true
+    },
+    {
+      "repo": "streamcoreai/streamcore-server",
+      "url": "https://github.com/streamcoreai/streamcore-server",
+      "stars": 271,
+      "pushed": "2026-12-26",
       "score": 50,
       "recent": true
     },
@@ -929,6 +977,14 @@
       "recent": true
     },
     {
+      "repo": "ggml-org/whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "stars": 56520,
+      "pushed": "2026-12-11",
+      "score": 47,
+      "recent": false
+    },
+    {
       "repo": "tinygs/tinyGS",
       "url": "https://github.com/tinygs/tinyGS",
       "stars": 1517,
@@ -1033,6 +1089,14 @@
       "recent": true
     },
     {
+      "repo": "yossy79/Koyori-TTS-Nano",
+      "url": "https://github.com/yossy79/Koyori-TTS-Nano",
+      "stars": 141,
+      "pushed": "2026-12-26",
+      "score": 47,
+      "recent": true
+    },
+    {
       "repo": "Xinyuan-LilyGO/T-Display-S3",
       "url": "https://github.com/Xinyuan-LilyGO/T-Display-S3",
       "stars": 1242,
@@ -1081,6 +1145,14 @@
       "recent": true
     },
     {
+      "repo": "ericjohnson00456-afk/xiaoling-esp32",
+      "url": "https://github.com/ericjohnson00456-afk/xiaoling-esp32",
+      "stars": 64,
+      "pushed": "2026-12-27",
+      "score": 46,
+      "recent": true
+    },
+    {
       "repo": "prusa3d/PrusaSlicer",
       "url": "https://github.com/prusa3d/PrusaSlicer",
       "stars": 9605,
@@ -1100,6 +1172,14 @@
       "repo": "espkvm/espkvm",
       "url": "https://github.com/espkvm/espkvm",
       "stars": 838,
+      "pushed": "2026-12-21",
+      "score": 45,
+      "recent": true
+    },
+    {
+      "repo": "OHF-Voice/linux-voice-assistant",
+      "url": "https://github.com/OHF-Voice/linux-voice-assistant",
+      "stars": 815,
       "pushed": "2026-12-21",
       "score": 45,
       "recent": true
@@ -1201,6 +1281,22 @@
       "recent": true
     },
     {
+      "repo": "mohoel/home-assistant-voice-display",
+      "url": "https://github.com/mohoel/home-assistant-voice-display",
+      "stars": 35,
+      "pushed": "2026-12-27",
+      "score": 43,
+      "recent": true
+    },
+    {
+      "repo": "k2-fsa/sherpa-onnx",
+      "url": "https://github.com/k2-fsa/sherpa-onnx",
+      "stars": 16934,
+      "pushed": "2026-12-28",
+      "score": 42,
+      "recent": false
+    },
+    {
       "repo": "peng-zhihui/Dummy-Robot",
       "url": "https://github.com/peng-zhihui/Dummy-Robot",
       "stars": 15958,
@@ -1221,6 +1317,14 @@
       "url": "https://github.com/Rompass/openc6-bios",
       "stars": 312,
       "pushed": "2026-12-22",
+      "score": 42,
+      "recent": true
+    },
+    {
+      "repo": "n-IA-hane/esphome-audio-stack",
+      "url": "https://github.com/n-IA-hane/esphome-audio-stack",
+      "stars": 41,
+      "pushed": "2026-12-26",
       "score": 42,
       "recent": true
     },
@@ -1257,10 +1361,34 @@
       "recent": true
     },
     {
+      "repo": "snakers4/silero-vad",
+      "url": "https://github.com/snakers4/silero-vad",
+      "stars": 11011,
+      "pushed": "2026-11-26",
+      "score": 40,
+      "recent": false
+    },
+    {
+      "repo": "QwenAudio/SenseVoice",
+      "url": "https://github.com/QwenAudio/SenseVoice",
+      "stars": 10011,
+      "pushed": "2026-12-28",
+      "score": 40,
+      "recent": false
+    },
+    {
       "repo": "Ultimaker/CuraEngine",
       "url": "https://github.com/Ultimaker/CuraEngine",
       "stars": 1861,
       "pushed": "2026-12-17",
+      "score": 40,
+      "recent": true
+    },
+    {
+      "repo": "Picovoice/pico-cookbook",
+      "url": "https://github.com/Picovoice/pico-cookbook",
+      "stars": 118,
+      "pushed": "2026-12-23",
       "score": 40,
       "recent": true
     },
@@ -1321,6 +1449,14 @@
       "recent": true
     },
     {
+      "repo": "MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va",
+      "url": "https://github.com/MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va",
+      "stars": 133,
+      "pushed": "2026-12-22",
+      "score": 39,
+      "recent": true
+    },
+    {
       "repo": "peng-zhihui/L-ink_Card",
       "url": "https://github.com/peng-zhihui/L-ink_Card",
       "stars": 7670,
@@ -1361,6 +1497,38 @@
       "recent": true
     },
     {
+      "repo": "voicute/onnx-wakeword",
+      "url": "https://github.com/voicute/onnx-wakeword",
+      "stars": 109,
+      "pushed": "2026-12-22",
+      "score": 38,
+      "recent": true
+    },
+    {
+      "repo": "ericgla/hermes-agent-home-assistant-voice",
+      "url": "https://github.com/ericgla/hermes-agent-home-assistant-voice",
+      "stars": 16,
+      "pushed": "2026-12-26",
+      "score": 38,
+      "recent": true
+    },
+    {
+      "repo": "yuheng-66/esp32-voice-dial",
+      "url": "https://github.com/yuheng-66/esp32-voice-dial",
+      "stars": 11,
+      "pushed": "2026-12-27",
+      "score": 38,
+      "recent": true
+    },
+    {
+      "repo": "fatehmtd/VASDK",
+      "url": "https://github.com/fatehmtd/VASDK",
+      "stars": 9,
+      "pushed": "2026-12-27",
+      "score": 38,
+      "recent": true
+    },
+    {
       "repo": "openinterpreter/01",
       "url": "https://github.com/openinterpreter/01",
       "stars": 5168,
@@ -1377,10 +1545,26 @@
       "recent": true
     },
     {
+      "repo": "iamankushpandit/esp_ai",
+      "url": "https://github.com/iamankushpandit/esp_ai",
+      "stars": 141,
+      "pushed": "2026-12-21",
+      "score": 37,
+      "recent": true
+    },
+    {
       "repo": "HeyPCB/heypcb-mcp",
       "url": "https://github.com/HeyPCB/heypcb-mcp",
       "stars": 126,
       "pushed": "2026-12-21",
+      "score": 37,
+      "recent": true
+    },
+    {
+      "repo": "OpenVoiceOS/raspOVOS",
+      "url": "https://github.com/OpenVoiceOS/raspOVOS",
+      "stars": 58,
+      "pushed": "2026-12-23",
       "score": 37,
       "recent": true
     },
@@ -1443,6 +1627,14 @@
       "checked": "2026-12-27"
     },
     {
+      "repo": "Gamer92000/echo-dot-assist",
+      "url": "https://github.com/Gamer92000/echo-dot-assist",
+      "stars": 4242,
+      "pushed": "2026-12-28",
+      "score": 36,
+      "recent": false
+    },
+    {
       "repo": "1technophile/OpenMQTTGateway",
       "url": "https://github.com/1technophile/OpenMQTTGateway",
       "stars": 4140,
@@ -1459,10 +1651,26 @@
       "recent": false
     },
     {
+      "repo": "NurPech/Hannah",
+      "url": "https://github.com/NurPech/Hannah",
+      "stars": 6,
+      "pushed": "2026-12-27",
+      "score": 36,
+      "recent": true
+    },
+    {
       "repo": "slic3r/Slic3r",
       "url": "https://github.com/slic3r/Slic3r",
       "stars": 3687,
       "pushed": "2024-06-18",
+      "score": 35,
+      "recent": false
+    },
+    {
+      "repo": "meta/muse-gadget-sdk",
+      "url": "https://github.com/meta/muse-gadget-sdk",
+      "stars": 3500,
+      "pushed": "2026-12-28",
       "score": 35,
       "recent": false
     },
@@ -1523,6 +1731,22 @@
       "recent": true
     },
     {
+      "repo": "alkove-ai/alkove",
+      "url": "https://github.com/alkove-ai/alkove",
+      "stars": 126,
+      "pushed": "2026-12-20",
+      "score": 35,
+      "recent": true
+    },
+    {
+      "repo": "lotsbiss/ltvox-esp32c3",
+      "url": "https://github.com/lotsbiss/ltvox-esp32c3",
+      "stars": 37,
+      "pushed": "2026-12-23",
+      "score": 35,
+      "recent": true
+    },
+    {
       "repo": "MaxEllis/OrcaSlicer",
       "url": "https://github.com/MaxEllis/OrcaSlicer",
       "stars": 36,
@@ -1539,10 +1763,26 @@
       "recent": false
     },
     {
+      "repo": "dscripka/openWakeWord",
+      "url": "https://github.com/dscripka/openWakeWord",
+      "stars": 3043,
+      "pushed": "2025-12-30",
+      "score": 34,
+      "recent": false
+    },
+    {
       "repo": "sqfmi/Watchy",
       "url": "https://github.com/sqfmi/Watchy",
       "stars": 2901,
       "pushed": "2025-08-19",
+      "score": 34,
+      "recent": false
+    },
+    {
+      "repo": "ace-trump-tech/MindPaw",
+      "url": "https://github.com/ace-trump-tech/MindPaw",
+      "stars": 2885,
+      "pushed": "2026-10-15",
       "score": 34,
       "recent": false
     },
@@ -1563,6 +1803,14 @@
       "recent": false
     },
     {
+      "repo": "rhasspy/rhasspy",
+      "url": "https://github.com/rhasspy/rhasspy",
+      "stars": 2750,
+      "pushed": "2025-04-22",
+      "score": 34,
+      "recent": false
+    },
+    {
       "repo": "espressif/esp-drone",
       "url": "https://github.com/espressif/esp-drone",
       "stars": 2709,
@@ -1576,6 +1824,22 @@
       "stars": 2586,
       "pushed": "2024-01-17",
       "score": 34,
+      "recent": false
+    },
+    {
+      "repo": "eric-rolph/esp-vocat-voice-assistant",
+      "url": "https://github.com/eric-rolph/esp-vocat-voice-assistant",
+      "stars": 6,
+      "pushed": "2026-12-26",
+      "score": 34,
+      "recent": true
+    },
+    {
+      "repo": "HuskerMinion/techo5",
+      "url": "https://github.com/HuskerMinion/techo5",
+      "stars": 2381,
+      "pushed": "2026-12-28",
+      "score": 33,
       "recent": false
     },
     {
@@ -1707,10 +1971,50 @@
       "recent": true
     },
     {
+      "repo": "Liwuyuee/xiaozhi-esp32-local",
+      "url": "https://github.com/Liwuyuee/xiaozhi-esp32-local",
+      "stars": 220,
+      "pushed": "2026-12-18",
+      "score": 33,
+      "recent": true
+    },
+    {
+      "repo": "yes999zc/home-mate",
+      "url": "https://github.com/yes999zc/home-mate",
+      "stars": 145,
+      "pushed": "2026-12-19",
+      "score": 33,
+      "recent": true
+    },
+    {
+      "repo": "ZerGint/aiXiaozhiFNK0104",
+      "url": "https://github.com/ZerGint/aiXiaozhiFNK0104",
+      "stars": 14,
+      "pushed": "2026-12-24",
+      "score": 33,
+      "recent": true
+    },
+    {
+      "repo": "hsingh-aai/Yap-AssemblyAI-Synthesia",
+      "url": "https://github.com/hsingh-aai/Yap-AssemblyAI-Synthesia",
+      "stars": 12,
+      "pushed": "2026-12-24",
+      "score": 33,
+      "recent": true
+    },
+    {
       "repo": "Eyalm321/jlcpcb-mcp",
       "url": "https://github.com/Eyalm321/jlcpcb-mcp",
       "stars": 8,
       "pushed": "2026-12-25",
+      "score": 33,
+      "recent": true
+    },
+    {
+      "repo": "hookmt/waveshare-esp32-s3-rlcd-4.2",
+      "url": "https://github.com/hookmt/waveshare-esp32-s3-rlcd-4.2",
+      "stars": 5,
+      "pushed": "2026-12-26",
       "score": 33,
       "recent": true
     },
@@ -1851,6 +2155,14 @@
       "recent": false
     },
     {
+      "repo": "AI-FanGe/OpenAIglasses_for_Navigation",
+      "url": "https://github.com/AI-FanGe/OpenAIglasses_for_Navigation",
+      "stars": 1426,
+      "pushed": "2025-11-01",
+      "score": 31,
+      "recent": false
+    },
+    {
       "repo": "ClimbSnail/HoloCubic_AIO",
       "url": "https://github.com/ClimbSnail/HoloCubic_AIO",
       "stars": 1410,
@@ -1887,6 +2199,14 @@
       "url": "https://github.com/ThinkArtWork/Print3D",
       "stars": 19,
       "pushed": "2026-12-22",
+      "score": 31,
+      "recent": true
+    },
+    {
+      "repo": "PascalAI2024/JarvisNano",
+      "url": "https://github.com/PascalAI2024/JarvisNano",
+      "stars": 12,
+      "pushed": "2026-12-23",
       "score": 31,
       "recent": true
     },
@@ -2027,10 +2347,26 @@
       "recent": true
     },
     {
+      "repo": "OHF-Voice/micro-wake-word",
+      "url": "https://github.com/OHF-Voice/micro-wake-word",
+      "stars": 989,
+      "pushed": "2026-07-06",
+      "score": 29,
+      "recent": false
+    },
+    {
       "repo": "jyjblrd/S4_Slicer",
       "url": "https://github.com/jyjblrd/S4_Slicer",
       "stars": 987,
       "pushed": "2025-04-26",
+      "score": 29,
+      "recent": false
+    },
+    {
+      "repo": "MycroftAI/mycroft-precise",
+      "url": "https://github.com/MycroftAI/mycroft-precise",
+      "stars": 967,
+      "pushed": "2023-11-25",
       "score": 29,
       "recent": false
     },
@@ -2075,6 +2411,14 @@
       "recent": false
     },
     {
+      "repo": "RealDeco/xiaozhi-esphome",
+      "url": "https://github.com/RealDeco/xiaozhi-esphome",
+      "stars": 868,
+      "pushed": "2026-11-18",
+      "score": 29,
+      "recent": false
+    },
+    {
       "repo": "wangzongming/esp-ai",
       "url": "https://github.com/wangzongming/esp-ai",
       "stars": 858,
@@ -2099,6 +2443,14 @@
       "recent": true
     },
     {
+      "repo": "weirdtangent/pulse-os",
+      "url": "https://github.com/weirdtangent/pulse-os",
+      "stars": 14,
+      "pushed": "2026-12-22",
+      "score": 29,
+      "recent": true
+    },
+    {
       "repo": "KalicoCrew/kalico",
       "url": "https://github.com/KalicoCrew/kalico",
       "stars": 764,
@@ -2111,6 +2463,14 @@
       "url": "https://github.com/markqvist/RNode_Firmware",
       "stars": 756,
       "pushed": "2026-09-27",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "ygelfand/echolocal",
+      "url": "https://github.com/ygelfand/echolocal",
+      "stars": 750,
+      "pushed": "2026-12-28",
       "score": 28,
       "recent": false
     },
@@ -2147,6 +2507,14 @@
       "recent": false
     },
     {
+      "repo": "uezo/aiavatarkit",
+      "url": "https://github.com/uezo/aiavatarkit",
+      "stars": 718,
+      "pushed": "2026-12-06",
+      "score": 28,
+      "recent": false
+    },
+    {
       "repo": "CircuitSetup/Expandable-6-Channel-ESP32-Energy-Meter",
       "url": "https://github.com/CircuitSetup/Expandable-6-Channel-ESP32-Energy-Meter",
       "stars": 717,
@@ -2167,6 +2535,14 @@
       "url": "https://github.com/VoronDesign/Voron-Tap",
       "stars": 715,
       "pushed": "2024-08-04",
+      "score": 28,
+      "recent": false
+    },
+    {
+      "repo": "HuskerMinion/techo5-dot",
+      "url": "https://github.com/HuskerMinion/techo5-dot",
+      "stars": 704,
+      "pushed": "2026-12-28",
       "score": 28,
       "recent": false
     },
@@ -2243,6 +2619,22 @@
       "recent": true
     },
     {
+      "repo": "happydamon/eighthday-ai-companion",
+      "url": "https://github.com/happydamon/eighthday-ai-companion",
+      "stars": 28,
+      "pushed": "2026-12-20",
+      "score": 28,
+      "recent": true
+    },
+    {
+      "repo": "remixer-dec/NanoVoice.cpp",
+      "url": "https://github.com/remixer-dec/NanoVoice.cpp",
+      "stars": 9,
+      "pushed": "2026-12-22",
+      "score": 28,
+      "recent": true
+    },
+    {
       "repo": "sharandac/My-TTGO-Watch",
       "url": "https://github.com/sharandac/My-TTGO-Watch",
       "stars": 607,
@@ -2279,6 +2671,14 @@
       "url": "https://github.com/second-state/echokit_server",
       "stars": 590,
       "pushed": "2026-02-15",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "Explorerlowi/ESP32_AI_LLM",
+      "url": "https://github.com/Explorerlowi/ESP32_AI_LLM",
+      "stars": 582,
+      "pushed": "2024-12-08",
       "score": 27,
       "recent": false
     },
@@ -2355,6 +2755,22 @@
       "recent": false
     },
     {
+      "repo": "AnimeAIChat/xiaozhi-server-go",
+      "url": "https://github.com/AnimeAIChat/xiaozhi-server-go",
+      "stars": 517,
+      "pushed": "2026-08-27",
+      "score": 27,
+      "recent": false
+    },
+    {
+      "repo": "toverainc/willow-inference-server",
+      "url": "https://github.com/toverainc/willow-inference-server",
+      "stars": 513,
+      "pushed": "2026-02-12",
+      "score": 27,
+      "recent": false
+    },
+    {
       "repo": "qewer33/qpaperOS",
       "url": "https://github.com/qewer33/qpaperOS",
       "stars": 503,
@@ -2377,6 +2793,30 @@
       "pushed": "2026-12-21",
       "score": 27,
       "recent": true
+    },
+    {
+      "repo": "hackers365/xiaozhi-esp32-server-golang",
+      "url": "https://github.com/hackers365/xiaozhi-esp32-server-golang",
+      "stars": 497,
+      "pushed": "2026-12-28",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "orangekame3/mirrormate",
+      "url": "https://github.com/orangekame3/mirrormate",
+      "stars": 496,
+      "pushed": "2026-01-07",
+      "score": 26,
+      "recent": false
+    },
+    {
+      "repo": "arjo129/uSpeech",
+      "url": "https://github.com/arjo129/uSpeech",
+      "stars": 475,
+      "pushed": "2021-05-05",
+      "score": 26,
+      "recent": false
     },
     {
       "repo": "upsidedownlabs/BioAmp-EXG-Pill",
@@ -2483,6 +2923,22 @@
       "recent": false
     },
     {
+      "repo": "Lemaro2211/Project-HORUS",
+      "url": "https://github.com/Lemaro2211/Project-HORUS",
+      "stars": 9,
+      "pushed": "2026-12-21",
+      "score": 26,
+      "recent": true
+    },
+    {
+      "repo": "eric-rolph/m5stack-atom-echo-voice-assistant",
+      "url": "https://github.com/eric-rolph/m5stack-atom-echo-voice-assistant",
+      "stars": 3,
+      "pushed": "2026-12-23",
+      "score": 26,
+      "recent": true
+    },
+    {
       "repo": "JosephHewitt/wardriver_rev3",
       "url": "https://github.com/JosephHewitt/wardriver_rev3",
       "stars": 384,
@@ -2495,6 +2951,14 @@
       "url": "https://github.com/danilogcrf2-oss/ESP32Synth",
       "stars": 378,
       "pushed": "2026-11-25",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "Romkabouter/ESP32-Rhasspy-Satellite",
+      "url": "https://github.com/Romkabouter/ESP32-Rhasspy-Satellite",
+      "stars": 372,
+      "pushed": "2024-04-04",
       "score": 25,
       "recent": false
     },
@@ -2527,6 +2991,14 @@
       "url": "https://github.com/Stevee87/Tactical-Radar-System-ESP32-P4-elcrow-Display",
       "stars": 341,
       "pushed": "2026-11-10",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "gk969/stm32-speech-recognition",
+      "url": "https://github.com/gk969/stm32-speech-recognition",
+      "stars": 336,
+      "pushed": "2024-06-12",
       "score": 25,
       "recent": false
     },
@@ -2571,10 +3043,26 @@
       "recent": false
     },
     {
+      "repo": "yokochen222/moss-xiaozhi",
+      "url": "https://github.com/yokochen222/moss-xiaozhi",
+      "stars": 323,
+      "pushed": "2026-10-16",
+      "score": 25,
+      "recent": false
+    },
+    {
       "repo": "marcel-licence/esp32_basic_synth",
       "url": "https://github.com/marcel-licence/esp32_basic_synth",
       "stars": 322,
       "pushed": "2025-06-17",
+      "score": 25,
+      "recent": false
+    },
+    {
+      "repo": "espressif/esp-va-sdk",
+      "url": "https://github.com/espressif/esp-va-sdk",
+      "stars": 321,
+      "pushed": "2022-12-05",
       "score": 25,
       "recent": false
     },
@@ -2593,6 +3081,22 @@
       "pushed": "2026-07-17",
       "score": 25,
       "recent": false
+    },
+    {
+      "repo": "MultiX0/orion",
+      "url": "https://github.com/MultiX0/orion",
+      "stars": 37,
+      "pushed": "2026-12-18",
+      "score": 25,
+      "recent": true
+    },
+    {
+      "repo": "MichalZaniewicz/esphome-esp32-s3-box-3-va",
+      "url": "https://github.com/MichalZaniewicz/esphome-esp32-s3-box-3-va",
+      "stars": 34,
+      "pushed": "2026-12-18",
+      "score": 25,
+      "recent": true
     },
     {
       "repo": "espressif/esp32-doom",
@@ -2643,6 +3147,14 @@
       "recent": false
     },
     {
+      "repo": "Liu-zhongxian/zongzhu-bot",
+      "url": "https://github.com/Liu-zhongxian/zongzhu-bot",
+      "stars": 299,
+      "pushed": "2026-12-01",
+      "score": 24,
+      "recent": false
+    },
+    {
       "repo": "CircuitSetup/Split-Single-Phase-Energy-Meter",
       "url": "https://github.com/CircuitSetup/Split-Single-Phase-Energy-Meter",
       "stars": 297,
@@ -2679,6 +3191,22 @@
       "url": "https://github.com/Positron3D/Positron",
       "stars": 285,
       "pushed": "2026-09-19",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "OpenVoiceOS/ovos-buildroot",
+      "url": "https://github.com/OpenVoiceOS/ovos-buildroot",
+      "stars": 284,
+      "pushed": "2026-10-03",
+      "score": 24,
+      "recent": false
+    },
+    {
+      "repo": "raullenchai/esp32-thinks",
+      "url": "https://github.com/raullenchai/esp32-thinks",
+      "stars": 282,
+      "pushed": "2026-10-19",
       "score": 24,
       "recent": false
     },
@@ -2755,11 +3283,19 @@
       "recent": false
     },
     {
-      "repo": "raullenchai/esp32-thinks",
-      "url": "https://github.com/raullenchai/esp32-thinks",
-      "stars": 262,
-      "pushed": "2026-10-19",
+      "repo": "lokutor-ai/oido",
+      "url": "https://github.com/lokutor-ai/oido",
+      "stars": 159,
+      "pushed": "2026-12-14",
       "score": 24,
+      "recent": true
+    },
+    {
+      "repo": "JosssphZhou/groki-bot",
+      "url": "https://github.com/JosssphZhou/groki-bot",
+      "stars": 249,
+      "pushed": "2026-11-24",
+      "score": 23,
       "recent": false
     },
     {
@@ -2827,6 +3363,14 @@
       "recent": false
     },
     {
+      "repo": "atomic14/voice-controlled-robot",
+      "url": "https://github.com/atomic14/voice-controlled-robot",
+      "stars": 224,
+      "pushed": "2022-04-02",
+      "score": 23,
+      "recent": false
+    },
+    {
       "repo": "OtherCrashOverride/go-play",
       "url": "https://github.com/OtherCrashOverride/go-play",
       "stars": 224,
@@ -2843,6 +3387,38 @@
       "recent": false
     },
     {
+      "repo": "second-state/echokit_box",
+      "url": "https://github.com/second-state/echokit_box",
+      "stars": 221,
+      "pushed": "2026-05-05",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "jscrane/TTS",
+      "url": "https://github.com/jscrane/TTS",
+      "stars": 218,
+      "pushed": "2023-06-29",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "TechTalkies/Xiaozhi-for-XiaoESP32S3",
+      "url": "https://github.com/TechTalkies/Xiaozhi-for-XiaoESP32S3",
+      "stars": 215,
+      "pushed": "2026-08-01",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "78/xiaozhi-sf32",
+      "url": "https://github.com/78/xiaozhi-sf32",
+      "stars": 213,
+      "pushed": "2026-01-26",
+      "score": 23,
+      "recent": false
+    },
+    {
       "repo": "jasoncoon/esp32-fastled-webserver",
       "url": "https://github.com/jasoncoon/esp32-fastled-webserver",
       "stars": 210,
@@ -2855,6 +3431,14 @@
       "url": "https://github.com/michaelgale/cq-gridfinity",
       "stars": 209,
       "pushed": "2025-04-08",
+      "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "FlashCat-Jordan/Flashduck",
+      "url": "https://github.com/FlashCat-Jordan/Flashduck",
+      "stars": 208,
+      "pushed": "2026-12-03",
       "score": 23,
       "recent": false
     },
@@ -2888,6 +3472,14 @@
       "stars": 200,
       "pushed": null,
       "score": 23,
+      "recent": false
+    },
+    {
+      "repo": "pham-tuan-binh/wheatley-ai",
+      "url": "https://github.com/pham-tuan-binh/wheatley-ai",
+      "stars": 198,
+      "pushed": "2025-02-01",
+      "score": 22,
       "recent": false
     },
     {
@@ -2931,6 +3523,14 @@
       "recent": false
     },
     {
+      "repo": "MichalZaniewicz/esphome-guition-jc3636k718c-va",
+      "url": "https://github.com/MichalZaniewicz/esphome-guition-jc3636k718c-va",
+      "stars": 183,
+      "pushed": "2026-12-03",
+      "score": 22,
+      "recent": false
+    },
+    {
       "repo": "tangency-labs/pcbcraft-gpl",
       "url": "https://github.com/tangency-labs/pcbcraft-gpl",
       "stars": 181,
@@ -2943,6 +3543,14 @@
       "url": "https://github.com/TypQxQ/Klipper_ToolChanger",
       "stars": 176,
       "pushed": "2024-03-17",
+      "score": 22,
+      "recent": false
+    },
+    {
+      "repo": "JLW-7/Wally",
+      "url": "https://github.com/JLW-7/Wally",
+      "stars": 174,
+      "pushed": "2026-01-23",
       "score": 22,
       "recent": false
     },
@@ -2971,6 +3579,14 @@
       "recent": false
     },
     {
+      "repo": "XuSenfeng/ai-chat-local",
+      "url": "https://github.com/XuSenfeng/ai-chat-local",
+      "stars": 160,
+      "pushed": "2025-07-27",
+      "score": 22,
+      "recent": false
+    },
+    {
       "repo": "waveshareteam/ugv_rpi",
       "url": "https://github.com/waveshareteam/ugv_rpi",
       "stars": 155,
@@ -2983,6 +3599,22 @@
       "url": "https://github.com/claynicholson/copper-kicad-mcp",
       "stars": 154,
       "pushed": "2026-12-04",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "tetele/onju-voice-satellite",
+      "url": "https://github.com/tetele/onju-voice-satellite",
+      "stars": 150,
+      "pushed": "2025-01-16",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "hugobloem/esp-ha-speech",
+      "url": "https://github.com/hugobloem/esp-ha-speech",
+      "stars": 147,
+      "pushed": "2025-02-20",
       "score": 21,
       "recent": false
     },
@@ -3003,10 +3635,26 @@
       "recent": false
     },
     {
+      "repo": "esphome/micro-wake-word-models",
+      "url": "https://github.com/esphome/micro-wake-word-models",
+      "stars": 141,
+      "pushed": "2026-10-01",
+      "score": 21,
+      "recent": false
+    },
+    {
       "repo": "fich-l/orcaslicer-nonplanar",
       "url": "https://github.com/fich-l/orcaslicer-nonplanar",
       "stars": 140,
       "pushed": "2026-12-08",
+      "score": 21,
+      "recent": false
+    },
+    {
+      "repo": "justhalfbit/xiaozhi-hub-server",
+      "url": "https://github.com/justhalfbit/xiaozhi-hub-server",
+      "stars": 138,
+      "pushed": "2026-11-08",
       "score": 21,
       "recent": false
     },
@@ -3019,10 +3667,74 @@
       "recent": false
     },
     {
+      "repo": "mm7h/XiaoZhi.Net",
+      "url": "https://github.com/mm7h/XiaoZhi.Net",
+      "stars": 36,
+      "pushed": "2026-12-16",
+      "score": 21,
+      "recent": true
+    },
+    {
+      "repo": "imaaiagent/fumi",
+      "url": "https://github.com/imaaiagent/fumi",
+      "stars": 22,
+      "pushed": "2026-12-17",
+      "score": 21,
+      "recent": true
+    },
+    {
+      "repo": "TaterTotterson/Tater-Home-Assistant-Satellites",
+      "url": "https://github.com/TaterTotterson/Tater-Home-Assistant-Satellites",
+      "stars": 8,
+      "pushed": "2026-12-19",
+      "score": 21,
+      "recent": true
+    },
+    {
+      "repo": "lepczynski-cloud/crowpanel_AI_assistant",
+      "url": "https://github.com/lepczynski-cloud/crowpanel_AI_assistant",
+      "stars": 7,
+      "pushed": "2026-12-19",
+      "score": 21,
+      "recent": true
+    },
+    {
+      "repo": "FabrikappAgency/esp32-realtime-voice-assistant",
+      "url": "https://github.com/FabrikappAgency/esp32-realtime-voice-assistant",
+      "stars": 122,
+      "pushed": "2024-11-20",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "me-no-dev/OpenAI-ESP32",
+      "url": "https://github.com/me-no-dev/OpenAI-ESP32",
+      "stars": 121,
+      "pushed": "2024-01-31",
+      "score": 20,
+      "recent": false
+    },
+    {
       "repo": "sbambach/MarksEnclosureHelper",
       "url": "https://github.com/sbambach/MarksEnclosureHelper",
       "stars": 120,
       "pushed": "2024-04-28",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "uamphome/ikea_kallsup_voice_assistant",
+      "url": "https://github.com/uamphome/ikea_kallsup_voice_assistant",
+      "stars": 119,
+      "pushed": "2026-12-08",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "waveshareteam/ESP32-AIChats",
+      "url": "https://github.com/waveshareteam/ESP32-AIChats",
+      "stars": 118,
+      "pushed": "2026-10-26",
       "score": 20,
       "recent": false
     },
@@ -3035,10 +3747,26 @@
       "recent": false
     },
     {
+      "repo": "MhageGH/esp32_CloudSpeech",
+      "url": "https://github.com/MhageGH/esp32_CloudSpeech",
+      "stars": 114,
+      "pushed": "2026-04-21",
+      "score": 20,
+      "recent": false
+    },
+    {
       "repo": "TengerTechnologies/NonPlanarInfill",
       "url": "https://github.com/TengerTechnologies/NonPlanarInfill",
       "stars": 112,
       "pushed": "2025-01-26",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "campwill/hal-voice-assistant",
+      "url": "https://github.com/campwill/hal-voice-assistant",
+      "stars": 111,
+      "pushed": "2025-04-17",
       "score": 20,
       "recent": false
     },
@@ -3051,10 +3779,26 @@
       "recent": false
     },
     {
+      "repo": "ygelfand/LANovo",
+      "url": "https://github.com/ygelfand/LANovo",
+      "stars": 106,
+      "pushed": "2026-12-28",
+      "score": 20,
+      "recent": false
+    },
+    {
       "repo": "ATOI-Ming/FreeCAD-MCP",
       "url": "https://github.com/ATOI-Ming/FreeCAD-MCP",
       "stars": 104,
       "pushed": "2026-06-17",
+      "score": 20,
+      "recent": false
+    },
+    {
+      "repo": "jackwuwei/gptspeaker",
+      "url": "https://github.com/jackwuwei/gptspeaker",
+      "stars": 100,
+      "pushed": "2026-02-10",
       "score": 20,
       "recent": false
     },
@@ -3075,6 +3819,22 @@
       "recent": false
     },
     {
+      "repo": "HoGC/esp_speech_recognition",
+      "url": "https://github.com/HoGC/esp_speech_recognition",
+      "stars": 98,
+      "pushed": "2024-06-13",
+      "score": 19,
+      "recent": false
+    },
+    {
+      "repo": "AshaiRey/ESP-Assistant",
+      "url": "https://github.com/AshaiRey/ESP-Assistant",
+      "stars": 96,
+      "pushed": "2025-12-03",
+      "score": 19,
+      "recent": false
+    },
+    {
       "repo": "Cartographer3D/cartographer-klipper",
       "url": "https://github.com/Cartographer3D/cartographer-klipper",
       "stars": 88,
@@ -3091,10 +3851,82 @@
       "recent": false
     },
     {
+      "repo": "horihiro/esp8266-google-tts",
+      "url": "https://github.com/horihiro/esp8266-google-tts",
+      "stars": 82,
+      "pushed": "2023-12-05",
+      "score": 19,
+      "recent": false
+    },
+    {
+      "repo": "d4rkmen/M5Gemini",
+      "url": "https://github.com/d4rkmen/M5Gemini",
+      "stars": 79,
+      "pushed": "2026-11-15",
+      "score": 19,
+      "recent": false
+    },
+    {
+      "repo": "soso1999/esp32-s3-ha-voice-satellite",
+      "url": "https://github.com/soso1999/esp32-s3-ha-voice-satellite",
+      "stars": 1,
+      "pushed": "2026-12-21",
+      "score": 19,
+      "recent": true
+    },
+    {
+      "repo": "ayutaz/sanoTTS-jp",
+      "url": "https://github.com/ayutaz/sanoTTS-jp",
+      "stars": 77,
+      "pushed": "2026-12-06",
+      "score": 18,
+      "recent": false
+    },
+    {
+      "repo": "kyvaith/pipecat-homeassistant",
+      "url": "https://github.com/kyvaith/pipecat-homeassistant",
+      "stars": 77,
+      "pushed": "2026-11-05",
+      "score": 18,
+      "recent": false
+    },
+    {
+      "repo": "kaloprojects/KALO-ESP32-Voice-Chat-AI-Friends",
+      "url": "https://github.com/kaloprojects/KALO-ESP32-Voice-Chat-AI-Friends",
+      "stars": 76,
+      "pushed": "2026-09-18",
+      "score": 18,
+      "recent": false
+    },
+    {
+      "repo": "derdacavga/Esp32-Ai-Voice-Assistant",
+      "url": "https://github.com/derdacavga/Esp32-Ai-Voice-Assistant",
+      "stars": 74,
+      "pushed": "2025-11-22",
+      "score": 18,
+      "recent": false
+    },
+    {
+      "repo": "HuskerMinion/techo5-spot",
+      "url": "https://github.com/HuskerMinion/techo5-spot",
+      "stars": 67,
+      "pushed": "2026-12-28",
+      "score": 18,
+      "recent": false
+    },
+    {
       "repo": "CanNyCat17/rdk-x5-microduck",
       "url": "https://github.com/CanNyCat17/rdk-x5-microduck",
       "stars": 65,
       "pushed": null,
+      "score": 18,
+      "recent": false
+    },
+    {
+      "repo": "tlack/babytalk",
+      "url": "https://github.com/tlack/babytalk",
+      "stars": 65,
+      "pushed": "2026-11-03",
       "score": 18,
       "recent": false
     },
@@ -3107,12 +3939,36 @@
       "recent": false
     },
     {
+      "repo": "derkorte/home-assistant-voice-assistant-rotary-dial-telephone",
+      "url": "https://github.com/derkorte/home-assistant-voice-assistant-rotary-dial-telephone",
+      "stars": 64,
+      "pushed": "2025-07-20",
+      "score": 18,
+      "recent": false
+    },
+    {
+      "repo": "lspr98/conformer-stt-s3",
+      "url": "https://github.com/lspr98/conformer-stt-s3",
+      "stars": 64,
+      "pushed": "2026-07-19",
+      "score": 18,
+      "recent": false
+    },
+    {
       "repo": "HeyPCB/simulators",
       "url": "https://github.com/HeyPCB/simulators",
       "stars": 0,
       "pushed": "2026-12-22",
       "score": 18,
       "recent": true
+    },
+    {
+      "repo": "mrtozner/vox",
+      "url": "https://github.com/mrtozner/vox",
+      "stars": 61,
+      "pushed": "2026-11-23",
+      "score": 17,
+      "recent": false
     },
     {
       "repo": "shaggyone/multiboard-parametric",
@@ -3156,10 +4012,66 @@
       "recent": false
     },
     {
+      "repo": "TheZeroHz/ESpeech",
+      "url": "https://github.com/TheZeroHz/ESpeech",
+      "stars": 54,
+      "pushed": "2026-07-21",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "volcengine/ConversationalAI-Embedded-Kit-2.0",
+      "url": "https://github.com/volcengine/ConversationalAI-Embedded-Kit-2.0",
+      "stars": 54,
+      "pushed": "2026-06-26",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "andriyadi/Maix-SpeechRecognizer",
+      "url": "https://github.com/andriyadi/Maix-SpeechRecognizer",
+      "stars": 53,
+      "pushed": "2019-05-17",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "beancookie/xiaoclaw",
+      "url": "https://github.com/beancookie/xiaoclaw",
+      "stars": 52,
+      "pushed": "2026-05-13",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "arpy8/ESP32_Voice_Assistant",
+      "url": "https://github.com/arpy8/ESP32_Voice_Assistant",
+      "stars": 51,
+      "pushed": "2025-11-17",
+      "score": 17,
+      "recent": false
+    },
+    {
       "repo": "atomic14/esp32-zxspectrum-hardware",
       "url": "https://github.com/atomic14/esp32-zxspectrum-hardware",
       "stars": 50,
       "pushed": "2025-12-07",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "fotonik-sk/stm32n6-speech-recognition",
+      "url": "https://github.com/fotonik-sk/stm32n6-speech-recognition",
+      "stars": 50,
+      "pushed": "2026-10-04",
+      "score": 17,
+      "recent": false
+    },
+    {
+      "repo": "Ingeimaks/ESP32-AI-Voice-Assistant",
+      "url": "https://github.com/Ingeimaks/ESP32-AI-Voice-Assistant",
+      "stars": 50,
+      "pushed": "2026-07-24",
       "score": 17,
       "recent": false
     },
@@ -3172,6 +4084,14 @@
       "recent": false
     },
     {
+      "repo": "rauli2780/nest-audio-pcb",
+      "url": "https://github.com/rauli2780/nest-audio-pcb",
+      "stars": 50,
+      "pushed": "2026-02-08",
+      "score": 17,
+      "recent": false
+    },
+    {
       "repo": "Seeed-Studio/Seeed_Arduino_SSCMA",
       "url": "https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA",
       "stars": 50,
@@ -3180,10 +4100,58 @@
       "recent": false
     },
     {
+      "repo": "AlmostInteractive/ESP32-S3-Box-3-Voice-Assistant-Sensor-Dock",
+      "url": "https://github.com/AlmostInteractive/ESP32-S3-Box-3-Voice-Assistant-Sensor-Dock",
+      "stars": 49,
+      "pushed": "2025-05-08",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "yf0522/ai-companion-runtime",
+      "url": "https://github.com/yf0522/ai-companion-runtime",
+      "stars": 49,
+      "pushed": "2026-10-16",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "runliu2me/wozaine",
+      "url": "https://github.com/runliu2me/wozaine",
+      "stars": 47,
+      "pushed": "2026-11-28",
+      "score": 16,
+      "recent": false
+    },
+    {
       "repo": "Seeed-Studio/Seeed_Arduino_RoundDisplay",
       "url": "https://github.com/Seeed-Studio/Seeed_Arduino_RoundDisplay",
       "stars": 45,
       "pushed": "2025-09-11",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "abramosphere/Home-Assistant-Voice-for-ESP32-S3-Touch-AMOLED-1.75",
+      "url": "https://github.com/abramosphere/Home-Assistant-Voice-for-ESP32-S3-Touch-AMOLED-1.75",
+      "stars": 44,
+      "pushed": "2025-12-31",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "sunsky007007-tech/esp32-voice-memory",
+      "url": "https://github.com/sunsky007007-tech/esp32-voice-memory",
+      "stars": 44,
+      "pushed": "2026-12-12",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "xdimtech/go-xiaozhi",
+      "url": "https://github.com/xdimtech/go-xiaozhi",
+      "stars": 43,
+      "pushed": "2025-05-16",
       "score": 16,
       "recent": false
     },
@@ -3196,6 +4164,38 @@
       "recent": false
     },
     {
+      "repo": "rebelthor/warble",
+      "url": "https://github.com/rebelthor/warble",
+      "stars": 42,
+      "pushed": "2026-06-16",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "kemomi/RaspberryPi-xiaozhi",
+      "url": "https://github.com/kemomi/RaspberryPi-xiaozhi",
+      "stars": 41,
+      "pushed": "2025-02-28",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "MichalZaniewicz/esphome-zectrix-note4-va",
+      "url": "https://github.com/MichalZaniewicz/esphome-zectrix-note4-va",
+      "stars": 40,
+      "pushed": "2026-12-12",
+      "score": 16,
+      "recent": false
+    },
+    {
+      "repo": "findstr/xiaozhi-esp32-server-mini",
+      "url": "https://github.com/findstr/xiaozhi-esp32-server-mini",
+      "stars": 39,
+      "pushed": "2026-09-04",
+      "score": 16,
+      "recent": false
+    },
+    {
       "repo": "jlckfb/easyduck",
       "url": "https://github.com/jlckfb/easyduck",
       "stars": 39,
@@ -3204,10 +4204,26 @@
       "recent": false
     },
     {
+      "repo": "lauden-io/PanelOS",
+      "url": "https://github.com/lauden-io/PanelOS",
+      "stars": 25,
+      "pushed": "2026-12-14",
+      "score": 16,
+      "recent": true
+    },
+    {
       "repo": "bengineer19/digikey_mcp",
       "url": "https://github.com/bengineer19/digikey_mcp",
       "stars": 38,
       "pushed": "2025-06-28",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "FedericaPaoli1/stm32-speech-recognition-and-traduction",
+      "url": "https://github.com/FedericaPaoli1/stm32-speech-recognition-and-traduction",
+      "stars": 38,
+      "pushed": "2024-10-22",
       "score": 15,
       "recent": false
     },
@@ -3236,10 +4252,74 @@
       "recent": false
     },
     {
+      "repo": "FoloToy/folo-ai-passport-xiaozhi",
+      "url": "https://github.com/FoloToy/folo-ai-passport-xiaozhi",
+      "stars": 36,
+      "pushed": "2026-12-12",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "Rau7han/esp32-ai-pocket-assistant",
+      "url": "https://github.com/Rau7han/esp32-ai-pocket-assistant",
+      "stars": 36,
+      "pushed": "2026-04-06",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "zhangheng18/esp32-ai-chat",
+      "url": "https://github.com/zhangheng18/esp32-ai-chat",
+      "stars": 36,
+      "pushed": "2025-06-30",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "sepnic/tmallgenie_open",
+      "url": "https://github.com/sepnic/tmallgenie_open",
+      "stars": 35,
+      "pushed": "2025-05-10",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "7H3-CH053N/StackChan-CustomFW",
+      "url": "https://github.com/7H3-CH053N/StackChan-CustomFW",
+      "stars": 34,
+      "pushed": "2026-10-22",
+      "score": 15,
+      "recent": false
+    },
+    {
       "repo": "Charleslotto/klipper-mcp",
       "url": "https://github.com/Charleslotto/klipper-mcp",
       "stars": 34,
       "pushed": null,
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "hemantnile/stm32-speech-recognition",
+      "url": "https://github.com/hemantnile/stm32-speech-recognition",
+      "stars": 34,
+      "pushed": "2017-06-25",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "rudyll/stackchan-ai-server",
+      "url": "https://github.com/rudyll/stackchan-ai-server",
+      "stars": 34,
+      "pushed": "2026-10-31",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "boochow/TFLite_Micro_MicroSpeech_M5Stack",
+      "url": "https://github.com/boochow/TFLite_Micro_MicroSpeech_M5Stack",
+      "stars": 33,
+      "pushed": "2020-12-22",
       "score": 15,
       "recent": false
     },
@@ -3252,10 +4332,98 @@
       "recent": false
     },
     {
+      "repo": "impatientmaker/esphome-voice-assist",
+      "url": "https://github.com/impatientmaker/esphome-voice-assist",
+      "stars": 32,
+      "pushed": "2025-08-19",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "visorbarnis/voice-assistant",
+      "url": "https://github.com/visorbarnis/voice-assistant",
+      "stars": 32,
+      "pushed": "2026-03-22",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "daxpot/xiaozhi-cpp-server",
+      "url": "https://github.com/daxpot/xiaozhi-cpp-server",
+      "stars": 31,
+      "pushed": "2025-04-21",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "squix78/esp32-tensorflow-microspeech",
+      "url": "https://github.com/squix78/esp32-tensorflow-microspeech",
+      "stars": 31,
+      "pushed": "2020-05-15",
+      "score": 15,
+      "recent": false
+    },
+    {
+      "repo": "wprudencio/phonon-tts-esp32-s3",
+      "url": "https://github.com/wprudencio/phonon-tts-esp32-s3",
+      "stars": 7,
+      "pushed": "2026-12-16",
+      "score": 15,
+      "recent": true
+    },
+    {
+      "repo": "kahrendt/esphome-on-device-wake-word",
+      "url": "https://github.com/kahrendt/esphome-on-device-wake-word",
+      "stars": 30,
+      "pushed": "2024-02-21",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "ofilis/tinyassist",
+      "url": "https://github.com/ofilis/tinyassist",
+      "stars": 30,
+      "pushed": "2026-05-27",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "ronron-gh/AI_StackChan2_FuncCall",
+      "url": "https://github.com/ronron-gh/AI_StackChan2_FuncCall",
+      "stars": 30,
+      "pushed": "2025-12-12",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "zhou19830318/doubao_ai_agent_esp32",
+      "url": "https://github.com/zhou19830318/doubao_ai_agent_esp32",
+      "stars": 30,
+      "pushed": "2025-06-29",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "Heretikio/aipi-lite-selfhost",
+      "url": "https://github.com/Heretikio/aipi-lite-selfhost",
+      "stars": 28,
+      "pushed": "2026-07-16",
+      "score": 14,
+      "recent": false
+    },
+    {
       "repo": "loiccoyle/tinyticker",
       "url": "https://github.com/loiccoyle/tinyticker",
       "stars": 28,
       "pushed": "2025-04-03",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "mirecekd/atoms-for-girls",
+      "url": "https://github.com/mirecekd/atoms-for-girls",
+      "stars": 28,
+      "pushed": "2026-09-21",
       "score": 14,
       "recent": false
     },
@@ -3276,6 +4444,22 @@
       "recent": false
     },
     {
+      "repo": "aystmjz/Smart-Wake-Up-Light",
+      "url": "https://github.com/aystmjz/Smart-Wake-Up-Light",
+      "stars": 26,
+      "pushed": "2026-11-03",
+      "score": 14,
+      "recent": false
+    },
+    {
+      "repo": "DhamuVkl/ESP32S3-AI-Voice-Assistant",
+      "url": "https://github.com/DhamuVkl/ESP32S3-AI-Voice-Assistant",
+      "stars": 26,
+      "pushed": "2026-04-18",
+      "score": 14,
+      "recent": false
+    },
+    {
       "repo": "Seeed-Studio/Seeed_Arduino_GroveAI",
       "url": "https://github.com/Seeed-Studio/Seeed_Arduino_GroveAI",
       "stars": 25,
@@ -3284,10 +4468,106 @@
       "recent": false
     },
     {
+      "repo": "dbcjl/RuoYi-xiaozhi",
+      "url": "https://github.com/dbcjl/RuoYi-xiaozhi",
+      "stars": 24,
+      "pushed": "2025-06-19",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "domonic18/esp32s3-ai-chat",
+      "url": "https://github.com/domonic18/esp32s3-ai-chat",
+      "stars": 24,
+      "pushed": "2025-01-18",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "l0cut15/hermes-voice-assistant",
+      "url": "https://github.com/l0cut15/hermes-voice-assistant",
+      "stars": 24,
+      "pushed": "2026-11-04",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "ScottFerg56/Echo-Jarvis",
+      "url": "https://github.com/ScottFerg56/Echo-Jarvis",
+      "stars": 24,
+      "pushed": "2025-02-11",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "taranton/stackchan-gemini-firmware",
+      "url": "https://github.com/taranton/stackchan-gemini-firmware",
+      "stars": 24,
+      "pushed": "2026-05-21",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "36dian5hao/esp-sr-multinet",
+      "url": "https://github.com/36dian5hao/esp-sr-multinet",
+      "stars": 23,
+      "pushed": "2025-07-31",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "hx23840/YunDo",
+      "url": "https://github.com/hx23840/YunDo",
+      "stars": 23,
+      "pushed": "2024-08-09",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "iollama/Voice-Assistant-5",
+      "url": "https://github.com/iollama/Voice-Assistant-5",
+      "stars": 23,
+      "pushed": "2026-11-14",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "walkskysu/esp32s3_coze",
+      "url": "https://github.com/walkskysu/esp32s3_coze",
+      "stars": 23,
+      "pushed": "2025-04-10",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "caiofrota/voice-assistant",
+      "url": "https://github.com/caiofrota/voice-assistant",
+      "stars": 22,
+      "pushed": "2025-07-23",
+      "score": 13,
+      "recent": false
+    },
+    {
       "repo": "rishigundakaram/cadquery-mcp-server",
       "url": "https://github.com/rishigundakaram/cadquery-mcp-server",
       "stars": 22,
       "pushed": "2025-06-29",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "Axellum/M5-Tab5-ESPHome-LVGL",
+      "url": "https://github.com/Axellum/M5-Tab5-ESPHome-LVGL",
+      "stars": 21,
+      "pushed": "2026-12-28",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "circuitsmiles/ai-chat-bot-v0.2",
+      "url": "https://github.com/circuitsmiles/ai-chat-bot-v0.2",
+      "stars": 21,
+      "pushed": "2025-10-04",
       "score": 13,
       "recent": false
     },
@@ -3308,10 +4588,82 @@
       "recent": false
     },
     {
+      "repo": "stgloorious/stm32-speech-recognition",
+      "url": "https://github.com/stgloorious/stm32-speech-recognition",
+      "stars": 21,
+      "pushed": "2026-05-14",
+      "score": 13,
+      "recent": false
+    },
+    {
       "repo": "gtnoble/ngspice-mcp",
       "url": "https://github.com/gtnoble/ngspice-mcp",
       "stars": 20,
       "pushed": "2025-04-13",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "jlpouffier/voice-assistant-esphome-tutorial",
+      "url": "https://github.com/jlpouffier/voice-assistant-esphome-tutorial",
+      "stars": 20,
+      "pushed": "2025-07-31",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "madebyparth/nova-ai",
+      "url": "https://github.com/madebyparth/nova-ai",
+      "stars": 20,
+      "pushed": "2026-09-08",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "sira-fiinikkusu/reterminal-sticky-voice-companion",
+      "url": "https://github.com/sira-fiinikkusu/reterminal-sticky-voice-companion",
+      "stars": 20,
+      "pushed": "2026-08-17",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "techiesms/ESP32-Groq-Speech-to-Text",
+      "url": "https://github.com/techiesms/ESP32-Groq-Speech-to-Text",
+      "stars": 20,
+      "pushed": "2026-09-05",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "Bakisha/STM32SAM",
+      "url": "https://github.com/Bakisha/STM32SAM",
+      "stars": 19,
+      "pushed": "2020-07-21",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "bharanidharanrangaraj/converting_text_to_speech_offline_using_esp32",
+      "url": "https://github.com/bharanidharanrangaraj/converting_text_to_speech_offline_using_esp32",
+      "stars": 19,
+      "pushed": "2025-11-28",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "Circuit-Digest/ESP32-Voice-Control-Using-Edge-Impulse",
+      "url": "https://github.com/Circuit-Digest/ESP32-Voice-Control-Using-Edge-Impulse",
+      "stars": 19,
+      "pushed": "2025-10-02",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "j15marti/StackChan-GPT",
+      "url": "https://github.com/j15marti/StackChan-GPT",
+      "stars": 19,
+      "pushed": "2026-11-12",
       "score": 13,
       "recent": false
     },
@@ -3324,6 +4676,86 @@
       "recent": false
     },
     {
+      "repo": "ROHITCRAFTSYT/Hermes",
+      "url": "https://github.com/ROHITCRAFTSYT/Hermes",
+      "stars": 19,
+      "pushed": "2026-11-24",
+      "score": 13,
+      "recent": false
+    },
+    {
+      "repo": "fabiolantermo-arch/StackChan",
+      "url": "https://github.com/fabiolantermo-arch/StackChan",
+      "stars": 1,
+      "pushed": "2026-12-18",
+      "score": 13,
+      "recent": true
+    },
+    {
+      "repo": "juansebsol/tiny-voice",
+      "url": "https://github.com/juansebsol/tiny-voice",
+      "stars": 18,
+      "pushed": "2026-12-07",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "justin23456543/ESP32-Based-Voice-Assistant-with-Perplexity-AI",
+      "url": "https://github.com/justin23456543/ESP32-Based-Voice-Assistant-with-Perplexity-AI",
+      "stars": 18,
+      "pushed": "2024-04-09",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "malonestar/cardputer-zero-voice",
+      "url": "https://github.com/malonestar/cardputer-zero-voice",
+      "stars": 18,
+      "pushed": "2026-11-16",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "mitrokun/esp32s3-voice_assistant",
+      "url": "https://github.com/mitrokun/esp32s3-voice_assistant",
+      "stars": 18,
+      "pushed": "2026-06-26",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "mm-demo-collection/xiaozhi-minimax-esp32-server",
+      "url": "https://github.com/mm-demo-collection/xiaozhi-minimax-esp32-server",
+      "stars": 18,
+      "pushed": "2025-11-07",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "ranand12/Gemini-Live-ESP32",
+      "url": "https://github.com/ranand12/Gemini-Live-ESP32",
+      "stars": 18,
+      "pushed": "2026-10-12",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "rsms/esp32-dot",
+      "url": "https://github.com/rsms/esp32-dot",
+      "stars": 18,
+      "pushed": "2026-10-09",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "slampton/esphome-pocket-assistant",
+      "url": "https://github.com/slampton/esphome-pocket-assistant",
+      "stars": 18,
+      "pushed": "2026-10-27",
+      "score": 12,
+      "recent": false
+    },
+    {
       "repo": "cheewee2000/flamingo-pcb",
       "url": "https://github.com/cheewee2000/flamingo-pcb",
       "stars": 17,
@@ -3332,10 +4764,106 @@
       "recent": false
     },
     {
+      "repo": "fabio-garavini/Xiao-Sense_Assist_ESPHome",
+      "url": "https://github.com/fabio-garavini/Xiao-Sense_Assist_ESPHome",
+      "stars": 17,
+      "pushed": "2026-08-29",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "GernotAlthammer/HA-ESP32-Voice-Assistant",
+      "url": "https://github.com/GernotAlthammer/HA-ESP32-Voice-Assistant",
+      "stars": 17,
+      "pushed": "2026-10-24",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "jahrulnr/esp32-picoTTS",
+      "url": "https://github.com/jahrulnr/esp32-picoTTS",
+      "stars": 17,
+      "pushed": "2026-01-19",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "KRISUUUU/esp32-s3-voice-satellite",
+      "url": "https://github.com/KRISUUUU/esp32-s3-voice-satellite",
+      "stars": 17,
+      "pushed": "2026-01-15",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "robo8080/M5Unified_StackChan_ChatGPT_Google",
+      "url": "https://github.com/robo8080/M5Unified_StackChan_ChatGPT_Google",
+      "stars": 17,
+      "pushed": "2023-08-24",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "volcengine/onesdk",
+      "url": "https://github.com/volcengine/onesdk",
+      "stars": 17,
+      "pushed": "2026-08-04",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "rymcu/BigSmart-Open",
+      "url": "https://github.com/rymcu/BigSmart-Open",
+      "stars": 16,
+      "pushed": "2026-11-28",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "KMX415/waveshare-ai-speaker-assistant",
+      "url": "https://github.com/KMX415/waveshare-ai-speaker-assistant",
+      "stars": 15,
+      "pushed": "2026-09-22",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "LingCoreX-AI/LingTTS",
+      "url": "https://github.com/LingCoreX-AI/LingTTS",
+      "stars": 15,
+      "pushed": "2026-12-05",
+      "score": 12,
+      "recent": false
+    },
+    {
+      "repo": "bowwowxx/bowwow-muse-ai-stick",
+      "url": "https://github.com/bowwowxx/bowwow-muse-ai-stick",
+      "stars": 10,
+      "pushed": "2026-12-14",
+      "score": 12,
+      "recent": true
+    },
+    {
       "repo": "adafruit/Adafruit_CircuitPython_Crickit",
       "url": "https://github.com/adafruit/Adafruit_CircuitPython_Crickit",
       "stars": 14,
       "pushed": "2026-04-23",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "afjk/atoms3r-offline-voice",
+      "url": "https://github.com/afjk/atoms3r-offline-voice",
+      "stars": 14,
+      "pushed": "2026-12-28",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "fengfeng0328/esp32_speech-vad-demo",
+      "url": "https://github.com/fengfeng0328/esp32_speech-vad-demo",
+      "stars": 14,
+      "pushed": "2018-12-09",
       "score": 11,
       "recent": false
     },
@@ -3348,10 +4876,26 @@
       "recent": false
     },
     {
+      "repo": "omeriko9/HeyClawy",
+      "url": "https://github.com/omeriko9/HeyClawy",
+      "stars": 14,
+      "pushed": "2026-02-23",
+      "score": 11,
+      "recent": false
+    },
+    {
       "repo": "resetreboot/einkpicocalendar",
       "url": "https://github.com/resetreboot/einkpicocalendar",
       "stars": 14,
       "pushed": "2021-11-26",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "5ch4um1/xiaozhi-server-nodejs",
+      "url": "https://github.com/5ch4um1/xiaozhi-server-nodejs",
+      "stars": 13,
+      "pushed": "2026-12-06",
       "score": 11,
       "recent": false
     },
@@ -3364,10 +4908,106 @@
       "recent": false
     },
     {
+      "repo": "dvucinozd/Home-Assistant-MQTT-Voice-Assistant",
+      "url": "https://github.com/dvucinozd/Home-Assistant-MQTT-Voice-Assistant",
+      "stars": 13,
+      "pushed": "2026-02-02",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "fengfeng0328/esp32_baidu_tts",
+      "url": "https://github.com/fengfeng0328/esp32_baidu_tts",
+      "stars": 13,
+      "pushed": "2018-12-09",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "JohnnyPrimus/MicroWakeWordV2Trainer",
+      "url": "https://github.com/JohnnyPrimus/MicroWakeWordV2Trainer",
+      "stars": 13,
+      "pushed": "2026-08-30",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "liampetti/fulloch-satellite",
+      "url": "https://github.com/liampetti/fulloch-satellite",
+      "stars": 13,
+      "pushed": "2026-11-09",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "smlee00/STM32-Keyword-Spotting-with-Edge-Impulse",
+      "url": "https://github.com/smlee00/STM32-Keyword-Spotting-with-Edge-Impulse",
+      "stars": 13,
+      "pushed": "2021-06-16",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "tc-iot/tc-iot-twetalk-gmf-v2",
+      "url": "https://github.com/tc-iot/tc-iot-twetalk-gmf-v2",
+      "stars": 13,
+      "pushed": "2026-10-23",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "FaiyuetCik/XIAO_147_Voice_Assistant",
+      "url": "https://github.com/FaiyuetCik/XIAO_147_Voice_Assistant",
+      "stars": 12,
+      "pushed": "2026-09-21",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "heavenchenggong/stackchan-xiaozhi-firmware",
+      "url": "https://github.com/heavenchenggong/stackchan-xiaozhi-firmware",
+      "stars": 12,
+      "pushed": "2026-11-09",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "HJGrant/esp32-speech-recognition",
+      "url": "https://github.com/HJGrant/esp32-speech-recognition",
+      "stars": 12,
+      "pushed": "2026-11-26",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "kemkum53/project-aurora",
+      "url": "https://github.com/kemkum53/project-aurora",
+      "stars": 12,
+      "pushed": "2026-12-08",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "Reaganhoo/esp32-gemini-stt-guide",
+      "url": "https://github.com/Reaganhoo/esp32-gemini-stt-guide",
+      "stars": 12,
+      "pushed": "2026-02-27",
+      "score": 11,
+      "recent": false
+    },
+    {
       "repo": "sgenoud/replicad-hsw-generator",
       "url": "https://github.com/sgenoud/replicad-hsw-generator",
       "stars": 12,
       "pushed": "2024-02-04",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "slsah30/WalkieClaw",
+      "url": "https://github.com/slsah30/WalkieClaw",
+      "stars": 12,
+      "pushed": "2026-09-06",
       "score": 11,
       "recent": false
     },
@@ -3377,6 +5017,54 @@
       "stars": 12,
       "pushed": "2026-08-12",
       "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "weynechen/vixio",
+      "url": "https://github.com/weynechen/vixio",
+      "stars": 12,
+      "pushed": "2025-12-31",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "WillLingCom/StackChan-Muse",
+      "url": "https://github.com/WillLingCom/StackChan-Muse",
+      "stars": 12,
+      "pushed": "2026-10-13",
+      "score": 11,
+      "recent": false
+    },
+    {
+      "repo": "geastack/spark",
+      "url": "https://github.com/geastack/spark",
+      "stars": 1,
+      "pushed": "2026-12-17",
+      "score": 11,
+      "recent": true
+    },
+    {
+      "repo": "peyoba/jarvis-gateway",
+      "url": "https://github.com/peyoba/jarvis-gateway",
+      "stars": 1,
+      "pushed": "2026-12-17",
+      "score": 11,
+      "recent": true
+    },
+    {
+      "repo": "cyberelectronics/ESPHome-Voice-Assistant-Cheechka-",
+      "url": "https://github.com/cyberelectronics/ESPHome-Voice-Assistant-Cheechka-",
+      "stars": 11,
+      "pushed": "2024-05-21",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "forgani/DIY-Smart-Speaker-for-HA",
+      "url": "https://github.com/forgani/DIY-Smart-Speaker-for-HA",
+      "stars": 11,
+      "pushed": "2025-07-28",
+      "score": 10,
       "recent": false
     },
     {
@@ -3396,10 +5084,82 @@
       "recent": false
     },
     {
+      "repo": "marceldale/nest-mini-v2-voice",
+      "url": "https://github.com/marceldale/nest-mini-v2-voice",
+      "stars": 11,
+      "pushed": "2026-10-17",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "PopaSpinka/earbud-bridge",
+      "url": "https://github.com/PopaSpinka/earbud-bridge",
+      "stars": 11,
+      "pushed": "2026-12-13",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "ragio579/cyd-voice",
+      "url": "https://github.com/ragio579/cyd-voice",
+      "stars": 11,
+      "pushed": "2026-03-29",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "tokylabs/Esp32-Speech2Speech-Project",
+      "url": "https://github.com/tokylabs/Esp32-Speech2Speech-Project",
+      "stars": 11,
+      "pushed": "2024-10-03",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "vivekverma18/esp32-local-llm-assistant",
+      "url": "https://github.com/vivekverma18/esp32-local-llm-assistant",
+      "stars": 11,
+      "pushed": "2025-09-20",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "jasin-jesin/ESP32-S3-OFFLINE-VOICE-RECOGNITION",
+      "url": "https://github.com/jasin-jesin/ESP32-S3-OFFLINE-VOICE-RECOGNITION",
+      "stars": 10,
+      "pushed": "2026-11-03",
+      "score": 10,
+      "recent": false
+    },
+    {
       "repo": "mikehatch/KlipperMCP",
       "url": "https://github.com/mikehatch/KlipperMCP",
       "stars": 10,
       "pushed": null,
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "techiesms/ESP32-Gemini-Live-Transcription",
+      "url": "https://github.com/techiesms/ESP32-Gemini-Live-Transcription",
+      "stars": 10,
+      "pushed": "2026-12-11",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "CinarSamet/Smart-R2-D2-Assistant",
+      "url": "https://github.com/CinarSamet/Smart-R2-D2-Assistant",
+      "stars": 9,
+      "pushed": "2026-05-06",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "fiqgant/esp32_chatgpt_voice_assistant",
+      "url": "https://github.com/fiqgant/esp32_chatgpt_voice_assistant",
+      "stars": 9,
+      "pushed": "2024-07-24",
       "score": 10,
       "recent": false
     },
@@ -3420,10 +5180,82 @@
       "recent": false
     },
     {
+      "repo": "kyoro/mame-tts-esp32",
+      "url": "https://github.com/kyoro/mame-tts-esp32",
+      "stars": 9,
+      "pushed": "2026-12-28",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "mk14ray/RIO-XIAO-ESP32-S3-Gemini-Live-Voice-Assistant",
+      "url": "https://github.com/mk14ray/RIO-XIAO-ESP32-S3-Gemini-Live-Voice-Assistant",
+      "stars": 9,
+      "pushed": "2026-09-26",
+      "score": 10,
+      "recent": false
+    },
+    {
+      "repo": "aschieweck/ESP32-S3-Box-3-Voice-Assistant",
+      "url": "https://github.com/aschieweck/ESP32-S3-Box-3-Voice-Assistant",
+      "stars": 8,
+      "pushed": "2025-12-04",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "Beast12/jarvis-voice-assistant-freenove",
+      "url": "https://github.com/Beast12/jarvis-voice-assistant-freenove",
+      "stars": 8,
+      "pushed": "2026-06-26",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "hannes813/waveshare-esp32-s3-ai-home-assistant-voice",
+      "url": "https://github.com/hannes813/waveshare-esp32-s3-ai-home-assistant-voice",
+      "stars": 8,
+      "pushed": "2026-05-30",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "jahrulnr/ESP32-WakeWord",
+      "url": "https://github.com/jahrulnr/ESP32-WakeWord",
+      "stars": 8,
+      "pushed": "2025-12-20",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "olli-ai/BuddyFace",
+      "url": "https://github.com/olli-ai/BuddyFace",
+      "stars": 8,
+      "pushed": "2026-12-10",
+      "score": 9,
+      "recent": false
+    },
+    {
       "repo": "smittytone/FeatherClock",
       "url": "https://github.com/smittytone/FeatherClock",
       "stars": 8,
       "pushed": "2026-08-23",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "techiesms/ESP32-S3-GROQ-Voice-Assistant",
+      "url": "https://github.com/techiesms/ESP32-S3-GROQ-Voice-Assistant",
+      "stars": 8,
+      "pushed": "2026-09-12",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "wadhawa/openclaw-cardputer",
+      "url": "https://github.com/wadhawa/openclaw-cardputer",
+      "stars": 8,
+      "pushed": "2026-02-06",
       "score": 9,
       "recent": false
     },
@@ -3436,12 +5268,68 @@
       "recent": false
     },
     {
+      "repo": "Caped-Crussader/ESP32-S3-AI-Voice-Assistant",
+      "url": "https://github.com/Caped-Crussader/ESP32-S3-AI-Voice-Assistant",
+      "stars": 7,
+      "pushed": "2026-12-05",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "chiru2409/Jarvis-AI-Biped-Robot",
+      "url": "https://github.com/chiru2409/Jarvis-AI-Biped-Robot",
+      "stars": 7,
+      "pushed": "2026-06-06",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "daslearning-org/AI-Home-Automation",
+      "url": "https://github.com/daslearning-org/AI-Home-Automation",
+      "stars": 7,
+      "pushed": "2025-06-14",
+      "score": 9,
+      "recent": false
+    },
+    {
       "repo": "gbrunow/hsw",
       "url": "https://github.com/gbrunow/hsw",
       "stars": 7,
       "pushed": "2024-07-30",
       "score": 9,
       "recent": false
+    },
+    {
+      "repo": "Ksirailway-base/EVA-Robot",
+      "url": "https://github.com/Ksirailway-base/EVA-Robot",
+      "stars": 7,
+      "pushed": "2026-03-20",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "radinsky/esp32-s3box-3-assistant",
+      "url": "https://github.com/radinsky/esp32-s3box-3-assistant",
+      "stars": 7,
+      "pushed": "2026-03-30",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "vespassassina/crowpanel-ha",
+      "url": "https://github.com/vespassassina/crowpanel-ha",
+      "stars": 7,
+      "pushed": "2026-10-26",
+      "score": 9,
+      "recent": false
+    },
+    {
+      "repo": "tank104/Pucksley",
+      "url": "https://github.com/tank104/Pucksley",
+      "stars": 1,
+      "pushed": "2026-12-16",
+      "score": 9,
+      "recent": true
     },
     {
       "repo": "arduinoenigma/EnigmaQRClock",
@@ -3452,11 +5340,75 @@
       "recent": false
     },
     {
+      "repo": "devweirdo/s3-sr",
+      "url": "https://github.com/devweirdo/s3-sr",
+      "stars": 6,
+      "pushed": "2023-08-02",
+      "score": 8,
+      "recent": false
+    },
+    {
+      "repo": "DrakTheDude/stackchan-local-llm",
+      "url": "https://github.com/DrakTheDude/stackchan-local-llm",
+      "stars": 6,
+      "pushed": "2026-10-25",
+      "score": 8,
+      "recent": false
+    },
+    {
+      "repo": "jmbowes/sensecap-watcher-realtime",
+      "url": "https://github.com/jmbowes/sensecap-watcher-realtime",
+      "stars": 6,
+      "pushed": "2025-11-21",
+      "score": 8,
+      "recent": false
+    },
+    {
+      "repo": "PakyITA/jarvis-one-esp32",
+      "url": "https://github.com/PakyITA/jarvis-one-esp32",
+      "stars": 6,
+      "pushed": "2026-03-02",
+      "score": 8,
+      "recent": false
+    },
+    {
+      "repo": "Pepperjack-svg/esp32-ollama",
+      "url": "https://github.com/Pepperjack-svg/esp32-ollama",
+      "stars": 6,
+      "pushed": "2026-04-05",
+      "score": 8,
+      "recent": false
+    },
+    {
+      "repo": "wangbolocojoy/wave-ai-watch",
+      "url": "https://github.com/wangbolocojoy/wave-ai-watch",
+      "stars": 6,
+      "pushed": "2026-11-17",
+      "score": 8,
+      "recent": false
+    },
+    {
       "repo": "waveshareteam/Pico_CapTouch_ePaper",
       "url": "https://github.com/waveshareteam/Pico_CapTouch_ePaper",
       "stars": 6,
       "pushed": "2024-05-23",
       "score": 8,
+      "recent": false
+    },
+    {
+      "repo": "4strium/Cristal-Home-Assistant",
+      "url": "https://github.com/4strium/Cristal-Home-Assistant",
+      "stars": 5,
+      "pushed": "2025-11-02",
+      "score": 7,
+      "recent": false
+    },
+    {
+      "repo": "AvinasheeTech/esp32-audio-pipeline",
+      "url": "https://github.com/AvinasheeTech/esp32-audio-pipeline",
+      "stars": 5,
+      "pushed": "2026-04-10",
+      "score": 7,
       "recent": false
     },
     {
@@ -3472,6 +5424,30 @@
       "url": "https://github.com/HeyPCB/senswear-kicad",
       "stars": 5,
       "pushed": "2026-12-10",
+      "score": 7,
+      "recent": false
+    },
+    {
+      "repo": "lfurze/cardputer-voice-assistant",
+      "url": "https://github.com/lfurze/cardputer-voice-assistant",
+      "stars": 5,
+      "pushed": "2026-06-24",
+      "score": 7,
+      "recent": false
+    },
+    {
+      "repo": "moghalsaif/on-device-hermes-agent",
+      "url": "https://github.com/moghalsaif/on-device-hermes-agent",
+      "stars": 5,
+      "pushed": "2026-11-10",
+      "score": 7,
+      "recent": false
+    },
+    {
+      "repo": "nativebreed/pi-esp-jarvis",
+      "url": "https://github.com/nativebreed/pi-esp-jarvis",
+      "stars": 5,
+      "pushed": "2026-10-30",
       "score": 7,
       "recent": false
     },
@@ -3500,6 +5476,54 @@
       "recent": false
     },
     {
+      "repo": "onehumanbeing/stackchan-agent",
+      "url": "https://github.com/onehumanbeing/stackchan-agent",
+      "stars": 4,
+      "pushed": "2026-11-07",
+      "score": 6,
+      "recent": false
+    },
+    {
+      "repo": "abcaryan14ET/AURA",
+      "url": "https://github.com/abcaryan14ET/AURA",
+      "stars": 3,
+      "pushed": "2026-07-03",
+      "score": 6,
+      "recent": false
+    },
+    {
+      "repo": "Abhijith-A-2005/Zyra-Smart-Home-AI-Assistant",
+      "url": "https://github.com/Abhijith-A-2005/Zyra-Smart-Home-AI-Assistant",
+      "stars": 3,
+      "pushed": "2026-08-28",
+      "score": 6,
+      "recent": false
+    },
+    {
+      "repo": "calmtechnology-ch/VoiceKit",
+      "url": "https://github.com/calmtechnology-ch/VoiceKit",
+      "stars": 3,
+      "pushed": "2026-12-09",
+      "score": 6,
+      "recent": false
+    },
+    {
+      "repo": "codemk8/esp32-box3-voice-assistant",
+      "url": "https://github.com/codemk8/esp32-box3-voice-assistant",
+      "stars": 3,
+      "pushed": "2026-06-12",
+      "score": 6,
+      "recent": false
+    },
+    {
+      "repo": "Gilzone/pi-zero-voice-ai",
+      "url": "https://github.com/Gilzone/pi-zero-voice-ai",
+      "stars": 3,
+      "pushed": "2026-09-06",
+      "score": 6,
+      "recent": false
+    },
+    {
       "repo": "szymswiat/cq-enclosure",
       "url": "https://github.com/szymswiat/cq-enclosure",
       "stars": 3,
@@ -3508,10 +5532,154 @@
       "recent": false
     },
     {
+      "repo": "anbis/gemini-echo",
+      "url": "https://github.com/anbis/gemini-echo",
+      "stars": 2,
+      "pushed": "2026-10-27",
+      "score": 4,
+      "recent": false
+    },
+    {
+      "repo": "bitalchemistio-004/MYBUDDY-V1",
+      "url": "https://github.com/bitalchemistio-004/MYBUDDY-V1",
+      "stars": 2,
+      "pushed": "2026-12-01",
+      "score": 4,
+      "recent": false
+    },
+    {
+      "repo": "fatihhbayram/sirin-baba",
+      "url": "https://github.com/fatihhbayram/sirin-baba",
+      "stars": 2,
+      "pushed": "2026-05-06",
+      "score": 4,
+      "recent": false
+    },
+    {
+      "repo": "mohtheghost/cardboard-robot-voice-assistant",
+      "url": "https://github.com/mohtheghost/cardboard-robot-voice-assistant",
+      "stars": 2,
+      "pushed": "2026-09-16",
+      "score": 4,
+      "recent": false
+    },
+    {
+      "repo": "AlexeySmirnov74/EchoEar-ChatGPT-YandexApi",
+      "url": "https://github.com/AlexeySmirnov74/EchoEar-ChatGPT-YandexApi",
+      "stars": 1,
+      "pushed": "2026-11-23",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "ArmanAdilMangat/GENIE",
+      "url": "https://github.com/ArmanAdilMangat/GENIE",
+      "stars": 1,
+      "pushed": "2026-11-10",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "Azkeeler/hey-claude-esp32",
+      "url": "https://github.com/Azkeeler/hey-claude-esp32",
+      "stars": 1,
+      "pushed": "2026-11-21",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "dorimeromod-lang/Vegas",
+      "url": "https://github.com/dorimeromod-lang/Vegas",
+      "stars": 1,
+      "pushed": "2026-11-20",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "Emmcrispy/Zion-Voice-Assistant",
+      "url": "https://github.com/Emmcrispy/Zion-Voice-Assistant",
+      "stars": 1,
+      "pushed": "2026-03-30",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "FJGB22/mika-voice-assistant",
+      "url": "https://github.com/FJGB22/mika-voice-assistant",
+      "stars": 1,
+      "pushed": "2026-12-08",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "gupta-tanvi-tft/ESP32-S3-with-Gemini-and-custom-persona",
+      "url": "https://github.com/gupta-tanvi-tft/ESP32-S3-with-Gemini-and-custom-persona",
+      "stars": 1,
+      "pushed": "2026-09-21",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "JHChoong05/smart-home-voice-agent",
+      "url": "https://github.com/JHChoong05/smart-home-voice-agent",
+      "stars": 1,
+      "pushed": "2026-08-02",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "kukai/m5-atoms3r-voice-chat",
+      "url": "https://github.com/kukai/m5-atoms3r-voice-chat",
+      "stars": 1,
+      "pushed": "2026-02-12",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "omiya-bonsai/ATOMS3R-OpenAI-VoicePTT-HTTP",
+      "url": "https://github.com/omiya-bonsai/ATOMS3R-OpenAI-VoicePTT-HTTP",
+      "stars": 1,
+      "pushed": "2026-05-21",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "robertwchen/plushbrain",
+      "url": "https://github.com/robertwchen/plushbrain",
+      "stars": 1,
+      "pushed": "2026-06-23",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "skiokk/jarvis",
+      "url": "https://github.com/skiokk/jarvis",
+      "stars": 1,
+      "pushed": "2026-10-25",
+      "score": 3,
+      "recent": false
+    },
+    {
+      "repo": "kunsen-an/openjtalk-m5stack-onchip-tts",
+      "url": "https://github.com/kunsen-an/openjtalk-m5stack-onchip-tts",
+      "stars": 0,
+      "pushed": "2026-06-21",
+      "score": 0,
+      "recent": false
+    },
+    {
       "repo": "waveshareteam/ESP32-S3-Touch-LCD-1.28",
       "url": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.28",
       "stars": 0,
       "pushed": "2026-11-26",
+      "score": 0,
+      "recent": false
+    },
+    {
+      "repo": "zavaruev/ai-voice-agent",
+      "url": "https://github.com/zavaruev/ai-voice-agent",
+      "stars": 0,
+      "pushed": "2026-03-28",
       "score": 0,
       "recent": false
     }

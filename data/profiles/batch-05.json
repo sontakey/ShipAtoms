@@ -2229,7 +2229,7 @@
     }
   },
   "raullenchai--esp32-thinks": {
-    "tagline": "esp32-thinks adapts a Muse gadget into a multilingual ESP32-S3 voice assistant. Speech recognition, chat and spoken output can use three different OpenAI-compatible services.",
+    "tagline": "On the SenseCAP Watcher, only the wake word runs on the ESP32-S3. Transcription, chat and speech synthesis each use a configurable OpenAI-compatible endpoint, hosted locally or in the cloud.",
     "overview": [
       "A spoken question starts with the phrase Hi, ESP or a press of the knob. The device records the request and begins speaking completed sentences while the model is still composing the rest. That makes the time to the first audible reply a more useful measure of responsiveness than the time needed to finish the entire answer.",
       "The implementation is distributed as a patch against a pinned version of Meta's muse-gadget-sdk. This gives developers a specific baseline for reviewing changes to the existing hardware support. The optional openmuse agent can run on the owner's machine and supply context such as weather, location, time and memory. A direct provider configuration is sufficient for an initial conversation."
@@ -2253,7 +2253,7 @@
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Muse gadget with ESP32-S3, round screen, knob, microphone and speaker",
+        "SenseCAP Watcher with ESP32-S3, round screen, knob, microphone and speaker",
         "Host computer with access to the gadget's serial interface"
       ],
       "prerequisites": [

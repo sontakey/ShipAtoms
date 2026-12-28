@@ -1,6 +1,7 @@
 import physical from "@/data/physical-ai.json";
 import lessons from "@/data/physical-lessons.json";
 import { Copy } from "@/components/Copy";
+import { VoiceDetails } from "@/components/VoiceDetails";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { DetailLayout, Panel, CardGrid } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
@@ -51,6 +52,7 @@ export default async function Guide({ params }: Props) {
           Explore {g.topics[0]}
         </a>
       </SectionNav>
+      <VoiceDetails slug={href.split("/")[2]} />
       <DetailLayout
         aside={
           <Panel title="Source and license" id="source">

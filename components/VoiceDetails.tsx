@@ -1,0 +1,50 @@
+import { voiceBySlug, voicePath } from "@/lib/voice";
+import { Panel } from "./LibraryKit";
+export function VoiceDetails({ slug }: { slug: string }) {
+  const v = voiceBySlug.get(slug);
+  if (!v) return null;
+  const root = "https://github.com/" + v.repo + "/blob/" + v.revision + "/";
+  const peers = [...voiceBySlug.values()].filter((x) => x !== v);
+  const rank = (x: (typeof peers)[number]) =>
+    Number(x.processing === v.processing) +
+    Number(x.group === v.group) +
+    3 * Number(x.devices.some((d) => v.devices.includes(d)));
+  return (
+    <Panel title="Where the voice goes">
+      <p>
+        <strong>{v.processing}</strong> · {v.explanation}
+      </p>
+      <p>
+        {v.devices.join(", ")} · {v.license}
+        {v.archived ? " · Archived" : ""}
+      </p>
+      <div className="pills">
+        <a href={voicePath}>Compare AI voice assistants</a>
+        {slug === "raullenchai--esp32-thinks" && (
+          <a href="/projects/meta--muse-gadget-sdk">
+            Explore Meta’s Muse Gadget SDK
+          </a>
+        )}
+        {slug === "meta--muse-gadget-sdk" && (
+          <a href="/projects/raullenchai--esp32-thinks">Try esp32-thinks</a>
+        )}
+        <a href={root + v.readme}>Reviewed README</a>
+        {v.licenseFile && <a href={root + v.licenseFile}>License terms</a>}
+        {v.devices.map((d) => (
+          <a key={d} href={voicePath + "?device=" + encodeURIComponent(d)}>
+            {d} builds
+          </a>
+        ))}
+        {peers
+          .sort((a, b) => rank(b) - rank(a))
+          .slice(0, 2)
+          .map((x) => (
+            <a key={x.slug} href={x.href}>
+              Compare {x.name}
+            </a>
+          ))}
+        <a href="/collections/stackchan">StackChan robots</a>
+      </div>
+    </Panel>
+  );
+}

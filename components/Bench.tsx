@@ -1,3 +1,4 @@
+import { VoiceDetails } from "./VoiceDetails";
 import { DailyLinks } from "./DailyTeaser";
 import { BuildLogs } from "./BuildLogs";
 import {
@@ -451,6 +452,7 @@ export function RepoPage({ s }: { s: Repo }) {
           <a href={s.homepage}>Project site</a>
         )}
       </div>
+      <VoiceDetails slug={s.slug} />
       {s.slug === "pollen-robotics--microduck_rl" && <BuildPack slug={s.slug} />}
       <DetailLayout
         aside={

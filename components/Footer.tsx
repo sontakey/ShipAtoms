@@ -14,6 +14,7 @@ const groups = [
       ["Software and firmware", "/software"],
       ["Hardware platforms", "/platforms"],
       ["Physical AI", "/physical-ai"],
+      ["AI Voice Assistants", "/collections/voice-assistants"],
       ["Open-Source Wearables", "/collections/open-wearables"],
       ["All projects", "/directory"],
       ["PCBs & boards", "/directory/board"],

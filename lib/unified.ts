@@ -1,6 +1,8 @@
 import physical from "@/data/physical-ai.json";
 import { guides } from "./physical-ai";
 import { discoveries } from "./discoveries";
+
+import { voiceBySlug, voiceTopic } from "./voice";
 import { pcbTools, pcbProfiles, pcbHub } from "./pcb";
 import { wearables } from "./wearables";
 import { foreground } from "./sceneFor";
@@ -163,12 +165,14 @@ const rows: Item[] = [
           s?.compatibleHardware.includes(b.slug),
       )
       .map((b) => b.slug);
+    const voice = voiceBySlug.get(p.slug);
+    if (voice?.devices.includes("StackChan")) devices.push(stack);
     return make(
       "project",
       p.slug,
       p.repo,
       p.summary,
-      [p.category, ...(p.category !== "Open-Source Wearables" && wearables.some(w=>w.slug===p.slug) ? ["Open-Source Wearables"] : []), ...(s ? [s.category, ...s.topics] : [])],
+      [p.category, ...(voice ? [voiceTopic,voice.group,voice.processing] : []), ...(p.category !== "Open-Source Wearables" && wearables.some(w=>w.slug===p.slug) ? ["Open-Source Wearables"] : []), ...(s ? [s.category, ...s.topics] : [])],
       p.pushed,
       p.stars,
       devices,
@@ -193,7 +197,7 @@ const rows: Item[] = [
         s.slug,
         s.repo,
         s.description,
-        [s.category, ...s.topics],
+        [s.category, ...s.topics, ...(voiceBySlug.has(s.slug) ? [voiceTopic] : [])],
         s.pushedAt,
         s.stars,
         [
@@ -257,7 +261,8 @@ for (const d of discoveries) {
     };
     rows.push(row);
   }
-  for (const topic of [discoveryTopic, ...d.topics]) {
+  const voice = voiceBySlug.get(d.href.split("/")[2]);
+  for (const topic of [discoveryTopic, ...d.topics, ...(voice ? [voiceTopic, voice.group, voice.processing] : [])]) {
     const id = token(topic);
     labels.topic[id] ??= topic;
     if (!row.topic.includes(id)) row.topic.push(id);

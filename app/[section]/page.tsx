@@ -151,6 +151,7 @@ export default async function Page({ params }: Props) {
         )}
         {s === "esp32-projects" && (
           <SectionNav label="ESP32 resources">
+          <a href="/collections/voice-assistants">AI voice assistants</a>
             <a href="/build-finder">Find builds for your hardware</a>
             <a href="/esp32-build-planner">
               Plan an ESP32 build

@@ -1,4 +1,6 @@
 import styles from "../wearables.module.css";
+import voices from "@/data/voice.json";
+import Voice from "../Voice";
 import Wearables from "../Wearables";
 import { LearningCTA } from "@/components/LibraryKit";
 import { PageHero, Breadcrumb } from "@/components/PageKit";
@@ -49,7 +51,17 @@ export default async function Collection({ params }: Props) {
         >
           {h.name}
         </PageHero>
-        {slug === "open-wearables" ? (
+        {slug === "voice-assistants" ? (
+          <>
+            <Voice />
+            <details className="blockpad">
+              <summary>Complete voice project index ({voices.length})</summary>
+              <ul>
+                {voices.map(v => <li key={v.href}><a href={v.href}>{v.repo}</a> · {v.group}</li>)}
+              </ul>
+            </details>
+          </>
+        ) : slug === "open-wearables" ? (
           <Wearables />
         ) : (
           <>
