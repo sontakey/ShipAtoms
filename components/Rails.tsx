@@ -1,5 +1,4 @@
 import { resourceCards, topics } from "@/lib";
-import type { Resource } from "@/lib/resources";
 import { SearchButton } from "./Command";
 export function Library({ path }: { path: string }) {
   const directory = path.startsWith("/directory");
@@ -44,29 +43,6 @@ export function Library({ path }: { path: string }) {
           </div>
         );
       })}
-    </aside>
-  );
-}
-export function Outline({ r }: { r: Resource }) {
-  return (
-    <aside className="rail outline-links" aria-label="Article contents">
-      <small>On this page</small>
-      <a href="#key-facts">Key facts</a>
-      <a href="#reference">Reference table</a>
-      {r.steps && <a href="#steps">Release steps</a>}
-      {r.notes.map(([title], i) => (
-        <a key={title} href={"#note-" + (i + 1)}>
-          {title}
-        </a>
-      ))}
-      <a href="#faq">Common questions</a>
-      {r.faq.map(([q], i) => (
-        <a className="nested" key={q} href={"#question-" + i}>
-          {q}
-        </a>
-      ))}
-      <a href="#references">References</a>
-      <a href="#related">Related reading</a>
     </aside>
   );
 }

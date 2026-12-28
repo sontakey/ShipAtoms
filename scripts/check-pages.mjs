@@ -137,6 +137,14 @@ const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
   checkSeo(path, html);
+  if (/^\/(blog|projects|guides)\/[^/]+$/.test(path) || html.includes('class="reading-layout"')) {
+    const nav = html.match(/<nav class="reading-nav"[^>]*>([\s\S]*?)<\/nav>/g) || [];
+    assert.equal(nav.length, 1, path + " needs one shared reading navigation");
+    const keys = Array.from(nav[0].matchAll(/href="#([^"]+)"/g), m => m[1]);
+    assert.ok(keys.length && keys.length === new Set(keys).size, path + " invalid contents");
+    for (const key of keys)
+      assert.equal(html.split(' id="' + key + '"').length, 2, path + "#" + key);
+  }
   assert.doesNotMatch(html, /<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex/i, path);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);
   if (path === "/" || path === "/platforms") {

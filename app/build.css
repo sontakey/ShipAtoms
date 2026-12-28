@@ -1,5 +1,4 @@
 .trail,
-.contents,
 .actions,
 .tags,
 .bench h3,
@@ -11,7 +10,6 @@
   flex-wrap: wrap;
 }
 .trail,
-.contents,
 .actions,
 .tags,
 .fileline span,
@@ -23,7 +21,6 @@
   padding-top: 32px;
   color: var(--dim);
 }
-.contents span,
 .actions a,
 .bench a,
 .fileline svg,
@@ -47,24 +44,13 @@
   margin: 22px 0;
   gap: 18px;
 }
-.actions a,
-.contents a {
+.actions a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 32px;
 }
-.contents {
-  border-block: 1px solid var(--line);
-  padding: 14px 0;
-  gap: 12px 28px;
-}
-.contents + section,
-.detail .contents + section {
-  border-top: 0;
-}
 @media (hover: hover) and (pointer: fine) {
-.contents a:hover,
 .actions a:hover,
 .registry a:hover,
 .bench a:hover {
@@ -214,9 +200,6 @@
   .trail {
     gap: 6px;
     padding-top: 20px;
-  }
-  .contents {
-    gap: 6px 18px;
   }
 }
 .topicList {

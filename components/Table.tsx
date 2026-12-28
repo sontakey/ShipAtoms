@@ -1,30 +1,33 @@
+import type { ReactNode } from "react";
 export function Table({
   headers,
   rows,
   id = "specifications",
   grouped = false,
   stackOnMobile = false,
+  renderCell = (value) => value,
 }: {
   headers: string[];
   rows: string[][];
   id?: string;
   grouped?: boolean;
   stackOnMobile?: boolean;
+  renderCell?: (value: string) => ReactNode;
 }) {
   return (
     <div
       className={grouped ? "tablewrap matrix" : "tablewrap"}
       data-stack-mobile={stackOnMobile || undefined}
-      tabIndex={grouped ? 0 : undefined}
-      role={grouped ? "region" : undefined}
-      aria-label={grouped ? "Comparison table" : undefined}
+      tabIndex={0}
+      role="region"
+      aria-label={grouped ? "Comparison table" : headers.join(", ")}
     >
       <table id={id}>
         <thead>
           <tr>
-            {headers.map((h) => (
-              <th key={h} scope="col">
-                {h}
+            {headers.map((h, i) => (
+              <th key={i} scope="col">
+                {renderCell(h)}
               </th>
             ))}
           </tr>
@@ -47,6 +50,11 @@ export function Table({
                   {r.map((v, j) =>
                     j ? (
                       <td key={j}>
+                        {stackOnMobile && (
+                          <span className="cell-label" aria-hidden="true">
+                            {renderCell(headers[j])}
+                          </span>
+                        )}
                         {grouped &&
                           ["MIT", "Best fit", "Start with"].some(
                             (t) => v === t || r[0] === t,
@@ -62,21 +70,16 @@ export function Table({
                               <path d="m2 8 4 4 8-9" />
                             </svg>
                           )}
-                        {stackOnMobile && (
-                          <span className="cell-label" aria-hidden="true">
-                            {headers[j]}
-                          </span>
-                        )}
-                        {v}
+                        {renderCell(v)}
                       </td>
                     ) : (
                       <th key={j} scope="row">
                         {stackOnMobile && (
                           <span className="cell-label" aria-hidden="true">
-                            {headers[j]}
+                            {renderCell(headers[j])}
                           </span>
                         )}
-                        {v}
+                        {renderCell(v)}
                       </th>
                     ),
                   )}

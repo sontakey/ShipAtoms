@@ -9,6 +9,7 @@ import "./page-kit.css";
 import "./library.css";
 import "./browse.css";
 import "./shell.css";
+import "./reading.css";
 import "./interactions.css";
 import localFont from "next/font/local";
 const plex = localFont({

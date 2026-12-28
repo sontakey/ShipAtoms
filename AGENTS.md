@@ -53,3 +53,9 @@ Use ActionLink from ShellKit for navigation or downloads and ActionButton for co
 Use Cards for projects and CardGrid with ResourceCard for related material. Use HardwareThumb for small hardware link previews and ResourcePhoto for wide or square card media. Pair decorative media with visible link text. Pass verified repository or manufacturer assets and retain MediaCredit. Omit an unverified image. Preserve the dedicated interactive viewer and wearable media components.
 
 Use app/shell.css for shared surface and motion changes. Run npm run verify:integrity and npm test for the markup guard. Check narrow screens with populated search, the start and end of rails, footer disclosure, keyboard focus, both themes and reduced motion.
+
+### Reading pages
+
+Use ReadingLayout from components/ReadingKit.tsx for articles, guides and project details. Pass ordered [section ID, label] pairs for rendered sections only. Keep existing fragment IDs stable. ReadingNav shares one list between the sticky desktop outline and mobile disclosure. The production page check validates those targets in server HTML.
+
+Use CodeBlock with raw text and a language or context label for copyable examples. Use Table with stackOnMobile for comparisons and prose tables, and keep dense measurement grids horizontally scrollable. ReadingLinks uses the shared card library and its media credits. Add reviewed guide examples in lib/reading.ts. Derive compatible devices from packBoards.

@@ -1,0 +1,346 @@
+/* A single contents list stays in source order before the reading column. */
+main .reading-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(210px, 19vw, 260px);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin-block: 26px 40px;
+  min-width: 0;
+}
+.reading-body {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.journal .reading-layout {
+  max-width: 1110px;
+  margin: 40px auto;
+}
+main .reading-nav {
+  display: block;
+  position: sticky;
+  top: 24px;
+  grid-column: 2;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 18px;
+  border: 1px solid var(--rim);
+  background: linear-gradient(155deg, var(--mist), var(--panel) 170px);
+  box-shadow: 0 6px 28px #20332208;
+}
+main .reading-nav > button {
+  display: none;
+}
+.reading-nav .reading-label,
+main .reading-nav > button {
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 10px;
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--text, #f4f6f4);
+}
+.reading-nav .reading-label {
+  display: flex;
+}
+.reading-label::before,
+main .reading-nav > button::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--apricot);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--green) 34%, transparent);
+}
+.reading-nav > div[data-expanded] {
+  overflow: auto;
+  max-height: calc(100dvh - 126px);
+  scrollbar-width: thin;
+  position: relative;
+  padding: 3px;
+}
+main .reading-nav a {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.42;
+  border-radius: 10px;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+main .reading-nav a span {
+  font: 12px/1.7 var(--mono);
+}
+main .reading-nav a[aria-current],
+main .reading-nav a:hover {
+  background: color-mix(in srgb, var(--green) 10%, var(--panel));
+  color: var(--green);
+}
+main .reading-nav a[aria-current] {
+  box-shadow: inset 3px 0 var(--green);
+  font-weight: 600;
+}
+main .reading-body [id] {
+  scroll-margin-top: 24px;
+}
+main .reading-body :is(section, .profileText) > h2:not(.key h2) {
+  font-size: clamp(25px, 2.45vw, 35px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+  margin: 0 0 18px;
+}
+main .reading-body > section:not(.key, .library-panel),
+main .reading-body > .profileText > section {
+  padding-block: clamp(24px, 3vw, 38px);
+  border-top: 1px solid var(--line);
+}
+main .reading-body :is(section, .profileText) > p,
+main .reading-body :is(.profileText, .journal-sources) li,
+main .reading-body > section > ol li {
+  font-size: clamp(16px, 1.38vw, 18px);
+  line-height: 1.7;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+main .reading-body > section > p + p {
+  margin-top: 1em;
+}
+main .reading-body .key {
+  margin: 0 0 18px;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--rim);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top right, #efb49020, transparent 52%),
+    var(--mist);
+}
+main .reading-body .key p {
+  font-size: 16px;
+}
+main .reading-body .key h2 {
+  margin: 0 0 10px;
+}
+main .reading-body .reading-next .resource-link {
+  text-decoration: none;
+}
+main .reading-body .reading-next .resource-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+}
+main .reading-body .reading-next .resource-copy strong {
+  font-size: 17px;
+  line-height: 1.3;
+}
+main .reading-body .tablewrap {
+  margin-block: 22px;
+  border-color: var(--rim);
+  border-radius: 14px;
+  overscroll-behavior-x: contain;
+}
+main .reading-body table {
+  line-height: 1.55;
+  font-size: 15px;
+}
+main .reading-body :is(td, th) {
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+}
+main .reading-body th[scope="row"] {
+  font-weight: 600;
+}
+main .reading-body tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--mist) 46%, transparent);
+}
+main .reading-code {
+  overflow: hidden;
+  margin-block: 20px;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 14px;
+  border: 1px solid var(--rim);
+  background: var(--panel);
+}
+main .reading-code > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 5px 10px 5px 16px;
+  background: var(--mist);
+  border-bottom: 1px solid var(--rim);
+  color: var(--green);
+  font: 500 12px/1.4 var(--mono);
+}
+main .reading-code .copy-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  min-height: 38px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+main .reading-code pre {
+  margin: 0;
+  overflow: auto;
+  max-height: min(60vh, 30rem);
+  padding: 18px;
+  white-space: pre;
+  tab-size: 2;
+  color: var(--text, #f4f6f4);
+  font: 14px/1.65 var(--mono);
+  overscroll-behavior-x: contain;
+}
+main .reading-code pre:focus-visible {
+  outline-offset: -3px;
+}
+main .directory-batch .registry {
+  gap: 12px;
+  margin: 12px 0;
+}
+main .directory-batch .registry > div {
+  padding: 16px;
+  border-radius: 16px;
+  border-color: var(--rim);
+}
+main .registry .author-link > .portrait {
+  height: 44px;
+  width: 44px;
+  font: 500 15px var(--mono);
+}
+main .registry .author-link {
+  gap: 12px;
+  padding-bottom: 12px;
+}
+main .registry .author-link strong {
+  font-size: 18px;
+}
+main .directory-batch .registry p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+main .directory-batch .registry a:not(.author-link) {
+  font-size: 14px;
+  line-height: 1.45;
+  padding-block: 7px;
+}
+@media (max-width: 960px) {
+  main .reading-layout {
+    display: block;
+    margin: 14px auto 24px;
+  }
+  main .reading-nav {
+    position: static;
+    padding: 0;
+    margin-bottom: 16px;
+    border-radius: 13px;
+  }
+  main .reading-nav .reading-label {
+    display: none;
+  }
+  main .reading-nav > button {
+    display: flex;
+    justify-content: flex-start;
+    padding: 14px;
+    font-size: 11px;
+    min-height: 48px;
+  }
+  main .reading-nav > button span {
+    margin-left: auto;
+    color: var(--dim);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  main .reading-nav > button[aria-expanded="true"] svg {
+    rotate: 180deg;
+  }
+  main .reading-nav [data-expanded="false"] {
+    display: none;
+  }
+  main .reading-nav [data-expanded="true"] {
+    padding: 6px;
+    max-height: 52dvh;
+  }
+  main .reading-nav a {
+    min-height: 44px;
+  }
+  main .reading-body .bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 850px) {
+  main .reading-body .tablewrap[data-stack-mobile] th[scope="row"] {
+    background: var(--mist);
+    padding: 14px;
+    border-bottom: 1px solid var(--rim);
+  }
+  main .reading-body .tablewrap[data-stack-mobile] td {
+    padding: 12px 14px;
+  }
+  main .reading-body .tablewrap .cell-label {
+    margin-bottom: 4px;
+  }
+  main .reading-body .tablewrap:not([data-stack-mobile]) :is(th, td) {
+    min-width: 132px;
+  }
+}
+@media (max-width: 680px) {
+  main .journal-lead {
+    gap: 14px;
+    padding-bottom: 12px;
+  }
+  main .journal-lead > .scene {
+    max-height: 155px;
+  }
+  main .reading-body .bench > div {
+    padding: 16px;
+  }
+  main .reading-code pre {
+    font-size: 13px;
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reading-nav a {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .reading-nav button svg {
+    transition: rotate 0.17s;
+  }
+}
+@media print {
+  main .reading-layout {
+    display: block;
+  }
+  main .reading-nav {
+    display: none;
+  }
+  main .reading-code pre {
+    white-space: pre-wrap;
+    max-height: none;
+  }
+}
+
+main .reading-body .matrix table {
+  min-width: 0;
+}
+main .reading-nav > button {
+  border-radius: 12px;
+}
+@media (hover: none) {
+  main .reading-nav a:hover:not([aria-current]) {
+    color: var(--dim);
+    background: transparent;
+  }
+}

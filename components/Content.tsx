@@ -1,3 +1,5 @@
+import { ReadingLayout, ReadingLinks } from "./ReadingKit";
+import { learningLinks } from "@/lib/reading";
 import { SectionNav, Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
 import { WearableMedia, WearableMark, WearableOwner } from "./WearableMedia";
@@ -25,13 +27,13 @@ import { Photo } from "@/components/Photo";
 import { Logo } from "@/components/Logo";
 import { furtherReading } from "@/lib";
 import { Arrow } from "@/components/Arrow";
-import { Library, Outline } from "./Rails";
+import { Library } from "./Rails";
 import { type Resource, checked } from "@/lib/resources";
 import { boards } from "@/lib/spec";
 import { index, base } from "@/lib";
 import { projects, projectCard, evidence, sitesList } from "@/lib/catalog";
 
-import { Build, Contents, faqFor } from "./Build";
+import { Build, faqFor } from "./Build";
 import { Icon } from "./Icon";
 import { Avatar } from "./Avatar";
 import { profiles } from "@/lib/profiles";
@@ -65,12 +67,9 @@ export function Intro({ path }: { path: string }) {
   );
 }
 export function Related({ hrefs }: { hrefs: string[] }) {
-  return (
-    <section id="related" className="reading-next">
-      <SectionHeading>Related reading</SectionHeading>
-      <CardGrid compact items={[...new Set(hrefs)].map(h=>({href:h,title:index.get(h)?.name || h,meta:h.split("/")[1].replaceAll("-"," ")}))}/>
-    </section>
-  );
+  return <ReadingLinks id="related" title="Related reading" compact items={[...new Set(hrefs)].map(h => ({
+    href:h, title:index.get(h)?.name || h, meta:h.split("/")[1].replaceAll("-"," ")
+  }))}/>;
 }
 export function Article({ r }: { r: Resource }) {
   const path = "/" + r.section + "/" + r.slug,
@@ -133,6 +132,21 @@ export function Article({ r }: { r: Resource }) {
   const tableRows = compare
     ? [r.rows[0], ...r.overview!, ...r.rows.slice(1)]
     : r.rows;
+  const links = guide ? learningLinks(path) : [];
+  const sections = [
+    ["key-facts","Key facts"],
+    ["reference",compare ? "At a glance" : "Reference table"],
+    ...(r.slug === "esp32-pinout" ? [["headers","Header reference"]] : []),
+    ...(r.steps ? [["steps","Release steps"]] : []),
+    ...r.notes.map(([name], i) => ["note-"+(i+1),name]),
+    ...(chart ? [["cite","Citation"]] : []),
+    ["faq","Common questions"],
+    ...(docs ? r.faq.map(([q],i)=>["question-"+i,q]) : []),
+    ["references","Sources"],
+    ...(tool ? [["examples","Projects"]] : []),
+    ...(links.length ? [["practice","Try it yourself"]] : []),
+    ["related","Related reading"],
+  ];
   const content = (
     <article className={docs ? "reading" : "wrap reading"}>
       <Schema path={path} objects={schema} />
@@ -141,17 +155,7 @@ export function Article({ r }: { r: Resource }) {
       {["gerbers", "cpl-pick-and-place", "erc-drc", "dfm-dfa", "layers", "prompt-to-pcb", "kicad-vs-altium-monkey", "pcb-fab-capabilities-matrix", "pcb-trace-width-current-chart"].includes(r.slug) && (
         <ActionLink href="/pcb-tools">Compare PCB viewers and converters</ActionLink>
       )}
-      {tool && (
-        <Contents
-          items={[
-            ["key-facts", "Key facts"],
-            ["reference", "Reference"],
-            ["faq", "FAQ"],
-            ["references", "Sources"],
-            ["examples", "Projects"],
-          ]}
-        />
-      )}
+      <ReadingLayout items={sections}>
       <aside className="key" id="key-facts">
         <small>KEY FACTS</small>
         <div className="factlines">
@@ -253,7 +257,7 @@ export function Article({ r }: { r: Resource }) {
               ? "What should I compare?"
               : "Reference table"}
         </SectionHeading>
-        <Table headers={r.headers} rows={tableRows} grouped={compare} />
+        <Table headers={r.headers} rows={tableRows} grouped={compare} stackOnMobile={docs || compare} />
         {(compare || chart || tool) && (
           <Copy
             text={[r.headers, ...tableRows].map((x) => x.join("\t")).join("\n")}
@@ -347,6 +351,7 @@ export function Article({ r }: { r: Resource }) {
               }))}/>
         </section>
       )}
+      <ReadingLinks id="practice" title="Try it yourself" items={links} compact />
       <Related
         hrefs={[
           ...furtherReading(path),
@@ -361,13 +366,13 @@ export function Article({ r }: { r: Resource }) {
           ].filter((h) => h !== path),
         ]}
       />
+      </ReadingLayout>
     </article>
   );
   return docs ? (
     <div className="wrap docs">
       <Library path={path} />
       {content}
-      <Outline r={r} />
     </div>
   ) : (
     content
@@ -421,19 +426,26 @@ export function Project({ slug }: { slug: string }) {
           />
         </div>
         <DailyLinks path={card.href} />
+        <ReadingLayout items={[
+          ["build-pack", "Build pack"],
+          ...(logs.some(l => l.project === slug) ? [["build-logs", "Build logs"]] : []),
+          ["before-build", "Before you build"],
+        ]}>
         <BuildPack slug={slug} />
         <BuildLogs project={slug} />
-        <SectionHeading>Before you build</SectionHeading>
+        <SectionHeading id="before-build">Before you build</SectionHeading>
         <p>
           {software.find((s) => s.projectSlug === slug)?.usage ||
             "Check the repository’s parts list, controller and servo choice before using files from another build. Replica parts may differ from Pollen’s robot."}
         </p>
+        </ReadingLayout>
         <Purchase boards={compatible} />
       </article>
     );
   const reading = posts
     .filter(
       (post) =>
+        post.media === slug ||
         post.workedExample === slug ||
         post.entities.some((item) => item.projectSlug === slug),
     )
@@ -632,6 +644,7 @@ export function Project({ slug }: { slug: string }) {
           </a>
         </div>
       </aside>
+      <Build p={p} compatible={compatible}>
       <BuildPack slug={slug} />
       {proof && (
         <section className="key" id="atom-ready">
@@ -652,21 +665,7 @@ export function Project({ slug }: { slug: string }) {
           </div>
         </section>
       )}
-      <Build p={p} />
-      {compatible.length > 0 && (
-        <section className="study">
-          <SectionHeading>Hardware for this repository</SectionHeading>
-          <SectionNav label="Related resources">
-            {compatible.map((b) => (
-              <a key={b.slug} href={productPath(b)}>
-                {b.brand} {b.name}
-              </a>
-            ))}
-          </SectionNav>
-          <a href="/software">Browse software and firmware</a>
-        </section>
-      )}
-
+      </Build>
       <DailyLinks path={path} />
       <Featured url={base + path} />
       {research.some((r) => r.projects.includes(slug)) && (

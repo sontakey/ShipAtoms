@@ -113,41 +113,6 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.journal-body {
-  display: grid;
-  grid-template-columns: minmax(200px, 274px) minmax(0, 70ch);
-  gap: clamp(32px, 7vw, 110px);
-  margin: 48px auto 0;
-  font-size: 17px;
-}
-.journal-rail {
-  position: sticky;
-  top: 36px;
-  align-self: start;
-  max-height: 90vh;
-  overflow: auto;
-  padding: 4px 12px 4px 4px;
-}
-.journal-body ol {
-  margin-top: 16px;
-}
-.journal-body li a,
-.journal-mobile summary {
-  display: block;
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--dim);
-}
-@media (hover: hover) and (pointer: fine) {
-.journal-body li a:hover {
-  color: var(--green);
-}
-}
-.journal-mobile {
-  display: none;
-}
 .journal-copy {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -187,28 +152,11 @@
   font-size: 16px;
   margin: 10px 0;
 }
-.journal-copy blockquote,
-.journal-copy pre {
+.journal-copy blockquote {
   background: var(--panel);
   padding: 22px;
   border-left: 2px solid var(--green);
   margin: 24px 0;
-}
-.journal-copy pre {
-  white-space: pre-wrap;
-  font: 14px/1.7 var(--mono);
-  color: var(--green);
-}
-.journal-copy .tablewrap {
-  margin: 30px 0;
-}
-.journal-copy table {
-  min-width: 580px;
-  line-height: 1.6;
-}
-.journal-copy table :is(th, td) {
-  padding: 15px;
-  overflow-wrap: normal;
 }
 .journal-photo,
 .journal-download {
@@ -281,27 +229,9 @@
   .featured > .journal-card:first-child > .scene img {
     height: auto;
   }
-  .journal-rail {
-    display: none;
-  }
-  .journal-mobile {
-    display: block;
-    margin-bottom: 22px;
-  }
-  .journal-mobile summary {
-    display: list-item;
-    cursor: pointer;
-    color: var(--text);
-    font-weight: 500;
-  }
-  .journal-body,
   .journal-lead {
     max-width: 70ch;
     margin-inline: auto;
-  }
-  .journal-body {
-    display: block;
-    margin-top: 12px;
   }
 }
 @media (max-width: 680px) {
@@ -337,52 +267,6 @@
   }
   .journal-copy h2 {
     margin-top: 38px;
-  }
-  .journal-copy pre {
-    padding: 14px;
-  }
-}
-
-.journal-copy .cell-name {
-  display: none;
-}
-@media (max-width: 680px) {
-  .journal-mobile summary {
-    padding: 12px 14px;
-  }
-  .journal-copy .tablewrap table {
-    display: block;
-    min-width: 0;
-    width: 100%;
-  }
-  .journal-copy .tablewrap thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .journal-copy .tablewrap :is(tbody, tr, th[scope="row"], td) {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  .journal-copy .tablewrap th[scope="row"] {
-    background: var(--selected);
-    color: var(--green);
-    font-weight: 600;
-  }
-  .journal-copy .tablewrap td {
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--text);
-  }
-  .journal-copy .cell-name {
-    display: block;
-    color: var(--dim);
-    font: 12px/1.6 var(--mono);
-    margin-bottom: 4px;
   }
 }
 

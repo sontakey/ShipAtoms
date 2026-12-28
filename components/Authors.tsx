@@ -188,7 +188,7 @@ export function Authors({ slug }: { slug?: string }) {
                 {group.map((a) => (
                   <div key={a.slug}>
                     <a href={a.href} className="author-link">
-                      <span aria-hidden="true">{Array.from(a.name)[0]}</span>
+                      <Avatar name={a.name} url={a.avatar_url} lazy />
                       <span>
                         <strong>{a.name}</strong>@{a.login}
                       </span>

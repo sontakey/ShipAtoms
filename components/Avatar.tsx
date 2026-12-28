@@ -1,6 +1,14 @@
 "use client";
 import { useState } from "react";
-export function Avatar({ name, url }: { name: string; url: string }) {
+export function Avatar({
+  name,
+  url,
+  lazy,
+}: {
+  name: string;
+  url: string;
+  lazy?: boolean;
+}) {
   const [failed, fail] = useState("");
   return (
     <span className="portrait" aria-hidden="true">
@@ -12,7 +20,8 @@ export function Avatar({ name, url }: { name: string; url: string }) {
         .toUpperCase()}
       {url && url !== failed && (
         <img
-          src={url + "&s=160"}
+          src={url + (lazy ? "&s=96" : "&s=160")}
+          loading={lazy ? "lazy" : undefined}
           width="80"
           height="80"
           referrerPolicy="no-referrer"

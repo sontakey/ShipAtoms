@@ -1,3 +1,4 @@
+import { CodeBlock } from "./ReadingKit";
 import { logs, logCard, logPath, type BuildLog } from "@/lib/build-logs";
 import { projects } from "@/lib/catalog";
 import { products, productPath } from "@/lib/bench";
@@ -224,7 +225,7 @@ export function LogDetail({ log: l }: { log: BuildLog }) {
                 at the recorded revision. In its parent directory, create the
                 isolated environment and download the policy.
               </p>
-              <pre className="run-code">{l.setup}</pre>
+              <CodeBlock label="Terminal" text={l.setup} />
               <p style={{ overflowWrap: "anywhere" }}>
                 Expected policy SHA-256 · {l.sha}
               </p>
@@ -232,7 +233,7 @@ export function LogDetail({ log: l }: { log: BuildLog }) {
                 <summary>
                   Save this adapter as headless.py beside the checkout
                 </summary>
-                <pre className="run-code">{l.adapter}</pre>
+                {l.adapter && <CodeBlock label="headless.py" text={l.adapter} />}
               </details>
               <p>
                 Run from the same parent directory. Compare the POSE rows at
@@ -246,9 +247,7 @@ export function LogDetail({ log: l }: { log: BuildLog }) {
               repository root, run
             </p>
           )}
-          <p>
-            <code style={{ overflowWrap: "anywhere" }}>{l.command}</code>
-          </p>
+          <CodeBlock label="Terminal" text={l.command} />
           <a href={source + l.reference}>Read the upstream test</a>
         </Panel>
       </DetailLayout>

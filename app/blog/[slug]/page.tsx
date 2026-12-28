@@ -1,3 +1,6 @@
+import { ReadingLayout, ReadingLinks, CodeBlock } from "@/components/ReadingKit";
+import { Table } from "@/components/Table";
+import { learningLinks } from "@/lib/reading";
 import { Breadcrumb, DetailIntro } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
 import ShareBar from "@/components/ShareBar";
@@ -63,9 +66,7 @@ function inline(text: string) {
 function Block({ text, post, id }: { text: string; post: Post; id: string }) {
   if (text.startsWith("~~~"))
     return (
-      <pre>
-        <code>{text.slice(4, -4)}</code>
-      </pre>
+      <CodeBlock text={text.slice(4, -4)} />
     );
   if (text.startsWith("> "))
     return <blockquote>{inline(text.slice(2))}</blockquote>;
@@ -79,44 +80,7 @@ function Block({ text, post, id }: { text: string; post: Post; id: string }) {
   if (text.startsWith("|")) {
     const [head, ...body] = rows(text);
     return (
-      <div
-        className="tablewrap"
-        tabIndex={0}
-        role="region"
-        aria-label={head.join(", ")}
-      >
-        <table id={id}>
-          <thead>
-            <tr>
-              {head.map((cell, i) => (
-                <th key={i} scope="col">
-                  {inline(cell)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {body.map((row, j) => (
-              <tr key={j}>
-                {row.map((cell, i) =>
-                  i ? (
-                    <td key={i}>
-                      <span aria-hidden="true" className="cell-name">
-                        {head[i]}
-                      </span>
-                      {inline(cell)}
-                    </td>
-                  ) : (
-                    <th key={i} scope="row">
-                      {inline(cell)}
-                    </th>
-                  ),
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Table id={id} headers={head} rows={body} stackOnMobile renderCell={inline} />
     );
   }
   return <p>{inline(text)}</p>;
@@ -211,20 +175,13 @@ export default async function Page({ params }: Props) {
       acceptedAnswer: { "@type": "Answer", text: q.answer },
     })),
   };
-  const toc = (
-    <ol>
-      {p.blocks.map(({ id, title }) => (
-        <li key={id}>
-          <a href={"#" + id}>{title}</a>
-        </li>
-      ))}
-      {p.entities.length > 0 && (
-        <li>
-          <a href="#tools-and-sources">Tools and sources</a>
-        </li>
-      )}
-    </ol>
-  );
+  const links = learningLinks(p.href);
+  const toc = [
+    ["facts", "Key facts"],
+    ...p.blocks.map(({id,title}) => [id,title]),
+    ...(p.entities.length ? [["tools-and-sources","Tools and sources"]] : []),
+    ...(links.length ? [["practice","Try it yourself"]] : []),
+  ];
   return (
     <>
       <Schema path={p.href} objects={[schema, faq]} />
@@ -252,16 +209,7 @@ export default async function Page({ params }: Props) {
           </DetailIntro>
           <Scene variant="frame" eager art={p.art} />
         </div>
-        <div className="journal-body">
-          <aside className="journal-rail">
-            <div className="eyebrow">On this page</div>
-            {toc}
-          </aside>
-          <div className="journal-copy">
-            <details className="journal-mobile">
-              <summary>On this page</summary>
-              {toc}
-            </details>
+        <ReadingLayout items={toc} journal>
             <section className="key" id="key-facts">
               <h2 id="facts">Key facts</h2>
               {p.facts.map((f) => (
@@ -307,6 +255,7 @@ export default async function Page({ params }: Props) {
                 .
               </p>
             )}
+            <ReadingLinks id="practice" title="Try it yourself" items={links} compact />
             <ActionLink
               primary
               href={p.cta}
@@ -326,8 +275,7 @@ export default async function Page({ params }: Props) {
               }
               source="article"
             />
-          </div>
-        </div>
+        </ReadingLayout>
       <ShareBar title={p.title} /></article>
       <Connections href={"/blog/" + p.slug} />
       <section className="journal-related" id="related">

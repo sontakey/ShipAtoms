@@ -154,10 +154,11 @@ async function run(width, light = false) {
       assert.ok(
         await matrix.evaluate(
           (el) =>
-            getComputedStyle(el.querySelector("thead th")).position ===
-              "sticky" &&
-            (!matchMedia("(max-width:600px)").matches ||
-              el.scrollWidth > el.clientWidth),
+            matchMedia("(max-width:850px)").matches
+              ? el.scrollWidth <= el.clientWidth &&
+                [...el.querySelectorAll("td")].every(cell =>
+                  cell.querySelector(".cell-label")?.offsetHeight > 0)
+              : getComputedStyle(el.querySelector("thead th")).position === "sticky",
         ),
       );
     }

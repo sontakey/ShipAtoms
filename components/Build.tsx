@@ -1,3 +1,5 @@
+import { ReadingLayout, ReadingLinks } from "./ReadingKit";
+import { guidesFor } from "@/lib/reading";
 import { SectionNav } from "@/components/PageKit";
 import { BuildLogs } from "./BuildLogs";
 import { logs } from "@/lib/build-logs";
@@ -10,18 +12,6 @@ import { projects } from "@/lib/catalog";
 import { sources, neighbors, owner } from "@/lib/source";
 import { index } from "@/lib";
 type Project = (typeof projects)[number];
-export function Contents({ items }: { items: string[][] }) {
-  return (
-    <SectionNav label="Table of contents">
-      {items.map(([id, label], i) => (
-        <a href={"#" + id} key={id}>
-          <span>{String(i + 1).padStart(2, "0")}</span>{" "}
-          {label}
-        </a>
-      ))}
-    </SectionNav>
-  );
-}
 export function Connections({
   p,
   other = false,
@@ -147,7 +137,7 @@ function sourceQuestion(p: Project) {
 }
 function guides(p: Project) {
   const s = sources[p.slug],
-    routes: string[] = [];
+    routes = guidesFor(p.slug);
   if (p.chips.some((c) => c.includes("ESP32")))
     routes.push(
       "/tools/esp32-pinout",
@@ -184,7 +174,7 @@ function guides(p: Project) {
     routes.push("/glossary/dfm-dfa", "/blog/how-to-order-pcb-from-jlcpcb");
   return [...new Set(routes)].filter((h) => index.has(h));
 }
-export function Build({ p }: { p: Project }) {
+export function Build({ p, children, compatible }: { p: Project; children: React.ReactNode; compatible: typeof products }) {
   const repo = software.find((item) => item.projectSlug === p.slug);
   const boards = products.filter((board) =>
     repo?.compatibleHardware.includes(board.slug),
@@ -226,9 +216,9 @@ export function Build({ p }: { p: Project }) {
       ),
   );
   return (
-    <>
-      <Contents
+    <ReadingLayout
         items={[
+          ["build-pack","Build pack"],
           ...(logs.some(l=>l.project===p.slug) ? [["build-logs","Build logs"]] : []),
           ["bench", profile ? "Overview" : "Build notes"],
           ...(profile
@@ -242,12 +232,16 @@ export function Build({ p }: { p: Project }) {
                 ["limitations", "Limitations"],
               ]
             : []),
+          ...(repo ? [["software-setup","Software setup"]] : []),
           ["files", "Source files"],
           ["record", "License & record"],
           ...(faq.length ? [["faq", "FAQ"]] : []),
           ["similar", "Related builds"],
+          ...(refs.length ? [["workshop","Workshop references"]] : []),
+          ...(compatible.length ? [["devices","Compatible hardware"]] : []),
         ]}
-      />
+      >
+      {children}
       <BuildLogs project={p.slug} />
       {profile ? (
         <RichProfile profile={profile} slug={p.slug} />
@@ -465,18 +459,15 @@ export function Build({ p }: { p: Project }) {
         </section>
       )}
       <Connections p={p} />
-      {!!refs.length && (
-        <section>
-          <SectionHeading>Workshop references</SectionHeading>
-          <CardGrid
-            items={refs.map((h) => ({
-              href: h,
-              title: index.get(h)!.name,
-              description: index.get(h)!.summary,
-            }))}
-          />
-        </section>
-      )}
-    </>
+      <ReadingLinks id="workshop" title="Workshop references" items={refs.map(h=>({
+        href:h,title:index.get(h)!.name,description:index.get(h)!.summary,meta:h.split("/")[1]
+      }))}/>
+      {compatible.length > 0 && <>
+        <ReadingLinks id="devices" title="Hardware for this repository" compact items={compatible.map(b=>({
+          href:productPath(b),title:b.brand+" "+b.name,meta:"Compatible hardware"
+        }))}/>
+        <a href="/software">Browse software and firmware</a>
+      </>}
+    </ReadingLayout>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { CodeBlock } from "./CodeBlock";
 import { useState } from "react";
 export function PackPreview({ url }: { url: string }) {
   const [body, set] = useState("");
@@ -20,8 +21,10 @@ export function PackPreview({ url }: { url: string }) {
       <summary>Preview full prompt</summary>
       {error ? (
         <a href={url}>Open Markdown directly</a>
+      ) : body ? (
+        <CodeBlock label="Markdown" text={body} />
       ) : (
-        <pre tabIndex={0}>{body || "Loading prompt…"}</pre>
+        <p>Loading prompt…</p>
       )}
     </details>
   );
