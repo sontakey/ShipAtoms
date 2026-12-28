@@ -1,4 +1,5 @@
 "use client";
+import { SearchSignal } from "./SearchSignal";
 import { MediaCredit } from "./MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
 import { SearchField } from "./PageKit";
@@ -123,6 +124,7 @@ export function Command() {
           ))}
           {!results.length && (
             <p role="status">
+              {!error && items.length > 0 && <SearchSignal />}
               {error
                 ? "Search unavailable. Try the directory."
                 : items.length

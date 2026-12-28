@@ -1925,3 +1925,12 @@ main:has(.nl-page,.notes) + footer #newsletter,
   header .brand { width: 150px; }
 }
 .voxelField[data-ready=yes] > svg {visibility:hidden}
+
+/* Same-origin document navigation. Keep focus and scroll restoration native. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 160ms;
+    animation-timing-function: ease-out;
+  }
+}

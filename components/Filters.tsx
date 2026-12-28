@@ -9,7 +9,7 @@ import {
   type ReactElement,
 } from "react";
 import { SearchField } from "./PageKit";
-import { Scene } from "./Scene";
+import { SearchSignal } from "./SearchSignal";
 
 export function facetCounts<T>(
   rows: T[],
@@ -504,7 +504,7 @@ export function FilterChips({
 export function NoMatches({ reset }: { reset: () => void }) {
   return (
     <div className="no-matches">
-      <Scene variant="backdrop" art="research" />
+      <SearchSignal />
       <div role="status">
         <strong>No matches</strong>
         <p>Try a shorter search or remove a filter.</p>

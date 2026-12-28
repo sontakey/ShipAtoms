@@ -1,0 +1,46 @@
+.signal {
+  display: block;
+  max-width: 100%;
+  color: var(--green);
+  margin: 0 auto 10px;
+}
+:global(.no-matches) .signal {
+  float: right;
+  width: clamp(110px, 20%, 175px);
+  height: auto;
+  margin: 0 0 0 18px;
+}
+:global(.no-matches)::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+@media (max-width: 560px) {
+  :global(.no-matches) .signal {
+    float: none;
+    width: 100px;
+    margin: 0 0 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .head,
+  .lens {
+    animation: lift 1.8s ease-in-out 2 paused;
+  }
+  .lens {
+    animation-name: scan;
+  }
+  .signal[data-play="true"] :is(.head, .lens) {
+    animation-play-state: running;
+  }
+}
+@keyframes lift {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes scan {
+  50% {
+    transform: translate(-19px, -8px);
+  }
+}
