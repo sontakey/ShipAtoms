@@ -110,7 +110,7 @@ export async function Top({ week }: { week?: string }) {
         </p>
       </Panel>
       <SectionHeading id="archive">Weekly archive</SectionHeading>
-      <ul>
+      <ul className={styles.archive}>
         {weeks.map((date) => (
           <li key={date}>
             <a href={"/top/" + date}>Week of {readableDay(date)}</a>

@@ -19,7 +19,7 @@ Each record has a canonical `sourceUrl`, `sourceDate` and tracked `citationUrl`.
 
 The shared Web Serial writer queues `flash_start` after validation and confirmation, followed by `flash_success` on verification or `flash_fail` on a write failure or disconnect. The parameters identify the board and firmware slugs. Custom uploads use `local-bin` and fall back to the detected chip when no board is selected. No filenames, device identifiers or error messages are sent. Canceled port selection, preflight checks and third-party installer visits do not count as writes. A closed tab or blocked analytics can leave a missing event.
 
-The README button uses `ref=flash-button`. Each guide explains which methods the selected board supports. The site cannot observe the outcome of installs on other domains.
+The README button uses `ref=flash-button` and is offered only for firmware with a direct or official browser install path. Each guide explains which methods the selected board supports. The site cannot observe the outcome of installs on other domains.
 
 ## Top 10
 

@@ -52,3 +52,20 @@
     gap: 14px;
   }
 }
+.archive {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 32px;
+}
+.archive a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font: 13px/1.4 var(--mono);
+}
+.archive a:hover {
+  text-decoration: underline;
+}

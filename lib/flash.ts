@@ -120,6 +120,16 @@ export function issueDraft(
   );
 }
 
+// Only firmware with a browser install path gets the Flash in browser button.
+export const browserFlashable = new Set(
+  hub.entries
+    .filter((e) => e.mode === "direct" || e.mode === "web")
+    .map((e) => e.project),
+);
+export const browserProjects = Object.entries(projects)
+  .filter(([id]) => browserFlashable.has(id))
+  .map(([, p]) => p);
+
 export function appPath(
   project: Project,
   entry?: Pick<Entry, "board" | "variant">,

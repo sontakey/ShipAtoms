@@ -1,12 +1,12 @@
 import { FlashButton } from "./FlashButton";
-import { projects, appPath } from "@/lib/flash";
+import { browserProjects, appPath } from "@/lib/flash";
 import { bySlug } from "@/lib/sharing";
 import { Featured } from "./Featured";
 import { Copy } from "./Copy";
 import { ActionLink } from "./ShellKit";
 export function ShareKit({ slug }: { slug: string }) {
   const p = bySlug.get(slug)!;
-  const firmware = Object.values(projects).find(
+  const firmware = browserProjects.find(
     (f) =>
       f.repo
         .toLowerCase()

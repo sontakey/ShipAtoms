@@ -1,7 +1,8 @@
 import { edition } from "@/lib/top";
+import { readableDay } from "@/lib/daily";
 import { TopBadge } from "@/components/TopBadge";
 import { FlashButtonPicker } from "@/components/FlashButtonPicker";
-import { projects, appPath } from "@/lib/flash";
+import { browserProjects, appPath } from "@/lib/flash";
 import { SectionHeading } from "@/components/LibraryKit";
 import { BadgePicker } from "@/components/BadgePicker";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
@@ -34,7 +35,7 @@ export default async function BadgePage() {
       <SectionHeading id="flash-button">Flash in browser</SectionHeading>
       <FlashButtonPicker
         options={Object.fromEntries(
-          Object.values(projects)
+          [...browserProjects]
             .sort((a, b) => a.name.localeCompare(b.name))
             .map((p) => [appPath(p), p.name]),
         )}
@@ -43,7 +44,7 @@ export default async function BadgePage() {
         <section id="top-badges">
           <SectionHeading>Top 10 badges</SectionHeading>
           <p>
-            Week of {winners.week}.{" "}
+            Week of {readableDay(winners.week)}.{" "}
             <a href="/top">See what each project teaches</a> or{" "}
             <a href="/top#archive">find a past week</a>.
           </p>
