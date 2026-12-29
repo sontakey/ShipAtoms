@@ -331,3 +331,35 @@
     margin-inline: auto;
   }
 }
+
+.home .kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.fresh {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--green) 22%, transparent);
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  color: var(--green);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+
+/* Seven or more homepage demos: the lead stays wide and the rest fill an even three-column grid. */
+@container (min-width: 591px) {
+  .home .grid:has(> :nth-child(7)) > .card:nth-child(3),
+  .home .grid:has(> :nth-child(7)) > .card:last-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .home .grid:has(> :nth-child(7)) > .card:first-child {
+    grid-column: 1 / -1;
+  }
+}

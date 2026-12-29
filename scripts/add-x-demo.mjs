@@ -42,6 +42,8 @@ const schema = z.strictObject({
   postedAt: z.iso.datetime(),
   metricsCapturedAt: z.iso.date(),
   featured: z.boolean().default(false),
+  addedAt: z.iso.date().optional(),
+  unavailable: z.boolean().optional(),
   projects: tags,
   categories: tags,
   platforms: tags,
@@ -124,7 +126,14 @@ async function run(file) {
           .toBuffer(),
       );
     }
-    byId.set(d.postId, { ...byId.get(d.postId), ...d });
+    const previous = byId.get(d.postId);
+    // Keep the day a demo first joined, so homepage freshness stays stable on re-ingest.
+    const addedAt =
+      previous?.addedAt ||
+      previous?.metricsCapturedAt ||
+      d.addedAt ||
+      new Date().toISOString().slice(0, 10);
+    byId.set(d.postId, { ...previous, ...d, addedAt });
   }
   const result = [...byId.values()];
   if (JSON.stringify(rows) !== JSON.stringify(result))
