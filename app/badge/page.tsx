@@ -30,7 +30,7 @@ export default async function BadgePage() {
         <a href="/directory">Browse builds</a>
       </SectionNav>
       <BadgePicker
-        items={listings.map(({ name, slug, href }) => ({ name, slug, href }))}
+        total={listings.length} items={listings.slice(0,12).map(({ name, slug, href }) => ({ name, slug, href }))}
       />
       <SectionHeading id="flash-button">Flash in browser</SectionHeading>
       <FlashButtonPicker

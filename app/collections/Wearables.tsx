@@ -5,7 +5,7 @@ import { ActionLink } from "@/components/ShellKit";
 import { CollectionNav } from "@/components/CollectionNav";
 import { useBrowseState } from "@/components/useBrowseState";
 import { useState } from "react";
-import { featured, wearables } from "@/lib/wearables";
+import { discoveryGuides, featured, wearables } from "@/lib/wearables";
 import {
   facetCounts,
   FilterBar,
@@ -20,11 +20,6 @@ import {
 } from "@/components/WearableMedia";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
-
-const discoveryGuides: Record<string, string> = {
-  ZSWatch: "/discoveries/zswatch--zswatch",
-  SensWear: "/discoveries/sens-wear--hardware",
-};
 
 const filters = {
   type: "Project type",

@@ -1,4 +1,5 @@
 "use client";
+import { useIndex } from "@/components/useIndex";
 import { ActionButton } from "@/components/ShellKit";
 import { useBrowseState } from "@/components/useBrowseState";
 import { useState } from "react";
@@ -14,7 +15,15 @@ type Row = {
   devices: string[];
 };
 const empty = { q: "", device: "", status: "" };
-export default function Index({ rows }: { rows: Row[] }) {
+export default function Index({
+  rows: initial,
+  total,
+}: {
+  rows: Row[];
+  total: number;
+}) {
+  const { data, status: notice } = useIndex<Row[]>("packs");
+  const rows = data || initial;
   const [filters, update] = useBrowseState(empty),
     [count, show] = useState(24);
   const devices = [...new Set(rows.flatMap((r) => r.devices))].sort();
@@ -34,10 +43,11 @@ export default function Index({ rows }: { rows: Row[] }) {
   );
   return (
     <div className="pack-index" id="packs">
+      {notice(Boolean(q || device || status) || count > 24)}
       <FilterBar
         label="Filter build packs"
         reset={() => change(empty)}
-        count={results.length}
+        count={!data && !q && !device && !status ? total : results.length}
         term={q}
         clearSearch={() => change({ q: "" })}
         search={
@@ -77,9 +87,9 @@ export default function Index({ rows }: { rows: Row[] }) {
           }))}
         />
       ) : (
-        <NoMatches term={q} reset={() => change(empty)} />
+        data && <NoMatches term={q} reset={() => change(empty)} />
       )}
-      {results.length > count && (
+      {(results.length > count || (!data && total > count)) && (
         <ActionButton onClick={() => show(count + 24)}>
           Show more packs
         </ActionButton>

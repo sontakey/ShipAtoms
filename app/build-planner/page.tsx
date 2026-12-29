@@ -25,17 +25,7 @@ export default function Page() {
   });
   return (
     <div className="wrap platforms">
-      <Schema
-        path="/build-planner"
-        objects={[
-          {
-            "@type": "WebApplication",
-            name: "Hardware build planner",
-            applicationCategory: "DesignApplication",
-            operatingSystem: "Web",
-          },
-        ]}
-      />
+      <Schema path="/build-planner" />
       <Breadcrumb>Build planner</Breadcrumb>
       <PageHero
         art="manufacturing"

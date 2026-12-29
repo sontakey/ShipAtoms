@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, statSync, readdirSync, readFileSync } from "node:fs";
 import { join, sep } from "node:path";
 
 // Read production output offline so this check cannot send analytics or forms.
@@ -105,6 +105,203 @@ function decode(value = "") {
     (_, key) => entities[key] ?? String.fromCodePoint(Number(key.slice(1).replace(/^x/i, "0x"))))
     .replace(/\s+/g, " ").trim();
 }
+const origin = "https://shipatoms.com";
+const incoming = new Map(paths.map((path) => [path, new Set()]));
+const routes = JSON.parse(readFileSync(".next/routes-manifest.json", "utf8"));
+const redirects = new Set(routes.redirects.map((r) => r.source));
+const handlers = new Set(
+  Object.entries(appRoutes)
+    .filter(([key]) => key.endsWith("/route"))
+    .map(([, path]) => path),
+);
+const pageTypes = new Set([
+  "WebPage",
+  "ItemPage",
+  "CollectionPage",
+  "ProfilePage",
+  "AboutPage",
+  "SearchResultsPage",
+]);
+const listingRoute =
+  /^\/(?:collections|directory|esp32-projects|sitemap-html|chips|platforms|top)(?:\/|$)|^\/(?:catalog|guides|glossary|compare|tools|charts|authors|fab-mcps|additive-manufacturing|trends(?:\/daily)?|lessons|demos|pcb-tools|build-logs|newsletter\/archive|blog|products|software|physical-ai|research|how-to-flash|build-packs|flash(?:\/[^/]+)?)$/;
+const articleRoute =
+  /^\/(?:blog|guides|glossary|compare|research|build-logs|lessons|newsletter\/issues|how-to-flash|trends\/daily|products|tools)\/|^\/(?:microduck|physical-ai\/learn|vibe-manufacturing)$/;
+const badHost =
+  /(?:http:\/\/shipatoms\.com|https?:\/\/www\.shipatoms\.com)(?=[:/?#]|$)/i;
+function checkPage(path, html, tags) {
+  const error = (message) => problems.push(path + " " + message);
+  const size = Buffer.byteLength(html);
+  if (size > 400000) error("HTML exceeds budget: " + size);
+  for (const [, href] of html.matchAll(/\shref="([^"]+)"/gi))
+    if (badHost.test(href)) error("noncanonical host " + href);
+  const linked = new Set();
+  for (const [tag] of html.matchAll(/<a\b[^>]*\shref="[^"]*"[^>]*>/gi)) {
+    const raw = decode(tag.match(/\shref="([^"]*)"/i)[1]);
+    const u = new URL(raw, origin + path);
+    if (badHost.test(u.href)) error("noncanonical host " + raw);
+    linked.add(u.origin + u.pathname);
+    if (u.origin !== origin) continue;
+    const target = u.pathname;
+    const nofollow = /\brel="[^"]*\bnofollow\b/i.test(tag);
+    if (
+      /^\/(blog\/(markdown|downloads)|api\/context)\//.test(target) &&
+      !nofollow
+    )
+      error("missing nofollow " + target);
+    if (redirects.has(target)) error("redirect link " + target);
+    if (indexed.has(target)) {
+      if (!nofollow && target !== path && !u.search)
+        incoming.get(target).add(path);
+    } else if (
+      !Object.hasOwn(manifest.routes, target) &&
+      !handlers.has(target) &&
+      !statSync("public" + target, { throwIfNoEntry: false })?.isFile() &&
+      !routes.dynamicRoutes.some(
+        (r) => handlers.has(r.page) && new RegExp(r.regex).test(target),
+      )
+    )
+      error("missing target " + target);
+  }
+  if (
+    !["website", "article"].includes(tags["og:type"]) ||
+    tags["og:site_name"] !== "ShipAtoms" ||
+    tags["og:locale"] !== "en_US" ||
+    tags["twitter:card"] !== "summary_large_image"
+  )
+    error("invalid social metadata");
+  const graph = [];
+  for (const [, raw] of html.matchAll(
+    /<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs,
+  )) {
+    const doc = JSON.parse(raw);
+    graph.push(...(doc["@graph"] || [doc]));
+  }
+  const pages = graph.filter((n) => pageTypes.has(n["@type"]));
+  const page = pages[0];
+  if (
+    pages.length !== 1 ||
+    !page["@id"] ||
+    page.url !== origin + path ||
+    !page.name ||
+    !page.description ||
+    page.isPartOf?.["@id"] !== origin + "/#site" ||
+    !page.inLanguage
+  )
+    error("missing or incomplete page schema");
+  const primary = graph.find(
+    (n) => n["@id"] && n["@id"] === page?.mainEntity?.["@id"],
+  );
+  if (
+    listingRoute.test(path) &&
+    (page?.["@type"] !== "CollectionPage" || primary?.["@type"] !== "ItemList")
+  )
+    error("missing primary ItemList");
+  if (
+    articleRoute.test(path) &&
+    (!["Article", "BlogPosting", "TechArticle"].includes(primary?.["@type"]) ||
+      tags["og:type"] !== "article")
+  )
+    error("missing primary article");
+  if (
+    /^\/(projects|discoveries|software)\//.test(path) &&
+    !(
+      primary?.["@type"] === "SoftwareSourceCode" &&
+      primary.codeRepository &&
+      primary.name &&
+      primary.description &&
+      primary.url === origin + path
+    ) &&
+    !(path.startsWith("/software/") && primary?.["@type"] === "CreativeWork")
+  )
+    error("missing repository entity");
+  function visit(n, key) {
+    if (n == null || n === "" || (Array.isArray(n) && !n.length))
+      error("empty schema " + key);
+    if (typeof n === "string") {
+      if (badHost.test(n)) error("schema host " + n);
+      if (
+        [
+          "url",
+          "@id",
+          "license",
+          "image",
+          "contentUrl",
+          "codeRepository",
+          "sameAs",
+        ].includes(key) &&
+        !/^https?:\/\//.test(n)
+      )
+        error("relative schema " + key + " " + n);
+    }
+    if (!n || typeof n !== "object") return;
+    const type = n["@type"];
+    if (["Product", "SoftwareApplication", "WebApplication"].includes(type))
+      error("commercial schema " + type);
+    if (type === "Dataset" && !(n.description?.length >= 50))
+      error("short Dataset description");
+    if (
+      type === "FAQPage" &&
+      !n.mainEntity?.every((q) => q.acceptedAnswer?.text?.trim())
+    )
+      error("invalid FAQ");
+    if (type === "BreadcrumbList")
+      for (const b of n.itemListElement)
+        if (!indexed.has(new URL(b.item).pathname))
+          error("breadcrumb target " + b.item);
+    if (type === "ItemList") {
+      if (
+        !n.itemListElement?.length ||
+        n.numberOfItems !== n.itemListElement.length ||
+        n.numberOfItems > 100
+      )
+        error("invalid list count");
+      for (const [i, x] of (n.itemListElement || []).entries()) {
+        const target = new URL(x.url);
+        if (
+          x["@type"] !== "ListItem" ||
+          x.position !== i + 1 ||
+          !x.name ||
+          !linked.has(target.origin + target.pathname) ||
+          (target.origin === origin && !indexed.has(target.pathname))
+        )
+          error("invalid or unlinked list item " + x.url);
+      }
+    }
+    if (["Article", "TechArticle", "BlogPosting"].includes(type)) {
+      const valid = (d) =>
+        /^\d{4}-\d\d-\d\d$/.test(d) &&
+        Number.isFinite(Date.parse(d)) &&
+        new Date(d).toISOString().startsWith(d);
+      if (
+        !valid(n.datePublished) ||
+        !valid(n.dateModified) ||
+        n.dateModified < n.datePublished
+      )
+        error("invalid article dates");
+      if (
+        !n.headline ||
+        n.headline.length > 110 ||
+        !n.description ||
+        !n.image ||
+        !n.author ||
+        !n.publisher ||
+        n.url !== origin + path ||
+        n.mainEntityOfPage?.["@id"] !== page?.["@id"]
+      )
+        error("incomplete article");
+      if (
+        tags["og:type"] === "article" &&
+        (tags["article:published_time"] !== n.datePublished ||
+          tags["article:modified_time"] !== n.dateModified)
+      )
+        error("inconsistent article dates");
+    }
+    for (const [k, v] of Object.entries(n))
+      visit(v, Array.isArray(n) ? key : k);
+  }
+  visit(graph, "graph");
+}
+
 function checkSeo(path, html) {
   const title = decode(html.match(/<title>(.*?)<\/title>/s)?.[1]);
   const h1 = decode(html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g, ""));
@@ -118,9 +315,10 @@ function checkSeo(path, html) {
     if (!tags[key]) problems.push(path + " missing " + key);
   if (!URL.canParse(tags["og:url"]) || new URL(tags["og:url"]).href !== new URL(path, "https://shipatoms.com").href)
     problems.push(path + " incorrect og:url");
+  checkPage(path,html,tags);
   const description = tags.description || "";
   if (title.length < 15 || title.length > 60) problems.push(path + " title: " + title);
-  if (description.length < 55 || description.length > 155)
+  if (description.length < 110 || description.length > 158)
     problems.push(path + " description: " + description);
   if (/[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u20E3]/u.test([title, ...Object.values(tags)].join(" ")))
     problems.push(path + " emoji in metadata");
@@ -264,5 +462,8 @@ for (const path of paths) {
 }
 assert.match(read("_not-found.html"), /Page not found/);
 assert.match(read("_not-found.html"), /<title>Page not found[^<]*<\/title>/);
+for (const [path, from] of incoming)
+  if (from.size < Math.min(2, paths.length - 1))
+    problems.push(path + " incoming: " + [...from].join(", "));
 assert.ok(!problems.length, problems.join("\n"));
 console.log(maps.length, "sitemaps,", paths.length, "pages", counts);

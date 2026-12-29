@@ -1,28 +1,12 @@
 import { Schema } from "@/components/Schema";
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
-import { packProjects, packData } from "@/lib/buildPacks";
-import { projectCard, projects } from "@/lib/catalog";
+import { packRows } from "@/lib/packRows";
 import { pageInfo } from "@/lib";
 import Index from "./Index";
 export const metadata = pageInfo("/build-packs");
 export default function Page() {
-  const catalog = new Map(projects.map((p) => [p.slug, p]));
-  const rows = packProjects
-    .map((p) => {
-      const { g, devices, path, hardware } = packData(p.slug)!;
-      const project = catalog.get(p.slug);
-      const img = project && projectCard(project).img;
-      return {
-        image: img?.startsWith("/products/") ? img : undefined,
-        repo: p.repo,
-        path,
-        checked: !!g,
-        description: g?.board || hardware[0] || p.summary,
-        devices: devices.map((d) => d.label),
-      };
-    })
-    .sort((a, b) => Number(b.checked) - Number(a.checked));
+  const rows = packRows();
   return (
     <CollectionPage path="/build-packs">
       <Schema path="/build-packs" />
@@ -33,7 +17,7 @@ export default function Page() {
         <a href="/flash">Flash tools</a>
         <a href="/mcp">MCP tools</a>
       </SectionNav>
-      <Index rows={rows} />
+      <Index rows={rows.slice(0, 24)} total={rows.length} />
     </CollectionPage>
   );
 }

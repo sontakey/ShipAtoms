@@ -34,7 +34,7 @@ import { Scene } from "@/components/Scene";
 import Studio from "./Studio";
 import { exhibits, exhibitIndex } from "@/lib/showcases";
 import { Purchase } from "./Purchase";
-import { base, index, pageInfo } from "@/lib";
+import { base, index } from "@/lib";
 import {
   sdkByProject,
   products,
@@ -208,21 +208,13 @@ export function ProductPage({ p }: { p: Product }) {
         path={path}
         objects={[
           {
-            "@type": "Product",
-            name: p.name,
-            brand: { "@type": "Brand", name: p.brand },
-            image: base + src,
-            description: p.summary,
-            url: base + path,
-            additionalProperty: Object.values(specs).map((name, i) => ({
-              "@type": "PropertyValue",
-              name,
-              value: specValues[i],
-            })),
-          },
-          {
             "@type": "TechArticle",
-            headline: pageInfo(path).title,
+            about: {
+              "@type": "Thing",
+              name: p.brand + " " + p.name,
+              description: p.summary,
+            },
+            headline: p.name,
             description: p.vibeCodingNotes,
             image: base + src,
           },
@@ -626,8 +618,18 @@ export function RepoPage({ s }: { s: Repo }) {
         <Cards
           id="compatible"
           title="Compatible hardware and host workflows"
-          items={boards.map(boardCard)}
+          items={boards.slice(0, 8).map(boardCard)}
         />
+        {boards.length > 8 && (
+          <details className="supplement">
+            <summary>All compatible boards ({boards.length})</summary>
+            <ul className="compact-links">{boards.map((b) => (
+              <li key={b.slug}>
+                <a href={productPath(b)}>{b.name}</a>
+              </li>
+            ))}</ul>
+          </details>
+        )}
         <Cards
           id="related-software"
           title="Related software"
@@ -646,7 +648,7 @@ export function RepoPage({ s }: { s: Repo }) {
           />
         )}
       </ReadingLayout>
-      <Purchase boards={boards} />
+      <Purchase boards={boards.slice(0, 8)} />
     </div>
   );
 }

@@ -77,7 +77,7 @@ export function ContextBar({ slug }: { slug: string }) {
       <div className="controls">
         <a href="/mcp">Agent Context (AGENTS.md)</a>
         <Copy url={url} />
-        <a download={slug + "-AGENTS.md"} href={url}>
+        <a download={slug + "-AGENTS.md"} rel="nofollow" href={url}>
           Download .md
         </a>
       </div>

@@ -55,17 +55,15 @@ export default async function Page(props: Props) {
         path={path}
         objects={[
           {
-            "@type": "SoftwareApplication",
+            "@type": owner ? "SoftwareSourceCode" : "CreativeWork",
+            codeRepository: owner ? p.repo : undefined,
             name: p.name,
             description: p.summary,
             url: base + path,
             author: { "@type": "Person", name: p.creator },
-            license: p.license,
             sameAs: p.repo,
-            applicationCategory: p.category,
-            availableOnDevice: boards.map((b) => b.name),
+            keywords: [p.category, ...boards.map((b) => b.name)],
             image: base + (p.cover ?? boards[0].image),
-            screenshot: p.media?.map((m) => base + m.image),
           },
         ]}
       />

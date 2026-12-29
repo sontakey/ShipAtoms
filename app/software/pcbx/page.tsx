@@ -5,7 +5,7 @@ import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { Panel, Specs, Questions, CardGrid } from "@/components/LibraryKit";
 import { Table } from "@/components/Table";
-import { pageInfo } from "@/lib";
+import { index, pageInfo } from "@/lib";
 export const metadata = pageInfo("/software/pcbx");
 export default function Page() {
   return (
@@ -15,7 +15,7 @@ export default function Page() {
       <PageHero
         detail
         art="featured-software"
-        summary={metadata.description}
+        summary={index.get("/software/pcbx")!.summary}
         details={
           <div className="lead-actions">
             <ActionLink primary href="https://pcbx.tools/">

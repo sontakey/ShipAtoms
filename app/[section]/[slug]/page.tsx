@@ -7,8 +7,11 @@ import { Spotlight } from "@/components/Spotlight";
 import { Platforms } from "@/components/Platforms";
 import { furtherReading } from "@/lib";
 import { notFound } from "next/navigation";
-import { index, pages, pageInfo, scoped, pageSize } from "@/lib";
-import { all, projects, projectCard } from "@/lib/catalog";
+import { Arrow } from "@/components/Arrow";
+import { HardwareThumb } from "@/components/ShellKit";
+import { cardMedia } from "@/lib/cardMedia";
+import { index, pages, pageInfo, scoped, mapEntries } from "@/lib";
+import { projects, projectCard } from "@/lib/catalog";
 import { resources } from "@/lib/resources";
 import {
   Article,
@@ -53,16 +56,17 @@ export default async function Page({ params }: Props) {
   }
   if (section === "platforms") return <Platforms slug={slug} />;
   if (section === "sitemap-html") {
-    const n = Number(slug);
+    const entries = mapEntries(slug);
     return (
       <div className="wrap blockpad">
         <Intro path={path} />
         <Schema path={path} />
         <div className="map">
           <section id="project-links">
-            {all.slice((n - 1) * pageSize, n * pageSize).map((x) => (
+            {entries.map((x) => (
               <a href={x.href} key={x.href}>
-                {x.meta}
+                {cardMedia(x.href) && <HardwareThumb src={cardMedia(x.href)} />}
+                {x.name} <Arrow />
               </a>
             ))}
           </section>

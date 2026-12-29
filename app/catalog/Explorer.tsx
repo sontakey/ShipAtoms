@@ -1,4 +1,5 @@
 "use client";
+import { useIndex } from "@/components/useIndex";
 import { CardTitle } from "@/components/LibraryKit";
 import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { isOwnerLogo } from "@/lib/cardMedia";
@@ -23,7 +24,8 @@ import {
   type Key,
 } from "@/lib/filters";
 export default function Explorer({
-  items,
+  items: initial,
+  total,
   labels,
   collection,
   trends,
@@ -33,8 +35,13 @@ export default function Explorer({
   embedded?: boolean;
   collection?: { slug: string; name: string; summary: string; filter: State };
   items: Item[];
+  total: number;
   labels: Record<Key, Record<string, string>>;
 }) {
+  const { data, status } = useIndex<Item[]>(
+    total <= initial.length ? "" : collection ? "collection-" + collection.slug : "catalog",
+  );
+  const items = data || initial;
   const batch = embedded ? 9 : 36;
   const [s, set] = useState<State>({}),
     [limit, show] = useState(batch);
@@ -107,9 +114,10 @@ export default function Explorer({
         <a href="/badges">Creator badges</a>
       </CollectionNav>
       {trends}
+      {status(Boolean(query(s)) || limit > batch)}
       <FilterBar
         label="Browse catalog"
-        count={rows.length}
+        count={!data && !query(s) ? total : rows.length}
         reset={() => update({})}
         term={s.q}
         clearSearch={() => update({ ...s, q: "" })}
@@ -162,7 +170,9 @@ export default function Explorer({
           filter={update}
         />
       )}
-      {!rows.length && <NoMatches term={s.q} reset={() => update({})} />}
+      {(data || total === initial.length) && !rows.length && (
+        <NoMatches term={s.q} reset={() => update({})} />
+      )}
       <div className="uGrid">
         {rows.slice(0, limit).map((x, position) => (
           <a
@@ -210,7 +220,7 @@ export default function Explorer({
           </a>
         ))}
       </div>
-      {rows.length > limit && (
+      {(rows.length > limit || (!data && total > limit)) && (
         <button onClick={() => show(limit + batch)}>Show more</button>
       )}
     </div>

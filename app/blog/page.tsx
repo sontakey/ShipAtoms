@@ -24,10 +24,7 @@ export default function Blog() {
             name: info.title,
             url: base + "/blog",
             blogPost: posts.map((p) => ({
-              "@type": "BlogPosting",
               "@id": base + p.href + "#post",
-              url: base + p.href,
-              headline: p.title,
             })),
           },
         ]}
@@ -60,7 +57,7 @@ export default function Blog() {
         {downloads.map((d) => (
           <a
             key={d.file}
-            href={d.href}
+            rel="nofollow" href={d.href}
             download
             data-blog-event={
               d.format === "MD" ? "checklist_download" : "catalog_download"

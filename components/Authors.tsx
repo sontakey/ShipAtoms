@@ -3,30 +3,15 @@ import { SectionHeading } from "@/components/LibraryKit";
 import { Scene } from "./Scene";
 import { illustrationFor } from "@/lib/sceneFor";
 import { PageHero, Breadcrumb } from "@/components/PageKit";
-import { authors, identity, neighbors, owner, sources } from "@/lib/source";
+import { authors, identity } from "@/lib/source";
 import { projects, projectCard } from "@/lib/catalog";
 import { Schema } from "./Schema";
 import { Cards } from "./Cards";
-import AuthorMap from "./AuthorMap";
+import AuthorMap, { AuthorBatch } from "./AuthorMap";
 import { Icon } from "./Icon";
-import { profiles } from "@/lib/profiles";
 import { Avatar } from "./Avatar";
 
-type Author = (typeof authors)[number];
-function peers(a: Author) {
-  const seen = new Set<string>();
-  return a.works
-    .flatMap((p) => neighbors(p, true))
-    .sort((a, b) => b.score - a.score)
-    .filter(({ q }) => {
-      const id = owner(q);
-      if (seen.has(id)) return false;
-      seen.add(id);
-      return true;
-    })
-    .slice(0, 4)
-    .map(({ q, why }) => ({ id: owner(q), repo: q.repo, slug: q.slug, why }));
-}
+import { authorNodes, peers } from "@/lib/authorNodes";
 export function Authors({ slug }: { slug?: string }) {
   const a = authors.find((x) => x.slug === slug);
   if (a) {
@@ -123,32 +108,11 @@ export function Authors({ slug }: { slug?: string }) {
       </article>
     );
   }
-  const nodes = authors.map((a) => ({
-    id: a.slug,
-    name: a.name,
-    handle: a.login,
-    avatar: a.avatar_url,
-    bio: a.bio || a.summary,
-    field: a.field,
-    org: a.org,
-    location: a.location,
-    website: a.website,
-    works: a.works.map((p) => ({ name: p.name, slug: p.slug })),
-    peers: peers(a),
-    keywords: [
-      ...new Set(
-        a.works.flatMap((p) => [
-          ...p.chips,
-          ...(profiles[p.slug]?.hardwareAndRequirements.supportedHardware ||
-            []),
-          ...sources[p.slug].mentions,
-          ...sources[p.slug].boards,
-          p.hardware_type || "",
-          p.category,
-        ]),
-      ),
-    ].join(" "),
-  }));
+  const nodes = authorNodes();
+  const lead = nodes.find((n) => n.id === "peng-zhihui")!;
+  const preview = nodes.filter(
+    (n, i) => i < 16 || n === lead || lead.peers.some((p) => p.id === n.id),
+  );
   return (
     <article className="wrap detail makers">
       <Schema
@@ -176,47 +140,62 @@ export function Authors({ slug }: { slug?: string }) {
           Author Map
         </PageHero>
       </div>
-      <AuthorMap nodes={nodes} />
-      <section id="directory">
-        <SectionHeading meta={authors.length}>All authors</SectionHeading>
-        {Array.from({ length: Math.ceil(authors.length / 24) }, (_, i) => {
-          const group = authors.slice(i * 24, (i + 1) * 24);
-          return (
-            <details
-              key={group[0].slug}
-              className="directory-batch"
-              open={i === 0}
-            >
-              <summary>
-                <strong>
-                  Authors {i * 24 + 1}–{i * 24 + group.length}
-                </strong>
-                <span>
-                  @{group[0].login} – @{group[group.length - 1].login}
-                </span>
-              </summary>
-              <div className="registry">
-                {group.map((a) => (
-                  <div key={a.slug}>
-                    <a href={a.href} className="author-link">
-                      <Avatar name={a.name} url={a.avatar_url} lazy />
-                      <span>
-                        <strong>{a.name}</strong>@{a.login}
-                      </span>
-                    </a>
-                    <p>{a.bio || a.summary}</p>
-                    {a.works.map((p) => (
-                      <a href={"/projects/" + p.slug} key={p.slug}>
-                        {p.name}
-                      </a>
+      <AuthorMap
+        projects={projects.length}
+        nodes={preview}
+        total={nodes.length}
+      >
+        <section id="directory">
+          <SectionHeading meta={authors.length}>All authors</SectionHeading>
+          {Array.from({ length: Math.ceil(authors.length / 24) }, (_, i) => {
+            const group = authors.slice(i * 24, (i + 1) * 24);
+            return (
+              <details
+                key={group[0].slug}
+                className="directory-batch"
+                open={i === 0}
+              >
+                <summary>
+                  <strong>
+                    Authors {i * 24 + 1}–{i * 24 + group.length}
+                  </strong>
+                  <span>
+                    @{group[0].login} – @{group[group.length - 1].login}
+                  </span>
+                </summary>
+                {i === 0 ? (
+                  <div className="registry">
+                    {group.map((a) => (
+                      <div key={a.slug}>
+                        <a href={a.href} className="author-link">
+                          <Avatar name={a.name} url={a.avatar_url} lazy />
+                          <span>
+                            <strong>{a.name}</strong>@{a.login}
+                          </span>
+                        </a>
+                        <p>{a.bio || a.summary}</p>
+                        {a.works.map((p) => (
+                          <a href={"/projects/" + p.slug} key={p.slug}>
+                            {p.name}
+                          </a>
+                        ))}
+                      </div>
                     ))}
                   </div>
-                ))}
-              </div>
-            </details>
-          );
-        })}
-      </section>
+                ) : (
+                  <AuthorBatch start={i * 24}>
+                    {group.map((a) => (
+                      <a key={a.slug} href={a.href} className="author-link">
+                        {a.name} @{a.login}
+                      </a>
+                    ))}
+                  </AuthorBatch>
+                )}
+              </details>
+            );
+          })}
+        </section>
+      </AuthorMap>
     </article>
   );
 }

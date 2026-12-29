@@ -1,4 +1,5 @@
 "use client";
+import { useIndex } from "@/components/useIndex";
 import { useBrowseState } from "@/components/useBrowseState";
 import { useEffect, useState } from "react";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
@@ -105,7 +106,10 @@ function Results({
     </>
   );
 }
-export default function Finder({ data }: { data: Inventory }) {
+export default function Finder({ data: initialData }: { data: Inventory }) {
+  const { data: extra, status } =
+    useIndex<Pick<Inventory, "leads" | "libraries">>("finder");
+  const data = { ...initialData, ...extra };
   const { devices, groups, aliases, labels, legacy } = data;
   const [owned, set] = useState<string[]>([]),
     [error, warn] = useState(false),
@@ -144,7 +148,7 @@ export default function Finder({ data }: { data: Inventory }) {
       }
     }
     set(initial);
-  }, [data]);
+  }, [initialData]);
   function update(next: string[]) {
     set(next);
     try {
@@ -221,6 +225,7 @@ export default function Finder({ data }: { data: Inventory }) {
           reload.
         </p>
       )}
+      {status(owned.length > 0)}
       <FilterBar
         label="Find hardware"
         reset={clear}

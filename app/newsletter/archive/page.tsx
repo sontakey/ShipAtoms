@@ -19,6 +19,7 @@ export default function Page() {
       {issues.map((i) => (
         <Preview key={i.slug} issue={i} />
       ))}
+      <a href="/newsletter/pack">Field Notes build-guide pack</a>
       <Picks slug={issues[0].slug} />
       <Subscribe source="content" closing />
     </section>

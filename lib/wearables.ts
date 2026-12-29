@@ -911,3 +911,8 @@ export const wearables = [
     "Sensor",
   ),
 ];
+
+export const discoveryGuides: Record<string, string> = {
+  ZSWatch: "/discoveries/zswatch--zswatch",
+  SensWear: "/discoveries/sens-wear--hardware",
+};

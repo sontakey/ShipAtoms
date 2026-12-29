@@ -5,8 +5,6 @@ import { pageInfo } from "@/lib";
 import {
   experiments,
   groups,
-  leads,
-  libraries,
   aliases,
   labels,
   devices,
@@ -31,8 +29,8 @@ export default function Page() {
         data={{
           experiments,
           groups,
-          leads,
-          libraries,
+          leads: [],
+          libraries: [],
           aliases,
           labels,
           devices,

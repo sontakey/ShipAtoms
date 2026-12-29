@@ -12,6 +12,7 @@ import { Arrow } from "@/components/Arrow";
 import { notFound } from "next/navigation";
 import {
   sections,
+  mapGroups,
   base,
   pageInfo,
   categories,
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props) {
   return pageInfo("/" + (await params).section);
 }
 function SiteMap() {
-  const groups = Object.groupBy(pages, (page) => page.section);
+  const groups = Object.groupBy(pages, (page) => page.href.startsWith("/discoveries/") ? "discoveries" : page.section);
   const sections = Object.keys(groups).filter((key) => key !== "site-map");
   return (
     <>
@@ -54,7 +55,13 @@ function SiteMap() {
             <SectionHeading meta={groups[key]!.length}>
               {key.replaceAll("-", " ")}
             </SectionHeading>
-            {(groups[key === "projects" ? "site-map" : key] || []).map(
+            {key === "authors" ? (
+              <a href="/authors#directory">All authors <Arrow /></a>
+            ) : (key === "projects" || Object.hasOwn(mapGroups, key)
+              ? groups["site-map"]!.filter(p => key === "projects"
+                  ? /^\/sitemap-html\/\d+$/.test(p.href)
+                  : p.href.startsWith("/sitemap-html/" + key + "-"))
+              : groups[key]!).map(
               (page) => (
                 <a key={page.href} href={page.href}>
                   {cardMedia(page.href) && <HardwareThumb src={cardMedia(page.href)} />}

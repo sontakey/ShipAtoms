@@ -1,6 +1,6 @@
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { Schema } from "@/components/Schema";
-import { pageInfo } from "@/lib";
+import { index, pageInfo } from "@/lib";
 import { demos, options } from "@/lib/demos";
 import Browser from "./Browser";
 export const metadata = pageInfo("/demos");
@@ -9,7 +9,7 @@ export default function Demos() {
     <div className="wrap unified">
       <Schema path="/demos" />
       <Breadcrumb parent={["/catalog", "Catalog"]}>Real demos</Breadcrumb>
-      <PageHero art="featured-robots" summary={metadata.description}>
+      <PageHero art="featured-robots" summary={index.get("/demos")!.summary}>
         Real demos from X
       </PageHero>
       <SectionNav label="Explore hardware">

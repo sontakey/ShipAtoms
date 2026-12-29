@@ -1,11 +1,7 @@
 import { tinymlLinks } from "@/lib/tinyml-links";
 import { CardPreview } from "./ReadingKit";
 import { SectionNav } from "./PageKit";
-import {
-  CardGrid,
-  SectionHeading,
-  type Destination,
-} from "@/components/LibraryKit";
+import { CardGrid, SectionHeading, type Destination } from "@/components/LibraryKit";
 import { items, labels, related } from "@/lib/unified";
 import { keys, hubs, match, types, type Item } from "@/lib/filters";
 import { platforms } from "@/lib/platforms";
@@ -19,12 +15,20 @@ export function Groups({ rows }: { rows: Item[] }) {
             <SectionHeading meta={list.length}>{types[k]}</SectionHeading>
             <CardGrid
               compact
-              items={list.map((r) => ({
+              items={list.slice(0, 12).map((r) => ({
                 href: r.href,
                 title: r.name,
                 image: r.image || undefined,
               }))}
             />
+            {list.length > 12 && (
+              <details className="supplement">
+                <summary>More {types[k].toLowerCase()} ({list.length - 12})</summary>
+                <ul className="compact-links">
+                  {list.slice(12).map(r => <li key={r.href}><a href={r.href}>{r.name}</a></li>)}
+                </ul>
+              </details>
+            )}
           </div>
         ) : null;
       })}
@@ -139,7 +143,7 @@ export function Connections({
             </a>
           ))}
         {keys.flatMap((k) =>
-          x[k].map((v) => (
+          x[k].slice(0, 8).map((v) => (
             <a key={k + v} href={"/catalog?" + k + "=" + v}>
               {labels[k][v]}
             </a>
@@ -160,7 +164,17 @@ export function Connections({
               <h3 id={id && id + "-title"}>
                 {title} <small>({rows.length})</small>
               </h3>
-              <CardPreview compact="summary" items={rows} />
+              <CardPreview compact="summary" items={rows.slice(0, 6)} />
+              {rows.length > 6 && (
+                <details className="supplement">
+                  <summary>More from this group ({rows.length - 6})</summary>
+                  <ul className="compact-links">{rows.slice(6).map((r) => (
+                    <li key={r.href}>
+                      <a href={r.href}>{r.title}</a>
+                    </li>
+                  ))}</ul>
+                </details>
+              )}
             </div>
           );
         }),

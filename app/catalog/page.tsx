@@ -7,7 +7,11 @@ export default function Catalog() {
   return (
     <>
       <Schema path={"/catalog"} />
-      <Explorer items={items} labels={labels} />
+      <Explorer
+        items={items.slice(0, 36)}
+        total={items.length}
+        labels={labels}
+      />
     </>
   );
 }

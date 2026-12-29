@@ -48,7 +48,7 @@ export function BuildPack({ slug }: { slug: string }) {
         </dl>
         <div className="controls">
           <Copy url={url} label="Copy prompt for Cursor or Claude" />
-          <a href={url} download={slug + "-build-pack.md"}>
+          <a rel="nofollow" href={url} download={slug + "-build-pack.md"}>
             Download .md
           </a>
           {slug === "pollen-robotics--microduck" && (

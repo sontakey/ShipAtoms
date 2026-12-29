@@ -1,9 +1,17 @@
 "use client";
+import { useIndex } from "@/components/useIndex";
 import { ActionLink } from "@/components/ShellKit";
 import { useBrowseState } from "./useBrowseState";
 import { FilterBar, FilterSelect, NoMatches } from "@/components/Filters";
 import { SearchField } from "@/components/PageKit";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Avatar } from "./Avatar";
 import { Icon } from "./Icon";
 type Member = {
@@ -20,6 +28,50 @@ type Member = {
   peers: { id: string; repo: string; slug: string; why: string }[];
   keywords: string;
 };
+const Members = createContext<Member[] | undefined>(undefined);
+
+export function AuthorBatch({
+  start,
+  children,
+}: {
+  start: number;
+  children: React.ReactNode;
+}) {
+  const members = useContext(Members);
+  const [expanded, expand] = useState(false);
+  const batch = members?.slice(start, start + 24);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const details = ref.current?.closest("details");
+    if (!details) return;
+    const sync = () => expand(details.open);
+    sync();
+    details.addEventListener("toggle", sync);
+    return () => details.removeEventListener("toggle", sync);
+  }, []);
+  return (
+    <div ref={ref} className="registry">
+      {expanded && batch
+        ? batch.map((a) => (
+            <div key={a.id}>
+              <a href={"/authors/" + a.id} className="author-link">
+                <Avatar name={a.name} url={a.avatar} lazy />
+                <span>
+                  <strong>{a.name}</strong>@{a.handle}
+                </span>
+              </a>
+              <p>{a.bio}</p>
+              {a.works.map((p) => (
+                <a key={p.slug} href={"/projects/" + p.slug}>
+                  {p.name}
+                </a>
+              ))}
+            </div>
+          ))
+        : children}
+    </div>
+  );
+}
 const initial = { x: 0, y: 0, z: 1 };
 const modes = ["All", "Organizations", "Individuals", "Multi-project"];
 const colors = [
@@ -65,7 +117,38 @@ function layout(nodes: Member[], columns: number) {
   const points = groups.flatMap((g) => g.points);
   return { groups, points, lookup: new Map(points.map((n) => [n.id, n])) };
 }
-export default function AuthorMap({ nodes }: { nodes: Member[] }) {
+export default function AuthorMap({
+  children,
+  ...props
+}: {
+  children: React.ReactNode;
+  nodes: Member[];
+  total: number;
+  projects: number;
+}) {
+  const { data, status } = useIndex<Member[]>("authors");
+  return (
+    <Members.Provider value={data}>
+      <MapView {...props} data={data} status={status} />
+      {children}
+    </Members.Provider>
+  );
+}
+
+function MapView({
+  data,
+  status,
+  nodes: sample,
+  total,
+  projects,
+}: {
+  data?: Member[];
+  status: (active: boolean) => React.ReactNode;
+  nodes: Member[];
+  total: number;
+  projects: number;
+}) {
+  const nodes = data || sample;
   const [columns, setColumns] = useState(4);
   const width = columns * 250,
     height = (276 * 8) / columns;
@@ -122,7 +205,7 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
   const peers =
     active?.peers
       .map((p) => lookup.get(p.id)!)
-      .filter((n) => visible.has(n.id)) || [];
+      .filter((n) => n && visible.has(n.id)) || [];
   function focus(key: string) {
     const n = lookup.get(key);
     if (!n) return;
@@ -168,9 +251,10 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
   }
   return (
     <div className="atlas">
+      {status(Boolean(query || field || mode))}
       <FilterBar
         label="Find authors"
-        count={matches.length}
+        count={!data && !query && !field && !mode ? total : matches.length}
         noun="authors"
         reset={resetAuthors}
         term={query}
@@ -206,7 +290,12 @@ export default function AuthorMap({ nodes }: { nodes: Member[] }) {
           }}
         />
       </FilterBar>
-      <small>{matches.reduce((n, a) => n + a.works.length, 0)} projects</small>
+      <small>
+        {!data && !query && !field && !mode
+          ? projects
+          : matches.reduce((n, a) => n + a.works.length, 0)}{" "}
+        projects
+      </small>
       <div className="mapGrid">
         <div className="chartArea">
           <div className="mapButtons">

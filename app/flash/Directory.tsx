@@ -145,11 +145,9 @@ export function Directory({ board }: { board?: Board }) {
             mainEntity: {
               "@type": "ItemList",
               itemListElement: (board
-                ? entries.map((e) => ({
-                    name:
-                      projects[e.project].name +
-                      (e.variant ? " " + e.variant : ""),
-                    url: base + appPath(projects[e.project], e),
+                ? [...new Set(entries.map((e) => e.project))].map((key) => ({
+                    name: projects[key].name,
+                    url: base + appPath(projects[key]),
                   }))
                 : flashBoards.map((b) => ({
                     name: b.name,
@@ -260,6 +258,18 @@ export function Directory({ board }: { board?: Board }) {
           </div>
         )}
         <Flash boards={board ? [board] : flashBoards} />
+        {board && (
+          <details className="supplement">
+            <summary>Firmware guides for {board.name}</summary>
+            <ul className="compact-links">
+              {[...new Set(entries.map((e) => e.project))].map((id) => (
+                <li key={id}>
+                  <a href={appPath(projects[id])}>{projects[id].name}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         <section id="guide">
           <SectionHeading>Flashing guide</SectionHeading>
           <div className="flash-guide">

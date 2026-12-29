@@ -78,8 +78,25 @@ test("each page has unique metadata and matching structured data", () => {
     );
     if (b) assert.ok(nodes.get("HowTo").step.length >= 5);
     if (b || pair) assert.ok(nodes.get("FAQPage").mainEntity.length >= 2);
-    if (c)
-      assert.equal(nodes.get("ItemList").itemListElement.length, c.rows.length);
+    if (c) {
+      // The source must cover every chip project. The emitted sample must
+      // preserve its exact order and point to the corresponding page names.
+      const expected = c.rows.map((p) => base + "/projects/" + p.slug);
+      const source = objects.find((o) => "itemListElement" in o) as {
+        itemListElement: { url: string }[];
+      };
+      assert.deepEqual(
+        source.itemListElement.map((x) => x.url),
+        expected,
+      );
+      const list = nodes.get("ItemList");
+      assert.deepEqual(
+        list.itemListElement.map((x: { url: string }) => x.url),
+        expected.slice(0, 24),
+      );
+      assert.equal(list.numberOfItems, Math.min(24, c.rows.length));
+      assert.equal(nodes.get("CollectionPage").mainEntity["@id"], list["@id"]);
+    }
   }
 });
 test("stateless signup carries only a valid referral and sends a personal welcome", async (t) => {

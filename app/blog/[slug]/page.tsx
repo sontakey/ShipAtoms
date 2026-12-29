@@ -64,7 +64,7 @@ function inline(text: string) {
     i % 3 === 0 ? (
       s
     ) : i % 3 === 1 ? (
-      <a key={i} href={chunks[i + 1]}>
+      <a key={i} rel={/^\/(blog\/(markdown|downloads)|api\/context)\//.test(chunks[i+1]) ? "nofollow" : undefined} href={chunks[i + 1]}>
         {s}
       </a>
     ) : null,
@@ -143,7 +143,7 @@ function References({ p }: { p: Post }) {
           </div>
         ))}
       </dl>
-      <a href="/blog/downloads/article-entities.json" download>
+      <a rel="nofollow" href="/blog/downloads/article-entities.json" download>
         Download sources by article (JSON)
       </a>
     </section>
@@ -207,7 +207,7 @@ export default async function Page({ params }: Props) {
               {p.modified !== p.published && (
                 <>· Updated <time dateTime={p.modified}>{formatDate(p.modified)}</time>{" "}</>
               )}
-              · <a href={p.md}>Markdown ↓</a>
+              · <a rel="nofollow" href={p.md}>Markdown ↓</a>
             </div>
           </DetailIntro>
           <Scene variant="frame" eager art={p.art} />
@@ -230,7 +230,7 @@ export default async function Page({ params }: Props) {
                   <div className="journal-download">
                     <span className="eyebrow">Bench file / {d.format}</span>
                     <a
-                      href={d.href}
+                      rel="nofollow" href={d.href}
                       download
                       data-blog-event={
                         d.format === "MD"

@@ -1,14 +1,19 @@
 "use client";
+import { useIndex } from "@/components/useIndex";
 import { SearchField } from "./PageKit";
 import { FilterSelect } from "./Filters";
 import { useState } from "react";
 import { Featured } from "./Featured";
 import type { Listing } from "@/lib/sharing";
 export function BadgePicker({
-  items,
+  items: initial,
+  total,
 }: {
+  total: number;
   items: Pick<Listing, "name" | "slug" | "href">[];
 }) {
+  const { data, status } = useIndex<typeof initial>("badges");
+  const items = data || initial;
   const [query, search] = useState(""),
     [slug, select] = useState("");
   const matches = items.filter((p) =>
@@ -17,6 +22,7 @@ export function BadgePicker({
   const p = matches.find((p) => p.slug === slug) || matches[0];
   return (
     <div className="workbench">
+      {status(!!query)}
       <label className="grid gap-2">
         Search by project or owner
         <SearchField
@@ -32,7 +38,7 @@ export function BadgePicker({
       {p ? (
         <>
           <label className="grid gap-2 mt-4">
-            Choose a project ({matches.length})
+            Choose a project ({!data && !query ? total : matches.length})
             <FilterSelect
               label="Choose a project"
               value={p.slug}

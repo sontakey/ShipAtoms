@@ -711,3 +711,23 @@ main .project-credit .share-kit > details {
 main .project-credit .share-kit > details { border-top: var(--hairline); }
 main .project-credit .share-kit > details[open] { padding-bottom: var(--space-4); }
 main .project-credit .share-kit > details:last-child:not([open]) { margin-bottom: -12px; }
+
+.supplement .compact-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 4px 16px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.supplement .compact-links a {
+  display: block;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+}
+.supplement .compact-links a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -4,7 +4,7 @@ import { Schema } from "@/components/Schema";
 import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { Panel } from "@/components/LibraryKit";
-import { pageInfo } from "@/lib";
+import { index, pageInfo } from "@/lib";
 export const metadata = pageInfo("/software/esphub");
 export default function Page() {
   return (
@@ -21,7 +21,7 @@ export default function Page() {
           </div>
         }
         art="featured-hero"
-        summary={metadata.description}
+        summary={index.get("/software/esphub")!.summary}
       >
         EspHub
       </PageHero>

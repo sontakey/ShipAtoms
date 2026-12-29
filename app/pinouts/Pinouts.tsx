@@ -169,7 +169,7 @@ export default function Pinouts() {
                   <a href={"/products/" + s}>
                     {s === b.slug ? "Product" : "Pico"}
                   </a>{" "}
-                  / <a href={"/api/context/" + s}>AGENTS.md</a>
+                  / <a rel="nofollow" href={"/api/context/" + s}>AGENTS.md</a>
                 </span>
               ))}
             </div>

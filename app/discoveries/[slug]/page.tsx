@@ -44,12 +44,25 @@ export default async function Guide({ params }: Props) {
   const wearable = Object.hasOwn(media, repo);
   const entry = physical.find((x) => x.href === href);
   const lesson = entry && lessons[entry.slug as keyof typeof lessons];
-  const peers = guides
-    .filter((r) => r !== g && r.topics[0] === g.topics[0])
-    .slice(0, 3);
+  const topic = guides.filter((r) => r.topics[0] === g.topics[0]);
+  const start = topic.indexOf(g);
+  const peers = [
+    ...topic.slice(start + 1),
+    ...topic.slice(0, start),
+    ...guides.filter(
+      (r) =>
+        r.topics[0] !== g.topics[0] &&
+        r.topics.some((t) => g.topics.includes(t)),
+    ),
+  ].slice(0, 3);
   return (
     <article className="wrap blockpad illustrated">
-      <Schema path={href} />
+      <Schema
+        path={href}
+        objects={[
+          { "@type": "SoftwareSourceCode", name: g.name, codeRepository: repo },
+        ]}
+      />
       <Breadcrumb parent={[discoveryPath, "Hardware discoveries"]}>
         {g.name}
       </Breadcrumb>

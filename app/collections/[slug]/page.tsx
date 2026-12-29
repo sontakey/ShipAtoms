@@ -48,29 +48,7 @@ export default async function Collection({ params }: Props) {
   if (category)
     return (
       <>
-        <Schema
-          path={"/collections/" + slug}
-          objects={
-            slug === "open-biosignal-ai"
-              ? [
-                  {
-                    "@type": "CollectionPage",
-                    name: h.name,
-                    description: h.summary,
-                    mainEntity: {
-                      "@type": "ItemList",
-                      itemListElement: aiProjects[slug].map((p, i) => ({
-                        "@type": "ListItem",
-                        position: i + 1,
-                        name: p.name,
-                        url: "https://github.com/" + p.repo,
-                      })),
-                    },
-                  },
-                ]
-              : []
-          }
-        />
+        <Schema path={"/collections/" + slug} />
         <div
           className={"wrap unified illustrated " + artwork.category}
           data-category={slug}
@@ -144,7 +122,7 @@ export default async function Collection({ params }: Props) {
               <Explorer
                 embedded
                 trends={<CollectionHighlights group={slug} category={slug} />}
-                items={rows}
+                items={rows.slice(0,9)} total={rows.length}
                 labels={labels}
                 collection={h}
               />
@@ -276,7 +254,7 @@ export default async function Collection({ params }: Props) {
               <div id="library">
                 <Explorer
                   embedded
-                  items={rows}
+                  items={rows.slice(0,9)} total={rows.length}
                   labels={labels}
                   collection={h}
                 />

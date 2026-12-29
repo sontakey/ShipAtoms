@@ -161,7 +161,7 @@ export function Article({ r }: { r: Resource }) {
     })),
   };
   const main = {
-    "@type": chart ? "Dataset" : tool ? "SoftwareApplication" : "TechArticle",
+    "@type": chart ? "Dataset" : "TechArticle",
     name: r.title,
     headline: r.title,
     url,
@@ -172,9 +172,6 @@ export function Article({ r }: { r: Resource }) {
       url: base + "/about",
     },
     citation: r.sources.map((x) => x[1]),
-    ...(tool
-      ? { applicationCategory: "UtilitiesApplication", operatingSystem: "Web" }
-      : {}),
     ...(chart ? { variableMeasured: r.headers } : {}),
   };
   const schema: object[] = [main, faq];
@@ -605,7 +602,7 @@ export function Project({ slug }: { slug: string }) {
             </div>
           </section>
         </ReadingLayout>
-        <Purchase boards={compatible} />
+        <Purchase boards={compatible.slice(0,8)} />
       </article>
     );
   }
@@ -952,7 +949,7 @@ export function Project({ slug }: { slug: string }) {
           </section>
         )}
       </Build>
-      <Purchase boards={compatible} />
+      <Purchase boards={compatible.slice(0,8)} />
       {[...links].map(
         ([url, k]) =>
           k === "manufacturer" &&

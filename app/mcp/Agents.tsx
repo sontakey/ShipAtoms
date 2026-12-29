@@ -167,7 +167,7 @@ export default function Agents({
                 ))}
               </select>
               <Copy url={url} label="Copy Markdown" />
-              <a href={url} download={slug + "-AGENTS.md"}>
+              <a rel="nofollow" href={url} download={slug + "-AGENTS.md"}>
                 Download .md
               </a>
             </div>

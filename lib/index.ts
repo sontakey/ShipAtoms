@@ -1,3 +1,5 @@
+import { pageDates } from "./pageDates";
+import { candidates } from "./searchFacts";
 import { programPages } from "./programmatic";
 import { byPath } from "./sharing";
 import { searchTitle, searchDescription } from "./seo";
@@ -150,7 +152,7 @@ export const pageSize = 60;
 
 import {physicalPages} from "./physical-ai"
 import {catalogPages} from "./unified"
-export const pages = [
+const contentPages = [
   ...programPages,
  ...catalogPages,
  ...physicalPages,
@@ -425,6 +427,34 @@ href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware project
     section: "projects",
   })),
 ];
+export const mapGroups: Record<string, typeof contentPages> = {
+  discoveries: discoveryPages,
+  products: contentPages.filter(p => p.section === "products"),
+  software: contentPages.filter(p => p.section === "software"),
+};
+export function mapEntries(slug: string) {
+  const [key, number] = slug.split("-");
+  const start = (Number(number || key) - 1) * pageSize;
+  if (number) return mapGroups[key].slice(start, start + pageSize);
+  return all.slice(start, start + pageSize).map(x => ({href:x.href, name:x.meta || x.name}));
+}
+export const pages = [
+  ...contentPages,
+  ...Object.entries(mapGroups).flatMap(([key, rows]) =>
+    Array.from({ length: Math.ceil(rows.length / pageSize) }, (_, i) => {
+      const slug = key + "-" + (i + 1);
+      const batch = mapEntries(slug);
+      const label = (name: string) => key === "products" ? name.split(" / ").at(-1) : name;
+      const range = (i * pageSize + 1) + "–" + (i * pageSize + batch.length);
+      return {
+        name: key[0].toUpperCase() + key.slice(1) + " " + range,
+        href: "/sitemap-html/" + slug,
+        section: "site-map",
+        summary: "Browse the ShipAtoms " + key + " index, entries " + range +
+          ". This section starts with " + label(batch[0].name) + " and ends with " + label(batch.at(-1)!.name) + ".",
+      };
+    })),
+];
 export const index = new Map(pages.map((x) => [x.href, x]));
 export function pageInfo(path: string) {
   const p = index.get(path)!;
@@ -438,18 +468,21 @@ export function pageInfo(path: string) {
   ].includes(path) ? base + path + ".webp" : undefined;
   const repo = path.startsWith("/projects/") ? projects.find((x) => "/projects/" + x.slug === path)?.repo : undefined;
   const title = searchTitle(path, repo || p.name);
-  const description = searchDescription(path, p.summary);
+  const description = searchDescription(path, p.summary, candidates(path,p.name));
+  const dates = pageDates(path);
   return {
     twitter: { card: "summary_large_image" as const, title, description, images: [photo || base + "/opengraph-image.png?v=b1"] },
     title,
     description,
     alternates: { canonical: base + path },
     openGraph: {
+      ...(dates && !path.startsWith("/projects/") ? {type:"article" as const,...dates} : {type:"website" as const}),
+      siteName:"ShipAtoms", locale:"en_US",
       title: p.name,
       description,
       url: base + path,
       images: [
-        photo ? { url: photo, alt: p.name, ...(card && { width: 1200, height: 630 }) } : { url: base + "/opengraph-image.png?v=b1", width: 1200, height: 630 },
+        photo ? { url: photo, alt: p.name, ...(card && { width: 1200, height: 630 }) } : { url: base + "/opengraph-image.png?v=b1", alt:"ShipAtoms - From bits to atoms", width: 1200, height: 630 },
       ],
     },
     robots: !p.summary ? { index: false } : undefined,

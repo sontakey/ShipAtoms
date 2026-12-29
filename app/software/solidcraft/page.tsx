@@ -5,7 +5,7 @@ import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { Panel, Specs, Questions, CardGrid } from "@/components/LibraryKit";
 import { Table } from "@/components/Table";
-import { pageInfo } from "@/lib";
+import { index, pageInfo } from "@/lib";
 import { Icon } from "@/components/Icon";
 
 export const metadata = pageInfo("/software/solidcraft");
@@ -19,7 +19,7 @@ export default function Page() {
         detail
         image="/card-media/solidcraft.webp"
         art="featured-software"
-        summary={metadata.description}
+        summary={index.get("/software/solidcraft")!.summary}
         details={
           <div className="lead-actions">
             <ActionLink primary href="https://docs.solidcraft.io/">

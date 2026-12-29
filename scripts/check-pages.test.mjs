@@ -50,6 +50,13 @@ for (const adapter of [false, true]) {
           JSON.stringify({ routes }),
         );
       manifest();
+      writeFileSync(
+        join(cwd, ".next/routes-manifest.json"),
+        JSON.stringify({
+          redirects: [{ source: "/legacy" }],
+          dynamicRoutes: [],
+        }),
+      );
       const sitemap = "Sitemap: https://shipatoms.com/sitemap.xml";
       emit("robots.txt.body", sitemap + "\nDisallow: /tools");
       const link = "[Tools](https://shipatoms.com/tools)";
@@ -64,13 +71,43 @@ for (const adapter of [false, true]) {
       assert.match(run().stderr, /Missing prerender.*tools\.html/);
       const validHtml =
         "<title>Tools | ShipAtoms</title>" +
-        '<meta name="description" content="Explore hardware tools for designing and testing circuit boards.">' +
+        '<meta name="description" content="Explore hardware tools for designing and testing circuit boards, checking trace widths and selecting pins for a development board.">' +
+        '<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="ShipAtoms"><meta name="twitter:card" content="summary_large_image">' +
+        '<a href="https://example.com/reference">Reference</a>' +
+        '<script type="application/ld+json">' +
+        JSON.stringify({
+          "@graph": [
+            {
+              "@type": "CollectionPage",
+              "@id": "https://shipatoms.com/tools#page",
+              url: "https://shipatoms.com/tools",
+              name: "Tools",
+              description: "Tools for circuit boards",
+              inLanguage: "en-US",
+              isPartOf: { "@id": "https://shipatoms.com/#site" },
+              mainEntity: { "@id": "https://shipatoms.com/tools#list" },
+            },
+            {
+              "@type": "ItemList",
+              "@id": "https://shipatoms.com/tools#list",
+              numberOfItems: 1,
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  name: "Reference",
+                  position: 1,
+                  url: "https://example.com/reference",
+                },
+              ],
+            },
+          ],
+        }) +
+        "</script>" +
         '<meta property="og:url" content="https://shipatoms.com/tools">' +
         [
           "og:title",
           "og:description",
           "og:image",
-          "twitter:card",
           "twitter:title",
           "twitter:description",
           "twitter:image",
@@ -84,6 +121,19 @@ for (const adapter of [false, true]) {
       assert.match(run().stderr, /tools title: Tools/);
       emit("tools.html", validHtml.replace("Breadcrumb", "Custom"));
       assert.match(run().stderr, /shared Breadcrumb/);
+      for (const [addition, pattern] of [
+        ['<a href="/legacy">Old</a>', /redirect link/],
+        ['<a href="/missing">Lost</a>', /missing target/],
+        ['<a href="/api/context/example">File</a>', /missing nofollow/],
+        ['<a href="http://shipatoms.com/tools">Tools</a>', /noncanonical host/],
+        [
+          '<script type="application/ld+json">{"@type":"Product"}</script>',
+          /commercial schema/,
+        ],
+      ]) {
+        emit("tools.html", validHtml + addition);
+        assert.match(run().stderr, pattern);
+      }
       emit("tools.html", validHtml);
       const valid = run();
       assert.equal(valid.status, 0, valid.stderr);

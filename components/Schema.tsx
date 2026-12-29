@@ -1,4 +1,7 @@
-import { base, index } from "@/lib";
+import { pageDates } from "@/lib/pageDates";
+import { listing } from "@/lib/listings";
+import { pcbTools } from "@/lib/pcb";
+import { base, index, pageInfo } from "@/lib";
 export function Schema({
   path,
   objects = [],
@@ -12,7 +15,14 @@ export function Schema({
     "@id": base + "/#org",
     name: "ShipAtoms",
     url: base,
-    logo: base + "/brand/shipatoms-mark.svg?v=b1",
+    logo: {
+      "@type": "ImageObject",
+      url: base + "/brand/shipatoms-mark-512.png",
+      width: 512,
+      height: 512,
+    },
+    description:
+      "ShipAtoms publishes hardware build guides, firmware references and hands-on lessons for makers.",
     founder: {
       "@type": "Person",
       name: "Sameer Sontakey",
@@ -33,7 +43,11 @@ export function Schema({
       .filter((href) => href !== "/flash/apps")
       .map((prefix, i) => {
         const href =
-          prefix === "/newsletter/issues" ? "/newsletter/archive" : prefix;
+          prefix === "/discoveries"
+            ? "/collections/x-hardware-discoveries"
+            : prefix === "/newsletter/issues"
+              ? "/newsletter/archive"
+              : prefix;
         return {
           "@type": "ListItem",
           position: i + 1,
@@ -44,15 +58,143 @@ export function Schema({
         };
       }),
   };
+  const url = base + path;
+  const { description, openGraph } = pageInfo(path);
+  const name = index.get(path)!.name;
+  const id = url + "#page";
+  const dates = pageDates(path);
+  const input = objects as NodeData[];
+  const existing = input.find((o) => pageTypes.has(o["@type"]));
+  const entities = input
+    .filter((o) => o !== existing && o["@type"] !== "ItemList")
+    .map((o) => ({ ...o }));
+  const prior =
+    existing?.mainEntity ?? input.find((o) => o["@type"] === "ItemList");
+  const rows =
+    prior?.itemListElement ??
+    listing(path).map(({ href, name }) => ({
+      url: new URL(href, base).href,
+      name,
+    }));
+  if (rows.length) {
+    const itemListElement = rows
+      .slice(0, 24)
+      .map((row: NodeData, i: number) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: row.url,
+        name: row.name || index.get(new URL(row.url).pathname)?.name,
+      }));
+    entities.unshift({
+      "@type": "ItemList",
+      numberOfItems: itemListElement.length,
+      itemListElement,
+    });
+  }
+  if (
+    path.startsWith("/software/") &&
+    !entities.some((n) => n["@type"] === "SoftwareSourceCode")
+  ) {
+    const repo =
+      path === "/software/solidcraft"
+        ? "https://github.com/tangency-labs/solidcraft"
+        : pcbTools.find((t) => t.href === path)?.repoUrl;
+    entities.unshift({
+      "@type": repo ? "SoftwareSourceCode" : "CreativeWork",
+      codeRepository: repo || undefined,
+    });
+  }
+  if (
+    openGraph.type === "article" &&
+    !entities.some((n) => articleTypes.has(n["@type"]))
+  )
+    entities.unshift({ "@type": "TechArticle" });
+  for (const [i, node] of entities.entries()) {
+    node["@id"] ??= url + "#entity-" + (i + 1);
+    if (articleTypes.has(node["@type"])) {
+      if (!dates) throw Error("Missing editorial dates: " + path);
+      Object.assign(node, {
+        url,
+        mainEntityOfPage: { "@id": id },
+        headline: (node.headline || name).slice(0, 110),
+        description: node.description || description,
+        image: node.image || openGraph.images[0].url,
+        author: node.author || { "@id": org["@id"] },
+        publisher: { "@id": org["@id"] },
+        datePublished: dates.publishedTime,
+        dateModified: dates.modifiedTime,
+      });
+    }
+    if (
+      ["SoftwareSourceCode", "CreativeWork", "Dataset"].includes(node["@type"])
+    ) {
+      node.url ??= url;
+      node.name ||= name;
+      if (!node.description || node.description.length < 50)
+        node.description = description;
+    }
+  }
+  const primary = entities[0];
+  const page = {
+    ...existing,
+    "@type": rows.length
+      ? "CollectionPage"
+      : path.startsWith("/authors/")
+        ? "ProfilePage"
+        : path.startsWith("/products/")
+          ? "ItemPage"
+          : existing?.["@type"] === "AboutPage"
+            ? "AboutPage"
+            : "WebPage",
+    "@id": id,
+    url,
+    name,
+    description,
+    isPartOf: { "@id": site["@id"] },
+    inLanguage: "en-US",
+    mainEntity: primary ? { "@id": primary["@id"] } : undefined,
+  };
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [org, site, ...(parts.length ? [crumb] : []), ...objects],
-        }).replace(/</g, "\\u003c"),
+        __html: JSON.stringify(
+          {
+            "@context": "https://schema.org",
+            "@graph": [
+              org,
+              site,
+              ...(parts.length ? [crumb] : []),
+              page,
+              ...entities,
+            ],
+          },
+          omitEmpty,
+        ).replace(/</g, "\\u003c"),
       }}
     />
   );
+}
+
+// Route templates supply heterogeneous Schema.org extensions.
+type NodeData = Record<string, any>;
+const pageTypes = new Set([
+  "WebPage",
+  "ItemPage",
+  "CollectionPage",
+  "ProfilePage",
+  "AboutPage",
+  "SearchResultsPage",
+]);
+const articleTypes = new Set(["Article", "TechArticle", "BlogPosting"]);
+function omitEmpty(key: string, value: unknown) {
+  if (value == null || value === "" || (Array.isArray(value) && !value.length))
+    return undefined;
+  if (
+    key === "license" &&
+    typeof value === "string" &&
+    !/^https?:\/\//.test(value)
+  )
+    return undefined;
+  return value;
 }

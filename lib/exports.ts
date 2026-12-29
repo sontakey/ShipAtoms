@@ -1,3 +1,4 @@
+import { pageDates } from "./pageDates";
 import { pcbTools } from "./pcb";
 import { exhibits } from "./showcases";
 import {
@@ -30,7 +31,11 @@ export function xml(tag: string, child: string, paths: string[]) {
       ' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       paths
         .map(
-          (p) => "<" + child + "><loc>" + base + p + "</loc></" + child + ">",
+          (p) => {
+            const modified = child === "url" && pageDates(p)?.modifiedTime;
+            return "<" + child + "><loc>" + base + p + "</loc>" +
+              (modified ? "<lastmod>"+modified+"</lastmod>" : "") + "</" + child + ">";
+          },
         )
         .join("\n") +
       "\n</" +

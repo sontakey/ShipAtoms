@@ -4,7 +4,7 @@ import { Questions, Panel } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import ShareBar from "@/components/ShareBar";
 import Subscribe from "@/components/Subscribe";
-import { base, pageInfo } from "@/lib";
+import { base, index, pageInfo } from "@/lib";
 import Matrix from "./Matrix";
 const path = "/compare/ai-schematic-generators",
   title = "AI schematic generators compared";
@@ -46,7 +46,7 @@ export default function Page() {
         ]}
       />
       <Breadcrumb>Comparisons</Breadcrumb>
-      <PageHero detail art="featured-software" summary={metadata.description}>
+      <PageHero detail art="featured-software" summary={index.get("/compare/ai-schematic-generators")!.summary}>
         {title}
       </PageHero>
 

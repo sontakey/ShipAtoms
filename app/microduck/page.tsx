@@ -1,3 +1,4 @@
+import { pageInfo } from "@/lib";
 import { DemoStrip } from "@/components/DemoStrip";
 import { SectionNav } from "@/components/PageKit";
 import { Purchase } from "@/components/Purchase";
@@ -12,19 +13,23 @@ const url = "https://pollen-robotics.com/microduck/",
   repo = "https://github.com/pollen-robotics/microduck",
   hf = "https://huggingface.co/",
   space = hf + "spaces/pollen-robotics/microduck-";
+const info = pageInfo("/microduck");
 const title =
     "Microduck guide to joints, firmware and RL | ShipAtoms",
   description =
     "Explore Pollen Robotics’ articulated Microduck model, learn how its 50 Hz controller works and find MuJoCo tutorials, printable builds and community hacks.";
 export const metadata = {
+  ...info,
+  twitter: {...info.twitter, title, description, images:["/products/pollen-robotics-microduck.webp"]},
   title,
   description,
   alternates: { canonical: "/microduck" },
   openGraph: {
+    ...info.openGraph,
     title,
     description,
     url: "/microduck",
-    images: ["/products/pollen-robotics-microduck.webp"],
+    images: [{url:"/products/pollen-robotics-microduck.webp",alt:"Pollen Robotics Microduck"}],
   },
 };
 const faq = [
