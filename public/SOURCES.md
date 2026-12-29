@@ -8,3 +8,5 @@ board-2.png https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/_
 
 ShipAtoms created the brand mark, 3D studio models, dot-matrix illustrations and diagrams for this build. Illustrations show concepts and are not dimensioned part drawings.
 Switzer by Indian Type Foundry via Fontshare (https://www.fontshare.com/fonts/switzer), IBM Plex Mono via Fontsource.
+
+- hero-bits.webp is the transparent opening frame of lib/heroBricks.ts at zero seconds, captured from the production canvas at 900 CSS pixels square and 1.65 pixel ratio. Both themes supply the backdrop separately.

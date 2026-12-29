@@ -8,23 +8,36 @@ export default function Construction() {
   const [{ index, phase }, show] = useState<{
     index: number;
     phase: keyof typeof phases;
-  }>({ index: 0, phase: "hold" });
+  }>({ index: 0, phase: "bits" });
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
-    import("@/lib/heroBricks")
-      .then(({ mount }) => {
-        if (!signal.aborted)
-          return mount(host.current!, signal, (index, phase) => {
-            setReady(true);
-            show({ index, phase });
-          });
-      })
-      .catch(() => {
-        if (!signal.aborted) setReady(false);
-      });
-    return () => controller.abort();
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let controller: AbortController | undefined;
+    function sync() {
+      controller?.abort();
+      setReady(false);
+      show({ index: 0, phase: "bits" });
+      if (motion.matches) return;
+      controller = new AbortController();
+      const { signal } = controller;
+      import("@/lib/heroBricks")
+        .then(({ mount }) => {
+          if (!signal.aborted)
+            return mount(host.current!, signal, (index, phase) => {
+              setReady(true);
+              show({ index, phase });
+            });
+        })
+        .catch(() => {
+          if (!signal.aborted) setReady(false);
+        });
+    }
+    sync();
+    motion.addEventListener("change", sync);
+    return () => {
+      motion.removeEventListener("change", sync);
+      controller?.abort();
+    };
   }, []);
   const [slug, name, thought] = devices[index];
   return (
@@ -36,16 +49,10 @@ export default function Construction() {
     >
       <div className="stage" ref={host} aria-hidden="true">
         <div className="glassDisc" />
-        {!ready && (
-          <img
-            className="buildFallback"
-            src={"/products/" + slug + ".webp"}
-            alt=""
-          />
-        )}
+        <img className="buildFallback" src="/hero-bits.webp" fetchPriority="high" alt="" />
       </div>
       <div className="buildLabel">
-        <span>{ready ? phases[phase] : "Official hardware reference"}</span>
+        <span>{phases[phase]}</span>
         <a
           href={
             slug === "pollen-robotics-microduck"

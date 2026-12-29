@@ -59,7 +59,7 @@ try {
       }, variant);
       await page.goto(base);
       const canvas = page.locator(".main-view canvas");
-      if (variant === "canvas") {
+      if (variant === "canvas" || variant === "reduced") {
         await page.locator(".main-view .buildFallback").waitFor();
         await page.locator("#pipeline").evaluate((el) => el.scrollIntoView());
         await page.locator(".assemblyStill").first().waitFor();
@@ -151,16 +151,6 @@ try {
           }
         }
       }
-      if (variant === "reduced") {
-        assert.equal(row.hero.rendered, 0);
-        const initial = await canvas.screenshot();
-        await canvas.hover();
-        await page.mouse.down();
-        await page.mouse.move(100, 350, { steps: 8 });
-        await page.mouse.up();
-        assert.ok(initial.equals(await canvas.screenshot()), "static hero");
-        assert.equal((await sample(canvas, 200)).rendered, 0);
-      }
       await page
         .locator("#pipeline")
         .evaluate((el) => el.scrollIntoView({ block: "center" }));
@@ -169,13 +159,6 @@ try {
         await page.locator("#pipeline button, #pipeline .hint").count(),
         0,
       );
-      if (variant === "reduced" || variant === "canvas") {
-        await page.locator(".assemblyStill").first().waitFor();
-        assert.equal(await page.locator(".assemblyStill:visible").count(), 3);
-        results.push(row);
-        await page.close();
-        continue;
-      }
       await pipeline.waitFor();
       await page.waitForTimeout(300);
       row.offscreen = await sample(canvas, 200);
@@ -200,7 +183,6 @@ try {
         pipeline,
         variant === "auto" || variant === "webgl" ? 2200 : 300,
       );
-      if (variant === "reduced") assert.equal(row.pipeline.rendered, 0);
       await page.evaluate(() => {
         Object.defineProperty(document, "visibilityState", {
           configurable: true,

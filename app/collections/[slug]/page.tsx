@@ -1,8 +1,6 @@
 import { faqSchema } from "@/components/BuildReference";
 import { StackChan, stackQuestions } from "../StackChan";
-import { DemoStrip } from "@/components/DemoStrip";
 import { CollectionHighlights } from "@/components/CollectionHighlights";
-import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { directory, licenses, overview } from "@/lib/voiceDirectory";
 import artwork from "../collection-art.module.css";
 import { collectionArt } from "../art";
@@ -52,10 +50,7 @@ export default async function Collection({ params }: Props) {
         {slug === "ai-smart-home" ? <>AI Home Automation &amp; Local <span className={artwork.keep}>Smart-Home</span> Hardware</> :
           slug === "ai-drones-rovers" ? <><span className={artwork.keep}>Open-Source</span> AI Drones &amp; Autonomous Rovers</> : h.name}
       </PageHero>
-      <CollectionHighlights>
-        <CategoryTrendingStrip group={slug} />
-        <DemoStrip category={slug} />
-      </CollectionHighlights>
+      <CollectionHighlights group={slug} category={slug} />
       <AiCategoryCollection current={slug} firstBuild={category.firstBuild} steps={category.steps} rows={aiProjects[category.slug].map((row) => ({ ...row, repoLabel: projectLabel(row.repo) }))} related={category.related} />
     </div>
   </>;
@@ -64,10 +59,7 @@ export default async function Collection({ params }: Props) {
     <Schema path={"/collections/" + slug} />
     <Explorer trends={
       <>
-        <CollectionHighlights>
-          <CategoryTrendingStrip group={slug} />
-          <DemoStrip category={slug} />
-        </CollectionHighlights>
+        <CollectionHighlights group={slug} category={slug} />
       </>
     } items={rows} labels={labels} collection={h} />
     <details className="wrap unified">
@@ -98,10 +90,7 @@ export default async function Collection({ params }: Props) {
         >
           {slug === "stackchan" ? "StackChan projects for M5Stack" : h.name}
         </PageHero>
-        <CollectionHighlights>
-          <CategoryTrendingStrip group={slug} />
-          <DemoStrip category={slug} />
-        </CollectionHighlights>
+        <CollectionHighlights group={slug} category={slug} />
         {slug === "voice-assistants" ? (
           <>
             <Voice licenses={licenses} initial={directory.slice(0, 18)} overview={overview} total={directory.length} />

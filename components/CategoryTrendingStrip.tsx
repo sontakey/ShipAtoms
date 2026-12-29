@@ -136,6 +136,10 @@ export function CategoryChangelog({
   );
 }
 
+export function pickCount(group: string) {
+  return categories[group]?.picks.length ?? 0;
+}
+
 export function CategoryTrendingStrip({
   group,
   expanded = false,

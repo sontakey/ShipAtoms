@@ -1,7 +1,6 @@
 import { ShareKit } from "@/components/ShareKit";
 import { DemoStrip } from "@/components/DemoStrip";
 import { CollectionHighlights } from "@/components/CollectionHighlights";
-import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { ReadingLayout, ReadingLinks, KeyFacts } from "./ReadingKit";
 import { learningLinks } from "@/lib/reading";
@@ -49,17 +48,18 @@ import { Schema } from "./Schema";
 import Subscribe from "./Subscribe";
 export function CollectionPage({ path, children }: { path: string; children: React.ReactNode }) {
   const directory = path.split("/")[1] === "directory";
+  const category = path === "/directory/board" ? "pcb-tools" : path.split("/").pop()!;
+  const group = path === "/directory" ? "all"
+    : path === "/esp32-projects" ? "esp32-projects"
+    : path === "/directory/body" ? "cad"
+    : path === "/directory/board" ? "pcb-tools"
+    : /^\/(directory|esp32-projects)\//.test(path) ? path.split("/")[2] : "";
   return (
     <div className={directory ? "wrap blockpad directory-grid" : "wrap blockpad"}>
       {directory && <Library path={path} />}
       <div className="collection">
         <Intro path={path} />
-        <CollectionHighlights>
-          {path==="/directory" && <CategoryTrendingStrip group="all" />}
-          {path==="/esp32-projects" && <CategoryTrendingStrip group="esp32-projects" />}
-          {(path.startsWith("/directory/") || path.startsWith("/esp32-projects/")) && <CategoryTrendingStrip group={path === "/directory/body" ? "cad" : path === "/directory/board" ? "pcb-tools" : path.split("/")[2]} />}
-          <DemoStrip category={path === "/directory/board" ? "pcb-tools" : path.split("/").pop()} />
-        </CollectionHighlights>
+        <CollectionHighlights group={group} category={category} />
         {children}
       </div>
     </div>

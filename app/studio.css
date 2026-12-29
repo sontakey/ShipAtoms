@@ -972,12 +972,36 @@ main .main-view.viewer:before,
 .main-view .stage:before {
   display: none;
 }
+/* Match the orthographic camera in heroBricks, including its mobile lift. */
+.main-view .stage {
+  container-type: size;
+  overflow: hidden;
+}
 .buildFallback {
   position: absolute;
-  inset: 15% 10%;
-  width: 80%;
-  height: 70%;
-  object-fit: contain;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw, 111cqh);
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+@container (width < 770px) {
+  .buildFallback {
+    width: min(100cqw, 94.872cqh);
+    transform: translate(-50%, -41.712%);
+  }
+}
+.main-view canvas,
+.main-view[data-ready="true"] .buildFallback {
+  opacity: 0;
+}
+.main-view[data-ready="true"] canvas {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .main-view[data-ready="true"] :is(canvas, .buildFallback) {
+    transition: opacity 140ms ease-out;
+  }
 }
 .buildLabel {
   position: absolute;

@@ -1,15 +1,18 @@
-"use client";
+import { CategoryTrendingStrip, pickCount } from "./CategoryTrendingStrip";
+import { DemoStrip, demoCount } from "./DemoStrip";
+import { HighlightsDisclosure } from "./HighlightsDisclosure";
 
-import { useState, type ReactNode } from "react";
-
-export function CollectionHighlights({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
+export function CollectionHighlights({ group, category }: {
+  group: string;
+  category?: string;
+}) {
+  const picks = pickCount(group);
+  const demos = category ? demoCount(category) : 0;
+  if (!picks && !demos) return null;
   return (
-    <div className="collection-highlights">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        Collection highlights
-      </button>
-      {children}
-    </div>
+    <HighlightsDisclosure picks={picks} demos={demos}>
+      {group && <CategoryTrendingStrip group={group} />}
+      {category && <DemoStrip category={category} />}
+    </HighlightsDisclosure>
   );
 }

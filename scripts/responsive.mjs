@@ -69,7 +69,7 @@ async function run(theme) {
     await page.goto(base + route);
     await page.evaluate(() => document.fonts.ready);
     if (name === "home")
-      await page.waitForSelector(".main-view canvas[data-draws]");
+      await page.waitForSelector(".main-view .buildFallback");
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
       if (name === "tool")
