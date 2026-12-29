@@ -22,7 +22,7 @@ export function DailyLinks({ path }: { path: string }) {
               href={"/trends/daily/" + date + "#pick-" + (k + 1)}
               key={date + k}
             >
-              {i.name} · {readableDay(date)}
+              {i.name} · {readableDay(date, "short")}
             </a>,
           ]
         : [],
@@ -31,7 +31,7 @@ export function DailyLinks({ path }: { path: string }) {
   return appearances.length ? (
     <section>
       <h2>Featured in Daily five</h2>
-      <SectionNav label="Daily five editions">
+      <SectionNav label="Daily five editions" wrap>
         {appearances.slice(0, 5)}
         <a href="/trends/daily">All editions</a>
       </SectionNav>

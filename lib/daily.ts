@@ -1,6 +1,6 @@
-export const readableDay = (date: string) =>
+export const readableDay = (date: string, month: "long" | "short" = "long") =>
   new Date(date + "T12:00:00Z").toLocaleDateString("en-US", {
-    month: "long",
+    month,
     day: "numeric",
     year: "numeric",
     timeZone: "America/Chicago",

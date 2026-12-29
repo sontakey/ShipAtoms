@@ -193,6 +193,7 @@ export function ProductPage({ p }: { p: Product }) {
     src = p.image.path,
     im = p.image,
     platform = platforms.find((x) => x.slug === p.platformSlug);
+  const starterProjects = p.relatedProjects.slice(0, 3);
   const photoCredit = (
     <span>
       <a href={im.sourceUrl}>{im.author}</a> ·{" "}
@@ -292,10 +293,9 @@ export function ProductPage({ p }: { p: Product }) {
       >
         {exhibit && (
           <>
-            <p>{p.wireless}</p>
             <h2>Why hackers love it</h2>
             <p>{exhibit.story}</p>
-            <SectionNav label="Related resources">
+            <SectionNav label="Related resources" wrap>
               <a href="/showcase">Hardware studio</a>
               <a href={"/catalog?q=" + encodeURIComponent(exhibit.name)}>
                 Search catalog
@@ -320,9 +320,8 @@ export function ProductPage({ p }: { p: Product }) {
         {exhibit && (
           <div className="sa-starters">
             <h2>Starter builds</h2>
-            <SectionNav label="Related resources">
-              {p.relatedProjects
-                .slice(0, 3)
+            <SectionNav label="Starter builds" wrap>
+              {starterProjects
                 .map((slug) => projects.find((r) => r.slug === slug))
                 .map(
                   (r) =>
@@ -335,6 +334,9 @@ export function ProductPage({ p }: { p: Product }) {
               {p.compatibleSoftware
                 .slice(0, 2)
                 .map((slug) => software.find((r) => r.slug === slug))
+                .filter(
+                  (r) => !r?.projectSlug || !starterProjects.includes(r.projectSlug),
+                )
                 .map(
                   (r) =>
                     r && (

@@ -368,6 +368,17 @@ main .section-nav.section-nav {
   padding: 0;
   gap: 4px;
 }
+/* Short groups can show every link without scroll controls. */
+main .section-nav.section-nav[data-wrap] {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+main .section-nav.section-nav[data-wrap] > a {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .section-nav > div {
   display: flex;
   gap: 6px;

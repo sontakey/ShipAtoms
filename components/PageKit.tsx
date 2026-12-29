@@ -90,7 +90,17 @@ export function PageHero({
   );
 }
 
-export function SectionNav({ label, children }: Content & { label: string }) {
+export function SectionNav({
+  label,
+  children,
+  wrap,
+}: Content & { label: string; wrap?: boolean }) {
+  if (wrap)
+    return (
+      <nav className="section-nav" aria-label={label} data-wrap="">
+        {children}
+      </nav>
+    );
   return <SectionRail label={label}>{children}</SectionRail>;
 }
 

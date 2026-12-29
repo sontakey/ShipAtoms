@@ -11,7 +11,7 @@ const browser = await chromium.launch({
   args: ["--disable-background-networking"],
 });
 try {
-  for (const width of [390, 1440]) {
+  for (const width of [320, 390, 1440]) {
     const page = await browser.newPage({
       baseURL,
       viewport: { width, height: 920 },
@@ -106,6 +106,28 @@ try {
       ]),
     )) {
       await page.goto(link);
+      const editions = page.getByRole("navigation", {
+        name: "Daily five editions",
+      });
+      await editions.getByRole("link", { name: "All editions" }).waitFor();
+      assert(
+        await editions.evaluate((nav) => {
+          const bounds = nav.getBoundingClientRect();
+          return [...nav.querySelectorAll("a")].every((link) => {
+            const rect = link.getBoundingClientRect();
+            return (
+              rect.left >= Math.max(0, bounds.left) &&
+              rect.right <= Math.min(innerWidth, bounds.right) &&
+              rect.top >= bounds.top &&
+              rect.bottom <= bounds.bottom &&
+              rect.height >= 44 &&
+              link.scrollWidth <= link.clientWidth &&
+              link.scrollHeight <= link.clientHeight
+            );
+          });
+        }),
+        link + " clipped edition link at " + width,
+      );
       assert(
         await page.locator('main a[href^="' + path + '#pick-"]').count(),
         link,

@@ -35,7 +35,7 @@ Keep data loading, metadata, structured data and URL state in the route or domai
 
 ## Shared browsing controls
 
-Use `SectionNav` from `components/PageKit.tsx` for sibling collections and jump links. Its `SectionRail` keeps real links in the HTML, supports horizontal scrolling and adds previous and next buttons when needed. Use `CollectionNav` for the catalog and collections. It puts All and useful siblings first, then the current collection. Set `aria-current="page"` on the current link.
+Use `SectionNav` from `components/PageKit.tsx` for sibling collections and jump links. Its `SectionRail` keeps real links in the HTML, supports horizontal scrolling and adds previous and next buttons when needed. For small groups such as Daily five editions and starter builds, use `<SectionNav wrap>` to keep each link fully visible without arrows. Use `CollectionNav` for the catalog and collections. It puts All and useful siblings first, then the current collection. Set `aria-current="page"` on the current link.
 
 Use `FilterBar` from `components/Filters.tsx` for directories. Pass a descriptive label, the total matching count before pagination, an optional plural noun and a reset handler. Pass a controlled `SearchField` from PageKit as the search slot with term and clearSearch. Use a short Search placeholder and a specific accessible label. Pass a `FilterSelect` as the sort slot. Supply each facet as a direct `FilterSelect` child with a unique label, value, options and onSelect. A placeholder sets the empty value as the default. Without a placeholder the first option is the default. Pass counts keyed by option value using `facetCounts` on rows matching every other facet and the query.
 
