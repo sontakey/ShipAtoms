@@ -59,10 +59,13 @@ main .page-hero > div > p {
     background-position: right bottom;
     background-size: cover;
     width: 136px;
-    height: 105px;
+    /* End the artwork above the summary, even with a single-line title. */
+    height: 72px;
     top: 0;
     opacity: .95;
-    mask-image: linear-gradient(225deg, black 30%, transparent 78%);
+    mask-image: linear-gradient(225deg, black 30%, transparent 78%),
+      linear-gradient(black 72%, transparent);
+    mask-composite: intersect;
   }
   main .page-hero {
     padding: 20px;
@@ -397,6 +400,16 @@ main .detail-lead .lead-media[data-shape="logo"] img {
   border-radius: 22%;
   background: #f4f8f5;
   box-shadow: 0 0 0 5px #ffffff26, var(--shadow-lift);
+}
+.full-image-label { display: none; }
+@media (max-width: 760px) {
+  .full-image-label {
+    display: block;
+    margin-top: var(--space-2);
+    font: 500 var(--type-caption)/1.5 var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 main .detail-lead .lead-media figcaption {
   font: 400 var(--type-caption)/1.45 var(--sans);

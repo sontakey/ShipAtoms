@@ -46,6 +46,9 @@ export async function Photo({
     <figure className="lead-media" data-shape={shape}>
       <a href={src} aria-label={"Open full image · " + alt}>
         {photo}
+        {shape === "landscape" && width >= 2 * height && (
+          <span className="full-image-label">Open full image</span>
+        )}
       </a>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>

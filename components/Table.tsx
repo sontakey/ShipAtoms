@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+const mobileLabels = new Map([["What the model receives", "Input"]]);
+
 export function Table({
   headers,
   rows,
@@ -53,7 +55,7 @@ export function Table({
                         <div className="reference-pair">
                           {stackOnMobile && (
                             <span className="cell-label" aria-hidden="true">
-                              {renderCell(headers[j])}
+                              {renderCell(mobileLabels.get(headers[j]) ?? headers[j])}
                             </span>
                           )}
                           <span>
