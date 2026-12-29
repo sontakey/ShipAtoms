@@ -1,3 +1,4 @@
+import { buildIndex, highlights, search } from "../lib/searchPalette";
 import { distinctCardLabels } from "../lib/ai-categories";
 import { cardMedia } from "../lib/cardMedia";
 import trends from "../data/trends.json";
@@ -342,4 +343,21 @@ test("search recovery ranks indexed destinations and keeps fallback collections"
   }
   assert.equal(recovery("zzzzzzz", rows).pages.length, 0);
   assert.equal(recovery("zzzzzzz", rows).collections.length, 2);
+});
+
+test("palette ranks titles ahead of summaries and tolerates one typo", () => {
+  const rows = buildIndex([
+    ["Notes", "/notes", "static", "StackChan ESP32"],
+    ["StackChan collection", "/collections/stackchan", "collections", ""],
+    ["M5Stack / StackChan", "/products/m5stack-stackchan", "products", ""],
+    ["ESP32-S3", "/collections/esp32-s3", "collections", ""],
+  ]);
+  for (const q of ["stackchan", "stakchan", "StackCh"]) {
+    const groups = search(rows, q);
+    assert.equal(groups[0].name, "Collections");
+    assert.equal(groups[1].name, "Boards and devices");
+  }
+  assert.equal(search(rows, "esp23")[0].hits[0].entry.title, "ESP32-S3");
+  assert.deepEqual(search(rows, "zzqxjv"), []);
+  assert.deepEqual(highlights("StackChan", "stakchan").at(1), ["", "StackChan", ""]);
 });

@@ -2,7 +2,7 @@
 import { HardwareThumb } from "@/components/ShellKit";
 import { collectionMedia } from "@/lib/collectionMedia";
 import { useState, useEffect, useRef } from "react";
-import { Command, openSearch } from "./Command";
+import { Command, openSearch, searchIntent } from "./Command";
 const examples: Record<string, string> = {
   microduck: collectionMedia.microduck,
   "collections/open-wearables": collectionMedia["open-wearables"],
@@ -137,7 +137,20 @@ export default function Navigation() {
         set("");
         toggle(false);
       }
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      const target = e.target;
+      if (
+        e.defaultPrevented ||
+        e.isComposing ||
+        e.repeat ||
+        document.querySelector("dialog[open]") ||
+        (target instanceof HTMLElement &&
+          (target.isContentEditable || target.matches("input,textarea,select")))
+      )
+        return;
+      if (
+        ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") ||
+        (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey)
+      ) {
         e.preventDefault();
         set("");
         toggle(false);
@@ -159,10 +172,13 @@ export default function Navigation() {
   }, []);
   return (
     <header ref={el}>
-      <a className="skip-content" href="#main-content">Skip to content</a>
+      <a className="skip-content" href="#main-content">
+        Skip to content
+      </a>
       <div className="wrap row">
         <Brand />
-        <nav aria-label="Main"
+        <nav
+          aria-label="Main"
           className={mobile ? "expanded" : ""}
           onKeyDown={(event) => {
             if (event.key !== "Escape") return;
@@ -217,6 +233,7 @@ export default function Navigation() {
         <div className="row gap-3">
           <a
             className="search"
+            {...searchIntent}
             onClick={(e) => {
               e.preventDefault();
               toggle(false);
