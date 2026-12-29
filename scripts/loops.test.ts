@@ -107,6 +107,7 @@ test("MCP logs retain technical search terms only and aggregate across log strea
     "Pat Smith pat@private.co https://user:pass@example.org/x?token=test 192.168.1.2 5556667777 sk-secret ghp_xxyy Bearer abcdefg ESP32-S3 BME280";
   assert.equal(cleanQuery({ query }), "esp32-s3 bme280");
   assert.ok(cleanQuery({ query: "arduino ".repeat(24) }).length <= 80);
+  assert.equal(cleanQuery({ slug: "stm32h7-kicad" }), "stm32h7 kicad");
   const hit = callLog("search_projects", 3, { query }),
     miss = callLog("search_hardware", 0, { query });
   assert.deepEqual(Object.keys(hit), ["event", "tool", "count", "empty"]);

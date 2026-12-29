@@ -8,10 +8,10 @@ From a CLI checkout linked to the production ShipAtoms project, run the followin
 
 ```sh
 set -o pipefail
-vercel logs --environment production --since 168h --query 'shipatoms.mcp' --limit 10000 --json | node scripts/mcp-stats.mjs
+vercel logs --project prj_mVu549bLaI2weI2F6m2hG80tB8kX --scope team_nZ98TMx5s8pjLaFvpyIaux0r --environment production --since 24h --query 'shipatoms.mcp' --limit 10000 --json | node scripts/mcp-stats.mjs
 ```
 
-For an existing JSON Lines export covering the desired interval, run `node scripts/mcp-stats.mjs < mcp-week.jsonl`. The reducer accepts bare events, request logs with nested messages and individual log envelopes. It prints totals, counts by tool, the fraction of valid calls with zero matches and the 25 most frequent retained misses. Counts cover only the supplied records. Check retention and result limits. If a week exceeds either, collect shorter non-overlapping intervals before they expire. Pipe the exports directly to the reducer and keep only the aggregate. Avoid saving raw Vercel request metadata.
+For an existing JSON Lines export covering the desired interval, run `node scripts/mcp-stats.mjs < mcp-week.jsonl`. The reducer accepts bare events, request logs with nested messages and individual log envelopes. It prints totals, counts by tool, the fraction of valid calls with zero matches and the 25 most frequent retained misses. Vercel keeps about one day of these logs on the current plan, so collect a summary every day and add the daily totals for a weekly view. Counts cover only the supplied records. Check retention and result limits. If a week exceeds either, collect shorter non-overlapping intervals before they expire. Pipe the exports directly to the reducer and keep only the aggregate. Avoid saving raw Vercel request metadata.
 
 Each record has a canonical `sourceUrl`, `sourceDate` and tracked `citationUrl`. Markdown includes the same information. The date comes from the guide review, verified software record, hardware check, catalog update or trends snapshot. Partial packs remain unverified. Look for `ref=mcp` in GA4 page locations.
 
