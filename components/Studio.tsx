@@ -1,4 +1,5 @@
 "use client";
+import { thumbnailProps } from "@/lib/thumbnails";
 import { Breadcrumb } from "@/components/PageKit";
 import { useState, useRef } from "react";
 import { exhibits } from "@/lib/showcases";
@@ -7,7 +8,13 @@ import { hardwareModel } from "@/lib/hardwareModels";
 import HardwareModelViewer from "./HardwareModelViewer";
 import "./studio.css";
 
-export default function Studio({ product, photoCredit }: { product?: number; photoCredit?: React.ReactNode }) {
+export default function Studio({
+  product,
+  photoCredit,
+}: {
+  product?: number;
+  photoCredit?: React.ReactNode;
+}) {
   const [index, choose] = useState(product ?? 0),
     [zoom, setZoom] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -19,10 +26,12 @@ export default function Studio({ product, photoCredit }: { product?: number; pho
       <div className="sa-toolbar">
         <strong>Official photo and 3D reference</strong>
       </div>
-      <HardwareModelViewer key={item.slug} slug={item.slug} photoCredit={photoCredit} />
-      <div className="sa-help">
-        Drag or use arrow keys to rotate
-      </div>
+      <HardwareModelViewer
+        key={item.slug}
+        slug={item.slug}
+        photoCredit={photoCredit}
+      />
+      <div className="sa-help">Drag or use arrow keys to rotate</div>
     </div>
   ) : (
     <div ref={stageRef} className="sa-studio">
@@ -42,6 +51,11 @@ export default function Studio({ product, photoCredit }: { product?: number; pho
         ) : (
           <img
             src={"/products/" + item.slug + ".webp"}
+            {...thumbnailProps(
+              "/products/" + item.slug + ".webp",
+              "(max-width: 760px) 90vw, 620px",
+            )}
+            fetchPriority="high"
             alt={item.name}
             draggable={false}
             style={{ transform: zoom ? "scale(1.85)" : "scale(.91)" }}
@@ -69,7 +83,10 @@ export default function Studio({ product, photoCredit }: { product?: number; pho
             <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator">
               Pollen Robotics
             </a>{" "}
-            · <a href="/models/microduck/ATTRIBUTION.txt">Apache-2.0 · Sources and licenses</a>
+            ·{" "}
+            <a href="/models/microduck/ATTRIBUTION.txt">
+              Apache-2.0 · Sources and licenses
+            </a>
           </>
         ) : zoom ? (
           "Move across the image or tap a detail to inspect"

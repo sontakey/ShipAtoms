@@ -1,5 +1,6 @@
-import {GuideLinks} from "@/components/Programmatic";
-import {guides} from "@/lib/programmatic";
+import { ReadingLayout } from "@/components/ReadingKit";
+import { GuideLinks } from "@/components/Programmatic";
+import { guides } from "@/lib/programmatic";
 import hub from "@/data/flash-hub.json";
 import { flashBoards, type Board } from "@/lib/flash-boards";
 import { methods, appPath, projects, vendors } from "@/lib/flash";
@@ -15,23 +16,66 @@ import "./flash.css";
 import { BuildReference, faqSchema } from "@/components/BuildReference";
 
 const questions = [
-  ["How do I flash an ESP32 online?", "Connect the board with a USB data cable. In desktop Chrome or Edge, choose a direct install for the exact board, select its serial port and follow the prompts. Back up settings first, since writing firmware can erase them."],
-  ["Can an ESP32 be flashed wirelessly?", "Yes, if the running firmware already supports over-the-air (OTA) updates and the flash layout has room for the new app. A blank board needs an initial installation, usually over USB."],
-  ["How do I flash an ESP32 over Wi-Fi?", "Use the update procedure for the firmware already on the board. If it offers a web updater, open the device address and supply the matching OTA image. A merged USB image can include a bootloader and partition table, so do not use it as an app update."],
+  [
+    "How do I flash an ESP32 online?",
+    "Connect the board with a USB data cable. In desktop Chrome or Edge, choose a direct install for the exact board, select its serial port and follow the prompts. Back up settings first, since writing firmware can erase them.",
+  ],
+  [
+    "Can an ESP32 be flashed wirelessly?",
+    "Yes, if the running firmware already supports over-the-air (OTA) updates and the flash layout has room for the new app. A blank board needs an initial installation, usually over USB.",
+  ],
+  [
+    "How do I flash an ESP32 over Wi-Fi?",
+    "Use the update procedure for the firmware already on the board. If it offers a web updater, open the device address and supply the matching OTA image. A merged USB image can include a bootloader and partition table, so do not use it as an app update.",
+  ],
 ] as const;
 
 function FirmwareComparison() {
-  const rows = ["desk", "quota", "watch", "uiflow", "proxy", "stack", "radio"].map(key => {
+  const rows = [
+    "desk",
+    "quota",
+    "watch",
+    "uiflow",
+    "proxy",
+    "stack",
+    "radio",
+  ].map((key) => {
     const project = projects[key];
-    const entries = hub.entries.filter(e => e.project === key);
-    const boards = flashBoards.filter(b => entries.some(e => e.board === b.slug));
-    return [project.name, boards.map(b => b.name).join(", "),
-      [...new Set(entries.map(e => methods[e.mode]))].join(", "), project.license, appPath(project)];
+    const entries = hub.entries.filter((e) => e.project === key);
+    const boards = flashBoards.filter((b) =>
+      entries.some((e) => e.board === b.slug),
+    );
+    return [
+      project.name,
+      boards.map((b) => b.name).join(", "),
+      [...new Set(entries.map((e) => methods[e.mode]))].join(", "),
+      project.license,
+      appPath(project),
+    ];
   });
   return (
-    <BuildReference title="Compare ESP32 firmware" headers={["Firmware and guide", "Supported boards in this hub", "Install method", "License"]}
-      rows={rows} items={questions}>
-      <p>Check Espressif’s <a href="https://github.com/espressif/esptool-js">browser flashing instructions</a> and <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">OTA partition guide</a> before switching update methods.</p>
+    <BuildReference
+      title="Compare ESP32 firmware"
+      headers={[
+        "Firmware and guide",
+        "Supported boards in this hub",
+        "Install method",
+        "License",
+      ]}
+      rows={rows}
+      items={questions}
+    >
+      <p>
+        Check Espressif’s{" "}
+        <a href="https://github.com/espressif/esptool-js">
+          browser flashing instructions
+        </a>{" "}
+        and{" "}
+        <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">
+          OTA partition guide
+        </a>{" "}
+        before switching update methods.
+      </p>
     </BuildReference>
   );
 }
@@ -103,6 +147,13 @@ export function Directory({ board }: { board?: Board }) {
           {info.name}
         </Breadcrumb>
         <PageHero
+          detail={!!board}
+          image={board?.image}
+          caption={
+            board && (
+              <a href={board.source}>Hardware reference · Image source</a>
+            )
+          }
           art="featured-software"
           summary={board ? board.note : info.summary}
           details={
@@ -132,154 +183,176 @@ export function Directory({ board }: { board?: Board }) {
             <a href="#featured-boards">Featured boards</a>
           )}
           <a href="/chips">Projects by chip</a>
-          {board ? guides.some(g=>g.slug===board.slug)&&<a href={"/how-to-flash/"+board.slug}>How to flash {board.name}</a> : <a href="#board-guides">Per-board guides</a>}
+          {board ? (
+            guides.some((g) => g.slug === board.slug) && (
+              <a href={"/how-to-flash/" + board.slug}>
+                How to flash {board.name}
+              </a>
+            )
+          ) : (
+            <a href="#board-guides">Per-board guides</a>
+          )}
           <a href="#guide">Flashing guide</a>
           {!board && <a href="#boards">All boards</a>}
           <a href={board ? "/flash#submit" : "#submit"}>Submit firmware</a>
           <a href="/build-packs">Build packs</a>
         </SectionNav>
       </div>
-      {board && (
-        <div className="board-reference">
-          <a href={board.source}>
-            <img src={board.image} alt={board.name} />
-            <small>Hardware reference · Image source</small>
-          </a>
-          <div>
-            <SectionHeading>
-              {board.brand} / {board.chip}
-            </SectionHeading>
-            <p>
-              Check the model on your PCB. USB detection confirms the chip, but
-              boards with the same chip can use different pins.
-            </p>
-            {board.vendor === "m5stack" && (
-              <ActionLink href="https://docs.m5stack.com/en/download">
-                M5Burner at M5Stack
-              </ActionLink>
-            )}
-            {board.vendor === "waveshare" && (
-              <ActionLink
-                href={"https://hub.waveshare.com/devices/" + board.name}
-              >
-                Factory firmware at WaveHub
-              </ActionLink>
-            )}
-            <Purchase
-              flashHub
-              boards={[{ ...board, slug: board.product ?? board.slug }]}
-            />
+      <ReadingLayout
+        items={
+          board
+            ? [
+                ["hardware", "Hardware"],
+                ["installers", "Firmware"],
+                ["guide", "Flashing guide"],
+              ]
+            : []
+        }
+      >
+        {board && (
+          <div id="hardware">
+            <div>
+              <SectionHeading>
+                {board.brand} / {board.chip}
+              </SectionHeading>
+              <p>
+                Check the model on your PCB. USB detection confirms the chip,
+                but boards with the same chip can use different pins.
+              </p>
+              {board.vendor === "m5stack" && (
+                <ActionLink href="https://docs.m5stack.com/en/download">
+                  M5Burner at M5Stack
+                </ActionLink>
+              )}
+              {board.vendor === "waveshare" && (
+                <ActionLink
+                  href={"https://hub.waveshare.com/devices/" + board.name}
+                >
+                  Factory firmware at WaveHub
+                </ActionLink>
+              )}
+            </div>
           </div>
-        </div>
-      )}
-      {!board && (
-        <div id="featured-boards">
-          <SectionNav label="Featured boards">
-            {[
-              "m5stack-cardputer",
-              "waveshare-amoled-175",
-              "xiao-esp32s3",
-              "t-deck",
-              "m5stack-tab5",
-              "waveshare-lcd-7",
-            ].map((slug) => {
-              const b = flashBoards.find((item) => item.slug === slug)!;
-              return (
-                <a key={slug} href={"/flash/" + slug}>
-                  <HardwareThumb src={b.image} wide />
-                  {b.name
-                    .replace("ESP32-S3-Touch-", "")
-                    .replace(" IoT Development Kit", "")}
-                </a>
-              );
-            })}
-          </SectionNav>
-        </div>
-      )}
-      <Flash boards={board ? [board] : flashBoards} />
-      <section id="guide">
-        <SectionHeading>Flashing guide</SectionHeading>
-        <div className="flash-guide">
-          <Panel title="01 / Back up">
-            <p>
-              Save settings and a recovery image first. Read the revision on the
-              PCB. Only use unprotected development boards without secure boot
-              or flash encryption.
-            </p>
-          </Panel>
-          <Panel title="02 / Connect">
-            <p>
-              Use a USB-C data cable or the board’s data connector. Charge-only
-              cables cannot carry serial traffic. Close other serial monitors.
-            </p>
-          </Panel>
-          <Panel title="03 / Pair">
-            <p>
-              In desktop Chrome, Edge or Brave, choose Connect board and allow
-              the new serial port. If it stalls, hold BOOT, tap RESET, release
-              BOOT and retry at 115200.
-            </p>
-          </Panel>
-          <Panel title="04 / Write">
-            <p>
-              Check chip, capacity and offsets. Confirm the write and keep USB
-              connected through verification. A full image can replace settings.
-              Press RESET to boot.
-            </p>
-          </Panel>
-        </div>
-      </section>
-      {!board && (
-        <section id="boards">
-          <SectionHeading>Choose a board</SectionHeading>
-          <CardGrid
-            compact
-            items={flashBoards.map((b) => ({
-              href: "/flash/" + b.slug,
-              title: b.name,
-              meta: vendors[b.vendor] + " / " + b.chip,
-              image: b.image,
-            }))}
+        )}
+        {!board && (
+          <div id="featured-boards">
+            <SectionNav label="Featured boards">
+              {[
+                "m5stack-cardputer",
+                "waveshare-amoled-175",
+                "xiao-esp32s3",
+                "t-deck",
+                "m5stack-tab5",
+                "waveshare-lcd-7",
+              ].map((slug) => {
+                const b = flashBoards.find((item) => item.slug === slug)!;
+                return (
+                  <a key={slug} href={"/flash/" + slug}>
+                    <HardwareThumb src={b.image} wide />
+                    {b.name
+                      .replace("ESP32-S3-Touch-", "")
+                      .replace(" IoT Development Kit", "")}
+                  </a>
+                );
+              })}
+            </SectionNav>
+          </div>
+        )}
+        <Flash boards={board ? [board] : flashBoards} />
+        <section id="guide">
+          <SectionHeading>Flashing guide</SectionHeading>
+          <div className="flash-guide">
+            <Panel title="01 / Back up">
+              <p>
+                Save settings and a recovery image first. Read the revision on
+                the PCB. Only use unprotected development boards without secure
+                boot or flash encryption.
+              </p>
+            </Panel>
+            <Panel title="02 / Connect">
+              <p>
+                Use a USB-C data cable or the board’s data connector.
+                Charge-only cables cannot carry serial traffic. Close other
+                serial monitors.
+              </p>
+            </Panel>
+            <Panel title="03 / Pair">
+              <p>
+                In desktop Chrome, Edge or Brave, choose Connect board and allow
+                the new serial port. If it stalls, hold BOOT, tap RESET, release
+                BOOT and retry at 115200.
+              </p>
+            </Panel>
+            <Panel title="04 / Write">
+              <p>
+                Check chip, capacity and offsets. Confirm the write and keep USB
+                connected through verification. A full image can replace
+                settings. Press RESET to boot.
+              </p>
+            </Panel>
+          </div>
+        </section>
+        {!board && (
+          <section id="boards">
+            <SectionHeading>Choose a board</SectionHeading>
+            <CardGrid
+              compact
+              items={flashBoards.map((b) => ({
+                href: "/flash/" + b.slug,
+                title: b.name,
+                meta: vendors[b.vendor] + " / " + b.chip,
+                image: b.image,
+              }))}
+            />
+          </section>
+        )}
+        {!board && <FirmwareComparison />}
+        {!board && <Submit />}
+        {!!reading.length && (
+          <section>
+            <SectionHeading>Explore the hardware and code</SectionHeading>
+            <CardGrid compact items={reading} />
+          </section>
+        )}
+        {!board && (
+          <section>
+            <SectionHeading>More installation tools</SectionHeading>
+            <CardGrid
+              compact
+              items={[
+                { title: "ESPHome Web", href: "https://web.esphome.io/" },
+                {
+                  title: "Espressif ESPTool JS",
+                  href: "https://espressif.github.io/esptool-js/",
+                },
+                {
+                  title: "MicroPython downloads",
+                  href: "https://micropython.org/download/",
+                },
+                {
+                  title: "CircuitPython downloads",
+                  href: "https://circuitpython.org/downloads",
+                },
+                {
+                  title: "STM32 browser IDE",
+                  href: "/software/cpq--stm32",
+                  description:
+                    "Edit, build, flash and debug STM32 firmware in desktop Chrome, with an ST-LINK or J-Link probe.",
+                },
+              ]}
+            />
+          </section>
+        )}
+        {!board && <GuideLinks />}
+      </ReadingLayout>
+      {board && (
+        <aside className="board-reference" aria-label={board.name + " sourcing"}>
+          <Purchase
+            flashHub
+            boards={[{ ...board, slug: board.product ?? board.slug }]}
           />
-        </section>
+        </aside>
       )}
-      {!board && <FirmwareComparison />}
-      {!board && <Submit />}
-      {!!reading.length && (
-        <section>
-          <SectionHeading>Explore the hardware and code</SectionHeading>
-          <CardGrid compact items={reading} />
-        </section>
-      )}
-      {!board && (
-        <section>
-          <SectionHeading>More installation tools</SectionHeading>
-          <CardGrid
-            compact
-            items={[
-              { title: "ESPHome Web", href: "https://web.esphome.io/" },
-              {
-                title: "Espressif ESPTool JS",
-                href: "https://espressif.github.io/esptool-js/",
-              },
-              {
-                title: "MicroPython downloads",
-                href: "https://micropython.org/download/",
-              },
-              {
-                title: "CircuitPython downloads",
-                href: "https://circuitpython.org/downloads",
-              },
-              {
-                title: "STM32 browser IDE",
-                href: "/software/cpq--stm32",
-                description: "Edit, build, flash and debug STM32 firmware in desktop Chrome, with an ST-LINK or J-Link probe.",
-              },
-            ]}
-          />
-        </section>
-      )}
-      {!board && <GuideLinks/>}
     </div>
   );
 }

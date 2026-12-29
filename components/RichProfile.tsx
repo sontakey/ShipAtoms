@@ -61,29 +61,31 @@ export function RichProfile({
   return (
     <div className="profileText">
       <section id="bench">
-        <small>01 / Overview</small>
         <SectionHeading>What it does</SectionHeading>
         {r.overview.map((t, i) => (
           <p key={i}>{t}</p>
         ))}
       </section>
-      <section id="features">
-        <SectionHeading>Key features</SectionHeading>
-        <div className="bench">
-          {r.features.map(({ title, detail }, i) => (
-            <div key={i}>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </div>
+      <details className="supplement">
+        <summary>Features and architecture</summary>
+        <section id="features">
+          <SectionHeading>Key features</SectionHeading>
+          <div className="bench">
+            {r.features.map(({ title, detail }, i) => (
+              <div key={i}>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section id="architecture">
+          <SectionHeading>How it works</SectionHeading>
+          {r.howItWorks.map((t, i) => (
+            <p key={i}>{t}</p>
           ))}
-        </div>
-      </section>
-      <section id="architecture">
-        <SectionHeading>How it works</SectionHeading>
-        {r.howItWorks.map((t, i) => (
-          <p key={i}>{t}</p>
-        ))}
-      </section>
+        </section>
+      </details>
       <section id="requirements">
         <SectionHeading>Hardware & prerequisites</SectionHeading>
         <div className="bench">
@@ -110,18 +112,21 @@ export function RichProfile({
           </ol>
         </section>
       )}
-      <section id="uses">
-        <SectionHeading>Use cases</SectionHeading>
-        {list(r.useCases)}
-      </section>
-      <section id="alternatives">
-        <SectionHeading>Alternatives & ecosystem</SectionHeading>
-        <p>{context(r.alternatives, slug)}</p>
-      </section>
-      <section id="limitations">
-        <SectionHeading>Limitations & tradeoffs</SectionHeading>
-        {list(r.limitations)}
-      </section>
+      <details className="supplement">
+        <summary>Use cases, alternatives and limitations</summary>
+        <section id="uses">
+          <SectionHeading>Use cases</SectionHeading>
+          {list(r.useCases)}
+        </section>
+        <section id="alternatives">
+          <SectionHeading>Alternatives & ecosystem</SectionHeading>
+          <p>{context(r.alternatives, slug)}</p>
+        </section>
+        <section id="limitations">
+          <SectionHeading>Limitations & tradeoffs</SectionHeading>
+          {list(r.limitations)}
+        </section>
+      </details>
     </div>
   );
 }

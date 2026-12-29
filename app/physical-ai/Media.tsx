@@ -27,11 +27,13 @@ export function media(slug: string, type: string) {
 export function ResourceMedia({
   slug,
   type,
+  priority,
   name,
   href,
 }: {
   slug: string;
   type: string;
+  priority?: boolean;
   name: string;
   href: string;
 }) {
@@ -40,7 +42,8 @@ export function ResourceMedia({
   const compatible =
     !ref && shared?.startsWith("/products/") && href.startsWith("/software/");
   const hardware = slug === "jetson-inference" ? refs.jetson.path : shared;
-  const src = ref?.path || (compatible && hardware) || "/physical/" + art + ".webp";
+  const src =
+    ref?.path || (compatible && hardware) || "/physical/" + art + ".webp";
   return (
     <div
       data-resource={slug}
@@ -48,7 +51,8 @@ export function ResourceMedia({
       data-artwork={ref || compatible ? "reference" : art}
     >
       <img
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding="async"
         src={src}
         {...thumbnailProps(src)}

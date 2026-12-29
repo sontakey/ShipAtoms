@@ -1,3 +1,4 @@
+import { isOwnerLogo } from "@/lib/cardMedia";
 import { thumbnailProps } from "@/lib/thumbnails";
 import type { ComponentProps } from "react";
 
@@ -80,6 +81,7 @@ export function ResourcePhoto({
   return src ? (
     <img
       className="resource-photo"
+      data-logo={isOwnerLogo(src) || undefined}
       src={src}
       {...thumbnailProps(src, square ? "120px" : "320px")}
       width={square ? 120 : 320}

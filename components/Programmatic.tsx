@@ -1,3 +1,4 @@
+import { ReadingLayout } from "./ReadingKit";
 import { index } from "@/lib";
 import {
   boards,
@@ -54,6 +55,7 @@ function BoardLinks({ list }: { list: Board[] }) {
   return (
     <CardGrid
       compact
+      preview={{ count: 6, label: "More firmware and guides" }}
       items={list.flatMap((b) => [
         {
           href: "/flash/" + b.slug,
@@ -112,7 +114,7 @@ function Projects({ rows }: { rows: (typeof chips)[number]["rows"] }) {
     .slice(0, 6);
   return (
     <>
-      <Heading>Start with one project per category</Heading>
+      <Heading id="first-projects">Start with one project per category</Heading>
       <p>
         We picked the most starred project in each category and show up to six
         here. Check the target and pin map in each README before wiring.
@@ -128,7 +130,7 @@ function Projects({ rows }: { rows: (typeof chips)[number]["rows"] }) {
       )}
       <Heading id="browse">Browse all projects</Heading>
       <Finder items={rows.map(projectCard)} priorityRow={false} />
-      <details>
+      <details className="supplement">
         <summary>All upstream repositories</summary>
         <ul>
           {rows.map((p) => (
@@ -139,17 +141,19 @@ function Projects({ rows }: { rows: (typeof chips)[number]["rows"] }) {
           ))}
         </ul>
       </details>
-      <Heading>Catalog breakdown</Heading>
-      {matrix(
-        ["Category", "Projects"],
-        breakdown(rows.map((p) => p.category)),
-        "categories",
-      )}
-      {matrix(
-        ["License", "Projects"],
-        breakdown(rows.map((p) => p.license || "Unspecified")),
-        "licenses",
-      )}
+      <details id="breakdown" className="supplement">
+        <summary>Catalog breakdown by category and license</summary>
+        {matrix(
+          ["Category", "Projects"],
+          breakdown(rows.map((p) => p.category)),
+          "categories",
+        )}
+        {matrix(
+          ["License", "Projects"],
+          breakdown(rows.map((p) => p.license || "Unspecified")),
+          "licenses",
+        )}
+      </details>
     </>
   );
 }
@@ -202,11 +206,80 @@ function Pack() {
 export function ProgramPage({ path }: { path: string }) {
   const { b, c, pair, faq, objects } = programData(path);
   const example = c?.matches.find((x) => x.spec);
+  const sections = [
+    ...(path === "/how-to-flash"
+      ? [
+          ["board-guides", "Board guides"],
+          ["stm32", "STM32"],
+        ]
+      : []),
+    ...(b
+      ? [
+          ["board", "Hardware"],
+          ["steps", "Flash steps"],
+          [b.slug, "Firmware"],
+        ]
+      : []),
+    ...(pair
+      ? [
+          ["choice", "Which board?"],
+          ["hardware", "Specifications"],
+          [pair.a.slug, pair.a.name],
+          [pair.b.slug, pair.b.name],
+        ]
+      : []),
+    ...(faq.length ? [["questions", "Questions"]] : []),
+    ...(c
+      ? [
+          ["on-the-bench", "Overview"],
+          ["first-projects", "First projects"],
+          ["browse", "All projects"],
+          ["breakdown", "Breakdown"],
+          ["firmware", "Firmware targets"],
+        ]
+      : []),
+    ...(b ? [["targets", "Related boards"]] : []),
+  ];
   return (
     <div className="wrap blockpad program">
-      <Intro path={path} />
+      <Intro
+        path={path}
+        detail={!!sections.length}
+        image={b?.image ?? example?.image}
+        caption={
+          b ? (
+            <a href={b.source}>Official hardware reference · {b.name}</a>
+          ) : (
+            example && (
+              <a href={example.source}>
+                Example board · {example.name} · Image source
+              </a>
+            )
+          )
+        }
+        actions={
+          (b || c || pair) && (
+            <div className="lead-actions">
+              {b && (
+                <ActionLink primary href={"/flash/" + b.slug}>
+                  Open the USB flasher
+                </ActionLink>
+              )}
+              {c && (
+                <ActionLink primary href="#browse">
+                  Browse {c.rows.length} projects
+                </ActionLink>
+              )}
+              {pair && (
+                <ActionLink primary href="#hardware">
+                  Compare specifications
+                </ActionLink>
+              )}
+            </div>
+          )
+        }
+      />
       <SectionNav label="Build resources">
-        {c && <a href="#browse">Browse projects</a>}
         <a href="/flash">Flash firmware</a>
         <a href="/how-to-flash">Board guides</a>
         <a href="/chips">Projects by chip</a>
@@ -215,155 +288,152 @@ export function ProgramPage({ path }: { path: string }) {
         <a href="/directory">Directory</a>
       </SectionNav>
       <Schema path={path} objects={objects} />
-      {path === "/newsletter/pack" && <Pack />}
-      {path === "/chips" && <CardGrid items={destinations(chips)} />}
-      {path === "/how-to-flash" && <GuideLinks />}
-      {path === "/how-to-flash" && (
-        <Panel title="STM32 in the browser">
-          <p>
-            The ESP32 guides above use USB serial. STM32 boards are usually programmed through a debug probe.{" "}
-            <a href="/software/cpq--stm32">Sergey Lyubka's STM32 browser IDE</a>{" "}
-            edits, builds, flashes and debugs STM32 firmware in one desktop Chrome, Edge or Opera tab, using an ST-LINK or J-Link probe. The author's own code has no stated license.
-          </p>
-        </Panel>
-      )}
-      {b && (
-        <>
-          <Panel title={b.brand + " / " + b.chip}>
-            <a href={b.source}>
-              <img
-                style={{ width: "100%", height: 230, objectFit: "contain" }}
-                src={b.image}
-                alt={"Official hardware reference for " + b.name}
-              />
-            </a>
+      <ReadingLayout items={sections}>
+        {path === "/newsletter/pack" && <Pack />}
+        {path === "/chips" && <CardGrid items={destinations(chips)} />}
+        {path === "/how-to-flash" && <GuideLinks />}
+        {path === "/how-to-flash" && (
+          <Panel id="stm32" title="STM32 in the browser">
             <p>
-              {b.spec?.summary || b.note}{" "}
-              <a href={b.officialUrl}>Official board reference</a>
+              The ESP32 guides above use USB serial. STM32 boards are usually
+              programmed through a debug probe.{" "}
+              <a href="/software/cpq--stm32">
+                Sergey Lyubka's STM32 browser IDE
+              </a>{" "}
+              edits, builds, flashes and debugs STM32 firmware in one desktop
+              Chrome, Edge or Opera tab, using an ST-LINK or J-Link probe. The
+              author's own code has no stated license.
             </p>
-            {b.spec && (
-              <p>
-                {b.spec.usb}. {b.spec.knownGotchas}
-              </p>
-            )}
-            <ActionLink primary href={"/flash/" + b.slug}>
-              Open the USB flasher
-            </ActionLink>
           </Panel>
-          <Heading>Before and after the write</Heading>
-          <ol>
-            {steps(b).map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-          <Firmware b={b} />
-        </>
-      )}
-      {pair && (
-        <>
-          <Heading>When to pick each board</Heading>
-          {[pair.a, pair.b].map((x) => (
-            <Panel key={x.slug} title={"When to choose " + x.name}>
+        )}
+        {b && (
+          <>
+            <Panel id="board" title={b.brand + " / " + b.chip}>
               <p>
-                {x.spec.summary} {x.spec.knownGotchas}
+                {b.spec?.summary || b.note}{" "}
+                <a href={b.officialUrl}>Official board reference</a>
               </p>
+              {b.spec && (
+                <p>
+                  {b.spec.usb}. {b.spec.knownGotchas}
+                </p>
+              )}
             </Panel>
-          ))}
-          <Heading>Hardware side by side</Heading>
-          {matrix(
-            ["Specification", pair.a.name, pair.b.name],
-            [
-              ["MCU", pair.a.chip, pair.b.chip],
-              ...(
-                [
-                  "cpu",
-                  "ram",
-                  "flash",
-                  "psram",
-                  "display",
-                  "gpioAndInterfaces",
-                  "usb",
-                ] as const
-              ).map((k, i) => [
-                [
-                  "Processor",
-                  "RAM",
-                  "Flash",
-                  "PSRAM",
-                  "Display",
-                  "Interfaces",
-                  "USB",
-                ][i],
-                pair.a.spec[k],
-                pair.b.spec[k],
-              ]),
+            <Heading id="steps">Before and after the write</Heading>
+            <ol>
+              {steps(b).map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+            <Firmware b={b} />
+          </>
+        )}
+        {pair && (
+          <>
+            <Heading id="choice">When to pick each board</Heading>
+            {[pair.a, pair.b].map((x) => (
+              <Panel key={x.slug} title={"When to choose " + x.name}>
+                <p>
+                  {x.spec.summary} {x.spec.knownGotchas}
+                </p>
+              </Panel>
+            ))}
+            <Heading>Hardware side by side</Heading>
+            {matrix(
+              ["Specification", pair.a.name, pair.b.name],
               [
-                "Firmware options",
-                String(pair.a.apps.length),
-                String(pair.b.apps.length),
+                ["MCU", pair.a.chip, pair.b.chip],
+                ...(
+                  [
+                    "cpu",
+                    "ram",
+                    "flash",
+                    "psram",
+                    "display",
+                    "gpioAndInterfaces",
+                    "usb",
+                  ] as const
+                ).map((k, i) => [
+                  [
+                    "Processor",
+                    "RAM",
+                    "Flash",
+                    "PSRAM",
+                    "Display",
+                    "Interfaces",
+                    "USB",
+                  ][i],
+                  pair.a.spec[k],
+                  pair.b.spec[k],
+                ]),
+                [
+                  "Firmware options",
+                  String(pair.a.apps.length),
+                  String(pair.b.apps.length),
+                ],
+                [
+                  "Documentation",
+                  pair.a.spec.docsUrl + "|" + pair.a.brand,
+                  pair.b.spec.docsUrl + "|" + pair.b.brand,
+                ],
               ],
-              [
-                "Documentation",
-                pair.a.spec.docsUrl + "|" + pair.a.brand,
-                pair.b.spec.docsUrl + "|" + pair.b.brand,
-              ],
-            ],
-            "hardware",
-          )}
-          <BoardLinks list={[pair.a, pair.b]} />
-          <Firmware b={pair.a} />
-          <Firmware b={pair.b} />
-        </>
-      )}
-      {faq.length > 0 && (
-        <>
-          <Heading>Common questions</Heading>
-          <Questions items={faq} />
-        </>
-      )}
-      {c && (
-        <>
-          <Heading>{c.chip} on the bench</Heading>
-          <p>
-            {example?.spec && (
-              <>
-                The <a href={example.spec.docsUrl}>{example.name}</a> uses{" "}
-                {c.chip} with {example.spec.cpu} and {example.spec.flash}{" "}
-                flash.{" "}
-              </>
-            )}{" "}
-            A chip match is a starting point. Confirm the board revision, memory
-            layout and peripheral wiring in the project documentation.
-          </p>
-          <Projects rows={c.rows} />
-          <Heading>Matching firmware targets</Heading>
-          <BoardLinks list={c.matches} />
-        </>
-      )}
-      {b && (
-        <>
-          <Heading>Other {b.chip} targets</Heading>
-          <BoardLinks
-            list={boards
-              .filter((x) => x.chip === b.chip && x !== b)
-              .slice(0, 3)}
-          />
+              "hardware",
+            )}
+            <BoardLinks list={[pair.a, pair.b]} />
+            <Firmware b={pair.a} />
+            <Firmware b={pair.b} />
+          </>
+        )}
+        {faq.length > 0 && (
+          <>
+            <Heading id="questions">Common questions</Heading>
+            <Questions items={faq} />
+          </>
+        )}
+        {c && (
+          <>
+            <Heading id="on-the-bench">{c.chip} on the bench</Heading>
+            <p>
+              {example?.spec && (
+                <>
+                  The <a href={example.spec.docsUrl}>{example.name}</a> uses{" "}
+                  {c.chip} with {example.spec.cpu} and {example.spec.flash}{" "}
+                  flash.{" "}
+                </>
+              )}{" "}
+              A chip match is a starting point. Confirm the board revision,
+              memory layout and peripheral wiring in the project documentation.
+            </p>
+            <Projects rows={c.rows} />
+            <Heading id="firmware">Matching firmware targets</Heading>
+            <BoardLinks list={c.matches} />
+          </>
+        )}
+        {b && (
+          <>
+            <Heading id="targets">Other {b.chip} targets</Heading>
+            <BoardLinks
+              list={boards
+                .filter((x) => x.chip === b.chip && x !== b)
+                .slice(0, 3)}
+            />
+            <CardGrid
+              items={destinations(
+                pairs.filter((p) => p.a.slug === b.slug || p.b.slug === b.slug),
+              )}
+            />
+          </>
+        )}
+        {(b || pair) && (
           <CardGrid
             items={destinations(
-              pairs.filter((p) => p.a.slug === b.slug || p.b.slug === b.slug),
+              chips.filter((x) =>
+                [b?.chip, pair?.a.chip, pair?.b.chip].includes(x.chip),
+              ),
             )}
           />
-        </>
-      )}
-      {(b || pair) && (
-        <CardGrid
-          items={destinations(
-            chips.filter((x) =>
-              [b?.chip, pair?.a.chip, pair?.b.chip].includes(x.chip),
-            ),
-          )}
-        />
-      )}
+        )}
+      </ReadingLayout>
     </div>
   );
 }

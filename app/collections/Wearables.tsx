@@ -13,7 +13,11 @@ import {
   NoMatches,
 } from "@/components/Filters";
 import { SectionHeading, Panel, Specs } from "@/components/LibraryKit";
-import { WearableMark,WearableMedia,WearableOwner } from "@/components/WearableMedia";
+import {
+  WearableMark,
+  WearableMedia,
+  WearableOwner,
+} from "@/components/WearableMedia";
 import { Copy } from "@/components/Copy";
 import styles from "./wearables.module.css";
 
@@ -188,74 +192,89 @@ export default function Wearables() {
         ))}
       </FilterBar>
       {!rows.length && <NoMatches term={state.q} reset={reset} />}
-      <div className={styles.grid}>
-        {rows.map((w) => {
-          return (
-            <Panel
-              key={w.name}
-              id={w.name === "ZSWatch" ? "zswatch" : undefined}
-              title={
-                <>
-                  <WearableMark repo={w.repo} />
-                  <span>
-                    <a
-                      href={
-                        w.name === "SensWear"
-                          ? "#senswear"
-                          : w.slug
-                            ? "/projects/" + w.slug
-                            : w.repo
-                      }
-                    >
-                      {w.name}
-                    </a>
-                    <WearableOwner repo={w.repo} />
-                  </span>
-                </>
-              }
-            >
-              <div className={styles.body}>
-                <WearableMedia repo={w.repo} />
-                <strong>
-                  {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
-                </strong>
-                <p>{w.note}</p>
-                <FreshnessBadge href={w.repo} />
-                <details className={styles.specs}>
-                  <summary>Specs and licenses</summary>
-                  <Specs
-                    rows={[
-                      ["Type", w.type],
-                      ["Controller", w.chip.join(" / ")],
-                      ["Sensors", w.sensors.join(", ")],
-                      ["License scope", w.openness],
-                      ["Hardware", w.hardware],
-                      ["Firmware", w.firmware],
-                      ["Enclosure", w.enclosure],
-                    ]}
-                  />
-                </details>
-                <SectionNav label="Design references">
-                  {w.name.startsWith("SensWear") && (
-                    <a href="#senswear">Original platform</a>
-                  )}
-                  {w.name === "SensWear" && (
-                    <a href="/projects/heypcb--senswear-kicad">
-                      KiCad conversion
-                    </a>
-                  )}
-                  {discoveryGuides[w.name] && (
-                    <a href={discoveryGuides[w.name]}>Project guide</a>
-                  )}
-                  {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
-                  <a href={w.repo}>GitHub</a>
-                  {w.extra && <a href={w.extra}>More evidence</a>}
-                </SectionNav>
-              </div>
-            </Panel>
-          );
-        })}
-      </div>
+      {[rows.slice(0, 6), rows.slice(6)].map((batch, index) => {
+        if (!batch.length) return null;
+        const grid = (
+          <div className={styles.grid}>
+            {batch.map((w) => {
+              return (
+                <Panel
+                  key={w.name}
+                  id={w.name === "ZSWatch" ? "zswatch" : undefined}
+                  title={
+                    <>
+                      <WearableMark repo={w.repo} />
+                      <span>
+                        <a
+                          href={
+                            w.name === "SensWear"
+                              ? "#senswear"
+                              : w.slug
+                                ? "/projects/" + w.slug
+                                : w.repo
+                          }
+                        >
+                          {w.name}
+                        </a>
+                        <WearableOwner repo={w.repo} />
+                      </span>
+                    </>
+                  }
+                >
+                  <div className={styles.body}>
+                    <WearableMedia repo={w.repo} />
+                    <strong>
+                      {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
+                    </strong>
+                    <p>{w.note}</p>
+                    <FreshnessBadge href={w.repo} />
+                    <details className={styles.specs}>
+                      <summary>Specs and licenses</summary>
+                      <Specs
+                        rows={[
+                          ["Type", w.type],
+                          ["Controller", w.chip.join(" / ")],
+                          ["Sensors", w.sensors.join(", ")],
+                          ["License scope", w.openness],
+                          ["Hardware", w.hardware],
+                          ["Firmware", w.firmware],
+                          ["Enclosure", w.enclosure],
+                        ]}
+                      />
+                    </details>
+                    <SectionNav label="Design references">
+                      {w.name.startsWith("SensWear") && (
+                        <a href="#senswear">Original platform</a>
+                      )}
+                      {w.name === "SensWear" && (
+                        <a href="/projects/heypcb--senswear-kicad">
+                          KiCad conversion
+                        </a>
+                      )}
+                      {discoveryGuides[w.name] && (
+                        <a href={discoveryGuides[w.name]}>Project guide</a>
+                      )}
+                      {w.slug && (
+                        <a href={"/projects/" + w.slug}>Project guide</a>
+                      )}
+                      <a href={w.repo}>GitHub</a>
+                      {w.extra && <a href={w.extra}>More evidence</a>}
+                    </SectionNav>
+                  </div>
+                </Panel>
+              );
+            })}
+          </div>
+        );
+        return index === 0 ? (
+          <div key="first">{grid}</div>
+        ) : (
+          <details key="more" className="supplement">
+            <summary>More matching designs ({batch.length})</summary>
+            {grid}
+          </details>
+        );
+      })}
       <Panel title="From a chat to a wearable" id="learn">
         <div aria-hidden="true" className={styles.workbench} />
         <p>

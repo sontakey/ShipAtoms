@@ -64,15 +64,8 @@ export function Purchase({
       ))}
     </>
   );
-  if (flashHub)
-    return (
-      <section className="buy-panel hub-buy">
-        <h2>Get this board</h2>
-        {content}
-      </section>
-    );
   return (
-    <details className="buy-panel">
+    <details className={flashHub ? "buy-panel hub-buy" : "buy-panel"}>
       <summary>Hardware sourcing (optional)</summary>
       {content}
     </details>

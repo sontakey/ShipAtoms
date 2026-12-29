@@ -1,10 +1,14 @@
+import { accountsBySlug } from "@/lib/source";
+import { isOwnerLogo } from "@/lib/cardMedia";
 import { FlashButton } from "@/components/FlashButton";
+import { ReadingLayout } from "@/components/ReadingKit";
+import { ActionLink } from "@/components/ShellKit";
 import { notFound } from "next/navigation";
 import { base, pageInfo } from "@/lib";
 import { projects, appPath, browserFlashable } from "@/lib/flash";
 import { flashBoards } from "@/lib/flash-boards";
 import hub from "@/data/flash-hub.json";
-import { Breadcrumb, DetailIntro, SectionNav } from "@/components/PageKit";
+import { Breadcrumb, DetailIntro, RepositoryOwner } from "@/components/PageKit";
 import { SectionHeading } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { Showcase } from "../../Showcase";
@@ -41,6 +45,10 @@ export default async function Page(props: Props) {
     entries.some((e) => e.board === b.slug),
   );
   const path = appPath(p);
+  const owner = p.repo.match(/^https:\/\/github\.com\/([^/]+)/)?.[1];
+  const account = owner ? accountsBySlug.get(owner.toLowerCase()) : undefined;
+  // The firmware hub must work without any third-party asset requests.
+  const logo = owner && "/card-media/" + owner.toLowerCase() + ".webp";
   return (
     <div className="wrap flash-hub app-showcase">
       <Schema
@@ -65,34 +73,56 @@ export default async function Page(props: Props) {
       <DetailIntro
         title={p.name}
         context={
-          <small>
-            {p.category} · {p.creator} · {p.license}
-          </small>
+          <RepositoryOwner
+            name={p.creator}
+            href={account?.href || p.repo}
+            avatar={
+              logo && isOwnerLogo(logo) && (
+                <span aria-hidden="true">
+                  <img src={logo} width="32" height="32" alt="" style={{ objectFit: "contain" }} />
+                </span>
+              )
+            }
+          />
         }
+        facts={[
+          ["Category", p.category],
+          ["License", p.license],
+          ["Boards", boards.length],
+        ]}
         summary={p.summary}
       >
-        {null}
+        <div className="lead-actions">
+          <ActionLink primary href="#install">
+            Installation
+          </ActionLink>
+          <ActionLink href={p.repo}>View on GitHub</ActionLink>
+        </div>
       </DetailIntro>
-      <SectionNav label="Firmware resources">
-        <a href="#gallery">Gallery</a>
-        <a href="#install">Installation</a>
-        <a href="#about">What it is</a>
-        {browserFlashable.has(id) && <a href="#readme">README button</a>}
-        <a href="/flash#guide">Flashing guide</a>
-        <a href={p.repo}>View on GitHub</a>
-      </SectionNav>
-      <Showcase boards={boards} entries={entries} />
-      <section id="about">
-        <SectionHeading>What it is</SectionHeading>
-        <p>{p.about}</p>
-        <a href={p.repo}>{p.creator} on GitHub</a>
-      </section>
-      {browserFlashable.has(id) && (
-        <section id="readme">
-          <SectionHeading>Share the installer</SectionHeading>
-          <FlashButton path={path} name={p.name} />
+      <ReadingLayout
+        items={[
+          ["gallery", "Gallery"],
+          ["install", "Installation"],
+          ["about", "What it is"],
+          ...(browserFlashable.has(id) ? [["readme", "README button"]] : []),
+        ]}
+      >
+        <Showcase boards={boards} entries={entries} />
+        <section id="about">
+          <SectionHeading>What it is</SectionHeading>
+          <p>{p.about}</p>
+          <a href={p.repo}>{p.creator} on GitHub</a>
+          <p>
+            <a href="/flash#guide">Flashing guide</a>
+          </p>
         </section>
-      )}
+        {browserFlashable.has(id) && (
+          <section id="readme">
+            <SectionHeading>Share the installer</SectionHeading>
+            <FlashButton path={path} name={p.name} />
+          </section>
+        )}
+      </ReadingLayout>
     </div>
   );
 }

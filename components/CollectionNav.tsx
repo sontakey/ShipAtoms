@@ -44,7 +44,6 @@ export function CollectionNav({
           <a
             key={h.slug}
             title={h.name}
-            aria-label={h.name}
             href={"/collections/" + h.slug}
             aria-current={current === h.slug ? "page" : undefined}
           >

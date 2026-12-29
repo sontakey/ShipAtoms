@@ -1,3 +1,6 @@
+import { ReadingLayout } from "./ReadingKit";
+import photos from "@/data/platform-photos.json";
+import { ActionLink } from "./ShellKit";
 import { FlashBanner } from "./FlashBanner";
 import { DemoStrip } from "@/components/DemoStrip";
 import { HardwareThumb } from "@/components/ShellKit";
@@ -79,9 +82,15 @@ function boardId(name: string) {
 }
 function boardLink(name: string) {
   const p = platforms.find((x) => x.boards.some(([n]) => n === name))!;
-  const board = devices.find(d => d.platformSlug === p.slug && d.name === name)!;
-  return <a href={"/platforms/" + p.slug + "#" + boardId(name)}>
-    <HardwareThumb src={board.image.path} wide />{name}</a>;
+  const board = devices.find(
+    (d) => d.platformSlug === p.slug && d.name === name,
+  )!;
+  return (
+    <a href={"/platforms/" + p.slug + "#" + boardId(name)}>
+      <HardwareThumb src={board.image.path} wide />
+      {name}
+    </a>
+  );
 }
 function catalog(item: Platform) {
   return projects.filter((p) => platformsFor(p).includes(item));
@@ -188,17 +197,22 @@ function BoardGuide({ item }: { item: Platform }) {
                 </h3>
                 <BoardPhoto name={name} />
                 <p>{spec.use}</p>
-                <Specs
-                  rows={[
-                    ["Processor", spec.processor],
-                    ["Memory", spec.memory],
-                    ["Connectivity", spec.connectivity],
-                    ["Interfaces", spec.interfaces],
-                    ["Power / I/O", spec.power],
-                  ]}
-                />
+                <details className="supplement">
+                  <summary>Specifications</summary>
+                  <Specs
+                    rows={[
+                      ["Processor", spec.processor],
+                      ["Memory", spec.memory],
+                      ["Connectivity", spec.connectivity],
+                      ["Interfaces", spec.interfaces],
+                      ["Power / I/O", spec.power],
+                    ]}
+                  />
+                </details>
                 <a href={url}>
-                  <span>Official {name} {url.endsWith(".pdf") ? "PDF" : "reference"}</span>
+                  <span>
+                    Official {name} {url.endsWith(".pdf") ? "PDF" : "reference"}
+                  </span>
                   <Arrow />
                 </a>
               </article>
@@ -227,6 +241,7 @@ export function Platforms({ slug }: { slug?: string }) {
   const item = platforms.find((x) => x.slug === slug);
   const guide = item && guides[item.slug];
   const path = item ? "/platforms/" + item.slug : "/platforms";
+  const photo = item && photos[item.slug as keyof typeof photos];
   const works = item ? catalog(item) : [];
   const official = works.filter(
     (p) => p.repo.split("/")[0].toLowerCase() === guide?.org.toLowerCase(),
@@ -280,6 +295,28 @@ export function Platforms({ slug }: { slug?: string }) {
             {item?.name || "Platforms"}
           </Breadcrumb>
           <PageHero
+            detail={!!item}
+            image={photo?.path}
+            caption={
+              photo && (
+                <a href={photo.source}>
+                  Official hardware reference · {photo.alt}
+                </a>
+              )
+            }
+            details={
+              item && (
+                <div className="lead-actions">
+                  <ActionLink primary href="#boards">
+                    Choose a board
+                  </ActionLink>
+                  <ActionLink href="#projects">
+                    {works.length} projects
+                  </ActionLink>
+                  <ActionLink href="#docs">Docs</ActionLink>
+                </div>
+              )
+            }
             art="platforms"
             summary={
               item?.summary ||
@@ -292,42 +329,38 @@ export function Platforms({ slug }: { slug?: string }) {
           >
             {item?.name || "Hardware platforms"}
           </PageHero>
+          {!item && (
+            <SectionNav label="Platform resources">
+              <a href="/products">Compare products</a>
+              <a href="/software">Software and firmware</a>
+              <a href="/build-planner">Plan a build →</a>
+              <a href="#compare">Compare by task</a>
+              <a href="/directory">All projects</a>
+            </SectionNav>
+          )}
+        </div>
+      </div>
+      {item && guide ? (
+        <ReadingLayout
+          items={[
+            ["boards", "Choose a board"],
+            ["start", "Getting started"],
+            ["docs", "Documentation"],
+            ["faq", "Questions"],
+            ["related-platforms", "Related platforms"],
+            ["projects", "Projects"],
+          ]}
+        >
+          <BoardGuide item={item} />
           <SectionNav label="Platform resources">
-            <a
-              href={
-                item
-                  ? "/products?q=" + encodeURIComponent(item.name)
-                  : "/products"
-              }
-            >
+            <a href={"/products?q=" + encodeURIComponent(item.name)}>
               Compare products
             </a>
             <a href="/software">Software and firmware</a>
-            <a href={"/build-planner" + (item ? "?platform=" + item.slug : "")}>
-              Plan a build →
-            </a>
-            {item ? (
-              <>
-                <a href="#boards">Boards</a>
-                <a href="#start">Setup</a>
-                <a href="#docs">Docs and GitHub</a>
-                <a href="#faq">FAQ</a>
-                <a href="#projects">Projects</a>
-              </>
-            ) : (
-              <>
-                <a href="#compare">Compare by task</a>
-                <a href="/directory">All projects</a>
-              </>
-            )}
+            <a href={"/build-planner?platform=" + item.slug}>Plan a build</a>
           </SectionNav>
-        </div>
-      </div>
-      {item && <FlashBanner vendor={item.slug} />}
-      {item && <DemoStrip platform={item.slug} />}
-      {item && guide ? (
-        <>
-          <BoardGuide item={item} />
+          <FlashBanner vendor={item.slug} />
+          <DemoStrip platform={item.slug} />
           <div className="pf-grid" id="docs">
             <section className="pf-resources">
               <SectionHeading>Official documentation</SectionHeading>
@@ -353,7 +386,9 @@ export function Platforms({ slug }: { slug?: string }) {
             <SectionHeading>{item.name} FAQ</SectionHeading>
             <Questions items={guide.questions} />
           </section>
-          <SectionHeading>Related platforms</SectionHeading>
+          <SectionHeading id="related-platforms">
+            Related platforms
+          </SectionHeading>
           <CardGrid
             items={guide.related.map(([id, why]) => ({
               href: "/platforms/" + id,
@@ -361,8 +396,8 @@ export function Platforms({ slug }: { slug?: string }) {
               description: why,
             }))}
           />
-          <SectionHeading id="projects">
-            {item.name} projects <small>{works.length}</small>
+          <SectionHeading id="projects" meta={works.length}>
+            {item.name} projects
           </SectionHeading>
           <p>
             These projects use {item.name} hardware or software. Check the
@@ -380,9 +415,19 @@ export function Platforms({ slug }: { slug?: string }) {
               Filter {item.name} projects in the directory
             </a>
           </SectionNav>
-          <Cards items={works.map(projectCard)} />
-          <Purchase boards={devices.filter(p => p.platformSlug === item.slug)} />
-        </>
+          <Cards items={works.slice(0, 6).map(projectCard)} />
+          {works.length > 6 && (
+            <details className="supplement">
+              <summary>
+                All other {item.name} projects ({works.length - 6})
+              </summary>
+              <Cards items={works.slice(6).map(projectCard)} />
+            </details>
+          )}
+          <Purchase
+            boards={devices.filter((p) => p.platformSlug === item.slug)}
+          />
+        </ReadingLayout>
       ) : (
         <Compare />
       )}

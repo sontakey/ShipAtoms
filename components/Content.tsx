@@ -1,17 +1,24 @@
+import { browserProjects, appPath } from "@/lib/flash";
 import { ShareKit } from "@/components/ShareKit";
 import { DemoStrip } from "@/components/DemoStrip";
 import { CollectionHighlights } from "@/components/CollectionHighlights";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { ReadingLayout, ReadingLinks, KeyFacts } from "./ReadingKit";
 import { learningLinks } from "@/lib/reading";
-import { SectionNav, Breadcrumb, DetailIntro, PageHero } from "@/components/PageKit";
+import {
+  SectionNav,
+  Breadcrumb,
+  DetailIntro,
+  PageHero,
+  RepositoryOwner,
+} from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
-import { WearableMedia, WearableMark, WearableOwner } from "./WearableMedia";
+import { WearableMedia } from "./WearableMedia";
 import { MediaCredit } from "@/components/MediaCredit";
 import { VoiceDetails } from "./VoiceDetails";
 import { featured, wearablePath, wearables } from "@/lib/wearables";
-import {Table} from "./Table";
-export {Table};
+import { Table } from "./Table";
+export { Table };
 import { DailyLinks } from "./DailyTeaser";
 import { BuildPack } from "./BuildPack";
 import { BuildLogs } from "./BuildLogs";
@@ -20,7 +27,8 @@ import { CardGrid, Questions, SectionHeading } from "@/components/LibraryKit";
 import { packBoards } from "@/lib/buildPacks";
 import { Purchase } from "./Purchase";
 import { foreground, sceneFor } from "@/lib/sceneFor";
-import { Scene } from "@/components/Scene";
+import { Scene } from "./Scene";
+import { Connections } from "./Connections";
 import "./bench.css";
 import { software, productPath } from "@/lib/bench";
 import { platformsFor } from "@/lib/membership";
@@ -46,41 +54,92 @@ import Instruments, { Copy } from "./Instruments";
 import { Chart } from "./Charts";
 import { Schema } from "./Schema";
 import Subscribe from "./Subscribe";
-export function CollectionPage({ path, children }: { path: string; children: React.ReactNode }) {
+export function CollectionPage({
+  path,
+  children,
+}: {
+  path: string;
+  children: React.ReactNode;
+}) {
   const directory = path.split("/")[1] === "directory";
-  const category = path === "/directory/board" ? "pcb-tools" : path.split("/").pop()!;
-  const group = path === "/directory" ? "all"
-    : path === "/esp32-projects" ? "esp32-projects"
-    : path === "/directory/body" ? "cad"
-    : path === "/directory/board" ? "pcb-tools"
-    : /^\/(directory|esp32-projects)\//.test(path) ? path.split("/")[2] : "";
+  const category =
+    path === "/directory/board" ? "pcb-tools" : path.split("/").pop()!;
+  const group =
+    path === "/directory"
+      ? "all"
+      : path === "/esp32-projects"
+        ? "esp32-projects"
+        : path === "/directory/body"
+          ? "cad"
+          : path === "/directory/board"
+            ? "pcb-tools"
+            : /^\/(directory|esp32-projects)\//.test(path)
+              ? path.split("/")[2]
+              : "";
   return (
-    <div className={directory ? "wrap blockpad directory-grid" : "wrap blockpad"}>
+    <div
+      className={directory ? "wrap blockpad directory-grid" : "wrap blockpad"}
+    >
       {directory && <Library path={path} />}
       <div className="collection">
-        <Intro path={path} />
-        <CollectionHighlights group={group} category={category} />
+        <Intro path={path} detail={path.startsWith("/lessons/")} />
+        {!path.startsWith("/lessons/") && (
+          <CollectionHighlights group={group} category={category} />
+        )}
         {children}
       </div>
     </div>
   );
 }
 
-export function Intro({ path }: { path: string }) {
+export function Intro({
+  path,
+  detail,
+  image,
+  caption,
+  actions,
+}: {
+  path: string;
+  detail?: boolean;
+  image?: string;
+  caption?: React.ReactNode;
+  actions?: React.ReactNode;
+}) {
   const page = index.get(path)!;
   const section = path.split("/")[1];
-  const parent = path.split("/").length > 2 ? index.get("/" + section) : undefined;
+  const parent =
+    path.split("/").length > 2 ? index.get("/" + section) : undefined;
   return (
     <div className="intro">
-      <Breadcrumb parent={parent ? [parent.href, parent.name] : undefined}>{page.name}</Breadcrumb>
-      <PageHero art={section === "directory" ? "featured-projects" : sceneFor(path)} summary={page.summary}>{page.name}</PageHero>
+      <Breadcrumb parent={parent ? [parent.href, parent.name] : undefined}>
+        {page.name}
+      </Breadcrumb>
+      <PageHero
+        detail={detail}
+        image={image}
+        caption={caption}
+        details={actions}
+        art={section === "directory" ? "featured-projects" : sceneFor(path)}
+        summary={page.summary}
+      >
+        {page.name}
+      </PageHero>
     </div>
   );
 }
 export function Related({ hrefs }: { hrefs: string[] }) {
-  return <ReadingLinks id="related" title="Related reading" compact items={[...new Set(hrefs)].map(h => ({
-    href:h, title:index.get(h)?.name || h, meta:h.split("/")[1].replaceAll("-"," ")
-  }))}/>;
+  return (
+    <ReadingLinks
+      id="related"
+      title="Related reading"
+      compact
+      items={[...new Set(hrefs)].map((h) => ({
+        href: h,
+        title: index.get(h)?.name || h,
+        meta: h.split("/")[1].replaceAll("-", " "),
+      }))}
+    />
+  );
 }
 export function Article({ r }: { r: Resource }) {
   const path = "/" + r.section + "/" + r.slug,
@@ -145,220 +204,258 @@ export function Article({ r }: { r: Resource }) {
     : r.rows;
   const links = guide ? learningLinks(path) : [];
   const sections = [
-    ["key-facts","Key facts"],
-    ["reference",compare ? "At a glance" : "Reference table"],
-    ...(r.slug === "esp32-pinout" ? [["headers","Header reference"]] : []),
-    ...(r.steps ? [["steps","Release steps"]] : []),
-    ...r.notes.map(([name], i) => ["note-"+(i+1),name]),
-    ...(chart ? [["cite","Citation"]] : []),
-    ["faq","Common questions"],
-    ...(docs ? r.faq.map(([q],i)=>["question-"+i,q]) : []),
-    ["references","Sources"],
-    ...(tool ? [["examples","Projects"]] : []),
-    ...(links.length ? [["practice","Try it yourself"]] : []),
-    ["related","Related reading"],
+    ["key-facts", "Key facts"],
+    ["reference", compare ? "At a glance" : "Reference table"],
+    ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
+    ...(r.steps ? [["steps", "Release steps"]] : []),
+    ...(r.notes.length ? [["note-1", "Notes"]] : []),
+    ...(chart ? [["cite", "Citation"]] : []),
+    ["faq", "Common questions"],
+    ["references", "Sources"],
+    ...(tool ? [["examples", "Projects"]] : []),
+    ...(links.length ? [["practice", "Try it yourself"]] : []),
+    ["related", "Related reading"],
   ];
   const content = (
     <article className={docs ? "reading" : "wrap reading"}>
       <Schema path={path} objects={schema} />
 
-      <Intro path={path} />
-      {["gerbers", "cpl-pick-and-place", "erc-drc", "dfm-dfa", "layers", "prompt-to-pcb", "kicad-vs-altium-monkey", "pcb-fab-capabilities-matrix", "pcb-trace-width-current-chart"].includes(r.slug) && (
-        <ActionLink href="/pcb-tools">Compare PCB viewers and converters</ActionLink>
+      <Intro path={path} detail />
+      {[
+        "gerbers",
+        "cpl-pick-and-place",
+        "erc-drc",
+        "dfm-dfa",
+        "layers",
+        "prompt-to-pcb",
+        "kicad-vs-altium-monkey",
+        "pcb-fab-capabilities-matrix",
+        "pcb-trace-width-current-chart",
+      ].includes(r.slug) && (
+        <ActionLink href="/pcb-tools">
+          Compare PCB viewers and converters
+        </ActionLink>
       )}
       <ReadingLayout items={sections}>
-      <aside className="key" id="key-facts">
-        <small>KEY FACTS</small>
-        <KeyFacts
-          rows={r.slug.includes("heat-set") ? r.rows.slice(2, 4) : r.rows.slice(0, 2)}
-          headers={r.slug.includes("heat-set") ? ["", "Length", "OD", "Bore"] : r.headers}
-          unit={r.slug.includes("heat-set") ? " mm" : ""}
-        />
-        <a href="#references">
-          {r.sources[0][0]}
-          {r.sources.length > 1
-            ? " + " + (r.sources.length - 1) + " more"
-            : ""}{" "}
-          ↓
-        </a>
-      </aside>
-      {tool && (
-        <>
-          <Instruments id={r.slug} />
-          {sub}
-        </>
-      )}
-      {chart && (
-        <>
-          <Chart
-            trace={r.slug === "pcb-trace-width-current-chart"}
-            headers={r.headers}
-            rows={r.rows}
+        <aside className="key" id="key-facts">
+          <small>KEY FACTS</small>
+          <KeyFacts
+            rows={
+              r.slug.includes("heat-set")
+                ? r.rows.slice(2, 4)
+                : r.rows.slice(0, 2)
+            }
+            headers={
+              r.slug.includes("heat-set")
+                ? ["", "Length", "OD", "Bore"]
+                : r.headers
+            }
+            unit={r.slug.includes("heat-set") ? " mm" : ""}
           />
-          {sub}
-        </>
-      )}
-      {r.pair && (
-        <div className="duo">
-          {r.pair.map((x, i) => {
-            const item = sitesList.find(
-              (c) => c.img === "/snapshots/" + x + ".webp",
-            );
-            return (
-              <a
-                key={x}
-                href={
-                  r.slug.startsWith("esp32-")
-                    ? boards[i + 1].url
-                    : item?.href || r.sources[i][1]
-                }
-              >
-                <Scene variant="frame" eager art="devices">
-                {r.slug.startsWith("esp32-") ? (
-                  <img
-                    className="boardpair"
-                    width={[531, 396][i]}
-                    height={[386, 324][i]}
-                    loading="eager"
-                    fetchPriority="high"
-                    alt={boards[i + 1].name}
-                    src={"/board-" + (i + 1) + ".webp"}
-                  />
-                ) : (
-                  <img
-                    loading="eager"
-                    fetchPriority="high"
-                    alt={x + " website"}
-                    src={item?.img || "/silicon.webp"}
-                  />
-                )}
-                </Scene>
-                <span>
-                  {item?.logo && <Logo className="logo" name={item.logo} />}
-                  {r.headers[i + 1]} <Arrow />
-                </span>
-              </a>
-            );
-          })}
-        </div>
-      )}
-      <section id="reference">
-        <SectionHeading>
-          {compare
-            ? "At a glance"
-            : guide
-              ? "What should I compare?"
-              : "Reference table"}
-        </SectionHeading>
-        <Table headers={r.headers} rows={tableRows} grouped={compare} stackOnMobile={docs || compare} />
-        {(compare || chart || tool) && (
-          <Copy
-            text={[r.headers, ...tableRows].map((x) => x.join("\t")).join("\n")}
-            chart={chart}
-          />
-        )}
-        {compare && (
+          <a href="#references">
+            {r.sources[0][0]}
+            {r.sources.length > 1
+              ? " + " + (r.sources.length - 1) + " more"
+              : ""}{" "}
+            ↓
+          </a>
+        </aside>
+        {tool && (
           <>
-            <small className="source-note">
-              Source check · {checked} ·{" "}
-              <a href="#references">View evidence ↓</a>
-            </small>
+            <Instruments id={r.slug} />
             {sub}
           </>
         )}
-      </section>
-      {r.slug === "esp32-pinout" && (
-        <section id="headers">
-          <SectionHeading>Header reference</SectionHeading>
-          {boards.map((board, i) => (
-            <details key={board.name}>
-              <summary>{board.name} ↓</summary>
-              <Table
-                headers={["Header", "Label", "Type", "Functions"]}
-                rows={board.pins}
-                id={"header-" + i}
-              />
-            </details>
+        {chart && (
+          <>
+            <Chart
+              trace={r.slug === "pcb-trace-width-current-chart"}
+              headers={r.headers}
+              rows={r.rows}
+            />
+            {sub}
+          </>
+        )}
+        {r.pair && (
+          <div className="duo">
+            {r.pair.map((x, i) => {
+              const item = sitesList.find(
+                (c) => c.img === "/snapshots/" + x + ".webp",
+              );
+              return (
+                <a
+                  key={x}
+                  href={
+                    r.slug.startsWith("esp32-")
+                      ? boards[i + 1].url
+                      : item?.href || r.sources[i][1]
+                  }
+                >
+                  <Scene variant="frame" eager art="devices">
+                    {r.slug.startsWith("esp32-") ? (
+                      <img
+                        className="boardpair"
+                        width={[531, 396][i]}
+                        height={[386, 324][i]}
+                        loading="eager"
+                        fetchPriority="high"
+                        alt={boards[i + 1].name}
+                        src={"/board-" + (i + 1) + ".webp"}
+                      />
+                    ) : (
+                      <img
+                        loading="eager"
+                        fetchPriority="high"
+                        alt={x + " website"}
+                        src={item?.img || "/silicon.webp"}
+                      />
+                    )}
+                  </Scene>
+                  <span>
+                    {item?.logo && <Logo className="logo" name={item.logo} />}
+                    {r.headers[i + 1]} <Arrow />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        )}
+        <section id="reference">
+          <SectionHeading>
+            {compare
+              ? "At a glance"
+              : guide
+                ? "What should I compare?"
+                : "Reference table"}
+          </SectionHeading>
+          <Table
+            headers={r.headers}
+            rows={tableRows}
+            grouped={compare}
+            stackOnMobile={docs || compare}
+          />
+          {(compare || chart || tool) && (
+            <Copy
+              text={[r.headers, ...tableRows]
+                .map((x) => x.join("\t"))
+                .join("\n")}
+              chart={chart}
+            />
+          )}
+          {compare && (
+            <>
+              <small className="source-note">
+                Source check · {checked} ·{" "}
+                <a href="#references">View evidence ↓</a>
+              </small>
+              {sub}
+            </>
+          )}
+        </section>
+        {r.slug === "esp32-pinout" && (
+          <section id="headers">
+            <SectionHeading>Header reference</SectionHeading>
+            {boards.map((board, i) => (
+              <details key={board.name}>
+                <summary>{board.name} ↓</summary>
+                <Table
+                  headers={["Header", "Label", "Type", "Functions"]}
+                  rows={board.pins}
+                  id={"header-" + i}
+                />
+              </details>
+            ))}
+          </section>
+        )}
+        {r.steps && (
+          <section id="steps">
+            <SectionHeading>How do I release the board?</SectionHeading>
+            <ol>
+              {r.steps.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {r.notes.map(([name, txt], i) => (
+          <section key={name} id={"note-" + (i + 1)}>
+            <SectionHeading>{name}</SectionHeading>
+            <p>{txt}</p>
+          </section>
+        ))}
+        {chart && (
+          <section id="cite">
+            <SectionHeading>Cite or reuse this</SectionHeading>
+            <p>{cite}</p>
+            <Copy text={cite} label="Copy citation" />
+          </section>
+        )}
+        <section id="faq">
+          <SectionHeading>Frequently asked questions</SectionHeading>
+          <Questions expanded items={r.faq} />
+        </section>
+        <section id="references">
+          <SectionHeading>References</SectionHeading>
+          <small>Checked {checked}</small>
+          {r.sources.map(([n, h]) => (
+            <a href={h} key={h}>
+              {n} <Arrow />
+            </a>
           ))}
         </section>
-      )}
-      {r.steps && (
-        <section id="steps">
-          <SectionHeading>How do I release the board?</SectionHeading>
-          <ol>
-            {r.steps.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ol>
-        </section>
-      )}
-      {r.notes.map(([name, txt], i) => (
-        <section key={name} id={"note-" + (i + 1)}>
-          <SectionHeading>{name}</SectionHeading>
-          <p>{txt}</p>
-        </section>
-      ))}
-      {chart && (
-        <section id="cite">
-          <SectionHeading>Cite or reuse this</SectionHeading>
-          <p>{cite}</p>
-          <Copy text={cite} label="Copy citation" />
-        </section>
-      )}
-      <section id="faq">
-        <SectionHeading>Frequently asked questions</SectionHeading>
-        <Questions expanded items={r.faq}/>
-      </section>
-      <section id="references">
-        <SectionHeading>References</SectionHeading>
-        <small>Checked {checked}</small>
-        {r.sources.map(([n, h]) => (
-          <a href={h} key={h}>
-            {n} <Arrow />
-          </a>
-        ))}
-      </section>
-      {tool && (
-        <section id="examples">
-          <SectionHeading>Apply it to a project</SectionHeading>
-          <CardGrid items={projects
-              .filter((p) => {
-                const s = sources[p.slug];
-                if (!s) return false;
-                return r.slug === "fab-estimator"
-                  ? !!s.files.Gerber
-                  : r.slug === "esp32-pinout"
-                    ? p.chips.some((c) => c === "ESP32") && !!s.files.PlatformIO
-                    : !!s.files.STL &&
-                      /case|enclosure|housing/i.test(s.files.STL);
-              })
-              .slice(0, 3)
-              .map((p) => ({href:"/projects/"+p.slug,title:p.repo,
-                  description:r.slug === "fab-estimator"
-                    ? "Compare the board limits before quoting " +
-                      sources[p.slug].files.Gerber
+        {tool && (
+          <section id="examples">
+            <SectionHeading>Apply it to a project</SectionHeading>
+            <CardGrid
+              items={projects
+                .filter((p) => {
+                  const s = sources[p.slug];
+                  if (!s) return false;
+                  return r.slug === "fab-estimator"
+                    ? !!s.files.Gerber
                     : r.slug === "esp32-pinout"
-                      ? "Check the ESP32 header against " +
-                        sources[p.slug].files.PlatformIO
-                      : "Check boss clearance in " + sources[p.slug].files.STL
-              }))}/>
-        </section>
-      )}
-      <ReadingLinks id="practice" title="Try it yourself" items={links} compact />
-      <Related
-        hrefs={[
-          ...furtherReading(path),
-          r.link,
-          ...[
-            "/glossary/bits-to-atoms",
-            "/guides",
-            "/charts",
-            "/tools",
-            "/compare",
-            "/directory",
-          ].filter((h) => h !== path),
-        ]}
-      />
+                      ? p.chips.some((c) => c === "ESP32") &&
+                        !!s.files.PlatformIO
+                      : !!s.files.STL &&
+                        /case|enclosure|housing/i.test(s.files.STL);
+                })
+                .slice(0, 3)
+                .map((p) => ({
+                  href: "/projects/" + p.slug,
+                  title: p.repo,
+                  description:
+                    r.slug === "fab-estimator"
+                      ? "Compare the board limits before quoting " +
+                        sources[p.slug].files.Gerber
+                      : r.slug === "esp32-pinout"
+                        ? "Check the ESP32 header against " +
+                          sources[p.slug].files.PlatformIO
+                        : "Check boss clearance in " +
+                          sources[p.slug].files.STL,
+                }))}
+            />
+          </section>
+        )}
+        <ReadingLinks
+          id="practice"
+          title="Try it yourself"
+          items={links}
+          compact
+        />
+        <Related
+          hrefs={[
+            ...furtherReading(path),
+            r.link,
+            ...[
+              "/glossary/bits-to-atoms",
+              "/guides",
+              "/charts",
+              "/tools",
+              "/compare",
+              "/directory",
+            ].filter((h) => h !== path),
+          ]}
+        />
       </ReadingLayout>
     </article>
   );
@@ -386,22 +483,36 @@ function evidenceLabel(path: string, paths: string[]) {
   return path;
 }
 
-function RepositoryTitle({ repo }: { repo: string }) {
-  const start = repo.indexOf("/") + 1;
-  if (!start) return repo;
-  return (
-    <>
-      <span className="repository-owner">{repo.slice(0, start)}</span>
-      {repo.slice(start)}
-    </>
-  );
-}
-
 export function Project({ slug }: { slug: string }) {
   const p = projects.find((p) => p.slug === slug)!,
     card = projectCard(p),
     proof = evidence[slug];
   const compatible = packBoards(slug);
+  const account = accountsBySlug.get(
+    sources[slug] ? owner(p) : p.repo.split("/")[0].toLowerCase(),
+  );
+  const ownerLabel = (
+    <RepositoryOwner
+      name={p.repo.split("/")[0]}
+      href={account?.href || "https://github.com/" + p.repo.split("/")[0]}
+      avatar={
+        account && <Avatar name={account.name} url={account.avatar_url} />
+      }
+    />
+  );
+  // Forks can share their visible names. Keep the full revision owner in the accessible heading.
+  const title = (name: string) => (
+    <>
+      {name}
+      <span className="sr-only"> · Project {p.repo}</span>
+    </>
+  );
+  const facts: [string, string][] = [
+    ["Chip", p.chips.join(", ")],
+    ["License", p.license],
+    ["Stars", p.stars.toLocaleString("en-US")],
+    ["Last push", p.pushed],
+  ];
   if (p.robotArt)
     return (
       <article className="wrap hardware-catalog">
@@ -421,46 +532,57 @@ export function Project({ slug }: { slug: string }) {
         <Breadcrumb parent={["/microduck", "Microduck"]}>{p.name}</Breadcrumb>
         <div className="bc-hero duckArt">
           <DetailIntro
-            context={<small>Microduck ecosystem / {p.groups[1]}</small>}
-            title={<RepositoryTitle repo={p.repo} />}
+            context={ownerLabel}
+            facts={facts}
+            title={title(p.name)}
             summary={p.summary}
           >
-            <p>
-              {p.stars.toLocaleString("en-US")} stars · {p.license} license ·
-              Dec 27, 2026
-            </p>
-            <SectionNav label="Related resources">
-              <a href={p.url}>{p.repo}</a>
-              <a href="/microduck">Explore Microduck</a>
-              {logs.some(l=>l.project===slug) && <a href="#build-logs">Build logs</a>}
-            </SectionNav>
+            <p>Microduck ecosystem / {p.groups[1]} · Dec 27, 2026</p>
+            <div className="lead-actions">
+              <ActionLink primary href={p.url}>
+                View on GitHub
+              </ActionLink>
+              <ActionLink href="/microduck">Explore Microduck</ActionLink>
+              {logs.some((l) => l.project === slug) && (
+                <ActionLink href="#build-logs">Build logs</ActionLink>
+              )}
+            </div>
           </DetailIntro>
           <img
             src={card.img}
             {...thumbnailProps(card.img, "(max-width: 740px) 48vw, 288px")}
             fetchPriority="high"
-            alt={slug === "pollen-robotics--microduck" ? "Pollen Robotics Microduck" : "Related robot illustration"}
+            alt={
+              slug === "pollen-robotics--microduck"
+                ? "Pollen Robotics Microduck"
+                : "Related robot illustration"
+            }
             width="420"
             height="420"
           />
         </div>
         <DemoStrip project={slug} />
         <DailyLinks path={card.href} />
-        <ReadingLayout items={[
-          ["build-pack", "Build pack"],
-          ...(logs.some(l => l.project === slug) ? [["build-logs", "Build logs"]] : []),
-          ["before-build", "Before you build"],
-        ]}>
-        <BuildPack slug={slug} />
-        <BuildLogs project={slug} />
-        <SectionHeading id="before-build">Before you build</SectionHeading>
-        <p>
-          {software.find((s) => s.projectSlug === slug)?.usage ||
-            "Check the repository’s parts list, controller and servo choice before using files from another build. Replica parts may differ from Pollen’s robot."}
-        </p>
+        <ReadingLayout
+          items={[
+            ["before-build", "Before you build"],
+            ["build-pack", "Build pack"],
+            ...(logs.some((l) => l.project === slug)
+              ? [["build-logs", "Build logs"]]
+              : []),
+          ]}
+        >
+          <SectionHeading id="before-build">Before you build</SectionHeading>
+          <p>
+            {software.find((s) => s.projectSlug === slug)?.usage ||
+              "Check the repository’s parts list, controller and servo choice before using files from another build. Replica parts may differ from Pollen’s robot."}
+          </p>
+          <BuildPack slug={slug} />
+          <BuildLogs project={slug} />
         </ReadingLayout>
+        <Connections href={card.href} embedded />
         <Purchase boards={compatible} />
-      <ShareKit slug={slug}/>
+        <ShareKit slug={slug} />
       </article>
     );
   const reading = posts
@@ -474,22 +596,25 @@ export function Project({ slug }: { slug: string }) {
   const path = card.href;
   const members = platformsFor(p);
   const platform = members[0];
-  const wearable = wearables.find(x => x.slug === slug);
-  const design = featured.find(x => x.slug === slug);
-  const category = p.category === "AI Voice Assistants" ? "/collections/voice-assistants" : design ? wearablePath :
-    platform && p.category === platform.name
-      ? "/platforms/" + platform.slug
-      : p.category_slug
-        ? "/esp32-projects/" + p.category_slug
-        : p.pillar
-          ? "/additive-manufacturing"
-          : p.groups.includes("MCP")
-            ? "/fab-mcps"
-            : "/vibe-manufacturing";
+  const wearable = wearables.find((x) => x.slug === slug);
+  const design = featured.find((x) => x.slug === slug);
+  const category =
+    p.category === "AI Voice Assistants"
+      ? "/collections/voice-assistants"
+      : design
+        ? wearablePath
+        : platform && p.category === platform.name
+          ? "/platforms/" + platform.slug
+          : p.category_slug
+            ? "/esp32-projects/" + p.category_slug
+            : p.pillar
+              ? "/additive-manufacturing"
+              : p.groups.includes("MCP")
+                ? "/fab-mcps"
+                : "/vibe-manufacturing";
   const s = sources[slug],
     faq = faqFor(p);
 
-  const account = accountsBySlug.get(owner(p))!;
   const profile = profiles[slug],
     summary = profile?.tagline || p.summary;
   const labels = {
@@ -510,6 +635,16 @@ export function Project({ slug }: { slug: string }) {
         links.set(url, key as keyof typeof labels);
     }
   }
+  const esp = p.groups.includes("ESP32");
+  const planner = esp
+    ? "/esp32-build-planner?repo=" + encodeURIComponent(p.repo)
+    : platform
+      ? "/build-planner?project=" + slug
+      : "#build-pack";
+  const firmware = browserProjects.find(
+    (f) => f.repo.toLowerCase() === p.url.toLowerCase(),
+  );
+  const docs = [...links].find(([, k]) => k === "docs")?.[0];
   const root = proof ? p.url + "/blob/" + proof.commit + "/" : "";
   return (
     <article className="wrap detail">
@@ -569,150 +704,267 @@ export function Project({ slug }: { slug: string }) {
         ]}
       />
       <Breadcrumb parent={["/directory", "Directory"]}>{p.name}</Breadcrumb>
-      <div className="detailtop">
-        <DetailIntro title={wearable?.name ?? <RepositoryTitle repo={p.repo} />} summary={summary} identity={wearable && <WearableMark repo={wearable.repo} />} byline={wearable && <WearableOwner repo={wearable.repo} />} context={<a className="eyebrow" href={category}>
-            ← {p.category}
-          </a>}>
-          {design && <p><strong>{design.status}</strong></p>}
-          <ActionLink primary href={p.url}>
-            <Icon kind="github" /> View on GitHub <Arrow />
-          </ActionLink>
-          <div className="actions">
-            {platform && (
-              <>
-                {members.map((x) => (
-                  <a key={x.slug} href={"/platforms/" + x.slug}>
-                    {x.name} projects
-                  </a>
-                ))}
-                <a href={"/build-planner?project=" + slug}>
-                  Plan with this project
-                </a>
-              </>
-            )}
-            {[...links].map(([url, k]) => k !== "manufacturer" && (
-              <a href={url} key={url}>
-                <Icon kind={k} />
-                {labels[k]}
-              </a>
-            ))}
-            <a href="/authors">
-              <Icon kind="map" />
-              Author Map
-            </a>
-            {p.groups.includes("ESP32") && (
-              <a
-                href={"/esp32-build-planner?repo=" + encodeURIComponent(p.repo)}
-              >
-                Plan this build <Arrow />
-              </a>
-            )}
-            {p.groups.includes("ESP32") &&
-              !reading.includes("/blog/agent-native-hardware") && (
-                <a href="/blog/agent-native-hardware">Design for agents</a>
-              )}
-          </div>
-          {!wearable && <MediaCredit href={card.href} src={card.img} />}
-        </DetailIntro>
-        {wearable ? <WearableMedia repo={wearable.repo} priority /> : <Scene variant="frame" eager art={foreground(card.img) ? sceneFor(p.name+" "+p.category) : "featured-projects"}>
-          {foreground(card.img) && <Photo priority src={card.img} alt={design ? design.name + " · " + design.credit : p.name + (card.img.startsWith("/products/") ? " board" : " repository preview")} />}
-        </Scene>}
-      </div>
-      <VoiceDetails slug={slug} />
-      <DemoStrip project={slug} />
-      {design && <section className="study">
-        <SectionHeading>Inside the design</SectionHeading>
-        <p>{design.detail}</p>
-        {design.name === "Atrium" && <p><a href="https://localforge.in">Local Forge</a> · <a href="https://certification.oshwa.org/in000108.html">OSHWA IN000108</a> was certified on 14 November 2026 for openness only. Certification does not assess safety or quality.</p>}
-        <p>{design.created && "Created " + design.created + " · "}{p.stars} GitHub stars on 27 Dec 2026.</p>
-        <p>{design.name === "Torc" ? "Hardware uses CERN-OHL-S-2.0, firmware uses Apache-2.0 and documentation and images use CC BY 4.0." : "hardware/ and mechanical/ use CERN-OHL-S-2.0. Firmware and app" + (design.name === "LOOPØ" ? ", including sdk/ and protocol/," : "") + " use Apache-2.0. Documentation and images use CC BY-SA 4.0."}</p>
-        <SectionNav label="Related resources">{featured.filter(x=>x.slug!==slug).map(x=><a key={x.slug} href={"/projects/"+x.slug}>Compare {x.name}</a>)}<a href={wearablePath+"#learn"}>Follow the build path</a></SectionNav>
-      </section>}
-      {slug === "heypcb--senswear-kicad" && <SectionNav label="Related resources"><a href={wearablePath+"#senswear"}>Original SensWear platform and SDKs</a><a href="https://github.com/Sens-Wear/hardware">Original Altium designs</a></SectionNav>}
-      {!design && wearables.some(x=>x.slug===slug) && <a href={wearablePath}>Compare open-source wearables</a>}
-      {slug === "basedhardware--openglass" && (
-        <SectionNav label="Related resources">
-          <a href="/projects/het-bhavsar--atrium">Atrium · temple sensor placement</a>
-          <a href="/discoveries/mentra-community--mentraos">MentraOS · live captions</a>
-          <a href="/discoveries/rayl15--openvision">OpenVision · phone processing</a>
-          <a href="https://github.com/DresdenGman/QuietFrame">QuietFrame · when to interrupt</a>
-          <a href="/projects/basedhardware--omi">Omi project guide</a>
-          <a href="https://github.com/BasedHardware/omi/tree/main/omiGlass">Current omiGlass firmware</a>
-          <a href="/products/seeed-studio-xiao-esp32s3-sense">XIAO ESP32-S3 Sense</a>
-          <a href="/products/seeed-studio-xiao-esp32s3">Compare the base XIAO ESP32-S3</a>
-          <a href="https://github.com/OpenSQZ/OpenGlass">Separate OpenSQZ Glass project</a>
-        </SectionNav>
-      )}
-      {(slug === "basedhardware--omi" || slug === "het-bhavsar--atrium") && <a href="/projects/basedhardware--openglass">Study the original OpenGlass prototype</a>}
-      <aside className="byline">
-        <Avatar name={account.name} url={account.avatar_url} />
-        <div>
-          <small>{p.groups.includes("Additive") ? p.category : account.field}</small>
-          <div className="accountLabel">
-            <a href={account.href}>
-              {account.name} · @{account.login}
-            </a>
-          </div>
-          {account.bio && <p>{account.bio}</p>}
-        </div>
-        <div className="actions">
-          <a href={account.href}>
-            <Icon kind="author" />
-            Author profile
-          </a>
-          <a href={account.html_url}>
-            <Icon kind="github" />
-            GitHub
-          </a>
-        </div>
-      </aside>
-      <Build p={p} compatible={compatible}>
-      <BuildPack slug={slug} />
-      {proof && (
-        <section className="key" id="atom-ready">
-          <small>◆ Atom-Ready</small>
+      <DetailIntro
+        title={title(wearable?.name ?? p.name)}
+        summary={summary}
+        context={ownerLabel}
+        facts={facts}
+        media={
+          wearable ? (
+            <WearableMedia repo={wearable.repo} priority />
+          ) : (
+            foreground(card.img) && (
+              <Photo
+                priority
+                src={card.img}
+                caption={
+                  /^\/(products|platform-photos)\//.test(card.img) && (
+                    <MediaCredit href={card.href} src={card.img} />
+                  )
+                }
+                alt={
+                  design
+                    ? design.name + " · " + design.credit
+                    : p.name +
+                      (card.img.startsWith("/products/")
+                        ? " compatible hardware"
+                        : " repository preview")
+                }
+              />
+            )
+          )
+        }
+      >
+        {design && (
           <p>
-            Design output and a license file were present in the linked
-            revision. Check the file terms and test the fit before fabrication.
+            <strong>{design.status}</strong>
           </p>
-          <div className="flex gap-5 flex-wrap">
-            {[proof.license, ...proof.files].map((x, _, paths) => (
-              <a
-                key={x}
-                href={root + x.split("/").map(encodeURIComponent).join("/")}
-              >
-                {evidenceLabel(x, paths)} <Arrow />
+        )}
+        <div className="lead-actions">
+          <ActionLink primary href={p.url}>
+            <Icon kind="github" /> View on GitHub
+          </ActionLink>
+          <ActionLink href={planner}>
+            {esp || platform ? "Plan this build" : "Build pack"}
+          </ActionLink>
+          {firmware ? (
+            <ActionLink href={appPath(firmware)}>Flash</ActionLink>
+          ) : (
+            docs && <ActionLink href={docs}>Docs</ActionLink>
+          )}
+        </div>
+      </DetailIntro>
+      <Build
+        p={p}
+        compatible={compatible}
+        resources={
+          <div className="project-resources">
+            <a href={category}>{p.category}</a>
+            {members.map((x) => (
+              <a key={x.slug} href={"/platforms/" + x.slug}>
+                {x.name} projects
               </a>
             ))}
+            {esp && platform && (
+              <a href={"/build-planner?project=" + slug}>
+                Open in build planner
+              </a>
+            )}
+            {[...links].map(
+              ([url, k]) =>
+                k !== "manufacturer" &&
+                (firmware || url !== docs) && (
+                  <a href={url} key={url}>
+                    <Icon kind={k} />
+                    {labels[k]}
+                  </a>
+                ),
+            )}
+            {esp && !reading.includes("/blog/agent-native-hardware") && (
+              <a href="/blog/agent-native-hardware">Design for agents</a>
+            )}
           </div>
-        </section>
-      )}
-      </Build>
-      <DailyLinks path={path} />
-      <ShareKit slug={slug}/>
-      {research.some((r) => r.projects.includes(slug)) && (
-        <section className="study">
-          <SectionHeading>Related research</SectionHeading>
-          {research
-            .filter((r) => r.projects.includes(slug))
-            .map((r) => (
-              <p key={r.slug}>
-                <a href={"/research/" + r.slug}>{r.name}</a> · {r.summary}
+        }
+        credits={
+          account && (
+            <>
+              <p>
+                <a href={account.href}>
+                  {account.name} · @{account.login}
+                </a>{" "}
+                · {p.groups.includes("Additive") ? p.category : account.field}
               </p>
-            ))}
-        </section>
-      )}
-      {reading.length > 0 && <Related hrefs={reading} />}
+              {account.bio && <p>{account.bio}</p>}
+              <div className="actions">
+                <a href={account.href}>
+                  <Icon kind="author" />
+                  Author profile
+                </a>
+                <a href={account.html_url}>
+                  <Icon kind="github" />
+                  GitHub
+                </a>
+              </div>
+            </>
+          )
+        }
+        introduction={
+          <>
+            <VoiceDetails slug={slug} />
+            <DemoStrip project={slug} />
+            {design && (
+              <section className="study">
+                <SectionHeading>Inside the design</SectionHeading>
+                <p>{design.detail}</p>
+                {design.name === "Atrium" && (
+                  <p>
+                    <a href="https://localforge.in">Local Forge</a> ·{" "}
+                    <a href="https://certification.oshwa.org/in000108.html">
+                      OSHWA IN000108
+                    </a>{" "}
+                    was certified on 14 November 2026 for openness only.
+                    Certification does not assess safety or quality.
+                  </p>
+                )}
+                <p>
+                  {design.created && "Created " + design.created + " · "}
+                  {p.stars} GitHub stars on 27 Dec 2026.
+                </p>
+                <p>
+                  {design.name === "Torc"
+                    ? "Hardware uses CERN-OHL-S-2.0, firmware uses Apache-2.0 and documentation and images use CC BY 4.0."
+                    : "hardware/ and mechanical/ use CERN-OHL-S-2.0. Firmware and app" +
+                      (design.name === "LOOPØ"
+                        ? ", including sdk/ and protocol/,"
+                        : "") +
+                      " use Apache-2.0. Documentation and images use CC BY-SA 4.0."}
+                </p>
+                <SectionNav label="Related resources">
+                  {featured
+                    .filter((x) => x.slug !== slug)
+                    .map((x) => (
+                      <a key={x.slug} href={"/projects/" + x.slug}>
+                        Compare {x.name}
+                      </a>
+                    ))}
+                  <a href={wearablePath + "#learn"}>Follow the build path</a>
+                </SectionNav>
+              </section>
+            )}
+            {slug === "heypcb--senswear-kicad" && (
+              <SectionNav label="Related resources">
+                <a href={wearablePath + "#senswear"}>
+                  Original SensWear platform and SDKs
+                </a>
+                <a href="https://github.com/Sens-Wear/hardware">
+                  Original Altium designs
+                </a>
+              </SectionNav>
+            )}
+            {!design && wearables.some((x) => x.slug === slug) && (
+              <a href={wearablePath}>Compare open-source wearables</a>
+            )}
+            {slug === "basedhardware--openglass" && (
+              <SectionNav label="Related resources">
+                <a href="/projects/het-bhavsar--atrium">
+                  Atrium · temple sensor placement
+                </a>
+                <a href="/discoveries/mentra-community--mentraos">
+                  MentraOS · live captions
+                </a>
+                <a href="/discoveries/rayl15--openvision">
+                  OpenVision · phone processing
+                </a>
+                <a href="https://github.com/DresdenGman/QuietFrame">
+                  QuietFrame · when to interrupt
+                </a>
+                <a href="/projects/basedhardware--omi">Omi project guide</a>
+                <a href="https://github.com/BasedHardware/omi/tree/main/omiGlass">
+                  Current omiGlass firmware
+                </a>
+                <a href="/products/seeed-studio-xiao-esp32s3-sense">
+                  XIAO ESP32-S3 Sense
+                </a>
+                <a href="/products/seeed-studio-xiao-esp32s3">
+                  Compare the base XIAO ESP32-S3
+                </a>
+                <a href="https://github.com/OpenSQZ/OpenGlass">
+                  Separate OpenSQZ Glass project
+                </a>
+              </SectionNav>
+            )}
+            {(slug === "basedhardware--omi" ||
+              slug === "het-bhavsar--atrium") && (
+              <a href="/projects/basedhardware--openglass">
+                Study the original OpenGlass prototype
+              </a>
+            )}
+          </>
+        }
+        related={
+          <>
+            <DailyLinks path={path} />
+            <ShareKit slug={slug} />
+            {research.some((r) => r.projects.includes(slug)) && (
+              <section className="study">
+                <SectionHeading>Related research</SectionHeading>
+                {research
+                  .filter((r) => r.projects.includes(slug))
+                  .map((r) => (
+                    <p key={r.slug}>
+                      <a href={"/research/" + r.slug}>{r.name}</a> · {r.summary}
+                    </p>
+                  ))}
+              </section>
+            )}
+            {reading.length > 0 && <Related hrefs={reading} />}
+            <Connections href={path} embedded />
+          </>
+        }
+      >
+        <BuildPack slug={slug} />
+        {proof && (
+          <section className="key" id="atom-ready">
+            <small>◆ Atom-Ready</small>
+            <p>
+              Design output and a license file were present in the linked
+              revision. Check the file terms and test the fit before
+              fabrication.
+            </p>
+            <div className="flex gap-5 flex-wrap">
+              {[proof.license, ...proof.files].map((x, _, paths) => (
+                <a
+                  key={x}
+                  href={root + x.split("/").map(encodeURIComponent).join("/")}
+                >
+                  {evidenceLabel(x, paths)} <Arrow />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </Build>
       <Purchase boards={compatible} />
-      {[...links].map(([url, k]) => k === "manufacturer" &&
-        !compatible.some(b => b.officialUrl === url || b.docsUrl === url) && (
-        <details className="buy-panel" key={url}>
-          <summary>{labels[k]}</summary>
-          <a href={url} rel="noopener" data-board={slug} data-purchase="manufacturer" data-merchant={new URL(url).hostname}>
-            {new URL(url).hostname}
-          </a>
-        </details>
-      ))}
+      {[...links].map(
+        ([url, k]) =>
+          k === "manufacturer" &&
+          !compatible.some(
+            (b) => b.officialUrl === url || b.docsUrl === url,
+          ) && (
+            <details className="buy-panel" key={url}>
+              <summary>{labels[k]}</summary>
+              <a
+                href={url}
+                rel="noopener"
+                data-board={slug}
+                data-purchase="manufacturer"
+                data-merchant={new URL(url).hostname}
+              >
+                {new URL(url).hostname}
+              </a>
+            </details>
+          ),
+      )}
     </article>
   );
 }

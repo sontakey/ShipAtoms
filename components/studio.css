@@ -144,15 +144,6 @@
 .sa-product figcaption {
   margin-top: 9px;
 }
-.sa-facts {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  border-block: 1px solid var(--line);
-  padding: 20px 0;
-  margin-top: 32px;
-  font: 14px var(--mono);
-}
 @media (max-width: 900px) {
   .sa-layout,
   .bc-hero.sa-product {
@@ -161,7 +152,6 @@
     gap: 20px;
   }
   .sa-product figure {
-    order: -1;
     width: 100%;
     margin: 0;
   }

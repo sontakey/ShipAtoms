@@ -4,18 +4,6 @@ import { Table } from "@/components/Table";
 export function ScultaGuide() {
   return (
     <>
-      <figure className="my-5">
-        <img
-          src="/card-media/wrong-nebula--sculta.webp"
-          alt="Sculta four-view studio showing a flange with five holes from the front, right, top and an angle, beside its semantic edge selectors and check report"
-          width={2400}
-          height={1260}
-          className="w-full rounded-xl"
-        />
-        <figcaption>
-          Image from the Sculta README: the flange example rendered from four directions, with the named edges an agent can select and the watertight check report.
-        </figcaption>
-      </figure>
       <Panel id="first-part" title="Make a first part in one command">
         <p>
           Sculta turns a short text script into a checked solid. You do not need

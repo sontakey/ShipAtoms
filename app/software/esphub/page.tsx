@@ -1,3 +1,5 @@
+import { ActionLink } from "@/components/ShellKit";
+import { ReadingLayout } from "@/components/ReadingKit";
 import { Schema } from "@/components/Schema";
 import { Connections } from "@/components/Connections";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
@@ -9,7 +11,18 @@ export default function Page() {
     <article className="wrap blockpad illustrated">
       <Schema path="/software/esphub" />
       <Breadcrumb parent={["/catalog", "Catalog"]}>EspHub</Breadcrumb>
-      <PageHero art="featured-hero" summary={metadata.description}>
+      <PageHero
+        detail
+        details={
+          <div className="lead-actions">
+            <ActionLink primary href="https://esphub.ai/">
+              Open EspHub
+            </ActionLink>
+          </div>
+        }
+        art="featured-hero"
+        summary={metadata.description}
+      >
         EspHub
       </PageHero>
       <SectionNav label="ESP32 resources">
@@ -17,16 +30,23 @@ export default function Page() {
         <a href="/esp32-projects">ESP32 projects</a>
         <a href="/mcp">MCP</a>
       </SectionNav>
-      <Panel title="Keep a wired recovery path">
-        <p>
-          <a href="https://esphub.ai/">EspHub</a> lists 272 supported ESP32
-          boards and lets coding agents build firmware, deploy over the air and
-          roll back. Check the exact board and partition layout first. Keep a
-          known-good image and USB cable handy. Test rollback on the bench
-          before installing a device remotely.
-        </p>
-      </Panel>
-      <Connections href="/software/esphub" />
+      <ReadingLayout
+        items={[
+          ["overview", "Recovery"],
+          ["explore-catalog", "Related tools"],
+        ]}
+      >
+        <Panel id="overview" title="Keep a wired recovery path">
+          <p>
+            <a href="https://esphub.ai/">EspHub</a> lists 272 supported ESP32
+            boards and lets coding agents build firmware, deploy over the air
+            and roll back. Check the exact board and partition layout first.
+            Keep a known-good image and USB cable handy. Test rollback on the
+            bench before installing a device remotely.
+          </p>
+        </Panel>
+        <Connections embedded href="/software/esphub" />
+      </ReadingLayout>
     </article>
   );
 }

@@ -38,7 +38,6 @@
 }
 .firmware-card,
 .flash-hub #submit,
-.board-reference,
 .flash-dialog {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -172,14 +171,11 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.flash-hub .hub-buy {
-  display: grid;
-  gap: 10px;
-  align-content: start;
-}
-.flash-hub .hub-buy h2 {
-  font-size: 16px;
-  margin: 0;
+.flash-hub .hub-buy summary {
+  min-height: 44px;
+  align-content: center;
+  font-size: var(--type-small);
+  color: var(--green);
 }
 .flash-hub .hub-buy .buy-row {
   display: grid;
@@ -194,7 +190,7 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 38px;
+  min-height: 44px;
   font-weight: 500;
   text-decoration: none;
   color: inherit;
@@ -276,30 +272,7 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
 .flash-guide .section-heading {
   font-size: 21px;
 }
-.board-reference {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 20px;
-  align-items: center;
-  padding: 20px;
-  margin-bottom: 24px;
-}
-.board-reference img {
-  display: block;
-  max-height: 235px;
-  width: 100%;
-  object-fit: contain;
-  margin: 0 auto 12px;
-}
-.board-reference > a {
-  text-align: center;
-}
-.board-reference .buy-panel {
-  margin: 12px 0 0;
-}
-.board-reference p {
-  margin-block: 12px;
-}
+.flash-hub .board-reference { margin-top: var(--space-6); }
 .flash-dialog {
   position: fixed;
   margin: auto;
@@ -441,7 +414,6 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
 }
 @media (max-width: 700px) {
   .flash-guide,
-  .board-reference,
   .flash-hub #submit form {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -472,9 +444,6 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
   .flash-hub .page-hero small {
     display: none;
     font-size: 11px;
-  }
-  .board-reference img {
-    max-height: 150px;
   }
   .flash-hub .filter-chips {
     display: flex;
@@ -533,7 +502,8 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
   background: #101416;
   color: white;
 }
-.demo-stage :is(button, a:has(img), iframe, video, img) {
+.demo-stage > :is(button, iframe, video),
+.demo-stage > button > img {
   position: absolute;
   inset: 0;
   display: grid;
@@ -709,3 +679,22 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
     max-width: 34%;
   }
 }
+
+.gallery-zoom {
+  margin: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  color: var(--text);
+  width: min(94vw, 1200px);
+}
+.gallery-zoom::backdrop { background: #071510db; }
+.gallery-zoom img { width: 100%; max-height: 72dvh; object-fit: contain; }
+.gallery-zoom form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-3);
+}
+.gallery-zoom a { padding-block: var(--space-3); text-decoration: underline; }
+.demo-stage > [aria-haspopup="dialog"] { cursor: zoom-in; }

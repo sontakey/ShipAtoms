@@ -3,7 +3,6 @@ import { programPages } from "@/lib/programmatic";
 import { SectionNav } from "@/components/PageKit";
 import { LogDetail } from "@/components/BuildLogs";
 import { logs } from "@/lib/build-logs";
-import { Connections } from "@/components/Connections";
 import { Spotlight } from "@/components/Spotlight";
 import { Platforms } from "@/components/Platforms";
 import { furtherReading } from "@/lib";
@@ -45,7 +44,8 @@ export default async function Page({ params }: Props) {
   const { section, slug } = await params,
     path = "/" + section + "/" + slug;
   if (!index.has(path)) notFound();
-  if (programPages.some(p=>p.href===path)) return <ProgramPage path={path}/>;
+  if (programPages.some((p) => p.href === path))
+    return <ProgramPage path={path} />;
   if (section === "build-logs") {
     const log = logs.find((item) => item.slug === slug);
     if (!log) notFound();
@@ -79,13 +79,7 @@ export default async function Page({ params }: Props) {
     );
   }
   if (section === "authors") return <Authors slug={slug} />;
-  if (section === "projects")
-    return (
-      <>
-        <Project slug={slug} />
-        <Connections href={"/projects/" + slug} />
-      </>
-    );
+  if (section === "projects") return <Project slug={slug} />;
   const r = resources.find((r) => r.section === section && r.slug === slug);
   if (r) return <Article r={r} />;
   const items =

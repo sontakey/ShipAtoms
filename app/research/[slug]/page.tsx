@@ -1,3 +1,5 @@
+import { ActionLink } from "@/components/ShellKit";
+import { ReadingLayout } from "@/components/ReadingKit";
 import {
   SectionHeading,
   DetailLayout,
@@ -50,112 +52,134 @@ export default async function Entry({ params }: Props) {
       <Breadcrumb parent={["/research", "Research"]}>
         {r.topic} / {r.kind}
       </Breadcrumb>
-      <PageHero art="research" summary={r.summary}>
+      <PageHero
+        detail
+        details={
+          <div className="lead-actions">
+            <ActionLink primary href={source}>
+              Read paper
+            </ActionLink>
+            {r.code && <ActionLink href={r.code}>Code</ActionLink>}
+          </div>
+        }
+        art="research"
+        summary={r.summary}
+      >
         {r.name}
       </PageHero>
-      <DetailLayout
-        aside={
-          <Panel title="Paper details">
-            <Specs
-              rows={[
-                ["First posted on arXiv", r.date],
-                ["Authors", r.authors.join(", ")],
-                ["Paper", <a href={source}>{r.paper}</a>],
-              ]}
-            />
-          </Panel>
-        }
+      <ReadingLayout
+        items={[
+          ["method", "How it works"],
+          ["paper", "Paper details"],
+          ["experiment", "Try it"],
+          ["more", "Related research"],
+          ["sources", "Sources"],
+        ]}
       >
-        <Panel title="How it works">
-          <p>{r.method}</p>
-          <h3>What the evidence covers</h3>
-          <p>{r.limits}</p>
-        </Panel>
-      </DetailLayout>
-      <Panel title="Try it at the bench" art="research">
-        <p>{r.check}</p>
-        <p>{r.exercise}</p>
-        <small>Related tools and their maintainers</small>
-        {r.projects.map((slug) => {
-          const p = projects.find((x) => x.slug === slug)!;
-          return (
-            <p key={slug}>
-              <a href={"/projects/" + slug}>{p.name}</a> ·{" "}
-              <a href={"/authors/" + owner(p)}>{owner(p)}</a>
-              <br />
-              {p.summary}
+        <DetailLayout
+          aside={
+            <Panel id="paper" title="Paper details">
+              <Specs
+                rows={[
+                  ["First posted on arXiv", r.date],
+                  ["Authors", r.authors.join(", ")],
+                  ["Paper", <a href={source}>{r.paper}</a>],
+                ]}
+              />
+            </Panel>
+          }
+        >
+          <Panel id="method" title="How it works">
+            <p>{r.method}</p>
+            <h3>What the evidence covers</h3>
+            <p>{r.limits}</p>
+          </Panel>
+        </DetailLayout>
+        <Panel id="experiment" title="Try it at the bench" art="research">
+          <p>{r.check}</p>
+          <p>{r.exercise}</p>
+          <small>Related tools and their maintainers</small>
+          {r.projects.map((slug) => {
+            const p = projects.find((x) => x.slug === slug)!;
+            return (
+              <p key={slug}>
+                <a href={"/projects/" + slug}>{p.name}</a> ·{" "}
+                <a href={"/authors/" + owner(p)}>{owner(p)}</a>
+                <br />
+                {p.summary}
+              </p>
+            );
+          })}
+          {cad ? (
+            <p>
+              <a href="/blog/text-to-cad">Text to CAD guide</a> ·{" "}
+              <a href="/blog/3d-printed-enclosure">Design an enclosure</a>
             </p>
-          );
-        })}
-        {cad ? (
+          ) : (
+            <p>
+              <a href="/blog/prompt-to-pcb-design">Prompt to PCB guide</a> ·{" "}
+              <a href="/blog/ai-pcb-design-tools">Compare PCB tools</a>
+            </p>
+          )}
+        </Panel>
+        <section>
+          <SectionHeading id="more">Continue exploring</SectionHeading>
+          {cad ? (
+            <p>
+              <a href="/tools/heat-set-insert-calculator">
+                Calculate insert depth and wall thickness
+              </a>
+            </p>
+          ) : (
+            <p>
+              <a href="/charts/pcb-trace-width-current-chart">
+                Calculate PCB trace width
+              </a>{" "}
+              · <a href="/tools/fab-estimator">Check fabrication clearances</a>
+            </p>
+          )}
+          <CardGrid
+            items={records
+              .filter((x) => x.slug !== slug && x.topic === r.topic)
+              .sort(
+                (a, b) =>
+                  Number(b.projects.some((p) => r.projects.includes(p))) -
+                  Number(a.projects.some((p) => r.projects.includes(p))),
+              )
+              .slice(0, 2)
+              .map((x) => ({
+                href: "/research/" + x.slug,
+                title: x.name,
+                description: x.summary,
+              }))}
+          />
+        </section>
+        <section>
+          <small>Sources checked {r.verified}</small>
+          <SectionHeading id="sources">Sources and reuse</SectionHeading>
           <p>
-            <a href="/blog/text-to-cad">Text to CAD guide</a> ·{" "}
-            <a href="/blog/3d-printed-enclosure">Design an enclosure</a>
+            <a href={source}>{r.title}</a>
           </p>
-        ) : (
+          <p>Paper · {r.paperLicense}</p>
+          {r.code && (
+            <p>
+              <a href={r.code}>Code repository</a> · {r.codeLicense}
+            </p>
+          )}
+          {r.dataset && (
+            <p>
+              <a href={r.dataset}>Dataset documentation</a> · {r.dataLicense}
+            </p>
+          )}
+          {!r.code && <p>No separate code release verified for this entry.</p>}
           <p>
-            <a href="/blog/prompt-to-pcb-design">Prompt to PCB guide</a> ·{" "}
-            <a href="/blog/ai-pcb-design-tools">Compare PCB tools</a>
+            The paper license applies to the manuscript. Check separate terms
+            for weights, component libraries and third-party designs before
+            reuse. Missing terms give no permission to redistribute.
           </p>
-        )}
-      </Panel>
-      <section>
-        <SectionHeading>Continue exploring</SectionHeading>
-        {cad ? (
-          <p>
-            <a href="/tools/heat-set-insert-calculator">
-              Calculate insert depth and wall thickness
-            </a>
-          </p>
-        ) : (
-          <p>
-            <a href="/charts/pcb-trace-width-current-chart">
-              Calculate PCB trace width
-            </a>{" "}
-            · <a href="/tools/fab-estimator">Check fabrication clearances</a>
-          </p>
-        )}
-        <CardGrid
-          items={records
-            .filter((x) => x.slug !== slug && x.topic === r.topic)
-            .sort(
-              (a, b) =>
-                Number(b.projects.some((p) => r.projects.includes(p))) -
-                Number(a.projects.some((p) => r.projects.includes(p))),
-            )
-            .slice(0, 2)
-            .map((x) => ({
-              href: "/research/" + x.slug,
-              title: x.name,
-              description: x.summary,
-            }))}
-        />
-      </section>
-      <section>
-        <small>Sources checked {r.verified}</small>
-        <SectionHeading>Sources and reuse</SectionHeading>
-        <p>
-          <a href={source}>{r.title}</a>
-        </p>
-        <p>Paper · {r.paperLicense}</p>
-        {r.code && (
-          <p>
-            <a href={r.code}>Code repository</a> · {r.codeLicense}
-          </p>
-        )}
-        {r.dataset && (
-          <p>
-            <a href={r.dataset}>Dataset documentation</a> · {r.dataLicense}
-          </p>
-        )}
-        {!r.code && <p>No separate code release verified for this entry.</p>}
-        <p>
-          The paper license applies to the manuscript. Check separate terms for
-          weights, component libraries and third-party designs before reuse.
-          Missing terms give no permission to redistribute.
-        </p>
-      </section>
-      <Connections href={path} />
+        </section>
+        <Connections embedded href={path} />
+      </ReadingLayout>
     </article>
   );
 }

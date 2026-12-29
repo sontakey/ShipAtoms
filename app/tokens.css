@@ -1,0 +1,79 @@
+/* Shared by the shell, reading surfaces and instruments. Light is the fallback. */
+:root {
+  --sans: Switzer, Arial, Helvetica, sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  --type-title: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --type-section: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --type-subhead: clamp(1.125rem, 1rem + .4vw, 1.375rem);
+  --type-body: clamp(1rem, .95rem + .25vw, 1.125rem);
+  --type-small: .9375rem;
+  --type-caption: .8125rem;
+  --type-label: .75rem;
+  --measure: 68ch;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-small: 8px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-media: 24px;
+  --max-page: 1280px;
+  --page-inset: var(--space-4);
+  --gutter: var(--space-4);
+  --void: #f8faf8;
+  --panel: #fff;
+  --surface: #fff;
+  --line: #dce6df;
+  --text: #13241f;
+  --dim: #475d56;
+  --green: #116447;
+  --lime: #105339;
+  --led: #22c55e;
+  --aqua: #2dd4bf;
+  --ui: #73857d;
+  --selected: #e0f3e9;
+  --accent-fill: var(--green);
+  --accent-text: #fff;
+  --apricot: #e79c72;
+  --mist: #edf5f0;
+  --rim: #d3e2d9;
+  --tint: var(--mist);
+  --surface-edge: var(--rim);
+  --hairline: 1px solid var(--line);
+  --shadow-card: 0 2px 3px #102e2105, 0 6px 20px #102e2105;
+  --shadow-lift: 0 4px 8px #102e2108, 0 14px 28px #102e2112;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --void: #0e1614;
+  --panel: #15201d;
+  --surface: #192621;
+  --line: #2d3e38;
+  --text: #f0f7f3;
+  --dim: #b3c6be;
+  --green: #91e4bc;
+  --lime: #c4f7cb;
+  --ui: #788c81;
+  --selected: #213f33;
+  --accent-text: #10261d;
+  --mist: #1b2d26;
+  --rim: #354e43;
+  --shadow-card: 0 2px 8px #030d0a20;
+  --shadow-lift: 0 10px 24px #030d0a55;
+  color-scheme: dark;
+}
+@media (min-width: 375px) {
+  :root { --page-inset: var(--space-5); }
+}
+@media (min-width: 700px) {
+  :root { --page-inset: var(--space-8); --gutter: var(--space-6); }
+}
+@media (min-width: 1000px) {
+  :root { --page-inset: var(--space-12); --gutter: var(--space-8); }
+}

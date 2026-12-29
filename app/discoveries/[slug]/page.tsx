@@ -1,3 +1,9 @@
+import { accountsBySlug } from "@/lib/source";
+import { Avatar } from "@/components/Avatar";
+import { Photo } from "@/components/Photo";
+import { cardMedia } from "@/lib/cardMedia";
+import { ActionLink } from "@/components/ShellKit";
+import { ReadingLayout } from "@/components/ReadingKit";
 import { DemoStrip } from "@/components/DemoStrip";
 import { droneLinks } from "@/lib/drone-links";
 import { tinymlLinks } from "@/lib/tinyml-links";
@@ -7,7 +13,12 @@ import physical from "@/data/physical-ai.json";
 import lessons from "@/data/physical-lessons.json";
 import { Copy } from "@/components/Copy";
 import { VoiceDetails } from "@/components/VoiceDetails";
-import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
+import {
+  Breadcrumb,
+  DetailIntro,
+  RepositoryOwner,
+  SectionNav,
+} from "@/components/PageKit";
 import { DetailLayout, Panel, CardGrid } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
@@ -25,9 +36,12 @@ export async function generateMetadata({ params }: Props) {
 export default async function Guide({ params }: Props) {
   const href = "/discoveries/" + (await params).slug;
   const g = guides.find((r) => r.href === href)!;
+  const owner = g.repo.split("/")[0];
+  const account = accountsBySlug.get(owner.toLowerCase());
+  const image = cardMedia(href);
   const repo = "https://github.com/" + g.repo;
   const wearable = Object.hasOwn(media, repo);
-  const entry = physical.find(x => x.href === href);
+  const entry = physical.find((x) => x.href === href);
   const lesson = entry && lessons[entry.slug as keyof typeof lessons];
   const peers = guides
     .filter((r) => r !== g && r.topics[0] === g.topics[0])
@@ -38,81 +52,151 @@ export default async function Guide({ params }: Props) {
       <Breadcrumb parent={[discoveryPath, "Hardware discoveries"]}>
         {g.name}
       </Breadcrumb>
-      <PageHero
-        art="featured-projects"
-        portrait={wearable && <WearableMark repo={repo} />}
-        summary={lesson?.[0] ?? g.summary!}
-        details={
-          <span>
-            {g.topics.join(" · ")}
-            {g.archived && " · Archived repository"}
+      <DetailIntro
+        title={g.name?.split(/(?<=[a-z])(?=[A-Z])/).map((part, i) => (
+          <span key={i}>
+            {i > 0 && <wbr />}
+            {part}
           </span>
+        ))}
+        context={
+          <RepositoryOwner
+            name={owner}
+            href={account?.href || "https://github.com/" + owner}
+            avatar={
+              wearable ? (
+                <WearableMark repo={repo} />
+              ) : (
+                account && (
+                  <Avatar name={account.name} url={account.avatar_url} />
+                )
+              )
+            }
+          />
+        }
+        facts={[
+          ["Chip", g.chips?.join(", ")],
+          ["License", g.license],
+          ["Stars", g.stars?.toLocaleString("en-US")],
+          ["Difficulty", entry?.difficulty],
+        ]}
+        summary={lesson?.[0] ?? g.summary!}
+        media={
+          wearable ? (
+            <WearableMedia repo={repo} priority />
+          ) : (
+            image && (
+              <Photo
+                priority
+                src={image}
+                alt={g.repo + " reference"}
+                caption={
+                  image.startsWith("/products/") && "Compatible hardware"
+                }
+              />
+            )
+          )
         }
       >
-        {g.name}
-      </PageHero>
+        {g.archived && <p>Archived repository</p>}
+        <div className="lead-actions">
+          <ActionLink primary href={repo}>
+            View on GitHub
+          </ActionLink>
+          <ActionLink href="#start">First experiment</ActionLink>
+        </div>
+      </DetailIntro>
       <SectionNav label="Project resources">
-        {droneLinks.has(href) && <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>}
-        {tinymlLinks.has(href) && (
-          <a href="/collections/tinyml-sensors">TinyML for Audio &amp; Sensors</a>
+        {droneLinks.has(href) && (
+          <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>
         )}
-        <a href="#start">First experiment</a>
+        {tinymlLinks.has(href) && (
+          <a href="/collections/tinyml-sensors">
+            TinyML for Audio &amp; Sensors
+          </a>
+        )}
         {entry && <a href="/physical-ai">Physical AI</a>}
-        {entry && <a href="#physical">Robot build notes</a>}
-        <a href="#source">Source and license</a>
         <a href={"/catalog?topic=" + token(g.topics[0])}>
           Explore {g.topics[0]}
         </a>
       </SectionNav>
-      <DemoStrip project={href.split("/")[2]} />
-      <VoiceDetails slug={href.split("/")[2]} />
-      <DetailLayout
-        aside={
-          <Panel title="Source and license" id="source">
-            {wearable && <WearableMedia repo={repo} />}
-            <a href={repo}>{g.repo}</a>
-            <p>{g.license}. Check the terms for each file before reuse.</p>
-            <a href={g.post}>Discovery post on X</a>
-          </Panel>
-        }
+      <ReadingLayout
+        items={[
+          ...(entry && lesson ? [["physical", "Robot build notes"]] : []),
+          ["start", "First experiment"],
+          ["source", "Source and license"],
+        ]}
       >
-        {entry && lesson && (
-          <Panel title="Robot build notes" id="physical">
-            <small>{entry.type} · {entry.difficulty} · {entry.hardware.join(" · ")}</small>
-            <p>{entry.summary}</p>
-            <h3>Before you start</h3>
-            <p>{lesson[1]}</p>
-            <p>{entry.exercise} {entry.check}</p>
-            <Copy label="Copy experiment prompt" value={["Help me learn " + entry.name + " using " + entry.source, entry.exercise, entry.check, "Start with a simulation or a disconnected test. Cite the source revision and flag unknown limits."].join("\n")} />
-            <p><a href="/physical-ai/learn">Follow the beginner build path</a></p>
+        <DemoStrip project={href.split("/")[2]} />
+        <VoiceDetails slug={href.split("/")[2]} />
+        <DetailLayout
+          aside={
+            <Panel title="Source and license" id="source">
+              <small>{g.topics.join(" · ")}</small>
+              <a href={repo}>{g.repo}</a>
+              <p>{g.license}. Check the terms for each file before reuse.</p>
+              <a href={g.post}>Discovery post on X</a>
+            </Panel>
+          }
+        >
+          {entry && lesson && (
+            <Panel title="Robot build notes" id="physical">
+              <small>
+                {entry.type} · {entry.difficulty} · {entry.hardware.join(" · ")}
+              </small>
+              <p>{entry.summary}</p>
+              <h3>Before you start</h3>
+              <p>{lesson[1]}</p>
+              <p>
+                {entry.exercise} {entry.check}
+              </p>
+              <Copy
+                label="Copy experiment prompt"
+                value={[
+                  "Help me learn " + entry.name + " using " + entry.source,
+                  entry.exercise,
+                  entry.check,
+                  "Start with a simulation or a disconnected test. Cite the source revision and flag unknown limits.",
+                ].join("\n")}
+              />
+              <p>
+                <a href="/physical-ai/learn">Follow the beginner build path</a>
+              </p>
+            </Panel>
+          )}
+          <Panel title="First experiment" id="start">
+            <p>{g.task}</p>
+            {g.files?.length ? (
+              <>
+                <h3>Inside the repository</h3>
+                <ul>
+                  {g.files.map((f) => (
+                    <li key={f}>
+                      <a href={repositoryEntryUrl(g.repo, f)}>{f}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </Panel>
+        </DetailLayout>
+        {["Mentra-Community/MentraOS", "rayl15/OpenVision"].includes(
+          g.repo,
+        ) && (
+          <p>
+            <a href="/projects/basedhardware--openglass">
+              Compare OpenGlass and trace a camera frame over Bluetooth
+            </a>
+          </p>
         )}
-        <Panel title="First experiment" id="start">
-          <p>{g.task}</p>
-          {g.files?.length ? (
-            <>
-              <h3>Inside the repository</h3>
-              <ul>
-                {g.files.map((f) => (
-                  <li key={f}>
-                    <a href={repositoryEntryUrl(g.repo, f)}>{f}</a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-        </Panel>
-      </DetailLayout>
-      {["Mentra-Community/MentraOS", "rayl15/OpenVision"].includes(g.repo) && (
-        <p><a href="/projects/basedhardware--openglass">Compare OpenGlass and trace a camera frame over Bluetooth</a></p>
-      )}
-      <CardGrid
-        items={peers.map((p) => ({
-          href: p.href,
-          title: p.name!,
-          description: p.summary!,
-        }))}
-      />
+        <CardGrid
+          items={peers.map((p) => ({
+            href: p.href,
+            title: p.name!,
+            description: p.summary!,
+          }))}
+        />
+      </ReadingLayout>
     </article>
   );
 }

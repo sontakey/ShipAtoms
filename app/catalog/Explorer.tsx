@@ -1,5 +1,7 @@
 "use client";
+import { CardTitle } from "@/components/LibraryKit";
 import { FreshnessBadge } from "@/components/FreshnessBadge";
+import { isOwnerLogo } from "@/lib/cardMedia";
 import { cardThumbnailProps } from "@/lib/thumbnails";
 import { Breadcrumb, PageHero, SearchField } from "@/components/PageKit";
 import Atlas from "./Atlas";
@@ -33,17 +35,18 @@ export default function Explorer({
   items: Item[];
   labels: Record<Key, Record<string, string>>;
 }) {
+  const batch = embedded ? 9 : 36;
   const [s, set] = useState<State>({}),
-    [limit, show] = useState(36);
+    [limit, show] = useState(batch);
   useEffect(() => {
     function sync() {
       set(readState(location.search));
-      show(36);
+      show(batch);
     }
     sync();
     addEventListener("popstate", sync);
     return () => removeEventListener("popstate", sync);
-  }, []);
+  }, [batch]);
   function update(next: State, replace = false) {
     const q = query(next);
     history[replace ? "replaceState" : "pushState"](
@@ -52,7 +55,7 @@ export default function Explorer({
       location.pathname + (q ? "?" + q : "") + location.hash,
     );
     set(next);
-    show(36);
+    show(batch);
   }
   const rows = items.filter((x) => match(x, s));
   // Keep direct device matches ahead of widely used dependencies.
@@ -70,17 +73,23 @@ export default function Explorer({
   let illustration = 0;
   return (
     <div className={embedded ? "unified" : "wrap unified"}>
-      {!embedded && (<>
-        <Breadcrumb parent={collection ? ["/collections", "Collections"] : undefined}>{collection?.name ?? "Catalog"}</Breadcrumb>
-        <PageHero
-          art="featured-collections"
-          summary={
-            collection?.summary ??
-            "Filter by chip, platform or project type to find hardware and the code that runs on it."
-          }
-        >
-          {collection?.name ?? "Unified catalog"}
-        </PageHero></>
+      {!embedded && (
+        <>
+          <Breadcrumb
+            parent={collection ? ["/collections", "Collections"] : undefined}
+          >
+            {collection?.name ?? "Catalog"}
+          </Breadcrumb>
+          <PageHero
+            art="featured-collections"
+            summary={
+              collection?.summary ??
+              "Filter by chip, platform or project type to find hardware and the code that runs on it."
+            }
+          >
+            {collection?.name ?? "Unified catalog"}
+          </PageHero>
+        </>
       )}
       <CollectionNav current={collection?.slug} label="Catalog destinations">
         <a href="/catalog#atlas">Project map</a>
@@ -164,7 +173,7 @@ export default function Explorer({
             href={x.href}
           >
             <Scene
-              eager={position < 3}
+              eager={!embedded && position < 3}
               art={
                 x.image
                   ? sceneFor(x.href, position)
@@ -176,8 +185,9 @@ export default function Explorer({
                 <img
                   width={460}
                   height={250}
-                  loading={position < 3 ? "eager" : "lazy"}
+                  loading={!embedded && position < 3 ? "eager" : "lazy"}
                   src={x.image}
+                  data-logo={isOwnerLogo(x.image) || undefined}
                   {...cardThumbnailProps(x.image)}
                   alt=""
                 />
@@ -191,7 +201,7 @@ export default function Explorer({
                 : ""}
             </small>
             <h2>
-              {x.name}
+              <CardTitle>{x.name}</CardTitle>
               {x.href.startsWith("/products/") &&
                 exhibitIndex(x.href.slice(10)) >= 0 && <small> · Studio</small>}
             </h2>
@@ -201,7 +211,7 @@ export default function Explorer({
         ))}
       </div>
       {rows.length > limit && (
-        <button onClick={() => show(limit + 36)}>Show more</button>
+        <button onClick={() => show(limit + batch)}>Show more</button>
       )}
     </div>
   );

@@ -16,14 +16,14 @@ Before pushing, run npm run verify:integrity, npm run check, npm test, npm run b
 
 ## Page templates
 
-Every new public page must use the closest shared template and one shared introduction. Use `SectionNav` immediately after the hero for sibling destinations and local jump links. Keep the links in source order and allow horizontal scrolling on phones. Use the `details` slot of `PageHero` for profile metadata and actions.
+Every new public page must use the closest shared template and one shared introduction. Use `SectionNav` for sibling destinations and short navigation rails. On long detail pages use `ReadingLayout` for the outline. Keep the links in source order and allow horizontal scrolling on phones. Use the `details` slot of `PageHero` for profile metadata and actions.
 
 The only dedicated introductions are the interactive homepage, `/showcase`, `/microduck`, the Field Notes landing page and issue covers. The newsletter archive uses `PageHero`. Off-index newsletter account routes use `AccountPage`. Keep custom instruments inside the shared layout. Document and test any new exception before changing the build guard.
 
 Keep data loading, metadata, structured data and URL state in the route or domain component. Share presentation through `components/PageKit.tsx`, `components/LibraryKit.tsx` and `components/Filters.tsx`. Their styles live in `app/page-kit.css` and `app/library.css`. The kit works in server components and in existing client trees. Keep server-only imports out of it.
 
 - For a section or category, use `CollectionPage` in `components/Content.tsx`. It supplies the directory rail when needed and reads the title and description through `Intro`. Use `Article` for guides, tools, comparisons, glossary entries and charts. Keep the existing source tables and interactive instruments.
-- Use `PageHero` for a single illustrated heading and summary. Pass a scene key from `app/scene-assets.css` and optionally a portrait. The heading is built in. Use `DetailIntro` for a product, project or post with separate media. Pass context above the title and actions or a byline as children. Keep verified media and attribution in the domain component.
+- Use `PageHero` for a single illustrated directory heading and summary. Pass a scene key from `app/scene-assets.css` and optionally a portrait. The heading is built in. Use `DetailIntro` for a product, project or post with separate media. Pass context above the title and actions or a byline as children. Keep verified media and attribution in the domain component.
 - Render one `Breadcrumb` per page. Use `SectionHeading` for headings with optional counts and actions, `ShelfHeading` for homepage shelves and `LinkSection` for a group with a fragment ID.
 - Use `DetailLayout` for a main column with an optional aside. Keep learning content first in source order. Group supporting information in `Panel`, use `Specs` for label/value pairs, `Table` for matrices and `Questions` for FAQs. Keep unknown values and evidence rules at the call site.
 - Use `CardGrid` with an array of destinations for related reading, downloads and collections. It renders one `ResourceCard` link per item. Use compact mode in narrow columns. Pass verified photos via `image` and decorative scenes via `art`. Use `LearningCTA` for a single suggested next step.
@@ -53,6 +53,14 @@ Use ActionLink from ShellKit for navigation or downloads and ActionButton for co
 Use Cards for projects and CardGrid with ResourceCard for related material. Use HardwareThumb for small hardware link previews and ResourcePhoto for wide or square card media. Pair decorative media with visible link text. Pass verified repository or manufacturer assets and retain MediaCredit. Omit an unverified image. Preserve the dedicated interactive viewer and wearable media components.
 
 Use app/shell.css for shared surface and motion changes. Run npm run verify:integrity and npm test for the markup guard. Check narrow screens with populated search, the start and end of rails, footer disclosure, keyboard focus, both themes and reduced motion.
+
+### Detail pages and cards
+
+Use `app/tokens.css` as the source of light and dark colors, spacing, radii, borders, shadows, container and type sizes. Use Switzer for prose and headings and IBM Plex Mono for labels, with tabular figures for data. Keep prose near `--measure` (68ch) while letting tables and instruments use the reading column. Use the shared 4px steps, responsive `--page-inset` and `--gutter`. Check 320, 390, 768, 1024 and 1440px in both themes.
+
+Use `PageHero detail` for text or reference media. It delegates to `DetailIntro` in PageKit. Use `DetailIntro` directly for a repository, byline, facts or custom media. Supply one `RepositoryOwner` in context and a concise, unique accessible title. Only pass verified label/value pairs to `facts`. Put one primary and at most two secondary ShellKit actions in `lead-actions`. Move other links to resources or related reading. Omit missing media. Use server-only `Photo priority` for a local lead image with intrinsic dimensions, caption and original link. Keep logo, portrait, reference and landscape treatments distinct. Use `thumbnailProps` for available variants, reserve space and lazy-load secondary media.
+
+Use the same reading structure across projects, software, hardware, platforms, collections, comparisons, guides, flash pages, lessons and editorial pages. Group project links into overview, requirements, build or flash, troubleshooting where available, resources, related builds and credits. Retain fragment IDs on subsections, including inside native `details.supplement`. Keep setup, safety and primary instructions visible. Keep sourcing collapsed after the learning material. Group Connections by actual shared device, chip or collection. Use `CardGrid preview` for long lists and `compact` for secondary links. Keep every destination in the HTML. Use `app/card-art.css` for media, wrapping, focus and motion-safe card states.
 
 ### Reading pages
 

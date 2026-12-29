@@ -1,21 +1,9 @@
 @import "tailwindcss" source(none);
 @source "../components";
 @source "./";
-:root {
-  --void: #000;
-  --panel: #080a08;
-  --green: #7cff6b;
-  --led: #22c55e;
-  --lime: #d9ff8c;
-  --aqua: #2dd4bf;
-  --line: #272b28;
-  --dim: #a3aaa6;
-  --mono: "IBM Plex Mono", monospace;
-  color-scheme: dark;
-}
 body {
   background: var(--void);
-  color: #f4f6f4;
+  color: var(--text);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
@@ -700,7 +688,6 @@ td {
   border-radius: 10px;
 }
 .duo,
-.detailtop,
 .instrument {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -718,18 +705,6 @@ td {
 .duo span {
   margin: 14px 0;
 }
-.detailtop {
-  align-items: center;
-  gap: 7%;
-  padding: 90px 0;
-}
-.detailtop > img {
-  width: 100%;
-  border-radius: 12px;
-  max-height: 430px;
-  object-fit: contain;
-}
-.detailtop .btn,
 #cite .btn {
   margin-top: 23px;
 }
@@ -997,7 +972,6 @@ footer {
   kbd {
     display: none;
   }
-  .detailtop,
   .instrument {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
@@ -1043,16 +1017,12 @@ footer {
   .caption {
     padding: 18px;
   }
-  .intro,
-  .detailtop {
+  .intro {
     padding-top: 40px;
   }
   .intro h1,
   .detail h1 {
     font-size: 43px;
-  }
-  .detailtop {
-    padding-bottom: 40px;
   }
   .reading section,
   .detail section,
@@ -1221,17 +1191,6 @@ main:has(article .subscribe) + footer > .subscribe {
   display: block;
   color: var(--green);
   margin-top: 10px;
-}
-/* Theme values apply to text and controls. Render viewports keep a black substrate. */
-:root {
-  --panel: #0b0e0b;
-  --text: #f3f6f3;
-  --dim: #b8c4b8;
-  --ui: #637366;
-  --surface: #101410;
-  --accent-fill: #7cff6b;
-  --accent-text: #071207;
-  --selected: #122317;
 }
 body {
   color: var(--text);
@@ -1471,21 +1430,6 @@ input::placeholder {
       animation-range: entry 0% cover 32%;
     }
   }
-}
-:root[data-theme="light"] {
-  --void: #f8faf8;
-  --panel: #fff;
-  --line: #e2e8e2;
-  --text: #0a0f0a;
-  --dim: #374151;
-  --green: #15803d;
-  --lime: #14532d;
-  --ui: #79877c;
-  --surface: #fff;
-  --selected: #ecfaef;
-  --accent-fill: #15803d;
-  --accent-text: #fff;
-  color-scheme: light;
 }
 [data-theme="light"] .darkbrand {
   display: none;
@@ -1779,7 +1723,7 @@ img:is([src^="/products/"], [src^="/platforms/"][src$=".webp"], [src^="/board-"]
   overflow-wrap: anywhere;
 }
 .buy-panel summary { cursor: pointer; font-weight: 500; }
-section.buy-panel h2 { margin: 0; font-size: 1.4rem; }
+.buy-panel > summary { min-height: 44px; align-content: center; }
 .buy-panel .buy-note { color: var(--dim); font-size: .9rem; line-height: 1.55; margin: .75rem 0; }
 .buy-row {
   display: flex;
@@ -1933,5 +1877,5 @@ main:has(.nl-page,.notes) + footer #newsletter,
   font-display: swap;
 }
 body {
-  font-family: Switzer, Arial, Helvetica, sans-serif;
+  font-family: var(--sans);
 }

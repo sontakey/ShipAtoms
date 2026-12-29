@@ -40,6 +40,7 @@ export function ReadingNav({ items }: { items: string[][] }) {
     if (!box || button.current?.offsetWidth || box.matches(":focus-within"))
       return;
     const link = box.children[current] as HTMLElement;
+    if (!link) return;
     if (
       link.offsetTop < box.scrollTop ||
       link.offsetTop + link.offsetHeight > box.scrollTop + box.clientHeight
@@ -68,7 +69,7 @@ export function ReadingNav({ items }: { items: string[][] }) {
         aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
       >
-        On this page <span>{items.length} sections</span>
+        Jump to <span>{items[current]?.[1]}</span>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
           <path
             d="m3 6 5 5 5-5"
@@ -95,6 +96,7 @@ export function ReadingNav({ items }: { items: string[][] }) {
               setExpanded(false);
               const target = document.getElementById(key);
               if (target) {
+                if (target instanceof HTMLDetailsElement) target.open = true;
                 target.tabIndex = -1;
                 target.focus({ preventScroll: true });
               }

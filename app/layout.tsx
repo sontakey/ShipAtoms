@@ -1,5 +1,6 @@
 import scenes from "@/data/scene-files.json";
 import Subscribe, { NewsletterPrompts } from "@/components/Subscribe";
+import "./tokens.css";
 import "./globals.css";
 import "./studio.css";
 import "./build.css";

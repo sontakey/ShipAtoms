@@ -12,6 +12,7 @@ export function ReadingLayout({
   children: ReactNode;
   journal?: boolean;
 }) {
+  if (!items.length) return <>{children}</>;
   return (
     <div className="reading-layout">
       <ReadingNav items={items} />

@@ -104,21 +104,7 @@
   margin-top: 0;
   margin-bottom: 0;
 }
-@supports (grid-template-rows: subgrid) {
-  .pf-device {
-    display: grid;
-    grid-row: span 9;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-  }
-  .pf-device > p { grid-row: 3; }
-  .pf-device dl {
-    grid-row: 4 / span 5;
-    display: grid;
-    grid-template-rows: subgrid;
-  }
-  .pf-device > a { grid-row: 9; }
-}
+.pf-device > details { margin-top: auto; }
 .pf-device:target {
   border-color: var(--green);
 }
@@ -194,12 +180,11 @@
   box-shadow: 0 2px 5px #0a0f0a08, 0 8px 24px #0a0f0a06;
 }
 .pf-device h3 {
-  color: #0a0f0a;
+  color: var(--text);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.16;
 }
-[data-theme="dark"] .pf-device h3 { color: #f8faf8; }
 .pf-device h3 a {
   color: inherit;
   text-decoration: none;
@@ -279,3 +264,7 @@
 .pf-firmware .section-nav { margin: 16px 0 0; }
 .pf-firmware .section-nav a { display: flex; align-items: center; gap: 10px; color: inherit; }
 .pf-firmware .hardware-thumb { flex: none; width: 44px; height: 40px; object-fit: contain; }
+
+.platforms .pf-grid + .section-heading { margin-top: var(--space-8); }
+.platforms .reading-body .pf-grid { gap: var(--space-4); }
+.platforms .reading-body .pf-device { padding: var(--space-4); }

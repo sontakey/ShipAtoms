@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { DetailLayout, SectionHeading } from "@/components/LibraryKit";
 import { FilterSelect } from "@/components/Filters";
 import { ActionButton, ActionLink, HardwareThumb } from "@/components/ShellKit";
@@ -10,6 +10,7 @@ import type { Board } from "@/lib/flash-boards";
 import { Installer, PlayIcon } from "./Flash";
 
 function Player({ item }: { item: AppMedia }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const { image, alt, video, youtube, motion } = item;
@@ -47,7 +48,7 @@ function Player({ item }: { item: AppMedia }) {
         onClick={() => setPlaying(!playing)}
         aria-label={playing ? "Stop animation" : "Play demo"}
       >
-        <img src={playing ? motion : image} alt={alt} />
+        <img fetchPriority="high" src={playing ? motion : image} alt={alt} />
         {playing ? (
           <span className="stop-motion">Stop</span>
         ) : (
@@ -58,14 +59,25 @@ function Player({ item }: { item: AppMedia }) {
       </button>
     );
   return (
-    <a
-      href={image}
-      target="_blank"
-      rel="noopener"
-      aria-label={"Open full image · " + alt}
-    >
-      <img src={image} alt={alt} />
-    </a>
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={"Enlarge image · " + alt}
+        onClick={() => dialog.current?.showModal()}
+      >
+        <img fetchPriority="high" src={image} alt={alt} />
+      </button>
+      <dialog className="gallery-zoom" ref={dialog} aria-label={alt}>
+        <img loading="lazy" src={image} alt={alt} />
+        <form method="dialog">
+          <a href={image} target="_blank" rel="noopener">
+            Open full image
+          </a>
+          <ActionButton type="submit">Close</ActionButton>
+        </form>
+      </dialog>
+    </>
   );
 }
 

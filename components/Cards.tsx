@@ -1,8 +1,9 @@
+import { isOwnerLogo } from "@/lib/cardMedia";
 import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { cardThumbnailProps } from "@/lib/thumbnails";
 import { MediaCredit } from "@/components/MediaCredit";
-import { PreviewLabel } from "./LibraryKit";
-import { illustrationFor, foreground, sceneFor } from "@/lib/sceneFor";
+import { CardTitle, PreviewLabel } from "./LibraryKit";
+import { illustrationFor, foreground } from "@/lib/sceneFor";
 import { Scene } from "@/components/Scene";
 import { Logo } from "@/components/Logo";
 import { Arrow } from "@/components/Arrow";
@@ -23,12 +24,16 @@ export function Cards({
         return (
           <a className="card" href={c.href} key={c.href}>
             <div className={"media " + (c.og ? "preview" : "")}>
-              <Scene
-                variant="backdrop"
-                art={preview ? sceneFor(c.href + " " + c.tag, i) : illustrationFor(i + (c.tag==="charts"?2:c.tag==="guides"?4:0))}
-                eager={priority}
-              />
-              {!preview && <PreviewLabel text={c.previewLabel}/>}
+              {!preview && (
+                <Scene
+                  variant="backdrop"
+                  art={illustrationFor(
+                    i + (c.tag === "charts" ? 2 : c.tag === "guides" ? 4 : 0),
+                  )}
+                  eager={priority}
+                />
+              )}
+              {!preview && <PreviewLabel text={c.previewLabel} />}
               {preview && (
                 <img
                   width={460}
@@ -36,6 +41,7 @@ export function Cards({
                   loading={priority ? "eager" : "lazy"}
                   fetchPriority={priority ? "high" : undefined}
                   src={c.img}
+                  data-logo={isOwnerLogo(c.img) || undefined}
                   {...cardThumbnailProps(c.img)}
                   alt={c.name + " preview"}
                 />
@@ -44,18 +50,32 @@ export function Cards({
             </div>
             <div className="caption">
               <MediaCredit href={c.href} src={c.img} />
-            <div className="row">
+              <div className="row">
                 <small>
                   {c.logo && <Logo className="logo" name={c.logo} />}
                   {c.tag}
                 </small>
                 {c.stars !== undefined && (
-                  <small>☆ {c.stars.toLocaleString("en-US")}</small>
+                  <small>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      fill="none"
+                      aria-label="Stars"
+                      role="img"
+                    >
+                      <path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.4-6 3.4 1-7-5-5 7-1Z" />
+                    </svg>{" "}
+                    {c.stars.toLocaleString("en-US")}
+                  </small>
                 )}
               </div>
               {c.repoLabel && <div className="repoLabel">{c.repoLabel}</div>}
               <h3>
-                {c.name}
+                <CardTitle>{c.name}</CardTitle>
                 <span>
                   <Arrow />
                 </span>

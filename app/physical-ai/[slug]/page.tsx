@@ -1,3 +1,4 @@
+import { ReadingLayout } from "@/components/ReadingKit";
 import { ShareKit } from "@/components/ShareKit";
 import { droneLinks } from "@/lib/drone-links";
 import { ActionLink } from "@/components/ShellKit";
@@ -97,6 +98,7 @@ export default async function Guide({ params }: Props) {
       />
       <Breadcrumb parent={[hub, "Physical AI"]}>{x.name}</Breadcrumb>
       <PageHero
+        detail
         art={
           /model|Dataset|Simulator/.test(x.type)
             ? "research"
@@ -108,7 +110,7 @@ export default async function Guide({ params }: Props) {
         details={
           <>
             <div className="pa-actions">
-              <ActionLink className="pa-primary" href="#experiment">
+              <ActionLink primary className="pa-primary" href="#experiment">
                 Try the experiment <span>→</span>
               </ActionLink>
               <small>
@@ -117,7 +119,7 @@ export default async function Guide({ params }: Props) {
             </div>
             {media(slug, x.type).ref ? (
               <div className="pa-loop">
-                <ResourceMedia {...x} />
+                <ResourceMedia {...x} priority />
               </div>
             ) : (
               <RobotScene art={media(slug, x.type).art} />
@@ -128,109 +130,119 @@ export default async function Guide({ params }: Props) {
         {x.name}
       </PageHero>
       <SectionNav label="Build resources">
-        {droneLinks.has(x.href) && <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>}
-        <a href="#start">Getting started</a>
+        {droneLinks.has(x.href) && (
+          <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>
+        )}
         <a href={x.source}>Official reference</a>
         <a href={learn}>Beginner path</a>
         <a href={hub + "?type=" + encodeURIComponent(x.type) + "#directory"}>
           All {x.type.toLowerCase()} resources
         </a>
       </SectionNav>
-      <DetailLayout
-        aside={
-          <Panel title="Reference">
-            <Specs
-              rows={[
-                ["Setup", x.hardware.join(" · ")],
-                ["Access", x.openness.join(" · ")],
-                ["Terms", x.license],
-                [
-                  "Source",
-                  <a key="source" href={x.source}>
-                    {new URL(x.source).hostname} / {x.name}
-                  </a>,
-                ],
-              ]}
-            />
-            <p>
-              Terms apply to repository code unless specified. Confirm separate
-              rights for designs, weights and recordings.
-            </p>
-          </Panel>
-        }
-      >
-        <div>
-          <Panel id="start" title="What you can try">
-            <p>{x.summary}</p>
-            <div className="pa-phase">
-              <Mark type={x.type} />
-              <div>
-                <strong>{phase}</strong>
-                <p>{context}</p>
-                <a href={url}>{label} →</a>
-              </div>
-            </div>
-            <h3>Before you start</h3>
-            <p>{setup}</p>
-          </Panel>
-          <Panel id="experiment" title="First experiment">
-            <p>{x.exercise}</p>
-            <p>{x.check}</p>
-            <Checklist
-              id={slug}
-              tasks={[
-                "Check the source revision and setup",
-                "Run the experiment with motion isolated",
-                "Record the result and the stop condition",
-              ]}
-            />
-            <KnowledgeCheck phase={stage(x.type)} />
-            <blockquote>{prompt}</blockquote>
-            <Copy label="Copy experiment prompt" value={prompt} />
-          </Panel>
-        </div>
-      </DetailLayout>
-      <SectionHeading>Continue building</SectionHeading>
-      <CardGrid
+      <ReadingLayout
         items={[
-          ...x.hardware
-            .slice(0, 2)
-            .map((tag) => ({
+          ["start", "Get started"],
+          ["experiment", "First experiment"],
+          ["reference", "Reference"],
+          ["more", "Continue building"],
+        ]}
+      >
+        <DetailLayout
+          aside={
+            <Panel id="reference" title="Reference">
+              <Specs
+                rows={[
+                  ["Setup", x.hardware.join(" · ")],
+                  ["Access", x.openness.join(" · ")],
+                  ["Terms", x.license],
+                  [
+                    "Source",
+                    <a key="source" href={x.source}>
+                      {new URL(x.source).hostname} / {x.name}
+                    </a>,
+                  ],
+                ]}
+              />
+              <p>
+                Terms apply to repository code unless specified. Confirm
+                separate rights for designs, weights and recordings.
+              </p>
+            </Panel>
+          }
+        >
+          <div>
+            <Panel id="start" title="What you can try">
+              <p>{x.summary}</p>
+              <div className="pa-phase">
+                <Mark type={x.type} />
+                <div>
+                  <strong>{phase}</strong>
+                  <p>{context}</p>
+                  <a href={url}>{label} →</a>
+                </div>
+              </div>
+              <h3>Before you start</h3>
+              <p>{setup}</p>
+            </Panel>
+            <Panel id="experiment" title="First experiment">
+              <p>{x.exercise}</p>
+              <p>{x.check}</p>
+              <Checklist
+                id={slug}
+                tasks={[
+                  "Check the source revision and setup",
+                  "Run the experiment with motion isolated",
+                  "Record the result and the stop condition",
+                ]}
+              />
+              <KnowledgeCheck phase={stage(x.type)} />
+              <blockquote>{prompt}</blockquote>
+              <Copy label="Copy experiment prompt" value={prompt} />
+            </Panel>
+          </div>
+        </DetailLayout>
+        <SectionHeading id="more">Continue building</SectionHeading>
+        <CardGrid
+          items={[
+            ...x.hardware.slice(0, 2).map((tag) => ({
               title: tag + " projects",
               href: hub + "?hardware=" + encodeURIComponent(tag) + "#directory",
             })),
-          ...entries
-            .filter(
-              (v) =>
-                [
-                  "mujoco",
-                  "lerobot",
-                  "solidcraft",
-                  "smolvla-base",
-                  "lekiwi",
-                ].includes(v.slug) &&
-                v.slug !== slug &&
-                !peers.includes(v),
-            )
-            .map((v) => ({
+            ...entries
+              .filter(
+                (v) =>
+                  [
+                    "mujoco",
+                    "lerobot",
+                    "solidcraft",
+                    "smolvla-base",
+                    "lekiwi",
+                  ].includes(v.slug) &&
+                  v.slug !== slug &&
+                  !peers.includes(v),
+              )
+              .map((v) => ({
+                title: v.name,
+                href: v.href,
+                description: v.summary,
+              })),
+            ...peers.map((v) => ({
               title: v.name,
               href: v.href,
               description: v.summary,
             })),
-          ...peers.map((v) => ({
-            title: v.name,
-            href: v.href,
-            description: v.summary,
-          })),
-          {
-            title: "Hardware Blueprint",
-            href: "/blueprint",
-            description:
-              "Turn your constraints into a parts and test checklist.",
-          },
-        ]}
-      />
-      <div className="wrap"><ShareKit slug={slug}/></div>
+            {
+              title: "Hardware Blueprint",
+              href: "/blueprint",
+              description:
+                "Turn your constraints into a parts and test checklist.",
+            },
+          ]}
+        />
+        <div className="wrap">
+          <ShareKit slug={slug} />
+        </div>
+      </ReadingLayout>
     </>
   );
 }

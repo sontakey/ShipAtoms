@@ -1,3 +1,4 @@
+import { ReadingLayout } from "./ReadingKit";
 import { SectionHeading } from "@/components/LibraryKit";
 import { Scene } from "./Scene";
 import { illustrationFor } from "@/lib/sceneFor";
@@ -46,6 +47,7 @@ export function Authors({ slug }: { slug?: string }) {
         />
         <Breadcrumb parent={["/authors", "Authors"]}>@{a.login}</Breadcrumb>
         <PageHero
+          detail
           art="authors"
           portrait={<Avatar name={a.name} url={a.avatar_url} />}
           details={
@@ -89,28 +91,35 @@ export function Authors({ slug }: { slug?: string }) {
         >
           Projects by @{a.login}
         </PageHero>
-        <section>
-          <SectionHeading meta={a.works.length}>Projects</SectionHeading>
-          <p>{a.summary}</p>
-          <Cards items={a.works.map(projectCard)} />
-        </section>
-        {connected.length > 0 && (
-          <section>
-            <SectionHeading>Connected authors</SectionHeading>
-            <div className="peer-grid">
-              {connected.map((x, i) => (
-                <div key={x.id}>
-                  <Scene art={illustrationFor(i)} />
-                  <a href={"/authors/" + x.id}>@{x.repo.split("/")[0]}</a>
-                  <strong>
-                    <a href={"/projects/" + x.slug}>{x.repo.split("/")[1]}</a>
-                  </strong>
-                  {x.why}
-                </div>
-              ))}
-            </div>
+        <ReadingLayout
+          items={[
+            ["projects", "Projects"],
+            ...(connected.length ? [["peers", "Connected authors"]] : []),
+          ]}
+        >
+          <section id="projects">
+            <SectionHeading meta={a.works.length}>Projects</SectionHeading>
+            <p>{a.summary}</p>
+            <Cards items={a.works.map(projectCard)} />
           </section>
-        )}
+          {connected.length > 0 && (
+            <section>
+              <SectionHeading id="peers">Connected authors</SectionHeading>
+              <div className="peer-grid">
+                {connected.map((x, i) => (
+                  <div key={x.id}>
+                    <Scene art={illustrationFor(i)} />
+                    <a href={"/authors/" + x.id}>@{x.repo.split("/")[0]}</a>
+                    <strong>
+                      <a href={"/projects/" + x.slug}>{x.repo.split("/")[1]}</a>
+                    </strong>
+                    {x.why}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </ReadingLayout>
       </article>
     );
   }
@@ -179,7 +188,9 @@ export function Authors({ slug }: { slug?: string }) {
               open={i === 0}
             >
               <summary>
-                <strong>Authors {i * 24 + 1}–{i * 24 + group.length}</strong>
+                <strong>
+                  Authors {i * 24 + 1}–{i * 24 + group.length}
+                </strong>
                 <span>
                   @{group[0].login} – @{group[group.length - 1].login}
                 </span>

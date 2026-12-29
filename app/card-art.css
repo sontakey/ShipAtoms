@@ -148,3 +148,104 @@ main .cards .card[href^="/projects/"]:focus-visible {
 }
 main .rotationGrid article:hover > .project-thumb img,
 main .cards .card[href^="/projects/"]:hover .media > img { transform: none; }
+
+/* Shared project, hardware and destination card rhythm. */
+main :is(.card, .resource-link, .uCard, .bc-grid article, .pf-device) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+  background-color: var(--panel);
+  box-shadow: var(--shadow-card);
+}
+main :is(.uCard, .bc-link, .card .caption, .resource-copy) > :is(h2, h3, strong, small, p) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+main :is(.uGrid .uCard, .bc-grid .bc-link, .cards .caption) :is(h2, h3) {
+  font: 600 var(--type-subhead)/1.22 var(--sans);
+  letter-spacing: -.025em;
+  margin: var(--space-3) 0 var(--space-2);
+  text-wrap: pretty;
+}
+main :is(.uGrid .uCard, .bc-grid .bc-link, .cards .caption) p {
+  font: 400 var(--type-small)/1.5 var(--sans);
+  margin: 0 0 var(--space-2);
+  color: var(--dim);
+}
+main .card .caption { padding: var(--space-5); }
+main .card .caption .row { gap: var(--space-2); flex-wrap: wrap; }
+main .card .media { aspect-ratio: 16 / 9; background-color: var(--mist); }
+main .card .caption small { font: 500 var(--type-label)/1.45 var(--mono); }
+main .card .caption small.lic { margin-top: var(--space-3); }
+main .reading-body .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 252px), 1fr)); gap: var(--space-4); }
+main .reading-body .resource-grid { gap: var(--space-3); }
+main .resource-copy { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+main :is(.bc-grid .scene-frame, .uGrid .scene-frame, .cards .media, .library-panel .project-thumb):has(> img[data-logo]) {
+  background: var(--mist);
+  display: grid;
+  place-items: center;
+}
+main :is(.bc-grid .scene-frame, .uGrid .scene-frame, .cards .card .media, .library-panel .project-thumb) > img[data-logo][src] {
+  width: auto;
+  height: auto;
+  max-width: 72%;
+  max-height: 65%;
+  margin: auto;
+  padding: 0;
+  background: #f5f9f7;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
+}
+main .resource-link img.resource-photo[data-logo] { padding: 10px; object-fit: contain; }
+main :is(.card, .resource-link, .bc-link, .uCard):focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  main :is(.uCard, .bc-grid article, .resource-link, .card, .btn) {
+    transition: translate .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    main :is(.uCard, .bc-grid article, .resource-link, .cards .card[href]):hover {
+      translate: 0 -2px;
+      transform: none;
+      border-color: var(--ui);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+  main :is(.uCard, .bc-grid article, .resource-link, .cards .card[href], .btn):active {
+    translate: 0 1px;
+    box-shadow: none;
+  }
+}
+
+/* Long project lists use a landscape thumbnail beside the title on phones. */
+@container reading (max-width: 540px) {
+  main .reading-body .cards:has(> :nth-child(4)) .card {
+    display: grid;
+    grid-template-columns: minmax(84px, 29%) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+  main .reading-body .cards:has(> :nth-child(4)) .media {
+    border-radius: var(--radius-small);
+    aspect-ratio: 1;
+    border: 0;
+  }
+  main .reading-body .cards:has(> :nth-child(4)) .media > img { object-fit: contain; }
+  main .reading-body .cards:has(> :nth-child(4)) .ready {
+    inset: auto 0 0;
+    font-size: 10px;
+    padding: 2px;
+  }
+  main .reading-body .cards:has(> :nth-child(4)) .caption { padding: 0; min-width: 0; }
+  main .reading-body .cards:has(> :nth-child(4)) .caption h3 { font-size: 1rem; }
+  main .reading-body .cards:has(> :nth-child(4)) .caption p { font-size: .875rem; }
+  main .reading-body .cards:has(> :nth-child(4)) .caption .lic { margin-top: var(--space-1); }
+}
+main .cards .card .media > img:is([src$="--fluidnc.webp"], [src$="--willow.webp"], [src$="--esphomedesigner.webp"]) {
+  object-fit: contain;
+  padding: 9%;
+  background-color: #f1f6f3;
+}

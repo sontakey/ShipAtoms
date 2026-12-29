@@ -1,7 +1,8 @@
 "use client";
+import { CardTitle } from "./LibraryKit";
 import { cardThumbnailProps } from "@/lib/thumbnails";
 import { MediaCredit } from "@/components/MediaCredit";
-import { cardMedia } from "@/lib/cardMedia";
+import { cardMedia, isOwnerLogo } from "@/lib/cardMedia";
 import { useBrowseState } from "@/components/useBrowseState";
 import {
   facetCounts,
@@ -60,6 +61,7 @@ export function BenchCard({
         {photo && (
           <img
             src={photo}
+            data-logo={isOwnerLogo(photo) || undefined}
             {...cardThumbnailProps(photo)}
             alt={i.alt || ""}
             loading={priority ? "eager" : "lazy"}
@@ -74,7 +76,7 @@ export function BenchCard({
         {i.slug && exhibitIndex(i.slug) >= 0 && " · Studio"}
       </small>
       <h3>
-        {i.name} <Arrow />
+        <CardTitle>{i.name}</CardTitle> <Arrow />
       </h3>
       <p>{i.text}</p>
       {i.meta && <small>{i.meta}</small>}

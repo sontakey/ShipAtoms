@@ -1,6 +1,6 @@
 import { cardThumbnailProps } from "@/lib/thumbnails";
 import { Scene } from "./Scene";
-import { cardMedia } from "@/lib/cardMedia";
+import { cardMedia, isOwnerLogo } from "@/lib/cardMedia";
 import { MediaCredit } from "./MediaCredit";
 
 export function ProjectThumb({
@@ -36,6 +36,7 @@ export function ProjectThumb({
     <span className="project-thumb">
       <img
         src={src}
+        data-logo={isOwnerLogo(src) || undefined}
         {...cardThumbnailProps(src, illustration ? undefined : "210px")}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}

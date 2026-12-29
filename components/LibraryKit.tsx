@@ -1,7 +1,7 @@
 import { ResourcePhoto } from "@/components/ShellKit";
 import { MediaCredit } from "@/components/MediaCredit";
 import { cardMedia } from "@/lib/cardMedia";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { illustrationFor } from "@/lib/sceneFor";
 import { Scene } from "./Scene";
 import { Arrow } from "./Arrow";
@@ -106,6 +106,17 @@ export type Destination = {
   photoArt?: string;
 };
 
+// Prefer repository separators over splitting a word. Preserve copied text.
+export function CardTitle({ children }: { children: string }) {
+  if (!/[\/_]/.test(children)) return children;
+  return children.split(/(?<=[\/_])/).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ));
+}
+
 // A single link per destination. Keep secondary links outside this component.
 export function ResourceCard({
   item,
@@ -119,28 +130,29 @@ export function ResourceCard({
   eager?: boolean;
 }) {
   const { href, title, description, meta, art, download } = item;
-  const repoStart = summaryBelow && href.startsWith("/projects/") ? title.indexOf("/") + 1 : 0;
   const image = item.image || cardMedia(href);
-  const photo = image && (
-    <ResourcePhoto src={image} square eager={eager} />
-  );
+  const photo = image && <ResourcePhoto src={image} square eager={eager} />;
   return (
     <a className="resource-link" href={href} download={download}>
       {photo && item.photoArt ? (
-        <Scene eager={eager} art={item.photoArt}>{photo}</Scene>
+        <Scene eager={eager} art={item.photoArt}>
+          {photo}
+        </Scene>
       ) : (
         photo || <Scene eager={eager} art={art || illustrationFor(position)} />
       )}
       <span className="resource-copy">
         <MediaCredit href={href} src={image} />
-            {meta && <small>{meta}</small>}
+        {meta && <small>{meta}</small>}
         <strong>
-          {repoStart ? <>{title.slice(0, repoStart)}<wbr />{title.slice(repoStart)}</> : title}
+          <CardTitle>{title}</CardTitle>
         </strong>
         {!summaryBelow && description && <span>{description}</span>}
       </span>
       <Arrow />
-      {summaryBelow && description && <span className="resource-summary">{description}</span>}
+      {summaryBelow && description && (
+        <span className="resource-summary">{description}</span>
+      )}
     </a>
   );
 }
@@ -149,16 +161,41 @@ export function CardGrid({
   items,
   compact = false,
   eagerCount = 0,
+  preview,
 }: {
   items: Destination[];
   compact?: boolean | "summary";
   eagerCount?: number;
+  preview?: { count: number; label: string };
 }) {
   if (!items.length) return null;
+  if (preview && items.length > preview.count) {
+    return (
+      <>
+        <CardGrid
+          compact={compact}
+          items={items.slice(0, preview.count)}
+          eagerCount={eagerCount}
+        />
+        <details className="supplement">
+          <summary>
+            {preview.label} ({items.length - preview.count})
+          </summary>
+          <CardGrid compact={compact} items={items.slice(preview.count)} />
+        </details>
+      </>
+    );
+  }
   return (
     <div className={compact ? "resource-grid compact" : "resource-grid"}>
       {items.map((item, i) => (
-        <ResourceCard key={item.href} item={item} position={i} summaryBelow={compact === "summary"} eager={i < eagerCount} />
+        <ResourceCard
+          key={item.href}
+          item={item}
+          position={i}
+          summaryBelow={compact === "summary"}
+          eager={i < eagerCount}
+        />
       ))}
     </div>
   );

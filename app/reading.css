@@ -1,8 +1,8 @@
 /* A single contents list stays in source order before the reading column. */
 main .reading-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(210px, 19vw, 260px);
-  gap: clamp(24px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr) clamp(208px, 18vw, 240px);
+  gap: clamp(32px, 5vw, 80px);
   align-items: start;
   margin-block: 26px 40px;
   min-width: 0;
@@ -19,14 +19,12 @@ main .reading-layout {
 main .reading-nav {
   display: block;
   position: sticky;
-  top: 24px;
+  top: 32px;
   grid-column: 2;
   min-width: 0;
-  padding: 8px;
-  border-radius: 18px;
-  border: 1px solid var(--rim);
-  background: linear-gradient(155deg, var(--mist), var(--panel) 170px);
-  box-shadow: 0 6px 28px #20332208;
+  padding: 0 0 0 var(--space-3);
+  border-left: var(--hairline);
+  font-family: var(--sans);
 }
 main .reading-nav > button {
   display: none;
@@ -66,7 +64,8 @@ main .reading-nav a {
   display: grid;
   grid-template-columns: 2ch minmax(0, 1fr);
   gap: 12px;
-  padding: 10px 9px;
+  padding: 12px;
+  min-height: 44px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -92,7 +91,7 @@ main .reading-body [id] {
   scroll-margin-top: 24px;
 }
 main .reading-body :is(section, .profileText) > h2:not(.key h2) {
-  font-size: clamp(25px, 2.45vw, 35px);
+  font-size: var(--type-section);
   line-height: 1.16;
   letter-spacing: -0.035em;
   text-wrap: pretty;
@@ -100,15 +99,15 @@ main .reading-body :is(section, .profileText) > h2:not(.key h2) {
 }
 main .reading-body > section:not(.key, .library-panel),
 main .reading-body > .profileText > section {
-  padding-block: clamp(24px, 3vw, 38px);
+  padding-block: var(--space-6);
   border-top: 1px solid var(--line);
 }
 main .reading-body :is(section, .profileText) > p,
 main .reading-body :is(.profileText, .journal-sources) li,
 main .reading-body > section > ol li {
-  font-size: clamp(16px, 1.38vw, 18px);
+  font-size: var(--type-body);
   line-height: 1.7;
-  max-width: 68ch;
+  max-width: var(--measure);
   text-wrap: pretty;
 }
 main .reading-body > section > p + p {
@@ -241,7 +240,9 @@ main .directory-batch .registry a:not(.author-link) {
     position: static;
     padding: 0;
     margin-bottom: 16px;
-    border-radius: 13px;
+    border: var(--hairline);
+    background-color: var(--mist);
+    border-radius: var(--radius-control);
   }
   main .reading-nav .reading-label {
     display: none;
@@ -255,6 +256,9 @@ main .directory-batch .registry a:not(.author-link) {
   }
   main .reading-nav > button span {
     margin-left: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--dim);
     font-weight: 400;
     text-transform: none;
@@ -341,15 +345,6 @@ main .reading-nav > button {
     color: var(--dim);
     background: transparent;
   }
-}
-
-.detail-intro h1 .repository-owner {
-  display: block;
-  margin-bottom: 0.4em;
-  font: 500 clamp(16px, 1.6vw, 22px)/1.35 var(--mono);
-  color: var(--dim);
-  letter-spacing: normal;
-  overflow-wrap: anywhere;
 }
 
 .reading-facts {
@@ -439,3 +434,122 @@ main .reading-body .compact .resource-copy {
 main .reading-body .compact .resource-copy strong {
   overflow-wrap: anywhere;
 }
+
+/* Keep the reading column usable when a directory rail or instrument is present. */
+main .reading-layout {
+  margin-top: 0;
+  border-top: var(--hairline);
+  padding-top: var(--gutter);
+}
+main .reading-layout .reading-body { container: reading / inline-size; }
+main .reading-body > :first-child { margin-top: 0; }
+main .reading-body > section:first-child:not(.key, .library-panel),
+main .reading-body > .profileText:first-child > section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+main .reading-body :is(p, ol:not([class]), ul:not([class])) {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+main .reading-body > p { font-size: var(--type-body); line-height: 1.65; color: var(--dim); margin-block: var(--space-4); }
+main .reading-body > .section-heading { font-size: var(--type-section); line-height: 1.15; }
+main .reading-body > :is(.library-panel, .detail-layout) { margin-block: 0 var(--space-6); }
+main .reading-body > .library-panel:not(:has(> .scene)),
+main .reading-body > .detail-layout > div > .library-panel:not(:has(> .scene)) {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+main .reading-body .detail-layout > div > .library-panel + .library-panel {
+  border-top: var(--hairline);
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+}
+main .reading-body .unified { padding-block: var(--space-4); }
+main .reading-body .supplement {
+  padding: 0;
+  border: 0;
+  border-top: var(--hairline);
+  margin-block: var(--space-2);
+}
+main .reading-body .supplement > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  list-style: none;
+  min-height: 52px;
+  padding-block: var(--space-3);
+  font: 500 1rem/1.4 var(--sans);
+  color: var(--green);
+}
+.supplement > summary::-webkit-details-marker { display: none; }
+.supplement > summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  rotate: 45deg;
+  margin-right: var(--space-2);
+}
+.supplement[open] > summary::after { rotate: 225deg; }
+main .profileText .supplement > section { padding: var(--space-4) 0; border: 0; }
+main .reading-body .bench h3 { font-size: var(--type-subhead); line-height: 1.25; }
+main .reading-body .bench > div { border-radius: var(--radius-card); padding: var(--space-5); }
+main .reading-body .bench p { font-size: 1rem; line-height: 1.55; }
+main .reading-nav > button { border: 0; }
+main .reading-body :is(summary, .actions a, .controls a, .controls button, .copy-action),
+main .section-nav.section-nav :is(a, button), main .btn { min-height: 44px; }
+main .reading-body .question-list > details { padding-block: var(--space-2); }
+main .reading-body .question-list summary { align-items: center; font-size: 1rem; }
+main .reading-body .tablewrap { max-width: 100%; }
+main .reading-body :is(dl, time, table) { font-variant-numeric: tabular-nums; }
+@container reading (max-width: 780px) {
+  main .reading-body :is(.detail-layout, .bench) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 960px) {
+  main .reading-layout { padding-top: 0; border-top: 0; }
+  main .reading-nav { margin-bottom: var(--space-6); }
+  main .reading-nav > button { background: transparent; }
+}
+
+main .reading-body summary {
+  text-transform: none;
+  font-family: var(--sans);
+  line-height: 1.45;
+  text-align: left;
+}
+main .reading-body .supplement > summary,
+main .reading-body .question-list summary {
+  border: 0;
+  padding-inline: 0;
+  background: transparent;
+}
+main .reading-body summary:hover { color: var(--green); background: var(--mist); }
+main .section-nav.section-nav > button { width: 44px; }
+main .reading-body .project-resources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  column-gap: var(--space-6);
+}
+main .project-resources a {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--green);
+  border-bottom: var(--hairline);
+  padding-block: var(--space-2);
+  min-height: 48px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+main .project-resources a:hover { text-decoration: underline; }
+main .reading-body .profileText > details + section { border-top: 0; }
+main .reading-body .section-heading > small { border: 0; padding: 0; }
+main .reading-body > #breakdown { margin-block: var(--space-3) var(--space-6); }
+main .pf-intro:has(.detail-lead) { margin-bottom: 0; }
+main .reading-body .library-panel > h2.section-heading { font-size: clamp(1.375rem, 2vw, 1.75rem); }

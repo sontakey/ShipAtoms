@@ -1,3 +1,4 @@
+import { isOwnerLogo } from "@/lib/cardMedia";
 import { thumbnailProps } from "@/lib/thumbnails";
 import Kinetic from "./Kinetic";
 import { SectionRail } from "./SectionRail";
@@ -10,6 +11,8 @@ type Content = { children: ReactNode };
 
 export function PageHero({
   image,
+  detail,
+  caption,
   kinetic,
   art,
   children,
@@ -20,10 +23,41 @@ export function PageHero({
   art: string;
   summary?: ReactNode;
   image?: string;
+  detail?: boolean;
+  caption?: ReactNode;
   kinetic?: "lattice" | "orbit";
   portrait?: ReactNode;
   details?: ReactNode;
 }) {
+  if (detail)
+    return (
+      <DetailIntro
+        title={children}
+        identity={portrait}
+        summary={summary}
+        media={
+          image && (
+            <figure
+              className="lead-media"
+              data-shape={isOwnerLogo(image) ? "logo" : "reference"}
+            >
+              <img
+                src={image}
+                {...thumbnailProps(image, "(max-width: 760px) 84vw, 440px")}
+                width={isOwnerLogo(image) ? 144 : 480}
+                height={isOwnerLogo(image) ? 144 : 320}
+                alt=""
+                loading="eager"
+                fetchPriority="high"
+              />
+              {caption && <figcaption>{caption}</figcaption>}
+            </figure>
+          )
+        }
+      >
+        {details}
+      </DetailIntro>
+    );
   return (
     <div
       className="scene scene-banner page-hero"
@@ -38,7 +72,16 @@ export function PageHero({
         {summary && <p>{summary}</p>}
         {details}
       </div>
-      {image && <img className="hero-product" alt="" src={image} {...thumbnailProps(image, "320px")} width="320" height="220" />}
+      {image && (
+        <img
+          className="hero-product"
+          alt=""
+          src={image}
+          {...thumbnailProps(image, "320px")}
+          width="320"
+          height="220"
+        />
+      )}
       {kinetic && <Kinetic kind={kinetic} />}
     </div>
   );
@@ -101,35 +144,75 @@ export function SearchField({
 
 export function DetailIntro({
   identity,
-  byline,
   context,
   title,
   summary,
   children,
-}: Content & {
+  media,
+  facts,
+}: {
   identity?: ReactNode;
-  byline?: ReactNode;
-  context: ReactNode;
+  context?: ReactNode;
   title: ReactNode;
-  summary: ReactNode;
+  summary?: ReactNode;
+  children?: ReactNode;
+  media?: ReactNode;
+  facts?: [string, ReactNode][];
 }) {
+  const values = facts?.filter(
+    ([, value]) =>
+      value != null &&
+      value !== "" &&
+      ![
+        "Unverified",
+        "Not stated",
+        "See repository",
+        "License unconfirmed",
+        "NOASSERTION",
+      ].includes(String(value)),
+  );
   return (
-    <div className="detail-intro">
-      {context}
-      {identity ? (
+    <div className="detail-lead">
+      <div className="detail-intro">
+        {context}
         <div className="detail-title">
           {identity}
-          <div>
-            <h1>{title}</h1>
-            {byline}
-          </div>
+          <h1>{title}</h1>
         </div>
-      ) : (
-        <h1>{title}</h1>
-      )}
-      <p>{summary}</p>
-      {children}
+        {summary && <p>{summary}</p>}
+        {!!values?.length && (
+          <dl className="lead-facts">
+            {values.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {children}
+      </div>
+      {media}
     </div>
+  );
+}
+
+export function RepositoryOwner({
+  name,
+  href,
+  avatar,
+}: {
+  name: string;
+  href: string;
+  avatar?: ReactNode;
+}) {
+  return (
+    <a className="lead-owner" href={href}>
+      {avatar || (
+        <span aria-hidden="true">{name.slice(0, 1).toUpperCase()}</span>
+      )}
+      {name}
+    </a>
   );
 }
 

@@ -1,3 +1,4 @@
+import { ReadingLayout } from "@/components/ReadingKit";
 import { ActionLink } from "@/components/ShellKit";
 import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
 import { PathPicker } from "./PathPicker";
@@ -107,12 +108,13 @@ export default function Learn() {
       />
       <Breadcrumb parent={[hub, "Physical AI"]}>Beginner path</Breadcrumb>
       <PageHero
+        detail
         art="featured-hero"
         summary={physicalPages[1].summary}
         details={
           <>
             <div className="pa-actions">
-              <ActionLink href="#starters" className="pa-primary">
+              <ActionLink primary href="#starters" className="pa-primary">
                 Choose a starter build <span>↓</span>
               </ActionLink>
               <a href="#step-1">Start at step one</a>
@@ -124,69 +126,79 @@ export default function Learn() {
         {physicalPages[1].name}
       </PageHero>
       <SectionNav label="Learning path">
-        <a href="#pack">Build pack</a>
         <a href="/lessons/microduck">Try a virtual step</a>
         <a href="/directory/board">PCB tools</a>
         <a href="/directory/body">CAD</a>
         <a href="/additive-manufacturing">3D printing</a>
         <a href="/build-packs">All build packs</a>
       </SectionNav>
-      <SectionHeading id="starters">Pick a first build</SectionHeading>
-      <PathPicker>
-        {paths.map(([name, href, goal, request]) => (
-          <article key={name}>
-            <h3>
-              <a href={href}>{name}</a>
-            </h3>
-            <p>{goal}</p>
-            <Copy
-              label="Copy starter pack"
-              value={[
-                "Act as my hardware tutor. Ask about my tools, skill level and exact device revision first. Work through one stage at a time and wait for test results. Never assume undocumented wiring or limits.",
-                goal,
-                request,
-                ...steps.map(
-                  ([title, , prompt, url]) =>
-                    title + " — " + prompt + "\n" + base + url,
-                ),
-                base + href,
-              ].join("\n\n")}
-            />
-          </article>
-        ))}
-      </PathPicker>
-      <Checklist id="first-build" tasks={steps.map((s) => s[0])} />
-      <SectionHeading>From idea to first movement</SectionHeading>
-      <ol className="pa-timeline">
-        {steps.map(([title, text, prompt, href, label], i) => (
-          <li key={title}>
-            <span aria-hidden="true">0{i + 1}</span>
-            <Panel key={title} id={"step-" + (i + 1)} title={title}>
-              <p>{text}</p>
-              <blockquote>
-                <strong>Ask your AI assistant</strong>
-                <br />
-                {prompt}
-              </blockquote>
-              <Copy label="Copy prompt" value={prompt} />{" "}
-              <a href={href}>{label}</a>
-            </Panel>
-          </li>
-        ))}
-      </ol>
-      <KnowledgeCheck phase="test" />
-      <SectionHeading id="pack">Microduck build pack</SectionHeading>
-      <BuildPack slug="pollen-robotics--microduck" />
-      <CardGrid
+      <ReadingLayout
         items={[
-          { href: hub, title: "Browse the directory" },
-          { href: "/lessons", title: "Try a motion lesson" },
-          {
-            href: "/projects/mfranzon--print3d",
-            title: "Prepare a print with AI",
-          },
+          ["starters", "First build"],
+          ["first-build", "Checklist"],
+          ["step-1", "Instructions"],
+          ["pack", "Build pack"],
         ]}
-      />
+      >
+        <SectionHeading id="starters">Pick a first build</SectionHeading>
+        <PathPicker>
+          {paths.map(([name, href, goal, request]) => (
+            <article key={name}>
+              <h3>
+                <a href={href}>{name}</a>
+              </h3>
+              <p>{goal}</p>
+              <Copy
+                label="Copy starter pack"
+                value={[
+                  "Act as my hardware tutor. Ask about my tools, skill level and exact device revision first. Work through one stage at a time and wait for test results. Never assume undocumented wiring or limits.",
+                  goal,
+                  request,
+                  ...steps.map(
+                    ([title, , prompt, url]) =>
+                      title + " — " + prompt + "\n" + base + url,
+                  ),
+                  base + href,
+                ].join("\n\n")}
+              />
+            </article>
+          ))}
+        </PathPicker>
+        <div id="first-build">
+          <Checklist id="first-build" tasks={steps.map((s) => s[0])} />
+        </div>
+        <SectionHeading>From idea to first movement</SectionHeading>
+        <ol className="pa-timeline">
+          {steps.map(([title, text, prompt, href, label], i) => (
+            <li key={title}>
+              <span aria-hidden="true">0{i + 1}</span>
+              <Panel key={title} id={"step-" + (i + 1)} title={title}>
+                <p>{text}</p>
+                <blockquote>
+                  <strong>Ask your AI assistant</strong>
+                  <br />
+                  {prompt}
+                </blockquote>
+                <Copy label="Copy prompt" value={prompt} />{" "}
+                <a href={href}>{label}</a>
+              </Panel>
+            </li>
+          ))}
+        </ol>
+        <KnowledgeCheck phase="test" />
+        <SectionHeading id="pack">Microduck build pack</SectionHeading>
+        <BuildPack slug="pollen-robotics--microduck" />
+        <CardGrid
+          items={[
+            { href: hub, title: "Browse the directory" },
+            { href: "/lessons", title: "Try a motion lesson" },
+            {
+              href: "/projects/mfranzon--print3d",
+              title: "Prepare a print with AI",
+            },
+          ]}
+        />
+      </ReadingLayout>
     </>
   );
 }

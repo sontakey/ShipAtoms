@@ -1,3 +1,4 @@
+import { ReadingLayout } from "@/components/ReadingKit";
 import { CodeBlock } from "./ReadingKit";
 import { logs, logCard, logPath, type BuildLog } from "@/lib/build-logs";
 import { projects } from "@/lib/catalog";
@@ -72,7 +73,6 @@ export function LogIndex() {
   return (
     <>
       <SectionNav label="Build resources">
-        <a href="#runs">Test results</a>
         <a href="/directory">Projects</a>
         <a href="/products">Devices</a>
       </SectionNav>
@@ -146,6 +146,9 @@ export function LogDetail({ log: l }: { log: BuildLog }) {
         {device.name}
       </Breadcrumb>
       <PageHero
+        detail
+        image={device.image.path}
+        caption={"Official hardware reference · " + device.name}
         art="research"
         summary={l.summary}
         details={
@@ -157,100 +160,108 @@ export function LogDetail({ log: l }: { log: BuildLog }) {
         {l.title}
       </PageHero>
       <SectionNav label="Test record">
-        <a href="#result">Results</a>
-        <a href="#timing">Timing</a>
-        <a href="#repeat">Repeat the test</a>
         <a href={"/projects/" + p.slug}>{p.repo}</a>
         <a href={productPath(device)}>{device.name} specifications</a>
       </SectionNav>
-      <DetailLayout
-        aside={
-          <Panel title="Test setup">
-            <Specs
-              rows={[
-                ["Device", device.name],
-                ["Environment", l.environment],
-                [
-                  "Revision",
-                  <a
-                    href={repo + "/tree/" + l.revision}
-                    style={{ overflowWrap: "anywhere" }}
-                  >
-                    {l.revision}
-                  </a>,
-                ],
-              ]}
-            />
-            <p>{l.limits}</p>
-          </Panel>
-        }
+      <ReadingLayout
+        items={[
+          ["result", "Results"],
+          ["timing", "Timing"],
+          ["repeat", "Repeat the test"],
+          ["test-setup", "Test setup"],
+        ]}
       >
-        <Panel id="result" title="What we checked">
-          <p>{l.method}</p>
-          <p>{l.result}</p>
-          <h3>What broke</h3>
-          <p>{l.issues}</p>
-          {l.fix && (
-            <>
-              <h3>Verified fix</h3>
-              <p>{l.fix}</p>
-            </>
-          )}
-          <Community log={l} />
-        </Panel>
-        <Panel id="timing" title="Time on the clock">
-          <Specs
-            rows={l.steps.map(([name, start, time, exit]) => [
-              name,
+        <DetailLayout
+          aside={
+            <Panel id="test-setup" title="Test setup">
+              <Specs
+                rows={[
+                  ["Device", device.name],
+                  ["Environment", l.environment],
+                  [
+                    "Revision",
+                    <a
+                      href={repo + "/tree/" + l.revision}
+                      style={{ overflowWrap: "anywhere" }}
+                    >
+                      {l.revision}
+                    </a>,
+                  ],
+                ]}
+              />
+              <p>{l.limits}</p>
+            </Panel>
+          }
+        >
+          <Panel id="result" title="What we checked">
+            <p>{l.method}</p>
+            <p>{l.result}</p>
+            <h3>What broke</h3>
+            <p>{l.issues}</p>
+            {l.fix && (
               <>
-                <strong>{time.toFixed(3)} s</strong> · Exit {exit}
-                <br />
-                Started {start} UTC
-              </>,
-            ])}
-          />
-          <p>
-            {l.seconds.toFixed(3)} seconds from start to finish, including time
-            between commands.
-          </p>
-        </Panel>
-        <Panel id="repeat" title="Repeat the test">
-          {l.setup ? (
-            <>
-              <p>
-                Check out{" "}
-                <a href={repo + "/tree/" + l.revision}>
-                  {repo.split("/").pop()}
-                </a>{" "}
-                at the recorded revision. In its parent directory, create the
-                isolated environment and download the policy.
-              </p>
-              <CodeBlock label="Terminal" text={l.setup} />
-              <p style={{ overflowWrap: "anywhere" }}>
-                Expected policy SHA-256 · {l.sha}
-              </p>
-              <details>
-                <summary>
-                  Save this adapter as headless.py beside the checkout
-                </summary>
-                {l.adapter && <CodeBlock label="headless.py" text={l.adapter} />}
-              </details>
-              <p>
-                Run from the same parent directory. Compare the POSE rows at
-                frames 100, 300 and 400. The first value after simulated time is
-                X in metres.
-              </p>
-            </>
-          ) : (
+                <h3>Verified fix</h3>
+                <p>{l.fix}</p>
+              </>
+            )}
+            <Community log={l} />
+          </Panel>
+          <Panel id="timing" title="Time on the clock">
+            <Specs
+              rows={l.steps.map(([name, start, time, exit]) => [
+                name,
+                <>
+                  <strong>{time.toFixed(3)} s</strong> · Exit {exit}
+                  <br />
+                  Started {start} UTC
+                </>,
+              ])}
+            />
             <p>
-              Check out the linked revision in a fresh directory. From the
-              repository root, run
+              {l.seconds.toFixed(3)} seconds from start to finish, including
+              time between commands.
             </p>
-          )}
-          <CodeBlock label="Terminal" text={l.command} />
-          <a href={source + l.reference}>Read the upstream test</a>
-        </Panel>
-      </DetailLayout>
+          </Panel>
+          <Panel id="repeat" title="Repeat the test">
+            {l.setup ? (
+              <>
+                <p>
+                  Check out{" "}
+                  <a href={repo + "/tree/" + l.revision}>
+                    {repo.split("/").pop()}
+                  </a>{" "}
+                  at the recorded revision. In its parent directory, create the
+                  isolated environment and download the policy.
+                </p>
+                <CodeBlock label="Terminal" text={l.setup} />
+                <p style={{ overflowWrap: "anywhere" }}>
+                  Expected policy SHA-256 · {l.sha}
+                </p>
+                <details>
+                  <summary>
+                    Save this adapter as headless.py beside the checkout
+                  </summary>
+                  {l.adapter && (
+                    <CodeBlock label="headless.py" text={l.adapter} />
+                  )}
+                </details>
+                <p>
+                  Run from the same parent directory. Compare the POSE rows at
+                  frames 100, 300 and 400. The first value after simulated time
+                  is X in metres.
+                </p>
+              </>
+            ) : (
+              <p>
+                Check out the linked revision in a fresh directory. From the
+                repository root, run
+              </p>
+            )}
+            <CodeBlock label="Terminal" text={l.command} />
+            <a href={source + l.reference}>Read the upstream test</a>
+          </Panel>
+        </DetailLayout>
+      </ReadingLayout>
     </article>
   );
 }

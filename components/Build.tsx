@@ -3,14 +3,13 @@ import { ReadingLayout, ReadingLinks } from "./ReadingKit";
 import { guidesFor } from "@/lib/reading";
 import { SectionNav } from "@/components/PageKit";
 import { BuildLogs } from "./BuildLogs";
-import { logs } from "@/lib/build-logs";
 import { SectionHeading, CardGrid, Questions } from "@/components/LibraryKit";
 import { sdkByProject, software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
 import { profiles } from "@/lib/profiles";
 import { RichProfile } from "./RichProfile";
 import { projects } from "@/lib/catalog";
-import { sources, neighbors, owner } from "@/lib/source";
+import { sources, neighbors } from "@/lib/source";
 import { index } from "@/lib";
 type Project = (typeof projects)[number];
 export function Connections({
@@ -26,7 +25,8 @@ export function Connections({
       <SectionHeading>
         {other ? "Connected through " + p.name : "Related builds"}
       </SectionHeading>
-      <CardGrid compact="summary"
+      <CardGrid
+        compact="summary"
         items={links.map(({ q, why }) => ({
           href: "/projects/" + q.slug,
           title: q.repo,
@@ -175,7 +175,23 @@ function guides(p: Project) {
     routes.push("/glossary/dfm-dfa", "/blog/how-to-order-pcb-from-jlcpcb");
   return [...new Set(routes)].filter((h) => index.has(h));
 }
-export function Build({ p, children, compatible }: { p: Project; children: React.ReactNode; compatible: typeof products }) {
+export function Build({
+  p,
+  children,
+  compatible,
+  resources,
+  credits,
+  introduction,
+  related,
+}: {
+  p: Project;
+  compatible: typeof products;
+  children: React.ReactNode;
+  resources: React.ReactNode;
+  credits: React.ReactNode;
+  introduction: React.ReactNode;
+  related: React.ReactNode;
+}) {
   const repo = software.find((item) => item.projectSlug === p.slug);
   const boards = products.filter((board) =>
     repo?.compatibleHardware.includes(board.slug),
@@ -188,7 +204,9 @@ export function Build({ p, children, compatible }: { p: Project; children: React
   const url = (path: string, kind = "blob") =>
     /^https?:\/\//i.test(path)
       ? path
-      : [p.url, kind, s.sha, ...path.split("/").map(encodeURIComponent)].join("/");
+      : [p.url, kind, s.sha, ...path.split("/").map(encodeURIComponent)].join(
+          "/",
+        );
   const files = Object.entries(f).filter(([k]) => k !== "License");
   const refs = guides(p);
   const workflow = field[p.category_slug] || field[p.category];
@@ -214,38 +232,22 @@ export function Build({ p, children, compatible }: { p: Project; children: React
   );
   return (
     <ReadingLayout
-        items={[
-          ["build-pack","Build pack"],
-          ...(logs.some(l=>l.project===p.slug) ? [["build-logs","Build logs"]] : []),
-          ["bench", profile ? "Overview" : "Build notes"],
-          ...(profile
-            ? [
-                ["features", "Features"],
-                ["architecture", "Architecture"],
-                ["requirements", "Requirements"],
-                ["setup", "Setup"],
-                ...(setupFor(p.slug) ? [["troubleshooting", "Troubleshooting"]] : []),
-                ["uses", "Use cases"],
-                ["alternatives", "Alternatives"],
-                ["limitations", "Limitations"],
-              ]
-            : []),
-          ...(repo ? [["software-setup","Software setup"]] : []),
-          ["files", "Source files"],
-          ["record", "License & record"],
-          ...(faq.length ? [["faq", "FAQ"]] : []),
-          ["similar", "Related builds"],
-          ...(refs.length ? [["workshop","Workshop references"]] : []),
-          ...(compatible.length ? [["devices","Compatible hardware"]] : []),
-        ]}
-      >
-      {children}
-      <BuildLogs project={p.slug} />
+      items={[
+        ["bench", "Overview"],
+        [profile ? "requirements" : "hardware", "What you need"],
+        [profile ? "setup" : "getting-started", "How to build"],
+        profile && setupFor(p.slug)
+          ? ["troubleshooting", "Troubleshooting"]
+          : ["build-pack", "Build pack"],
+        ["files", "Resources"],
+        ["similar", "Related builds"],
+        ["record", "Credits & license"],
+      ]}
+    >
       {profile ? (
         <RichProfile profile={profile} slug={p.slug} />
       ) : (
         <section id="bench">
-          <small>01 / On the bench</small>
           <SectionHeading>Working with {p.name}</SectionHeading>
           <p>
             {workflow
@@ -265,7 +267,7 @@ export function Build({ p, children, compatible }: { p: Project; children: React
             </div>
           )}
           <div className="bench">
-            <div>
+            <div id="hardware">
               <h3>
                 <Icon kind="chip" />
                 Hardware & software
@@ -296,7 +298,7 @@ export function Build({ p, children, compatible }: { p: Project; children: React
                 </>
               )}
             </div>
-            <div>
+            <div id="getting-started">
               <h3>
                 <Icon kind="docs" />
                 Getting started
@@ -339,6 +341,9 @@ export function Build({ p, children, compatible }: { p: Project; children: React
           </div>
         </section>
       )}
+      {introduction}
+      {children}
+      <BuildLogs project={p.slug} />
       {repo && (
         <section id="software-setup">
           <SectionHeading>Software setup</SectionHeading>
@@ -361,58 +366,99 @@ export function Build({ p, children, compatible }: { p: Project; children: React
         </section>
       )}
       <section id="files">
-        <SectionHeading>Design & source files</SectionHeading>
-        <p>
-          {files.length
-            ? "One path per file type from this revision. Check that the board and enclosure variants match before ordering."
-            : profile
-              ? "Start with the README and source revision below. This review does not inventory fabrication files."
-              : "No matching design or build files were identified by the file scan."}
-        </p>
-        <div className="actions">
-          {profile && s.readme && (
-            <a href={url(s.readme)}>
-              <Icon kind="docs" />
-              README
-            </a>
-          )}
-          {profile && (
-            <a href={p.url + "/tree/" + s.sha}>
-              <Icon kind="github" />
-              {s.sha.slice(0, 7)}
-            </a>
-          )}
-          {s.folders.map((d) => (
-            <a key={d} href={url(d, "tree")}>
-              <Icon kind="external" />
-              {d}
+        <SectionHeading>Resources</SectionHeading>
+        {resources}
+        <details className="supplement">
+          <summary>Design &amp; source files</summary>
+          <p>
+            {files.length
+              ? "One path per file type from this revision. Check that the board and enclosure variants match before ordering."
+              : profile
+                ? "Start with the README and source revision below. This review does not inventory fabrication files."
+                : "No matching design or build files were identified by the file scan."}
+          </p>
+          <div className="actions">
+            {profile && s.readme && (
+              <a href={url(s.readme)}>
+                <Icon kind="docs" />
+                README
+              </a>
+            )}
+            {profile && (
+              <a href={p.url + "/tree/" + s.sha}>
+                <Icon kind="github" />
+                {s.sha.slice(0, 7)}
+              </a>
+            )}
+            {s.folders.map((d) => (
+              <a key={d} href={url(d, "tree")}>
+                <Icon kind="external" />
+                {d}
+              </a>
+            ))}
+          </div>
+          {files.map(([type, file]) => (
+            <a className="fileline" href={url(file)} key={type}>
+              <Icon
+                kind={
+                  /STL|STEP|3MF|CAD|Fusion/.test(type)
+                    ? "model"
+                    : /board|Gerber|Placement|KiCad|Schematic|EasyEDA/.test(
+                          type,
+                        )
+                      ? "pcb"
+                      : "docs"
+                }
+              />
+              <b>{type}</b>
+              <span>{file}</span>
             </a>
           ))}
-        </div>
-        {files.map(([type, file]) => (
-          <a className="fileline" href={url(file)} key={type}>
-            <Icon
-              kind={
-                /STL|STEP|3MF|CAD|Fusion/.test(type)
-                  ? "model"
-                  : /board|Gerber|Placement|KiCad|Schematic|EasyEDA/.test(type)
-                    ? "pcb"
-                    : "docs"
-              }
-            />
-            <b>{type}</b>
-            <span>{file}</span>
-          </a>
-        ))}
-        <div className="actions">
-          <a href={p.url + "/archive/" + s.sha + ".zip"}>
-            <Icon kind="download" />
-            Source ZIP
-          </a>
-        </div>
+          <div className="actions">
+            <a href={p.url + "/archive/" + s.sha + ".zip"}>
+              <Icon kind="download" />
+              Source ZIP
+            </a>
+          </div>
+        </details>
       </section>
+      {faq.length > 0 && (
+        <section id="faq">
+          <SectionHeading>Frequently asked questions</SectionHeading>
+          <Questions items={faq.map(({ q, a }) => [q, a])} />
+        </section>
+      )}
+      <ReadingLinks
+        compact="summary"
+        id="workshop"
+        title="Workshop references"
+        items={refs.map((h) => ({
+          href: h,
+          title: index.get(h)!.name,
+          description: index.get(h)!.summary,
+          meta: h.split("/")[1],
+        }))}
+      />
+      {compatible.length > 0 && (
+        <>
+          <ReadingLinks
+            id="devices"
+            title="Hardware for this repository"
+            compact
+            items={compatible.map((b) => ({
+              href: productPath(b),
+              title: b.brand + " " + b.name,
+              meta: "Compatible hardware",
+            }))}
+          />
+          <a href="/software">Browse software and firmware</a>
+        </>
+      )}
+      <Connections p={p} />
+      {related}
       <section id="record">
-        <SectionHeading>License & record</SectionHeading>
+        <SectionHeading>Credits &amp; license</SectionHeading>
+        {credits}
         <p>
           {s.archived ? "GitHub marks this repository as archived. " : ""}
           {s.limited && s.limited + ". Setup details may be incomplete. "}
@@ -439,7 +485,6 @@ export function Build({ p, children, compatible }: { p: Project; children: React
               Read license
             </a>
           )}
-          <a href={"/authors/" + owner(p)}>{s.owner}</a>
           <a href="/authors">
             <Icon kind="map" />
             Author Map
@@ -450,22 +495,6 @@ export function Build({ p, children, compatible }: { p: Project; children: React
           · {p.groups.join(" / ")}
         </small>
       </section>
-      {faq.length > 0 && (
-        <section id="faq">
-          <SectionHeading>Frequently asked questions</SectionHeading>
-          <Questions expanded items={faq.map(({ q, a }) => [q, a])} />
-        </section>
-      )}
-      <Connections p={p} />
-      <ReadingLinks compact="summary" id="workshop" title="Workshop references" items={refs.map(h=>({
-        href:h,title:index.get(h)!.name,description:index.get(h)!.summary,meta:h.split("/")[1]
-      }))}/>
-      {compatible.length > 0 && <>
-        <ReadingLinks id="devices" title="Hardware for this repository" compact items={compatible.map(b=>({
-          href:productPath(b),title:b.brand+" "+b.name,meta:"Compatible hardware"
-        }))}/>
-        <a href="/software">Browse software and firmware</a>
-      </>}
     </ReadingLayout>
   );
 }

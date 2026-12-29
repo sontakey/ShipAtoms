@@ -1,3 +1,4 @@
+import { thumbnailProps } from "@/lib/thumbnails";
 import { products } from "@/lib/bench";
 import { Scene } from "@/components/Scene";
 import photos from "@/data/board-photos.json";
@@ -19,13 +20,23 @@ export function BoardPhoto({ name }: { name: string }) {
           width={image.width}
           height={image.height}
           src={image.path}
+          {...thumbnailProps(image.path)}
           alt={image.alt}
         />
         <figcaption>
           {image.license === "Reuse terms unspecified" ? (
             <details>
               <summary>
-                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round">
+                <svg
+                  aria-hidden="true"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinejoin="round"
+                >
                   <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
                   <circle cx="12" cy="13" r="4" />
                 </svg>
@@ -62,7 +73,9 @@ export function BoardPhoto({ name }: { name: string }) {
       </Scene>
       <figcaption>
         <div className="board-credit">
-          <span><a href={photo.source}>{photo.title}</a> by {photo.author}</span>
+          <span>
+            <a href={photo.source}>{photo.title}</a> by {photo.author}
+          </span>
           <a href={photo.terms}>{photo.license}</a>
           <span>Background removed and resized for web</span>
         </div>

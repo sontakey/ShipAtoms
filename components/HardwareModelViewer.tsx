@@ -1,4 +1,5 @@
 "use client";
+import { thumbnailProps } from "@/lib/thumbnails";
 import { useRef, useState, useEffect } from "react";
 import { hardwareModel } from "@/lib/hardwareModels";
 import "./hardware.css";
@@ -57,7 +58,17 @@ export default function HardwareModelViewer({
   return (
     <div className={"hw-view" + (compact ? " hw-small" : "")}>
       <div className="hw-stage">
-        {!ready && <img src={"/products/" + slug + ".webp"} alt={model.name} />}
+        {!ready && (
+          <img
+            src={"/products/" + slug + ".webp"}
+            fetchPriority={compact ? undefined : "high"}
+            {...thumbnailProps(
+              "/products/" + slug + ".webp",
+              "(max-width: 760px) 90vw, 560px",
+            )}
+            alt={model.name}
+          />
+        )}
         {interactive && (
           <canvas
             ref={ref}

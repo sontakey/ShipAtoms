@@ -1,5 +1,18 @@
 import { ScultaGuide } from "@/components/ScultaGuide";
-import { SectionNav, DetailIntro, PageHero, Breadcrumb } from "@/components/PageKit";
+import { thumbnailProps } from "@/lib/thumbnails";
+import { Photo } from "./Photo";
+import { ActionLink } from "./ShellKit";
+import { Avatar } from "./Avatar";
+import { accountsBySlug } from "@/lib/source";
+import { cardMedia } from "@/lib/cardMedia";
+import { ReadingLayout } from "./ReadingKit";
+import {
+  SectionNav,
+  DetailIntro,
+  PageHero,
+  Breadcrumb,
+  RepositoryOwner,
+} from "@/components/PageKit";
 import { VoiceDetails } from "./VoiceDetails";
 import { DailyLinks } from "./DailyTeaser";
 import { BuildLogs } from "./BuildLogs";
@@ -126,7 +139,11 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
         {title}
       </PageHero>
       <SectionNav label="Catalog resources">
-        {hardware ? <a href="/showcase">Hardware studio</a> : <a href="/pcb-tools">PCB viewers and converters</a>}
+        {hardware ? (
+          <a href="/showcase">Hardware studio</a>
+        ) : (
+          <a href="/pcb-tools">PCB viewers and converters</a>
+        )}
         <a href="/catalog">Search the unified catalog</a>
       </SectionNav>
       <Directory
@@ -137,16 +154,24 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
   );
 }
 function Cards({
+  id,
   title,
   items,
 }: {
+  id?: string;
   title: string;
   items: ReturnType<typeof boardCard | typeof repoCard>[];
 }) {
   return items.length ? (
-    <section>
+    <section id={id}>
       <SectionHeading meta={items.length}>{title}</SectionHeading>
-      <BenchGrid items={items} />
+      <BenchGrid items={items.slice(0, 6)} />
+      {items.length > 6 && (
+        <details className="supplement">
+          <summary>More from this group ({items.length - 6})</summary>
+          <BenchGrid items={items.slice(6)} />
+        </details>
+      )}
     </section>
   ) : null;
 }
@@ -157,7 +182,11 @@ function Links({ ids }: { ids: string[] }) {
   return items.length ? (
     <section>
       <SectionHeading meta={items.length}>Related projects</SectionHeading>
-      <CardGrid compact items={items} />
+      <CardGrid
+        compact
+        items={items}
+        preview={{ count: 6, label: "More projects" }}
+      />
     </section>
   ) : null;
 }
@@ -172,11 +201,7 @@ export function ProductPage({ p }: { p: Product }) {
   const photoCredit = (
     <span>
       <a href={im.sourceUrl}>{im.author}</a> ·{" "}
-      {im.licenseUrl ? (
-        <a href={im.licenseUrl}>{im.license}</a>
-      ) : (
-        im.license
-      )}{" "}
+      {im.licenseUrl ? <a href={im.licenseUrl}>{im.license}</a> : im.license}{" "}
       {p.collection !== "microduck" && "· WebP conversion"}
     </span>
   );
@@ -226,6 +251,10 @@ export function ProductPage({ p }: { p: Product }) {
       >
         <DetailIntro
           title={p.name}
+          facts={[
+            ["Chip", p.chip],
+            ["Flash", p.flash],
+          ]}
           summary={p.summary}
           context={
             <small>
@@ -238,36 +267,12 @@ export function ProductPage({ p }: { p: Product }) {
             </small>
           }
         >
-          <SectionNav label="Related resources">
-            <a href={"/build-finder?device=" + p.slug}>Find builds with this device</a>
-            {p.slug === "m5stack-stackchan" && <><a href="/lessons/stackchan">Edit the face display</a><a href="/collections/stackchan">M5Stack StackChan projects and firmware</a></>}
-            {p.slug === "pollen-robotics-microduck" && <a href="/lessons/microduck">Program motion</a>}
-            {p.collection === "microduck" && (
-              <a href="/microduck">Microduck in 3D</a>
-            )}
-            {p.docsUrl === p.officialUrl && (
-              <a href={p.docsUrl}>Technical reference</a>
-            )}
-            {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
-            {p.docsUrl !== p.officialUrl && (
-              <a href={p.docsUrl}>Documentation</a>
-            )}
-            {p.drawingUrl &&
-              p.drawingUrl !== p.officialUrl &&
-              p.drawingUrl !== p.docsUrl && (
-                <a href={p.drawingUrl}>Dimensions</a>
-              )}
-            {p.schematicUrl && p.schematicUrl !== p.docsUrl && (
-              <a href={p.schematicUrl}>Schematic</a>
-            )}
-            {p.memorySource && <a href={p.memorySource}>Memory reference</a>}
-            {p.setupUrl && p.setupUrl !== p.officialUrl && (
-              <a href={p.setupUrl}>Setup reference</a>
-            )}
-            <a href={"/products?compare=" + p.slug}>
-              Compare {p.collection === "microduck" ? "robots" : "board"}
-            </a>
-          </SectionNav>
+          <div className="lead-actions">
+            <ActionLink primary href={"/build-finder?device=" + p.slug}>
+              Find builds
+            </ActionLink>
+            <ActionLink href={p.docsUrl}>Documentation</ActionLink>
+          </div>
         </DetailIntro>
         <figure>
           {exhibit ? (
@@ -278,6 +283,7 @@ export function ProductPage({ p }: { p: Product }) {
             <Scene eager variant="frame" art={sceneFor("/products/" + p.slug)}>
               <img
                 src={src}
+                {...thumbnailProps(src, "(max-width: 760px) 90vw, 540px")}
                 width={im.width}
                 height={im.height}
                 alt={im.alt}
@@ -285,138 +291,180 @@ export function ProductPage({ p }: { p: Product }) {
               />
             </Scene>
           )}
-          {showPhotoCaption(p.slug) && (
-            <figcaption>{photoCredit}</figcaption>
-          )}
+          {showPhotoCaption(p.slug) && <figcaption>{photoCredit}</figcaption>}
         </figure>
       </div>
-      {exhibit && (
-        <>
-          <div className="sa-facts">
-            <strong>{p.chip}</strong>
-            <span>{p.flash}</span>
-            <span>{p.wireless}</span>
-          </div>
-          <h2>Why hackers love it</h2>
-          <p>{exhibit.story}</p>
-          <SectionNav label="Related resources">
-            <a href="/showcase">Hardware studio</a>
-            <a href={"/catalog?q=" + encodeURIComponent(exhibit.name)}>
-              Search catalog
-            </a>
-            <a
-              href={
-                "/collections" +
-                (model === 0
-                  ? "/stackchan"
-                  : model === 2
-                    ? "/cardputer"
-                    : p.chip.includes("ESP32-S3")
-                      ? "/esp32-s3"
-                      : "")
-              }
-            >
-              Device collections
-            </a>
-          </SectionNav>
-        </>
-      )}
-      {exhibit && (
-        <div className="sa-starters">
-          <h2>Starter builds</h2>
-          <SectionNav label="Related resources">
-            {p.relatedProjects
-              .slice(0, 3)
-              .map((slug) => projects.find((r) => r.slug === slug))
-              .map(
-                (r) =>
-                  r && (
-                    <a key={r.slug} href={"/projects/" + r.slug}>
-                      {r.repo}
-                    </a>
-                  ),
-              )}
-            {p.compatibleSoftware
-              .slice(0, 2)
-              .map((slug) => software.find((r) => r.slug === slug))
-              .map(
-                (r) =>
-                  r && (
-                    <a key={r.slug} href={repoPath(r)}>
-                      {r.repo}
-                    </a>
-                  ),
-              )}
-          </SectionNav>
-        </div>
-      )}
-      <DetailLayout
-        aside={
+      <SectionNav label="Related resources">
+        {p.slug === "m5stack-stackchan" && (
           <>
-            <Panel title="Vibe coding notes">
-              <p>{p.vibeCodingNotes}</p>
-              <p>{p.knownGotchas}</p>
-            </Panel>
-            <ContextBar slug={p.slug} />
-            {p.slug === "m5stack-stackchan" && <a href="/build-packs?q=stack">Compare StackChan build packs</a>}
+            <a href="/lessons/stackchan">Edit the face display</a>
+            <a href="/collections/stackchan">
+              M5Stack StackChan projects and firmware
+            </a>
           </>
-        }
+        )}
+        {p.slug === "pollen-robotics-microduck" && (
+          <a href="/lessons/microduck">Program motion</a>
+        )}
+        {p.collection === "microduck" && (
+          <a href="/microduck">Microduck in 3D</a>
+        )}
+        {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
+        {p.drawingUrl &&
+          p.drawingUrl !== p.officialUrl &&
+          p.drawingUrl !== p.docsUrl && <a href={p.drawingUrl}>Dimensions</a>}
+        {p.schematicUrl && p.schematicUrl !== p.docsUrl && (
+          <a href={p.schematicUrl}>Schematic</a>
+        )}
+        {p.memorySource && <a href={p.memorySource}>Memory reference</a>}
+        {p.setupUrl && p.setupUrl !== p.officialUrl && (
+          <a href={p.setupUrl}>Setup reference</a>
+        )}
+        <a href={"/products?compare=" + p.slug}>
+          Compare {p.collection === "microduck" ? "robots" : "board"}
+        </a>
+      </SectionNav>
+      <ReadingLayout
+        items={[
+          ["specifications", "Specifications"],
+          ["build-notes", "Build notes"],
+          ["questions", "Questions"],
+          ["explore-catalog", "Explore the catalog"],
+        ]}
       >
-        <BuildLogs device={p.slug} />
-        <Panel title="Specifications">
-          <p>
-            {p.referenceNote ||
-              "Check the model and PCB revision against the linked documentation before wiring."}
-          </p>
-          <Specs
-            rows={Object.values(specs).flatMap((key, i) =>
-              specValues[i] === "Unverified"
-                ? []
-                : [[key, specValues[i]] as [string, string]],
-            )}
-          />
-        </Panel>
-      </DetailLayout>
-      <DailyLinks path={path} />
+        {exhibit && (
+          <>
+            <p>{p.wireless}</p>
+            <h2>Why hackers love it</h2>
+            <p>{exhibit.story}</p>
+            <SectionNav label="Related resources">
+              <a href="/showcase">Hardware studio</a>
+              <a href={"/catalog?q=" + encodeURIComponent(exhibit.name)}>
+                Search catalog
+              </a>
+              <a
+                href={
+                  "/collections" +
+                  (model === 0
+                    ? "/stackchan"
+                    : model === 2
+                      ? "/cardputer"
+                      : p.chip.includes("ESP32-S3")
+                        ? "/esp32-s3"
+                        : "")
+                }
+              >
+                Device collections
+              </a>
+            </SectionNav>
+          </>
+        )}
+        {exhibit && (
+          <div className="sa-starters">
+            <h2>Starter builds</h2>
+            <SectionNav label="Related resources">
+              {p.relatedProjects
+                .slice(0, 3)
+                .map((slug) => projects.find((r) => r.slug === slug))
+                .map(
+                  (r) =>
+                    r && (
+                      <a key={r.slug} href={"/projects/" + r.slug}>
+                        {r.repo}
+                      </a>
+                    ),
+                )}
+              {p.compatibleSoftware
+                .slice(0, 2)
+                .map((slug) => software.find((r) => r.slug === slug))
+                .map(
+                  (r) =>
+                    r && (
+                      <a key={r.slug} href={repoPath(r)}>
+                        {r.repo}
+                      </a>
+                    ),
+                )}
+            </SectionNav>
+          </div>
+        )}
+        <DetailLayout
+          aside={
+            <>
+              <Panel id="build-notes" title="Vibe coding notes">
+                <p>{p.vibeCodingNotes}</p>
+                <p>{p.knownGotchas}</p>
+              </Panel>
+              <ContextBar slug={p.slug} />
+              {p.slug === "m5stack-stackchan" && (
+                <a href="/build-packs?q=stack">Compare StackChan build packs</a>
+              )}
+            </>
+          }
+        >
+          <BuildLogs device={p.slug} />
+          <Panel id="specifications" title="Specifications">
+            <p>
+              {p.referenceNote ||
+                "Check the model and PCB revision against the linked documentation before wiring."}
+            </p>
+            <Specs
+              rows={Object.values(specs).flatMap((key, i) =>
+                specValues[i] === "Unverified"
+                  ? []
+                  : [[key, specValues[i]] as [string, string]],
+              )}
+            />
+          </Panel>
+        </DetailLayout>
+        <DailyLinks path={path} />
 
-      <Cards
-        title={
-          p.collection === "microduck"
-            ? "Related repositories and guides"
-            : "Software and firmware"
-        }
-        items={software
-          .filter((s) => p.compatibleSoftware.includes(s.slug))
-          .map(repoCard)}
-      />
-      <Links ids={p.relatedProjects} />
-      <Cards
-        title="Similar boards"
-        items={
-          p.relatedProducts?.map((id) =>
-            boardCard(products.find((b) => b.slug === id)!),
-          ) ??
-          products
-            .filter(
-              (b) =>
-                b !== p && (p.chip === b.chip || p.category === b.category),
-            )
-            .sort(
-              (a, b) => Number(b.chip === p.chip) - Number(a.chip === p.chip),
-            )
-            .slice(0, 4)
-            .map(boardCard)
-        }
-      />
-      <SectionHeading>Common questions</SectionHeading>
-      <Questions items={p.faqs.map((f) => [f.question, f.answer])} />
+        <Cards
+          title={
+            p.collection === "microduck"
+              ? "Related repositories and guides"
+              : "Software and firmware"
+          }
+          items={software
+            .filter((s) => p.compatibleSoftware.includes(s.slug))
+            .map(repoCard)}
+        />
+        <Links ids={p.relatedProjects} />
+        <Cards
+          title="Similar boards"
+          items={
+            p.relatedProducts?.map((id) =>
+              boardCard(products.find((b) => b.slug === id)!),
+            ) ??
+            products
+              .filter(
+                (b) =>
+                  b !== p && (p.chip === b.chip || p.category === b.category),
+              )
+              .sort(
+                (a, b) => Number(b.chip === p.chip) - Number(a.chip === p.chip),
+              )
+              .slice(0, 4)
+              .map(boardCard)
+          }
+        />
+        <SectionHeading id="questions">Common questions</SectionHeading>
+        <Questions items={p.faqs.map((f) => [f.question, f.answer])} />
+      </ReadingLayout>
       <Purchase boards={[p]} />
     </div>
   );
 }
 export function RepoPage({ s }: { s: Repo }) {
-  const boards = products.filter((p) => s.compatibleHardware.includes(p.slug) || p.compatibleSoftware.includes(s.slug)),
+  const boards = products.filter(
+      (p) =>
+        s.compatibleHardware.includes(p.slug) ||
+        p.compatibleSoftware.includes(s.slug),
+    ),
     related = software.filter((r) => r !== s && r.category === s.category);
+  const [owner, name] = s.repo.split("/");
+  const account = accountsBySlug.get(owner.toLowerCase());
+  const image = cardMedia(repoPath(s));
   return (
     <div className="wrap hardware-catalog">
       <Schema
@@ -436,115 +484,169 @@ export function RepoPage({ s }: { s: Repo }) {
           },
         ]}
       />
-      <Breadcrumb parent={["/software", "Software"]}>{s.repo}</Breadcrumb>
-      <small>
-        {s.category} / {s.archived ? "Archived" : "GitHub"}
-      </small>
-      <PageHero art={sceneFor("/software/" + s.repo)} summary={s.description}>
-        {s.repo}
-      </PageHero>
-      <SectionNav label="Related resources">
-        <a href={s.url}>Source on GitHub</a>
-        <a href={s.url + "#readme"}>Readme</a>
-        {/^https?:\/\//.test(s.homepage) && (
-          <a href={s.homepage}>Project site</a>
-        )}
-      </SectionNav>
-      <VoiceDetails slug={s.slug} />
-      {s.slug === "cpq--stm32" && (
-        <figure className="my-5">
-          <img
-            src="/card-media/cpq--stm32.webp"
-            alt="Live STM32 browser IDE with the Nucleo-C5A3ZG blink example open"
-            width={1440}
-            height={900}
-            className="w-full rounded-xl"
+      <Breadcrumb parent={["/software", "Software"]}>{name}</Breadcrumb>
+      <DetailIntro
+        title={
+          <>
+            {name}
+            <span className="sr-only"> · Software by {owner}</span>
+          </>
+        }
+        summary={s.description}
+        context={
+          <RepositoryOwner
+            name={owner}
+            href={account?.href || "https://github.com/" + owner}
+            avatar={
+              account && <Avatar name={account.name} url={account.avatar_url} />
+            }
           />
-          <figcaption>
-            Screenshot of the live IDE at cpq.github.io/stm32, with a generated Nucleo-C5A3ZG project open.
-          </figcaption>
-        </figure>
-      )}
-      {s.slug === "wrong-nebula--sculta" && <ScultaGuide />}
-      {s.slug === "pollen-robotics--microduck_rl" && <BuildPack slug={s.slug} />}
-      <DetailLayout
-        aside={
-          <Panel title="Repository snapshot">
-            <small>Checked {s.verifiedDate}</small>
-            <Specs
-              rows={Object.entries({
-                Stars: s.stars,
-                Forks: s.forks ?? "Unverified",
-                Language: s.language,
-                License: s.license,
-                "Last push": s.pushedAt.slice(0, 10) || "Unverified",
-                Topics: s.topics.join(", ") || "None listed",
-              })}
+        }
+        facts={[
+          ["Language", s.language],
+          ["License", s.license],
+          ["Stars", s.stars?.toLocaleString("en-US")],
+          ["Last push", s.pushedAt.slice(0, 10)],
+        ]}
+        media={
+          image && (
+            <Photo
+              priority
+              src={image}
+              alt={
+                s.slug === "cpq--stm32"
+                  ? "Live STM32 browser IDE with the Nucleo-C5A3ZG blink example open"
+                  : s.slug === "wrong-nebula--sculta"
+                    ? "Sculta four-view studio showing a flange with five holes from the front, right, top and an angle, beside its semantic edge selectors and check report"
+                    : s.repo + " reference"
+              }
+              caption={
+                s.slug === "cpq--stm32"
+                  ? "Screenshot of the live IDE at cpq.github.io/stm32, with a generated Nucleo-C5A3ZG project open."
+                  : s.slug === "wrong-nebula--sculta"
+                    ? "Image from the Sculta README: the flange example rendered from four directions, with the named edges an agent can select and the watertight check report."
+                    : /^\/(products|platform-photos)\//.test(image)
+                      ? "Compatible hardware"
+                      : undefined
+              }
             />
-          </Panel>
+          )
         }
       >
-        <Panel title={<>Using {s.repo.split("/")[1]}</>}>
-          <p>{s.usage}</p>
-          {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
-          {s.guideSections.length > 0 && (
-            <>
-              <h3>Upstream documentation</h3>
-              <SectionNav label="Related resources">
-                {s.guideSections.map((t) => (
-                  <a
-                    key={t}
-                    href={
-                      t.endsWith(" library metadata")
-                        ? s.url + "/blob/master/library.properties"
-                        : t.endsWith(" overview")
-                          ? s.url + "#readme"
-                          : s.url +
-                            "#" +
-                            t
-                              .toLowerCase()
-                              .replace(/[^a-z0-9_ -]/g, "")
-                              .replaceAll(" ", "-")
-                    }
-                  >
-                    {t}
-                  </a>
-                ))}
-              </SectionNav>
-            </>
+        <div className="lead-actions">
+          <ActionLink primary href={s.url}>
+            View on GitHub
+          </ActionLink>
+          <ActionLink href={s.url + "#readme"}>Readme</ActionLink>
+          {/^https?:\/\//.test(s.homepage) && (
+            <ActionLink href={s.homepage}>Project site</ActionLink>
           )}
-        </Panel>
-        <LearningCTA title="Build finder" href="/build-finder" art="projects">
-          Explore experiments for the hardware you own.
-        </LearningCTA>
-        <LearningCTA
-          title="Plan a build"
-          href="/build-planner"
-          art="manufacturing"
+        </div>
+      </DetailIntro>
+      <ReadingLayout
+        items={[
+          ...(s.slug === "wrong-nebula--sculta"
+            ? [
+                ["first-part", "Make a first part"],
+                ["agent", "Connect an agent"],
+              ]
+            : []),
+          ["usage", "Get started"],
+          ["snapshot", "Repository"],
+          ...(boards.length ? [["compatible", "Hardware"]] : []),
+          ...(related.length ? [["related-software", "Related software"]] : []),
+          ["explore-catalog", "Explore the catalog"],
+        ]}
+      >
+        <VoiceDetails slug={s.slug} />
+        {s.slug === "wrong-nebula--sculta" && <ScultaGuide />}
+        {s.slug === "pollen-robotics--microduck_rl" && (
+          <BuildPack slug={s.slug} />
+        )}
+        <DetailLayout
+          aside={
+            <Panel id="snapshot" title="Repository snapshot">
+              <p>
+                {s.category} / {s.archived ? "Archived" : "GitHub"}
+              </p>
+              <small>Checked {s.verifiedDate}</small>
+              <Specs
+                rows={Object.entries({
+                  Stars: s.stars,
+                  Forks: s.forks ?? "Unverified",
+                  Language: s.language,
+                  License: s.license,
+                  "Last push": s.pushedAt.slice(0, 10) || "Unverified",
+                  Topics: s.topics.join(", ") || "None listed",
+                })}
+              />
+            </Panel>
+          }
         >
-          Choose hardware, list the parts and plan a first test.
-        </LearningCTA>
-      </DetailLayout>
-      <Cards
-        title="Compatible hardware and host workflows"
-        items={boards.map(boardCard)}
-      />
-      <Cards
-        title="Related software"
-        items={related.slice(0, 4).map(repoCard)}
-      />
-      {boards.length > 0 && (
-        <Links
-          ids={[
-            ...new Set([
-              ...Object.keys(sdkByProject).filter(
-                (id) => sdkByProject[id] === s.slug,
-              ),
-              ...boards.flatMap((b) => b.relatedProjects),
-            ]),
-          ].slice(0, 5)}
+          <Panel id="usage" title={<>Using {s.repo.split("/")[1]}</>}>
+            <p>{s.usage}</p>
+            {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
+            {s.guideSections.length > 0 && (
+              <>
+                <h3>Upstream documentation</h3>
+                <SectionNav label="Related resources">
+                  {s.guideSections.map((t) => (
+                    <a
+                      key={t}
+                      href={
+                        t.endsWith(" library metadata")
+                          ? s.url + "/blob/master/library.properties"
+                          : t.endsWith(" overview")
+                            ? s.url + "#readme"
+                            : s.url +
+                              "#" +
+                              t
+                                .toLowerCase()
+                                .replace(/[^a-z0-9_ -]/g, "")
+                                .replaceAll(" ", "-")
+                      }
+                    >
+                      {t}
+                    </a>
+                  ))}
+                </SectionNav>
+              </>
+            )}
+          </Panel>
+          <LearningCTA title="Build finder" href="/build-finder" art="projects">
+            Explore experiments for the hardware you own.
+          </LearningCTA>
+          <LearningCTA
+            title="Plan a build"
+            href="/build-planner"
+            art="manufacturing"
+          >
+            Choose hardware, list the parts and plan a first test.
+          </LearningCTA>
+        </DetailLayout>
+        <Cards
+          id="compatible"
+          title="Compatible hardware and host workflows"
+          items={boards.map(boardCard)}
         />
-      )}
+        <Cards
+          id="related-software"
+          title="Related software"
+          items={related.slice(0, 4).map(repoCard)}
+        />
+        {boards.length > 0 && (
+          <Links
+            ids={[
+              ...new Set([
+                ...Object.keys(sdkByProject).filter(
+                  (id) => sdkByProject[id] === s.slug,
+                ),
+                ...boards.flatMap((b) => b.relatedProjects),
+              ]),
+            ].slice(0, 5)}
+          />
+        )}
+      </ReadingLayout>
       <Purchase boards={boards} />
     </div>
   );

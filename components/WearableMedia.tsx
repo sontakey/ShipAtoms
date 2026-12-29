@@ -34,6 +34,7 @@ export function WearableMedia({
 }) {
   const item = references[repo];
   const { name, image, imageType, source, credit } = item;
+  if (priority && !image) return null;
   return (
     <figure className={styles.media}>
       <div
@@ -47,6 +48,7 @@ export function WearableMedia({
           <img
             src={image}
             loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
             alt={name + " · " + imageType}
           />
         ) : (

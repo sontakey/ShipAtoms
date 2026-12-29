@@ -5,6 +5,11 @@ import sources from "@/data/card-index.json";
 const previews = new Set<string>(sources.previews);
 const projects = new Set<string>(sources.projects);
 const logos = new Set<string>(sources.logos);
+export function isOwnerLogo(src: string) {
+  const key = src.match(/^\/card-media\/([^/]+)\.webp$/)?.[1];
+  return !!key && (logos.has(key) || key === "solidcraft");
+}
+
 // Only exact identities. A chip family or platform tag alone cannot identify a build.
 export function cardMedia(href: string) {
   if (Object.hasOwn(sources.links, href))

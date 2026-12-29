@@ -20,7 +20,10 @@ export function Featured({
     if (!privacyOptOut()) recordEvent(action, { variant, format });
   }
   return (
-    <details open className="study my-8 border-y border-[var(--line)] py-5">
+    <details
+      open={!slug}
+      className="study my-8 border-y border-[var(--line)] py-5"
+    >
       <summary className="cursor-pointer">
         Featured on ShipAtoms · Get the badge
       </summary>
@@ -41,6 +44,7 @@ export function Featured({
             }}
           >
             <img
+              loading="lazy"
               src={path(t)}
               width={slug ? 320 : 210}
               height={slug ? 64 : 36}

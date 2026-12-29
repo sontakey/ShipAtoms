@@ -1,9 +1,4 @@
 /* Shared surfaces. Keep transparent artwork behind text and visible keyboard rings outside. */
-:root {
-  --tint: color-mix(in srgb, var(--green) 6%, var(--panel));
-  --surface-edge: color-mix(in srgb, var(--green) 12%, var(--line));
-  --gutter: clamp(16px, 2.2vw, 32px);
-}
 main .section-heading {
   display: flex;
   align-items: center;

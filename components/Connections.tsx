@@ -28,33 +28,57 @@ export function Groups({ rows }: { rows: Item[] }) {
     </>
   );
 }
-export function Connections({ href }: { href: string }) {
+export function Connections({
+  href,
+  embedded,
+}: {
+  href: string;
+  embedded?: boolean;
+}) {
   const x = items.find((r) => r.href === href)!;
+  const collections = hubs.filter((h) => match(x, h.filter));
+  const groups = new Map<string, Item[]>();
+  const linked = related(href);
+  const hardware = linked.filter((row) => row.type.includes("hardware"));
+  for (const row of linked) {
+    if (hardware.includes(row)) continue;
+    const device = row.device.find((d) => x.device.includes(d));
+    const chip = row.chip.find((c) => x.chip.includes(c));
+    const collection = collections.find((h) => match(row, h.filter));
+    const heading = device
+      ? "Same device · " + labels.device[device]
+      : chip
+        ? "Same chip · " + labels.chip[chip]
+        : collection
+          ? "Same collection · " + collection.name
+          : "More references";
+    const group = groups.get(heading) ?? [];
+    group.push(row);
+    groups.set(heading, group);
+  }
   return (
-    <section className="wrap unified">
+    <section className={embedded ? "unified" : "wrap unified"}>
       <SectionHeading id="explore-catalog">Explore the catalog</SectionHeading>
       <SectionNav label="Related collections">
         {tinymlLinks.has(href) && (
-          <a href="/collections/tinyml-sensors">TinyML for Audio &amp; Sensors</a>
+          <a href="/collections/tinyml-sensors">
+            TinyML for Audio &amp; Sensors
+          </a>
         )}
         {x.topic.includes("physical-ai") && (
           <a href="/physical-ai">Physical AI build guide</a>
         )}
         {x.topic.includes("pcb") && (
-          <ActionLink href="/pcb-tools">
-            PCB viewers and converters
-          </ActionLink>
+          <ActionLink href="/pcb-tools">PCB viewers and converters</ActionLink>
         )}
         {x.topic.includes("microduck") && (
           <a href="/microduck">Microduck playground</a>
         )}
-        {hubs
-          .filter((h) => match(x, h.filter))
-          .map((h) => (
-            <a key={h.slug} href={"/collections/" + h.slug}>
-              {h.name} collection
-            </a>
-          ))}
+        {collections.map((h) => (
+          <a key={h.slug} href={"/collections/" + h.slug}>
+            {h.name} collection
+          </a>
+        ))}
         {platforms
           .filter((p) => x.brand.includes(p.slug))
           .map((p) => (
@@ -71,7 +95,37 @@ export function Connections({ href }: { href: string }) {
           )),
         )}
       </SectionNav>
-      <Groups rows={related(href)} />
+      {hardware.length > 0 && (
+        <>
+          <SectionHeading meta={hardware.length}>
+            Related hardware
+          </SectionHeading>
+          <CardGrid
+            compact
+            items={hardware.map((r) => ({
+              href: r.href,
+              title: r.name,
+              image: r.image || undefined,
+            }))}
+          />
+        </>
+      )}
+      {[...groups].map(([title, rows]) => (
+        <details className="supplement" key={title}>
+          <summary>
+            {title} ({rows.length})
+          </summary>
+          <CardGrid
+            compact
+            items={rows.map((r) => ({
+              href: r.href,
+              title: r.name,
+              image: r.image || undefined,
+              meta: types[r.type[0] as keyof typeof types],
+            }))}
+          />
+        </details>
+      ))}
     </section>
   );
 }

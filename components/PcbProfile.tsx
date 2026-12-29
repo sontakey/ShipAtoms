@@ -1,3 +1,4 @@
+import { ReadingLayout } from "@/components/ReadingKit";
 import { ActionLink } from "@/components/ShellKit";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import {
@@ -29,6 +30,7 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
       <Schema path={t.href} />
       <Breadcrumb parent={[pcbHub.href, "PCB tools"]}>{t.name}</Breadcrumb>
       <PageHero
+        detail
         art={
           t.category === "Fabrication viewers"
             ? "manufacturing"
@@ -38,15 +40,7 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
         }
         summary={t.summary}
         details={
-          <div
-            style={{
-              paddingTop: 24,
-              display: "flex",
-              gap: 12,
-              alignItems: "center",
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="lead-actions">
             <ActionLink primary href={t.officialUrl}>
               {t.officialUrl === t.repoUrl
                 ? "View repository"
@@ -62,104 +56,111 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
       </PageHero>
       <SectionNav label="Tool guide">
         <a href="/pcb-tools">All PCB tools</a>
-        <a href="#review">Get started</a>
-        <a href="#files">Input and output</a>
-        <a href="#handling">File handling</a>
         <a href="/pcb-tools#checks">Conversion guide</a>
         {t.delivery.includes("MCP") && <a href="/mcp">MCP guide</a>}
       </SectionNav>
-      <DetailLayout
-        aside={
-          <Panel id="details" title="Tool details">
-            <Specs
-              rows={[
-                ["Task", t.category],
-                ["Formats", t.formats.join(", ")],
-                ["Delivery", t.delivery.join(", ")],
-                ["File handling", t.filePrivacy],
-                ["Source", t.source],
-                ["License", t.license],
-                ["Cost", t.pricing],
-                ["Maintenance", t.maintenance],
-              ]}
-            />
-          </Panel>
-        }
+      <ReadingLayout
+        items={[
+          ["review", "Get started"],
+          ["files", "File formats"],
+          ["handling", "File handling"],
+          ["details", "Tool details"],
+          ["related-tools", "Related tools"],
+        ]}
       >
-        <div style={{ display: "grid", gap: 20, minWidth: 0 }}>
-          <Panel id="review" title={"Get started with " + t.name}>
-            <p>{t.start}</p>
-            <p>
-              <strong>What to watch for. </strong>
-              {t.limitations}
-            </p>
-          </Panel>
-          <Panel id="files" title="Input and output">
-            <Specs
-              rows={[
-                ["Start with", t.input],
-                ["Result", t.output],
-              ]}
+        <DetailLayout
+          aside={
+            <Panel id="details" title="Tool details">
+              <Specs
+                rows={[
+                  ["Task", t.category],
+                  ["Formats", t.formats.join(", ")],
+                  ["Delivery", t.delivery.join(", ")],
+                  ["File handling", t.filePrivacy],
+                  ["Source", t.source],
+                  ["License", t.license],
+                  ["Cost", t.pricing],
+                  ["Maintenance", t.maintenance],
+                ]}
+              />
+            </Panel>
+          }
+        >
+          <div style={{ display: "grid", gap: 20, minWidth: 0 }}>
+            <Panel id="review" title={"Get started with " + t.name}>
+              <p>{t.start}</p>
+              <p>
+                <strong>What to watch for. </strong>
+                {t.limitations}
+              </p>
+            </Panel>
+            <Panel id="files" title="Input and output">
+              <Specs
+                rows={[
+                  ["Start with", t.input],
+                  ["Result", t.output],
+                ]}
+              />
+              <ActionLink
+                style={{ marginTop: 20 }}
+                href={
+                  "/pcb-tools?category=" +
+                  encodeURIComponent(t.category) +
+                  "#compare"
+                }
+              >
+                Compare this category
+              </ActionLink>
+            </Panel>
+            <Panel id="handling" title="Where your files go">
+              <p>{t.privacyNote}</p>
+              {t.delivery.includes("MCP") && (
+                <p>
+                  Model Context Protocol (MCP) lets an assistant call this tool.
+                  Start with a copy of a public project and check which folders
+                  the client can read.
+                </p>
+              )}
+              {t.activityFlag && (
+                <p>
+                  {t.maintenance}. Test the documented version on a copy before
+                  using it with a current editor.
+                </p>
+              )}
+            </Panel>
+          </div>
+        </DetailLayout>
+        {sources.length > 0 && (
+          <>
+            <SectionHeading>Source notes</SectionHeading>
+            <CardGrid
+              compact
+              items={sources.map((url) => ({
+                href: url,
+                title:
+                  url === t.repoUrl
+                    ? "Source repository"
+                    : url.includes("LICENSE")
+                      ? "License"
+                      : new URL(url).host,
+                description: new URL(url).pathname,
+              }))}
             />
-            <ActionLink
-              style={{ marginTop: 20 }}
-              href={
-                "/pcb-tools?category=" +
-                encodeURIComponent(t.category) +
-                "#compare"
-              }
-            >
-              Compare this category
-            </ActionLink>
-          </Panel>
-          <Panel id="handling" title="Where your files go">
-            <p>{t.privacyNote}</p>
-            {t.delivery.includes("MCP") && (
-              <p>
-                Model Context Protocol (MCP) lets an assistant call this tool.
-                Start with a copy of a public project and check which folders
-                the client can read.
-              </p>
-            )}
-            {t.activityFlag && (
-              <p>
-                {t.maintenance}. Test the documented version on a copy before
-                using it with a current editor.
-              </p>
-            )}
-          </Panel>
-        </div>
-      </DetailLayout>
-      {sources.length > 0 && (
-        <>
-          <SectionHeading>Source notes</SectionHeading>
-          <CardGrid
-            compact
-            items={sources.map((url) => ({
-              href: url,
-              title:
-                url === t.repoUrl
-                  ? "Source repository"
-                  : url.includes("LICENSE")
-                    ? "License"
-                    : new URL(url).host,
-              description: new URL(url).pathname,
-            }))}
-          />
-        </>
-      )}
-      {related.length > 0 && (
-        <>
-          <SectionHeading>Related tools</SectionHeading>
-          <CardGrid
-            items={related.map((x) => ({
-              href: x.href,
-              title: x.name,
-              description: x.summary,
-            }))}
-          />
-        </>
-      )}
+          </>
+        )}
+        {related.length > 0 && (
+          <>
+            <SectionHeading id="related-tools">Related tools</SectionHeading>
+            <CardGrid
+              items={related.map((x) => ({
+                href: x.href,
+                title: x.name,
+                description: x.summary,
+              }))}
+            />
+          </>
+        )}
+      </ReadingLayout>
     </article>
   );
 }
