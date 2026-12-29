@@ -356,6 +356,13 @@ const contentPages = [
     section: "static",
   },
   {
+    href: "/faq",
+    name: "ShipAtoms FAQ",
+    summary:
+      "Answers about the ShipAtoms catalog, ESP32 projects, Physical AI, hardware tools, the MCP server and Field Notes.",
+    section: "static",
+  },
+  {
     href: "/privacy",
     name: "Privacy policy",
     summary: "How ShipAtoms handles analytics, newsletter signups, MCP server logs, affiliate links and browser storage.",

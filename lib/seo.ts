@@ -15,11 +15,13 @@ const titles: Record<string, string> = {
   "/esp32-projects/energy-automotive-industrial": "ESP32 energy, automotive and industrial tools",
   "/guides/code-first-eda": "Code-first EDA with atopile, tscircuit and JITX",
   "/guides/fab-mcps-and-apis": "Fab APIs and MCPs: JLCPCB, PCBWay and MacroFab",
+  "/showcase": "Hardware studio: official photos and 3D models",
+  "/faq": "ShipAtoms FAQ: catalog, tools and Field Notes",
 };
 
 const descriptions: Record<string, string> = {
   "/collections/ai-3d-printing": "Set up a printer camera, test spaghetti detection and review AI-generated parts before slicing. Compare Klipper, OctoPrint and Bambu workflows.",
-  "/": "Explore open hardware projects, firmware and fabrication tools. Follow a build from its first circuit and enclosure to a working prototype.",
+  "/": "Explore open hardware projects, ESP32 builds, Physical AI, AI design tools and fab guides. Learn how a device goes from circuit and code to prototype.",
   "/collections/open-biosignal-ai":
     "Simulate EEG signals in OpenBCI GUI, learn to recognize noise and inspect open hardware before training a muscle gesture classifier.",
   "/collections/stackchan":
@@ -46,6 +48,8 @@ const descriptions: Record<string, string> = {
     "Browse ShipAtoms by section, from board flashing guides and hardware comparisons to project directories, author profiles and research.",
   "/guides":
     "Take a circuit from a written brief to a PCB. Compare code-first design tools and learn how to hand off files to a fabrication service.",
+  "/faq":
+    "Answers about the ShipAtoms catalog, ESP32 projects, Physical AI, hardware tools, the MCP server and the weekly Field Notes newsletter.",
   "/about":
     "Meet Sameer Sontakey and learn how ShipAtoms counts hardware projects, checks repository evidence and documents the limits of each review.",
   "/authors":
@@ -87,7 +91,7 @@ const descriptions: Record<string, string> = {
   "/submit":
     "Submit a public hardware repository to ShipAtoms. Explain what you learned on the bench and how another builder can reproduce your results.",
   "/showcase":
-    "Inspect official hardware photos and interactive 3D references in the studio. Rotate models and compare details with the original devices.",
+    "Inspect official photos and interactive 3D models of StackChan, Flipper Zero, Microduck and more. Rotate each model and compare it with the real device.",
   "/blueprint":
     "Describe a hardware idea or choose a sample build to get board specifications, firmware options and a bench checklist you can share.",
   "/build-planner":
@@ -134,7 +138,7 @@ const descriptions: Record<string, string> = {
 };
 
 export function searchTitle(path: string, name: string) {
-  if (path === "/") return name + " — From bits to atoms";
+  if (path === "/") return "ShipAtoms: Open hardware, AI design tools and fab guides";
   if (path.startsWith("/blog/")) return titles[path] ?? name;
   const suffix = " | ShipAtoms";
   const limit = 60 - suffix.length;

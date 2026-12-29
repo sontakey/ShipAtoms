@@ -164,7 +164,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=b1" />
-        <link rel="icon" href="/favicon.ico?v=b1" sizes="32x32" />
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/icon.svg" />
+        <link rel="manifest" href="/site.webmanifest" />
         {/* On narrow screens prioritize body and heading text. On desktop,
             start heavier weights before the larger banner images arrive. */}
         {[400, 500, 600, 700].map((weight) => (

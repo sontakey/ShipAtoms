@@ -30,7 +30,6 @@ const config: NextConfig = {
       "/tools/fab-quotes": "/tools/fab-estimator",
       "/tools/filament-picker": "/additive-manufacturing",
       "/method": "/about",
-      "/faq": "/about",
       "/recipes": "/guides",
       "/benchmarks": "/charts",
       "/glossary/gerber": "/glossary/gerbers",

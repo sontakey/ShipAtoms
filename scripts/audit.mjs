@@ -23,7 +23,7 @@ async function image(url) {
   if (tested.has(url)) return;
   tested.add(url);
   try {
-    const file = url === "/icon.svg" ? "app/icon.svg" : "public" + url;
+    const file = "public" + url;
     await sharp(file).resize(12).png().toBuffer();
   } catch {
     audit.broken.push(url);

@@ -25,14 +25,17 @@ export function Schema({
       "ShipAtoms publishes hardware build guides, firmware references and hands-on lessons for makers.",
     founder: {
       "@type": "Person",
+      "@id": base + "/about#person",
       name: "Sameer Sontakey",
       url: base + "/about",
     },
+    sameAs: ["https://github.com/sontakey/ShipAtoms"],
   };
   const site = {
     "@type": "WebSite",
     "@id": base + "/#site",
     name: "ShipAtoms",
+    alternateName: ["shipatoms.com", "ShipAtoms: From bits to atoms"],
     url: base,
     publisher: { "@id": org["@id"] },
   };
@@ -153,6 +156,9 @@ export function Schema({
     isPartOf: { "@id": site["@id"] },
     inLanguage: "en-US",
     mainEntity: primary ? { "@id": primary["@id"] } : undefined,
+    ...(path === "/about"
+      ? { about: { "@id": base + "/about#person" } }
+      : {}),
   };
   return (
     <script

@@ -101,6 +101,14 @@ export default async function Page({ params }: Props) {
       description: sections[s][1],
     },
   ];
+  if (s === "about")
+    objects.push({
+      "@type": "Person",
+      "@id": base + "/about#person",
+      name: "Sameer Sontakey",
+      url: base + "/about",
+      worksFor: { "@id": base + "/#org" },
+    });
   if (s === "build-logs") return <CollectionPage path={path}><LogIndex /><Schema path={path} objects={objects} /></CollectionPage>;
   if (s === "directory")
     for (const [name, slug] of [
