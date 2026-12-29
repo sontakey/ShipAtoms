@@ -148,7 +148,16 @@ export default async function Edition({ params }: Props) {
                                 : e.url
                             }
                           >
-                            {e.source} · {e.detail}
+                            {e.source} ·{" "}
+                            {e.detail.split(/(\([^()]*\))/).map((part, n) =>
+                              part.startsWith("(") ? (
+                                <span key={n} className="daily-nowrap">
+                                  {part}
+                                </span>
+                              ) : (
+                                part
+                              ),
+                            )}
                           </a>
                           <small>
                             Observed {observed(e.at)}

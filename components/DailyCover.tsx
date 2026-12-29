@@ -1,8 +1,46 @@
 import { repositoryPhoto } from "@/lib/cardMedia";
+import cardMedia from "@/data/card-media.json";
+import wideImages from "@/data/daily-art-wide.json";
 import { Scene } from "./Scene";
 import { Arrow } from "./Arrow";
 import { readableDay, type PickPreview } from "@/lib/daily";
 import "./daily-cover.css";
+// Logos, wordmarks, icons and diagrams must be shown whole; photographs can be cropped.
+const containArt = new Set([
+  "ahujasid/mcp-for-blender",
+  "timelincoln/desk-knob",
+  "ampixa/sanotts",
+  "gamer92000/echo-dot-assist",
+  "raullenchai/esp32-thinks",
+  "open-power-electronics/openpe",
+]);
+function artSource(repo: string) {
+  const slug = repo.toLowerCase().replace("/", "--");
+  const projects = cardMedia.projects as Record<string, string>;
+  const daily = cardMedia.daily as Record<string, string>;
+  return projects[slug] || daily[slug] || daily[slug.split("--")[1]] || "";
+}
+// Wide banners fill the frame; taller pictures would lose their subject to a
+// 2.4:1 crop, so they are shown whole on the soft background instead. Images
+// missing from this list, including future additions, are shown whole.
+const wideArt = new Set<string>(wideImages);
+function isWide(photo: string) {
+  return wideArt.has(photo);
+}
+export function dailyArtFit(item: PickPreview, photo?: string) {
+  if (!photo) return "fallback";
+  const repo = (item.repo || "").toLowerCase();
+  const source = artSource(repo);
+  if (
+    containArt.has(repo) ||
+    /logo|lockup|wordmark|banner|brand|\.svg(?:$|[?#])/i.test(source) ||
+    photo.startsWith("/products/") ||
+    !isWide(photo)
+  )
+    return "logo";
+  return "photo";
+}
+
 export function DailyArt({
   item,
   lead = false,
@@ -21,7 +59,7 @@ export function DailyArt({
           ? "/card-media/openpe.webp"
           : undefined);
   return (
-    <span className="daily-art">
+    <span className="daily-art" data-fit={dailyArtFit(item, photo)}>
       <Scene
         variant="backdrop"
         art={

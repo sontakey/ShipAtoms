@@ -265,3 +265,135 @@ details[open] > .daily-summary svg {
     white-space: normal;
   }
 }
+
+/* Leftover fixes: keep parenthetical evidence together, and keep a lone secondary action from stretching. */
+.daily-nowrap {
+  white-space: nowrap;
+}
+.daily-body details li a {
+  text-wrap: pretty;
+}
+@container lead (width < 34rem) {
+  .daily-body .lead-actions .btn:nth-child(2):last-child {
+    grid-column: auto;
+    justify-self: start;
+    width: auto;
+    min-width: min(100%, 11rem);
+  }
+  .daily-body .lead-actions:has(> .btn:nth-child(2):last-child) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .daily-body .lead-actions:has(> .btn:nth-child(2):last-child) .primary {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 540px) {
+  .daily-coverage > summary {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  .daily-coverage > summary span {
+    white-space: nowrap;
+    font-size: 12px;
+    letter-spacing: -0.01em;
+    text-wrap: nowrap;
+  }
+}
+@media (max-width: 359px) {
+  .daily-coverage > summary {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .daily-coverage > summary span {
+    font-size: 10px;
+    letter-spacing: -0.045em;
+  }
+  .daily-coverage > summary svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Desktop and tablet: one editorial column with a full-width media banner. */
+@media (min-width: 761px) {
+  .daily-list article,
+  .daily-list article:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .daily-list .daily-photo {
+    position: static;
+    display: block;
+    width: 100%;
+  }
+  .daily-list .daily-photo .daily-art,
+  .daily-list article:first-child .daily-photo .daily-art,
+  .daily-list .daily-photo .daily-art:has(img),
+  .daily-list article:first-child .daily-photo .daily-art:has(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.4 / 1;
+    max-height: 300px;
+    border-radius: 0;
+  }
+  .daily-list .daily-body {
+    padding: clamp(26px, 3vw, 40px) clamp(28px, 4.2vw, 56px)
+      clamp(18px, 2vw, 28px);
+  }
+  .daily-list article h2 {
+    font-size: clamp(34px, 3.4vw, 52px);
+    margin: 10px 0 2px;
+  }
+  .daily-list article:first-child h2 {
+    font-size: clamp(40px, 4.2vw, 64px);
+  }
+  .daily-list .daily-body > p {
+    max-width: 680px;
+    margin-top: 10px;
+    text-wrap: pretty;
+  }
+  .daily-list .daily-hack {
+    max-width: 760px;
+    margin: 22px 0 0;
+  }
+  .daily-list .daily-body .lead-actions {
+    margin-top: 22px;
+  }
+  .daily-list .daily-body details {
+    margin-top: 22px;
+  }
+  main .daily-list .daily-photo .daily-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+  main .daily-list .daily-photo .daily-art[data-fit="logo"] img,
+  main .daily-list .daily-photo .daily-art[data-fit="fallback"] img {
+    object-fit: contain;
+    padding: 28px 40px;
+    width: 100%;
+    height: 100%;
+  }
+  .daily-list .daily-photo .daily-art[data-fit="logo"],
+  .daily-list .daily-photo .daily-art[data-fit="fallback"] {
+    background:
+      radial-gradient(
+          color-mix(in srgb, var(--green) 22%, transparent) 1px,
+          transparent 1px
+        )
+        0 0 / 18px 18px,
+      linear-gradient(135deg, var(--tint), color-mix(in srgb, var(--panel) 70%, var(--tint)));
+  }
+  .daily-list .daily-photo .daily-art[data-fit="logo"] .scene,
+  .daily-list .daily-photo .daily-art[data-fit="fallback"] .scene {
+    opacity: 0.22;
+  }
+}
