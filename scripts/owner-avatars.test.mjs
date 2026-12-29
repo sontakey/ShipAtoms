@@ -26,3 +26,8 @@ test("repository owners have cached official avatars", () => {
   }
   assert.ok(repositoryOwners().has("pollen-robotics"));
 });
+
+test("Daily Five owners have cached avatars across all editions", () => {
+  for (const owner of repositoryOwners(true).keys())
+    assert.ok(avatars[owner], owner);
+});

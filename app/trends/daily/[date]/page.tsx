@@ -107,7 +107,7 @@ export default async function Edition({ params }: Props) {
                   <summary>
                     <span>
                       Evidence · {i.score} {i.score === 1 ? "point" : "points"}
-                      {i.repeat ? " · repeat adjustment" : ""}
+                      {i.repeat && <small>Repeat adjustment</small>}
                     </span>
                     <svg
                       width="18"

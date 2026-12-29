@@ -12,7 +12,7 @@ const exists = (file) => fs.existsSync(path.join(root, file));
 const manifestPath = "data/owner-avatars.json";
 const refresh = process.argv.includes("--refresh");
 
-export function repositoryOwners() {
+export function repositoryOwners(dailyOnly = false) {
   const owners = new Map();
   const add = (repo) => {
     if (!repo) return;
@@ -23,6 +23,9 @@ export function repositoryOwners() {
     if (!owners.has(key)) owners.set(key, { owner, repos: new Set() });
     owners.get(key).repos.add(repo);
   };
+  for (const edition of read("data/daily/editions.json"))
+    for (const item of edition.items) add(item.repo);
+  if (dailyOnly) return owners;
   for (const file of ["projects", "software", "discoveries"])
     for (const entry of read("data/" + file + ".json")) add(entry.repo);
   for (const entry of Object.values(read("data/flash-hub.json").projects))
@@ -81,7 +84,7 @@ async function main() {
   const authors = read("data/authors.json");
   const media = read("data/card-media.json");
   const wearables = read("data/wearable-media.json");
-  const owners = repositoryOwners();
+  const owners = repositoryOwners(process.argv.includes("--daily"));
   fs.mkdirSync(path.join(root, "public/owner-avatars"), { recursive: true });
 
   async function save(key, buffer, source) {
