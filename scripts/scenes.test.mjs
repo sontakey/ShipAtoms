@@ -93,6 +93,21 @@ try {
       await page.locator(`#build-logs a[href="${record}"]`).first().waitFor();
     }
     await page.goto("/projects/pollen-robotics--microduck");
+    const hero = page.locator("article > .detail-lead");
+    assert.equal(await hero.locator(":scope > .lead-media img").count(), 1);
+    const actions = hero.locator(".lead-actions");
+    const [source, explore, logs] = await actions.locator(".btn").evaluateAll(
+      (buttons) => buttons.map((button) => button.getBoundingClientRect().toJSON()),
+    );
+    assert.equal(explore.y, logs.y);
+    assert.ok(Math.abs(explore.width - logs.width) < 1);
+    if (touch) {
+      assert.ok(source.bottom <= explore.y);
+      assert.equal(source.width, (await actions.boundingBox()).width);
+    } else {
+      assert.equal(source.y, explore.y);
+      assert.ok(Math.abs(source.width - explore.width) < 1);
+    }
     const inline = page.locator("#build-logs");
     assert.ok((await inline.locator(".run-report").count()) >= 2);
     await captureLog("inline", "#build-logs");

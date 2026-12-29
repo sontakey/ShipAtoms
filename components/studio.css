@@ -151,6 +151,9 @@
     flex-direction: column;
     gap: 20px;
   }
+  .bc-hero.sa-product > .detail-lead {
+    padding-bottom: 0;
+  }
   .sa-product figure {
     width: 100%;
     margin: 0;

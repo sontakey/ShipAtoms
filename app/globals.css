@@ -1760,7 +1760,7 @@ img:is([src^="/products/"], [src^="/platforms/"][src$=".webp"], [src^="/board-"]
 .uCard p{font-size:15px;margin:0}
 @media(max-width:740px){.unified{padding-block:22px}.unified button{padding:9px 10px}}
 
-/* Keep the robot collection recognizable across catalog and product routes. */
+/* Keep the robot collection recognizable on catalog cards. */
 .duckArt {
   position: relative;
   isolation: isolate;
@@ -1775,15 +1775,6 @@ img:is([src^="/products/"], [src^="/platforms/"][src$=".webp"], [src^="/board-"]
   background: var(--hardware-wash);
   opacity: .75;
   pointer-events: none;
-}
-.bc-hero.duckArt {
-  padding: clamp(18px, 3vw, 44px);
-  border-radius: 22px;
-  border: 1px solid var(--line);
-}
-.bc-hero.duckArt::before {
-  background-image: var(--hardware-wash);
-  opacity: .14;
 }
 .duckArt img { filter: drop-shadow(0 8px 6px #1435221f); }
 @media (prefers-reduced-motion: no-preference) and (hover:hover) {

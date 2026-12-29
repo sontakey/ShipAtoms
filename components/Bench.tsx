@@ -235,15 +235,7 @@ export function ProductPage({ p }: { p: Product }) {
         ]}
       />
       <Breadcrumb parent={["/products", "Products"]}>{p.name}</Breadcrumb>
-      <div
-        className={
-          p.collection === "microduck"
-            ? "bc-hero duckArt"
-            : exhibit
-              ? "bc-hero sa-product"
-              : "bc-hero"
-        }
-      >
+      <div className={exhibit ? "bc-hero sa-product" : "bc-hero"}>
         <DetailIntro
           title={p.name}
           facts={[

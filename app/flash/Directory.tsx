@@ -180,7 +180,7 @@ export function Directory({ board }: { board?: Board }) {
           art="featured-software"
           summary={board ? board.note : info.summary}
           details={
-            <div className="flash-actions">
+            <div className={board ? "lead-actions" : "flash-actions"}>
               <ActionLink primary href="#installers">
                 Browse firmware
               </ActionLink>

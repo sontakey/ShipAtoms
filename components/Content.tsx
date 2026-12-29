@@ -2,7 +2,6 @@ import { browserProjects, appPath } from "@/lib/flash";
 import { ShareKit } from "@/components/ShareKit";
 import { DemoStrip } from "@/components/DemoStrip";
 import { CollectionHighlights } from "@/components/CollectionHighlights";
-import { thumbnailProps } from "@/lib/thumbnails";
 import { ReadingLayout, ReadingLinks, KeyFacts } from "./ReadingKit";
 import { learningLinks } from "@/lib/reading";
 import {
@@ -30,7 +29,7 @@ import { foreground, sceneFor } from "@/lib/sceneFor";
 import { Scene } from "./Scene";
 import { Connections } from "./Connections";
 import "./bench.css";
-import { software, productPath } from "@/lib/bench";
+import { products, software, productPath } from "@/lib/bench";
 import { platformsFor } from "@/lib/membership";
 
 import research from "@/data/research.json";
@@ -523,9 +522,11 @@ export function Project({ slug }: { slug: string }) {
     ["Stars", p.stars.toLocaleString("en-US")],
     ["Last push", p.pushed],
   ];
-  if (p.robotArt)
+  if (p.robotArt) {
+    const robot = products.find((product) => product.slug === p.robotArt);
+    const hasLogs = logs.some((log) => log.project === slug);
     return (
-      <article className="wrap hardware-catalog">
+      <article className="wrap detail">
         <Schema
           path={card.href}
           objects={[
@@ -539,47 +540,44 @@ export function Project({ slug }: { slug: string }) {
             },
           ]}
         />
-        <Breadcrumb parent={["/microduck", "Microduck"]}>{p.name}</Breadcrumb>
-        <div className="bc-hero duckArt">
-          <DetailIntro
-            context={ownerLabel}
-            facts={facts}
-            title={title(p.name)}
-            summary={p.summary}
-          >
-            <p>Microduck ecosystem / {p.groups[1]} · Dec 27, 2026</p>
-            <div className="lead-actions">
-              <ActionLink primary href={p.url}>
-                View on GitHub
-              </ActionLink>
-              <ActionLink href="/microduck">Explore Microduck</ActionLink>
-              {logs.some((l) => l.project === slug) && (
-                <ActionLink href="#build-logs">Build logs</ActionLink>
-              )}
-            </div>
-          </DetailIntro>
-          <img
-            src={card.img}
-            {...thumbnailProps(card.img, "(max-width: 740px) 48vw, 288px")}
-            fetchPriority="high"
-            alt={
-              slug === "pollen-robotics--microduck"
-                ? "Pollen Robotics Microduck"
-                : "Related robot illustration"
-            }
-            width="420"
-            height="420"
-          />
-        </div>
+        <Breadcrumb parent={["/directory", "Directory"]}>{p.name}</Breadcrumb>
+        <DetailIntro
+          context={ownerLabel}
+          facts={[...facts, ["Project type", p.groups[1]]]}
+          title={title(p.name)}
+          summary={p.summary}
+          media={
+            robot && (
+              <Photo
+                priority
+                src={robot.image.path}
+                alt={robot.image.alt}
+                caption={
+                  p.groups[1] !== "Official" && (
+                    <a href={productPath(robot)}>
+                      Hardware reference · {robot.name}
+                    </a>
+                  )
+                }
+              />
+            )
+          }
+        >
+          <div className="lead-actions">
+            <ActionLink primary href={p.url}>
+              <Icon kind="github" /> View on GitHub
+            </ActionLink>
+            <ActionLink href="/microduck">Explore Microduck</ActionLink>
+            {hasLogs && <ActionLink href="#build-logs">Build logs</ActionLink>}
+          </div>
+        </DetailIntro>
         <DemoStrip project={slug} />
         <DailyLinks path={card.href} />
         <ReadingLayout
           items={[
             ["before-build", "Before you build"],
             ["build-pack", "Build pack"],
-            ...(logs.some((l) => l.project === slug)
-              ? [["build-logs", "Build logs"]]
-              : []),
+            ...(hasLogs ? [["build-logs", "Build logs"]] : []),
             ["similar", "Related"],
             ["record", "Credits & license"],
           ]}
@@ -608,6 +606,7 @@ export function Project({ slug }: { slug: string }) {
         <Purchase boards={compatible} />
       </article>
     );
+  }
   const reading = posts
     .filter(
       (post) =>

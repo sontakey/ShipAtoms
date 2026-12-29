@@ -115,6 +115,7 @@
 }
 .bc-hero {
   display: grid;
+  padding-bottom: var(--space-6);
   grid-template-columns: 1.2fr 1fr;
   gap: 5%;
   align-items: center;
@@ -145,8 +146,9 @@
   .bc-hero {
     display: block;
   }
-  .bc-hero figure {
-    margin-top: 26px;
+  /* On stacked product pages the media follows the shared lead padding. */
+  .bc-hero > figure {
+    margin-top: 0;
   }
   .hardware-catalog table {
     font-size: 12px;
