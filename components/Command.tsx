@@ -45,14 +45,8 @@ export function Command() {
         .then((module) => setPalette(() => module.default))
         .catch(() => location.assign("/directory#search"));
     }
-    function idle() {
-      if ("requestIdleCallback" in window) window.requestIdleCallback(preload);
-    }
-    if (document.readyState === "complete") idle();
-    else window.addEventListener("load", idle);
     window.addEventListener("open-search", show);
     return () => {
-      window.removeEventListener("load", idle);
       window.removeEventListener("open-search", show);
     };
   }, []);

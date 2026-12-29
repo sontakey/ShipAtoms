@@ -97,6 +97,9 @@ export function search(entries: Entry[], query: string) {
   }));
   outer: for (const entry of entries) {
     let score = entry.key === term ? 150 : entry.key.startsWith(term) ? 100 : 0;
+    // A canonical hardware prefix outranks even an exact project name.
+    if (score && (entry.group === groups[0] || entry.group === groups[1]))
+      score += 60;
     for (const token of tokens) {
       if (entry.words.some((w) => w.startsWith(token))) score += 60;
       else if (entry.key.includes(token)) score += 40;

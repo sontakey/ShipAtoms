@@ -94,9 +94,14 @@ export default function SearchPalette({
       root = document.documentElement,
       old = root.style.overflow;
     const previous = document.activeElement;
+    const { scrollX: left, scrollY: top } = window;
+    const restoreScroll = () =>
+      window.scrollTo({ left, top, behavior: "instant" });
     root.style.overflow = "hidden";
     d.showModal();
     field.current?.focus({ preventScroll: true });
+    // Native dialog focus can scroll the header into view before we focus the field.
+    restoreScroll();
     const viewport = window.visualViewport;
     function resize() {
       if (!viewport) return;
@@ -115,8 +120,14 @@ export default function SearchPalette({
       viewport?.removeEventListener("scroll", resize);
       root.style.overflow = old;
       d.close();
-      if (previous instanceof HTMLElement)
-        previous.focus({ preventScroll: true });
+      const target =
+        previous instanceof HTMLElement &&
+        previous !== document.body &&
+        previous.isConnected
+          ? previous
+          : document.querySelector<HTMLElement>("header .search");
+      target?.focus({ preventScroll: true });
+      restoreScroll();
     };
   }, [index]);
   function close() {

@@ -361,3 +361,14 @@ test("palette ranks titles ahead of summaries and tolerates one typo", () => {
   assert.deepEqual(search(rows, "zzqxjv"), []);
   assert.deepEqual(highlights("StackChan", "stakchan").at(1), ["", "StackChan", ""]);
 });
+
+test("canonical hardware prefixes lead exact project titles", () => {
+  const rows = buildIndex([
+    ["StackChan", "/projects/m5stack--stackchan", "projects", ""],
+    ["StackChan collection", "/collections/stackchan", "collections", ""],
+    ["StackChan kit", "/products/stackchan", "products", ""],
+  ]);
+  assert.deepEqual(search(rows, "stackchan").map(group => group.name), [
+    "Collections", "Boards and devices", "Projects",
+  ]);
+});
