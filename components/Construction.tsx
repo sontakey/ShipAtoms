@@ -59,13 +59,12 @@ export default function Construction() {
       video.defaultMuted = true;
       video.loop = true;
       video.playsInline = true;
-      video.preload = "auto";
+      video.preload = "none";
       video.disablePictureInPicture = true;
       video.setAttribute("aria-hidden", "true");
       video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
       video.className = "heroLoop";
-      video.src = pickSource(stage.clientWidth);
       let visible = true;
       const play = () => {
         if (signal.aborted) return;
@@ -104,9 +103,26 @@ export default function Construction() {
         { signal },
       );
       stage.append(video);
+      // Load the loop only after the page has loaded and the browser is idle,
+      // so the poster and LCP are not competing with the video download.
+      let started = false;
+      const start = () => {
+        if (signal.aborted || started) return;
+        started = true;
+        video.src = pickSource(stage.clientWidth);
+        play();
+      };
+      const idle = () => {
+        if (signal.aborted) return;
+        if (typeof window.requestIdleCallback === "function")
+          window.requestIdleCallback(start, { timeout: 2500 });
+        else window.setTimeout(start, 1200);
+      };
+      if (document.readyState === "complete") idle();
+      else window.addEventListener("load", idle, { once: true, signal });
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        play();
+        if (started) play();
       });
       observer.observe(stage);
       document.addEventListener("visibilitychange", play, { signal });
@@ -121,7 +137,6 @@ export default function Construction() {
         },
         { once: true },
       );
-      play();
     }
     sync();
     motion.addEventListener("change", sync);
