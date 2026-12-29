@@ -82,16 +82,16 @@ main .daily-photo .daily-art img {
   container: lead / inline-size;
 }
 .daily-hack strong,
-.daily-list li strong {
+.daily-body li strong {
   font: 500 13px/1.4 var(--mono);
   color: var(--green);
 }
-.daily-list details {
+.daily-body details {
   border-top: var(--hairline);
   margin-top: var(--space-4);
   padding-top: 4px;
 }
-.daily-list details summary {
+details > .daily-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -108,35 +108,35 @@ main .daily-photo .daily-art img {
   cursor: pointer;
   list-style: none;
 }
-.daily-list summary::-webkit-details-marker {
+details > .daily-summary::-webkit-details-marker {
   display: none;
 }
-.daily-list details summary:hover,
-.daily-list details[open] summary {
+details > .daily-summary:hover,
+details[open] > .daily-summary {
   background: var(--tint);
   color: var(--green);
 }
-.daily-list summary:focus-visible {
+details > .daily-summary:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
-.daily-list summary svg {
+details > .daily-summary svg {
   flex: none;
 }
-.daily-list details[open] summary svg {
+details[open] > .daily-summary svg {
   transform: rotate(180deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .daily-list summary svg {
+  details > .daily-summary svg {
     transition: transform 0.18s;
   }
 }
-.daily-list details ul {
+.daily-body details ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.daily-list details li {
+.daily-body details li {
   display: grid;
   grid-template-columns: 18px 1fr auto;
   gap: 10px;
@@ -145,30 +145,30 @@ main .daily-photo .daily-art img {
   font: 500 15px/1.45 var(--sans);
   margin: 0;
 }
-.daily-list li svg {
+.daily-body li svg {
   width: 18px;
   height: 18px;
   margin-top: 2px;
 }
-.daily-list details a {
+.daily-body details a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.daily-list li strong {
+.daily-body li strong {
   padding: 3px 7px;
   background: var(--tint);
   border-radius: 8px;
 }
-.daily-list li + li,
+.daily-body li + li,
 .daily-list .daily-meta {
   border-top: var(--hairline);
 }
-.daily-list details .daily-meta {
+.daily-body details .daily-meta {
   padding: 12px 8px;
   color: var(--dim);
   font: 500 13px/1.5 var(--sans);
 }
-.daily-list details li small,
+.daily-body details li small,
 .daily-list .daily-meta small {
   margin-top: 4px;
 }
@@ -206,5 +206,62 @@ main .daily-photo .daily-art img {
   }
   .daily-list article:first-child .daily-art {
     height: 250px;
+  }
+}
+
+.daily-coverage {
+  border-top: var(--hairline);
+  padding-top: 4px;
+  margin-top: var(--space-4);
+}
+.daily-coverage > summary span {
+  text-wrap: balance;
+}
+.daily-coverage details {
+  border-bottom: var(--hairline);
+  padding-block: 4px;
+}
+.daily-coverage details:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.daily-coverage details summary {
+  font-size: 13px;
+  gap: 8px;
+}
+.daily-coverage small {
+  margin-left: auto;
+  white-space: nowrap;
+  font: 500 12px/1.5 var(--mono);
+  color: var(--dim);
+}
+.daily-coverage ul {
+  list-style: none;
+  margin: 0 14px;
+  padding: 0;
+}
+.daily-coverage li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 12px 0;
+  margin: 0;
+  font: 500 15px/1.45 var(--sans);
+}
+.daily-coverage li + li {
+  border-top: var(--hairline);
+}
+.daily-coverage a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 540px) {
+  .daily-coverage li {
+    display: grid;
+  }
+  .daily-coverage li small {
+    margin-left: 0;
+    white-space: normal;
   }
 }

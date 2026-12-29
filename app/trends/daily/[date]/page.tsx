@@ -12,6 +12,22 @@ import editions from "@/data/daily/editions.json";
 import products from "@/data/products.json";
 import { notFound } from "next/navigation";
 import "./daily.css";
+function DailySummary({ children }: { children: React.ReactNode }) {
+  return (
+    <summary className="daily-summary">
+      {children}
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+        <path
+          d="m4 7 6 6 6-6"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          fill="none"
+        />
+      </svg>
+    </summary>
+  );
+}
+
 type Props = { params: Promise<{ date: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -104,25 +120,12 @@ export default async function Edition({ params }: Props) {
                   )}
                 </div>
                 <details>
-                  <summary>
+                  <DailySummary>
                     <span>
                       Evidence · {i.score} {i.score === 1 ? "point" : "points"}
                       {i.repeat && <small>Repeat adjustment</small>}
                     </span>
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 20 20"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="m4 7 6 6 6-6"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        fill="none"
-                      />
-                    </svg>
-                  </summary>
+                  </DailySummary>
                   <ul>
                     {i.evidence.map((e) => (
                       <li key={e.url}>
@@ -237,25 +240,35 @@ export default async function Edition({ params }: Props) {
               </p>
             </>
           )}
-          <details>
-            <summary>Source coverage and unavailable feeds</summary>
+          <details className="daily-coverage">
+            <DailySummary>
+              <span>Source coverage and unavailable feeds</span>
+            </DailySummary>
             {Array.from(new Set(edition.checks.map((c) => c.source))).map(
-              (source) => (
-                <details key={source}>
-                  <summary>
-                    {source} ·{" "}
-                    {edition.checks.filter((c) => c.source === source).length}{" "}
-                    checks
-                  </summary>
-                  {edition.checks
-                    .filter((c) => c.source === source)
-                    .map((c) => (
-                      <p key={c.url}>
-                        <a href={c.url}>{c.status}</a> · {observed(c.at)}
-                      </p>
-                    ))}
-                </details>
-              ),
+              (source) => {
+                const checks = edition.checks.filter(
+                  (c) => c.source === source,
+                );
+                return (
+                  <details key={source}>
+                    <DailySummary>
+                      <span>{source}</span>
+                      <small>
+                        {checks.length}{" "}
+                        {checks.length === 1 ? "check" : "checks"}
+                      </small>
+                    </DailySummary>
+                    <ul>
+                      {checks.map((c) => (
+                        <li key={c.url}>
+                          <a href={c.url}>{c.status}</a>
+                          <small>{observed(c.at)}</small>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                );
+              },
             )}
           </details>
         </Panel>
