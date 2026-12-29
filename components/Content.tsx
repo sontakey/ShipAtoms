@@ -95,12 +95,14 @@ export function CollectionPage({
 export function Intro({
   path,
   detail,
+  media,
   image,
   caption,
   actions,
 }: {
   path: string;
   detail?: boolean;
+  media?: React.ReactNode;
   image?: string;
   caption?: React.ReactNode;
   actions?: React.ReactNode;
@@ -116,6 +118,7 @@ export function Intro({
       </Breadcrumb>
       <PageHero
         detail={detail}
+        media={media}
         image={image}
         caption={caption}
         details={actions}
@@ -220,22 +223,29 @@ export function Article({ r }: { r: Resource }) {
     <article className={docs ? "reading" : "wrap reading"}>
       <Schema path={path} objects={schema} />
 
-      <Intro path={path} detail />
-      {[
-        "gerbers",
-        "cpl-pick-and-place",
-        "erc-drc",
-        "dfm-dfa",
-        "layers",
-        "prompt-to-pcb",
-        "kicad-vs-altium-monkey",
-        "pcb-fab-capabilities-matrix",
-        "pcb-trace-width-current-chart",
-      ].includes(r.slug) && (
-        <ActionLink href="/pcb-tools">
-          Compare PCB viewers and converters
-        </ActionLink>
-      )}
+      <Intro
+        path={path}
+        detail
+        actions={
+          [
+            "gerbers",
+            "cpl-pick-and-place",
+            "erc-drc",
+            "dfm-dfa",
+            "layers",
+            "prompt-to-pcb",
+            "kicad-vs-altium-monkey",
+            "pcb-fab-capabilities-matrix",
+            "pcb-trace-width-current-chart",
+          ].includes(r.slug) && (
+            <div className="lead-actions">
+              <ActionLink href="/pcb-tools">
+                Compare PCB viewers and converters
+              </ActionLink>
+            </div>
+          )
+        }
+      />
       <ReadingLayout items={sections}>
         <aside className="key" id="key-facts">
           <small>KEY FACTS</small>
@@ -570,6 +580,8 @@ export function Project({ slug }: { slug: string }) {
             ...(logs.some((l) => l.project === slug)
               ? [["build-logs", "Build logs"]]
               : []),
+            ["similar", "Related"],
+            ["record", "Credits & license"],
           ]}
         >
           <SectionHeading id="before-build">Before you build</SectionHeading>
@@ -579,10 +591,21 @@ export function Project({ slug }: { slug: string }) {
           </p>
           <BuildPack slug={slug} />
           <BuildLogs project={slug} />
+          <Connections href={card.href} embedded builds={[]} />
+          <section id="record">
+            <SectionHeading>Credits &amp; license</SectionHeading>
+            <div className="project-credit">
+              {ownerLabel}
+              {p.license && <p>Repository license · {p.license}</p>}
+              <div className="actions">
+                <a href={p.url}>Source repository</a>
+                <a href="/microduck">Microduck playground</a>
+              </div>
+              <ShareKit slug={slug} />
+            </div>
+          </section>
         </ReadingLayout>
-        <Connections href={card.href} embedded />
         <Purchase boards={compatible} />
-        <ShareKit slug={slug} />
       </article>
     );
   const reading = posts
@@ -759,15 +782,23 @@ export function Project({ slug }: { slug: string }) {
         compatible={compatible}
         resources={
           <div className="project-resources">
-            <a href={category}>{p.category}</a>
+            <a href={category}>
+              <Icon kind="map" />
+              <span>{p.category}</span>
+              <small>Category</small>
+            </a>
             {members.map((x) => (
               <a key={x.slug} href={"/platforms/" + x.slug}>
-                {x.name} projects
+                <Icon kind="chip" />
+                <span>{x.name} projects</span>
+                <small>Platform</small>
               </a>
             ))}
             {esp && platform && (
               <a href={"/build-planner?project=" + slug}>
-                Open in build planner
+                <Icon kind="pcb" />
+                <span>Open in build planner</span>
+                <small>Tool</small>
               </a>
             )}
             {[...links].map(
@@ -776,37 +807,19 @@ export function Project({ slug }: { slug: string }) {
                 (firmware || url !== docs) && (
                   <a href={url} key={url}>
                     <Icon kind={k} />
-                    {labels[k]}
+                    <span>{labels[k]}</span>
+                    <small>External</small>
                   </a>
                 ),
             )}
             {esp && !reading.includes("/blog/agent-native-hardware") && (
-              <a href="/blog/agent-native-hardware">Design for agents</a>
+              <a href="/blog/agent-native-hardware">
+                <Icon kind="docs" />
+                <span>Design for agents</span>
+                <small>Guide</small>
+              </a>
             )}
           </div>
-        }
-        credits={
-          account && (
-            <>
-              <p>
-                <a href={account.href}>
-                  {account.name} · @{account.login}
-                </a>{" "}
-                · {p.groups.includes("Additive") ? p.category : account.field}
-              </p>
-              {account.bio && <p>{account.bio}</p>}
-              <div className="actions">
-                <a href={account.href}>
-                  <Icon kind="author" />
-                  Author profile
-                </a>
-                <a href={account.html_url}>
-                  <Icon kind="github" />
-                  GitHub
-                </a>
-              </div>
-            </>
-          )
         }
         introduction={
           <>
@@ -901,26 +914,20 @@ export function Project({ slug }: { slug: string }) {
             )}
           </>
         }
-        related={
-          <>
-            <DailyLinks path={path} />
-            <ShareKit slug={slug} />
-            {research.some((r) => r.projects.includes(slug)) && (
-              <section className="study">
-                <SectionHeading>Related research</SectionHeading>
-                {research
-                  .filter((r) => r.projects.includes(slug))
-                  .map((r) => (
-                    <p key={r.slug}>
-                      <a href={"/research/" + r.slug}>{r.name}</a> · {r.summary}
-                    </p>
-                  ))}
-              </section>
-            )}
-            {reading.length > 0 && <Related hrefs={reading} />}
-            <Connections href={path} embedded />
-          </>
-        }
+        references={[
+          ...research
+            .filter((r) => r.projects.includes(slug))
+            .map((r) => ({
+              href: "/research/" + r.slug,
+              title: r.name,
+              description: r.summary,
+            })),
+          ...reading.map((href) => ({
+            href,
+            title: index.get(href)?.name || href,
+            meta: "Blog",
+          })),
+        ]}
       >
         <BuildPack slug={slug} />
         {proof && (

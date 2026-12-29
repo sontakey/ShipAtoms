@@ -25,11 +25,7 @@ export default function Page() {
       >
         EspHub
       </PageHero>
-      <SectionNav label="ESP32 resources">
-        <a href="/catalog?q=ESP32">ESP32 catalog</a>
-        <a href="/esp32-projects">ESP32 projects</a>
-        <a href="/mcp">MCP</a>
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ["overview", "Recovery"],
@@ -46,6 +42,11 @@ export default function Page() {
           </p>
         </Panel>
         <Connections embedded href="/software/esphub" />
+        <SectionNav label="ESP32 resources">
+          <a href="/catalog?q=ESP32">ESP32 catalog</a>
+          <a href="/esp32-projects">ESP32 projects</a>
+          <a href="/mcp">MCP</a>
+        </SectionNav>
       </ReadingLayout>
     </article>
   );

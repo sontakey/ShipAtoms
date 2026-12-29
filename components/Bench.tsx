@@ -5,7 +5,7 @@ import { ActionLink } from "./ShellKit";
 import { Avatar } from "./Avatar";
 import { accountsBySlug } from "@/lib/source";
 import { cardMedia } from "@/lib/cardMedia";
-import { ReadingLayout } from "./ReadingKit";
+import { CardPreview, ReadingLayout } from "./ReadingKit";
 import {
   SectionNav,
   DetailIntro,
@@ -21,7 +21,6 @@ import {
   Panel,
   Specs,
   Questions,
-  LearningCTA,
   CardGrid,
   SectionHeading,
 } from "@/components/LibraryKit";
@@ -182,11 +181,7 @@ function Links({ ids }: { ids: string[] }) {
   return items.length ? (
     <section>
       <SectionHeading meta={items.length}>Related projects</SectionHeading>
-      <CardGrid
-        compact
-        items={items}
-        preview={{ count: 6, label: "More projects" }}
-      />
+      <CardPreview items={items} count={6} label="More projects" />
     </section>
   ) : null;
 }
@@ -294,36 +289,7 @@ export function ProductPage({ p }: { p: Product }) {
           {showPhotoCaption(p.slug) && <figcaption>{photoCredit}</figcaption>}
         </figure>
       </div>
-      <SectionNav label="Related resources">
-        {p.slug === "m5stack-stackchan" && (
-          <>
-            <a href="/lessons/stackchan">Edit the face display</a>
-            <a href="/collections/stackchan">
-              M5Stack StackChan projects and firmware
-            </a>
-          </>
-        )}
-        {p.slug === "pollen-robotics-microduck" && (
-          <a href="/lessons/microduck">Program motion</a>
-        )}
-        {p.collection === "microduck" && (
-          <a href="/microduck">Microduck in 3D</a>
-        )}
-        {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
-        {p.drawingUrl &&
-          p.drawingUrl !== p.officialUrl &&
-          p.drawingUrl !== p.docsUrl && <a href={p.drawingUrl}>Dimensions</a>}
-        {p.schematicUrl && p.schematicUrl !== p.docsUrl && (
-          <a href={p.schematicUrl}>Schematic</a>
-        )}
-        {p.memorySource && <a href={p.memorySource}>Memory reference</a>}
-        {p.setupUrl && p.setupUrl !== p.officialUrl && (
-          <a href={p.setupUrl}>Setup reference</a>
-        )}
-        <a href={"/products?compare=" + p.slug}>
-          Compare {p.collection === "microduck" ? "robots" : "board"}
-        </a>
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ["specifications", "Specifications"],
@@ -450,6 +416,36 @@ export function ProductPage({ p }: { p: Product }) {
         />
         <SectionHeading id="questions">Common questions</SectionHeading>
         <Questions items={p.faqs.map((f) => [f.question, f.answer])} />
+        <SectionNav label="Board references">
+          {p.slug === "m5stack-stackchan" && (
+            <>
+              <a href="/lessons/stackchan">Edit the face display</a>
+              <a href="/collections/stackchan">
+                M5Stack StackChan projects and firmware
+              </a>
+            </>
+          )}
+          {p.slug === "pollen-robotics-microduck" && (
+            <a href="/lessons/microduck">Program motion</a>
+          )}
+          {p.collection === "microduck" && (
+            <a href="/microduck">Microduck in 3D</a>
+          )}
+          {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
+          {p.drawingUrl &&
+            p.drawingUrl !== p.officialUrl &&
+            p.drawingUrl !== p.docsUrl && <a href={p.drawingUrl}>Dimensions</a>}
+          {p.schematicUrl && p.schematicUrl !== p.docsUrl && (
+            <a href={p.schematicUrl}>Schematic</a>
+          )}
+          {p.memorySource && <a href={p.memorySource}>Memory reference</a>}
+          {p.setupUrl && p.setupUrl !== p.officialUrl && (
+            <a href={p.setupUrl}>Setup reference</a>
+          )}
+          <a href={"/products?compare=" + p.slug}>
+            Compare {p.collection === "microduck" ? "robots" : "board"}
+          </a>
+        </SectionNav>
       </ReadingLayout>
       <Purchase boards={[p]} />
     </div>
@@ -613,17 +609,25 @@ export function RepoPage({ s }: { s: Repo }) {
               </>
             )}
           </Panel>
-          <LearningCTA title="Build finder" href="/build-finder" art="projects">
-            Explore experiments for the hardware you own.
-          </LearningCTA>
-          <LearningCTA
-            title="Plan a build"
-            href="/build-planner"
-            art="manufacturing"
-          >
-            Choose hardware, list the parts and plan a first test.
-          </LearningCTA>
         </DetailLayout>
+        <CardGrid
+          compact
+          items={[
+            {
+              title: "Build finder",
+              href: "/build-finder",
+              art: "projects",
+              description: "Explore experiments for the hardware you own.",
+            },
+            {
+              title: "Plan a build",
+              href: "/build-planner",
+              art: "manufacturing",
+              description:
+                "Choose hardware, list the parts and plan a first test.",
+            },
+          ]}
+        />
         <Cards
           id="compatible"
           title="Compatible hardware and host workflows"

@@ -22,7 +22,11 @@ export function Featured({
   return (
     <details
       open={!slug}
-      className="study my-8 border-y border-[var(--line)] py-5"
+      className={
+        slug
+          ? "study supplement"
+          : "study my-8 border-y border-[var(--line)] py-5"
+      }
     >
       <summary className="cursor-pointer">
         Featured on ShipAtoms · Get the badge

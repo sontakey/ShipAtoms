@@ -11,6 +11,7 @@ type Content = { children: ReactNode };
 
 export function PageHero({
   image,
+  media,
   detail,
   caption,
   kinetic,
@@ -23,6 +24,7 @@ export function PageHero({
   art: string;
   summary?: ReactNode;
   image?: string;
+  media?: ReactNode;
   detail?: boolean;
   caption?: ReactNode;
   kinetic?: "lattice" | "orbit";
@@ -36,7 +38,8 @@ export function PageHero({
         identity={portrait}
         summary={summary}
         media={
-          image && (
+          media ??
+          (image && (
             <figure
               className="lead-media"
               data-shape={isOwnerLogo(image) ? "logo" : "reference"}
@@ -52,7 +55,7 @@ export function PageHero({
               />
               {caption && <figcaption>{caption}</figcaption>}
             </figure>
-          )
+          ))
         }
       >
         {details}

@@ -49,13 +49,7 @@ export default function Page() {
       <PageHero detail art="featured-software" summary={metadata.description}>
         {title}
       </PageHero>
-      <SectionNav label="Guide sections">
-        <a href="/blueprint">Blueprint</a>
-        <a href="/catalog">Catalog</a>
-        <a href="/mcp">MCP</a>
-        <a href="/build-planner">Build planner</a>
-        <a href="/newsletter">Field Notes</a>
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ["overview", "Overview"],
@@ -127,6 +121,13 @@ export default function Page() {
         </Panel>
         <ShareBar title={title} />
         <Subscribe source="article" topic="comparison" />
+        <SectionNav label="Guide sections">
+          <a href="/blueprint">Blueprint</a>
+          <a href="/catalog">Catalog</a>
+          <a href="/mcp">MCP</a>
+          <a href="/build-planner">Build planner</a>
+          <a href="/newsletter">Field Notes</a>
+        </SectionNav>
       </ReadingLayout>
     </article>
   );

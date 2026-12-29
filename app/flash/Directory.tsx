@@ -108,6 +108,29 @@ export function Directory({ board }: { board?: Board }) {
       title: board.name + " specs",
       art: "devices",
     });
+  const siblings = (
+    <SectionNav label="Firmware resources">
+      {board ? (
+        <a href={"/flash?vendor=" + board.vendor}>
+          All {vendors[board.vendor]}
+        </a>
+      ) : (
+        <a href="#featured-boards">Featured boards</a>
+      )}
+      <a href="/chips">Projects by chip</a>
+      {board ? (
+        guides.some((g) => g.slug === board.slug) && (
+          <a href={"/how-to-flash/" + board.slug}>How to flash {board.name}</a>
+        )
+      ) : (
+        <a href="#board-guides">Per-board guides</a>
+      )}
+      <a href="#guide">Flashing guide</a>
+      {!board && <a href="#boards">All boards</a>}
+      <a href={board ? "/flash#submit" : "#submit"}>Submit firmware</a>
+      <a href="/build-packs">Build packs</a>
+    </SectionNav>
+  );
   return (
     <div className="wrap flash-hub">
       <Schema
@@ -174,29 +197,7 @@ export function Directory({ board }: { board?: Board }) {
         >
           {board ? info.name : "ESP32 Web Flasher and Firmware Hub"}
         </PageHero>
-        <SectionNav label="Firmware resources">
-          {board ? (
-            <a href={"/flash?vendor=" + board.vendor}>
-              All {vendors[board.vendor]}
-            </a>
-          ) : (
-            <a href="#featured-boards">Featured boards</a>
-          )}
-          <a href="/chips">Projects by chip</a>
-          {board ? (
-            guides.some((g) => g.slug === board.slug) && (
-              <a href={"/how-to-flash/" + board.slug}>
-                How to flash {board.name}
-              </a>
-            )
-          ) : (
-            <a href="#board-guides">Per-board guides</a>
-          )}
-          <a href="#guide">Flashing guide</a>
-          {!board && <a href="#boards">All boards</a>}
-          <a href={board ? "/flash#submit" : "#submit"}>Submit firmware</a>
-          <a href="/build-packs">Build packs</a>
-        </SectionNav>
+        {!board && siblings}
       </div>
       <ReadingLayout
         items={
@@ -344,9 +345,13 @@ export function Directory({ board }: { board?: Board }) {
           </section>
         )}
         {!board && <GuideLinks />}
+        {board && siblings}
       </ReadingLayout>
       {board && (
-        <aside className="board-reference" aria-label={board.name + " sourcing"}>
+        <aside
+          className="board-reference"
+          aria-label={board.name + " sourcing"}
+        >
           <Purchase
             flashHub
             boards={[{ ...board, slug: board.product ?? board.slug }]}

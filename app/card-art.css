@@ -249,3 +249,47 @@ main .cards .card .media > img:is([src$="--fluidnc.webp"], [src$="--willow.webp"
   padding: 9%;
   background-color: #f1f6f3;
 }
+
+/* Each preview retains its complete description in the link. */
+main .uGrid .uCard, main .cards .card, main .card .caption {
+  display: flex;
+  flex-direction: column;
+}
+main .card .caption { flex: 1; min-width: 0; }
+main .cards .card .media { flex: none; }
+main .card-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: auto;
+}
+main .reading-body .cards .card .caption .card-footer small.lic,
+main .cards .caption .card-footer small.lic { margin: 0; }
+main .uGrid .uCard > p + span, main .bc-grid .bc-link > p + small { margin-top: auto; }
+main :is(.uGrid .uCard, .bc-grid .bc-link, .cards .caption) > p,
+main .resource-copy > span:not(.media-credit), main .resource-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+main .resource-summary { grid-column: 1 / -1; color: var(--dim); font-size: var(--type-small); }
+main :is(.uCard, .bc-link, .resource-copy, .caption) .card-owner {
+  font-weight: 400;
+  font-size: inherit;
+  color: var(--dim);
+}
+/* Keep repository segments in a single wrapping text flow. */
+main .cards .caption h3 { display: block; }
+main .cards .caption h3 > span:last-child { display: inline-block; margin-inline-start: var(--space-2); }
+main .card .caption .repoLabel { white-space: normal; overflow-wrap: anywhere; }
+main :is(.uGrid .uCard, .bc-grid .bc-link) > .scene {
+  width: auto;
+  height: auto;
+  align-self: stretch;
+  background-color: var(--mist);
+}
+main :is(.uGrid .uCard, .bc-grid .bc-link) .scene-frame:has(img[data-logo])::before { content: none; }
+main .cards .card .media > img[data-logo] { object-fit: contain; }

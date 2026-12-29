@@ -129,16 +129,7 @@ export default async function Guide({ params }: Props) {
       >
         {x.name}
       </PageHero>
-      <SectionNav label="Build resources">
-        {droneLinks.has(x.href) && (
-          <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>
-        )}
-        <a href={x.source}>Official reference</a>
-        <a href={learn}>Beginner path</a>
-        <a href={hub + "?type=" + encodeURIComponent(x.type) + "#directory"}>
-          All {x.type.toLowerCase()} resources
-        </a>
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ["start", "Get started"],
@@ -242,6 +233,16 @@ export default async function Guide({ params }: Props) {
         <div className="wrap">
           <ShareKit slug={slug} />
         </div>
+        <SectionNav label="Build resources">
+          {droneLinks.has(x.href) && (
+            <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>
+          )}
+          <a href={x.source}>Official reference</a>
+          <a href={learn}>Beginner path</a>
+          <a href={hub + "?type=" + encodeURIComponent(x.type) + "#directory"}>
+            All {x.type.toLowerCase()} resources
+          </a>
+        </SectionNav>
       </ReadingLayout>
     </>
   );

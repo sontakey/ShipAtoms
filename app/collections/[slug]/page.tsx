@@ -97,13 +97,14 @@ export default async function Collection({ params }: Props) {
               h.name
             )}
           </PageHero>
-          <CollectionHighlights group={slug} category={slug} />
           <ReadingLayout
+            browse
             items={[
               ["collection-guide", "Guide and filters"],
               ["projects", "Projects"],
             ]}
           >
+            <CollectionHighlights group={slug} category={slug} />
             <div id="collection-guide">
               <AiCategoryCollection
                 current={slug}
@@ -133,6 +134,7 @@ export default async function Collection({ params }: Props) {
             {h.name}
           </PageHero>
           <ReadingLayout
+            browse
             items={[
               ["library", "Browse collection"],
               ["index-by-type", "Index by type"],
@@ -213,8 +215,8 @@ export default async function Collection({ params }: Props) {
         >
           {slug === "stackchan" ? "StackChan projects for M5Stack" : h.name}
         </PageHero>
-        <CollectionHighlights group={slug} category={slug} />
         <ReadingLayout
+          browse
           items={
             slug === "voice-assistants"
               ? [
@@ -237,6 +239,7 @@ export default async function Collection({ params }: Props) {
                   ]
           }
         >
+          <CollectionHighlights group={slug} category={slug} />
           {slug === "voice-assistants" ? (
             <>
               <Voice

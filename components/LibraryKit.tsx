@@ -112,7 +112,11 @@ export function CardTitle({ children }: { children: string }) {
   return children.split(/(?<=[\/_])/).map((part, i) => (
     <Fragment key={i}>
       {i > 0 && <wbr />}
-      {part}
+      {!i && /^[\w.-]+\//.test(children) ? (
+        <span className="card-owner">{part}</span>
+      ) : (
+        part
+      )}
     </Fragment>
   ));
 }
@@ -161,31 +165,12 @@ export function CardGrid({
   items,
   compact = false,
   eagerCount = 0,
-  preview,
 }: {
   items: Destination[];
   compact?: boolean | "summary";
   eagerCount?: number;
-  preview?: { count: number; label: string };
 }) {
   if (!items.length) return null;
-  if (preview && items.length > preview.count) {
-    return (
-      <>
-        <CardGrid
-          compact={compact}
-          items={items.slice(0, preview.count)}
-          eagerCount={eagerCount}
-        />
-        <details className="supplement">
-          <summary>
-            {preview.label} ({items.length - preview.count})
-          </summary>
-          <CardGrid compact={compact} items={items.slice(preview.count)} />
-        </details>
-      </>
-    );
-  }
   return (
     <div className={compact ? "resource-grid compact" : "resource-grid"}>
       {items.map((item, i) => (

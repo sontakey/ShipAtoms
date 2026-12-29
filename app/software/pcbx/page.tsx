@@ -26,12 +26,7 @@ export default function Page() {
       >
         PCBX
       </PageHero>
-      <SectionNav label="PCBX guide">
-        <a href="/pcb-tools">Compare PCB tools</a>
-        <a href="/catalog?topic=pcb">PCB catalog</a>
-        <a href="/catalog?topic=eda">EDA tools</a>
-        <a href="/physical-ai">Physical AI</a>
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ["overview", "Overview"],
@@ -226,6 +221,12 @@ export default function Page() {
           ]}
         />
         <Connections embedded href="/software/pcbx" />
+        <SectionNav label="PCBX guide">
+          <a href="/pcb-tools">Compare PCB tools</a>
+          <a href="/catalog?topic=pcb">PCB catalog</a>
+          <a href="/catalog?topic=eda">EDA tools</a>
+          <a href="/physical-ai">Physical AI</a>
+        </SectionNav>
       </ReadingLayout>
     </article>
   );

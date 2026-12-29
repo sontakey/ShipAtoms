@@ -125,13 +125,7 @@ export default function Learn() {
       >
         {physicalPages[1].name}
       </PageHero>
-      <SectionNav label="Learning path">
-        <a href="/lessons/microduck">Try a virtual step</a>
-        <a href="/directory/board">PCB tools</a>
-        <a href="/directory/body">CAD</a>
-        <a href="/additive-manufacturing">3D printing</a>
-        <a href="/build-packs">All build packs</a>
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ["starters", "First build"],
@@ -198,6 +192,13 @@ export default function Learn() {
             },
           ]}
         />
+        <SectionNav label="Learning path">
+          <a href="/lessons/microduck">Try a virtual step</a>
+          <a href="/directory/board">PCB tools</a>
+          <a href="/directory/body">CAD</a>
+          <a href="/additive-manufacturing">3D printing</a>
+          <a href="/build-packs">All build packs</a>
+        </SectionNav>
       </ReadingLayout>
     </>
   );

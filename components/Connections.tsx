@@ -1,8 +1,11 @@
 import { tinymlLinks } from "@/lib/tinyml-links";
-import { ActionLink, HardwareThumb } from "@/components/ShellKit";
-import { cardMedia } from "@/lib/cardMedia";
+import { CardPreview } from "./ReadingKit";
 import { SectionNav } from "./PageKit";
-import { CardGrid, SectionHeading } from "@/components/LibraryKit";
+import {
+  CardGrid,
+  SectionHeading,
+  type Destination,
+} from "@/components/LibraryKit";
 import { items, labels, related } from "@/lib/unified";
 import { keys, hubs, match, types, type Item } from "@/lib/filters";
 import { platforms } from "@/lib/platforms";
@@ -28,37 +31,86 @@ export function Groups({ rows }: { rows: Item[] }) {
     </>
   );
 }
+const byPath = new Map(items.map((item) => [item.href, item]));
+
 export function Connections({
   href,
   embedded,
+  builds,
+  hardware = [],
+  references = [],
+  children,
 }: {
   href: string;
   embedded?: boolean;
+  builds?: Destination[];
+  hardware?: Destination[];
+  references?: Destination[];
+  children?: React.ReactNode;
 }) {
-  const x = items.find((r) => r.href === href)!;
+  const x = byPath.get(href)!;
   const collections = hubs.filter((h) => match(x, h.filter));
-  const groups = new Map<string, Item[]>();
-  const linked = related(href);
-  const hardware = linked.filter((row) => row.type.includes("hardware"));
-  for (const row of linked) {
-    if (hardware.includes(row)) continue;
-    const device = row.device.find((d) => x.device.includes(d));
-    const chip = row.chip.find((c) => x.chip.includes(c));
-    const collection = collections.find((h) => match(row, h.filter));
-    const heading = device
-      ? "Same device · " + labels.device[device]
-      : chip
-        ? "Same chip · " + labels.chip[chip]
-        : collection
-          ? "Same collection · " + collection.name
-          : "More references";
-    const group = groups.get(heading) ?? [];
-    group.push(row);
-    groups.set(heading, group);
+  // Group order is independent of the order returned by the catalog.
+  const groups = {
+    device: new Map<string, Destination[]>(),
+    chip: new Map<string, Destination[]>(),
+    collection: new Map<string, Destination[]>(),
+    hardware: new Map<string, Destination[]>(),
+    other: new Map<string, Destination[]>(),
+    research: new Map<string, Destination[]>(),
+    reading: new Map<string, Destination[]>(),
+  };
+  const seen = new Set([href]);
+  const add = (
+    kind: keyof typeof groups,
+    heading: string,
+    item: Destination,
+  ) => {
+    if (seen.has(item.href)) return;
+    seen.add(item.href);
+    const group = groups[kind].get(heading) ?? [];
+    group.push(item);
+    groups[kind].set(heading, group);
+  };
+  for (const item of hardware) add("hardware", "Related hardware", item);
+  for (const item of references) {
+    if (item.href.startsWith("/research/"))
+      add("research", "Related research", item);
+    else add("reading", "Related reading", item);
+  }
+  // Keep the source review's reason and ranking when the catalog also links a build.
+  const candidates: Destination[] = [
+    ...(builds ?? []),
+    ...related(href).map((row) => ({
+      href: row.href,
+      title: row.name,
+      image: row.image || undefined,
+      meta: types[row.type[0] as keyof typeof types],
+    })),
+  ];
+  for (const item of candidates) {
+    const row = byPath.get(item.href);
+    const device = row?.device.find((d) => x.device.includes(d));
+    const chip = row?.chip.find((c) => x.chip.includes(c));
+    const collection = row && collections.find((h) => match(row, h.filter));
+    if (row?.type.includes("hardware"))
+      add("hardware", "Related hardware", item);
+    else if (device)
+      add("device", "Same device · " + labels.device[device], item);
+    else if (chip) add("chip", "Same chip · " + labels.chip[chip], item);
+    else if (collection)
+      add("collection", "Same collection · " + collection.name, item);
+    else add("other", "More references", item);
   }
   return (
-    <section className={embedded ? "unified" : "wrap unified"}>
-      <SectionHeading id="explore-catalog">Explore the catalog</SectionHeading>
+    <section
+      className={(embedded ? "" : "wrap ") + "unified connections"}
+      id={builds ? "similar" : undefined}
+    >
+      <SectionHeading id="explore-catalog">
+        {builds ? "Related" : "Explore the catalog"}
+      </SectionHeading>
+      {builds && <h3>Explore the catalog</h3>}
       <SectionNav label="Related collections">
         {tinymlLinks.has(href) && (
           <a href="/collections/tinyml-sensors">
@@ -69,7 +121,7 @@ export function Connections({
           <a href="/physical-ai">Physical AI build guide</a>
         )}
         {x.topic.includes("pcb") && (
-          <ActionLink href="/pcb-tools">PCB viewers and converters</ActionLink>
+          <a href="/pcb-tools">PCB viewers and converters</a>
         )}
         {x.topic.includes("microduck") && (
           <a href="/microduck">Microduck playground</a>
@@ -83,7 +135,6 @@ export function Connections({
           .filter((p) => x.brand.includes(p.slug))
           .map((p) => (
             <a key={p.slug} href={"/platforms/" + p.slug}>
-              <HardwareThumb src={cardMedia("/platforms/" + p.slug)} />
               {p.name} guide
             </a>
           ))}
@@ -95,37 +146,29 @@ export function Connections({
           )),
         )}
       </SectionNav>
-      {hardware.length > 0 && (
-        <>
-          <SectionHeading meta={hardware.length}>
-            Related hardware
-          </SectionHeading>
-          <CardGrid
-            compact
-            items={hardware.map((r) => ({
-              href: r.href,
-              title: r.name,
-              image: r.image || undefined,
-            }))}
-          />
-        </>
+      {Object.values(groups).flatMap((group) =>
+        [...group].map(([title, rows]) => {
+          // Preserve the old ReadingLinks section and heading fragments.
+          const id =
+            group === groups.hardware && hardware.length
+              ? "devices"
+              : group === groups.reading
+                ? "related"
+                : undefined;
+          return (
+            <div key={title} className="connection-group" id={id}>
+              <h3 id={id && id + "-title"}>
+                {title} <small>({rows.length})</small>
+              </h3>
+              <CardPreview compact="summary" items={rows} />
+            </div>
+          );
+        }),
       )}
-      {[...groups].map(([title, rows]) => (
-        <details className="supplement" key={title}>
-          <summary>
-            {title} ({rows.length})
-          </summary>
-          <CardGrid
-            compact
-            items={rows.map((r) => ({
-              href: r.href,
-              title: r.name,
-              image: r.image || undefined,
-              meta: types[r.type[0] as keyof typeof types],
-            }))}
-          />
-        </details>
-      ))}
+      {hardware.length > 0 && (
+        <a href="/software">Browse software and firmware</a>
+      )}
+      {children}
     </section>
   );
 }

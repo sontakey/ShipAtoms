@@ -39,9 +39,7 @@ export default function Page() {
       >
         SolidCraft
       </PageHero>
-      <SectionNav label="SolidCraft guide">
-        <a href="/physical-ai">Physical AI</a>
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ["overview", "Overview"],
@@ -227,6 +225,9 @@ export default function Page() {
           />
         </Panel>
         <Connections embedded href="/software/solidcraft" />
+        <SectionNav label="SolidCraft guide">
+          <a href="/physical-ai">Physical AI</a>
+        </SectionNav>
       </ReadingLayout>
     </article>
   );

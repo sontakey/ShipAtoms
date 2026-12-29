@@ -391,8 +391,8 @@ main .reading-nav > button {
     gap: 5px;
   }
   .tablewrap[data-stack-mobile] .reference-pair {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     align-items: baseline;
     gap: 2px 10px;
   }
@@ -533,23 +533,179 @@ main .reading-body summary:hover { color: var(--green); background: var(--mist);
 main .section-nav.section-nav > button { width: 44px; }
 main .reading-body .project-resources {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  column-gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 304px), 1fr));
+  column-gap: var(--gutter);
 }
 main .project-resources a {
-  display: flex;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: 20px minmax(0,1fr) auto;
+  gap: var(--space-3);
   align-items: center;
-  color: var(--green);
-  border-bottom: var(--hairline);
-  padding-block: var(--space-2);
-  min-height: 48px;
-  line-height: 1.45;
-  font-weight: 500;
+  color: var(--text);
+  border-top: var(--hairline);
+  padding-block: var(--space-3);
+  min-height: 56px;
+  font: 500 var(--type-small)/1.45 var(--sans);
+  text-decoration: none;
 }
-main .project-resources a:hover { text-decoration: underline; }
+main .project-resources a svg { color: var(--green); }
+main .project-resources a small { color: var(--dim); font: 400 var(--type-label)/1.5 var(--mono); }
+main .project-resources a:hover span { text-decoration: underline; color: var(--green); }
 main .reading-body .profileText > details + section { border-top: 0; }
 main .reading-body .section-heading > small { border: 0; padding: 0; }
 main .reading-body > #breakdown { margin-block: var(--space-3) var(--space-6); }
 main .pf-intro:has(.detail-lead) { margin-bottom: 0; }
 main .reading-body .library-panel > h2.section-heading { font-size: clamp(1.375rem, 2vw, 1.75rem); }
+
+/* A reading outline takes the place of a second sidebar. Installation and
+   gallery controls retain their paired layout. */
+main .reading-body .detail-layout:has(> aside > .library-panel) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+main .reading-body .detail-layout > aside > .library-panel {
+  background: var(--mist);
+  padding: var(--space-5);
+  border: var(--hairline);
+  box-shadow: none;
+}
+main .reading-body .detail-layout > aside > .library-panel h2 {
+  font-size: var(--type-subhead);
+  margin-bottom: var(--space-3);
+}
+main .reading-body .detail-layout > aside .spec-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 224px), 1fr));
+  column-gap: var(--space-6);
+  margin-top: var(--space-3);
+}
+main .reading-body .detail-layout > aside .spec-list > div {
+  display: block;
+  padding: var(--space-3) 0;
+}
+main .reading-body .detail-layout > aside .spec-list dt {
+  color: var(--dim);
+  font: 500 var(--type-label)/1.45 var(--mono);
+  margin-bottom: var(--space-1);
+}
+main .reading-body .detail-layout > aside .spec-list dd {
+  font: 500 var(--type-small)/1.5 var(--sans);
+  margin: 0;
+}
+main .reading-body > .section-nav:last-child {
+  border-top: var(--hairline);
+  margin: var(--space-8) 0 0;
+  padding-top: var(--space-3);
+}
+main .reading-body > .section-nav:last-child a {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  padding: var(--space-2);
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--rim);
+  text-underline-offset: 4px;
+}
+
+/* A short horizontal outline keeps the complete collection grid available. */
+@media screen and (min-width: 961px) {
+  main .reading-layout[data-browse] {
+    display: block;
+    padding-top: 0;
+  }
+  main .reading-layout[data-browse] .reading-nav {
+    z-index: 3;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    background: var(--void);
+    padding: var(--space-1) 0;
+    border: 0;
+    border-bottom: var(--hairline);
+    margin-bottom: var(--space-6);
+  }
+  main .reading-layout[data-browse] .reading-label { flex: none; width: auto; }
+  main .reading-layout[data-browse] .reading-nav > div[data-expanded] {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: var(--space-2);
+  }
+  main .reading-layout[data-browse] .reading-nav a { flex: none; white-space: nowrap; }
+  main .reading-layout[data-browse] .reading-nav a[aria-current] { box-shadow: inset 0 -2px var(--green); }
+  main .reading-layout[data-browse] .reading-body [id] { scroll-margin-top: 80px; }
+  main .docs .reading-layout { grid-template-columns: minmax(0, 1fr) 208px; gap: var(--space-8); }
+  main .docs .rail { margin-top: 0; }
+  main .docs .rail a { min-height: 44px; align-content: center; }
+}
+@media screen and (min-width: 1061px) and (max-width: 1220px) {
+  main .docs { grid-template-columns: 168px minmax(0,1fr); gap: var(--space-6); }
+}
+
+main .connections .section-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  font: 500 var(--type-small)/1.4 var(--sans);
+  color: var(--green);
+  text-decoration: none;
+}
+main .connections .connection-group { margin-top: var(--space-6); }
+main .reading-body .topicList h3,
+main .reading-body .board-choice h3,
+main .connections h3,
+main .reading-body .connections section > h2 {
+  font: 600 var(--type-subhead)/1.3 var(--sans);
+  letter-spacing: -.025em;
+  margin-block: 0 var(--space-3);
+}
+main .connections h3 small { margin-inline-start: var(--space-1); font: 400 var(--type-caption)/1.4 var(--mono); color: var(--dim); }
+main .connections .resource-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+main .connections .resource-link { text-decoration: none; }
+main .reading-body .connections .compact .resource-link {
+  grid-template-columns: 88px minmax(0, 1fr) 16px;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+main .reading-body .connections .compact .resource-link > :is(.scene, img.resource-photo) {
+  width: 88px;
+  height: 80px;
+  border-radius: var(--radius-small);
+}
+main .connections .resource-link:hover strong { color: var(--green); }
+main .connections .connection-group .supplement { margin-top: var(--space-3); }
+main .connections > section { margin-block: var(--space-6); }
+main #record .project-credit {
+  background: var(--panel);
+  padding: var(--space-5) var(--gutter);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+}
+.credit-owner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.credit-owner .portrait { width: 48px; height: 48px; flex: none; }
+.credit-owner a { color: var(--text); font-weight: 600; }
+.credit-owner small { display: block; color: var(--dim); font: 400 var(--type-caption)/1.5 var(--mono); }
+main .project-credit > p {
+  font-size: var(--type-small);
+  line-height: 1.55;
+  color: var(--dim);
+  margin-top: var(--space-3);
+}
+main .project-credit .actions { gap: 0 var(--space-5); margin-block: var(--space-3); }
+main .project-credit .actions a { font: 500 var(--type-small)/1.4 var(--sans); }
+main .project-credit .share-kit,
+main .project-credit .share-kit > details {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+main .project-credit .share-kit > details { border-top: var(--hairline); }
+main .project-credit .share-kit > details[open] { padding-bottom: var(--space-4); }
+main .project-credit .share-kit > details:last-child:not([open]) { margin-bottom: -12px; }

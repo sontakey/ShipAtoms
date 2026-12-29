@@ -22,15 +22,18 @@ export default function Lesson({
   children?: React.ReactNode;
 }) {
   const path = robot ? "/lessons/" + robot : "/lessons";
+  const siblings = (
+    <SectionNav label="Hardware lessons">
+      {robot && <a href="/lessons">All lessons</a>}
+      {robot !== "microduck" && <a href="/lessons/microduck">Microduck</a>}
+      {robot !== "stackchan" && <a href="/lessons/stackchan">StackChan</a>}
+      {robot && <a href={"/products/" + robots[robot]}>Hardware guide</a>}
+      <a href="/showcase">Hardware studio</a>
+    </SectionNav>
+  );
   return (
     <CollectionPage path={path}>
-      <SectionNav label="Hardware lessons">
-        {robot && <a href="/lessons">All lessons</a>}
-        {robot !== "microduck" && <a href="/lessons/microduck">Microduck</a>}
-        {robot !== "stackchan" && <a href="/lessons/stackchan">StackChan</a>}
-        {robot && <a href={"/products/" + robots[robot]}>Hardware guide</a>}
-        <a href="/showcase">Hardware studio</a>
-      </SectionNav>
+      {!robot && siblings}
       <Schema path={path} />
       <ReadingLayout
         items={
@@ -75,6 +78,7 @@ export default function Lesson({
           />
         )}
         {robot && <CollectionHighlights group="" category={robot} />}
+        {robot && siblings}
       </ReadingLayout>
       {robot && (
         <Purchase boards={products.filter((p) => p.slug === robots[robot])} />

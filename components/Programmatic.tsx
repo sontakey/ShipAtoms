@@ -1,4 +1,5 @@
-import { ReadingLayout } from "./ReadingKit";
+import { CardPreview, ReadingLayout } from "./ReadingKit";
+import { thumbnailProps } from "@/lib/thumbnails";
 import { index } from "@/lib";
 import {
   boards,
@@ -46,16 +47,16 @@ export function ComparisonLinks() {
 export function GuideLinks() {
   return (
     <section id="board-guides">
-      <Heading>Per-board flashing guides</Heading>
+      <Heading>Choose your board</Heading>
       <CardGrid compact items={destinations(guides)} />
     </section>
   );
 }
 function BoardLinks({ list }: { list: Board[] }) {
   return (
-    <CardGrid
-      compact
-      preview={{ count: 6, label: "More firmware and guides" }}
+    <CardPreview
+      count={6}
+      label="More firmware and guides"
       items={list.flatMap((b) => [
         {
           href: "/flash/" + b.slug,
@@ -240,11 +241,48 @@ export function ProgramPage({ path }: { path: string }) {
       : []),
     ...(b ? [["targets", "Related boards"]] : []),
   ];
+  const siblings = (
+    <SectionNav label="Build resources">
+      <a href="/flash">Flash firmware</a>
+      <a href="/how-to-flash">Board guides</a>
+      <a href="/chips">Projects by chip</a>
+      <a href="/compare#board-pairs">Compare boards</a>
+      <a href="/platforms">Platforms</a>
+      <a href="/directory">Directory</a>
+    </SectionNav>
+  );
   return (
     <div className="wrap blockpad program">
       <Intro
         path={path}
         detail={!!sections.length}
+        media={
+          pair && (
+            <div className="lead-media compare-media">
+              {[pair.a, pair.b].map((board) => (
+                <a
+                  key={board.slug}
+                  href={board.source}
+                  title={"Official hardware reference · " + board.name}
+                >
+                  <img
+                    src={board.image}
+                    alt=""
+                    width="260"
+                    height="200"
+                    {...thumbnailProps(
+                      board.image,
+                      "(max-width: 760px) 40vw, 230px",
+                    )}
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                  <span>{board.name}</span>
+                </a>
+              ))}
+            </div>
+          )
+        }
         image={b?.image ?? example?.image}
         caption={
           b ? (
@@ -279,14 +317,7 @@ export function ProgramPage({ path }: { path: string }) {
           )
         }
       />
-      <SectionNav label="Build resources">
-        <a href="/flash">Flash firmware</a>
-        <a href="/how-to-flash">Board guides</a>
-        <a href="/chips">Projects by chip</a>
-        <a href="/compare#board-pairs">Compare boards</a>
-        <a href="/platforms">Platforms</a>
-        <a href="/directory">Directory</a>
-      </SectionNav>
+      {!sections.length && siblings}
       <Schema path={path} objects={objects} />
       <ReadingLayout items={sections}>
         {path === "/newsletter/pack" && <Pack />}
@@ -332,11 +363,12 @@ export function ProgramPage({ path }: { path: string }) {
           <>
             <Heading id="choice">When to pick each board</Heading>
             {[pair.a, pair.b].map((x) => (
-              <Panel key={x.slug} title={"When to choose " + x.name}>
+              <section className="board-choice" key={x.slug}>
+                <h3>{x.name}</h3>
                 <p>
                   {x.spec.summary} {x.spec.knownGotchas}
                 </p>
-              </Panel>
+              </section>
             ))}
             <Heading>Hardware side by side</Heading>
             {matrix(
@@ -433,6 +465,7 @@ export function ProgramPage({ path }: { path: string }) {
             )}
           />
         )}
+        {sections.length > 0 && siblings}
       </ReadingLayout>
     </div>
   );

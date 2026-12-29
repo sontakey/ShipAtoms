@@ -54,11 +54,7 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
       >
         {t.name}
       </PageHero>
-      <SectionNav label="Tool guide">
-        <a href="/pcb-tools">All PCB tools</a>
-        <a href="/pcb-tools#checks">Conversion guide</a>
-        {t.delivery.includes("MCP") && <a href="/mcp">MCP guide</a>}
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ["review", "Get started"],
@@ -160,6 +156,11 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
             />
           </>
         )}
+        <SectionNav label="Tool guide">
+          <a href="/pcb-tools">All PCB tools</a>
+          <a href="/pcb-tools#checks">Conversion guide</a>
+          {t.delivery.includes("MCP") && <a href="/mcp">MCP guide</a>}
+        </SectionNav>
       </ReadingLayout>
     </article>
   );

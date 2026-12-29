@@ -194,32 +194,20 @@
     padding-top: 20px;
   }
 }
-.topicList {
-  margin-top: 26px;
-  max-width: 860px;
-}
-.topicList h3 {
-  font-size: 21px;
-  margin-bottom: 12px;
-}
-.topicList > div {
+.topicList { margin-top: var(--space-6); max-width: var(--measure); }
+.topicList dl { margin-top: var(--space-3); }
+.topicList dl > div {
   display: grid;
-  grid-template-columns: 160px 1fr;
-  border-top: 1px solid var(--line);
-  padding: 10px 0;
-  gap: 6px;
+  grid-template-columns: minmax(88px, 30%) minmax(0, 1fr);
+  border-top: var(--hairline);
+  padding-block: var(--space-3);
+  gap: var(--space-3);
+  align-items: baseline;
 }
-.topicList b {
-  font: 500 13px/1.7 var(--mono);
-  color: var(--green);
-}
+.topicList dt { font: 500 var(--type-small)/1.45 var(--sans); color: var(--dim); }
+.topicList dd { font: 500 var(--type-small)/1.45 var(--sans); margin: 0; }
 .entry {
   overflow-wrap: anywhere;
-}
-@media (max-width: 600px) {
-  .topicList > div {
-    grid-template-columns: 1fr;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas * {

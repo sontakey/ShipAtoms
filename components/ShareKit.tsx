@@ -18,9 +18,9 @@ export function ShareKit({ slug }: { slug: string }) {
   const topic = [p.board, p.category].filter(Boolean).join(" / ");
   const title = p.name + " (" + topic + ")";
   return (
-    <div className="study my-8 min-w-0">
+    <div className="study share-kit my-8 min-w-0">
       <Featured slug={slug} name={p.name} url={url} />
-      <details className="border-b border-[var(--line)] pb-5">
+      <details className="supplement">
         <summary className="cursor-pointer">Share kit for {p.name}</summary>
         {firmware ? (
           <FlashButton path={appPath(firmware)} name={firmware.name} />

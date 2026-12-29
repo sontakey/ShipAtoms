@@ -7,19 +7,48 @@ export function ReadingLayout({
   items,
   children,
   journal,
+  browse,
 }: {
   items: string[][];
   children: ReactNode;
   journal?: boolean;
+  browse?: boolean;
 }) {
   if (!items.length) return <>{children}</>;
   return (
-    <div className="reading-layout">
+    <div className="reading-layout" data-browse={browse || undefined}>
       <ReadingNav items={items} />
       <div className={journal ? "reading-body journal-copy" : "reading-body"}>
         {children}
       </div>
     </div>
+  );
+}
+
+// Only long-form pages need the disclosure. Keep it out of interactive grids.
+export function CardPreview({
+  items,
+  count = 4,
+  label = "Show more",
+  compact = true,
+}: {
+  items: Destination[];
+  count?: number;
+  label?: string;
+  compact?: boolean | "summary";
+}) {
+  return (
+    <>
+      <CardGrid compact={compact} items={items.slice(0, count)} />
+      {items.length > count && (
+        <details className="supplement">
+          <summary>
+            {label} ({items.length - count})
+          </summary>
+          <CardGrid compact={compact} items={items.slice(count)} />
+        </details>
+      )}
+    </>
   );
 }
 

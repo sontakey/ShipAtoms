@@ -3,62 +3,23 @@ import { ReadingLayout, ReadingLinks } from "./ReadingKit";
 import { guidesFor } from "@/lib/reading";
 import { SectionNav } from "@/components/PageKit";
 import { BuildLogs } from "./BuildLogs";
-import { SectionHeading, CardGrid, Questions } from "@/components/LibraryKit";
+import { DailyLinks } from "./DailyTeaser";
+import { Connections } from "./Connections";
+import { ShareKit } from "./ShareKit";
+import { Avatar } from "./Avatar";
+import {
+  SectionHeading,
+  Questions,
+  type Destination,
+} from "@/components/LibraryKit";
 import { sdkByProject, software, products, productPath } from "@/lib/bench";
 import { Icon } from "./Icon";
 import { profiles } from "@/lib/profiles";
 import { RichProfile } from "./RichProfile";
 import { projects } from "@/lib/catalog";
-import { sources, neighbors } from "@/lib/source";
+import { sources, neighbors, owner, accountsBySlug } from "@/lib/source";
 import { index } from "@/lib";
 type Project = (typeof projects)[number];
-export function Connections({
-  p,
-  other = false,
-}: {
-  p: Project;
-  other?: boolean;
-}) {
-  const links = neighbors(p, other);
-  return (
-    <section id="similar">
-      <SectionHeading>
-        {other ? "Connected through " + p.name : "Related builds"}
-      </SectionHeading>
-      <CardGrid
-        compact="summary"
-        items={links.map(({ q, why }) => ({
-          href: "/projects/" + q.slug,
-          title: q.repo,
-          description: q.summary,
-          meta: why,
-        }))}
-      />
-    </section>
-  );
-}
-const field: Record<string, string> = {
-  "ai-agents-voice":
-    "integrating an assistant or local processing into a device",
-  "eink-displays-smarthome": "building a connected display or home control",
-  "wearables-health": "prototyping a wearable or sensor interface",
-  "wireless-mesh-rf-security": "testing radio links on equipment you control",
-  "retro-gaming-keyboards": "building game systems or custom input devices",
-  "robotics-cameras-audio":
-    "connecting embedded controls to motion, cameras or sound",
-  "energy-automotive-industrial":
-    "working with embedded instrumentation and control",
-  "creative-viral": "adapting a single-purpose electronics build",
-  "PCB design": "designing or reviewing printed circuit boards",
-  "Mechanical CAD": "modeling parts and checking how they fit",
-  "Parts & fabrication":
-    "matching components or design files to a fabrication process",
-  "Firmware & robotics": "connecting software to physical hardware",
-  "Printers & firmware": "configuring printer hardware and motion control",
-  "Parametric CAD": "adapting a model to a new set of dimensions",
-  "Slicers & toolpaths": "turning a model into printer moves",
-  "Hybrid hardware": "fitting printed parts around hardware",
-};
 function firstCheck(p: Project) {
   const s = sources[p.slug],
     f = s.files,
@@ -180,17 +141,15 @@ export function Build({
   children,
   compatible,
   resources,
-  credits,
   introduction,
-  related,
+  references,
 }: {
   p: Project;
   compatible: typeof products;
   children: React.ReactNode;
   resources: React.ReactNode;
-  credits: React.ReactNode;
   introduction: React.ReactNode;
-  related: React.ReactNode;
+  references: Destination[];
 }) {
   const repo = software.find((item) => item.projectSlug === p.slug);
   const boards = products.filter((board) =>
@@ -209,7 +168,8 @@ export function Build({
         );
   const files = Object.entries(f).filter(([k]) => k !== "License");
   const refs = guides(p);
-  const workflow = field[p.category_slug] || field[p.category];
+  const account = accountsBySlug.get(owner(p));
+  const overview = n?.[0] || firstCheck(p);
   const entry = [
     f["Setup guide"],
     f.PlatformIO,
@@ -240,7 +200,7 @@ export function Build({
           ? ["troubleshooting", "Troubleshooting"]
           : ["build-pack", "Build pack"],
         ["files", "Resources"],
-        ["similar", "Related builds"],
+        ["similar", "Related"],
         ["record", "Credits & license"],
       ]}
     >
@@ -248,22 +208,19 @@ export function Build({
         <RichProfile profile={profile} slug={p.slug} />
       ) : (
         <section id="bench">
-          <SectionHeading>Working with {p.name}</SectionHeading>
-          <p>
-            {workflow
-              ? "For builders " + workflow + ". "
-              : "For builders exploring " + p.category.toLowerCase() + ". "}
-            {n?.[0] || firstCheck(p)}
-          </p>
+          <SectionHeading>Overview</SectionHeading>
+          {overview && <p>{overview}</p>}
           {Object.keys(s.features).length > 0 && (
             <div className="topicList">
               <h3>Features discussed in the README</h3>
-              {Object.entries(s.features).map(([label, values]) => (
-                <div key={label}>
-                  <b>{label}</b>
-                  <span>{values.join(" · ")}</span>
-                </div>
-              ))}
+              <dl>
+                {Object.entries(s.features).map(([label, values]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{values.join(" · ")}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           )}
           <div className="bench">
@@ -439,61 +396,84 @@ export function Build({
           meta: h.split("/")[1],
         }))}
       />
-      {compatible.length > 0 && (
-        <>
-          <ReadingLinks
-            id="devices"
-            title="Hardware for this repository"
-            compact
-            items={compatible.map((b) => ({
-              href: productPath(b),
-              title: b.brand + " " + b.name,
-              meta: "Compatible hardware",
-            }))}
-          />
-          <a href="/software">Browse software and firmware</a>
-        </>
-      )}
-      <Connections p={p} />
-      {related}
+      <Connections
+        embedded
+        href={"/projects/" + p.slug}
+        references={references}
+        builds={neighbors(p).map(({ q, why }) => ({
+          href: "/projects/" + q.slug,
+          title: q.repo,
+          description: q.summary,
+          meta: why,
+        }))}
+        hardware={compatible.map((b) => ({
+          href: productPath(b),
+          title: b.brand + " " + b.name,
+          meta: "Compatible hardware",
+        }))}
+      >
+        <DailyLinks path={"/projects/" + p.slug} />
+      </Connections>
       <section id="record">
         <SectionHeading>Credits &amp; license</SectionHeading>
-        {credits}
-        <p>
-          {s.archived ? "GitHub marks this repository as archived. " : ""}
-          {s.limited && s.limited + ". Setup details may be incomplete. "}
-          {s.licenseReview
-            ? s.licenseReview.note
-            : s.license && s.license !== "NOASSERTION"
-              ? "The repository lists " +
-                s.license +
-                ". Check the terms for hardware and software separately."
-              : "No standard license identified by GitHub. Confirm permission before redistributing files."}
-        </p>
-        <div className="actions">
-          {Object.entries(s.licenseReview?.references || {}).map(
-            ([name, path]) => (
-              <a href={url(path)} key={path}>
+        <div className="project-credit">
+          {account && (
+            <div className="credit-owner">
+              <Avatar name={account.name} url={account.avatar_url} lazy />
+              <div>
+                <a href={account.href}>
+                  {account.name} · @{account.login}
+                </a>
+                <small>
+                  {p.groups.includes("Additive") ? p.category : account.field}
+                </small>
+              </div>
+            </div>
+          )}
+          {account?.bio && <p>{account.bio}</p>}
+          <p>
+            {s.archived ? "GitHub marks this repository as archived. " : ""}
+            {s.limited && s.limited + ". Setup details may be incomplete. "}
+            {s.licenseReview
+              ? s.licenseReview.note
+              : s.license && s.license !== "NOASSERTION"
+                ? "The repository lists " +
+                  s.license +
+                  ". Check the terms for hardware and software separately."
+                : "No standard license identified by GitHub. Confirm permission before redistributing files."}
+          </p>
+          <div className="actions">
+            {account && (
+              <>
+                <a href={account.href}>
+                  <Icon kind="author" /> Author profile
+                </a>
+                <a href={account.html_url}>
+                  <Icon kind="github" /> GitHub
+                </a>
+              </>
+            )}
+            {Object.entries(s.licenseReview?.references || {}).map(
+              ([name, path]) => (
+                <a href={url(path)} key={path}>
+                  <Icon kind="license" />
+                  {name}
+                </a>
+              ),
+            )}
+            {f.License && (
+              <a href={url(f.License)}>
                 <Icon kind="license" />
-                {name}
+                Read license
               </a>
-            ),
-          )}
-          {f.License && (
-            <a href={url(f.License)}>
-              <Icon kind="license" />
-              Read license
+            )}
+            <a href="/authors">
+              <Icon kind="map" />
+              Author Map
             </a>
-          )}
-          <a href="/authors">
-            <Icon kind="map" />
-            Author Map
-          </a>
+          </div>
+          <ShareKit slug={p.slug} />
         </div>
-        <small>
-          {p.stars.toLocaleString("en-US")} stars · Catalog push date {p.pushed}{" "}
-          · {p.groups.join(" / ")}
-        </small>
       </section>
     </ReadingLayout>
   );

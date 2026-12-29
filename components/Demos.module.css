@@ -282,3 +282,37 @@
     justify-self: end;
   }
 }
+
+/* Keep single demos at their native aspect ratio, including phone video. */
+@container (max-width: 539px) {
+  .strip:not(.home) .grid > .card:only-child[data-orientation="portrait"] .media {
+    width: auto;
+    height: 272px;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+@container (min-width: 540px) {
+  .strip:not(.home) .grid > .card:only-child {
+    display: grid;
+    grid-template-columns: min(36%, 380px) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .strip:not(.home) .grid > .card:only-child[data-orientation="portrait"] {
+    grid-template-columns: min(26%, 144px) minmax(0, 1fr);
+  }
+  .strip:not(.home) .grid > .card:only-child .media {
+    grid-row: span 2;
+    align-self: center;
+  }
+  .strip:not(.home) .grid > .card:only-child .copy {
+    align-self: center;
+    padding: var(--space-5) var(--space-6);
+  }
+  .strip:not(.home) .grid > .card:only-child .credit {
+    align-self: end;
+    padding: var(--space-3) var(--space-6);
+  }
+}
+.strip:not(.home) .grid:has(> .card:nth-child(2)) { align-items: flex-start; }
+.strip:not(.home) .card .resources a { min-height: 44px; align-items: center; }

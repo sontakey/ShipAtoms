@@ -57,19 +57,8 @@ export function Cards({
                 </small>
                 {c.stars !== undefined && (
                   <small>
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      fill="none"
-                      aria-label="Stars"
-                      role="img"
-                    >
-                      <path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.4-6 3.4 1-7-5-5 7-1Z" />
-                    </svg>{" "}
-                    {c.stars.toLocaleString("en-US")}
+                    {c.stars.toLocaleString("en-US")}{" "}
+                    {c.stars === 1 ? "star" : "stars"}
                   </small>
                 )}
               </div>
@@ -81,8 +70,10 @@ export function Cards({
                 </span>
               </h3>
               <p>{c.summary}</p>
-              <FreshnessBadge href={c.href} />
-              {c.license && <small className="lic">{c.license}</small>}
+              <div className="card-footer">
+                <FreshnessBadge href={c.href} />
+                {c.license && <small className="lic">{c.license}</small>}
+              </div>
             </div>
           </a>
         );

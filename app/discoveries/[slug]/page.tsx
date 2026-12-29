@@ -106,20 +106,7 @@ export default async function Guide({ params }: Props) {
           <ActionLink href="#start">First experiment</ActionLink>
         </div>
       </DetailIntro>
-      <SectionNav label="Project resources">
-        {droneLinks.has(href) && (
-          <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>
-        )}
-        {tinymlLinks.has(href) && (
-          <a href="/collections/tinyml-sensors">
-            TinyML for Audio &amp; Sensors
-          </a>
-        )}
-        {entry && <a href="/physical-ai">Physical AI</a>}
-        <a href={"/catalog?topic=" + token(g.topics[0])}>
-          Explore {g.topics[0]}
-        </a>
-      </SectionNav>
+
       <ReadingLayout
         items={[
           ...(entry && lesson ? [["physical", "Robot build notes"]] : []),
@@ -196,6 +183,20 @@ export default async function Guide({ params }: Props) {
             description: p.summary!,
           }))}
         />
+        <SectionNav label="Project resources">
+          {droneLinks.has(href) && (
+            <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>
+          )}
+          {tinymlLinks.has(href) && (
+            <a href="/collections/tinyml-sensors">
+              TinyML for Audio &amp; Sensors
+            </a>
+          )}
+          {entry && <a href="/physical-ai">Physical AI</a>}
+          <a href={"/catalog?topic=" + token(g.topics[0])}>
+            Explore {g.topics[0]}
+          </a>
+        </SectionNav>
       </ReadingLayout>
     </article>
   );
