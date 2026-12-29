@@ -52,7 +52,7 @@ main .main-view .stage {
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
-main .viewer canvas {
+main .viewer :is(canvas, video) {
   position: absolute;
   inset: 0;
   display: block;
@@ -951,15 +951,31 @@ main .main-view.viewer:before,
     transform: translate(-50%, -41.712%);
   }
 }
-.main-view canvas,
+.main-view :is(canvas, video),
 .main-view[data-ready="true"] .buildFallback {
   opacity: 0;
 }
-.main-view[data-ready="true"] canvas {
+.main-view[data-ready="true"] :is(canvas, video) {
   opacity: 1;
 }
+/* Pre-rendered hero loop: cropped from the square hero-bits.webp framing
+   (crop 964x912 at 68,106 of 1100), placed exactly like the fallback image. */
+.main-view video.heroLoop {
+  --sq: min(100cqw, 111cqh);
+  left: calc(50% - var(--sq) * 0.438182);
+  top: calc(50% - var(--sq) * 0.403636);
+  width: calc(var(--sq) * 0.876364);
+  height: calc(var(--sq) * 0.829091);
+  pointer-events: none;
+}
+@container (width < 770px) {
+  .main-view video.heroLoop {
+    --sq: min(100cqw, 94.872cqh);
+    top: calc(50% - var(--sq) * 0.320756);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .main-view[data-ready="true"] :is(canvas, .buildFallback) {
+  .main-view[data-ready="true"] :is(canvas, video, .buildFallback) {
     transition: opacity 140ms ease-out;
   }
 }

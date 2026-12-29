@@ -45,7 +45,7 @@ function walk(dir, built = false) {
       if (file.endsWith(".html")) scan(file, "html");
       if (file.endsWith(".body")) scan(file, "exports");
     } else if (
-      !/\.(glb|png|webp|avif|jpe?g|woff2?|ttf|tsbuildinfo|ico|pyc)$/.test(file) &&
+      !/\.(glb|png|webp|avif|jpe?g|woff2?|ttf|tsbuildinfo|ico|pyc|webm|mp4)$/.test(file) &&
       // Packed CAD triangles contain arbitrary bytes, not UTF-8 text.
       !/^public\/models\/bricks\/[a-z0-9-]+\.bin$/.test(file) &&
       !entry.name.startsWith(".env")
