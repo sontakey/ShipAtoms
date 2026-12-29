@@ -34,6 +34,7 @@ const groups = [
       ["Build logs", "/build-logs"],
       ["AI hardware trends", "/trends"],
       ["Weekly Top 10", "/top"],
+      ["Monthly picks", "/picks"],
       ["Hardware news", "/news"],
       ["Daily five", "/trends/daily"],
       ["ShipAtoms MCP", "/mcp"],

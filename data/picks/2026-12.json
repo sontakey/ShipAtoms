@@ -1,0 +1,63 @@
+{
+  "month": "2026-12",
+  "title": "Worth building this month",
+  "byline": "ShipAtoms",
+  "items": [
+    {
+      "slug": "apirrone--open_duck_mini",
+      "name": "Open Duck Mini",
+      "lesson": "Building this open-hardware biped shows how printed parts, servos and a learned walking policy have to be designed together before a small robot can stay upright.",
+      "category": "Robotics",
+      "image": "/card-media/apirrone--open_duck_mini.webp",
+      "imageSource": "https://github.com/user-attachments/assets/2a407765-70ad-48dd-8a5d-488f82503716"
+    },
+    {
+      "slug": "atopile--atopile",
+      "name": "atopile",
+      "lesson": "Describing a circuit in code teaches you to split a board into reusable modules and let the toolchain check connections before you lay anything out.",
+      "category": "PCB design",
+      "image": "/card-media/atopile--atopile.webp",
+      "imageSource": "https://raw.githubusercontent.com/atopile/atopile/619eda7f777558a3e500dbad9cc2941712881495/assets/tool.jpeg"
+    },
+    {
+      "slug": "pollen-robotics--reachy_mini",
+      "name": "Reachy Mini",
+      "lesson": "Programming this desktop companion through its SDK is a friendly way to learn how head motion, antennas and sound combine into an expressive robot.",
+      "category": "Robotics",
+      "image": "/projects/pollen-robotics--reachy_mini.webp",
+      "imageSource": "https://media.githubusercontent.com/media/pollen-robotics/reachy_mini/7cfc062fe8ef58bdeeaa38fc4e0c65bbbce27c57/docs/assets/reachy_mini_components.png"
+    },
+    {
+      "slug": "imike78--nest-mini-drop-in-pcb",
+      "name": "Nest Mini Drop-in PCB",
+      "lesson": "This replacement board for the Google Nest Mini v2 shows how a custom ESP32 design has to fit an existing enclosure and reuse its speaker and controls.",
+      "category": "E-Ink, Displays, Desk Gadgets & Smart Home",
+      "image": "/card-media/imike78--nest-mini-drop-in-pcb.webp",
+      "imageSource": "https://raw.githubusercontent.com/iMike78/nest-mini-drop-in-pcb/main/pics/v3_prototype_front..webp"
+    },
+    {
+      "slug": "geigeigeist--totem",
+      "name": "TOTEM",
+      "lesson": "This 38-key split keyboard is a hands-on lesson in open PCB design, from choosing a wired or wireless XIAO controller to assembling both halves.",
+      "category": "Seeed Studio",
+      "image": "/card-media/geigeigeist--totem.webp",
+      "imageSource": "https://raw.githubusercontent.com/GEIGEIGEIST/TOTEM/HEAD/docs/images/TOTEM_black_perspective.jpg"
+    },
+    {
+      "slug": "mendhak--waveshare-epaper-display",
+      "name": "Waveshare E-Paper Display",
+      "lesson": "A Raspberry Pi calendar and weather dashboard teaches how to pull live data, lay it out for a slow-refreshing e-paper screen and run it unattended.",
+      "category": "Waveshare",
+      "image": "/card-media/mendhak--waveshare-epaper-display.webp",
+      "imageSource": "https://raw.githubusercontent.com/mendhak/waveshare-epaper-display/HEAD/screenshots/display.png"
+    },
+    {
+      "slug": "thespaghettidetective--obico-server",
+      "name": "Obico Server",
+      "lesson": "Self-hosting Obico shows how a camera and a failure-detection model can watch a 3D print and flag a failed job while you are away.",
+      "category": "Slicers & toolpaths",
+      "image": "/projects/thespaghettidetective--obico-server.webp",
+      "imageSource": "https://repository-images.githubusercontent.com/163857886/12705feb-5b62-43c1-911f-b25aa10cc35e"
+    }
+  ]
+}

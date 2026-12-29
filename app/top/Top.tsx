@@ -1,3 +1,4 @@
+import { Picks } from "../picks/Picks";
 import { notFound } from "next/navigation";
 import { base } from "@/lib";
 import { edition } from "@/lib/top";
@@ -19,6 +20,7 @@ export async function Top({ week }: { week?: string }) {
       <SectionNav label="Weekly projects">
         {week && <a href="/top">Latest Top 10</a>}
         <a href="#ranking">Projects</a>
+        {!week && <a href="/picks">Monthly picks</a>}
         <a href="#score">Scoring</a>
         <a href="#archive">Archive</a>
         <a href="/trends">All trends</a>
@@ -69,6 +71,10 @@ export async function Top({ week }: { week?: string }) {
           );
         })}
       </ol>
+      {!week && <section>
+        <SectionHeading id="editorial" action={<a href="/picks">All monthly picks</a>}>Worth building this month</SectionHeading>
+        <Picks preview />
+      </section>}
       <Panel id="score" title="How the score works">
         <p>
           Signals through {readableDay(list.day)}. We rank active, recent and

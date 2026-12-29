@@ -159,6 +159,12 @@ const contentPages = [
  ...physicalPages,
  ...discoveryPages,
  ...logPages,
+  {
+    name: "Worth building this month",
+    href: "/picks",
+    summary: "Seven projects hand-picked by ShipAtoms for December 2026. Explore what each build teaches, from robot motion to circuit design, independently of the scored Weekly Top 10.",
+    section: "hacker-tools",
+  },
   ...["",...months].map(month=>({
     name:month?"Hardware news · "+monthLabel(month):"AI hardware news",
     href:month?"/news/"+month:"/news",
