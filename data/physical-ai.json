@@ -2358,5 +2358,65 @@
     "summary": "Read a switch from a supported Jetson header. Check the board numbering mode and input voltage first.",
     "exercise": "Log button transitions and look for duplicate events before attaching any output.",
     "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
+  },
+  {
+    "name": "InfraBot",
+    "slug": "infrabot",
+    "type": "Arm",
+    "difficulty": "Advanced",
+    "hardware": [
+      "STM32H743",
+      "Damiao",
+      "CAN FD"
+    ],
+    "source": "https://github.com/YaolinDong/infrabot",
+    "href": "/discoveries/yaolindong--infrabot",
+    "license": "Apache-2.0 main repository. Separate mechanical designs use CERN-OHL-S-2.0 and the carrier uses CERN-OHL-P-2.0.",
+    "openness": [
+      "Open software",
+      "Open hardware"
+    ],
+    "summary": "Study how an arm controller handles gravity and contact while a host plans motion.",
+    "exercise": "Use the offline SDK example to inspect joint order without connecting an arm.",
+    "check": "Distinguish a powered hold from a hardware emergency stop before planning any powered test."
+  },
+  {
+    "name": "SO-ARM1016",
+    "slug": "so-arm1016",
+    "type": "Arm",
+    "difficulty": "Intermediate",
+    "hardware": [
+      "SO-101",
+      "Servo arm",
+      "3D printer"
+    ],
+    "source": "https://github.com/agafua/SO-ARM1016",
+    "href": "/physical-ai/so-arm1016",
+    "license": "Apache-2.0",
+    "openness": [
+      "Open hardware"
+    ],
+    "summary": "A wrist yaw joint lets the SO-101 change gripper orientation with six arm axes. Compare the added link with the original wrist.",
+    "exercise": "In simulation, hold the other joints fixed and rotate only wrist yaw. Plot the path of one fingertip.",
+    "check": "Verify the rotation axis and check for collisions at both limits before printing parts."
+  },
+  {
+    "name": "umi-101",
+    "slug": "umi-101",
+    "type": "Dataset tools",
+    "difficulty": "Advanced",
+    "hardware": [
+      "SO-101",
+      "USB wrist camera"
+    ],
+    "source": "https://github.com/walterjansma/umi-101",
+    "href": "/physical-ai/umi-101",
+    "license": "Apache-2.0 pipeline. DROID-W and Depth Anything 3 have separate licenses.",
+    "openness": [
+      "Open software"
+    ],
+    "summary": "Turn handheld gripper video into LeRobot demonstrations. Estimating camera motion and depth requires external models and a Modal GPU account.",
+    "exercise": "Record a short tabletop loop with no people in view. Mark the start and end poses before deciding whether to upload footage.",
+    "check": "Compare the reconstructed endpoints and a known distance. A closed loop can still have the wrong scale."
   }
 ]

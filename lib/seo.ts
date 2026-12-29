@@ -1,4 +1,5 @@
 const titles: Record<string, string> = {
+  "/blog/ai-cad-benchmarks-beyond-single-parts": "AI CAD benchmarks: testing parts and working assemblies",
   "/flash": "ESP32 Web Flasher: Flash ESP32 in Your Browser",
   "/collections/stackchan": "StackChan: M5Stack Projects, Firmware and Builds",
   "/collections/open-biosignal-ai": "Open-source BCI, EMG and biosignal AI hardware",
@@ -26,7 +27,7 @@ const descriptions: Record<string, string> = {
 
 export function searchTitle(path: string, name: string) {
   if (path === "/") return name + " — From bits to atoms";
-  if (path.startsWith("/blog/")) return name;
+  if (path.startsWith("/blog/")) return titles[path] ?? name;
   const suffix = " | ShipAtoms";
   const limit = 60 - suffix.length;
   let title = titles[path] || name;

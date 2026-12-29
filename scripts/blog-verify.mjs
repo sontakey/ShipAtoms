@@ -1,13 +1,14 @@
+import { searchDescription, searchTitle } from "../lib/seo.ts";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 const base = process.env.BASE || "http://127.0.0.1:3328";
 const site = "https://shipatoms.com";
-const dir = "verification/blog/";
+const dir = process.env.BLOG_SHOTS || "verification/blog/";
 const json = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const meta = json("lib/blog/meta.json");
-assert.equal(meta.length, 15);
+assert.equal(meta.length, 16);
 assert.equal(new Set(meta.map((p) => p.slug)).size, meta.length);
 fs.mkdirSync(dir, { recursive: true });
 const directory = json("lib/blog/entities.json");
@@ -236,12 +237,13 @@ async function run(width, theme) {
       ])
         assert.ok(article[field]);
       assert.equal(article.headline, row.h1);
-      assert.equal(row.title, p.title);
+      assert.equal(article.datePublished, p.published ?? "2026-12-26");
+      assert.equal(row.title, searchTitle(path, p.title));
       assert.equal(
         await page.locator('link[rel="canonical"]').getAttribute("href"),
         site + path,
       );
-      assert.equal(row.description, p.description);
+      assert.equal(row.description, searchDescription(path, p.description));
       assert.ok(row.hero.startsWith(site + "/scenes/") && row.hero === article.image);
       assert.ok(faq.mainEntity.length >= 3 && faq.mainEntity.length <= 6);
       assert.ok(
@@ -294,7 +296,7 @@ async function run(width, theme) {
     };
     if (
       additions.includes(p.slug) ||
-      ["index", "idea", "first", "order", "shell", "agent"].includes(p.id)
+      ["index", "benchmarks", "idea", "first", "order", "shell", "agent"].includes(p.id)
     ) {
       await shot(p.id);
       if (width === 1440 || p.id === "idea" || additions.includes(p.slug)) {

@@ -1,3 +1,5 @@
+import { Photo } from "@/components/Photo";
+import { cardMedia } from "@/lib/cardMedia";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { ActionLink } from "@/components/ShellKit";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
@@ -11,6 +13,7 @@ import {
 import { Schema } from "@/components/Schema";
 import { pcbTools, pcbHub, type PcbTool } from "@/lib/pcb";
 export function PcbProfile({ tool: t }: { tool: PcbTool }) {
+  const image = cardMedia(t.href);
   const peers = pcbTools.filter((x) => x.href !== t.href);
   const score = (x: PcbTool) =>
     x.formats.filter((f) => t.formats.includes(f)).length * 2 +
@@ -39,6 +42,16 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
               : "featured-software"
         }
         summary={t.summary}
+        media={
+          image?.startsWith("/card-media/") && t.repoUrl && ["boardui", "universal-netlist"].includes(t.slug) ? (
+            <Photo
+              priority
+              src={image}
+              alt={t.name + " project artwork"}
+              caption={<a href={t.repoUrl}>Project repository</a>}
+            />
+          ) : undefined
+        }
         details={
           <div className="lead-actions">
             <ActionLink primary href={t.officialUrl}>

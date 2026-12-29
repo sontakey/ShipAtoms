@@ -86,6 +86,54 @@ gtag('config', 'G-TY7HHWE8EP', {
   page_location: analyticsUrl(location.href),
   page_referrer: document.referrer ? analyticsUrl(document.referrer) : ''
 });
+// Enhanced measurement reads the raw document URL, so clean each GA4 hit on its way out.
+// The tag stays in this document, which keeps scroll, click and engagement tracking.
+(function () {
+  function clean(params) {
+    return params.split('&').map(function (pair) {
+      const at = pair.indexOf('=');
+      if (at < 0) return pair;
+      const key = decodeURIComponent(pair.slice(0, at));
+      if (key === 'ep.search_term') return 'ep.search_term=redacted';
+      if (key !== 'dl' && key !== 'dr' && key !== 'ep.form_destination') return pair;
+      const value = decodeURIComponent(pair.slice(at + 1).replace(/\\+/g, ' '));
+      return value ? key + '=' + encodeURIComponent(analyticsUrl(value)) : pair;
+    }).join('&');
+  }
+  function isHit(value) {
+    try {
+      const url = new URL(value, location.href);
+      return /(^|\\.)(google-analytics\\.com|analytics\\.google\\.com)$/.test(url.hostname) && url.pathname.endsWith('/collect');
+    } catch (e) { return false; }
+  }
+  function cleanUrl(value) {
+    const text = String(value), at = text.indexOf('?');
+    return at < 0 ? text : text.slice(0, at + 1) + clean(text.slice(at + 1));
+  }
+  function cleanBody(body) {
+    return typeof body === 'string' && body ? body.split('\\r\\n').map(clean).join('\\r\\n') : body;
+  }
+  const send = window.fetch;
+  window.fetch = function (input, init) {
+    try {
+      if ((typeof input === 'string' || input instanceof URL) && isHit(input)) {
+        const url = cleanUrl(input);
+        const next = init && init.body ? Object.assign({}, init, {body: cleanBody(init.body)}) : init;
+        return send.call(this, url, next);
+      }
+    } catch (e) {}
+    return send.apply(this, arguments);
+  };
+  if (navigator.sendBeacon) {
+    const beacon = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = function (url, body) {
+      try {
+        if (isHit(url)) return beacon(cleanUrl(url), cleanBody(body));
+      } catch (e) {}
+      return beacon(url, body);
+    };
+  }
+})();
 (function () {
   let started = false;
   function load(src, key) {

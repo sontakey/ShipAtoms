@@ -10,13 +10,20 @@ import { Connections } from "@/components/Connections";
 import { Photo } from "@/components/Photo";
 import { Logo } from "@/components/Logo";
 import { base, pageInfo } from "@/lib";
-import { posts, byline, date, linkPattern, rows, type Post } from "@/lib/blog";
+import { posts, byline, linkPattern, rows, type Post } from "@/lib/blog";
 import { downloads } from "@/lib/blog/downloads";
 import { notFound } from "next/navigation";
 import { Schema } from "@/components/Schema";
 import { BlogCard } from "@/components/BlogCard";
 import { Arrow } from "@/components/Arrow";
 import Subscribe from "@/components/Subscribe";
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const formatDate = (date: string) => dateFormat.format(new Date(date));
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -39,7 +46,7 @@ export async function generateMetadata({ params }: Props) {
     openGraph: {
       ...info.openGraph,
       type: "article",
-      publishedTime: date,
+      publishedTime: p.published,
       modifiedTime: p.modified,
       images,
     },
@@ -160,7 +167,7 @@ export default async function Page({ params }: Props) {
     mainEntityOfPage: url,
     url,
     image: base + p.hero,
-    datePublished: date,
+    datePublished: p.published,
     dateModified: p.modified,
     author: org,
     publisher: org,
@@ -196,15 +203,10 @@ export default async function Page({ params }: Props) {
           >
             <div className="journal-byline">
               <a href="/about">{byline}</a> ·{" "}
-              <time dateTime={date}>
-                {new Intl.DateTimeFormat("en-GB", {
-                  day: "numeric",
-                  month: "short",
-                  year: "numeric",
-                  timeZone: "UTC",
-                }).format(new Date(date))}
-              </time>{" "}
-              {p.modified !== date && <>· Updated <time dateTime={p.modified}>28 Dec 2026</time>{" "}</>}
+              <time dateTime={p.published}>{formatDate(p.published)}</time>{" "}
+              {p.modified !== p.published && (
+                <>· Updated <time dateTime={p.modified}>{formatDate(p.modified)}</time>{" "}</>
+              )}
               · <a href={p.md}>Markdown ↓</a>
             </div>
           </DetailIntro>

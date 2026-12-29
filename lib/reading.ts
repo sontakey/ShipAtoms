@@ -28,6 +28,7 @@ export function learningLinks(path: string) {
   const slugs = post
     ? [
         post.media,
+        ...(post.id === "benchmarks" ? ["build123d--build123d", "cadquery--cadquery", "contextform--freecad-mcp"] : []),
         ...post.entities.map((x) => x.projectSlug),
         ...(post.id === "order" ? examples["/guides/fab-mcps-and-apis"] : []),
         ...(post.id === "cad"

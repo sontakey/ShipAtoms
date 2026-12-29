@@ -311,3 +311,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 760px) {
+  main .journal-head .page-hero[data-visible]::before {
+    height: 84px;
+    width: 30%;
+    background-size: contain;
+    background-position: right center;
+  }
+}

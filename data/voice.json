@@ -8691,5 +8691,43 @@
     "revision": "0f3c96683e79eb3b6c8de7c63c58e6c91bd321ce",
     "readme": "README.md",
     "licenseFile": "LICENCE"
+  },
+  {
+    "href": "/discoveries/dinosaurmike--orbit",
+    "slug": "dinosaurmike--orbit",
+    "repo": "dinosaurmike/Orbit",
+    "name": "Orbit",
+    "group": "Assistants",
+    "summary": "Reuse an Android phone as a talking desk companion. Compare the wake word response with the delay before the spoken reply.",
+    "devices": [
+      "Android phone",
+      "Optional ESP32 neck"
+    ],
+    "processing": "Hybrid",
+    "explanation": "The phone handles face tracking and wake detection locally. Gemini Live processes the conversation in the cloud.",
+    "license": "MIT",
+    "archived": false,
+    "revision": "3257d94b535499dfa7f15b1c426fa12ab416b4f1",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "href": "/discoveries/dg-edcharbeneau--esp32-deepgram-voice-agent",
+    "slug": "dg-edcharbeneau--esp32-deepgram-voice-agent",
+    "repo": "dg-edcharbeneau/esp32-deepgram-voice-agent",
+    "name": "ESP32 Deepgram Voice Agent",
+    "group": "Assistants",
+    "summary": "Follow microphone audio through a WebSocket session and watch the display change as the agent replies.",
+    "devices": [
+      "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
+      "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C"
+    ],
+    "processing": "Cloud",
+    "explanation": "The board streams audio to Deepgram for speech recognition, language processing and synthesis, then plays the returned audio.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "revision": "acaead7b126def06fc111119fbc97d177a371bd2",
+    "readme": "README.md",
+    "licenseFile": "LICENSE"
   }
 ]

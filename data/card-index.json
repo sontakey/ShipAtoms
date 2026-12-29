@@ -568,7 +568,16 @@
     "luizgustavosaraiva--pockon",
     "will-rigby--esp32-thermal-security-camera",
     "lcoutodemos--figos",
-    "wangyenjen--mimicnow"
+    "wangyenjen--mimicnow",
+    "thefatmoop--rf-scope-p4-c5",
+    "badwordz--stickwatch",
+    "yaolindong--infrabot",
+    "agafua--so-arm1016",
+    "walterjansma--umi-101",
+    "midub--boardui",
+    "intelligentelectron--universal-netlist",
+    "hongk69hust--hair-clip-display",
+    "hleserg--attadipa"
   ],
   "logos": [
     "waveshareteam",
@@ -1160,6 +1169,10 @@
     "https://news.ycombinator.com/item?id=47357515": "/card-media/pyco.webp",
     "/discoveries/vector-wangel--xlerobot": "/physical/xle.webp",
     "/discoveries/hybridrobotics--berkeley-humanoid-lite": "/physical/berkeley.webp",
-    "/discoveries/enactic--openarm": "/physical/openarm.webp"
+    "/discoveries/enactic--openarm": "/physical/openarm.webp",
+    "/physical-ai/so-arm1016": "/card-media/agafua--so-arm1016.webp",
+    "/physical-ai/umi-101": "/card-media/walterjansma--umi-101.webp",
+    "/software/boardui": "/card-media/midub--boardui.webp",
+    "/software/universal-netlist": "/card-media/intelligentelectron--universal-netlist.webp"
   }
 }

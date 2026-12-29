@@ -73,7 +73,7 @@ Keep this exercise to noncritical parts. A scan of a cracked structural piece do
 
 Build a small assembly scene. Fix the rail, constrain the guide using its mounting face and holes, and add the cable plug as a separate body. Verify the approach path as well as the resting position. If you need to thread the cable through an opening, start with the plug outside it.
 
-This is where the [BenchCAD 2.0 placement finding](@bench) is more useful than the headline score. A correctly shaped part in the wrong location can defeat the assembly. The [2.1 release notes](@bench21) also warn against comparing those scores directly with the previous harness. Record the release and task when citing a benchmark.
+This is where the [BenchCAD 2.0 placement finding](@bench) is more useful than the headline score. A correctly shaped part in the wrong location can defeat the assembly. The [2.1 release notes](@bench21) also warn against comparing those scores directly with the previous harness. Record the release and task when citing a benchmark. Use the [AI CAD benchmark guide](/blog/ai-cad-benchmarks-beyond-single-parts) to test placement on a small assembly.
 
 Print a narrow slice around the cable entry before committing to a whole shell. Follow the [enclosure fit workflow](/blog/3d-printed-enclosure) if the bracket sits inside electronics. A piece that fails while you can still see the interfering edge gives you a much better correction than a complete box that refuses to close.
 

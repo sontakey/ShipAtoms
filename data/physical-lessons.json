@@ -354,5 +354,13 @@
   "jetson-gpio": [
     "Jetson.GPIO lets a Python program read switches or control digital signals through the header of a supported NVIDIA Jetson board.",
     "Confirm the exact header pin and voltage for your board. Use a suitable driver between a signal pin and a motor."
+  ],
+  "so-arm1016": [
+    "Yaw turns the gripper about another axis at the wrist. Watch the fingertips as well as the wrist center to see how the extra joint changes the reachable poses.",
+    "Open the robot description in simulation. Identify the parent link, joint axis and travel limits for the added servo before setting a target."
+  ],
+  "umi-101": [
+    "A wrist camera moves with the hand. The pipeline estimates camera motion from the background and turns it into a sequence of gripper poses for imitation learning.",
+    "Check the wrist camera calibration against the recording resolution. Include a known scale reference and review the external model licenses and Modal costs before running a job."
   ]
 }

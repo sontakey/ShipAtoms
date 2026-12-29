@@ -1,5 +1,24 @@
 [
   {
+    "id": "benchmarks",
+    "published": "2026-12-29",
+    "topic": "Body",
+    "slug": "ai-cad-benchmarks-beyond-single-parts",
+    "title": "AI CAD benchmarks: a good single part is not a working assembly",
+    "description": "Compare AI CAD benchmarks such as BenchCAD, CADBench, MUSE and WatchYourSTEP, see what each score measures, and build a small assembly test of your own.",
+    "alt": "Exploded assembly of a circuit board between two mounting plates",
+    "media": "build123d",
+    "credit": "b123doc",
+    "caption": "build123d documentation home page with a rendered cup model",
+    "cta": "/research",
+    "label": "Browse the research library",
+    "related": [
+      "cad",
+      "release"
+    ],
+    "asset": "enclosure"
+  },
+  {
     "id": "proof",
     "topic": "Fab",
     "title": "What an AI hardware startup sells when design gets cheap",

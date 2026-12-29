@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { eventHit } from "./Instruments";
+import { recordEvent } from "./Events";
 import Signup from "./Signup";
 export default function Prompt({
   source,
@@ -63,7 +63,7 @@ export default function Prompt({
     } catch {}
     const d = ref.current;
     if (!d || d.classList.contains("leaving")) return;
-    eventHit("newsletter_prompt_dismiss");
+    recordEvent("newsletter_prompt_dismiss", { placement: source });
     d.classList.add("leaving");
     setTimeout(
       close,

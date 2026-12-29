@@ -114,5 +114,17 @@
   "adafruit-pwm-servo-driver-library": {
     "path": "/physical/adafruit-pwm-servo-driver-library.webp",
     "source": "https://www.adafruit.com/images/480x360/815-05.jpg"
+  },
+  "infrabot": {
+    "path": "/card-media/yaolindong--infrabot.webp",
+    "source": "https://raw.githubusercontent.com/YaolinDong/infrabot/ffd6e6cdddb2d0d0de429828ef97b6888d483c3f/website/static/img/h7c-photo.jpg"
+  },
+  "so-arm1016": {
+    "path": "/card-media/agafua--so-arm1016.webp",
+    "source": "https://raw.githubusercontent.com/agafua/SO-ARM1016/0b3a2033719667028ce0403c2013419c3183c0d5/assets/images/so-arm1016-readme.jpg"
+  },
+  "umi-101": {
+    "path": "/card-media/walterjansma--umi-101.webp",
+    "source": "https://raw.githubusercontent.com/walterjansma/umi-101/bde84e3e7e0d45a8c7f69649a8cea1220bac4be5/docs/banner.png"
   }
 }

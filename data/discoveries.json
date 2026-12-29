@@ -90,7 +90,8 @@
     "repo": "dinosaurmike/Orbit",
     "href": "/discoveries/dinosaurmike--orbit",
     "topics": [
-      "Embedded devices"
+      "Embedded devices",
+      "Voice assistants"
     ],
     "post": "https://x.com/Alacritic_Super/status/2131027796860526647",
     "name": "Orbit",
@@ -8483,5 +8484,84 @@
       "MCP"
     ],
     "post": "https://x.com/hsianghui/status/2137847901963620358"
+  },
+  {
+    "repo": "thefatmoop/rf-scope-p4-c5",
+    "href": "/discoveries/thefatmoop--rf-scope-p4-c5",
+    "topics": [
+      "ESP32",
+      "Wireless"
+    ],
+    "post": "https://x.com/ThrillScience/status/2129947035151618252",
+    "name": "RF Scope",
+    "summary": "A Waveshare ESP32-P4 touchscreen plots a waterfall from an RTL-SDR receiver. An optional ESP32-C5 adds another radio path.",
+    "task": "Use a saved spectrum from the repository. Mark a burst on the time axis and measure its width on the frequency axis.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 119,
+    "date": "2026-12-07",
+    "chips": [
+      "ESP32-P4",
+      "ESP32-C5"
+    ],
+    "devices": [],
+    "files": [
+      "BUILD.md",
+      "datasets",
+      "firmware",
+      "esp32_c5_sdr",
+      "cad"
+    ]
+  },
+  {
+    "repo": "Badwordz/StickWatch",
+    "href": "/discoveries/badwordz--stickwatch",
+    "topics": [
+      "ESP32",
+      "Wearables"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137917453384528287",
+    "name": "StickWatch",
+    "summary": "StickWatch turns an M5Stack StickS3 sideways to fit a wrist strap, with selectable faces and phone controls.",
+    "task": "Compare two face screenshots at actual display size. Cover the lower half and check whether the time stays legible.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 3,
+    "date": "2026-12-27",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "StickWatch",
+      "docs",
+      "THIRD_PARTY.md"
+    ]
+  },
+  {
+    "repo": "YaolinDong/infrabot",
+    "href": "/discoveries/yaolindong--infrabot",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/dong1505lin/status/2128180481804099655",
+    "name": "InfraBot",
+    "summary": "An STM32H743 closes the control loop for seven arm joints while a computer sends commands over Ethernet.",
+    "task": "Trace a lost Ethernet command through SAFETY.md. Identify which stop keeps the drives powered.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 75,
+    "date": "2026-12-20",
+    "chips": [
+      "STM32H743"
+    ],
+    "devices": [],
+    "files": [
+      "SAFETY.md",
+      "VERSIONS.md",
+      "data",
+      "tools"
+    ]
   }
 ]

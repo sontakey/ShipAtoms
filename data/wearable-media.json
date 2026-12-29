@@ -599,5 +599,27 @@
     "credit": "Protocentral",
     "missing": null,
     "backdrop": "linear-gradient(90deg, #ffffff, #ffffff)"
+  },
+  "https://github.com/Hongk69hust/Hair-Clip-Display": {
+    "name": "Hair Clip Display",
+    "logo": "/wearables/logo-hongk69hust.webp",
+    "logoType": "GitHub owner avatar",
+    "logoSource": "https://github.com/Hongk69hust.png?size=120",
+    "image": "/card-media/hongk69hust--hair-clip-display.webp",
+    "imageType": "Prototype photo",
+    "source": "https://raw.githubusercontent.com/Hongk69hust/Hair-Clip-Display/aab5f8051e66da63483fd1c25c60f5828c907dac/docs/front.jpg",
+    "credit": "Hongk69hust · MIT",
+    "missing": null
+  },
+  "https://github.com/hleserg/Attadipa": {
+    "name": "Attadipa",
+    "logo": "/wearables/logo-hleserg.webp",
+    "logoType": "GitHub owner avatar",
+    "logoSource": "https://github.com/hleserg.png?size=120",
+    "image": "/card-media/hleserg--attadipa.webp",
+    "imageType": "Clock design preview",
+    "source": "https://raw.githubusercontent.com/hleserg/Attadipa/5b86ee3ace71b70457241ed503afc00699483551/pics/design-clock-night-en.png",
+    "credit": "hleserg · GPL-3.0-or-later",
+    "missing": null
   }
 }

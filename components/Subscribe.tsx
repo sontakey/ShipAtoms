@@ -2,6 +2,7 @@ import { ActionLink } from "@/components/ShellKit";
 import { Scene } from "./Scene";
 import { ready, local } from "@/lib/newsletter/transport.mjs";
 import { Arrow } from "./Arrow";
+import { issues, issuePath } from "@/lib/newsletter/issues";
 import Signup, { Prompts } from "./Signup";
 export default function Subscribe({
   source,
@@ -35,6 +36,7 @@ export default function Subscribe({
     );
   return (
     <Signup
+      sample={issuePath(issues[0].slug)}
       tool={topic === "tool"}
       closing={closing}
       source={source}

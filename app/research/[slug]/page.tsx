@@ -98,21 +98,24 @@ export default async function Entry({ params }: Props) {
         <Panel id="experiment" title="Try it at the bench" art="research">
           <p>{r.check}</p>
           <p>{r.exercise}</p>
-          <small>Related tools and their maintainers</small>
+          <h3>Related tools and maintainers</h3>
+          <ul className="study-tools">
           {r.projects.map((slug) => {
             const p = projects.find((x) => x.slug === slug)!;
             return (
-              <p key={slug}>
+              <li key={slug}>
                 <a href={"/projects/" + slug}>{p.name}</a> ·{" "}
                 <a href={"/authors/" + owner(p)}>{owner(p)}</a>
                 <br />
                 {p.summary}
-              </p>
+              </li>
             );
           })}
+          </ul>
           {cad ? (
             <p>
               <a href="/blog/text-to-cad">Text to CAD guide</a> ·{" "}
+              <a href="/blog/ai-cad-benchmarks-beyond-single-parts">AI CAD benchmarks</a> ·{" "}
               <a href="/blog/3d-printed-enclosure">Design an enclosure</a>
             </p>
           ) : (

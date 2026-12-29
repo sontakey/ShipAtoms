@@ -1,4 +1,11 @@
 {
+  "wys": "https://arxiv.org/abs/2612.26367",
+  "t2cb": "https://arxiv.org/abs/2605.18430",
+  "cadtests": "https://arxiv.org/abs/2605.07807",
+  "muse": "https://arxiv.org/abs/2605.28579",
+  "assemcad": "https://arxiv.org/abs/2607.05123",
+  "lmbuild": "https://arxiv.org/abs/2610.04292",
+  "cadagent": "https://arxiv.org/abs/2612.06015",
   "bench": "https://benchcad.com/blog/benchcad-2",
   "bench21": "https://benchcad.com/blog/benchcad-2-1.html",
   "prime": "https://arxiv.org/abs/2612.31262",

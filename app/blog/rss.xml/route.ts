@@ -1,5 +1,5 @@
 import { base } from "@/lib";
-import { posts, date } from "@/lib/blog";
+import { posts } from "@/lib/blog";
 export const dynamic = "force-static";
 function escape(value: string) {
   return value
@@ -28,7 +28,7 @@ export function GET() {
         "</guid><category>" +
         p.topic +
         "</category><pubDate>" +
-        new Date(date).toUTCString() +
+        new Date(p.published).toUTCString() +
         "</pubDate><description>" +
         escape(p.intro) +
         "</description></item>",

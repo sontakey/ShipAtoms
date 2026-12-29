@@ -797,3 +797,11 @@ main .project-concept {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+main .library-panel p + h3 {
+  margin-block: var(--space-6) var(--space-2);
+}
+.study-page .reading-nav button { text-decoration: none; }
+.study-tools { list-style: none; padding: 0; }
+.study-tools li { padding-block: var(--space-3); max-width: var(--measure); }
+.study-tools li + li { border-top: var(--hairline); }

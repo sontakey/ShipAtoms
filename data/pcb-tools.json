@@ -4515,5 +4515,109 @@
     "activityFlag": "",
     "input": "Vendor BXL component file",
     "output": "Symbols, footprints and models for the selected CAD tool"
+  },
+  {
+    "name": "BoardUI",
+    "slug": "boardui",
+    "href": "/software/boardui",
+    "existing": false,
+    "category": "Drawings and 3D",
+    "officialUrl": "https://github.com/midub/boardui",
+    "repoUrl": "https://github.com/midub/boardui",
+    "license": "AGPL-3.0-only / commercial",
+    "source": "Open source",
+    "delivery": [
+      "Browser",
+      "CLI",
+      "Library"
+    ],
+    "pricing": "Free under AGPL / commercial license available",
+    "filePrivacy": "Local workflow",
+    "formats": [
+      "IPC-2581",
+      "GLB"
+    ],
+    "maintenance": "Last repository push 2026-10-27 UTC",
+    "summary": "BoardUI converts a manufacturing export into a board you can rotate and inspect in a browser.",
+    "limitations": "A visual match cannot confirm electrical connectivity or clearance rules.",
+    "verificationSources": [
+      "https://github.com/midub/boardui",
+      "https://github.com/midub/boardui/blob/3a29618b7340e7b26d5d5371118b8d92bf204d6c/README.md",
+      "https://github.com/midub/boardui/blob/3a29618b7340e7b26d5d5371118b8d92bf204d6c/LICENSE"
+    ],
+    "start": "Convert a public sample and compare pin one on the top and bottom views with the assembly drawing.",
+    "privacyNote": "Run the converter locally and keep the output private. The model can reveal component placement.",
+    "activityFlag": "",
+    "input": "IPC-2581 board",
+    "output": "glTF board and interactive view"
+  },
+  {
+    "name": "Universal Netlist",
+    "slug": "universal-netlist",
+    "href": "/software/universal-netlist",
+    "existing": false,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/IntelligentElectron/universal-netlist",
+    "repoUrl": "https://github.com/IntelligentElectron/universal-netlist",
+    "license": "Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "CLI",
+      "MCP"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local + AI client",
+    "formats": [
+      "Altium",
+      "OrCAD",
+      "Allegro",
+      "KiCad"
+    ],
+    "maintenance": "Last repository push 2026-12-29 UTC",
+    "summary": "Universal Netlist lets a design assistant follow connections across schematic sheets and board files through a local MCP server.",
+    "limitations": "Review inferred connections in the original design before changing a footprint.",
+    "verificationSources": [
+      "https://github.com/IntelligentElectron/universal-netlist",
+      "https://github.com/IntelligentElectron/universal-netlist/blob/a02ddfd04ec3ffceaf08cbfc6d0b8622b3265b1d/README.md",
+      "https://github.com/IntelligentElectron/universal-netlist/blob/a02ddfd04ec3ffceaf08cbfc6d0b8622b3265b1d/LICENSE"
+    ],
+    "start": "On a public schematic, list every pin on one power rail and cross-check the count by hand.",
+    "privacyNote": "Parsing runs locally. Check which tool responses your AI client sends to a model provider and leave optional telemetry disabled.",
+    "activityFlag": "",
+    "input": "Schematics and PCB layouts",
+    "output": "Net and component queries"
+  },
+  {
+    "name": "Altium SchDoc Viewer",
+    "slug": "altium-schdoc-viewer",
+    "href": "/software/altium-schdoc-viewer",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/newmatik/altium-schdoc-viewer",
+    "repoUrl": "https://github.com/newmatik/altium-schdoc-viewer",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "Editor extension"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local workflow",
+    "formats": [
+      "Altium",
+      "SVG"
+    ],
+    "maintenance": "Last repository push 2026-12-28 UTC",
+    "summary": "Open an Altium schematic in VS Code to inspect pins, component parameters and a vector preview alongside the drawing.",
+    "limitations": "Connectivity is heuristic. Confirm junctions and net labels in the authoring tool.",
+    "verificationSources": [
+      "https://github.com/newmatik/altium-schdoc-viewer",
+      "https://github.com/newmatik/altium-schdoc-viewer/blob/288d8ecc819f4c5898cc2e22e197375e6cc0b162/README.md",
+      "https://github.com/newmatik/altium-schdoc-viewer/blob/288d8ecc819f4c5898cc2e22e197375e6cc0b162/LICENSE"
+    ],
+    "start": "Open a public sheet with crossing wires. Compare a junction dot with an unconnected crossing in the nets view.",
+    "privacyNote": "Inspect a local copy and check workspace and extension permissions before opening confidential files.",
+    "activityFlag": "",
+    "input": "Binary SchDoc or SchDot",
+    "output": "SVG preview, parts and inferred nets"
   }
 ]

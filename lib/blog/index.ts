@@ -13,6 +13,7 @@ import cad from "./cad";
 import print from "./print";
 import shell from "./shell";
 import agent from "./agent";
+import benchmarks from "./benchmarks";
 import proof from "./proof";
 import demand from "./demand";
 import repair from "./repair";
@@ -40,6 +41,7 @@ function references(slug: string) {
 }
 
 const drafts: Record<string, string> = {
+  benchmarks,
   proof,
   demand,
   repair,
@@ -106,6 +108,7 @@ export function rows(table: string) {
   return cells;
 }
 const covers: Record<string, keyof typeof artwork> = {
+  benchmarks: "featured-robots",
   proof: "blog",
   demand: "manufacturing",
   repair: "featured-projects",
@@ -137,7 +140,8 @@ export const posts = meta.map((p) => {
     throw Error("Review credit " + p.media);
   return {
     ...p,
-    modified: p.id === "cad" ? "2026-12-28" : date,
+    published: p.published ?? date,
+    modified: p.id === "cad" ? "2026-12-29" : p.published ?? date,
     ...parse(drafts[p.id]),
     entities: references(p.slug),
     workedExample: roles[p.slug] ? "lmarzen--esp32-weather-epd" : null,
@@ -158,7 +162,7 @@ export const posts = meta.map((p) => {
           source: new URL(site.url).hostname,
           url: site.url,
           kind: "Site capture · " + site.checked,
-          logo: p.media === "flux" ? "" : p.media,
+          logo: ["flux", "build123d"].includes(p.media) ? "" : p.media,
         },
   };
 });
@@ -166,7 +170,7 @@ export type Post = (typeof posts)[number];
 export function markdown(p: Post, base: string) {
   const lines = [
     "# " + p.title,
-    byline + " · " + date + (p.modified !== date ? " · Updated " + p.modified : ""),
+    byline + " · " + p.published + (p.modified !== p.published ? " · Updated " + p.modified : ""),
     "[Canonical article](" + base + p.href + ")",
     p.intro,
     "## Key facts",

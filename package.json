@@ -20,7 +20,7 @@
     "check": "tsc --noEmit",
     "unicode": "node scripts/unicode.mjs",
     "gpu": "node scripts/gpu.mjs",
-    "blog:verify": "node scripts/blog-verify.mjs",
+    "blog:verify": "node --import tsx scripts/blog-verify.mjs",
     "blog:art": "node scripts/blog-art.mjs",
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",

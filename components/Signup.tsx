@@ -3,17 +3,18 @@ import { ActionButton } from "@/components/ShellKit";
 import DispatchScene from "./DispatchScene";
 import { Arrow } from "./Arrow";
 import { useState, useEffect, useRef, useId, lazy, Suspense } from "react";
-import { eventHit } from "./Instruments";
+import { recordEvent } from "./Events";
 const Prompt = lazy(() => import("./NewsletterPrompt"));
 const sitekey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 export function Confirmed() {
+  const sent = useRef(false);
   useEffect(() => {
-    if (document.cookie.includes("sa_sub=1")) track("confirmed");
+    if (!sent.current && document.cookie.split("; ").includes("sa_sub=1")) {
+      sent.current = true;
+      recordEvent("newsletter_confirmed", { placement: "confirmation" });
+    }
   }, []);
   return null;
-}
-function track(name: string) {
-  eventHit("newsletter_" + name);
 }
 type Widget = {
   render: (el: HTMLElement, options: object) => string;
@@ -21,17 +22,22 @@ type Widget = {
 };
 export default function Signup({
   source,
+  sample,
   closing = false,
   tool = false,
   legacy = false,
   mock = false,
 }: {
   source: string;
+  sample?: string;
   closing?: boolean;
   tool?: boolean;
   legacy?: boolean;
   mock?: boolean;
 }) {
+  function track(name: string) {
+    recordEvent("newsletter_" + name, { placement: closing ? "closing" : source });
+  }
   const [busy, setBusy] = useState(false),
     [done, setDone] = useState(false),
     [error, setError] = useState(""),
@@ -279,6 +285,9 @@ export default function Signup({
                 Weekly Field Notes only. {legacy ? "" : "Confirm by email. "}
                 Unsubscribe anytime.
               </p>
+              {sample && !closing && ["article", "content", "footer"].includes(source) && (
+                <a className="dispatch-sample" href={sample}>Read a sample issue</a>
+              )}
               {hero && (
                 <a className="dispatch-sample" href="#latest">
                   Read a sample issue <Arrow />
@@ -328,7 +337,7 @@ export function Prompts({ mock }: { mock: boolean }) {
         )
           return;
         sessionStorage.setItem("sa-shown", "1");
-        track("prompt_view");
+        recordEvent("newsletter_prompt_view", { placement: s });
         show(s);
       }
       function scroll() {

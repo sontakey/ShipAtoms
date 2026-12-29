@@ -1309,3 +1309,12 @@ aside.dispatch[data-source] h1 {
 [data-theme="dark"] .issue .issue-image {
   background: #f1f6f2;
 }
+
+.dispatch:not([data-source="hero"]) .dispatch-sample {
+  width: fit-content;
+  margin-top: var(--space-2);
+  font-size: 14px;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
