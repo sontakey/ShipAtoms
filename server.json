@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.shipatoms/catalog",
+  "title": "ShipAtoms",
+  "description": "Search open hardware projects, board specs, pinouts and firmware from the ShipAtoms catalog.",
+  "repository": {
+    "url": "https://github.com/sontakey/ShipAtoms",
+    "source": "github",
+    "id": "1511825493"
+  },
+  "websiteUrl": "https://shipatoms.com/mcp",
+  "icons": [
+    {
+      "src": "https://shipatoms.com/app-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://shipatoms.com/api/mcp"
+    }
+  ]
+}
