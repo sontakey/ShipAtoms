@@ -6,6 +6,18 @@ Open the [local review build](http://127.0.0.1:3328) or the [verification guide]
 
 See the [ESP32 build planner and read-only MCP guide](PLANNER.md) for local setup, reviewed projects and import limits.
 
+## MCP server
+
+ShipAtoms runs a free, read-only MCP server for searching open hardware projects, board specs, pinouts and firmware. No account or API key is needed.
+
+- Endpoint (Streamable HTTP): https://shipatoms.com/api/mcp
+- Setup for Claude Code, Cursor and Codex: https://shipatoms.com/mcp
+- Official MCP Registry name: `com.shipatoms/catalog` ([server.json](server.json))
+
+```sh
+claude mcp add --transport http shipatoms https://shipatoms.com/api/mcp
+```
+
 ## Run
 
 Use a current supported Node.js release, npm and the local lockfile. Run `npm ci`, `npm run build`, then `npm start -- -H 127.0.0.1 -p 3328`. For editing use `npm run dev`. The production build uses local data and assets. No vault, account, network fetch or API key is needed for rendering.

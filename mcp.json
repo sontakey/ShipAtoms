@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "shipatoms": {
+      "url": "https://shipatoms.com/api/mcp"
+    }
+  }
+}
