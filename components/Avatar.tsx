@@ -20,7 +20,7 @@ export function Avatar({
         .toUpperCase()}
       {url && url !== failed && (
         <img
-          src={url + (lazy ? "&s=96" : "&s=160")}
+          src={url.startsWith("/") ? url : url + (lazy ? "&s=96" : "&s=160")}
           loading={lazy ? "lazy" : undefined}
           width="80"
           height="80"

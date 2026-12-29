@@ -47,6 +47,7 @@ import { projects, projectCard, evidence, sitesList } from "@/lib/catalog";
 import { Build, faqFor } from "./Build";
 import { Icon } from "./Icon";
 import { Avatar } from "./Avatar";
+import { ownerAvatar } from "@/lib/ownerAvatars";
 import { profiles } from "@/lib/profiles";
 import { sources, identity, owner, accountsBySlug } from "@/lib/source";
 import Instruments, { Copy } from "./Instruments";
@@ -505,7 +506,7 @@ export function Project({ slug }: { slug: string }) {
       name={p.repo.split("/")[0]}
       href={account?.href || "https://github.com/" + p.repo.split("/")[0]}
       avatar={
-        account && <Avatar name={account.name} url={account.avatar_url} />
+        <Avatar name={p.repo.split("/")[0]} url={ownerAvatar(sources[slug] ? owner(p) : p.repo.split("/")[0])} />
       }
     />
   );

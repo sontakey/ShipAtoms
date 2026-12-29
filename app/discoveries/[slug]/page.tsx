@@ -1,5 +1,6 @@
 import { accountsBySlug } from "@/lib/source";
 import { Avatar } from "@/components/Avatar";
+import { ownerAvatar } from "@/lib/ownerAvatars";
 import { Photo } from "@/components/Photo";
 import { cardMedia } from "@/lib/cardMedia";
 import { ActionLink } from "@/components/ShellKit";
@@ -64,12 +65,10 @@ export default async function Guide({ params }: Props) {
             name={owner}
             href={account?.href || "https://github.com/" + owner}
             avatar={
-              wearable ? (
+              wearable && media[repo as keyof typeof media].logo ? (
                 <WearableMark repo={repo} />
               ) : (
-                account && (
-                  <Avatar name={account.name} url={account.avatar_url} />
-                )
+                <Avatar name={owner} url={ownerAvatar(owner)} />
               )
             }
           />

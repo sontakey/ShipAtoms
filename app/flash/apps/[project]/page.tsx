@@ -1,5 +1,6 @@
 import { accountsBySlug } from "@/lib/source";
-import { isOwnerLogo } from "@/lib/cardMedia";
+import { ownerAvatar } from "@/lib/ownerAvatars";
+import { Avatar } from "@/components/Avatar";
 import { FlashButton } from "@/components/FlashButton";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { ActionLink } from "@/components/ShellKit";
@@ -48,7 +49,6 @@ export default async function Page(props: Props) {
   const owner = p.repo.match(/^https:\/\/github\.com\/([^/]+)/)?.[1];
   const account = owner ? accountsBySlug.get(owner.toLowerCase()) : undefined;
   // The firmware hub must work without any third-party asset requests.
-  const logo = owner && "/card-media/" + owner.toLowerCase() + ".webp";
   return (
     <div className="wrap flash-hub app-showcase">
       <Schema
@@ -76,13 +76,7 @@ export default async function Page(props: Props) {
           <RepositoryOwner
             name={p.creator}
             href={account?.href || p.repo}
-            avatar={
-              logo && isOwnerLogo(logo) && (
-                <span aria-hidden="true">
-                  <img src={logo} width="32" height="32" alt="" style={{ objectFit: "contain" }} />
-                </span>
-              )
-            }
+            avatar={<Avatar name={p.creator} url={ownerAvatar(owner, true)} />}
           />
         }
         facts={[

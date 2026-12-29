@@ -1,4 +1,5 @@
 import accounts from "@/data/authors.json";
+import cachedAvatars from "@/data/owner-avatars.json";
 import raw from "@/data/sources.json";
 import { projects } from "./catalog";
 type Project = (typeof projects)[number];
@@ -46,8 +47,10 @@ export const authors = Array.from(new Set(pinned.map(owner)))
       } catch {
         /* Invalid free-form website field. */
       }
+    const cached = (cachedAvatars as Record<string, { path: string; source: string }>)[slug];
     return {
       ...account,
+      avatar_url: cached?.path || account.avatar_url,
       // MCP describes the interface, not the field of a printing specialist.
       field: works.every((p) =>
         ["Slicers & toolpaths", "Printers & firmware"].includes(p.category),
@@ -67,7 +70,7 @@ export function identity(p: Project) {
     "@type": a.org ? "Organization" : "Person",
     name: a.name,
     alternateName: a.login,
-    image: a.avatar_url,
+    image: accounts[a.slug as keyof typeof accounts].avatar_url,
     description: a.description,
     url: "https://shipatoms.com" + a.href,
     sameAs: [

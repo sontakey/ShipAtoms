@@ -9,6 +9,7 @@
     "start": "next start",
     "ingest": "python3 -B scripts/ingest.py",
     "assets": "node scripts/assets.mjs",
+    "avatars": "node scripts/owner-avatars.mjs",
     "snapshots": "node scripts/capture.mjs",
     "verify": "node scripts/verify-integrity.mjs && node scripts/verify.mjs",
     "verify:products": "node scripts/verify-products.mjs",
@@ -24,7 +25,7 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/loops.test.ts scripts/programmatic.test.ts scripts/growth.test.ts scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs",
+    "test": "node --import tsx --test scripts/loops.test.ts scripts/programmatic.test.ts scripts/growth.test.ts scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs scripts/owner-avatars.test.mjs",
     "verify:integrity": "node scripts/verify-integrity.mjs",
     "flash:sync": "node scripts/sync-flash-hub.mjs",
     "flash:promote": "node --import tsx scripts/promote-flash.mjs"

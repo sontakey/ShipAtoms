@@ -3,6 +3,7 @@ import { thumbnailProps } from "@/lib/thumbnails";
 import { Photo } from "./Photo";
 import { ActionLink } from "./ShellKit";
 import { Avatar } from "./Avatar";
+import { ownerAvatar } from "@/lib/ownerAvatars";
 import { accountsBySlug } from "@/lib/source";
 import { cardMedia } from "@/lib/cardMedia";
 import { CardPreview, ReadingLayout } from "./ReadingKit";
@@ -488,7 +489,7 @@ export function RepoPage({ s }: { s: Repo }) {
             name={owner}
             href={account?.href || "https://github.com/" + owner}
             avatar={
-              account && <Avatar name={account.name} url={account.avatar_url} />
+              <Avatar name={owner} url={ownerAvatar(owner)} />
             }
           />
         }
