@@ -1,5 +1,6 @@
 import type { Product } from "./bench";
 import stores from "@/data/stores.json";
+import { lilygoUrl } from "./lilygo";
 
 export type PurchaseBoard = Pick<Product, "slug" | "brand" | "name" | "officialUrl">;
 
@@ -42,7 +43,7 @@ const programs: Record<string, Program> = {
       return store;
     },
   },
-  LILYGO: { affiliate: null },
+  LILYGO: { affiliate: (_, store) => lilygoUrl(store) },
 };
 const tag = "shvetasonta0d-20";
 const exact: Record<string, string> = {
@@ -76,7 +77,8 @@ const storeUrls: Record<string, string> = stores;
 export function purchase(p: PurchaseBoard, context: "default" | "flash" = "default") {
   const program = programs[p.brand];
   const official = storeUrls[p.slug] ?? p.officialUrl;
-  const direct = program?.affiliate?.(p, new URL(official));
+  const storeUrl = new URL(official);
+  const direct = program?.affiliate?.(p, storeUrl) ?? lilygoUrl(storeUrl);
   const model = p.name.startsWith(p.brand + " ")
     ? p.name
     : p.brand + " " + p.name;

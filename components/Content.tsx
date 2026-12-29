@@ -1,3 +1,4 @@
+import { lilygoLink } from "@/lib/lilygo";
 import { browserProjects, appPath } from "@/lib/flash";
 import { ShareKit } from "@/components/ShareKit";
 import { DemoStrip } from "@/components/DemoStrip";
@@ -960,9 +961,14 @@ export function Project({ slug }: { slug: string }) {
           ) && (
             <details className="buy-panel" key={url}>
               <summary>{labels[k]}</summary>
+              {lilygoLink(url) && (
+                <p className="buy-note">
+                  ShipAtoms may earn a commission from purchases through these links.
+                </p>
+              )}
               <a
-                href={url}
-                rel="noopener"
+                href={lilygoLink(url) ?? url}
+                rel={lilygoLink(url) ? "sponsored noopener" : "noopener"}
                 data-board={slug}
                 data-purchase="manufacturer"
                 data-merchant={new URL(url).hostname}

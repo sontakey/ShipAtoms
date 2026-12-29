@@ -129,7 +129,7 @@ try {
         } else {
           assert.equal(
             row.affiliate,
-            Number(["Seeed Studio", "SparkFun"].includes(row.merchant)),
+            Number(["Seeed Studio", "SparkFun", "LILYGO"].includes(row.merchant)),
           );
         }
       }

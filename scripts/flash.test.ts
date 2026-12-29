@@ -68,7 +68,7 @@ test("unique reviewed targets, explicit installation paths and hardware referenc
       new URL(row.amazon!).searchParams.get("tag"),
       "shvetasonta0d-20",
     );
-    assert.equal(row.sponsored, b.vendor === "seeed-studio");
+    assert.equal(row.sponsored, b.vendor === "seeed-studio" || b.vendor === "lilygo");
     if (b.vendor === "waveshare") assert.equal(purchase(product).amazon, null);
   }
   for (const e of hub.entries) {

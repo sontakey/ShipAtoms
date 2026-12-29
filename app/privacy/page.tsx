@@ -134,7 +134,7 @@ export default function Privacy() {
       <SectionHeading id="affiliates">Affiliate and store links</SectionHeading>
       <p>
         Some links to buy hardware are affiliate links to Amazon (Amazon
-        Associates), Seeed Studio and SparkFun. If you buy through one of
+        Associates), Seeed Studio, SparkFun and LILYGO. If you buy through one of
         them, ShipAtoms may earn a commission at no extra cost to you. When
         you follow a link, the store receives the visit and may set its own
         cookies under its own privacy policy. ShipAtoms does not receive your

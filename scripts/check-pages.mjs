@@ -141,6 +141,18 @@ for (const path of paths) {
     assert.doesNotMatch(href, /\/stargazers\/?(?:[?#]|$)/i, path + " links to " + href);
   }
   checkSeo(path, html);
+  for (const [tag] of html.matchAll(/<a\b[^>]*>/gi)) {
+    if (!tag.includes('data-purchase="manufacturer"')) continue;
+    const raw = tag.match(/\shref="([^"]*)"/i)?.[1];
+    if (!raw || !/lilygo\.cc/i.test(raw)) continue;
+    const href = decode(raw);
+    if (!URL.canParse(href, "https://shipatoms.com")) continue;
+    const url = new URL(href, "https://shipatoms.com");
+    if (!["lilygo.cc", "www.lilygo.cc"].includes(url.hostname)) continue;
+    if (!["http:", "https:"].includes(url.protocol)) continue;
+    assert.deepEqual(url.searchParams.getAll("bg_ref"), ["aNk7pOaN9b"], path + " LILYGO link: " + href);
+    assert.equal(tag.match(/\srel="([^"]*)"/i)?.[1], "sponsored noopener", path + " LILYGO rel: " + href);
+  }
   if (/^\/(blog|projects|guides)\/[^/]+$/.test(path) || html.includes('class="reading-layout"')) {
     const nav = html.match(/<nav class="reading-nav"[^>]*>([\s\S]*?)<\/nav>/g) || [];
     assert.equal(nav.length, 1, path + " needs one shared reading navigation");

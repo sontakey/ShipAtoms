@@ -2,13 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { products } from "../lib/bench";
 import { purchase } from "../lib/purchase";
+import { lilygoLink } from "../lib/lilygo";
+import stores from "../data/stores.json";
 
 test("approved stores keep Amazon secondary, Waveshare remains exclusive", () => {
   for (const p of products) {
     const row = purchase(p);
     assert.equal(
       row.sponsored,
-      ["Seeed Studio", "SparkFun"].includes(p.brand),
+      ["Seeed Studio", "SparkFun"].includes(p.brand) ||
+        !!lilygoLink((stores as Record<string, string>)[p.slug] ?? p.officialUrl),
       p.slug,
     );
     assert.equal(!!row.amazon, p.brand !== "Waveshare", p.slug);
@@ -16,6 +19,8 @@ test("approved stores keep Amazon secondary, Waveshare remains exclusive", () =>
       const url = new URL(row.store);
       if (p.brand === "SparkFun") {
         assert.equal(url.searchParams.get("affiliate_code"), "elQKL74XBb");
+      } else if (p.brand === "LILYGO") {
+        assert.deepEqual(url.searchParams.getAll("bg_ref"), ["aNk7pOaN9b"]);
       } else {
         assert.equal(url.searchParams.get("sensecap_affiliate"), "laBHQ5v");
         assert.equal(url.searchParams.get("referring_service"), "link");
@@ -72,4 +77,53 @@ test("build packs share exact project and manufacturer matches", async () => {
     assert(packData(project)?.devices.some((d) => d.url.endsWith("/" + slug)));
     assert(!packData(project)?.links.includes(matches[0].officialUrl));
   }
+});
+
+test("LILYGO tags store pages and preserves existing URL state", () => {
+  const row = (officialUrl: string) =>
+    purchase({ ...products[0], brand: "LILYGO", slug: "fixture", officialUrl });
+  const cases = [
+    [
+      "https://www.lilygo.cc/products/t-glass-v3",
+      "https://www.lilygo.cc/products/t-glass-v3?bg_ref=aNk7pOaN9b",
+    ],
+    [
+      "https://lilygo.cc/products/t-dongle-s3",
+      "https://lilygo.cc/products/t-dongle-s3?bg_ref=aNk7pOaN9b",
+    ],
+    ["https://lilygo.cc/", "https://lilygo.cc/?bg_ref=aNk7pOaN9b"],
+    [
+      "https://www.lilygo.cc/collections/all?color=blue&variant=1&variant=2#specs",
+      "https://www.lilygo.cc/collections/all?color=blue&variant=1&variant=2&bg_ref=aNk7pOaN9b#specs",
+    ],
+    [
+      "https://lilygo.cc/products/t-deck?bg_ref=aNk7pOaN9b&color=blue#specs",
+      "https://lilygo.cc/products/t-deck?bg_ref=aNk7pOaN9b&color=blue#specs",
+    ],
+    [
+      "https://lilygo.cc/products/t-deck?bg_ref=old&bg_ref=older&color=blue",
+      "https://lilygo.cc/products/t-deck?bg_ref=aNk7pOaN9b&color=blue",
+    ],
+  ];
+  for (const [input, expected] of cases) {
+    const result = row(input);
+    assert.equal(result.sponsored, true, input);
+    assert.equal(result.store, expected, input);
+    assert.equal(lilygoLink(input), expected, input);
+    assert.equal(lilygoLink(expected), expected, input);
+  }
+  for (const input of [
+    "https://github.com/Xinyuan-LilyGO/T-Display-S3",
+    "https://lilygo.cc.example.com/products/t-deck",
+    "https://notlilygo.cc/",
+    "https://example.com/?url=https://lilygo.cc/",
+    "https://shop.lilygo.cc/",
+  ]) {
+    const result = row(input);
+    assert.equal(result.sponsored, false, input);
+    assert.equal(result.store, input);
+    assert.equal(lilygoLink(input), null, input);
+  }
+  assert.equal(lilygoLink("/platforms/lilygo"), null);
+  assert.equal(lilygoLink("mailto:test@lilygo.cc"), null);
 });
