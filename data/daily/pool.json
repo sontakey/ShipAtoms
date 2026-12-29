@@ -170,5 +170,75 @@
     "hack": "Trace a voice command through the project diagram without modifying a speaker. Where does the Echo stop processing sound and Home Assistant take over?",
     "aliases": ["echo-dot-assist"],
     "related": "/collections/voice-assistants"
+  },
+  {
+    "repo": "unitreerobotics/unitree_dex5s_pen_spin",
+    "name": "Unitree Dex5-S Pen Spin",
+    "category": "Robotics",
+    "device": null,
+    "what": "Unitree Dex5-S Pen Spin trains a robotic hand to spin a pen by imitating human movements. The controller learns through trial and error in simulation, using a model that predicts where the fingers touch the pen. The repository includes training and evaluation code, a pretrained controller, and instructions for moving to the physical hand.",
+    "hack": "Run the two documented simulation evaluations, one without disturbances and one with unexpected forces and finger freezes. Compare which pen movements fail most often.",
+    "aliases": ["Unitree Dex5-S Pen Spin","unitree_dex5s_pen_spin"],
+    "related": "/physical-ai"
+  },
+  {
+    "repo": "jon-lange/clank-bot",
+    "name": "Clank",
+    "category": "Robotics",
+    "device": "raspberry-pi-5",
+    "what": "Clank is an open-source desk robot designed around a Raspberry Pi 5. It uses a camera, microphone, touchscreen and motors to answer questions, recognize faces and gestures, and control lights and plugs. The hardware guide says the current physical version has not yet been built, and the software can run on a Mac.",
+    "hack": "Start the demo on a Mac before printing the enclosure. Trace how a wake phrase moves from the microphone to speech recognition and then to a reply.",
+    "aliases": ["clank-bot"],
+    "related": "/products/raspberry-pi-5"
+  },
+  {
+    "repo": "mgwalkerjr95/logic-boole-16",
+    "name": "Logic Boole 16",
+    "category": "Sensing",
+    "device": "raspberry-pi-5",
+    "what": "Logic Boole 16 is an open-hardware logic analyzer that records the digital signals passing between components on a circuit. It connects over USB or mounts on a Raspberry Pi 4 or 5. Through its MCP server, an AI assistant can capture signals and decode common communication protocols such as I2C, SPI and UART.",
+    "hack": "Use the simulated analyzer to capture a signal without connecting hardware. Ask an assistant to explain the decoded message, then compare its explanation with the recorded waveform.",
+    "aliases": ["Logic Boole 16"],
+    "related": "/products/raspberry-pi-5"
+  },
+  {
+    "repo": "TimeLincoln/desk-knob",
+    "name": "Desk Knob",
+    "category": "Voice",
+    "device": null,
+    "what": "Desk Knob is custom firmware that turns a round Waveshare ESP32-S3 touch controller into a volume knob, desk display and voice recorder. The controller works over USB, Wi-Fi or Bluetooth. After setup, you can hold its button and speak to Claude, and the display shows the assistant's reply.",
+    "hack": "Read the screen map and choose one control, such as volume. Trace which part of its behavior runs on the knob and which part depends on the companion program on the computer.",
+    "aliases": ["TimeLincoln/desk-knob"],
+    "related": "/esp32-projects"
+  },
+  {
+    "repo": "Keven-Crick/hardwire",
+    "name": "Hardwire",
+    "category": "Design tools",
+    "device": null,
+    "what": "Hardwire is a local workbench where an AI agent turns a project description into a parts selection, wiring plan and firmware. It supports Arduino, Pico and ESP32 boards, including virtual versions for testing. The project is an alpha release, so its simulated and physical results should be checked before relying on them.",
+    "hack": "Ask for a virtual ESP32 project that blinks an LED. Inspect the proposed pins and wiring, then check whether the simulation warns you when the LED current is too high.",
+    "aliases": ["Keven-Crick/hardwire"],
+    "related": "/esp32-projects"
+  },
+  {
+    "repo": "pzfreo/build123d-mcp",
+    "name": "build123d-mcp",
+    "category": "CAD",
+    "device": null,
+    "what": "build123d-mcp gives an AI assistant tools to create and inspect parts written as build123d code. The assistant can render previews, measure the geometry and export files for further design or fabrication. You use it through a separate assistant application rather than as a standalone CAD editor.",
+    "hack": "Ask for a rectangular box with four mounting holes. Measure the distance between the holes and compare those measurements with your original request before exporting.",
+    "aliases": ["build123d-mcp"],
+    "related": "/directory/body"
+  },
+  {
+    "repo": "Ampixa/sanoTTS",
+    "name": "sanoTTS",
+    "category": "Audio",
+    "device": null,
+    "what": "sanoTTS turns written text into speech using small neural networks that run without a cloud connection. It works in a web browser and on small processors such as the ESP32-S3, where its hardware demonstration sends audio through an amplifier to a speaker. The browser player lets builders compare voices before connecting any audio hardware.",
+    "hack": "Play two different voices in the browser using the same sentence containing a name, an abbreviation and a number. Note which words each voice pronounces poorly.",
+    "aliases": ["sanoTTS"],
+    "related": "/collections/voice-assistants"
   }
 ]
