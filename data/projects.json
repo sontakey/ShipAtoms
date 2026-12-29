@@ -1995,7 +1995,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "TRMNL ePaper device firmware"
+  "summary": "TRMNL e-paper firmware wakes over Wi-Fi, fetches the next screen from /api/display and returns to sleep."
  },
  {
   "repo": "rzeldent/esp32cam-rtsp",
@@ -2211,7 +2211,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "The Open-Smartwatch Operating System."
+  "summary": "Build and flash the ESP32 watch operating system with PlatformIO, choosing the stable or development branch."
  },
  {
   "repo": "BojanJurca/Esp32_oscilloscope",
@@ -2368,7 +2368,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "A bitcoin ASIC miner for the ESP32"
+  "summary": "Run a Bitaxe miner from its ESP32 controller and inspect mining performance through the web interface."
  },
  {
   "repo": "espressif/esp-skainet",
@@ -2448,7 +2448,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "An ESP32 e-reader"
+  "summary": "Read EPUB books on an ESP32 display with build targets for several boards, including LilyGo hardware."
  },
  {
   "repo": "luc-github/ESP3D-WEBUI",
@@ -2550,7 +2550,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "AI integration for ESP32 devices."
+  "summary": "Pair ESP32 audio firmware with a Node.js server that connects speech recognition, a language model and speech synthesis."
  },
  {
   "repo": "21cncstudio/project_aura",
@@ -3223,7 +3223,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "DIY Alexa"
+  "summary": "Build an ESP32 voice assistant that sends spoken requests to Wit.ai for intent recognition."
  },
  {
   "repo": "StevenMHernandez/ESP32-CSI-Tool",
@@ -3305,7 +3305,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Open Source Voice Agent Platform"
+  "summary": "Connect an ESP32 EchoKit device to speech and language services through a central voice server."
  },
  {
   "repo": "Xinyuan-LilyGO/T-Embed-CC1101",
@@ -4547,7 +4547,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "ESP32 Logic Analyzer"
+  "summary": "Capture 16 digital channels on an ESP32 and inspect the traces with a SUMP-compatible client."
  },
  {
   "repo": "bdring/6-Pack_CNC_Controller",

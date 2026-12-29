@@ -285,6 +285,7 @@ for (const entry of physical) {
 // Give existing catalog records a topic without creating duplicate project pages.
 for (const [slug, title, terms] of [
   ["ai-smart-home", "AI smart home", "automation Home Assistant"],
+  ["ai-3d-printing", "AI 3D printing", "additive manufacturing Klipper Bambu Obico slicer spaghetti detection"],
   ["open-biosignal-ai", "Biosignal AI", "BCI EEG EMG ECG PPG EDA BioAmp"],
   ["ai-eink-gadgets", "AI e-ink gadgets", "epaper e-paper ambient desk dashboards"],
   ["ai-lab-instruments", "AI lab instruments", "bench test measurement debugging automation"],

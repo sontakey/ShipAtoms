@@ -2,6 +2,7 @@ const titles: Record<string, string> = {
   "/blog/ai-cad-benchmarks-beyond-single-parts": "AI CAD benchmarks: testing parts and working assemblies",
   "/flash": "ESP32 Web Flasher: Flash ESP32 in Your Browser",
   "/collections/stackchan": "StackChan: M5Stack Projects, Firmware and Builds",
+  "/collections/ai-3d-printing": "AI 3D printing and failure detection",
   "/collections/open-biosignal-ai": "Open-source BCI, EMG and biosignal AI hardware",
   "/collections/ai-eink-gadgets": "AI e-ink displays and ambient desk gadgets",
   "/collections/ai-lab-instruments": "AI lab instruments and automated workbenches",
@@ -17,6 +18,7 @@ const titles: Record<string, string> = {
 };
 
 const descriptions: Record<string, string> = {
+  "/collections/ai-3d-printing": "Set up a printer camera, test spaghetti detection and review AI-generated parts before slicing. Compare Klipper, OctoPrint and Bambu workflows.",
   "/": "Explore open hardware projects, firmware and fabrication tools. Follow a build from its first circuit and enclosure to a working prototype.",
   "/collections/open-biosignal-ai":
     "Simulate EEG signals in OpenBCI GUI, learn to recognize noise and inspect open hardware before training a muscle gesture classifier.",

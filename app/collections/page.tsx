@@ -9,6 +9,7 @@ import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { hubs } from "@/lib/filters";
 const covers: Record<string, string> = {
+  "ai-3d-printing": "/card-media/print-forgetti.webp",
   "open-biosignal-ai": "/card-media/bio-max30003.webp",
   "ai-eink-gadgets": "/card-media/ink-inkypi.webp",
   "ai-lab-instruments": "/card-media/lab-scopy.webp",

@@ -83,7 +83,7 @@
       "track": "Detection",
       "platform": "Linux",
       "summary": "A Linux recorder tags objects in IP camera streams. Decoding several feeds can saturate a CPU.",
-      "start": "Connect one private feed and draw a zone that excludes a busy pavement.",
+      "start": "Draw a zone that excludes the pavement. Walk inside and outside it, then check which events qualify for an alert.",
       "license": "MIT",
       "licenseUrl": "https://github.com/blakeblackshear/frigate/blob/dev/LICENSE",
       "maturity": "Active",
@@ -1097,7 +1097,7 @@
       "track": "Wake words",
       "platform": "Raspberry Pi",
       "summary": "Try streaming wake word detection on a Raspberry Pi 4 with a USB microphone. The bundled pretrained models carry a noncommercial share-alike license (CC BY-NC-SA 4.0).",
-      "start": "Run examples/detect_from_microphone.py. Compare scores for your phrase and ordinary conversation at the same distance.",
+      "start": "Run examples/detect_from_microphone.py. Say the wake phrase five times and play five similar phrases at the same distance. Count misses and false triggers separately.",
       "license": "Apache-2.0",
       "licenseUrl": "https://github.com/dscripka/openWakeWord/blob/main/LICENSE",
       "maturity": "Active",
@@ -1537,7 +1537,7 @@
       "track": "Voice",
       "platform": "Raspberry Pi",
       "summary": "On a Raspberry Pi 4 running 64-bit Home Assistant OS, this Wyoming app recognizes selected phrases such as lamp names. It cannot take free-form dictation.",
-      "start": "Enable a single lighting command. Compare a supported phrase with a paraphrase and read the transcript before changing the automation.",
+      "start": "Try Turn on the kitchen light and Light up the kitchen. Compare transcripts to see whether the grammar accepts both word orders.",
       "license": "Apache-2.0",
       "licenseUrl": "https://github.com/OHF-Voice/apps/blob/main/LICENSE",
       "maturity": "Active",
@@ -2895,6 +2895,218 @@
         "upsidedownlabs/Chords-Python",
         "mne-tools/mne-python"
       ]
+    }
+  ],
+  "ai-3d-printing": [
+    {
+      "repo": "TheSpaghettiDetective/moonraker-obico",
+      "name": "Moonraker Obico",
+      "track": "Camera setup",
+      "platform": "Klipper",
+      "summary": "A webcam and a Klipper host such as a Raspberry Pi send frames through the Moonraker integration to Obico. The plugin needs a separate detection server.",
+      "start": "Link your server in the installer. With heaters off, slide a printed grid across the cold bed and check that all four corners stay in frame.",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/TheSpaghettiDetective/moonraker-obico/blob/master/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 189,
+      "updated": "2026-12-29",
+      "links": [
+        "/projects/thespaghettidetective--obico-server",
+        "/products/raspberry-pi-5"
+      ],
+      "image": "/ai-categories/print-0.webp",
+      "imageSource": "https://raw.githubusercontent.com/TheSpaghettiDetective/moonraker-obico/master/docs/img/readme-failure-detected.png",
+      "imageAlt": "Obico failure alert with a camera view and detection score"
+    },
+    {
+      "repo": "TheSpaghettiDetective/OctoPrint-Obico",
+      "name": "OctoPrint Obico",
+      "track": "Camera setup",
+      "platform": "OctoPrint",
+      "summary": "This plugin connects an OctoPrint host and webcam to Obico for alerts and remote control. A stale snapshot can hide a failure even when the video looks fine.",
+      "start": "Find Obico in Plugin Manager. Move a card under the idle camera and compare the snapshot with the live view before linking alerts.",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/TheSpaghettiDetective/OctoPrint-Obico/blob/master/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 143,
+      "updated": "2026-12-28",
+      "links": [
+        "/projects/thespaghettidetective--obico-server",
+        "/collections/edge-ai-vision"
+      ],
+      "image": "/ai-categories/print-1.webp",
+      "imageSource": "https://raw.githubusercontent.com/TheSpaghettiDetective/obico-server/release/frontend/static/img/octoprint-plugin-guide/install_plugin.png",
+      "imageAlt": "Obico installation in the OctoPrint plugin manager"
+    },
+    {
+      "repo": "willuhmjs/forgetti",
+      "name": "Forgetti",
+      "track": "Failure detection",
+      "platform": "MJPEG",
+      "summary": "A computer running YOLOv8 looks for loose filament in a camera stream. Forgetti expects MJPEG, and larger models can fall behind on slower hosts.",
+      "start": "Draw a box around the bed to exclude the spool. Compare false detections with the full frame on the same saved clip served as MJPEG.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/willuhmjs/forgetti/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 20,
+      "updated": "2026-12-29",
+      "links": [
+        "/collections/local-ai-devices",
+        "/projects/oliverbravery--printguard"
+      ],
+      "image": "/card-media/print-forgetti.webp",
+      "imageSource": "https://raw.githubusercontent.com/willuhmjs/forgetti/main/docs/bounding.png",
+      "imageAlt": "Forgetti camera view with a detection region around loose filament"
+    },
+    {
+      "repo": "kdmukAI-bot/3d-print-monitor",
+      "name": "3D Print Monitor",
+      "track": "Failure detection",
+      "platform": "Bambu P1S",
+      "summary": "A computer on the local network projects G-code onto P1S camera frames to find missing parts. Optional AI review can send images off the network. Moving the camera invalidates the alignment.",
+      "start": "Compare a saved frame with its projected outline. Check two opposite corners before treating a displaced edge as a fallen part.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/kdmukAI-bot/3d-print-monitor/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 131,
+      "updated": "2026-12-16",
+      "links": [
+        "/projects/dmontgomery40--bambu-printer-mcp"
+      ],
+      "image": "/ai-categories/print-3.webp",
+      "imageSource": "https://raw.githubusercontent.com/kdmukAI-bot/3d-print-monitor/main/docs/live-page-preview/composite.jpg",
+      "imageAlt": "Camera overlay marking a fallen pin among upright parts"
+    },
+    {
+      "repo": "Aleksusss/ha-p1s-ai-print-monitor",
+      "name": "P1S AI Print Monitor",
+      "track": "Failure detection",
+      "platform": "Home Assistant",
+      "summary": "A Home Assistant package smooths Obico scores against a printer baseline. Its author tested one P1S with an x86-64 Docker host. The monitor skips heating and leveling.",
+      "start": "Select Notify Only. Compare the archived boxes from a warning with a normal frame before masking any region.",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/Aleksusss/ha-p1s-ai-print-monitor/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 2,
+      "updated": "2026-12-22",
+      "links": [
+        "/collections/ai-smart-home",
+        "/projects/thespaghettidetective--obico-server"
+      ],
+      "image": "/ai-categories/print-4.webp",
+      "imageSource": "https://raw.githubusercontent.com/Aleksusss/ha-p1s-ai-print-monitor/main/docs/images/2026-10-08-2-detached.jpg",
+      "imageAlt": "P1S chamber view from the maintainer's detached part report"
+    },
+    {
+      "repo": "noskillor/bambu-print-guard",
+      "name": "Bambu Print Guard",
+      "track": "Failure detection",
+      "platform": "Home Assistant",
+      "summary": "A local container scores Bambu camera frames and sends alerts through Home Assistant. The tested P1S setup uses LAN-only mode. Pause commands also need Developer Mode.",
+      "start": "Check the camera and layer entities first. Match a spike on the score chart to a snapshot without enabling printer commands.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/noskillor/bambu-print-guard/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 1,
+      "updated": "2026-11-16",
+      "links": [
+        "/collections/ai-smart-home",
+        "/projects/dmontgomery40--bambu-printer-mcp"
+      ],
+      "image": "/ai-categories/print-5.webp",
+      "imageSource": "https://raw.githubusercontent.com/noskillor/bambu-print-guard/main/docs/images/dashboard-status.png",
+      "imageAlt": "Print Guard status tiles and score history"
+    },
+    {
+      "repo": "maccheneso/homeassistant-3d-fail-detection",
+      "name": "Local YOLO Fail Detection",
+      "track": "Failure detection",
+      "platform": "Raspberry Pi",
+      "summary": "A Pi runs a Python detector for Home Assistant on local camera images. The classes depend on the training set. Check weight permissions separately from the code license.",
+      "start": "Run the example failure frame and a clean bed photo through the same model. Record the scores before setting an alert threshold.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/maccheneso/homeassistant-3d-fail-detection/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 4,
+      "updated": "2026-01-21",
+      "links": [
+        "/collections/tinyml-sensors",
+        "/collections/edge-ai-vision"
+      ],
+      "image": "/ai-categories/print-6.webp",
+      "imageSource": "https://raw.githubusercontent.com/maccheneso/homeassistant-3d-fail-detection/main/AI_3D_FailDetect_Raspberry_HA/assets/spaghetti_detection.png",
+      "imageAlt": "A box around a filament tangle in the project's example frame"
+    },
+    {
+      "repo": "sundholmm/design-to-print",
+      "name": "Design to Print",
+      "track": "Part preparation",
+      "platform": "macOS",
+      "summary": "On a Mac, an assistant uses SolidCraft for CAD and Bambu Printer MCP for slicing and dispatch. A photo alone cannot establish hole spacing. Printer credentials are stored locally in plain text.",
+      "start": "Ask for a two-hole bracket from a sketch, supply measured centers in millimeters and stop at the dimensioned preview. Check both holes against the original.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sundholmm/design-to-print/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 0,
+      "updated": "2026-12-26",
+      "links": [
+        "/projects/codeofaxel--kiln",
+        "/collections/ai-hardware-design#alphadl--mesh-repair-mcp",
+        "/mcp"
+      ],
+      "image": "/ai-categories/print-7.webp",
+      "imageSource": "https://raw.githubusercontent.com/sundholmm/design-to-print/main/docs/screen-example.png",
+      "imageAlt": "Measured bracket preview and print orientation in Design to Print"
+    },
+    {
+      "repo": "YwVeEiS/Plateful",
+      "name": "Plateful",
+      "track": "Part preparation",
+      "platform": "OrcaSlicer",
+      "summary": "Run the Snapmaker Orca engine on a server and inspect sliced layers in a browser. A queue can track spools, but it cannot tell whether the loaded material matches a profile.",
+      "start": "Slice a hollow cylinder twice with different wall counts. Compare the toolpaths and filament estimates before assigning a printer.",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/YwVeEiS/Plateful/blob/main/LICENSE",
+      "maturity": "Experimental",
+      "beginner": true,
+      "stars": 7,
+      "updated": "2026-12-26",
+      "links": [
+        "/projects/maxellis--orcaslicer-mcp",
+        "/collections/ai-lab-instruments"
+      ],
+      "image": "/ai-categories/print-8.webp",
+      "imageSource": "https://raw.githubusercontent.com/YwVeEiS/Plateful/main/docs/screenshots/layers.png",
+      "imageAlt": "Plateful layer preview of a multicolor part"
+    },
+    {
+      "repo": "joeltelling/print-farm-manager",
+      "name": "Print Farm Manager",
+      "track": "Job dispatch",
+      "platform": "Local server",
+      "summary": "A dedicated computer dispatches G-code to idle printers across several brands. There is no built-in authentication. Anyone who can reach the app can retrieve printer keys.",
+      "start": "On an isolated network, register one idle machine and verify its status at the panel. Leave the queue empty until an operator confirms the bed is clear.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/joeltelling/print-farm-manager/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 239,
+      "updated": "2026-12-27",
+      "links": [
+        "/projects/codeofaxel--kiln",
+        "/projects/dmontgomery40--mcp-3d-printer-server"
+      ],
+      "image": "/ai-categories/print-9.webp",
+      "imageSource": "https://raw.githubusercontent.com/joeltelling/print-farm-manager/main/docs/images/fleet.png",
+      "imageAlt": "Fleet view with individual printer states and operator controls"
     }
   ]
 }
