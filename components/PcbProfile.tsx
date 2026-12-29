@@ -12,8 +12,21 @@ import {
 } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
 import { pcbTools, pcbHub, type PcbTool } from "@/lib/pcb";
+
+const projectImages: Record<string, { caption: string; alt: string }> = {
+  boardui: {
+    caption: "3D board viewer",
+    alt: "A circuit board with gold contacts beside the layer controls",
+  },
+  "universal-netlist": {
+    caption: "2.0 project banner",
+    alt: "Green terminal lettering describing schematic and PCB layout support",
+  },
+};
+
 export function PcbProfile({ tool: t }: { tool: PcbTool }) {
   const image = cardMedia(t.href);
+  const artwork = projectImages[t.slug];
   const peers = pcbTools.filter((x) => x.href !== t.href);
   const score = (x: PcbTool) =>
     x.formats.filter((f) => t.formats.includes(f)).length * 2 +
@@ -43,12 +56,12 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
         }
         summary={t.summary}
         media={
-          image?.startsWith("/card-media/") && t.repoUrl && ["boardui", "universal-netlist"].includes(t.slug) ? (
+          image?.startsWith("/card-media/") && t.repoUrl && artwork ? (
             <Photo
               priority
               src={image}
-              alt={t.name + " project artwork"}
-              caption={<a href={t.repoUrl}>Project repository</a>}
+              alt={artwork.alt}
+              caption={<a href={t.repoUrl}>{t.name} {artwork.caption}</a>}
             />
           ) : undefined
         }

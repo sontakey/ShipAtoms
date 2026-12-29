@@ -153,6 +153,8 @@ main .reading-body :is(td, th) {
   overflow-wrap: anywhere;
 }
 main .reading-body th[scope="row"] {
+  /* Size the column to whole words while allowing emergency breaks in stacked rows. */
+  overflow-wrap: break-word;
   font-weight: 600;
 }
 main .reading-body tbody tr:nth-child(even) {
