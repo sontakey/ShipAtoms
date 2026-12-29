@@ -7325,5 +7325,32 @@
    "Disconnecting"
   ],
   "compatibilityNote": "Use the ROS 2 node for sensor messages or the Python RobotMind interface for a bench simulation without ROS."
+ },
+ {
+  "slug": "cpq--stm32",
+  "repo": "cpq/stm32",
+  "category": "Tools",
+  "url": "https://github.com/cpq/cpq.github.io/tree/master/stm32",
+  "projectSlug": null,
+  "stars": 12,
+  "forks": 3,
+  "license": "Not stated",
+  "language": "JavaScript",
+  "pushedAt": "2026-12-29T00:38:51Z",
+  "description": "Browser IDE by Sergey Lyubka (cpq) that edits, builds, flashes and debugs STM32 firmware in one desktop Chromium tab. The author's own code has no license.",
+  "topics": [
+   "STM32",
+   "browser IDE",
+   "WebUSB",
+   "debugger",
+   "AI-agent API"
+  ],
+  "homepage": "https://cpq.github.io/stm32/",
+  "archived": false,
+  "verifiedDate": "2026-12-29",
+  "usage": "Open https://cpq.github.io/stm32/ in Chrome, Edge or Opera on a desktop. Select one of the listed Nucleo boards, or choose a custom MCU. Build the generated blink example. The first build downloads about 28 MB of clang and lld compiled to WebAssembly. Connect an ST-LINK or J-Link probe over USB, then flash and debug from the same tab. Logs arrive over the probe's serial port. An AI agent can drive the page through window.ide in a Chrome extension; ide.help() lists the functions.",
+  "compatibleHardware": [],
+  "guideSections": [],
+  "compatibilityNote": "Needs a desktop Chromium browser and an ST-LINK or J-Link probe. The repository states no license for the author's own code. Bundled parts keep their own licenses, including clang-arm under Apache-2.0, CMSIS under Apache-2.0, Preact under MIT and Ace under BSD-3-Clause. Optional Mongoose networking is GPL-2.0 or commercial. The source lives in the stm32 folder of cpq/cpq.github.io, so the star and fork counts are for that parent repository."
  }
 ]

@@ -450,6 +450,20 @@ export function RepoPage({ s }: { s: Repo }) {
         )}
       </SectionNav>
       <VoiceDetails slug={s.slug} />
+      {s.slug === "cpq--stm32" && (
+        <figure className="my-5">
+          <img
+            src="/card-media/cpq--stm32.webp"
+            alt="Live STM32 browser IDE with the Nucleo-C5A3ZG blink example open"
+            width={1440}
+            height={900}
+            className="w-full rounded-xl"
+          />
+          <figcaption>
+            Screenshot of the live IDE at cpq.github.io/stm32, with a generated Nucleo-C5A3ZG project open.
+          </figcaption>
+        </figure>
+      )}
       {s.slug === "pollen-robotics--microduck_rl" && <BuildPack slug={s.slug} />}
       <DetailLayout
         aside={

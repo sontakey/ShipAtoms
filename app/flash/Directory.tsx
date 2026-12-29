@@ -270,6 +270,11 @@ export function Directory({ board }: { board?: Board }) {
                 title: "CircuitPython downloads",
                 href: "https://circuitpython.org/downloads",
               },
+              {
+                title: "STM32 browser IDE",
+                href: "/software/cpq--stm32",
+                description: "Edit, build, flash and debug STM32 firmware in desktop Chrome, with an ST-LINK or J-Link probe.",
+              },
             ]}
           />
         </section>

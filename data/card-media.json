@@ -534,7 +534,8 @@
     "pollen-robotics--reachy_mini": "https://cdn.shopify.com/s/files/1/0988/4640/9078/files/reachy-mini-wireless.png?v=1776692666",
     "m5stack--stackchan": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_04.webp",
     "adafruit--adafruit-pwm-servo-driver-library": "https://www.adafruit.com/images/480x360/815-05.jpg",
-    "bdring--fluidnc": "https://raw.githubusercontent.com/wiki/bdring/FluidNC/images/logos/FluidNC.svg"
+    "bdring--fluidnc": "https://raw.githubusercontent.com/wiki/bdring/FluidNC/images/logos/FluidNC.svg",
+    "cpq--stm32": "https://cpq.github.io/stm32/"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",

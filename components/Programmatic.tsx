@@ -218,6 +218,15 @@ export function ProgramPage({ path }: { path: string }) {
       {path === "/newsletter/pack" && <Pack />}
       {path === "/chips" && <CardGrid items={destinations(chips)} />}
       {path === "/how-to-flash" && <GuideLinks />}
+      {path === "/how-to-flash" && (
+        <Panel title="STM32 in the browser">
+          <p>
+            The ESP32 guides above use USB serial. STM32 boards are usually programmed through a debug probe.{" "}
+            <a href="/software/cpq--stm32">Sergey Lyubka's STM32 browser IDE</a>{" "}
+            edits, builds, flashes and debugs STM32 firmware in one desktop Chrome, Edge or Opera tab, using an ST-LINK or J-Link probe. The author's own code has no stated license.
+          </p>
+        </Panel>
+      )}
       {b && (
         <>
           <Panel title={b.brand + " / " + b.chip}>

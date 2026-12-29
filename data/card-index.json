@@ -534,7 +534,8 @@
     "pollen-robotics--reachy_mini",
     "m5stack--stackchan",
     "adafruit--adafruit-pwm-servo-driver-library",
-    "bdring--fluidnc"
+    "bdring--fluidnc",
+    "cpq--stm32"
   ],
   "logos": [
     "waveshareteam",
