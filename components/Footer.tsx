@@ -33,6 +33,7 @@ const groups = [
     links: [
       ["Build logs", "/build-logs"],
       ["AI hardware trends", "/trends"],
+      ["Weekly Top 10", "/top"],
       ["Daily five", "/trends/daily"],
       ["ShipAtoms MCP", "/mcp"],
       ["Pinouts & wiring", "/pinouts"],

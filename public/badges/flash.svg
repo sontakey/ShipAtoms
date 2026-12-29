@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="40" viewBox="0 0 210 40" role="img" aria-label="Flash in browser">
+  <rect x=".5" y=".5" width="209" height="39" rx="9" fill="#dcf9ec" stroke="#659782"/>
+  <g stroke="#254c40" stroke-linejoin="round">
+    <path fill="#fff4e8" d="m12 14 12-6 12 6-12 6z"/>
+    <path fill="#94dec2" d="m12 14 12 6v13l-12-6z"/>
+    <path fill="#72a78c" d="m24 20 12-6v13l-12 6z"/>
+    <path fill="#ffba91" d="m25 6-8 13h6l-2 9 10-13h-7l4-9z"/>
+  </g>
+  <text x="46" y="25.5" font-family="system-ui,sans-serif" font-weight="650" font-size="16" fill="#153e33">Flash in browser</text>
+</svg>

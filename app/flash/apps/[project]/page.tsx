@@ -1,3 +1,4 @@
+import { FlashButton } from "@/components/FlashButton";
 import { notFound } from "next/navigation";
 import { base, pageInfo } from "@/lib";
 import { projects, appPath } from "@/lib/flash";
@@ -76,6 +77,7 @@ export default async function Page(props: Props) {
         <a href="#gallery">Gallery</a>
         <a href="#install">Installation</a>
         <a href="#about">What it is</a>
+        <a href="#readme">README button</a>
         <a href="/flash#guide">Flashing guide</a>
         <a href={p.repo}>View on GitHub</a>
       </SectionNav>
@@ -84,6 +86,10 @@ export default async function Page(props: Props) {
         <SectionHeading>What it is</SectionHeading>
         <p>{p.about}</p>
         <a href={p.repo}>{p.creator} on GitHub</a>
+      </section>
+      <section id="readme">
+        <SectionHeading>Share the installer</SectionHeading>
+        <FlashButton path={path} name={p.name} />
       </section>
     </div>
   );

@@ -8,6 +8,7 @@ import { readableDay } from "./daily";
 import { logPages } from "./build-logs";
 import {issues,issuePath} from "./newsletter/issues";
 import editions from "@/data/daily/editions.json";
+import topWeeks from "@/data/top/weeks.json";
 import trendData from "@/data/trends.json";
 import flashHub from "@/data/flash-hub.json";
 import { hardwarePages, softwarePages } from "./bench";
@@ -155,6 +156,14 @@ export const pages = [
  ...physicalPages,
  ...discoveryPages,
  ...logPages,
+  ...["", ...topWeeks].map((week) => ({
+    name: week ? "Top 10 · " + readableDay(week) : "Weekly Top 10",
+    href: week ? "/top/" + week : "/top",
+    summary: week
+      ? "Study the ten hardware projects ranked for the week of " + readableDay(week) + ". Explore the original scores, build ideas and source repositories."
+      : "Explore ten hardware projects through the skills they teach. See how releases, community mentions and GitHub activity shape the ranking.",
+    section: "hacker-tools",
+  })),
   {
     name: "Daily five",
     href: "/trends/daily",

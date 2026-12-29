@@ -1,4 +1,32 @@
 import { tools } from "@/lib/hacker";
+import { callLog } from "@/lib/mcp-log.mjs";
+import { citation, citeMarkdown } from "@/lib/citation";
+import { projectSource } from "@/lib/buildPacks";
+import { checked } from "@/lib/spec";
+import catalog from "@/data/catalog.json";
+import trends from "@/data/trends.json";
+
+const collections = {
+  search_projects: citation("/directory", catalog.updated),
+  get_project_context: citation("/directory", catalog.updated),
+  get_board_pinout: citation("/pinouts", checked),
+  search_hardware: citation("/products", checked),
+  get_hardware_spec: citation("/products", checked),
+  get_board_context: citation("/products", checked),
+  search_software: citation("/software", catalog.updated),
+  get_ai_hardware_trends: citation("/trends", trends.snapshot),
+};
+function resultCount(value: unknown) {
+  if (value === undefined) return 0;
+  if (Array.isArray(value)) return value.length;
+  if (value && typeof value === "object") {
+    if ("items" in value && Array.isArray(value.items))
+      return value.items.length;
+    if ("chooseSlug" in value && Array.isArray(value.chooseSlug))
+      return value.chooseSlug.length;
+  }
+  return 1;
+}
 const headers = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -66,13 +94,37 @@ export async function POST(req: Request) {
     case "tools/list":
       return ok({ tools: list });
     case "tools/call": {
-      if (typeof p?.name !== "string" || !Object.hasOwn(tools, p.name))
+      if (typeof p?.name !== "string" || !Object.hasOwn(tools, p.name)) {
+        console.info(JSON.stringify(callLog("unknown", 0, null, true)));
         return error(-32602, "Unknown tool");
+      }
+      const name = p.name as keyof typeof tools;
       try {
-        const value = tools[p.name as keyof typeof tools].execute(
-          p.arguments ?? {},
-        );
+        const value = tools[name].execute(p.arguments ?? {});
+        const count = resultCount(value);
+        let source = collections[name];
+        if (typeof value === "string") {
+          const slug = p.arguments.slug.trim();
+          source =
+            name === "get_project_context"
+              ? projectSource(slug)
+              : citation("/products/" + slug, checked);
+        } else if (
+          value &&
+          typeof value === "object" &&
+          "sourceUrl" in value &&
+          "citationUrl" in value &&
+          "sourceDate" in value &&
+          typeof value.sourceUrl === "string" &&
+          typeof value.citationUrl === "string" &&
+          typeof value.sourceDate === "string"
+        ) {
+          const { sourceUrl, citationUrl, sourceDate } = value;
+          source = { sourceUrl, citationUrl, sourceDate };
+        }
+        console.info(JSON.stringify(callLog(name, count, p.arguments)));
         return ok({
+          _meta: source,
           isError: value === undefined,
           content: [
             {
@@ -81,11 +133,16 @@ export async function POST(req: Request) {
                 typeof value === "string"
                   ? value
                   : (JSON.stringify(value) ??
-                    "No matching record. Check the product slug or board name."),
+                    "No matching record. Check the product slug or board name.\n" +
+                      citeMarkdown(collections[name])),
             },
+            ...(Array.isArray(value) && !count
+              ? [{ type: "text", text: citeMarkdown(collections[name]) }]
+              : []),
           ],
         });
       } catch {
+        console.info(JSON.stringify(callLog(name, 0, null, true)));
         return error(
           -32602,
           "Invalid arguments. Check tools/list for the input schema.",

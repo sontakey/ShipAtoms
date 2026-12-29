@@ -1,3 +1,5 @@
+import { ProjectSetup } from "./ProjectSetup";
+import { setupFor } from "@/lib/projectSetup";
 import { SectionHeading } from "@/components/LibraryKit";
 import { projects } from "@/lib/catalog";
 import type { ProjectProfile } from "@/lib/profiles";
@@ -54,6 +56,7 @@ export function RichProfile({
   profile: ProjectProfile;
   slug: string;
 }) {
+  const guide = setupFor(slug);
   const h = r.hardwareAndRequirements;
   return (
     <div className="profileText">
@@ -95,14 +98,18 @@ export function RichProfile({
         </div>
         <p>{h.notes}</p>
       </section>
-      <section id="setup">
-        <SectionHeading>Setup & usage</SectionHeading>
-        <ol>
-          {r.setupAndUsage.map((t, i) => (
-            <li key={i}>{t}</li>
-          ))}
-        </ol>
-      </section>
+      {guide ? (
+        <ProjectSetup guide={guide} />
+      ) : (
+        <section id="setup">
+          <SectionHeading>Setup & usage</SectionHeading>
+          <ol>
+            {r.setupAndUsage.map((t, i) => (
+              <li key={i}>{t}</li>
+            ))}
+          </ol>
+        </section>
+      )}
       <section id="uses">
         <SectionHeading>Use cases</SectionHeading>
         {list(r.useCases)}

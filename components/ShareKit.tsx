@@ -1,9 +1,18 @@
+import { FlashButton } from "./FlashButton";
+import { projects, appPath } from "@/lib/flash";
 import { bySlug } from "@/lib/sharing";
 import { Featured } from "./Featured";
 import { Copy } from "./Copy";
 import { ActionLink } from "./ShellKit";
 export function ShareKit({ slug }: { slug: string }) {
   const p = bySlug.get(slug)!;
+  const firmware = Object.values(projects).find(
+    (f) =>
+      f.repo
+        .toLowerCase()
+        .replace("https://github.com/", "")
+        .replace("/", "--") === slug,
+  );
   const url = "https://shipatoms.com" + p.href;
   const image = "/api/og/project/" + slug;
   const topic = [p.board, p.category].filter(Boolean).join(" / ");
@@ -13,6 +22,13 @@ export function ShareKit({ slug }: { slug: string }) {
       <Featured slug={slug} name={p.name} url={url} />
       <details className="border-b border-[var(--line)] pb-5">
         <summary className="cursor-pointer">Share kit for {p.name}</summary>
+        {firmware ? (
+          <FlashButton path={appPath(firmware)} name={firmware.name} />
+        ) : (
+          <a href="/badge#flash-button">
+            Get a Flash in browser button for firmware
+          </a>
+        )}
         <img
           loading="lazy"
           className="my-5 rounded-xl w-full max-w-2xl"

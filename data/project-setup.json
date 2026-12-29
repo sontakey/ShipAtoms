@@ -1,0 +1,166 @@
+{
+  "schreibfaul1--esp32-miniwebradio": {
+    "checked": "2026-12-29",
+    "setup": [
+      "For MiniWebRadio V4, check for at least 8 MB each of flash and PSRAM. Over-the-air updates need 16 MB of flash.",
+      "For the S3 or P4 build, clone the project with Git in VS Code using the pioarduino IDE extension. Match the chip and partition to your board, then select its definition in settings.h.",
+      "Extract Content_On_SD_Card.zip to the SD card. Connect over USB, build and upload. Set Wi-Fi from a phone on first boot or edit networks.csv on the card."
+    ],
+    "trouble": [
+      "If the card is unavailable, check the display module’s wiring. Many display slots share SPI lines and cannot serve as the SD_MMC slot.",
+      "If Wi-Fi appears to be ignored, check whether Ethernet received an address during startup. The radio gives that connection priority."
+    ],
+    "sources": {
+      "README": "https://github.com/schreibfaul1/ESP32-MiniWebRadio/blob/master/README.md",
+      "Installation PDF": "https://github.com/schreibfaul1/ESP32-MiniWebRadio/blob/master/docs/How%20to%20install.pdf"
+    }
+  },
+  "jonathanmuller--nomodem": {
+    "checked": "2026-12-29",
+    "warning": "Check local reception rules. Unauthorized transmission is illegal almost everywhere and can disrupt phones. The project limits transmission to authorized, cabled tests with attenuation in a shielded lab. Never use an antenna for a transmitting test. Remove cell identities and area codes before sharing scans.",
+    "setup": [
+      "Start with the receive-only cell scanner. It needs an ESP32-S3 with at least 4 MB of flash and no SIM.",
+      "Connect the native USB port. In Chrome or Edge, use Install on the project’s flash page. Leave erase unchecked to preserve an existing crystal calibration."
+    ],
+    "trouble": [
+      "If no cells appear, the README suggests moving near a window. The scanner’s selftest runs synthetic signals through the detector. A passing report ends with 0 wrong and 0 phantoms.",
+      "If the console is missing, check the USB path. The guide has a separate UART console build for boards that only expose a USB-to-serial bridge."
+    ],
+    "sources": {
+      "README": "https://github.com/jonathanmuller/NoModem/blob/main/README.md",
+      "Getting started": "https://github.com/jonathanmuller/NoModem/blob/main/docs/getting-started.md",
+      "Scanner installer": "https://jonathanmuller.github.io/NoModem/"
+    }
+  },
+  "smartevse--smartevse-3": {
+    "checked": "2026-12-29",
+    "warning": "The controller switches mains power. SmartEVSE requires protective earth, a circuit breaker and a residual-current circuit breaker. The installation guide warns that silent and energy-efficient AC/DC contactors can malfunction.",
+    "setup": [
+      "On a controller running v3.9.0 or later, select SetupWifi in the WiFi menu. Join SmartEVSE-config from a phone with the password on the top line of the display.",
+      "Open 192.168.4.1 and enter the home network details. For v3.6.4 through v3.8.x, follow the separate ESPTouch procedure in Configuration."
+    ],
+    "trouble": [
+      "If a delayed charge behaves unexpectedly after a reboot, wait for the network clock to synchronize. The project says schedules with a stop time more than 24 hours after the start are untested."
+    ],
+    "sources": {
+      "README": "https://github.com/SmartEVSE/SmartEVSE-3/blob/master/README.md",
+      "Installation": "https://github.com/SmartEVSE/SmartEVSE-3/blob/master/docs/installation.md",
+      "Configuration": "https://github.com/SmartEVSE/SmartEVSE-3/blob/master/docs/configuration.md",
+      "Operation": "https://github.com/SmartEVSE/SmartEVSE-3/blob/master/docs/operation.md"
+    }
+  },
+  "xinnan-tech--xiaozhi-esp32-server": {
+    "checked": "2026-12-29",
+    "warning": "The maintainers advise against production use. The server has not passed a network security assessment. Review third-party providers’ terms and privacy policies before using their services.",
+    "setup": [
+      "For one assistant without a database, follow the server-only Docker guide. Place docker-compose.yml in the working directory and save the downloaded config.yaml as data/.config.yaml.",
+      "For local recognition, put model.pt in models/SenseVoiceSmall. Configure the model choices, then run docker compose up -d from the working directory.",
+      "Use docker logs -f xiaozhi-esp32-server to compare startup output with the deployment guide."
+    ],
+    "trouble": [
+      "If recognition produces unexpected languages, check that models/SenseVoiceSmall/model.pt exists. If EdgeTTS repeatedly times out, the FAQ suggests retrying with the proxy disabled."
+    ],
+    "sources": {
+      "README": "https://github.com/xinnan-tech/xiaozhi-esp32-server/blob/main/README.md",
+      "Server deployment": "https://github.com/xinnan-tech/xiaozhi-esp32-server/blob/main/docs/Deployment.md",
+      "FAQ": "https://github.com/xinnan-tech/xiaozhi-esp32-server/blob/main/docs/FAQ.md"
+    }
+  },
+  "pschatzmann--arduino-audio-tools": {
+    "checked": "2026-12-29",
+    "setup": [
+      "Import the library ZIP through Arduino’s Include Library menu or clone the repository into the Arduino libraries folder.",
+      "Start with streams-generator-serial to see a generated signal on Serial Plotter. For an external digital-to-analog converter, compare the streams-generator-i2s example."
+    ],
+    "trouble": [
+      "Check the example’s optional library requirements. For more detail than the default warnings, enable debug logging to Serial with AudioToolsLogger.begin(Serial, AudioToolsLogLevel::Debug).",
+      "For a bug report, include the sketch, hardware, board package and library versions. The project directs usage questions to Discussions."
+    ],
+    "sources": {
+      "README": "https://github.com/pschatzmann/arduino-audio-tools/blob/main/README.md",
+      "Example index": "https://github.com/pschatzmann/arduino-audio-tools/wiki/Examples"
+    }
+  },
+  "meatpihq--wican-fw": {
+    "checked": "2026-12-29",
+    "warning": "Keep the vehicle parked throughout setup. The vehicle step needs the ignition on, with no need to run the engine. Use a private network only. The manufacturer cautions that firmware 6 is beta software and may be unstable.",
+    "setup": [
+      "Identify the device first. WiCAN PRO, OBD and USB have separate manuals. On PRO, check the installed version under About.",
+      "For PRO firmware 6, follow Quick Setup from a phone or laptop. Join the WiCAN access point, open 192.168.0.10 and test the private 2.4 GHz network. Review settings before saving."
+    ],
+    "trouble": [
+      "If Quick Setup looks unfamiliar, check for stable 4.x firmware and use the legacy manual. Its web interface differs from version 6.",
+      "On PRO version 6, a red fault count opens the device fault list. For boot_errors, the manual directs you to the beginning of the startup log."
+    ],
+    "sources": {
+      "README": "https://github.com/meatpiHQ/wican-fw/blob/main/README.md",
+      "PRO manual": "https://docs.meatpi.com/wican-pro/",
+      "Quick Setup": "https://docs.meatpi.com/wican-pro/getting-started/quick-setup/",
+      "Fault codes": "https://docs.meatpi.com/wican-pro/troubleshooting/faults/",
+      "4.x manual": "https://meatpihq.github.io/wican-fw/"
+    }
+  },
+  "e2002--yoradio": {
+    "checked": "2026-12-29",
+    "setup": [
+      "Use Arduino IDE 1.8.19 with the ESP32 core and filesystem uploader. Install the libraries for your display and controls.",
+      "Open yoRadio/yoRadio.ino. Put the generated myoptions.h beside the sketch and select the display and audio hardware there. Leave options.h alone.",
+      "Follow the wiki’s font and board settings, upload the sketch data first, then upload the sketch and reboot. Join yoRadioAP and open 192.168.4.1 to set up Wi-Fi."
+    ],
+    "trouble": [
+      "Check that only one audio output is enabled. For an I2S converter set VS1053_CS to 255. For a VS1053 set I2S_DOUT to 255.",
+      "For a noisy edge on an INITR_BLACKTAB display, the README shows the column and row offsets to use in Adafruit_ST7735.cpp."
+    ],
+    "sources": {
+      "README": "https://github.com/e2002/yoradio/blob/main/README.md",
+      "Build and flash": "https://github.com/e2002/yoradio/wiki/How-to-flash",
+      "Example settings": "https://github.com/e2002/yoradio/blob/main/examples/myoptions.h"
+    }
+  },
+  "xinyuan-lilygo--t-embed": {
+    "checked": "2026-12-29",
+    "setup": [
+      "Install the ESP32 board package through Arduino’s Boards Manager. The project tested 2.0.14. Copy the contents of lib to the Arduino libraries directory and match flash size and partitions to the board.",
+      "For the factory example, follow the separate resource upload and compilation steps. The esp32fs upload plugin does not work in Arduino IDE 2.x. PlatformIO selects the factory example by default."
+    ],
+    "trouble": [
+      "For a blank screen after upload, test the factory firmware and restore the bundled TFT_eSPI library. Decline the library upgrade prompt because it overwrites the display configuration.",
+      "If the upload port disappears, connect USB, hold BOOT in the encoder, press and release RST, then release BOOT and upload."
+    ],
+    "sources": {
+      "README": "https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/README.md",
+      "PlatformIO configuration": "https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/platformio.ini"
+    }
+  },
+  "raspberrypi--pico-examples": {
+    "checked": "2026-12-29",
+    "setup": [
+      "Set up the Pico C/C++ SDK with the Raspberry Pi Pico extension for VS Code or follow the SDK’s Linux toolchain instructions.",
+      "Choose the board at CMake configuration. For Pico 2, -DPICO_BOARD=pico2 selects RP2350. The default platform is RP2040.",
+      "Try blink for the onboard LED, hello_usb for USB output or hello_serial for serial output."
+    ],
+    "trouble": [
+      "For a missing build target, read the CMake configuration output. It lists skipped examples. Some need a specific chip, and wireless examples need a board with the corresponding radio."
+    ],
+    "sources": {
+      "README": "https://github.com/raspberrypi/pico-examples/blob/master/README.md",
+      "Pico SDK setup": "https://github.com/raspberrypi/pico-sdk/blob/master/README.md"
+    }
+  },
+  "n-ia-hane--esphome-intercom": {
+    "checked": "2026-12-29",
+    "setup": [
+      "In Home Assistant, open Settings and find VoIP Stack in Marketplace. Install it, restart if prompted, then add VoIP Stack under Devices & services.",
+      "Keep the identity created during setup. In the 2026.12 release, add a second SIP account. Choose SIP account mode on each VoIP Stack card and select its account device.",
+      "Use separate devices for the first call and allow microphone access on both."
+    ],
+    "trouble": [
+      "If the wrong phone calls, check Calling phone and the card’s selected phone. Destination identifies the other end.",
+      "If it rings but audio is missing, record which direction is silent and collect the SIP negotiation and media diagnostics. Include ESP firmware logs only for calls involving an ESP device. Remove secrets before sharing."
+    ],
+    "sources": {
+      "README": "https://github.com/n-IA-hane/esphome-intercom/blob/main/README.md",
+      "Troubleshooting": "https://github.com/n-IA-hane/esphome-intercom/blob/main/docs/troubleshooting.md"
+    }
+  }
+}

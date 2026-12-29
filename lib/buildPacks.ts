@@ -1,3 +1,6 @@
+import { citation, citeMarkdown } from "./citation";
+import { setupFor } from "./projectSetup";
+import catalog from "@/data/catalog.json";
 import projects from "@/data/projects.json";
 
 import software from "@/data/software.json";
@@ -156,6 +159,15 @@ const guides = new Map<string, Guide>([
 ]);
 
 const base = "https://shipatoms.com";
+export const projectPath = (slug: string) =>
+  (slug === rl.slug ? "/software/" : "/projects/") + slug;
+export function projectSource(slug: string) {
+  return citation(
+    projectPath(slug),
+    guides.get(slug)?.checked ?? setupFor(slug)?.checked ??
+      repos.get(slug)?.verifiedDate ?? catalog.updated,
+  );
+}
 export function projectInfo(slug: string) {
   const p = bySlug.get(slug);
   if (!p) return;
@@ -164,6 +176,7 @@ export function projectInfo(slug: string) {
     slug,
     name: p.name,
     repo: p.repo,
+    ...projectSource(slug),
     checked: g?.checked ?? null,
     board: slug === rl.slug ? null : g?.board ?? null,
   };
@@ -206,7 +219,7 @@ export function packData(slug: string) {
   const g = guides.get(slug),
     profile = profiles[slug],
     sw = repos.get(slug);
-  const path = (slug === rl.slug ? "/software/" : "/projects/") + slug;
+  const path = projectPath(slug);
   const devices = packBoards(slug)
     .map((d) => {
       const pin = boards.find(
@@ -246,9 +259,12 @@ export function packData(slug: string) {
     /^(?:Bambu Studio with |[^,]*\bprinters?\b(?! profile))/i.test(hardware[0] ?? "");
   const targetLabel = electronics ? "Board" : slug === rl.slug ? "Runs on"
     : printerTarget ? "Printers" : "Requirements";
-  const setup = withoutPinClaims(profile?.setupAndUsage);
+  const guide = setupFor(slug);
+  const setup = withoutPinClaims(guide
+    ? [...("warning" in guide ? [guide.warning] : []), ...guide.setup]
+    : profile?.setupAndUsage);
   const sources = [
-    p.url + "#readme",
+    ...(guide ? Object.values(guide.sources) : [p.url + "#readme"]),
     ...(g?.sources ?? []).map((s) =>
       s.startsWith("https://") ? s : p.url + "/blob/HEAD/" + s,
     ),
@@ -282,7 +298,6 @@ export function projectContext(slug: string) {
   const {
     p,
     g,
-    path,
     devices,
     hardware,
     electronics,
@@ -299,7 +314,7 @@ export function projectContext(slug: string) {
     items.length ? [label, ...items.map((x) => "- " + x)] : [];
   return [
     "# Build pack — " + p.repo,
-    base + path,
+    citeMarkdown(projectSource(slug)),
     "Catalog license: " + p.license + ". Confirm file-specific terms upstream.",
     g
       ? "Manually checked against documentation on " +

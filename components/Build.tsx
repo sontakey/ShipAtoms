@@ -1,3 +1,4 @@
+import { setupFor } from "@/lib/projectSetup";
 import { ReadingLayout, ReadingLinks } from "./ReadingKit";
 import { guidesFor } from "@/lib/reading";
 import { SectionNav } from "@/components/PageKit";
@@ -223,6 +224,7 @@ export function Build({ p, children, compatible }: { p: Project; children: React
                 ["architecture", "Architecture"],
                 ["requirements", "Requirements"],
                 ["setup", "Setup"],
+                ...(setupFor(p.slug) ? [["troubleshooting", "Troubleshooting"]] : []),
                 ["uses", "Use cases"],
                 ["alternatives", "Alternatives"],
                 ["limitations", "Limitations"],

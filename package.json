@@ -2,6 +2,7 @@
   "name": "shipatoms-v2",
   "private": true,
   "scripts": {
+    "top:weekly": "node scripts/top-weekly.mjs",
     "trends:refresh": "node scripts/refresh-trends.mjs",
     "dev": "next dev",
     "build": "node scripts/verify-integrity.mjs && next build && node scripts/check-pages.mjs",
@@ -23,7 +24,7 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/programmatic.test.ts scripts/growth.test.ts scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs",
+    "test": "node --import tsx --test scripts/loops.test.ts scripts/programmatic.test.ts scripts/growth.test.ts scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs",
     "verify:integrity": "node scripts/verify-integrity.mjs",
     "flash:sync": "node scripts/sync-flash-hub.mjs",
     "flash:promote": "node --import tsx scripts/promote-flash.mjs"

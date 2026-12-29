@@ -41,6 +41,7 @@ export default function Page() {
     <Hub path="/trends">
       <CategoryTrendingStrip group="all" expanded>
         <SectionNav label="Browse picks by category">
+          <a href="/top">Weekly Top 10</a>
           {Array.from(
             new Set([
               "pcb-tools",

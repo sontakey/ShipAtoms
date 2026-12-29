@@ -1,4 +1,5 @@
 export function sceneFor(key: string, position?: number) {
+  if (key === "/top" || key.startsWith("/top/")) return "trends";
   if (key === "/lessons") return "featured-robots";
   if (key === "/lessons/microduck") return "featured-projects";
   if (key === "/lessons/stackchan") return "software";

@@ -12,6 +12,7 @@ import {
   unpack,
   type Image,
 } from "@/lib/flash-validation";
+import { startFlash } from "@/lib/flash-attempt";
 import type { Entry } from "@/lib/flash";
 
 type Session = {
@@ -21,6 +22,7 @@ type Session = {
   images: Image[];
   writing: boolean;
   verified?: boolean;
+  finish?: ReturnType<typeof startFlash>;
 };
 async function release(session: Session) {
   session.cancel.abort();
@@ -33,8 +35,10 @@ async function release(session: Session) {
 const speeds = ["460800", "921600", "115200"];
 export default function WebFlasher({
   target,
+  firmware,
   onWriting,
 }: {
+  firmware?: string;
   target?: { chip: string; entry: Entry };
   onWriting: (writing: boolean) => void;
 }) {
@@ -80,6 +84,7 @@ export default function WebFlasher({
   function disconnect(s: Session, message: string, done = false) {
     if (active.current !== s) return;
     active.current = null;
+    s.finish?.(done);
     setPhase(done ? "done" : "idle");
     setConfirmed(false);
     setErase(false);
@@ -272,6 +277,10 @@ export default function WebFlasher({
     )
       return;
     s.writing = true;
+    s.finish = startFlash(
+      target?.entry.board ?? s.loader.chip.CHIP_NAME,
+      local ? "local-bin" : (firmware ?? target?.entry.project ?? "unknown"),
+    );
     onWriting(true);
     setPhase("writing");
     setStatus("Writing and verifying. Keep USB connected and this tab open.");
@@ -305,6 +314,7 @@ export default function WebFlasher({
       });
       s.cancel.signal.throwIfAborted();
       s.verified = true;
+      s.finish(true);
       setProgress(100);
       // Native USB can disappear during reset. Verification has finished.
       await s.loader.after("hard_reset").catch(() => {});

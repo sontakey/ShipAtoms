@@ -74,6 +74,8 @@ function analyticsUrl(value) {
   if (!/^https?:$/.test(url.protocol)) return "";
   const clean = new URL(url.origin + url.pathname);
   for (const [key, value] of url.searchParams) {
+    if (key === "ref" && ["mcp", "flash-button", "leaderboard"].includes(value))
+      clean.searchParams.set(key, value);
     if (/^(utm_[a-z0-9_]+|gclid|dclid|gclsrc|gbraid|wbraid|gad_source|gad_campaignid|srsltid|msclkid|fbclid|ttclid|twclid|li_fat_id|_gl)$/i.test(key))
       clean.searchParams.append(key, value);
   }

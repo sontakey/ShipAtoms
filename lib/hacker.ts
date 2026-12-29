@@ -2,24 +2,52 @@ import {
   packProjects as projects,
   projectContext,
   projectInfo,
+  projectPath,
 } from "./buildPacks";
 import products from "@/data/products.json";
 import software from "@/data/software.json";
 import trends from "@/data/trends.json";
 import { boards, pinText } from "./wiring";
+import { citation, citeMarkdown } from "./citation";
+import { checked } from "./spec";
+import { repoPath } from "./bench";
 import { z } from "zod";
 
+function trendSource(name: string) {
+  const project = projects.find(
+    (p) => p.repo.toLowerCase() === name.toLowerCase(),
+  );
+  const repo = software.find(
+    (s) => s.repo.toLowerCase() === name.toLowerCase(),
+  );
+  const product = products.find((p) => p.brand + " " + p.name === name);
+  const path = project
+    ? projectPath(project.slug)
+    : repo
+      ? repoPath(repo)
+      : product
+        ? "/products/" + product.slug
+        : "/trends";
+  return citation(path, trends.snapshot);
+}
 const findBoard = (slug: string) =>
   boards.find((b) => b.slug === slug || b.aliases.some((s) => s === slug));
+const hardwareSource = (slug: string) => citation("/products/" + slug, checked);
 function spec(slug: string) {
   const p = products.find((x) => x.slug === slug);
   if (!p) return;
   return {
     ...p,
+    ...hardwareSource(p.slug),
     pinout: findBoard(slug) ?? null,
     repositories: software
       .filter((s) => p.compatibleSoftware.includes(s.slug))
-      .map(({ repo, url, license }) => ({ repo, url, license })),
+      .map((s) => ({
+        repo: s.repo,
+        url: s.url,
+        license: s.license,
+        ...citation(repoPath(s), s.verifiedDate),
+      })),
   };
 }
 export function context(slug: string) {
@@ -28,6 +56,7 @@ export function context(slug: string) {
   return [
     `# AGENTS.md — ${p.brand} ${p.name}`,
     p.docsUrl,
+    citeMarkdown(p),
     "",
     "## Hardware",
     ...Object.entries({
@@ -127,6 +156,7 @@ export const tools = {
           brand,
           chip,
           wireless,
+          ...hardwareSource(slug),
         })),
   ),
   get_hardware_spec: tool(
@@ -143,16 +173,23 @@ export const tools = {
     "Find a verified header by board name or product slug",
     z.strictObject({ board: optional, query: optional, slug: optional }),
     (a) => {
-      if (a.slug) return findBoard(a.slug);
+      function pinout(b: ReturnType<typeof findBoard>) {
+        return b && { ...b, ...hardwareSource(b.slug) };
+      }
+      if (a.slug) return pinout(findBoard(a.slug));
       const q = a.board || a.query;
       if (!q) return;
       const hits = boards.filter((b) =>
         match([b.name, b.slug, ...b.aliases].join(" "), q),
       );
       return hits.length === 1
-        ? hits[0]
+        ? pinout(hits[0])
         : hits.length
-          ? { chooseSlug: hits.map((b) => b.slug) }
+          ? {
+              chooseSlug: hits.map((b) => b.slug),
+              ...citation("/pinouts", checked),
+              sources: hits.map((b) => hardwareSource(b.slug)),
+            }
           : undefined;
     },
   ),
@@ -175,12 +212,13 @@ export const tools = {
             (!a.board || s.compatibleHardware.some((x) => match(x, a.board))),
         )
         .slice(0, a.limit)
-        .map(({ repo, url, description, category, license }) => ({
-          repo,
-          url,
-          description,
-          category,
-          license,
+        .map((s) => ({
+          repo: s.repo,
+          url: s.url,
+          description: s.description,
+          category: s.category,
+          license: s.license,
+          ...citation(repoPath(s), s.verifiedDate),
         })),
   ),
   get_ai_hardware_trends: tool(
@@ -190,12 +228,15 @@ export const tools = {
     }),
     ({ track }) => ({
       ...trends,
-      items: trends.items.filter(
-        (i) =>
-          !track ||
-          i.track === Number(track) ||
-          match(trends.tracks[i.track - 1], String(track)),
-      ),
+      ...citation("/trends", trends.snapshot),
+      items: trends.items
+        .filter(
+          (i) =>
+            !track ||
+            i.track === Number(track) ||
+            match(trends.tracks[i.track - 1], String(track)),
+        )
+        .map((i) => ({ ...i, ...trendSource(i.name) })),
     }),
   ),
 };

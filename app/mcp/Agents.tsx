@@ -110,6 +110,11 @@ export default function Agents({
           <SectionHeading>Tool playground</SectionHeading>
           <div className="box">
             <small>02 / POST /api/mcp</small>
+            <p>
+              Results include a dated source and a citation link. We count calls
+              and results by tool. For searches with no matches, we also log
+              selected hardware terms and part numbers. Keep secrets out of queries.
+            </p>
             <div className="controls">
               <select
                 aria-label="Tool"

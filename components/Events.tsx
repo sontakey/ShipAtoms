@@ -22,14 +22,18 @@ export function Events() {
       fields: Record<string, string | number> = {},
     ) => {
       if (privacyOptOut()) return;
-      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
-        "event",
-        name,
-        {
-          page_path: location.pathname,
-          ...fields,
-        },
-      );
+      try {
+        (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
+          "event",
+          name,
+          {
+            page_path: location.pathname,
+            ...fields,
+          },
+        );
+      } catch {
+        /* A blocked analytics provider must not interrupt site actions. */
+      }
     };
     const handle = (e: Event) => {
       const detail = (e as CustomEvent).detail;

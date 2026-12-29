@@ -90,6 +90,7 @@ export function Installer({
         unprotected boards.
       </p>
       <WebFlasher
+        firmware={project?.slug}
         target={entry && board ? { entry, chip: board.chip } : undefined}
         onWriting={setWriting}
       />
