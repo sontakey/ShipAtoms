@@ -52,6 +52,7 @@ export default async function Edition({ params }: Props) {
     <CollectionPage path={path + date}>
       <Schema path={path + date} />
       <SectionNav label="Daily five">
+        <a href="/news">Hardware news</a>
         <a href="/trends/daily">Archive</a>
         {older && (
           <a href={path + older.date}>Previous · {readableDay(older.date)}</a>

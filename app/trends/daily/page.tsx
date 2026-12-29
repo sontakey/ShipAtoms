@@ -13,6 +13,7 @@ export default function Archive() {
     <CollectionPage path={path}>
       <Schema path={path} />
       <SectionNav label="Daily five">
+        <a href="/news">Hardware news</a>
         <a href={path + "/" + editions[0].date}>Latest edition</a>
         <a href="#archive">Archive</a>
         <a href="/trends/daily/feed.xml">RSS feed</a>

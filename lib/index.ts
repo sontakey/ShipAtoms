@@ -1,3 +1,4 @@
+import { months, monthLabel } from "./news";
 import { pageDates } from "./pageDates";
 import { candidates } from "./searchFacts";
 import { programPages } from "./programmatic";
@@ -158,6 +159,12 @@ const contentPages = [
  ...physicalPages,
  ...discoveryPages,
  ...logPages,
+  ...["",...months].map(month=>({
+    name:month?"Hardware news · "+monthLabel(month):"AI hardware news",
+    href:month?"/news/"+month:"/news",
+    summary:month?"Browse "+monthLabel(month)+" hardware releases, open-source projects and fabrication news by day, with original sources and bench experiments.":"Follow AI hardware releases, open-source builds and fabrication news. Read the original sources and try experiments from the Daily five.",
+    section:"hacker-tools",
+  })),
   ...["", ...topWeeks].map((week) => ({
     name: week ? "Top 10 · " + readableDay(week) : "Weekly Top 10",
     href: week ? "/top/" + week : "/top",

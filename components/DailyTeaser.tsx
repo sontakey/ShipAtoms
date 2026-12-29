@@ -7,7 +7,7 @@ export function DailyTeaser() {
   return (
     <section className="shelf">
       <ShelfHeading href="/trends/daily" action="Edition archive">
-        Daily five <small>AI hardware</small>
+        Daily five <small><a href="/news">AI hardware news</a></small>
       </ShelfHeading>
       <DailyCover date={date} items={items} />
     </section>

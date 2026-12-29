@@ -1,0 +1,105 @@
+.day {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
+  gap: var(--gutter);
+  border-top: 2px solid var(--green);
+  margin-block: 32px 48px;
+  align-items: start;
+}
+.day time {
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.035em;
+}
+.story {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  overflow-wrap: anywhere;
+}
+.story + .story {
+  border-top: var(--hairline);
+}
+.story > div {
+  flex: 1;
+  min-width: 0;
+}
+.story :global(.daily-art) {
+  width: 160px;
+  height: 112px;
+}
+.story h3 {
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 7px 0;
+}
+.story p {
+  color: var(--dim);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 76ch;
+  margin: 0 0 12px;
+}
+.tag,
+.links,
+.tag span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--green);
+}
+.tag {
+  font: 500 12px/1.5 var(--mono);
+}
+.tag span {
+  gap: 6px;
+  background: var(--selected);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.tag svg {
+  color: var(--apricot);
+}
+.links {
+  font-size: 14px;
+  font-weight: 550;
+}
+.links a,
+.story h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .day {
+    display: block;
+  }
+  .story {
+    padding: 18px 0;
+    gap: 12px;
+    align-items: start;
+  }
+  .story :global(.daily-art) {
+    width: 96px;
+    height: 76px;
+  }
+}
+@media (max-width: 600px) {
+  .story {
+    display: block;
+    position: relative;
+  }
+  .story:has(:global(.daily-art)) .tag {
+    padding-right: 94px;
+    min-height: 64px;
+    align-content: center;
+  }
+  .story :global(.daily-art) {
+    position: absolute;
+    top: 16px;
+    right: 0;
+    width: 86px;
+    height: 64px;
+  }
+}

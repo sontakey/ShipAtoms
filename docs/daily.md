@@ -53,3 +53,9 @@ BASE=http://127.0.0.1:3792 DAILY_SHOTS=/tmp/daily-shots node scripts/daily-brows
 ```
 
 See [Field Notes](newsletter.md) for local roundup drafts.
+
+## News feed
+
+The output of scripts/daily.mjs populates /news, the monthly archives and /news/feed.xml automatically at build time. The wire groups stories by Chicago day and fills in up to three reviewed discoveries. Daily five takes priority when repositories repeat on a day.
+
+Each morning add one to three verified stories to data/news/items.json. Read the original source, use its real publication time with a timezone in publishedAt and write an original title and short summary. Never invent facts or timestamps. Copy the existing structure, including a unique id, category, kind, publisher in source, author or organization in credit and the original HTTPS url. Include repo in owner/name form when known. Review the rendered credits and run the checks above.
