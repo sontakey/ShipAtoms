@@ -14,7 +14,7 @@ import { programData } from "../lib/program-schema";
 import { Schema } from "../components/Schema";
 
 test("thresholds count distinct sourced targets and repositories", () => {
-  assert.deepEqual([guides.length, pairs.length, chips.length], [17, 12, 5]);
+  assert.deepEqual([guides.length, pairs.length, chips.length], [18, 12, 5]);
   for (const b of boards) {
     assert.equal(guides.includes(b), b.apps.length >= 3);
     assert.ok(b.image && b.chip && b.officialUrl && b.note);

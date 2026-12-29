@@ -22,6 +22,13 @@ export type Project = {
   creator: string;
   license: string;
   repo: string;
+  collection?: string;
+  upstream?: string;
+  commit?: string;
+  version?: string;
+  requirements?: string[];
+  setup?: string[];
+  controls?: string;
   release?: string;
   cover?: string;
   coverImages?: string[];
