@@ -6974,5 +6974,1514 @@
       "hardware",
       "runtime"
     ]
+  },
+  {
+    "repo": "TYFSADIK/thermal-sar-drone",
+    "href": "/discoveries/tyfsadik--thermal-sar-drone",
+    "topics": [
+      "Robotics",
+      "Edge AI",
+      "Flight control"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137863252851982682",
+    "name": "Thermal Search-and-Rescue Drone",
+    "summary": "Thermal Search-and-Rescue Drone processes infrared images on a Raspberry Pi with a Hailo accelerator to map possible people in snow; the repository describes a prototype whose endurance flight tests have not been completed.",
+    "task": "Run the included demo with synthetic thermal data and compare how the detector marks hotspots.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-10-30",
+    "chips": [],
+    "devices": [
+      "raspberry-pi-5"
+    ],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "data",
+      "demo.py",
+      "docs",
+      "requirements.txt",
+      "sar",
+      "tests"
+    ]
+  },
+  {
+    "repo": "jon-lange/clank-bot",
+    "href": "/discoveries/jon-lange--clank-bot",
+    "topics": [
+      "Robotics",
+      "Physical AI",
+      "Voice assistants"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137851497652035588",
+    "name": "Clank",
+    "summary": "Clank is a Raspberry Pi 5 desk robot design with a 3D-printed body and Rust software for voice interaction and vision; its creator was still assembling the physical hardware in December 2026.",
+    "task": "Read the hardware guide and trace the wiring between the computer, camera, display, and motors before printing the body.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 39,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [
+      "raspberry-pi-5"
+    ],
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "LICENSE",
+      "README.md",
+      "characters",
+      "clippy.toml",
+      "crates",
+      "deploy",
+      "docs",
+      "firmware",
+      "hardware",
+      "rust-toolchain.toml",
+      "rustfmt.toml",
+      "scripts"
+    ]
+  },
+  {
+    "repo": "Open-Industrial-Starter-Kit/metal-3d-printer",
+    "href": "/discoveries/open-industrial-starter-kit--metal-3d-printer",
+    "topics": [
+      "3D Printing"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137848615767093251",
+    "name": "OISK Metal 3D Printer",
+    "summary": "OISK Metal 3D Printer publishes the mechanical, electronic, and control designs for an open laser powder bed fusion prototype that prints metal parts.",
+    "task": "Review the assembly manual and control-board documentation without powering any laser equipment.",
+    "license": "CERN-OHL-W-2.0 (hardware); CC BY-SA 4.0 (documentation); GPL-3.0-or-later (firmware)",
+    "archived": false,
+    "stars": 42,
+    "date": "2026-12-17",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "Assembly_Manual",
+      "Claude outputs",
+      "LICENSES",
+      "LICENSE_CC_BY_SA_4.0.txt",
+      "LICENSE_CERN_OHL_W_V2.txt",
+      "OISK_Metal_3D_Printer_BOM_Preliminary.xlsx",
+      "README.md",
+      "cad",
+      "ce",
+      "firmware",
+      "media",
+      "pcb",
+      "settings",
+      "slicer-control-app"
+    ]
+  },
+  {
+    "repo": "simantic-dev/esp-open-radio",
+    "href": "/discoveries/simantic-dev--esp-open-radio",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137832709619601432",
+    "name": "ESP Open Radio",
+    "summary": "ESP Open Radio replaces Espressif's closed Bluetooth LE controller with open code and documents which features the author has tested on real boards.",
+    "task": "Compare the board support table, then build a Bluetooth LE example on a supported development board.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 33,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-C3",
+      "ESP32-S3",
+      "ESP32-C5",
+      "ESP32-C6",
+      "ESP32-S31"
+    ],
+    "devices": [],
+    "files": [
+      "CITATION.cff",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "components",
+      "docs",
+      "examples",
+      "experiments",
+      "fw",
+      "tests",
+      "tools"
+    ]
+  },
+  {
+    "repo": "Vancete/HOM32",
+    "href": "/discoveries/vancete--hom32",
+    "topics": [
+      "ESP32",
+      "Wireless",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137827967501795698",
+    "name": "HOM32",
+    "summary": "HOM32 turns a Waveshare touch display into a local Zigbee home hub, with a clock and direct control of lights, plugs, and sensors.",
+    "task": "Read the known-issues list and review the supported device types before pairing a single test sensor.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 8,
+    "date": "2026-12-27",
+    "chips": [
+      "ESP32-C6"
+    ],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CMakeLists.txt",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "TRADEMARKS.md",
+      "bin",
+      "bootloader_components",
+      "components",
+      "dependencies.lock",
+      "dependencies.lock.esp32c6",
+      "design",
+      "docs",
+      "main",
+      "partitions-16mb.csv",
+      "partitions-c6-16mb.csv",
+      "partitions.csv",
+      "sdkconfig.defaults",
+      "sdkconfig.defaults.c6-amoled-2.16",
+      "sdkconfig.defaults.crowpanel-1.28",
+      "tools",
+      "web"
+    ]
+  },
+  {
+    "repo": "oksmb/nuts",
+    "href": "/discoveries/oksmb--nuts",
+    "topics": [
+      "Embedded devices",
+      "PCB"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137826171391726031",
+    "name": "Nuts",
+    "summary": "Nuts is a hardware and firmware project for testing Ethernet cables and local networks, either attached to a Flipper Zero or connected directly by USB serial.",
+    "task": "Inspect the hardware and case files, then test the finished module on an Ethernet cable you own.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 7,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [
+      "flipper-zero"
+    ],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "case",
+      "docs",
+      "fw",
+      "hardware",
+      "instrument",
+      "nuts",
+      "release",
+      "tests",
+      "tools"
+    ]
+  },
+  {
+    "repo": "mitcr006/bog.cool",
+    "href": "/discoveries/mitcr006--bog.cool",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/NebulaInscribe/status/2137761962474033223",
+    "name": "Bog",
+    "summary": "Bog is firmware for a round ESP32-S3 AMOLED display that acts as an expressive fidget companion, with touch toys and a browser-based design studio.",
+    "task": "Use Bog Studio to preview a custom face before flashing the firmware.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 23,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "LICENSE",
+      "README.md",
+      "dependencies.lock",
+      "main",
+      "partitions.csv",
+      "partitions.release.csv",
+      "sdkconfig.defaults",
+      "sdkconfig.release",
+      "tools",
+      "v2"
+    ]
+  },
+  {
+    "repo": "iterxlab/iterx-cli",
+    "href": "/discoveries/iterxlab--iterx-cli",
+    "topics": [
+      "ESP32",
+      "Embedded devices",
+      "MCP"
+    ],
+    "post": "https://x.com/azeships/status/2137882668637544498",
+    "name": "Iterx",
+    "summary": "Iterx gives coding agents a command-line toolchain for checking Arduino and ESP32 wiring, building firmware, simulating circuits, and flashing boards; most commands require an IterxAI account.",
+    "task": "Review the command documentation and run a simulated build before connecting a physical board.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 7,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "SPEC.md",
+      "THIRD_PARTY_NOTICES.md",
+      "aliases",
+      "bin",
+      "create-iterx",
+      "docs",
+      "package-lock.json",
+      "package.json",
+      "plugins",
+      "scripts",
+      "server.json",
+      "skills",
+      "src",
+      "templates",
+      "test"
+    ]
+  },
+  {
+    "repo": "oluyemi30/engimcp",
+    "href": "/discoveries/oluyemi30--engimcp",
+    "topics": [
+      "CAD",
+      "PCB",
+      "MCP"
+    ],
+    "post": "https://x.com/BigYemy/status/2137698018874765747",
+    "name": "EngiMCP",
+    "summary": "EngiMCP connects AI assistants to engineering calculations, circuit simulation, and design tools through MCP; it is an early release that separates working modules from its roadmap.",
+    "task": "Start with the electronics examples and calculate a simple LED resistor circuit.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 3,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Dockerfile.vercel",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "apps-cli",
+      "apps",
+      "core",
+      "docs",
+      "integrations",
+      "modules",
+      "packages",
+      "pyproject.toml",
+      "scripts",
+      "services",
+      "tests",
+      "uv.lock"
+    ]
+  },
+  {
+    "repo": "andrewimm/cli-cad",
+    "href": "/discoveries/andrewimm--cli-cad",
+    "topics": [
+      "CAD",
+      "3D Printing"
+    ],
+    "post": "https://x.com/cplymill/status/2137644756897313035",
+    "name": "cli-cad",
+    "summary": "cli-cad lets coding agents write Python scripts that produce precise parametric solids, inspect their dimensions, and export them as STEP or STL files.",
+    "task": "Generate a simple mounting bracket and check its dimensions in the exported model.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 18,
+    "date": "2026-12-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "LICENSE",
+      "README.md",
+      "crates",
+      "docs",
+      "evals",
+      "pyproject.toml",
+      "scripts",
+      "skills",
+      "src",
+      "stress",
+      "tests",
+      "uv.lock"
+    ]
+  },
+  {
+    "repo": "GamerDubz/anymanual",
+    "href": "/discoveries/gamerdubz--anymanual",
+    "topics": [
+      "CAD",
+      "3D Printing",
+      "MCP"
+    ],
+    "post": "https://x.com/tokiyis/status/2137639380101517442",
+    "name": "anymanual",
+    "summary": "anymanual analyzes a multi-part 3D model and generates an illustrated assembly manual as a PDF or web page.",
+    "task": "Create a manual from a small two-part assembly and check the proposed assembly order.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "LICENSE",
+      "README.md",
+      "bench",
+      "build.sh",
+      "rust-toolchain.toml",
+      "skills",
+      "src",
+      "tests",
+      "tools",
+      "web"
+    ]
+  },
+  {
+    "repo": "yx-elite/kinemate",
+    "href": "/discoveries/yx-elite--kinemate",
+    "topics": [
+      "CAD"
+    ],
+    "post": "https://x.com/techiee0suw/status/2137603234134966431",
+    "name": "Kinemate",
+    "summary": "Kinemate uses an AI agent to propose how the parts of a STEP machine assembly move, lets an engineer approve each step, and exports an animation.",
+    "task": "Import a simple assembly and review the proposed moving parts before exporting the animation.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 5,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "apps",
+      "docs",
+      "package.json",
+      "packages",
+      "patches",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "pyproject.toml",
+      "tsconfig.base.json",
+      "uv.lock",
+      "vitest.config.ts"
+    ]
+  },
+  {
+    "repo": "giulioea/DiodeBug-core",
+    "href": "/discoveries/giulioea--diodebug-core",
+    "topics": [
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/JustDVerse/status/2137559878587846991",
+    "name": "DiodeBug Core",
+    "summary": "DiodeBug Core organizes PCB netlists and component datasheet information so language models can review circuit connections and write inspection reports.",
+    "task": "Run a review on one of the included example circuits and verify each reported finding against its datasheet.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-23",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "diodebug",
+      "docs",
+      "examples",
+      "pyproject.toml",
+      "tests"
+    ]
+  },
+  {
+    "repo": "unitreerobotics/unitree_dex5s_pen_spin",
+    "href": "/discoveries/unitreerobotics--unitree_dex5s_pen_spin",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/UnitreeRobotics/status/2137506962111955271",
+    "name": "Unitree Dex5s Pen Spin",
+    "summary": "Unitree's pen-spinning project trains a Dex5-S robotic hand to imitate human pen movements and includes simulation training, checkpoints, and real-robot deployment code.",
+    "task": "Start with the simulation viewer and inspect the hand kinematics before attempting hardware deployment.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 43,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "checkpoints",
+      "config.json",
+      "data",
+      "deploy.py",
+      "docs",
+      "evaluate.py",
+      "play.py",
+      "requirements.txt",
+      "scripts",
+      "src",
+      "tests",
+      "train.py",
+      "view_kinematics.py"
+    ]
+  },
+  {
+    "repo": "unitreerobotics/unitree_dex5s_vision_teleop",
+    "href": "/discoveries/unitreerobotics--unitree_dex5s_vision_teleop",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137550418024751348",
+    "name": "Unitree Dex5-S Vision Teleoperation",
+    "summary": "This Unitree project maps hand movements seen by one camera onto the Dex5-S robotic hand, with live tracking, recorded-video playback, and optional control of the physical hand.",
+    "task": "Use live or video mode with the 3D simulation only, keeping the physical hand disconnected.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 25,
+    "date": "2026-12-25",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "README_zh.md",
+      "THIRD_PARTY_LICENSES.md",
+      "assets",
+      "bridge.sh",
+      "calibrate.sh",
+      "check.sh",
+      "config",
+      "docs",
+      "hardware",
+      "pyproject.toml",
+      "requirements-chumpy.txt",
+      "requirements.txt",
+      "retarget",
+      "scripts",
+      "showcase",
+      "start.sh",
+      "status.sh",
+      "stop.sh",
+      "tests",
+      "third_party",
+      "videos",
+      "vision"
+    ]
+  },
+  {
+    "repo": "yungbose/ESPgotchi",
+    "href": "/discoveries/yungbose--espgotchi",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137599828817506758",
+    "name": "ESPgotchi",
+    "summary": "ESPgotchi puts a virtual pet modeled after the owner's dog on an ESP-Mosaico device, where touch and shaking change how the pet behaves.",
+    "task": "Read the guide for creating a pet and check the separate artwork license before reusing images.",
+    "license": "Apache-2.0 (code); separate artwork license",
+    "archived": false,
+    "stars": 50,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "LICENSE-ARTWORK",
+      "LICENSING.md",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "THIRD-PARTY.md",
+      "art",
+      "design",
+      "docs",
+      "firmware",
+      "requirements.txt",
+      "tools"
+    ]
+  },
+  {
+    "repo": "akcoder/sky-tracker",
+    "href": "/discoveries/akcoder--sky-tracker",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/pl_esi/status/2137740764180546000",
+    "name": "Sky Tracker",
+    "summary": "Sky Tracker uses ESPHome to draw a live sky map of satellites, planets, and stars on a small touch panel, calculating satellite positions on the board itself.",
+    "task": "Open the ESPHome configuration and identify the display settings before building the firmware.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-11-23",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CLAUDE.md",
+      "LICENSE",
+      "README.md",
+      "components",
+      "docs",
+      "sky-tracker.yaml",
+      "tools"
+    ]
+  },
+  {
+    "repo": "andrisgauracs/bevel-os",
+    "href": "/discoveries/andrisgauracs--bevel-os",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/xiaomovps/status/2127957874844541009",
+    "name": "Bevel OS",
+    "summary": "Bevel OS is a small graphical operating system written largely by a coding agent, giving one ESP32-S3 a VGA desktop with windows, a file manager, and loadable apps.",
+    "task": "Study the VGA wiring in the README and disconnect power before assembling the resistor circuit.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 166,
+    "date": "2026-11-14",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "INTERVENTIONS.md",
+      "LICENSE",
+      "README.md",
+      "apps",
+      "captures",
+      "dependencies.lock",
+      "disk",
+      "docs",
+      "enclosure",
+      "main",
+      "partitions.csv",
+      "sdkconfig",
+      "sdkconfig.defaults",
+      "third_party",
+      "tools"
+    ]
+  },
+  {
+    "repo": "TheUnkn0wnC0DE/ESP32-OS",
+    "href": "/discoveries/theunkn0wnc0de--esp32-os",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/xiaomovps/status/2127957874844541009",
+    "name": "ESP32-OS",
+    "summary": "ESP32-OS is a touch-operated desktop operating system that runs directly on ESP32-P4 boards and includes a browser, games, and everyday programs.",
+    "task": "Choose the firmware built for the exact board and back up its existing flash before installing.",
+    "license": "GPL-2.0",
+    "archived": false,
+    "stars": 63,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-P4"
+    ],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "LICENSE",
+      "LICENSES",
+      "README.md",
+      "SECURITY.md",
+      "THIRD_PARTY_NOTICES.md",
+      "docs",
+      "esp32",
+      "rustfmt.toml",
+      "spatz"
+    ]
+  },
+  {
+    "repo": "baumgartner-martin/wetterstation",
+    "href": "/discoveries/baumgartner-martin--wetterstation",
+    "topics": [
+      "ESP32",
+      "Embedded devices",
+      "3D Printing"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137672004278816989",
+    "name": "AtomS3R Indoor Air Monitor",
+    "summary": "This indoor air monitor combines an M5Stack AtomS3R with five sensors to report local air conditions on a display and over the home network.",
+    "task": "Compare the listed sensor connections and read the JSON measurements after assembling the low-voltage board.",
+    "license": "MIT (firmware); CC BY-NC-SA 4.0 (case and pictures)",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [
+      "m5stack-atoms3r"
+    ],
+    "files": [
+      "LICENSE",
+      "README.de.md",
+      "README.md",
+      "bilder",
+      "firmware",
+      "gehaeuse"
+    ]
+  },
+  {
+    "repo": "TimeLincoln/desk-knob",
+    "href": "/discoveries/timelincoln--desk-knob",
+    "topics": [
+      "ESP32",
+      "Embedded devices",
+      "Voice assistants"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137559171352420628",
+    "name": "Desk Knob",
+    "summary": "Desk Knob turns a round ESP32-S3 touch controller into a computer volume knob, information display, voice recorder, and interface for talking to Claude.",
+    "task": "Start with the USB volume controls and review which optional features send voice data to online services.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 21,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "android",
+      "art",
+      "docs",
+      "fonts",
+      "host",
+      "install.sh",
+      "lib",
+      "platformio.ini",
+      "speaker",
+      "src",
+      "tools",
+      "windows"
+    ]
+  },
+  {
+    "repo": "pisppus/Pip3D",
+    "href": "/discoveries/pisppus--pip3d",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137565111371870327",
+    "name": "Pip3D",
+    "summary": "Pip3D is a lightweight software-rendered 3D engine for ESP32 microcontrollers, combining graphics, physics, and spatial audio.",
+    "task": "Build one of the included technology demos for the documented ESP32-S3 configuration.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 24,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "Docs",
+      "LICENCE",
+      "Media",
+      "Pip3D",
+      "README.md",
+      "README.ru.md",
+      "README.ua.md",
+      "TechDemos",
+      "Tools",
+      "sdkconfig.default"
+    ]
+  },
+  {
+    "repo": "fedyfausto/JetStudio",
+    "href": "/discoveries/fedyfausto--jetstudio",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137556153995313286",
+    "name": "Jet Studio",
+    "summary": "Jet Studio is a beta game editor with a Godot-style interface and a separate runtime that can run 3D games on desktop computers and microcontrollers.",
+    "task": "Run an example in the desktop player before flashing one of the boards marked as tested.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 106,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32",
+      "ESP32-S3"
+    ],
+    "devices": [
+      "arduino-nano-esp32"
+    ],
+    "files": [
+      "CMakeLists.txt",
+      "LICENSE",
+      "README.md",
+      "cmake",
+      "dependencies.lock.json",
+      "desktop",
+      "docs",
+      "editor",
+      "examples",
+      "firmware",
+      "firmware_stm32",
+      "hardware",
+      "jet-studio",
+      "native",
+      "runtime",
+      "site",
+      "tests",
+      "tools"
+    ]
+  },
+  {
+    "repo": "Nate711/pupperv3-monorepo",
+    "href": "/discoveries/nate711--pupperv3-monorepo",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2134301605860151715",
+    "name": "Pupper v3",
+    "summary": "Pupper v3 publishes the control, perception, and learning software for its quadruped robot, with setup paths for both the real robot and simulation.",
+    "task": "Launch the simulated robot and inspect its control pipeline.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 82,
+    "date": "2026-07-25",
+    "chips": [],
+    "devices": [
+      "raspberry-pi-5"
+    ],
+    "files": [
+      "CLAUDE.md",
+      "LICENSE",
+      "README.md",
+      "ai",
+      "analysis",
+      "bags",
+      "infra",
+      "install_dev_dependencies.sh",
+      "llm_logs.sh",
+      "pupper-rs",
+      "robot",
+      "ros2_ws",
+      "scripts",
+      "stop_all_services.sh"
+    ]
+  },
+  {
+    "repo": "mike4192/spotMicro",
+    "href": "/discoveries/mike4192--spotmicro",
+    "topics": [
+      "Robotics"
+    ],
+    "post": "https://x.com/ArvenMind/status/2134301605860151715",
+    "name": "Spot Micro",
+    "summary": "Spot Micro contains the ROS control software for a small quadruped robot driven by hobby servos.",
+    "task": "Inspect the robot description and joint limits in simulation before powering servos.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2181,
+    "date": "2026-12-07",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "CMakeLists.txt",
+      "LICENSE",
+      "README.md",
+      "assets",
+      "docs",
+      "lcd_monitor",
+      "ros-i2cpwmboard",
+      "servo_move_keyboard",
+      "spot_micro_joy",
+      "spot_micro_keyboard_command",
+      "spot_micro_launch",
+      "spot_micro_motion_cmd",
+      "spot_micro_plot",
+      "spot_micro_rviz"
+    ]
+  },
+  {
+    "repo": "Keven-Crick/hardwire",
+    "href": "/discoveries/keven-crick--hardwire",
+    "topics": [
+      "ESP32",
+      "Embedded devices",
+      "3D Printing"
+    ],
+    "post": "https://x.com/keven_ink/status/2137791210060156928",
+    "name": "Hardwire",
+    "summary": "Hardwire is a local workbench where a coding agent plans microcontroller wiring, writes and flashes firmware, tests virtual or physical boards, and generates printable cases.",
+    "task": "Open an included example on a virtual board and inspect the generated wiring before using real hardware.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32",
+      "ESP32-S3",
+      "RP2040"
+    ],
+    "devices": [
+      "raspberry-pi-pico"
+    ],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "SETUP_WITH_AGENT.md",
+      "docs",
+      "examples",
+      "hardwire",
+      "install.ps1",
+      "install.sh",
+      "pyproject.toml",
+      "scripts",
+      "tests",
+      "tray"
+    ]
+  },
+  {
+    "repo": "espuur200/ESPuur200",
+    "href": "/discoveries/espuur200--espuur200",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/shumba310/status/2137851143233601913",
+    "name": "ESPuur200",
+    "summary": "ESPuur200 is firmware for pocket writing devices with physical keyboards, supporting English and Japanese text and optional AI assistance.",
+    "task": "Try the browser demo to explore the keyboard interface without flashing a device.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [
+      "m5stack-tab5-iot-development-kit"
+    ],
+    "files": [
+      "CLAUDE.md",
+      "CMakeLists.txt",
+      "LICENSE",
+      "README.md",
+      "cmake",
+      "core",
+      "docs",
+      "keyboard",
+      "port",
+      "research",
+      "server",
+      "settings.env.example",
+      "sim",
+      "tests",
+      "third_party",
+      "tools",
+      "web"
+    ]
+  },
+  {
+    "repo": "h5box/Nihilo",
+    "href": "/discoveries/h5box--nihilo",
+    "topics": [
+      "PCB",
+      "CAD",
+      "ESP32"
+    ],
+    "post": "https://x.com/mango6602/status/2137590519496925694",
+    "name": "Nihilo",
+    "summary": "Nihilo compiles a text description of an electronic device or robot into a simulation and a set of manufacturing files for its circuit board, enclosure, and firmware.",
+    "task": "Run an example simulation and read the documented limitations before ordering any fabricated parts.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 3,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-C3"
+    ],
+    "devices": [],
+    "files": [
+      "CHARTER.md",
+      "CLAUDE.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "LICENSE",
+      "NOTICE",
+      "README.en.md",
+      "README.md",
+      "clippy.toml",
+      "crates",
+      "docs",
+      "examples",
+      "plan",
+      "python",
+      "registry",
+      "rustfmt.toml",
+      "tools"
+    ]
+  },
+  {
+    "repo": "bitandpin/esp-passkey",
+    "href": "/discoveries/bitandpin--esp-passkey",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137831939604103360",
+    "name": "ESP Passkey",
+    "summary": "ESP Passkey is educational ESP-IDF firmware that turns an ESP32-S3 into a USB FIDO2 security key with PIN and button confirmation.",
+    "task": "Register a test credential with a test account and review the source before storing anything important.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-12",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CMakeLists.txt",
+      "LICENSE",
+      "README.md",
+      "dependencies.lock",
+      "main",
+      "partitions.csv",
+      "sdkconfig.defaults",
+      "test"
+    ]
+  },
+  {
+    "repo": "ootake0914-dotcom/Baiyosou",
+    "href": "/discoveries/ootake0914-dotcom--baiyosou",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/SIAxiom/status/2137739945859309914",
+    "name": "Baiyosou",
+    "summary": "Baiyosou runs an interactive 3D wireframe ecosystem directly on a low-cost ESP32 touch display.",
+    "task": "Confirm the exact display model on the back of the board before using the web installer.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 20,
+    "date": "2026-10-23",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [
+      "sunton-esp32-2432s028-cheap-yellow-display-cyd"
+    ],
+    "files": [
+      "BUILD.md",
+      "Baiyosou.ino",
+      "LICENSE",
+      "README.md",
+      "User_Setup.h",
+      "demo.gif",
+      "docs"
+    ]
+  },
+  {
+    "repo": "amazon-far/Ora",
+    "href": "/discoveries/amazon-far--ora",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/rosclaw_io/status/2137774419116175473",
+    "name": "Ora",
+    "summary": "Ora is a 9-billion-parameter robot model from Amazon FAR that combines visual reasoning and action prediction over long sequences; its repository provides inference code and published checkpoints.",
+    "task": "Read the environment setup and run an evaluation in a simulated environment.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 981,
+    "date": "2026-12-27",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "THIRD_PARTY_LICENSES",
+      "docs",
+      "envs",
+      "hatch_build.py",
+      "ora",
+      "playground.env.example",
+      "pyproject.toml",
+      "scripts",
+      "serving",
+      "uv.lock"
+    ]
+  },
+  {
+    "repo": "dg-edcharbeneau/esp32-deepgram-voice-agent",
+    "href": "/discoveries/dg-edcharbeneau--esp32-deepgram-voice-agent",
+    "topics": [
+      "ESP32",
+      "Voice assistants"
+    ],
+    "post": "https://x.com/EdCharbeneau/status/2137772731122725079",
+    "name": "ESP32 Deepgram Voice Agent",
+    "summary": "This firmware builds a conversational voice assistant on a Waveshare touch board, sending microphone audio to Deepgram's cloud service and receiving spoken replies over one connection.",
+    "task": "Review the audio wiring and keep the service credentials in a local configuration file that is not committed.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-02",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "CMakeLists.txt",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "components",
+      "dependencies.lock",
+      "dependencies.lock.esp32p4",
+      "docs",
+      "host",
+      "main",
+      "partitions.csv",
+      "sdkconfig.defaults",
+      "sdkconfig.defaults.esp32p4",
+      "sdkconfig.defaults.esp32s3",
+      "skills-lock.json"
+    ]
+  },
+  {
+    "repo": "Prokuon/termzero",
+    "href": "/discoveries/prokuon--termzero",
+    "topics": [
+      "Embedded devices",
+      "PCB",
+      "3D Printing"
+    ],
+    "post": "https://x.com/Hacksterio/status/2137607008149004437",
+    "name": "TermZero",
+    "summary": "TermZero adds a display and magnetic expansion modules to CardputerZero, with published hardware designs for interchangeable peripherals.",
+    "task": "Check the connector pinout in the hardware files before designing an expansion module.",
+    "license": "CC BY-NC-SA 4.0",
+    "archived": false,
+    "stars": 63,
+    "date": "2026-12-21",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "README_zh.md",
+      "assets",
+      "hardware"
+    ]
+  },
+  {
+    "repo": "marcho78/offgrid-os",
+    "href": "/discoveries/marcho78--offgrid-os",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/devsec_ai/status/2137626363813384536",
+    "name": "Off Grid OS",
+    "summary": "Off Grid OS combines MeshCore and Meshtastic support in one touchscreen firmware for ESP32-S3 LoRa devices and includes optional AI-agent features.",
+    "task": "Back up the original firmware and select the build that exactly matches the radio board.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 16,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CAPABILITY-MAP.md",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "SPEC-audio-input.md",
+      "SPEC-bsp.md",
+      "SPEC-connectivity.md",
+      "SPEC-gps-service.md",
+      "SPEC-lua-apps.md",
+      "SPEC-mesh-protocols.md",
+      "SPEC-radio-core.md",
+      "SPEC-ui-kit.md",
+      "backups",
+      "boards",
+      "docs",
+      "examples",
+      "flasher",
+      "include",
+      "lib",
+      "partitions",
+      "platformio.ini",
+      "scripts",
+      "site",
+      "src",
+      "tasks",
+      "test",
+      "tools",
+      "vercel.json",
+      "web_console"
+    ]
+  },
+  {
+    "repo": "mgwalkerjr95/logic-boole-16",
+    "href": "/discoveries/mgwalkerjr95--logic-boole-16",
+    "topics": [
+      "PCB",
+      "KiCad",
+      "MCP"
+    ],
+    "post": "https://x.com/cnxsoft/status/2137844033070481778",
+    "name": "Logic Boole 16",
+    "summary": "Logic Boole 16 is an open-hardware USB 3 logic analyzer with published board, FPGA, firmware, and software designs, plus an MCP server for agent-assisted captures.",
+    "task": "Capture a low-voltage digital signal from a development board and verify signal voltage limits before connecting probes.",
+    "license": "CERN-OHL-S-2.0 (hardware); MIT (firmware); GPL-3.0 (software)",
+    "archived": false,
+    "stars": 56,
+    "date": "2026-12-28",
+    "chips": [],
+    "devices": [
+      "raspberry-pi-5"
+    ],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "boards",
+      "claude-plugin",
+      "docs",
+      "firmware",
+      "gateware",
+      "glama.json",
+      "logicboole",
+      "server.json",
+      "software"
+    ]
+  },
+  {
+    "repo": "sin1n24/electronic-parts-3d",
+    "href": "/discoveries/sin1n24--electronic-parts-3d",
+    "topics": [
+      "CAD",
+      "3D Printing"
+    ],
+    "post": "https://x.com/sin1west/status/2137551805722865852",
+    "name": "Electronic Parts 3D Library",
+    "summary": "This library provides hundreds of downloadable 3D models of electronic components and development boards for enclosure and fixture design.",
+    "task": "Import one component and compare its dimensions with the manufacturer's datasheet or the physical part.",
+    "license": "CC BY 4.0; vendor folders have separate licenses",
+    "archived": false,
+    "stars": 160,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3MF",
+      "Adafruit",
+      "Espressif",
+      "LICENSE",
+      "M5Stack",
+      "README.en.md",
+      "README.md",
+      "STEP",
+      "STL",
+      "Waveshare",
+      "catalog",
+      "en",
+      "index.html",
+      "p",
+      "sin1s_studio",
+      "sitemap.xml",
+      "カタログ.html",
+      "ソース",
+      "データ",
+      "画像"
+    ]
+  },
+  {
+    "repo": "luizgustavosaraiva/pockon",
+    "href": "/discoveries/luizgustavosaraiva--pockon",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/GuhSaraiva/status/2137749934564929638",
+    "name": "Pockon",
+    "summary": "Pockon is open firmware for pocket devices that interact with AI agents, separating board-specific firmware from plugins for different agent platforms.",
+    "task": "Read the board directory and choose the firmware matching your exact board.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 5,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CODE_OF_CONDUCT.pt-BR.md",
+      "CONTRIBUTING.md",
+      "CONTRIBUTING.pt-BR.md",
+      "LICENSE",
+      "MAINTAINERS.md",
+      "MAINTAINERS.pt-BR.md",
+      "NOTICE",
+      "README.md",
+      "README.pt-BR.md",
+      "SECURITY.md",
+      "SECURITY.pt-BR.md",
+      "assets",
+      "bench",
+      "boards",
+      "design",
+      "docs",
+      "gadget",
+      "plugins",
+      "prototypes",
+      "schemas",
+      "service",
+      "sim",
+      "site",
+      "tools"
+    ]
+  },
+  {
+    "repo": "will-rigby/ESP32-Thermal-Security-Camera",
+    "href": "/discoveries/will-rigby--esp32-thermal-security-camera",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2137798327488114757",
+    "name": "ESP32 Thermal Security Camera",
+    "summary": "This Arduino project turns a Waveshare ESP32-S3 thermal camera into a USB thermal webcam with occupancy detection, temperature alerts, and Home Assistant integration.",
+    "task": "View the thermal image over USB and test an occupancy zone inside your own workspace.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-10-24",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "THIRD_PARTY.md",
+      "dependencies.lock.json",
+      "docs",
+      "firmware",
+      "libraries",
+      "scripts",
+      "tests"
+    ]
+  },
+  {
+    "repo": "lcoutodemos/figOS",
+    "href": "/discoveries/lcoutodemos--figos",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/adafruit/status/2137584914581389455",
+    "name": "figOS",
+    "summary": "figOS is an open operating system for round ESP32-S3 touchscreen devices, with a desktop simulator and a toolkit for writing small applications.",
+    "task": "Run the desktop simulator before installing the operating system on a board.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 320,
+    "date": "2026-12-18",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CMakeLists.txt",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "TRADEMARKS.md",
+      "apps",
+      "bin",
+      "bootloader_components",
+      "components",
+      "dependencies.lock",
+      "design",
+      "docs",
+      "link",
+      "main",
+      "partitions-16mb.csv",
+      "partitions.csv",
+      "sdkconfig.defaults",
+      "sdkconfig.defaults.crowpanel-1.28",
+      "tools",
+      "wasm-apps",
+      "web"
+    ]
+  },
+  {
+    "repo": "wangyenjen/MimicNow",
+    "href": "/discoveries/wangyenjen--mimicnow",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2135982661080670465",
+    "name": "MimicNow",
+    "summary": "MimicNow trains a single humanoid motion-tracking policy on a large library of movements for the Unitree G1 and provides code and a trained controller.",
+    "task": "Play back a trained motion in simulation and inspect the controller's behavior.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 356,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "assets",
+      "checkpoints",
+      "configs",
+      "data",
+      "mimicnow",
+      "requirements.lock.txt",
+      "scripts",
+      "tools"
+    ]
+  },
+  {
+    "repo": "TalismanDesign/PocketMage_PDA",
+    "href": "/projects/talismandesign--pocketmage_pda",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/xiaomovps/status/2137832634084733249"
+  },
+  {
+    "repo": "pzfreo/build123d-mcp",
+    "href": "/projects/pzfreo--build123d-mcp",
+    "topics": [
+      "CAD",
+      "MCP"
+    ],
+    "post": "https://x.com/hsianghui/status/2137690661793260004"
+  },
+  {
+    "repo": "LibrePCB/LibrePCB",
+    "href": "/software/librepcb",
+    "topics": [
+      "PCB",
+      "MCP"
+    ],
+    "post": "https://x.com/hsianghui/status/2137847901963620358"
   }
 ]
