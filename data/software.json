@@ -7352,5 +7352,33 @@
   "compatibleHardware": [],
   "guideSections": [],
   "compatibilityNote": "Needs a desktop Chromium browser and an ST-LINK or J-Link probe. The repository states no license for the author's own code. Bundled parts keep their own licenses, including clang-arm under Apache-2.0, CMSIS under Apache-2.0, Preact under MIT and Ace under BSD-3-Clause. Optional Mongoose networking is GPL-2.0 or commercial. The source lives in the stm32 folder of cpq/cpq.github.io, so the star and fork counts are for that parent repository."
+ },
+ {
+  "slug": "wrong-nebula--sculta",
+  "repo": "wrong-nebula/sculta",
+  "category": "Design and simulation",
+  "url": "https://github.com/wrong-nebula/sculta",
+  "projectSlug": null,
+  "stars": 41489,
+  "forks": 3172,
+  "license": "MIT",
+  "language": "Rust",
+  "pushedAt": "2026-12-29T04:18:26Z",
+  "description": "Sculta is a small pure-Rust 3D modeling engine built for AI agents, offered as an independent alternative to headless Blender. An agent writes a short script, and Sculta builds the solid, checks it for gaps and broken edges, renders a preview and exports CAD or print files.",
+  "topics": [
+   "CAD",
+   "MCP",
+   "AI agents",
+   "Rust",
+   "STEP",
+   "3MF"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-29",
+  "usage": "With Node.js 18 or newer, run the README flange example: npx -y sculta-3d eval --out flange.glb --render flange.png, then paste the script. Add units(\"mm\") at the top of a script before exporting a part for printing, because model units default to meters. Use eval --out part.step, part.3mf or part.stl to choose the export, render for a preview image, draw for a dimensioned SVG, lint for thin walls, gaps and overlaps, and inspect to measure an existing file. To let an agent drive it, add the sculta MCP server with npx -y -p sculta-3d sculta-mcp --root followed by your project folder.",
+  "compatibleHardware": [],
+  "guideSections": [],
+  "compatibilityNote": "Only download Sculta from GitHub Releases, npm or the repository. The README warns that other sites, such as sculta.cc, are not theirs. STEP export works, but reading STEP needs sculta-cad, a separate tool built from source. The npm build has no convert command. Pull requests are turned off. Checked 2026-12-29: 41,489 stars, release v0.6.0."
  }
 ]

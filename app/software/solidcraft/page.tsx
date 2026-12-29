@@ -120,6 +120,7 @@ export default function Page() {
           { href: "/projects/build123d--build123d", title: "build123d" },
           { href: "/projects/cadquery--cadquery", title: "CadQuery" },
           { href: "/projects/openscad--openscad", title: "OpenSCAD" },
+          { href: "/software/wrong-nebula--sculta", title: "Sculta" },
         ]} />
       </Panel>
       <Connections href="/software/solidcraft" />

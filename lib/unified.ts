@@ -320,6 +320,14 @@ for (const peer of [
   "/projects/mfranzon--print3d",
 ]) connect("/software/solidcraft", peer);
 for (const peer of [
+  "/projects/build123d--build123d",
+  "/projects/cadquery--cadquery",
+  "/projects/openscad--openscad",
+  "/projects/mfranzon--print3d",
+  "/software/solidcraft",
+  "/blog/text-to-cad",
+]) connect("/software/wrong-nebula--sculta", peer);
+for (const peer of [
   "/projects/wavenumber-eng--altium_monkey",
   "/projects/wavenumber-eng--kicad_monkey",
   "/software/kicad--kicad-source-mirror",

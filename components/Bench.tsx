@@ -1,3 +1,4 @@
+import { ScultaGuide } from "@/components/ScultaGuide";
 import { SectionNav, DetailIntro, PageHero, Breadcrumb } from "@/components/PageKit";
 import { VoiceDetails } from "./VoiceDetails";
 import { DailyLinks } from "./DailyTeaser";
@@ -464,6 +465,7 @@ export function RepoPage({ s }: { s: Repo }) {
           </figcaption>
         </figure>
       )}
+      {s.slug === "wrong-nebula--sculta" && <ScultaGuide />}
       {s.slug === "pollen-robotics--microduck_rl" && <BuildPack slug={s.slug} />}
       <DetailLayout
         aside={

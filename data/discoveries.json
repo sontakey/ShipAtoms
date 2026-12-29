@@ -1136,17 +1136,17 @@
   },
   {
     "repo": "wrong-nebula/sculta",
-    "href": "/discoveries/wrong-nebula--sculta",
+    "href": "/software/wrong-nebula--sculta",
     "topics": [
       "CAD"
     ],
     "post": "https://x.com/Alacritic_Super/status/2128382581238616475",
     "name": "sculta",
-    "summary": "Sculta builds solid geometry from code without a graphical editor.",
+    "summary": "Sculta is a small Rust 3D modeling engine for AI agents, with a CLI, an MCP server and STEP and 3MF export.",
     "task": "Subtract a cylinder from a block and inspect the resulting bore.",
-    "license": "GPL-3.0",
+    "license": "MIT",
     "archived": false,
-    "stars": 40532,
+    "stars": 41489,
     "date": "2026-12-27",
     "chips": [],
     "devices": [],

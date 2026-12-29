@@ -18,6 +18,7 @@ const config: NextConfig = {
       "/software/build123d--build123d": "/projects/build123d--build123d",
       "/software/cadquery--cadquery": "/projects/cadquery--cadquery",
       "/software/openscad--openscad": "/projects/openscad--openscad",
+      "/discoveries/wrong-nebula--sculta": "/software/wrong-nebula--sculta",
       "/library": "/esp32-projects",
       "/projects": "/directory",
       "/tools/tolerance-insert": "/tools/heat-set-insert-calculator",
