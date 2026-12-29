@@ -354,6 +354,12 @@ export const pages = [
     section: "static",
   },
   {
+    href: "/privacy",
+    name: "Privacy policy",
+    summary: "How ShipAtoms handles analytics, newsletter signups, MCP server logs, affiliate links and browser storage.",
+    section: "static",
+  },
+  {
   href: "/sponsors",
     name: "Sponsor ShipAtoms",
     summary: "Support hands-on hardware education through Field Notes, tutorials, labeled placements and product launches.",

@@ -196,6 +196,7 @@ export default function Footer() {
       </nav>
       <div className={styles.meta}>
         <span>© ShipAtoms</span>
+        <a href="/privacy">Privacy</a>
         <a href="/sitemap-html">Site map</a>
         <a href="/sitemap.xml">Sitemap XML</a>
         <a href="/llms.txt">llms.txt</a>

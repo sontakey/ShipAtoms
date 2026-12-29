@@ -1,0 +1,195 @@
+import { Schema } from "@/components/Schema";
+import { ActionLink } from "@/components/ShellKit";
+import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
+import { Panel, SectionHeading } from "@/components/LibraryKit";
+import { pageInfo } from "@/lib";
+import styles from "./privacy.module.css";
+
+export const metadata = pageInfo("/privacy");
+
+export default function Privacy() {
+  return (
+    <article className={`wrap ${styles.page}`}>
+      <Schema path="/privacy" />
+      <Breadcrumb>Privacy</Breadcrumb>
+      <PageHero
+        art="projects"
+        summary="What ShipAtoms collects when you browse, subscribe to Field Notes, follow a store link or connect an AI agent to the ShipAtoms MCP server, and what stays on your device."
+      >
+        Privacy policy
+      </PageHero>
+      <p className={styles.updated}>Last updated December 29, 2026</p>
+      <SectionNav label="Privacy policy">
+        <a href="#analytics">Analytics</a>
+        <a href="#hosting">Hosting</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#submissions">Build submissions</a>
+        <a href="#mcp">MCP server</a>
+        <a href="#affiliates">Affiliate links</a>
+        <a href="#storage">Browser storage</a>
+        <a href="#contact">Contact</a>
+      </SectionNav>
+
+      <SectionHeading id="analytics">Analytics</SectionHeading>
+      <p>
+        ShipAtoms uses Google Analytics 4 (measurement ID G-TY7HHWE8EP) and
+        Ahrefs Web Analytics to understand which pages and resources people
+        use. Both load only on shipatoms.com and www.shipatoms.com, after the
+        page has loaded.
+      </p>
+      <ul>
+        <li>
+          Neither loads if your browser sends Do Not Track or Global Privacy
+          Control.
+        </li>
+        <li>
+          Google Analytics receives the page path, and only campaign
+          parameters (such as <code>utm_*</code>) and a few known{" "}
+          <code>ref</code> values are kept from the address. Search terms and
+          planner inputs in the URL are removed before they are sent.
+        </li>
+        <li>
+          We record some interactions as Google Analytics events, such as
+          clicks on store links (including the product, merchant and whether
+          the link is an affiliate link), clicks through to GitHub
+          repositories, catalog downloads and use of the interactive tools.
+        </li>
+        <li>
+          Google Analytics sets its own cookies to distinguish visits. See{" "}
+          <a href="https://policies.google.com/technologies/partner-sites">
+            how Google uses information from sites that use its services
+          </a>
+          .
+        </li>
+      </ul>
+
+      <SectionHeading id="hosting">Hosting and server logs</SectionHeading>
+      <p>
+        ShipAtoms is hosted on Vercel. As with any web host, Vercel processes
+        technical request data, such as your IP address, browser user agent
+        and the requested URL, to deliver pages and keep the service secure.
+      </p>
+
+      <SectionHeading id="newsletter">Field Notes newsletter</SectionHeading>
+      <p>
+        If you subscribe to ShipAtoms Field Notes, we ask for your email
+        address and your agreement to receive the newsletter. We use{" "}
+        <a href="https://resend.com/legal/privacy-policy">Resend</a> to send
+        the confirmation email, a welcome email and each weekly issue.
+      </p>
+      <ul>
+        <li>
+          Nothing is sent until you confirm through the link in the
+          confirmation email (double opt-in).
+        </li>
+        <li>
+          The signup endpoint reads your IP address to limit repeated
+          requests. Where the site keeps its own subscriber records, it stores
+          a hashed form of that IP address with the pending signup.
+        </li>
+        <li>
+          If you arrive through a referral link, the referral code is carried
+          in the signed confirmation link so the referral can be credited.
+        </li>
+        <li>
+          Every issue includes an unsubscribe link, and unsubscribing stops
+          Field Notes.
+        </li>
+      </ul>
+
+      <SectionHeading id="submissions">Build submissions</SectionHeading>
+      <p>
+        If you submit a build, the repository link, demo link, email address,
+        hardware and notes you enter are emailed through Resend to the
+        ShipAtoms Field Notes inbox so we can review them. Your email address
+        is used to reply to you.
+      </p>
+
+      <SectionHeading id="mcp">ShipAtoms MCP server</SectionHeading>
+      <p>
+        The MCP server at <code>/api/mcp</code> gives AI agents read-only
+        access to the catalog. It does not require an account and does not set
+        cookies. For each tool call, the server writes a log entry with the
+        tool name, the number of results and whether the result was empty.
+      </p>
+      <ul>
+        <li>
+          When a search returns no results, the entry also keeps the hardware
+          terms and part numbers from the query that match a list of known
+          terms, so we can see what is missing from the catalog. Other free
+          text is dropped.
+        </li>
+        <li>
+          Invalid calls are logged with an invalid flag and without the
+          arguments.
+        </li>
+        <li>
+          These entries do not include your IP address, cookies or account
+          details. Like other requests, the hosting provider may still process
+          standard request data.
+        </li>
+        <li>Please keep secrets and personal information out of queries.</li>
+      </ul>
+
+      <SectionHeading id="affiliates">Affiliate and store links</SectionHeading>
+      <p>
+        Some links to buy hardware are affiliate links to Amazon (Amazon
+        Associates), Seeed Studio and SparkFun. If you buy through one of
+        them, ShipAtoms may earn a commission at no extra cost to you. When
+        you follow a link, the store receives the visit and may set its own
+        cookies under its own privacy policy. ShipAtoms does not receive your
+        payment details.
+      </p>
+
+      <SectionHeading id="storage">What stays in your browser</SectionHeading>
+      <ul>
+        <li>
+          <code>shipatoms-theme-v2</code> in local storage remembers whether
+          you chose the light or dark theme.
+        </li>
+        <li>
+          <code>sa-dismiss</code> in local storage and <code>sa-shown</code>{" "}
+          in session storage remember when you dismissed or were shown the
+          newsletter prompt, so it does not keep reappearing.
+        </li>
+        <li>
+          <code>shipatoms-search</code> in local storage keeps your four most
+          recent search terms so the search dialog can offer them again.
+        </li>
+        <li>
+          <code>shipatoms.build-finder.v1</code> in local storage remembers the
+          parts you selected in the build finder.
+        </li>
+        <li>
+          Keys starting with <code>shipatoms:lab:</code> in local storage
+          remember which checklist steps you ticked on lab pages.
+        </li>
+        <li>
+          <code>sa_sub</code> is a cookie set for up to one year after you
+          confirm a newsletter subscription, so the site stops showing signup
+          prompts to subscribers.
+        </li>
+      </ul>
+      <p>
+        You can clear these at any time in your browser settings. Fonts and
+        images are served from shipatoms.com.
+      </p>
+
+      <SectionHeading id="contact">Contact</SectionHeading>
+      <Panel title="Questions about privacy" art="newsletter">
+        <p>
+          To ask about this policy, or to ask for your newsletter details to
+          be removed, email Sameer at{" "}
+          <a href="mailto:sontakey@gmail.com?subject=ShipAtoms%20privacy">
+            sontakey@gmail.com
+          </a>
+          . You can also read how the MCP server works on the{" "}
+          <a href="/mcp">ShipAtoms MCP page</a>.
+        </p>
+        <ActionLink href="mailto:sontakey@gmail.com?subject=ShipAtoms%20privacy">
+          Email Sameer about privacy
+        </ActionLink>
+      </Panel>
+    </article>
+  );
+}

@@ -1,0 +1,50 @@
+.page {
+  padding-block: 2rem 4rem;
+}
+.formats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.page p {
+  max-width: 64ch;
+  line-height: 1.6;
+}
+.formats section {
+  margin: 0;
+}
+@media (max-width: 48rem) {
+  .formats {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .formats section {
+    transition: transform 180ms ease-out;
+  }
+  .formats section:hover {
+    transform: translateY(-2px);
+  }
+}
+.page h3 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+.page ul {
+  max-width: 68ch;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+}
+.page li + li {
+  margin-top: 0.4rem;
+}
+.page code {
+  font-family: var(--mono), ui-monospace, monospace;
+  font-size: 0.9em;
+}
+.updated {
+  font-family: var(--mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}

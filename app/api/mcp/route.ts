@@ -35,14 +35,29 @@ const headers = {
 };
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const serverInfo = { name: "shipatoms", version: "1.0.0" };
+// Human-readable titles for connector directories. Every tool reads only the
+// bundled catalog, so none of them reaches an external service.
+const titles: Record<keyof typeof tools, string> = {
+  search_projects: "Search hardware projects",
+  get_project_context: "Get project build context",
+  search_hardware: "Search hardware products",
+  get_hardware_spec: "Get hardware specifications",
+  get_board_context: "Get board context",
+  get_board_pinout: "Get board pinout",
+  search_software: "Search software and firmware",
+  get_ai_hardware_trends: "Get AI hardware trends",
+};
 const list = Object.entries(tools).map(
   ([name, { description, inputSchema }]) => ({
     name,
+    title: titles[name as keyof typeof tools],
     description,
     inputSchema,
     annotations: {
+      title: titles[name as keyof typeof tools],
       readOnlyHint: true,
       destructiveHint: false,
+      idempotentHint: true,
       openWorldHint: false,
     },
   }),

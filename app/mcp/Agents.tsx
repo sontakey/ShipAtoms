@@ -113,7 +113,8 @@ export default function Agents({
             <p>
               Results include a dated source and a citation link. We count calls
               and results by tool. For searches with no matches, we also log
-              selected hardware terms and part numbers. Keep secrets out of queries.
+              selected hardware terms and part numbers. Keep secrets out of queries.{" "}
+              <a href="/privacy#mcp">Read the privacy policy</a>.
             </p>
             <div className="controls">
               <select
