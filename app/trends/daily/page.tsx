@@ -23,10 +23,12 @@ export default function Archive() {
       <FilteredArchive
         editions={editions.map(({ date, items }) => ({
           date,
-          items: items.map(({ name, category, device, what }) => ({
+          items: items.map(({ name, category, device, what, repo, project }) => ({
             name,
             category,
             device,
+            repo,
+            project,
             what,
           })),
         }))}

@@ -5,6 +5,12 @@ import sources from "@/data/card-index.json";
 const previews = new Set<string>(sources.previews);
 const projects = new Set<string>(sources.projects);
 const logos = new Set<string>(sources.logos);
+export function repositoryPhoto(repo: string) {
+  const slug = repo.toLowerCase().replace("/", "--");
+  if (projects.has(slug)) return "/card-media/" + slug + ".webp";
+  if (previews.has(slug)) return "/projects/" + slug + ".webp";
+}
+
 export function isOwnerLogo(src: string) {
   const key = src.match(/^\/card-media\/([^/]+)\.webp$/)?.[1];
   return !!key && (logos.has(key) || key === "solidcraft");

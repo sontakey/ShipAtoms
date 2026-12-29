@@ -1,6 +1,9 @@
+import { ActionLink } from "@/components/ShellKit";
 import { Schema } from "@/components/Schema";
 import { CollectionPage } from "@/components/Content";
-import { SectionNav } from "@/components/PageKit";
+import { Icon } from "@/components/Icon";
+import { ownerAvatar } from "@/lib/ownerAvatars";
+import { RepositoryOwner, SectionNav } from "@/components/PageKit";
 import { Panel } from "@/components/LibraryKit";
 import { DailyArt } from "@/components/DailyCover";
 import { pageInfo } from "@/lib";
@@ -48,73 +51,125 @@ export default async function Edition({ params }: Props) {
       </SectionNav>
       <div className="daily-list">
         {edition.items.map((i, k) => {
+          const owner = i.repo.split("/")[0];
+          const avatar = ownerAvatar(owner, true);
+          const repo = "https://github.com/" + i.repo;
           const board = products.find((p) => p.slug === i.device);
           return (
             <article key={i.repo} id={"pick-" + (k + 1)}>
-              <a className="daily-photo" href={i.related}>
+              <a
+                className="daily-photo"
+                href={i.project ? "/projects/" + i.project : repo}
+                aria-label={i.name}
+              >
                 <DailyArt item={i} lead={!k} />
-                <span>
-                  {board
-                    ? "Hardware reference · " + board.name
-                    : "Explore " + i.category + " projects"}
-                </span>
               </a>
-              <div>
+              <div className="daily-body">
                 <span className="daily-kicker">
                   0{k + 1} / {i.category} ·{" "}
                   {[...new Set(i.evidence.map((e) => e.source))].join(" + ")}
                 </span>
                 <h2>{i.name}</h2>
+                <RepositoryOwner
+                  name={owner}
+                  href={"https://github.com/" + owner}
+                  avatar={
+                    avatar && (
+                      <span>
+                        <img src={avatar} width="32" height="32" alt="" />
+                      </span>
+                    )
+                  }
+                />
                 <p>{i.what}</p>
                 <div className="daily-hack">
                   <strong>Try this</strong>
                   <p>{i.hack}</p>
                 </div>
-                <SectionNav label="Project links">
-                  {i.project && (
-                    <a href={"/projects/" + i.project}>Project guide</a>
-                  )}
-                  <a href={i.related}>
+                <div className="lead-actions">
+                  <ActionLink
+                    primary
+                    href={i.project ? "/projects/" + i.project : repo}
+                  >
+                    {i.project ? "Project guide" : "Original source"}
+                  </ActionLink>
+                  <ActionLink href={i.related}>
                     {board ? "Device specs" : "Related projects"}
-                  </a>
-                  <a href={"https://github.com/" + i.repo}>Original source</a>
-                  {"guide" in i && typeof i.guide === "string" && (
-                    <a href={i.guide}>Developer guide</a>
+                  </ActionLink>
+                  {i.project && (
+                    <ActionLink href={repo}>Original source</ActionLink>
                   )}
-                </SectionNav>
+                  {"guide" in i && typeof i.guide === "string" && (
+                    <ActionLink href={i.guide}>Developer guide</ActionLink>
+                  )}
+                </div>
                 <details>
                   <summary>
-                    Evidence · {i.score} points
-                    {i.repeat ? " · repeat adjustment" : ""}
+                    <span>
+                      Evidence · {i.score} {i.score === 1 ? "point" : "points"}
+                      {i.repeat ? " · repeat adjustment" : ""}
+                    </span>
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 20 20"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m4 7 6 6 6-6"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        fill="none"
+                      />
+                    </svg>
                   </summary>
+                  <ul>
+                    {i.evidence.map((e) => (
+                      <li key={e.url}>
+                        <Icon
+                          kind={
+                            e.source === "GitHub"
+                              ? "github"
+                              : e.source === "X"
+                                ? "twitter"
+                                : "website"
+                          }
+                        />
+                        <div>
+                          <a
+                            href={
+                              e.url.startsWith(
+                                "https://api.github.com/repos/" + i.repo + "/",
+                              )
+                                ? repo
+                                : e.url
+                            }
+                          >
+                            {e.source} · {e.detail}
+                          </a>
+                          <small>
+                            Observed {observed(e.at)}
+                            {e.source === "X" ? " · supplied snapshot" : ""}
+                          </small>
+                        </div>
+                        <strong>+{e.points}</strong>
+                      </li>
+                    ))}
+                  </ul>
                   {"cumulative" in i &&
                     typeof i.cumulative === "number" &&
                     "totalAt" in i &&
                     typeof i.totalAt === "string" && (
-                      <p>
-                        <a
-                          href={"https://github.com/" + i.repo}
-                        >
+                      <div className="daily-meta">
+                        <a href={repo}>
                           {i.cumulative.toLocaleString("en-US")} cumulative
                           GitHub stars
                         </a>
                         <small>
                           Observed {observed(i.totalAt)} · excluded from score
                         </small>
-                      </p>
+                      </div>
                     )}
-                  {i.evidence.map((e) => (
-                    <p key={e.url}>
-                      <a href={e.url}>
-                        {e.source} · {e.detail}
-                      </a>{" "}
-                      (+{e.points})
-                      <small>
-                        Observed {observed(e.at)}
-                        {e.source === "X" ? " · supplied snapshot" : ""}
-                      </small>
-                    </p>
-                  ))}
                 </details>
               </div>
             </article>

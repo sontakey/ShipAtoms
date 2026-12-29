@@ -1,3 +1,4 @@
+import { repositoryPhoto } from "@/lib/cardMedia";
 import { Scene } from "./Scene";
 import { Arrow } from "./Arrow";
 import { readableDay, type PickPreview } from "@/lib/daily";
@@ -9,13 +10,16 @@ export function DailyArt({
   item: PickPreview;
   lead?: boolean;
 }) {
-  const photo = item.device
-    ? "/products/" + item.device + ".webp"
-    : item.repo === "Pan-Chera/Multi-Agent-CAD"
-      ? "/card-media/cad.webp"
-      : item.repo === "Open-Power-Electronics/OpenPE"
-        ? "/card-media/openpe.webp"
-        : undefined;
+  const projectPhoto = item.repo && repositoryPhoto(item.repo);
+  const photo =
+    projectPhoto ||
+    (item.device
+      ? "/products/" + item.device + ".webp"
+      : item.repo === "Pan-Chera/Multi-Agent-CAD"
+        ? "/card-media/cad.webp"
+        : item.repo === "Open-Power-Electronics/OpenPE"
+          ? "/card-media/openpe.webp"
+          : undefined);
   return (
     <span className="daily-art">
       <Scene
@@ -42,9 +46,11 @@ export function DailyArt({
           loading={lead ? "eager" : "lazy"}
         />
       )}
-      {item.device && item.project?.replace("--", "-") !== item.device && (
-        <small className="daily-reference">Compatible hardware</small>
-      )}
+      {!projectPhoto &&
+        item.device &&
+        item.project?.replace("--", "-") !== item.device && (
+          <small className="daily-reference">Compatible hardware</small>
+        )}
     </span>
   );
 }
