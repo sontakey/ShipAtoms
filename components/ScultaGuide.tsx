@@ -64,24 +64,23 @@ EOF`}</code>
       <Panel id="agent" title="Connect Claude Code or Cursor">
         <p>
           Sculta includes an MCP server, a small local service that lets an AI
-          assistant build, measure, undo and export models. Add this to{" "}
-          <code>.mcp.json</code> for Claude Code or <code>.cursor/mcp.json</code>{" "}
-          for Cursor, and replace the folder with your project folder:
+          assistant build, measure, undo and export models. In Claude Code, run
+          this from your project folder:
         </p>
         <pre style={{ overflowX: "auto", whiteSpace: "pre-wrap", fontSize: 12, lineHeight: 1.55 }}>
-          <code style={{ overflowWrap: "break-word", wordBreak: "normal" }}>{String.raw`{
-  "mcpServers": {
-    "sculta": {
-      "command": "npx",
-      "args": [
-        "-y", "-p", "sculta-3d",
-        "sculta-mcp", "--root",
-        "/path/to/project"
-      ]
-    }
-  }
-}`}</code>
+          <code style={{ overflowWrap: "break-word", wordBreak: "normal" }}>{String.raw`claude mcp add sculta -- \
+  npx -y -p sculta-3d \
+  sculta-mcp --root .`}</code>
         </pre>
+        <p>
+          In Cursor, open Cursor Settings, search for MCP, and add a new
+          server with the name <code>sculta</code>, the command <code>npx</code>
+          and the arguments <code>-y -p sculta-3d sculta-mcp --root</code>
+          followed by your project folder. You can also paste the JSON block
+          from the{" "}
+          <a href="https://github.com/wrong-nebula/sculta/blob/main/docs/how-to/connect-ai-agents.md">Sculta agent guide</a>{" "}
+          into <code>.mcp.json</code> or <code>.cursor/mcp.json</code>.
+        </p>
         <p>
           <code>--root</code> keeps the agent's file reads and writes inside
           that folder. The server offers four tools: <code>eval</code>,{" "}
