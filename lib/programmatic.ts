@@ -169,6 +169,10 @@ export const programPages = [
 export function steps(b: Board) {
   return [
     b.note + " Back up factory firmware and settings before writing.",
+    ...(b.slug === "waveshare-amoled18" ? [
+      "App Pixels sketches detect the V1 (SH8601 and FT3168) and V2 (CO5300 and CST816) panels. AmoledOS was tested on V2 with CO5300 and CST820. Check its hardware guide before trying V1.",
+      "Select one app. Prepare its microSD files before starting. For a merged ShipAtoms build the browser writes from 0x0, including the partition table and the app at 0x10000. Do not use this file for an over-the-air update.",
+    ] : []),
     "Connect the " +
       b.name +
       " directly with a USB data cable. Close serial monitors and any other tabs using the port.",

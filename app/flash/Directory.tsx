@@ -117,6 +117,9 @@ export function Directory({ board }: { board?: Board }) {
       ) : (
         <a href="#featured-boards">Featured boards</a>
       )}
+      {(!board || board.slug === "waveshare-amoled18") && (
+        <a href="/flash/collections/app-pixels">App Pixels collection</a>
+      )}
       <a href="/chips">Projects by chip</a>
       {board ? (
         guides.some((g) => g.slug === board.slug) && (
@@ -218,6 +221,9 @@ export function Directory({ board }: { board?: Board }) {
                 Check the model on your PCB. USB detection confirms the chip,
                 but boards with the same chip can use different pins.
               </p>
+              {board.slug === "waveshare-amoled18" && (
+                <ActionLink href="/flash/collections/app-pixels">Explore App Pixels</ActionLink>
+              )}
               {board.vendor === "m5stack" && (
                 <ActionLink href="https://docs.m5stack.com/en/download">
                   M5Burner at M5Stack
@@ -238,6 +244,7 @@ export function Directory({ board }: { board?: Board }) {
             <SectionNav label="Featured boards">
               {[
                 "m5stack-cardputer",
+                "waveshare-amoled18",
                 "waveshare-amoled-175",
                 "xiao-esp32s3",
                 "t-deck",

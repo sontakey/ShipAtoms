@@ -76,6 +76,12 @@ export function Connections({
     group.push(item);
     groups[kind].set(heading, group);
   };
+  if (["/projects/mediacutlet--pocket-tank", "/projects/openai--openai-live-esp32"].includes(href))
+    add("device", "Same device · Waveshare AMOLED 1.8", {
+      href: "/flash/collections/app-pixels",
+      title: "App Pixels firmware collection",
+      image: "/flash/amoled18.webp",
+    });
   for (const item of hardware) add("hardware", "Related hardware", item);
   for (const item of references) {
     if (item.href.startsWith("/research/"))

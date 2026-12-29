@@ -16,6 +16,11 @@ export function FlashBanner({ vendor }: { vendor: string }) {
       </ActionLink>
       <div className="pf-firmware">
         <SectionNav label={boards[0].brand + " firmware by board"}>
+          {vendor === "waveshare" && (
+            <a href="/flash/collections/app-pixels">
+              <HardwareThumb src="/flash/amoled18.webp" />App Pixels
+            </a>
+          )}
           {boards.map((b) => (
             <a href={"/flash/" + b.slug} key={b.slug}>
               <HardwareThumb src={b.image} />

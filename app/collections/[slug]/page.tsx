@@ -169,7 +169,9 @@ export default async function Collection({ params }: Props) {
           image={reference}
           caption={reference && "Official hardware reference"}
           details={
-            slug === "stackchan" && (
+            slug === "esp32-s3" ? (
+              <ActionLink href="/flash/collections/app-pixels">App Pixels for Waveshare AMOLED 1.8</ActionLink>
+            ) : slug === "stackchan" && (
               <div className="lead-actions">
                 <ActionLink primary href="#build-comparison">
                   Compare projects

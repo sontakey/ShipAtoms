@@ -227,9 +227,23 @@ const defaults = {
   board: "",
   category: "",
   mode: "",
+  collection: "",
+  wifi: "",
+  sd: "",
+  key: "",
   sort: "Featured",
 };
-const facets = ["vendor", "board", "chip", "category", "mode"] as const;
+const facets = [
+  "vendor",
+  "board",
+  "chip",
+  "category",
+  "mode",
+  "collection",
+  "wifi",
+  "sd",
+  "key",
+] as const;
 const featured = [
   "term",
   "popkawatch",
@@ -256,7 +270,13 @@ function rank(e: Entry) {
   const i = featured.indexOf(e.project);
   return i < 0 ? featured.length : i;
 }
-export default function Flash({ boards }: { boards: Board[] }) {
+export default function Flash({
+  boards,
+  pixels = false,
+}: {
+  boards: Board[];
+  pixels?: boolean;
+}) {
   const [state, change, reset] = useBrowseState(defaults);
   const [limit, setLimit] = useState(12);
   const single = boards.length === 1;
@@ -264,6 +284,9 @@ export default function Flash({ boards }: { boards: Board[] }) {
     const model = boards.find((b) => b.slug === entry.board);
     if (!model) return [];
     const project = projects[entry.project];
+    if (pixels && project.collection !== "app-pixels") return [];
+    const needs = (name: string) =>
+      project.requirements?.includes(name) ? "yes" : "no";
     return [
       {
         model,
@@ -272,6 +295,10 @@ export default function Flash({ boards }: { boards: Board[] }) {
         vendor: model.vendor,
         chip: model.chip,
         category: project.category,
+        collection: project.collection ?? "other",
+        wifi: needs("WiFi"),
+        sd: needs("microSD"),
+        key: needs("API key"),
         mode: entry.mode,
         board: model.slug,
       },
@@ -287,6 +314,7 @@ export default function Flash({ boards }: { boards: Board[] }) {
       r.board,
       r.category,
       r.project.name,
+      r.project.collection?.replaceAll("-", " "),
       r.project.creator,
       r.project.summary,
       methods[r.mode],
@@ -297,7 +325,14 @@ export default function Flash({ boards }: { boards: Board[] }) {
   });
   const match = (except = "") =>
     searched.filter((r) =>
-      facets.every((f) => f === except || !state[f] || r[f] === state[f]),
+      facets.every(
+        (f) =>
+          f === except ||
+          !state[f] ||
+          r[f] === state[f] ||
+          (!pixels && ["wifi", "sd", "key"].includes(f)) ||
+          (pixels && f === "collection"),
+      ),
     );
   const results = groupApps(match()).sort(([a], [b]) =>
     state.sort === "Board A–Z"
@@ -311,6 +346,24 @@ export default function Flash({ boards }: { boards: Board[] }) {
     onSelect: (v: string) => change({ [k]: v }),
     counts: facetCounts(groupApps(match(k)), (group) => group.map((r) => r[k])),
   });
+  const sections = pixels
+    ? [
+        ["Clocks and displays", "Desk Companions", "Creative Displays"],
+        ["Games and learning", "Games", "Learning"],
+        ["Utilities", "Utilities"],
+        [
+          "Voice and connected apps",
+          "Voice & AI",
+          "IoT & Connectivity",
+          "Smart Home",
+        ],
+      ]
+        .map(([category, ...categories]) => ({
+          category,
+          groups: results.filter(([row]) => categories.includes(row.category)),
+        }))
+        .filter((section) => section.groups.length)
+    : [{ category: "", groups: results.slice(0, limit) }];
   return (
     <section id="installers">
       {!single && (
@@ -357,7 +410,11 @@ export default function Flash({ boards }: { boards: Board[] }) {
           <FilterSelect
             label="Sort firmware"
             value={state.sort}
-            options={["Featured", "Board A–Z", "Firmware A–Z"]}
+            options={
+              pixels
+                ? ["Featured", "Firmware A–Z"]
+                : ["Featured", "Board A–Z", "Firmware A–Z"]
+            }
             onSelect={(sort) => change({ sort })}
           />
         }
@@ -386,6 +443,38 @@ export default function Flash({ boards }: { boards: Board[] }) {
             {...props("chip")}
           />
         )}
+        {!pixels && rows.some((r) => r.project.collection) && (
+          <FilterSelect
+            label="Collection"
+            placeholder="All collections"
+            options={{ "app-pixels": "App Pixels", other: "Other firmware" }}
+            {...props("collection")}
+          />
+        )}
+        {pixels && (
+          <FilterSelect
+            label="WiFi"
+            placeholder="Any WiFi requirement"
+            options={{ yes: "Needs WiFi", no: "Works offline" }}
+            {...props("wifi")}
+          />
+        )}
+        {pixels && (
+          <FilterSelect
+            label="microSD"
+            placeholder="Any card requirement"
+            options={{ yes: "Needs microSD", no: "Works without a card" }}
+            {...props("sd")}
+          />
+        )}
+        {pixels && (
+          <FilterSelect
+            label="API key"
+            placeholder="Any key requirement"
+            options={{ yes: "Needs an API key", no: "No key needed" }}
+            {...props("key")}
+          />
+        )}
         <FilterSelect
           label="Category"
           placeholder="All categories"
@@ -400,58 +489,82 @@ export default function Flash({ boards }: { boards: Board[] }) {
         />
       </FilterBar>
       {!results.length && <NoMatches reset={reset} term={state.q} />}
-      <div className="firmware-grid">
-        {results.slice(0, limit).map((group, i) => {
-          const { project, entry, model } = group[0];
-          const multipleVariants = group.some(
-            (r) => r.board === entry.board && r.entry.variant !== entry.variant,
-          );
-          const extra = new Set(group.map((r) => r.board)).size - 1;
-          const video = project.media?.some((m) => m.youtube || m.video);
-          return (
-            <a
-              className="firmware-card"
-              key={entry.project}
-              href={appPath(
-                project,
-                multipleVariants ? { board: entry.board } : entry,
-              )}
-              data-category={project.category}
-            >
-              <div className="firmware-photo" data-reference={!project.cover}>
-                <ResourcePhoto
-                  src={project.cover ?? model.image}
-                  eager={i < 4}
-                />
-                {video && (
-                  <span className="clip-mark" aria-label="Video available">
-                    <PlayIcon />
-                  </span>
-                )}
-                {!project.cover && (
-                  <span className="reference-note">Board photo</span>
-                )}
-              </div>
-              <div className="firmware-body">
-                <h2>{project.name}</h2>
-                <div className="compatible">
-                  <span>{model.name}</span>
-                  {extra > 0 && (
-                    <b aria-label={extra + " more boards"}>+{extra}</b>
+      {sections.map(({ category, groups }) => (
+        <div key={category}>
+          {category && (
+            <SectionHeading meta={groups.length}>{category}</SectionHeading>
+          )}
+          <div className="firmware-grid">
+            {groups.map((group, i) => {
+              const { project, entry, model } = group[0];
+              const multipleVariants = group.some(
+                (r) =>
+                  r.board === entry.board && r.entry.variant !== entry.variant,
+              );
+              const extra = new Set(group.map((r) => r.board)).size - 1;
+              const video = project.media?.some((m) => m.youtube || m.video);
+              return (
+                <a
+                  className="firmware-card"
+                  key={entry.project}
+                  href={appPath(
+                    project,
+                    multipleVariants ? { board: entry.board } : entry,
                   )}
-                </div>
-              </div>
-              <div className="firmware-foot">
-                <span>{project.creator}</span>
-                <small data-usb={entry.mode === "direct"}>
-                  {entry.mode === "direct" ? "USB flash" : project.license}
-                </small>
-              </div>
-            </a>
-          );
-        })}
-      </div>
-      {results.length > limit && (
+                  data-category={project.category}
+                >
+                  <div
+                    className="firmware-photo"
+                    data-reference={!project.cover}
+                  >
+                    <ResourcePhoto
+                      src={project.cover ?? model.image}
+                      eager={i < 4}
+                    />
+                    {video && (
+                      <span className="clip-mark" aria-label="Video available">
+                        <PlayIcon />
+                      </span>
+                    )}
+                    {project.collection && project.creator === "App Pixels" && (
+                      <span className="reference-note">Illustration</span>
+                    )}
+                    {!project.cover && (
+                      <span className="reference-note">Board photo</span>
+                    )}
+                  </div>
+                  <div className="firmware-body">
+                    <h2>{project.name}</h2>
+                    {pixels ? (
+                      <>
+                        <p>{project.summary}</p>
+                        <small>
+                          {project.requirements?.join(" · ") ||
+                            "Offline · No card required"}
+                        </small>
+                      </>
+                    ) : (
+                      <div className="compatible">
+                        <span>{model.name}</span>
+                        {extra > 0 && (
+                          <b aria-label={extra + " more boards"}>+{extra}</b>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                  <div className="firmware-foot">
+                    <span>{project.creator}</span>
+                    <small data-usb={entry.mode === "direct"}>
+                      {entry.mode === "direct" ? "USB flash" : project.license}
+                    </small>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      {!pixels && results.length > limit && (
         <ActionButton
           className="show-builds"
           onClick={() => setLimit(limit + 12)}

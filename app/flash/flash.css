@@ -698,3 +698,27 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
 }
 .gallery-zoom a { padding-block: var(--space-3); text-decoration: underline; }
 .demo-stage > [aria-haspopup="dialog"] { cursor: zoom-in; }
+
+.pixel-catalog .firmware-body {
+  flex: 1;
+}
+.pixel-catalog .firmware-body p {
+  margin: var(--space-2) 0 var(--space-3);
+}
+.pixel-catalog #installers .section-heading {
+  margin-top: var(--space-8);
+}
+.pixel-catalog :is(#setup, #credits),
+.app-showcase .reading-body > section:not(#related) {
+  max-width: var(--measure);
+}
+.pixel-catalog :is(#setup, #credits) p,
+.app-showcase .reading-body > section p {
+  margin-block: var(--space-3);
+  line-height: 1.65;
+}
+.pixel-catalog :is(#setup, #credits) a,
+.app-showcase .reading-body > section a:not(.resource-card, .btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

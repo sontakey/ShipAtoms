@@ -12,6 +12,7 @@ import hub from "@/data/flash-hub.json";
 import { Breadcrumb, DetailIntro, RepositoryOwner } from "@/components/PageKit";
 import { SectionHeading } from "@/components/LibraryKit";
 import { Schema } from "@/components/Schema";
+import { PixelDetails, pixelSections } from "../../PixelDetails";
 import { Showcase } from "../../Showcase";
 import "../../flash.css";
 
@@ -80,7 +81,7 @@ export default async function Page(props: Props) {
         facts={[
           ["Category", p.category],
           ["License", p.license],
-          ["Boards", boards.length],
+          p.version ? ["Version", p.version] : ["Boards", boards.length],
         ]}
         summary={p.summary}
       >
@@ -88,6 +89,11 @@ export default async function Page(props: Props) {
           <ActionLink primary href="#install">
             Installation
           </ActionLink>
+          {p.collection && (
+            <ActionLink href="/flash/collections/app-pixels">
+              App Pixels
+            </ActionLink>
+          )}
           <ActionLink href={p.repo}>View on GitHub</ActionLink>
         </div>
       </DetailIntro>
@@ -95,19 +101,23 @@ export default async function Page(props: Props) {
         items={[
           ["gallery", "Gallery"],
           ["install", "Installation"],
-          ["about", "What it is"],
+          ...(p.collection ? pixelSections : [["about", "What it is"]]),
           ...(browserFlashable.has(id) ? [["readme", "README button"]] : []),
         ]}
       >
         <Showcase boards={boards} entries={entries} />
-        <section id="about">
-          <SectionHeading>What it is</SectionHeading>
-          <p>{p.about}</p>
-          <a href={p.repo}>{p.creator} on GitHub</a>
-          <p>
-            <a href="/flash#guide">Flashing guide</a>
-          </p>
-        </section>
+        {p.collection ? (
+          <PixelDetails app={p} />
+        ) : (
+          <section id="about">
+            <SectionHeading>What it is</SectionHeading>
+            <p>{p.about}</p>
+            <a href={p.repo}>{p.creator} on GitHub</a>
+            <p>
+              <a href="/flash#guide">Flashing guide</a>
+            </p>
+          </section>
+        )}
         {browserFlashable.has(id) && (
           <section id="readme">
             <SectionHeading>Share the installer</SectionHeading>

@@ -94,7 +94,7 @@ function Firmware({ b }: { b: Board }) {
         b.apps.map((p) => [
           "/flash/apps/" + p.slug + "?board=" + b.slug + "|" + p.name,
           p.license,
-          p.install + "|" + p.method,
+          (p.collection ? "/flash/apps/" + p.slug + "#install" : p.install) + "|" + p.method,
           p.repo + "|GitHub",
         ]),
         b.slug,

@@ -255,6 +255,12 @@ const contentPages = [
     section: "products",
   },
   ...hardwarePages,
+  {
+    href: "/flash/collections/app-pixels",
+    name: "App Pixels for Waveshare AMOLED 1.8",
+    summary: "Explore 24 open-source apps for the Waveshare ESP32-S3-Touch-AMOLED-1.8. Compare controls, configure a microSD card and install over USB.",
+    section: "flash",
+  },
   ...Object.values(flashHub.projects).map(p => ({
     name: p.name + " firmware guide",
     href: "/flash/apps/" + p.slug,

@@ -4452,14 +4452,16 @@
       "project": "app-pixels-ai-assistant-claude",
       "mode": "source",
       "url": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f",
-      "evidence": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f"
+      "evidence": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f",
+      "warning": "This version skips server certificate checks. An attacker on the network could read API keys or recordings. Use a trusted network, restricted keys and non-sensitive audio."
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-ai-chat",
       "mode": "source",
       "url": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f",
-      "evidence": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f"
+      "evidence": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f",
+      "warning": "This version skips server certificate checks. An attacker on the network could read API keys or recordings. Use a trusted network, restricted keys and non-sensitive audio."
     },
     {
       "board": "waveshare-amoled18",
@@ -4592,7 +4594,8 @@
       "project": "app-pixels-weather",
       "mode": "source",
       "url": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c",
-      "evidence": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c"
+      "evidence": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c",
+      "warning": "This version skips server certificate checks. Use a trusted network and keep the default keyless weather service."
     },
     {
       "board": "waveshare-amoled18",
