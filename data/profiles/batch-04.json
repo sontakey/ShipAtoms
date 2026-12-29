@@ -916,7 +916,7 @@
       "Compare memory constraints across ESP32 display products.",
       "Document when a browser log view appeared in a historical firmware series."
     ],
-    "alternatives": "Espressif’s maintained board examples are more appropriate for a new display or LED prototype. The Ghost_ESP archive is useful when the question concerns a particular existing device or historical interface.",
+    "alternatives": "Espressif’s maintained board examples are more appropriate for a new display or LED prototype. The Ghost_ESP archive is useful when the question concerns a particular existing device or historical interface. For current development, the maintained community continuation is GhostESP.",
     "limitations": [
       "The original author has stopped maintenance.",
       "Later forks may diverge substantially.",
