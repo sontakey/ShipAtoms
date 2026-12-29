@@ -1,0 +1,15 @@
+{
+  "name": "Guitar Tuner",
+  "version": "v1.0.1",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-guitar-tuner-v1.0.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

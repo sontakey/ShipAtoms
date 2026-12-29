@@ -1,0 +1,15 @@
+{
+  "name": "AI Chat (Groq)",
+  "version": "v1.0.4",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-ai-chat-v1.0.4.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

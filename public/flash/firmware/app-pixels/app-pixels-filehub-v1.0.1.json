@@ -1,0 +1,15 @@
+{
+  "name": "Filehub",
+  "version": "v1.0.1",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-filehub-v1.0.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

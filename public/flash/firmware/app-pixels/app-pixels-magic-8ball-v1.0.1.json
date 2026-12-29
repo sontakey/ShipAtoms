@@ -1,0 +1,15 @@
+{
+  "name": "Magic 8 Ball",
+  "version": "v1.0.1",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-magic-8ball-v1.0.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

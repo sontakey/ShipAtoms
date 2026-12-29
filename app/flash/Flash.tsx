@@ -18,6 +18,7 @@ import type { Board } from "@/lib/flash-boards";
 import {
   appPath,
   groupApps,
+  pixelShelves,
   projects,
   vendors,
   methods,
@@ -97,7 +98,7 @@ export function Installer({
       {board && entry && (
         <div inert={writing}>
           <a href={entry.url} target="_blank" rel="noopener">
-            GitHub release
+            {project?.collection ? "Pinned source" : "GitHub release"}
           </a>{" "}
           ·{" "}
           <a href={entry.evidence} target="_blank" rel="noopener">
@@ -247,6 +248,7 @@ const facets = [
 const featured = [
   "term",
   "popkawatch",
+  "app-pixels-bubble-level",
   "quota",
   "desk",
   "watch",
@@ -347,20 +349,10 @@ export default function Flash({
     counts: facetCounts(groupApps(match(k)), (group) => group.map((r) => r[k])),
   });
   const sections = pixels
-    ? [
-        ["Clocks and displays", "Desk Companions", "Creative Displays"],
-        ["Games and learning", "Games", "Learning"],
-        ["Utilities", "Utilities"],
-        [
-          "Voice and connected apps",
-          "Voice & AI",
-          "IoT & Connectivity",
-          "Smart Home",
-        ],
-      ]
-        .map(([category, ...categories]) => ({
-          category,
-          groups: results.filter(([row]) => categories.includes(row.category)),
+    ? pixelShelves
+        .map(({ title, ids }) => ({
+          category: title,
+          groups: results.filter(([row]) => ids.includes(row.entry.project)),
         }))
         .filter((section) => section.groups.length)
     : [{ category: "", groups: results.slice(0, limit) }];

@@ -1,4 +1,7 @@
-import { releasePart } from "@/lib/flash";
+import { readFile, realpath } from "node:fs/promises";
+import { join } from "node:path";
+import { verifyDigest } from "@/lib/flash-validation";
+import { pixelDirectory, releasePart } from "@/lib/flash";
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
   const part = query.size === 1 && releasePart(query.get("id") ?? "");
@@ -13,7 +16,21 @@ export async function GET(request: Request) {
       signal,
     });
   try {
-    let response = await get(part.url);
+    let response: Response;
+    if (part.url.startsWith(pixelDirectory)) {
+      // Only releasePart can supply the exact versioned filename. Reject symlinks too.
+      const path = join(
+        process.cwd(),
+        "public/flash/firmware/app-pixels",
+        part.url.slice(pixelDirectory.length),
+      );
+      if ((await realpath(path)) !== path) throw Error();
+      const bytes = new Uint8Array(await readFile(path));
+      await verifyDigest(bytes, part);
+      response = new Response(bytes);
+    } else {
+      response = await get(part.url);
+    }
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       const location = new URL(response.headers.get("location") ?? "");
       await response.body?.cancel();

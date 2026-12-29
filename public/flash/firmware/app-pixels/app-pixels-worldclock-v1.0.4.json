@@ -1,0 +1,15 @@
+{
+  "name": "World Clock",
+  "version": "v1.0.4",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-worldclock-v1.0.4.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

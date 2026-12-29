@@ -1,6 +1,6 @@
 import { CodeBlock } from "@/components/ReadingKit";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
-import { projects, appPath, type Project } from "@/lib/flash";
+import { projects, pixelShelves, appPath, type Project } from "@/lib/flash";
 
 export const pixelSections = [
   ["about", "How it works"],
@@ -12,14 +12,10 @@ export const pixelSections = [
 ];
 
 export function PixelDetails({ app }: { app: Project }) {
-  const related = Object.values(projects)
-    .filter((p) => p.collection === app.collection && p !== app)
-    .sort(
-      (a, b) =>
-        Number(b.category === app.category) -
-        Number(a.category === app.category),
-    )
-    .slice(0, 3);
+  const shelf = pixelShelves.find(({ ids }) => ids.includes(app.slug));
+  const related = (shelf?.ids ?? [])
+    .filter((id) => id !== app.slug)
+    .map((id) => projects[id]);
   const required = app.requirements ?? [];
   return (
     <>
@@ -67,12 +63,14 @@ export function PixelDetails({ app }: { app: Project }) {
       <section id="build">
         <SectionHeading>Build from source</SectionHeading>
         <p>
-          Install Git, Python 3 and Arduino CLI. In a ShipAtoms checkout run the{" "}
+          Install Git, Python 3.9 or newer and Arduino CLI 1.6.1. In a ShipAtoms
+          checkout run the{" "}
           <a href="https://github.com/sontakey/ShipAtoms/blob/main/scripts/build-app-pixels.py">
             build script
           </a>{" "}
           below. It checks out the pinned revision and installs ESP32 core
-          3.3.13 and its libraries in an isolated directory.
+          3.3.13 and its libraries in an isolated directory. Build paths and
+          dates are embedded, so a local build can have a different checksum.
         </p>
         <CodeBlock
           label="Terminal"

@@ -10,6 +10,7 @@ import { GET } from "../app/api/flash-binary/route";
 import {
   appPath,
   groupApps,
+  pixelShelves,
   releasePart,
   projects,
   methods,
@@ -68,7 +69,10 @@ test("unique reviewed targets, explicit installation paths and hardware referenc
       new URL(row.amazon!).searchParams.get("tag"),
       "shvetasonta0d-20",
     );
-    assert.equal(row.sponsored, b.vendor === "seeed-studio" || b.vendor === "lilygo");
+    assert.equal(
+      row.sponsored,
+      b.vendor === "seeed-studio" || b.vendor === "lilygo",
+    );
     if (b.vendor === "waveshare") assert.equal(purchase(product).amazon, null);
   }
   for (const e of hub.entries) {
@@ -292,7 +296,9 @@ test(
         entry.parts!.map(async (p) => {
           const data = new Uint8Array(
             readFileSync(
-              process.env.FLASH_ASSETS + "/" + p.url.split("/").at(-1),
+              p.url.startsWith("/")
+                ? "public" + p.url
+                : process.env.FLASH_ASSETS + "/" + p.url.split("/").at(-1),
             ),
           );
           return unpack(entry, p, data);
@@ -572,4 +578,90 @@ test("README media stays review-only, strips tracking and ignores unrelated host
   const rows = mergeQueue([], items, published);
   assert.equal(rows.length, 3);
   assert.deepEqual(mergeQueue(rows, items, published), rows);
+});
+
+test("App Pixels manifests, served bytes and ESP32-S3 layouts agree", async (t) => {
+  const apps = hub.entries.filter(
+    (e) => projects[e.project].collection === "app-pixels",
+  );
+  assert.equal(apps.length, 24);
+  assert.deepEqual(
+    pixelShelves.flatMap((s) => s.ids).sort(),
+    apps.map((e) => e.project).sort(),
+  );
+  assert(!projects["app-pixels-app-pack-2026-06"]);
+  const fetch = t.mock.method(globalThis, "fetch", () => {
+    throw Error("unexpected request");
+  });
+  for (const entry of apps) {
+    const project = projects[entry.project];
+    assert.equal(entry.board, "waveshare-amoled18");
+    assert.match(project.commit!, /^[a-f0-9]{40}$/);
+    assert.equal(entry.url, project.repo + "/tree/" + project.commit);
+    assert.equal(
+      project.upstream,
+      "https://www.app-pixels.com/apps/" + project.slug.slice(11),
+    );
+    assert.equal(
+      project.creator,
+      project.slug === "app-pixels-orbital-arcade" ? "ppratik96" : "App Pixels",
+    );
+    assert.equal(entry.mode, "direct");
+    const part = entry.parts![0];
+    const basename = project.slug + "-" + project.version;
+    assert.equal(part.url, "/flash/firmware/app-pixels/" + basename + ".bin");
+    assert.equal(entry.evidence, part.url.replace(/\.bin$/, ".json"));
+    assert.deepEqual(
+      JSON.parse(readFileSync("public" + entry.evidence, "utf8")),
+      {
+        name: project.name,
+        version: project.version,
+        builds: [
+          {
+            chipFamily: "ESP32-S3",
+            parts: [{ offset: 0, path: basename + ".bin" }],
+          },
+        ],
+      },
+    );
+    const response = await GET(
+      new Request("https://shipatoms.com/api/flash-binary?id=" + entry.project),
+    );
+    assert.equal(response.status, 200);
+    const data = new Uint8Array(await response.arrayBuffer());
+    const files = await unpack(entry, part, data);
+    validateImages(
+      files,
+      { chip: "ESP32-S3", mb: 16 },
+      { chip: "ESP32-S3", entry },
+    );
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("local releases reject changed paths, sizes and hashes", async () => {
+  const part = parts.find((p) => p.id.startsWith("app-pixels-"))!;
+  const original = { ...part };
+  const req = new Request(
+    "https://shipatoms.com/api/flash-binary?id=" + part.id,
+  );
+  try {
+    for (const path of [
+      "../other.bin",
+      "%2e%2e/other.bin",
+      "unknown.bin",
+      "other.bin?file=1",
+    ]) {
+      part.url = "/flash/firmware/app-pixels/" + path;
+      assert.equal((await GET(req)).status, 404);
+    }
+    part.url = original.url;
+    part.size++;
+    assert.equal((await GET(req)).status, 502);
+    part.size = original.size;
+    part.sha256 = "0".repeat(64);
+    assert.equal((await GET(req)).status, 502);
+  } finally {
+    Object.assign(part, original);
+  }
 });

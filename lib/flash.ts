@@ -50,11 +50,57 @@ export const vendors: Record<string, string> = {
   lilygo: "LILYGO",
   generic: "Generic ESP32",
 };
+export const pixelDirectory = "/flash/firmware/app-pixels/";
+const pixelBuilds = new Set([
+  "app-pixels-1x1-flappy",
+  "app-pixels-1x1",
+  "app-pixels-ai-assistant-claude",
+  "app-pixels-ai-chat",
+  "app-pixels-bubble-level",
+  "app-pixels-clock",
+  "app-pixels-color-picker",
+  "app-pixels-countdown",
+  "app-pixels-dice",
+  "app-pixels-division-flappy",
+  "app-pixels-filehub",
+  "app-pixels-guitar-tuner",
+  "app-pixels-http-trigger",
+  "app-pixels-klicker",
+  "app-pixels-magic-8ball",
+  "app-pixels-orbital-arcade",
+  "app-pixels-pomodoro",
+  "app-pixels-recorder",
+  "app-pixels-stopwatch",
+  "app-pixels-sun-moon",
+  "app-pixels-trivia",
+  "app-pixels-usb-stick",
+  "app-pixels-weather",
+  "app-pixels-worldclock",
+]);
+
 export function releasePart(id: string) {
   for (const entry of hub.entries) {
     if (entry.mode !== "direct") continue;
     const part = entry.parts?.find((p) => p.id === id);
     if (!part) continue;
+    if (pixelBuilds.has(entry.project)) {
+      const p = projects[entry.project];
+      if (
+        id === entry.project &&
+        p.slug === id &&
+        p.collection === "app-pixels" &&
+        entry.board === "waveshare-amoled18" &&
+        entry.flashMB === 16 &&
+        entry.parts?.length === 1 &&
+        part.role === "merged" &&
+        part.offset === 0 &&
+        /^v\d+\.\d+\.\d+$/.test(p.version ?? "") &&
+        part.url === pixelDirectory + id + "-" + p.version + ".bin"
+      )
+        return part;
+      continue;
+    }
+    if (!part.url.startsWith("https://")) continue;
     const source = new URL(part.url);
     if (source.search || source.hash || source.username || source.password)
       continue;
@@ -162,3 +208,28 @@ export function groupApps<T extends { entry: Entry }>(rows: T[]) {
   }
   return [...groups.values()];
 }
+
+// Each shelf also supplies the three related projects on an app page.
+export const pixelShelves = [
+  ["Clocks and weather", "clock", "worldclock", "sun-moon", "weather"],
+  [
+    "Voice and audio",
+    "ai-assistant-claude",
+    "ai-chat",
+    "recorder",
+    "guitar-tuner",
+  ],
+  ["Games and play", "orbital-arcade", "dice", "magic-8ball", "color-picker"],
+  ["Learning", "1x1", "1x1-flappy", "division-flappy", "trivia"],
+  ["Timers and counters", "countdown", "stopwatch", "pomodoro", "klicker"],
+  [
+    "Tools and connectivity",
+    "bubble-level",
+    "filehub",
+    "usb-stick",
+    "http-trigger",
+  ],
+].map(([title, ...slugs]) => ({
+  title,
+  ids: slugs.map((slug) => "app-pixels-" + slug),
+}));

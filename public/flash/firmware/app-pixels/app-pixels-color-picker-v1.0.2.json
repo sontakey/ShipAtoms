@@ -1,0 +1,15 @@
+{
+  "name": "Color Picker",
+  "version": "v1.0.2",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-color-picker-v1.0.2.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

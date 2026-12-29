@@ -337,7 +337,7 @@ export default function WebFlasher({
         <fieldset disabled={busy}>
           <ChoiceStrip
             label="Image source"
-            items={["Verified release", "Flash your own .bin"]}
+            items={[target.entry.project.startsWith("app-pixels-") ? "ShipAtoms build" : "Verified release", "Flash your own .bin"]}
             value={Number(local)}
             onChange={(n) => {
               setLocal(!!n);

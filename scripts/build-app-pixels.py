@@ -1,4 +1,4 @@
-"""Build one App Pixels project or the entire catalog with Git and arduino-cli."""
+"""Build one App Pixels project or the entire catalog with Git and Arduino CLI 1.6.1."""
 import argparse
 import json
 import os
@@ -37,7 +37,7 @@ def build(project):
                         project["commit"]], cwd=src, check=True)
         subprocess.run(["git", "checkout", "--detach", project["commit"]],
                        cwd=src, check=True)
-        arduino("compile", "-b", BOARD, "--build-path", out, src)
+        arduino("compile", "-j", "2", "-b", BOARD, "--build-path", out, src)
         merged = (out / (name + ".ino.merged.bin")).read_bytes()
         app = (out / (name + ".ino.bin")).read_bytes()
         end = 0x10000 + len(app)
@@ -55,6 +55,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", choices=[*apps, "all"])
     args = parser.parse_args()
+    cli = json.loads(subprocess.check_output(["arduino-cli", "version", "--format", "json"]))
+    if cli["VersionString"] != "1.6.1":
+        parser.error("Use Arduino CLI 1.6.1 to match the published build.")
     (WORK / "out").mkdir(parents=True, exist_ok=True)
     arduino("core", "update-index", "--additional-urls", INDEX)
     arduino("core", "install", "esp32:esp32@3.3.13", "--additional-urls", INDEX)

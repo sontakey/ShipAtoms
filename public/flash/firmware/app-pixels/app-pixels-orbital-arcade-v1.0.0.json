@@ -1,0 +1,15 @@
+{
+  "name": "Orbital Arcade",
+  "version": "v1.0.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-orbital-arcade-v1.0.0.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "AI Assistant (Claude)",
+  "version": "v1.1.1",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-ai-assistant-claude-v1.1.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

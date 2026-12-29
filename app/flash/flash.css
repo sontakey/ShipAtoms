@@ -718,7 +718,8 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
   line-height: 1.65;
 }
 .pixel-catalog :is(#setup, #credits) a,
-.app-showcase .reading-body > section a:not(.resource-card, .btn) {
+.app-showcase .reading-body > section:not(#related, #readme) a,
+.app-showcase #related > a {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }

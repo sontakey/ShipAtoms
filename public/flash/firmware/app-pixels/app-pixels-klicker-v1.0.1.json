@@ -1,0 +1,15 @@
+{
+  "name": "Klicker",
+  "version": "v1.0.1",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-klicker-v1.0.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

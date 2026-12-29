@@ -218,7 +218,15 @@ export function Showcase({
                 {board.name}
               </span>
             </a>
-            <p>{board.note}</p>
+            {p.collection && entry.mode === "direct" ? (
+              <p>
+                Built by ShipAtoms from the pinned {p.creator} source at{" "}
+                <a href={entry.url}>{p.commit?.slice(0, 12)}</a>. Verify the
+                1.8-inch panel and 16 MB flash before connecting.
+              </p>
+            ) : (
+              <p>{board.note}</p>
+            )}
             {!chooseVariant && entry.warning && (
               <p>
                 <strong>{entry.warning}</strong>
@@ -262,10 +270,16 @@ export function Showcase({
             )}
             {!invalid && !chooseVariant && entry.evidence && (
               <div className="build-sources">
-                {entry.mode === "direct" && <a href={entry.url}>Release</a>}
+                {entry.mode === "direct" && (
+                  <a href={entry.url}>
+                    {p.collection ? "Pinned source" : "Release"}
+                  </a>
+                )}
                 <a href={entry.evidence}>
                   {entry.mode === "direct"
-                    ? "Check flash layout"
+                    ? p.collection
+                      ? "Flash manifest"
+                      : "Check flash layout"
                     : "Compatibility notes"}
                 </a>
               </div>

@@ -1,0 +1,15 @@
+{
+  "name": "HTTP Trigger",
+  "version": "v1.0.1",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "app-pixels-http-trigger-v1.0.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

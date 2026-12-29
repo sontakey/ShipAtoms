@@ -54,6 +54,9 @@ const config: NextConfig = {
       permanent: true,
     })).concat(legacyPreview);
   },
+  outputFileTracingIncludes: {
+    "/api/flash-binary": ["./public/flash/firmware/app-pixels/*.bin"],
+  },
   poweredByHeader: false,
   devIndicators: false,
   experimental: { cpus: 4 },

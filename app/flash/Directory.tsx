@@ -142,7 +142,7 @@ export function Directory({ board }: { board?: Board }) {
           {
             "@type": "CollectionPage",
             name: info.name,
-            ...(!board && { dateModified: "2026-12-28" }),
+            ...(!board && { dateModified: hub.verified }),
             url: base + path,
             description: info.summary,
             mainEntity: {

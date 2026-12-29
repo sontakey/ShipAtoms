@@ -48,6 +48,8 @@ function walk(dir, built = false) {
       !/\.(glb|png|webp|avif|jpe?g|woff2?|ttf|tsbuildinfo|ico|pyc|webm|mp4)$/.test(file) &&
       // Packed CAD triangles contain arbitrary bytes, not UTF-8 text.
       !/^public\/models\/bricks\/[a-z0-9-]+\.bin$/.test(file) &&
+      // Compiled ESP32 images are binary. The adjacent manifests and licenses are text.
+      !/^public\/flash\/firmware\/app-pixels\/app-pixels-[a-z0-9-]+-v\d+\.\d+\.\d+\.bin$/.test(file) &&
       !entry.name.startsWith(".env")
     )
       scan(file, "source");

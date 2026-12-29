@@ -1,5 +1,5 @@
 {
-  "verified": "2026-12-28",
+  "verified": "2026-12-29",
   "boards": [
     {
       "slug": "waveshare-amoled-216",
@@ -1976,7 +1976,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/1x1-flappy/tree/061f9e4396123b2b2d49325208212ab32028d662"
     },
     "app-pixels-1x1": {
       "slug": "app-pixels-1x1",
@@ -2005,7 +2006,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/1x1/tree/0e2a65a3e0eb7bf7dd0ccec3649a639d24ec2696"
     },
     "app-pixels-ai-assistant-claude": {
       "slug": "app-pixels-ai-assistant-claude",
@@ -2043,7 +2045,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f"
     },
     "app-pixels-ai-chat": {
       "slug": "app-pixels-ai-chat",
@@ -2080,7 +2083,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f"
     },
     "app-pixels-bubble-level": {
       "slug": "app-pixels-bubble-level",
@@ -2109,7 +2113,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/bubble-level/tree/9ee1d91d952e6a7f656012192891b7b25004ac61"
     },
     "app-pixels-clock": {
       "slug": "app-pixels-clock",
@@ -2145,7 +2150,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/clock/tree/a0da0cac1e4abe992860dbab7c280b6bd5a4c66e"
     },
     "app-pixels-color-picker": {
       "slug": "app-pixels-color-picker",
@@ -2174,7 +2180,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/color-picker/tree/261c65ececbca06ac7f51f50e2e8185d1587f493"
     },
     "app-pixels-countdown": {
       "slug": "app-pixels-countdown",
@@ -2206,7 +2213,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/countdown/tree/821a2744d5aedecf2da7612d1c8c23e865924720"
     },
     "app-pixels-dice": {
       "slug": "app-pixels-dice",
@@ -2237,7 +2245,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/dice/tree/3bbd9792c644ce245bd7506602acde6afa69a9c7"
     },
     "app-pixels-division-flappy": {
       "slug": "app-pixels-division-flappy",
@@ -2268,7 +2277,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/division-flappy/tree/acf5590c05e6f6fd23c60586862744c0d5305148"
     },
     "app-pixels-filehub": {
       "slug": "app-pixels-filehub",
@@ -2302,7 +2312,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/filehub/tree/c45ed35cb0cc09723f226eb2f8aa97b3796370af"
     },
     "app-pixels-guitar-tuner": {
       "slug": "app-pixels-guitar-tuner",
@@ -2335,7 +2346,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/guitar-tuner/tree/8715cbfe93c2ee2662244ffccb126ef43a358ca4"
     },
     "app-pixels-http-trigger": {
       "slug": "app-pixels-http-trigger",
@@ -2371,7 +2383,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/http-trigger/tree/b980c24fb733ed60f4b5af6b249ccc4cb7071e14"
     },
     "app-pixels-klicker": {
       "slug": "app-pixels-klicker",
@@ -2400,7 +2413,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/klicker/tree/98564bacd2c7f02ec0b69493d0b243f98ca3596f"
     },
     "app-pixels-magic-8ball": {
       "slug": "app-pixels-magic-8ball",
@@ -2431,7 +2445,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/magic-8ball/tree/bc527716d16c457dd084166c2f0a7ae5fe63cbdc"
     },
     "app-pixels-orbital-arcade": {
       "slug": "app-pixels-orbital-arcade",
@@ -2460,7 +2475,8 @@
           "source": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e/assets",
           "credit": "Screenshots by ppratik96 (MIT)"
         }
-      ]
+      ],
+      "release": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e"
     },
     "app-pixels-pomodoro": {
       "slug": "app-pixels-pomodoro",
@@ -2492,7 +2508,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/pomodoro/tree/01427ef74061da96acf5944d8d519ba38476344e"
     },
     "app-pixels-recorder": {
       "slug": "app-pixels-recorder",
@@ -2523,7 +2540,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/recorder/tree/039fa7a1c1e9bd832aebca2728c3a35cca563a25"
     },
     "app-pixels-stopwatch": {
       "slug": "app-pixels-stopwatch",
@@ -2552,7 +2570,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/stopwatch/tree/db557213cebc5c5fbc7909a85d5918a5ac7e3891"
     },
     "app-pixels-sun-moon": {
       "slug": "app-pixels-sun-moon",
@@ -2590,7 +2609,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/sun-moon/tree/77e56ee3006da5a006b99de9e9aaca1ed6c035ee"
     },
     "app-pixels-trivia": {
       "slug": "app-pixels-trivia",
@@ -2621,7 +2641,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/trivia/tree/4cb0da2a9b547a6bd210115dd39ab63458a324fd"
     },
     "app-pixels-usb-stick": {
       "slug": "app-pixels-usb-stick",
@@ -2652,7 +2673,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/usb-stick/tree/9bb135051258906980d9cb935f4e8110a1436774"
     },
     "app-pixels-weather": {
       "slug": "app-pixels-weather",
@@ -2689,7 +2711,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c"
     },
     "app-pixels-worldclock": {
       "slug": "app-pixels-worldclock",
@@ -2725,7 +2748,8 @@
           "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
           "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
         }
-      ]
+      ],
+      "release": "https://github.com/app-pixels/worldclock/tree/e2fb8c462b101b55b00d7de4cceb83ccd36f36d6"
     }
   },
   "entries": [
@@ -4436,173 +4460,461 @@
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-1x1-flappy",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/1x1-flappy/tree/061f9e4396123b2b2d49325208212ab32028d662",
-      "evidence": "https://github.com/app-pixels/1x1-flappy/tree/061f9e4396123b2b2d49325208212ab32028d662"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-1x1-flappy-v1.0.5.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-1x1-flappy",
+          "role": "merged",
+          "offset": 0,
+          "size": 705104,
+          "sha256": "9401a0e178ac411fecf01882c509dbce05b3532e647de82116ad71aba122c167",
+          "url": "/flash/firmware/app-pixels/app-pixels-1x1-flappy-v1.0.5.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-1x1",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/1x1/tree/0e2a65a3e0eb7bf7dd0ccec3649a639d24ec2696",
-      "evidence": "https://github.com/app-pixels/1x1/tree/0e2a65a3e0eb7bf7dd0ccec3649a639d24ec2696"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-1x1-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-1x1",
+          "role": "merged",
+          "offset": 0,
+          "size": 694736,
+          "sha256": "a0c9f0b138fdb3837e275e7f4026e41e64d304b119d58b12e3cb44feae5eb6f5",
+          "url": "/flash/firmware/app-pixels/app-pixels-1x1-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-ai-assistant-claude",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f",
-      "evidence": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f",
-      "warning": "This version skips server certificate checks. An attacker on the network could read API keys or recordings. Use a trusted network, restricted keys and non-sensitive audio."
+      "evidence": "/flash/firmware/app-pixels/app-pixels-ai-assistant-claude-v1.1.1.json",
+      "warning": "This version skips server certificate checks. An attacker on the network could read API keys or recordings. Use a trusted network, restricted keys and non-sensitive audio.",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-ai-assistant-claude",
+          "role": "merged",
+          "offset": 0,
+          "size": 1402032,
+          "sha256": "bb662051cbe1e8cbd0bc50ddbb7fdcf11e4b847ef1be654db90dd2093253f92b",
+          "url": "/flash/firmware/app-pixels/app-pixels-ai-assistant-claude-v1.1.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-ai-chat",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f",
-      "evidence": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f",
-      "warning": "This version skips server certificate checks. An attacker on the network could read API keys or recordings. Use a trusted network, restricted keys and non-sensitive audio."
+      "evidence": "/flash/firmware/app-pixels/app-pixels-ai-chat-v1.0.4.json",
+      "warning": "This version skips server certificate checks. An attacker on the network could read API keys or recordings. Use a trusted network, restricted keys and non-sensitive audio.",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-ai-chat",
+          "role": "merged",
+          "offset": 0,
+          "size": 1343680,
+          "sha256": "0dc5cd9f760cef8d3db05b61913287732f28811eb15e0675d2f9e93aedacc347",
+          "url": "/flash/firmware/app-pixels/app-pixels-ai-chat-v1.0.4.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-bubble-level",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/bubble-level/tree/9ee1d91d952e6a7f656012192891b7b25004ac61",
-      "evidence": "https://github.com/app-pixels/bubble-level/tree/9ee1d91d952e6a7f656012192891b7b25004ac61"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-bubble-level-v1.0.2.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-bubble-level",
+          "role": "merged",
+          "offset": 0,
+          "size": 705136,
+          "sha256": "dc104f96907ee9ce639770986a8b6ce25673c38db100f45f508bc489e46232f1",
+          "url": "/flash/firmware/app-pixels/app-pixels-bubble-level-v1.0.2.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-clock",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/clock/tree/a0da0cac1e4abe992860dbab7c280b6bd5a4c66e",
-      "evidence": "https://github.com/app-pixels/clock/tree/a0da0cac1e4abe992860dbab7c280b6bd5a4c66e"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-clock-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-clock",
+          "role": "merged",
+          "offset": 0,
+          "size": 1206080,
+          "sha256": "da90595602caccd7da54b1fec9d047164540095f183b72da93a65f2ecefd07ee",
+          "url": "/flash/firmware/app-pixels/app-pixels-clock-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-color-picker",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/color-picker/tree/261c65ececbca06ac7f51f50e2e8185d1587f493",
-      "evidence": "https://github.com/app-pixels/color-picker/tree/261c65ececbca06ac7f51f50e2e8185d1587f493"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-color-picker-v1.0.2.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-color-picker",
+          "role": "merged",
+          "offset": 0,
+          "size": 696384,
+          "sha256": "f6ea89d16bde6ff35fdcdb57341506f90fbede2e01802f6bc004954c82f56f83",
+          "url": "/flash/firmware/app-pixels/app-pixels-color-picker-v1.0.2.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-countdown",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/countdown/tree/821a2744d5aedecf2da7612d1c8c23e865924720",
-      "evidence": "https://github.com/app-pixels/countdown/tree/821a2744d5aedecf2da7612d1c8c23e865924720"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-countdown-v1.0.2.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-countdown",
+          "role": "merged",
+          "offset": 0,
+          "size": 729632,
+          "sha256": "13e9e2ff80878a1fddb7af797f902ce63600229a9a9739deb2a302145eeb9d20",
+          "url": "/flash/firmware/app-pixels/app-pixels-countdown-v1.0.2.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-dice",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/dice/tree/3bbd9792c644ce245bd7506602acde6afa69a9c7",
-      "evidence": "https://github.com/app-pixels/dice/tree/3bbd9792c644ce245bd7506602acde6afa69a9c7"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-dice-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-dice",
+          "role": "merged",
+          "offset": 0,
+          "size": 709888,
+          "sha256": "f44410cc187e409dff2bc62894e70080d2bc1de55f6a0fa70a8d15605256f24a",
+          "url": "/flash/firmware/app-pixels/app-pixels-dice-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-division-flappy",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/division-flappy/tree/acf5590c05e6f6fd23c60586862744c0d5305148",
-      "evidence": "https://github.com/app-pixels/division-flappy/tree/acf5590c05e6f6fd23c60586862744c0d5305148"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-division-flappy-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-division-flappy",
+          "role": "merged",
+          "offset": 0,
+          "size": 706640,
+          "sha256": "ef5a80278906f588bd03d84daa56215121e733a51a94a4cafd137ea88c4a31da",
+          "url": "/flash/firmware/app-pixels/app-pixels-division-flappy-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-filehub",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/filehub/tree/c45ed35cb0cc09723f226eb2f8aa97b3796370af",
-      "evidence": "https://github.com/app-pixels/filehub/tree/c45ed35cb0cc09723f226eb2f8aa97b3796370af"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-filehub-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-filehub",
+          "role": "merged",
+          "offset": 0,
+          "size": 1246928,
+          "sha256": "0e724c56f6b259410cab7091228a3ea180cd64d850f5a09101e896d6cc01acc4",
+          "url": "/flash/firmware/app-pixels/app-pixels-filehub-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-guitar-tuner",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/guitar-tuner/tree/8715cbfe93c2ee2662244ffccb126ef43a358ca4",
-      "evidence": "https://github.com/app-pixels/guitar-tuner/tree/8715cbfe93c2ee2662244ffccb126ef43a358ca4"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-guitar-tuner-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-guitar-tuner",
+          "role": "merged",
+          "offset": 0,
+          "size": 725344,
+          "sha256": "fe1642287790876446ae59638c4f4a68a6a5605f4ce641ac270ba817005255e4",
+          "url": "/flash/firmware/app-pixels/app-pixels-guitar-tuner-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-http-trigger",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/http-trigger/tree/b980c24fb733ed60f4b5af6b249ccc4cb7071e14",
-      "evidence": "https://github.com/app-pixels/http-trigger/tree/b980c24fb733ed60f4b5af6b249ccc4cb7071e14"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-http-trigger-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-http-trigger",
+          "role": "merged",
+          "offset": 0,
+          "size": 1410912,
+          "sha256": "481dd97f9dff5f944ec63beab7bd665ab9c0e4df486f127e79e18caa48754692",
+          "url": "/flash/firmware/app-pixels/app-pixels-http-trigger-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-klicker",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/klicker/tree/98564bacd2c7f02ec0b69493d0b243f98ca3596f",
-      "evidence": "https://github.com/app-pixels/klicker/tree/98564bacd2c7f02ec0b69493d0b243f98ca3596f"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-klicker-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-klicker",
+          "role": "merged",
+          "offset": 0,
+          "size": 686576,
+          "sha256": "0899825853c40c7ba4a5d4589cab6e55189d84fc3b91af0b2d46a151852b6294",
+          "url": "/flash/firmware/app-pixels/app-pixels-klicker-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-magic-8ball",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/magic-8ball/tree/bc527716d16c457dd084166c2f0a7ae5fe63cbdc",
-      "evidence": "https://github.com/app-pixels/magic-8ball/tree/bc527716d16c457dd084166c2f0a7ae5fe63cbdc"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-magic-8ball-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-magic-8ball",
+          "role": "merged",
+          "offset": 0,
+          "size": 702000,
+          "sha256": "b7c3a2442b05d84c7714075c32ae3d6d1228abdcd29e16a7c279eb1268db770d",
+          "url": "/flash/firmware/app-pixels/app-pixels-magic-8ball-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-orbital-arcade",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e",
-      "evidence": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-orbital-arcade-v1.0.0.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-orbital-arcade",
+          "role": "merged",
+          "offset": 0,
+          "size": 554192,
+          "sha256": "262479512c8f5ff4f4fd3da1975cb1cefcd66ad81d962aebebae05156d0e0fbe",
+          "url": "/flash/firmware/app-pixels/app-pixels-orbital-arcade-v1.0.0.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-pomodoro",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/pomodoro/tree/01427ef74061da96acf5944d8d519ba38476344e",
-      "evidence": "https://github.com/app-pixels/pomodoro/tree/01427ef74061da96acf5944d8d519ba38476344e"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-pomodoro-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-pomodoro",
+          "role": "merged",
+          "offset": 0,
+          "size": 691776,
+          "sha256": "c00479de53f80500a7e526ba573d268c7a24b1bb4853637145f546481f7839ae",
+          "url": "/flash/firmware/app-pixels/app-pixels-pomodoro-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-recorder",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/recorder/tree/039fa7a1c1e9bd832aebca2728c3a35cca563a25",
-      "evidence": "https://github.com/app-pixels/recorder/tree/039fa7a1c1e9bd832aebca2728c3a35cca563a25"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-recorder-v1.0.2.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-recorder",
+          "role": "merged",
+          "offset": 0,
+          "size": 730560,
+          "sha256": "eff0189841ecd7beea1564a0ff3709e92a8c5a6ab2b3794f557a08c53da74690",
+          "url": "/flash/firmware/app-pixels/app-pixels-recorder-v1.0.2.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-stopwatch",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/stopwatch/tree/db557213cebc5c5fbc7909a85d5918a5ac7e3891",
-      "evidence": "https://github.com/app-pixels/stopwatch/tree/db557213cebc5c5fbc7909a85d5918a5ac7e3891"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-stopwatch-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-stopwatch",
+          "role": "merged",
+          "offset": 0,
+          "size": 690976,
+          "sha256": "b1a40e6aae92b21c489f6de7c7cc103d7dbe8bc01adb64439c473cf93e20189d",
+          "url": "/flash/firmware/app-pixels/app-pixels-stopwatch-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-sun-moon",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/sun-moon/tree/77e56ee3006da5a006b99de9e9aaca1ed6c035ee",
-      "evidence": "https://github.com/app-pixels/sun-moon/tree/77e56ee3006da5a006b99de9e9aaca1ed6c035ee"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-sun-moon-v1.0.0.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-sun-moon",
+          "role": "merged",
+          "offset": 0,
+          "size": 1399504,
+          "sha256": "0db0e0f64f59a2e81e087b64821980d93c33358f16ab5f701e80c9780529d907",
+          "url": "/flash/firmware/app-pixels/app-pixels-sun-moon-v1.0.0.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-trivia",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/trivia/tree/4cb0da2a9b547a6bd210115dd39ab63458a324fd",
-      "evidence": "https://github.com/app-pixels/trivia/tree/4cb0da2a9b547a6bd210115dd39ab63458a324fd"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-trivia-v1.0.0.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-trivia",
+          "role": "merged",
+          "offset": 0,
+          "size": 767312,
+          "sha256": "afe8fd3e07d72b754c20d687615811f4bfedda3b7c30935b7a12fb0830b27629",
+          "url": "/flash/firmware/app-pixels/app-pixels-trivia-v1.0.0.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-usb-stick",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/usb-stick/tree/9bb135051258906980d9cb935f4e8110a1436774",
-      "evidence": "https://github.com/app-pixels/usb-stick/tree/9bb135051258906980d9cb935f4e8110a1436774"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-usb-stick-v1.0.1.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-usb-stick",
+          "role": "merged",
+          "offset": 0,
+          "size": 701024,
+          "sha256": "4e8e2153aa69a6bffd497f740227aa7e526edfead777b472506ad60e00a3aea5",
+          "url": "/flash/firmware/app-pixels/app-pixels-usb-stick-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-weather",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c",
-      "evidence": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c",
-      "warning": "This version skips server certificate checks. Use a trusted network and keep the default keyless weather service."
+      "evidence": "/flash/firmware/app-pixels/app-pixels-weather-v1.0.1.json",
+      "warning": "This version skips server certificate checks. Use a trusted network and keep the default keyless weather service.",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-weather",
+          "role": "merged",
+          "offset": 0,
+          "size": 1339936,
+          "sha256": "115f0548e3a5a70426ad1c9cf9b26cdd29cfbcf8b63f6070c993905be1ad6fc0",
+          "url": "/flash/firmware/app-pixels/app-pixels-weather-v1.0.1.bin"
+        }
+      ]
     },
     {
       "board": "waveshare-amoled18",
       "project": "app-pixels-worldclock",
-      "mode": "source",
+      "mode": "direct",
       "url": "https://github.com/app-pixels/worldclock/tree/e2fb8c462b101b55b00d7de4cceb83ccd36f36d6",
-      "evidence": "https://github.com/app-pixels/worldclock/tree/e2fb8c462b101b55b00d7de4cceb83ccd36f36d6"
+      "evidence": "/flash/firmware/app-pixels/app-pixels-worldclock-v1.0.4.json",
+      "flashMB": 16,
+      "appOffset": 65536,
+      "parts": [
+        {
+          "id": "app-pixels-worldclock",
+          "role": "merged",
+          "offset": 0,
+          "size": 1193152,
+          "sha256": "19ac9fb764842bcd6fb48c7c28288e700ede025d72304ba8ccd7412896e5e439",
+          "url": "/flash/firmware/app-pixels/app-pixels-worldclock-v1.0.4.bin"
+        }
+      ]
     }
   ]
 }
