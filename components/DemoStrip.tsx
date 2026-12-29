@@ -5,17 +5,19 @@ import s from "./Demos.module.css";
 
 const stripLimit = 3;
 
-export function demoCount(category: string) {
-  return Math.min(stripLimit, demos.filter((d) => d.categories.includes(category)).length);
+export function hasCategoryDemo(category: string) {
+  return demos.some((d) => d.categories.includes(category));
 }
 
 export function DemoStrip({
   home,
+  preview,
   category,
   platform,
   project,
 }: {
   home?: boolean;
+  preview?: boolean;
   category?: string;
   platform?: string;
   project?: string;
@@ -30,7 +32,7 @@ export function DemoStrip({
   if (!rows.length) return null;
   const more = !home && rows.length > stripLimit;
   const href =
-    more && category
+    (more || preview) && category
       ? "/demos?categories=" + category
       : more && platform
         ? "/demos?platforms=" + platform
@@ -46,7 +48,7 @@ export function DemoStrip({
       </ShelfHeading>
       {/* X rejects cross-site referrers on MP4 requests. */}
       <meta name="referrer" content="same-origin" />
-      <div className={s.grid}>
+      <div className={preview ? s.grid + " " + s.preview : s.grid}>
         {rows.slice(0, home ? 6 : stripLimit).map((d) => (
           <DemoCard key={d.id} demo={d} />
         ))}

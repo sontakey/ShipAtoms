@@ -1,5 +1,5 @@
 import { CategoryTrendingStrip, pickCount } from "./CategoryTrendingStrip";
-import { DemoStrip, demoCount } from "./DemoStrip";
+import { DemoStrip, hasCategoryDemo } from "./DemoStrip";
 import { HighlightsDisclosure } from "./HighlightsDisclosure";
 
 export function CollectionHighlights({ group, category }: {
@@ -7,12 +7,12 @@ export function CollectionHighlights({ group, category }: {
   category?: string;
 }) {
   const picks = pickCount(group);
-  const demos = category ? demoCount(category) : 0;
+  const demos = category && hasCategoryDemo(category) ? 1 : 0;
   if (!picks && !demos) return null;
   return (
     <HighlightsDisclosure picks={picks} demos={demos}>
       {group && <CategoryTrendingStrip group={group} />}
-      {category && <DemoStrip category={category} />}
+      {category && <DemoStrip preview category={category} />}
     </HighlightsDisclosure>
   );
 }

@@ -316,3 +316,18 @@
 }
 .strip:not(.home) .grid:has(> .card:nth-child(2)) { align-items: flex-start; }
 .strip:not(.home) .card .resources a { min-height: 44px; align-items: center; }
+
+@media (max-width: 760px) {
+  .grid.preview {
+    columns: 1;
+  }
+  .preview > .card:not(:first-child) {
+    display: none;
+  }
+  .preview > .card[data-orientation="portrait"] .media {
+    width: auto;
+    height: 272px;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}

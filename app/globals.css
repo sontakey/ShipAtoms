@@ -1595,6 +1595,7 @@ input::placeholder {
     padding: 0 0 10px;
   }
   .pillars .scene {
+    aspect-ratio: auto;
     width: 100%;
   }
   .pillars a:last-child {
@@ -1869,4 +1870,18 @@ main:has(.nl-page,.notes) + footer #newsletter,
 }
 body {
   font-family: var(--sans);
+}
+
+
+@media (max-width: 360px) {
+  .pillars a:has(.scene) {
+    gap: 4px;
+    padding-bottom: 6px;
+  }
+  .pillars .scene {
+    height: 44px;
+  }
+  .pillars .scene[data-visible]::before {
+    background-size: auto 150%;
+  }
 }
