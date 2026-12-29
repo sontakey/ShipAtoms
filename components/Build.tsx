@@ -1,3 +1,4 @@
+import { InlineNotes } from "@/components/Subscribe";
 import { setupFor } from "@/lib/projectSetup";
 import { ReadingLayout, ReadingLinks } from "./ReadingKit";
 import { guidesFor } from "@/lib/reading";
@@ -475,6 +476,7 @@ export function Build({
           <ShareKit slug={p.slug} />
         </div>
       </section>
+      <InlineNotes />
     </ReadingLayout>
   );
 }

@@ -1,3 +1,4 @@
+import { InlineNotes } from "./Subscribe";
 import { lilygoLink } from "@/lib/lilygo";
 import { browserProjects, appPath } from "@/lib/flash";
 import { ShareKit } from "@/components/ShareKit";
@@ -601,6 +602,7 @@ export function Project({ slug }: { slug: string }) {
               <ShareKit slug={slug} />
             </div>
           </section>
+          <InlineNotes />
         </ReadingLayout>
         <Purchase boards={compatible.slice(0,8)} />
       </article>

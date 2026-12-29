@@ -52,3 +52,11 @@ export function NewsletterPrompts() {
     <Prompts mock={local} />
   ) : null;
 }
+
+export function InlineNotes() {
+  return (
+    <div className="inline-notes">
+      <Subscribe source="content" />
+    </div>
+  );
+}

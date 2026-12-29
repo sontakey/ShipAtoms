@@ -71,3 +71,7 @@ DispatchScene uses theme-specific WebP layers and SVG orbits. The post images re
 Run `BASE=http://127.0.0.1:3348 node scripts/newsletter/signup-ui.mjs` against the local mock build. It intercepts signup POSTs in Chrome and checks feedback, retry, focus and the returning subscriber state at four widths.
 
 Run `BASE=http://127.0.0.1:3348 node scripts/newsletter/placements.mjs` with prompts enabled to verify the article dialog, dismissal, animation frames and reduced motion on the guides and homepage cards. Set SIGNUP_SHOTS to a directory to keep the captures. Mount NewsletterPrompts alongside the footer because article pages hide the footer signup container.
+
+## Editorial placements
+
+Daily five, news, weekly rankings and project guides end with InlineNotes. It uses the content source and links to the latest published issue. The layout hides both the default tail and the footer signup on these routes. Check for one visible form and a working sample link at phone and desktop widths in both themes. The landing page uses one hero signup, the newest issue as its sample and a dated list from lib/newsletter/issues.ts. Keep starter file downloads on the confirmation page and the Build-Guide Pack in the welcome message.

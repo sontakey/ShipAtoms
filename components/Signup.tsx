@@ -155,11 +155,16 @@ export default function Signup({
                   ? "Thanks for signing up."
                   : "Open the link in your email within 48 hours to confirm. Already subscribed? You’re all set."
                 : hero
-                  ? "Get the week’s best vibe-manufacturing projects, with parts lists, source files and a bench test to try."
+                  ? "Every Monday, get a shortlist of hardware builds, the parts and source files you need, and a bench test to try."
                   : closing
                     ? "Get the next issue of Field Notes, a weekly email about the best vibe-manufacturing projects."
-                    : "Get the week’s top vibe-manufacturing projects in one email, with parts lists, source files and a test to try at your bench."}
+                    : "Every Monday, get hardware projects, parts lists and source files in one email, plus a test to try at your bench."}
           </p>
+          {hero && !complete && (
+            <p className="notes-bonus">
+              Confirm your email to get the CSV project index, Markdown tool guide and Build-Guide Pack.
+            </p>
+          )}
           {complete ? (
             <div className="dispatch-actions">
               <a href="/newsletter/archive">

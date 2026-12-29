@@ -1,3 +1,4 @@
+import { InlineNotes } from "@/components/Subscribe";
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
 import { SectionHeading } from "@/components/LibraryKit";
@@ -114,6 +115,7 @@ export function Wire({ month }: { month?: string }) {
           </div>
         </section>
       ))}
+      <InlineNotes />
     </CollectionPage>
   );
 }

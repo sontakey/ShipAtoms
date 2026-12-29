@@ -1,3 +1,4 @@
+import { InlineNotes } from "@/components/Subscribe";
 import { Schema } from "@/components/Schema";
 import ShareBar from "@/components/ShareBar";
 import FilteredArchive from "./Archive";
@@ -34,6 +35,7 @@ export default function Archive() {
           })),
         }))}
       />
+      <InlineNotes />
     </CollectionPage>
   );
 }

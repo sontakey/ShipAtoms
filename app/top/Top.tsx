@@ -1,3 +1,4 @@
+import { InlineNotes } from "@/components/Subscribe";
 import { Picks } from "../picks/Picks";
 import { notFound } from "next/navigation";
 import { base } from "@/lib";
@@ -123,6 +124,7 @@ export async function Top({ week }: { week?: string }) {
           </li>
         ))}
       </ul>
+      <InlineNotes />
     </CollectionPage>
   );
 }

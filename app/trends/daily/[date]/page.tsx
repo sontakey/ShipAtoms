@@ -1,3 +1,4 @@
+import { InlineNotes } from "@/components/Subscribe";
 import { ActionLink } from "@/components/ShellKit";
 import { Schema } from "@/components/Schema";
 import { CollectionPage } from "@/components/Content";
@@ -283,6 +284,7 @@ export default async function Edition({ params }: Props) {
           </details>
         </Panel>
       </div>
+      <InlineNotes />
     </CollectionPage>
   );
 }

@@ -23,7 +23,7 @@ export default function Page() {
           ],
           [
             "Get the starter files",
-            "Download the CSV project index and Markdown tool guide.",
+            "Save the index and tool guide, then open the Build-Guide Pack in your welcome email.",
           ],
           [
             "Pick a build",
@@ -40,7 +40,7 @@ export default function Page() {
         ))}
       </div>
       <div className="nl-row" id="latest">
-        <h2>Inside the latest issue</h2>
+        <h2>Sample issue</h2>
         <a href="/newsletter/archive">
           All issues <Arrow />
         </a>
@@ -72,7 +72,21 @@ export default function Page() {
           </div>
         </div>
       </article>
-      <Subscribe source="content" closing />
+      <div className="nl-row">
+        <h2>Past issues</h2>
+        <a href="/newsletter/archive">Full archive <Arrow /></a>
+      </div>
+      <ul className="notes-history">
+        {issues.map((issue) => (
+          <li key={issue.slug}>
+            <a href={issuePath(issue.slug)}>
+              <time dateTime={issue.slug.slice(0, 10)}>{issue.date}</time>
+              <strong>{issue.title}</strong>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
