@@ -2,6 +2,10 @@ Project images and marks
 
 Credit belongs to the projects and contributors listed below. Source links point to the original artwork. On 2026-12-28 ShipAtoms converted the images to static WebP thumbnails, removing transparent margins on logos and extending the orange background of the DarkFlippers banner. Original license terms apply. The listed licenses describe the repositories and do not grant additional rights in trademarks, website logos or third-party material. Marks identify the projects and do not imply endorsement.
 
+/wearables/openring.webp | OpenRing, TOBI Technologies UG | Official product render
+https://ring.openwearables.com/assets/media/transparent/openring-us13-solo.webp?v=3
+Editorial use. Converted to WebP for the wearable collection on 2026-12-30.
+
 ahujasid--mcp-for-blender.webp | ahujasid/mcp-for-blender | Official logo
 https://raw.githubusercontent.com/ahujasid/mcp-for-blender/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/assets/logo-banner.svg
 Repository license: GPL-3.0 [3743f7a4ab51]

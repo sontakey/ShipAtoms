@@ -252,7 +252,12 @@ export default function Wearables() {
                       {w.slug && (
                         <a href={"/projects/" + w.slug}>Project guide</a>
                       )}
-                      <a href={w.repo}>GitHub</a>
+                      <a href={w.repo}>
+                        {w.name === "OpenRing 1.0" ? "Flutter library" : "GitHub"}
+                      </a>
+                      {w.name === "OpenRing 1.0" && (
+                        <a href="https://github.com/OpenEarable/app">App</a>
+                      )}
                       {w.extra && <a href={w.extra}>More evidence</a>}
                     </SectionNav>
                   </div>

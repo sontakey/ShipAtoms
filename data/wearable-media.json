@@ -409,6 +409,17 @@
     "missing": null,
     "backdrop": "linear-gradient(180deg, #ffffff, #ffffff)"
   },
+  "https://github.com/OpenEarable/open_earable_flutter": {
+    "name": "OpenRing 1.0",
+    "logo": "/wearables/logo-openearable.webp",
+    "logoType": "Organization mark",
+    "logoSource": "https://github.com/OpenEarable.png?size=120",
+    "image": "/wearables/openring.webp",
+    "imageType": "Product render",
+    "source": "https://ring.openwearables.com/assets/media/transparent/openring-us13-solo.webp?v=3",
+    "credit": "OpenRing, TOBI Technologies UG",
+    "missing": null
+  },
   "https://github.com/BasedHardware/OpenGlass": {
     "name": "OpenGlass",
     "logo": "/wearables/logo-basedhardware.webp",
