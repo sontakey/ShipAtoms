@@ -755,12 +755,12 @@ export function Project({ slug }: { slug: string }) {
                 priority
                 src={card.img}
                 caption={
-                  /^\/(products|platform-photos)\//.test(card.img) && (
+                  slug === "keven-crick--esp32-space-observatory" ? (<>Demo mode with synthetic signals. <a href={p.url + "/blob/main/docs/demo.png"}>Keven Crick / ESP32 Space Observatory</a> · GPL-3.0</>) : /^\/(products|platform-photos)\//.test(card.img) && (
                     <MediaCredit href={card.href} src={card.img} />
                   )
                 }
                 alt={
-                  design
+                  slug === "keven-crick--esp32-space-observatory" ? "ESP32 Space Observatory demo showing simulated satellite tracks over a globe and a radio spectrum waterfall" : design
                     ? design.name + " · " + design.credit
                     : p.name +
                       (card.img.startsWith("/products/")

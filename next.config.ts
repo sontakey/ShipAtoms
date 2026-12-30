@@ -13,6 +13,7 @@ const config: NextConfig = {
       permanent: false,
     };
     return Object.entries({
+      "/discoveries/keven-crick--esp32-space-observatory": "/projects/keven-crick--esp32-space-observatory",
       "/software/raspberrypi--picamera2": "/projects/raspberrypi--picamera2",
       "/software/espressif--esp32-camera": "/projects/espressif--esp32-camera",
       "/software/seeed-studio--seeed_arduino_sscma": "/projects/seeed-studio--seeed_arduino_sscma",

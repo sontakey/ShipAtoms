@@ -1,3 +1,4 @@
+import { Observatory } from "./Observatory";
 import { InlineNotes } from "@/components/Subscribe";
 import { setupFor } from "@/lib/projectSetup";
 import { ReadingLayout, ReadingLinks } from "./ReadingKit";
@@ -170,6 +171,7 @@ export function Build({
   const files = Object.entries(f).filter(([k]) => k !== "License");
   const refs = guides(p);
   const account = accountsBySlug.get(owner(p));
+  const observatory = p.slug === "keven-crick--esp32-space-observatory";
   const overview = n?.[0] || firstCheck(p);
   const entry = [
     f["Setup guide"],
@@ -194,18 +196,19 @@ export function Build({
   return (
     <ReadingLayout
       items={[
+        ...(observatory ? [["bench", "Try the demo"], ["hardware", "What you need"], ["getting-started", "First reception"], ["build-pack", "Field notes"]] : [
         ["bench", "Overview"],
         [profile ? "requirements" : "hardware", "What you need"],
         [profile ? "setup" : "getting-started", "How to build"],
         profile && setupFor(p.slug)
           ? ["troubleshooting", "Troubleshooting"]
-          : ["build-pack", "Build pack"],
+          : ["build-pack", "Build pack"]]),
         ["files", "Resources"],
         ["similar", "Related"],
         ["record", "Credits & license"],
       ]}
     >
-      {profile ? (
+      {observatory ? <Observatory repo={p.url} /> : profile ? (
         <RichProfile profile={profile} slug={p.slug} />
       ) : (
         <section id="bench">
@@ -300,7 +303,7 @@ export function Build({
         </section>
       )}
       {introduction}
-      {children}
+      {!observatory && children}
       <BuildLogs project={p.slug} />
       {repo && (
         <section id="software-setup">

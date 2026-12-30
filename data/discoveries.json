@@ -6462,23 +6462,25 @@
   },
   {
     "repo": "Keven-Crick/esp32-space-observatory",
-    "href": "/discoveries/keven-crick--esp32-space-observatory",
+    "href": "/projects/keven-crick--esp32-space-observatory",
     "topics": [
       "Wireless",
       "ESP32"
     ],
     "post": "https://x.com/Alacritic_Super/status/2137426623989469261",
     "name": "ESP32 Space Observatory",
-    "summary": "ESP32 Space Observatory uses a Seeed XIAO ESP32-C6 and a sticker antenna as a receive-only station that decodes Starlink Direct to Cell, LTE and 5G NR satellite broadcasts and plots them on a live sky page.",
+    "summary": "Try a simulated sky map, then use a XIAO ESP32-C6 to receive public LTE announcements from Starlink Direct to Cell satellites and compare them with nearby LTE and 5G towers.",
     "task": "Run the observatory page in demo mode without hardware, then compare its synthetic satellite tracks with the decoder notes.",
     "license": "GPL-3.0",
     "archived": false,
-    "stars": 477,
+    "stars": 722,
     "date": "2026-12-28",
     "chips": [
       "ESP32-C6"
     ],
-    "devices": [],
+    "devices": [
+      "seeed-studio-xiao-esp32c6"
+    ],
     "files": [
       "README.md",
       "decoders",

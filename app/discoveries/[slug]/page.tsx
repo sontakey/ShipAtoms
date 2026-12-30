@@ -165,6 +165,7 @@ export default async function Guide({ params }: Props) {
           )}
           <Panel title="First experiment" id="start">
             <p>{g.task}</p>
+            {g.href === "/discoveries/espargos--esp-sdr" && <p>See how <a href="/projects/keven-crick--esp32-space-observatory">ESP32 Space Observatory</a> uses these samples to identify passing satellites.</p>}
             {g.files?.length ? (
               <>
                 <h3>Inside the repository</h3>

@@ -24,7 +24,9 @@
       "The cranks run half a turn apart. Each crank pin drives the front and rear linkage on its side through a 6 mm radius."
     ],
     "hardwareAndRequirements": {
-      "supportedHardware": ["M5Stack StackChan K151 with CoreS3"],
+      "supportedHardware": [
+        "M5Stack StackChan K151 with CoreS3"
+      ],
       "prerequisites": [
         "PLA and a 0.4 mm nozzle",
         "Bambu Studio for the 3MF or a slicer for the individual STL files"
@@ -215,8 +217,7 @@
     "links": {
       "docs": "https://github.com/mattt21/torc/blob/2a2cc29e881d4f12f79f0eae2a9cffef55350f8c/docs/bench/stage2-full-stack.md"
     }
-  }
-,
+  },
   "basedhardware--openglass": {
     "tagline": "BasedHardware no longer supports this MIT smart glasses prototype. Development moved to Omi (omiGlass). Study the original camera clip and its browser client here.",
     "overview": [
@@ -275,6 +276,52 @@
     ],
     "links": {
       "docs": "https://github.com/BasedHardware/OpenGlass/blob/19f077757813265515b83e291807ce34a60751e8/firmware/readme.md"
+    }
+  },
+  "keven-crick--esp32-space-observatory": {
+    "tagline": "Try a simulated sky map, then use a XIAO ESP32-C6 to receive public LTE announcements from Starlink Direct to Cell satellites and compare them with nearby LTE and 5G towers.",
+    "overview": [
+      "Compare public signals from moving satellites and local cell towers on a sky map."
+    ],
+    "features": [
+      {
+        "title": "Demo mode",
+        "detail": "Explore synthetic signals before connecting a receiver."
+      }
+    ],
+    "howItWorks": [
+      "The computer compares LTE system information and Doppler shifts with predicted satellite orbits."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Seeed XIAO ESP32-C6",
+        "ESP32-S3"
+      ],
+      "prerequisites": [
+        "Linux, macOS or Raspberry Pi",
+        "USB-C data cable and U.FL antenna"
+      ],
+      "notes": "Start with a window out of direct sunlight."
+    },
+    "setupAndUsage": [
+      "Run the demo, then follow the first station guide."
+    ],
+    "useCases": [
+      "Compare satellite passes with local tower reception."
+    ],
+    "alternatives": "Use ESP-SDR to explore raw radio samples.",
+    "limitations": [
+      "Satellite reception depends on regional Direct to Cell service."
+    ],
+    "faqs": [
+      {
+        "q": "Can I use this for Starlink internet?",
+        "a": "No. The station only listens to public announcements. Starlink home internet operates far above the tuning range of this board."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/FIRST_STATION.md",
+      "manufacturer": "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html"
     }
   }
 }

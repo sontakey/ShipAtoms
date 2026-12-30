@@ -20409,5 +20409,31 @@
    "ESP32"
   ],
   "summary": "Combine a glucose display with Home Assistant voice controls on a round screen."
+ },
+ {
+  "repo": "Keven-Crick/esp32-space-observatory",
+  "slug": "keven-crick--esp32-space-observatory",
+  "name": "ESP32 Space Observatory",
+  "url": "https://github.com/Keven-Crick/esp32-space-observatory",
+  "stars": 722,
+  "license": "GPL-3.0",
+  "pushed": "2026-12-30",
+  "category": "Wireless, Mesh, LoRa, RF & Security Tools",
+  "category_slug": "wireless-mesh-rf-security",
+  "chips": [
+   "ESP32-C6",
+   "ESP32-S3"
+  ],
+  "hardware_type": "Dev Board / Firmware",
+  "capabilities": [
+   "cap-ble"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Try a simulated sky map, then use a XIAO ESP32-C6 to receive public LTE announcements from Starlink Direct to Cell satellites and compare them with nearby LTE and 5G towers."
  }
 ]

@@ -56,7 +56,7 @@ function PickImage({
   pick: Category["picks"][number];
 }) {
   const fallback =
-    pick.href === "/discoveries/keven-crick--esp32-space-observatory"
+    pick.href === "/projects/keven-crick--esp32-space-observatory"
       ? "/observatory-demo.webp"
       : ai[group as keyof typeof ai]?.find(
           (r) =>

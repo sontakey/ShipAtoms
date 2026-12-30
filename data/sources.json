@@ -26321,5 +26321,33 @@
     "limited": "Home Assistant can run local speech services such as Piper. The separate glucose feed uses Dexcom’s cloud",
     "video": null,
     "license": "MIT"
+  },
+  "keven-crick--esp32-space-observatory": {
+    "features": {},
+    "demo": null,
+    "boards": [],
+    "owner": "Keven-Crick",
+    "org": false,
+    "repo": "Keven-Crick/esp32-space-observatory",
+    "sha": "b2af3c52515f3da4189d0df56aa2033b678994e8",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32-C6",
+      "ESP32-S3"
+    ],
+    "files": {
+      "Setup guide": "docs/FIRST_STATION.md",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "docs",
+      "observatory",
+      "decoders"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "GPL-3.0"
   }
 }

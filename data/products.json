@@ -2874,7 +2874,8 @@
    "adafruit--circuitpython",
    "spooks4576--ghost_esp",
    "imike78--nest-mini-drop-in-pcb",
-   "swiftlang--swift-matter-examples"
+   "swiftlang--swift-matter-examples",
+   "keven-crick--esp32-space-observatory"
   ],
   "faqs": [
    {

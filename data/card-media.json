@@ -1015,7 +1015,8 @@
     "het-bhavsar--loop0",
     "het-bhavsar--atrium",
     "mattt21--torc",
-    "basedhardware--openglass"
+    "basedhardware--openglass",
+    "keven-crick--esp32-space-observatory"
   ],
   "external": {
     "ai-hat-2": "https://raw.githubusercontent.com/raspberrypi/documentation/691dd2728542b8fe9942d92e195616a04547ee27/documentation/asciidoc/accessories/ai-hat-plus/images/ai-hat-plus-2-hero.jpg",

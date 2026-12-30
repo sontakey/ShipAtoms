@@ -37,6 +37,7 @@ const references: Record<string, string[]> = {
     "waveshareteam--wm8960-audio-hat",
   ],
   "seeed-studio": [
+    "keven-crick--esp32-space-observatory",
     "basedhardware--omi",
     "basedhardware--openglass",
     "cgro00--desk-robot",

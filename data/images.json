@@ -1454,10 +1454,13 @@
   "mattt21--torc": {
     "kind": "README",
     "url": "https://github.com/mattt21/torc/blob/2a2cc29e881d4f12f79f0eae2a9cffef55350f8c/docs/images/band.jpg"
-  }
-,
+  },
   "basedhardware--openglass": {
     "kind": "README",
     "url": "https://github.com/BasedHardware/OpenGlass/assets/43514161/2fdc9d9d-2206-455c-ba60-10dbd6fb3dfb"
+  },
+  "keven-crick--esp32-space-observatory": {
+    "kind": "README",
+    "url": "https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/demo.png"
   }
 }
