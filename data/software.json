@@ -1281,7 +1281,11 @@
    "pjrc-teensy-4-1",
    "pjrc-teensy-4-0",
    "cytron-technologies-maker-pi-rp2040",
-   "seeed-studio-xiao-samd21"
+   "seeed-studio-xiao-samd21",
+   "adafruit-itsybitsy-m4-express",
+   "adafruit-feather-m4-express",
+   "adafruit-trinkey-qt2040",
+   "adafruit-rp2040-prop-maker-feather"
   ],
   "guideSections": [
    "Boards",

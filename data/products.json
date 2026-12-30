@@ -9178,5 +9178,241 @@
   "setupUrl": "https://github.com/LuwuDynamics/xgoduck_hardware",
   "referenceNote": "Check the print files against the UNO Q mounting points before assembling the legs.",
   "collection": "microduck"
+ },
+ {
+  "slug": "adafruit-itsybitsy-m4-express",
+  "name": "ItsyBitsy M4 Express",
+  "brand": "Adafruit",
+  "platformSlug": "adafruit",
+  "category": "Development board",
+  "chip": "ATSAMD51",
+  "cpu": "Arm Cortex-M4 at 120 MHz",
+  "ram": "192 KB",
+  "flash": "512 KB internal and 2 MB SPI",
+  "psram": "Unverified",
+  "wireless": "Unverified",
+  "usb": "Native USB with HID",
+  "gpioAndInterfaces": "23 digital GPIO, 7 analog inputs, 18 PWM outputs, SPI, I2C and UART",
+  "display": "Unverified",
+  "camera": "Unverified",
+  "audio": "Two 12-bit DACs on A0 and A1",
+  "sensors": "Unverified",
+  "powerAndBattery": "USB or VBAT",
+  "dimensions": "35.9 x 17.8 x 4.2 mm",
+  "frameworks": [
+   "CircuitPython"
+  ],
+  "variants": "Adafruit product 3800",
+  "officialUrl": "https://www.adafruit.com/product/3800",
+  "docsUrl": "https://learn.adafruit.com/introducing-adafruit-itsybitsy-m4",
+  "summary": "Fit a dual analog signal source into a narrow breadboard build with the ItsyBitsy M4.",
+  "vibeCodingNotes": "Generate a slow ramp on A0 first. Measure it before adding the second channel on A1.",
+  "knownGotchas": "The 48-pin chip on this board lacks I2S. Use the two analog outputs or choose the Feather M4 for digital audio.",
+  "compatibleSoftware": [
+   "adafruit--circuitpython"
+  ],
+  "relatedProjects": [
+   "adafruit--circuitpython"
+  ],
+  "relatedProducts": [
+   "adafruit-metro-m4-express"
+  ],
+  "faqs": [
+   {
+    "question": "Can I reuse an I2S Feather sketch?",
+    "answer": "The 48-pin chip on this board lacks I2S. Use the two analog outputs or choose the Feather M4 for digital audio."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://cdn-shop.adafruit.com/1200x900/3800-00.jpg",
+   "author": "Adafruit Industries",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-30",
+   "width": 1200,
+   "height": 900,
+   "alt": "Adafruit ItsyBitsy M4 Express",
+   "path": "/products/adafruit-itsybitsy-m4-express.webp",
+   "sha256": "de3a2bdaef5befef445b58a9625ace74b5900dc97b99293ced932231325e962e"
+  },
+  "buildTarget": "CircuitPython: itsybitsy_m4_express",
+  "setupUrl": "https://circuitpython.org/board/itsybitsy_m4_express/"
+ },
+ {
+  "slug": "adafruit-feather-m4-express",
+  "name": "Feather M4 Express",
+  "brand": "Adafruit",
+  "platformSlug": "adafruit",
+  "category": "Development board",
+  "chip": "ATSAMD51",
+  "cpu": "Arm Cortex-M4 at 120 MHz",
+  "ram": "192 KB",
+  "flash": "512 KB internal and 2 MB SPI",
+  "psram": "Unverified",
+  "wireless": "Unverified",
+  "usb": "Native USB with serial debugging",
+  "gpioAndInterfaces": "SPI, I2C, UART and 16 PWM outputs",
+  "display": "Unverified",
+  "camera": "Unverified",
+  "audio": "I2S input and output, two 12-bit DACs",
+  "sensors": "Unverified",
+  "powerAndBattery": "USB and LiPoly battery support",
+  "dimensions": "50.8 x 22.8 x 7 mm",
+  "frameworks": [
+   "CircuitPython"
+  ],
+  "variants": "Adafruit product 3857",
+  "officialUrl": "https://www.adafruit.com/product/3857",
+  "docsUrl": "https://learn.adafruit.com/adafruit-feather-m4-express-atsamd51",
+  "summary": "The Feather M4 pairs digital audio input and output with a small prototyping area for a permanent circuit.",
+  "vibeCodingNotes": "Test one audio path at a time. Start with a tone on A0, then switch to I2S to check an external digital audio device.",
+  "knownGotchas": "CircuitPython stores scripts and libraries on the 2 MB SPI flash. The 512 KB internal flash is a separate resource.",
+  "compatibleSoftware": [
+   "adafruit--circuitpython"
+  ],
+  "relatedProjects": [
+   "adafruit--circuitpython"
+  ],
+  "relatedProducts": [
+   "adafruit-metro-m4-express"
+  ],
+  "faqs": [
+   {
+    "question": "How much space is available for Python files?",
+    "answer": "CircuitPython stores scripts and libraries on the 2 MB SPI flash. The 512 KB internal flash is a separate resource."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://cdn-shop.adafruit.com/1200x900/3857-10.jpg",
+   "author": "Adafruit Industries",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-30",
+   "width": 1200,
+   "height": 900,
+   "alt": "Adafruit Feather M4 Express",
+   "path": "/products/adafruit-feather-m4-express.webp",
+   "sha256": "e79afa4fed44f320be4cbb2ff4c51f478ccfa5d5abcecf18d37c96afcd8d46db"
+  },
+  "buildTarget": "CircuitPython: feather_m4_express",
+  "setupUrl": "https://circuitpython.org/board/feather_m4_express/"
+ },
+ {
+  "slug": "adafruit-trinkey-qt2040",
+  "name": "Trinkey QT2040",
+  "brand": "Adafruit",
+  "platformSlug": "adafruit",
+  "category": "Development board",
+  "chip": "RP2040",
+  "cpu": "Dual Cortex-M0+ at about 125 MHz",
+  "ram": "264 KB",
+  "flash": "8 MB external flash",
+  "psram": "Unverified",
+  "wireless": "Unverified",
+  "usb": "USB-A edge plug",
+  "gpioAndInterfaces": "STEMMA QT I2C, user button and RGB NeoPixel",
+  "display": "Unverified",
+  "camera": "Unverified",
+  "audio": "Unverified",
+  "sensors": "External I2C sensors via STEMMA QT",
+  "powerAndBattery": "USB-A port",
+  "dimensions": "38.2 x 17.7 x 5.5 mm",
+  "frameworks": [
+   "CircuitPython"
+  ],
+  "variants": "Adafruit product 5056",
+  "officialUrl": "https://www.adafruit.com/product/5056",
+  "docsUrl": "https://learn.adafruit.com/adafruit-trinkey-qt2040",
+  "summary": "Turn a USB port into an I2C sensor reader with a single status pixel and a push button.",
+  "vibeCodingNotes": "Scan the bus before loading a driver. Print the detected address over USB and use the pixel to signal a missing sensor.",
+  "knownGotchas": "Firmware shares the flash with files. Adafruit estimates about 7 MB left for Python code and data.",
+  "compatibleSoftware": [
+   "adafruit--circuitpython"
+  ],
+  "relatedProjects": [
+   "adafruit--circuitpython"
+  ],
+  "relatedProducts": [
+   "adafruit-feather-rp2040"
+  ],
+  "faqs": [
+   {
+    "question": "Can a Python logger use the full 8 MB?",
+    "answer": "Firmware shares the flash with files. Adafruit estimates about 7 MB left for Python code and data."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://cdn-shop.adafruit.com/1200x900/5056-07.jpg",
+   "author": "Adafruit Industries",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-30",
+   "width": 1200,
+   "height": 900,
+   "alt": "Adafruit Trinkey QT2040",
+   "path": "/products/adafruit-trinkey-qt2040.webp",
+   "sha256": "3b1de932a5e8d9ccc129f3e315a9bb38853214e3b55c9080bba71ef7589a4fa4"
+  },
+  "buildTarget": "CircuitPython: adafruit_qt2040_trinkey",
+  "setupUrl": "https://circuitpython.org/board/adafruit_qt2040_trinkey/"
+ },
+ {
+  "slug": "adafruit-rp2040-prop-maker-feather",
+  "name": "RP2040 Prop-Maker Feather",
+  "brand": "Adafruit",
+  "platformSlug": "adafruit",
+  "category": "Development board",
+  "chip": "RP2040",
+  "cpu": "Dual Cortex-M0+ at about 133 MHz",
+  "ram": "264 KB",
+  "flash": "8 MB external flash",
+  "psram": "Unverified",
+  "wireless": "Unverified",
+  "usb": "USB-C",
+  "gpioAndInterfaces": "STEMMA QT I2C, servo connector and level-shifted NeoPixel output",
+  "display": "Unverified",
+  "camera": "Unverified",
+  "audio": "MAX98357 I2S 3 W class D amplifier",
+  "sensors": "LIS3DH accelerometer with tap detection",
+  "powerAndBattery": "USB-C or rechargeable battery with onboard charging",
+  "dimensions": "52.1 x 22.8 x 12.2 mm",
+  "frameworks": [
+   "CircuitPython"
+  ],
+  "variants": "Adafruit product 5768",
+  "officialUrl": "https://www.adafruit.com/product/5768",
+  "docsUrl": "https://learn.adafruit.com/adafruit-rp2040-prop-maker-feather",
+  "summary": "Trigger sound and light from a tap using the onboard accelerometer, speaker amplifier and pixel terminals.",
+  "vibeCodingNotes": "Log tap events with the speaker disconnected. Once a single tap produces one event, connect a speaker and add a short sound.",
+  "knownGotchas": "Check the external power enable pin before changing the audio or pixel code. The prop outputs share a switched supply.",
+  "compatibleSoftware": [
+   "adafruit--circuitpython"
+  ],
+  "relatedProjects": [
+   "adafruit--circuitpython"
+  ],
+  "relatedProducts": [
+   "adafruit-feather-rp2040"
+  ],
+  "faqs": [
+   {
+    "question": "Why are the speaker and external pixels silent?",
+    "answer": "Check the external power enable pin before changing the audio or pixel code. The prop outputs share a switched supply."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://cdn-shop.adafruit.com/1200x900/5768-00.jpg",
+   "author": "Adafruit Industries",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-30",
+   "width": 1200,
+   "height": 900,
+   "alt": "Adafruit RP2040 Prop-Maker Feather",
+   "path": "/products/adafruit-rp2040-prop-maker-feather.webp",
+   "sha256": "631eacb0aaf8adb546cc7a1dcbca3587caa097b187a4353cd1feb4bbc621916d"
+  },
+  "buildTarget": "CircuitPython: adafruit_feather_rp2040_prop_maker",
+  "setupUrl": "https://circuitpython.org/board/adafruit_feather_rp2040_prop_maker/"
  }
 ]
