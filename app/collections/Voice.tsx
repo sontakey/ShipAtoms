@@ -163,6 +163,7 @@ export default function Voice({
         </a>
         <a href="/catalog?topic=ai-voice-assistants">Catalog</a>
         <a href="/esp32-projects">ESP32 projects</a>
+        <a href="/blog/esp32-home-assistant-projects">ESP32 Home Assistant projects</a>
         <a href="/physical-ai">Physical AI</a>
       </CollectionNav>
       <div className={voice.directory}>

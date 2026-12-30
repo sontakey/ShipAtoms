@@ -11,7 +11,7 @@ The examples below assume an Espressif ESP32-DevKitC V4 fitted with ESP32-WROOM-
 
 A useful counterexample is an onboard LED. The V4 guide describes a power indicator. The [ESP32-C3-DevKitM-1 guide](@c3) documents an addressable RGB LED on GPIO8. The [S3 DevKitC-1 v1.1 guide](@s3) puts its RGB LED on GPIO38. A copied blink example might be exercising something quite different from the light you are watching.
 
-Use the [interactive header map](/tools/esp32-pinout) to match a label to a function. For two other popular kits, the [S3 and C3 comparison](/compare/esp32-s3-vs-esp32-c3) explains which revision the table covers. Keep that page open when a tutorial gives only a pin number.
+Use the [interactive header map](/tools/esp32-pinout) to match a label to a function. For two other popular kits, the [S3 and C3 comparison](/compare/esp32-s3-vs-esp32-c3) explains which revision the table covers. If a tutorial gives only a pin number, check the [board pinouts and wiring examples](/pinouts) for your board before connecting the switch.
 
 | Project | Extra hardware | Evidence that it worked |
 | Serial greeting | Data-capable USB cable | A message you edited appears after reset |

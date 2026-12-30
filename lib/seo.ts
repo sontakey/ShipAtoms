@@ -1,4 +1,8 @@
 const titles: Record<string, string> = {
+  "/projects/xinnan-tech--xiaozhi-esp32-server": "Xiaozhi ESP32 Server: Backend for Voice Devices",
+  "/software/trace-boardviewer": "Trace Boardviewer: Offline PCB Repair Viewer",
+  "/projects/raspberrypi--pico-examples": "Raspberry Pi Pico Examples: C and C++ Code",
+  "/software/fabplane--fabdesk": "fabdesk by fabPlane: Desktop PCB App with MCP",
   "/projects/keven-crick--esp32-space-observatory": "ESP32 Space Observatory: Starlink Direct to Cell",
   "/software/lvgl--lvgl": "LVGL: GUI Library for Embedded Displays",
   "/projects/crosspoint-reader--crosspoint-reader": "CrossPoint Reader Firmware for Xteink E-Readers",
@@ -51,6 +55,12 @@ const titles: Record<string, string> = {
 };
 
 const descriptions: Record<string, string> = {
+  "/projects/xinnan-tech--xiaozhi-esp32-server": "Xiaozhi ESP32 Server runs conversations for Xiaozhi voice devices. Choose speech services, language models and tools for your device.",
+  "/software/trace-boardviewer": "Trace Boardviewer opens boardview and GenCAD files offline for PCB repair. View a schematic or PDF beside the board as you trace connections.",
+  "/projects/raspberrypi--pico-examples": "Try Raspberry Pi Pico C and C++ examples one peripheral at a time. Use blink to check the LED and hello_usb to test output over USB.",
+  "/software/fabplane--fabdesk": "Inspect KiCad boards offline with fabdesk by fabPlane. Compare changed nets before saving and explore the desktop app’s local KiCad MCP server.",
+  "/platforms/waveshare": "Compare Waveshare boards, firmware and projects for round LCDs, touch panels and e-paper displays. Match the display driver to your board.",
+  "/glossary/heat-set-insert": "A heat-set insert gives a plastic part reusable metal threads. Learn how the knurled sleeve grips cooling plastic and how to test the fit.",
   "/projects/keven-crick--esp32-space-observatory": "Receive Starlink Direct to Cell signals with a XIAO ESP32-C6 and sticker antenna. Try the demo sky map and compare C6 and S3 receive-only support.",
   "/software/lvgl--lvgl": "LVGL is a free, MIT-licensed graphics library for building user interfaces on MCUs and MPUs. Learn the lv_init setup, memory needs and supported displays.",
   "/projects/crosspoint-reader--crosspoint-reader": "CrossPoint Reader adds EPUB reading, dictionary lookup and KOReader sync to Xteink X3, X4 and other e-paper readers. See devices, formats and setup.",

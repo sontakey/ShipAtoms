@@ -185,7 +185,7 @@ const sources: Source[][] = [
 ];
 const explain = [
   "All dimensions are millimeters. Add 1 mm to insert length for minimum blind depth. Add twice the wall thickness to the bore for minimum boss diameter. The calculator adds your measured undersize to the nominal bore. Use the separate clearance check for a sliding shaft. Its tolerance is the larger of the process floor and the percentage of the nominal size.",
-  "Each row comes from an Espressif header table. Count every connector position once, including repeated grounds. The ADC column counts positions labeled with an analog-to-digital channel. It says nothing about whether that channel is available while other peripherals run.",
+  "Each row comes from an Espressif header table. Count every connector position once, including repeated grounds. The ADC column counts positions labeled with an analog-to-digital channel. It says nothing about whether that channel is available while other peripherals run. Check the [wiring examples for displays and microphones](/pinouts) before assigning those pins.",
   "One mil is 0.0254 mm. Published metric minima take precedence where the vendor rounds its mil equivalent. Both width and gap must clear their own minima. Seeed lists a separate 6 mil rule for RF coils.",
   "Multiply the dimension by the rate and use the larger of that value and the floor. These figures cover desktop FDM and SLA, and SLS. For mating parts, subtract the largest likely shaft from the smallest likely hole.",
   "For a 10 °C rise, multiply k by 10 raised to 0.44 and by the cross section in square mils raised to 0.725. Use k = 0.048 outside or 0.024 inside. For 1 oz copper, area is width in mils times 1.378. AdvancedPCB notes that the original curves stop at 35 A and 400 mil. The calculator omits estimates beyond those limits.",
@@ -283,7 +283,7 @@ const deeper: Record<string, string> = {
   gerbers:
     "Load the exported layers in a separate viewer. Turn off everything except the outline and drills. A mounting hole outside the outline often means the exports used different origins.",
   "cpl-pick-and-place":
-    "Pick one polarized part on each populated side. Compare pin one in the placement preview to the mark on the silkscreen. A mirrored bottom layer can look convincing at first glance.",
+    "Pick one polarized part on each populated side. Compare pin one in the placement preview to the mark on the silkscreen. A mirrored bottom layer can look convincing at first glance. The [JLCPCB ordering guide](/blog/how-to-order-pcb-from-jlcpcb) walks through checking the assembly preview before approval.",
   "erc-drc":
     "Try disconnecting a power pin in a copy of the schematic. If the check stays silent, review the pin types before trusting a clean report.",
   "4-layer-stackup":
@@ -296,9 +296,9 @@ const deeper: Record<string, string> = {
   "prompt-to-pcb":
     "Give the tool a connector location measured from the board edge. Inspect the generated model with the mating cable in place before accepting the change.",
   "fab-mcp":
-    "Start with a lookup for a part you already know. Compare the result with the distributor listing and check when the catalog was last updated.",
+    "When comparing [fab MCP servers](/fab-mcps), start with a lookup for a part you already know. Compare the result with the distributor listing and check when the catalog was last updated.",
   "odb-plus-plus":
-    "Open the package in a viewer and select a component. Check that its pad locations match the expected nets before sharing the archive.",
+    "Compare [PCB viewers by file format](/pcb-tools) to find one that accepts ODB++. Open the package and select a component. Check that its pad locations match the expected nets before sharing the archive.",
 };
 function term(
   slug: string,
@@ -670,7 +670,7 @@ editors.sources.push(
 );
 editors.notes.unshift([
   "KiCad vs Altium Designer for a new board",
-  "Both editors cover schematic capture through layout. Try the same revision in each. Change a connector, update the board and have another person reopen the project with the intended libraries. If the team maintains native Altium projects, test a copy before committing to a conversion. The table compares KiCad with the separate Altium Monkey toolkit for file review.",
+  "Both editors cover schematic capture through layout. Try the same revision in each. Change a connector, update the board and run the same [electrical and design rule checks](/glossary/erc-drc) in each editor. Have another person reopen the project with the intended libraries. If the team maintains native Altium projects, test a copy before committing to a conversion. The table compares KiCad with the separate Altium Monkey toolkit for file review.",
 ]);
 editors.faq.push([
   "What is better, KiCad or Altium?",
@@ -792,7 +792,7 @@ guide(
     ],
     [
       "When is an editor simpler?",
-      "If a mounting hole moves, dragging the outline over a mechanical drawing can be clearer than reviewing a coordinate diff. Keep a board plot in the review either way.",
+      "If a mounting hole moves, dragging the outline over a mechanical drawing can be clearer than reviewing a coordinate diff. Keep a board plot in the review either way. If an assistant will inspect the schematic, try the [read-only KiCad MCP test](/blog/kicad-mcp) on a copy first.",
     ],
   ],
   [

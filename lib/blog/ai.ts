@@ -9,7 +9,7 @@ Ask where the design starts. An assistant that receives a sentence about a senso
 
 For a software analogy, consider the distance between writing an interface definition and optimizing the implementation. A fast implementation of the wrong interface fails the caller. On a board the caller might be the plug that has to fit through the wall of your case.
 
-When comparing products, insist on seeing an intermediate artifact. Ask to inspect the connection list before placement, the placement before routing and the exported package before fabrication. A tool that fits your review habits may be more valuable than one that produces a polished result sooner.
+When comparing products, insist on seeing an intermediate artifact. Ask to inspect the connection list before placement, the placement before routing and the [exported Gerber layers](/glossary/gerbers) before fabrication. A tool that fits your review habits may be more valuable than one that produces a polished result sooner.
 
 | Starting point | Candidate and primary evidence | What to inspect before continuing |
 | A design brief | [Flux’s description of its assistant](@flux) | Exact part options and the source for each pin assignment |

@@ -55,7 +55,7 @@ Look at the deposited lines before deciding what to adjust. In [Prusa’s i3 cal
 
 Those pictures are diagnostic references for the documented machines. Use the calibration procedure for your printer. A machine that probes automatically may have a different workflow from an older model with manual adjustment. Do not copy a numeric offset from another printer.
 
-If the problem appears only in one corner, record where the tray sits on the bed. Follow the maker’s instructions for checking surface preparation and leveling. If the print detaches, stop it using the printer controls and inspect it after the machine is safe to approach. Avoid changing the model, material and calibration together.
+If the problem appears only in one corner, record where the tray sits on the bed. Follow the maker’s instructions for checking surface preparation and leveling. If the print detaches, stop it using the printer controls and inspect it after the machine is safe to approach. Avoid changing the model, material and calibration together. If you try [AI print monitoring tools](/collections/ai-3d-printing), stay with the printer and compare alerts with what you see on the bed.
 
 A useful comparison is a known sample supplied with the machine. If that sample also fails at the same bed location, concentrate on setup first. If the sample succeeds and the tray fails exactly where the preview showed a narrow contact, investigate the design. This is a way to choose the next test, not a conclusive diagnosis.
 

@@ -335,6 +335,7 @@ export function Platforms({ slug }: { slug?: string }) {
               <a href="/software">Software and firmware</a>
               <a href="/build-planner">Plan a build →</a>
               <a href="#compare">Compare by task</a>
+              <a href="/catalog">Browse hardware and code by chip</a>
               <a href="/directory">All projects</a>
             </SectionNav>
           )}

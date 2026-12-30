@@ -21,7 +21,7 @@ What people now call vibe hardware adds a conversation to that process. Ask for 
 
 ## shifts | Why can a software builder do this now?
 
-Several separate jobs can now share a revision history. An [OpenSCAD program](@scad) can describe where a slot goes. [CadQuery](@cadd) lets you build parts in Python. [Zoo](@zoo) describes generating editable models from a conversation. A [scan-to-CAD service](@scans) can help recover a starting shape when drawings are gone. You still have to decide which surfaces locate the object and which can move.
+Several separate jobs can now share a revision history. An [OpenSCAD program](@scad) can describe where a slot goes. [CadQuery](@cadd) lets you build parts in Python. [Zoo](@zoo) describes generating editable models from a conversation. A [scan-to-CAD service](@scans) can help recover a starting shape when drawings are gone. When comparing [AI hardware design tools](/collections/ai-hardware-design), try moving one face and check that the surfaces that locate the object stay fixed.
 
 The handoff to a shop has changed too. [SendCutSend](@scc) offers online quoting for sheet parts. [JLCPCB](@buy) reads dimensions and layer counts from uploaded board files. Some suppliers go further and expose quoting tools to software. An instant quote page and a documented API are different capabilities. Before promising somebody an automated reorder, look for the actual operation in the supplier’s documentation.
 
