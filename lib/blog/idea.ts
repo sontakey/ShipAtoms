@@ -1,7 +1,26 @@
-export default `Vibe manufacturing is a way to turn a plain-language request into editable hardware files, test the design against physical constraints and send a reviewed revision to a shop or printer. The useful part is the short feedback loop. A bad fit can become a parameter change you can inspect.
+export default `Vibe manufacturing means describing an object to an AI assistant, revising the design files it produces and making a physical sample to check the result. If a scanner catches on the lip of its new dock, measure where it catches and change that dimension in the model.
 
 ! [BenchCAD 2.0](@bench) scored its best model at 0.59 out of 1 across 100 held-out Core cases. This measures performance on benchmark tasks, not factory yield.
 ! [Slant 3D’s published interface](@slant) returns quotes at 1, 100 and 1,000 units for an STL upload. Those quantities offer different views of the same part.
+
+## workflow | How do you get from a prompt to a working part?
+
+1. Describe the job. “Make a dock I can lift the scanner out of with one hand. Ask me for missing dimensions.”
+2. Measure the scanner with its sleeve on. Mark the cable path and the surfaces the dock can touch.
+3. Ask for editable geometry. Change the sleeve width in the file and check that the cable channel stays put.
+4. Make a [test section](@pfit) through the tightest opening. Try the real scanner and record where it rubs.
+5. Revise the opening, then make the complete dock. Check insertion, removal and charging with the usual cable. Save the passing revision with a photo and the measurements.
+
+## examples | What can you make?
+
+These open projects show the kinds of objects you can adapt. Their authors document the designs. We make no assumption about whether they used AI. The last column suggests a first check for your version.
+
+| Object and project | What to inspect upstream | First physical check |
+| [Drawer organizer](/projects/kennetek--gridfinity-rebuilt-openscad) | [Gridfinity bin and baseplate files](@grid) | Seat one bin in the base and close the drawer. |
+| [Electronics enclosure](/projects/szymswiat--cq-enclosure) | [CadQuery housing and screw options](@mould) | Fit the board and check that the lid clears the tallest connector. |
+| [Touchscreen mount](/projects/akuehlewind--esphome-touch-display-mount) | [Display project and assembly notes](@mount) | Plug in the cable and touch the corners with the display mounted. |
+
+[Google’s explanation of vibe coding](@vibecode) describes asking AI to produce software. Here the output has to fit another object. There is also a separate job for AI inside a machine shop. [Paperless Parts](@quoting) covers estimating and quoting work from a customer’s design. A quote answers what a job might cost. It cannot tell you whether the sleeve will snag.
 
 ## problem | What is vibe manufacturing in practice?
 
@@ -83,9 +102,13 @@ Pick the smallest doubtful interface and test it first. The [vibe manufacturing 
 
 For a complete build, follow the [prompt-to-hardware playbook](/guides/prompt-to-hardware-prototype) through the first board and the [handoff to an assembler](/guides/prototype-to-manufacturing).
 
+If the dock gains a custom charging board, keep the [parts list and placement files](/guides/electronics-bom-and-component-sourcing) with the case revision. Before repeating the build, decide which [engineering, design and production checks](/guides/evt-dvt-pvt) it needs.
+
 ## faq | Frequently asked questions
 
 ? What is vibe manufacturing? | It is a way to design physical products by turning a conversation into editable files, checking them against real constraints and making a reviewed version. A fit test feeds the next change.
+? Why print only part of the model first? | Prusa’s modeling guide explains how orientation and clearance affect fit. A short section in the intended orientation lets you check the joint before spending material on the rest of the case.
+? Which files should I ask for if I want to change the size later? | Ask for the editable source and its parameters alongside the printable export. Gridfinity Rebuilt provides separate OpenSCAD files for bins and bases, so you can see which side of the joint you are changing.
 ? What is vibe modeling? | In this workflow it means describing the part and revising the resulting model with an assistant. Manufacturing also requires deciding how to make it and checking the physical result.
 ? Is vibe manufacturing the same as vibe coding? | Both can start with a conversational draft. Hardware adds a physical acceptance test and a release package that must identify exactly what gets made.
 ? Can I start without a 3D printer? | Yes. Sketch the interface at actual size and borrow a machine or use a print service for the first fit check. Keep the source file so you can revise it.

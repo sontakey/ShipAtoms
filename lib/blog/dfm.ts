@@ -39,7 +39,7 @@ In GitHub Actions, pin the KiCad and KiBot versions and include the project libr
 
 Open only the [Gerber package](@gerber) and drills in a fresh viewer. Hide all but the outline and holes. Confirm the board dimensions, connector slots and mounting holes. Add copper, mask and silkscreen one layer at a time. Check the bottom view against a labeled drawing. A Gerber file checker cannot infer which end of a cable should face out.
 
-Match the [approved BOM](/guides/electronics-bom-and-component-sourcing) to the [placement file](@place). Explain each missing reference as a deliberate omission or separate operation. Check pin one on the supplier preview and verify fiducial placement with the panel owner. Repeat after any factory edit. Archive the accepted preview with the [manufacturing package](/guides/prototype-to-manufacturing).
+Match the [approved BOM](/guides/electronics-bom-and-component-sourcing) to the [placement file](@place). Explain each missing reference as a deliberate omission or separate operation. Check pin one on the supplier preview and verify fiducial placement with the panel owner. Repeat after any factory edit. Archive the accepted preview with the [manufacturing package](/guides/prototype-to-manufacturing). Record which [validation stage](/guides/evt-dvt-pvt) the revision supports.
 
 ## faq | Frequently asked questions
 

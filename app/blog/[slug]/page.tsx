@@ -73,6 +73,8 @@ function inline(text: string) {
   );
 }
 function Block({ text, post, id }: { text: string; post: Post; id: string }) {
+  if (/^1\. .+(?:\n\d+\. .+)+$/.test(text))
+    return <ol>{text.split("\n").map(line => <li key={line}>{inline(line.replace(/^\d+\. /, ""))}</li>)}</ol>;
   if (text.startsWith("~~~"))
     return (
       <CodeBlock text={text.slice(4, -4)} />

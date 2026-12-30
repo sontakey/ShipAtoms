@@ -13,7 +13,7 @@ In this hypothetical sale, a photo of both caps beside a ruler could prevent a b
 
 ## opportunities | Six places to look for a hardware business
 
-Our [introduction to vibe manufacturing](/blog/what-is-vibe-manufacturing) follows a first build. For a founder, the question is what you learn from that build that helps you win the next sale.
+Our [introduction to vibe manufacturing](/blog/what-is-vibe-manufacturing) follows a first build. For a circuit board, ask to see the [BOM and placement check](/guides/electronics-bom-and-component-sourcing) for that revision. For a founder, the question is what you learn from that build that helps you win the next sale.
 
 | Opportunity | Where to invest first |
 | Products sold as files or printed on demand | Give away a sample that checks fit. Charge for the full design or the finished part once the buyer knows it will fit. |

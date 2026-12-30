@@ -1,4 +1,6 @@
 {
+  "vibecode": "https://cloud.google.com/discover/what-is-vibe-coding",
+  "quoting": "https://www.paperlessparts.com/",
   "s3photo": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/_images/ESP32-S3-DevKitC-1_v2-annotated-photo.png",
   "wroom": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
   "mini": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf",

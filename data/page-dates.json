@@ -1,4 +1,6 @@
 {
+  "/guides/evt-dvt-pvt": ["2026-12-26", "2026-12-30"],
+  "/guides/electronics-bom-and-component-sourcing": ["2026-12-26", "2026-12-30"],
   "lib/resources.ts": ["2026-12-26", "2026-12-26"],
   "lib/programmatic.ts": ["2026-12-28", "2026-12-28"],
   "/research/hwe-bench": ["2026-12-26", "2026-12-26"],

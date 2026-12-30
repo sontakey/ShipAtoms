@@ -1,3 +1,4 @@
+import { pageDates } from "@/lib/pageDates";
 import { pillars } from "@/lib/pillars";
 import { RelatedPillars, PillarHero, PillarDiagram, PillarClusterDirectory } from "./Pillar";
 import Engineering from "./Engineering";
@@ -157,6 +158,7 @@ export function Article({ r }: { r: Resource }) {
     tool = r.section === "tools",
     compare = r.section === "compare",
     guide = r.section === "guides";
+  const updated = r.referenceTitle && pageDates(path)?.modifiedTime;
   const pillar = pillars.find(p=>p.href===path);
   const pillarReference: Record<string, string> = {
     "electronics-fundamentals-and-calculators": "Electronics calculators and what each one checks",
@@ -228,10 +230,11 @@ export function Article({ r }: { r: Resource }) {
     ...(converter?[["convert","Converter"]]:[]),
     ["key-facts", "Key facts"],
     ...(pillar ? [["build-diagram", "How it works"]] : []),
-    ["reference", pillar ? pillarReference[pillar.slug] ?? "Reference table" : compare ? "At a glance" : "Reference table"],
+    ...(r.stepsTitle ? [["steps", r.stepsTitle]] : []),
+    ["reference", r.referenceTitle ?? (pillar ? pillarReference[pillar.slug] ?? "Reference table" : compare ? "At a glance" : "Reference table")],
     ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
-    ...(r.steps && !pillar ? [["steps", "Release steps"]] : []),
-    ...(pillar
+    ...(r.steps && !pillar && !r.stepsTitle ? [["steps", "Release steps"]] : []),
+    ...(pillar || r.noteTables
       ? r.notes.flatMap(([name], i) => name.startsWith("### ") ? [] : [["note-" + (i + 1), name]])
       : r.notes.length ? [["note-1", "Notes"]] : []),
     ...(chart ? [["cite", "Citation"]] : []),
@@ -280,7 +283,7 @@ export function Article({ r }: { r: Resource }) {
           </>
         ) : (
           <aside className="key" id="key-facts">
-            <small>KEY FACTS</small>
+            <small>KEY FACTS{updated && <> · Updated <time dateTime={updated}>{updated}</time></>}</small>
             <KeyFacts
               rows={
                 r.slug.includes("heat-set")
@@ -363,9 +366,15 @@ export function Article({ r }: { r: Resource }) {
             })}
           </div>
         )}
+        {r.stepsTitle && r.steps && (
+          <section id="steps">
+            <SectionHeading>{r.stepsTitle}</SectionHeading>
+            <ol>{r.steps.map(step => <li key={step}>{step}</li>)}</ol>
+          </section>
+        )}
         <section id="reference">
           <SectionHeading>
-            {converter ? "PCB fab quick reference" : compare
+            {r.referenceTitle || (converter ? "PCB fab quick reference" : compare
               ? "At a glance"
               : pillar
                 ? pillarReference[pillar.slug] ?? "Reference table"
@@ -373,7 +382,7 @@ export function Article({ r }: { r: Resource }) {
                   ? "PCB design checklist stages"
                   : guide
                     ? "What should I compare?"
-                    : "Reference table"}
+                    : "Reference table")}
           </SectionHeading>
           <Table
             headers={r.headers}
@@ -414,7 +423,7 @@ export function Article({ r }: { r: Resource }) {
             ))}
           </section>
         )}
-        {r.steps && (
+        {r.steps && !r.stepsTitle && (
           <section id="steps">
             {pillar ? <h3 className="section-heading">Release checks before you order the board</h3> : r.slug === "prompt-to-pcb" ? <SectionHeading>PCB design checklist before release</SectionHeading> : <SectionHeading>How do I release the board?</SectionHeading>}
             <ol>
@@ -434,6 +443,7 @@ export function Article({ r }: { r: Resource }) {
               const link = /^\[([^\]]+)\]\((\/[a-z0-9/-]+)\)$/.exec(part);
               return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
             })}</p>
+            {r.noteTables?.[name] && <Table {...r.noteTables[name]} stackOnMobile />}
             {r.code?.[i] && <CodeBlock text={r.code[i]} label={name} />}
           </section>
           );

@@ -211,8 +211,8 @@
   {
     "id": "idea",
     "topic": "Fab",
-    "title": "What is vibe manufacturing? From a sketch to a product",
-    "description": "See how vibe manufacturing works through a custom scanner dock. Turn a request into editable files, test the fit and price the work before a production run.",
+    "title": "Vibe manufacturing explained from prompt to working part",
+    "description": "Vibe manufacturing turns a prompt into a physical object. Follow a scanner dock from first measurements to fit tests, with three open hardware examples.",
     "alt": "An exploded enclosure with a circuit board floating between the base and lid",
     "media": "kennetek--gridfinity-rebuilt-openscad",
     "caption": "Gridfinity base with four circular recesses in the model preview",

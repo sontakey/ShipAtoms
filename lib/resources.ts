@@ -29,6 +29,9 @@ export type Resource = {
   pair?: string[];
   overview?: string[][];
   steps?: string[];
+  stepsTitle?: string;
+  referenceTitle?: string;
+  noteTables?: Record<string, { headers: string[]; rows: string[][] }>;
   link: string;
 };
 export const resources: Resource[] = [];

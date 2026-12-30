@@ -233,12 +233,18 @@ export function digest(full: boolean) {
       if (r)
         lines.push(
           "",
+          ...(r.stepsTitle ? ["## " + r.stepsTitle, ...(r.steps ?? []).map((s,i) => (i+1) + ". " + s), ""] : []),
           r.headers.join(" | "),
           r.headers.map(() => "---").join(" | "),
           ...[...r.rows, ...(r.overview || [])].map((row) => row.join(" | ")),
           "",
-          ...r.notes.map((x) => x.join(" ")),
-          ...(r.steps || []),
+          ...r.notes.flatMap(([name, body]) => {
+            const table = r.noteTables?.[name];
+            if (!table) return [name + " " + body];
+            return ["", "## " + name, "", body, "", table.headers.join(" | "),
+              table.headers.map(() => "---").join(" | "), ...table.rows.map(row => row.join(" | ")), ""];
+          }),
+          ...(!r.stepsTitle ? r.steps || [] : []),
           ...r.faq.map((x) => x.join(" ")),
           ...r.sources.map(([n, h]) => "- [" + n + "](" + h + ")"),
         );
