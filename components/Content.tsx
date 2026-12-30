@@ -1,3 +1,5 @@
+import { pillars } from "@/lib/pillars";
+import { RelatedPillars, Workflow, PillarExamples } from "./Pillar";
 import Engineering from "./Engineering";
 import LengthConverter from "./LengthConverter";
 import { CodeBlock } from "./CodeBlock";
@@ -155,6 +157,7 @@ export function Article({ r }: { r: Resource }) {
     tool = r.section === "tools",
     compare = r.section === "compare",
     guide = r.section === "guides";
+  const pillar = pillars.find(p=>p.href===path);
   const url = base + path;
   const faq = {
     "@type": "FAQPage",
@@ -165,7 +168,7 @@ export function Article({ r }: { r: Resource }) {
     })),
   };
   const main = {
-    "@type": chart ? "Dataset" : "TechArticle",
+    "@type": chart ? "Dataset" : pillar ? "Article" : "TechArticle",
     name: r.title,
     headline: r.title,
     url,
@@ -220,13 +223,15 @@ export function Article({ r }: { r: Resource }) {
     ["reference", compare ? "At a glance" : "Reference table"],
     ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
     ...(r.steps ? [["steps", "Release steps"]] : []),
-    ...(r.notes.length ? [["note-1", "Notes"]] : []),
+    ...(r.notes.length ? [["note-1", pillar ? "Build path" : "Notes"]] : []),
     ...(chart ? [["cite", "Citation"]] : []),
+    ...(pillar ? [["catalog","Catalog examples"],["workbench","Tools and reading"]] : []),
     ["faq", "Common questions"],
     ["references", "Sources"],
     ...(tool ? [["examples", "Projects"]] : []),
     ...(links.length ? [["practice", "Try it yourself"]] : []),
     ["related", "Related reading"],
+    ...(pillar ? [["other-guides","Build guides"]] : []),
   ];
   const content = (
     <article className={docs ? "reading" : "wrap reading"}>
@@ -260,7 +265,7 @@ export function Article({ r }: { r: Resource }) {
         {calculator && <Engineering id={r.slug} />}
         <aside className="key" id="key-facts">
           <small>KEY FACTS</small>
-          <KeyFacts
+          {pillar ? <Workflow pillar={pillar}/> : <KeyFacts
             rows={
               r.slug.includes("heat-set")
                 ? r.rows.slice(2, 4)
@@ -272,7 +277,7 @@ export function Article({ r }: { r: Resource }) {
                 : r.headers
             }
             unit={r.slug.includes("heat-set") ? " mm" : ""}
-          />
+          />}
           <a href="#references">
             {r.sources[0][0]}
             {r.sources.length > 1
@@ -415,6 +420,7 @@ export function Article({ r }: { r: Resource }) {
             <Copy text={cite} label="Copy citation" />
           </section>
         )}
+        {pillar && <PillarExamples pillar={pillar}/>}
         <section id="faq">
           <SectionHeading>Frequently asked questions</SectionHeading>
           <Questions expanded items={r.faq} />
@@ -482,6 +488,7 @@ export function Article({ r }: { r: Resource }) {
             ].filter((h) => h !== path),
           ]}
         />
+        {pillar && <RelatedPillars current={path}/>}
       </ReadingLayout>
     </article>
   );

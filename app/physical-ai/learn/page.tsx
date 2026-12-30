@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { ActionLink } from "@/components/ShellKit";
 import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
@@ -89,7 +90,7 @@ const steps = [
   ],
 ];
 export default function Learn() {
-  return (
+  return (<>
     <>
       <Schema
         path={learn}
@@ -201,5 +202,5 @@ export default function Learn() {
         </SectionNav>
       </ReadingLayout>
     </>
-  );
+  <PillarBacklink path="/physical-ai/learn" /></>);
 }

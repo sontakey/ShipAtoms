@@ -1,3 +1,4 @@
+import { guides as pillarGuides } from "./pillars/guides";
 import { hardware } from "./prototypeGuides";
 import { workshop } from "./workshop";
 import {
@@ -744,8 +745,8 @@ function guide(
 }
 guide(
   "prompt-to-pcb",
-  "How to go from prompt to PCB in 2026",
-  "Treat a generated circuit like a pull request. Start with a connector and its required signals, review the netlist, then inspect the physical exports before approving a prototype.",
+  "AI PCB design: from prompt to PCB",
+  "Use AI PCB design to draft connections from a pin map. Start with a connector and its required signals, review the netlist, then inspect the physical exports before approving a prototype.",
   ["Stage", "Release check"],
   pipeline,
   [ref.hey, ref.sch, ref.pcb, ref.cpl, fabRefs[0]],
@@ -758,6 +759,8 @@ guide(
       "What should I check before release?",
       "Trace the supply from the connector to each load. Check every polarized footprint. For a standard two-layer JLCPCB board with 1 oz copper, set trace and gap minima to at least 0.10 mm. Run DRC and review every exception.",
     ],
+    ["Choose PCB design software by the file you need", "For code-first EDA, compare [atopile vs tscircuit](/compare/atopile-vs-tscircuit) by building the same two-pin connector. Change its part number and inspect the diff. For a graphical review, follow the [KiCad tutorial](/blog/kicad-tutorial) and cross-probe the connector from schematic to footprint."],
+    ["Size the return path too", "Use the [PCB trace width calculator](/tools/pcb-trace-width-calculator) with copper weight and allowable temperature rise. Inspect neck-downs at pads and vias. Open the plots in a [Gerber viewer](/pcb-tools) and compare the outline with the [enclosure model](/guides/ai-cad-and-3d-printing)."],
     ["Where does this fit in a build?", "Follow the [hardware prototype playbook](/guides/prompt-to-hardware-prototype) to check the enclosure and stock before layout. Run the [pre-fab checklist](/blog/automated-dfm-checks) on the exported files."],
   ],
   [
@@ -833,3 +836,11 @@ export { checked };
 
 resources.push(...hardware);
 resources.push(...workshop.map(r => ({ ...r, checkedOn: null })));
+
+resources.push(...pillarGuides);
+resources.find(r => r.section === "guides" && r.slug === "prompt-to-pcb")!.faq.push(
+  ["What does ERC catch?", "Electrical rules check pin types and missing connections in the schematic. A wrong but electrically plausible pin mapping can still pass."],
+  ["What does DRC catch?", "Design rules check geometry against configured limits such as clearances and drill sizes. Load the intended fabricator’s rules first."],
+  ["How do I catch a mirrored connector?", "Compare the mating face in the datasheet with the board view, then print the footprint at actual size and place the part on it."],
+  ["Can I use a generated footprint?", "Check pad pitch, exposed pad, pin numbering and courtyard against the exact package drawing before use."]
+);

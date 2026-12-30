@@ -476,3 +476,25 @@ for (const [path, from] of incoming)
     problems.push(path + " incoming: " + [...from].join(", "));
 assert.ok(!problems.length, problems.join("\n"));
 console.log(maps.length, "sitemaps,", paths.length, "pages", counts);
+
+if (process.argv.includes("--pillars")) {
+  // Check the actual server-rendered graph, excluding links in the global footer.
+  const { pillars } = await import("tsx/esm/api").then(({ tsImport }) =>
+    tsImport("../lib/pillars/index.ts", import.meta.url),
+  );
+  const mainHtml = (path) => read(path + ".html").split("<main")[1].split("</main>")[0].replace(/<script[\s\S]*?<\/script>/g, "");
+  for (const pillar of pillars) {
+    const html = mainHtml(pillar.href);
+    assert.ok(paths.includes(pillar.href) && read("llms.txt.body").includes(origin + pillar.href));
+    assert.doesNotMatch(html.replace(/<[^>]+>/g, " "), /\b(ppg|photoplethysm\w*|hrv|spo2|pulse oxim\w*|sleep stag\w*|blood pressure|afib|heart rate|bvp)\b/i);
+    for (const other of pillars) {
+      if (other !== pillar) assert.ok(html.split('id="other-guides"')[1].split('</section>')[0].includes('href="' + other.href + '"'), pillar.href + " missing " + other.href);
+    }
+    for (const child of pillar.paths) {
+      assert.ok(html.split('id="workbench"')[1].split('</section>')[0].includes('href="' + child + '"'), pillar.href + " missing " + child);
+      const cluster = mainHtml(child);
+      assert.ok(cluster.includes('data-parent-guide="' + pillar.slug + '"') && cluster.includes('href="' + pillar.href + '"'), child + " missing " + pillar.href);
+    }
+  }
+  console.log("Verified reciprocal guide links across", pillars.flatMap(p => p.paths).length, "cluster pages");
+}

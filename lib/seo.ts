@@ -1,4 +1,6 @@
 const titles: Record<string, string> = {
+  "/guides/ai-cad-and-3d-printing": "AI CAD and 3D printing for enclosures",
+  "/guides/open-source-wearable-hardware": "Open source wearable hardware: boards and cases",
   "/projects/xinnan-tech--xiaozhi-esp32-server": "Xiaozhi ESP32 Server: Backend for Voice Devices",
   "/software/trace-boardviewer": "Trace Boardviewer: Offline PCB Repair Viewer",
   "/projects/raspberrypi--pico-examples": "Raspberry Pi Pico Examples: C and C++ Code",
@@ -30,7 +32,7 @@ const titles: Record<string, string> = {
   "/software/adafruit--adafruit_ads1x15": "Adafruit ADS1X15 Library: ADS1015, ADS1115",
   "/projects/ducalex--retro-go": "Retro-Go: Emulators for ESP32 Handhelds",
   "/blog/automated-dfm-checks": "PCB DFM checklist and automated pre-fab checks",
-  "/guides/prompt-to-hardware-prototype": "Prompt to shipped hardware prototype playbook",
+  "/guides/prompt-to-hardware-prototype": "Prompt to hardware prototype: build a USB logger",
   "/guides/prototype-to-manufacturing": "From hardware prototype to turnkey PCB assembly",
   "/guides/evt-dvt-pvt": "EVT, DVT and PVT hardware validation stages",
   "/guides/electronics-bom-and-component-sourcing": "Electronics BOM and component sourcing with APIs",

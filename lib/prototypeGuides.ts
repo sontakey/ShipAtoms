@@ -10,8 +10,8 @@ export const hardware: Resource[] = [
   {
     ...base,
     slug: "prompt-to-hardware-prototype",
-    title: "Prompt to Shipped Hardware Prototype: The End-to-End Playbook",
-    answer: "A UI prototype can fake a USB connection. A hardware prototype has to fit the plug, maintain copper clearances and survive power-up. Physical tolerances, BOM stock, supplier lead times and compliance shape the design before you order the first board.",
+    title: "Prompt to hardware prototype: build a USB logger",
+    answer: "Turn a prompt into one observable test. For a USB logger, prove that readings resume after unplugging, then design the board and case around the working circuit. Repeat the test on the assembled prototype.",
     link: "/guides/prototype-to-manufacturing",
     headers: ["Stage", "Inputs", "Output artifacts", "Typical tools", "Cost and lead time", "Human gate"],
     rows: [
@@ -23,7 +23,7 @@ export const hardware: Resource[] = [
       ["6. Assemble and ship", "Signed release", "Tested units, serial log", "PCBA shop, fixture", "$50–200 for a pilot order, 1–3 weeks", "Pass acceptance tests"],
     ],
     notes: [
-      ["What the estimates cover", "These are planning allowances for a simple two-layer USB sensor board, two to five prototypes, stocked parts and an existing printer. The pilot allowance includes parts. Exclude engineering labor, freight, tax, tooling and certification. Replace each allowance with a dated quote and add transit, lab time and another board spin separately. The [vibe manufacturing introduction](/blog/what-is-vibe-manufacturing) explains the idea behind the workflow."],
+      ["What the estimates cover", "To compare [AI hardware design tools](/vibe-manufacturing), give each the same brief and count the missing dimensions. Include time spent resolving them in your electronics prototyping budget. These are planning allowances for a simple two-layer USB sensor board, two to five prototypes, stocked parts and an existing printer. The pilot allowance includes parts. Exclude engineering labor, freight, tax, tooling and certification. Replace each allowance with a dated quote and add transit, lab time and another board spin separately. The [vibe manufacturing introduction](/blog/what-is-vibe-manufacturing) explains the idea behind the workflow."],
       ["1. Turn the prompt into a bench test", "Try this prompt. Design a USB-powered room logger that reports temperature once a minute and resumes after unplugging. Return a power budget, pin map and test plan. Flag missing specifications. Choose a [development board](/products), check its [platform](/platforms) and [flash firmware](/flash). Record a disconnect and reconnect. If the host must reopen the serial port manually, decide whether that meets the requirement before copying the circuit."],
       ["2. Turn the working wires into copper", "Freeze the port position and mounting holes first. Express connectivity in atopile or tscircuit using [code-first EDA](/guides/code-first-eda). A KiCad MCP bridge can expose editor operations to an agent. Flux supports assisted schematic work and Quilter can propose layouts. Compare [AI PCB tools](/blog/ai-pcb-design-tools) by reviewing the same connector in each. Follow the [prompt-to-PCB walkthrough](/guides/prompt-to-pcb) and check pin one against the mating view. Keep the sensor away from regulator heat."],
       ["3. Print the wall that could fail", "Import the board STEP into Zoo (KittyCAD), CadQuery or [build123d](/guides/build123d). Use [text-to-CAD](/blog/text-to-cad) for the first shape. Measure the plug overmold and print the port wall with one mounting boss. A plug can touch the wall before its contacts engage. Test the thickest cable, then choose [snap-fits](/guides/snap-fit-3d-printing) or size [heat-set inserts](/tools/heat-set-insert-calculator) for repeated access."],
@@ -32,6 +32,8 @@ export const hardware: Resource[] = [
       ["6. Ship a traceable prototype", "Use the [JLCPCB order walkthrough](/blog/how-to-order-pcb-from-jlcpcb) or another assembler. Check for shorts before applying current-limited power. Repeat the logger test with the lid closed and compare readings with a reference thermometer after warm-up. Log the serial number, board revision, firmware and result. Pack the tested cable, instructions and recovery steps. Confirm destination and carrier requirements before dispatch. For saleable units, plan the [manufacturing handoff](/guides/prototype-to-manufacturing) and [EVT, DVT and PVT builds](/guides/evt-dvt-pvt)."],
     ],
     faq: [
+      ["What does vibe manufacturing change?", "You can ask a model to revise a schematic, case and parts list together. Review the changes against the same physical test after every revision."],
+      ["What should a hardware startup prove first?", "Choose the uncertainty that could kill the product. For a pocket logger that might be cable access or battery runtime. Build only enough to measure it."],
       ["Can AI take a prompt straight to a product?", "It can draft files and compare revisions. A real cable, powered board and measured sensor reading are needed to prove this design."],
       ["When can I skip a custom PCB?", "Keep the dev board if it meets the size, power, mounting and supply requirements. Test the assembled enclosure and document the exact board revision."],
       ["What should I save after a failed spin?", "Keep the failing unit, test conditions and original exports. Tie the fix to a repeatable test and run it again on the next revision."],
@@ -41,7 +43,7 @@ export const hardware: Resource[] = [
   {
     ...base,
     slug: "prototype-to-manufacturing",
-    title: "From Hardware Prototype to Manufacturing: PCBA Prototypes, Turnkey Assembly, and Scaling",
+    title: "Prototype to manufacturing: your first PCBA run",
     answer: "A printed circuit board assembly (PCBA) is a board with parts installed. For the first run, give the assembler enough information to build the board and a second person enough information to reject a bad one.",
     headers: ["Build", "Example quantity", "Who does the work", "Evidence to keep"],
     rows: [
@@ -56,9 +58,15 @@ export const hardware: Resource[] = [
       ["Catch a rotated part before reflow", "Supply a [CPL or XY centroid file](/glossary/cpl-pick-and-place) with designator, center X/Y, side and rotation. Document units, origin, angle direction and bottom-side viewing convention. Overlay the supplier preview on the assembly drawing. Match pin one, diode cathodes and connector openings. Stop if a part points inward. Correct the library mapping and regenerate the release."],
       ["Read the quote line by line", "Bare boards depend on area, layer count and process. Stencil and surface-mount setup spread across the lot. JLCPCB lists Economic setup at $8.18 and stencil at $1.53. Those two lines alone are about $4.86 per board at two units or $1.94 at five. Add Extended feeder loads, components and solder joints. Standard double-sided assembly has separate higher setup and stencil rates. Through-hole hand soldering can add labor and per-joint charges. Recheck current rates and freight alongside the [fab estimator](/tools/fab-estimator)."],
       ["Write the test before placing the order", "After [pre-fab checks](/blog/automated-dfm-checks), follow the [order walkthrough](/blog/how-to-order-pcb-from-jlcpcb). Reserve one untouched board for comparison. Inspect polarity, measure unpowered rail resistance, set the supply limit from the design and check rails before flashing. Record expected voltage windows, probe locations, firmware checksum and pass criteria for every interface. Quarantine failures by serial number."],
+      ["Check substitutes against the design", "Match each electronics bill of materials line to a full manufacturer number in the JLCPCB parts library. If the package or pin order changes, return to [PCB design](/guides/prompt-to-pcb). Run [automated DFM checks](/blog/automated-dfm-checks) again after the change. Use [fab MCPs](/fab-mcps) to retrieve quotes and keep order approval separate."],
       ["Transfer the process to a CM", "Send a known-good unit, fixture drawings, programming image and test script with the release. Have a new operator run it against a known fault. Agree on first-pass yield, failure reporting, substitution approval and who signs engineering changes. Repeat affected [validation gates](/guides/evt-dvt-pvt) after changes to parts or process."],
     ],
-    faq: [["When does low-volume hardware manufacturing need a fixture?", "Time the manual test and count missed faults. A fixture earns its place when it reduces repeated probing or makes a critical check reproducible across operators."]],
+    faq: [
+      ["What is turnkey PCB assembly?", "The assembler sources the agreed parts and builds the board. Confirm who handles substitutions, programming and functional test in the quote."],
+      ["Must the BOM and CPL have identical rows?", "One BOM line can cover many designators. Expand it and compare fitted references against placement data, accounting for hand-installed parts."],
+      ["How do EVT, DVT and PVT differ?", "Engineering validation checks function. Design validation checks the finished design against requirements. Production validation checks whether the line can repeat the build."],
+      ["What should stop a pilot run?", "Pause on a wrong component orientation, unexpected current draw or failed programming step. Quarantine affected serial numbers and repeat the first article after correction."],
+      ["When does low-volume hardware manufacturing need a fixture?", "Time the manual test and count missed faults. A fixture earns its place when it reduces repeated probing or makes a critical check reproducible across operators."]],
     sources: [fees, parts, placement, ["PCBWay assembly", "https://www.pcbway.com/pcb-assembly.html"], ["MacroFab", "https://www.macrofab.com/"]],
   },
   {

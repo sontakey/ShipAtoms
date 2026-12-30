@@ -22,6 +22,7 @@ import { posts, markdown } from "./blog";
 import { downloads } from "./blog/downloads";
 import { pages, base, endpoints } from "./index";
 import { boards } from "./spec";
+import { pillars } from "./pillars";
 import { resources } from "./resources";
 import { projects, tools } from "./catalog";
 export const mapSections = [...new Set(pages.map((p) => p.section))];
@@ -51,6 +52,9 @@ export function digest(full: boolean) {
     "# ShipAtoms",
     "",
     "> ShipAtoms is a hardware reference by Sameer Sontakey. It connects code-first electronics and mechanical design to fabrication through project records, calculators and manufacturer specifications.",
+    "",
+    "## Build guides",
+    ...pillars.map(p => "- " + p.label + ": " + base + p.href),
     "",
     "## Start here",
     "- Physical AI and vibe manufacturing: " + base + "/physical-ai",

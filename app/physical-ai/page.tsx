@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { CollectionHighlights } from "@/components/CollectionHighlights";
 import { ActionLink } from "@/components/ShellKit";
 import { pageInfo, base } from "@/lib";
@@ -11,7 +12,7 @@ import { CardGrid, SectionHeading } from "@/components/LibraryKit";
 import Directory from "./Directory";
 export const metadata = pageInfo(hub);
 export default function Hub() {
-  return (
+  return (<>
     <>
       <Schema
         path={hub}
@@ -91,5 +92,5 @@ export default function Hub() {
         Official hardware references from Pollen Robotics and M5Stack.
       </p>
     </>
-  );
+  <PillarBacklink path="/physical-ai" /></>);
 }

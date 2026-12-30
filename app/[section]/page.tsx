@@ -1,3 +1,5 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
+import { RelatedPillars } from "@/components/Pillar";
 import { ProgramPage, ComparisonLinks } from "@/components/Programmatic";
 import { HardwareThumb } from "@/components/ShellKit";
 import { cardMedia } from "@/lib/cardMedia";
@@ -79,7 +81,7 @@ export default async function Page({ params }: Props) {
   const s = (await params).section,
     path = "/" + s;
   if (!Object.hasOwn(sections, s)) notFound();
-  if (s === "chips" || s === "how-to-flash") return <ProgramPage path={path}/>;
+  if (s === "chips" || s === "how-to-flash") return <><ProgramPage path={path}/><PillarBacklink path={path}/></>;
   if (s === "authors") return <Authors />;
   const items =
     s === "esp32-projects"
@@ -134,6 +136,8 @@ export default async function Page({ params }: Props) {
   return (
     <CollectionPage path={path}>
         <Schema path={path} objects={objects} />
+        {s === "guides" && <RelatedPillars />}
+        <PillarBacklink path={path}/>
         {s === "directory" && (
           <SectionNav label="Directory resources">
             <a href="/chips">Projects by chip</a>

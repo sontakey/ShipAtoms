@@ -1,3 +1,4 @@
+import { pillars } from "@/lib/pillars";
 import Kinetic from "./Kinetic";
 import { FooterGroup } from "./FooterGroup";
 import { platforms } from "@/lib/platforms";
@@ -188,6 +189,9 @@ export default function Footer() {
       <nav className={styles.reading} aria-labelledby="footer-reading">
         <h2 id="footer-reading">Guides & references</h2>
         <div className={styles.topics}>
+          <FooterGroup title="Build guides" topic>
+            {pillars.map(p => <li key={p.href}><a href={p.href}>{p.label}</a></li>)}
+          </FooterGroup>
           {topics.map(({ title, links }) => (
             <FooterGroup key={title} title={title} topic>
               {links.map(([label, href]) => (

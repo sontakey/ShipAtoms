@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { pageInfo } from "@/lib";
 import { DemoStrip } from "@/components/DemoStrip";
 import { SectionNav } from "@/components/PageKit";
@@ -163,7 +164,7 @@ const matrix = [
   ],
 ];
 export default function Page() {
-  return (
+  return (<>
     <div className="wrap mdHub">
       <Schema
         path="/microduck"
@@ -445,5 +446,5 @@ export default function Page() {
       </section>
       <Purchase boards={products.filter(p => p.slug === "pollen-robotics-microduck")} />
     </div>
-  );
+  <PillarBacklink path="/microduck" /></>);
 }

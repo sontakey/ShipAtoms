@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { PageHero, SectionNav, Breadcrumb } from "@/components/PageKit";
 import { Questions, Panel } from "@/components/LibraryKit";
@@ -24,7 +25,7 @@ const faq: [string, string][] = [
   ],
 ];
 export default function Page() {
-  return (
+  return (<>
     <article className="wrap blockpad illustrated workbench">
       <Schema
         path={path}
@@ -130,5 +131,5 @@ export default function Page() {
         </SectionNav>
       </ReadingLayout>
     </article>
-  );
+  <PillarBacklink path="/compare/ai-schematic-generators" /></>);
 }
