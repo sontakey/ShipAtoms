@@ -745,8 +745,8 @@ function guide(
 }
 guide(
   "prompt-to-pcb",
-  "AI PCB design: from prompt to PCB",
-  "Use AI PCB design to draft connections from a pin map. Start with a connector and its required signals, review the netlist, then inspect the physical exports before approving a prototype.",
+  "PCB design checklist before ordering a board",
+  "Use this PCB design checklist to review the prompt, schematic, layout, Gerbers and placement files before you approve a prototype board.",
   ["Stage", "Release check"],
   pipeline,
   [ref.hey, ref.sch, ref.pcb, ref.cpl, fabRefs[0]],

@@ -12,15 +12,20 @@ export function PillarHero({ pillar }: Props) {
   return (
     <section className={styles.hero} id="key-facts">
       <div className={styles.gallery} data-kind={pillar.kind}>
-        {pillar.kind === "guide" && <Scene variant="frame" eager art={pillar.heroArt} />}
+        {pillar.kind === "guide" && (
+          <div className={styles.sceneCrop}>
+            <Scene variant="frame" eager art={pillar.heroArt} />
+          </div>
+        )}
         {pillar.heroProjects.map(slug => {
           const project = projects.find(item => item.slug === slug)!;
+          const credit = project.repo.split("/")[0];
           return (
             <figure key={slug}>
               <a href={"/projects/" + slug}>
                 <img width="400" height="300" src={repositoryPhoto(project.repo)} alt={project.name} />
               </a>
-              <figcaption>Photo credit · <a href={project.url}>{project.repo}</a></figcaption>
+              <figcaption><a href={project.url}>{credit}</a></figcaption>
             </figure>
           );
         })}

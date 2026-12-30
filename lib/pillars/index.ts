@@ -34,7 +34,7 @@ const topics: Topic[] = [
   },
   {
     href: "/blog/cyberdeck",
-    keyword: "cyberdeck",
+    keyword: "cyberdecks",
     label: "Cyberdecks",
     summary: "Plan a portable computer around its keyboard, display, battery and the cables that have to fit inside.",
     source: ["Raspberry Pi Zero 2 W specifications", "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/"],
@@ -44,7 +44,7 @@ const topics: Topic[] = [
   },
   {
     href: "/blog/text-to-cad",
-    keyword: "text to cad",
+    keyword: "ai cad",
     label: "AI CAD and text-to-CAD",
     summary: "Describe a part with dimensions you can change, then check the generated model against the hardware.",
     source: ["CadQuery examples", "https://cadquery.readthedocs.io/en/latest/examples.html"],
@@ -54,7 +54,7 @@ const topics: Topic[] = [
   },
   {
     href: "/blog/ai-pcb-design-tools",
-    keyword: "ai pcb design tools",
+    keyword: "ai pcb design",
     label: "AI PCB design tools",
     summary: "Check a generated circuit against the component data sheets and inspect the layout before ordering boards.",
     source: ["KiCad PCB Editor manual", "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html"],
@@ -84,7 +84,7 @@ const topics: Topic[] = [
   },
   {
     href: "/guides/electronics-fundamentals-and-calculators",
-    keyword: "electronics fundamentals",
+    keyword: "electronics calculators",
     label: "Electronics fundamentals and calculators",
     summary: "Use voltage, current and resistance to choose parts and estimate how much heat they produce.",
     source: ["SparkFun guide to Ohm’s law", "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all"],
@@ -104,7 +104,7 @@ const topics: Topic[] = [
   },
   {
     href: "/guides/prompt-to-hardware-prototype",
-    keyword: "electronics prototyping",
+    keyword: "prompt to prototype",
     label: "From a prompt to a hardware prototype",
     summary: "Build a small working circuit and check its output before asking a design tool to turn it into a custom board.",
     source: ["Arduino serial configuration", "https://docs.arduino.cc/language-reference/en/functions/communication/serial/begin/"],
@@ -114,7 +114,7 @@ const topics: Topic[] = [
   },
   {
     href: "/guides/open-source-wearable-hardware",
-    keyword: "open source wearable hardware",
+    keyword: "open source smartwatch",
     label: "Open-source wearable hardware",
     summary: "Study editable watch designs and check how the display, controls and power source fit together.",
     source: ["Watchy hardware specifications", "https://watchy.sqfmi.com/docs/hardware/"],
@@ -124,7 +124,7 @@ const topics: Topic[] = [
   },
   {
     href: "/guides/physical-ai-and-open-robotics",
-    keyword: "physical ai",
+    keyword: "open source robotics",
     label: "Physical AI and open-source robotics",
     summary: "Trace how a robot turns a camera frame into a motor command and learn where to limit movement.",
     source: ["ROS coordinate conventions", "https://www.ros.org/reps/rep-0103.html"],

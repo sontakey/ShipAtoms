@@ -8,15 +8,17 @@ export function ReadingLayout({
   children,
   journal,
   browse,
+  pillar,
 }: {
   items: string[][];
   children: ReactNode;
   journal?: boolean;
   browse?: boolean;
+  pillar?: boolean;
 }) {
   if (!items.length) return <>{children}</>;
   return (
-    <div className="reading-layout" data-browse={browse || undefined}>
+    <div className="reading-layout" data-browse={browse || undefined} data-pillar={pillar || undefined}>
       <ReadingNav items={items} />
       <div className={journal ? "reading-body journal-copy" : "reading-body"}>
         {children}

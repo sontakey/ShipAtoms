@@ -217,7 +217,7 @@ export default async function Page({ params }: Props) {
           </DetailIntro>
           <Scene variant="frame" eager art={pillar?.heroArt ?? p.art} />
         </div>
-        <ReadingLayout items={toc} journal>
+        <ReadingLayout items={toc} journal pillar={!!pillar}>
             {pillar && <PillarHero pillar={pillar} />}
             <section className="key" id={pillar ? undefined : "key-facts"}>
               {!pillar && <h2 id="facts">Key facts</h2>}

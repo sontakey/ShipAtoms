@@ -320,3 +320,11 @@
     background-position: right center;
   }
 }
+
+.journal .journal-lead:has(+ .reading-layout[data-pillar]) {
+  padding-bottom: 18px;
+}
+.journal .reading-layout[data-pillar] {
+  margin-top: 12px;
+  padding-top: 12px;
+}

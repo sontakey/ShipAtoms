@@ -1,6 +1,6 @@
 const titles: Record<string, string> = {
   "/guides/ai-cad-and-3d-printing": "AI CAD and 3D printing for enclosures",
-  "/guides/open-source-wearable-hardware": "Open source wearable hardware: boards and cases",
+  "/guides/open-source-wearable-hardware": "How to build an open source smartwatch",
   "/projects/xinnan-tech--xiaozhi-esp32-server": "Xiaozhi ESP32 Server: Backend for Voice Devices",
   "/software/trace-boardviewer": "Trace Boardviewer: Offline PCB Repair Viewer",
   "/projects/raspberrypi--pico-examples": "Raspberry Pi Pico Examples: C and C++ Code",
@@ -32,8 +32,8 @@ const titles: Record<string, string> = {
   "/software/adafruit--adafruit_ads1x15": "Adafruit ADS1X15 Library: ADS1015, ADS1115",
   "/projects/ducalex--retro-go": "Retro-Go: Emulators for ESP32 Handhelds",
   "/blog/automated-dfm-checks": "PCB DFM checklist and automated pre-fab checks",
-  "/guides/prompt-to-hardware-prototype": "Prompt to hardware prototype: build a USB logger",
-  "/guides/prototype-to-manufacturing": "From hardware prototype to turnkey PCB assembly",
+  "/guides/prompt-to-hardware-prototype": "Prompt to prototype: electronics prototyping",
+  "/guides/prototype-to-manufacturing": "PCBA prototype guide: board to manufacturing",
   "/guides/evt-dvt-pvt": "EVT, DVT and PVT hardware validation stages",
   "/guides/electronics-bom-and-component-sourcing": "Electronics BOM and component sourcing with APIs",
   "/blog/ai-cad-benchmarks-beyond-single-parts": "AI CAD benchmarks: testing parts and working assemblies",
@@ -58,6 +58,7 @@ const titles: Record<string, string> = {
 };
 
 const descriptions: Record<string, string> = {
+  "/guides/open-source-wearable-hardware": "Learn how to build an open source smartwatch, smart ring, DIY smart glasses or earable, from board and battery fit to enclosure and firmware.",
   "/projects/xinnan-tech--xiaozhi-esp32-server": "Xiaozhi ESP32 Server runs conversations for Xiaozhi voice devices. Choose speech services, language models and tools for your device.",
   "/software/trace-boardviewer": "Trace Boardviewer opens boardview and GenCAD files offline for PCB repair. View a schematic or PDF beside the board as you trace connections.",
   "/projects/raspberrypi--pico-examples": "Try Raspberry Pi Pico C and C++ examples one peripheral at a time. Use blink to check the LED and hello_usb to test output over USB.",
@@ -90,8 +91,8 @@ const descriptions: Record<string, string> = {
   "/projects/smartevse--smartevse-3": "SmartEVSE v3 balances EV charging with building demand. Learn how multiple controllers share a supply and review the required electrical protections.",
   "/software/adafruit--adafruit_ads1x15": "Use the Adafruit ADS1X15 Arduino library with an ADS1015 or ADS1115. Run the singleended example and set the gain for your expected voltage range.",
   "/projects/ducalex--retro-go": "Retro-Go runs classic console and computer emulators from one launcher on the ODROID-GO and other ESP32 handhelds.",
-  "/guides/prompt-to-hardware-prototype": "Follow a USB logger from an AI prompt to a shipped hardware prototype, including PCB design, enclosure fit, parts, costs and physical tests.",
-  "/guides/prototype-to-manufacturing": "Prepare Gerbers, BOM, placement files and tests for a PCBA prototype. Compare turnkey assembly costs and plan a contract manufacturer handoff.",
+  "/guides/prompt-to-hardware-prototype": "Go from prompt to prototype with an electronics prototyping path: bench proof, PCB, enclosure, firmware tests, costs and a small pilot batch.",
+  "/guides/prototype-to-manufacturing": "Plan a PCBA prototype from Gerbers, BOM and placement files through turnkey assembly, first-article checks and a small production handoff.",
   "/guides/evt-dvt-pvt": "Compare EVT, DVT and PVT unit counts, enclosure tooling, compliance checks and exit criteria before releasing hardware for mass production.",
   "/guides/electronics-bom-and-component-sourcing": "Build a BOM with exact MPNs, check JLCPCB Basic and Extended fees, and compare LCSC stock with DigiKey and Mouser API results.",
   "/collections/ai-audio-dsp": "Build a Daisy Seed oscillator, measure audio latency and compare neural guitar pedals, Raspberry Pi synths and ESP32 audio projects.",

@@ -158,6 +158,13 @@ export function Article({ r }: { r: Resource }) {
     compare = r.section === "compare",
     guide = r.section === "guides";
   const pillar = pillars.find(p=>p.href===path);
+  const pillarReference: Record<string, string> = {
+    "electronics-fundamentals-and-calculators": "Electronics calculators and what each one checks",
+    "prototype-to-manufacturing": "PCBA prototype stages from bench proof to production",
+    "prompt-to-hardware-prototype": "Prompt to prototype stages, costs and timing",
+    "open-source-wearable-hardware": "Open source smartwatch, ring, glasses and earable starting points",
+    "physical-ai-and-open-robotics": "Open source robotics platforms compared",
+  };
   const url = base + path;
   const faq = {
     "@type": "FAQPage",
@@ -221,10 +228,12 @@ export function Article({ r }: { r: Resource }) {
     ...(converter?[["convert","Converter"]]:[]),
     ["key-facts", "Key facts"],
     ...(pillar ? [["build-diagram", "How it works"]] : []),
-    ["reference", compare ? "At a glance" : "Reference table"],
+    ["reference", pillar ? pillarReference[pillar.slug] ?? "Reference table" : compare ? "At a glance" : "Reference table"],
     ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
-    ...(r.steps ? [["steps", "Release steps"]] : []),
-    ...(r.notes.length ? [["note-1", pillar ? "Build path" : "Notes"]] : []),
+    ...(r.steps && !pillar ? [["steps", "Release steps"]] : []),
+    ...(pillar
+      ? r.notes.flatMap(([name], i) => name.startsWith("### ") ? [] : [["note-" + (i + 1), name]])
+      : r.notes.length ? [["note-1", "Notes"]] : []),
     ...(chart ? [["cite", "Citation"]] : []),
     ...(pillar ? [["workbench","Tools and reading"]] : []),
     ["faq", "Common questions"],
@@ -358,9 +367,13 @@ export function Article({ r }: { r: Resource }) {
           <SectionHeading>
             {converter ? "PCB fab quick reference" : compare
               ? "At a glance"
-              : guide
-                ? "What should I compare?"
-                : "Reference table"}
+              : pillar
+                ? pillarReference[pillar.slug] ?? "Reference table"
+                : r.slug === "prompt-to-pcb"
+                  ? "PCB design checklist stages"
+                  : guide
+                    ? "What should I compare?"
+                    : "Reference table"}
           </SectionHeading>
           <Table
             headers={r.headers}
@@ -403,7 +416,7 @@ export function Article({ r }: { r: Resource }) {
         )}
         {r.steps && (
           <section id="steps">
-            <SectionHeading>How do I release the board?</SectionHeading>
+            {pillar ? <h3 className="section-heading">Release checks before you order the board</h3> : r.slug === "prompt-to-pcb" ? <SectionHeading>PCB design checklist before release</SectionHeading> : <SectionHeading>How do I release the board?</SectionHeading>}
             <ol>
               {r.steps.map((x) => (
                 <li key={x}>{x}</li>
@@ -411,16 +424,20 @@ export function Article({ r }: { r: Resource }) {
             </ol>
           </section>
         )}
-        {r.notes.map(([name, txt], i) => (
+        {r.notes.map(([name, txt], i) => {
+          const sub = name.startsWith("### ");
+          const heading = sub ? name.slice(4) : name;
+          return (
           <section key={name} id={"note-" + (i + 1)}>
-            <SectionHeading>{name}</SectionHeading>
+            {sub ? <h3 className="section-heading">{heading}</h3> : <SectionHeading>{heading}</SectionHeading>}
             <p>{txt.split(/(\[[^\]]+\]\(\/[a-z0-9/-]+\))/g).map((part, index) => {
               const link = /^\[([^\]]+)\]\((\/[a-z0-9/-]+)\)$/.exec(part);
               return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
             })}</p>
             {r.code?.[i] && <CodeBlock text={r.code[i]} label={name} />}
           </section>
-        ))}
+          );
+        })}
         {chart && (
           <section id="cite">
             <SectionHeading>Cite or reuse this</SectionHeading>
