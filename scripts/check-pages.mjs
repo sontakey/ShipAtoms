@@ -241,7 +241,7 @@ function checkPage(path, html, tags) {
     if (!n || typeof n !== "object") return;
     const type = n["@type"];
     const freeConverter = type === "WebApplication" &&
-      path === "/tools/mm-to-mil-converter" && n.url === origin + path &&
+      ["/tools/mm-to-mil-converter", "/tools/pcb-trace-width-calculator", "/tools/led-resistor-calculator", "/tools/battery-life-calculator"].includes(path) && n.url === origin + path &&
       n.applicationCategory === "UtilitiesApplication" &&
       n.isAccessibleForFree === true && !("offers" in n);
     if (!freeConverter && ["Product", "SoftwareApplication", "WebApplication"].includes(type))

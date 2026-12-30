@@ -85,7 +85,9 @@ const matrix = [
     "Managed libraries and formal release control",
   ],
 ];
+import { engineeringPages } from "./engineeringPages";
 export const workshop: Resource[] = [
+  ...engineeringPages,
   {
     section: "tools",
     slug: "mm-to-mil-converter",

@@ -1,3 +1,5 @@
+import kicad from "./kicad";
+import picase from "./picase";
 import deck from "./deck";
 import practice from "./practice";
 import artwork from "@/data/scene-files.json";
@@ -43,7 +45,7 @@ function references(slug: string) {
 }
 
 const drafts: Record<string, string> = {
-  deck, practice,
+  kicad, picase, deck, practice,
   benchmarks,
   proof,
   demand,
@@ -111,7 +113,7 @@ export function rows(table: string) {
   return cells;
 }
 const covers: Record<string, keyof typeof artwork> = {
-  deck: "devices", practice: "manufacturing",
+  kicad: "manufacturing", picase: "projects-alt", deck: "devices", practice: "manufacturing",
   benchmarks: "featured-robots",
   proof: "blog",
   demand: "manufacturing",

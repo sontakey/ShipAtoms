@@ -1,0 +1,280 @@
+"use client";
+import { useState } from "react";
+import { ChoiceStrip, ActionButton } from "./ShellKit";
+import { Copy } from "./Copy";
+import { battery, standard, trace } from "@/lib/engineering";
+
+const profiles = [
+  ["S3 Wi-Fi sensor", "120", "3", "7", "597"],
+  ["C3 BLE beacon", "80", "0.02", "5", "9.98"],
+  ["C6 periodic sensor", "25", "1", "7", "59"],
+];
+const leds = [
+  "Red 2.0",
+  "Amber 2.1",
+  "Green 2.2",
+  "Blue 3.2",
+  "White 3.2",
+  "IR 1.4",
+];
+const cells = [
+  "500 mAh LiPo",
+  "1200 mAh LiPo",
+  "2500 mAh 18650",
+  "2000 mAh 2xAA",
+];
+const weights = ["0.5", "1", "2", "3"];
+const format = (x: number) => String(Number(x.toPrecision(9)));
+
+export default function Engineering({ id }: { id: string }) {
+  const pcb = id === "pcb-trace-width-calculator",
+    led = id === "led-resistor-calculator";
+  const [raw, set] = useState(
+    pcb
+      ? ["1", "10", ""]
+      : led
+        ? ["5", "2", "20", "1"]
+        : ["1200", "80", ...profiles[0].slice(1), "3.7"],
+  );
+  const [layer, setLayer] = useState(0),
+    [weight, setWeight] = useState(1),
+    [unit, setUnit] = useState(0);
+  const labels = pcb
+    ? [
+        "Current (A)",
+        "Temperature rise (C)",
+        unit ? "Optional length (in)" : "Optional length (mm)",
+      ]
+    : led
+      ? [
+          "Supply voltage (V)",
+          "Forward voltage per LED (V)",
+          "Target current (mA)",
+          "Series LED count",
+        ]
+      : [
+          "Battery capacity (mAh)",
+          "Usable capacity (%)",
+          "Active current (mA)",
+          "Active time (s)",
+          "Deep sleep (uA)",
+          unit ? "Sleep interval (min)" : "Sleep interval (s)",
+          "Nominal battery voltage (V)",
+        ];
+  function edit(i: number, value: string) {
+    set(raw.map((v, j) => (i === j ? value : v)));
+  }
+  function changeUnit(next: number) {
+    const i = pcb ? 2 : 5,
+      factor = pcb ? 25.4 : 60;
+    if (next !== unit && raw[i])
+      edit(i, format(Number(raw[i]) * (next ? 1 / factor : factor)));
+    setUnit(next);
+  }
+  const [a, b, c, d, e, f, g] = raw.map(Number);
+  let warning = "";
+  const results: string[] = [];
+  const add = (name: string, x: number, u: string) => {
+    if (!Number.isFinite(x))
+      warning = "Use values within the numerical range of the calculator.";
+    results.push(name + "  " + format(x) + " " + u);
+  };
+  if (
+    raw.some(
+      (v, i) =>
+        !(pcb && i === 2 && !v) &&
+        (!v.trim() ||
+          !Number.isFinite(+v) ||
+          +v < 0 ||
+          (+v === 0 && !(!pcb && !led && (i === 4 || i === 5)))),
+    )
+  )
+    warning =
+      pcb || led
+        ? "Enter positive numbers in the required fields."
+        : "Enter positive numbers. Sleep current and interval may be zero.";
+  else if (pcb) {
+    const t = trace(a, b, +weights[weight], !!layer, c * (unit ? 25.4 : 1));
+    if (a > 35 || t.mil > 400 || b > 100)
+      warning =
+        "Outside the curve limits. Use a thermal model for this design.";
+    else {
+      add("Width", t.mil, "mil");
+      add("Width", t.mil * 0.0254, "mm");
+      if (c) {
+        add("Resistance", t.resistance * 1000, "mOhm");
+        add("Drop", t.drop * 1000, "mV");
+        add("Loss", t.loss * 1000, "mW");
+      }
+    }
+  } else if (led) {
+    const headroom = a - b * d;
+    if (!Number.isSafeInteger(d)) warning = "Use a whole number of LEDs.";
+    else if (headroom <= 0)
+      warning =
+        "The supply must exceed the combined LED forward voltage. Raise the supply or use fewer LEDs in series.";
+    else {
+      const exact = (headroom * 1000) / c;
+      add("Calculated resistance", exact, "ohm");
+      for (const series of [12, 24] as const) {
+        const r = standard(exact, series),
+          power = headroom ** 2 / r;
+        add("E" + series, r, "ohm");
+        add("Current", (1000 * headroom) / r, "mA");
+        add("Dissipation", power * 1000, "mW");
+        const index = [0.125, 0.25, 0.5, 1].findIndex((w) => w >= 2 * power);
+        results.push(
+          "Rating  " +
+            (index < 0
+              ? "above 1 W, at least " + format(2 * power)
+              : ["1/8", "1/4", "1/2", "1"][index]) +
+            " W",
+        );
+      }
+    }
+  } else if (b > 100) warning = "Usable capacity cannot exceed 100%.";
+  else {
+    const t = battery(a, b, c, d, e, f * (unit ? 60 : 1), g);
+    add("Average", t.average, "mA");
+    add("Duty cycle", t.duty, "%");
+    add("Runtime", t.hours, "hours");
+    add("Runtime", t.hours / 24, "days");
+    add("Runtime", t.hours / 720, "30-day months");
+    add("Energy per cycle", t.joules, "J");
+  }
+  return (
+    <section id="convert" className="grid gap-4">
+      <h2>
+        {pcb
+          ? "Size a copper trace"
+          : led
+            ? "Choose a series resistor"
+            : "Estimate time between charges"}
+      </h2>
+      {pcb ? (
+        <>
+          <ChoiceStrip
+            label="Copper weight in oz"
+            items={weights.map((w) => w + " oz")}
+            value={weight}
+            onChange={setWeight}
+          />
+          <ChoiceStrip
+            label="Layer"
+            items={["External", "Internal"]}
+            value={layer}
+            onChange={setLayer}
+          />
+        </>
+      ) : led ? (
+        <div className="flex flex-wrap gap-2">
+          {leds.map((l) => (
+            <ActionButton key={l} onClick={() => edit(1, l.split(" ")[1])}>
+              {l} V
+            </ActionButton>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-wrap gap-2">
+            {cells.map((l, i) => (
+              <ActionButton
+                key={l}
+                onClick={() =>
+                  set([
+                    l.split(" ")[0],
+                    ...raw.slice(1, 6),
+                    i === 3 ? "3" : "3.7",
+                  ])
+                }
+              >
+                {l}
+              </ActionButton>
+            ))}
+          </div>
+          <p>
+            Illustrative ESP32 profiles use typical datasheet sleep figures and
+            assumed active loads and timings. No board measurements. Replace
+            both currents with battery-side readings.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {profiles.map(([name, ...values]) => (
+              <ActionButton
+                key={name}
+                onClick={() => {
+                  setUnit(0);
+                  set([...raw.slice(0, 2), ...values, raw[6]]);
+                }}
+              >
+                {name}
+              </ActionButton>
+            ))}
+          </div>
+        </>
+      )}
+      {!led && (
+        <ChoiceStrip
+          label={pcb ? "Length unit" : "Sleep unit"}
+          items={pcb ? ["mm", "in"] : ["seconds", "minutes"]}
+          value={unit}
+          onChange={changeUnit}
+        />
+      )}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {labels.map((label, i) => (
+          <label key={i}>
+            {label}
+            <input
+              className="block min-w-0 w-full rounded-lg border border-[var(--line)] p-3 font-mono"
+              type="number"
+              step="any"
+              value={raw[i]}
+              onChange={(ev) => edit(i, ev.target.value)}
+            />
+          </label>
+        ))}
+      </div>
+      {warning ? (
+        <p role="alert">{warning}</p>
+      ) : (
+        <div className="rounded-xl border border-[var(--line)] p-4">
+          <div
+            aria-live="polite"
+            className="grid gap-3 mb-4 font-mono sm:grid-cols-2"
+          >
+            {led ? (
+              <>
+                <div className="sm:col-span-2">{results[0]}</div>
+                {[1, 5].map((start) => (
+                  <div
+                    key={start}
+                    className="grid gap-2 border-t border-[var(--line)] pt-3"
+                  >
+                    <strong>{results[start]}</strong>
+                    {results.slice(start + 1, start + 4).map((line) => (
+                      <div key={line}>{line}</div>
+                    ))}
+                  </div>
+                ))}
+              </>
+            ) : (
+              results.map((r, i) => <div key={i}>{r}</div>)
+            )}
+          </div>
+          <Copy
+            key={results.join()}
+            value={results.join("\n")}
+            label="Copy results"
+          />
+        </div>
+      )}
+      <p>
+        {pcb
+          ? "Assumes 20 C ambient. Length covers one conductor. Round width up and check the return path separately."
+          : led
+            ? "Ratings allow twice the calculated dissipation. Verify tolerance and temperature derating before assembly."
+            : "One cycle includes active time plus sleep. The voltage sets energy, while capacity and current set runtime."}
+      </p>
+    </section>
+  );
+}

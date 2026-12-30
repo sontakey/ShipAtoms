@@ -1,5 +1,43 @@
 [
   {
+    "id": "picase",
+    "topic": "Body",
+    "title": "Design a 3D printed Raspberry Pi case",
+    "description": "Compare Pi 4, Pi 5 and Zero 2 W mounting holes, test cable clearances and insert bosses, then check airflow and plastic temperature under load.",
+    "alt": "An open case with four cylindrical screw bosses and a port cutout",
+    "media": "szymswiat--cq-enclosure",
+    "caption": "Separated enclosure parts in the cq-enclosure model preview",
+    "credit": "mould",
+    "cta": "/products/raspberry-pi-zero-2-w",
+    "label": "Explore the Zero 2 W",
+    "related": [
+      "shell",
+      "deck"
+    ],
+    "asset": "enclosure",
+    "slug": "3d-printed-raspberry-pi-case",
+    "published": "2026-12-30"
+  },
+  {
+    "id": "kicad",
+    "topic": "Board",
+    "title": "KiCad tutorial from first schematic to Gerber files",
+    "description": "Build an LED board in KiCad, check symbol pins and footprints, run ERC and DRC, then inspect Gerbers, drills, BOM and component placement files.",
+    "alt": "Exploded view of a circuit board, a push switch and the key above it",
+    "media": "kicad",
+    "caption": "KiCad project home page and its schematic and board editor previews",
+    "credit": "kicad",
+    "cta": "/tools/pcb-trace-width-calculator",
+    "label": "Calculate trace width",
+    "related": [
+      "release",
+      "deck"
+    ],
+    "asset": "pre-order",
+    "slug": "kicad-tutorial",
+    "published": "2026-12-30"
+  },
+  {
     "id": "deck",
     "published": "2026-12-29",
     "topic": "Board",

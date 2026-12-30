@@ -27,6 +27,16 @@ export default function Home() {
       <Schema path="/" />
       <Hero />
       <div className="wrap">
+        <SectionNav label="Quick start" wrap>
+          <a href="/flash">Browser Flasher</a>
+          <a href="/new">Newly Added</a>
+          <a href="/tools">Engineering Tools</a>
+          <a href="/tools/esp32-pinout">ESP32 pinout</a>
+          <a href="/tools/mm-to-mil-converter">mm to mil</a>
+          <a href="/tools/pcb-trace-width-calculator">Trace width</a>
+          <a href="/tools/battery-life-calculator">Battery life</a>
+          <a href="/tools/led-resistor-calculator">LED resistor</a>
+        </SectionNav>
         <DemoStrip home />
         <LearningCTA href="/physical-ai" title="Build your first physical AI device" art="featured-robots">
           Describe a robot in chat, design its circuit board and printed body, then teach it to move.

@@ -1,3 +1,4 @@
+import Engineering from "./Engineering";
 import LengthConverter from "./LengthConverter";
 import { CodeBlock } from "./CodeBlock";
 import { InlineNotes } from "./Subscribe";
@@ -179,8 +180,10 @@ export function Article({ r }: { r: Resource }) {
   };
   const schema: object[] = [main, faq];
   const converter = r.slug === "mm-to-mil-converter";
+  const calculator = tool && r.slug.endsWith("-calculator") && ["pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
+  const simulation = r.slug === "esp32-simulator";
   const sourceDate = r.checkedOn === undefined ? checked : r.checkedOn;
-  if(converter) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
+  if(converter || calculator) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
   if (r.steps)
     schema.push({
       "@type": "HowTo",
@@ -211,6 +214,7 @@ export function Article({ r }: { r: Resource }) {
     : r.rows;
   const links = guide ? learningLinks(path) : [];
   const sections = [
+    ...(calculator?[["convert","Calculator"]]:[]),
     ...(converter?[["convert","Converter"]]:[]),
     ["key-facts", "Key facts"],
     ["reference", compare ? "At a glance" : "Reference table"],
@@ -253,6 +257,7 @@ export function Article({ r }: { r: Resource }) {
       />
       <ReadingLayout items={sections}>
         {converter && <LengthConverter />}
+        {calculator && <Engineering id={r.slug} />}
         <aside className="key" id="key-facts">
           <small>KEY FACTS</small>
           <KeyFacts
@@ -278,7 +283,7 @@ export function Article({ r }: { r: Resource }) {
         </aside>
         {tool && (
           <>
-            {!converter && <Instruments id={r.slug} />}
+            {!converter && !calculator && !simulation && <Instruments id={r.slug} />}
             {sub}
           </>
         )}
@@ -428,9 +433,9 @@ export function Article({ r }: { r: Resource }) {
                 .filter((p) => {
                   const s = sources[p.slug];
                   if (!s) return false;
-                  return converter || r.slug === "fab-estimator"
+                  return converter || r.slug === "pcb-trace-width-calculator" || r.slug === "fab-estimator"
                     ? !!s.files.Gerber
-                    : r.slug === "esp32-pinout"
+                    : calculator || simulation || r.slug === "esp32-pinout"
                       ? p.chips.some((c) => c === "ESP32") &&
                         !!s.files.PlatformIO
                       : !!s.files.STL &&
@@ -441,10 +446,10 @@ export function Article({ r }: { r: Resource }) {
                   href: "/projects/" + p.slug,
                   title: p.repo,
                   description:
-                    converter || r.slug === "fab-estimator"
+                    converter || r.slug === "pcb-trace-width-calculator" || r.slug === "fab-estimator"
                       ? "Compare the board limits before quoting " +
                         sources[p.slug].files.Gerber
-                      : r.slug === "esp32-pinout"
+                      : calculator || simulation || r.slug === "esp32-pinout"
                         ? "Check the ESP32 header against " +
                           sources[p.slug].files.PlatformIO
                         : "Check boss clearance in " +
