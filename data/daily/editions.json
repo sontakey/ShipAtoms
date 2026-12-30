@@ -1,5 +1,581 @@
 [
   {
+    "date": "2026-12-30",
+    "method": "interest-v2",
+    "cutoff": "2026-12-30T13:42:34.367Z",
+    "items": [
+      {
+        "repo": "Keven-Crick/hardwire",
+        "name": "Hardwire",
+        "category": "Design tools",
+        "device": null,
+        "what": "Hardwire is a local workbench where an AI agent turns a project description into a parts selection, wiring plan and firmware. It supports Arduino, Pico and ESP32 boards, including virtual versions for testing. The project is an alpha release, so its simulated and physical results should be checked before relying on them.",
+        "hack": "Ask for a virtual ESP32 project that blinks an LED. Inspect the proposed pins and wiring, then check whether the simulation warns you when the LED current is too high.",
+        "related": "/esp32-projects",
+        "project": null,
+        "evidence": [
+          {
+            "source": "X",
+            "url": "https://x.com/keven_ink/status/2137941222979244420",
+            "at": "2026-12-30T13:38:02.673Z",
+            "detail": "51 likes",
+            "points": 2,
+            "publishedAt": "2026-12-29T15:58:03.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/Keven-Crick/hardwire/events?per_page=100&page=1",
+            "at": "2026-12-30T13:43:11.913Z",
+            "detail": "At least 213 public star events in 48 hours (3 pages checked)",
+            "points": 4
+          }
+        ],
+        "cumulative": 212,
+        "totalAt": "2026-12-30T13:43:09.426Z",
+        "starEvents": 213,
+        "repeat": false,
+        "score": 6
+      },
+      {
+        "repo": "AYproject/XIAO-Robot-Lab",
+        "name": "XIAO Robot Lab",
+        "category": "Robotics",
+        "device": null,
+        "related": "/esp32-projects",
+        "what": "XIAO Robot Lab turns a spare Android phone into Spark, a desktop pet that can see through the phone camera and respond to speech. An optional Seeed Studio XIAO Robot Kit adds wheels and two arms, controlled over Bluetooth by an ESP32-S3. The phone checks each planned action before sending it to the robot.",
+        "hack": "Start with the phone-only demo and offline rules. Then compare the accepted and finished Bluetooth messages in the protocol walkthrough to see how the phone distinguishes receiving a command from completing it.",
+        "guide": "https://github.com/AYproject/XIAO-Robot-Lab#readme",
+        "project": null,
+        "evidence": [
+          {
+            "source": "X",
+            "url": "https://x.com/seeedstudio/status/2136367074599661727",
+            "at": "2026-12-30T13:39:23.499Z",
+            "detail": "290 likes",
+            "points": 3,
+            "publishedAt": "2026-12-25T07:42:57.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/AYproject/XIAO-Robot-Lab/events?per_page=100&page=1",
+            "at": "2026-12-30T13:43:16.431Z",
+            "detail": "62 public star events in 48 hours (1 page checked)",
+            "points": 3
+          }
+        ],
+        "cumulative": 169,
+        "totalAt": "2026-12-30T13:43:15.733Z",
+        "starEvents": 62,
+        "repeat": false,
+        "score": 6
+      },
+      {
+        "repo": "lean-retarget/lean-retarget",
+        "name": "LeanRetarget",
+        "category": "Robotics",
+        "device": null,
+        "related": "/physical-ai",
+        "what": "LeanRetarget converts a demonstration of a human hand moving an object into a controller for a robotic hand. It first matches the robot to the demonstrated motion, then refines the movements and trains a policy to handle contact. The examples run in simulation and require a compatible NVIDIA GPU.",
+        "hack": "Compare the two included examples, a single hand flipping a block and two hands exchanging test tubes. Watch the resulting simulations and note where contact between the fingers and each object changes the motion.",
+        "project": null,
+        "evidence": [
+          {
+            "source": "X",
+            "url": "https://x.com/yu_mingrui/status/2137633125496987904",
+            "at": "2026-12-30T13:39:23.499Z",
+            "detail": "158 likes",
+            "points": 2,
+            "publishedAt": "2026-12-28T19:33:47.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/lean-retarget/lean-retarget/events?per_page=100&page=1",
+            "at": "2026-12-30T13:43:18.445Z",
+            "detail": "72 public star events in 48 hours (1 page checked)",
+            "points": 3
+          }
+        ],
+        "cumulative": 134,
+        "totalAt": "2026-12-30T13:43:17.892Z",
+        "starEvents": 72,
+        "repeat": false,
+        "score": 5
+      },
+      {
+        "repo": "78/xiaozhi-esp32",
+        "name": "XiaoZhi",
+        "category": "Voice",
+        "device": "m5stack-cores3",
+        "what": "A voice assistant streams audio from a small board to a conversational service. The board captures sound while a remote service handles conversation. That split makes the gap between asking a question and hearing a reply easier to investigate.",
+        "hack": "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play.",
+        "related": "/products/m5stack-cores3",
+        "project": "78--xiaozhi-esp32",
+        "evidence": [
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/78/xiaozhi-esp32/events?per_page=100&page=1",
+            "at": "2026-12-30T13:42:39.090Z",
+            "detail": "178 public star events in 48 hours (3 pages checked)",
+            "points": 4
+          }
+        ],
+        "cumulative": 35420,
+        "totalAt": "2026-12-30T13:42:35.192Z",
+        "starEvents": 178,
+        "repeat": false,
+        "score": 4
+      },
+      {
+        "repo": "onehumanbeing/esp32-iphone-agent",
+        "name": "esp32-iphone-agent",
+        "category": "Edge AI",
+        "related": "/esp32-projects",
+        "device": null,
+        "what": "ESP32 iPhone Agent pairs a Seeed XIAO ESP32S3 with Manina AI so an agent can see a mirrored iPhone screen and interact through ordinary input devices. The interesting hardware problem here is closing the loop between seeing a control and knowing whether a press worked. A phone might show a permission dialog, a keyboard or a loading spinner after the same tap. Screen feedback gives the agent a way to react to the result instead of following a fixed sequence of coordinates.",
+        "hack": "Ask the agent to open Settings and observe the result before trying a longer navigation task.",
+        "project": "onehumanbeing--esp32-iphone-agent",
+        "evidence": [
+          {
+            "source": "X",
+            "url": "https://x.com/deepseek_lucky/status/2138162557672144978",
+            "at": "2026-12-30T13:40:50.652Z",
+            "detail": "10 likes",
+            "points": 1,
+            "publishedAt": "2026-12-30T06:37:33.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/onehumanbeing/esp32-iphone-agent/events?per_page=100&page=1",
+            "at": "2026-12-30T13:43:23.116Z",
+            "detail": "44 public star events in 48 hours (1 page checked)",
+            "points": 3
+          }
+        ],
+        "cumulative": 6535,
+        "totalAt": "2026-12-30T13:43:22.149Z",
+        "starEvents": 44,
+        "repeat": false,
+        "score": 4
+      }
+    ],
+    "checks": [
+      {
+        "source": "Catalog",
+        "url": "https://shipatoms.com/directory",
+        "status": "861 projects screened",
+        "at": "2026-12-30T13:41:13.108Z"
+      },
+      {
+        "source": "GitHub daily",
+        "url": "https://github.com/trending?since=daily",
+        "status": "16 leads",
+        "at": "2026-12-30T13:41:14.021Z"
+      },
+      {
+        "source": "GitHub weekly",
+        "url": "https://github.com/trending?since=weekly",
+        "status": "13 leads",
+        "at": "2026-12-30T13:41:14.237Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798033273&query=robotics",
+        "status": "33 leads",
+        "at": "2026-12-30T13:41:14.772Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798033273&query=ESP32",
+        "status": "14 leads",
+        "at": "2026-12-30T13:41:16.019Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798033273&query=Raspberry%20Pi",
+        "status": "9 leads",
+        "at": "2026-12-30T13:41:16.269Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798033273&query=CAD",
+        "status": "100 leads",
+        "at": "2026-12-30T13:41:16.671Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798033273&query=PCB",
+        "status": "100 leads",
+        "at": "2026-12-30T13:41:17.025Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798033273&query=edge%20AI",
+        "status": "12 leads",
+        "at": "2026-12-30T13:41:17.479Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798033273&query=Jetson",
+        "status": "2 leads",
+        "at": "2026-12-30T13:41:17.709Z"
+      },
+      {
+        "source": "Product Hunt",
+        "url": "https://www.producthunt.com/feed",
+        "status": "40 leads",
+        "at": "2026-12-30T13:41:17.758Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/esp32/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-30T13:41:18.609Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/esp32/top/.rss?t=week",
+        "status": "Unavailable · HTTP 404",
+        "at": "2026-12-30T13:41:19.140Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/robotics/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-30T13:41:19.760Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/robotics/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2026-12-30T13:41:19.969Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/raspberry_pi/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-30T13:41:20.656Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/raspberry_pi/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2026-12-30T13:41:20.969Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/PrintedCircuitBoard/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-30T13:41:21.584Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/PrintedCircuitBoard/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2026-12-30T13:41:22.304Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/LocalLLaMA/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2026-12-30T13:41:22.535Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2026-12-30T13:41:23.080Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=ESP32%20AI%20pushed%3A%3E%3D2026-12-23",
+        "status": "30 leads",
+        "at": "2026-12-30T13:41:24.050Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=robotics%20AI%20pushed%3A%3E%3D2026-12-23",
+        "status": "30 leads",
+        "at": "2026-12-30T13:41:24.907Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=edge%20inference%20pushed%3A%3E%3D2026-12-23",
+        "status": "30 leads",
+        "at": "2026-12-30T13:41:25.763Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=CAD%20agent%20pushed%3A%3E%3D2026-12-23",
+        "status": "30 leads",
+        "at": "2026-12-30T13:41:26.832Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=PCB%20AI%20pushed%3A%3E%3D2026-12-23",
+        "status": "30 leads",
+        "at": "2026-12-30T13:41:27.650Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=Raspberry%20Pi%20AI%20pushed%3A%3E%3D2026-12-23",
+        "status": "30 leads",
+        "at": "2026-12-30T13:41:28.420Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=Jetson%20vision%20pushed%3A%3E%3D2026-12-23",
+        "status": "30 leads",
+        "at": "2026-12-30T13:41:29.317Z"
+      },
+      {
+        "source": "X",
+        "url": "https://x.com/",
+        "status": "9 supplied leads",
+        "at": "2026-12-30T13:41:29.318Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/78/xiaozhi-esp32",
+        "status": "XiaoZhi · 178 public star events in 48 hours (3 pages checked) · 35420 cumulative stars",
+        "at": "2026-12-30T13:42:39.090Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/stack-chan/stack-chan",
+        "status": "Stack-chan · 6 public star events in 48 hours (1 page checked) · 1987 cumulative stars",
+        "at": "2026-12-30T13:42:40.553Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/pollen-robotics/microduck",
+        "status": "Microduck · 53 public star events in 48 hours (1 page checked) · 14792 cumulative stars",
+        "at": "2026-12-30T13:42:42.105Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/pollen-robotics/reachy_mini",
+        "status": "Reachy Mini · 6 public star events in 48 hours (1 page checked) · 1757 cumulative stars",
+        "at": "2026-12-30T13:42:43.351Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/apirrone/Open_Duck_Mini",
+        "status": "Open Duck Mini · 9 public star events in 48 hours (1 page checked) · 4972 cumulative stars",
+        "at": "2026-12-30T13:42:44.434Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/espressif/esp-claw",
+        "status": "ESP-Claw · 4 public star events in 48 hours (1 page checked) · 2483 cumulative stars",
+        "at": "2026-12-30T13:42:45.871Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/espressif/esp-dl",
+        "status": "ESP-DL · 5 public star events in 48 hours (1 page checked) · 1272 cumulative stars",
+        "at": "2026-12-30T13:42:46.946Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/ruvnet/RuView",
+        "status": "RuView · 170 public star events in 48 hours (2 pages checked) · 110865 cumulative stars",
+        "at": "2026-12-30T13:42:48.666Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/espressif/esp-sr",
+        "status": "ESP-SR · 3 public star events in 48 hours (1 page checked) · 1638 cumulative stars",
+        "at": "2026-12-30T13:42:49.870Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/tangency-labs/solidcraft",
+        "status": "SolidCraft · At least 5 public star events in 48 hours (3 pages checked) · 23679 cumulative stars",
+        "at": "2026-12-30T13:42:52.708Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Pan-Chera/Multi-Agent-CAD",
+        "status": "Multi-Agent CAD · 8 public star events in 48 hours (1 page checked) · 1150 cumulative stars",
+        "at": "2026-12-30T13:42:53.503Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Open-Power-Electronics/OpenPE",
+        "status": "OpenPE · 32 public star events in 48 hours (1 page checked) · 628 cumulative stars",
+        "at": "2026-12-30T13:42:54.762Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Nexa-Language/SLIM-ARC",
+        "status": "SLIM-ARC · 6 public star events in 48 hours (1 page checked) · 38 cumulative stars",
+        "at": "2026-12-30T13:42:55.550Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/zynthian/zynthian-ui",
+        "status": "Zynthian · 0 public star events in 48 hours (1 page checked) · 218 cumulative stars",
+        "at": "2026-12-30T13:42:56.850Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/raullenchai/esp32-thinks",
+        "status": "ESP32-Thinks · 6 public star events in 48 hours (1 page checked) · 292 cumulative stars",
+        "at": "2026-12-30T13:42:57.798Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/thingsapart/pcbdc",
+        "status": "PCB/DC · 0 public star events in 48 hours (1 page checked) · 1 cumulative stars",
+        "at": "2026-12-30T13:42:58.553Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Gamer92000/echo-dot-assist",
+        "status": "Echo Dot Assist · 178 public star events in 48 hours (3 pages checked) · 4619 cumulative stars",
+        "at": "2026-12-30T13:43:03.647Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin",
+        "status": "Unitree Dex5-S Pen Spin · 90 public star events in 48 hours (2 pages checked) · 95 cumulative stars",
+        "at": "2026-12-30T13:43:05.236Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/jon-lange/clank-bot",
+        "status": "Clank · 84 public star events in 48 hours (3 pages checked) · 84 cumulative stars",
+        "at": "2026-12-30T13:43:06.983Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/mgwalkerjr95/logic-boole-16",
+        "status": "Logic Boole 16 · 17 public star events in 48 hours (1 page checked) · 66 cumulative stars",
+        "at": "2026-12-30T13:43:08.056Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/TimeLincoln/desk-knob",
+        "status": "Desk Knob · 21 public star events in 48 hours (1 page checked) · 21 cumulative stars",
+        "at": "2026-12-30T13:43:09.106Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Keven-Crick/hardwire",
+        "status": "Hardwire · At least 213 public star events in 48 hours (3 pages checked) · 212 cumulative stars",
+        "at": "2026-12-30T13:43:11.913Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/pzfreo/build123d-mcp",
+        "status": "build123d-mcp · 6 public star events in 48 hours (1 page checked) · 224 cumulative stars",
+        "at": "2026-12-30T13:43:13.144Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Ampixa/sanoTTS",
+        "status": "sanoTTS · 37 public star events in 48 hours (1 page checked) · 1289 cumulative stars",
+        "at": "2026-12-30T13:43:15.443Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/AYproject/XIAO-Robot-Lab",
+        "status": "XIAO Robot Lab · 62 public star events in 48 hours (1 page checked) · 169 cumulative stars",
+        "at": "2026-12-30T13:43:16.431Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/lucialuka/DroneLab",
+        "status": "DroneLab · 56 public star events in 48 hours (1 page checked) · 158 cumulative stars",
+        "at": "2026-12-30T13:43:17.453Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/lean-retarget/lean-retarget",
+        "status": "LeanRetarget · 72 public star events in 48 hours (1 page checked) · 134 cumulative stars",
+        "at": "2026-12-30T13:43:18.445Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/LibrePCB/LibrePCB",
+        "status": "LibrePCB · 24 public star events in 48 hours (1 page checked) · 3120 cumulative stars",
+        "at": "2026-12-30T13:43:19.681Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/afterlight-engineering/open-maker",
+        "status": "Open Maker · 22 public star events in 48 hours (1 page checked) · 309 cumulative stars",
+        "at": "2026-12-30T13:43:20.876Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/zhoushoujianwork/easyeda-agent",
+        "status": "easyeda-agent · 39 public star events in 48 hours (1 page checked) · 1748 cumulative stars",
+        "at": "2026-12-30T13:43:21.858Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+        "status": "esp32-iphone-agent · 44 public star events in 48 hours (1 page checked) · 6535 cumulative stars",
+        "at": "2026-12-30T13:43:23.116Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/rishigundakaram/cadquery-mcp-server",
+        "status": "cadquery-mcp-server · 0 public star events in 48 hours (1 page checked) · 22 cumulative stars",
+        "at": "2026-12-30T13:43:23.821Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Cognitohazard/ltspice-mcp",
+        "status": "ltspice-mcp · 2 public star events in 48 hours (1 page checked) · 134 cumulative stars",
+        "at": "2026-12-30T13:43:24.715Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/clanker-lover/spicebridge",
+        "status": "spicebridge · 1 public star events in 48 hours (1 page checked) · 55 cumulative stars",
+        "at": "2026-12-30T13:43:25.454Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/gtnoble/ngspice-mcp",
+        "status": "ngspice-mcp · 0 public star events in 48 hours (1 page checked) · 20 cumulative stars",
+        "at": "2026-12-30T13:43:26.026Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/bengineer19/digikey_mcp",
+        "status": "digikey_mcp · 0 public star events in 48 hours (1 page checked) · 38 cumulative stars",
+        "at": "2026-12-30T13:43:26.945Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/nvsofts/jlcpcb-parts-mcp",
+        "status": "jlcpcb-parts-mcp · 0 public star events in 48 hours (1 page checked) · 33 cumulative stars",
+        "at": "2026-12-30T13:43:27.610Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/sctg-development/jlcpcb-account-mcp",
+        "status": "jlcpcb-account-mcp · 0 public star events in 48 hours (1 page checked) · 14 cumulative stars",
+        "at": "2026-12-30T13:43:28.443Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/JPMarhefka/Partuno",
+        "status": "Partuno · 0 public star events in 48 hours (1 page checked) · 9 cumulative stars",
+        "at": "2026-12-30T13:43:29.150Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Eyalm321/jlcpcb-mcp",
+        "status": "jlcpcb-mcp · 0 public star events in 48 hours (1 page checked) · 9 cumulative stars",
+        "at": "2026-12-30T13:43:29.948Z"
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "method": "interest-v2",
     "cutoff": "2026-12-29T14:37:15.449Z",

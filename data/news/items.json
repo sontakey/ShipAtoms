@@ -1,5 +1,43 @@
 [
   {
+    "id": "firefly-rk3572",
+    "publishedAt": "2026-12-30T09:29:00Z",
+    "title": "Firefly launches two compact Rockchip boards for edge AI",
+    "category": "Boards",
+    "kind": "Hardware release",
+    "summary": "Firefly's new R3572A single-board computer and ICORE-3572Q38 compute module use the Rockchip RK3572 with a 4 TOPS neural processor and support up to 16 GB of memory.",
+    "source": "CNX Software",
+    "credit": "Debashis Das",
+    "url": "https://www.cnx-software.com/2026/12/30/firefly-rockchip-rk3572-hardware-38x38-mm-som-with-carrier-board-and-compact-edge-ai-sbc/",
+    "pick": false
+  },
+  {
+    "id": "espc386-esp32-p4-pc",
+    "publishedAt": "2026-12-30T07:37:57Z",
+    "title": "ESPC386 runs classic PC operating systems on an ESP32-P4 board",
+    "category": "Boards",
+    "kind": "Tool release",
+    "summary": "The ESPC386 emulator lets Olimex's ESP32-P4-PC run FreeDOS and older versions of Windows using HDMI or a small display, with keyboard and mouse support over USB.",
+    "source": "CNX Software",
+    "credit": "Jean-Luc Aufranc (CNXSoft)",
+    "url": "https://www.cnx-software.com/2026/12/30/run-windows-95-freedos-dos-games-and-more-on-esp32-p4-pc-board-with-espc386-x86-emulator/",
+    "repo": "shuveb/espc386",
+    "pick": false
+  },
+  {
+    "id": "halowrouter-esp32s3",
+    "publishedAt": "2026-12-30T04:02:35Z",
+    "title": "Open firmware turns ESP32-S3 hardware into a long-range Wi-Fi HaLow router",
+    "category": "Networking",
+    "kind": "Hardware release",
+    "summary": "HaLowRouter provides open-source long-range networking firmware for Heltec RC32-68 devices and the XIAO ESP32S3 paired with a compatible Wi-Fi HaLow module, with configurable interfaces and automatic switching between uplinks.",
+    "source": "CNX Software",
+    "credit": "Jean-Luc Aufranc (CNXSoft)",
+    "url": "https://www.cnx-software.com/2026/12/30/open-source-wi-fi-halow-router-firmware-targets-heltec-rc32-68-and-xiao-esp32s3-platforms/",
+    "repo": "oshri-almog/HaLowRouter",
+    "pick": false
+  },
+  {
     "id": "hiwonder-wonderduck",
     "publishedAt": "2026-12-29T13:15:44Z",
     "title": "Hiwonder WonderDuck, a bipedal robot for reinforcement learning",

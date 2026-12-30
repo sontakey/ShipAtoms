@@ -178,7 +178,7 @@
     "device": null,
     "what": "Unitree Dex5-S Pen Spin trains a robotic hand to spin a pen by imitating human movements. The controller learns through trial and error in simulation, using a model that predicts where the fingers touch the pen. The repository includes training and evaluation code, a pretrained controller, and instructions for moving to the physical hand.",
     "hack": "Run the two documented simulation evaluations, one without disturbances and one with unexpected forces and finger freezes. Compare which pen movements fail most often.",
-    "aliases": ["Unitree Dex5-S Pen Spin","unitree_dex5s_pen_spin"],
+    "aliases": ["Unitree Dex5-S Pen Spin", "unitree_dex5s_pen_spin"],
     "related": "/physical-ai"
   },
   {
@@ -240,5 +240,68 @@
     "hack": "Play two different voices in the browser using the same sentence containing a name, an abbreviation and a number. Note which words each voice pronounces poorly.",
     "aliases": ["sanoTTS"],
     "related": "/collections/voice-assistants"
+  },
+  {
+    "repo": "AYproject/XIAO-Robot-Lab",
+    "name": "XIAO Robot Lab",
+    "category": "Robotics",
+    "device": null,
+    "related": "/esp32-projects",
+    "what": "XIAO Robot Lab turns a spare Android phone into Spark, a desktop pet that can see through the phone camera and respond to speech. An optional Seeed Studio XIAO Robot Kit adds wheels and two arms, controlled over Bluetooth by an ESP32-S3. The phone checks each planned action before sending it to the robot.",
+    "hack": "Start with the phone-only demo and offline rules. Then compare the accepted and finished Bluetooth messages in the protocol walkthrough to see how the phone distinguishes receiving a command from completing it.",
+    "aliases": ["XIAO-Robot-Lab", "XIAO Robot Lab"],
+    "guide": "https://github.com/AYproject/XIAO-Robot-Lab#readme"
+  },
+  {
+    "repo": "lucialuka/DroneLab",
+    "name": "DroneLab",
+    "category": "Robotics",
+    "device": null,
+    "related": "/physical-ai",
+    "what": "DroneLab is a 3D simulator for flying and training drones and other robots. Learners can load terrain, change the environment and train controllers with reinforcement learning. An AI assistant can adjust the robot or training setup from a written request, and trained policies can be exported for a companion computer.",
+    "hack": "Open the web studio, choose the Holybro X500 V2 and fly a short simulated route. Change the weather or add an obstacle, then compare the recorded flight with your first attempt.",
+    "aliases": ["lucialuka/DroneLab"]
+  },
+  {
+    "repo": "lean-retarget/lean-retarget",
+    "name": "LeanRetarget",
+    "category": "Robotics",
+    "device": null,
+    "related": "/physical-ai",
+    "what": "LeanRetarget converts a demonstration of a human hand moving an object into a controller for a robotic hand. It first matches the robot to the demonstrated motion, then refines the movements and trains a policy to handle contact. The examples run in simulation and require a compatible NVIDIA GPU.",
+    "hack": "Compare the two included examples, a single hand flipping a block and two hands exchanging test tubes. Watch the resulting simulations and note where contact between the fingers and each object changes the motion.",
+    "aliases": ["LeanRetarget"]
+  },
+  {
+    "repo": "LibrePCB/LibrePCB",
+    "name": "LibrePCB",
+    "category": "PCB",
+    "device": null,
+    "related": "/directory/board",
+    "what": "LibrePCB is a free electronics design application for drawing schematics and laying out printed circuit boards. Its development source includes librepcb-mcp, which lets an AI agent control a running LibrePCB session. Designers can use that connection to build component libraries and boards while keeping the project in an editable design tool.",
+    "hack": "Follow the official quickstart to make a simple circuit, then inspect the MCP server documentation in the development source. On a copy of the project, ask an agent to read back the components and compare its answer with the schematic.",
+    "aliases": ["LibrePCB"],
+    "guide": "https://librepcb.org/docs/"
+  },
+  {
+    "repo": "afterlight-engineering/open-maker",
+    "name": "Open Maker",
+    "category": "Fabrication",
+    "device": null,
+    "related": "/additive-manufacturing",
+    "what": "Open Maker is a beta application that uses an AI assistant to turn a description into an editable 3D design for printing. It can run locally with a choice of coding agents or in a browser. Users can take an assembly apart, adjust dimensions and export STL, 3MF or STEP files.",
+    "hack": "Describe a simple cable clip with one adjustable dimension. Export two sizes, print the smaller test pieces and measure which opening holds your cable without being difficult to remove.",
+    "aliases": ["afterlight-engineering/open-maker"]
+  },
+  {
+    "repo": "zhoushoujianwork/easyeda-agent",
+    "name": "easyeda-agent",
+    "category": "PCB",
+    "device": null,
+    "related": "/directory/board",
+    "what": "easyeda-agent connects AI coding agents such as Claude Code and Codex to EasyEDA Professional. The agent can choose components, draw a schematic, and place and route parts on a circuit board. It reloads and reads back the design, and the workflow uses EasyEDA design-rule checks to review the result.",
+    "hack": "Open one of the showcase boards and trace its power connections in the schematic. On a copy, ask the agent to explain each design-rule check result before changing any traces.",
+    "aliases": ["easyeda-agent"],
+    "guide": "https://github.com/zhoushoujianwork/easyeda-agent/blob/main/README.en.md"
   }
 ]
