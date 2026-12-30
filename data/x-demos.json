@@ -832,5 +832,80 @@
     "creatorUrl": "https://x.com/Alacritic_Super",
     "url": "https://x.com/Alacritic_Super/status/2137848615767093251",
     "poster": "/demos/2137848615767093251.jpg"
+  },
+  {
+    "postId": "2138258820350525723",
+    "creatorHandle": "seeedstudio",
+    "creatorName": "Seeed Studio",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/1773182483837935616/C7O136--_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/amplify_video_thumb/2138190565749772288/img/GdPgEHqLGvAar03C.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2138190565749772288/vid/avc1/480x270/9mD4tinrLmyUw5Si.mp4?tag=29",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2138190565749772288/vid/avc1/768x432/mL38zrakgmm-wnZU.mp4?tag=29",
+    "mediaType": "video",
+    "title": "Dual reBot arms pack a backpack",
+    "summary": "Two reBot arms run a fine-tuned pi0.5 policy to pack a backpack.",
+    "detail": "A dual-arm reBot RS desk with printed camera mounts and swappable fingers runs pi0.5 fine-tuned on the builder's own teleoperation data, using the open openpi_rebot fork and rebot_control stack.",
+    "durationSec": 17,
+    "width": 768,
+    "height": 432,
+    "likes": 1,
+    "views": 404,
+    "postedAt": "2026-12-30T13:00:04.000Z",
+    "metricsCapturedAt": "2026-12-30",
+    "featured": false,
+    "projects": [
+      "botrunner64--openpi_rebot"
+    ],
+    "categories": [
+      "physical-ai",
+      "x-hardware-discoveries"
+    ],
+    "platforms": [
+      "seeed-studio"
+    ],
+    "orientation": "landscape",
+    "id": "x-2138258820350525723",
+    "creatorUrl": "https://x.com/seeedstudio",
+    "url": "https://x.com/seeedstudio/status/2138258820350525723",
+    "poster": "/demos/2138258820350525723.jpg",
+    "addedAt": "2026-12-30"
+  },
+  {
+    "postId": "2138224829354393665",
+    "creatorHandle": "seeedstudio",
+    "creatorName": "Seeed Studio",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/1773182483837935616/C7O136--_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/amplify_video_thumb/2138209256877039616/img/u7aGxKOH-LpWtOeP.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2138209256877039616/vid/avc1/640x360/I5ok7OretrL08eQf.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2138209256877039616/vid/avc1/1280x720/B7Pun5nBffPDywhw.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2138209256877039616/vid/avc1/2560x1440/tT9Jbf_ShecWbGMo.mp4",
+    "mediaType": "video",
+    "title": "MicroDuck post-assembly checkup",
+    "summary": "Seeed runs a freshly assembled MicroDuck through its basic checks.",
+    "detail": "After assembly, each MicroDuck robot is checked for its light, motion and other essentials before it ships, shown step by step on the real robot.",
+    "durationSec": 45,
+    "width": 2560,
+    "height": 1440,
+    "likes": 14,
+    "views": 1096,
+    "postedAt": "2026-12-30T10:45:00.000Z",
+    "metricsCapturedAt": "2026-12-30",
+    "featured": false,
+    "projects": [
+      "pollen-robotics--microduck"
+    ],
+    "categories": [
+      "microduck",
+      "physical-ai"
+    ],
+    "platforms": [
+      "seeed-studio"
+    ],
+    "orientation": "landscape",
+    "id": "x-2138224829354393665",
+    "creatorUrl": "https://x.com/seeedstudio",
+    "url": "https://x.com/seeedstudio/status/2138224829354393665",
+    "poster": "/demos/2138224829354393665.jpg",
+    "addedAt": "2026-12-30"
   }
 ]

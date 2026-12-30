@@ -577,7 +577,22 @@
     "midub--boardui",
     "intelligentelectron--universal-netlist",
     "hongk69hust--hair-clip-display",
-    "hleserg--attadipa"
+    "hleserg--attadipa",
+    "gaduffl--ee02-eink-frame",
+    "vilaksh01--owly-bot",
+    "s0210310--adsb-radar",
+    "ptyskju--stickdesk",
+    "inception3d--printtac",
+    "hiwonder--wonderduck_hardware",
+    "roboticworx--polycast5",
+    "oshri-almog--halowrouter",
+    "atomlabor--inkotope",
+    "kantiai--kanti-tts",
+    "shuveb--espc386",
+    "mit-acl--meridian",
+    "eyeahs--openrunpod",
+    "rossmarkflo--voice-cube",
+    "vishalqsoni--tricoder-rev3"
   ],
   "logos": [
     "waveshareteam",
@@ -655,7 +670,10 @@
     "gamerdubz",
     "giulioea",
     "nate711",
-    "bitandpin"
+    "bitandpin",
+    "makerclasscz",
+    "botrunner64",
+    "boltbird-ai"
   ],
   "previews": [
     "1technophile--openmqttgateway",

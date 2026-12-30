@@ -577,7 +577,22 @@
     "midub--boardui": "https://raw.githubusercontent.com/midub/boardui/3a29618b7340e7b26d5d5371118b8d92bf204d6c/docs/images/demo-viewer.png",
     "intelligentelectron--universal-netlist": "https://raw.githubusercontent.com/IntelligentElectron/universal-netlist/a02ddfd04ec3ffceaf08cbfc6d0b8622b3265b1d/banner.png",
     "hongk69hust--hair-clip-display": "https://raw.githubusercontent.com/Hongk69hust/Hair-Clip-Display/aab5f8051e66da63483fd1c25c60f5828c907dac/docs/front.jpg",
-    "hleserg--attadipa": "https://raw.githubusercontent.com/hleserg/Attadipa/5b86ee3ace71b70457241ed503afc00699483551/pics/design-clock-night-en.png"
+    "hleserg--attadipa": "https://raw.githubusercontent.com/hleserg/Attadipa/5b86ee3ace71b70457241ed503afc00699483551/pics/design-clock-night-en.png",
+    "gaduffl--ee02-eink-frame": "https://raw.githubusercontent.com/gaduffl/ee02-eink-frame/HEAD/docs/images/photos/picture.jpg",
+    "vilaksh01--owly-bot": "https://raw.githubusercontent.com/vilaksh01/Owly-Bot/HEAD/docs/images/renders/hero.webp",
+    "s0210310--adsb-radar": "https://raw.githubusercontent.com/s0210310/adsb-radar/HEAD/docs/radar.jpg",
+    "ptyskju--stickdesk": "https://raw.githubusercontent.com/ptyskju/StickDesk/HEAD/docs/img/faces-upright.png",
+    "inception3d--printtac": "https://raw.githubusercontent.com/Inception3D/PrintTac/HEAD/docs/assets/printtac-capture.svg",
+    "hiwonder--wonderduck_hardware": "https://raw.githubusercontent.com/Hiwonder/wonderduck/main/docs/media/color-lineup.jpg",
+    "roboticworx--polycast5": "https://raw.githubusercontent.com/RoboticWorx/PolyCast5/HEAD/scripts/dev/pc5_side_by_side.png",
+    "oshri-almog--halowrouter": "https://raw.githubusercontent.com/oshri-almog/HaLowRouter/HEAD/docs/demo-overview.png",
+    "atomlabor--inkotope": "https://raw.githubusercontent.com/atomlabor/inkotope/HEAD/docs/screenshots/IMG_20261214_100705983_HDR.jpg",
+    "kantiai--kanti-tts": "https://raw.githubusercontent.com/kantiai/kanti-tts/HEAD/assets/card.png",
+    "shuveb--espc386": "https://raw.githubusercontent.com/shuveb/espc386/HEAD/images/boot.jpg",
+    "mit-acl--meridian": "https://raw.githubusercontent.com/mit-acl/meridian/HEAD/media/demo.gif",
+    "eyeahs--openrunpod": "https://github.com/user-attachments/assets/d4c6b5a5-0ee9-4dce-b55f-bbd075416b9c",
+    "rossmarkflo--voice-cube": "https://raw.githubusercontent.com/rossmarkflo/voice-cube/HEAD/hardware/pcb/images/carrier-A-front.png",
+    "vishalqsoni--tricoder-rev3": "https://raw.githubusercontent.com/vishalqsoni/Tricoder-Rev3/HEAD/asset_png/mainmenu.jpg"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",
@@ -824,7 +839,10 @@
     "gamerdubz": "https://avatars.githubusercontent.com/u/105694977?v=4&s=256",
     "giulioea": "https://avatars.githubusercontent.com/u/83225013?v=4&s=256",
     "nate711": "https://avatars.githubusercontent.com/u/1295426?v=4&s=256",
-    "bitandpin": "https://avatars.githubusercontent.com/u/174802435?v=4&s=256"
+    "bitandpin": "https://avatars.githubusercontent.com/u/174802435?v=4&s=256",
+    "makerclasscz": "https://avatars.githubusercontent.com/u/140444979?v=4&s=256",
+    "botrunner64": "https://avatars.githubusercontent.com/u/115090484?v=4&s=256",
+    "boltbird-ai": "https://avatars.githubusercontent.com/u/370810741?v=4&s=256"
   },
   "daily": {
     "cad": "https://media.githubusercontent.com/media/Pan-Chera/Multi-Agent-CAD/HEAD/assets/parts/overview.jpg",

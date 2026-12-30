@@ -8565,5 +8565,626 @@
       "data",
       "tools"
     ]
+  },
+  {
+    "repo": "gaduffl/ee02-eink-frame",
+    "href": "/discoveries/gaduffl--ee02-eink-frame",
+    "topics": [
+      "Embedded devices",
+      "ESP32",
+      "3D Printing"
+    ],
+    "post": "https://x.com/seeedstudio/status/2137939197444923788",
+    "name": "EE02 E-Ink Frame",
+    "summary": "A Seeed XIAO EE02 board and a 13.3-inch E Ink Spectra 6 panel sit in a printed case behind the mat of an ordinary 30 x 40 cm picture frame, running the open esp32-photoframe firmware.",
+    "task": "Open the case files in cad/ and the battery notes in docs/, then list which printed parts change if you only hang the frame in landscape.",
+    "license": "CC-BY-SA-4.0 and MIT",
+    "archived": false,
+    "stars": 13,
+    "date": "2026-12-15",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "LICENSE",
+      "LICENSE-MIT",
+      "README.md",
+      "cad",
+      "docs",
+      "print",
+      "step",
+      "stl"
+    ]
+  },
+  {
+    "repo": "vilaksh01/Owly-Bot",
+    "href": "/discoveries/vilaksh01--owly-bot",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138240064354197565",
+    "name": "Owly Bot",
+    "summary": "Firmware that turns an M5Stack Core2 into a desk owl pet that shows phone notifications, controls music and lets you approve or steer AI coding agents from your desk.",
+    "task": "Flash the browser installer on a Core2, pair it over Bluetooth, and note which coding-agent prompts reach the screen before you approve any of them.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 5,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [
+      "m5stack-core2"
+    ],
+    "files": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "CONTRIBUTORS.md",
+      "GOVERNANCE.md",
+      "LICENSE",
+      "Makefile",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "SUPPORT.md",
+      "THIRD_PARTY_NOTICES.md",
+      "bridge",
+      "design",
+      "docs",
+      "examples",
+      "firmware",
+      "llms.txt",
+      "ruff.toml",
+      "test",
+      "tools"
+    ]
+  },
+  {
+    "repo": "s0210310/adsb-radar",
+    "href": "/discoveries/s0210310--adsb-radar",
+    "topics": [
+      "ESP32",
+      "Embedded devices",
+      "Wireless",
+      "3D Printing"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138224001553932701",
+    "name": "ADS-B Desk Radar",
+    "summary": "An ESP32 dev board, a 1.28-inch round GC9A01 display and a rotary encoder show nearby aircraft from the adsb.fi feed inside a printed desk case.",
+    "task": "Wire the display and encoder from the README table, change the radar range, and compare the aircraft shown with the adsb.fi map in a browser.",
+    "license": "MIT (code), CC-BY-4.0 (case)",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "assets",
+      "case",
+      "docs",
+      "platformio.ini",
+      "src",
+      "test_apps",
+      "tools"
+    ]
+  },
+  {
+    "repo": "ptyskju/StickDesk",
+    "href": "/discoveries/ptyskju--stickdesk",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2137917453384528287",
+    "name": "StickDesk",
+    "summary": "Browser-installable firmware for the M5Stack StickS3 with clock faces, weather, a Pomodoro timer, voice memos and an infrared TV remote, built on Badwordz's StickWatch.",
+    "task": "Install it from the web flasher, set your weather location, and confirm in the docs that only a rounded location leaves the device.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "LICENSE",
+      "README.md",
+      "README.nl.md",
+      "README.pl.md",
+      "StickDesk",
+      "THIRD_PARTY.md",
+      "TODO.md",
+      "docs",
+      "tests",
+      "tools",
+      "web"
+    ]
+  },
+  {
+    "repo": "Inception3D/PrintTac",
+    "href": "/discoveries/inception3d--printtac",
+    "topics": [
+      "Robotics",
+      "Physical AI",
+      "3D Printing"
+    ],
+    "post": "https://x.com/cyborgsnews/status/2138262690069909839",
+    "name": "PrintTac",
+    "summary": "A printable tactile gripper for UMI-style demonstrations: an iPhone records video, pose and touch, and the tools replay sessions, calibrate the gripper and export Zarr datasets for robot learning.",
+    "task": "Print one fingertip from guide/prints, record a short demonstration, and inspect the exported Zarr arrays for the tactile channels.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-08",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "README.zh-CN.md",
+      "arpose.py",
+      "config",
+      "desktop",
+      "docs",
+      "guide",
+      "ios",
+      "printtac.py",
+      "project.yml",
+      "requirements_visualizer.txt",
+      "scripts",
+      "tests"
+    ]
+  },
+  {
+    "repo": "vishalqsoni/Tricoder-Rev3",
+    "href": "/discoveries/vishalqsoni--tricoder-rev3",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/seeedstudio/status/2138062518686027863",
+    "name": "Star Trek Tricorder Rev 3",
+    "summary": "A handheld tricorder replica on a XIAO ESP32S3 Sense with an LCARS interface, capacitive touch, WS2812B lighting, audio and real temperature and pressure sensors; the KiCad boards are in the companion Tricoder-Rev2-Circuits repository.",
+    "task": "Build the firmware, open the sensor screen, and compare its temperature reading with a known thermometer. The camera menu is still work in progress.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 1,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [
+      "seeed-studio-xiao-esp32s3-sense"
+    ],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "alert.cpp",
+      "alert.h",
+      "asset_png",
+      "assets_raw",
+      "audio.cpp",
+      "audio.h",
+      "bme.cpp",
+      "bme.h",
+      "camera_tft.cpp",
+      "camera_tft.h",
+      "font",
+      "gif",
+      "ina.cpp",
+      "ina.h",
+      "led.cpp",
+      "led.h",
+      "led_ws",
+      "main.ino",
+      "mcp23008.cpp",
+      "mcp23008.h",
+      "scanning",
+      "scanning_frames.h",
+      "scanning_gif",
+      "scanning_gif2",
+      "scanning_gif3",
+      "scanning_run.cpp",
+      "scanning_run.h",
+      "start_gif",
+      "startup",
+      "ui.cpp",
+      "ui.h"
+    ]
+  },
+  {
+    "repo": "Hiwonder/wonderduck_hardware",
+    "href": "/discoveries/hiwonder--wonderduck_hardware",
+    "topics": [
+      "Robotics",
+      "Physical AI",
+      "3D Printing",
+      "PCB"
+    ],
+    "post": "https://x.com/cnxsoft/status/2137904886993813584",
+    "name": "Hiwonder WonderDuck",
+    "summary": "Printable shell and bracket STLs plus PCB schematics for a duck-like bipedal robot built around a Rockchip RK3566 and an AT32 controller, with companion repositories for MuJoCo Warp RL training and a web console.",
+    "task": "Train a short walking policy in simulation with the wonderduck_rl repository and review its ONNX export before running anything on a robot.",
+    "license": "CC-BY-NC-SA-4.0",
+    "archived": false,
+    "stars": 12,
+    "date": "2026-12-15",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3D",
+      "LICENSE",
+      "LICENSES",
+      "PCB",
+      "README.md",
+      "README_zh.md"
+    ]
+  },
+  {
+    "repo": "RoboticWorx/PolyCast5",
+    "href": "/discoveries/roboticworx--polycast5",
+    "topics": [
+      "Wireless",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/Hacksterio/status/2137930389943398859",
+    "name": "PolyCast5",
+    "summary": "A pocket multi-tool remote that combines LoRa, Wi-Fi, Bluetooth, infrared and ESP-NOW to control outlets, custom receivers and IR devices from one handset.",
+    "task": "Read the user documentation, pair one receiver you built, and log the command format before adding infrared codes for your own devices.",
+    "license": "CC-BY-NC-SA-4.0",
+    "archived": false,
+    "stars": 25,
+    "date": "2026-12-07",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CLAUDE.md",
+      "CMakeLists.txt",
+      "LICENSE.md",
+      "README.md",
+      "anim",
+      "assets",
+      "bin",
+      "components",
+      "flash.py",
+      "lock_it_down.py",
+      "main",
+      "partitions.csv",
+      "protoboard",
+      "scripts",
+      "sdkconfig",
+      "sdkconfig.defaults",
+      "sdkconfig.defaults.secure",
+      "simulator",
+      "verify_encryption.py"
+    ]
+  },
+  {
+    "repo": "rossmarkflo/voice-cube",
+    "href": "/discoveries/rossmarkflo--voice-cube",
+    "topics": [
+      "Voice assistants",
+      "3D Printing",
+      "PCB",
+      "KiCad"
+    ],
+    "post": "https://x.com/Hacksterio/status/2138024765395013784",
+    "name": "Voice Cube",
+    "summary": "A 3D-printed Home Assistant room node with local voice control, an LED ring, climate and light sensors, optional presence radar, and IR and 433 MHz control, running ESPHome on a KiCad carrier board.",
+    "task": "Build carrier variant A with the INMP441 microphone, flash the ESPHome package, and test the wake word through Home Assistant's local voice pipeline.",
+    "license": "CERN-OHL-S-2.0 (hardware), see LICENSES for firmware",
+    "archived": false,
+    "stars": 15,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSE.md",
+      "LICENSES",
+      "README.md",
+      "TRADEMARK.md",
+      "docs",
+      "firmware",
+      "hardware",
+      "homeassistant"
+    ]
+  },
+  {
+    "repo": "oshri-almog/HaLowRouter",
+    "href": "/discoveries/oshri-almog--halowrouter",
+    "topics": [
+      "Wireless",
+      "ESP32"
+    ],
+    "post": "https://x.com/cnxsoft/status/2138127638212620324",
+    "name": "HaLowRouter",
+    "summary": "Router firmware and web UI for the Heltec RC32 (ESP32-S3 with a Morse Micro MM6108) and a XIAO ESP32S3 with a HaLow module, so two boards form a long-range sub-GHz 802.11ah IP link, plus an open W5500 Ethernet hat.",
+    "task": "Flash two boards with the browser flasher, set the HaLow region for your country, and measure throughput at short range before trying distance.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 3,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [
+      "seeed-studio-xiao-esp32s3"
+    ],
+    "files": [
+      "CHANGELOG.md",
+      "LICENSE",
+      "README.md",
+      "docs",
+      "firmware",
+      "hardware"
+    ]
+  },
+  {
+    "repo": "atomlabor/inkotope",
+    "href": "/discoveries/atomlabor--inkotope",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/seeedstudio/status/2138047418465960423",
+    "name": "Inkotope",
+    "summary": "ESPHome-based firmware for the Seeed reTerminal Sticky e-paper device that adds a Lua 5.4 app runtime, so clock, ebook, to-do and dice apps load from the SD card without reflashing.",
+    "task": "Copy one example app to the SD card, edit its Lua file, and confirm it reloads. Units with the newer SSD2677 display controller are not yet tested.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 10,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "THIRD_PARTY_LICENSES.md",
+      "apps",
+      "assets",
+      "components",
+      "dashboard.example.json",
+      "docs",
+      "inkotope.yaml"
+    ]
+  },
+  {
+    "repo": "kantiai/kanti-tts",
+    "href": "/discoveries/kantiai--kanti-tts",
+    "topics": [
+      "Edge AI",
+      "Voice assistants",
+      "ESP32"
+    ],
+    "post": "https://x.com/ali_zain61008/status/2138131900682383832",
+    "name": "Kanti Tiny",
+    "summary": "A 254 KB English neural text-to-speech engine in plain C99 with no memory allocation; the authors report measured runs on real ESP32-S3, ESP32-C3 and ESP32-P4 boards.",
+    "task": "Build the desktop version, synthesize a test sentence, then flash the ESP32-S3 build and compare speech timing with the README table.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 300,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32-S3",
+      "ESP32-C3",
+      "ESP32-P4"
+    ],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "CMUDICT-LICENSE",
+      "LICENSE",
+      "Makefile",
+      "NOTICE",
+      "README.md",
+      "SHA256SUMS",
+      "assets",
+      "docs",
+      "engine",
+      "firmware",
+      "kanti.c",
+      "samples",
+      "test",
+      "weights"
+    ]
+  },
+  {
+    "repo": "shuveb/espc386",
+    "href": "/discoveries/shuveb--espc386",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/cnxsoft/status/2138181244622082205",
+    "name": "ESPC386",
+    "summary": "Turns the Olimex ESP32-P4-PC into a 486-class PC that boots FreeDOS from flash and runs Windows 3.11 and 95 over HDMI with sound and USB input, using a JIT that translates hot x86 code to RISC-V.",
+    "task": "Boot FreeDOS from on-board flash and run the included benchmark before trying a Windows disk image.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 29,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32-P4"
+    ],
+    "devices": [],
+    "files": [
+      "CLAUDE.md",
+      "LICENSE",
+      "PERFORMANCE.md",
+      "README.md",
+      "THIRD_PARTY.md",
+      "board_info",
+      "dos",
+      "images",
+      "patches",
+      "tiny386"
+    ]
+  },
+  {
+    "repo": "MakerClassCZ/cyw43-fun",
+    "href": "/discoveries/makerclasscz--cyw43-fun",
+    "topics": [
+      "Wireless",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/chiptronCZ/status/2138189083352396179",
+    "name": "cyw43-fun",
+    "summary": "An experimental SDK for running your own code on the processors inside the CYW43439 Wi-Fi and Bluetooth chip of the Raspberry Pi Pico W and Pico 2 W, used in the chiptron write-up for Zigbee and Thread experiments.",
+    "task": "Build the first example against pico-sdk firmware 7.95.49 and confirm normal Wi-Fi works again after a power cycle.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [
+      "raspberry-pi-pico-w",
+      "raspberry-pi-pico-2-w"
+    ],
+    "files": [
+      "CITATION.cff",
+      "LICENSE",
+      "LICENSE-pico-sdk.txt",
+      "README.md",
+      "chip",
+      "cyw43_fun.cmake",
+      "docs",
+      "examples",
+      "host",
+      "include",
+      "modules",
+      "python",
+      "regs",
+      "template",
+      "tests",
+      "tools"
+    ]
+  },
+  {
+    "repo": "BotRunner64/openpi_rebot",
+    "href": "/discoveries/botrunner64--openpi_rebot",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/seeedstudio/status/2138258820350525723",
+    "name": "openpi for reBot",
+    "summary": "A fork of Physical Intelligence's openpi that fine-tunes and serves pi0.5 with real-time action chunking on a pair of Seeed reBot B601 arms, paired with the author's rebot_control stack.",
+    "task": "Run the training smoke test on the sample data layout before connecting the policy server to any arm.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-21",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "LICENSE_GEMMA.txt",
+      "README.md",
+      "docs",
+      "examples",
+      "packages",
+      "pyproject.toml",
+      "scripts",
+      "src",
+      "third_party",
+      "uv.lock"
+    ]
+  },
+  {
+    "repo": "mit-acl/meridian",
+    "href": "/discoveries/mit-acl--meridian",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2138232370969137452",
+    "name": "Meridian",
+    "summary": "MIT ACL's method localizes a ground robot against aerial ortho-imagery by matching point and line primitives across views, giving meter-level pose without an initial guess; a ROS 2 wrapper is listed as coming soon.",
+    "task": "Run the pipeline on the released experimental data and compare the pose error with the range reported in the paper.",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "stars": 36,
+    "date": "2026-12-26",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "COLCON_IGNORE",
+      "LICENSE",
+      "README.md",
+      "cfg",
+      "install",
+      "media",
+      "meridian",
+      "pyproject.toml",
+      "tests",
+      "third_party"
+    ]
+  },
+  {
+    "repo": "boltbird-ai/awesome-ai-for-manufacturing",
+    "href": "/discoveries/boltbird-ai--awesome-ai-for-manufacturing",
+    "topics": [
+      "CAD",
+      "MCP",
+      "PCB"
+    ],
+    "post": "https://x.com/SnchzPedro_/status/2137968511737819608",
+    "name": "Awesome AI for Manufacturing",
+    "summary": "A CC0 curated list of AI tools, MCP servers, open-source software and datasets for designing, building, automating and testing physical products, grouped by engineering discipline.",
+    "task": "Pick one MCP server from your discipline, check its license and last update, and try it on a sample design file.",
+    "license": "CC0-1.0",
+    "archived": false,
+    "stars": 28,
+    "date": "2026-12-24",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md"
+    ]
+  },
+  {
+    "repo": "eyeahs/openrunpod",
+    "href": "/discoveries/eyeahs--openrunpod",
+    "topics": [
+      "Wearables",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/SINoumenon/status/2138109630819831869",
+    "name": "OpenRunPod",
+    "summary": "A DIY treadmill foot pod: a XIAO nRF52840 Sense clipped to a shoe streams motion over Bluetooth to an Android app whose pretrained models estimate speed, incline and cadence and export FIT files.",
+    "task": "Flash the UF2 firmware, run a short treadmill session at a known speed, and compare the app's estimate with the treadmill display.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [
+      "seeed-studio-xiao-nrf52840-sense"
+    ],
+    "files": [
+      "README.ko.md",
+      "README.md",
+      "docs",
+      "openrunpod-android",
+      "xiao"
+    ]
   }
 ]
