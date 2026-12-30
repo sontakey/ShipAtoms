@@ -151,3 +151,20 @@ main .wear :global(.page-hero)[data-visible]::before {
     min-height: min(135px, 36vw);
   }
 }
+
+.categories {
+  margin-block: 1rem;
+}
+.categories :global(.filter-chips) {
+  flex-wrap: wrap;
+}
+.credit {
+  margin-block: 2rem;
+  color: var(--dim);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

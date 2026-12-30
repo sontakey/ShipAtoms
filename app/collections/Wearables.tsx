@@ -9,6 +9,7 @@ import { discoveryGuides, featured, wearables } from "@/lib/wearables";
 import {
   facetCounts,
   FilterBar,
+  FilterChips,
   FilterSelect,
   NoMatches,
 } from "@/components/Filters";
@@ -32,6 +33,21 @@ const filters = {
 };
 type Key = keyof typeof filters;
 const keys = Object.keys(filters) as Key[];
+type Design = (typeof wearables)[number];
+const categories: Record<string, (w: Design) => boolean> = {
+  Smartwatches: (w) => w.form.includes("Watch"),
+  "Smart glasses": (w) =>
+    w.form.includes("Smart glasses") || w.name === "OpenGlass",
+  "Biosignals & BCI": (w) =>
+    /EEG|ECG|EMG|PPG|pulse|EDA|GSR|BCI/i.test(
+      [...w.form, ...w.sensors].join(" "),
+    ),
+  "Rings & earables": (w) =>
+    w.form.some((f) => /^(Ring|Earrings|Finger \/ earlobe clip)$/.test(f)) ||
+    /OpenEarable|Tympan|cEEGrid/.test(w.name),
+  "E-textiles": (w) => w.form.some((f) => /textile/i.test(f)),
+  "Fully open": (w) => w.openness === "Fully open",
+};
 const steps = [
   [
     "Choose a reference",
@@ -75,30 +91,40 @@ const steps = [
   ],
 ];
 export default function Wearables() {
-  type State = Partial<Record<Key | "q", string>>;
+  type State = Partial<Record<Key | "q" | "category", string>>;
   const [state, change, reset] = useBrowseState<Record<string, string>>({
     q: "",
+    category: "",
     ...Object.fromEntries(keys.map((k) => [k, ""])),
   });
   function set(next: State, typing = false) {
     change(
       Object.fromEntries(
-        [...keys, "q" as const].map((k) => [k, next[k] || ""]),
+        [...keys, "q" as const, "category" as const].map((k) => [
+          k,
+          next[k] || "",
+        ]),
       ),
       typing,
     );
   }
+  const category = Object.hasOwn(categories, state.category)
+    ? state.category
+    : "";
+  const candidates = wearables.filter(
+    (w) =>
+      (!category || categories[category](w)) &&
+      Object.values(w)
+        .flat()
+        .join(" ")
+        .toLowerCase()
+        .includes(state.q.trim().toLowerCase()),
+  );
   const matching = (skip?: Key) =>
-    wearables.filter(
-      (w) =>
-        Object.values(w)
-          .flat()
-          .join(" ")
-          .toLowerCase()
-          .includes(state.q?.trim().toLowerCase() || "") &&
-        keys.every(
-          (k) => k === skip || !state[k] || [w[k]].flat().includes(state[k]!),
-        ),
+    candidates.filter((w) =>
+      keys.every(
+        (k) => k === skip || !state[k] || [w[k]].flat().includes(state[k]!),
+      ),
     );
   const rows = matching();
 
@@ -132,6 +158,17 @@ export default function Wearables() {
         </a>
       </CollectionNav>
       <SectionHeading id="designs">Compare designs</SectionHeading>
+      <div className={styles.categories}>
+        <FilterChips
+          label="Design categories"
+          options={{
+            "": "All " + wearables.length,
+            ...Object.fromEntries(Object.keys(categories).map((k) => [k, k])),
+          }}
+          value={category}
+          onSelect={(v) => (v ? change({ category: v }) : reset())}
+        />
+      </div>
       <FilterBar
         help={{
           label: "Ratings guide",
@@ -164,6 +201,7 @@ export default function Wearables() {
         reset={reset}
         count={rows.length}
         noun="projects"
+        total={rows.length === wearables.length ? undefined : wearables.length}
         term={state.q}
         clearSearch={() => set({ ...state, q: "" })}
         search={
@@ -187,92 +225,77 @@ export default function Wearables() {
         ))}
       </FilterBar>
       {!rows.length && <NoMatches term={state.q} reset={reset} />}
-      {[rows.slice(0, 6), rows.slice(6)].map((batch, index) => {
-        if (!batch.length) return null;
-        const grid = (
-          <div className={styles.grid}>
-            {batch.map((w) => {
-              return (
-                <Panel
-                  key={w.name}
-                  id={w.name === "ZSWatch" ? "zswatch" : undefined}
-                  title={
-                    <>
-                      <WearableMark repo={w.repo} />
-                      <span>
-                        <a
-                          href={
-                            w.name === "SensWear"
-                              ? "#senswear"
-                              : w.slug
-                                ? "/projects/" + w.slug
-                                : w.repo
-                          }
-                        >
-                          {w.name}
-                        </a>
-                        <WearableOwner repo={w.repo} />
-                      </span>
-                    </>
-                  }
-                >
-                  <div className={styles.body}>
-                    <WearableMedia repo={w.repo} />
-                    <strong>
-                      {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
-                    </strong>
-                    <p>{w.note}</p>
-                    <FreshnessBadge href={w.repo} />
-                    <details className={styles.specs}>
-                      <summary>Specs and licenses</summary>
-                      <Specs
-                        rows={[
-                          ["Type", w.type],
-                          ["Controller", w.chip.join(" / ")],
-                          ["Sensors", w.sensors.join(", ")],
-                          ["License scope", w.openness],
-                          ["Hardware", w.hardware],
-                          ["Firmware", w.firmware],
-                          ["Enclosure", w.enclosure],
-                        ]}
-                      />
-                    </details>
-                    <SectionNav label="Design references">
-                      {w.name.startsWith("SensWear") && (
-                        <a href="#senswear">Original platform</a>
-                      )}
-                      {w.name === "SensWear" && (
-                        <a href="/projects/heypcb--senswear-kicad">
-                          KiCad conversion
-                        </a>
-                      )}
-                      {discoveryGuides[w.name] && (
-                        <a href={discoveryGuides[w.name]}>Project guide</a>
-                      )}
-                      {w.slug && (
-                        <a href={"/projects/" + w.slug}>Project guide</a>
-                      )}
-                      <a href={w.repo}>GitHub</a>
-                      {w.name === "OpenRing 1.0" && (
-                        <a href="https://github.com/OpenEarable/app">App</a>
-                      )}
-                      {w.extra && <a href={w.extra}>More evidence</a>}
-                    </SectionNav>
-                  </div>
-                </Panel>
-              );
-            })}
-          </div>
-        );
-        return index === 0 ? (
-          <div key="first">{grid}</div>
-        ) : (
-          <details key="more" className="supplement">
-            <summary>More matching designs ({batch.length})</summary>
-            {grid}
-          </details>
-        );
-      })}
+      <div className={styles.grid} role="group" aria-label="Matching designs">
+        {rows.map((w) => {
+          return (
+            <Panel
+              key={w.repo}
+              id={w.name === "ZSWatch" ? "zswatch" : undefined}
+              title={
+                <>
+                  <WearableMark repo={w.repo} />
+                  <span>
+                    <a
+                      href={
+                        w.name === "SensWear"
+                          ? "#senswear"
+                          : w.slug
+                            ? "/projects/" + w.slug
+                            : w.repo
+                      }
+                    >
+                      {w.name}
+                    </a>
+                    <WearableOwner repo={w.repo} />
+                  </span>
+                </>
+              }
+            >
+              <div className={styles.body}>
+                <WearableMedia repo={w.repo} />
+                <strong>
+                  {w.form.join(" / ")} · {w.difficulty} · {w.maturity}
+                </strong>
+                <p>{w.note}</p>
+                <FreshnessBadge href={w.repo} />
+                <details className={styles.specs}>
+                  <summary>Specs and licenses</summary>
+                  <Specs
+                    rows={[
+                      ["Type", w.type],
+                      ["Controller", w.chip.join(" / ")],
+                      ["Sensors", w.sensors.join(", ")],
+                      ["License scope", w.openness],
+                      ["Hardware", w.hardware],
+                      ["Firmware", w.firmware],
+                      ["Enclosure", w.enclosure],
+                    ]}
+                  />
+                </details>
+                <SectionNav label="Design references">
+                  {w.name.startsWith("SensWear") && (
+                    <a href="#senswear">Original platform</a>
+                  )}
+                  {w.name === "SensWear" && (
+                    <a href="/projects/heypcb--senswear-kicad">
+                      KiCad conversion
+                    </a>
+                  )}
+                  {discoveryGuides[w.name] && (
+                    <a href={discoveryGuides[w.name]}>Project guide</a>
+                  )}
+                  {w.slug && <a href={"/projects/" + w.slug}>Project guide</a>}
+                  <a href={w.repo}>GitHub</a>
+                  {w.name === "OpenRing 1.0" && (
+                    <a href="https://github.com/OpenEarable/app">App</a>
+                  )}
+                  {w.extra && <a href={w.extra}>More evidence</a>}
+                </SectionNav>
+              </div>
+            </Panel>
+          );
+        })}
+      </div>
       <Panel title="From a chat to a wearable" id="learn">
         <div aria-hidden="true" className={styles.workbench} />
         <p>
@@ -373,6 +396,17 @@ export default function Wearables() {
           ))}
         </SectionNav>
       </Panel>
+      <p className={styles.credit}>
+        Certification UIDs come from the{" "}
+        <a href="https://certification.oshwa.org/">
+          OSHWA Open Source Hardware Certification Directory
+        </a>{" "}
+        (
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+          CC BY-SA 4.0
+        </a>
+        ).
+      </p>
     </div>
   );
 }

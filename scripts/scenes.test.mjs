@@ -35,6 +35,15 @@ try {
     assert((await images.count()) > 1);
     assert(await images.evaluateAll(nodes => nodes.every(img => img.width && img.height)));
     await page.goto("/collections/open-wearables");
+    const designs = page.getByRole("group", { name: "Matching designs" }).locator(":scope > section");
+    assert.equal(await designs.count(), 100);
+    await page.getByRole("button", { name: "Smart glasses", exact: true }).click();
+    await page.waitForURL(/category=Smart/);
+    await designs.nth(99).waitFor({ state: "detached" });
+    assert((await designs.count()) > 0);
+    await page.getByRole("button", { name: "All 100", exact: true }).click();
+    await designs.nth(99).waitFor();
+    assert.equal(await designs.count(), 100);
     const trigger = page.locator(".browse-trigger").first();
     await trigger.focus();
     await page.keyboard.press("Enter");
