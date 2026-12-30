@@ -7390,5 +7390,160 @@
    "Use the command line"
   ],
   "compatibilityNote": "Only download Sculta from GitHub Releases, npm or the repository. The README warns that other sites, such as sculta.cc, are not theirs. STEP export works, but reading STEP needs sculta-cad, a separate tool built from source. The npm build has no convert command. Pull requests are turned off. Checked 2026-12-29: 41,489 stars, release v0.6.0."
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_ticks",
+  "repo": "adafruit/Adafruit_CircuitPython_Ticks",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_Ticks",
+  "projectSlug": null,
+  "stars": 6,
+  "forks": 4,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:25:19Z",
+  "description": "Compare millisecond deadlines across counter wraparound in sensor loops.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-30",
+  "usage": "Connect the CircuitPython drive and run circup install adafruit_ticks. Import ticks_ms, ticks_add and ticks_less from adafruit_ticks. Set deadline = ticks_add(ticks_ms(), 100) and check ticks_less(ticks_ms(), deadline) on each pass.",
+  "compatibleHardware": [
+   "adafruit-itsybitsy-m4-express",
+   "adafruit-feather-m4-express",
+   "adafruit-trinkey-qt2040",
+   "adafruit-rp2040-prop-maker-feather"
+  ],
+  "guideSections": [
+   "Dependencies",
+   "Usage Example"
+  ],
+  "compatibilityNote": "The README spins until the deadline. To keep a button responsive, poll it inside that loop."
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_asyncio",
+  "repo": "adafruit/Adafruit_CircuitPython_asyncio",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_asyncio",
+  "projectSlug": null,
+  "stars": 30,
+  "forks": 16,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-07-17T23:18:29Z",
+  "description": "Run cooperative tasks for buttons, sensor reads and status lights on one CircuitPython board.",
+  "topics": [
+   "hacktoberfest"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-30",
+  "usage": "Install Circup with pip3 install circup. Connect the board, run circup install asyncio and check that the Ticks dependency is present. Use circup update for an existing installation.",
+  "compatibleHardware": [
+   "adafruit-itsybitsy-m4-express",
+   "adafruit-feather-m4-express",
+   "adafruit-trinkey-qt2040",
+   "adafruit-rp2040-prop-maker-feather"
+  ],
+  "guideSections": [
+   "Dependencies",
+   "Installing to a Connected CircuitPython Device with Circup"
+  ],
+  "compatibilityNote": "The microcontroller package implements a subset of asyncio. On a desktop, use the version included with CPython."
+ },
+ {
+  "slug": "adafruit--adafruit_circuitpython_led_animation",
+  "repo": "adafruit/Adafruit_CircuitPython_LED_Animation",
+  "category": "Python",
+  "url": "https://github.com/adafruit/Adafruit_CircuitPython_LED_Animation",
+  "projectSlug": null,
+  "stars": 63,
+  "forks": 46,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-04-23T21:21:10Z",
+  "description": "Drive NeoPixels with reusable effects that advance one frame each time the main loop calls animate().",
+  "topics": [
+   "animation",
+   "circuitpython",
+   "hacktoberfest",
+   "led"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-30",
+  "usage": "From the matching CircuitPython bundle, copy adafruit_led_animation and neopixel.mpy into lib. Create pixels with neopixel.NeoPixel(board.NEOPIXEL, 1) for a single onboard pixel. Import Blink from adafruit_led_animation.animation.blink and color from adafruit_led_animation. Create blink = Blink(pixels, 0.5, color.PURPLE) and call blink.animate() repeatedly.",
+  "compatibleHardware": [
+   "adafruit-feather-m4-express",
+   "adafruit-trinkey-qt2040",
+   "adafruit-circuit-playground-express"
+  ],
+  "guideSections": [
+   "Dependencies",
+   "Usage Example"
+  ],
+  "compatibilityNote": "The README uses ten pixels on Circuit Playground Express. Change the count and data pin to match the actual strip before running it."
+ },
+ {
+  "slug": "emresurucu--elv1",
+  "repo": "emresurucu/ELV1",
+  "category": "Displays",
+  "url": "https://github.com/emresurucu/ELV1",
+  "projectSlug": null,
+  "stars": 172,
+  "forks": 20,
+  "license": "MIT",
+  "language": "C",
+  "pushedAt": "2026-12-24T13:24:28Z",
+  "description": "Encode video for playback on the ESP32-S3. The author measured 24 frames per second at 800 x 448 on a Waveshare seven-inch touch display.",
+  "topics": [
+   "embedded",
+   "esp-idf",
+   "esp32",
+   "esp32-s3",
+   "microcontroller",
+   "simd",
+   "video-codec",
+   "video-player"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-30",
+  "usage": "Back up the existing firmware first. Connect a USB data cable to UART, install esptool with pip install esptool and download ELV1-demo-flash.bin from Releases. Flash with python -m esptool --chip esp32s3 -b 921600 write_flash 0x0 ELV1-demo-flash.bin. Tap the image to pause and drag the timeline to seek.",
+  "compatibleHardware": [
+   "waveshare-esp32-s3-touch-lcd-7"
+  ],
+  "guideSections": [
+   "Measured on real hardware",
+   "Quick start",
+   "Limits"
+  ],
+  "compatibilityNote": "This replaces the board firmware. Remove the SD card for the first test because FILM.ELV on the card takes priority over the built-in demo."
+ },
+ {
+  "slug": "amirmahdi-abd--circuitloft",
+  "repo": "Amirmahdi-ABD/circuitloft",
+  "category": "Design and simulation",
+  "url": "https://github.com/Amirmahdi-ABD/circuitloft",
+  "projectSlug": null,
+  "stars": 31,
+  "forks": 3,
+  "license": "MIT",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-28T12:45:52Z",
+  "description": "Build a circuit on a virtual bench, inspect signals with simulated instruments and explore PCB layout in a WebGL browser.",
+  "topics": [],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-30",
+  "usage": "Use Node.js 24 LTS and a WebGL 2 browser. Clone https://github.com/Amirmahdi-ABD/circuitloft.git, enter circuitloft and run npm ci followed by npm run dev. Open http://localhost:5173, choose an introductory lab in Labs, auto-build it and start simulation. Compare the virtual instrument readings before and after changing a component.",
+  "compatibleHardware": [],
+  "guideSections": [
+   "Get started",
+   "Build and test"
+  ],
+  "compatibilityNote": "The included models work without a separate asset build. Simulation alone cannot verify a physical board layout."
  }
 ]

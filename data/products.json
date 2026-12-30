@@ -4566,7 +4566,8 @@
   "vibeCodingNotes": "Load the Circuit Playground Express build and map one touch pad to a NeoPixel color with the CPX library.",
   "knownGotchas": "Classic, Express and Bluefruit use different processors. Check the board name before copying a UF2.",
   "compatibleSoftware": [
-   "adafruit--circuitpython"
+   "adafruit--circuitpython",
+   "adafruit--adafruit_circuitpython_led_animation"
   ],
   "relatedProjects": [
    "adafruit--circuitpython"
@@ -7808,7 +7809,8 @@
   "compatibleSoftware": [
    "espressif--esp-idf",
    "espressif--arduino-esp32",
-   "espressif--esptool"
+   "espressif--esptool",
+   "emresurucu--elv1"
   ],
   "relatedProjects": [
    "basedhardware--omi",
@@ -9209,7 +9211,9 @@
   "vibeCodingNotes": "Generate a slow ramp on A0 first. Measure it before adding the second channel on A1.",
   "knownGotchas": "The 48-pin chip on this board lacks I2S. Use the two analog outputs or choose the Feather M4 for digital audio.",
   "compatibleSoftware": [
-   "adafruit--circuitpython"
+   "adafruit--circuitpython",
+   "adafruit--adafruit_circuitpython_ticks",
+   "adafruit--adafruit_circuitpython_asyncio"
   ],
   "relatedProjects": [
    "adafruit--circuitpython"
@@ -9268,7 +9272,10 @@
   "vibeCodingNotes": "Test one audio path at a time. Start with a tone on A0, then switch to I2S to check an external digital audio device.",
   "knownGotchas": "CircuitPython stores scripts and libraries on the 2 MB SPI flash. The 512 KB internal flash is a separate resource.",
   "compatibleSoftware": [
-   "adafruit--circuitpython"
+   "adafruit--circuitpython",
+   "adafruit--adafruit_circuitpython_ticks",
+   "adafruit--adafruit_circuitpython_asyncio",
+   "adafruit--adafruit_circuitpython_led_animation"
   ],
   "relatedProjects": [
    "adafruit--circuitpython"
@@ -9327,7 +9334,10 @@
   "vibeCodingNotes": "Scan the bus before loading a driver. Print the detected address over USB and use the pixel to signal a missing sensor.",
   "knownGotchas": "Firmware shares the flash with files. Adafruit estimates about 7 MB left for Python code and data.",
   "compatibleSoftware": [
-   "adafruit--circuitpython"
+   "adafruit--circuitpython",
+   "adafruit--adafruit_circuitpython_ticks",
+   "adafruit--adafruit_circuitpython_asyncio",
+   "adafruit--adafruit_circuitpython_led_animation"
   ],
   "relatedProjects": [
    "adafruit--circuitpython"
@@ -9386,7 +9396,9 @@
   "vibeCodingNotes": "Log tap events with the speaker disconnected. Once a single tap produces one event, connect a speaker and add a short sound.",
   "knownGotchas": "Check the external power enable pin before changing the audio or pixel code. The prop outputs share a switched supply.",
   "compatibleSoftware": [
-   "adafruit--circuitpython"
+   "adafruit--circuitpython",
+   "adafruit--adafruit_circuitpython_ticks",
+   "adafruit--adafruit_circuitpython_asyncio"
   ],
   "relatedProjects": [
    "adafruit--circuitpython"

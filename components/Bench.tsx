@@ -580,7 +580,7 @@ export function RepoPage({ s }: { s: Repo }) {
                         t.endsWith(" library metadata")
                           ? s.url + "/blob/master/library.properties"
                           : t.endsWith(" overview")
-                            ? s.url + "#readme"
+                            ? s.slug === "cpq--stm32" ? s.homepage : s.url + "#readme"
                             : s.url +
                               "#" +
                               t
