@@ -31,6 +31,7 @@ const titles: Record<string, string> = {
   "/projects/smartevse--smartevse-3": "SmartEVSE v3: Open EV Charger Controller",
   "/software/adafruit--adafruit_ads1x15": "Adafruit ADS1X15 Library: ADS1015, ADS1115",
   "/projects/ducalex--retro-go": "Retro-Go: Emulators for ESP32 Handhelds",
+  "/blog/from-esp32-breadboard-to-custom-pcb": "ESP32 breadboard to custom PCB with JLCPCB",
   "/blog/automated-dfm-checks": "PCB DFM checklist and automated pre-fab checks",
   "/guides/prompt-to-hardware-prototype": "Prompt to prototype: electronics prototyping",
   "/guides/prototype-to-manufacturing": "PCBA prototype guide: board to manufacturing",

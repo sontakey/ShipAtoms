@@ -1,3 +1,4 @@
+import espboard from "./espboard";
 import dfm from "./dfm";
 import kicad from "./kicad";
 import picase from "./picase";
@@ -46,7 +47,7 @@ function references(slug: string) {
 }
 
 const drafts: Record<string, string> = {
-  dfm, kicad, picase, deck, practice,
+  espboard, dfm, kicad, picase, deck, practice,
   benchmarks,
   proof,
   demand,
@@ -114,6 +115,7 @@ export function rows(table: string) {
   return cells;
 }
 const covers: Record<string, keyof typeof artwork> = {
+  espboard: "featured-projects",
   dfm: "manufacturing",
   kicad: "manufacturing", picase: "projects-alt", deck: "devices", practice: "manufacturing",
   benchmarks: "featured-robots",
@@ -139,7 +141,14 @@ export const posts = meta.map((p) => {
   const site = (captures as Record<string, { url: string; checked?: string }>)[
     p.media
   ];
-  if (!project && !site?.checked) throw Error("Unknown image " + p.media);
+  const reference = p.media === "esp32-s3-devkitc-1" && {
+    src: "/blog/esp32-s3-devkitc-1.webp",
+    source: "Espressif",
+    url: credit(p.credit),
+    kind: "Official hardware reference",
+    logo: "",
+  };
+  if (!reference && !project && !site?.checked) throw Error("Unknown image " + p.media);
   if (
     project &&
     (visual[p.media]?.kind === "fallback" ||
@@ -157,7 +166,7 @@ export const posts = meta.map((p) => {
     art,
     hero: "/scenes/" + artwork[art] + "-1600.webp",
     md: "/blog/markdown/" + p.slug + ".md",
-    photo: project
+    photo: reference || (project
       ? {
           src: "/projects/" + p.media + ".webp",
           source: project.repo,
@@ -171,7 +180,7 @@ export const posts = meta.map((p) => {
           url: site.url,
           kind: "Site capture · " + site.checked,
           logo: ["flux", "build123d"].includes(p.media) ? "" : p.media,
-        },
+        }),
   };
 });
 export type Post = (typeof posts)[number];

@@ -73,7 +73,7 @@ export const guide: Resource = {
     ],
     [
       "### Using the JLCPCB parts library to reduce setup fees",
-      "Search by exact manufacturer number and record the matched library code, available quantity and Basic or Extended classification for the selected service. Basic parts can avoid individual loading charges that apply to many Extended selections. Check the current quote because eligibility and inventory change. Sort the quote by loading cost and look for nearly identical passives. If three pull-up resistors can share one approved value and package, you might remove a feeder setup. Check the resulting current and signal timing first. Keep a precision feedback resistor when its tolerance sets the output voltage. Saving a setup fee has little value if every board needs repair."
+      "Search by exact manufacturer number and record the matched library code, available quantity and Basic or Extended classification for the selected service. Basic parts can avoid individual loading charges that apply to many Extended selections. Check the current quote because eligibility and inventory change. Check the assembly service before optimizing passives. In this [ESP32 custom PCB design](/blog/from-esp32-breadboard-to-custom-pcb#bom), the radio module alone moves the entire order to Standard assembly. Sort the quote by loading cost and look for nearly identical passives. If three pull-up resistors can share one approved value and package, you might remove a feeder setup. Check the resulting current and signal timing first. Keep a precision feedback resistor when its tolerance sets the output voltage. Saving a setup fee has little value if every board needs repair."
     ],
     [
       "### Where to check LCSC, DigiKey, Mouser and Octopart stock",

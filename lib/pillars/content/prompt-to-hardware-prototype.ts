@@ -110,7 +110,7 @@ export const guide: Resource = {
     ],
     [
       "### When to stay on a development board or design a PCB",
-      "Keep the development board when it fits the enclosure, meets the power budget, mounts securely and is available in the revision you need. A small carrier board can replace fragile jumper wires while retaining a proven processor module. Choose a full custom PCB when connector position, size, repeatable assembly or unit cost justifies the extra engineering. For example, a $600 redesign that saves $6 per unit needs 100 units to recover its cost before any rework. Avoid commissioning custom silicon to solve a problem you have yet to reproduce with standard parts. First establish that people can set up the logger and use its records."
+      "Keep the development board when it fits the enclosure, meets the power budget, mounts securely and is available in the revision you need. A small carrier board can replace fragile jumper wires while retaining a proven processor module. For an ESP32 logger, [map the breadboard wiring to module pads](/blog/from-esp32-breadboard-to-custom-pcb) before removing the development board. You may need to replace its USB bridge or change how the logger sends records. Choose a full custom PCB when connector position, size, repeatable assembly or unit cost justifies the extra engineering. For example, a $600 redesign that saves $6 per unit needs 100 units to recover its cost before any rework. Avoid commissioning custom silicon to solve a problem you have yet to reproduce with standard parts. First establish that people can set up the logger and use its records."
     ],
     [
       "Stage 3. Compare atopile, tscircuit and KiCad for PCB design",

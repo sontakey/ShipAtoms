@@ -1,5 +1,25 @@
 [
   {
+    "id": "espboard",
+    "topic": "Board",
+    "title": "From ESP32 breadboard to custom PCB with JLCPCB",
+    "description": "Map an ESP32-S3 DevKit to module pads, route USB-C and power, check the antenna keepout, then export KiCad Gerbers, a BOM and a placement file for JLCPCB.",
+    "alt": "Exploded illustration of stacked circuit boards",
+    "media": "esp32-s3-devkitc-1",
+    "caption": "ESP32-S3-DevKitC-1 with native USB above the USB-to-UART port and the module antenna at left",
+    "credit": "s3photo",
+    "cta": "/guides/prototype-to-manufacturing",
+    "label": "Plan the first assembly run",
+    "related": [
+      "dfm",
+      "kicad",
+      "order"
+    ],
+    "asset": "pre-order",
+    "slug": "from-esp32-breadboard-to-custom-pcb",
+    "published": "2026-12-30"
+  },
+  {
     "id": "dfm",
     "topic": "Board",
     "title": "PCB Design for Manufacturing (DFM) and Automated Pre-Fab Checks",

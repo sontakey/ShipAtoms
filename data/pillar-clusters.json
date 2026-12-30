@@ -1803,6 +1803,12 @@
       "vol": 170
     },
     {
+      "href": "/blog/from-esp32-breadboard-to-custom-pcb",
+      "cluster": "Editorial: esp32 breadboard to custom pcb",
+      "topKw": "esp32 breadboard to custom pcb",
+      "vol": null
+    },
+    {
       "href": "/blog/automated-dfm-checks",
       "cluster": "Editorial: automated dfm checks",
       "topKw": "pcb design for manufacturing",
