@@ -174,13 +174,14 @@ import wearableMedia from "../data/wearable-media.json";
 import { featured, wearables, wearablePath } from "../lib/wearables";
 import { packData } from "../lib/buildPacks";
 
-test("Every wearable has credited local media or a documented fallback", () => {
+test("Every wearable has credited hardware media", () => {
   assert.deepEqual(Object.keys(wearableMedia).sort(), wearables.map(w => w.repo).sort());
   for (const w of wearables) {
     const m = wearableMedia[w.repo as keyof typeof wearableMedia];
     assert.equal(m.name, w.name);
     assert.ok(m.credit);
-    if (!m.image) assert.ok(m.missing);
+    assert.ok(m.image, w.name);
+    assert.doesNotMatch(m.image, /avatar|\/logo-/i, w.name);
     if (!m.logo) assert.equal(m.logoType, "Shared fallback");
     for (const [asset, source] of [[m.image, m.source], [m.logo, m.logoSource]]) {
       if (!asset) continue;
