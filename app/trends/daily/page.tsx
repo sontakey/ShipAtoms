@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { InlineNotes } from "@/components/Subscribe";
 import { Schema } from "@/components/Schema";
 import ShareBar from "@/components/ShareBar";
@@ -9,7 +10,16 @@ import { pageInfo } from "@/lib";
 import editions from "@/data/daily/editions.json";
 const path = "/trends/daily";
 export const metadata = pageInfo(path);
-export default function Archive() {
+export default function ArchiveWithGuide() {
+  return (
+    <>
+      <Archive />
+      <PillarBacklink path="/trends/daily" />
+    </>
+  );
+}
+
+function Archive() {
   return (
     <CollectionPage path={path}>
       <Schema path={path} />

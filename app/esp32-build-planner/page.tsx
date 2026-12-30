@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { Breadcrumb } from "@/components/PageKit";
 import { pageInfo } from "@/lib";
 import { CardGrid, SectionHeading } from "@/components/LibraryKit";
@@ -5,7 +6,16 @@ import { Schema } from "@/components/Schema";
 import Planner from "./Planner";
 import "./planner.css";
 export const metadata = pageInfo("/esp32-build-planner");
-export default function Page() {
+export default function PageWithGuide() {
+  return (
+    <>
+      <Page />
+      <PillarBacklink path="/esp32-build-planner" />
+    </>
+  );
+}
+
+function Page() {
   return (
     <div className="wrap planner">
       <Schema path="/esp32-build-planner" />

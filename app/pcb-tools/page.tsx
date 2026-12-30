@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { DemoStrip } from "@/components/DemoStrip";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
@@ -8,7 +9,16 @@ import { pcbHub, pcbTools } from "@/lib/pcb";
 import Directory from "./Directory";
 import "./pcb.css";
 export const metadata = pageInfo(pcbHub.href);
-export default function Page() {
+export default function PageWithGuide() {
+  return (
+    <>
+      <Page />
+      <PillarBacklink path="/pcb-tools" />
+    </>
+  );
+}
+
+function Page() {
   return (
     <article className="wrap blockpad illustrated">
       <Schema path={pcbHub.href} />

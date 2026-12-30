@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { SectionNav } from "@/components/PageKit";
 import { hubs } from "@/lib/filters";
 import { index } from "@/lib";
@@ -10,7 +11,16 @@ import { Hub } from "@/components/Hub";
 import Trends from "./Trends";
 import { pageInfo } from "@/lib";
 export const metadata = pageInfo("/trends");
-export default function Page() {
+export default function PageWithGuide() {
+  return (
+    <>
+      <Page />
+      <PillarBacklink path="/trends" />
+    </>
+  );
+}
+
+function Page() {
   const paths: Record<string, string> = {
     "pcb-tools": "/pcb-tools",
     cad: "/directory/body",

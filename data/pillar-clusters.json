@@ -1,0 +1,1890 @@
+{
+  "/blog/3d-printing-for-beginners": [
+    {
+      "href": "/blog/3d-printing-projects-for-beginners",
+      "cluster": "3D printing projects for beginners",
+      "topKw": "things to 3d print",
+      "vol": 31740
+    },
+    {
+      "href": "/additive-manufacturing",
+      "cluster": "Additive manufacturing catalog",
+      "topKw": "3d printing projects",
+      "vol": 6600
+    },
+    {
+      "href": "/guides/snap-fit-3d-printing",
+      "cluster": "snap fit 3D printing",
+      "topKw": "snap fit 3d printing",
+      "vol": 3010
+    },
+    {
+      "href": "/blog/3d-printed-raspberry-pi-case",
+      "cluster": "3D printed Raspberry Pi case",
+      "topKw": "3d printed raspberry pi case",
+      "vol": 1770
+    },
+    {
+      "href": "/glossary/heat-set-insert",
+      "cluster": "Heat-set inserts",
+      "topKw": "heat set insert",
+      "vol": 1760
+    },
+    {
+      "href": "/charts/3d-print-tolerance-chart",
+      "cluster": "3D print tolerance",
+      "topKw": "3d print tolerance",
+      "vol": 1560
+    },
+    {
+      "href": "/charts/heat-set-insert-dimensions",
+      "cluster": "Heat-set insert dimensions",
+      "topKw": "m3 heat set insert hole size",
+      "vol": 330
+    },
+    {
+      "href": "/blog/3d-printed-replacement-parts",
+      "cluster": "Editorial: 3d printed replacement parts",
+      "topKw": "3d printed replacement parts",
+      "vol": 0
+    },
+    {
+      "href": "/blog/print-on-demand-3d-printing",
+      "cluster": "Editorial: print on demand 3d printing",
+      "topKw": "print on demand 3d printing",
+      "vol": 0
+    },
+    {
+      "href": "/collections/ai-3d-printing",
+      "cluster": "Hub: /collections/ai-3d-printing",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/platforms/raspberry-pi",
+      "cluster": "GSC: /platforms/raspberry-pi",
+      "topKw": "bambuddy",
+      "vol": 0
+    },
+    {
+      "href": "/projects/bambulab--bambustudio",
+      "cluster": "GSC: /projects/bambulab--bambustudio",
+      "topKw": "bambu studio",
+      "vol": 0
+    },
+    {
+      "href": "/projects/cartographer3d--cartographer-klipper",
+      "cluster": "GSC: /projects/cartographer3d--cartographer-klipper",
+      "topKw": "cartographer3d",
+      "vol": 0
+    },
+    {
+      "href": "/projects/dmontgomery40--bambu-printer-mcp",
+      "cluster": "GSC: /projects/dmontgomery40--bambu-printer-mcp",
+      "topKw": "bambulab mcp",
+      "vol": 0
+    },
+    {
+      "href": "/projects/fluidd-core--fluidd",
+      "cluster": "GSC: /projects/fluidd-core--fluidd",
+      "topKw": "fluidd klipper",
+      "vol": 0
+    },
+    {
+      "href": "/projects/kennetek--gridfinity-rebuilt-openscad",
+      "cluster": "GSC: /projects/kennetek--gridfinity-rebuilt-openscad",
+      "topKw": "gridfinity openscad",
+      "vol": 0
+    },
+    {
+      "href": "/projects/keralots--bambuhelper",
+      "cluster": "GSC: /projects/keralots--bambuhelper",
+      "topKw": "bambu helper",
+      "vol": 0
+    },
+    {
+      "href": "/projects/klipper3d--klipper",
+      "cluster": "GSC: /projects/klipper3d--klipper",
+      "topKw": "3d printer klipper",
+      "vol": 0
+    },
+    {
+      "href": "/projects/vorondesign--voron-2",
+      "cluster": "GSC: /projects/vorondesign--voron-2",
+      "topKw": "voron design",
+      "vol": 0
+    },
+    {
+      "href": "/projects/vorondesign--voron-tap",
+      "cluster": "GSC: /projects/vorondesign--voron-tap",
+      "topKw": "voron tap",
+      "vol": 0
+    },
+    {
+      "href": "/projects/vorondesign--voron-trident",
+      "cluster": "GSC: /projects/vorondesign--voron-trident",
+      "topKw": "voron trident bom",
+      "vol": 0
+    },
+    {
+      "href": "/software/orcad2kicad",
+      "cluster": "GSC: /software/orcad2kicad",
+      "topKw": "orcad2kicad",
+      "vol": 0
+    },
+    {
+      "href": "/tools/heat-set-insert-calculator",
+      "cluster": "Hub: /tools/heat-set-insert-calculator",
+      "topKw": "",
+      "vol": 0
+    }
+  ],
+  "/blog/ai-pcb-design-tools": [
+    {
+      "href": "/compare/ai-schematic-generators",
+      "cluster": "schematic generator",
+      "topKw": "schematic generator",
+      "vol": 9200
+    },
+    {
+      "href": "/compare/pcb-design-software",
+      "cluster": "PCB design software",
+      "topKw": "pcb design software",
+      "vol": 8800
+    },
+    {
+      "href": "/compare/free-pcb-design-software",
+      "cluster": "free PCB design software",
+      "topKw": "free pcb design software",
+      "vol": 2780
+    },
+    {
+      "href": "/blog/prompt-to-pcb-design",
+      "cluster": "PCB design for beginners (reassigned from prompt to PCB)",
+      "topKw": "how to design pcb",
+      "vol": 1370
+    },
+    {
+      "href": "/authors/circuitsetup",
+      "cluster": "GSC: /authors/circuitsetup",
+      "topKw": "circuitsetup",
+      "vol": 0
+    },
+    {
+      "href": "/authors/heypcb",
+      "cluster": "GSC: /authors/heypcb",
+      "topKw": "heypcb",
+      "vol": 0
+    },
+    {
+      "href": "/compare/atopile-vs-tscircuit",
+      "cluster": "Hub: /compare/atopile-vs-tscircuit",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/data",
+      "cluster": "Data",
+      "topKw": "open source hardware dataset",
+      "vol": 0
+    },
+    {
+      "href": "/glossary/4-layer-stackup",
+      "cluster": "GSC: /glossary/4-layer-stackup",
+      "topKw": "4 layer board",
+      "vol": 0
+    },
+    {
+      "href": "/glossary/erc-drc",
+      "cluster": "GSC: /glossary/drc",
+      "topKw": "design rule checking",
+      "vol": 0
+    },
+    {
+      "href": "/glossary/prompt-to-pcb",
+      "cluster": "Hub: /glossary/prompt-to-pcb",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/guides/prompt-to-pcb",
+      "cluster": "Hub: /guides/prompt-to-pcb",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/pcb-tools",
+      "cluster": "Hub: /pcb-tools",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/platforms/seeed-studio",
+      "cluster": "GSC: /platforms/seeed-studio",
+      "topKw": "seeed studio",
+      "vol": 0
+    },
+    {
+      "href": "/projects/circuit-synth--circuit-synth",
+      "cluster": "GSC: /projects/circuit-synth--circuit-synth",
+      "topKw": "circuit synth",
+      "vol": 0
+    },
+    {
+      "href": "/projects/imike78--nest-mini-drop-in-pcb",
+      "cluster": "GSC: /projects/imike78--nest-mini-drop-in-pcb",
+      "topKw": "micimike",
+      "vol": 0
+    },
+    {
+      "href": "/research",
+      "cluster": "Research",
+      "topKw": "ai hardware design research",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit_circuitpython_bundle",
+      "cluster": "GSC: /software/adafruit--adafruit_circuitpython_bundle",
+      "topKw": "adafruit circuitpython bundle",
+      "vol": 0
+    },
+    {
+      "href": "/software/horizon-eda",
+      "cluster": "GSC: /software/horizon-eda",
+      "topKw": "horizon eda",
+      "vol": 0
+    }
+  ],
+  "/blog/cyberdeck": [
+    {
+      "href": "/collections/ai-eink-gadgets",
+      "cluster": "Hub: /collections/ai-eink-gadgets",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/cardputer",
+      "cluster": "Hub: /collections/cardputer",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/m5stack-cardputer-vs-m5stack-cardputer-adv",
+      "cluster": "Hub: /compare/m5stack-cardputer-vs-m5stack-cardputer-adv",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/m5stack-cardputer-vs-t-deck",
+      "cluster": "Hub: /compare/m5stack-cardputer-vs-t-deck",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/products/m5stack-cardputer-adv",
+      "cluster": "GSC: /products/m5stack-cardputer-adv",
+      "topKw": "cardputer adv",
+      "vol": 0
+    },
+    {
+      "href": "/projects/crosspoint-reader--crosspoint-reader",
+      "cluster": "GSC: /projects/crosspoint-reader--crosspoint-reader",
+      "topKw": "crosspoint",
+      "vol": 0
+    }
+  ],
+  "/blog/esp32-home-assistant-projects": [
+    {
+      "href": "/collections/ai-smart-home",
+      "cluster": "Hub: /collections/ai-smart-home",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/voice-assistants",
+      "cluster": "Hub: /collections/voice-assistants",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/projects/1technophile--openmqttgateway",
+      "cluster": "GSC: /projects/1technophile--openmqttgateway",
+      "topKw": "openmqttgateway",
+      "vol": 0
+    },
+    {
+      "href": "/projects/20710747--jieli-ac7916-xiaozhi",
+      "cluster": "GSC: /projects/20710747--jieli-ac7916-xiaozhi",
+      "topKw": "jieli ac7916",
+      "vol": 0
+    },
+    {
+      "href": "/projects/78--xiaozhi-esp32",
+      "cluster": "GSC: /projects/78--xiaozhi-esp32",
+      "topKw": "78/xiaozhi-esp32",
+      "vol": 0
+    },
+    {
+      "href": "/projects/adlerre--obd2-mqtt",
+      "cluster": "GSC: /projects/adlerre--obd2-mqtt",
+      "topKw": "obd2 mqtt",
+      "vol": 0
+    },
+    {
+      "href": "/projects/esphome--esp-web-tools",
+      "cluster": "GSC: /projects/esphome--esp-web-tools",
+      "topKw": "esp web tool",
+      "vol": 0
+    },
+    {
+      "href": "/projects/esphome--wake-word-voice-assistants",
+      "cluster": "GSC: /projects/esphome--wake-word-voice-assistants",
+      "topKw": "esphome voice assistant",
+      "vol": 0
+    },
+    {
+      "href": "/projects/huangjunsen0406--py-xiaozhi",
+      "cluster": "GSC: /projects/huangjunsen0406--py-xiaozhi",
+      "topKw": "py-xiaozhi",
+      "vol": 0
+    },
+    {
+      "href": "/projects/koosoli--esphomedesigner",
+      "cluster": "GSC: /projects/koosoli--esphomedesigner",
+      "topKw": "esphome designer",
+      "vol": 0
+    },
+    {
+      "href": "/projects/n-ia-hane--esphome-intercom",
+      "cluster": "GSC: /projects/n-ia-hane--esphome-intercom",
+      "topKw": "esphome-intercom",
+      "vol": 0
+    },
+    {
+      "href": "/projects/realdeco--xiaozhi-esphome",
+      "cluster": "GSC: /projects/realdeco--xiaozhi-esphome",
+      "topKw": "realdeco/xiaozhi-esphome",
+      "vol": 0
+    },
+    {
+      "href": "/projects/simoneluconi--skaftsarv-to-wled",
+      "cluster": "GSC: /projects/simoneluconi--skaftsarv-to-wled",
+      "topKw": "skafts\u00e4rv wled",
+      "vol": 0
+    },
+    {
+      "href": "/projects/syssi--esphome-jk-bms",
+      "cluster": "GSC: /projects/syssi--esphome-jk-bms",
+      "topKw": "esphome-jk-bms",
+      "vol": 0
+    },
+    {
+      "href": "/projects/xinnan-tech--xiaozhi-esp32-server",
+      "cluster": "GSC: /projects/xinnan-tech--xiaozhi-esp32-server",
+      "topKw": "xiaozhi-esp32-server",
+      "vol": 0
+    },
+    {
+      "href": "/projects/yoziru--esphome-tesla-ble",
+      "cluster": "GSC: /projects/yoziru--esphome-tesla-ble",
+      "topKw": "esphome-tesla-ble",
+      "vol": 0
+    },
+    {
+      "href": "/software/esphome--dashboard",
+      "cluster": "GSC: /software/esphome--dashboard",
+      "topKw": "esphome dashboard",
+      "vol": 0
+    }
+  ],
+  "/blog/esp32-projects-for-beginners": [
+    {
+      "href": "/tools/esp32-pinout",
+      "cluster": "ESP32 pinout",
+      "topKw": "esp32 pinout",
+      "vol": 9630
+    },
+    {
+      "href": "/tools/esp32-simulator",
+      "cluster": "ESP32 simulator",
+      "topKw": "esp32 simulator",
+      "vol": 960
+    },
+    {
+      "href": "/compare/arduino-vs-esp32",
+      "cluster": "Arduino vs ESP32",
+      "topKw": "arduino vs esp32",
+      "vol": 390
+    },
+    {
+      "href": "/authors/arendst",
+      "cluster": "GSC: /authors/arendst",
+      "topKw": "theo arends",
+      "vol": 0
+    },
+    {
+      "href": "/authors/brucedevices",
+      "cluster": "GSC: /authors/brucedevices",
+      "topKw": "bruce devices",
+      "vol": 0
+    },
+    {
+      "href": "/authors/ducalex",
+      "cluster": "GSC: /authors/ducalex",
+      "topKw": "ducalex",
+      "vol": 0
+    },
+    {
+      "href": "/authors/espresense",
+      "cluster": "GSC: /authors/espresense",
+      "topKw": "espresense",
+      "vol": 0
+    },
+    {
+      "href": "/authors/ghostesp-revival",
+      "cluster": "GSC: /authors/ghostesp-revival",
+      "topKw": "espghost",
+      "vol": 0
+    },
+    {
+      "href": "/authors/letscontrolit",
+      "cluster": "GSC: /authors/letscontrolit",
+      "topKw": "letscontrolit",
+      "vol": 0
+    },
+    {
+      "href": "/authors/martin-ger",
+      "cluster": "GSC: /authors/martin-ger",
+      "topKw": "martin ger",
+      "vol": 0
+    },
+    {
+      "href": "/charts/esp32-family-comparison-chart",
+      "cluster": "Hub: /charts/esp32-family-comparison-chart",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections",
+      "cluster": "Hub: /collections",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/esp32-s3",
+      "cluster": "Hub: /collections/esp32-s3",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/x-hardware-discoveries",
+      "cluster": "Hub: /collections/x-hardware-discoveries",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare",
+      "cluster": "Hub: /compare",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/esp32-s3-vs-esp32-c3",
+      "cluster": "Hub: /compare/esp32-s3-vs-esp32-c3",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/generic-esp32-s3-vs-generic-esp32-c3",
+      "cluster": "Hub: /compare/generic-esp32-s3-vs-generic-esp32-c3",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/generic-esp32-s3-vs-generic-esp32-c6",
+      "cluster": "Hub: /compare/generic-esp32-s3-vs-generic-esp32-c6",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/m5stack-atom-lite-esp32-iot-vs-m5stack-atom-echo",
+      "cluster": "Hub: /compare/m5stack-atom-lite-esp32-iot-vs-m5stack-atom-echo",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/m5stack-atoms3-vs-m5stack-atoms3r",
+      "cluster": "Hub: /compare/m5stack-atoms3-vs-m5stack-atoms3r",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/m5stack-atoms3-vs-xiao-esp32s3",
+      "cluster": "Hub: /compare/m5stack-atoms3-vs-xiao-esp32s3",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/m5stack-cores3-vs-m5stack-core2",
+      "cluster": "Hub: /compare/m5stack-cores3-vs-m5stack-core2",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/m5stack-cores3-vs-m5stack-tab5",
+      "cluster": "Hub: /compare/m5stack-cores3-vs-m5stack-tab5",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/t-display-s3-vs-t-display-s3-amoled",
+      "cluster": "Hub: /compare/t-display-s3-vs-t-display-s3-amoled",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/xiao-esp32c3-vs-xiao-esp32c6",
+      "cluster": "Hub: /compare/xiao-esp32c3-vs-xiao-esp32c6",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/compare/xiao-esp32s3-vs-xiao-esp32c3",
+      "cluster": "Hub: /compare/xiao-esp32s3-vs-xiao-esp32c3",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/discoveries/delphicchen--libretherm",
+      "cluster": "GSC: /discoveries/delphicchen--libretherm",
+      "topKw": "libretherm",
+      "vol": 0
+    },
+    {
+      "href": "/discoveries/dzaczek--phoneborg",
+      "cluster": "GSC: /discoveries/dzaczek--phoneborg",
+      "topKw": "phoneborg",
+      "vol": 0
+    },
+    {
+      "href": "/discoveries/espargos--esp-sdr",
+      "cluster": "GSC: /discoveries/espargos--esp-sdr",
+      "topKw": "espsdr",
+      "vol": 0
+    },
+    {
+      "href": "/discoveries/espressif--esp-launchpad",
+      "cluster": "GSC: /discoveries/espressif--esp-launchpad",
+      "topKw": "esp launchpad",
+      "vol": 0
+    },
+    {
+      "href": "/discoveries/seeed-studio--regoggles",
+      "cluster": "GSC: /discoveries/seeed-studio--regoggles",
+      "topKw": "regoggles",
+      "vol": 0
+    },
+    {
+      "href": "/discoveries/sens-wear--hardware",
+      "cluster": "GSC: /discoveries/sens-wear--hardware",
+      "topKw": "senswear",
+      "vol": 0
+    },
+    {
+      "href": "/esp32-build-planner",
+      "cluster": "Tools",
+      "topKw": "esp32 build planner",
+      "vol": 0
+    },
+    {
+      "href": "/glossary/odb-plus-plus",
+      "cluster": "GSC: /glossary/odb-plus-plus",
+      "topKw": "odb++",
+      "vol": 0
+    },
+    {
+      "href": "/guides",
+      "cluster": "Hub: /guides",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/lessons",
+      "cluster": "Hub: /lessons",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/platforms/lilygo",
+      "cluster": "GSC: /platforms/lilygo",
+      "topKw": "lilygo boards",
+      "vol": 0
+    },
+    {
+      "href": "/platforms/m5stack",
+      "cluster": "GSC: /platforms/m5stack",
+      "topKw": "m5stick projects",
+      "vol": 0
+    },
+    {
+      "href": "/platforms/waveshare",
+      "cluster": "GSC: /platforms/waveshare",
+      "topKw": "waveshare boards",
+      "vol": 0
+    },
+    {
+      "href": "/products/adafruit-esp32-s3-feather",
+      "cluster": "GSC: /products/adafruit-esp32-s3-feather",
+      "topKw": "adafruit esp32-s3 feather",
+      "vol": 0
+    },
+    {
+      "href": "/products/lilygo-t-display-s3",
+      "cluster": "GSC: /products/lilygo-t-display-s3",
+      "topKw": "lilygo t-display-s3",
+      "vol": 0
+    },
+    {
+      "href": "/products/lilygo-t-display-s3-pro",
+      "cluster": "GSC: /products/lilygo-t-display-s3-pro",
+      "topKw": "lilygo t-display s3 pro",
+      "vol": 0
+    },
+    {
+      "href": "/products/m5stack-atom-echo",
+      "cluster": "GSC: /products/m5stack-atom-echo",
+      "topKw": "m5stack atom echo",
+      "vol": 0
+    },
+    {
+      "href": "/products/m5stack-core2",
+      "cluster": "GSC: /products/m5stack-core2",
+      "topKw": "m5stack core2",
+      "vol": 0
+    },
+    {
+      "href": "/products/sparkfun-pro-micro-rp2350",
+      "cluster": "GSC: /products/sparkfun-pro-micro-rp2350",
+      "topKw": "sparkfun pro micro rp2350",
+      "vol": 0
+    },
+    {
+      "href": "/products/waveshare-esp32-s3-zero",
+      "cluster": "GSC: /products/waveshare-esp32-s3-zero",
+      "topKw": "esp32 s3 zero pinout",
+      "vol": 0
+    },
+    {
+      "href": "/projects/7h30th3r0n3--evil-m5project",
+      "cluster": "GSC: /projects/7h30th3r0n3--evil-m5project",
+      "topKw": "evil-m5project",
+      "vol": 0
+    },
+    {
+      "href": "/projects/adafruit--adafruit-gfx-library",
+      "cluster": "GSC: /projects/adafruit--adafruit-gfx-library",
+      "topKw": "adafruit_gfx library",
+      "vol": 0
+    },
+    {
+      "href": "/projects/adafruit--adafruit_neopixel",
+      "cluster": "GSC: /projects/adafruit--adafruit_neopixel",
+      "topKw": "adafruit_neopixel",
+      "vol": 0
+    },
+    {
+      "href": "/projects/adafruit--adafruit_webserial_esptool",
+      "cluster": "GSC: /projects/adafruit--adafruit_webserial_esptool",
+      "topKw": "adafruit webserial esptool",
+      "vol": 0
+    },
+    {
+      "href": "/projects/arduino--arduinocore-avr",
+      "cluster": "GSC: /projects/arduino--arduinocore-avr",
+      "topKw": "arduino avr boards",
+      "vol": 0
+    },
+    {
+      "href": "/projects/attermann--microreticulum",
+      "cluster": "GSC: /projects/attermann--microreticulum",
+      "topKw": "microreticulum",
+      "vol": 0
+    },
+    {
+      "href": "/projects/bdring--grbl_esp32",
+      "cluster": "GSC: /projects/bdring--grbl_esp32",
+      "topKw": "grbl_esp32",
+      "vol": 0
+    },
+    {
+      "href": "/projects/bigbag--papyrix-reader",
+      "cluster": "GSC: /projects/bigbag--papyrix-reader",
+      "topKw": "papyrix",
+      "vol": 0
+    },
+    {
+      "href": "/projects/bitaxeorg--esp-miner",
+      "cluster": "GSC: /projects/bitaxeorg--esp-miner",
+      "topKw": "espminer",
+      "vol": 0
+    },
+    {
+      "href": "/projects/bitluni--esp32lib",
+      "cluster": "GSC: /projects/bitluni--esp32lib",
+      "topKw": "esp32lib",
+      "vol": 0
+    },
+    {
+      "href": "/projects/bitmaker-hub--nerdminer_v2",
+      "cluster": "GSC: /projects/bitmaker-hub--nerdminer_v2",
+      "topKw": "bitmaker-hub/nerdminer_v2",
+      "vol": 0
+    },
+    {
+      "href": "/projects/brucedevices--firmware",
+      "cluster": "GSC: /projects/brucedevices--firmware",
+      "topKw": "brucedevices/firmware",
+      "vol": 0
+    },
+    {
+      "href": "/projects/cifertech--esp32-div",
+      "cluster": "GSC: /projects/cifertech--esp32-div",
+      "topKw": "cifertech/esp32-div",
+      "vol": 0
+    },
+    {
+      "href": "/projects/collin80--esp32ret",
+      "cluster": "GSC: /projects/collin80--esp32ret",
+      "topKw": "esp32ret",
+      "vol": 0
+    },
+    {
+      "href": "/projects/dalathegreat--battery-emulator",
+      "cluster": "GSC: /projects/dalathegreat--battery-emulator",
+      "topKw": "dalathegreat",
+      "vol": 0
+    },
+    {
+      "href": "/projects/danilogcrf2-oss--esp32synth",
+      "cluster": "GSC: /projects/danilogcrf2-oss--esp32synth",
+      "topKw": "esp32synth",
+      "vol": 0
+    },
+    {
+      "href": "/projects/ducalex--retro-go",
+      "cluster": "GSC: /projects/ducalex--retro-go",
+      "topKw": "esp32 retro go",
+      "vol": 0
+    },
+    {
+      "href": "/projects/e2002--yoradio",
+      "cluster": "GSC: /projects/e2002--yoradio",
+      "topKw": "yoradio",
+      "vol": 0
+    },
+    {
+      "href": "/projects/eried--flipperzero-mayhem",
+      "cluster": "GSC: /projects/eried--flipperzero-mayhem",
+      "topKw": "flipper zero mayhem",
+      "vol": 0
+    },
+    {
+      "href": "/projects/espkvm--espkvm",
+      "cluster": "GSC: /projects/espkvm--espkvm",
+      "topKw": "esp32 kvm over ip",
+      "vol": 0
+    },
+    {
+      "href": "/projects/espresense--espresense",
+      "cluster": "GSC: /projects/espresense--espresense",
+      "topKw": "espressence",
+      "vol": 0
+    },
+    {
+      "href": "/projects/espressif--esp-dl",
+      "cluster": "GSC: /projects/espressif--esp-dl",
+      "topKw": "esp-dl",
+      "vol": 0
+    },
+    {
+      "href": "/projects/espressif--esp-skainet",
+      "cluster": "GSC: /projects/espressif--esp-skainet",
+      "topKw": "esp skainet",
+      "vol": 0
+    },
+    {
+      "href": "/projects/espressif--esp-sr",
+      "cluster": "GSC: /projects/espressif--esp-sr",
+      "topKw": "esp-sr",
+      "vol": 0
+    },
+    {
+      "href": "/projects/espressif--esp32-doom",
+      "cluster": "GSC: /projects/espressif--esp32-doom",
+      "topKw": "doom esp32",
+      "vol": 0
+    },
+    {
+      "href": "/projects/espressif--esp32-nesemu",
+      "cluster": "GSC: /projects/espressif--esp32-nesemu",
+      "topKw": "esp32 nes emulator",
+      "vol": 0
+    },
+    {
+      "href": "/projects/expresslrs--expresslrs",
+      "cluster": "GSC: /projects/expresslrs--expresslrs",
+      "topKw": "expresslrs esp32",
+      "vol": 0
+    },
+    {
+      "href": "/projects/galusperes--hometiles",
+      "cluster": "GSC: /projects/galusperes--hometiles",
+      "topKw": "hometiles",
+      "vol": 0
+    },
+    {
+      "href": "/projects/geo-tp--esp32-bit-pirate",
+      "cluster": "GSC: /projects/geo-tp--esp32-bit-pirate",
+      "topKw": "esp32 bit pirate",
+      "vol": 0
+    },
+    {
+      "href": "/projects/ghostesp-revival--ghostesp",
+      "cluster": "GhostESP firmware",
+      "topKw": "ghost esp firmware",
+      "vol": 0
+    },
+    {
+      "href": "/projects/h-rat--willy_firmware_v2_esp32_flipper_zero_alternative",
+      "cluster": "GSC: /projects/h-rat--willy_firmware_v2_esp32_flipper_zero_alternative",
+      "topKw": "willy firmware",
+      "vol": 0
+    },
+    {
+      "href": "/projects/highcodeh--tentacleos",
+      "cluster": "GSC: /projects/highcodeh--tentacleos",
+      "topKw": "tentacleos",
+      "vol": 0
+    },
+    {
+      "href": "/projects/hiktron--hizmos",
+      "cluster": "GSC: /projects/hiktron--hizmos",
+      "topKw": "hizmos",
+      "vol": 0
+    },
+    {
+      "href": "/projects/hoylabs--opendtu-onbattery",
+      "cluster": "GSC: /projects/hoylabs--opendtu-onbattery",
+      "topKw": "hoylabs",
+      "vol": 0
+    },
+    {
+      "href": "/projects/jgauchia--icenav-v3",
+      "cluster": "GSC: /projects/jgauchia--icenav-v3",
+      "topKw": "icenav",
+      "vol": 0
+    },
+    {
+      "href": "/projects/jonathanmuller--nomodem",
+      "cluster": "GSC: /projects/jonathanmuller--nomodem",
+      "topKw": "nomodem",
+      "vol": 0
+    },
+    {
+      "href": "/projects/justcallmekoko--esp32marauder",
+      "cluster": "GSC: /projects/justcallmekoko--esp32marauder",
+      "topKw": "esp32 marauder by justcallmekoko",
+      "vol": 0
+    },
+    {
+      "href": "/projects/karawin--ka-radio32",
+      "cluster": "GSC: /projects/karawin--ka-radio32",
+      "topKw": "karadio32",
+      "vol": 0
+    },
+    {
+      "href": "/projects/letscontrolit--espeasy",
+      "cluster": "GSC: /projects/letscontrolit--espeasy",
+      "topKw": "espeasy download",
+      "vol": 0
+    },
+    {
+      "href": "/projects/m5stack--m5unified",
+      "cluster": "GSC: /projects/m5stack--m5unified",
+      "topKw": "m5 unified",
+      "vol": 0
+    },
+    {
+      "href": "/projects/magnusthome--rejsacan-esp32",
+      "cluster": "GSC: /projects/magnusthome--rejsacan-esp32",
+      "topKw": "rejsacan esp32",
+      "vol": 0
+    },
+    {
+      "href": "/projects/mainsail-crew--mainsail",
+      "cluster": "GSC: /projects/mainsail-crew--mainsail",
+      "topKw": "what is mainsail",
+      "vol": 0
+    },
+    {
+      "href": "/projects/martin-ger--esp32_nat_router",
+      "cluster": "GSC: /projects/martin-ger--esp32_nat_router",
+      "topKw": "esp32 nat router",
+      "vol": 0
+    },
+    {
+      "href": "/projects/maxgramser--homeassistant_espscreen",
+      "cluster": "GSC: /projects/maxgramser--homeassistant_espscreen",
+      "topKw": "homeassistant_espscreen",
+      "vol": 0
+    },
+    {
+      "href": "/projects/meatpihq--wican-fw",
+      "cluster": "GSC: /projects/meatpihq--wican-fw",
+      "topKw": "meatpi wican",
+      "vol": 0
+    },
+    {
+      "href": "/projects/mrwheel--yapp_box",
+      "cluster": "GSC: /projects/mrwheel--yapp_box",
+      "topKw": "yapp_box",
+      "vol": 0
+    },
+    {
+      "href": "/projects/n0xa--m5stick-nemo",
+      "cluster": "GSC: /projects/n0xa--m5stick-nemo",
+      "topKw": "m5stick nemo",
+      "vol": 0
+    },
+    {
+      "href": "/projects/openai--openai-live-esp32",
+      "cluster": "GSC: /projects/openai--openai-live-esp32",
+      "topKw": "openai-live-esp32",
+      "vol": 0
+    },
+    {
+      "href": "/projects/openevse--openevse_esp32_firmware",
+      "cluster": "GSC: /projects/openevse--openevse_esp32_firmware",
+      "topKw": "openevse firmware",
+      "vol": 0
+    },
+    {
+      "href": "/projects/opengrid-3d--opengrid-docs",
+      "cluster": "GSC: /projects/opengrid-3d--opengrid-docs",
+      "topKw": "opengrid",
+      "vol": 0
+    },
+    {
+      "href": "/projects/pschatzmann--arduino-audio-tools",
+      "cluster": "GSC: /projects/pschatzmann--arduino-audio-tools",
+      "topKw": "arduino audio tools",
+      "vol": 0
+    },
+    {
+      "href": "/projects/raspberrypi--pico-examples",
+      "cluster": "GSC: /projects/raspberrypi--pico-examples",
+      "topKw": "pico-examples",
+      "vol": 0
+    },
+    {
+      "href": "/projects/raspberrypi--pico-sdk",
+      "cluster": "GSC: /projects/raspberrypi--pico-sdk",
+      "topKw": "pico sdk",
+      "vol": 0
+    },
+    {
+      "href": "/projects/raspberrypi--rpicam-apps",
+      "cluster": "GSC: /projects/raspberrypi--rpicam-apps",
+      "topKw": "rpicam-apps camera software official website",
+      "vol": 0
+    },
+    {
+      "href": "/projects/rat-os--ratos-configuration",
+      "cluster": "GSC: /projects/rat-os--ratos-configuration",
+      "topKw": "ratos.local",
+      "vol": 0
+    },
+    {
+      "href": "/projects/retro-esp32--retroesp32",
+      "cluster": "GSC: /projects/retro-esp32--retroesp32",
+      "topKw": "retroesp32",
+      "vol": 0
+    },
+    {
+      "href": "/projects/risinek--esp32-wifi-penetration-tool",
+      "cluster": "GSC: /projects/risinek--esp32-wifi-penetration-tool",
+      "topKw": "risinek",
+      "vol": 0
+    },
+    {
+      "href": "/projects/schreibfaul1--esp32-miniwebradio",
+      "cluster": "GSC: /projects/schreibfaul1--esp32-miniwebradio",
+      "topKw": "miniwebradio",
+      "vol": 0
+    },
+    {
+      "href": "/projects/sle118--squeezelite-esp32",
+      "cluster": "GSC: /projects/sle118--squeezelite-esp32",
+      "topKw": "squeezelite",
+      "vol": 0
+    },
+    {
+      "href": "/projects/smartevse--smartevse-3",
+      "cluster": "GSC: /projects/smartevse--smartevse-3",
+      "topKw": "smartevse",
+      "vol": 0
+    },
+    {
+      "href": "/projects/stevee87--arduino-esp32-radarproject",
+      "cluster": "GSC: /projects/stevee87--arduino-esp32-radarproject",
+      "topKw": "stevee87",
+      "vol": 0
+    },
+    {
+      "href": "/projects/stevenmhernandez--esp32-csi-tool",
+      "cluster": "GSC: /projects/stevenmhernandez--esp32-csi-tool",
+      "topKw": "esp32 csi",
+      "vol": 0
+    },
+    {
+      "href": "/projects/tinygs--tinygs",
+      "cluster": "GSC: /projects/tinygs--tinygs",
+      "topKw": "tinygs",
+      "vol": 0
+    },
+    {
+      "href": "/projects/wangzongming--esp-ai",
+      "cluster": "GSC: /projects/wangzongming--esp-ai",
+      "topKw": "esp ai",
+      "vol": 0
+    },
+    {
+      "href": "/projects/waveshareteam--esp32-s3-touch-lcd-1.28",
+      "cluster": "GSC: /projects/waveshareteam--esp32-s3-touch-lcd-1.28",
+      "topKw": "esp32-s3-touch-lcd-1.28",
+      "vol": 0
+    },
+    {
+      "href": "/projects/waveshareteam--wm8960-audio-hat",
+      "cluster": "GSC: /projects/waveshareteam--wm8960-audio-hat",
+      "topKw": "wm8960 audio hat",
+      "vol": 0
+    },
+    {
+      "href": "/projects/witnessmenow--esp32-cheap-yellow-display",
+      "cluster": "GSC: /projects/witnessmenow--esp32-cheap-yellow-display",
+      "topKw": "witnessmenow/esp32-cheap-yellow-display",
+      "vol": 0
+    },
+    {
+      "href": "/projects/xinyuan-lilygo--t-dongle-s3",
+      "cluster": "GSC: /projects/xinyuan-lilygo--t-dongle-s3",
+      "topKw": "lilygo t-dongle s3 projects",
+      "vol": 0
+    },
+    {
+      "href": "/projects/xinyuan-lilygo--t-embed",
+      "cluster": "GSC: /projects/xinyuan-lilygo--t-embed",
+      "topKw": "t embed",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit_ads1x15",
+      "cluster": "GSC: /software/adafruit--adafruit_ads1x15",
+      "topKw": "adafruit_ads1x15",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit_bmp280_library",
+      "cluster": "GSC: /software/adafruit--adafruit_bmp280_library",
+      "topKw": "bmp280 arduino library",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit_busio",
+      "cluster": "GSC: /software/adafruit--adafruit_busio",
+      "topKw": "adafruit busio",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit_ili9341",
+      "cluster": "GSC: /software/adafruit--adafruit_ili9341",
+      "topKw": "adafruit ili9341 library",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit_lis3dh",
+      "cluster": "GSC: /software/adafruit--adafruit_lis3dh",
+      "topKw": "adafruit lis3dh",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit_mpu6050",
+      "cluster": "GSC: /software/adafruit--adafruit_mpu6050",
+      "topKw": "adafruit mpu6050 library",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit_ssd1306",
+      "cluster": "GSC: /software/adafruit--adafruit_ssd1306",
+      "topKw": "adafruit ssd1306 library",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--dht-sensor-library",
+      "cluster": "GSC: /software/adafruit--dht-sensor-library",
+      "topKw": "adafruit dht sensor library",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--rtclib",
+      "cluster": "GSC: /software/adafruit--rtclib",
+      "topKw": "rtclib",
+      "vol": 0
+    },
+    {
+      "href": "/software/darkflippers--unleashed-firmware",
+      "cluster": "GSC: /software/darkflippers--unleashed-firmware",
+      "topKw": "dark flipper",
+      "vol": 0
+    },
+    {
+      "href": "/software/embassy-rs--embassy",
+      "cluster": "GSC: /software/embassy-rs--embassy",
+      "topKw": "embassy rs",
+      "vol": 0
+    },
+    {
+      "href": "/software/esp-rs--esp-idf",
+      "cluster": "GSC: /software/esp-rs--esp-idf",
+      "topKw": "esp-rs",
+      "vol": 0
+    },
+    {
+      "href": "/software/esp-rs--espflash",
+      "cluster": "GSC: /software/esp-rs--espflash",
+      "topKw": "espflash",
+      "vol": 0
+    },
+    {
+      "href": "/software/esp32async--asynctcp",
+      "cluster": "GSC: /software/esp32async--asynctcp",
+      "topKw": "esp32async/asynctcp",
+      "vol": 0
+    },
+    {
+      "href": "/software/esphub",
+      "cluster": "GSC: /software/esphub",
+      "topKw": "esphub",
+      "vol": 0
+    },
+    {
+      "href": "/software/espressif--arduino-esp32",
+      "cluster": "GSC: /software/espressif--arduino-esp32",
+      "topKw": "espressif esp32 arduino",
+      "vol": 0
+    },
+    {
+      "href": "/software/espressif--esptool",
+      "cluster": "GSC: /software/espressif--esptool",
+      "topKw": "https://espressif.github.io/esptool-js/",
+      "vol": 0
+    },
+    {
+      "href": "/software/fabplane--fabdesk",
+      "cluster": "GSC: /software/fabplane--fabdesk",
+      "topKw": "fabdesk",
+      "vol": 0
+    },
+    {
+      "href": "/software/gerbv",
+      "cluster": "GSC: /software/gerbv",
+      "topKw": "gerbv",
+      "vol": 0
+    },
+    {
+      "href": "/software/grblhal--core",
+      "cluster": "GSC: /software/grblhal--core",
+      "topKw": "grblhal",
+      "vol": 0
+    },
+    {
+      "href": "/software/hathach--tinyusb",
+      "cluster": "GSC: /software/hathach--tinyusb",
+      "topKw": "tinyusb",
+      "vol": 0
+    },
+    {
+      "href": "/software/kidiff",
+      "cluster": "GSC: /software/kidiff",
+      "topKw": "kidiff",
+      "vol": 0
+    },
+    {
+      "href": "/software/lvgl--lvgl",
+      "cluster": "GSC: /software/lvgl--lvgl",
+      "topKw": "lvgl",
+      "vol": 0
+    },
+    {
+      "href": "/software/makersuite-3d",
+      "cluster": "GSC: /software/makersuite-3d",
+      "topKw": "makersuite 3d",
+      "vol": 0
+    },
+    {
+      "href": "/software/nelsenew--rost2",
+      "cluster": "GSC: /software/nelsenew--rost2",
+      "topKw": "rost2",
+      "vol": 0
+    },
+    {
+      "href": "/software/next-flip--momentum-firmware",
+      "cluster": "GSC: /software/next-flip--momentum-firmware",
+      "topKw": "momentum firmware",
+      "vol": 0
+    },
+    {
+      "href": "/software/olikraus--u8g2",
+      "cluster": "GSC: /software/olikraus--u8g2",
+      "topKw": "u8g2",
+      "vol": 0
+    },
+    {
+      "href": "/software/openboardview",
+      "cluster": "GSC: /software/openboardview",
+      "topKw": "board viewer",
+      "vol": 0
+    },
+    {
+      "href": "/software/paulstoffregen--onewire",
+      "cluster": "GSC: /software/paulstoffregen--onewire",
+      "topKw": "paulstoffregen/onewire",
+      "vol": 0
+    },
+    {
+      "href": "/software/platformio--platformio-core",
+      "cluster": "GSC: /software/platformio--platformio-core",
+      "topKw": "platformio core",
+      "vol": 0
+    },
+    {
+      "href": "/software/pyocd--pyocd",
+      "cluster": "GSC: /software/pyocd--pyocd",
+      "topKw": "pyocd download",
+      "vol": 0
+    },
+    {
+      "href": "/software/qcamber",
+      "cluster": "GSC: /software/qcamber",
+      "topKw": "qcamber",
+      "vol": 0
+    },
+    {
+      "href": "/software/raspberrypi--debugprobe",
+      "cluster": "GSC: /software/raspberrypi--debugprobe",
+      "topKw": "raspberry pi debug probe firmware",
+      "vol": 0
+    },
+    {
+      "href": "/software/renode--renode",
+      "cluster": "GSC: /software/renode--renode",
+      "topKw": "renode simulator",
+      "vol": 0
+    },
+    {
+      "href": "/software/rp-rs--rp-hal",
+      "cluster": "GSC: /software/rp-rs--rp-hal",
+      "topKw": "rp-hal",
+      "vol": 0
+    },
+    {
+      "href": "/software/trace-boardviewer",
+      "cluster": "GSC: /software/trace-boardviewer",
+      "topKw": "trace boardviewer",
+      "vol": 0
+    },
+    {
+      "href": "/software/viewmate",
+      "cluster": "GSC: /software/viewmate",
+      "topKw": "viewmate",
+      "vol": 0
+    }
+  ],
+  "/blog/text-to-cad": [
+    {
+      "href": "/fab-mcps",
+      "cluster": "Fab MCPs",
+      "topKw": "blender mcp",
+      "vol": 9390
+    },
+    {
+      "href": "/guides/build123d",
+      "cluster": "build123d",
+      "topKw": "build123d",
+      "vol": 3250
+    },
+    {
+      "href": "/blog/kicad-tutorial",
+      "cluster": "KiCad tutorial",
+      "topKw": "kicad tutorial",
+      "vol": 2000
+    },
+    {
+      "href": "/blog/kicad-mcp",
+      "cluster": "KiCad MCP",
+      "topKw": "kicad mcp",
+      "vol": 1380
+    },
+    {
+      "href": "/compare/kicad-vs-altium-monkey",
+      "cluster": "KiCad vs Altium",
+      "topKw": "kicad vs altium",
+      "vol": 1180
+    },
+    {
+      "href": "/authors/belfryscad",
+      "cluster": "GSC: /authors/belfryscad",
+      "topKw": "belfryscad",
+      "vol": 0
+    },
+    {
+      "href": "/blog/ai-cad-benchmarks-beyond-single-parts",
+      "cluster": "Editorial: ai cad benchmarks",
+      "topKw": "ai cad benchmarks",
+      "vol": 0
+    },
+    {
+      "href": "/compare/zoo-kittycad-vs-build123d",
+      "cluster": "Hub: /compare/zoo-kittycad-vs-build123d",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/guides/code-first-eda",
+      "cluster": "GSC: /guides/code-first-eda",
+      "topKw": "tscircuit vs kicad",
+      "vol": 0
+    },
+    {
+      "href": "/projects/atopile--atopile",
+      "cluster": "GSC: /projects/atopile--atopile",
+      "topKw": "atopile kicad",
+      "vol": 0
+    },
+    {
+      "href": "/research/flexcad",
+      "cluster": "GSC: /research/flexcad",
+      "topKw": "flexcad",
+      "vol": 0
+    },
+    {
+      "href": "/research/physcad",
+      "cluster": "GSC: /research/physcad",
+      "topKw": "physcad",
+      "vol": 0
+    },
+    {
+      "href": "/research/text2cad",
+      "cluster": "GSC: /research/text2cad",
+      "topKw": "text2cad",
+      "vol": 0
+    },
+    {
+      "href": "/research/zero-to-cad",
+      "cluster": "GSC: /research/zero-to-cad",
+      "topKw": "zero to cad",
+      "vol": 0
+    },
+    {
+      "href": "/software/ecad-forge",
+      "cluster": "GSC: /software/ecad-forge",
+      "topKw": "ec ad forge",
+      "vol": 0
+    }
+  ],
+  "/guides/electronics-fundamentals-and-calculators": [
+    {
+      "href": "/tools/mm-to-mil-converter",
+      "cluster": "mm to mil converter",
+      "topKw": "mils to mm",
+      "vol": 25800
+    },
+    {
+      "href": "/charts/pcb-trace-width-current-chart",
+      "cluster": "PCB trace width",
+      "topKw": "pcb trace width calculator",
+      "vol": 3000
+    },
+    {
+      "href": "/tools/battery-life-calculator",
+      "cluster": "Battery life calculator",
+      "topKw": "battery life calculator",
+      "vol": 1900
+    },
+    {
+      "href": "/tools/led-resistor-calculator",
+      "cluster": "LED resistor calculator",
+      "topKw": "led resistor calculator",
+      "vol": 1900
+    },
+    {
+      "href": "/charts",
+      "cluster": "Hub: /charts",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/glossary",
+      "cluster": "Hub: /glossary",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/pinouts",
+      "cluster": "Hub: /pinouts",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/software/easykiconverter",
+      "cluster": "GSC: /software/easykiconverter",
+      "topKw": "easykiconverter",
+      "vol": 0
+    },
+    {
+      "href": "/tools",
+      "cluster": "Hub: /tools",
+      "topKw": "",
+      "vol": 0
+    }
+  ],
+  "/guides/open-source-wearable-hardware": [
+    {
+      "href": "/collections/ai-smart-glasses",
+      "cluster": "Hub: /collections/ai-smart-glasses",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/open-wearables",
+      "cluster": "Hub: /collections/open-wearables",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/projects/sqfmi--watchy",
+      "cluster": "GSC: /projects/sqfmi--watchy",
+      "topKw": "watchy github",
+      "vol": 0
+    },
+    {
+      "href": "/projects/szybet--inkwatchy",
+      "cluster": "GSC: /projects/szybet--inkwatchy",
+      "topKw": "inkwatchy",
+      "vol": 0
+    },
+    {
+      "href": "/software/rhasspy--wyoming-satellite",
+      "cluster": "GSC: /software/rhasspy--wyoming-satellite",
+      "topKw": "wyoming-satellite",
+      "vol": 0
+    }
+  ],
+  "/guides/physical-ai-and-open-robotics": [
+    {
+      "href": "/blog/3d-printed-enclosure",
+      "cluster": "3D printed electronics enclosure (retargeted)",
+      "topKw": "3d printed enclosure",
+      "vol": 10470
+    },
+    {
+      "href": "/collections/ai-drones-rovers",
+      "cluster": "Hub: /collections/ai-drones-rovers",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/edge-ai-vision",
+      "cluster": "Hub: /collections/edge-ai-vision",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/local-ai-devices",
+      "cluster": "Hub: /collections/local-ai-devices",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/microduck",
+      "cluster": "Hub: /collections/microduck",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/stackchan",
+      "cluster": "GSC: /collections/stackchan",
+      "topKw": "stackchan-idf",
+      "vol": 0
+    },
+    {
+      "href": "/collections/tinyml-sensors",
+      "cluster": "Hub: /collections/tinyml-sensors",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/lessons/microduck",
+      "cluster": "Hub: /lessons/microduck",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/lessons/stackchan",
+      "cluster": "Hub: /lessons/stackchan",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/microduck",
+      "cluster": "Hub: /microduck",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/physical-ai",
+      "cluster": "Hub: /physical-ai",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/physical-ai/act",
+      "cluster": "GSC: /physical-ai/act",
+      "topKw": "action chunking with transformers",
+      "vol": 0
+    },
+    {
+      "href": "/physical-ai/cleanrl",
+      "cluster": "GSC: /physical-ai/cleanrl",
+      "topKw": "cleanrl",
+      "vol": 0
+    },
+    {
+      "href": "/physical-ai/gz-sim",
+      "cluster": "GSC: /physical-ai/gz-sim",
+      "topKw": "gazebo simulator",
+      "vol": 0
+    },
+    {
+      "href": "/physical-ai/kbot",
+      "cluster": "GSC: /physical-ai/kbot",
+      "topKw": "kbot",
+      "vol": 0
+    },
+    {
+      "href": "/physical-ai/libero",
+      "cluster": "GSC: /physical-ai/libero",
+      "topKw": "libero ai",
+      "vol": 0
+    },
+    {
+      "href": "/projects/fanhao375--microduck-replica",
+      "cluster": "GSC: /projects/fanhao375--microduck-replica",
+      "topKw": "fanhao375",
+      "vol": 0
+    },
+    {
+      "href": "/projects/m5stack--stackchan",
+      "cluster": "GSC: /projects/m5stack--stackchan",
+      "topKw": "stackchan projects",
+      "vol": 0
+    },
+    {
+      "href": "/projects/peng-zhihui--dummy-robot",
+      "cluster": "GSC: /projects/peng-zhihui--dummy-robot",
+      "topKw": "dummy robot",
+      "vol": 0
+    },
+    {
+      "href": "/projects/petoicamp--opencatesp32-quadruped-robot",
+      "cluster": "GSC: /projects/petoicamp--opencatesp32-quadruped-robot",
+      "topKw": "open source quadruped robot",
+      "vol": 0
+    },
+    {
+      "href": "/software/adafruit--adafruit-pwm-servo-driver-library",
+      "cluster": "GSC: /software/adafruit--adafruit-pwm-servo-driver-library",
+      "topKw": "adafruit_pwmservodriver",
+      "vol": 0
+    }
+  ],
+  "/guides/prompt-to-hardware-prototype": [
+    {
+      "href": "/esp32-projects",
+      "cluster": "ESP32 projects (catalog)",
+      "topKw": "esp32 projects",
+      "vol": 5890
+    },
+    {
+      "href": "/badges",
+      "cluster": "Badges",
+      "topKw": "shipatoms badge",
+      "vol": 0
+    },
+    {
+      "href": "/blog",
+      "cluster": "Hub: /blog",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/blog/agent-native-hardware",
+      "cluster": "Editorial: agent native hardware",
+      "topKw": "agent native hardware",
+      "vol": 0
+    },
+    {
+      "href": "/blog/ai-agents-for-hardware-design",
+      "cluster": "Editorial: ai agents for hardware design",
+      "topKw": "ai agents for hardware design",
+      "vol": 0
+    },
+    {
+      "href": "/blog/ai-hardware-startup-after-cheap-design",
+      "cluster": "Editorial: ai hardware startup",
+      "topKw": "ai hardware startup",
+      "vol": 0
+    },
+    {
+      "href": "/catalog",
+      "cluster": "Hub: /catalog",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/ai-hardware-design",
+      "cluster": "Hub: /collections/ai-hardware-design",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/collections/ai-lab-instruments",
+      "cluster": "Hub: /collections/ai-lab-instruments",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/glossary/bits-to-atoms",
+      "cluster": "Hub: /glossary/bits-to-atoms",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/mcp",
+      "cluster": "Hub: /mcp",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/news",
+      "cluster": "AI hardware news",
+      "topKw": "ai hardware news",
+      "vol": 0
+    },
+    {
+      "href": "/news/2026-12",
+      "cluster": "Hub: /news/2026-12",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/newsletter",
+      "cluster": "Field Notes newsletter",
+      "topKw": "hardware newsletter",
+      "vol": 0
+    },
+    {
+      "href": "/picks",
+      "cluster": "Monthly hardware picks",
+      "topKw": "hardware projects to build this month",
+      "vol": 0
+    },
+    {
+      "href": "/platforms",
+      "cluster": "Platform: waveshare esp32 projects",
+      "topKw": "waveshare esp32 projects",
+      "vol": 0
+    },
+    {
+      "href": "/products",
+      "cluster": "Hardware catalog",
+      "topKw": "esp32 development boards comparison",
+      "vol": 0
+    },
+    {
+      "href": "/software",
+      "cluster": "Software catalog",
+      "topKw": "esp32 firmware repositories",
+      "vol": 0
+    },
+    {
+      "href": "/top",
+      "cluster": "Hub: /top",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/top/2026-12-28",
+      "cluster": "Hub: /top/2026-12-28",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/trends",
+      "cluster": "Hub: /trends",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/trends/daily",
+      "cluster": "Hub: /trends/daily",
+      "topKw": "",
+      "vol": 0
+    }
+  ],
+  "/guides/prototype-to-manufacturing": [
+    {
+      "href": "/glossary/gerbers",
+      "cluster": "Gerber files",
+      "topKw": "gerber file",
+      "vol": 3600
+    },
+    {
+      "href": "/guides/electronics-bom-and-component-sourcing",
+      "cluster": "Electronics BOM and sourcing",
+      "topKw": "jlcpcb parts library",
+      "vol": 2150
+    },
+    {
+      "href": "/charts/pcb-fab-capabilities-matrix",
+      "cluster": "JLCPCB brand",
+      "topKw": "jlcpcb capabilities",
+      "vol": 960
+    },
+    {
+      "href": "/guides/evt-dvt-pvt",
+      "cluster": "Hardware validation stages",
+      "topKw": "evt dvt pvt",
+      "vol": 880
+    },
+    {
+      "href": "/compare/jlcpcb-vs-pcbway",
+      "cluster": "JLCPCB vs PCBWay",
+      "topKw": "pcbway vs jlcpcb",
+      "vol": 710
+    },
+    {
+      "href": "/blog/how-to-order-pcb-from-jlcpcb",
+      "cluster": "JLCPCB ordering",
+      "topKw": "jlcpcb order",
+      "vol": 260
+    },
+    {
+      "href": "/glossary/cpl-pick-and-place",
+      "cluster": "CPL / pick and place",
+      "topKw": "cpl file",
+      "vol": 240
+    },
+    {
+      "href": "/blog/what-is-vibe-manufacturing",
+      "cluster": "Vibe manufacturing (definition)",
+      "topKw": "vibe manufacturing",
+      "vol": 170
+    },
+    {
+      "href": "/blog/automated-dfm-checks",
+      "cluster": "Editorial: automated dfm checks",
+      "topKw": "pcb design for manufacturing",
+      "vol": 130
+    },
+    {
+      "href": "/glossary/dfm-dfa",
+      "cluster": "GSC: /glossary/dfm-dfa",
+      "topKw": "dfa dfm",
+      "vol": 0
+    },
+    {
+      "href": "/glossary/fab-mcp",
+      "cluster": "GSC: /glossary/fab-mcp",
+      "topKw": "fab mcp",
+      "vol": 0
+    },
+    {
+      "href": "/glossary/mpn",
+      "cluster": "Hub: /glossary/mpn",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/guides/fab-mcps-and-apis",
+      "cluster": "Hub: /guides/fab-mcps-and-apis",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/software/freedfm",
+      "cluster": "GSC: /software/freedfm",
+      "topKw": "freedfm",
+      "vol": 0
+    },
+    {
+      "href": "/software/gerber2pdf",
+      "cluster": "GSC: /software/gerber2pdf",
+      "topKw": "gerber2pdf",
+      "vol": 0
+    },
+    {
+      "href": "/software/gerberlogix",
+      "cluster": "GSC: /software/gerberlogix",
+      "topKw": "gerberlogix",
+      "vol": 0
+    },
+    {
+      "href": "/software/gerbertools-panelizer",
+      "cluster": "GSC: /software/gerbertools-panelizer",
+      "topKw": "gerberpanelizer",
+      "vol": 0
+    },
+    {
+      "href": "/software/jlcdfm",
+      "cluster": "GSC: /software/jlcdfm",
+      "topKw": "jlcdfm",
+      "vol": 0
+    },
+    {
+      "href": "/software/pcbatlas",
+      "cluster": "GSC: /software/pcbatlas",
+      "topKw": "pcbatlas",
+      "vol": 0
+    },
+    {
+      "href": "/software/visualgerber",
+      "cluster": "GSC: /software/visualgerber",
+      "topKw": "visualgerber",
+      "vol": 0
+    },
+    {
+      "href": "/tools/fab-estimator",
+      "cluster": "Hub: /tools/fab-estimator",
+      "topKw": "",
+      "vol": 0
+    },
+    {
+      "href": "/vibe-manufacturing",
+      "cluster": "Hub: /vibe-manufacturing",
+      "topKw": "",
+      "vol": 0
+    }
+  ]
+}

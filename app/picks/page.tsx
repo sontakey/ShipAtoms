@@ -1,10 +1,20 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { base, pageInfo } from "@/lib";
 import { CollectionPage } from "@/components/Content";
 import { SectionNav } from "@/components/PageKit";
 import { Schema } from "@/components/Schema";
 import { Picks, picks } from "./Picks";
 export const metadata = pageInfo("/picks");
-export default function Page() {
+export default function PageWithGuide() {
+  return (
+    <>
+      <Page />
+      <PillarBacklink path="/picks" />
+    </>
+  );
+}
+
+function Page() {
   return (
     <CollectionPage path="/picks">
       <Schema

@@ -1,10 +1,20 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { ActionLink } from "@/components/ShellKit";
 import products from "@/data/products.json";
 import { Hub } from "@/components/Hub";
 import Agents from "./Agents";
 import { pageInfo } from "@/lib";
 export const metadata = pageInfo("/mcp");
-export default function Page() {
+export default function PageWithGuide() {
+  return (
+    <>
+      <Page />
+      <PillarBacklink path="/mcp" />
+    </>
+  );
+}
+
+function Page() {
   return (
     <Hub path="/mcp">
       <ActionLink primary style={{ marginBlock: 20 }} href="/pcb-tools">

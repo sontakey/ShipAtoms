@@ -483,17 +483,28 @@ if (process.argv.includes("--pillars")) {
     tsImport("../lib/pillars/index.ts", import.meta.url),
   );
   const mainHtml = (path) => read(path + ".html").split("<main")[1].split("</main>")[0].replace(/<script[\s\S]*?<\/script>/g, "");
+  const clusters = JSON.parse(readFileSync("data/pillar-clusters.json", "utf8"));
+  assert.equal(pillars.length, 11);
+  assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
+  assert.equal(new Set(pillars.flatMap(p => p.paths)).size, 311);
   for (const pillar of pillars) {
+    assert.deepEqual(pillar.paths, clusters[pillar.href].map(row => row.href));
     const html = mainHtml(pillar.href);
     assert.ok(paths.includes(pillar.href) && read("llms.txt.body").includes(origin + pillar.href));
-    assert.doesNotMatch(html.replace(/<[^>]+>/g, " "), /\b(ppg|photoplethysm\w*|hrv|spo2|pulse oxim\w*|sleep stag\w*|blood pressure|afib|heart rate|bvp)\b/i);
+    const visible = html.replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(visible, /[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u20E3]/u, pillar.href);
+    assert.equal(html.match(/id="key-facts"/g)?.length, 1, pillar.href);
+    assert.ok(html.includes('id="build-diagram"'), pillar.href);
+    assert.doesNotMatch(visible, /\b(ppg|photoplethysm\w*|hrv|spo2|pulse oxim\w*|sleep stag\w*|blood pressure|afib|heart rate|bvp|physiology|clinical algorithms?|apple watch|oura|whoop|garmin|fitbit)\b/i, pillar.href);
     for (const other of pillars) {
       if (other !== pillar) assert.ok(html.split('id="other-guides"')[1].split('</section>')[0].includes('href="' + other.href + '"'), pillar.href + " missing " + other.href);
     }
     for (const child of pillar.paths) {
       assert.ok(html.split('id="workbench"')[1].split('</section>')[0].includes('href="' + child + '"'), pillar.href + " missing " + child);
       const cluster = mainHtml(child);
-      assert.ok(cluster.includes('data-parent-guide="' + pillar.slug + '"') && cluster.includes('href="' + pillar.href + '"'), child + " missing " + pillar.href);
+      assert.equal(cluster.match(/data-parent-guide=/g)?.length, 1, child);
+      const banner = cluster.split('data-parent-guide="' + pillar.slug + '"')[1]?.split("</aside>")[0];
+      assert.ok(banner?.includes('href="' + pillar.href + '"'), child + " missing " + pillar.href);
     }
   }
   console.log("Verified reciprocal guide links across", pillars.flatMap(p => p.paths).length, "cluster pages");

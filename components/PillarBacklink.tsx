@@ -5,9 +5,9 @@ export function PillarBacklink({ path }: { path: string }) {
   return parent ? (
     <aside className="wrap" data-parent-guide={parent.slug}>
       <a className={styles.parent} href={parent.href}>
-        <small>Build guide</small>
+        <small>Explore the full guide</small>
         <strong>{parent.label}</strong>
-        <span>{parent.takeaway}</span>
+        <span>{parent.summary}</span>
       </a>
     </aside>
   ) : null;

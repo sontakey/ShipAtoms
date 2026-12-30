@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { Breadcrumb, PageHero } from "@/components/PageKit";
 import {
   CardGrid,
@@ -11,7 +12,16 @@ import { projects } from "@/lib/catalog";
 import { Schema } from "@/components/Schema";
 export const metadata = pageInfo("/data");
 const license = "https://creativecommons.org/licenses/by/4.0/";
-export default function Data() {
+export default function DataWithGuide() {
+  return (
+    <>
+      <Data />
+      <PillarBacklink path="/data" />
+    </>
+  );
+}
+
+function Data() {
   return (
     <div className="study study-page">
       <Schema

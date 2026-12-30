@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { Schema } from "@/components/Schema";
 import { Breadcrumb } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
@@ -8,7 +9,16 @@ import { Cover } from "./Preview";
 import { Arrow } from "@/components/Arrow";
 export const metadata = pageInfo("/newsletter");
 
-export default function Page() {
+export default function PageWithGuide() {
+  return (
+    <>
+      <Page />
+      <PillarBacklink path="/newsletter" />
+    </>
+  );
+}
+
+function Page() {
   const [latest] = issues;
   return (
     <section className="wrap notes nl-home">

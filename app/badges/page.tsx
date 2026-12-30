@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { Copy } from "@/components/Copy";
 import { Breadcrumb, SectionNav } from "@/components/PageKit";
 import "@/components/growth.css";
@@ -7,7 +8,16 @@ import { base, pageInfo } from "@/lib";
 import { Schema } from "@/components/Schema";
 import { Featured } from "@/components/Featured";
 export const metadata = pageInfo("/badges");
-export default function Badges() {
+export default function BadgesWithGuide() {
+  return (
+    <>
+      <Badges />
+      <PillarBacklink path="/badges" />
+    </>
+  );
+}
+
+function Badges() {
   return (
     <div className="study study-page illustrated">
       <Schema

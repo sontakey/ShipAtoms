@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { Breadcrumb, SectionNav, PageHero, LinkSection } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
 import { posts } from "@/lib/blog";
@@ -13,7 +14,16 @@ export const metadata = {
     types: { "application/rss+xml": "/blog/rss.xml" },
   },
 };
-export default function Blog() {
+export default function BlogWithGuide() {
+  return (
+    <>
+      <Blog />
+      <PillarBacklink path="/blog" />
+    </>
+  );
+}
+
+function Blog() {
   return (
     <>
       <Schema

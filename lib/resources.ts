@@ -760,7 +760,7 @@ guide(
       "Trace the supply from the connector to each load. Check every polarized footprint. For a standard two-layer JLCPCB board with 1 oz copper, set trace and gap minima to at least 0.10 mm. Run DRC and review every exception.",
     ],
     ["Choose PCB design software by the file you need", "For code-first EDA, compare [atopile vs tscircuit](/compare/atopile-vs-tscircuit) by building the same two-pin connector. Change its part number and inspect the diff. For a graphical review, follow the [KiCad tutorial](/blog/kicad-tutorial) and cross-probe the connector from schematic to footprint."],
-    ["Size the return path too", "Use the [PCB trace width calculator](/tools/pcb-trace-width-calculator) with copper weight and allowable temperature rise. Inspect neck-downs at pads and vias. Open the plots in a [Gerber viewer](/pcb-tools) and compare the outline with the [enclosure model](/guides/ai-cad-and-3d-printing)."],
+    ["Size the return path too", "Use the [PCB trace width calculator](/tools/pcb-trace-width-calculator) with copper weight and allowable temperature rise. Inspect neck-downs at pads and vias. Open the plots in a [Gerber viewer](/pcb-tools) and compare the outline with the [enclosure model](/blog/text-to-cad)."],
     ["Where does this fit in a build?", "Follow the [hardware prototype playbook](/guides/prompt-to-hardware-prototype) to check the enclosure and stock before layout. Run the [pre-fab checklist](/blog/automated-dfm-checks) on the exported files."],
   ],
   [

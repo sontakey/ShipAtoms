@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { CollectionHighlights } from "@/components/CollectionHighlights";
 import artwork from "./collection-art.module.css";
 import { collectionArt } from "./art";
@@ -23,7 +24,16 @@ const covers: Record<string, string> = {
   "ai-hardware-design": "/card-media/mesh2cad-demo.webp",
 };
 export const metadata = pageInfo("/collections");
-export default function Collections() {
+export default function CollectionsWithGuide() {
+  return (
+    <>
+      <Collections />
+      <PillarBacklink path="/collections" />
+    </>
+  );
+}
+
+function Collections() {
   return (
     <>
       <Schema path={"/collections"} />

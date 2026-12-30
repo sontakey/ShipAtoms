@@ -1,10 +1,20 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { Breadcrumb, PageHero } from "@/components/PageKit";
 import { ResearchIndex } from "@/components/ResearchIndex";
 import records from "@/data/research.json";
 import { base, pageInfo } from "@/lib";
 import { Schema } from "@/components/Schema";
 export const metadata = pageInfo("/research");
-export default function Research() {
+export default function ResearchWithGuide() {
+  return (
+    <>
+      <Research />
+      <PillarBacklink path="/research" />
+    </>
+  );
+}
+
+function Research() {
   return (
     <div className="study study-page">
       <Schema

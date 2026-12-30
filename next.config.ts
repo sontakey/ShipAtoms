@@ -12,7 +12,11 @@ const config: NextConfig = {
       destination: shareImages["/blueprint"],
       permanent: false,
     };
-    return Object.entries({
+    const movedGuides = [
+      { source: "/guides/ai-cad-and-3d-printing", destination: "/blog/text-to-cad", statusCode: 301 as const },
+      { source: "/guides/esp32-and-embedded-hardware", destination: "/blog/esp32-projects-for-beginners", statusCode: 301 as const },
+    ];
+    return [...movedGuides, ...Object.entries({
       "/discoveries/keven-crick--esp32-space-observatory": "/projects/keven-crick--esp32-space-observatory",
       "/software/raspberrypi--picamera2": "/projects/raspberrypi--picamera2",
       "/software/espressif--esp32-camera": "/projects/espressif--esp32-camera",
@@ -53,7 +57,7 @@ const config: NextConfig = {
       source,
       destination,
       permanent: true,
-    })).concat(legacyPreview);
+    })), legacyPreview];
   },
   outputFileTracingIncludes: {
     "/api/flash-binary": ["./public/flash/firmware/app-pixels/*.bin"],

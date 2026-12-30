@@ -1,5 +1,5 @@
 import { pillars } from "@/lib/pillars";
-import { RelatedPillars, Workflow, PillarExamples } from "./Pillar";
+import { RelatedPillars, PillarHero, PillarDiagram, PillarClusterDirectory } from "./Pillar";
 import Engineering from "./Engineering";
 import LengthConverter from "./LengthConverter";
 import { CodeBlock } from "./CodeBlock";
@@ -220,12 +220,13 @@ export function Article({ r }: { r: Resource }) {
     ...(calculator?[["convert","Calculator"]]:[]),
     ...(converter?[["convert","Converter"]]:[]),
     ["key-facts", "Key facts"],
+    ...(pillar ? [["build-diagram", "How it works"]] : []),
     ["reference", compare ? "At a glance" : "Reference table"],
     ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
     ...(r.steps ? [["steps", "Release steps"]] : []),
     ...(r.notes.length ? [["note-1", pillar ? "Build path" : "Notes"]] : []),
     ...(chart ? [["cite", "Citation"]] : []),
-    ...(pillar ? [["catalog","Catalog examples"],["workbench","Tools and reading"]] : []),
+    ...(pillar ? [["workbench","Tools and reading"]] : []),
     ["faq", "Common questions"],
     ["references", "Sources"],
     ...(tool ? [["examples", "Projects"]] : []),
@@ -263,29 +264,36 @@ export function Article({ r }: { r: Resource }) {
       <ReadingLayout items={sections}>
         {converter && <LengthConverter />}
         {calculator && <Engineering id={r.slug} />}
-        <aside className="key" id="key-facts">
-          <small>KEY FACTS</small>
-          {pillar ? <Workflow pillar={pillar}/> : <KeyFacts
-            rows={
-              r.slug.includes("heat-set")
-                ? r.rows.slice(2, 4)
-                : r.rows.slice(0, 2)
-            }
-            headers={
-              r.slug.includes("heat-set")
-                ? ["", "Length", "OD", "Bore"]
-                : r.headers
-            }
-            unit={r.slug.includes("heat-set") ? " mm" : ""}
-          />}
-          <a href="#references">
-            {r.sources[0][0]}
-            {r.sources.length > 1
-              ? " + " + (r.sources.length - 1) + " more"
-              : ""}{" "}
-            ↓
-          </a>
-        </aside>
+        {pillar ? (
+          <>
+            <PillarHero pillar={pillar} />
+            <PillarDiagram pillar={pillar} />
+          </>
+        ) : (
+          <aside className="key" id="key-facts">
+            <small>KEY FACTS</small>
+            <KeyFacts
+              rows={
+                r.slug.includes("heat-set")
+                  ? r.rows.slice(2, 4)
+                  : r.rows.slice(0, 2)
+              }
+              headers={
+                r.slug.includes("heat-set")
+                  ? ["", "Length", "OD", "Bore"]
+                  : r.headers
+              }
+              unit={r.slug.includes("heat-set") ? " mm" : ""}
+            />
+            <a href="#references">
+              {r.sources[0][0]}
+              {r.sources.length > 1
+                ? " + " + (r.sources.length - 1) + " more"
+                : ""}{" "}
+              ↓
+            </a>
+          </aside>
+        )}
         {tool && (
           <>
             {!converter && !calculator && !simulation && <Instruments id={r.slug} />}
@@ -420,7 +428,7 @@ export function Article({ r }: { r: Resource }) {
             <Copy text={cite} label="Copy citation" />
           </section>
         )}
-        {pillar && <PillarExamples pillar={pillar}/>}
+        {pillar && <PillarClusterDirectory pillar={pillar} />}
         <section id="faq">
           <SectionHeading>Frequently asked questions</SectionHeading>
           <Questions expanded items={r.faq} />

@@ -1,3 +1,5 @@
+import { pillars } from "@/lib/pillars";
+import { PillarHero, PillarDiagram, PillarClusterDirectory, RelatedPillars } from "@/components/Pillar";
 import { ReadingLayout, ReadingLinks, CodeBlock } from "@/components/ReadingKit";
 import { Table } from "@/components/Table";
 import { learningLinks } from "@/lib/reading";
@@ -183,11 +185,14 @@ export default async function Page({ params }: Props) {
     })),
   };
   const links = learningLinks(p.href);
+  const pillar = pillars.find(item => item.href === p.href);
   const toc = [
     ["facts", "Key facts"],
+    ...(pillar ? [["build-diagram", "How it works"]] : []),
     ...p.blocks.map(({id,title}) => [id,title]),
     ...(p.entities.length ? [["tools-and-sources","Tools and sources"]] : []),
     ...(links.length ? [["practice","Try it yourself"]] : []),
+    ...(pillar ? [["workbench", "Resources"], ["other-guides", "Related guides"]] : []),
   ];
   return (
     <>
@@ -210,15 +215,17 @@ export default async function Page({ params }: Props) {
               · <a rel="nofollow" href={p.md}>Markdown ↓</a>
             </div>
           </DetailIntro>
-          <Scene variant="frame" eager art={p.art} />
+          <Scene variant="frame" eager art={pillar?.heroArt ?? p.art} />
         </div>
         <ReadingLayout items={toc} journal>
-            <section className="key" id="key-facts">
-              <h2 id="facts">Key facts</h2>
+            {pillar && <PillarHero pillar={pillar} />}
+            <section className="key" id={pillar ? undefined : "key-facts"}>
+              {!pillar && <h2 id="facts">Key facts</h2>}
               {p.facts.map((f) => (
                 <p key={f}>{inline(f)}</p>
               ))}
             </section>
+            {pillar && <PillarDiagram pillar={pillar} />}
             {p.blocks.map(({ title, id, parts }, i) => (
               <section key={id} id={id + "-section"}>
                 <SectionHeading id={id}>{title}</SectionHeading>
@@ -266,6 +273,12 @@ export default async function Page({ params }: Props) {
             >
               {p.label} <Arrow />
             </ActionLink>
+            {pillar && (
+              <>
+                <PillarClusterDirectory pillar={pillar} />
+                <RelatedPillars current={p.href} />
+              </>
+            )}
             <Subscribe
               topic={
                 (

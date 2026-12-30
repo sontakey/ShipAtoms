@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import clusters from "../data/pillar-clusters.json";
+import config from "../next.config";
+import { posts } from "../lib/blog";
+import { projects } from "../lib/catalog";
+import { repositoryPhoto } from "../lib/cardMedia";
 import { pillars } from "../lib/pillars";
 import { resources } from "../lib/resources";
 import { base, index } from "../lib";
@@ -10,48 +15,69 @@ import { GET } from "../app/sitemap/[file]/route";
 const emoji =
   /[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u20E3]/u;
 const overlap =
-  /\b(ppg|photoplethysm\w*|hrv|spo2|pulse oxim\w*|sleep stag\w*|blood pressure|afib|heart rate|bvp|physiology|clinical algorithms?)\b/i;
-test("seven hardware guides have distinct subjects and reciprocal routes", async () => {
-  assert.equal(pillars.length, 7);
-  assert.equal(
-    new Set(pillars.map((p) => p.keyword.trim().toLowerCase())).size,
-    7,
-  );
-  assert.equal(new Set(pillars.map((p) => p.href)).size, 7);
-  const paths = pillars.flatMap((p) => p.paths);
+  /\b(ppg|photoplethysm\w*|hrv|spo2|pulse oxim\w*|sleep stag\w*|blood pressure|afib|heart rate|bvp|physiology|clinical algorithms?|apple watch|oura|whoop|garmin|fitbit)\b/i;
+test("all pillar routes and every mapped cluster are live and unique", async () => {
+  assert.equal(pillars.length, 11);
+  assert.equal(pillars.filter(p => p.kind === "blog").length, 6);
+  assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
+  assert.equal(new Set(pillars.map(p => p.keyword.trim().toLowerCase())).size, 11);
+  const paths = pillars.flatMap(p => p.paths);
+  assert.equal(paths.length, 311);
   assert.equal(new Set(paths).size, paths.length);
   const llms = await digest(false).text();
-  assert.ok(mapSections.includes("guides"));
-  const xml = await GET(new Request(base), {
-    params: Promise.resolve({ file: "guides.xml" }),
-  }).then((r) => r.text());
-  for (const p of pillars) {
-    const r = resources.find(
-      (r) => r.section === "guides" && r.slug === p.slug,
-    )!;
-    assert.ok(index.has(p.href) && r, p.href);
-    assert.ok(r.faq.length >= 5 && r.faq.length <= 7);
-    assert.ok(xml.includes("<loc>" + base + p.href + "</loc>"));
-    assert.ok(llms.includes(base + p.href));
-    assert.ok(p.paths.length > 0);
-    for (const path of p.paths)
-      assert.ok(
-        index.has(path) && !pillars.some((other) => other.href === path),
-        path,
-      );
-    assert.ok(
-      pillars.some(
-        (other) => other !== p && JSON.stringify(r.notes).includes(other.href),
-      ),
-      p.href,
-    );
-    for (const rule of [emoji, overlap])
-      assert.doesNotMatch(JSON.stringify({ p, r }), rule);
+  for (const section of ["blog", "guides"]) {
+    assert.ok(mapSections.includes(section));
+    const xml = await GET(new Request(base), {
+      params: Promise.resolve({ file: section + ".xml" }),
+    }).then(r => r.text());
+    for (const p of pillars.filter(p => p.href.startsWith("/" + section + "/"))) {
+      const entries = p.kind === "guide"
+        ? resources.filter(r => r.section === section && r.slug === p.slug)
+        : posts.filter(post => post.href === p.href);
+      assert.equal(entries.length, 1, p.href);
+      const article = entries[0];
+      const body = JSON.stringify("notes" in article ? article.notes : article.blocks);
+      assert.ok(pillars.some(other => other !== p && body.includes(other.href)), p.href);
+      assert.ok(article.faq.length >= 5 && article.faq.length <= 7, p.href);
+      assert.ok(index.has(p.href) && xml.includes("<loc>" + base + p.href + "</loc>"), p.href);
+      assert.ok(llms.includes(base + p.href), p.href);
+      assert.deepEqual(p.paths, clusters[p.href].map(row => row.href), p.href);
+      assert.equal(p.keyFacts.length, 4);
+      assert.ok(p.keyFacts.every(pair => pair.every(value => value.trim())));
+      assert.equal(new Set(p.diagram.steps).size, 4);
+      assert.ok(p.diagram.caption && p.heroArt && p.source[1].startsWith("https://"));
+      assert.equal(new Set(p.heroProjects).size, 2);
+      for (const slug of p.heroProjects) {
+        const project = projects.find(item => item.slug === slug);
+        assert.ok(project?.url && index.has("/projects/" + slug), slug);
+        const photo = repositoryPhoto(project.repo);
+        assert.ok(photo && existsSync("public" + photo), slug);
+      }
+      for (const path of p.paths) {
+        assert.ok(index.has(path) && !pillars.some(other => other.href === path), path);
+        assert.equal(pillars.find(parent => parent.paths.includes(path)), p);
+      }
+      for (const rule of [emoji, overlap]) {
+        const match = JSON.stringify({ p, article }).match(rule);
+        assert.ok(!match, p.href + " contains " + match?.[0]);
+      }
+    }
   }
-  for (const dir of ["lib/pillars", "components"])
+  for (const dir of ["lib/pillars", "lib/pillars/content", "components"])
     for (const file of readdirSync(dir)) {
-      if (dir === "components" && !file.startsWith("Pillar")) continue;
+      if (!/\.(tsx?|css)$/.test(file) || (dir === "components" && !file.startsWith("Pillar"))) continue;
       for (const rule of [emoji, overlap])
         assert.doesNotMatch(readFileSync(dir + "/" + file, "utf8"), rule);
     }
+});
+
+test("retired guides redirect directly with HTTP 301", async () => {
+  const redirects = await config.redirects!();
+  for (const [source, destination] of [
+    ["/guides/ai-cad-and-3d-printing", "/blog/text-to-cad"],
+    ["/guides/esp32-and-embedded-hardware", "/blog/esp32-projects-for-beginners"],
+  ]) {
+    assert.ok(!index.has(source) && index.has(destination));
+    assert.deepEqual(redirects.find(rule => rule.source === source), { source, destination, statusCode: 301 });
+  }
 });

@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { ActionLink } from "@/components/ShellKit";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { Schema } from "@/components/Schema";
@@ -6,7 +7,16 @@ import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { Panel } from "@/components/LibraryKit";
 import { index, pageInfo } from "@/lib";
 export const metadata = pageInfo("/software/esphub");
-export default function Page() {
+export default function PageWithGuide() {
+  return (
+    <>
+      <Page />
+      <PillarBacklink path="/software/esphub" />
+    </>
+  );
+}
+
+function Page() {
   return (
     <article className="wrap blockpad illustrated">
       <Schema path="/software/esphub" />
