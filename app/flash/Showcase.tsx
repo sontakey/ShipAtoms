@@ -84,15 +84,21 @@ function Player({ item }: { item: AppMedia }) {
 function Gallery({
   items,
   multiple,
+  rendered,
 }: {
   items: AppMedia[];
   multiple: boolean;
+  rendered?: boolean;
 }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(rendered ? 1 : 0);
   const item = items[active];
   return (
-    <figure id="gallery" aria-label="Firmware media">
-      <div className="demo-stage">
+    <figure
+      id="gallery"
+      className={rendered ? "pixel-gallery" : undefined}
+      aria-label="Firmware media"
+    >
+      <div className="demo-stage" data-screen={rendered && active === 1}>
         <Player key={item.image} item={item} />
       </div>
       {items.length > 1 && (
@@ -102,8 +108,13 @@ function Gallery({
           aria-label="Choose an image or demo"
         >
           {items.map((m, i) => {
-            const type =
-              m.youtube || m.video ? "Video" : m.motion ? "Animation" : "Photo";
+            const type = rendered
+              ? ["Board", "Screen", "Games"][i]
+              : m.youtube || m.video
+                ? "Video"
+                : m.motion
+                  ? "Animation"
+                  : "Photo";
             return (
               <button
                 key={m.image}
@@ -138,7 +149,9 @@ function Gallery({
       )}
       <figcaption aria-live="polite">
         <span>
-          {item.alt}
+          {rendered && active === 1
+            ? "Simulated inputs · Select to enlarge"
+            : item.alt}
           {multiple && " · Example hardware may vary"}
         </span>
         <a href={item.page ?? item.source} target="_blank" rel="noopener">
@@ -291,7 +304,11 @@ export function Showcase({
           </div>
         }
       >
-        <Gallery items={media} multiple={!!p.media && boards.length > 1} />
+        <Gallery
+          rendered={p.collection === "app-pixels"}
+          items={media}
+          multiple={!!p.media && boards.length > 1}
+        />
       </DetailLayout>
       {target && <Installer {...target} close={() => setTarget(undefined)} />}
     </>

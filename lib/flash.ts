@@ -29,6 +29,9 @@ export type Project = {
   requirements?: string[];
   setup?: string[];
   controls?: string;
+  features?: string[];
+  requiredKeys?: string[];
+  settings?: string[][];
   release?: string;
   cover?: string;
   coverImages?: string[];

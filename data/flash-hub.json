@@ -1951,8 +1951,8 @@
       "slug": "app-pixels-1x1-flappy",
       "name": "1x1 Flappy",
       "category": "Learning",
-      "summary": "Fly through gaps between multiplication drills.",
-      "about": "Ten correct products unlock a flight. The scenery changes each round and restarting the board resets your level.",
+      "summary": "Practice multiplication on a touch keypad, then guide a bird between pipes.",
+      "about": "The sketch picks a multiplication problem from the enabled tables and checks the digits you enter on the touchscreen. Each correct answer lights one more dot. A mistake costs one dot. At ten, the same canvas switches to a flight game that updates gravity and checks the bird against each opening.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/1x1-flappy",
       "license": "MIT",
@@ -1960,7 +1960,7 @@
       "version": "v1.0.5",
       "commit": "061f9e4396123b2b2d49325208212ab32028d662",
       "upstream": "https://www.app-pixels.com/apps/1x1-flappy",
-      "controls": "Enter digits by touch, submit with BOOT and erase with PWR. Tap to climb or press PWR to pause.",
+      "controls": "Tap digits, press BOOT to submit and use PWR to erase. In flight, tap or press BOOT to climb and press PWR to pause.",
       "requirements": [],
       "setup": [
         "MATH_TABLES={2,3,5,10}"
@@ -1972,19 +1972,48 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-1x1-flappy.webp",
-          "alt": "1x1 Flappy concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-1x1-flappy-thumb.webp",
+          "alt": "1x1 Flappy on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-1x1-flappy-screen.webp",
+          "thumb": "/flash/media/app-pixels-1x1-flappy-screen-thumb.webp",
+          "alt": "1x1 Flappy framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/1x1-flappy/tree/061f9e4396123b2b2d49325208212ab32028d662"
         }
       ],
-      "release": "https://github.com/app-pixels/1x1-flappy/tree/061f9e4396123b2b2d49325208212ab32028d662"
+      "release": "https://github.com/app-pixels/1x1-flappy/tree/061f9e4396123b2b2d49325208212ab32028d662",
+      "features": [
+        "Choose which tables appear",
+        "Review the product on the keypad",
+        "Unlock flight with ten filled dots",
+        "Keep a personal best for pipes cleared"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "MATH_TABLES",
+          "List the tables inside braces, separated by commas. Omit this line for all ten."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-1x1": {
       "slug": "app-pixels-1x1",
       "name": "1x1",
       "category": "Learning",
-      "summary": "Learn a times table one row at a time.",
-      "about": "Quiz mode hides the result so you can try the calculation before checking it. Work through factors from one to ten.",
+      "summary": "Practice the times tables you choose and reveal each product at your own pace.",
+      "about": "The ESP32 picks factors from the active tables and draws the question in a pixel font. Revealing the product adds a second line to the canvas. The board saves table choices in flash, so you can return to the same set after a restart.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/1x1",
       "license": "MIT",
@@ -1992,7 +2021,7 @@
       "version": "v1.0.1",
       "commit": "0e2a65a3e0eb7bf7dd0ccec3649a639d24ec2696",
       "upstream": "https://www.app-pixels.com/apps/1x1",
-      "controls": "Choose a table with PWR. Press BOOT to switch between the question and answer.",
+      "controls": "Press PWR to move the selector. BOOT toggles the highlighted table while the overlay is visible. Let the overlay close, then press BOOT once for the answer and again for a new problem.",
       "requirements": [],
       "setup": [],
       "cover": "/flash/media/app-pixels-1x1.webp",
@@ -2002,19 +2031,43 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-1x1.webp",
-          "alt": "1x1 concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-1x1-thumb.webp",
+          "alt": "1x1 on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-1x1-screen.webp",
+          "thumb": "/flash/media/app-pixels-1x1-screen-thumb.webp",
+          "alt": "1x1 framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/1x1/tree/0e2a65a3e0eb7bf7dd0ccec3649a639d24ec2696"
         }
       ],
-      "release": "https://github.com/app-pixels/1x1/tree/0e2a65a3e0eb7bf7dd0ccec3649a639d24ec2696"
+      "release": "https://github.com/app-pixels/1x1/tree/0e2a65a3e0eb7bf7dd0ccec3649a639d24ec2696",
+      "features": [
+        "Select any combination of tables from 1 to 10",
+        "Check an answer before advancing",
+        "See a celebration after every ten completed questions"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-ai-assistant-claude": {
       "slug": "app-pixels-ai-assistant-claude",
       "name": "AI Assistant (Claude)",
       "category": "Voice & AI",
-      "summary": "Ask Claude a spoken question and read the reply on your wrist.",
-      "about": "Groq transcribes the recording. Anthropic receives the text and can use tools such as web search. Both services require personal keys and may charge for use.",
+      "summary": "Ask Claude a question by voice and page through its answer on the display.",
+      "about": "The microphone records up to 30 seconds of 16 kHz audio in memory. Groq Whisper turns the recording into text. Anthropic receives the question and conversation context and can use device tools or web search. Both services require your own credentials and may charge for use.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/ai-assistant-claude",
       "license": "MIT",
@@ -2022,7 +2075,7 @@
       "version": "v1.1.1",
       "commit": "16a53a5323f38c8d1acb836d43e80942fed3914f",
       "upstream": "https://www.app-pixels.com/apps/ai-assistant-claude",
-      "controls": "Hold BOOT while speaking and release to send. Tap BOOT to scroll. PWR toggles search at startup or clears the conversation after a reply.",
+      "controls": "Hold BOOT to speak and release to send. Tap BOOT to page through a long response. PWR toggles search on the opening screen or starts a fresh conversation after a reply.",
       "requirements": [
         "WiFi",
         "microSD",
@@ -2041,19 +2094,77 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-ai-assistant-claude.webp",
-          "alt": "AI Assistant (Claude) concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-ai-assistant-claude-thumb.webp",
+          "alt": "AI Assistant (Claude) on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-ai-assistant-claude-screen.webp",
+          "thumb": "/flash/media/app-pixels-ai-assistant-claude-screen-thumb.webp",
+          "alt": "AI Assistant (Claude) framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f"
         }
       ],
-      "release": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f"
+      "release": "https://github.com/app-pixels/ai-assistant-claude/tree/16a53a5323f38c8d1acb836d43e80942fed3914f",
+      "features": [
+        "Ask follow-up questions in the same conversation",
+        "Look up device information such as battery level",
+        "Choose whether Claude can search the web",
+        "Read long replies half a page at a time"
+      ],
+      "requiredKeys": [
+        "SSID",
+        "PASSWORD",
+        "GROQ_KEY",
+        "CLAUDE_KEY"
+      ],
+      "settings": [
+        [
+          "LANGUAGE",
+          "Hint the spoken language, for example en."
+        ],
+        [
+          "CLAUDE_MODEL",
+          "Choose an available Anthropic model ID."
+        ],
+        [
+          "GROQ_STT_MODEL",
+          "Select the transcription model."
+        ],
+        [
+          "CLAUDE_WEBSEARCH",
+          "Set to 0 to disable web search at startup."
+        ],
+        [
+          "TIMEZONE",
+          "Supply a POSIX time zone for local time."
+        ],
+        [
+          "LOCATION_1",
+          "Set the city for location tools."
+        ],
+        [
+          "SSID2 / PASSWORD2 / SSID3 / PASSWORD3",
+          "Add up to two fallback networks in numbered pairs."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-ai-chat": {
       "slug": "app-pixels-ai-chat",
       "name": "AI Chat (Groq)",
       "category": "Voice & AI",
-      "summary": "Turn a voice memo into a question for a Groq-hosted model.",
-      "about": "Groq receives your audio for Whisper transcription and generates a text response. Check the available models if a request fails. Service limits and charges may apply.",
+      "summary": "Speak a short question and read a text response from a Groq-hosted model.",
+      "about": "The audio codec supplies 16 kHz samples. On release the board packages the clip as WAV and sends it to Groq for transcription. A separate chat request turns the transcript into a reply. Both requests use the same personal key. Usage limits and charges depend on the account.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/ai-chat",
       "license": "MIT",
@@ -2061,7 +2172,7 @@
       "version": "v1.0.4",
       "commit": "eafe76a8765868857f66b41a27211390c8d9346f",
       "upstream": "https://www.app-pixels.com/apps/ai-chat",
-      "controls": "Hold BOOT for the entire question. Release it to upload and wait for the text.",
+      "controls": "Hold BOOT to record, then release. If the reply overflows, tap BOOT through the remaining pages until talk mode returns. Press PWR to clear the conversation.",
       "requirements": [
         "WiFi",
         "microSD",
@@ -2079,19 +2190,64 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-ai-chat.webp",
-          "alt": "AI Chat (Groq) concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-ai-chat-thumb.webp",
+          "alt": "AI Chat (Groq) on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-ai-chat-screen.webp",
+          "thumb": "/flash/media/app-pixels-ai-chat-screen-thumb.webp",
+          "alt": "AI Chat (Groq) framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f"
         }
       ],
-      "release": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f"
+      "release": "https://github.com/app-pixels/ai-chat/tree/eafe76a8765868857f66b41a27211390c8d9346f",
+      "features": [
+        "Watch the live microphone level",
+        "Record questions up to 30 seconds long",
+        "Keep conversation context for follow-ups",
+        "Choose separate models for speech and chat"
+      ],
+      "requiredKeys": [
+        "SSID",
+        "PASSWORD",
+        "GROQ_KEY"
+      ],
+      "settings": [
+        [
+          "LANGUAGE",
+          "Give Whisper a language hint such as en or de."
+        ],
+        [
+          "GROQ_MODEL",
+          "Choose the chat model by its current Groq ID."
+        ],
+        [
+          "GROQ_STT_MODEL",
+          "Set the speech recognition model separately."
+        ],
+        [
+          "SSID2 / PASSWORD2 / SSID3 / PASSWORD3",
+          "Add up to two fallback networks in numbered pairs."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-bubble-level": {
       "slug": "app-pixels-bubble-level",
       "name": "Bubble Level",
       "category": "Utilities",
-      "summary": "Check a shelf, a vertical edge or a flat surface for tilt.",
-      "about": "The QMI8658 samples acceleration 20 times a second. The bubble follows the measured slope in one or two axes. Set zero on a known reference first.",
+      "summary": "Check the slope of a shelf, a vertical edge or a flat surface.",
+      "about": "The QMI8658 motion sensor measures gravity along three axes. The sketch converts those readings to tilt angles, subtracts a stored zero and moves the bubble on the AMOLED. Rest the board on a known reference before calibrating.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/bubble-level",
       "license": "MIT",
@@ -2099,7 +2255,7 @@
       "version": "v1.0.2",
       "commit": "9ee1d91d952e6a7f656012192891b7b25004ac61",
       "upstream": "https://www.app-pixels.com/apps/bubble-level",
-      "controls": "Press BOOT to change axes. Press PWR to set the reference.",
+      "controls": "BOOT changes the view. PWR records the current orientation as zero for that view. Let the board settle first.",
       "requirements": [],
       "setup": [],
       "cover": "/flash/media/app-pixels-bubble-level.webp",
@@ -2109,19 +2265,43 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-bubble-level.webp",
-          "alt": "Bubble Level concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-bubble-level-thumb.webp",
+          "alt": "Bubble Level on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-bubble-level-screen.webp",
+          "thumb": "/flash/media/app-pixels-bubble-level-screen-thumb.webp",
+          "alt": "Bubble Level framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/bubble-level/tree/9ee1d91d952e6a7f656012192891b7b25004ac61"
         }
       ],
-      "release": "https://github.com/app-pixels/bubble-level/tree/9ee1d91d952e6a7f656012192891b7b25004ac61"
+      "release": "https://github.com/app-pixels/bubble-level/tree/9ee1d91d952e6a7f656012192891b7b25004ac61",
+      "features": [
+        "Switch between horizontal, vertical and two-axis views",
+        "Read the angle in degrees",
+        "Store separate zero offsets for each orientation"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-clock": {
       "slug": "app-pixels-clock",
       "name": "Clock",
       "category": "Desk Companions",
-      "summary": "Read the local time and calendar on a dot-matrix clock.",
-      "about": "Network time sets the clock. A POSIX time zone determines local time and seasonal changes. The display includes the ISO week number.",
+      "summary": "Read local time, the date and the week number in a dot-matrix display.",
+      "about": "At startup the board joins WiFi and requests network time using NTP. A POSIX time-zone rule converts that reference into local hours and handles seasonal changes. The sketch builds each character from a grid of lit dots.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/clock",
       "license": "MIT",
@@ -2129,7 +2309,7 @@
       "version": "v1.0.1",
       "commit": "a0da0cac1e4abe992860dbab7c280b6bd5a4c66e",
       "upstream": "https://www.app-pixels.com/apps/clock",
-      "controls": "Rotate the layout with BOOT and change brightness with PWR.",
+      "controls": "BOOT rotates the layout. PWR steps through brightness levels.",
       "requirements": [
         "WiFi",
         "microSD"
@@ -2146,19 +2326,62 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-clock.webp",
-          "alt": "Clock concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-clock-thumb.webp",
+          "alt": "Clock on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-clock-screen.webp",
+          "thumb": "/flash/media/app-pixels-clock-screen-thumb.webp",
+          "alt": "Clock framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/clock/tree/a0da0cac1e4abe992860dbab7c280b6bd5a4c66e"
         }
       ],
-      "release": "https://github.com/app-pixels/clock/tree/a0da0cac1e4abe992860dbab7c280b6bd5a4c66e"
+      "release": "https://github.com/app-pixels/clock/tree/a0da0cac1e4abe992860dbab7c280b6bd5a4c66e",
+      "features": [
+        "Show the weekday and ISO week number",
+        "Switch between portrait and landscape",
+        "Override the default two-color lettering"
+      ],
+      "requiredKeys": [
+        "SSID",
+        "PASSWORD"
+      ],
+      "settings": [
+        [
+          "TIMEZONE",
+          "Use a POSIX rule for your region. The example uses US Central time."
+        ],
+        [
+          "UTC_OFFSET",
+          "Fixed hours from UTC when TIMEZONE is empty. This does not track daylight saving."
+        ],
+        [
+          "CLOCK_COLOR",
+          "Set a six-digit RGB hex color such as #FE6000."
+        ],
+        [
+          "SSID2 / PASSWORD2 / SSID3 / PASSWORD3",
+          "Add up to two fallback networks in numbered pairs."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-color-picker": {
       "slug": "app-pixels-color-picker",
       "name": "Color Picker",
       "category": "Creative Displays",
-      "summary": "Find a color by eye and read its numeric values.",
-      "about": "The preview shows the same selection in hexadecimal, RGB and HSV. Switch to a fixed set of 256 colors for repeatable choices.",
+      "summary": "Mix a color by touch and read its hexadecimal, RGB and HSV values.",
+      "about": "The touch driver reports finger movement. The sketch translates horizontal motion into hue and vertical motion into saturation, then converts the selected HSV color to RGB. The board draws the preview using its 16-bit display format.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/color-picker",
       "license": "MIT",
@@ -2166,7 +2389,7 @@
       "version": "v1.0.2",
       "commit": "261c65ececbca06ac7f51f50e2e8185d1587f493",
       "upstream": "https://www.app-pixels.com/apps/color-picker",
-      "controls": "Touch the wheel and drag the brightness slider. BOOT swaps the wheel for swatches.",
+      "controls": "Drag sideways to change hue and vertically to change saturation. BOOT raises brightness by ten percentage points and PWR lowers it.",
       "requirements": [],
       "setup": [],
       "cover": "/flash/media/app-pixels-color-picker.webp",
@@ -2176,19 +2399,43 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-color-picker.webp",
-          "alt": "Color Picker concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-color-picker-thumb.webp",
+          "alt": "Color Picker on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-color-picker-screen.webp",
+          "thumb": "/flash/media/app-pixels-color-picker-screen-thumb.webp",
+          "alt": "Color Picker framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/color-picker/tree/261c65ececbca06ac7f51f50e2e8185d1587f493"
         }
       ],
-      "release": "https://github.com/app-pixels/color-picker/tree/261c65ececbca06ac7f51f50e2e8185d1587f493"
+      "release": "https://github.com/app-pixels/color-picker/tree/261c65ececbca06ac7f51f50e2e8185d1587f493",
+      "features": [
+        "Sweep through 360 degrees of hue",
+        "Adjust saturation independently of brightness",
+        "Compare three color representations in one view"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-countdown": {
       "slug": "app-pixels-countdown",
       "name": "Countdown",
       "category": "Desk Companions",
-      "summary": "Set a timer for up to three hours.",
-      "about": "A shrinking bar changes color as the deadline approaches. The card supplies initial settings on first boot. Later changes are made on the board.",
+      "summary": "Track a deadline with a wall of tiles that changes color as time runs out.",
+      "about": "A millisecond timer measures the active interval and excludes pauses. The sketch converts elapsed time to colored cells and overlays the remaining minutes and seconds. The board saves the first card settings in flash, so later edits belong in the on-device configuration screen.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/countdown",
       "license": "MIT",
@@ -2196,7 +2443,7 @@
       "version": "v1.0.2",
       "commit": "821a2744d5aedecf2da7612d1c8c23e865924720",
       "upstream": "https://www.app-pixels.com/apps/countdown",
-      "controls": "Press PWR to add minutes and BOOT to run or pause. Hold BOOT to edit the duration and alarm.",
+      "controls": "Tap BOOT to run or pause. Hold BOOT to open settings, use the touch controls and hold BOOT again to save. PWR resets the timer.",
       "requirements": [],
       "setup": [
         "COUNTDOWN_MINUTES=12",
@@ -2209,19 +2456,51 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-countdown.webp",
-          "alt": "Countdown concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-countdown-thumb.webp",
+          "alt": "Countdown on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-countdown-screen.webp",
+          "thumb": "/flash/media/app-pixels-countdown-screen-thumb.webp",
+          "alt": "Countdown framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/countdown/tree/821a2744d5aedecf2da7612d1c8c23e865924720"
         }
       ],
-      "release": "https://github.com/app-pixels/countdown/tree/821a2744d5aedecf2da7612d1c8c23e865924720"
+      "release": "https://github.com/app-pixels/countdown/tree/821a2744d5aedecf2da7612d1c8c23e865924720",
+      "features": [
+        "Choose a duration from 1 to 180 minutes",
+        "Pause without losing elapsed time",
+        "Choose a beep or a silent finish"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "COUNTDOWN_MINUTES",
+          "Initial duration in whole minutes."
+        ],
+        [
+          "COUNTDOWN_BEEP",
+          "Use 1 for sound or 0 for silence on the first run."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-dice": {
       "slug": "app-pixels-dice",
       "name": "Dice",
       "category": "Games",
-      "summary": "Roll up to six dice with a shake.",
-      "about": "Each die draws separately from a shared list. Replace the numbers with symbols to invent a tabletop game.",
+      "summary": "Shake the board to roll a handful of dice with your own mix of faces.",
+      "about": "The QMI8658 detects sudden movement. A roll samples each die separately from a shared pool, animates the results and ends on a fixed set of faces. The ESP32 stores the selected pool and number of dice in flash.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/dice",
       "license": "MIT",
@@ -2229,7 +2508,7 @@
       "version": "v1.0.1",
       "commit": "3bbd9792c644ce245bd7506602acde6afa69a9c7",
       "upstream": "https://www.app-pixels.com/apps/dice",
-      "controls": "PWR sets the number of dice. Shake or tap BOOT to roll. Hold BOOT to change the list.",
+      "controls": "Shake or tap BOOT to roll. PWR changes the number of dice. Hold BOOT for the pool editor, tap faces to select them and tap BOOT to return.",
       "requirements": [],
       "setup": [
         "DICE_POOL=1,2,3,4,5,6"
@@ -2241,19 +2520,47 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-dice.webp",
-          "alt": "Dice concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-dice-thumb.webp",
+          "alt": "Dice on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-dice-screen.webp",
+          "thumb": "/flash/media/app-pixels-dice-screen-thumb.webp",
+          "alt": "Dice framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/dice/tree/3bbd9792c644ce245bd7506602acde6afa69a9c7"
         }
       ],
-      "release": "https://github.com/app-pixels/dice/tree/3bbd9792c644ce245bd7506602acde6afa69a9c7"
+      "release": "https://github.com/app-pixels/dice/tree/3bbd9792c644ce245bd7506602acde6afa69a9c7",
+      "features": [
+        "Roll one to six dice together",
+        "Use traditional pips or custom symbols",
+        "Edit the pool directly on the touch display"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "DICE_POOL",
+          "Seed the initial pool with comma-separated tokens such as 1,2,3,star. Later changes use the editor."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-division-flappy": {
       "slug": "app-pixels-division-flappy",
       "name": "Division Flappy",
       "category": "Learning",
-      "summary": "Earn a flying round by solving division problems.",
-      "about": "A streak of ten correct quotients opens a new flight. Limit the divisors to practice a particular family of facts.",
+      "summary": "Solve division problems to earn a flight through a changing obstacle course.",
+      "about": "The sketch multiplies a chosen divisor by a random whole number, so every question has an exact quotient. Each correct answer lights one more dot. A mistake costs one dot. At ten, the same canvas switches to a flight game that updates gravity and checks the bird against each opening.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/division-flappy",
       "license": "MIT",
@@ -2261,7 +2568,7 @@
       "version": "v1.0.1",
       "commit": "acf5590c05e6f6fd23c60586862744c0d5305148",
       "upstream": "https://www.app-pixels.com/apps/division-flappy",
-      "controls": "Touch the digits, then press BOOT to check or PWR to delete. During flight tap to climb and use PWR to pause.",
+      "controls": "Tap digits, press BOOT to submit and use PWR to erase. In flight, tap or press BOOT to climb and press PWR to pause.",
       "requirements": [],
       "setup": [
         "MATH_TABLES={3,6,9}"
@@ -2273,19 +2580,48 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-division-flappy.webp",
-          "alt": "Division Flappy concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-division-flappy-thumb.webp",
+          "alt": "Division Flappy on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-division-flappy-screen.webp",
+          "thumb": "/flash/media/app-pixels-division-flappy-screen-thumb.webp",
+          "alt": "Division Flappy framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/division-flappy/tree/acf5590c05e6f6fd23c60586862744c0d5305148"
         }
       ],
-      "release": "https://github.com/app-pixels/division-flappy/tree/acf5590c05e6f6fd23c60586862744c0d5305148"
+      "release": "https://github.com/app-pixels/division-flappy/tree/acf5590c05e6f6fd23c60586862744c0d5305148",
+      "features": [
+        "Choose which divisors appear",
+        "Practice whole-number quotients",
+        "Unlock flight with ten filled dots",
+        "Keep a personal best for pipes cleared"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "MATH_TABLES",
+          "List the divisors inside braces, separated by commas. Omit this line for all ten."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-filehub": {
       "slug": "app-pixels-filehub",
       "name": "Filehub",
       "category": "IoT & Connectivity",
-      "summary": "Share a memory card over USB or a local network.",
-      "about": "In network mode a browser interface and WebDAV expose the card. Use a trusted network and set WEBDAV_USER and WEBDAV_PASS. For a private hotspot set AP_SSID and AP_PASS with at least eight password characters. USB works without wireless settings.",
+      "summary": "Move files between a microSD card and a computer over WiFi or USB.",
+      "about": "The ESP32 mounts the card and serves its directories through a browser interface and WebDAV. It can join a router or run a hotspot. When a computer takes over the card through USB mass storage, the firmware stops network access to avoid competing writes.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/filehub",
       "license": "MIT",
@@ -2293,7 +2629,7 @@
       "version": "v1.0.1",
       "commit": "c45ed35cb0cc09723f226eb2f8aa97b3796370af",
       "upstream": "https://www.app-pixels.com/apps/filehub",
-      "controls": "Press BOOT to select USB, hotspot or an existing network. Open the displayed address from the same network.",
+      "controls": "Tap folders and swipe to scroll. BOOT switches between files and connection details or closes a text preview. PWR switches between hotspot and router modes. Eject the USB drive before unplugging.",
       "requirements": [
         "microSD"
       ],
@@ -2308,19 +2644,68 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-filehub.webp",
-          "alt": "Filehub concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-filehub-thumb.webp",
+          "alt": "Filehub on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-filehub-screen.webp",
+          "thumb": "/flash/media/app-pixels-filehub-screen-thumb.webp",
+          "alt": "Filehub framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/filehub/tree/c45ed35cb0cc09723f226eb2f8aa97b3796370af"
         }
       ],
-      "release": "https://github.com/app-pixels/filehub/tree/c45ed35cb0cc09723f226eb2f8aa97b3796370af"
+      "release": "https://github.com/app-pixels/filehub/tree/c45ed35cb0cc09723f226eb2f8aa97b3796370af",
+      "features": [
+        "Browse folders and open text files on the board",
+        "Scan a QR code for the local address",
+        "Mount the card over USB without a router",
+        "Set credentials for WebDAV clients"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "SSID / PASSWORD",
+          "Required to join an existing network. USB mode does not use these."
+        ],
+        [
+          "AP_SSID / AP_PASS",
+          "Choose a hotspot name and a private password of at least eight characters. A shorter password can leave the network open."
+        ],
+        [
+          "WEBDAV_USER / WEBDAV_PASS",
+          "Set both before sharing files. Use only a trusted network."
+        ],
+        [
+          "HTTP_UPLOAD_DIR / HTTP_DOWNLOAD_DIR",
+          "Set the folders exposed by the browser interface."
+        ],
+        [
+          "HTTP_PORT",
+          "Change the HTTP listener from port 80."
+        ],
+        [
+          "SSID2 / PASSWORD2 / SSID3 / PASSWORD3",
+          "Add up to two fallback networks in numbered pairs."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-guitar-tuner": {
       "slug": "app-pixels-guitar-tuner",
       "name": "Guitar Tuner",
       "category": "Utilities",
-      "summary": "Tune a guitar by watching the pitch needle.",
-      "about": "A frequency transform of 16 kHz microphone samples estimates the note. The needle shows how many cents separate it from the target.",
+      "summary": "Tune six guitar strings by watching a vibrating line settle on pitch.",
+      "about": "The ES8311 codec feeds microphone samples over I2S at 16 kHz. The YIN algorithm looks for recurring patterns in the audio. The sketch smooths the frequency estimate and compares it with a target string in cents, where 100 cents is one semitone.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/guitar-tuner",
       "license": "MIT",
@@ -2328,13 +2713,9 @@
       "version": "v1.0.1",
       "commit": "8715cbfe93c2ee2662244ffccb126ef43a358ca4",
       "upstream": "https://www.app-pixels.com/apps/guitar-tuner",
-      "controls": "Play one string at a time. Use BOOT for a string or chromatic mode and PWR for gain.",
+      "controls": "Pluck one string and mute the others. BOOT toggles automatic selection. PWR leaves automatic mode or advances through the manual targets.",
       "requirements": [],
-      "setup": [
-        "TUNER_MODE=AUTO",
-        "TUNER_MIC_GAIN=5",
-        "TUNER_CENTS_TOL=3"
-      ],
+      "setup": [],
       "cover": "/flash/media/app-pixels-guitar-tuner.webp",
       "coverImages": [
         "/flash/media/app-pixels-guitar-tuner.webp"
@@ -2342,19 +2723,43 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-guitar-tuner.webp",
-          "alt": "Guitar Tuner concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-guitar-tuner-thumb.webp",
+          "alt": "Guitar Tuner on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-guitar-tuner-screen.webp",
+          "thumb": "/flash/media/app-pixels-guitar-tuner-screen-thumb.webp",
+          "alt": "Guitar Tuner framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/guitar-tuner/tree/8715cbfe93c2ee2662244ffccb126ef43a358ca4"
         }
       ],
-      "release": "https://github.com/app-pixels/guitar-tuner/tree/8715cbfe93c2ee2662244ffccb126ef43a358ca4"
+      "release": "https://github.com/app-pixels/guitar-tuner/tree/8715cbfe93c2ee2662244ffccb126ef43a358ca4",
+      "features": [
+        "Select one of six standard guitar strings",
+        "Let the board choose after three consistent readings",
+        "See the selected string change color as pitch converges"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-http-trigger": {
       "slug": "app-pixels-http-trigger",
       "name": "HTTP Trigger",
       "category": "Smart Home",
-      "summary": "Build a touch remote for webhooks and home automation.",
-      "about": "Define widgets and endpoint URLs in /setup/http-trigger.txt alongside the network file. Try a harmless status request first. Leave certificate verification enabled and protect any tokens on the card.",
+      "summary": "Build a touch remote for a local automation server or a web service.",
+      "about": "The sketch reads WiFi settings and a second file, /setup/http-trigger.txt, that defines widgets and URLs. A worker sends HTTP requests while the screen stays responsive. Status widgets can extract a value from a JSON response. Start with a read-only endpoint and keep tokens private.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/http-trigger",
       "license": "MIT",
@@ -2362,7 +2767,7 @@
       "version": "v1.0.1",
       "commit": "b980c24fb733ed60f4b5af6b249ccc4cb7071e14",
       "upstream": "https://www.app-pixels.com/apps/http-trigger",
-      "controls": "Swipe between pages or use BOOT and PWR. Tap to send a request. Sliders send one second after release.",
+      "controls": "Swipe or use BOOT and PWR to move between screens. Tap a button or drag a slider vertically. The slider sends its value one second after release.",
       "requirements": [
         "WiFi",
         "microSD"
@@ -2379,19 +2784,59 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-http-trigger.webp",
-          "alt": "HTTP Trigger concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-http-trigger-thumb.webp",
+          "alt": "HTTP Trigger on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-http-trigger-screen.webp",
+          "thumb": "/flash/media/app-pixels-http-trigger-screen-thumb.webp",
+          "alt": "HTTP Trigger framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/http-trigger/tree/b980c24fb733ed60f4b5af6b249ccc4cb7071e14"
         }
       ],
-      "release": "https://github.com/app-pixels/http-trigger/tree/b980c24fb733ed60f4b5af6b249ccc4cb7071e14"
+      "release": "https://github.com/app-pixels/http-trigger/tree/b980c24fb733ed60f4b5af6b249ccc4cb7071e14",
+      "features": [
+        "Lay out up to 16 screens",
+        "Use buttons, toggles, sliders and value displays",
+        "Poll a server for status updates",
+        "Adjust a slider before its delayed request fires"
+      ],
+      "requiredKeys": [
+        "SSID",
+        "PASSWORD"
+      ],
+      "settings": [
+        [
+          "INFO_REFRESH_M",
+          "Minutes between status polls, normally 15."
+        ],
+        [
+          "HTTPS_INSECURE",
+          "Leave disabled to verify HTTPS certificates."
+        ],
+        [
+          "SSID2 / PASSWORD2 / SSID3 / PASSWORD3",
+          "Add up to two fallback networks in numbered pairs."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-klicker": {
       "slug": "app-pixels-klicker",
       "name": "Klicker",
       "category": "Utilities",
-      "summary": "Keep a running tally without opening a phone.",
-      "about": "The counter retains its value through a restart. Correct an accidental count without clearing the whole session.",
+      "summary": "Count parts, repetitions or people with two physical buttons.",
+      "about": "The sketch watches for button transitions and updates a signed counter in memory. It measures how long BOOT stays down to distinguish a correction from a reset. The count starts at zero after reboot.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/klicker",
       "license": "MIT",
@@ -2399,7 +2844,7 @@
       "version": "v1.0.1",
       "commit": "98564bacd2c7f02ec0b69493d0b243f98ca3596f",
       "upstream": "https://www.app-pixels.com/apps/klicker",
-      "controls": "PWR adds one. Tap BOOT to subtract one or hold it to clear the tally.",
+      "controls": "Tap PWR to add one or BOOT to subtract one. Hold BOOT for at least 0.8 seconds to reset.",
       "requirements": [],
       "setup": [],
       "cover": "/flash/media/app-pixels-klicker.webp",
@@ -2409,19 +2854,43 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-klicker.webp",
-          "alt": "Klicker concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-klicker-thumb.webp",
+          "alt": "Klicker on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-klicker-screen.webp",
+          "thumb": "/flash/media/app-pixels-klicker-screen-thumb.webp",
+          "alt": "Klicker framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/klicker/tree/98564bacd2c7f02ec0b69493d0b243f98ca3596f"
         }
       ],
-      "release": "https://github.com/app-pixels/klicker/tree/98564bacd2c7f02ec0b69493d0b243f98ca3596f"
+      "release": "https://github.com/app-pixels/klicker/tree/98564bacd2c7f02ec0b69493d0b243f98ca3596f",
+      "features": [
+        "Add and subtract individual counts",
+        "Fit longer numbers by reducing the digit size",
+        "Clear the whole tally with a deliberate hold"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-magic-8ball": {
       "slug": "app-pixels-magic-8ball",
       "name": "Magic 8 Ball",
       "category": "Games",
-      "summary": "Shake the board for a playful verdict.",
-      "about": "A motion event chooses from twenty answers. The default language is German. The sample switches to English.",
+      "summary": "Ask a yes-or-no question and shake for a verdict in English or German.",
+      "about": "The motion sensor detects a shake relative to the board’s recent movement. The sketch plays a short animation and picks a response from an onboard list. The button uses the same routine while the board stays still.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/magic-8ball",
       "license": "MIT",
@@ -2429,7 +2898,7 @@
       "version": "v1.0.1",
       "commit": "bc527716d16c457dd084166c2f0a7ae5fe63cbdc",
       "upstream": "https://www.app-pixels.com/apps/magic-8ball",
-      "controls": "Shake once or press BOOT while the board is resting on a desk.",
+      "controls": "Shake the board once or tap BOOT to reveal an answer. Wait for the animation to finish before asking again.",
       "requirements": [],
       "setup": [
         "BALL_LANGUAGE=en"
@@ -2441,19 +2910,47 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-magic-8ball.webp",
-          "alt": "Magic 8 Ball concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-magic-8ball-thumb.webp",
+          "alt": "Magic 8 Ball on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-magic-8ball-screen.webp",
+          "thumb": "/flash/media/app-pixels-magic-8ball-screen-thumb.webp",
+          "alt": "Magic 8 Ball framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/magic-8ball/tree/bc527716d16c457dd084166c2f0a7ae5fe63cbdc"
         }
       ],
-      "release": "https://github.com/app-pixels/magic-8ball/tree/bc527716d16c457dd084166c2f0a7ae5fe63cbdc"
+      "release": "https://github.com/app-pixels/magic-8ball/tree/bc527716d16c457dd084166c2f0a7ae5fe63cbdc",
+      "features": [
+        "Pick from twenty responses",
+        "See color-coded answers",
+        "Switch between German and English"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BALL_LANGUAGE",
+          "Use en for English or de for German. German is the default."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-orbital-arcade": {
       "slug": "app-pixels-orbital-arcade",
       "name": "Orbital Arcade",
       "category": "Games",
-      "summary": "Steer a snake or redirect falling blocks by tilting the board.",
-      "about": "Rotatetris changes the direction of gravity across four wells. RoSnake translates motion into turns and prevents an immediate reversal.",
+      "summary": "Tilt the board to direct falling blocks or steer a snake across a grid.",
+      "about": "The QMI8658 motion sensor and capacitive touch panel feed two game engines. Rotatetris redirects gravity between four wells. RoSnake turns motion or swipes into grid steps and rejects immediate reversals. The board saves each game’s best score in flash.",
       "creator": "ppratik96",
       "repo": "https://github.com/ppratik96/orbital-arcade",
       "license": "MIT",
@@ -2461,7 +2958,7 @@
       "version": "v1.0.0",
       "commit": "ee5e4576c3cb36c40fc4e33fdba9c0978faab05e",
       "upstream": "https://www.app-pixels.com/apps/orbital-arcade",
-      "controls": "Tilt toward a well to redirect blocks. In RoSnake, swipe to steer instead of tilting.",
+      "controls": "Tap Play to choose a game. Tilt to change gravity, drag to position blocks and press BOOT for a hard drop. In RoSnake, tilt or swipe to turn.",
       "requirements": [],
       "setup": [],
       "cover": "/flash/media/app-pixels-orbital-arcade.webp",
@@ -2471,19 +2968,42 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-orbital-arcade.webp",
-          "alt": "Orbital Arcade game screens",
-          "source": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e/assets",
-          "credit": "Screenshots by ppratik96 (MIT)"
+          "thumb": "/flash/media/app-pixels-orbital-arcade-thumb.webp",
+          "alt": "Orbital Arcade on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-orbital-arcade-screen.webp",
+          "thumb": "/flash/media/app-pixels-orbital-arcade-screen-thumb.webp",
+          "alt": "Orbital Arcade framebuffer with sample data",
+          "credit": "App screen rendered from ppratik96 source (MIT)",
+          "source": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e"
+        },
+        {
+          "image": "/flash/media/app-pixels-orbital-games.webp",
+          "thumb": "/flash/media/app-pixels-orbital-games-thumb.webp",
+          "alt": "Rotatetris, Orbital Arcade and RoSnake",
+          "credit": "Repository screenshots by ppratik96 (MIT)",
+          "source": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e/assets"
         }
       ],
-      "release": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e"
+      "release": "https://github.com/ppratik96/orbital-arcade/tree/ee5e4576c3cb36c40fc4e33fdba9c0978faab05e",
+      "features": [
+        "Pick between two games on the cartridge menu",
+        "Choose among three falling-block speeds",
+        "Steer a 13 by 13 snake board",
+        "Track separate high scores"
+      ],
+      "requiredKeys": [],
+      "settings": []
     },
     "app-pixels-pomodoro": {
       "slug": "app-pixels-pomodoro",
       "name": "Pomodoro",
       "category": "Desk Companions",
-      "summary": "Alternate focused work with timed breaks.",
-      "about": "A chime marks each transition. After four work periods the timer gives you a longer rest. Adjust the short intervals in minutes.",
+      "summary": "Alternate focus sessions and breaks without reaching for a phone.",
+      "about": "The ESP32 tracks elapsed milliseconds for the current phase. At the boundary the display flashes and the timer switches between work and rest. Finishing a work interval advances the cycle number. The two durations repeat until you stop.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/pomodoro",
       "license": "MIT",
@@ -2491,7 +3011,7 @@
       "version": "v1.0.1",
       "commit": "01427ef74061da96acf5944d8d519ba38476344e",
       "upstream": "https://www.app-pixels.com/apps/pomodoro",
-      "controls": "BOOT pauses or resumes the cycle. PWR advances to the next interval.",
+      "controls": "BOOT starts, pauses or resumes the timer. Press PWR while running to skip a phase or while stopped to reset.",
       "requirements": [],
       "setup": [
         "POMODORO_WORK_MIN=25",
@@ -2504,19 +3024,51 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-pomodoro.webp",
-          "alt": "Pomodoro concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-pomodoro-thumb.webp",
+          "alt": "Pomodoro on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-pomodoro-screen.webp",
+          "thumb": "/flash/media/app-pixels-pomodoro-screen-thumb.webp",
+          "alt": "Pomodoro framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/pomodoro/tree/01427ef74061da96acf5944d8d519ba38476344e"
         }
       ],
-      "release": "https://github.com/app-pixels/pomodoro/tree/01427ef74061da96acf5944d8d519ba38476344e"
+      "release": "https://github.com/app-pixels/pomodoro/tree/01427ef74061da96acf5944d8d519ba38476344e",
+      "features": [
+        "Start with 25 minutes of work and five of rest",
+        "Follow the phase label and progress bar",
+        "Set work and break lengths independently"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "POMODORO_WORK_MIN",
+          "Length of each focus interval in minutes."
+        ],
+        [
+          "POMODORO_BREAK_MIN",
+          "Length of each rest interval in minutes."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-recorder": {
       "slug": "app-pixels-recorder",
       "name": "Recorder",
       "category": "Utilities",
-      "summary": "Record a short sound and check it on the board.",
-      "about": "The microphone writes mono WAV files to /recordings/ on the card at 16 kHz and 16 bits per sample. Stop recording before removing the card.",
+      "summary": "Save microphone recordings on a microSD card and play them back on the board.",
+      "about": "The sketch waits 400 milliseconds after the button press to reduce click noise. It streams 16-bit mono samples at 16 kHz to a numbered WAV file under /recordings/ and finishes the header when you stop. Stop before removing the card.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/recorder",
       "license": "MIT",
@@ -2524,7 +3076,7 @@
       "version": "v1.0.2",
       "commit": "039fa7a1c1e9bd832aebca2728c3a35cca563a25",
       "upstream": "https://www.app-pixels.com/apps/recorder",
-      "controls": "Press BOOT once to start and again to finish. PWR plays the latest clip.",
+      "controls": "Tap BOOT to start or stop recording. Select a row by touch or hold BOOT while idle to cycle files. PWR starts or stops playback.",
       "requirements": [
         "microSD"
       ],
@@ -2536,19 +3088,43 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-recorder.webp",
-          "alt": "Recorder concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-recorder-thumb.webp",
+          "alt": "Recorder on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-recorder-screen.webp",
+          "thumb": "/flash/media/app-pixels-recorder-screen-thumb.webp",
+          "alt": "Recorder framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/recorder/tree/039fa7a1c1e9bd832aebca2728c3a35cca563a25"
         }
       ],
-      "release": "https://github.com/app-pixels/recorder/tree/039fa7a1c1e9bd832aebca2728c3a35cca563a25"
+      "release": "https://github.com/app-pixels/recorder/tree/039fa7a1c1e9bd832aebca2728c3a35cca563a25",
+      "features": [
+        "Watch the input level during a take",
+        "Select from up to 64 files in the browser",
+        "Play a selected take without a computer"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-stopwatch": {
       "slug": "app-pixels-stopwatch",
       "name": "Stopwatch",
       "category": "Desk Companions",
-      "summary": "Compare lap times down to hundredths of a second.",
-      "about": "The running display tracks total elapsed time while a separate list keeps the lap readings. Stop before clearing the session.",
+      "summary": "Time a run in minutes, seconds and hundredths with a moving ring.",
+      "about": "The sketch adds the difference between two millisecond readings to an accumulated total whenever you stop. A 50 millisecond redraw interval updates the ring and digits. The timer keeps one elapsed total in memory and clears it on restart.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/stopwatch",
       "license": "MIT",
@@ -2556,7 +3132,7 @@
       "version": "v1.0.1",
       "commit": "db557213cebc5c5fbc7909a85d5918a5ac7e3891",
       "upstream": "https://www.app-pixels.com/apps/stopwatch",
-      "controls": "BOOT starts or stops timing. PWR marks a lap while running and resets while stopped.",
+      "controls": "Tap BOOT to start or stop. Resume with BOOT or clear the stopped timer with PWR.",
       "requirements": [],
       "setup": [],
       "cover": "/flash/media/app-pixels-stopwatch.webp",
@@ -2566,19 +3142,43 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-stopwatch.webp",
-          "alt": "Stopwatch concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-stopwatch-thumb.webp",
+          "alt": "Stopwatch on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-stopwatch-screen.webp",
+          "thumb": "/flash/media/app-pixels-stopwatch-screen-thumb.webp",
+          "alt": "Stopwatch framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/stopwatch/tree/db557213cebc5c5fbc7909a85d5918a5ac7e3891"
         }
       ],
-      "release": "https://github.com/app-pixels/stopwatch/tree/db557213cebc5c5fbc7909a85d5918a5ac7e3891"
+      "release": "https://github.com/app-pixels/stopwatch/tree/db557213cebc5c5fbc7909a85d5918a5ac7e3891",
+      "features": [
+        "Pause and resume a single elapsed time",
+        "Read the running state from the ring color",
+        "Prevent accidental resets while timing"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-sun-moon": {
       "slug": "app-pixels-sun-moon",
       "name": "Sun & Moon",
       "category": "Desk Companions",
-      "summary": "Plan around daylight and the next full moon.",
-      "about": "After a network time check at startup, the board calculates the solar path and lunar phase locally. Replace the example Chicago coordinates and POSIX time zone together.",
+      "summary": "Check daylight hours, the path of the sun and the next full moon.",
+      "about": "A WiFi time check sets the clock. The ESP32 uses the configured coordinates and date to calculate solar elevation, sunrise and sunset. A lunar cycle calculation estimates the moon phase. Replace the example Chicago location and time zone together.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/sun-moon",
       "license": "MIT",
@@ -2586,7 +3186,7 @@
       "version": "v1.0.0",
       "commit": "77e56ee3006da5a006b99de9e9aaca1ed6c035ee",
       "upstream": "https://www.app-pixels.com/apps/sun-moon",
-      "controls": "Switch views with PWR. BOOT steps through the next six days and back to today.",
+      "controls": "PWR switches between sun and moon. BOOT advances the preview one day and wraps back to today.",
       "requirements": [
         "WiFi",
         "microSD"
@@ -2605,19 +3205,67 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-sun-moon.webp",
-          "alt": "Sun & Moon concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-sun-moon-thumb.webp",
+          "alt": "Sun & Moon on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-sun-moon-screen.webp",
+          "thumb": "/flash/media/app-pixels-sun-moon-screen-thumb.webp",
+          "alt": "Sun & Moon framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/sun-moon/tree/77e56ee3006da5a006b99de9e9aaca1ed6c035ee"
         }
       ],
-      "release": "https://github.com/app-pixels/sun-moon/tree/77e56ee3006da5a006b99de9e9aaca1ed6c035ee"
+      "release": "https://github.com/app-pixels/sun-moon/tree/77e56ee3006da5a006b99de9e9aaca1ed6c035ee",
+      "features": [
+        "Follow the sun on a horizon plot",
+        "Read daylight duration and twilight times",
+        "See a shaded lunar disc and full-moon countdown",
+        "Preview the next six days"
+      ],
+      "requiredKeys": [
+        "SSID",
+        "PASSWORD"
+      ],
+      "settings": [
+        [
+          "LATITUDE / LONGITUDE",
+          "Decimal degrees, with negative values for south and west. The default is Vienna."
+        ],
+        [
+          "TIMEZONE",
+          "Set a POSIX time-zone rule for the chosen coordinates."
+        ],
+        [
+          "UTC_OFFSET",
+          "Supply a fixed hour offset if using an empty time-zone rule."
+        ],
+        [
+          "USB_SCREEN",
+          "Set to off to keep the astronomy view visible during USB access."
+        ],
+        [
+          "SSID2 / PASSWORD2 / SSID3 / PASSWORD3",
+          "Add up to two fallback networks in numbered pairs."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-trivia": {
       "slug": "app-pixels-trivia",
       "name": "Trivia",
       "category": "Learning",
-      "summary": "Study your own flash cards away from a network.",
-      "about": "Save a UTF-8 file at /setup/trivia.txt with a Q: line followed by an A: line for each pair. Add more files starting with trivia for separate decks of up to 1,000 cards each.",
+      "summary": "Study flash cards on the board or load your own question decks.",
+      "about": "The sketch scans /setup/ for trivia text files and indexes question and answer pairs in memory. A shuffled index changes the order without rewriting the deck. With no usable deck it opens built-in examples. For a custom deck, save /setup/trivia.txt in UTF-8 with a Q: line followed by an A: line for each card.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/trivia",
       "license": "MIT",
@@ -2625,10 +3273,8 @@
       "version": "v1.0.0",
       "commit": "4cb0da2a9b547a6bd210115dd39ab63458a324fd",
       "upstream": "https://www.app-pixels.com/apps/trivia",
-      "controls": "BOOT reveals an answer or advances. Hold it to select a deck. PWR skips or returns to the question.",
-      "requirements": [
-        "microSD"
-      ],
+      "controls": "BOOT reveals the answer or advances to the next card. PWR skips a question or returns to it. Hold BOOT to select another deck.",
+      "requirements": [],
       "setup": [],
       "cover": "/flash/media/app-pixels-trivia.webp",
       "coverImages": [
@@ -2637,19 +3283,56 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-trivia.webp",
-          "alt": "Trivia concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-trivia-thumb.webp",
+          "alt": "Trivia on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-trivia-screen.webp",
+          "thumb": "/flash/media/app-pixels-trivia-screen-thumb.webp",
+          "alt": "Trivia framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/trivia/tree/4cb0da2a9b547a6bd210115dd39ab63458a324fd"
         }
       ],
-      "release": "https://github.com/app-pixels/trivia/tree/4cb0da2a9b547a6bd210115dd39ab63458a324fd"
+      "release": "https://github.com/app-pixels/trivia/tree/4cb0da2a9b547a6bd210115dd39ab63458a324fd",
+      "features": [
+        "Use up to 1,000 cards per deck",
+        "Switch between named decks",
+        "Reveal an answer before advancing",
+        "Practice offline with the included examples"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "TRIVIA_SHUFFLE",
+          "Use 0 for file order or 1 to shuffle."
+        ],
+        [
+          "TRIVIA_FILE",
+          "Supply a deck path such as /setup/trivia.txt."
+        ],
+        [
+          "USB_SCREEN",
+          "Set to off to leave the quiz visible during USB access."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-usb-stick": {
       "slug": "app-pixels-usb-stick",
       "name": "USB Stick",
       "category": "IoT & Connectivity",
-      "summary": "Use the board as a USB card reader.",
-      "about": "USB mass storage presents the inserted card as a drive. Eject it on the computer before disconnecting or switching access modes.",
+      "summary": "Turn a microSD card into a USB drive with an on-board file browser.",
+      "about": "TinyUSB exposes the card as a mass-storage device. The host reads and writes blocks through the ESP32. Enabling write protection makes the firmware reject host writes. Eject the volume before changing modes or disconnecting it.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/usb-stick",
       "license": "MIT",
@@ -2657,7 +3340,7 @@
       "version": "v1.0.1",
       "commit": "9bb135051258906980d9cb935f4e8110a1436774",
       "upstream": "https://www.app-pixels.com/apps/usb-stick",
-      "controls": "Browse on the touch display. BOOT switches host write protection.",
+      "controls": "Swipe to scroll and tap a folder or text file to open it. BOOT returns from a preview or toggles write protection in the file list.",
       "requirements": [
         "microSD"
       ],
@@ -2669,19 +3352,44 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-usb-stick.webp",
-          "alt": "USB Stick concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-usb-stick-thumb.webp",
+          "alt": "USB Stick on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-usb-stick-screen.webp",
+          "thumb": "/flash/media/app-pixels-usb-stick-screen-thumb.webp",
+          "alt": "USB Stick framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/usb-stick/tree/9bb135051258906980d9cb935f4e8110a1436774"
         }
       ],
-      "release": "https://github.com/app-pixels/usb-stick/tree/9bb135051258906980d9cb935f4e8110a1436774"
+      "release": "https://github.com/app-pixels/usb-stick/tree/9bb135051258906980d9cb935f4e8110a1436774",
+      "features": [
+        "Inspect folders on the touchscreen",
+        "Read text files without opening a laptop",
+        "Monitor bytes transferred in each direction",
+        "Block writes from the connected host"
+      ],
+      "requiredKeys": [],
+      "settings": [
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-weather": {
       "slug": "app-pixels-weather",
       "name": "Weather",
       "category": "Desk Companions",
-      "summary": "Check current conditions and the forecast for several cities.",
-      "about": "Open-Meteo supplies the default forecast without a key. Add LOCATION_2 and LOCATION_3 for other cities. The refresh interval is in minutes.",
+      "summary": "Check current conditions and a three-day outlook for up to three cities.",
+      "about": "The board looks up a city’s coordinates with Open-Meteo and requests a forecast over WiFi. It groups hourly readings into morning, afternoon and evening slots and converts weather codes to icons. This revision uses Open-Meteo without an API key.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/weather",
       "license": "MIT",
@@ -2689,7 +3397,7 @@
       "version": "v1.0.1",
       "commit": "0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c",
       "upstream": "https://www.app-pixels.com/apps/weather",
-      "controls": "Use BOOT to change city and PWR to fetch an update.",
+      "controls": "Tap BOOT to rotate, hold it for 0.8 seconds to refresh and use PWR to change cities.",
       "requirements": [
         "WiFi",
         "microSD"
@@ -2707,19 +3415,64 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-weather.webp",
-          "alt": "Weather concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-weather-thumb.webp",
+          "alt": "Weather on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-weather-screen.webp",
+          "thumb": "/flash/media/app-pixels-weather-screen-thumb.webp",
+          "alt": "Weather framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c"
         }
       ],
-      "release": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c"
+      "release": "https://github.com/app-pixels/weather/tree/0f9ed4e2d3dbc4f9f9d82d6ce58157d44a44208c",
+      "features": [
+        "Compare three daily time slots",
+        "Read temperature, humidity, wind and precipitation",
+        "Keep up to three city names on the card",
+        "Rotate the weather panel"
+      ],
+      "requiredKeys": [
+        "SSID",
+        "PASSWORD",
+        "LOCATION_1"
+      ],
+      "settings": [
+        [
+          "LOCATION_2 / LOCATION_3",
+          "Add cities to the PWR rotation."
+        ],
+        [
+          "WEATHER_REFRESH_MIN",
+          "Set the refresh interval in minutes. The default is 10."
+        ],
+        [
+          "WEATHER_API / WEATHER_API_KEY",
+          "The parser accepts these fields but the forecast still uses Open-Meteo. Leave the key blank."
+        ],
+        [
+          "SSID2 / PASSWORD2 / SSID3 / PASSWORD3",
+          "Add up to two fallback networks in numbered pairs."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     },
     "app-pixels-worldclock": {
       "slug": "app-pixels-worldclock",
       "name": "World Clock",
       "category": "Desk Companions",
-      "summary": "Compare local time across 21 cities.",
-      "about": "A single network sync supplies UTC at startup. Switching cities applies a different offset locally on the landscape display. Use a listed city for HOME_TIMEZONE or the clock starts in Berlin.",
+      "summary": "Compare the local time and date in 21 cities on a landscape display.",
+      "about": "Network time sets a UTC reference at startup. Selecting a city applies its built-in time-zone rule to that reference, so switching cities needs no additional request. The dot-matrix display redraws when the minute or city changes.",
       "creator": "App Pixels",
       "repo": "https://github.com/app-pixels/worldclock",
       "license": "MIT",
@@ -2727,7 +3480,7 @@
       "version": "v1.0.4",
       "commit": "e2fb8c462b101b55b00d7de4cceb83ccd36f36d6",
       "upstream": "https://www.app-pixels.com/apps/worldclock",
-      "controls": "Step through cities with BOOT and adjust brightness with PWR.",
+      "controls": "BOOT selects the next city. PWR changes the panel brightness.",
       "requirements": [
         "WiFi",
         "microSD"
@@ -2744,12 +3497,52 @@
       "media": [
         {
           "image": "/flash/media/app-pixels-worldclock.webp",
-          "alt": "World Clock concept beside the Waveshare board",
-          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp",
-          "credit": "ShipAtoms illustration with Waveshare photo. Not an app screenshot."
+          "thumb": "/flash/media/app-pixels-worldclock-thumb.webp",
+          "alt": "World Clock on the Waveshare AMOLED 1.8, simulated display",
+          "credit": "Waveshare photo with a source-rendered display",
+          "source": "https://static.hub.waveshare.com/upload/catalog/assets/fd3b305d-6c15-43c9-b23e-4d867729f623/product_4_3_1280.webp"
+        },
+        {
+          "image": "/flash/media/app-pixels-worldclock-screen.webp",
+          "thumb": "/flash/media/app-pixels-worldclock-screen-thumb.webp",
+          "alt": "World Clock framebuffer with sample data",
+          "credit": "App screen rendered from App Pixels source (MIT)",
+          "source": "https://github.com/app-pixels/worldclock/tree/e2fb8c462b101b55b00d7de4cceb83ccd36f36d6"
         }
       ],
-      "release": "https://github.com/app-pixels/worldclock/tree/e2fb8c462b101b55b00d7de4cceb83ccd36f36d6"
+      "release": "https://github.com/app-pixels/worldclock/tree/e2fb8c462b101b55b00d7de4cceb83ccd36f36d6",
+      "features": [
+        "Start in a favorite city",
+        "Move through 21 time zones offline after sync",
+        "Read the local weekday and date",
+        "Change the dot color"
+      ],
+      "requiredKeys": [
+        "SSID",
+        "PASSWORD"
+      ],
+      "settings": [
+        [
+          "HOME_TIMEZONE",
+          "Use a city from the built-in list, for example CHICAGO. Unknown names fall back to Berlin."
+        ],
+        [
+          "CLOCK_COLOR",
+          "Use six RGB hex digits such as #FE6000."
+        ],
+        [
+          "SSID2 / PASSWORD2 / SSID3 / PASSWORD3",
+          "Add up to two fallback networks in numbered pairs."
+        ],
+        [
+          "BRIGHTNESS",
+          "Set panel intensity from 1 to 255."
+        ],
+        [
+          "TIMEOUT",
+          "Set idle time in seconds. Zero disables automatic shutoff."
+        ]
+      ]
     }
   },
   "entries": [

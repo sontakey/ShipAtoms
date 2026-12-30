@@ -35,7 +35,14 @@ export async function generateMetadata(props: Props) {
     ...info,
     openGraph: {
       ...info.openGraph,
-      images: [{ url: image, width: 720, height: 405, alt: p.name }],
+      images: [
+        {
+          url: image,
+          width: p.collection ? 960 : 720,
+          height: p.collection ? 540 : 405,
+          alt: p.name,
+        },
+      ],
     },
     twitter: { ...info.twitter, images: [image] },
   };

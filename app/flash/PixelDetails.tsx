@@ -1,5 +1,5 @@
 import { CodeBlock } from "@/components/ReadingKit";
-import { CardGrid, SectionHeading } from "@/components/LibraryKit";
+import { CardGrid, SectionHeading, Specs } from "@/components/LibraryKit";
 import { projects, pixelShelves, appPath, type Project } from "@/lib/flash";
 
 export const pixelSections = [
@@ -22,6 +22,11 @@ export function PixelDetails({ app }: { app: Project }) {
       <section id="about">
         <SectionHeading>How it works</SectionHeading>
         <p>{app.about}</p>
+        <ul className="pixel-features">
+          {app.features?.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
+        </ul>
         <a href={app.upstream}>See screenshots on App Pixels</a>
       </section>
       <section id="controls">
@@ -32,15 +37,27 @@ export function PixelDetails({ app }: { app: Project }) {
         <SectionHeading>Requirements and setup</SectionHeading>
         <p>
           {required.length
-            ? "You’ll need " + required.join(" · ") + "."
+            ? "Required for this app · " + required.join(" · ") + "."
             : "Works offline without a microSD card."}{" "}
           Use the Waveshare ESP32-S3-Touch-AMOLED-1.8 with 16 MB flash and 8 MB
           PSRAM.
         </p>
+        {app.requiredKeys?.length ? (
+          <p>
+            Required keys in <code>/setup/setup.txt</code>
+          </p>
+        ) : null}
+        {!!app.requiredKeys?.length && (
+          <div className="pixel-keys">
+            {app.requiredKeys.map((k) => (
+              <code key={k}>{k}</code>
+            ))}
+          </div>
+        )}
         {app.setup?.length ? (
           <>
             <p>
-              {!required.includes("WiFi") && "These settings are optional. "}
+              {!app.requiredKeys?.length && "This example is optional. "}
               Save the following lines as plain text on the microSD card.
               Replace the sample values, safely eject the card and restart the
               board.
@@ -55,6 +72,17 @@ export function PixelDetails({ app }: { app: Project }) {
           </>
         ) : (
           <p>This app does not require a setup.txt file.</p>
+        )}
+        {!!app.settings?.length && (
+          <div className="pixel-settings">
+            <h3>Optional settings</h3>
+            <p>
+              To change the defaults, add one line per key to{" "}
+              <code>/setup/setup.txt</code> on a microSD card. For example,{" "}
+              <code>BRIGHTNESS=180</code> sets the display intensity at startup.
+            </p>
+            <Specs rows={app.settings.map(([key, help]) => [key, help])} />
+          </div>
         )}
         <a href="/how-to-flash/waveshare-amoled18">
           Waveshare USB and recovery guide
@@ -72,14 +100,24 @@ export function PixelDetails({ app }: { app: Project }) {
           3.3.13 and its libraries in an isolated directory. Build paths and
           dates are embedded, so a local build can have a different checksum.
         </p>
+        <p>
+          Keep <code>SensorLib 0.4.1</code> pinned. Version 0.5 removed the
+          CST816 touch header used by these builds. The script also pins Arduino
+          GFX 1.7.0 and XPowersLib 0.3.3. Its ESP32-S3 profile uses 16 MB QIO
+          flash, octal PSRAM and the 3 MB app partition.
+        </p>
         <CodeBlock
           label="Terminal"
           text={"python3 scripts/build-app-pixels.py " + app.slug}
         />
         <p>
-          Use the merged image in <code>.cache/app-pixels/out</code> with the
-          custom file option at offset <code>0x0</code>. Back up the board
-          first. The image replaces the bootloader, partition table and app.
+          Find{" "}
+          <code>
+            {app.slug}-{app.version}.bin
+          </code>{" "}
+          in <code>.cache/app-pixels/out</code>. Use the custom file option at
+          offset <code>0x0</code>. Back up the board first. The image replaces
+          the bootloader, partition table and app.
         </p>
       </section>
       <section id="related">

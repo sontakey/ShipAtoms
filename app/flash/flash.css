@@ -723,3 +723,82 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+.pixel-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  margin: var(--space-5) 0;
+  list-style: none;
+}
+.pixel-features li {
+  padding: var(--space-4);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  line-height: 1.5;
+}
+.pixel-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.pixel-keys code {
+  padding: 4px 8px;
+  color: var(--green);
+  background: var(--tint);
+  border-radius: 6px;
+}
+.pixel-settings {
+  margin-block: var(--space-6);
+}
+.pixel-settings dt {
+  font: 13px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.pixel-gallery .demo-stage {
+  aspect-ratio: 4/3;
+  background: var(--tint);
+}
+.pixel-gallery .demo-stage[data-screen="true"] {
+  background: radial-gradient(ellipse at 50% 20%, #344941, #101916 80%);
+}
+.pixel-gallery .demo-stage[data-screen="true"] button img {
+  padding: var(--space-3);
+}
+.pixel-gallery .demo-strip button {
+  flex-basis: min(30%, 136px);
+}
+.pixel-gallery .demo-strip img {
+  object-fit: contain;
+}
+.pixel-gallery .demo-strip span {
+  bottom: 0;
+  right: 0;
+  font: 11px/1.4 var(--mono);
+}
+.pixel-preview {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pixel-preview {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #101916;
+    opacity: 0;
+  }
+  .firmware-card:is(:focus-visible, :hover) .pixel-preview {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-catalog .pixel-preview {
+    transition: opacity 180ms ease;
+  }
+}

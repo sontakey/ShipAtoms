@@ -17,9 +17,11 @@ export default function AppPixels() {
       <Breadcrumb parent={["/flash", "Firmware Hub"]}>App Pixels</Breadcrumb>
       <PageHero
         detail
-        image={board.image}
+        image="/flash/media/app-pixels-collection.webp"
         art="featured-software"
-        caption={<a href={board.source}>Official Waveshare photo</a>}
+        caption={
+          <a href={board.source}>Waveshare photo · Simulated app screens</a>
+        }
         summary={index.get(path)!.summary}
         details={
           <SectionNav label="App Pixels resources">
@@ -73,8 +75,9 @@ export default function AppPixels() {
             <a href="https://github.com/ppratik96/orbital-arcade">ppratik96</a>{" "}
             contributed Orbital Arcade to the{" "}
             <a href="https://www.app-pixels.com/">App Pixels catalog</a>.
-            ShipAtoms created the illustrations using the official board photo.
-            Orbital Arcade shows the creator’s game screens.
+            ShipAtoms rendered the displays with the apps’ own drawing code and
+            sample inputs, then fitted them to the official Waveshare photo.
+            Open any app to inspect its full screen.
           </p>
           <p>
             The{" "}

@@ -248,7 +248,7 @@ const facets = [
 const featured = [
   "term",
   "popkawatch",
-  "app-pixels-bubble-level",
+  "app-pixels-orbital-arcade",
   "quota",
   "desk",
   "watch",
@@ -481,7 +481,7 @@ export default function Flash({
         />
       </FilterBar>
       {!results.length && <NoMatches reset={reset} term={state.q} />}
-      {sections.map(({ category, groups }) => (
+      {sections.map(({ category, groups }, sectionIndex) => (
         <div key={category}>
           {category && (
             <SectionHeading meta={groups.length}>{category}</SectionHeading>
@@ -511,15 +511,20 @@ export default function Flash({
                   >
                     <ResourcePhoto
                       src={project.cover ?? model.image}
-                      eager={i < 4}
+                      eager={sectionIndex === 0 && i < 4}
                     />
                     {video && (
                       <span className="clip-mark" aria-label="Video available">
                         <PlayIcon />
                       </span>
                     )}
-                    {project.collection && project.creator === "App Pixels" && (
-                      <span className="reference-note">Illustration</span>
+                    {pixels && project.media?.[1] && (
+                      <img
+                        className="pixel-preview"
+                        src={project.media[1].image}
+                        loading="lazy"
+                        alt=""
+                      />
                     )}
                     {!project.cover && (
                       <span className="reference-note">Board photo</span>

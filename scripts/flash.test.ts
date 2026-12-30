@@ -665,3 +665,37 @@ test("local releases reject changed paths, sizes and hashes", async () => {
     Object.assign(part, original);
   }
 });
+
+test("each App Pixels page includes a distinct source render and setup guidance", async () => {
+  const screens = new Set<string>();
+  for (const app of Object.values(projects).filter(
+    (p) => p.collection === "app-pixels",
+  )) {
+    const [board, screen] = app.media!;
+    assert.equal(board.image, app.cover);
+    assert.equal(screen.source, app.repo + "/tree/" + app.commit);
+    assert.equal(
+      screen.credit,
+      "App screen rendered from " + app.creator + " source (MIT)",
+    );
+    const image = readFileSync("public" + screen.image);
+    const { width, height } = await sharp(image).metadata();
+    assert.deepEqual(
+      [width, height],
+      app.slug === "app-pixels-worldclock" ? [448, 368] : [368, 448],
+    );
+    screens.add(createHash("sha256").update(image).digest("hex"));
+    assert(
+      app.features && app.features.length >= 3 && app.features.length <= 5,
+    );
+    for (const key of app.requiredKeys ?? []) {
+      assert(
+        app.setup?.some((line) => line.startsWith(key + "=")),
+        app.slug + " " + key,
+      );
+    }
+    for (const [key, description] of app.settings ?? [])
+      assert(key && description);
+  }
+  assert.equal(screens.size, 24);
+});
