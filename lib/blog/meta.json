@@ -1,5 +1,24 @@
 [
   {
+    "id": "dfm",
+    "topic": "Board",
+    "title": "PCB Design for Manufacturing (DFM) and Automated Pre-Fab Checks",
+    "description": "Run KiCad ERC and DRC, inspect Gerbers and drills, and check paste, polarity and placement against the assembly drawing before ordering a board.",
+    "alt": "Exploded view of a circuit board, a push switch and the key above it",
+    "media": "kicad",
+    "caption": "KiCad project home page and its schematic and board editor previews",
+    "credit": "kicad",
+    "cta": "/guides/prototype-to-manufacturing",
+    "label": "Prepare a manufacturing release",
+    "related": [
+      "kicad",
+      "order"
+    ],
+    "asset": "pre-order",
+    "slug": "automated-dfm-checks",
+    "published": "2026-12-30"
+  },
+  {
     "id": "picase",
     "topic": "Body",
     "title": "Design a 3D printed Raspberry Pi case",

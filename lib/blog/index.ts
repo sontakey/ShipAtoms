@@ -1,3 +1,4 @@
+import dfm from "./dfm";
 import kicad from "./kicad";
 import picase from "./picase";
 import deck from "./deck";
@@ -45,7 +46,7 @@ function references(slug: string) {
 }
 
 const drafts: Record<string, string> = {
-  kicad, picase, deck, practice,
+  dfm, kicad, picase, deck, practice,
   benchmarks,
   proof,
   demand,
@@ -113,6 +114,7 @@ export function rows(table: string) {
   return cells;
 }
 const covers: Record<string, keyof typeof artwork> = {
+  dfm: "manufacturing",
   kicad: "manufacturing", picase: "projects-alt", deck: "devices", practice: "manufacturing",
   benchmarks: "featured-robots",
   proof: "blog",

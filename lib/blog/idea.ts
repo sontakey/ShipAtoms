@@ -81,6 +81,8 @@ For a connected version, publish the supported actions and the current measured 
 
 Pick the smallest doubtful interface and test it first. The [vibe manufacturing catalog](/vibe-manufacturing) helps choose software once you know what file you need. For the scanner, that first deliverable is still a small piece of plastic you can try with one hand.
 
+For a complete build, follow the [prompt-to-hardware playbook](/guides/prompt-to-hardware-prototype) through the first board and the [handoff to an assembler](/guides/prototype-to-manufacturing).
+
 ## faq | Frequently asked questions
 
 ? What is vibe manufacturing? | It is a way to design physical products by turning a conversation into editable files, checking them against real constraints and making a reviewed version. A fit test feeds the next change.

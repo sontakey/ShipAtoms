@@ -5,6 +5,8 @@ import { productPath } from "./bench";
 
 // Curated examples work in both directions. Never infer a device from a topic.
 const examples: Record<string, string[]> = {
+  "/guides/prompt-to-hardware-prototype": ["atopile--atopile", "build123d--build123d"],
+  "/guides/electronics-bom-and-component-sourcing": ["nvsofts--jlcpcb-parts-mcp"],
   "/guides/code-first-eda": ["atopile--atopile", "tscircuit--tscircuit"],
   "/guides/prompt-to-pcb": [
     "seeed-studio--kicad-mcp-server",

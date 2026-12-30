@@ -222,6 +222,7 @@ export default async function Page({ params }: Props) {
               headers={["Review stage", "From bits to atoms"]}
               rows={pipeline}
             />
+            <p>Follow a design from <a href="/guides/prompt-to-hardware-prototype">prompt to working hardware</a>, then plan the <a href="/guides/evt-dvt-pvt">validation builds</a> before shipping.</p>
             <h2>Hardware workspaces</h2>
           </>
         )}

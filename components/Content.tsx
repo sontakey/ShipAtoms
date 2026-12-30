@@ -401,7 +401,10 @@ export function Article({ r }: { r: Resource }) {
         {r.notes.map(([name, txt], i) => (
           <section key={name} id={"note-" + (i + 1)}>
             <SectionHeading>{name}</SectionHeading>
-            <p>{txt}</p>
+            <p>{txt.split(/(\[[^\]]+\]\(\/[a-z0-9/-]+\))/g).map((part, index) => {
+              const link = /^\[([^\]]+)\]\((\/[a-z0-9/-]+)\)$/.exec(part);
+              return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
+            })}</p>
             {r.code?.[i] && <CodeBlock text={r.code[i]} label={name} />}
           </section>
         ))}

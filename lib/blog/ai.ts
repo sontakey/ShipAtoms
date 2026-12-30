@@ -70,6 +70,8 @@ Ask for the smallest package another person can open without the original chat. 
 
 For teams already working in code, start with the [code-first EDA guide](/guides/code-first-eda). For an existing Altium project, read [KiCad versus Altium Monkey](/compare/kicad-vs-altium-monkey) before assuming an inspection utility replaces a layout editor. You may need a reliable report more than you need a new authoring tool.
 
+Before choosing a layout tool, check where its exports fit in the [hardware prototype workflow](/guides/prompt-to-hardware-prototype). Run the same [pre-fab checks](/blog/automated-dfm-checks) on each candidate board.
+
 ## faq | Frequently asked questions
 
 ? What is the best AI for PCB design? | For a written brief, evaluate Flux against a hand-checked connection list. For layout from an existing circuit, try a placement and routing tool such as Quilter. Judge the tool on the errors you still have to fix.

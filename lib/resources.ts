@@ -1,3 +1,4 @@
+import { hardware } from "./prototypeGuides";
 import { workshop } from "./workshop";
 import {
   boards,
@@ -757,6 +758,7 @@ guide(
       "What should I check before release?",
       "Trace the supply from the connector to each load. Check every polarized footprint. For a standard two-layer JLCPCB board with 1 oz copper, set trace and gap minima to at least 0.10 mm. Run DRC and review every exception.",
     ],
+    ["Where does this fit in a build?", "Follow the [hardware prototype playbook](/guides/prompt-to-hardware-prototype) to check the enclosure and stock before layout. Run the [pre-fab checklist](/blog/automated-dfm-checks) on the exported files."],
   ],
   [
     "Why inspect the exported board?",
@@ -819,6 +821,7 @@ guide(
       "What stays with the buyer?",
       "Freeze the files and quantities. Have a person inspect substitutes and shipping charges. Approve a single order against that revision only.",
     ],
+    ["Where does this fit in a build?", "Use the [prototype playbook](/guides/prompt-to-hardware-prototype) to decide when to request a quote. Compare the returned part matches with your [approved BOM](/guides/electronics-bom-and-component-sourcing)."],
   ],
   [
     "Does MacroFab publish a customer ordering endpoint?",
@@ -828,4 +831,5 @@ guide(
 );
 export { checked };
 
+resources.push(...hardware);
 resources.push(...workshop.map(r => ({ ...r, checkedOn: null })));

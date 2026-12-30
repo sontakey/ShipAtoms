@@ -1,4 +1,9 @@
 const titles: Record<string, string> = {
+  "/blog/automated-dfm-checks": "PCB DFM checklist and automated pre-fab checks",
+  "/guides/prompt-to-hardware-prototype": "Prompt to shipped hardware prototype playbook",
+  "/guides/prototype-to-manufacturing": "From hardware prototype to turnkey PCB assembly",
+  "/guides/evt-dvt-pvt": "EVT, DVT and PVT hardware validation stages",
+  "/guides/electronics-bom-and-component-sourcing": "Electronics BOM and component sourcing with APIs",
   "/blog/ai-cad-benchmarks-beyond-single-parts": "AI CAD benchmarks: testing parts and working assemblies",
   "/flash": "ESP32 Web Flasher: Flash ESP32 in Your Browser",
   "/collections/stackchan": "StackChan: M5Stack Projects, Firmware and Builds",
@@ -20,6 +25,10 @@ const titles: Record<string, string> = {
 };
 
 const descriptions: Record<string, string> = {
+  "/guides/prompt-to-hardware-prototype": "Follow a USB logger from an AI prompt to a shipped hardware prototype, including PCB design, enclosure fit, parts, costs and physical tests.",
+  "/guides/prototype-to-manufacturing": "Prepare Gerbers, BOM, placement files and tests for a PCBA prototype. Compare turnkey assembly costs and plan a contract manufacturer handoff.",
+  "/guides/evt-dvt-pvt": "Compare EVT, DVT and PVT unit counts, enclosure tooling, compliance checks and exit criteria before releasing hardware for mass production.",
+  "/guides/electronics-bom-and-component-sourcing": "Build a BOM with exact MPNs, check JLCPCB Basic and Extended fees, and compare LCSC stock with DigiKey and Mouser API results.",
   "/collections/ai-3d-printing": "Set up a printer camera, test spaghetti detection and review AI-generated parts before slicing. Compare Klipper, OctoPrint and Bambu workflows.",
   "/": "Explore open hardware projects, ESP32 builds, Physical AI, AI design tools and fab guides. Learn how a device goes from circuit and code to prototype.",
   "/collections/open-biosignal-ai":
