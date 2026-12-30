@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { find, save, record } from "@/lib/newsletter/store";
 import { bounded } from "@/lib/newsletter/http";
 import { ready, stateless, preference } from "@/lib/newsletter/transport.mjs";
+import { forwardReceived } from "@/lib/newsletter/inbound-forward.mjs";
 export async function POST(req: Request) {
   const secret = process.env.RESEND_WEBHOOK_SECRET;
   if (!ready || !secret) return new Response(null, { status: 503 });
@@ -61,6 +62,14 @@ export async function POST(req: Request) {
         }
       }
       if (!stateless) await record(type, "resend", id);
+    }
+    if (type === "email.received") {
+      try {
+        await forwardReceived(data?.email_id);
+      } catch {
+        // Ask Resend to retry; the idempotency key prevents duplicate forwards.
+        return new Response(null, { status: 503 });
+      }
     }
     return new Response(null, { status: 204 });
   } catch {
