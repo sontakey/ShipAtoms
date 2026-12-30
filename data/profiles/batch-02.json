@@ -181,8 +181,8 @@
     ],
     "faqs": [
       {
-        "q": "Can I read Markdown files directly on an X4 with CrossPoint?",
-        "a": "Markdown is outside the documented native format list. Export a structured document to EPUB to preserve chapter navigation, or use plain text if formatting is unimportant."
+        "q": "Can CrossPoint Reader open PDF or Markdown files on an X4?",
+        "a": "CrossPoint Reader lists neither PDF nor Markdown as a native format. Export a structured document to EPUB to preserve chapter navigation, or use plain text if formatting is unimportant."
       },
       {
         "q": "Does syncing progress also transfer my books?",

@@ -3630,7 +3630,7 @@
    "Features",
    "Integration"
   ],
-  "compatibilityNote": null
+  "compatibilityNote": "LVGL supports monochrome, e-paper, OLED and TFT displays. A typical interface needs about 100 kB of RAM and 200–300 kB of flash, depending on fonts and images. A minimal configuration can fit in 32 kB of RAM and 128 kB of flash, plus display buffers."
  },
  {
   "slug": "bodmer--tft_espi",
@@ -4270,7 +4270,7 @@
   "guideSections": [
    "Adafruit_BusIO overview"
   ],
-  "compatibilityNote": null
+  "compatibilityNote": "Adafruit BusIO abstracts I2C, SPI and UART transactions for device drivers. The library declares support for all Arduino architectures (architectures=*)."
  },
  {
   "slug": "adafruit--adafruit_sensor",

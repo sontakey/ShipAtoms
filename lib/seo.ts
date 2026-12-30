@@ -62,6 +62,7 @@ const descriptions: Record<string, string> = {
   "/projects/jgauchia--icenav-v3": "IceNav v3 builds a handheld offline GPS navigator on ESP32-S3 or P4 with OpenStreetMap tiles or vector maps on SD card. See boards, maps and setup.",
   "/projects/schreibfaul1--esp32-miniwebradio": "ESP32-MiniWebRadio V4 is an internet radio, SD player and alarm clock for ESP32-S3, S31 or P4. Check flash and PSRAM needs, SD card setup and Wi-Fi issues.",
   "/projects/bigbag--papyrix-reader": "PapyriX replaces the firmware on Xteink X3, X4, X4 Pro and Seeed reTerminal Sticky e-paper readers. Match the binary to each device before installing.",
+  "/projects/78--xiaozhi-esp32": "Xiaozhi turns an ESP32 voice terminal into a conversational assistant that responds to a wake word, shows expressions and controls local peripherals.",
   "/projects/pschatzmann--arduino-audio-tools": "Connect audio sources, codecs and I2S outputs with Arduino Audio Tools. Test a generated signal in Serial Plotter before connecting an external DAC.",
   "/projects/openai--openai-live-esp32": "Stream speech and captions on a Waveshare ESP32-S3 with openai-live-esp32. This experimental Live API project has no official OpenAI support.",
   "/projects/tinygs--tinygs": "Build a TinyGS ground station with an ESP32 and a compatible LoRa radio to receive packets from satellites and weather probes.",
