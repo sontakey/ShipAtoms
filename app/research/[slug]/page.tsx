@@ -63,6 +63,8 @@ export default async function Entry({ params }: Props) {
             {r.code && <ActionLink href={r.code}>Code</ActionLink>}
           </div>
         }
+        image={r.lead?.image}
+        caption={r.lead && <a href={r.lead.source}>{r.lead.caption}</a>}
         art="research"
         summary={r.summary}
       >
@@ -101,8 +103,7 @@ export default async function Entry({ params }: Props) {
           <p>{r.exercise}</p>
           {slug === "toward-intelligent-wearables" && (
             <p>
-              <a href="/collections/open-wearables">Compare wearable prototypes</a> and follow the sensing studies below.
-              The ear and headband studies describe hardware without a verified design release.
+              <a href="/collections/open-wearables?q=Taiting+Lu">Compare the ring designs</a> or explore how moving a sensor to the ear or head changes what it can measure.
             </p>
           )}
           {slug === "toward-intelligent-wearables" && (
@@ -188,7 +189,10 @@ export default async function Entry({ params }: Props) {
               <a href={r.dataset}>Dataset documentation</a> · {r.dataLicense}
             </p>
           )}
-          {!r.code && <p>No separate code release verified for this entry.</p>}
+          {slug === "omnirouting" && (
+            <p><a href="/research/bluefruit-notice.txt">Adafruit board credit and license</a></p>
+          )}
+          {!r.code && !r.lead && <p>No separate code release verified for this entry.</p>}
           <p>
             The paper license applies to the manuscript. Check separate terms
             for weights, component libraries and third-party designs before

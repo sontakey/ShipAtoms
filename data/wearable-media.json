@@ -1134,9 +1134,9 @@
     "logoType": "Shared fallback",
     "logoSource": null,
     "image": "/wearables/omnilab-dev--iring_opensource.webp",
-    "imageType": "Assembly and interaction views",
-    "source": "https://www.taitinglu.com/assets/material/iring_overview.jpg",
-    "credit": "Taiting Lu and iRing collaborators",
+    "imageType": "Touchscreen in use",
+    "source": "https://runzeliu.com/iRing_site/3830398.3830549.pdf#page=10",
+    "credit": "Liu et al. · Fig. 14b, cropped · CC BY 4.0",
     "missing": null
   },
   "https://github.com/TaitingLu/InvisiSpeech-Hardware": {
@@ -1144,11 +1144,12 @@
     "logo": null,
     "logoType": "Shared fallback",
     "logoSource": null,
-    "image": "/wearables/taitinglu--invisispeech-hardware.webp",
-    "imageType": "Brace and circuit photos",
-    "source": "https://www.taitinglu.com/assets/material/invisispeech_overview.jpg",
-    "credit": "Taiting Lu and InvisiSpeech collaborators",
-    "missing": null
+    "image": "/wearables/taitinglu--invisispeech-hardware.jpg",
+    "imageType": "Brace and sensor",
+    "source": "https://static.siplab.org/papers/uist2026-invisispeech.pdf#page=1",
+    "credit": "Jiang et al. · Fig. 1b · CC BY-NC-ND 4.0",
+    "missing": null,
+    "backdrop": "linear-gradient(black, black)"
   },
   "https://github.com/TaitingLu/sign_language": {
     "name": "SignQuery / ASLRing",
@@ -1166,10 +1167,10 @@
     "logo": null,
     "logoType": "Shared fallback",
     "logoSource": null,
-    "image": "/wearables/yinchengjin--signglass.webp",
-    "imageType": "Prototype photo",
+    "image": "/wearables/yinchengjin--signglass.jpg",
+    "imageType": "Camera frame",
     "source": "https://taiting-website-media.s3.us-east-2.amazonaws.com/paper_signglass.pdf#page=7",
-    "credit": "Cai et al. · Fig. 7, cropped",
+    "credit": "Cai et al. · Fig. 7c",
     "missing": null
   },
   "https://github.com/shawnljn/AquaTag": {
@@ -1177,10 +1178,10 @@
     "logo": null,
     "logoType": "Shared fallback",
     "logoSource": null,
-    "image": "/wearables/shawnljn--aquatag.webp",
-    "imageType": "Assembly render",
+    "image": "/wearables/shawnljn--aquatag.jpg",
+    "imageType": "Assembled logger",
     "source": "https://shawnljn.github.io/papers/aquatag-imwut-2026.pdf#page=10",
-    "credit": "AquaTag authors · Fig. 4, cropped · CC BY 4.0",
+    "credit": "Li et al. · Fig. 4c · CC BY 4.0",
     "missing": null
   }
 }

@@ -805,13 +805,18 @@
       "atopile--atopile",
       "tscircuit--tscircuit"
     ],
-    "method": "The benchmark separates visual recognition of symbols from reasoning about their connections.",
-    "limits": "A correct component label can hide an incorrect junction.",
+    "method": "Start with the regulator in the diagram. A reader has to find its input, output and ground pins, then follow each wire. OmniSch scores tasks ranging from locating symbols to turning the drawing into a list of connected pins.",
+    "limits": "Two wires can cross without joining. A missed junction dot can change which pins share power even when every symbol has the right name.",
     "exercise": "Export a netlist and compare its endpoints with your trace.",
     "dataset": "https://huggingface.co/datasets/OmniEDA/OmniSch",
     "dataLicense": "Gated. MIT for OmniEDA materials. Third-party designs retain their own terms.",
     "code": "",
-    "codeLicense": ""
+    "codeLicense": "",
+    "lead": {
+      "image": "/research/omnisch.webp",
+      "source": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/1507.pdf#page=2",
+      "caption": "Voltage regulator schematic · Lu et al."
+    }
   },
   {
     "slug": "omnilayout",
@@ -846,13 +851,18 @@
       "atopile--atopile",
       "tscircuit--tscircuit"
     ],
-    "method": "The benchmark pairs circuit evidence with board geometry to test component placement.",
-    "limits": "Its geometric evaluator omits some fabrication rules.",
+    "method": "A schematic tells you which parts connect. The board outline tells you where they can fit. OmniLayout pairs these clues so a model can choose a position and rotation for each component.",
+    "limits": "Several arrangements can fit the outline. A connector can clear nearby parts yet face into the case, leaving no room for a cable. Check the enclosure before committing to a placement.",
     "exercise": "Compare the change in loop area with the change in total wire length.",
     "dataset": "https://huggingface.co/datasets/OmniEDA/OmniLayout",
     "dataLicense": "A Hugging Face login is required. CC BY 4.0 covers eligible documentation and metadata, MIT covers the tools, and source designs and derived labels retain their original terms.",
     "code": "",
-    "codeLicense": ""
+    "codeLicense": "",
+    "lead": {
+      "image": "/research/omnilayout.webp",
+      "source": "https://www.omnieda.com/figs/reference.png",
+      "caption": "Reference placement · Lu et al."
+    }
   },
   {
     "slug": "omnirouting",
@@ -893,13 +903,18 @@
       "atopile--atopile",
       "tscircuit--tscircuit"
     ],
-    "method": "Board inputs and reference routes let you inspect connectivity and the paths a model chose.",
-    "limits": "A completed path can still violate your fabricator’s clearance rules.",
+    "method": "Once the parts are in place, each group of connected pins needs a path through the copper. OmniRouting compares proposed paths with the connections the circuit requires and the space available on each layer.",
+    "limits": "A route can reach every pin and still leave too little space between traces. Run the board maker’s design rules before sending the layout for fabrication.",
     "exercise": "Check via drill size and copper spacing against the board house limits.",
     "dataset": "https://huggingface.co/datasets/OmniEDA/OmniRouting",
     "dataLicense": "Gated. MIT for OmniEDA materials. Third-party designs retain their own terms.",
     "code": "",
-    "codeLicense": ""
+    "codeLicense": "",
+    "lead": {
+      "image": "/research/omnirouting.png",
+      "source": "https://learn.adafruit.com/introducing-the-adafruit-bluefruit-le-uart-friend/downloads",
+      "caption": "Bluefruit LE UART Friend · Limor Fried, Adafruit · CC BY-SA 3.0"
+    }
   },
   {
     "slug": "omnimech",
@@ -940,13 +955,18 @@
       "cadquery--cadquery",
       "build123d--build123d"
     ],
-    "method": "The release pairs 5,000 CAD samples with evaluation code. Compare the reconstructed solid with the reference from more than one direction.",
-    "limits": "A close silhouette can hide a blind hole where a through hole belongs.",
+    "method": "A front view gives width and height, while a side view reveals depth. OmniMech pairs drawings and rendered views with reference parts so you can compare a reconstructed solid with the original.",
+    "limits": "Two parts can look identical from above even if only one has a hole that goes all the way through. A section view exposes that difference.",
     "exercise": "Measure the bore depth and wall thickness in the section.",
     "dataset": "https://huggingface.co/datasets/OmniEDA/OmniMech",
     "dataLicense": "Gated. MIT for OmniEDA materials. Third-party designs retain their own terms.",
     "code": "",
-    "codeLicense": ""
+    "codeLicense": "",
+    "lead": {
+      "image": "/research/omnimech.webp",
+      "source": "https://omnimech.dev/drawings/case-01.png",
+      "caption": "Dimensioned part · OmniMech, Lu et al."
+    }
   },
   {
     "slug": "omnicad",
@@ -994,13 +1014,18 @@
       "cadquery--cadquery",
       "build123d--build123d"
     ],
-    "method": "The robotics assembly benchmark uses component poses, mate relations and images. Lu lists an electronics-coupled assembly version as an AAAI 2027 oral.",
-    "limits": "The card says release pending while the file index lists data.zip. Its contents remain unverified.",
+    "method": "Given a set of parts and a picture of the finished assembly, a model chooses where each part goes, which way it faces and which surfaces meet. For a hinge, the holes in both leaves must line up with the pin.",
+    "limits": "Parts that fit in the final position can still be impossible to install. Try sliding the hinge pin into place. If a bracket blocks the path, the assembly order or the design needs to change.",
     "exercise": "Check the alignment of the opening and the clearance needed to insert the plug.",
     "dataset": "https://huggingface.co/datasets/OmniEDA/OmniCAD",
     "dataLicense": "Gated. MIT for OmniEDA materials. Third-party designs retain their own terms.",
     "code": "",
-    "codeLicense": ""
+    "codeLicense": "",
+    "lead": {
+      "image": "/research/omnicad.jpg",
+      "source": "https://arxiv.org/pdf/2608.22637#page=2",
+      "caption": "Reference assembly · Wang et al. · CC BY-NC-SA 4.0"
+    }
   },
   {
     "slug": "lmm4-ic4k",
@@ -1035,13 +1060,18 @@
       "atopile--atopile",
       "tscircuit--tscircuit"
     ],
-    "method": "ICGeo8K combines real and synthetic footprint examples to train a model to read geometric labels.",
-    "limits": "A package outline and a recommended copper land pattern can have different dimensions.",
+    "method": "The model reads the arrows and numbers on a chip drawing and assigns each measurement to a feature, such as pad width or the distance between pad centers. The training examples mix real datasheets with synthetic drawings.",
+    "limits": "The metal leads on a chip and the copper pads on the board can have different widths. Look for the manufacturer’s recommended land pattern before drawing the pads.",
     "exercise": "Calculate the span between first and last pad centers and compare it with the footprint.",
     "code": "",
     "codeLicense": "",
     "dataset": "",
-    "dataLicense": ""
+    "dataLicense": "",
+    "lead": {
+      "image": "/research/lmm4-ic4k.jpg",
+      "source": "https://www.taitinglu.com/assets/papers/lmm4-ic4k.pdf#page=2",
+      "caption": "Pad dimensions · Wang et al."
+    }
   },
   {
     "slug": "iclagent",
@@ -1070,13 +1100,18 @@
       "atopile--atopile",
       "tscircuit--tscircuit"
     ],
-    "method": "The workflow splits diagram selection, package classification and geometric labeling across agents.",
-    "limits": "Choosing a related package variant can invalidate every later measurement.",
+    "method": "One agent finds the footprint drawing in a datasheet. Another identifies the package type, which determines what to measure. For a square chip with pads on four sides, the next step is to count the pads on each edge and read their spacing.",
+    "limits": "A datasheet can cover several packages with similar names. Even perfectly measured dimensions will be wrong for your board if the first agent chose the wrong drawing.",
     "exercise": "Match the orderable part suffix to its drawing before checking pad width.",
     "code": "",
     "codeLicense": "",
     "dataset": "",
-    "dataLicense": ""
+    "dataLicense": "",
+    "lead": {
+      "image": "/research/iclagent.jpg",
+      "source": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/9633.pdf#page=2",
+      "caption": "Recommended land pattern · Wang et al."
+    }
   },
   {
     "slug": "toward-intelligent-wearables",
@@ -1097,12 +1132,17 @@
       "atopile--atopile",
       "tscircuit--tscircuit"
     ],
-    "method": "Lu connects ring prototypes with work on reading schematics and integrated circuit drawings.",
-    "limits": "This forum paper describes a research direction. Each physical design still needs bench tests.",
+    "method": "A ring has to fit a battery, a circuit board and sensors around a finger. Lu uses prototypes like these to connect physical design choices with tasks that AI can help with, such as finding a sensor pin in a schematic or reading a chip drawing.",
+    "limits": "A schematic can tell you whether the pulse sensor has power. To find out whether the case holds it close enough to the skin, compare pulse traces from different fits on a suitable test fixture.",
     "exercise": "Trace its sensor from the schematic to the opening in the enclosure.",
     "code": "",
     "codeLicense": "",
     "dataset": "",
-    "dataLicense": ""
+    "dataLicense": "",
+    "lead": {
+      "image": "/research/toward-intelligent-wearables.webp",
+      "source": "https://runzeliu.com/iRing_site/assets/assembly-8.webp",
+      "caption": "Assembling iRing · Liu et al."
+    }
   }
 ]
