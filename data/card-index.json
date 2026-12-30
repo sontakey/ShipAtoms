@@ -1,5 +1,6 @@
 {
   "projects": [
+    "lean-retarget--lean-retarget",
     "waveshareteam--ugv_rpi",
     "waveshareteam--waveshare_roarm_sdk",
     "raspberrypi--pico-playground",

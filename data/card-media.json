@@ -1,5 +1,6 @@
 {
   "projects": {
+    "lean-retarget--lean-retarget": "https://lean-retarget.github.io/assets/media/teaser.jpg",
     "waveshareteam--ugv_rpi": "https://raw.githubusercontent.com/waveshareteam/ugv_rpi/HEAD/media/UGV-Rover-details-23.jpg",
     "waveshareteam--waveshare_roarm_sdk": "https://raw.githubusercontent.com/waveshareteam/waveshare_roarm_sdk/HEAD/images/roarm_m2.png",
     "raspberrypi--pico-playground": "https://raw.githubusercontent.com/raspberrypi/pico-playground/HEAD/scanvideo/demo1/screenshot.jpg",
