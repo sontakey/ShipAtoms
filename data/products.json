@@ -9240,7 +9240,12 @@
    "sha256": "de3a2bdaef5befef445b58a9625ace74b5900dc97b99293ced932231325e962e"
   },
   "buildTarget": "CircuitPython: itsybitsy_m4_express",
-  "setupUrl": "https://circuitpython.org/board/itsybitsy_m4_express/"
+  "setupUrl": "https://circuitpython.org/board/itsybitsy_m4_express/",
+  "pinSource": "https://learn.adafruit.com/introducing-adafruit-itsybitsy-m4/pinouts",
+  "drawingUrl": null,
+  "schematicUrl": null,
+  "memorySource": "https://www.adafruit.com/product/3800",
+  "referenceNote": "Official Adafruit reference for product 3800. Check the pin labels against the linked guide before wiring."
  },
  {
   "slug": "adafruit-feather-m4-express",
@@ -9302,7 +9307,12 @@
    "sha256": "e79afa4fed44f320be4cbb2ff4c51f478ccfa5d5abcecf18d37c96afcd8d46db"
   },
   "buildTarget": "CircuitPython: feather_m4_express",
-  "setupUrl": "https://circuitpython.org/board/feather_m4_express/"
+  "setupUrl": "https://circuitpython.org/board/feather_m4_express/",
+  "pinSource": "https://learn.adafruit.com/adafruit-feather-m4-express-atsamd51/pinouts",
+  "drawingUrl": null,
+  "schematicUrl": null,
+  "memorySource": "https://www.adafruit.com/product/3857",
+  "referenceNote": "Official Adafruit reference for product 3857. Check the pin labels against the linked guide before wiring."
  },
  {
   "slug": "adafruit-trinkey-qt2040",
@@ -9364,7 +9374,12 @@
    "sha256": "3b1de932a5e8d9ccc129f3e315a9bb38853214e3b55c9080bba71ef7589a4fa4"
   },
   "buildTarget": "CircuitPython: adafruit_qt2040_trinkey",
-  "setupUrl": "https://circuitpython.org/board/adafruit_qt2040_trinkey/"
+  "setupUrl": "https://circuitpython.org/board/adafruit_qt2040_trinkey/",
+  "pinSource": "https://learn.adafruit.com/adafruit-trinkey-qt2040/pinouts",
+  "drawingUrl": null,
+  "schematicUrl": null,
+  "memorySource": "https://www.adafruit.com/product/5056",
+  "referenceNote": "Official Adafruit reference for product 5056. Check the pin labels against the linked guide before wiring."
  },
  {
   "slug": "adafruit-rp2040-prop-maker-feather",
@@ -9425,6 +9440,11 @@
    "sha256": "631eacb0aaf8adb546cc7a1dcbca3587caa097b187a4353cd1feb4bbc621916d"
   },
   "buildTarget": "CircuitPython: adafruit_feather_rp2040_prop_maker",
-  "setupUrl": "https://circuitpython.org/board/adafruit_feather_rp2040_prop_maker/"
+  "setupUrl": "https://circuitpython.org/board/adafruit_feather_rp2040_prop_maker/",
+  "pinSource": "https://learn.adafruit.com/adafruit-rp2040-prop-maker-feather/pinouts",
+  "drawingUrl": null,
+  "schematicUrl": null,
+  "memorySource": "https://www.adafruit.com/product/5768",
+  "referenceNote": "Official Adafruit reference for product 5768. Check the pin labels against the linked guide before wiring."
  }
 ]
