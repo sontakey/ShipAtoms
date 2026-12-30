@@ -323,5 +323,48 @@
       "docs": "https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/FIRST_STATION.md",
       "manufacturer": "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html"
     }
+  },
+  "openearable--open-earable-2": {
+    "tagline": "OpenEarable 2 is a research earphone. Use its board drawings to see how it measures motion, pulse, skin temperature and pressure in the ear canal.",
+    "overview": [
+      "TECO at Karlsruhe Institute of Technology designed this earphone for research."
+    ],
+    "features": [
+      {
+        "title": "Bone conduction",
+        "detail": "A BMA580 accelerometer picks up vibrations."
+      }
+    ],
+    "howItWorks": [
+      "Read sensor data over Bluetooth or from the microSD card."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "OpenEarable 2"
+      ],
+      "prerequisites": [
+        "J-Link debugger for an unprogrammed board"
+      ],
+      "notes": "Use exFAT for microSD."
+    },
+    "setupAndUsage": [
+      "Match the firmware to the hardware revision before flashing."
+    ],
+    "useCases": [
+      "Compare the motion sensors across board revisions."
+    ],
+    "alternatives": "Version 1 uses Arduino firmware and an nRF52840.",
+    "limitations": [
+      "Non-medical use only. No IP rating."
+    ],
+    "faqs": [
+      {
+        "q": "Can I read sensor data on iOS?",
+        "a": "Yes. Sensor data is available over Bluetooth even though iOS does not support LE Audio playback."
+      }
+    ],
+    "links": {
+      "docs": "https://open-earable.teco.edu/"
+    }
   }
 }

@@ -330,7 +330,7 @@ export const wearables = [
     "Microphone, Pressure, Motion, Temperature",
     "Intermediate",
     "Built",
-    "Open platform · terms unverified",
+    "Open · MIT, per project site (v1.3)",
     mit,
     unknown,
     "Compare inward and outward microphones with the Arduino examples. Version 1.3 has only one microphone.",
@@ -643,14 +643,14 @@ export const wearables = [
     "OpenEarable 2",
     "Head / ear",
     "nRF5340",
-    "Motion, Microphone",
+    "Motion, Bone-conduction accelerometer, Microphones, PPG, Skin temperature, Ear-canal pressure",
     "Advanced",
     "Built",
-    unknown,
+    "Open · MIT, per the 2.0 paper",
     "Mixed · Nordic audio restrictions",
-    unknown,
-    "Compare the BMX160 motion checks with the first generation. Inspect the audio subsystem terms before porting it to another chip.",
-    undefined,
+    "Open · STEP and STL published, MIT per the 2.0 paper",
+    "Compare the BMX160 on the published 2.0 boards with the two motion chips in the 2.1.0 kit.",
+    "openearable--open-earable-2",
     "https://github.com/OpenEarable/open-earable-2/blob/HEAD/LICENSE",
     "Research platform",
   ),
@@ -929,6 +929,7 @@ export const wearables = [
 ];
 
 export const discoveryGuides: Record<string, string> = {
+  "OpenEarable 1.4": "/projects/openearable--open-earable-2#version-one",
   ZSWatch: "/discoveries/zswatch--zswatch",
   SensWear: "/discoveries/sens-wear--hardware",
 };

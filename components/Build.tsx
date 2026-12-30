@@ -1,3 +1,4 @@
+import { OpenEarable } from "./OpenEarable";
 import { Observatory } from "./Observatory";
 import { InlineNotes } from "@/components/Subscribe";
 import { setupFor } from "@/lib/projectSetup";
@@ -171,6 +172,7 @@ export function Build({
   const files = Object.entries(f).filter(([k]) => k !== "License");
   const refs = guides(p);
   const account = accountsBySlug.get(owner(p));
+  const earable = p.slug === "openearable--open-earable-2";
   const observatory = p.slug === "keven-crick--esp32-space-observatory";
   const overview = n?.[0] || firstCheck(p);
   const entry = [
@@ -196,7 +198,7 @@ export function Build({
   return (
     <ReadingLayout
       items={[
-        ...(observatory ? [["bench", "Try the demo"], ["hardware", "What you need"], ["getting-started", "First reception"], ["build-pack", "Field notes"]] : [
+        ...(earable ? [["bench", "Inside the earphone"], ["requirements", "Licenses"], ["setup", "Study the boards"], ["build-pack", "Build and use"]] : observatory ? [["bench", "Try the demo"], ["hardware", "What you need"], ["getting-started", "First reception"], ["build-pack", "Field notes"]] : [
         ["bench", "Overview"],
         [profile ? "requirements" : "hardware", "What you need"],
         [profile ? "setup" : "getting-started", "How to build"],
@@ -208,7 +210,7 @@ export function Build({
         ["record", "Credits & license"],
       ]}
     >
-      {observatory ? <Observatory repo={p.url} /> : profile ? (
+      {earable ? <OpenEarable /> : observatory ? <Observatory repo={p.url} /> : profile ? (
         <RichProfile profile={profile} slug={p.slug} />
       ) : (
         <section id="bench">
@@ -303,7 +305,7 @@ export function Build({
         </section>
       )}
       {introduction}
-      {!observatory && children}
+      {!observatory && !earable && children}
       <BuildLogs project={p.slug} />
       {repo && (
         <section id="software-setup">

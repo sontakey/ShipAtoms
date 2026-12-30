@@ -638,7 +638,7 @@ export function Project({ slug }: { slug: string }) {
   const category =
     p.category === "AI Voice Assistants"
       ? "/collections/voice-assistants"
-      : design
+      : design || slug === "openearable--open-earable-2"
         ? wearablePath
         : platform && p.category === platform.name
           ? "/platforms/" + platform.slug

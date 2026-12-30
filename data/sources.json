@@ -26349,5 +26349,41 @@
     "limited": "",
     "video": null,
     "license": "GPL-3.0"
+  },
+  "openearable--open-earable-2": {
+    "features": {
+      "Connectivity": [
+        "Bluetooth LE"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "OpenEarable",
+    "org": true,
+    "repo": "OpenEarable/open-earable-2",
+    "sha": "f8f23ee84507373dc20910c4e870cc491bd40c4a",
+    "language": "C",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "nRF5340"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "boards",
+      "doc",
+      "protocol"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "Mixed · Nordic audio restrictions",
+    "licenseReview": {
+      "note": "The paper describes the designs as MIT. The firmware repository has separate Nordic audio restrictions.",
+      "references": {
+        "Audio license": "LICENSE"
+      }
+    }
   }
 }

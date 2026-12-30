@@ -1462,5 +1462,9 @@
   "keven-crick--esp32-space-observatory": {
     "kind": "README",
     "url": "https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/demo.png"
+  },
+  "openearable--open-earable-2": {
+    "kind": "README",
+    "url": "https://github.com/OpenEarable/open-earable-2#readme"
   }
 }

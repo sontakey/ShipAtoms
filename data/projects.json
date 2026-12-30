@@ -20435,5 +20435,32 @@
    "ESP32"
   ],
   "summary": "Try a simulated sky map, then use a XIAO ESP32-C6 to receive public LTE announcements from Starlink Direct to Cell satellites and compare them with nearby LTE and 5G towers."
+ },
+ {
+  "repo": "OpenEarable/open-earable-2",
+  "slug": "openearable--open-earable-2",
+  "name": "OpenEarable 2",
+  "url": "https://github.com/OpenEarable/open-earable-2",
+  "stars": 199,
+  "license": "Mixed · Nordic audio restrictions",
+  "pushed": "2026-12-23",
+  "category": "Open-Source Wearables",
+  "category_slug": "",
+  "chips": [
+   "nRF5340"
+  ],
+  "hardware_type": "Custom PCB",
+  "capabilities": [
+   "cap-battery-portable",
+   "cap-bio-sensors",
+   "cap-ble"
+  ],
+  "has_cad": true,
+  "has_pcb": true,
+  "has_kicad": false,
+  "groups": [
+   "Wearables"
+  ],
+  "summary": "OpenEarable 2 is a research earphone. Use its board drawings to see how it measures motion, pulse, skin temperature and pressure in the ear canal."
  }
 ]
