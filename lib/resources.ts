@@ -1,3 +1,4 @@
+import { workshop } from "./workshop";
 import {
   boards,
   insertRows,
@@ -20,6 +21,9 @@ export type Resource = {
   faq: Pair[];
   notes: Pair[];
   art: string;
+  checkedOn?: string | null;
+  related?: string[];
+  code?: Record<number,string>;
   pair?: string[];
   overview?: string[][];
   steps?: string[];
@@ -823,3 +827,5 @@ guide(
   "/fab-mcps",
 );
 export { checked };
+
+resources.push(...workshop.map(r => ({ ...r, checkedOn: null })));

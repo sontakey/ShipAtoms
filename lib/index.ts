@@ -332,6 +332,9 @@ const contentPages = [
     href: "/badge", name: "Featured on ShipAtoms", summary: "Find your project and copy a light or dark README badge that links to its ShipAtoms page.", section: "badges",
   },
   {
+    href: "/new", name: "Newly Added", summary: "Browse recent additions across the catalog. Where listing dates are missing, entries use a labeled repository update or firmware verification date.", section: "static",
+  },
+  {
     href: "/submit", name: "Submit your build", summary: "Share a public hardware repository and teach other builders how to reproduce your work.", section: "badges",
   },
   {

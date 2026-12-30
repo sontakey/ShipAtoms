@@ -19,6 +19,8 @@ const groups = [
       ["Physical AI", "/physical-ai"],
       ["AI Voice Assistants", "/collections/voice-assistants"],
       ["Open-Source Wearables", "/collections/open-wearables"],
+      ["Newly added", "/new"],
+      ["Submit a build", "/submit"],
       ["All projects", "/directory"],
       ["PCBs & boards", "/directory/board"],
       ["CAD & enclosures", "/directory/body"],

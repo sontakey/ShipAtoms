@@ -8,7 +8,7 @@ const site = "https://shipatoms.com";
 const dir = process.env.BLOG_SHOTS || "verification/blog/";
 const json = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const meta = json("lib/blog/meta.json");
-assert.equal(meta.length, 16);
+assert.equal(meta.length, 18);
 assert.equal(new Set(meta.map((p) => p.slug)).size, meta.length);
 fs.mkdirSync(dir, { recursive: true });
 const directory = json("lib/blog/entities.json");

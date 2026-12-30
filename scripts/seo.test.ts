@@ -151,3 +151,20 @@ test("linked project guides take precedence over GitHub in collection lists", ()
     "/discoveries/sens-wear--hardware",
   );
 });
+
+test("new additions and RSS share ordered, unique catalog destinations", async () => {
+  const { additions } = await import("../lib/new");
+  const { GET } = await import("../app/new/feed.xml/route");
+  const feed = await GET().text();
+  assert.deepEqual(new Set(additions.map(x => x.kind)), new Set(["Projects","Hardware","Software","Firmware"]));
+  assert.equal(new Set(additions.map(x => x.href)).size, additions.length);
+  assert.equal(feed.match(/<item>/g)?.length, additions.length);
+  let cursor = -1;
+  for (const [i, row] of additions.entries()) {
+    assert.ok(index.has(row.href));
+    if (i) assert.ok(additions[i-1].date >= row.date);
+    const position = feed.indexOf("<guid>https://shipatoms.com" + row.href + "</guid>");
+    assert.ok(position > cursor);
+    cursor = position;
+  }
+});

@@ -1,3 +1,5 @@
+import LengthConverter from "./LengthConverter";
+import { CodeBlock } from "./CodeBlock";
 import { InlineNotes } from "./Subscribe";
 import { lilygoLink } from "@/lib/lilygo";
 import { browserProjects, appPath } from "@/lib/flash";
@@ -176,6 +178,9 @@ export function Article({ r }: { r: Resource }) {
     ...(chart ? { variableMeasured: r.headers } : {}),
   };
   const schema: object[] = [main, faq];
+  const converter = r.slug === "mm-to-mil-converter";
+  const sourceDate = r.checkedOn === undefined ? checked : r.checkedOn;
+  if(converter) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
   if (r.steps)
     schema.push({
       "@type": "HowTo",
@@ -201,11 +206,12 @@ export function Article({ r }: { r: Resource }) {
     />
   );
   const docs = guide || r.section === "glossary";
-  const tableRows = compare
-    ? [r.rows[0], ...r.overview!, ...r.rows.slice(1)]
+  const tableRows = compare && r.overview
+    ? [r.rows[0], ...r.overview, ...r.rows.slice(1)]
     : r.rows;
   const links = guide ? learningLinks(path) : [];
   const sections = [
+    ...(converter?[["convert","Converter"]]:[]),
     ["key-facts", "Key facts"],
     ["reference", compare ? "At a glance" : "Reference table"],
     ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
@@ -246,6 +252,7 @@ export function Article({ r }: { r: Resource }) {
         }
       />
       <ReadingLayout items={sections}>
+        {converter && <LengthConverter />}
         <aside className="key" id="key-facts">
           <small>KEY FACTS</small>
           <KeyFacts
@@ -271,7 +278,7 @@ export function Article({ r }: { r: Resource }) {
         </aside>
         {tool && (
           <>
-            <Instruments id={r.slug} />
+            {!converter && <Instruments id={r.slug} />}
             {sub}
           </>
         )}
@@ -331,7 +338,7 @@ export function Article({ r }: { r: Resource }) {
         )}
         <section id="reference">
           <SectionHeading>
-            {compare
+            {converter ? "PCB fab quick reference" : compare
               ? "At a glance"
               : guide
                 ? "What should I compare?"
@@ -340,7 +347,7 @@ export function Article({ r }: { r: Resource }) {
           <Table
             headers={r.headers}
             rows={tableRows}
-            grouped={compare}
+            grouped={!!r.overview}
             stackOnMobile={docs || compare}
           />
           {(compare || chart || tool) && (
@@ -354,7 +361,7 @@ export function Article({ r }: { r: Resource }) {
           {compare && (
             <>
               <small className="source-note">
-                Source check · {checked} ·{" "}
+                {sourceDate && <>Source check · {sourceDate} ·{" "}</>}
                 <a href="#references">View evidence ↓</a>
               </small>
               {sub}
@@ -390,6 +397,7 @@ export function Article({ r }: { r: Resource }) {
           <section key={name} id={"note-" + (i + 1)}>
             <SectionHeading>{name}</SectionHeading>
             <p>{txt}</p>
+            {r.code?.[i] && <CodeBlock text={r.code[i]} label={name} />}
           </section>
         ))}
         {chart && (
@@ -405,7 +413,7 @@ export function Article({ r }: { r: Resource }) {
         </section>
         <section id="references">
           <SectionHeading>References</SectionHeading>
-          <small>Checked {checked}</small>
+          {sourceDate && <small>Checked {sourceDate}</small>}
           {r.sources.map(([n, h]) => (
             <a href={h} key={h}>
               {n} <Arrow />
@@ -420,7 +428,7 @@ export function Article({ r }: { r: Resource }) {
                 .filter((p) => {
                   const s = sources[p.slug];
                   if (!s) return false;
-                  return r.slug === "fab-estimator"
+                  return converter || r.slug === "fab-estimator"
                     ? !!s.files.Gerber
                     : r.slug === "esp32-pinout"
                       ? p.chips.some((c) => c === "ESP32") &&
@@ -433,7 +441,7 @@ export function Article({ r }: { r: Resource }) {
                   href: "/projects/" + p.slug,
                   title: p.repo,
                   description:
-                    r.slug === "fab-estimator"
+                    converter || r.slug === "fab-estimator"
                       ? "Compare the board limits before quoting " +
                         sources[p.slug].files.Gerber
                       : r.slug === "esp32-pinout"
@@ -455,6 +463,7 @@ export function Article({ r }: { r: Resource }) {
           hrefs={[
             ...furtherReading(path),
             r.link,
+            ...(r.related ?? []),
             ...[
               "/glossary/bits-to-atoms",
               "/guides",

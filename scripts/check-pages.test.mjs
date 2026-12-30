@@ -39,7 +39,8 @@ for (const adapter of [false, true]) {
         "sitemap.xml.body",
         "<loc>https://shipatoms.com/sitemap/tools.xml</loc>",
       );
-      emit("sitemap/tools.xml.body", "<loc>https://shipatoms.com/tools</loc>");
+      emit("sitemap/tools.xml.body", "<loc>https://shipatoms.com/tools</loc><loc>https://shipatoms.com/new/feed.xml</loc>");
+      emit("new/feed.xml.body", '<rss version="2.0"><channel><item><title>Test build</title></item></channel></rss>');
       emit("_not-found.html", "<title>Page not found</title>");
       const routes = { "/tools": { routeType: "page", srcRoute: "/tools" } };
       const appRoutes = join(cwd, ".next/app-path-routes-manifest.json");
@@ -122,6 +123,7 @@ for (const adapter of [false, true]) {
       emit("tools.html", validHtml.replace("Breadcrumb", "Custom"));
       assert.match(run().stderr, /shared Breadcrumb/);
       for (const [addition, pattern] of [
+        ['<script type="application/ld+json">{"@type":"WebApplication"}</script>', /commercial schema/],
         ['<a href="/legacy">Old</a>', /redirect link/],
         ['<a href="/missing">Lost</a>', /missing target/],
         ['<a href="/api/context/example">File</a>', /missing nofollow/],

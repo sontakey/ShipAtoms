@@ -1,5 +1,43 @@
 [
   {
+    "id": "deck",
+    "published": "2026-12-29",
+    "topic": "Board",
+    "slug": "cyberdeck",
+    "title": "How to build a cyberdeck from a pocket board or Raspberry Pi",
+    "description": "Plan a cyberdeck around a real field task. Compare three parts budgets, choose a keyboard and display, estimate runtime and test a printed enclosure.",
+    "alt": "Handheld computer with a keyboard and display",
+    "media": "xinyuan-lilygo--t-deck",
+    "credit": "tdeckrepo",
+    "caption": "LILYGO T-Deck from the board repository",
+    "cta": "/collections/cardputer",
+    "label": "Explore Cardputer builds",
+    "related": [
+      "practice",
+      "first"
+    ],
+    "asset": "enclosure"
+  },
+  {
+    "id": "practice",
+    "published": "2026-12-29",
+    "topic": "Body",
+    "slug": "3d-printing-projects-for-beginners",
+    "title": "Six useful 3D printing projects for beginners with settings",
+    "description": "Print a cable comb, Gridfinity bin, sensor mount, insert bracket, Raspberry Pi case and electronics enclosure with practical PLA and PETG settings.",
+    "alt": "Three workshop bins with different dividers",
+    "media": "kennetek--gridfinity-rebuilt-openscad",
+    "credit": "grid",
+    "caption": "Gridfinity base with four circular recesses in the model preview",
+    "cta": "/additive-manufacturing",
+    "label": "Browse printing projects",
+    "related": [
+      "deck",
+      "shell"
+    ],
+    "asset": "enclosure"
+  },
+  {
     "id": "benchmarks",
     "published": "2026-12-29",
     "topic": "Body",

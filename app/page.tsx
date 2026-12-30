@@ -47,6 +47,7 @@ export default function Home() {
             previews={sorts.map((s) => ranked(all, s).slice(0, 3))}
           />
           <SectionNav label="Project library">
+            <a href="/new">Newly added</a>
             <a href="/products">Products</a>
             <a href="/software">Software</a>
             <a href="/platforms">Hardware platforms</a>

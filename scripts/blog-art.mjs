@@ -207,6 +207,13 @@ for (const { id, slug } of meta) {
       box(-199, 81, 75, 30, 135, 12, 180);
       break;
     }
+    case "deck":
+      box(-245,-150,-22,490,300,44);
+      box(-198,-130,22,396,128,8,25);
+      for(let i=0;i<4;i++) for(let j=0;j<12;j++)
+        box(-210+j*35,16+i*30,22,29,24,10,115);
+      break;
+    case "practice":
     case "demand":
       angle = 0.32;
       scale = 0.94;

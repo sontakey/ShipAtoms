@@ -41,7 +41,12 @@ function locations(path) {
   );
 }
 const maps = locations("/sitemap.xml");
-const paths = maps.flatMap(locations);
+const urls = maps.flatMap(locations);
+assert.equal(urls.filter(url => url === "/new/feed.xml").length, 1);
+const feed = read("/new/feed.xml.body");
+assert.match(feed, /<rss version="2.0"/);
+assert.match(feed, /<item><title>[^<]+<\/title>/);
+const paths = urls.filter(url => url !== "/new/feed.xml");
 assert.ok(paths.length);
 assert.equal(new Set(paths).size, paths.length, "Duplicate sitemap URL");
 // Catch new static pages accidentally omitted from the sitemap and its checks.
@@ -235,7 +240,11 @@ function checkPage(path, html, tags) {
     }
     if (!n || typeof n !== "object") return;
     const type = n["@type"];
-    if (["Product", "SoftwareApplication", "WebApplication"].includes(type))
+    const freeConverter = type === "WebApplication" &&
+      path === "/tools/mm-to-mil-converter" && n.url === origin + path &&
+      n.applicationCategory === "UtilitiesApplication" &&
+      n.isAccessibleForFree === true && !("offers" in n);
+    if (!freeConverter && ["Product", "SoftwareApplication", "WebApplication"].includes(type))
       error("commercial schema " + type);
     if (type === "Dataset" && !(n.description?.length >= 50))
       error("short Dataset description");

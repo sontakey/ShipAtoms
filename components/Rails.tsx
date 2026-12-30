@@ -8,6 +8,7 @@ export function Library({ path }: { path: string }) {
   return (
     <aside className="library rail" aria-label="Browse library">
       <SearchButton />
+      {directory && <a href="/new">Newly added</a>}
       {groups.map((group, i) => {
         const links = directory
           ? i

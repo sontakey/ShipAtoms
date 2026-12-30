@@ -24,7 +24,8 @@ export default function SubmitPage() {
       <DetailLayout
         aside={
           <div id="review">
-            <Panel title="How we verify builds">
+            <Panel title="ShipAtoms Submission Standard">
+              <p>Submit an open-source build with a verifiable public repository and a clear license. Include a working prototype, reproducible steps and one lesson another builder can use. We exclude vaporware, renders without build evidence and announcement-only projects.</p>
               <ul className="list-disc pl-5 space-y-3">
                 <li>
                   Check the public repository is active and review its license.

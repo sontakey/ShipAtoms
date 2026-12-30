@@ -13,6 +13,9 @@ export async function GET(
   return xml(
     "urlset",
     "url",
-    pages.filter((p) => p.section + ".xml" === file).map((p) => p.href),
+    [
+      ...pages.filter((p) => p.section + ".xml" === file).map((p) => p.href),
+      ...(file === "static.xml" ? ["/new/feed.xml"] : []),
+    ],
   );
 }

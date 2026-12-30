@@ -15,6 +15,7 @@ const examples: Record<string, string> = {
 };
 const nav: Record<string, string[][]> = {
   Board: [
+    ["Newly added", "Recent hardware, firmware, software and builds", "new"],
     [
       "PCB viewers and converters",
       "Open a schematic or translate a layout",

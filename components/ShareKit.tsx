@@ -19,6 +19,7 @@ export function ShareKit({ slug }: { slug: string }) {
   const title = p.name + " (" + topic + ")";
   return (
     <div className="study share-kit my-8 min-w-0">
+      <a href="/badges">Get README Badge</a>
       <Featured slug={slug} name={p.name} url={url} />
       <details className="supplement">
         <summary className="cursor-pointer">Share kit for {p.name}</summary>
