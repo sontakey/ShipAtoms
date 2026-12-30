@@ -1101,9 +1101,9 @@
     "logoType": "Shared fallback",
     "logoSource": null,
     "image": "/wearables/hzhou3--omniring.webp",
-    "imageType": "Ring photo",
-    "source": "https://taiting-website-media.s3.us-east-2.amazonaws.com/img_omniring.jpg",
-    "credit": "Taiting Lu and OmniRing collaborators",
+    "imageType": "Assembled ring",
+    "source": "https://www.cse.psu.edu/~mkg31/projects/omniring/hw.png",
+    "credit": "Zhou et al. · Mahanth Gowda’s lab, Penn State · cropped",
     "missing": null
   },
   "https://github.com/TaitingLu/VisRing": {
@@ -1112,9 +1112,9 @@
     "logoType": "Shared fallback",
     "logoSource": null,
     "image": "/wearables/taitinglu--visring.webp",
-    "imageType": "Display photo",
-    "source": "https://taiting-website-media.s3.us-east-2.amazonaws.com/img_visring.png",
-    "credit": "Taiting Lu and VisRing collaborators",
+    "imageType": "Exploded OLED assembly",
+    "source": "https://www.cse.psu.edu/~mkg31/projects/visring/hw.png",
+    "credit": "Lu et al. · Mahanth Gowda’s lab, Penn State · cropped",
     "missing": null
   },
   "https://github.com/FuSenseRing/FuSenseRing_Beta": {
