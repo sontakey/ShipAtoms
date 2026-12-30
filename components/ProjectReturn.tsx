@@ -1,0 +1,28 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Item, State } from "@/lib/filters";
+
+export function ProjectReturn({ items, filters }: { items: Item[]; filters: State }) {
+  const [source, setSource] = useState("");
+  useEffect(() => {
+    if (!document.referrer) return;
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && from.pathname.startsWith("/projects/"))
+      setSource(from.pathname);
+  }, []);
+
+  if (!source || filters.type !== "project") return null;
+  const project = items.find((item) => item.href === source && item.type.includes("project"));
+  if (!project || !(["device", "chip", "topic"] as const).some((key) => {
+    const value = filters[key];
+    return value && project[key].includes(value);
+  })) return null;
+
+  return (
+    <a className="project-return" href={project.href + "#record"}>
+      <span aria-hidden="true">←</span>
+      <span>Back to {project.name.split("/").pop()}</span>
+    </a>
+  );
+}

@@ -218,7 +218,11 @@ export function ProjectPaths({ href }: { href: string }) {
     return [
       <a key={key} href={"/catalog?" + query({ type: "project", [key]: value })}>
         <small>{heading}</small>
-        <strong>{labels[key][value]}</strong>
+        <strong>
+          {labels[key][value].split(/(?<=[_-])/).map((part, index) => (
+            <span key={index}>{index > 0 && <wbr />}{part}</span>
+          ))}
+        </strong>
         <span>{counts.get(value)} projects <span aria-hidden="true">→</span></span>
       </a>,
     ];

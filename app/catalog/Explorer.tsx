@@ -1,4 +1,5 @@
 "use client";
+import { ProjectReturn } from "@/components/ProjectReturn";
 import { useIndex } from "@/components/useIndex";
 import { CardTitle } from "@/components/LibraryKit";
 import { FreshnessBadge } from "@/components/FreshnessBadge";
@@ -87,6 +88,7 @@ export default function Explorer({
           >
             {collection?.name ?? "Catalog"}
           </Breadcrumb>
+          {!collection && <ProjectReturn items={items} filters={s} />}
           <PageHero
             art="featured-collections"
             summary={
