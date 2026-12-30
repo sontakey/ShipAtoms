@@ -62,8 +62,8 @@ function SiteMap() {
                   ? /^\/sitemap-html\/\d+$/.test(p.href)
                   : p.href.startsWith("/sitemap-html/" + key + "-"))
               : groups[key]!).map(
-              (page) => (
-                <a key={page.href} href={page.href}>
+              (page, index) => (
+                <a key={index} href={page.href}>
                   {cardMedia(page.href) && <HardwareThumb src={cardMedia(page.href)} />}
                   {page.name} <Arrow />
                 </a>

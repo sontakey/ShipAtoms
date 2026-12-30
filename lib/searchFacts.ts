@@ -103,8 +103,8 @@ function pageFacts(path: string, name: string) {
       return [
         record.check.split(". ")[0],
         "Research topic: " + record.topic,
-        "Paper: arXiv " + record.paper,
-        "Read the " + record.name + " paper on arXiv",
+        "Paper: " + record.paper,
+        "Read the " + record.name + " paper",
       ];
   }
   if (section === "physical-ai") {

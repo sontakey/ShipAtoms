@@ -1094,5 +1094,93 @@
     "source": "https://github.com/VALKYRIEiSr/PulseChord/blob/main/Speaker.png",
     "credit": "Hariz Zoran Farooq / PulseChord",
     "missing": null
+  },
+  "https://github.com/hzhou3/omniring": {
+    "name": "OmniRing",
+    "logo": null,
+    "logoType": "Shared fallback",
+    "logoSource": null,
+    "image": "/wearables/hzhou3--omniring.webp",
+    "imageType": "Ring photo",
+    "source": "https://taiting-website-media.s3.us-east-2.amazonaws.com/img_omniring.jpg",
+    "credit": "Taiting Lu and OmniRing collaborators",
+    "missing": null
+  },
+  "https://github.com/TaitingLu/VisRing": {
+    "name": "VisRing",
+    "logo": null,
+    "logoType": "Shared fallback",
+    "logoSource": null,
+    "image": "/wearables/taitinglu--visring.webp",
+    "imageType": "Display photo",
+    "source": "https://taiting-website-media.s3.us-east-2.amazonaws.com/img_visring.png",
+    "credit": "Taiting Lu and VisRing collaborators",
+    "missing": null
+  },
+  "https://github.com/FuSenseRing/FuSenseRing_Beta": {
+    "name": "FuSenseRing",
+    "logo": null,
+    "logoType": "Shared fallback",
+    "logoSource": null,
+    "image": "/wearables/fusensering--fusensering_beta.webp",
+    "imageType": "Ring render",
+    "source": "https://taiting-website-media.s3.us-east-2.amazonaws.com/img_fusensering.jpg",
+    "credit": "Taiting Lu and FuSenseRing collaborators",
+    "missing": null
+  },
+  "https://github.com/OmniLab-Dev/iRing_opensource": {
+    "name": "iRing",
+    "logo": null,
+    "logoType": "Shared fallback",
+    "logoSource": null,
+    "image": "/wearables/omnilab-dev--iring_opensource.webp",
+    "imageType": "Assembly and interaction views",
+    "source": "https://www.taitinglu.com/assets/material/iring_overview.jpg",
+    "credit": "Taiting Lu and iRing collaborators",
+    "missing": null
+  },
+  "https://github.com/TaitingLu/InvisiSpeech-Hardware": {
+    "name": "InvisiSpeech",
+    "logo": null,
+    "logoType": "Shared fallback",
+    "logoSource": null,
+    "image": "/wearables/taitinglu--invisispeech-hardware.webp",
+    "imageType": "Brace and circuit photos",
+    "source": "https://www.taitinglu.com/assets/material/invisispeech_overview.jpg",
+    "credit": "Taiting Lu and InvisiSpeech collaborators",
+    "missing": null
+  },
+  "https://github.com/TaitingLu/sign_language": {
+    "name": "SignQuery / ASLRing",
+    "logo": null,
+    "logoType": "Shared fallback",
+    "logoSource": null,
+    "image": "/wearables/taitinglu--sign_language.webp",
+    "imageType": "Sensor placement figure",
+    "source": "https://taiting-website-media.s3.us-east-2.amazonaws.com/paper_aslquery.pdf#page=5",
+    "credit": "Zhou et al. · Fig. 4, cropped",
+    "missing": null
+  },
+  "https://github.com/yinchengjin/SignGlass": {
+    "name": "SignGlass",
+    "logo": null,
+    "logoType": "Shared fallback",
+    "logoSource": null,
+    "image": "/wearables/yinchengjin--signglass.webp",
+    "imageType": "Prototype photo",
+    "source": "https://taiting-website-media.s3.us-east-2.amazonaws.com/paper_signglass.pdf#page=7",
+    "credit": "Cai et al. · Fig. 7, cropped",
+    "missing": null
+  },
+  "https://github.com/shawnljn/AquaTag": {
+    "name": "AquaTag",
+    "logo": null,
+    "logoType": "Shared fallback",
+    "logoSource": null,
+    "image": "/wearables/shawnljn--aquatag.webp",
+    "imageType": "Assembly render",
+    "source": "https://shawnljn.github.io/papers/aquatag-imwut-2026.pdf#page=10",
+    "credit": "AquaTag authors · Fig. 4, cropped · CC BY 4.0",
+    "missing": null
   }
 }

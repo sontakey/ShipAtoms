@@ -5,7 +5,7 @@ import { ActionLink } from "@/components/ShellKit";
 import { CollectionNav } from "@/components/CollectionNav";
 import { useBrowseState } from "@/components/useBrowseState";
 import { useState } from "react";
-import { discoveryGuides, featured, wearables } from "@/lib/wearables";
+import { discoveryGuides, featured, studyFiles, wearables } from "@/lib/wearables";
 import {
   facetCounts,
   FilterBar,
@@ -114,7 +114,7 @@ export default function Wearables() {
   const candidates = wearables.filter(
     (w) =>
       (!category || categories[category](w)) &&
-      Object.values(w)
+      [...Object.values(w), ...(studyFiles[w.name] ? ["Taiting Lu", ...Object.keys(studyFiles[w.name])] : [])]
         .flat()
         .join(" ")
         .toLowerCase()
@@ -289,7 +289,10 @@ export default function Wearables() {
                   {w.name === "OpenRing 1.0" && (
                     <a href="https://github.com/OpenEarable/app">App</a>
                   )}
-                  {w.extra && <a href={w.extra}>More evidence</a>}
+                  {w.extra && <a href={w.extra}>{studyFiles[w.name] ? "Paper" : "More evidence"}</a>}
+                  {Object.entries(studyFiles[w.name] ?? {}).map(([label, href]) => (
+                    <a key={label} href={href}>{label}</a>
+                  ))}
                 </SectionNav>
               </div>
             </Panel>
@@ -302,6 +305,11 @@ export default function Wearables() {
           New to hardware? Try logging motion on an assembled watch first. Then
           use this checklist to plan a custom board. ShipAtoms has not built or
           tested these designs.
+        </p>
+        <p>
+          <a href="/research/toward-intelligent-wearables">Taiting Lu’s wearable design research</a>{" "}
+          connects the ring studies to <a href="/research/omnisch">schematic reading</a> and{" "}
+          <a href="/research/omnicad">assembly checks</a>.
         </p>
         <a href="#designs">Back to designs</a>
         <div className={styles.steps}>

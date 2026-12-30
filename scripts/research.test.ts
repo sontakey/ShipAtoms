@@ -72,3 +72,10 @@ test("featured assets contain no external resources or scripts", () => {
     assert.doesNotMatch(svg, /script|href|image|foreignObject|url\(/i);
   }
 });
+
+test("published research keeps DOI, proceedings and preprint links in exports", () => {
+  const paper = (slug: string) => studies.find((r) => r.entry.endsWith("/" + slug))?.paper;
+  assert.equal(paper("omnisch"), "https://doi.org/10.1007/978-3-032-37044-0_38");
+  assert.equal(paper("lmm4-ic4k"), "https://proceedings.mlr.press/v306/wang26fg.html");
+  assert.equal(paper("omnicad"), "https://arxiv.org/abs/2608.22637");
+});

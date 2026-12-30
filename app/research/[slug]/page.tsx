@@ -1,3 +1,4 @@
+import { paperUrl } from "@/lib/paper";
 import { ActionLink } from "@/components/ShellKit";
 import { ReadingLayout } from "@/components/ReadingKit";
 import {
@@ -27,7 +28,7 @@ export default async function Entry({ params }: Props) {
     r = records.find((x) => x.slug === slug)!,
     cad = r.topic === "CAD",
     path = "/research/" + slug,
-    source = "https://arxiv.org/abs/" + r.paper;
+    source = paperUrl(r.paper);
   return (
     <article className="study study-page">
       <Schema
@@ -81,9 +82,9 @@ export default async function Entry({ params }: Props) {
             <Panel id="paper" title="Paper details">
               <Specs
                 rows={[
-                  ["First posted on arXiv", r.date],
+                  [r.date.length === 4 ? "Publication year" : "First posted on arXiv", r.date],
                   ["Authors", r.authors.join(", ")],
-                  ["Paper", <a href={source}>{r.paper}</a>],
+                  ["Paper", <a href={source}>{r.paper.startsWith("https") ? "Proceedings" : r.paper}</a>],
                 ]}
               />
             </Panel>
@@ -98,6 +99,19 @@ export default async function Entry({ params }: Props) {
         <Panel id="experiment" title="Try it at the bench" art="research">
           <p>{r.check}</p>
           <p>{r.exercise}</p>
+          {slug === "toward-intelligent-wearables" && (
+            <p>
+              <a href="/collections/open-wearables">Compare wearable prototypes</a> and follow the sensing studies below.
+              The ear and headband studies describe hardware without a verified design release.
+            </p>
+          )}
+          {slug === "toward-intelligent-wearables" && (
+            <ul>
+              <li><a href="https://doi.org/10.1145/3614438">EARFace</a> measures ear canal acoustics. <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/3a5abb38fcb597bff82f481c8f1fedca-Paper-Conference.pdf">Beyond Hearing</a> uses NeuroBuds electrodes to record electrical activity.</li>
+              <li><a href="https://doi.org/10.1145/3772318.3790774">Toward Scalable ASL Education</a> and <a href="https://doi.org/10.1109/FG67764.2026.11556962">EgoSSA</a> use a head-mounted stereo camera to study signing.</li>
+              <li><a href="https://doi.org/10.1145/3831968">PPG as a Bridge</a> compares pulse signals across devices.</li>
+            </ul>
+          )}
           <h3>Related tools and maintainers</h3>
           <ul className="study-tools">
           {r.projects.map((slug) => {

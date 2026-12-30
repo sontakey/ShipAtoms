@@ -1,3 +1,4 @@
+import { paperUrl } from "./paper";
 import { pageDates } from "./pageDates";
 import { pcbTools } from "./pcb";
 import { exhibits } from "./showcases";
@@ -210,7 +211,7 @@ export function digest(full: boolean) {
           lines.push(
             entry.authors.join(", "),
             entry.date,
-            "https://arxiv.org/abs/" + entry.paper,
+            paperUrl(entry.paper),
             entry.method,
             entry.limits,
             entry.check,

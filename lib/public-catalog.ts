@@ -1,3 +1,4 @@
+import { paperUrl } from "./paper";
 import { voiceBySlug } from "./voice";
 import { products, software } from "./bench";
 import { createHash } from "node:crypto";
@@ -93,7 +94,7 @@ export const studies = research.map(
     title,
     authors,
     date,
-    paper: "https://arxiv.org/abs/" + paper,
+    paper: paperUrl(paper),
     kind,
     topic,
     summary,
