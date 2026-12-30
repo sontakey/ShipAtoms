@@ -367,7 +367,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Open-source e-reader firmware"
+  "summary": "Community e-reader firmware for the ESP32-C3 Xteink X3 and X4. Check the model before flashing."
  },
  {
   "repo": "meshtastic/firmware",
@@ -1554,7 +1554,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "StackChan open source!"
+  "summary": "Explore the StackChan robot firmware and remote controls. The public source can lag the device release."
  },
  {
   "repo": "MaxGramser/homeassistant_espscreen",
@@ -4675,7 +4675,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "ESP32 based simple synthesizer project"
+  "summary": "Legacy Arduino MIDI synth for the ESP32 Audio Kit V2.2. The author moved development to ml_synth_basic_example."
  },
  {
   "repo": "sqfmi/badgy",
@@ -4703,7 +4703,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Home of Badgy - IoT Badge"
+  "summary": "Identify a Badgy e-paper badge by its solder jumpers before choosing USB or wireless firmware updates."
  },
  {
   "repo": "bitleproject/bitle",

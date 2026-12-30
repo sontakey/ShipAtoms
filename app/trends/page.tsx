@@ -25,6 +25,7 @@ export default function Page() {
     "ai-hardware-design": "AI hardware design",
     "edge-ai-vision": "Edge AI vision",
     "ai-lab-instruments": "AI lab instruments",
+    "ai-audio-dsp": "Audio & DSP",
     "ai-3d-printing": "3D printing",
     "open-biosignal-ai": "Biosignals",
     "ai-eink-gadgets": "E-ink gadgets",
@@ -47,6 +48,7 @@ export default function Page() {
             new Set([
               "pcb-tools",
               "cad",
+              "ai-audio-dsp",
               "ai-3d-printing",
               "open-biosignal-ai",
               "open-wearables",
@@ -59,7 +61,7 @@ export default function Page() {
             ]),
           )
             .filter(
-              (key) => key === "ai-3d-printing" || key === "open-biosignal-ai" || (key !== "all" && Object.hasOwn(snapshot.categories, key)),
+              (key) => key === "ai-audio-dsp" || key === "ai-3d-printing" || key === "open-biosignal-ai" || (key !== "all" && Object.hasOwn(snapshot.categories, key)),
             )
             .map((key) => {
               const path = paths[key] ?? "/esp32-projects/" + key;

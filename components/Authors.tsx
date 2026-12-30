@@ -60,6 +60,9 @@ export function Authors({ slug }: { slug?: string }) {
                     <Icon kind="twitter" />@{a.twitter_username}
                   </a>
                 )}
+                {["marcel-licence", "shorepine"].includes(a.slug) && (
+                  <a href="/collections/ai-audio-dsp">Audio &amp; DSP</a>
+                )}
                 <a href={"/authors#owner-" + a.slug}>
                   <Icon kind="map" />
                   Show on map

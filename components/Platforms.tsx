@@ -358,6 +358,9 @@ export function Platforms({ slug }: { slug?: string }) {
               Compare products
             </a>
             <a href="/software">Software and firmware</a>
+            {item.slug === "raspberry-pi" && (
+              <a href="/collections/ai-audio-dsp">Audio &amp; DSP</a>
+            )}
             <a href={"/build-planner?platform=" + item.slug}>Plan a build</a>
           </SectionNav>
           <FlashBanner vendor={item.slug} />

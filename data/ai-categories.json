@@ -1570,8 +1570,8 @@
       "licenseUrl": "https://github.com/PX4/PX4-Autopilot/blob/main/LICENSE",
       "maturity": "Production",
       "beginner": true,
-      "stars": 13351,
-      "updated": "2026-12-27",
+      "stars": 13372,
+      "updated": "2026-12-30",
       "links": [
         "/discoveries/px4--px4-autopilot"
       ],
@@ -1596,8 +1596,8 @@
       "licenseUrl": "https://github.com/ArduPilot/ardupilot/blob/master/COPYING.txt",
       "maturity": "Production",
       "beginner": false,
-      "stars": 16679,
-      "updated": "2026-12-27",
+      "stars": 16700,
+      "updated": "2026-12-30",
       "links": [
         "/discoveries/ardupilot--ardupilot"
       ],
@@ -1622,8 +1622,8 @@
       "licenseUrl": "https://github.com/mavlink/qgroundcontrol/blob/master/.github/COPYING.md",
       "maturity": "Production",
       "beginner": true,
-      "stars": 5230,
-      "updated": "2026-12-28",
+      "stars": 5236,
+      "updated": "2026-12-30",
       "links": [
         "/discoveries/px4--px4-autopilot"
       ],
@@ -1675,8 +1675,8 @@
       "licenseUrl": "https://github.com/betaflight/betaflight/blob/master/LICENSE",
       "maturity": "Production",
       "beginner": false,
-      "stars": 11977,
-      "updated": "2026-12-28",
+      "stars": 11999,
+      "updated": "2026-12-30",
       "links": [
         "/discoveries/betaflight--betaflight"
       ],
@@ -1700,8 +1700,8 @@
       "licenseUrl": "https://github.com/iNavFlight/inav/blob/maintenance-10.x/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 4386,
-      "updated": "2026-12-27",
+      "stars": 4391,
+      "updated": "2026-12-30",
       "links": [
         "/discoveries/betaflight--betaflight"
       ],
@@ -1726,7 +1726,7 @@
       "licenseUrl": "https://github.com/autorope/donkeycar/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 3569,
+      "stars": 3570,
       "updated": "2026-12-17",
       "links": [
         "/products/raspberry-pi-5"
@@ -1773,7 +1773,7 @@
       "track": "Perception",
       "platform": "Jetson Nano",
       "summary": "Teach a small rover to label the view ahead as free or blocked. The original notebooks target the Jetson Nano and a camera. The label gives no stopping distance.",
-      "start": "Leave the motors off. Collect both classes in the collision avoidance notebook, then test the classifier with a new object in the same room.",
+      "start": "Keep the motors disconnected. Train on free and blocked views. Move the same obstacle from sun to shade and count blocked views incorrectly marked free.",
       "license": "MIT",
       "licenseUrl": "https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/LICENSE.md",
       "maturity": "Experimental",
@@ -1804,8 +1804,8 @@
       "licenseUrl": "https://github.com/ros-navigation/navigation2/blob/main/LICENSE",
       "maturity": "Production",
       "beginner": false,
-      "stars": 5270,
-      "updated": "2026-12-23",
+      "stars": 5279,
+      "updated": "2026-12-30",
       "links": [
         "/discoveries/ros-navigation--navigation2",
         "/physical-ai/turtlebot3"
@@ -1909,12 +1909,12 @@
       "track": "Logic analysis",
       "platform": "Logic analyzer",
       "summary": "See when a digital signal changes and measure the time between edges. Start with the built-in demo, then connect a sigrok-compatible USB logic analyzer. Digital traces hide the shape of a noisy edge.",
-      "start": "Place the cursors on the first and eleventh rising edges of a repeating signal. Divide the elapsed time by ten to get the average period of one cycle.",
+      "start": "Place the cursors on the first and eleventh rising edges of a repeating signal. Divide the elapsed time by ten to get the average period. Compare it with a single cycle to see how much cursor placement matters.",
       "license": "GPL-3.0-or-later",
       "licenseUrl": "https://github.com/sigrokproject/pulseview/blob/master/COPYING",
       "maturity": "Production",
       "beginner": true,
-      "stars": 842,
+      "stars": 848,
       "updated": "2025-11-10",
       "links": [
         "/products/raspberry-pi-pico",
@@ -1941,7 +1941,7 @@
       "licenseUrl": "https://github.com/analogdevicesinc/scopy/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 508,
+      "stars": 509,
       "updated": "2026-12-23",
       "links": [
         "/collections/tinyml-sensors"
@@ -1994,7 +1994,7 @@
       "maturity": "Production",
       "beginner": true,
       "stars": 987,
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "links": [
         "/pcb-tools"
       ],
@@ -2021,7 +2021,7 @@
       "maturity": "Active",
       "beginner": true,
       "stars": 740,
-      "updated": "2026-12-25",
+      "updated": "2026-12-29",
       "links": [
         "/pcb-tools"
       ],
@@ -2100,7 +2100,7 @@
       "licenseUrl": "https://github.com/pyocd/pyOCD/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 1502,
+      "stars": 1503,
       "updated": "2026-12-24",
       "links": [
         "/products/waveshare-rp2040-geek",
@@ -2127,7 +2127,7 @@
       "licenseUrl": "https://github.com/openocd-org/openocd/blob/master/COPYING",
       "maturity": "Production",
       "beginner": false,
-      "stars": 2426,
+      "stars": 2429,
       "updated": "2026-12-24",
       "links": [
         "/products/raspberry-pi-pico",
@@ -2155,8 +2155,8 @@
       "licenseUrl": "https://github.com/probe-rs/probe-rs#license",
       "maturity": "Active",
       "beginner": false,
-      "stars": 3061,
-      "updated": "2026-12-28",
+      "stars": 3062,
+      "updated": "2026-12-30",
       "links": [
         "/products/espressif-esp32-c3-devkitm-1-n4",
         "/software/probe-rs--probe-rs"
@@ -2183,7 +2183,7 @@
       "maturity": "Active",
       "beginner": false,
       "stars": 585,
-      "updated": "2026-12-17",
+      "updated": "2026-12-30",
       "links": [
         "/products/raspberry-pi-pi-4-model-b"
       ],
@@ -2208,7 +2208,7 @@
       "licenseUrl": "https://github.com/openpnp/openpnp/blob/main/LICENSE.txt",
       "maturity": "Production",
       "beginner": true,
-      "stars": 2316,
+      "stars": 2322,
       "updated": "2026-12-20",
       "links": [
         "/pcb-tools",
@@ -2235,7 +2235,7 @@
       "licenseUrl": "https://github.com/opulo-inc/lumenpnp/blob/main/LICENSE",
       "maturity": "Production",
       "beginner": false,
-      "stars": 3811,
+      "stars": 3815,
       "updated": "2026-10-14",
       "links": [
         "/pcb-tools",
@@ -2264,7 +2264,7 @@
       "licenseUrl": "https://github.com/fatihak/InkyPi/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 4325,
+      "stars": 4328,
       "updated": "2026-11-04",
       "links": [
         "/products/raspberry-pi-zero-2-w",
@@ -2291,8 +2291,8 @@
       "licenseUrl": "https://github.com/FrameOS/frameos/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 540,
-      "updated": "2026-12-28",
+      "stars": 545,
+      "updated": "2026-12-30",
       "links": [
         "/products/pimoroni-inky-frame-7-3",
         "/collections/local-ai-devices"
@@ -2318,7 +2318,7 @@
       "licenseUrl": "https://github.com/aceinnolab/Inkycal/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 1484,
+      "stars": 1485,
       "updated": "2026-12-21",
       "links": [
         "/products/raspberry-pi-zero-2-w",
@@ -2345,8 +2345,8 @@
       "licenseUrl": "https://github.com/dmellok/tesserae/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 1428,
-      "updated": "2026-12-28",
+      "stars": 1453,
+      "updated": "2026-12-30",
       "links": [
         "/projects/usetrmnl--trmnl-firmware",
         "/collections/ai-smart-home"
@@ -2399,7 +2399,7 @@
       "licenseUrl": "https://github.com/lmarzen/esp32-weather-epd/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 6422,
+      "stars": 6431,
       "updated": "2026-07-22",
       "links": [
         "/projects/lmarzen--esp32-weather-epd",
@@ -2426,8 +2426,8 @@
       "licenseUrl": "https://github.com/usetrmnl/trmnl-firmware/blob/main/LICENSE",
       "maturity": "Production",
       "beginner": true,
-      "stars": 1243,
-      "updated": "2026-12-27",
+      "stars": 1245,
+      "updated": "2026-12-30",
       "links": [
         "/projects/usetrmnl--trmnl-firmware",
         "/collections/ai-lab-instruments"
@@ -2507,8 +2507,8 @@
       "licenseUrl": "https://github.com/vroland/epdiy/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 2014,
-      "updated": "2026-12-23",
+      "stars": 2015,
+      "updated": "2026-12-29",
       "links": [
         "/projects/vroland--epdiy",
         "/collections/ai-lab-instruments"
@@ -2529,7 +2529,7 @@
       "track": "Terminal",
       "platform": "Raspberry Pi",
       "summary": "Mirror a Linux text console on a small Waveshare SPI panel. This older reference targets Raspbian Stretch. Current Python environments may need work, and rapid scrolling is hard to follow.",
-      "start": "Run papertty list and match the panel revision. Start with a single static image before switching to terminal mode and comparing redraw times.",
+      "start": "Run papertty list and match the panel revision. Draw a black square, move it on the next refresh and check for a pale outline before trying terminal mode.",
       "license": "CC0-1.0 · GPL-3.0 drivers",
       "licenseUrl": "https://github.com/joukos/PaperTTY#readme",
       "maturity": "Experimental",
@@ -2561,8 +2561,8 @@
       "licenseUrl": "https://github.com/puritysb/AgentDeck/blob/master/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 323,
-      "updated": "2026-12-28",
+      "stars": 325,
+      "updated": "2026-12-30",
       "links": [
         "/projects/usetrmnl--trmnl-firmware",
         "/collections/local-ai-devices"
@@ -2588,7 +2588,7 @@
       "licenseUrl": "https://github.com/awwaiid/ghostwriter/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 576,
+      "stars": 577,
       "updated": "2026-11-12",
       "links": [
         "/collections/local-ai-devices"
@@ -3107,6 +3107,281 @@
       "image": "/ai-categories/print-9.webp",
       "imageSource": "https://raw.githubusercontent.com/joeltelling/print-farm-manager/main/docs/images/fleet.png",
       "imageAlt": "Fleet view with individual printer states and operator controls"
+    }
+  ],
+  "ai-audio-dsp": [
+    {
+      "repo": "daisyaudio/DaisyExamples",
+      "imageSource": "https://raw.githubusercontent.com/daisyaudio/DaisyExamples/master/seed/Osc/resources/Osc_bb.png",
+      "licenseUrl": "https://github.com/daisyaudio/DaisyExamples/blob/master/LICENSE",
+      "stars": 536,
+      "updated": "2026-10-20",
+      "image": "/ai-categories/audio-daisyexamples.webp",
+      "name": "Daisy Seed oscillator",
+      "track": "Audio basics",
+      "platform": "Daisy Seed",
+      "license": "MIT examples",
+      "imageAlt": "Daisy Seed oscillator wiring with a button and pitch control",
+      "summary": "A pushbutton starts a sine tone and a potentiometer sets pitch. The Seed runs the oscillator and volume envelope locally. The example needs both controls wired.",
+      "start": "Flash seed/Osc. Change ADENV_SEG_DECAY from 0.4 to 0.1 seconds and rebuild. Tap once at the same knob position and listen for the shorter tail.",
+      "links": [
+        "/projects/pschatzmann--arduino-audio-tools"
+      ],
+      "relatedRepos": [
+        "GuitarML/Mercury"
+      ],
+      "beginner": true,
+      "maturity": "Active"
+    },
+    {
+      "repo": "rerdavies/pipedal",
+      "imageSource": "https://raw.githubusercontent.com/rerdavies/pipedal/main/artifacts/PiPedal%20Logos%20And%20Screenshots/Screenshots/1-%20A%20Preset%20Using%20a%20NAM%20A2%20Model.png",
+      "licenseUrl": "https://github.com/rerdavies/pipedal/blob/main/LICENSE.md",
+      "stars": 501,
+      "updated": "2026-12-28",
+      "image": "/ai-categories/audio-pipedal.webp",
+      "name": "PiPedal",
+      "track": "Amp modeling",
+      "platform": "Raspberry Pi",
+      "license": "MIT originals · T3K and third-party exceptions",
+      "imageAlt": "PiPedal preset with a Neural Amp Modeler block",
+      "summary": "A Pi 4 or 5 hosts an effects chain while a phone edits it over the network. Use a USB interface with an instrument input. Downloaded amp captures have their own terms.",
+      "start": "Record a dry chord. Replay it through a Neural Amp Modeler preset and bypass the block. Match output volume before judging the extra grit.",
+      "links": [
+        "/products/raspberry-pi-pi-4-model-b",
+        "/products/raspberry-pi-5"
+      ],
+      "relatedRepos": [
+        "sdatkinson/neural-amp-modeler",
+        "GuitarML/NeuralPi",
+        "GuitarML/Mercury"
+      ],
+      "beginner": false,
+      "maturity": "Active"
+    },
+    {
+      "repo": "probonopd/MiniDexed",
+      "imageSource": "https://user-images.githubusercontent.com/2480569/161813414-bb156a1c-efec-44c0-802a-8926412a08e0.jpg",
+      "licenseUrl": "https://github.com/probonopd/MiniDexed/blob/main/LICENSE",
+      "stars": 1736,
+      "updated": "2026-11-15",
+      "image": "/ai-categories/audio-minidexed.webp",
+      "name": "MiniDexed",
+      "track": "Synthesis",
+      "platform": "Raspberry Pi",
+      "license": "GPL-3.0-or-later code",
+      "imageAlt": "MiniDexed voice selection on a backlit display",
+      "summary": "Boot a Pi 4 directly into a frequency modulation synthesizer. Connect a USB MIDI keyboard and use HDMI audio or a supported converter. An original Pi Zero only runs one tone generator.",
+      "start": "Boot the release on a spare card. Play one note with one voice, then layer a second voice slightly out of tune. Listen for the slow pulse as their frequencies drift.",
+      "links": [
+        "/products/raspberry-pi-pi-4-model-b"
+      ],
+      "relatedRepos": [
+        "shorepine/tulipcc"
+      ],
+      "beginner": true,
+      "maturity": "Active"
+    },
+    {
+      "repo": "sdatkinson/neural-amp-modeler",
+      "imageSource": "https://raw.githubusercontent.com/sdatkinson/neural-amp-modeler/main/docs/source/tutorials/media/calibration/reamp-setup.jpg",
+      "licenseUrl": "https://github.com/sdatkinson/neural-amp-modeler/blob/main/LICENSE",
+      "stars": 3222,
+      "updated": "2026-12-18",
+      "image": "/ai-categories/audio-neural-amp-modeler.webp",
+      "name": "Neural Amp Modeler",
+      "track": "Amp modeling",
+      "platform": "Desktop",
+      "license": "MIT trainer · Apache-2.0 bundled auraloss",
+      "imageAlt": "NAM calibration rig with a laptop, interface and reamp box",
+      "summary": "Train a neural model of one pedal setting on a computer. A reamp box converts the interface output to instrument level. The trainer exports a .nam file for playback. Other people’s captures have separate terms.",
+      "start": "Send the supplied input through your pedal. Record a mono return of equal length at 48 kHz and 24 bits. Check alignment in the local trainer, then compare a compatible export in PiPedal with the real pedal.",
+      "links": [],
+      "relatedRepos": [
+        "rerdavies/pipedal",
+        "jatinchowdhury18/RTNeural"
+      ],
+      "beginner": false,
+      "maturity": "Active"
+    },
+    {
+      "repo": "marcel-licence/ML_SynthTools",
+      "imageSource": "https://raw.githubusercontent.com/marcel-licence/ML_SynthTools/main/extras/splash.jpg",
+      "licenseUrl": "https://github.com/marcel-licence/ML_SynthTools/blob/main/LICENSE",
+      "stars": 254,
+      "updated": "2026-10-25",
+      "image": "/ai-categories/audio-ml_synthtools.webp",
+      "name": "ML SynthTools",
+      "track": "Audio basics",
+      "platform": "ESP32",
+      "license": "GPL-3.0-or-later",
+      "imageAlt": "Boards supported by the Arduino synthesizer library",
+      "summary": "Arduino modules handle oscillators, effects and audio output on an ESP32 with a digital-to-analog converter. The author flags serial MIDI problems with ESP32 core 3.x.",
+      "start": "In ml_audio_test, switch OUTPUT_SAW_TEST to OUTPUT_SINE_TEST. Keep the level low and compare the upper harmonics in a spectrum display.",
+      "links": [
+        "/projects/marcel-licence--esp32_basic_synth",
+        "/projects/pschatzmann--arduino-audio-tools"
+      ],
+      "relatedRepos": [
+        "daisyaudio/DaisyExamples"
+      ],
+      "beginner": false,
+      "maturity": "Active"
+    },
+    {
+      "repo": "shorepine/tulipcc",
+      "imageSource": "https://raw.githubusercontent.com/shorepine/tulipcc/main/docs/pics/tulip_hero.jpg",
+      "licenseUrl": "https://github.com/shorepine/tulipcc/blob/main/LICENSE",
+      "stars": 989,
+      "updated": "2026-12-29",
+      "image": "/ai-categories/audio-tulipcc.webp",
+      "name": "Tulip Creative Computer",
+      "track": "Synthesis",
+      "platform": "ESP32",
+      "license": "MIT Tulip software · bundled ports vary",
+      "imageAlt": "Tulip touchscreen computer connected to a keyboard and modular hardware",
+      "summary": "Write a MicroPython instrument on an ESP32-S3 with the AMY sound engine. The browser version lets you try a patch but cannot validate the board wiring. Check PCB terms separately.",
+      "start": "Play one pitch in the web editor. Lengthen the attack, then run the patch on Tulip and compare how quickly a key press becomes audible.",
+      "links": [
+        "/projects/shorepine--alles",
+        "/collections/esp32-s3"
+      ],
+      "relatedRepos": [
+        "marcel-licence/ML_SynthTools"
+      ],
+      "beginner": true,
+      "maturity": "Active"
+    },
+    {
+      "repo": "GuitarML/Mercury",
+      "imageSource": "https://raw.githubusercontent.com/GuitarML/FunBox/main/software/images/mercury_infographic.jpg",
+      "licenseUrl": "https://github.com/GuitarML/Mercury/blob/main/LICENSE",
+      "stars": 20,
+      "updated": "2025-01-10",
+      "image": "/ai-categories/audio-mercury.webp",
+      "name": "Mercury on FunBox",
+      "track": "Amp modeling",
+      "platform": "Daisy Seed",
+      "license": "BSD-3-Clause code · FunBox repo MIT",
+      "imageAlt": "Mercury pedal controls and model selector diagram",
+      "summary": "Legacy firmware from 2025-01-10 runs nine compact Neural Amp Modeler captures on a FunBox with Daisy Seed. Only the left input is processed. Cabinet simulation is separate.",
+      "start": "Feed the left input. Hold the four EQ controls steady and switch between two low-gain models. Check capture permissions before sharing weights.",
+      "links": [],
+      "relatedRepos": [
+        "rerdavies/pipedal",
+        "daisyaudio/DaisyExamples",
+        "jatinchowdhury18/RTNeural"
+      ],
+      "beginner": false,
+      "maturity": "Experimental"
+    },
+    {
+      "repo": "jatinchowdhury18/RTNeural",
+      "imageSource": "https://raw.githubusercontent.com/jatinchowdhury18/RTNeural/main/doxygen/logo.png",
+      "licenseUrl": "https://github.com/jatinchowdhury18/RTNeural/blob/main/LICENSE",
+      "stars": 868,
+      "updated": "2026-12-17",
+      "image": "/ai-categories/audio-rtneural.webp",
+      "name": "RTNeural",
+      "track": "Neural inference",
+      "platform": "Daisy Seed",
+      "license": "BSD-3-Clause library",
+      "imageAlt": "RTNeural network logo",
+      "summary": "This C++ library runs trained networks as audio arrives. Mercury uses it on a Daisy Seed in a FunBox pedal. A fast desktop result cannot guarantee that a board will finish every block on time.",
+      "start": "Build with BUILD_BENCH enabled and run rtneural_model_bench. Compare elapsed time with the signal duration. In Mercury, trace how weights load before forward processes each sample.",
+      "links": [],
+      "relatedRepos": [
+        "GuitarML/Mercury",
+        "sdatkinson/neural-amp-modeler"
+      ],
+      "beginner": false,
+      "maturity": "Active"
+    },
+    {
+      "repo": "mikekss/tymbal",
+      "imageSource": "https://raw.githubusercontent.com/mikekss/tymbal/main/docs/img/n6_stand.jpg",
+      "licenseUrl": "https://github.com/mikekss/tymbal/blob/main/LICENSE",
+      "stars": 2,
+      "updated": "2026-08-13",
+      "image": "/ai-categories/audio-tymbal.webp",
+      "name": "Tymbal",
+      "track": "Neural synthesis",
+      "platform": "STM32",
+      "license": "Apache-2.0 code · ST target SLA0048 · BSD-3-Clause template",
+      "imageAlt": "Tymbal STM32 board detail by mikekss, CC BY 4.0",
+      "summary": "A NUCLEO-N657X0-Q builds harmonics and noise on the CPU, then refines them on a neural accelerator. The prototype uses DIN MIDI and a PCM5102A converter. Each hop has just 4 ms.",
+      "start": "Run make test in fw against the Python references. Compare a passing host test with the board timing log before increasing voice count. Check weight terms separately.",
+      "links": [],
+      "relatedRepos": [
+        "woosukji/ddsp-realtime"
+      ],
+      "beginner": false,
+      "maturity": "Experimental"
+    },
+    {
+      "repo": "woosukji/ddsp-realtime",
+      "imageSource": "https://raw.githubusercontent.com/woosukji/ddsp-realtime/main/docs/assets/logo.png",
+      "licenseUrl": "https://github.com/woosukji/ddsp-realtime/blob/main/LICENSE",
+      "stars": 3,
+      "updated": "2025-12-15",
+      "image": "/ai-categories/audio-ddsp-realtime.webp",
+      "name": "DDSP Realtime",
+      "track": "Neural synthesis",
+      "platform": "Desktop",
+      "license": "Apache-2.0 code · NSynth attribution CC BY 4.0",
+      "imageAlt": "DDSP Realtime waveform logo",
+      "summary": "A TensorFlow Lite model controls harmonics and noise from MIDI input. Start on a Mac with a local audio interface. This C++ library needs a host and has no Seed firmware.",
+      "start": "Load models/Violin.tflite. Keep pitch fixed and change velocity. Compare the noisy attack with the sustained tone. Credit NSynth and Google DDSP as the model notes request.",
+      "links": [],
+      "relatedRepos": [
+        "mikekss/tymbal"
+      ],
+      "beginner": false,
+      "maturity": "Experimental"
+    },
+    {
+      "repo": "GuitarML/GuitarPedalSTM32",
+      "imageSource": "https://raw.githubusercontent.com/GuitarML/GuitarPedalSTM32/main/images/pedal_pic.jpg",
+      "licenseUrl": "https://github.com/GuitarML/GuitarPedalSTM32/blob/main/LICENSE.txt",
+      "stars": 118,
+      "updated": "2026-09-28",
+      "image": "/card-media/audio-guitarpedalstm32.webp",
+      "name": "STM32 guitar pedal",
+      "track": "Audio basics",
+      "platform": "STM32",
+      "license": "MIT project · ST components separately licensed",
+      "imageAlt": "Assembled guitar pedal and its internal circuit board",
+      "summary": "Trace a physical bypass switch and a delay through a custom STM32H7B0 pedal. KiCad files show the signal path. This build requires board assembly and a programmer.",
+      "start": "With power disconnected, follow the bypass path from jack to jack in the schematic. On a working board, compare bypass with the delay mix turned down.",
+      "links": [],
+      "relatedRepos": [
+        "GuitarML/Mercury"
+      ],
+      "beginner": false,
+      "maturity": "Experimental"
+    },
+    {
+      "repo": "GuitarML/NeuralPi",
+      "imageSource": "https://raw.githubusercontent.com/GuitarML/NeuralPi/main/resources/rpi_pic.jpg",
+      "licenseUrl": "https://github.com/GuitarML/NeuralPi/blob/main/LICENSE.txt",
+      "stars": 1235,
+      "updated": "2024-01-18",
+      "image": "/ai-categories/audio-neuralpi.webp",
+      "name": "NeuralPi",
+      "track": "Amp modeling",
+      "platform": "Raspberry Pi",
+      "license": "GPL-3.0 plugin",
+      "imageAlt": "NeuralPi Raspberry Pi pedal with audio cables",
+      "summary": "Legacy build from 2024-01-18 pairs a Pi 4 and Elk Audio OS with a neural guitar plugin. Its original system image and dependencies may need rebuilding. Verify model rights separately.",
+      "start": "Try the desktop plugin first. Play a quiet note and a hard attack through TS9.json, then bypass it and listen for changes in the attack at matched volume.",
+      "links": [
+        "/products/raspberry-pi-pi-4-model-b"
+      ],
+      "relatedRepos": [
+        "rerdavies/pipedal"
+      ],
+      "beginner": false,
+      "maturity": "Experimental"
     }
   ]
 }

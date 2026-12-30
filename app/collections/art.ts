@@ -1,4 +1,5 @@
 const scenes: Record<string, string> = {
+  "ai-audio-dsp": "featured-projects",
   "ai-3d-printing": "featured-projects",
   "open-biosignal-ai": "featured-projects",
   "ai-eink-gadgets": "featured-projects",

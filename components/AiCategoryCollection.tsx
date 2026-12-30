@@ -15,6 +15,11 @@ const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
 const linkLabels: Record<string, string> = {
   "/software/openocd-org--openocd": "OpenOCD guide",
   "/software/raspberrypi--debugprobe": "Pi Debug Probe",
+  "/projects/pschatzmann--arduino-audio-tools": "Arduino Audio Tools",
+  "/projects/shorepine--alles": "Alles synth",
+  "/projects/marcel-licence--esp32_basic_synth": "ESP32 basic synth",
+  "/products/raspberry-pi-pi-4-model-b": "Pi 4",
+  "/products/raspberry-pi-5": "Pi 5",
   "/collections/ai-smart-home": "Smart home",
   "/collections/ai-lab-instruments": "Lab instruments",
   "/projects/thespaghettidetective--obico-server": "Obico server",
@@ -81,6 +86,16 @@ export default function AiCategoryCollection({
         <details className={styles.path}>
           <summary>First build · {firstBuild} in {steps.length} steps</summary>
           <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
+          {current === "ai-audio-dsp" && (
+            <p>
+              <a href="https://daisy.audio/">Daisy documentation</a> ·{" "}
+              <a href="#sdatkinson--neural-amp-modeler">Train a pedal model</a> ·{" "}
+              <a href="https://github.com/sdatkinson/neural-amp-modeler/blob/main/docs/source/tutorials/gui.rst">Local training walkthrough</a> ·{" "}
+              <a href="https://github.com/GuitarML/FunBox">FunBox wiring</a> ·{" "}
+              <a href="https://github.com/acids-ircam/nn_tilde">nn~ for RAVE (CC BY-NC 4.0)</a> ·{" "}
+              <a href="https://github.com/woosukji/ddsp-realtime/tree/main/models">DDSP model credits</a>
+            </p>
+          )}
         </details>
       )}
       <CollectionNav
@@ -180,6 +195,9 @@ export default function AiCategoryCollection({
                 <FreshnessBadge href={"/collections/"+current+"#"+cardId(r.repo)} fallback={"Pushed "+r.updated} />
               </small>
               <a href={r.licenseUrl}>{r.license}</a>
+              {r.repo === "mikekss/tymbal" && (
+                <small><a href={r.imageSource}>Photo by mikekss (resized)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+              )}
               <div className={styles.links}>
                 <a href={"https://github.com/" + r.repo}>GitHub</a>
                 {r.links.map((url) => (
