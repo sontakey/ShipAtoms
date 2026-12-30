@@ -929,7 +929,7 @@ export const wearables = [
 ];
 
 export const discoveryGuides: Record<string, string> = {
-  "OpenEarable 1.4": "/projects/openearable--open-earable-2#version-one",
+  "OpenEarable 1.4": "/projects/openearable--open-earable-2",
   ZSWatch: "/discoveries/zswatch--zswatch",
   SensWear: "/discoveries/sens-wear--hardware",
 };
