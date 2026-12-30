@@ -3,7 +3,7 @@ import { CardPreview } from "./ReadingKit";
 import { SectionNav } from "./PageKit";
 import { CardGrid, SectionHeading, type Destination } from "@/components/LibraryKit";
 import { items, labels, related } from "@/lib/unified";
-import { keys, hubs, match, types, type Item } from "@/lib/filters";
+import { keys, hubs, match, query, types, type Item } from "@/lib/filters";
 import { platforms } from "@/lib/platforms";
 export function Groups({ rows }: { rows: Item[] }) {
   return (
@@ -189,6 +189,45 @@ export function Connections({
         <a href="/software">Browse software and firmware</a>
       )}
       {children}
+    </section>
+  );
+}
+
+const paths = [
+  ["device", "Same device"],
+  ["chip", "Same chip"],
+  ["topic", "Same topic"],
+] as const;
+
+// Count each catalog project once per filter, including the current project.
+const projects = items.filter((row) => row.type.includes("project"));
+const projectFilters = paths.map(([key, heading]) => {
+  const counts = new Map<string, number>();
+  for (const row of projects)
+    for (const value of new Set(row[key]))
+      counts.set(value, (counts.get(value) ?? 0) + 1);
+  return { key, heading, counts };
+});
+
+export function ProjectPaths({ href }: { href: string }) {
+  const row = byPath.get(href);
+  if (!row) return null;
+  const links = projectFilters.flatMap(({ key, heading, counts }) => {
+    const value = row[key].find((id) => labels[key][id] && (counts.get(id) ?? 0) > 1);
+    if (!value) return [];
+    return [
+      <a key={key} href={"/catalog?" + query({ type: "project", [key]: value })}>
+        <small>{heading}</small>
+        <strong>{labels[key][value]}</strong>
+        <span>{counts.get(value)} projects <span aria-hidden="true">→</span></span>
+      </a>,
+    ];
+  });
+  if (!links.length) return null;
+  return (
+    <section>
+      <SectionHeading>Find your next project</SectionHeading>
+      <div className="project-paths">{links}</div>
     </section>
   );
 }

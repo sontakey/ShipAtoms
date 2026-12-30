@@ -731,3 +731,49 @@ main .project-credit .share-kit > details:last-child:not([open]) { margin-bottom
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+.project-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--space-3);
+}
+main .reading-body .project-paths a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-4);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--green) 9%, var(--panel)), var(--panel));
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+  color: var(--text);
+  text-decoration: none;
+}
+.project-paths small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dim);
+  font: 500 12px/1.5 var(--mono);
+  text-transform: uppercase;
+}
+.project-paths small::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--apricot);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--green) 34%, transparent);
+}
+.project-paths strong { font: 600 20px/1.2 var(--sans); }
+.project-paths a > span {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  color: var(--green);
+  font: 500 14px/1.5 var(--mono);
+}
+main .reading-body .project-paths a:is(:hover, :focus-visible) {
+  border-color: var(--green);
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}

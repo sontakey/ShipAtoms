@@ -7,7 +7,7 @@ import { guidesFor } from "@/lib/reading";
 import { SectionNav } from "@/components/PageKit";
 import { BuildLogs } from "./BuildLogs";
 import { DailyLinks } from "./DailyTeaser";
-import { Connections } from "./Connections";
+import { Connections, ProjectPaths } from "./Connections";
 import { ShareKit } from "./ShareKit";
 import { Avatar } from "./Avatar";
 import {
@@ -481,6 +481,7 @@ export function Build({
           <ShareKit slug={p.slug} />
         </div>
       </section>
+      <ProjectPaths href={"/projects/" + p.slug} />
       <InlineNotes />
     </ReadingLayout>
   );
