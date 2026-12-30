@@ -71,6 +71,14 @@ test("collection membership resolves to canonical pages", async () => {
   }
 });
 
+test("the paginated HTML sitemap lists every flash page once in source order", () => {
+  const batches = pages.filter((p) => p.href.startsWith("/sitemap-html/flash-"));
+  assert.deepEqual(
+    batches.flatMap((p) => listing(p.href).map((entry) => entry.href)),
+    pages.filter((p) => p.section === "flash").map((p) => p.href),
+  );
+});
+
 test("directory index covers every scoped finder", () => {
   const keys = new Set(directory.map((x) => x.href));
   assert.equal(keys.size, directory.length);

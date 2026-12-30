@@ -458,6 +458,7 @@ href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware project
 ];
 export const mapGroups: Record<string, typeof contentPages> = {
   discoveries: discoveryPages,
+  flash: contentPages.filter(p => p.section === "flash"),
   products: contentPages.filter(p => p.section === "products"),
   software: contentPages.filter(p => p.section === "software"),
 };
