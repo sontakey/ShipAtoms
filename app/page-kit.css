@@ -372,6 +372,15 @@ main .detail-lead .lead-media {
   mask-image: linear-gradient(125deg, #000, transparent 48%, #0009);
 }
 main .lead-media a:has(img) { display: grid; place-items: center; max-width: 100%; }
+main .lead-media a:has(img):focus-visible {
+  border-radius: var(--radius-control);
+  outline: 3px solid var(--green);
+  outline-offset: 5px;
+}
+main .lead-media a:focus-visible .full-image-label {
+  color: var(--green);
+  text-decoration-thickness: 2px;
+}
 main .detail-lead .lead-media img {
   margin: 0;
   width: auto;

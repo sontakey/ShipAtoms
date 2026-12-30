@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-const mobileLabels = new Map([["What the model receives", "Input"]]);
+const mobileLabels = new Map([
+  ["What the model receives", "Input"],
+  ["What gets scored", "Scoring criteria"],
+]);
 
 export function Table({
   headers,
