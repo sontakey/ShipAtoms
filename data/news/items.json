@@ -1,5 +1,42 @@
 [
   {
+    "id": "waveshare-esp32-c5-relay-1ch-u",
+    "publishedAt": "2026-12-31T04:46:11Z",
+    "title": "Waveshare introduces an ESP32-C5 DIN rail relay",
+    "category": "Boards",
+    "kind": "Hardware release",
+    "summary": "Waveshare's ESP32-C5-Relay-1CH-U pairs a single relay and RS485 connection with dual-band Wi-Fi 6, Bluetooth LE and support for Thread and Zigbee.",
+    "source": "CNX Software",
+    "credit": "Jean-Luc Aufranc (CNXSoft)",
+    "url": "https://www.cnx-software.com/2026/12/31/compact-esp32-c5-1-channel-din-rail-relay-combines-dual-band-wi-fi-6-and-rs485/",
+    "pick": false
+  },
+  {
+    "id": "camthink-ek410",
+    "publishedAt": "2026-12-31T00:00:50Z",
+    "title": "CamThink launches a battery-powered six-color e-paper display",
+    "category": "Boards",
+    "kind": "Hardware release",
+    "summary": "The CamThink EK410 combines a 7.09-inch color e-paper screen with an ESP32-C61 and a rechargeable 5,000 mAh battery for wireless indoor signage.",
+    "source": "CNX Software",
+    "credit": "Jean-Luc Aufranc (CNXSoft)",
+    "url": "https://www.cnx-software.com/2026/12/31/camthink-ek410-a-fully-integrated-esp32-c61-based-7-09-inch-color-e-paper-display/",
+    "pick": false
+  },
+  {
+    "id": "roanbrand-espix",
+    "publishedAt": "2026-12-30T22:23:03Z",
+    "title": "espix brings a Unix-like system to the ESP32",
+    "category": "Boards",
+    "kind": "Tool release",
+    "summary": "Roan Brand released espix, an MIT-licensed kernel and runtime for ESP32 that provides a shell, processes and, on boards with PSRAM, a remote graphical desktop.",
+    "source": "Adafruit",
+    "credit": "Anne Barela",
+    "url": "https://blog.adafruit.com/2026/12/30/espix-a-unix-like-kernel-runtime-environment-for-esp32/",
+    "pick": false,
+    "repo": "RoanBrand/espix"
+  },
+  {
     "id": "firefly-rk3572",
     "publishedAt": "2026-12-30T09:29:00Z",
     "title": "Firefly launches two compact Rockchip boards for edge AI",
