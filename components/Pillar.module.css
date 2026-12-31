@@ -136,3 +136,21 @@
     background-position: 92% 100% !important;
   }
 }
+
+.platform {
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+  overflow-wrap: anywhere;
+}
+.platform h3, .platform p { margin-block: 0.55rem; }
+.platform small { color: var(--dim); font: 0.85rem/1.6 var(--mono); }
+.badge {
+  display: inline-block;
+  margin-right: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface), var(--green) 5%);
+  color: var(--green);
+  padding: 0.25rem 0.65rem;
+  font: 0.8rem/1.5 var(--mono);
+}

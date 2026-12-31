@@ -160,7 +160,7 @@ export function Related({ hrefs }: { hrefs: string[] }) {
     />
   );
 }
-export function Article({ r }: { r: Resource }) {
+export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.ReactNode; afterNote?: (heading: string) => React.ReactNode }) {
   const path = "/" + r.section + "/" + r.slug,
     chart = r.section === "charts",
     tool = r.section === "tools",
@@ -286,6 +286,7 @@ export function Article({ r }: { r: Resource }) {
         {calculator && <Engineering id={r.slug} />}
         {pillar ? (
           <>
+            {badge}
             <PillarHero pillar={pillar} />
             <PillarDiagram pillar={pillar} />
           </>
@@ -451,6 +452,7 @@ export function Article({ r }: { r: Resource }) {
               const link = /^\[([^\]]+)\]\((\/[a-z0-9/-]+)\)$/.exec(part);
               return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
             })}</p>
+            {afterNote?.(name)}
             {r.noteTables?.[name] && <Table {...r.noteTables[name]} stackOnMobile />}
             {r.code?.[i] && <CodeBlock text={r.code[i]} label={name} />}
           </section>

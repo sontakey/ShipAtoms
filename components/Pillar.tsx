@@ -53,19 +53,21 @@ export function PillarDiagram({ pillar }: Props) {
           <svg
             key={String(compact)}
             className={compact ? styles.compact : styles.wide}
-            viewBox={compact ? "0 0 212 170" : "0 0 440 76"}
+            viewBox={compact ? "0 0 212 " + (steps.length / 2 * 94 - 18) : "0 0 " + (steps.length * 114 - 16) + " 76"}
             role="img"
             aria-label={steps.join(" then ")}
           >
             {steps.map((step, i) => {
-              const bottom = compact && i >= 2;
-              const column = bottom ? 3 - i : i;
+              const row = compact ? Math.floor(i / 2) : 0;
+              const reverse = row % 2 === 1;
+              const column = compact ? (reverse ? 1 - i % 2 : i % 2) : i;
               return (
-                <g key={step} transform={`translate(${column * 114 + 1} ${bottom ? 95 : 1})`}>
+                <g key={step} transform={`translate(${column * 114 + 1} ${row * 94 + 1})`}>
                   {i > 0 && (
                     <path
-                      d={bottom
-                        ? i === 2 ? "M48 -17v14l-5 -5m5 5 5-5" : "M111 37H99l5 -5m-5 5 5 5"
+                      d={compact && i % 2 === 0
+                        ? "M48 -17v14l-5 -5m5 5 5-5"
+                        : reverse ? "M111 37H99l5 -5m-5 5 5 5"
                         : "M-15 37h12l-5 -5m5 5-5 5"}
                       stroke="currentColor"
                       fill="none"

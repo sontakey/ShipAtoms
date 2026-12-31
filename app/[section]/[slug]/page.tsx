@@ -29,6 +29,7 @@ export function generateStaticParams() {
   return pages
     .filter(
       (p) =>
+        p.href !== "/guides/vibe-manufacturing-platforms" &&
         p.section !== "collections" &&
         p.section !== "blog" &&
         p.section !== "research" &&

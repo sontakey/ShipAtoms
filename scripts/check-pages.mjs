@@ -531,14 +531,31 @@ if (process.argv.includes("--pillars")) {
   );
   const mainHtml = (path) => read(path + ".html").split("<main")[1].split("</main>")[0].replace(/<script[\s\S]*?<\/script>/g, "");
   const clusters = JSON.parse(readFileSync("data/pillar-clusters.json", "utf8"));
-  assert.equal(pillars.length, 11);
+  assert.equal(pillars.length, 12);
   assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
-  assert.equal(new Set(pillars.flatMap(p => p.paths)).size, 312);
+  assert.equal(new Set(pillars.flatMap(p => p.paths)).size, 317);
   for (const pillar of pillars) {
     assert.deepEqual(pillar.paths, clusters[pillar.href].map(row => row.href));
     const html = mainHtml(pillar.href);
     assert.ok(paths.includes(pillar.href) && read("llms.txt.body").includes(origin + pillar.href));
     const visible = html.replace(/<[^>]+>/g, " ");
+    if (pillar.slug === "vibe-manufacturing-platforms") {
+      const tracker = JSON.parse(readFileSync("data/vibe-platforms.json", "utf8"));
+      const article = html.split(/<article[^>]*>/)[1].split("</article>")[0];
+      const words = decode(article.replace(/<[^>]+>/g, " ")).split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
+      console.log("AI EDA article words", words);
+      assert.ok(words >= 3200 && words <= 4000);
+      for (const p of tracker.platforms) {
+        const card = article.split('id="' + p.slug + '"')[1]?.split("</section>")[0];
+        assert.ok(card, p.slug);
+        const text = decode(card.replace(/<[^>]+>/g, " "));
+        for (const field of [p.name, p.latest_release, p.release_date || "Release date unavailable",
+          p.stars == null ? "Stars unavailable" : p.stars.toLocaleString("en-US") + " stars",
+          p.model, p.maturity.replaceAll("-", " "), p.verdict]) {
+          assert.ok(text.includes(field), p.slug + " missing " + field);
+        }
+      }
+    }
     assert.doesNotMatch(visible, /[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u20E3]/u, pillar.href);
     assert.equal(html.match(/id="key-facts"/g)?.length, 1, pillar.href);
     assert.ok(html.includes('id="build-diagram"'), pillar.href);

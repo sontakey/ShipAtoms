@@ -17,7 +17,7 @@ type Topic = {
   summary: string;
   source: [string, string];
   keyFacts: [string, string][];
-  diagram: { steps: [string, string, string, string]; caption: string };
+  diagram: { steps: [string, string, string, string] | [string, string, string, string, string, string]; caption: string };
   heroProjects: [string, string];
 };
 
@@ -131,6 +131,16 @@ const topics: Topic[] = [
     keyFacts: [["Robot forward axis", "+X"], ["Left axis", "+Y"], ["Up axis", "+Z"], ["Rotation unit", "Radians"]],
     diagram: { steps: ["Camera", "Model", "Limits", "Motor"], caption: "Replay a camera frame with the motor disconnected. Check that the controller rejects commands outside the joint’s travel range." },
     heroProjects: [arm, "cgro00--desk-robot"],
+  },
+  {
+    href: "/guides/vibe-manufacturing-platforms",
+    keyword: "ai eda",
+    label: "AI EDA and vibe manufacturing platforms",
+    summary: "Compare design tools, release tags and fabrication interfaces by the files they produce.",
+    source: ["KiCad documentation", "https://docs.kicad.org/"],
+    keyFacts: [["Platforms tracked", "42"], ["Tool categories", "6"], ["Electrical handoff", "Netlist"], ["Mechanical handoff", "STEP"]],
+    diagram: { steps: ["Workspace", "Circuit", "Case", "Parts", "Fab API", "Bridge"], caption: "Read across the stack for a single board. The workspace holds the brief. Circuit and case share an outline. Parts and fabrication depend on the same revision. An agent bridge can connect to several layers." },
+    heroProjects: [knob, meter],
   },
 ];
 

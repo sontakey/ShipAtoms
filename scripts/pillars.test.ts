@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import clusters from "../data/pillar-clusters.json";
+import tracker from "../data/vibe-platforms.json";
+import { categories } from "../lib/pillars/content/vibe-manufacturing-platforms";
 import config from "../next.config";
 import { posts } from "../lib/blog";
 import { projects } from "../lib/catalog";
@@ -17,12 +19,12 @@ const emoji =
 const overlap =
   /\b(ppg|photoplethysm\w*|hrv|spo2|pulse oxim\w*|sleep stag\w*|blood pressure|afib|heart rate|bvp|physiology|clinical algorithms?|apple watch|oura|whoop|garmin|fitbit)\b/i;
 test("all pillar routes and every mapped cluster are live and unique", async () => {
-  assert.equal(pillars.length, 11);
+  assert.equal(pillars.length, 12);
   assert.equal(pillars.filter(p => p.kind === "blog").length, 6);
   assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
-  assert.equal(new Set(pillars.map(p => p.keyword.trim().toLowerCase())).size, 11);
+  assert.equal(new Set(pillars.map(p => p.keyword.trim().toLowerCase())).size, 12);
   const paths = pillars.flatMap(p => p.paths);
-  assert.equal(paths.length, 312);
+  assert.equal(paths.length, 317);
   assert.equal(new Set(paths).size, paths.length);
   const llms = await digest(false).text();
   for (const section of ["blog", "guides"]) {
@@ -44,7 +46,7 @@ test("all pillar routes and every mapped cluster are live and unique", async () 
       assert.deepEqual(p.paths, clusters[p.href].map(row => row.href), p.href);
       assert.equal(p.keyFacts.length, 4);
       assert.ok(p.keyFacts.every(pair => pair.every(value => value.trim())));
-      assert.equal(new Set(p.diagram.steps).size, 4);
+      assert.equal(new Set(p.diagram.steps).size, p.slug === "vibe-manufacturing-platforms" ? 6 : 4);
       assert.ok(p.diagram.caption && p.heroArt && p.source[1].startsWith("https://"));
       assert.equal(new Set(p.heroProjects).size, 2);
       for (const slug of p.heroProjects) {
@@ -79,5 +81,19 @@ test("retired guides redirect directly with HTTP 301", async () => {
   ]) {
     assert.ok(!index.has(source) && index.has(destination));
     assert.deepEqual(redirects.find(rule => rule.source === source), { source, destination, statusCode: 301 });
+  }
+});
+
+test("platform tracker covers each category and links each record to a source", () => {
+  assert.deepEqual(categories.map(c => c.id), tracker.categories);
+  assert.deepEqual(categories.map(c => tracker.platforms.filter(p => p.category === c.id).length),
+    [5, 14, 7, 4, 6, 6]);
+  assert.equal(tracker.platforms.length, 42);
+  assert.equal(new Set(tracker.platforms.map(p => p.slug)).size, 42);
+  for (const p of tracker.platforms) {
+    assert.match(p.docs_url || p.website || p.repo_url || "", /^https:\/\//);
+    assert.ok(p.latest_release && p.verdict && p.maturity && p.model);
+    assert.doesNotMatch(JSON.stringify(p), overlap);
+    assert.doesNotMatch(JSON.stringify(p), emoji);
   }
 });

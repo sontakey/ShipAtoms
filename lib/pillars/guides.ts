@@ -5,4 +5,6 @@ import { guide as prototype } from "./content/prompt-to-hardware-prototype";
 import { guide as wearable } from "./content/open-source-wearable-hardware";
 import { guide as robotics } from "./content/physical-ai-and-open-robotics";
 
-export const guides: Resource[] = [electronics, manufacturing, prototype, wearable, robotics];
+import { guide as landscape } from "./content/vibe-manufacturing-platforms";
+
+export const guides: Resource[] = [electronics, manufacturing, prototype, wearable, robotics, landscape];

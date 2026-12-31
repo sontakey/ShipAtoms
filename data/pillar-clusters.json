@@ -1313,12 +1313,6 @@
   ],
   "/blog/text-to-cad": [
     {
-      "href": "/fab-mcps",
-      "cluster": "Fab MCPs",
-      "topKw": "blender mcp",
-      "vol": 9390
-    },
-    {
       "href": "/guides/build123d",
       "cluster": "build123d",
       "topKw": "build123d",
@@ -1329,12 +1323,6 @@
       "cluster": "KiCad tutorial",
       "topKw": "kicad tutorial",
       "vol": 2000
-    },
-    {
-      "href": "/blog/kicad-mcp",
-      "cluster": "KiCad MCP",
-      "topKw": "kicad mcp",
-      "vol": 1380
     },
     {
       "href": "/compare/kicad-vs-altium-monkey",
@@ -1797,12 +1785,6 @@
       "vol": 240
     },
     {
-      "href": "/blog/what-is-vibe-manufacturing",
-      "cluster": "Vibe manufacturing (definition)",
-      "topKw": "vibe manufacturing",
-      "vol": 170
-    },
-    {
       "href": "/blog/from-esp32-breadboard-to-custom-pcb",
       "cluster": "Editorial: esp32 breadboard to custom pcb",
       "topKw": "esp32 breadboard to custom pcb",
@@ -1891,6 +1873,56 @@
       "cluster": "Hub: /vibe-manufacturing",
       "topKw": "",
       "vol": 0
+    }
+  ],
+  "/guides/vibe-manufacturing-platforms": [
+    {
+      "href": "/fab-mcps",
+      "cluster": "Fab MCPs",
+      "topKw": "blender mcp",
+      "vol": 9390
+    },
+    {
+      "href": "/blog/kicad-mcp",
+      "cluster": "KiCad MCP",
+      "topKw": "kicad mcp",
+      "vol": 1380
+    },
+    {
+      "href": "/blog/what-is-vibe-manufacturing",
+      "cluster": "Vibe manufacturing (definition)",
+      "topKw": "vibe manufacturing",
+      "vol": 170
+    },
+    {
+      "href": "/discoveries/hridaya423--kelvin",
+      "cluster": "Kelvin",
+      "topKw": "kelvin",
+      "vol": null
+    },
+    {
+      "href": "/discoveries/keven-crick--hardwire",
+      "cluster": "Hardwire",
+      "topKw": "hardwire",
+      "vol": null
+    },
+    {
+      "href": "/software/solidcraft",
+      "cluster": "Solidcraft",
+      "topKw": "solidcraft",
+      "vol": null
+    },
+    {
+      "href": "/projects/tscircuit--tscircuit",
+      "cluster": "tscircuit",
+      "topKw": "tscircuit",
+      "vol": null
+    },
+    {
+      "href": "/projects/diodeinc--pcb",
+      "cluster": "Diode Zener",
+      "topKw": "diode zener",
+      "vol": null
     }
   ]
 }

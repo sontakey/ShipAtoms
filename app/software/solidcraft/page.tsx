@@ -1,3 +1,4 @@
+import { PillarBacklink } from "@/components/PillarBacklink";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { Schema } from "@/components/Schema";
 import { ActionLink } from "@/components/ShellKit";
@@ -10,7 +11,16 @@ import { Icon } from "@/components/Icon";
 
 export const metadata = pageInfo("/software/solidcraft");
 
-export default function Page() {
+export default function PageWithGuide() {
+  return (
+    <>
+      <Page />
+      <PillarBacklink path="/software/solidcraft" />
+    </>
+  );
+}
+
+function Page() {
   return (
     <article className="wrap blockpad illustrated">
       <Schema path="/software/solidcraft" />
