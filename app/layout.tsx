@@ -178,6 +178,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: analytics }} />
+        {/* @ts-expect-error Impact requires a value attribute, which React's meta types omit. */}
+        <meta name="impact-site-verification" value="6bb76066-1649-4c2f-9601-cb77a74ce9fd" content="6bb76066-1649-4c2f-9601-cb77a74ce9fd" />
       </head>
       <body className={plex.variable}>
         <Navigation />
