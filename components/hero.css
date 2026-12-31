@@ -52,19 +52,21 @@ main .hero {
 }
 /* Only the fallback needs a bitmap of the outer particles. The real-time
    canvas draws them as part of its existing background pass. */
-.hero .main-view:has(.hero-film) {
-  --field-layer: "";
+.hero .main-view:has(.hero-film)::before {
+  content: "";
+  mask-image: url("/hero/field.webp");
 }
 @media (scripting: none), (prefers-reduced-motion: reduce) {
-  .hero .main-view {
-    --field-layer: "";
+  .hero .main-view::before {
+    content: "";
+    mask-image: url("/hero/field.webp");
   }
 }
 .hero .main-view::before {
-  content: var(--field-layer, none);
   position: absolute;
   inset: -6%;
-  mask: url("/hero/field.webp") center / cover;
+  mask-position: center;
+  mask-size: cover;
   background: var(--green);
   opacity: 0.72;
   pointer-events: none;

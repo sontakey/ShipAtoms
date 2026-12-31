@@ -34,7 +34,9 @@ try {
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       const requests = [];
+      let fieldRequested = false;
       page.on("request", (r) => {
+        if (r.url().endsWith("/hero/field.webp")) fieldRequested = true;
         if (/\/models\/bricks|\/hero\/.*\.(webm|mp4)/.test(r.url()))
           requests.push(r.url());
       });
@@ -138,6 +140,7 @@ try {
           0,
         );
         assert.equal(requests.length, 0);
+        assert.equal(fieldRequested, variant === "reduced");
         if (variant === "reduced") {
           await page.locator("#pipeline").evaluate((el) => el.scrollIntoView());
           assert.equal(await page.locator(".assemblyStill:visible").count(), 3);
@@ -218,6 +221,7 @@ try {
         .waitFor();
       assert.equal(await movie.count(), 0);
       assert.deepEqual(await canvas.boundingBox(), viewport);
+      assert.equal(fieldRequested, false, "WebGL draws its own background");
       assert.equal(
         requests.some((u) => u.includes("/hero/")),
         false,
