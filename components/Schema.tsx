@@ -111,7 +111,7 @@ export function Schema({
     openGraph.type === "article" &&
     !entities.some((n) => articleTypes.has(n["@type"]))
   )
-    entities.unshift({ "@type": "TechArticle" });
+    entities.push({ "@type": "Article" });
   for (const [i, node] of entities.entries()) {
     node["@id"] ??= url + "#entity-" + (i + 1);
     if (articleTypes.has(node["@type"])) {
@@ -122,8 +122,8 @@ export function Schema({
         headline: (node.headline || name).slice(0, 110),
         description: node.description || description,
         image: node.image || openGraph.images[0].url,
-        author: node.author || { "@id": org["@id"] },
-        publisher: { "@id": org["@id"] },
+        author: node.author || { "@type": "Organization", "@id": org["@id"], name: org.name },
+        publisher: { "@type": "Organization", "@id": org["@id"], name: org.name },
         datePublished: dates.publishedTime,
         dateModified: dates.modifiedTime,
       });
@@ -137,7 +137,8 @@ export function Schema({
         node.description = description;
     }
   }
-  const primary = entities[0];
+  const article = entities.find((n) => articleTypes.has(n["@type"]));
+  const primary = rows.length || path.startsWith("/projects/") ? entities[0] : article ?? entities[0];
   const page = {
     ...existing,
     "@type": rows.length
@@ -155,6 +156,7 @@ export function Schema({
     description,
     isPartOf: { "@id": site["@id"] },
     inLanguage: "en-US",
+    ...(dates && { datePublished: dates.publishedTime, dateModified: dates.modifiedTime }),
     mainEntity: primary ? { "@id": primary["@id"] } : undefined,
     ...(path === "/about"
       ? { about: { "@id": base + "/about#person" } }

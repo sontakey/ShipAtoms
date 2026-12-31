@@ -1,35 +1,10 @@
 import assert from "node:assert/strict";
-import { existsSync, statSync, readdirSync, readFileSync } from "node:fs";
-import { join, sep } from "node:path";
+import { existsSync, statSync, readFileSync } from "node:fs";
 
 // Read production output offline so this check cannot send analytics or forms.
 // Next 16 adapter builds store prerenders under KIND/<source hash>/$/<file>.
 // Index the emitted files once, without recreating Next's private hash algorithm.
-const cache = ".next/server/route-cache";
-const outputs = new Map();
-if (existsSync(cache)) {
-  for (const file of readdirSync(cache, { recursive: true })) {
-    const [kind, , marker, ...parts] = file.split(sep);
-    if (marker !== "$") continue;
-    if (
-      !(kind === "APP_PAGE" && file.endsWith(".html")) &&
-      !(kind === "APP_ROUTE" && /\.(xml|txt)\.body$/.test(file))
-    )
-      continue;
-    const key = parts.join("/");
-    assert.ok(!outputs.has(key), "Ambiguous prerender: " + key);
-    outputs.set(key, join(cache, file));
-  }
-}
-function read(file) {
-  const key = file.replace(/^\//, "");
-  const output = outputs.get(key) ?? join(".next/server/app", key);
-  assert.ok(
-    existsSync(output),
-    "Missing prerender in app or route-cache: " + key,
-  );
-  return readFileSync(output, "utf8");
-}
+import { read } from "./prerenders.mjs";
 function locations(path) {
   return Array.from(
     read(path + ".body").matchAll(/<loc>([^<]+)<\/loc>/g),
@@ -113,6 +88,9 @@ function decode(value = "") {
 const origin = "https://shipatoms.com";
 const incoming = new Map(paths.map((path) => [path, new Set()]));
 const routes = JSON.parse(readFileSync(".next/routes-manifest.json", "utf8"));
+const noindexRoutes = (routes.headers ?? [])
+  .filter(rule => rule.headers.some(h => /^x-robots-tag$/i.test(h.key) && /noindex/i.test(h.value)))
+  .map(rule => new RegExp(rule.regex));
 const redirects = new Set(routes.redirects.map((r) => r.source));
 const handlers = new Set(
   Object.entries(appRoutes)
@@ -128,9 +106,9 @@ const pageTypes = new Set([
   "SearchResultsPage",
 ]);
 const listingRoute =
-  /^\/(?:collections|directory|esp32-projects|sitemap-html|chips|platforms|top)(?:\/|$)|^\/(?:catalog|guides|glossary|compare|tools|charts|authors|fab-mcps|additive-manufacturing|trends(?:\/daily)?|lessons|demos|pcb-tools|build-logs|newsletter\/archive|blog|products|software|physical-ai|research|how-to-flash|build-packs|flash(?:\/[^/]+)?)$/;
+  /^\/(?:collections|directory|esp32-projects|sitemap-html|chips|platforms|top)(?:\/|$)|^\/(?:data|flash\/collections\/app-pixels|catalog|guides|glossary|compare|tools|charts|authors|fab-mcps|additive-manufacturing|trends(?:\/daily)?|lessons|demos|pcb-tools|build-logs|newsletter\/archive|blog|products|software|physical-ai|research|how-to-flash|build-packs|flash(?:\/[^/]+)?)$/;
 const articleRoute =
-  /^\/(?:blog|guides|glossary|compare|research|build-logs|lessons|newsletter\/issues|how-to-flash|trends\/daily|products|tools)\/|^\/(?:microduck|physical-ai\/learn|vibe-manufacturing)$/;
+  /^\/(?:blog|guides|glossary|compare|research|build-logs|lessons|newsletter\/issues|how-to-flash|trends\/daily|products|tools)\/|^\/(?:microduck|physical-ai(?:\/[^/]+)?|vibe-manufacturing|(?:esp32-)?build-planner|pinouts|glossary|compare|guides|how-to-flash|charts(?:\/[^/]+)?)$/;
 const badHost =
   /(?:http:\/\/shipatoms\.com|https?:\/\/www\.shipatoms\.com)(?=[:/?#]|$)/i;
 function checkPage(path, html, tags) {
@@ -148,11 +126,10 @@ function checkPage(path, html, tags) {
     if (u.origin !== origin) continue;
     const target = u.pathname;
     const nofollow = /\brel="[^"]*\bnofollow\b/i.test(tag);
-    if (
-      /^\/(blog\/(markdown|downloads)|api\/context)\//.test(target) &&
-      !nofollow
-    )
-      error("missing nofollow " + target);
+    if (/^\/(?:blog\/(?:markdown|downloads)|api\/(?:context|browse|newsletter\/download)|badge\/top|newsletter\/(?:confirmed|unsubscribed|preferences))(?:\/|$)|^\/models\/[^/]+\/ATTRIBUTION\.txt$/.test(target) ||
+        noindexRoutes.some(pattern => pattern.test(target)) ||
+        /noindex/i.test(manifest.routes[target]?.initialHeaders?.["x-robots-tag"] ?? ""))
+      error("noindex link " + target);
     if (redirects.has(target)) error("redirect link " + target);
     if (indexed.has(target)) {
       if (!nofollow && target !== path && !u.search)
@@ -203,10 +180,10 @@ function checkPage(path, html, tags) {
     error("missing primary ItemList");
   if (
     articleRoute.test(path) &&
-    (!["Article", "BlogPosting", "TechArticle"].includes(primary?.["@type"]) ||
+    (!graph.some(n => ["Article", "BlogPosting", "TechArticle"].includes(n["@type"])) ||
       tags["og:type"] !== "article")
   )
-    error("missing primary article");
+    error("missing top-level article");
   if (
     /^\/(projects|discoveries|software)\//.test(path) &&
     !(
@@ -271,7 +248,8 @@ function checkPage(path, html, tags) {
           x.position !== i + 1 ||
           !x.name ||
           !linked.has(target.origin + target.pathname) ||
-          (target.origin === origin && !indexed.has(target.pathname))
+          (target.origin === origin && !indexed.has(target.pathname) &&
+            !(path === "/data" && target.pathname.startsWith("/data/") && handlers.has("/data/[file]")))
         )
           error("invalid or unlinked list item " + x.url);
       }
@@ -340,6 +318,8 @@ function checkSeo(path, html) {
 }
 for(const file of Object.values(media.links ?? {})) assert(existsSync("public"+file),file);
 const known = slug => media.projects[slug] || media.devices[slug] || media.logos[slug.split("--")[0]] || previews.has(slug);
+const revisions = process.argv.includes("--revisions")
+  ? JSON.parse(readFileSync("data/page-dates.json", "utf8")) : null;
 const counts = {};
 for (const path of paths) {
   const html = read((path === "/" ? "index" : path) + ".html");
@@ -348,6 +328,11 @@ for (const path of paths) {
     assert.doesNotMatch(href, /\/stargazers\/?(?:[?#]|$)/i, path + " links to " + href);
   }
   checkSeo(path, html);
+  if (revisions && html.includes('property="og:type" content="article"')) {
+    const [published, modified] = revisions[path] ?? [];
+    assert.ok(published && html.includes('property="article:published_time" content="' + published + '"') &&
+      html.includes('property="article:modified_time" content="' + modified + '"'), path + " stale revision");
+  }
   for (const [tag] of html.matchAll(/<a\b[^>]*>/gi)) {
     if (!tag.includes('data-purchase="manufacturer"')) continue;
     const raw = tag.match(/\shref="([^"]*)"/i)?.[1];

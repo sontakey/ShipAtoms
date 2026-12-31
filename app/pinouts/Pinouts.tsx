@@ -1,4 +1,5 @@
 "use client";
+import { Download } from "@/components/Download";
 import { FilterChips, FilterSelect, ResultCount } from "@/components/Filters";
 import { SectionHeading } from "@/components/LibraryKit";
 import { useState } from "react";
@@ -169,7 +170,7 @@ export default function Pinouts() {
                   <a href={"/products/" + s}>
                     {s === b.slug ? "Product" : "Pico"}
                   </a>{" "}
-                  / <a rel="nofollow" href={"/api/context/" + s}>AGENTS.md</a>
+                  / <Download url={"/api/context/" + s}>AGENTS.md</Download>
                 </span>
               ))}
             </div>

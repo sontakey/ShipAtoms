@@ -1,4 +1,5 @@
 "use client";
+import { Download } from "@/components/Download";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { useRef, useState, useEffect } from "react";
 import { hardwareModel } from "@/lib/hardwareModels";
@@ -118,9 +119,9 @@ export default function HardwareModelViewer({
               {model.license?.includes(" ") ? "Reference model" : model.license}
             </a>
             {!compact && (
-              <a href="/models/showcase/ATTRIBUTION.txt">
+              <Download url="/models/showcase/ATTRIBUTION.txt">
                 Sources and licenses
-              </a>
+              </Download>
             )}
           </>
         ) : (

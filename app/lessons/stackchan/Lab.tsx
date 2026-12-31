@@ -1,4 +1,5 @@
 "use client";
+import { Download } from "@/components/Download";
 import HardwareModelViewer from "@/components/HardwareModelViewer";
 import { Panel } from "@/components/LibraryKit";
 import { useEffect, useRef, useState } from "react";
@@ -43,9 +44,9 @@ export default function Lab() {
           <p>
             CoreS3 · 320 × 240 pixels. Both views approximate the Avatar
             drawing. Reduced motion suppresses preview blinking.{" "}
-            <a href="/models/showcase/ATTRIBUTION.txt">
+            <Download url="/models/showcase/ATTRIBUTION.txt">
               M5Stack K151 model · MIT
-            </a>
+            </Download>
           </p>
           <p>
             Choose Doubt and shift the gaze sideways. Watch how one raised

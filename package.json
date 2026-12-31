@@ -6,7 +6,7 @@
     "trends:refresh": "node scripts/refresh-trends.mjs",
     "seo:dates": "node scripts/page-dates.mjs",
     "dev": "next dev",
-    "build": "node scripts/verify-integrity.mjs && next build && node scripts/check-pages.mjs --pillars",
+    "build": "node scripts/verify-integrity.mjs && node scripts/build.mjs",
     "start": "next start",
     "ingest": "python3 -B scripts/ingest.py",
     "assets": "node scripts/assets.mjs",

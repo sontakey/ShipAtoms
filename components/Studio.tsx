@@ -1,4 +1,5 @@
 "use client";
+import { Download } from "@/components/Download";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { Breadcrumb } from "@/components/PageKit";
 import { useState, useRef } from "react";
@@ -84,9 +85,9 @@ export default function Studio({
               Pollen Robotics
             </a>{" "}
             ·{" "}
-            <a href="/models/microduck/ATTRIBUTION.txt">
+            <Download url="/models/microduck/ATTRIBUTION.txt">
               Apache-2.0 · Sources and licenses
-            </a>
+            </Download>
           </>
         ) : zoom ? (
           "Move across the image or tap a detail to inspect"

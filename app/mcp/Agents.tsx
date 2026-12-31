@@ -1,4 +1,5 @@
 "use client";
+import { Download } from "@/components/Download";
 import { FilterChips } from "@/components/Filters";
 import { SectionHeading } from "@/components/LibraryKit";
 import { useState, useEffect } from "react";
@@ -167,9 +168,9 @@ export default function Agents({
                 ))}
               </select>
               <Copy url={url} label="Copy Markdown" />
-              <a rel="nofollow" href={url} download={slug + "-AGENTS.md"}>
+              <Download url={url} filename={slug + "-AGENTS.md"}>
                 Download .md
-              </a>
+              </Download>
             </div>
             <p>
               Review the pin assignments, then merge this into AGENTS.md or

@@ -1,5 +1,4 @@
-// Offline editorial maintenance only. Existing per-page decisions are authoritative.
-// Run after committing new records. For revisions update dateModified by hand.
+// Seed new records from git. Production builds maintain per-page rendered revisions.
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 

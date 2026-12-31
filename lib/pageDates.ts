@@ -4,8 +4,7 @@ import { logs, logPath } from "./build-logs";
 import { issues, issuePath } from "./newsletter/issues";
 import { pairs } from "./programmatic";
 
-// Run npm run seo:dates after committing new content. Explicit path dates
-// win over the section snapshot. Bump only the second date on substantive edits.
+// Editorial records own publication. Rendered revisions may advance modification.
 const dates: Record<string, string[]> = { ...registry };
 for (const p of posts) dates[p.href] = [p.published, p.modified];
 for (const l of logs) dates[logPath(l)] = [l.date, l.date];
@@ -24,10 +23,13 @@ export function pageDates(path: string) {
         : path.startsWith("/how-to-flash/") ||
             pairs.some((p) => p.href === path)
           ? dates["lib/programmatic.ts"]
-          : /^\/(guides|glossary|compare|tools)\//.test(path)
+          : /^\/(guides|glossary|compare|tools|charts)\//.test(path)
             ? dates["lib/resources.ts"]
             : /^\/(projects|products|research)\//.test(path)
               ? dates["/" + path.split("/")[1] + "/*"]
               : undefined));
-  if (entry) return { publishedTime: entry[0], modifiedTime: entry[1] };
+  if (entry) {
+    const revision = (registry as Record<string, string[]>)[path]?.[1];
+    return { publishedTime: entry[0], modifiedTime: revision > entry[1] ? revision : entry[1] };
+  }
 }

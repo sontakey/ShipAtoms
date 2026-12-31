@@ -1,3 +1,4 @@
+import { Download } from "@/components/Download";
 import { PillarBacklink } from "@/components/PillarBacklink";
 import { Breadcrumb, SectionNav, PageHero, LinkSection } from "@/components/PageKit";
 import { base, pageInfo } from "@/lib";
@@ -65,16 +66,15 @@ function Blog() {
           counting method and snapshot date.
         </p>
         {downloads.map((d) => (
-          <a
+          <Download
             key={d.file}
-            rel="nofollow" href={d.href}
-            download
-            data-blog-event={
+            url={d.href}
+            event={
               d.format === "MD" ? "checklist_download" : "catalog_download"
             }
           >
             {d.name} <span>{d.format} ↓</span>
-          </a>
+          </Download>
         ))}
       </LinkSection>
     </>

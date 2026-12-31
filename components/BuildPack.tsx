@@ -1,3 +1,4 @@
+import { Download } from "@/components/Download";
 import { packData } from "@/lib/buildPacks";
 import { Panel } from "./LibraryKit";
 import { Copy } from "./Copy";
@@ -48,9 +49,9 @@ export function BuildPack({ slug }: { slug: string }) {
         </dl>
         <div className="controls">
           <Copy url={url} label="Copy prompt for Cursor or Claude" />
-          <a rel="nofollow" href={url} download={slug + "-build-pack.md"}>
+          <Download url={url} filename={slug + "-build-pack.md"}>
             Download .md
-          </a>
+          </Download>
           {slug === "pollen-robotics--microduck" && (
             <a href="/software/pollen-robotics--microduck_rl#build-pack">
               Microduck RL pack

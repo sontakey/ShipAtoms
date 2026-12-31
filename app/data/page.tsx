@@ -28,6 +28,10 @@ function Data() {
         path="/data"
         objects={[
           {
+            "@type": "ItemList",
+            itemListElement: files.map(({ file }) => ({ name: file, url: base + "/data/" + file })),
+          },
+          {
             "@type": "Dataset",
             name: "ShipAtoms verified hardware catalog",
             description: metadata.description,

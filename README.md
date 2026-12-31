@@ -22,6 +22,8 @@ claude mcp add --transport http shipatoms https://shipatoms.com/api/mcp
 
 Use a current supported Node.js release, npm and the local lockfile. Run `npm ci`, `npm run build`, then `npm start -- -H 127.0.0.1 -p 3328`. For editing use `npm run dev`. The production build uses local data and assets. No vault, account, network fetch or API key is needed for rendering.
 
+After committing new catalog records, run `npm run seo:dates` to seed their history. The production build compares rendered main content with `data/page-hashes.json`, updates `data/page-dates.json` and renders again when modification dates advance. Commit both generated files with the release so clean builds share the same baseline. Article publication comes from editorial records and git history.
+
 The default theme is light. The navbar switch persists the choice under `shipatoms-theme-v2`. The head script sets it before first paint. The opening animation loads four reviewed surfaces in a worker and moves 16,384 particles between them in WebGL2. Devices without WebGL2 use a silent, theme-matched loop. Reduced motion and data saver use the opening still. The separate assembly stage loads Three.js on demand with WebGPU, WebGL2 or a Canvas 2D fallback. Motion stops offscreen and in hidden documents. The three topic emblems use CSS 3D transforms without additional graphics contexts.
 
 The global search shortcut opens a dialog. It fetches the static page and tool index from `/api/search` only on first use. Use the arrow keys to select a result, Enter to open it and Escape to close.

@@ -1,4 +1,5 @@
 "use client";
+import { Download } from "@/components/Download";
 import { useEffect, useRef, useState } from "react";
 import { Panel } from "@/components/LibraryKit";
 import { Range, Save } from "../Controls";
@@ -212,9 +213,9 @@ export default function Lab() {
           <p>
             Drag to rotate. Tap a moving part or choose a servo below. The green
             dot marks the selected pivot.{" "}
-            <a href="/models/microduck/ATTRIBUTION.txt">
+            <Download url="/models/microduck/ATTRIBUTION.txt">
               Pollen Robotics · Apache-2.0
-            </a>
+            </Download>
           </p>
           <p>
             Try the left hip pitch, then the knee. Notice which parts travel

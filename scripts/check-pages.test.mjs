@@ -126,7 +126,7 @@ for (const adapter of [false, true]) {
         ['<script type="application/ld+json">{"@type":"WebApplication"}</script>', /commercial schema/],
         ['<a href="/legacy">Old</a>', /redirect link/],
         ['<a href="/missing">Lost</a>', /missing target/],
-        ['<a href="/api/context/example">File</a>', /missing nofollow/],
+        ['<a rel="nofollow" href="/api/context/example">File</a>', /noindex link/],
         ['<a href="http://shipatoms.com/tools">Tools</a>', /noncanonical host/],
         [
           '<script type="application/ld+json">{"@type":"Product"}</script>',
@@ -158,3 +158,13 @@ for (const adapter of [false, true]) {
     },
   );
 }
+
+test("only rendered changes advance the revision", async () => {
+  const { fingerprint, revision } = await import("./revisions.mjs");
+  const hash = text => fingerprint("<main>" + text + "</main>");
+  const before = hash('<p>Board</p>');
+  const same = hash('<p class="new">Board</p> · Updated <time>2026-12-30</time>');
+  assert.equal(revision(before, same, "2026-12-29", "2026-12-31"), "2026-12-29");
+  assert.equal(revision(before, hash("Chip"), "2026-12-29", "2026-12-31"), "2026-12-31");
+  assert.notEqual(hash('<a href="/a">A</a>'), hash('<a href="/b">A</a>'));
+});

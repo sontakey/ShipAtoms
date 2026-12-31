@@ -1,3 +1,5 @@
+import { Download } from "@/components/Download";
+import { pageDates } from "@/lib/pageDates";
 import { pillars } from "@/lib/pillars";
 import { PillarHero, PillarDiagram, PillarClusterDirectory, RelatedPillars } from "@/components/Pillar";
 import { ReadingLayout, ReadingLinks, CodeBlock } from "@/components/ReadingKit";
@@ -33,7 +35,8 @@ export function generateStaticParams() {
 }
 async function article(params: Props["params"]) {
   const { slug } = await params;
-  return posts.find((p) => p.slug === slug) ?? notFound();
+  const post = posts.find((p) => p.slug === slug) ?? notFound();
+  return { ...post, modified: pageDates(post.href)!.modifiedTime };
 }
 export async function generateMetadata({ params }: Props) {
   const p = await article(params);
@@ -43,7 +46,7 @@ export async function generateMetadata({ params }: Props) {
     ...info,
     alternates: {
       ...info.alternates,
-      types: { "text/markdown": p.md, "application/rss+xml": "/blog/rss.xml" },
+      types: { "application/rss+xml": "/blog/rss.xml" },
     },
     openGraph: {
       ...info.openGraph,
@@ -66,7 +69,9 @@ function inline(text: string) {
     i % 3 === 0 ? (
       s
     ) : i % 3 === 1 ? (
-      <a key={i} rel={/^\/(blog\/(markdown|downloads)|api\/context)\//.test(chunks[i+1]) ? "nofollow" : undefined} href={chunks[i + 1]}>
+      /^\/(blog\/(markdown|downloads)|api\/context)\//.test(chunks[i+1]) ?
+      <Download key={i} url={chunks[i+1]}>{s}</Download> :
+      <a key={i} href={chunks[i + 1]}>
         {s}
       </a>
     ) : null,
@@ -147,9 +152,9 @@ function References({ p }: { p: Post }) {
           </div>
         ))}
       </dl>
-      <a rel="nofollow" href="/blog/downloads/article-entities.json" download>
+      <Download url="/blog/downloads/article-entities.json">
         Download sources by article (JSON)
-      </a>
+      </Download>
     </section>
   );
 }
@@ -214,7 +219,7 @@ export default async function Page({ params }: Props) {
               {p.modified !== p.published && (
                 <>· Updated <time dateTime={p.modified}>{formatDate(p.modified)}</time>{" "}</>
               )}
-              · <a rel="nofollow" href={p.md}>Markdown ↓</a>
+              · <Download url={p.md}>Markdown ↓</Download>
             </div>
           </DetailIntro>
           <Scene variant="frame" eager art={pillar?.heroArt ?? p.art} />
@@ -238,17 +243,16 @@ export default async function Page({ params }: Props) {
                 {i === 1 && (
                   <div className="journal-download">
                     <span className="eyebrow">Bench file / {d.format}</span>
-                    <a
-                      rel="nofollow" href={d.href}
-                      download
-                      data-blog-event={
+                    <Download
+                      url={d.href}
+                      event={
                         d.format === "MD"
                           ? "checklist_download"
                           : "catalog_download"
                       }
                     >
                       {d.name} ↓
-                    </a>
+                    </Download>
                   </div>
                 )}
               </section>

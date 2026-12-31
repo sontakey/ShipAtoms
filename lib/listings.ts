@@ -1,3 +1,4 @@
+import { projects as firmware, appPath } from "./flash";
 import { pages, index, directory, scoped, mapEntries } from "./index";
 import { group, projectCard, projects } from "./catalog";
 import { ranked } from "./ranking";
@@ -14,6 +15,10 @@ import { packRows } from "./packRows";
 type Entry = { href: string; name: string };
 export function listing(path: string): Entry[] {
   const [, section, slug] = path.split("/");
+  if (path === "/flash/collections/app-pixels")
+    return Object.values(firmware)
+      .filter((app) => app.collection === "app-pixels")
+      .map((app) => ({ name: app.name, href: appPath(app) }));
   if (path === "/catalog") return items.slice(0, 36);
   if (path === "/build-packs")
     return packRows()

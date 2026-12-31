@@ -1,3 +1,4 @@
+import { Download } from "@/components/Download";
 import { PillarBacklink } from "@/components/PillarBacklink";
 import { pageInfo } from "@/lib";
 import { DemoStrip } from "@/components/DemoStrip";
@@ -194,7 +195,7 @@ export default function Page() {
       <p>
         3D model and kinematics by <a href={repo}>Pollen Robotics</a> ·{" "}
         <a href={space + "simulator"}>Microduck Simulator</a> ·{" "}
-        <a href="/models/microduck/ATTRIBUTION.txt">Apache-2.0</a>. These poses
+        <Download url="/models/microduck/ATTRIBUTION.txt">Apache-2.0</Download>. These poses
         illustrate joint motion. Use the simulator to test balance.
       </p>
       <SectionNav label="Microduck guide">

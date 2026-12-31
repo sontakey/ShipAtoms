@@ -1,4 +1,5 @@
 "use client";
+import { Download } from "@/components/Download";
 import { useEffect, useRef, useState } from "react";
 import "./hub.css";
 import "./growth.css";
@@ -80,9 +81,9 @@ export function ContextBar({ slug }: { slug: string }) {
       <div className="controls">
         <a href="/mcp">Agent Context (AGENTS.md)</a>
         <Copy url={url} />
-        <a download={slug + "-AGENTS.md"} rel="nofollow" href={url}>
+        <Download filename={slug + "-AGENTS.md"} url={url}>
           Download .md
-        </a>
+        </Download>
       </div>
     </div>
   );

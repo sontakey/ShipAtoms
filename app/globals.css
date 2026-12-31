@@ -1850,3 +1850,15 @@ body {
     background-size: auto 150%;
   }
 }
+
+button.file-download {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
