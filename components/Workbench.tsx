@@ -1,0 +1,263 @@
+"use client";
+import { useEffect, useState, useRef } from "react";
+import { ActionButton, ChoiceStrip, HardwareThumb } from "./ShellKit";
+import {
+  key,
+  empty,
+  read,
+  visit,
+  remove,
+  merge,
+  shared,
+  shortlist,
+  type Lists,
+} from "@/lib/workbench";
+import "./workbench.css";
+
+let fallback: Lists | undefined;
+function load() {
+  try {
+    return fallback ?? read(localStorage.getItem(key));
+  } catch {
+    return empty;
+  }
+}
+function update(change: (value: Lists) => Lists) {
+  const next = change(load());
+  try {
+    localStorage.setItem(key, JSON.stringify(next));
+    fallback = undefined;
+  } catch {
+    fallback = next;
+  }
+  window.dispatchEvent(new Event(key));
+}
+function useLists() {
+  const [data, set] = useState(empty);
+  useEffect(() => {
+    const sync = () => set(load());
+    sync();
+    window.addEventListener(key, sync);
+    window.addEventListener("storage", sync);
+    window.addEventListener("pageshow", sync);
+    return () => {
+      window.removeEventListener(key, sync);
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("pageshow", sync);
+    };
+  }, []);
+  return data;
+}
+export function SaveProject({ path }: { path: string }) {
+  const saved = useLists().saved.includes(path);
+  useEffect(() => {
+    update((data) => visit(data, path));
+  }, [path]);
+  return (
+    <div className="project-save">
+      <ActionButton
+        aria-pressed={saved}
+        onClick={() =>
+          update((data) =>
+            data.saved.includes(path)
+              ? remove(data, path)
+              : merge(data, [path]),
+          )
+        }
+      >
+        <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
+          <path
+            d="M3 2h10v14l-5-3-5 3Z"
+            stroke="currentColor"
+            strokeLinejoin="round"
+            strokeWidth="1.5"
+            fill={saved ? "currentColor" : "none"}
+          />
+        </svg>
+        {saved ? "Saved" : "Save project"}
+      </ActionButton>
+      <span role="status">
+        {fallback
+          ? "Storage unavailable. This page only."
+          : saved
+            ? "Saved on this device"
+            : "On this device · No account needed"}
+      </span>
+    </div>
+  );
+}
+
+type Entry = { href: string; name: string; owner: string; img: string };
+export function Workbench({ current }: { current?: string }) {
+  const data = useLists();
+  const [index, setIndex] = useState<Map<string, Entry>>();
+  const [incoming, setIncoming] = useState<string[]>([]);
+  const [choice, choose] = useState<number>();
+  const [message, say] = useState("");
+  const [expanded, expand] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (current) return;
+    const open = () => {
+      const list = shared(location.hash);
+      setIncoming(list);
+      if (list.length) choose(2);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [current]);
+  const needed = !!(
+    incoming.length ||
+    data.saved.length ||
+    data.recent.some((x) => x !== current)
+  );
+  useEffect(() => {
+    if (!needed || index) return;
+    const controller = new AbortController();
+    fetch("/api/project-index", { signal: controller.signal })
+      .then((r) => r.json())
+      .then((rows: Entry[]) =>
+        setIndex(new Map(rows.map((row) => [row.href, row]))),
+      )
+      .catch(() => {
+        if (!controller.signal.aborted)
+          say("Project previews unavailable. Reload to try again.");
+      });
+    return () => controller.abort();
+  }, [needed, index]);
+  const known = (path: string) => index?.has(path);
+  const saved = data.saved.filter(known),
+    recent = data.recent.filter((x) => x !== current && known(x)),
+    links = incoming.filter(known);
+  const tab = choice === 2 && !links.length ? undefined : choice;
+  const active = tab ?? (saved.length ? 0 : 1);
+  const items = [saved, recent, links][active];
+  useEffect(() => {
+    if (links.length && choice === 2)
+      panel.current?.scrollIntoView({ block: "center" });
+  }, [links.length, choice, incoming]);
+  if (!index && message) return <div role="status">{message}</div>;
+  if (
+    !index ||
+    (!saved.length &&
+      !recent.length &&
+      !links.length &&
+      choice === undefined &&
+      !message)
+  )
+    return null;
+  const limit = current ? 3 : 6;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(
+        location.origin + "/" + shortlist(saved),
+      );
+      say("Shortlist link copied.");
+    } catch {
+      say("Clipboard unavailable. Allow clipboard access to copy the link.");
+    }
+  }
+  return (
+    <aside className="project-bench" aria-label="Your workbench" ref={panel}>
+      <div className="bench-head">
+        <div>
+          <h2>Your workbench</h2>
+          <span>
+            {fallback
+              ? "Storage unavailable. This page only."
+              : "Saved on this device · No account needed"}
+          </span>
+        </div>
+        <ChoiceStrip
+          label="Project lists"
+          items={[
+            "Saved projects",
+            "Recently viewed",
+            ...(links.length ? ["Shared shortlist"] : []),
+          ]}
+          value={active}
+          onChange={(i) => {
+            choose(i);
+            expand(false);
+            say("");
+          }}
+        />
+      </div>
+      <div className="bench-list">
+        {items.slice(0, expanded ? undefined : limit).map((path) => {
+          const row = index!.get(path)!;
+          return (
+            <div key={path}>
+              <a href={path}>
+                <HardwareThumb wide src={row.img} />
+                <span>
+                  {row.name}
+                  <small>
+                    {row.img.startsWith("/products/")
+                      ? "Hardware reference · "
+                      : ""}
+                    {row.owner}
+                  </small>
+                </span>
+              </a>
+              {active === 0 && (
+                <button
+                  type="button"
+                  aria-label={"Remove " + row.name + " from saved projects"}
+                  onClick={() => {
+                    update((d) => remove(d, path));
+                    choose(0);
+                    say(row.name + " removed.");
+                  }}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {!items.length && (
+        <span>
+          {active === 0
+            ? "Use Save project on a build to find it here."
+            : "Other projects you open will appear here."}
+        </span>
+      )}
+      <div className="bench-foot">
+        {items.length > limit && (
+          <ActionButton onClick={() => expand(!expanded)}>
+            {expanded ? "Show fewer" : "Show all " + items.length}
+          </ActionButton>
+        )}
+        {!!items.length &&
+          (active === 0 ? (
+            <ActionButton onClick={copy}>Copy shortlist link</ActionButton>
+          ) : active === 1 ? (
+            <ActionButton
+              onClick={() => {
+                update((d) => ({ ...d, recent: [] }));
+                choose(1);
+                say("History cleared.");
+              }}
+            >
+              Clear history
+            </ActionButton>
+          ) : (
+            <ActionButton
+              primary
+              onClick={() => {
+                update((d) => merge(d, links));
+                choose(0);
+                say("Shortlist added to saved projects.");
+              }}
+            >
+              Add to saved projects
+            </ActionButton>
+          ))}
+        <span role="status">{message}</span>
+      </div>
+    </aside>
+  );
+}

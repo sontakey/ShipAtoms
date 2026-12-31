@@ -1,3 +1,4 @@
+import { Workbench } from "@/components/Workbench";
 import { DemoStrip } from "@/components/DemoStrip";
 import { SectionNav, ShelfHeading } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
@@ -37,6 +38,7 @@ export default function Home() {
           <a href="/tools/battery-life-calculator">Battery life</a>
           <a href="/tools/led-resistor-calculator">LED resistor</a>
         </SectionNav>
+        <Workbench />
         <DemoStrip home />
         <LearningCTA href="/physical-ai" title="Build your first physical AI device" art="featured-robots">
           Describe a robot in chat, design its circuit board and printed body, then teach it to move.

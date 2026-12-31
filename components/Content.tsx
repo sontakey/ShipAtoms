@@ -1,3 +1,4 @@
+import { SaveProject, Workbench } from "./Workbench";
 import { pageDates } from "@/lib/pageDates";
 import { pillars } from "@/lib/pillars";
 import { RelatedPillars, PillarHero, PillarDiagram, PillarClusterDirectory } from "./Pillar";
@@ -645,6 +646,7 @@ export function Project({ slug }: { slug: string }) {
             <ActionLink href="/microduck">Explore Microduck</ActionLink>
             {hasLogs && <ActionLink href="#build-logs">Build logs</ActionLink>}
           </div>
+          <SaveProject path={card.href} />
         </DetailIntro>
         <DemoStrip project={slug} />
         <DailyLinks path={card.href} />
@@ -681,6 +683,7 @@ export function Project({ slug }: { slug: string }) {
           </section>
           <InlineNotes />
         </ReadingLayout>
+        <Workbench current={card.href} />
         <Purchase boards={compatible.slice(0,8)} />
       </article>
     );
@@ -853,6 +856,7 @@ export function Project({ slug }: { slug: string }) {
             docs && <ActionLink href={docs}>Docs</ActionLink>
           )}
         </div>
+        <SaveProject path={card.href} />
       </DetailIntro>
       <Build
         p={p}
@@ -1028,6 +1032,7 @@ export function Project({ slug }: { slug: string }) {
           </section>
         )}
       </Build>
+      <Workbench current={card.href} />
       <Purchase boards={compatible.slice(0,8)} />
       {[...links].map(
         ([url, k]) =>

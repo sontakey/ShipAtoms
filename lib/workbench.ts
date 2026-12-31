@@ -1,0 +1,53 @@
+export const key = "shipatoms-workbench-v1";
+export type Lists = { saved: string[]; recent: string[] };
+export const empty: Lists = { saved: [], recent: [] };
+export function paths(values: unknown) {
+  return Array.isArray(values)
+    ? [
+        ...new Set<string>(
+          values.filter(
+            (x) =>
+              typeof x === "string" &&
+              /^\/projects\/[a-z0-9_-][a-z0-9._-]{0,180}$/.test(x),
+          ),
+        ),
+      ]
+    : [];
+}
+export function read(raw: string | null): Lists {
+  try {
+    const data = JSON.parse(raw || "{}");
+    return {
+      saved: paths(data.saved),
+      recent: paths(data.recent).slice(0, 12),
+    };
+  } catch {
+    return empty;
+  }
+}
+export function visit(data: Lists, path: string) {
+  return { ...data, recent: paths([path, ...data.recent]).slice(0, 12) };
+}
+export function merge(data: Lists, items: string[]) {
+  return { ...data, saved: paths([...data.saved, ...items]) };
+}
+export function remove(data: Lists, path: string) {
+  return { ...data, saved: data.saved.filter((x) => x !== path) };
+}
+export function shortlist(items: string[]) {
+  return (
+    "#shortlist=" +
+    paths(items)
+      .map((x) => x.slice(10))
+      .join(",")
+  );
+}
+export function shared(hash: string) {
+  if (!hash.startsWith("#shortlist=") || hash.length > 200000) return [];
+  return paths(
+    hash
+      .slice(11)
+      .split(",")
+      .map((x) => "/projects/" + x),
+  );
+}
