@@ -10,8 +10,7 @@ test("approved stores keep Amazon secondary, Waveshare remains exclusive", () =>
     const row = purchase(p);
     assert.equal(
       row.sponsored,
-      // The Clip uses a descriptive URL without an approved numeric SKU.
-      (["Seeed Studio", "SparkFun"].includes(p.brand) && p.slug !== "seeed-respeaker-clip") ||
+      ["Seeed Studio", "SparkFun"].includes(p.brand) ||
         !!lilygoLink((stores as Record<string, string>)[p.slug] ?? p.officialUrl),
       p.slug,
     );
@@ -33,6 +32,10 @@ test("approved stores keep Amazon secondary, Waveshare remains exclusive", () =>
 test("only store products qualify and existing URL state survives", () => {
   for (const [brand, url] of [
     ["Seeed Studio", "https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html"],
+    [
+      "Seeed Studio",
+      "https://www.seeedstudio.com/respeaker-clip-wearable-ai-recorder.html",
+    ],
     ["SparkFun", "https://www.sparkfun.com/products/17745"],
   ]) {
     const row = (officialUrl: string) =>

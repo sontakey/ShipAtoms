@@ -16,7 +16,10 @@ const programs: Record<string, Program> = {
     affiliate(_, store) {
       if (
         store.origin !== "https://www.seeedstudio.com" ||
-        !/^\/[^/]+-p-\d+\.html$/.test(store.pathname)
+        !(
+          /^\/[^/]+-p-\d+\.html$/.test(store.pathname) ||
+          store.pathname === "/respeaker-clip-wearable-ai-recorder.html"
+        )
       )
         return null;
       store.searchParams.set("sensecap_affiliate", "laBHQ5v");
