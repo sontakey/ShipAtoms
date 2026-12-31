@@ -383,3 +383,18 @@ main .hero .hero-pause.btn:is(:hover, :focus-visible) {
     max-width: calc(100% - 52px);
   }
 }
+
+/* The pre-rendered film plays first. On capable desktops the live particle
+   canvas fades in over it after load, then the film is removed. */
+.main-view[data-live="in"] .stage canvas {
+  opacity: 0;
+  animation: hero-live-in 0.6s ease forwards;
+}
+.main-view[data-live="in"] .hero-film {
+  transition: opacity 0.6s ease;
+}
+@keyframes hero-live-in {
+  to {
+    opacity: 1;
+  }
+}

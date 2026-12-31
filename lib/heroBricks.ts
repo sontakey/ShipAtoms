@@ -219,6 +219,7 @@ export function mount(
   signal: AbortSignal,
   report: (index: number) => void,
   fallback: () => void,
+  startTime = 0,
 ) {
   const canvas = Object.assign(document.createElement("canvas"), {
     renderedFrames: 0,
@@ -230,7 +231,7 @@ export function mount(
   let visible = false,
     paused = false,
     frame = 0,
-    elapsed = 0,
+    elapsed = startTime % period,
     last = 0,
     previous = -1;
   let dx = 0,

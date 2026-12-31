@@ -8,6 +8,70 @@ import { ActionButton } from "./ShellKit";
 type Player = { pause: (value: boolean) => void };
 type Display = "poster" | "blocked" | "ready";
 
+type NavigatorHints = Navigator & {
+  connection?: EventTarget & { saveData?: boolean };
+  deviceMemory?: number;
+  gpu?: {
+    requestAdapter: () => Promise<{
+      info?: { description?: string; vendor?: string; architecture?: string };
+      isFallbackAdapter?: boolean;
+    } | null>;
+  };
+};
+
+// Cheap checks first: a wide desktop window with a mouse or trackpad.
+function capableViewport() {
+  return (
+    window.innerWidth >= 1024 &&
+    matchMedia("(pointer: fine)").matches &&
+    matchMedia("(hover: hover)").matches
+  );
+}
+
+// Upgrade only on fast desktops with a real GPU. Anything uncertain keeps
+// the pre-rendered film, which is cheap everywhere.
+async function capableDesktop() {
+  if (!capableViewport()) return false;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  const nav = navigator as NavigatorHints;
+  if (nav.connection?.saveData) return false;
+  if (document.visibilityState !== "visible") return false;
+  if ((nav.hardwareConcurrency ?? 0) < 8) return false;
+  if (nav.deviceMemory !== undefined && nav.deviceMemory < 8) return false;
+  const software = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+  try {
+    if (nav.gpu) {
+      const adapter = await nav.gpu.requestAdapter();
+      if (
+        adapter &&
+        (adapter as GPUAdapter & { isFallbackAdapter?: boolean })
+          .isFallbackAdapter
+      )
+        return false;
+      const info = adapter?.info;
+      if (
+        info &&
+        software.test(
+          [info.description, info.vendor, info.architecture].join(" "),
+        )
+      )
+        return false;
+    }
+    const gl = document.createElement("canvas").getContext("webgl2");
+    if (!gl) return false;
+    const debug = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = String(
+      debug
+        ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)
+        : gl.getParameter(gl.RENDERER),
+    );
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !software.test(renderer);
+  } catch {
+    return false;
+  }
+}
+
 // The fallback uses the same clock and camera as the shader. Only download
 // the encode selected for the current theme and browser.
 function film(
@@ -119,6 +183,7 @@ export default function Construction() {
   const [display, setDisplay] = useState<Display>("poster");
   const [paused, setPaused] = useState(false);
   const [following, setFollowing] = useState(false);
+  const [live, setLive] = useState(false);
   const held = useRef(false);
 
   useEffect(() => {
@@ -136,45 +201,118 @@ export default function Construction() {
     const stage = host.current!;
     let controller: AbortController | undefined;
 
+    let filmControl: AbortController | undefined;
+    let liveControl: AbortController | undefined;
+    let idleHandle: number | undefined;
+    let fadeTimer = 0;
+
+    function stopFilm() {
+      filmControl?.abort();
+      filmControl = undefined;
+    }
+    function stopLive() {
+      liveControl?.abort();
+      liveControl = undefined;
+      stage.closest(".main-view")?.removeAttribute("data-live");
+    }
+
+    // Every visitor starts with the pre-rendered theme film. It is the
+    // hero until, and unless, a capable desktop upgrades after load.
+    function startFilm() {
+      stopFilm();
+      filmControl = new AbortController();
+      setDisplay("poster");
+      show(0);
+      player.current = film(stage, filmControl.signal, show, (next) => {
+        if (next === "blocked") setPaused(true);
+        setDisplay(next);
+      });
+      player.current.pause(held.current);
+    }
+
+    async function upgrade() {
+      if (!controller || controller.signal.aborted) return;
+      if (!(await capableDesktop()) || controller.signal.aborted) return;
+      if (document.visibilityState === "hidden") return;
+      const view = stage.closest<HTMLElement>(".main-view")!;
+      const movie = stage.querySelector<HTMLVideoElement>(".hero-film");
+      const startTime = movie?.currentTime ?? 0;
+      liveControl = new AbortController();
+      const { signal } = liveControl;
+      let took = false;
+      const stayOnFilm = () => {
+        if (signal.aborted) return;
+        stopLive();
+        setLive(false);
+        startFilm();
+      };
+      try {
+        const { mount } = await import("@/lib/heroBricks");
+        if (signal.aborted) return;
+        const controls = mount(
+          stage,
+          signal,
+          (index) => {
+            show(index);
+            if (took) return;
+            took = true;
+            // Crossfade: the canvas fades in over the film, then the film
+            // is removed. Both layers are absolutely positioned.
+            view.dataset.live = "in";
+            setLive(true);
+            setDisplay("ready");
+            fadeTimer = window.setTimeout(() => {
+              if (signal.aborted) return;
+              stopFilm();
+              view.dataset.live = "on";
+            }, 700);
+          },
+          stayOnFilm,
+          movie ? startTime : 0,
+        );
+        if (signal.aborted || !controls) return;
+        player.current = controls;
+        controls.pause(held.current);
+      } catch {
+        stayOnFilm();
+      }
+    }
+
+    function scheduleUpgrade() {
+      const later = () => {
+        if (!controller || controller.signal.aborted) return;
+        if (liveControl || !capableViewport()) return;
+        // Wait for idle time after load so the upgrade never competes
+        // with loading or the largest paint.
+        idleHandle =
+          "requestIdleCallback" in window
+            ? window.requestIdleCallback(() => void upgrade(), {
+                timeout: 3000,
+              })
+            : (setTimeout(() => void upgrade(), 1200) as unknown as number);
+      };
+      if (document.readyState === "complete") later();
+      else window.addEventListener("load", later, { once: true, signal: controller?.signal });
+    }
+
     function reset() {
       controller?.abort();
+      if (idleHandle !== undefined) {
+        if ("cancelIdleCallback" in window) cancelIdleCallback(idleHandle);
+        window.clearTimeout(idleHandle);
+      }
+      idleHandle = undefined;
+      stopFilm();
+      stopLive();
+      window.clearTimeout(fadeTimer);
       player.current = undefined;
+      setLive(false);
       setDisplay("poster");
       show(0);
       if (motion.matches || connection?.saveData) return;
       controller = new AbortController();
-      const { signal } = controller;
-      function fallback() {
-        if (signal.aborted) return;
-        controller?.abort();
-        controller = new AbortController();
-        setDisplay("poster");
-        show(0);
-        player.current = film(stage, controller.signal, show, (next) => {
-          if (next === "blocked") setPaused(true);
-          setDisplay(next);
-        });
-        player.current.pause(held.current);
-      }
-      void import("@/lib/heroBricks")
-        .then(({ mount }) => {
-          if (!signal.aborted)
-            return mount(
-              stage,
-              signal,
-              (index) => {
-                show(index);
-                setDisplay("ready");
-              },
-              fallback,
-            );
-        })
-        .then((controls) => {
-          if (signal.aborted || !controls) return;
-          player.current = controls;
-          controls.pause(held.current);
-        })
-        .catch(fallback);
+      startFilm();
+      scheduleUpgrade();
     }
     reset();
     motion.addEventListener("change", reset);
@@ -235,7 +373,7 @@ export default function Construction() {
           </small>
           {name} <Arrow />
         </a>
-        {display !== "poster" && (
+        {live && display !== "poster" && (
           <ActionButton
             title={title}
             aria-label={title}
