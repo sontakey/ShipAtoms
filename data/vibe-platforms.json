@@ -100,6 +100,24 @@
       "notable_news": "Backed by $37M total funding; positioning Flux Copilot around browser-first vibe-coded electronics with freemium and paid tiers."
     },
     {
+      "name": "Backplane",
+      "slug": "backplane",
+      "category": "end-to-end",
+      "model": "open-source",
+      "license": "MIT",
+      "repo_url": "https://github.com/BackplaneWorks/Backplane",
+      "website": "https://backplaneworks.com",
+      "docs_url": "https://github.com/BackplaneWorks/Backplane#readme",
+      "what_it_does": "Free open-source agent workspace from BackplaneWorks for turning prompts into hardware designs. Coding agents edit KiCad, SolidCraft and FreeCAD files while users inspect schematics, boards, 3D renders and mechanical assemblies live, compare Git checkpoints and pin review comments to parts.",
+      "maturity": "alpha",
+      "verdict": "Watch / experiment",
+      "latest_release": "v0.17.5",
+      "release_date": "2026-12-29",
+      "last_commit_date": "2026-12-31",
+      "stars": 1857,
+      "notable_news": "v0.17.5 (Dec 29, 2026) added navigation into schematic sub-sheets, faster board and schematic rendering, and a check that the approved files are the ones sent for quotes and orders."
+    },
+    {
       "name": "tscircuit",
       "slug": "tscircuit",
       "category": "pcb-schematic",

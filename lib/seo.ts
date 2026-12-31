@@ -98,7 +98,7 @@ const descriptions: Record<string, string> = {
   "/projects/smartevse--smartevse-3": "SmartEVSE v3 balances EV charging with building demand. Learn how multiple controllers share a supply and review the required electrical protections.",
   "/software/adafruit--adafruit_ads1x15": "Use the Adafruit ADS1X15 Arduino library with an ADS1015 or ADS1115. Run the singleended example and set the gain for your expected voltage range.",
   "/projects/ducalex--retro-go": "Retro-Go runs classic console and computer emulators from one launcher on the ODROID-GO and other ESP32 handhelds.",
-  "/guides/vibe-manufacturing-platforms": "Compare 43 AI EDA tools and vibe manufacturing platforms by release, license and maturity. Choose a stack for circuit design, enclosures and fabrication.",
+  "/guides/vibe-manufacturing-platforms": "Compare 44 AI EDA tools and vibe manufacturing platforms by release, license and maturity. Choose a stack for circuit design, enclosures and fabrication.",
   "/guides/prompt-to-hardware-prototype": "Go from prompt to prototype with an electronics prototyping path: bench proof, PCB, enclosure, firmware tests, costs and a small pilot batch.",
   "/guides/prototype-to-manufacturing": "Plan a PCBA prototype from Gerbers, BOM and placement files through turnkey assembly, first-article checks and a small production handoff.",
   "/guides/evt-dvt-pvt": "EVT DVT PVT explained with example build sizes, test plans and exit criteria. Follow a small team from a bench prototype to a factory pilot.",

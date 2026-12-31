@@ -148,7 +148,7 @@ const topics: Topic[] = [
     label: "AI EDA and vibe manufacturing platforms",
     summary: "Compare design tools, release tags and fabrication interfaces by the files they produce.",
     source: ["KiCad documentation", "https://docs.kicad.org/"],
-    keyFacts: [["Platforms tracked", "42"], ["Tool categories", "6"], ["Electrical handoff", "Netlist"], ["Mechanical handoff", "STEP"]],
+    keyFacts: [["Platforms tracked", "44"], ["Tool categories", "6"], ["Electrical handoff", "Netlist"], ["Mechanical handoff", "STEP"]],
     diagram: { steps: ["Workspace", "Circuit", "Case", "Parts", "Fab API", "Bridge"], caption: "Read across the stack for a single board. The workspace holds the brief. Circuit and case share an outline. Parts and fabrication depend on the same revision. An agent bridge can connect to several layers." },
     heroProjects: [knob, meter],
   },

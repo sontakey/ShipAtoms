@@ -87,9 +87,9 @@ test("retired guides redirect directly with HTTP 301", async () => {
 test("platform tracker covers each category and links each record to a source", () => {
   assert.deepEqual(categories.map(c => c.id), tracker.categories);
   assert.deepEqual(categories.map(c => tracker.platforms.filter(p => p.category === c.id).length),
-    [5, 15, 7, 4, 6, 6]);
-  assert.equal(tracker.platforms.length, 43);
-  assert.equal(new Set(tracker.platforms.map(p => p.slug)).size, 43);
+    [6, 15, 7, 4, 6, 6]);
+  assert.equal(tracker.platforms.length, 44);
+  assert.equal(new Set(tracker.platforms.map(p => p.slug)).size, 44);
   for (const p of tracker.platforms) {
     assert.match(p.docs_url || p.website || p.repo_url || "", /^https:\/\//);
     assert.ok(p.latest_release && p.verdict && p.maturity && p.model);
