@@ -22,6 +22,10 @@ const linkLabels: Record<string, string> = {
   "/products/raspberry-pi-pi-4-model-b": "Pi 4",
   "/products/raspberry-pi-5": "Pi 5",
   "/projects/raspberrypi--picamera2": "Picamera2",
+  "/collections/ai-precision-agriculture": "Crop monitoring",
+  "/collections/ai-drones-rovers": "Drones and rovers",
+  "/products/raspberry-pi-zero-2-w": "Pi Zero 2 W",
+  "/products/espressif-esp32-devkitc-v4-wroom-32e": "ESP32 DevKitC",
   "/collections/ai-smart-home": "Smart home",
   "/collections/ai-lab-instruments": "Lab instruments",
   "/projects/thespaghettidetective--obico-server": "Obico server",
@@ -89,11 +93,20 @@ export default function AiCategoryCollection({
           <summary>First build · {firstBuild} in {steps.length} steps</summary>
           <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
           {current === "ai-precision-agriculture" && (
-            <p>
-              <a href="#danforthcenter--plantcv">PlantCV mask</a> ·{" "}
-              <a href="#kizniche--mycodo">Mycodo soil log</a> ·{" "}
-              <a href="https://github.com/FarmBot/farmbot-arduino-firmware">FarmBot firmware</a>
-            </p>
+            <>
+              <p>
+                Phone and laptop? Start with <a href="#danforthcenter--plantcv">PlantCV</a>. With two ESP32 boards, try the{" "}
+                <a href="#timmbogner--farm-data-relay-system">greenhouse radio test</a>. With a Pi and a probe, build a{" "}
+                <a href="#kizniche--mycodo">soil log</a>.
+              </p>
+              <p>
+                <a href="https://docs.plantcv.org/en/stable/naive_bayes_classifier/">PlantCV classifier</a> ·{" "}
+                <a href="https://docs.openweedlocator.org/en/latest/hardware/index.html">OpenWeedLocator assembly</a> ·{" "}
+                <a href="https://kizniche.github.io/Mycodo/8/Inputs/">Mycodo inputs</a> ·{" "}
+                <a href="https://maxsitt.github.io/insect-detect-docs/">Insect Detect setup</a> ·{" "}
+                <a href="https://github.com/FarmBot/farmbot-arduino-firmware">FarmBot firmware</a>
+              </p>
+            </>
           )}
           {current === "ai-audio-dsp" && (
             <p>
@@ -204,6 +217,9 @@ export default function AiCategoryCollection({
                 <FreshnessBadge href={"/collections/"+current+"#"+cardId(r.repo)} fallback={"Pushed "+r.updated} />
               </small>
               <a href={r.licenseUrl}>{r.license}</a>
+              {r.repo === "maxsitt/insect-detect" && (
+                <small><a href={r.imageSource}>Photo by maxsitt (resized)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+              )}
               {r.repo === "mikekss/tymbal" && (
                 <small><a href={r.imageSource}>Photo by mikekss (resized)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
               )}

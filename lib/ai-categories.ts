@@ -58,7 +58,7 @@ export const aiCategories = [
   {
     slug: "ai-precision-agriculture",
     name: "AI Precision Agriculture & Crop Monitoring Hardware",
-    summary: "Start here with PlantCV. Measure a seedling from above, test a leaf classifier and check soil readings before watering.",
+    summary: "Start here with PlantCV. Measure a seedling from above, count insect visits and check soil readings before watering.",
     firstBuild: "Track one seedling",
     steps: [
       "Clamp a phone above a pot. Tape a scale beside the leaves at canopy height. Lock exposure and photograph the same area daily under diffuse light. For greenhouse time-lapses use a Pi with Picamera2. A microcontroller with an analog input is enough for a soil log.",

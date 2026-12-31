@@ -15,7 +15,8 @@
       "updated": "2026-12-22",
       "links": [
         "/projects/raspberrypi--picamera2",
-        "/products/raspberry-pi-5"
+        "/products/raspberry-pi-5",
+        "/collections/ai-precision-agriculture"
       ],
       "image": "/ai-categories/picamera2.webp",
       "imageSource": "/products/raspberry-pi-5.webp"
@@ -1059,7 +1060,8 @@
       "stars": 140,
       "updated": "2026-12-18",
       "links": [
-        "/products/espressif-esp-eye"
+        "/products/espressif-esp-eye",
+        "/collections/ai-precision-agriculture"
       ],
       "image": "/ai-categories/tiny-example-4.webp",
       "imageAlt": "Compatible ESP-EYE board",
@@ -3394,7 +3396,7 @@
       "image": "/card-media/crop-plantcv.webp",
       "name": "PlantCV",
       "track": "Phenotyping",
-      "platform": "Desktop",
+      "platform": "Phone + laptop",
       "license": "MPL-2.0 code",
       "imageAlt": "A potted plant against a light imaging chamber",
       "summary": "Turn a fixed phone or Pi camera photo into a plant mask on a laptop. A naive Bayes classifier learns pixel colors from labeled examples. Overlapping leaves count only once in the overhead view.",
@@ -3420,7 +3422,7 @@
       "platform": "Raspberry Pi",
       "license": "MIT repository",
       "imageAlt": "AGIcam enclosure, boards and paired cameras",
-      "summary": "A Pi and two Camera Module 2 units, RGB and NoIR, follow wheat plots over time. The analysis includes yield modeling. Its camera-specific index depends on the optics and calibration.",
+      "summary": "A Raspberry Pi Compute Module 3+ Lite with two Camera Module 2 units (RGB and NoIR) follows wheat plots over time. The yield models use a camera-specific vegetation estimate. Recheck calibration if you change optics.",
       "start": "Run the dual capture script over a checkerboard. Overlay corners at leaf height and crop misaligned edges before trying 2_extract_ndvi.py. Keep the original frames.",
       "links": [
         "/projects/raspberrypi--picamera2",
@@ -3444,7 +3446,7 @@
       "platform": "Raspberry Pi",
       "license": "MIT code",
       "imageAlt": "Camera and nozzle array on the OWL boom",
-      "summary": "A Pi camera watches the ground for green patches. Excess green is a color rule that can also fire on a crop seedling. It works best against bare ground.",
+      "summary": "A Raspberry Pi and camera module watch for green patches against bare soil. The excess green rule can also trigger on crop seedlings. Test the camera alone before connecting a relay board.",
       "start": "Leave actuators disconnected. Run the ExG algorithm on recorded soil, weeds and crop rows. Count crop triggers separately before changing the threshold.",
       "links": [
         "/projects/raspberrypi--picamera2",
@@ -3457,28 +3459,28 @@
       "maturity": "Active"
     },
     {
-      "repo": "shreesanth-78/Plant-Disease-Detection-Rover",
-      "imageSource": "https://raw.githubusercontent.com/shreesanth-78/Plant-Disease-Detection-Rover/main/Images/Frontview.jpg",
-      "licenseUrl": "https://github.com/shreesanth-78/Plant-Disease-Detection-Rover/blob/main/LICENSE",
-      "stars": 0,
-      "updated": "2025-11-30",
-      "image": "/ai-categories/crop-plant-disease-detection-rover.webp",
-      "name": "Tomato leaf disease rover",
+      "repo": "maxsitt/insect-detect",
+      "imageSource": "https://raw.githubusercontent.com/maxsitt/insect-detect-docs/main/docs/hardware/assets/images/2024_mount_camtrap_platform.jpg",
+      "licenseUrl": "https://github.com/maxsitt/insect-detect/blob/main/LICENSE",
+      "stars": 75,
+      "updated": "2026-11-30",
+      "image": "/ai-categories/crop-insect-detect.webp",
+      "name": "Insect Detect",
       "track": "Field vision",
       "platform": "Raspberry Pi",
-      "license": "MIT notebook · dataset and weights separate",
-      "imageAlt": "Front view of the Pi camera rover",
-      "summary": "This Pi 5 and Camera Module 2 prototype pairs tomato leaf photos with an EfficientNet-B0 classifier. The repository includes the training notebook and report. Reproducing the rover requires your own deployment code.",
-      "start": "Try the notebook on labeled leaf images, then photograph the same leaf on white paper and on the vine. Flag predictions that flip. Confirm symptoms with a local expert before treatment.",
+      "license": "GPL-3.0 code · no separate weight license stated",
+      "imageAlt": "Insect Detect camera facing a colored landing platform on a field stand",
+      "summary": "A Luxonis OAK-1 detects and tracks insects offline. A Pi Zero 2 W saves images to microSD. The field build uses a Witty Pi 4 L3V7 power controller. A track records a visit, not a confirmed pest species.",
+      "start": "Place the landing platform beside a crop row. Watch for ten minutes and tally landings. Review saved frames for repeat visits and tracks split when an insect leaves the frame.",
       "links": [
-        "/projects/raspberrypi--picamera2",
-        "/products/raspberry-pi-5"
+        "/products/raspberry-pi-zero-2-w",
+        "/collections/edge-ai-vision"
       ],
       "relatedRepos": [
         "geezacoleman/OpenWeedLocator"
       ],
       "beginner": false,
-      "maturity": "Experimental"
+      "maturity": "Active"
     },
     {
       "repo": "kizniche/Mycodo",
@@ -3492,7 +3494,7 @@
       "platform": "Raspberry Pi",
       "license": "GPL-3.0 software",
       "imageAlt": "Mycodo mushroom emblem",
-      "summary": "Log greenhouse conditions on a Pi. Pair a capacitive soil probe with a compatible analog-to-digital converter and a camera for time-lapses. Probe voltage also changes with soil type and salt content.",
+      "summary": "Use a Raspberry Pi, capacitive soil probe and compatible analog-to-digital converter for greenhouse logging. Add a Pi camera for time-lapses. Soil type and salt content also affect voltage.",
       "start": "Weigh one pot after drainage and daily as it dries. Plot voltage against mass. Reinsert the probe at the marked depth to measure placement error before setting an alert.",
       "links": [
         "/projects/raspberrypi--picamera2",
@@ -3502,6 +3504,30 @@
         "OpenSprinkler/OpenSprinkler-Firmware"
       ],
       "beginner": true,
+      "maturity": "Active"
+    },
+    {
+      "repo": "timmbogner/Farm-Data-Relay-System",
+      "imageSource": "https://raw.githubusercontent.com/timmbogner/Farm-Data-Relay-System/main/extras/basic-UART.png",
+      "licenseUrl": "https://github.com/timmbogner/Farm-Data-Relay-System/blob/main/LICENSE",
+      "stars": 640,
+      "updated": "2026-01-29",
+      "image": "/ai-categories/crop-farm-data-relay-system.webp",
+      "name": "Farm Data Relay System",
+      "track": "Field sensing",
+      "platform": "ESP32",
+      "license": "MIT code",
+      "imageAlt": "Farm Data Relay System diagram showing sensor nodes and a USB gateway",
+      "summary": "Two ESP32 boards and an AHT20 sensor send greenhouse temperature and humidity to a laptop over ESP-NOW and a USB gateway. These air readings cannot tell you how wet the root zone is.",
+      "start": "Flash the AHT20_fdrs example and the UART gateway with matching radio settings. Log ten one-minute reports beside the gateway, then repeat behind a greenhouse wall. Count missing reports.",
+      "links": [
+        "/products/espressif-esp32-devkitc-v4-wroom-32e",
+        "/collections/tinyml-sensors"
+      ],
+      "relatedRepos": [
+        "kizniche/Mycodo"
+      ],
+      "beginner": false,
       "maturity": "Active"
     },
     {
@@ -3516,9 +3542,12 @@
       "platform": "Raspberry Pi",
       "license": "MIT OS and Arduino firmware · hardware separate",
       "imageAlt": "FarmBot wordmark",
-      "summary": "A Pi coordinates the FarmBot gantry and its microcontroller. The soil sensor can sample individual bed positions. Poor probe contact can make a damp spot look dry.",
+      "summary": "FarmBot OS runs on a Raspberry Pi 4 connected to the gantry controller. Fit the soil sensor tool to sample individual bed positions. Poor probe contact can make a damp spot look dry.",
       "start": "Review the sensor reading record, then use an installed FarmBot to sample one marked spot three times at the same depth. Compare the spread with a nearby spot before planning watering.",
-      "links": [],
+      "links": [
+        "/platforms/raspberry-pi",
+        "/products/raspberry-pi-pi-4-model-b"
+      ],
       "relatedRepos": [
         "kizniche/Mycodo"
       ],
@@ -3539,9 +3568,12 @@
       "imageAlt": "Cycle and soak settings on the controller interface",
       "summary": "Use an OpenSprinkler controller and a compatible soil switch to inhibit scheduled watering. A switch reports a threshold crossing, so you lose the moisture curve.",
       "start": "With valves disconnected, simulate wet and dry states at the sensor input per the controller manual. Check the station status for a short schedule in both states and after a sensor disconnect.",
-      "links": [],
+      "links": [
+        "/collections/ai-smart-home"
+      ],
       "relatedRepos": [
-        "kizniche/Mycodo"
+        "kizniche/Mycodo",
+        "timmbogner/Farm-Data-Relay-System"
       ],
       "beginner": false,
       "maturity": "Active"
@@ -3555,12 +3587,14 @@
       "image": "/ai-categories/crop-phenopype.webp",
       "name": "phenopype",
       "track": "Phenotyping",
-      "platform": "Desktop",
+      "platform": "Camera + laptop",
       "license": "LGPL-3.0 library",
       "imageAlt": "phenopype fish and measurement logo",
-      "summary": "Measure detached leaves with a camera, a scale and a contrasting mat. This general image analysis library can trace contours without model training. Touching leaves can merge.",
+      "summary": "Use a phone or Pi camera, a ruler and a contrasting mat to photograph detached leaves. Trace contours on a laptop without model training. Touching leaves can merge.",
       "start": "Photograph two leaves apart, then touching. Compare detect_contour counts after thresholding. Try watershed and check whether it splits a single lobed leaf.",
-      "links": [],
+      "links": [
+        "/projects/raspberrypi--picamera2"
+      ],
       "relatedRepos": [
         "danforthcenter/plantcv"
       ],
@@ -3576,35 +3610,16 @@
       "image": "/ai-categories/crop-odm.webp",
       "name": "OpenDroneMap",
       "track": "Field mapping",
-      "platform": "Desktop",
+      "platform": "Survey camera + PC",
       "license": "AGPL-3.0 code",
       "imageAlt": "OpenDroneMap logo",
-      "summary": "Stitch overlapping field photos into a map on a workstation. A multispectral camera adds separate bands. Motion between exposures can put a red pixel on soil and its infrared partner on a leaf.",
+      "summary": "Use a drone with a geotagging RGB camera and a computer running Docker to stitch overlapping field photos. For NDVI, use a multispectral camera instead. Leaf movement can misalign the bands.",
       "start": "Process one short overlapping strip. Inspect paired band edges at a row marker before calculating an index. Discard border pixels where bands do not overlap.",
-      "links": [],
-      "relatedRepos": [
-        "WebODM/WebODM"
+      "links": [
+        "/collections/ai-drones-rovers"
       ],
-      "beginner": false,
-      "maturity": "Active"
-    },
-    {
-      "repo": "WebODM/WebODM",
-      "imageSource": "https://github.com/user-attachments/assets/aa1c4340-728d-46c3-a8e1-53bcb4851adc",
-      "licenseUrl": "https://github.com/WebODM/WebODM/blob/master/LICENSE.md",
-      "stars": 4358,
-      "updated": "2026-12-27",
-      "image": "/ai-categories/crop-webodm.webp",
-      "name": "WebODM",
-      "track": "Field mapping",
-      "platform": "Desktop",
-      "license": "AGPL-3.0 application",
-      "imageAlt": "WebODM map with a measurement panel",
-      "summary": "Inspect a survey in a browser using a WebODM server and processing node. Start with geotagged camera frames from one plot. Map colors alone cannot identify the cause of a stressed patch.",
-      "start": "Trace a patch and a healthy-looking comparison area. Visit both on the same day, take soil readings at matching depths and write down where the map disagrees.",
-      "links": [],
       "relatedRepos": [
-        "OpenDroneMap/ODM"
+        "WorasitSangjan/IoT-based-Camera-Development"
       ],
       "beginner": false,
       "maturity": "Active"

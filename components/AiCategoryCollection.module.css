@@ -152,7 +152,7 @@ main :global(.unified):has(> .library) :global(.trail) {
 :global([data-theme="dark"]) .library[data-guided] .art img:is(
   [src$="tiny-example-2.webp"], [src$="tiny-example-7.webp"],
   [src$="tiny-example-10.webp"], [src$="tiny-example-12.webp"],
-  [src$="home-emhass.webp"]
+  [src$="home-emhass.webp"], [src$="crop-mycodo.webp"]
 ) {
   filter: invert(1) hue-rotate(180deg);
 }
