@@ -1252,5 +1252,6 @@
   "/products/espruino-bangle-js-2": ["2026-12-31", "2026-12-31"],
   "/products/hachimodock": ["2026-12-31", "2026-12-31"],
   "/products/pine64-pinetime": ["2026-12-31", "2026-12-31"],
-  "/products/seeed-respeaker-clip": ["2026-12-31", "2026-12-31"]
+  "/products/seeed-respeaker-clip": ["2026-12-31", "2026-12-31"],
+  "/build-logs/stackchan-firmware-2026-12-31": ["2026-12-31", "2026-12-31"]
 }

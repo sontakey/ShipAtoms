@@ -6,6 +6,7 @@ import { setupFor } from "@/lib/projectSetup";
 import { ReadingLayout, ReadingLinks } from "./ReadingKit";
 import { guidesFor } from "@/lib/reading";
 import { SectionNav } from "@/components/PageKit";
+import { logs } from "@/lib/build-logs";
 import { BuildLogs } from "./BuildLogs";
 import { DailyLinks } from "./DailyTeaser";
 import { Connections, ProjectPaths } from "./Connections";
@@ -207,6 +208,9 @@ export function Build({
         profile && setupFor(p.slug)
           ? ["troubleshooting", "Troubleshooting"]
           : ["build-pack", "Build pack"]]),
+        ...(logs.some((log) => log.project === p.slug)
+          ? [["build-logs", "Build logs"]]
+          : []),
         ["files", "Resources"],
         ["similar", "Related"],
         ["record", "Credits & license"],
