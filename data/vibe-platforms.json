@@ -110,7 +110,7 @@
       "docs_url": "https://github.com/BackplaneWorks/Backplane#readme",
       "what_it_does": "Free open-source agent workspace from BackplaneWorks for turning prompts into hardware designs. Coding agents edit KiCad, SolidCraft and FreeCAD files while users inspect schematics, boards, 3D renders and mechanical assemblies live, compare Git checkpoints and pin review comments to parts.",
       "maturity": "alpha",
-      "verdict": "Watch / experiment",
+      "verdict": "Try now on a copy of a KiCad project; review every agent edit",
       "latest_release": "v0.17.5",
       "release_date": "2026-12-29",
       "last_commit_date": "2026-12-31",

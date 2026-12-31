@@ -448,8 +448,8 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
           return (
           <section key={name} id={"note-" + (i + 1)}>
             {sub ? <h3 className="section-heading">{heading}</h3> : <SectionHeading>{heading}</SectionHeading>}
-            <p>{txt.split(/(\[[^\]]+\]\(\/[a-z0-9/-]+\))/g).map((part, index) => {
-              const link = /^\[([^\]]+)\]\((\/[a-z0-9/-]+)\)$/.exec(part);
+            <p>{txt.split(/(\[[^\]]+\]\(\/[a-z0-9_/-]+\))/g).map((part, index) => {
+              const link = /^\[([^\]]+)\]\((\/[a-z0-9_/-]+)\)$/.exec(part);
               return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
             })}</p>
             {afterNote?.(name)}
