@@ -1202,7 +1202,7 @@
   "/physical-ai/librealsense": ["2026-12-27", "2026-12-30"],
   "/physical-ai/linorobot2": ["2026-12-27", "2026-12-30"],
   "/physical-ai/micro-ros-arduino": ["2026-12-27", "2026-12-30"],
-  "/physical-ai/nvidia-cosmos-predict2": ["2026-12-27", "2026-12-30"],
+  "/physical-ai/nvidia-cosmos-predict2": ["2026-12-27", "2026-12-31"],
   "/physical-ai/octo": ["2026-12-27", "2026-12-30"],
   "/physical-ai/opencv": ["2026-12-27", "2026-12-30"],
   "/physical-ai/orb-slam3": ["2026-12-27", "2026-12-30"],

@@ -678,13 +678,13 @@
       "track": "Mechanical",
       "platform": "Desktop",
       "summary": "Recover editable dimensions from a simple mechanical mesh. Curved organic surfaces are a poor fit.",
-      "start": "Convert a bracket STL locally and compare the recovered hole spacing with calipers.",
+      "start": "Measure the center spacing of two holes in a bracket STL. Convert it locally, then compare the recovered spacing and hole diameters with the mesh before cutting material.",
       "license": "MIT",
       "licenseUrl": "https://github.com/emirmrkaljevic/mesh2cad/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 201,
-      "updated": "2026-12-27",
+      "stars": 205,
+      "updated": "2026-12-31",
       "links": [
         "/projects/emirmrkaljevic--mesh2cad"
       ],
@@ -702,8 +702,8 @@
       "licenseUrl": "https://github.com/oaslananka/kicad-mcp-pro/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 333,
-      "updated": "2026-12-27",
+      "stars": 336,
+      "updated": "2026-12-31",
       "links": [],
       "image": "/ai-categories/kicad-reference.webp",
       "imageAlt": "KiCad MCP Pro PCB inspection workflow diagram from the project documentation",
@@ -720,7 +720,7 @@
       "licenseUrl": "https://github.com/atopile/atopile/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 4309,
+      "stars": 4331,
       "updated": "2026-10-14",
       "links": [
         "/projects/atopile--atopile"
@@ -739,8 +739,8 @@
       "licenseUrl": "https://github.com/tscircuit/tscircuit/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 3256,
-      "updated": "2026-12-26",
+      "stars": 3273,
+      "updated": "2026-12-31",
       "links": [
         "/projects/tscircuit--tscircuit"
       ],
@@ -758,8 +758,8 @@
       "licenseUrl": "https://github.com/KittyCAD/modeling-app/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 1391,
-      "updated": "2026-12-28",
+      "stars": 1399,
+      "updated": "2026-12-31",
       "links": [
         "/projects/kittycad--modeling-app"
       ],
@@ -777,7 +777,7 @@
       "licenseUrl": "https://github.com/neka-nat/freecad-mcp/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 3905,
+      "stars": 3954,
       "updated": "2026-12-24",
       "links": [
         "/discoveries/neka-nat--freecad-mcp"
@@ -796,8 +796,8 @@
       "licenseUrl": "https://github.com/salitronic/eda-agent/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 542,
-      "updated": "2026-12-27",
+      "stars": 555,
+      "updated": "2026-12-30",
       "links": [],
       "image": "/ai-categories/eda-agent.webp",
       "imageSource": "https://raw.githubusercontent.com/salitronic/eda-agent/main/assets/demo_round_led.jpg"
@@ -813,8 +813,8 @@
       "licenseUrl": "https://github.com/alphadl/mesh-repair-mcp/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 232,
-      "updated": "2026-12-27",
+      "stars": 254,
+      "updated": "2026-12-31",
       "links": [],
       "image": "/ai-categories/mesh-repair-mcp.webp",
       "imageSource": "https://raw.githubusercontent.com/alphadl/mesh-repair-mcp/main/docs/images/comparisons/repairs.gif"
@@ -830,8 +830,8 @@
       "licenseUrl": "https://github.com/build123d/build123d/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 4343,
-      "updated": "2026-12-27",
+      "stars": 4405,
+      "updated": "2026-12-31",
       "links": [
         "/projects/build123d--build123d"
       ],
@@ -849,7 +849,7 @@
       "licenseUrl": "https://github.com/CadQuery/cadquery/blob/master/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 6482,
+      "stars": 6531,
       "updated": "2026-12-21",
       "links": [
         "/projects/cadquery--cadquery"
@@ -868,8 +868,8 @@
       "licenseUrl": "https://github.com/openscad/openscad/blob/master/COPYING",
       "maturity": "Active",
       "beginner": true,
-      "stars": 11036,
-      "updated": "2026-12-27",
+      "stars": 11089,
+      "updated": "2026-12-31",
       "links": [
         "/projects/openscad--openscad"
       ],
@@ -887,7 +887,7 @@
       "licenseUrl": "https://github.com/yaqwsx/KiKit/blob/master/LICENCE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 2096,
+      "stars": 2097,
       "updated": "2026-12-26",
       "links": [
         "/projects/yaqwsx--kikit"
@@ -906,8 +906,8 @@
       "licenseUrl": "https://github.com/INTI-CMNB/KiBot/blob/master/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 773,
-      "updated": "2026-12-23",
+      "stars": 774,
+      "updated": "2026-12-28",
       "links": [
         "/projects/inti-cmnb--kibot"
       ],
@@ -925,7 +925,7 @@
       "licenseUrl": "https://github.com/devbisme/skidl/blob/master/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 1767,
+      "stars": 1771,
       "updated": "2026-12-28",
       "links": [
         "/projects/devbisme--skidl"
@@ -944,8 +944,8 @@
       "licenseUrl": "https://github.com/codeofaxel/Kiln/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 335,
-      "updated": "2026-12-27",
+      "stars": 345,
+      "updated": "2026-12-30",
       "links": [
         "/projects/codeofaxel--kiln"
       ],
@@ -2638,12 +2638,12 @@
       "track": "EEG",
       "platform": "Cyton or Ganglion",
       "summary": "View live channels and spectra on a laptop, or use the built-in simulator without a board. Synthetic data cannot reveal poor electrode contact.",
-      "start": "Start a Synthetic session. Pick a channel, count cycles in one second and find the matching peak in the FFT panel.",
+      "start": "Start a Synthetic session and count cycles over two seconds on one channel. Divide by two and compare with the peak in the FFT panel. A synthetic trace cannot test electrode contact.",
       "license": "MIT",
       "licenseUrl": "https://github.com/OpenBCI/OpenBCI_GUI/blob/master/LICENSE",
       "maturity": "Production",
       "beginner": true,
-      "stars": 994,
+      "stars": 996,
       "updated": "2026-04-10",
       "links": [
         "/collections/open-wearables"
@@ -2668,8 +2668,8 @@
       "licenseUrl": "https://github.com/brainflow-dev/brainflow/blob/master/LICENSE",
       "maturity": "Production",
       "beginner": true,
-      "stars": 1823,
-      "updated": "2026-12-27",
+      "stars": 1825,
+      "updated": "2026-12-30",
       "links": [
         "/collections/tinyml-sensors"
       ],
@@ -2717,7 +2717,7 @@
       "maturity": "Active",
       "beginner": true,
       "stars": 59,
-      "updated": "2026-10-15",
+      "updated": "2026-12-31",
       "links": [
         "/projects/upsidedownlabs--bioamp-exg-pill",
         "/products/espressif-esp32-s3-devkitc-1-n8r8"
@@ -2859,8 +2859,8 @@
       "licenseUrl": "https://github.com/mne-tools/mne-python/blob/main/LICENSE.txt",
       "maturity": "Production",
       "beginner": false,
-      "stars": 3657,
-      "updated": "2026-12-28",
+      "stars": 3660,
+      "updated": "2026-12-30",
       "links": [
         "/collections/open-wearables"
       ],
@@ -3382,6 +3382,232 @@
       ],
       "beginner": false,
       "maturity": "Experimental"
+    }
+  ],
+  "ai-precision-agriculture": [
+    {
+      "repo": "danforthcenter/plantcv",
+      "imageSource": "https://raw.githubusercontent.com/danforthcenter/plantcv/main/docs/img/documentation_images/naive_bayes_classifier/original_image.jpg",
+      "licenseUrl": "https://github.com/danforthcenter/plantcv/blob/main/LICENSE",
+      "stars": 855,
+      "updated": "2026-12-31",
+      "image": "/card-media/crop-plantcv.webp",
+      "name": "PlantCV",
+      "track": "Phenotyping",
+      "platform": "Desktop",
+      "license": "MPL-2.0 code",
+      "imageAlt": "A potted plant against a light imaging chamber",
+      "summary": "Turn a fixed phone or Pi camera photo into a plant mask on a laptop. A naive Bayes classifier learns pixel colors from labeled examples. Overlapping leaves count only once in the overhead view.",
+      "start": "Mark plant and background pixels on day one. Train the color classifier and use naive_bayes_classifier on day two. Count missed leaf tips and soil pixels included by mistake.",
+      "links": [
+        "/projects/raspberrypi--picamera2"
+      ],
+      "relatedRepos": [
+        "phenopype/phenopype"
+      ],
+      "beginner": true,
+      "maturity": "Active"
+    },
+    {
+      "repo": "WorasitSangjan/IoT-based-Camera-Development",
+      "imageSource": "https://raw.githubusercontent.com/WorasitSangjan/IoT-based-Camera-Development/main/1_Camera_Development/image/camera.png",
+      "licenseUrl": "https://github.com/WorasitSangjan/IoT-based-Camera-Development/blob/main/LICENSE",
+      "stars": 3,
+      "updated": "2026-10-28",
+      "image": "/ai-categories/crop-iot-based-camera-development.webp",
+      "name": "AGIcam",
+      "track": "Phenotyping",
+      "platform": "Raspberry Pi",
+      "license": "MIT repository",
+      "imageAlt": "AGIcam enclosure, boards and paired cameras",
+      "summary": "A Pi and two Camera Module 2 units, RGB and NoIR, follow wheat plots over time. The analysis includes yield modeling. Its camera-specific index depends on the optics and calibration.",
+      "start": "Run the dual capture script over a checkerboard. Overlay corners at leaf height and crop misaligned edges before trying 2_extract_ndvi.py. Keep the original frames.",
+      "links": [
+        "/projects/raspberrypi--picamera2",
+        "/platforms/raspberry-pi"
+      ],
+      "relatedRepos": [
+        "danforthcenter/plantcv"
+      ],
+      "beginner": false,
+      "maturity": "Experimental"
+    },
+    {
+      "repo": "geezacoleman/OpenWeedLocator",
+      "imageSource": "https://user-images.githubusercontent.com/51358498/130522810-bb19e6ca-5019-4de4-83cc-858eca358ef8.jpg",
+      "licenseUrl": "https://github.com/geezacoleman/OpenWeedLocator/blob/main/LICENSE",
+      "stars": 518,
+      "updated": "2026-12-23",
+      "image": "/ai-categories/crop-openweedlocator.webp",
+      "name": "OpenWeedLocator",
+      "track": "Field vision",
+      "platform": "Raspberry Pi",
+      "license": "MIT code",
+      "imageAlt": "Camera and nozzle array on the OWL boom",
+      "summary": "A Pi camera watches the ground for green patches. Excess green is a color rule that can also fire on a crop seedling. It works best against bare ground.",
+      "start": "Leave actuators disconnected. Run the ExG algorithm on recorded soil, weeds and crop rows. Count crop triggers separately before changing the threshold.",
+      "links": [
+        "/projects/raspberrypi--picamera2",
+        "/platforms/raspberry-pi"
+      ],
+      "relatedRepos": [
+        "danforthcenter/plantcv"
+      ],
+      "beginner": false,
+      "maturity": "Active"
+    },
+    {
+      "repo": "shreesanth-78/Plant-Disease-Detection-Rover",
+      "imageSource": "https://raw.githubusercontent.com/shreesanth-78/Plant-Disease-Detection-Rover/main/Images/Frontview.jpg",
+      "licenseUrl": "https://github.com/shreesanth-78/Plant-Disease-Detection-Rover/blob/main/LICENSE",
+      "stars": 0,
+      "updated": "2025-11-30",
+      "image": "/ai-categories/crop-plant-disease-detection-rover.webp",
+      "name": "Tomato leaf disease rover",
+      "track": "Field vision",
+      "platform": "Raspberry Pi",
+      "license": "MIT notebook · dataset and weights separate",
+      "imageAlt": "Front view of the Pi camera rover",
+      "summary": "This Pi 5 and Camera Module 2 prototype pairs tomato leaf photos with an EfficientNet-B0 classifier. The repository includes the training notebook and report. Reproducing the rover requires your own deployment code.",
+      "start": "Try the notebook on labeled leaf images, then photograph the same leaf on white paper and on the vine. Flag predictions that flip. Confirm symptoms with a local expert before treatment.",
+      "links": [
+        "/projects/raspberrypi--picamera2",
+        "/products/raspberry-pi-5"
+      ],
+      "relatedRepos": [
+        "geezacoleman/OpenWeedLocator"
+      ],
+      "beginner": false,
+      "maturity": "Experimental"
+    },
+    {
+      "repo": "kizniche/Mycodo",
+      "imageSource": "https://raw.githubusercontent.com/kizniche/Mycodo/master/docs/images/logo.png",
+      "licenseUrl": "https://github.com/kizniche/Mycodo/blob/master/LICENSE.txt",
+      "stars": 3321,
+      "updated": "2026-12-31",
+      "image": "/ai-categories/crop-mycodo.webp",
+      "name": "Mycodo",
+      "track": "Irrigation",
+      "platform": "Raspberry Pi",
+      "license": "GPL-3.0 software",
+      "imageAlt": "Mycodo mushroom emblem",
+      "summary": "Log greenhouse conditions on a Pi. Pair a capacitive soil probe with a compatible analog-to-digital converter and a camera for time-lapses. Probe voltage also changes with soil type and salt content.",
+      "start": "Weigh one pot after drainage and daily as it dries. Plot voltage against mass. Reinsert the probe at the marked depth to measure placement error before setting an alert.",
+      "links": [
+        "/projects/raspberrypi--picamera2",
+        "/platforms/raspberry-pi"
+      ],
+      "relatedRepos": [
+        "OpenSprinkler/OpenSprinkler-Firmware"
+      ],
+      "beginner": true,
+      "maturity": "Active"
+    },
+    {
+      "repo": "FarmBot/farmbot_os",
+      "imageSource": "https://raw.githubusercontent.com/FarmBot/farmbot_os/staging/priv/static/farmbot_logo.png",
+      "licenseUrl": "https://github.com/FarmBot/farmbot_os/blob/staging/LICENSE",
+      "stars": 1185,
+      "updated": "2026-12-10",
+      "image": "/ai-categories/crop-farmbot_os.webp",
+      "name": "FarmBot OS",
+      "track": "Irrigation",
+      "platform": "Raspberry Pi",
+      "license": "MIT OS and Arduino firmware · hardware separate",
+      "imageAlt": "FarmBot wordmark",
+      "summary": "A Pi coordinates the FarmBot gantry and its microcontroller. The soil sensor can sample individual bed positions. Poor probe contact can make a damp spot look dry.",
+      "start": "Review the sensor reading record, then use an installed FarmBot to sample one marked spot three times at the same depth. Compare the spread with a nearby spot before planning watering.",
+      "links": [],
+      "relatedRepos": [
+        "kizniche/Mycodo"
+      ],
+      "beginner": false,
+      "maturity": "Active"
+    },
+    {
+      "repo": "OpenSprinkler/OpenSprinkler-Firmware",
+      "imageSource": "https://raw.githubusercontent.com/OpenSprinkler/OpenSprinkler-Firmware/master/docs/docs/2.2.1/images/cycle_and_soak_2217.jpg",
+      "licenseUrl": "https://github.com/OpenSprinkler/OpenSprinkler-Firmware/blob/master/LICENSE.txt",
+      "stars": 574,
+      "updated": "2026-12-22",
+      "image": "/ai-categories/crop-opensprinkler-firmware.webp",
+      "name": "OpenSprinkler",
+      "track": "Irrigation",
+      "platform": "OpenSprinkler",
+      "license": "GPL-3.0 firmware",
+      "imageAlt": "Cycle and soak settings on the controller interface",
+      "summary": "Use an OpenSprinkler controller and a compatible soil switch to inhibit scheduled watering. A switch reports a threshold crossing, so you lose the moisture curve.",
+      "start": "With valves disconnected, simulate wet and dry states at the sensor input per the controller manual. Check the station status for a short schedule in both states and after a sensor disconnect.",
+      "links": [],
+      "relatedRepos": [
+        "kizniche/Mycodo"
+      ],
+      "beginner": false,
+      "maturity": "Active"
+    },
+    {
+      "repo": "phenopype/phenopype",
+      "imageSource": "https://raw.githubusercontent.com/phenopype/phenopype/main/assets/phenopype_logo.png",
+      "licenseUrl": "https://github.com/phenopype/phenopype/blob/main/LICENSE",
+      "stars": 16,
+      "updated": "2025-10-20",
+      "image": "/ai-categories/crop-phenopype.webp",
+      "name": "phenopype",
+      "track": "Phenotyping",
+      "platform": "Desktop",
+      "license": "LGPL-3.0 library",
+      "imageAlt": "phenopype fish and measurement logo",
+      "summary": "Measure detached leaves with a camera, a scale and a contrasting mat. This general image analysis library can trace contours without model training. Touching leaves can merge.",
+      "start": "Photograph two leaves apart, then touching. Compare detect_contour counts after thresholding. Try watershed and check whether it splits a single lobed leaf.",
+      "links": [],
+      "relatedRepos": [
+        "danforthcenter/plantcv"
+      ],
+      "beginner": true,
+      "maturity": "Active"
+    },
+    {
+      "repo": "OpenDroneMap/ODM",
+      "imageSource": "https://raw.githubusercontent.com/OpenDroneMap/ODM/master/odm.png",
+      "licenseUrl": "https://github.com/OpenDroneMap/ODM/blob/master/LICENSE",
+      "stars": 6748,
+      "updated": "2026-12-16",
+      "image": "/ai-categories/crop-odm.webp",
+      "name": "OpenDroneMap",
+      "track": "Field mapping",
+      "platform": "Desktop",
+      "license": "AGPL-3.0 code",
+      "imageAlt": "OpenDroneMap logo",
+      "summary": "Stitch overlapping field photos into a map on a workstation. A multispectral camera adds separate bands. Motion between exposures can put a red pixel on soil and its infrared partner on a leaf.",
+      "start": "Process one short overlapping strip. Inspect paired band edges at a row marker before calculating an index. Discard border pixels where bands do not overlap.",
+      "links": [],
+      "relatedRepos": [
+        "WebODM/WebODM"
+      ],
+      "beginner": false,
+      "maturity": "Active"
+    },
+    {
+      "repo": "WebODM/WebODM",
+      "imageSource": "https://github.com/user-attachments/assets/aa1c4340-728d-46c3-a8e1-53bcb4851adc",
+      "licenseUrl": "https://github.com/WebODM/WebODM/blob/master/LICENSE.md",
+      "stars": 4358,
+      "updated": "2026-12-27",
+      "image": "/ai-categories/crop-webodm.webp",
+      "name": "WebODM",
+      "track": "Field mapping",
+      "platform": "Desktop",
+      "license": "AGPL-3.0 application",
+      "imageAlt": "WebODM map with a measurement panel",
+      "summary": "Inspect a survey in a browser using a WebODM server and processing node. Start with geotagged camera frames from one plot. Map colors alone cannot identify the cause of a stressed patch.",
+      "start": "Trace a patch and a healthy-looking comparison area. Visit both on the same day, take soil readings at matching depths and write down where the map disagrees.",
+      "links": [],
+      "relatedRepos": [
+        "OpenDroneMap/ODM"
+      ],
+      "beginner": false,
+      "maturity": "Active"
     }
   ]
 }

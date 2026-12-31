@@ -359,6 +359,9 @@ export function Platforms({ slug }: { slug?: string }) {
             </a>
             <a href="/software">Software and firmware</a>
             {item.slug === "raspberry-pi" && (
+              <a href="/collections/ai-precision-agriculture">Crop monitoring</a>
+            )}
+            {item.slug === "raspberry-pi" && (
               <a href="/collections/ai-audio-dsp">Audio &amp; DSP</a>
             )}
             <a href={"/build-planner?platform=" + item.slug}>Plan a build</a>

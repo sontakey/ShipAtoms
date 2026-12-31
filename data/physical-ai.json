@@ -2070,8 +2070,8 @@
       "Open software",
       "Open weights"
     ],
-    "summary": "Explore predicted video of a physical scene. Use the output to propose test cases rather than certify motion.",
-    "exercise": "Compare a generated sequence with a real recording and mark implausible object contact.",
+    "summary": "Archived Predict2 code. Compare generated motion with a recorded scene before using it to propose test cases.",
+    "exercise": "Pause at first contact and mark the frame where the object starts to move.",
     "check": "Record the expected and observed behavior. Repeat with a missing input and verify that the system stays still or stops safely."
   },
   {

@@ -56,6 +56,26 @@ export const aiCategories = [
     ],
   },
   {
+    slug: "ai-precision-agriculture",
+    name: "AI Precision Agriculture & Crop Monitoring Hardware",
+    summary: "Start here with PlantCV. Measure a seedling from above, test a leaf classifier and check soil readings before watering.",
+    firstBuild: "Track one seedling",
+    steps: [
+      "Clamp a phone above a pot. Tape a scale beside the leaves at canopy height. Lock exposure and photograph the same area daily under diffuse light. For greenhouse time-lapses use a Pi with Picamera2. A microcontroller with an analog input is enough for a soil log.",
+      "In PlantCV, separate green pixels from soil. Try excess green (2G - R - B) on RGB photos, then train a color classifier on one frame. Compare both masks with a hand outline on a different day. Divide leaf pixels by tray pixels to track canopy cover.",
+      "For disease detection, set aside whole plants for testing. Count healthy leaves flagged in shadow. If you need NDVI, use aligned, calibrated near-infrared and red reflectance: (NIR - red) / (NIR + red). Mask zero denominators. RGB alone cannot supply NIR. Treat AGIcam’s estimate as camera-specific.",
+      "Mark probe depth and record pot weight and voltage after drainage and through a dry-down. Set an alert at a crop-appropriate weight and check it on another pot. Confirm by hand, water a measured amount and recheck after drainage. Keep valves off on missing readings.",
+    ],
+    related: [
+      ["/collections/edge-ai-vision", "Edge AI vision"],
+      ["/collections/tinyml-sensors", "TinyML"],
+      ["/platforms/raspberry-pi", "Raspberry Pi"],
+      ["/projects/raspberrypi--picamera2", "Picamera2"],
+      ["/authors/raspberrypi", "Raspberry Pi projects"],
+      ["/catalog?topic=ai-precision-agriculture#atlas", "Project map"],
+    ],
+  },
+  {
     slug: "ai-audio-dsp",
     name: "AI Audio, Synths & Embedded DSP Hardware",
     summary: "Start here with the Daisy Seed oscillator, or try MiniDexed on Raspberry Pi. Both teach the basics before you model a guitar pedal.",

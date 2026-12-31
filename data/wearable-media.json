@@ -551,7 +551,7 @@
     "missing": null,
     "backdrop": "linear-gradient(90deg, #9ea19e, #8a8c8b)"
   },
-  "https://github.com/upsidedownlabs/udlabs_BioAmp_v1.5": {
+  "https://github.com/upsidedownlabs/BioAmp-v1.5": {
     "name": "BioAmp v1.5",
     "logo": "/wearables/logo-upsidedownlabs.webp",
     "logoType": "Organization mark",

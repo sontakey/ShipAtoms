@@ -10,6 +10,7 @@ import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { hubs } from "@/lib/filters";
 const covers: Record<string, string> = {
+  "ai-precision-agriculture": "/card-media/crop-plantcv.webp",
   "ai-audio-dsp": "/card-media/audio-guitarpedalstm32.webp",
   "ai-3d-printing": "/card-media/print-forgetti.webp",
   "open-biosignal-ai": "/card-media/bio-max30003.webp",

@@ -2394,7 +2394,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Espressif intelligent voice assistant"
+  "summary": "Try wake word detection and spoken commands on an ESP32-S3 audio board. Check the microphone configuration before testing recognition."
  },
  {
   "repo": "lumapu/ahoy",
@@ -5950,7 +5950,7 @@
   "category_slug": "",
   "chips": [],
   "capabilities": [],
-  "summary": "Flash ESP firmware from a web browser.",
+  "summary": "Add a browser installer that detects the connected ESP board and selects compatible firmware from a manifest.",
   "groups": [
    "Additive"
   ],
@@ -6456,7 +6456,7 @@
   "category_slug": "",
   "chips": [],
   "capabilities": [],
-  "summary": "Voron Tap: nozzle-as-probe Z sensing",
+  "summary": "Build a nozzle probe for a Voron V2 or Trident. The toolhead moves upward to trigger an optical switch.",
   "groups": [
    "Additive"
   ],
@@ -7216,7 +7216,7 @@
   "category_slug": "",
   "chips": [],
   "capabilities": [],
-  "summary": "Cura's slicing engine, usable headless",
+  "summary": "Slice a 3D mesh into printer toolpaths with the C++ engine behind Cura. Check the machine profile before exporting G-code.",
   "groups": [
    "Additive"
   ],

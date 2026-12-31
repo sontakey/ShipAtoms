@@ -13,6 +13,7 @@ const cardId = (repo: string) => repo.toLowerCase().replace("/", "--");
 const facets = ["track", "platform", "maturity", "license"] as const;
 const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
 const linkLabels: Record<string, string> = {
+  "/platforms/raspberry-pi": "Raspberry Pi",
   "/software/openocd-org--openocd": "OpenOCD guide",
   "/software/raspberrypi--debugprobe": "Pi Debug Probe",
   "/projects/pschatzmann--arduino-audio-tools": "Arduino Audio Tools",
@@ -20,6 +21,7 @@ const linkLabels: Record<string, string> = {
   "/projects/marcel-licence--esp32_basic_synth": "ESP32 basic synth",
   "/products/raspberry-pi-pi-4-model-b": "Pi 4",
   "/products/raspberry-pi-5": "Pi 5",
+  "/projects/raspberrypi--picamera2": "Picamera2",
   "/collections/ai-smart-home": "Smart home",
   "/collections/ai-lab-instruments": "Lab instruments",
   "/projects/thespaghettidetective--obico-server": "Obico server",
@@ -86,6 +88,13 @@ export default function AiCategoryCollection({
         <details className={styles.path}>
           <summary>First build · {firstBuild} in {steps.length} steps</summary>
           <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
+          {current === "ai-precision-agriculture" && (
+            <p>
+              <a href="#danforthcenter--plantcv">PlantCV mask</a> ·{" "}
+              <a href="#kizniche--mycodo">Mycodo soil log</a> ·{" "}
+              <a href="https://github.com/FarmBot/farmbot-arduino-firmware">FarmBot firmware</a>
+            </p>
+          )}
           {current === "ai-audio-dsp" && (
             <p>
               <a href="https://daisy.audio/">Daisy documentation</a> ·{" "}

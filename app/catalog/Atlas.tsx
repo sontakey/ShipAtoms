@@ -359,6 +359,7 @@ export default function Atlas({
     primary.add("ai-smart-home");
     primary.add("ai-drones-rovers");
     primary.add("ai-lab-instruments");
+    primary.add("ai-precision-agriculture");
     primary.add("ai-audio-dsp");
     primary.add("ai-3d-printing");
     primary.add("open-biosignal-ai");

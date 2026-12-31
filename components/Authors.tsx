@@ -60,6 +60,9 @@ export function Authors({ slug }: { slug?: string }) {
                     <Icon kind="twitter" />@{a.twitter_username}
                   </a>
                 )}
+                {a.slug === "raspberrypi" && (
+                  <a href="/collections/ai-precision-agriculture">Crop monitoring</a>
+                )}
                 {["marcel-licence", "shorepine"].includes(a.slug) && (
                   <a href="/collections/ai-audio-dsp">Audio &amp; DSP</a>
                 )}
