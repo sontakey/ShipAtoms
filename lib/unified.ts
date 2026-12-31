@@ -1,3 +1,4 @@
+import { hardwareGroups } from "./hardwareGroups";
 import aiProjects from "@/data/ai-categories.json";
 import { cardMedia } from "./cardMedia";
 import physical from "@/data/physical-ai.json";
@@ -160,7 +161,7 @@ const rows: Item[] = [
     const devices = products
       .filter(
         (b) =>
-          (b.relatedProjects.includes(p.slug) &&
+          (b.relatedProjects.some(id => id === p.slug) &&
             (b.slug !== stack ||
               p.slug.includes("stackchan") ||
               p.slug.includes("stack-chan"))) ||
@@ -253,6 +254,14 @@ for (const t of pcbTools.filter(t => t.existing)) {
 const discoveryTopic = "X hardware discoveries";
 labels.topic[token(discoveryTopic)] = discoveryTopic;
 const canonical = new Map(rows.map(r => [r.href, r]));
+labels.topic["ai-hardware"] = "AI hardware";
+for (const group of hardwareGroups) {
+  for (const [href] of group.devices) {
+    const row = canonical.get(href)!;
+    row.topic.push("ai-hardware");
+    row.terms += norm("AI hardware " + group.name);
+  }
+}
 for (const d of discoveries) {
   let row = canonical.get(d.href);
   if (!row) {
@@ -384,7 +393,7 @@ export const catalogPages = [
     summary: "Explore hardware, projects and tools by device family.",
   },
   ...hubs.map((h) => ({
-    name: h.name + " collection",
+    name: h.slug === "ai-hardware" ? h.name : h.name + " collection",
     href: "/collections/" + h.slug,
     summary: h.summary,
   })),

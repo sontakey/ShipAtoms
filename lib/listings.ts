@@ -1,3 +1,4 @@
+import { hardwareGroups } from "./hardwareGroups";
 import { pages, index, directory, scoped, mapEntries } from "./index";
 import { group, projectCard, projects } from "./catalog";
 import { ranked } from "./ranking";
@@ -14,6 +15,10 @@ import { packRows } from "./packRows";
 type Entry = { href: string; name: string };
 export function listing(path: string): Entry[] {
   const [, section, slug] = path.split("/");
+  if (path === "/collections/ai-hardware")
+    return hardwareGroups.flatMap(group => group.devices.map(([href, , label]) => ({
+      href, name: label || items.find(row => row.href === href)!.name,
+    })));
   if (path === "/catalog") return items.slice(0, 36);
   if (path === "/build-packs")
     return packRows()

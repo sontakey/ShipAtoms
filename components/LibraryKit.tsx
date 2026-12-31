@@ -163,6 +163,10 @@ export function ResourceCard({
   );
 }
 
+export function ResourceGrid({ children, compact = false }: Content & { compact?: boolean }) {
+  return <div className={compact ? "resource-grid compact" : "resource-grid"}>{children}</div>;
+}
+
 export function CardGrid({
   items,
   compact = false,
@@ -174,7 +178,7 @@ export function CardGrid({
 }) {
   if (!items.length) return null;
   return (
-    <div className={compact ? "resource-grid compact" : "resource-grid"}>
+    <ResourceGrid compact={!!compact}>
       {items.map((item, i) => (
         <ResourceCard
           key={item.href}
@@ -184,7 +188,7 @@ export function CardGrid({
           eager={i < eagerCount}
         />
       ))}
-    </div>
+    </ResourceGrid>
   );
 }
 

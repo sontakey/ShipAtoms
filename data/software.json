@@ -7545,5 +7545,140 @@
    "Build and test"
   ],
   "compatibilityNote": "The included models work without a separate asset build. Simulation alone cannot verify a physical board layout."
+ },
+ {
+  "slug": "ai-maker-lab--hachimodock",
+  "repo": "ai-maker-lab/HachimoDock",
+  "url": "https://github.com/ai-maker-lab/HachimoDock",
+  "stars": 1199,
+  "license": "See repository",
+  "category": "Desktop companion",
+  "projectSlug": null,
+  "forks": 159,
+  "language": "C",
+  "pushedAt": "2026-12-31T10:06:08Z",
+  "description": "A desktop pet shows what a coding agent is doing. A companion app sends task updates to the screen while you work.",
+  "topics": [
+   "Desktop companion"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2026-12-31",
+  "usage": "Start with a local task and watch the face change as the task finishes. Keep the desktop client running.",
+  "compatibleHardware": [
+   "hachimodock"
+  ],
+  "guideSections": [
+   "Why does wireless pairing fail on Pico? Pico firmware has no radio support. Match both the board family and revision before flashing. The source has noncommercial restrictions."
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "seeed-studio--respeaker_clip",
+  "repo": "Seeed-Studio/reSpeaker_Clip",
+  "url": "https://github.com/Seeed-Studio/reSpeaker_Clip",
+  "stars": 20,
+  "license": "Apache-2.0",
+  "category": "Wearable recorder",
+  "projectSlug": null,
+  "forks": 12,
+  "language": "C",
+  "pushedAt": "2026-12-31T09:25:45Z",
+  "description": "Record speech locally and transfer the file to a phone. The app can send audio to a transcription provider of your choice.",
+  "topics": [
+   "Wearable recorder"
+  ],
+  "homepage": "https://www.seeedstudio.com/respeaker-clip-wearable-ai-recorder.html",
+  "archived": false,
+  "verifiedDate": "2026-12-31",
+  "usage": "Run the USB console sample first. Record your own voice for five seconds and check the file locally.",
+  "compatibleHardware": [
+   "seeed-respeaker-clip"
+  ],
+  "guideSections": [
+   "Where does transcription happen? Check the destination configured in the app before syncing. Ask everyone present before recording or sharing audio."
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "brilliantlabsar--halo-firmware",
+  "repo": "brilliantlabsAR/halo-firmware",
+  "url": "https://github.com/brilliantlabsAR/halo-firmware",
+  "stars": 73,
+  "license": "See repository",
+  "category": "AI glasses",
+  "projectSlug": null,
+  "forks": 20,
+  "language": "C",
+  "pushedAt": "2026-12-28T19:10:23Z",
+  "description": "Halo pairs a near-eye display with a Lua runtime. The firmware separates voice processing from the code that draws on the display.",
+  "topics": [
+   "AI glasses"
+  ],
+  "homepage": "https://brilliant.xyz/products/halo",
+  "archived": false,
+  "verifiedDate": "2026-12-31",
+  "usage": "Trace a Lua drawing command to the display driver before building a new firmware image.",
+  "compatibleHardware": [
+   "brilliant-labs-halo"
+  ],
+  "guideSections": [
+   "Can I update Halo wirelessly? Use the documented Bluetooth test boot and confirmation procedure. Review the separate Alif license before redistributing a build."
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "infinitimeorg--infinitime",
+  "repo": "InfiniTimeOrg/InfiniTime",
+  "url": "https://github.com/InfiniTimeOrg/InfiniTime",
+  "stars": 3481,
+  "license": "GPL-3.0",
+  "category": "Smartwatch",
+  "projectSlug": null,
+  "forks": 1167,
+  "language": "C",
+  "pushedAt": "2026-12-30T18:15:57Z",
+  "description": "Study how InfiniTime turns wrist movement into a step count. The watch gives you a small display for checking sensor events as they happen.",
+  "topics": [
+   "Smartwatch"
+  ],
+  "homepage": "https://pine64.org/devices/pinetime/",
+  "archived": false,
+  "verifiedDate": "2026-12-31",
+  "usage": "Compare the step count before and after ten steps. Trace the displayed value back to the motion sensor in InfiniTime.",
+  "compatibleHardware": [
+   "pine64-pinetime"
+  ],
+  "guideSections": [
+   "Does a wrist movement always mean a step? Repeat the test while seated and moving only your arm. Count any false steps before using the signal in an activity classifier."
+  ],
+  "compatibilityNote": null
+ },
+ {
+  "slug": "espruino--bangleapps",
+  "repo": "espruino/BangleApps",
+  "url": "https://github.com/espruino/BangleApps",
+  "stars": 583,
+  "license": "MIT",
+  "category": "Smartwatch",
+  "projectSlug": null,
+  "forks": 1369,
+  "language": "JavaScript",
+  "pushedAt": "2026-12-31T14:30:00Z",
+  "description": "Write a JavaScript watch app that reacts to motion. The browser app loader lets you try a gesture experiment without rebuilding the operating system.",
+  "topics": [
+   "Smartwatch"
+  ],
+  "homepage": "https://www.espruino.com/Bangle.js2",
+  "archived": false,
+  "verifiedDate": "2026-12-31",
+  "usage": "Plot one accelerometer axis in a watch app. Compare a deliberate wrist turn with normal walking before choosing a gesture threshold.",
+  "compatibleHardware": [
+   "espruino-bangle-js-2"
+  ],
+  "guideSections": [
+   "Will a first-generation watch layout fit? Check coordinates against the 176 × 176 screen and test text at the edges on Bangle.js 2."
+  ],
+  "compatibilityNote": null
  }
 ]

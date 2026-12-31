@@ -1,4 +1,5 @@
 const titles: Record<string, string> = {
+  "/collections/ai-hardware": "AI hardware: desktop robots, glasses & wearables",
   "/guides/ai-cad-and-3d-printing": "AI CAD and 3D printing for enclosures",
   "/guides/open-source-wearable-hardware": "How to build an open source smartwatch",
   "/projects/xinnan-tech--xiaozhi-esp32-server": "Xiaozhi ESP32 Server: Backend for Voice Devices",

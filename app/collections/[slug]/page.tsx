@@ -1,3 +1,4 @@
+import AiHardware from "../AiHardware";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { ActionLink } from "@/components/ShellKit";
 import { faqSchema } from "@/components/BuildReference";
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Collection({ params }: Props) {
   const { slug } = await params,
     h = hubs.find((x) => x.slug === slug)!;
+  if (slug === "ai-hardware") return <AiHardware {...h} />;
   const reference = [
     "microduck",
     "stackchan",
