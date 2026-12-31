@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
+import sharp from "sharp";
 import { tsImport } from "tsx/esm/api";
 
 const { motionFor } = await tsImport(
@@ -22,8 +23,6 @@ const examples = [
 ];
 const videoFile = /\.(mp4|webm)(?:\?|$)/;
 const errors = [];
-// Firefox preserves trailing zeros when a script sets the range value.
-const seconds = (range) => range.evaluate((input) => input.valueAsNumber);
 const currentFilms = projects
   .filter((p) => "film" in motionFor(p))
   .map((p) => p.slug);
@@ -62,6 +61,58 @@ async function visit(page, slug) {
   return box;
 }
 
+const control = (box, action) =>
+  box.getByRole("button", { name: action + " animation", exact: true });
+
+// Sample the actual media clock or the pixels drawn by the canvas. Nothing
+// about the test needs a timeline or other player internals on the page.
+async function frame(box) {
+  return box.locator("video,canvas").evaluate((element) => {
+    if (element instanceof HTMLVideoElement) return element.currentTime;
+    const copy = document.createElement("canvas");
+    copy.width = 96;
+    copy.height = 54;
+    copy.getContext("2d").drawImage(element, 0, 0, 96, 54);
+    return copy.toDataURL();
+  });
+}
+
+async function moving(box) {
+  await control(box, "Pause").waitFor();
+  const video = box.locator("video");
+  if (await video.count()) {
+    await box.page().waitForFunction(() => {
+      const v = document.querySelector("#animation video");
+      return !v.paused && v.readyState >= 2 && v.currentTime > 0.1;
+    });
+    assert.ok(
+      await video.evaluate(
+        (v) =>
+          v.autoplay &&
+          v.muted &&
+          v.loop &&
+          v.hasAttribute("playsinline") &&
+          !v.controls,
+      ),
+    );
+  }
+  const start = await frame(box);
+  for (let i = 0; i < 12; i++) {
+    await box.page().waitForTimeout(100);
+    if ((await frame(box)) !== start) return;
+  }
+  assert.fail("Frozen picture at " + box.page().url());
+}
+
+async function still(box, reason) {
+  await control(box, "Play").waitFor();
+  // Allow a final in-flight frame, backdrop decode or font load to finish.
+  await box.page().waitForTimeout(160);
+  const start = await frame(box);
+  await box.page().waitForTimeout(250);
+  assert.ok((await frame(box)) === start, reason);
+}
+
 async function interactions(browser) {
   const page = await open(browser);
   let requests = 0;
@@ -71,75 +122,27 @@ async function interactions(browser) {
   for (const slug of examples) {
     const before = requests;
     const box = await visit(page, slug);
-    const range = box.getByRole("slider");
-    const video = box.locator("video");
-    const film = (await video.count()) > 0;
+    assert.equal(await box.locator("button").count(), 1);
     assert.equal(
-      film,
+      await box
+        .locator('input, [role="slider"], [role="dialog"], video[controls], a')
+        .count(),
+      0,
+      slug + " should have no editor controls",
+    );
+    assert.equal(
+      !!(await box.locator("video").count()),
       currentFilms.includes(slug),
-      slug + " does not match its current source pin",
     );
-    await page.waitForTimeout(150);
-    assert.equal(
-      requests,
-      before,
-      slug + " should not preload a movie with reduced motion",
-    );
-    assert.equal(await seconds(range), 0);
-    await range.press("ArrowRight");
-    if (film)
-      await page.waitForFunction(() => {
-        const v = document.querySelector("#animation video");
-        return (
-          v.readyState >= 2 &&
-          !v.seeking &&
-          Math.abs(v.currentTime - 0.1) < 0.03
-        );
-      });
-    assert.equal(await seconds(range), 0.1, slug);
-    assert.equal(
-      await range.getAttribute("aria-valuetext"),
-      "0.1 of 8 seconds",
-    );
-    const picture = box.locator(".motion-picture");
-    const still = await picture.screenshot();
-    await box.getByRole("button", { name: "Play animation" }).click();
-    await page.waitForFunction(
-      () => document.querySelector("#animation input").valueAsNumber > 0.6,
-    );
-    await box.getByRole("button", { name: "Pause animation" }).click();
-    const time = await seconds(range);
-    await page.waitForTimeout(160);
-    assert.equal(await seconds(range), time, "pause");
-    assert.ok(
-      !still.equals(await picture.screenshot()),
-      slug + " frozen picture",
-    );
-    await range.press("Home");
-    assert.equal(await seconds(range), 0);
-    await box.getByRole("button", { name: "View full screen" }).click();
-    await box.locator('button[aria-label="Exit full screen"]').waitFor();
-    // Firefox changes the viewport to the physical display in full screen.
-    await page.waitForFunction(() => {
-      const rect = document
-        .querySelector("#animation .motion-player")
-        .getBoundingClientRect();
-      return (
-        Math.abs(rect.width - innerWidth) < 2 &&
-        Math.abs(rect.height - innerHeight) < 2
-      );
-    });
-    await box.getByRole("button", { name: "Exit full screen" }).click();
-    await box.locator('button[aria-label="View full screen"]').waitFor();
-    console.log(
-      slug,
-      film
-        ? await video.evaluate(
-            (v) => v.currentSrc.split(".").at(-1).split("?")[0],
-          )
-        : "canvas",
-      "play, pause, seek and expand passed",
-    );
+    await still(box, "Reduced motion");
+    assert.equal(requests, before, slug + " should not preload a movie");
+    await control(box, "Play").press("Space");
+    await moving(box);
+    await control(box, "Pause").press("Enter");
+    await still(box, "Keyboard pause");
+    await box.locator(".motion-picture").click();
+    await still(box, "Clicking the artwork should not change playback");
+    console.log(slug, "reduced motion, keyboard and clean player passed");
   }
   await page.close();
 }
@@ -151,97 +154,94 @@ async function automatic(browser) {
   });
   for (const slug of [primary, examples[2]]) {
     await page.goto("/projects/" + slug);
-    const player = page.locator("#animation .motion-player[data-ready]");
-    await player.waitFor();
-    const state = () => seconds(player.getByRole("slider"));
+    const box = page.locator("#animation .motion-player[data-ready]");
+    await box.waitFor();
     const scrollOut = () =>
       page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    const paused = () =>
-      player.locator('[aria-label="Play animation"]').waitFor();
-    await page.waitForTimeout(200);
-    assert.equal(await state(), 0, "starts offscreen");
-    assert.equal(await player.locator("video source").count(), 0);
-    await player.scrollIntoViewIfNeeded();
-    await page.waitForFunction(
-      () => document.querySelector("#animation input").valueAsNumber > 0.2,
-    );
+    const scrollIn = () =>
+      box.evaluate((e) =>
+        e.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+    await still(box, "Starts offscreen");
+    assert.equal(await box.locator("video source").count(), 0);
+    await scrollIn();
+    await moving(box);
     await scrollOut();
-    await paused();
-    const stopped = await state();
-    await page.waitForTimeout(200);
-    assert.equal(await state(), stopped, "offscreen pause");
-    await player.scrollIntoViewIfNeeded();
-    await player.getByRole("button", { name: "Pause animation" }).click();
-    const manual = await state();
+    await still(box, "Offscreen pause");
+    await scrollIn();
+    await moving(box);
+    await control(box, "Pause").click();
+    await still(box, "Manual pause");
+    const manual = await frame(box);
     await scrollOut();
-    await page.waitForTimeout(120);
-    await player.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(200);
-    assert.equal(await state(), manual, "manual pause survives scrolling");
+    await page.waitForTimeout(180);
+    await scrollIn();
+    await still(box, "Manual pause survives scrolling");
+    assert.ok((await frame(box)) === manual, "Resume must retain the frame");
   }
-  console.log("Visibility and manual pause passed");
+  console.log("Autoplay, visibility and manual pause passed");
   await page.addInitScript(() =>
     Object.defineProperty(navigator, "connection", {
       value: { saveData: true },
     }),
   );
-  const player = await visit(page, primary);
-  await page.waitForTimeout(200);
-  assert.equal(await player.locator("video source").count(), 0, "data saver");
-  assert.equal(await seconds(player.getByRole("slider")), 0, "data saver");
-  await player.getByRole("button", { name: "Play animation" }).click();
-  await page.waitForFunction(
-    () => document.querySelector("#animation input").valueAsNumber > 0.3,
-  );
+  for (const slug of [primary, examples[2]]) {
+    const box = await visit(page, slug);
+    await still(box, "Data saver");
+    assert.equal(await box.locator("video source").count(), 0);
+    await control(box, "Play").click();
+    await moving(box);
+  }
   await page.close();
-  console.log("Save data passed");
+  console.log("Data saver passed");
+
   const fallback = await open(browser, { javaScriptEnabled: false });
   for (const slug of [primary, examples[2]]) {
+    const response = fallback.waitForResponse((r) =>
+      /\/motion\/.*\.webp/.test(r.url()),
+    );
     await fallback.goto("/projects/" + slug);
     const media = fallback.locator(
-      "#animation video[controls], #animation .motion-picture img",
+      "#animation video[poster], #animation .motion-picture img",
     );
     await media.scrollIntoViewIfNeeded();
     await media.waitFor({ state: "visible" });
-    if (currentFilms.includes(slug))
-      assert.equal(await media.locator("source").count(), 2);
-    else assert.ok(await media.evaluate((img) => img.naturalWidth > 0));
-    console.log(slug, "no JavaScript fallback passed");
+    assert.equal(
+      await fallback
+        .locator(
+          "#animation video[controls], #animation source, #animation button",
+        )
+        .count(),
+      0,
+    );
+    const image = await response;
+    assert.ok(image.ok());
+    assert.equal(
+      image.url(),
+      await media.evaluate((el) => el.poster || el.currentSrc),
+    );
+    // Check the painted result even in Firefox, where Image.decode() on
+    // a detached image can hang when scripting is disabled.
+    const pixels = await sharp(await media.screenshot()).stats();
+    assert.ok(pixels.channels[1].stdev > 10, "Blank fallback poster");
+    console.log(slug, "no JavaScript poster passed");
   }
   await fallback.close();
 }
 
-// Exercise the inline dialog used on phones without element fullscreen.
-// Run the codec recovery check in Chromium where VP9 support is available.
 async function fallbacks(browser) {
   const page = await open(browser, {
     hasTouch: true,
     isMobile: true,
     reducedMotion: "no-preference",
   });
-  await page.addInitScript(() => {
-    Element.prototype.requestFullscreen = undefined;
-  });
   for (const slug of [primary, examples[2]]) {
     const box = await visit(page, slug);
-    const expand = box.getByRole("button", { name: "View full screen" });
-    await expand.tap();
-    await page
-      .locator('#animation [role="dialog"][aria-modal="true"]')
-      .waitFor();
-    assert.equal(
-      await page.evaluate(() => document.body.style.overflow),
-      "hidden",
-    );
-    await page.keyboard.press("Escape");
-    await expand.waitFor();
-    await page.waitForFunction(
-      () =>
-        document.body.style.overflow === "" &&
-        !document.querySelector("[inert]"),
-    );
-    assert.ok(await expand.evaluate((b) => document.activeElement === b));
-
+    await moving(box);
+    await control(box, "Pause").tap();
+    await still(box, "Touch pause");
+    await control(box, "Play").tap();
+    await moving(box);
     const hidden = (value) =>
       page.evaluate((state) => {
         Object.defineProperty(document, "hidden", {
@@ -250,21 +250,14 @@ async function fallbacks(browser) {
         });
         document.dispatchEvent(new Event("visibilitychange"));
       }, value);
-    const play = box.getByRole("button", { name: "Play animation" });
-    const pause = box.getByRole("button", { name: "Pause animation" });
-    await pause.waitFor();
     await hidden(true);
-    await play.waitFor();
-    const range = box.getByRole("slider");
-    const stopped = await seconds(range);
-    await page.waitForTimeout(220);
-    assert.equal(await seconds(range), stopped, "hidden tab");
+    await still(box, "Hidden tab");
     await hidden(false);
-    await pause.waitFor();
+    await moving(box);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await play.waitFor();
+    await still(box, "Changed motion preference");
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await pause.waitFor();
+    await moving(box);
   }
   if (!currentFilms.length) {
     console.log("No film at a current pin. Skipped codec recovery.");
@@ -273,21 +266,24 @@ async function fallbacks(browser) {
   }
   await page.route(/\.mp4\?/, (r) => r.abort());
   const recovered = await visit(page, primary);
-  await page.waitForFunction(
-    () => document.querySelector("#animation video").currentTime > 0.3,
-  );
+  await moving(recovered);
   assert.match(
     await recovered.locator("video").evaluate((v) => v.currentSrc),
     /\.webm\?/,
   );
   await page.route(/\.webm\?/, (r) => r.abort());
   await page.goto("/projects/" + primary + "?media=unavailable#animation");
-  const link = page.getByRole("link", { name: "Open the animation as an MP4" });
-  await link.waitFor();
-  assert.match(await link.getAttribute("href"), /\/product\.mp4\?/);
+  const poster = page.locator("#animation .motion-picture img");
+  await poster.waitFor();
+  await poster.evaluate((img) => img.decode());
+  assert.match(await poster.getAttribute("src"), /\/poster\.webp\?/);
+  assert.equal(
+    await page.locator("#animation button, #animation video").count(),
+    0,
+  );
   await page.close();
   console.log(
-    "Touch overlay, tab visibility, motion preferences and codec recovery passed",
+    "Touch, tab visibility, motion preferences and codec recovery passed",
   );
 }
 

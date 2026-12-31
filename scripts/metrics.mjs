@@ -49,10 +49,11 @@ try {
       };
     });
     await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.locator(".main-view canvas").waitFor({ state: "detached" });
     const el = page.locator(".main-view .stage");
     const rect = await el.boundingBox(),
-      x = rect.x + rect.width * 0.4,
-      y = rect.y + rect.height * 0.5;
+      x = rect.x + rect.width * 0.62,
+      y = rect.y + rect.height * 0.68;
     const before = await el.screenshot();
     if (width === 390) {
       const cdp = await context.newCDPSession(page);
@@ -74,7 +75,7 @@ try {
     }
     const different = !(await el.screenshot()).equals(before);
     results.motion.push({ width, ...sample, dragChanged: different });
-    assert.ok(different);
+    assert.equal(different, false, "reduced motion keeps the hero still");
   }
   for (const theme of ["light", "dark"]) {
     if (theme === "dark") await page.locator(".theme").click();
@@ -94,10 +95,23 @@ try {
       "/projects/armoredturtle--boxturtle",
     ]) {
       await page.goto(base + path);
-      if (path === "/") await page.locator(".main-view .stage").hover();
+      if (path === "/") await page.locator(".hero-caption a").hover();
       const data = await page.evaluate(() => {
+        // Computed CSS can use color(srgb ...) with fractional channels after
+        // color-mix(). Resolve all color spaces to the same 8-bit sRGB scale.
+        const pixel = new OffscreenCanvas(1, 1).getContext("2d", {
+          willReadFrequently: true,
+        });
+        const colors = new Map();
         function rgb(str) {
-          return str.match(/[.\d]+/g)?.map(Number) || [];
+          if (!colors.has(str)) {
+            pixel.clearRect(0, 0, 1, 1);
+            pixel.fillStyle = str;
+            pixel.fillRect(0, 0, 1, 1);
+            const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data;
+            colors.set(str, [r, g, b, a / 255]);
+          }
+          return colors.get(str);
         }
         function light(c) {
           return c
@@ -114,7 +128,10 @@ try {
         for (const e of document.querySelectorAll("body *")) {
           const style = getComputedStyle(e);
           if (
-            !e.getClientRects().length ||
+            !e.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            }) ||
             (!["INPUT", "SELECT"].includes(e.tagName) &&
               ![...e.childNodes].some(
                 (n) => n.nodeType === 3 && n.textContent.trim(),

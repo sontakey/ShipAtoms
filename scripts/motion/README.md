@@ -2,12 +2,12 @@
 
 ## Add a project
 
-Follow the [catalog workflow](../../README.md#project-evidence-and-author-map). During static generation, [motionFor](../../lib/projectMotion.ts) chooses a subject, a caption and a source for the project's `#animation` section. Both detail templates use [ProjectMotion](../../components/ProjectMotion.tsx). No render job, GPU, account or API key is needed for a normal site build.
+Follow the [catalog workflow](../../README.md#project-evidence-and-author-map). During static generation, [motionFor](../../lib/projectMotion.ts) builds the project's `#animation` section. Both detail templates use [ProjectMotion](../../components/ProjectMotion.tsx). Normal site builds need no render job, GPU, account or API key.
 
 - A reviewed film takes priority while the repository and revision match [the source index](../../data/sources.json). A changed pin immediately selects an illustration. The report lists films needing another review.
-- The [illustrations](../../lib/motionArt.ts) teach a concept. The subject comes from the project summary, category, capabilities and available source evidence. Voice projects use their own [reviewed README and processing label](../../data/voice.json). The project slug seeds the drawing. An entry without a matching topic gets its name encoded as UTF-8 bytes.
-- Each illustration is drawn in the browser. The site stores one fallback still per subject. Real product images, credits and any dedicated viewers stay in their usual places.
-- The eight-second loops start paused with reduced motion or data saver. Scrolling away or hiding the tab suspends playback. The player supports keyboard seeking and fullscreen. Without JavaScript, visitors get a still or native video controls.
+- The [shot list](../../lib/motionStory.ts) pairs one of seven Vork environments with two to four animated actions. The project summary, category, capabilities, profile and source files supply the evidence. Voice projects use their [reviewed README and processing label](../../data/voice.json). For example, a satellite receiver can get a sky map, satellite pass and ground stations. An earphone can show four distinct sensor readings. An entry without a matching topic gets its name encoded as UTF-8 bytes.
+- [Canvas artwork](../../lib/motionArt.ts) adds animated paths, moving light and text to one shared WebP set. The entry determines the shapes and timing. The signal values are illustrative. Real product images, credits and dedicated viewers stay in their usual places.
+- Each eight-second loop plays silently when it enters view. The only playback control is a small pause or resume button available on hover, focus and touch. Playback stops offscreen and in hidden tabs. Reduced motion and data saver start on a still and wait for an explicit request to play. JavaScript-free pages have a film poster or a shared subject illustration.
 
 Run commands from the repository root. Use Node 24 for the optional artwork tools and the Playwright version in the lockfile.
 
@@ -27,13 +27,14 @@ npm start -- -H 127.0.0.1 -p 34871
 
 Open `verification/motion/watch.html` locally to browse every animation without starting a server. The gallery embeds the VP9 films, the site player and the project data. Rebuild it after catalog changes. To start on a particular entry, run `npm run motion:gallery -- meshtastic--firmware` with its slug.
 
-The report reads the dated trend snapshot. It shows total GitHub stars and the gain over the available short window separately. The artwork check draws every generated scene in Chromium and checks for visible movement and loop closure. The production build checks that each project has one animation and a matching outline link.
+The report reads the dated trend snapshot. It shows total GitHub stars and the gain over the available short window separately, along with subjects, shot sequences and sets. The artwork check renders every scene in Chromium with captions disabled. It checks for duplicate imagery, visible movement and loop closure. The production build checks for one animation and one outline link per project, the required media and the absence of editor controls.
 
 In a second shell, exercise a local production server. Use the project page with `#animation` to jump straight to the player.
 
 ```sh
 export BASE=http://127.0.0.1:34871
 MOTION_SHOTS=.cache/motion/screens npm run motion:browser
+npm run gpu
 node scripts/scenes.test.mjs
 npm run access
 ```
@@ -56,6 +57,20 @@ python -m scripts.motion export 78--xiaozhi-esp32 verification/motion/xiaozhi.mp
 
 Choose a new path outside `public`. A current film is copied after checking its hash. Other entries use the same frame function as the site at 1440 × 810 and 30 fps. Exports are silent H.264 MP4s. The drawing tool works offline and samples exact timestamps. It never records a live browser tab.
 
+## Rebuild the homepage
+
+The opening screen runs a 25.6-second loop. [The shot clock](../../lib/construction.ts) assigns each device a 6.4-second interval. A worker expands the four verified [surface files](../../public/models/bricks) and samples 16,384 particles. The [shaders](../../lib/heroShaders.ts) release them from the surface, gather them into an orbit and attach them to the next piece of hardware. The WebGL renderer and the offline frames share the same camera and clock.
+
+Use an empty destination for each pass. The offline tools use Node 24, Playwright Chromium with WebGL2, and the Python video tools described above.
+
+```sh
+node scripts/motion/hero.mjs review .cache/motion/hero-review
+node scripts/motion/hero.mjs render .cache/motion/hero-render
+python -m scripts.motion.hero .cache/motion/hero-render
+```
+
+Review `angles.jpg` against the official references, then check `cycle.jpg` and the actual page in both themes. Save the page and angle comparisons under `docs/model-verification`. The render pass writes two opening WebPs and 768 transparent frames per theme. The encoder composites daylight and night backgrounds, checks the splice and outputs a silent MP4 and WebM for each theme. Inspect those files on the page with WebGL disabled. Update `public/hero` and the `construction` comparison and asset hashes in the registry only after review. See the [hardware review rules](../../AGENTS.md) before changing the device list or meshes.
+
 ## Rebuild the authored scenes
 
 Install [Vork](https://github.com/voyager-so/vork) with a compatible GPU and run `vork setup` first. The ring scene also needs Blender. Tested with Vork 0.9.10 and Blender 5.3.0. Executables can be selected with `SHIPATOMS_VORK`, `SHIPATOMS_BLENDER`, `SHIPATOMS_FFMPEG` and `SHIPATOMS_FFPROBE`. The studio also recognizes FFmpeg and ffprobe in `~/.local/lib/vork/vork-media`.
@@ -71,10 +86,16 @@ Each render gets a fresh directory in `.cache/motion`. Inspect the Vork reports,
 
 For an existing approved abstract film, copy only `product.mp4`, `product.webm` and `poster.webp` into `public/motion/<slug>/` after review. Copy the matching repository, revision and file hashes from `output/review.json` to [project-films.json](../../data/project-films.json). Check the description and update the review date. New original scenes also need an entry in the [art registry](../../data/3d-models-registry.json), a matching approved module in [the integrity gate](../verify-integrity.mjs) and a render branch in [the CLI](__main__.py). Rerun verification. Unregistered media and mismatched hashes fail the build.
 
-For illustration changes, render samples and fresh shared stills into a review directory. Inspect all changed subjects. Copy the approved WebPs into `public/motion/illustrations/` and update their SHA-256 values under `project-illustrations` in the art registry.
+## Review the project illustrations
+
+To change an environment, use [the Vork set generator](sets.py). Add `--only sky home` to limit the render, or `--draft` for lower sample counts. The full render uses 2560 × 1440 frames and saves a 1440 × 810 WebP plus a small proof per set. Check the signal contacts on the rendered surfaces before approving changes. Copy approved WebPs into `public/motion/sets/` and update the hashes and review date under `project-sets` in the registry.
+
+The illustration review command takes an optional slug to render one frame from every shot of that project. With no slug, it renders samples for each subject. The posters command draws neutral shared stills. Inspect all changed subjects, copy approved WebPs into `public/motion/illustrations/` and update their SHA-256 values under `project-illustrations` in the art registry.
 
 ```sh
+python -m scripts.motion.sets .cache/motion/sets
 node scripts/motion/illustrate.mjs review .cache/motion/samples
+node scripts/motion/illustrate.mjs review .cache/motion/earphone openearable--open-earable-2
 node scripts/motion/illustrate.mjs posters .cache/motion/posters
 sha256sum .cache/motion/posters/*.webp
 ```

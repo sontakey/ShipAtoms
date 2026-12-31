@@ -175,10 +175,26 @@ async function run(theme) {
         problems.push({ theme, width, name, ...metrics });
       for (const target of metrics.tiny) small.add(name + " " + target);
       if (name === "home") {
+        const hero = await page.locator(".hero").boundingBox();
+        const caption = await page.locator(".hero-caption").boundingBox();
+        assert.equal(hero.width, width);
+        assert.ok(
+          Math.abs(
+            hero.y +
+              hero.height +
+              (await page.evaluate(() => scrollY)) -
+              height,
+          ) < 2,
+          "Opening screen does not fit " + width + "x" + height,
+        );
+        assert.ok(caption.x >= 0 && caption.x + caption.width <= width);
         const menu = page.locator(".burger");
         if (await menu.isVisible()) {
           await menu.tap();
-          await page.locator("nav button").last().tap();
+          await page
+            .locator("header nav")
+            .getByRole("button", { name: "Resources" })
+            .tap();
           await page.locator('nav.expanded a[href="/blog"]').waitFor();
           if (
             (await page.evaluate(() => document.documentElement.scrollWidth)) >
@@ -186,8 +202,10 @@ async function run(theme) {
           )
             errors.push("menu " + width);
           await page.keyboard.press("Escape");
+          if (await page.locator("nav.expanded").isVisible())
+            await page.keyboard.press("Escape");
         }
-        await page.locator(".main-view .stage").tap();
+        await page.locator(".main-view .hero-focus").tap();
       }
       if (name === "pinout") {
         await page.locator(".pins button").last().tap();

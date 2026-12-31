@@ -55,7 +55,7 @@ try {
         await page.screenshot({
           path: "verification/fallback-" + theme + ".png",
         });
-        await page.locator(".main-view .stage").hover();
+        await page.locator(".hero-caption a").hover();
         await page.locator("nav button").first().click();
       }
       if (path.startsWith("/projects/")) {
@@ -63,7 +63,10 @@ try {
         await player.scrollIntoViewIfNeeded();
         await player.getByRole("button", { name: "Play animation" }).waitFor();
         assert.equal(await player.locator("video source").count(), 0);
-        assert.equal(await player.getByRole("slider").inputValue(), "0");
+        assert.equal(
+          await player.locator("input, video[controls], [role=slider]").count(),
+          0,
+        );
       }
       const result = await page.evaluate(async () => {
         const report = await axe.run(document, {

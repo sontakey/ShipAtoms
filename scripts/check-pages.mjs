@@ -374,6 +374,42 @@ for (const path of paths) {
         1,
         path + " needs one project animation",
       );
+      const player =
+        html.match(/<figure\b[^>]*\bdata-project-motion=[\s\S]*?<\/figure>/)?.[0] ?? "";
+      assert.doesNotMatch(
+        player,
+        /<input\b|<video\b[^>]*\scontrols\b|role="(?:slider|dialog)"/i,
+        path + " has editor controls",
+      );
+      assert.equal(
+        (player.match(/<(video|canvas)\b/g) || []).length,
+        1,
+        path + " needs one animation surface",
+      );
+      if (player.includes("<video")) {
+        const tag = player.match(/<video\b[^>]*>/)[0];
+        for (const attr of ["autoplay", "muted", "playsinline", "loop", "poster"]) {
+          assert.match(tag, new RegExp("\\s" + attr + "\\b", "i"), path + " missing " + attr);
+        }
+        assert.doesNotMatch(
+          player,
+          /<source\b|<video\b[^>]*\ssrc=/i,
+          path + " starts a film download before motion preferences are known",
+        );
+      } else {
+        const poster = player.match(
+          /<img\b[^>]*\ssrc="(\/motion\/illustrations\/[a-z]+\.webp)"/,
+        )?.[1];
+        const set = player.match(/data-motion-set="([a-z]+)"/)?.[1];
+        assert.ok(
+          poster && existsSync("public" + poster),
+          path + " missing animation poster",
+        );
+        assert.ok(
+          set && existsSync("public/motion/sets/" + set + ".webp"),
+          path + " missing animation set",
+        );
+      }
     }
     assert.ok(keys.length && keys.length === new Set(keys).size, path + " invalid contents");
     for (const key of keys)

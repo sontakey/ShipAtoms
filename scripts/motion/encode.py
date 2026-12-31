@@ -140,7 +140,7 @@ def decode(path, size):
             raise RuntimeError(f"Frame decoding failed for {path}")
 
 
-def webm(mp4):
+def webm(mp4, size=(1120, 630), crf=26, keyframe=30, speed=3):
     """Smaller VP9 version for browsers without AVC playback and inline previews."""
     target = mp4.with_suffix(".webm")
     run(
@@ -153,29 +153,29 @@ def webm(mp4):
         mp4,
         "-an",
         "-vf",
-        "scale=1120:630",
+        f"scale={size[0]}:{size[1]}",
         "-c:v",
         "libvpx-vp9",
         "-row-mt",
         "1",
         "-cpu-used",
-        "3",
+        str(speed),
         "-g",
-        "30",
+        str(keyframe),
         "-threads",
         "8",
         "-b:v",
         "0",
         "-crf",
-        "26",
+        str(crf),
         "-fflags",
         "+bitexact",
         target,
     )
-    verify_webm(mp4)
+    verify_webm(mp4, size)
 
 
-def verify_webm(mp4):
+def verify_webm(mp4, size=(1120, 630)):
     target = mp4.with_suffix(".webm")
     run(tool("ffmpeg"), "-v", "error", "-nostdin", "-xerror", "-i", target, "-f", "null", "-")
 
@@ -199,7 +199,7 @@ def verify_webm(mp4):
     alt = stream(target)
     if (
         alt["codec_name"] != "vp9"
-        or (alt["width"], alt["height"]) != (1120, 630)
+        or (alt["width"], alt["height"]) != size
         or source["nb_read_frames"] != alt["nb_read_frames"]
         or Fraction(alt["avg_frame_rate"]) != 30
     ):

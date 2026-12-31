@@ -1,0 +1,384 @@
+/* The canvas spans the entire opening screen. Only its camera target is
+   constrained, so loose bits can travel beyond the assembled device. */
+main .hero {
+  --stage-x: min(70%, 50% + 420px);
+  --stage-y: 47%;
+  --hero-height: calc(100svh - 81px);
+  --wash: #f7faf7;
+  --haze: #bdebdc;
+  --glow: #d7f2e8;
+  --ground: #28594947;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: max(458px, var(--hero-height));
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 43% 54% at var(--stage-x) var(--stage-y),
+      var(--haze),
+      transparent
+    ),
+    radial-gradient(ellipse 62% 96% at 92% 67%, var(--glow), transparent),
+    var(--wash);
+}
+[data-theme="dark"] main .hero {
+  --wash: #081310;
+  --haze: #1b5146;
+  --glow: #12322e;
+  --ground: #000a;
+}
+.hero > .wrap {
+  position: relative;
+  z-index: 1;
+  padding: clamp(52px, 8svh, 116px) 0;
+  pointer-events: none;
+}
+.hero .lead {
+  width: min(46%, 630px);
+  pointer-events: auto;
+}
+.hero .eyebrow {
+  font-size: clamp(12px, 1vw, 14px);
+  letter-spacing: 0.095em;
+}
+main .hero h1 {
+  margin: clamp(20px, 3.2svh, 40px) 0 clamp(20px, 3.3svh, 40px);
+  color: var(--text);
+  font-weight: 500;
+  font-size: clamp(74px, min(8.95vw, 15.2svh), 144px);
+  letter-spacing: -0.056em;
+  word-spacing: 0.035em;
+  line-height: 0.92;
+}
+main .hero h1 em {
+  color: var(--green);
+}
+main .hero .lead p {
+  margin: 0 0 clamp(26px, 4svh, 44px);
+  max-width: 21em;
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.45;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+main .hero a.hero-explore.btn {
+  border-radius: 100px;
+  padding: 0 25px;
+  min-height: 54px;
+  font-size: 17px;
+  gap: 20px;
+}
+main .hero .btn::after {
+  content: none;
+}
+.hero .main-view,
+.main-view .stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero .main-view {
+  container-type: size;
+  --size: min(53cqw, 86cqh, 965px);
+}
+.hero .main-view .stage {
+  cursor: default;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.hero .main-view .stage::before {
+  content: none;
+}
+.main-view .stage canvas {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 21%,
+    #0001 37%,
+    black min(49%, 50% + 20px)
+  );
+}
+.hero-focus,
+.hero-film {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  max-width: none;
+  left: var(--stage-x);
+  top: var(--stage-y);
+  transform: translate(-50%, -50%);
+}
+.hero-focus::before {
+  content: "";
+  position: absolute;
+  left: 9%;
+  width: 82%;
+  height: 12%;
+  top: 92%;
+  background: radial-gradient(ellipse closest-side, var(--ground), transparent);
+  filter: blur(8px);
+}
+.buildFallback {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  width: 113.38%;
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(ellipse, black 57%, transparent 74%);
+}
+.main-view[data-ready="true"] .buildFallback,
+.main-view[data-ready="false"] :is(canvas, video) {
+  opacity: 0;
+}
+.main-view .hero-film {
+  width: calc(var(--size) * 1.1338);
+  height: calc(var(--size) * 1.1338);
+  mask-image: radial-gradient(ellipse, black 55%, transparent 72%);
+}
+.hero-caption {
+  position: absolute;
+  bottom: clamp(12px, 3svh, 42px);
+  left: var(--stage-x);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(342px, 100% - 28px);
+}
+.hero-caption a {
+  display: inline-flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+  white-space: nowrap;
+}
+.hero-caption:not(:has(button)) a {
+  justify-content: center;
+}
+.hero-caption small {
+  color: var(--green);
+  font: 500 var(--type-label)/1 var(--mono);
+  letter-spacing: 0.055em;
+  padding-right: var(--space-2);
+}
+.hero-caption a:hover {
+  color: var(--green);
+}
+main .hero .hero-pause.btn {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--dim);
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--dim) 32%, transparent);
+}
+main .hero .hero-pause.btn:is(:hover, :focus-visible) {
+  color: var(--green);
+  background: var(--panel);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-explore svg {
+    transition: translate 0.24s ease;
+  }
+  .hero-explore:hover svg {
+    translate: 4px;
+  }
+}
+@media (max-width: 920px) {
+  main .hero {
+    --hero-height: calc(100svh - 67px);
+  }
+}
+@media (max-width: 800px) and (orientation: portrait),
+  (max-width: 479px),
+  (max-aspect-ratio: 9/10) {
+  main .hero {
+    --stage-x: 50%;
+    --stage-y: 65%;
+    --copy-height: clamp(286px, 39svh, 416px);
+    min-height: max(496px, var(--hero-height));
+    grid-template-rows: auto 1fr;
+    background:
+      radial-gradient(ellipse 87% 36% at 50% 66%, var(--haze), transparent),
+      linear-gradient(170deg, var(--wash) 36%, var(--glow) 76%, var(--wash));
+  }
+  .hero > .wrap {
+    padding: clamp(20px, 4svh, 52px) 0 12px;
+    margin-block: 0;
+    min-height: var(--copy-height);
+    display: grid;
+    align-items: center;
+  }
+  .hero .lead {
+    width: 100%;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    justify-content: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .hero .eyebrow svg {
+    width: 19px;
+    height: 19px;
+  }
+  main .hero h1 {
+    font-size: clamp(53px, min(15vw, 8.6svh), 96px);
+    line-height: 0.93;
+    margin: 14px 0;
+  }
+  main .hero .lead p {
+    max-width: 22em;
+    font-size: clamp(16px, 2.7vw, 20px);
+    margin: 0 auto 18px;
+    line-height: 1.38;
+    text-wrap: balance;
+  }
+  main .hero a.hero-explore.btn {
+    min-height: 44px;
+    font-size: 15px;
+    padding: 0 20px;
+    gap: 12px;
+  }
+  .hero .main-view {
+    --stage-y: calc(50% + var(--copy-height) / 2 - 31px);
+    --size: min(99cqw, 100cqh - var(--copy-height) - 58px);
+  }
+  .main-view .stage canvas {
+    mask-image: linear-gradient(
+      transparent calc(var(--copy-height) - 27px),
+      black calc(var(--copy-height) + 19px)
+    );
+  }
+  .hero-caption {
+    width: min(306px, 100% - 28px);
+    gap: 12px;
+    bottom: 12px;
+  }
+  .hero-caption a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .hero-caption small {
+    padding-right: 5px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .hero-caption {
+    gap: 8px;
+  }
+  .hero-caption a {
+    font-size: 13px;
+  }
+  .hero-caption small {
+    padding-right: 3px;
+  }
+}
+
+@media (max-height: 730px) and (max-width: 479px),
+  (max-height: 730px) and (orientation: portrait) {
+  main .hero {
+    --copy-height: clamp(220px, 36svh, 264px);
+  }
+  .hero > .wrap {
+    padding-block: 14px 4px;
+  }
+  .hero .eyebrow {
+    display: none;
+  }
+  main .hero h1 {
+    font-size: clamp(40px, 7.5svh, 54px);
+    margin: 0 0 10px;
+  }
+  main .hero .lead p {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .hero-caption {
+    bottom: 6px;
+  }
+}
+@media (min-width: 480px) and (orientation: landscape) and (max-height: 600px) {
+  main .hero {
+    min-height: max(252px, var(--hero-height));
+    --stage-y: 43%;
+  }
+  .hero > .wrap {
+    padding-block: 16px;
+  }
+  .hero .lead {
+    width: 44%;
+  }
+  .hero .eyebrow {
+    display: none;
+  }
+  main .hero h1 {
+    font-size: min(8.8vw, 14svh);
+    margin: 0 0 13px;
+  }
+  main .hero .lead p {
+    font-size: 15px;
+    margin: 0 0 16px;
+  }
+  main .hero a.hero-explore.btn {
+    min-height: 41px;
+    font-size: 15px;
+  }
+  .hero .main-view {
+    --size: min(52cqw, 79cqh);
+  }
+  .hero-caption {
+    width: 280px;
+    bottom: 2px;
+    gap: 8px;
+  }
+  .hero-caption a {
+    font-size: 13px;
+  }
+  .hero-caption small {
+    padding-right: 0;
+    font-size: 10px;
+  }
+}
+@media (min-width: 480px) and (max-width: 800px) and (orientation: landscape) {
+  main .hero h1 {
+    font-size: min(8.6vw, 14svh);
+  }
+  .hero .lead {
+    width: 42%;
+  }
+}
+@media (min-width: 480px) and (max-width: 600px) and (orientation: landscape) {
+  .hero > .wrap {
+    padding-block: 10px;
+  }
+  main .hero .lead p {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  main .hero a.hero-explore.btn {
+    padding-inline: 16px;
+    gap: 10px;
+  }
+  .hero-caption {
+    width: min(270px, 56%);
+  }
+}

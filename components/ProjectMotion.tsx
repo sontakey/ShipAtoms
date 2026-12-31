@@ -18,6 +18,7 @@ export function ProjectMotion({
       id="animation"
       className="project-motion"
       data-project-motion={film ? "film" : motion.scene.subject}
+      data-motion-set={film ? undefined : motion.scene.set}
     >
       <MotionPlayer
         key={project.slug}

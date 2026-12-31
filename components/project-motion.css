@@ -50,23 +50,17 @@ main .project-motion .motion-reference.btn:hover {
   text-underline-offset: 0.25em;
 }
 .motion-player {
-  display: grid;
+  position: relative;
   min-width: 0;
-  overflow: hidden;
-  background: var(--panel);
-  border: var(--hairline);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  isolation: isolate;
 }
 .motion-picture {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  color: white;
+  overflow: hidden;
+  border-radius: var(--radius-card);
   background: #071316;
-}
-.motion-player[data-ready] .motion-picture {
-  cursor: pointer;
 }
 .motion-picture :is(img, canvas, video) {
   display: block;
@@ -79,108 +73,43 @@ main .project-motion .motion-reference.btn:hover {
   padding: 0;
   object-fit: contain;
   border-radius: 0;
+  pointer-events: none;
 }
-.motion-controls {
+main .project-motion .motion-toggle.btn {
+  position: absolute;
+  inset: auto var(--space-2) var(--space-2) auto;
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  color: var(--text);
-  background: var(--panel);
-}
-.motion-player:not([data-ready]) .motion-controls {
-  visibility: hidden;
-}
-@media (scripting: none) {
-  .motion-player .motion-controls,
-  .motion-picture > video,
-  .motion-picture > canvas {
-    display: none;
-  }
-}
-main .motion-controls .btn {
+  place-items: center;
   width: 44px;
   min-height: 44px;
   padding: 0;
-  color: var(--text);
-  background: transparent;
+  background: radial-gradient(
+    circle closest-side,
+    #061614cf 73%,
+    transparent 77%
+  );
+  color: #fff;
   border: 0;
+  border-radius: 50%;
   box-shadow: none;
 }
-main .motion-controls .btn::after,
+main .project-motion .motion-toggle.btn::after,
 main .project-motion .motion-reference::after {
   content: none;
 }
-main .motion-controls .btn:is(:hover, :focus-visible) {
-  background: var(--mist);
-  color: var(--green);
+main .project-motion .motion-toggle.btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
 }
-.motion-controls input[type="range"] {
-  min-width: 0;
-  width: 100%;
-  height: 44px;
-  padding: 0;
-  margin: 0;
-  accent-color: var(--green);
-}
-@media (forced-colors: none) {
-  .motion-controls input[type="range"] {
-    appearance: none;
-    background: linear-gradient(
-        90deg,
-        var(--green) var(--played, 0%),
-        var(--rim) var(--played, 0%)
-      )
-      center / 100% 4px no-repeat;
-  }
-  .motion-controls input::-webkit-slider-thumb {
-    appearance: none;
-    width: 14px;
-    height: 14px;
-    background: var(--green);
-    border-radius: 50%;
-  }
-  .motion-controls input::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
-    background: var(--green);
-    border-radius: 50%;
-    border: 0;
+@media (hover: hover) and (pointer: fine) {
+  .motion-player:not(:hover):not(:focus-within) .motion-toggle {
+    opacity: 0;
   }
 }
-.motion-time {
-  font: 500 var(--type-label)/1.4 var(--mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--dim);
-  white-space: nowrap;
-}
-.motion-player:not([data-mode="inline"]) {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  width: 100%;
-  height: 100dvh;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right)
-    env(safe-area-inset-bottom) env(safe-area-inset-left);
-  border: none;
-  border-radius: 0;
-  background: #071316;
-  grid-template-rows: 1fr auto;
-  justify-items: center;
-  align-items: center;
-}
-.motion-player:not([data-mode="inline"]) .motion-picture {
-  width: min(
-    100%,
-    (100dvh - 52px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) *
-      16 / 9
-  );
-}
-.motion-player:not([data-mode="inline"]) .motion-controls {
-  width: 100%;
-  padding-inline: max(var(--space-2), (100% - var(--max-page)) / 2);
-  gap: var(--space-4);
+@media (prefers-reduced-motion: no-preference) {
+  .motion-toggle {
+    transition: opacity 140ms ease;
+  }
 }
 @container reading (max-width: 690px) {
   main .project-motion {
@@ -191,11 +120,5 @@ main .motion-controls .btn:is(:hover, :focus-visible) {
   main .project-motion h2.section-heading {
     margin-block: var(--space-2);
     font-size: var(--type-section);
-  }
-}
-@container reading (max-width: 360px) {
-  .motion-controls {
-    gap: var(--space-1);
-    padding-inline: var(--space-1);
   }
 }

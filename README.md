@@ -22,7 +22,7 @@ claude mcp add --transport http shipatoms https://shipatoms.com/api/mcp
 
 Use a current supported Node.js release, npm and the local lockfile. Run `npm ci`, `npm run build`, then `npm start -- -H 127.0.0.1 -p 3328`. For editing use `npm run dev`. The production build uses local data and assets. No vault, account, network fetch or API key is needed for rendering.
 
-The default theme is light. The navbar switch persists the choice under `shipatoms-theme-v2`. The head script sets it before first paint. The homepage loads Three.js on demand when each viewport approaches the screen. The hero and assembly stage use the same instanced TSL shader with WebGPU, WebGL2 or a static interactive Canvas 2D projection. Each GPU viewport draws its cloud in one call. Motion stops offscreen and in hidden documents. Reduced motion starts paused. The three topic emblems use CSS 3D transforms without additional graphics contexts.
+The default theme is light. The navbar switch persists the choice under `shipatoms-theme-v2`. The head script sets it before first paint. The opening animation loads four reviewed surfaces in a worker and moves 16,384 particles between them in WebGL2. Devices without WebGL2 use a silent, theme-matched loop. Reduced motion and data saver use the opening still. The separate assembly stage loads Three.js on demand with WebGPU, WebGL2 or a Canvas 2D fallback. Motion stops offscreen and in hidden documents. The three topic emblems use CSS 3D transforms without additional graphics contexts.
 
 The global search shortcut opens a dialog. It fetches the static page and tool index from `/api/search` only on first use. Use the arrow keys to select a result, Enter to open it and Escape to close.
 
@@ -38,9 +38,9 @@ The global search shortcut opens a dialog. It fetches the static page and tool i
 
 ## Project animations
 
-Add a project through the regular catalog workflow and run `npm run build`. Both project templates include an eight-second loop at `/projects/<slug>#animation`. The site chooses an illustration from the entry's subject and reviewed metadata. It keeps the official lead image and credits. A project with a reviewed film uses it while the repository and source revision match.
+Add a project through the regular catalog workflow and run `npm run build`. Both project templates include a silent eight-second loop at `/projects/<slug>#animation`. The entry's summary, capabilities and source evidence determine the set and the sequence of two to four animated shots. A reviewed film takes priority while its repository and source revision match. Both formats play automatically in view, respect reduced motion and data saver, and keep the official lead image and credits.
 
-Run `npm run motion:gallery` to browse the full library offline in `verification/motion/watch.html`. Use `npm run motion:report` for coverage, stale film pins and the leaders in the current trend snapshot. With Playwright Chromium installed, `npm run motion:check` checks movement and loop closure across the catalog. See the [motion studio guide](scripts/motion/README.md) for browser tests, MP4 exports, the RuView and Blender scenes, and local CAD studies.
+Run `npm run motion:gallery` to browse the full library offline in `verification/motion/watch.html`. Use `npm run motion:report` for coverage, stale film pins and the leaders in the current trend snapshot. With Playwright Chromium installed, `npm run motion:check` checks the artwork for duplicates, movement and loop closure across the catalog. See the [motion studio guide](scripts/motion/README.md) for the homepage choreography, Vork sets, browser tests, MP4 exports, the RuView and Blender scenes, and local CAD studies.
 
 ## Verification
 

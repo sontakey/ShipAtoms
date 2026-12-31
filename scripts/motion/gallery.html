@@ -39,7 +39,6 @@
         border-radius: var(--radius, 12px);
         width: 100%;
         background: #071316;
-        cursor: pointer;
       }
       #media > * {
         position: absolute;
@@ -79,8 +78,7 @@
         background: var(--background, white);
       }
       button:focus-visible,
-      select:focus-visible,
-      input:focus-visible {
+      select:focus-visible {
         outline: 2px solid var(--ring, #14885e);
         outline-offset: 2px;
       }
@@ -95,6 +93,7 @@
       }
       #bar {
         display: flex;
+        justify-content: center;
         gap: 8px;
         align-items: center;
         margin: 6px 0 8px;
@@ -112,19 +111,6 @@
         fill: currentColor;
         height: 21px;
         width: 21px;
-      }
-      input {
-        flex: 1;
-        min-width: 0;
-        accent-color: var(--success, #0c8960);
-        cursor: pointer;
-      }
-      output {
-        font:
-          500 12px Plex,
-          monospace;
-        margin: 0 6px;
-        white-space: nowrap;
       }
       #caption {
         display: flex;
@@ -168,10 +154,6 @@
         #bar button {
           width: 29px;
         }
-        output {
-          font-size: 11px;
-          margin: 0 3px;
-        }
         h2 {
           font-size: 18px;
         }
@@ -214,32 +196,6 @@
         color: inherit;
         opacity: 0.82;
       }
-      #track {
-        appearance: none;
-        cursor: pointer;
-        height: 32px;
-        margin: 0;
-        background: linear-gradient(
-            90deg,
-            var(--success, #11835c) var(--played, 0%),
-            var(--muted-foreground, #91a49e) var(--played, 0%)
-          )
-          center/100% 4px no-repeat;
-      }
-      #track::-webkit-slider-thumb {
-        appearance: none;
-        width: 14px;
-        height: 14px;
-        background: var(--success, #11835c);
-        border-radius: 50%;
-      }
-      #track::-moz-range-thumb {
-        width: 14px;
-        height: 14px;
-        border: none;
-        background: var(--success, #11835c);
-        border-radius: 50%;
-      }
     </style>
   </head>
   <body>
@@ -257,7 +213,7 @@
           playsinline
           muted
           loop
-          preload="metadata"
+          preload="none"
           aria-describedby="desc"
         ></video>
         <canvas
@@ -273,18 +229,6 @@
         <button type="button" id="play" aria-label="Play">
           <svg viewBox="0 0 24 24"><path id="symbol" d="M6 4v16l14-8z" /></svg>
         </button>
-        <input
-          id="track"
-          type="range"
-          min="0"
-          max="8"
-          step="0.1"
-          value="0"
-          aria-label="Playback position"
-        />
-        <output for="track" aria-hidden="true"
-          ><span id="time">0:00</span> / 0:08</output
-        >
         <button
           type="button"
           id="prev"
@@ -330,10 +274,9 @@
     <script type="module">
       import { playhead } from "PLAYBACK_MODULE";
       const get = (id) => document.getElementById(id);
-      const { library, start } = JSON.parse(get("catalog").textContent);
+      const { library, start, plates } = JSON.parse(get("catalog").textContent);
       const video = get("video"),
         canvas = get("art"),
-        slider = get("track"),
         menu = get("more");
       let index, player;
 
@@ -363,24 +306,12 @@
         canvas.hidden = !item.scene;
         const picture = item.scene ? canvas : video;
         picture.setAttribute("aria-label", item.repo + " · " + item.title);
-        if (!item.scene) {
-          video.poster = item.poster;
-          video.src = item.webm;
-          video.load();
-        }
+        if (!item.scene) video.poster = item.poster;
         change(false);
-        slider.value = 0;
-        slider.style.setProperty("--played", "0%");
-        slider.setAttribute("aria-valuetext", "0 of 8 seconds");
-        get("time").textContent = "0:00";
-        player = playhead(
-          picture,
-          item.scene ?? item,
-          slider,
-          get("time"),
-          change,
-          showError,
-        );
+        const media = item.scene
+          ? { ...item.scene, backdrop: plates[item.scene.backdrop] }
+          : { mp4: "", webm: item.webm, poster: item.poster };
+        player = playhead(picture, media, change, showError);
       }
 
       function showError() {
@@ -388,7 +319,6 @@
         get("desc").textContent =
           "This browser could not play the WebM file. Try a browser with VP9 support.";
       }
-      video.onerror = showError;
       menu.add(new Option("More projects (" + (library.length - 2) + ")", ""));
       menu.options[0].disabled = true;
       for (let i = 2; i < library.length; i++) {
@@ -400,8 +330,7 @@
       get("next").onclick = () => choose(index + 1);
       get("prev").onclick = () => choose(index - 1);
       menu.onchange = () => choose(Number(menu.value));
-      get("play").onclick = get("media").onclick = () => player?.toggle();
-      slider.oninput = () => player?.seek(slider.valueAsNumber);
+      get("play").onclick = () => player?.toggle();
       choose(library.findIndex((p) => p.slug === start));
     </script>
   </body>

@@ -1,5 +1,6 @@
 import { gunzipSync } from "node:zlib";
-import { devices } from "../lib/construction";
+import { beat, devices, opening, period, pieces, shot } from "../lib/construction";
+import { surface } from "../lib/heroSurface";
 import { hardwareModel, showPhotoCaption } from "../lib/hardwareModels";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -230,4 +231,37 @@ test("hero surfaces have complete triangles and registered finishes", () => {
     }
     assert.ok(materials.size >= 3, model.slug);
   }
+});
+
+test("hero surfaces share one particle count and hand off on the same orbit", () => {
+  for (const [i, [slug]] of devices.entries()) {
+    const { cloud, vertices } = surface(
+      readFileSync("public/models/bricks/" + slug + ".bin"),
+      i,
+    );
+    assert.equal(cloud.length, 4 * pieces);
+    assert.ok(cloud.every(Number.isFinite) && vertices.every(Number.isFinite));
+    const at = (i + 1) * beat - opening;
+    const left = shot(at - 0.00001);
+    const right = shot(at + 0.00001);
+    assert.equal(left.index, i);
+    assert.equal(right.index, (i + 1) % devices.length);
+    assert.equal(left.orbit, right.orbit);
+    assert.ok(Math.abs(left.turn - right.turn) < 0.00003);
+    assert.ok(Math.min(left.scatter, right.scatter) > 0.999);
+    assert.equal(shot(at - beat / 2).phase, "hold");
+  }
+  assert.ok(Math.abs(shot(0).scatter - shot(period).scatter) < 1e-10);
+  assert.equal(shot(0).index, shot(period).index);
+});
+
+test("home films and the visual review belong to the current renderer", () => {
+  const swapped = structuredClone(registry);
+  const hero = swapped.find((m) => m.slug === "construction")!;
+  hero.files!["night.mp4"] = "0".repeat(64);
+  hero.comparisons!["docs/model-verification/bits-to-atoms-page.webp"] =
+    "0".repeat(64);
+  const errors = verify(swapped).join("\n");
+  assert.match(errors, /changed homepage render/);
+  assert.match(errors, /changed comparison sheet/);
 });

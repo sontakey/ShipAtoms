@@ -1,6 +1,6 @@
 // Offline renderer for the exact same canvas code used on a project page.
 // Run from the repo root. No server, fetches, wall clock or browser recording.
-import { stripTypeScriptTypes } from "node:module";
+import { localModule, localSets } from "./modules.mjs";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tsImport } from "tsx/esm/api";
@@ -33,7 +33,8 @@ const url = (mime, data) =>
   "data:" + mime + ";base64," + Buffer.from(data).toString("base64");
 const font = (name) =>
   url("font/woff2", readFileSync("public/fonts/" + name + ".woff2"));
-const js = stripTypeScriptTypes(readFileSync("lib/motionArt.ts", "utf8"));
+const js = localModule("motionArt");
+const scenes = catalog.flatMap(([, m]) => (m.scene ? [m.scene] : []));
 const browser = await chromium.launch({
   args: ["--disable-background-networking"],
 });
@@ -46,8 +47,17 @@ try {
     @font-face{font-family:Plex;src:url(${font("field-mono")});font-weight:500}
   </style><canvas width="${width}" height="${(width * 9) / 16}"></canvas>`);
   const { subjects, duration } = await page.evaluate(
-    async (src) => {
+    async ([src, plates]) => {
       const art = await import(src);
+      const sets = {};
+      await Promise.all(
+        Object.entries(plates).map(async ([name, file]) => {
+          const image = new Image();
+          image.src = file;
+          await image.decode();
+          sets[name] = image;
+        }),
+      );
       const canvas = document.querySelector("canvas");
       const ctx = canvas.getContext("2d", {
         willReadFrequently: canvas.width === 384,
@@ -58,17 +68,27 @@ try {
         document.fonts.load("500 22px Plex"),
       ]);
       window.frame = (scene, time, labels) => {
-        art.drawFrame(ctx, scene, time, labels ? fonts : undefined);
+        art.drawFrame(
+          ctx,
+          scene,
+          time,
+          labels ? fonts : undefined,
+          sets[scene.backdrop],
+        );
         return canvas.toDataURL("image/png").split(",")[1];
       };
+      const signatures = new Map();
       window.checkScene = (scene) => {
         const pixels = (time) => {
-          art.drawFrame(ctx, scene, time);
+          art.drawFrame(ctx, scene, time, undefined, sets[scene.backdrop]);
           return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
         };
         // Check the artwork itself. Labels are deliberately off for this pass.
         const first = pixels(0);
-        const middle = pixels(2.37);
+        const shots = scene.cues.map((_, i) =>
+          pixels((art.duration * (i + 0.23)) / scene.cues.length),
+        );
+        const middle = shots.at(-1);
         const loop = pixels(art.duration);
         let changed = 0,
           bright = 0;
@@ -80,10 +100,29 @@ try {
         }
         if (changed < 15 || bright < 100)
           throw new Error("Blank or frozen scene for " + scene.name);
+        const signature = shots
+          .map((pix) => {
+            let n = 0;
+            for (let i = 0; i < pix.length; i += 4)
+              n = Math.imul(
+                n ^ ((pix[i] << 16) | (pix[i + 1] << 8) | pix[i + 2]),
+                16777619,
+              );
+            return n >>> 0;
+          })
+          .join("/");
+        if (signatures.has(signature))
+          throw Error(
+            "Identical artwork: " +
+              scene.name +
+              " and " +
+              signatures.get(signature),
+          );
+        signatures.set(signature, scene.name);
       };
       return { subjects: art.subjects, duration: art.duration };
     },
-    url("text/javascript", js),
+    [js, localSets(scenes)],
   );
   async function render(scene, time) {
     const encoded = await page.evaluate(
@@ -93,12 +132,9 @@ try {
     return Buffer.from(encoded, "base64");
   }
   if (command === "check") {
-    const scenes = catalog.flatMap(([, motion]) =>
-      motion.scene ? [motion.scene] : [],
-    );
     await page.evaluate((all) => all.forEach(window.checkScene), scenes);
     console.log(
-      "Verified artwork, movement and loop closure for",
+      "Verified distinct artwork, movement and loop closure for",
       scenes.length,
       "project illustrations",
     );
@@ -109,19 +145,51 @@ try {
         await render(item.scene, i / 30),
       );
     }
+  } else if (command === "review" && slug) {
+    if (!item?.scene) throw Error("Unknown illustration: " + slug);
+    for (const [i, cue] of item.scene.cues.entries()) {
+      const time = ((i + 0.18) * duration) / item.scene.cues.length;
+      await sharp(await render(item.scene, time))
+        .resize(960)
+        .jpeg({ quality: 95 })
+        .toFile(join(output, slug + "-" + i + "-" + cue.kind + ".jpg"));
+    }
   } else {
     for (const subject of subjects) {
       const example = catalog.find(
         ([, motion]) => motion.scene?.subject === subject,
       );
-      const scene = example?.[1].scene ?? {
-        subject,
-        name: "ShipAtoms",
-        label: subject,
-        seed: 1,
-      };
+      const scene = example?.[1].scene;
+      if (!scene) throw Error("No sample for " + subject);
       if (command === "posters") {
-        const art = { subject, name: "ShipAtoms", label: "", seed: 0x6789abcd };
+        // Neutral representatives, independent of catalog order or a real project.
+        const stage =
+          {
+            wake: "acoustic",
+            voice: "acoustic",
+            spectrum: "acoustic",
+            light: "acoustic",
+            radio: "valley",
+            mesh: "valley",
+            orbit: "sky",
+            stream: "atrium",
+            pixels: "atrium",
+            sensors: "lab",
+            joints: "lab",
+            scope: "lab",
+          }[subject] ?? "bench";
+        const art = {
+          subject,
+          set: stage,
+          backdrop: "/motion/sets/" + stage + ".webp",
+          name: "ShipAtoms",
+          label: "",
+          rhythm: [2, 3, 5, 8, 13, 8, 5, 3],
+          cues: [
+            { kind: subject === "sensors" ? "pulse" : subject, label: "" },
+          ],
+          seed: 0x6789abcd,
+        };
         await sharp(await render(art, 0))
           .webp({ quality: 85 })
           .toFile(join(output, subject + ".webp"));

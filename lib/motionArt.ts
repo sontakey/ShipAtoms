@@ -1,3 +1,31 @@
+import {
+  type Context,
+  type Point,
+  tau,
+  mint,
+  ice,
+  ember,
+  bone,
+  wrap,
+  bell,
+  fade,
+  stroke,
+  dot,
+  glow,
+  spark,
+  curve,
+  ring,
+  gradient,
+} from "./motionPaint";
+import {
+  effect,
+  projection,
+  relay,
+  observatory,
+  lettering,
+} from "./motionEffects";
+const { sin, cos, PI, pow } = Math;
+
 // A single, time-addressable frame function for the player, posters and exports.
 // Everything lives in a 960 × 540 drawing plane. No hardware models or recorded data.
 export const subjects = [
@@ -15,98 +43,74 @@ export const subjects = [
   "bits",
   "wake",
   "mesh",
+  "sensors",
+  "dial",
+  "light",
 ] as const;
+export const sets = [
+  "acoustic",
+  "atrium",
+  "bench",
+  "home",
+  "sky",
+  "lab",
+  "valley",
+] as const;
+export type SetName = (typeof sets)[number];
 export type Subject = (typeof subjects)[number];
+export type Cue = {
+  kind:
+    | Subject
+    | "digital"
+    | "file"
+    | "travel"
+    | "sketch"
+    | "probe"
+    | "grid"
+    | "lamp"
+    | "weather"
+    | "locate"
+    | "route"
+    | "press"
+    | "text"
+    | "local"
+    | "server"
+    | "cloud"
+    | "choice"
+    | "hybrid"
+    | "pulse"
+    | "heat"
+    | "pressure"
+    | "tilt"
+    | "moisture"
+    | "air"
+    | "detents"
+    | "stops"
+    | "pass"
+    | "ground"
+    | "reroute"
+    | "sun"
+    | "charge"
+    | "link"
+    | "gait"
+    | "honeycomb"
+    | "pads"
+    | "focus"
+    | "clock"
+    | "scan";
+  label: string;
+};
 export type Illustration = {
+  set: SetName;
+  cues: Cue[];
+  rhythm: number[];
+  backdrop: string;
   subject: Subject;
   name: string;
   label: string;
   seed: number;
 };
 export const duration = 8;
-
-type Context = CanvasRenderingContext2D;
-type Point = [number, number];
-type Paint = string | CanvasGradient;
-const { sin, cos, PI, exp, pow } = Math;
-const tau = PI * 2;
-const mint = "#95ffca",
-  ice = "#7ce1ff",
-  ember = "#ffab70",
-  bone = "#edfdf5";
-const wrap = (n: number) => n - Math.floor(n);
-const bell = (x: number) => exp(-x * x);
-const fade = (n: number) => Math.min(1, Math.max(0, n));
-
-function stroke(
-  c: Context,
-  points: Point[],
-  color: Paint,
-  width = 1,
-  alpha = 1,
-  fill?: Paint,
-) {
-  c.beginPath();
-  for (const [x, y] of points) c.lineTo(x, y);
-  c.globalAlpha = alpha;
-  if (fill) {
-    c.fillStyle = fill;
-    c.fill();
-  }
-  c.strokeStyle = color;
-  c.lineWidth = width;
-  c.stroke();
-}
-
-function dot(c: Context, [x, y]: Point, r: number, color: Paint, alpha = 1) {
-  c.beginPath();
-  c.arc(x, y, r, 0, tau);
-  c.fillStyle = color;
-  c.globalAlpha = alpha;
-  c.fill();
-}
-
-function glow(c: Context, p: Point, radius: number, color: string, alpha = 1) {
-  const [x, y] = p;
-  const light = c.createRadialGradient(x, y, 0, x, y, radius);
-  light.addColorStop(0, color);
-  light.addColorStop(0.32, color + "52");
-  light.addColorStop(1, color + "00");
-  dot(c, p, radius, light, alpha);
-}
-
-function spark(c: Context, p: Point, color: string, size = 5) {
-  glow(c, p, size * 7, color, 0.47);
-  dot(c, p, size, color);
-  dot(c, p, size * 0.48, bone);
-}
-
-function curve(count: number, at: (u: number) => Point): Point[] {
-  return Array.from({ length: count + 1 }, (_, i) => at(i / count));
-}
-
-function ring(
-  c: Context,
-  [x, y]: Point,
-  r: number,
-  aspect: number,
-  color: Paint,
-  width = 1,
-  alpha = 1,
-) {
-  c.beginPath();
-  c.ellipse(x, y, r, r * aspect, 0, 0, tau);
-  c.strokeStyle = color;
-  c.globalAlpha = alpha;
-  c.lineWidth = width;
-  c.stroke();
-}
-
-function gradient(c: Context, from: Point, to: Point, colors: string[]) {
-  const g = c.createLinearGradient(...from, ...to);
-  colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
-  return g;
-}
 
 function background(c: Context, tint: string) {
   c.fillStyle = "#071316";
@@ -124,7 +128,7 @@ function background(c: Context, tint: string) {
     }
 }
 
-function voice(c: Context, a: number, v: number) {
+function voice(c: Context, a: number, v: number, rhythm: number[]) {
   // Offset slices in depth, with a travelling envelope like a waterfall plot.
   const ink = gradient(
     c,
@@ -137,8 +141,13 @@ function voice(c: Context, a: number, v: number) {
     const phase = u - z * 0.065;
     const carrier =
       sin(tau * rate * phase - 2 * a) + 0.35 * cos(13 * PI * phase + a + v * 5);
+    const beat = phase * rhythm.length;
+    const measure = (i: number) => rhythm[(i + rhythm.length) % rhythm.length];
+    const amplitude =
+      measure(Math.floor(beat)) * (1 - wrap(beat)) +
+      measure(Math.floor(beat) + 1) * wrap(beat);
     const swell =
-      104 * bell((phase - 0.4 - 0.13 * cos(a)) * 4.7) +
+      (64 + 6 * amplitude) * bell((phase - 0.4 - 0.13 * cos(a)) * 4.7) +
       62 * bell((phase - 0.69 - 0.09 * sin(2 * a)) * 6.2);
     return [
       70 + u * 764 + 56 * z,
@@ -152,14 +161,6 @@ function voice(c: Context, a: number, v: number) {
     const z = row / 40;
     const pts = curve(145, (u) => at(u, z));
     const edge = row % 8 === 0;
-    stroke(
-      c,
-      [...pts, [pts[145][0], 459], [pts[0][0], 459]],
-      "transparent",
-      1,
-      0.075,
-      "#071519",
-    );
     stroke(c, pts, ink, edge ? 2.4 : 1.25, edge ? 0.98 : 0.68);
     if (edge) {
       for (let i = 0; i < 16; i++)
@@ -404,8 +405,14 @@ function scope(c: Context, a: number, v: number) {
 }
 
 // Stack projected profiles from the back to the front of the build plane.
-function contours(c: Context, a: number, v: number, layers: boolean) {
-  const phase = wrap(0.62 + a / tau);
+function contours(
+  c: Context,
+  a: number,
+  v: number,
+  layers: boolean,
+  mode: string,
+) {
+  const phase = wrap(a / tau);
   const count = 42,
     sides = 3 + Math.floor(v * 5);
   const progress = Math.min(1, phase / 0.86);
@@ -414,11 +421,17 @@ function contours(c: Context, a: number, v: number, layers: boolean) {
     const angle = u * tau;
     const twist = layers ? 1.2 * h : (1.7 + 1.68 * sin(a)) * h + 0.25 * cos(a);
     const radius =
-      (172 + 35 * cos(5.75 * h + v * 2)) *
-      (1 + 0.2 * cos(sides * (angle - twist)));
+      mode === "Enclosure profile"
+        ? 155 / Math.pow(cos(angle) ** 6 + sin(angle) ** 6, 1 / 6)
+        : (172 + 35 * cos(5.75 * h + v * 2)) *
+          (1 + 0.2 * cos(sides * (angle - twist)));
+    const bend =
+      mode === "Non-planar layers"
+        ? 38 * sin(angle * 3) * (0.58 + h * 0.42)
+        : 0;
     return [
       480 + radius * cos(angle),
-      366 - 196 * h + 0.303 * radius * sin(angle),
+      366 - 196 * h + 0.303 * radius * sin(angle) + bend,
     ];
   };
   const metal = gradient(
@@ -441,7 +454,14 @@ function contours(c: Context, a: number, v: number, layers: boolean) {
     const path = curve(108, (u) => project(u, h));
     if (layers) stroke(c, path, ice, 1.2, 0.14);
     if (i > completed) continue;
-    stroke(c, path, metal, i === count ? 3 : 1.95, alpha, skin);
+    stroke(
+      c,
+      path,
+      mode === "Material change" && Math.floor(i / 7) % 2 ? ember : metal,
+      i === count ? 3 : 1.95,
+      alpha,
+      skin,
+    );
   }
   if (layers) {
     const h = Math.ceil(completed) / count;
@@ -524,7 +544,7 @@ function along(points: Point[], u: number): Point {
   return points.at(-1)!;
 }
 
-function traces(c: Context, a: number, v: number) {
+function traces(c: Context, a: number, v: number, pads: boolean) {
   for (let row = 0; row < 11; row++) {
     const y = 148 + row * 28;
     const x = 91 + ((row * 3) % 5) * 32;
@@ -540,8 +560,9 @@ function traces(c: Context, a: number, v: number) {
       [end, y],
     ];
     const color = (row + Math.floor(4 * v)) % 4 === 0 ? ember : mint;
+    if (pads) path.splice(1, 4);
     stroke(c, path, "#092025", 17);
-    stroke(c, path, color, 10, 0.36);
+    stroke(c, path, color, pads ? 1 : 10, 0.36);
     stroke(c, path, color, 2.3, 0.85);
     for (const p of [path[0], path.at(-1)!]) {
       dot(c, p, 13, "#051614");
@@ -595,108 +616,6 @@ function radio(c: Context, a: number, v: number) {
     dot(c, p, 2.5, bone);
   }
   spark(c, origin, mint, 11);
-}
-
-// Two six-hop routes across the same network. A pulse spends an equal
-// interval on each hop so that it visits each relay in sequence.
-function mesh(c: Context, a: number, v: number) {
-  const t = 2 * wrap(a / tau + 0.28);
-  const paths = [
-    [1, 0, 0, 1, 1, 2, 1],
-    [1, 2, 2, 1, 0, 0, 1],
-  ];
-  const rows = paths[Math.floor(t)];
-  const hop = wrap(t) * 6;
-  const opacity = fade(3 * Math.min(hop, 6 - hop));
-  const node = (col: number, row: number): Point => [
-    97 + 127 * col + 21 * (row - 1) + 10 * sin(col * 3 + row + v * tau),
-    158 + 119 * row - 16 * (col % 2) + 19 * cos(col * 1.4 + v * tau + row),
-  ];
-  const route = rows.map((row, col) => node(col, row));
-  for (let col = 0; col < 7; col++) {
-    for (let row = 0; row < 3; row++) {
-      const p = node(col, row);
-      if (row < 2) stroke(c, [p, node(col, row + 1)], mint, 1.3, 0.32);
-      if (col < 6) {
-        stroke(c, [p, node(col + 1, row)], ice, 1.6, 0.36);
-        for (const path of paths)
-          if (path[col] === row && path[col + 1] !== row)
-            stroke(c, [p, node(col + 1, path[col + 1])], ice, 1.3, 0.28);
-      }
-    }
-  }
-  stroke(c, route, ember, 10, 0.09 * opacity);
-  stroke(c, route, ember, 2.8, 0.88 * opacity);
-  const index = Math.floor(hop);
-  const tip = along(route.slice(index, index + 2), wrap(hop));
-  stroke(c, [...route.slice(0, index + 1), tip], mint, 5, opacity);
-  for (let col = 0; col < 7; col++) {
-    for (let row = 0; row < 3; row++) {
-      const p = node(col, row),
-        on = rows[col] === row;
-      const color = on && col > hop ? ember : mint;
-      const power = on ? opacity : 0;
-      const age = hop - col;
-      if (age >= 0 && age < 1 && on)
-        ring(c, p, 15 + 54 * age, 0.74, ice, 3, (1 - age) * opacity);
-      if (power) glow(c, p, 49, color, 0.46 * power);
-      ring(c, p, 20, 0.74, mint, 1.75, 0.39);
-      if (power) ring(c, p, 20, 0.74, color, 1.75, 0.86 * power);
-      dot(c, p, 11, "#062023");
-      dot(c, p, 8.5, mint, 0.55);
-      dot(c, p, 8.5, color, power);
-      dot(c, p, 3.8, bone, 0.68 + 0.32 * power);
-    }
-  }
-  glow(c, tip, 58, ember, 0.98 * opacity);
-  dot(c, tip, 11, ember, opacity);
-  dot(c, tip, 5.5, bone, opacity);
-}
-
-function orbit(c: Context, a: number) {
-  const origin: Point = [480, 363];
-  const dome = (bearing: number, altitude: number): Point => [
-    480 + cos(altitude) * 354 * cos(bearing),
-    363 + cos(altitude) * 88 * sin(bearing) - 257 * sin(altitude),
-  ];
-  for (let i = 0; i < 6; i++) {
-    stroke(
-      c,
-      curve(96, (t) => dome(t * tau, (i * PI) / 12)),
-      mint,
-      i ? 1.2 : 2,
-      i ? 0.32 : 0.95,
-    );
-  }
-  for (let i = 0; i < 24; i++)
-    stroke(
-      c,
-      curve(40, (t) => dome((i * tau) / 24, (t * PI) / 2)),
-      mint,
-      1.2,
-      0.24,
-    );
-  for (let i = 0; i < 3; i++) {
-    const pass = (t: number): Point =>
-      dome(i * 1.08 + PI * t, (0.61 + 0.33 * i) * sin(t * PI));
-    const u = wrap(0.47 + a / tau + i / 3);
-    const color = i === 0 ? ember : ice;
-    stroke(c, curve(96, pass), color, 2.5, 0.65);
-    const p = pass(u);
-    const opacity = fade(9 * Math.min(u, 1 - u));
-    stroke(
-      c,
-      curve(22, (t) => pass(Math.max(0, u - t * 0.18))),
-      color,
-      5,
-      opacity,
-    );
-    stroke(c, [p, origin], color, 1.7, 0.59 * opacity);
-    glow(c, p, 54, color, 0.52 * opacity);
-    dot(c, p, i === 0 ? 9 : 6, color, opacity);
-    dot(c, p, 3, bone, opacity);
-  }
-  spark(c, origin, mint, 7);
 }
 
 function joints(c: Context, a: number, v: number) {
@@ -754,8 +673,8 @@ function joints(c: Context, a: number, v: number) {
   }
 }
 
-function bits(c: Context, a: number, scene: Illustration) {
-  const bytes = new TextEncoder().encode(scene.name);
+function bits(c: Context, a: number, text: string) {
+  const bytes = new TextEncoder().encode(text);
   const count = Math.min(bytes.length, 20);
   const step = Math.min(76, 809 / count);
   const offset = Math.floor(wrap(a / tau) * bytes.length);
@@ -782,73 +701,146 @@ function bits(c: Context, a: number, scene: Illustration) {
   }
 }
 
-// The frame depends only on the scene and position. Seeking, looping and
-// exporting use the same clock. Text can be omitted for a shared still.
+// The browser, offline review and MP4 exporter all address this same loop by
+// time. A cue dissolves into the projector before the next one rises from it.
 export function drawFrame(
   c: Context,
   scene: Illustration,
   seconds: number,
   fonts?: { sans: string; mono: string },
+  plate?: HTMLImageElement,
 ) {
   c.save();
   c.scale(c.canvas.width / 960, c.canvas.height / 540);
   c.lineCap = "round";
   c.lineJoin = "round";
-  const a = wrap(seconds / duration) * tau,
-    v = scene.seed / 4294967296;
-  background(c, v < 0.5 ? "#0cd9bb" : "#47b2cc");
-  switch (scene.subject) {
-    case "voice":
-      voice(c, a, v);
-      break;
-    case "wake":
-      wake(c, a, v);
-      break;
-    case "mesh":
-      mesh(c, a, v);
-      break;
-    case "stream":
-      stream(c, a, v);
-      break;
-    case "spectrum":
-      spectrum(c, a, v);
-      break;
-    case "scope":
-      scope(c, a, v);
-      break;
-    case "profile":
-    case "layers":
-      contours(c, a, v, scene.subject === "layers");
-      break;
-    case "pixels":
-      pixels(c, a, v);
-      break;
-    case "traces":
-      traces(c, a, v);
-      break;
-    case "radio":
-      radio(c, a, v);
-      break;
-    case "orbit":
-      orbit(c, a);
-      break;
-    case "joints":
-      joints(c, a, v);
-      break;
-    case "bits":
-      bits(c, a, scene);
-      break;
+  const t = wrap(seconds / duration);
+  const place = wrap(t + 0.263 / scene.cues.length) * scene.cues.length;
+  const index = Math.floor(place);
+  const cue = scene.cues[index];
+  const progress = wrap(place);
+  const x =
+    scene.cues.length === 1 ? 1 : fade(Math.min(progress, 1 - progress) * 7.2);
+  const amount = x * x * (3 - 2 * x);
+  const a = progress * tau;
+  const v = scene.seed / 4294967296;
+  const { set } = scene,
+    outdoor = set === "valley" || set === "sky";
+
+  c.save();
+  const zoom = 1.006 + 0.012 * (1 - cos(t * tau));
+  c.translate(480 + 1.6 * sin(t * tau), 270);
+  c.scale(zoom, zoom);
+  c.translate(-480, -270);
+  const loaded = plate?.complete && plate.naturalWidth > 0;
+  if (loaded) c.drawImage(plate, 0, 0, 960, 540);
+  else background(c, v < 0.5 ? "#0cd9bb" : "#47b2cc");
+  if (!outdoor) projection(c, scene, t, amount);
+  if (set === "home" && cue.kind === "lamp") {
+    const strength = amount * (0.56 - 0.44 * cos(a));
+    glow(c, [344, 149], 152, ember, 0.75 * strength);
+    glow(c, [344, 149], 59, "#ffedb7", strength);
+    glow(c, [370, 316], 196, ember, 0.49 * strength);
   }
+  c.save();
+  if (set === "sky") observatory(c, cue.kind, progress, v, t);
+  else if (set === "valley" && cue.kind !== "tilt")
+    relay(c, cue.kind, progress, v, scene.rhythm);
+  else {
+    const scale = set === "home" ? 0.598 : set === "bench" ? 0.68 : 0.745;
+    const focusY = set === "home" ? 283 : set === "bench" ? 264 : 239;
+    c.translate(480, focusY + 54 * (1 - amount) + 3 * sin(t * tau * 2));
+    c.scale(scale * (0.83 + 0.17 * amount), scale * (0.49 + 0.51 * amount));
+    c.translate(-480, -270);
+    glow(c, [480, 263], 402, "#031316", 0.64);
+    switch (cue.kind) {
+      case "voice":
+        voice(c, a, v, scene.rhythm);
+        break;
+      case "wake":
+        wake(c, a, v);
+        break;
+      case "stream":
+        stream(c, a, v);
+        break;
+      case "spectrum":
+        spectrum(c, a, v);
+        break;
+      case "scope":
+        scope(c, a, v);
+        break;
+      case "profile":
+      case "layers":
+        contours(c, a, v, cue.kind === "layers", cue.label);
+        break;
+      case "pixels":
+        pixels(c, a, v);
+        break;
+      case "pads":
+      case "traces":
+        traces(c, a, v, cue.kind === "pads");
+        break;
+      case "link":
+      case "radio":
+        radio(c, a, v);
+        break;
+      case "joints":
+        joints(c, a, v);
+        break;
+      case "bits":
+      case "file":
+        bits(c, a, cue.kind === "file" ? cue.label : scene.name);
+        break;
+      case "text":
+        lettering(c, scene, a, fonts?.sans);
+        break;
+      default:
+        effect(c, cue.kind, a, v, scene);
+    }
+  }
+  c.restore();
+  if (amount < 1) {
+    c.globalAlpha = 1 - amount;
+    if (loaded) c.drawImage(plate, 0, 0, 960, 540);
+    else {
+      c.fillStyle = "#071316";
+      c.fillRect(0, 0, 960, 540);
+    }
+    if (!outdoor) {
+      glow(c, [480, 343], 196, mint, 0.29 * (1 - amount));
+      ring(
+        c,
+        [480, 343],
+        118 + amount * 48,
+        0.373,
+        mint,
+        2,
+        (1 - amount) * 0.92,
+      );
+    }
+  }
+  c.restore();
   if (fonts) {
     c.globalAlpha = 1;
+    c.fillStyle = gradient(
+      c,
+      [0, 0],
+      [0, 144],
+      ["#040d12ed", "#06121677", "#07131600"],
+    );
+    c.fillRect(0, 0, 960, 145);
+    c.fillStyle = gradient(c, [0, 427], [0, 540], ["#06121600", "#040e14e8"]);
+    c.fillRect(0, 427, 960, 114);
     c.textBaseline = "middle";
-    const size = scene.name.length > 32 ? 26 : scene.name.length > 22 ? 31 : 36;
+    const size = scene.name.length > 32 ? 27 : scene.name.length > 22 ? 31 : 38;
     c.font = "600 " + size + "px " + fonts.sans;
     c.fillStyle = bone;
-    c.fillText(scene.name, 44, 54, 866);
-    c.font = "500 22px " + fonts.mono;
-    c.fillStyle = "#c2ded3";
-    c.fillText(scene.label.toUpperCase(), 46, 491, 759);
+    c.fillText(scene.name, 38, 49, 868);
+    const title = cue.label;
+    c.globalAlpha = 0.28 + 0.72 * amount;
+    c.font = "500 26px " + fonts.mono;
+    c.fillStyle = mint;
+    c.fillText(title, 39, 491 + 4 * (1 - amount), 793);
   }
   c.restore();
 }

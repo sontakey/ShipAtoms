@@ -64,38 +64,10 @@ input[type="range"] {
   gap: 12px;
   color: var(--green);
 }
-.bead {
-  position: relative;
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  transform-style: preserve-3d;
-  animation: rotate 9s infinite linear;
-}
-.bead i {
-  position: absolute;
-  inset: 0;
-  border: 2px dotted currentColor;
-  border-radius: 50%;
-}
-@keyframes rotate {
-  from {
-    transform: rotateX(28deg) rotateY(0);
-  }
-  to {
-    transform: rotateX(28deg) rotateY(360deg);
-  }
-}
-.lead h1 {
-  font-size: clamp(76px, 7.65vw, 114px);
-  line-height: 0.95;
-  margin: 30px 0;
-}
 em {
   font-style: normal;
   color: var(--green);
 }
-.lead p,
 .intro p {
   font-size: clamp(18px, 1.45vw, 21px);
   color: #afb5b1;
@@ -1238,7 +1210,6 @@ nav,
 .search,
 .caption small,
 .caption h3 span,
-.lead p,
 .intro p,
 .reading section p,
 .detail p,
@@ -1436,12 +1407,6 @@ input::placeholder {
 }
 [data-theme="light"] .inkbrand {
   display: block;
-}
-[data-theme="light"] .hero {
-  background:
-    linear-gradient(#e2e8e24f 1px, transparent 1px),
-    linear-gradient(90deg, #e2e8e24f 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 [data-theme="light"]
   :is(

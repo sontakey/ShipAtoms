@@ -15,10 +15,11 @@ const hash = (p) =>
   createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 const mesh = /\.(glb|gltf|stl)$/i;
 
-// Only these three modules draw original diagrams or sculptures. This list
+// Registered entry points for the original sets, diagrams and sculptures. This list
 // never authorizes new product geometry, CAD files or Three.js imports.
 const motionModules = new Map([
   ["project-illustrations", "lib/motionArt.ts"],
+  ["project-sets", "scripts/motion/sets.py"],
   ["film-ruvnet--ruview", "scripts/motion/ruview.py"],
   ["film-ahujasid--mcp-for-blender", "scripts/motion/sculpture.py"],
 ]);
@@ -54,6 +55,16 @@ export function motionErrors(
   for (const [name, digest] of Object.entries(stills)) {
     if (/^[a-z]+\.webp$/.test(name)) check("illustrations/" + name, digest);
     else errors.push("invalid illustration poster: " + name);
+  }
+  const sets = registry.find((m) => m.slug === "project-sets");
+  if (
+    !Number.isFinite(Date.parse(sets?.reviewedAt)) ||
+    !Object.keys(sets?.files ?? {}).length
+  )
+    errors.push("missing set review");
+  for (const [name, digest] of Object.entries(sets?.files ?? {})) {
+    if (/^[a-z]+\.webp$/.test(name)) check("sets/" + name, digest);
+    else errors.push("invalid project backdrop: " + name);
   }
   for (const [slug, film] of Object.entries(films)) {
     if (
@@ -122,6 +133,31 @@ export function verify(
         file(`public/models/showcase/${slug}.glb`) ||
         !file(`public/products/${slug}.webp`))
       errors.push(slug + ": official photo required, model withdrawn");
+  }
+  const hero = registry.find((m) => m.slug === "construction");
+  const renders = [
+    "day.mp4",
+    "day.webm",
+    "night.mp4",
+    "night.webm",
+    "stackchan.webp",
+    "stackchan-small.webp",
+  ];
+  if (
+    hero?.modulePath !== "lib/heroBricks.ts" ||
+    !valid(hero.comparisonNotes) ||
+    !Number.isFinite(Date.parse(hero.reviewedAt))
+  )
+    errors.push("missing homepage animation review");
+  for (const name of renders) {
+    const path = "public/hero/" + name;
+    if (!file(path) || hash(path) !== hero?.files?.[name])
+      errors.push(path + ": missing or changed homepage render");
+  }
+  for (const name of ["page.webp", "angles.jpg"]) {
+    const path = "docs/model-verification/bits-to-atoms-" + name;
+    if (!file(path) || hash(path) !== hero?.comparisons?.[path])
+      errors.push(path + ": missing or changed comparison sheet");
   }
   for (const m of registry) {
     const error = (msg) => errors.push(m.slug + ": " + msg);

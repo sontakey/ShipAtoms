@@ -1,6 +1,6 @@
 // Package a local review copy of the catalog. Keep the site and the offline
 // player on one set of drawing and playback functions.
-import { stripTypeScriptTypes } from "node:module";
+import { localModule, localSets } from "./modules.mjs";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { tsImport } from "tsx/esm/api";
@@ -55,13 +55,8 @@ const start = process.argv[2] ?? library[0].slug;
 if (!library.some((p) => p.slug === start))
   throw new Error("Unknown project: " + start);
 
-// Use a data URL for the only relative import, so the module also works
-// directly from a file URL with no server, network or build directory.
-const js = (name) => stripTypeScriptTypes(read("lib/" + name + ".ts"));
-const drawing = data("text/javascript", js("motionArt"));
-const playback = js("motionPlayback").replace(
-  '"./motionArt"',
-  JSON.stringify(drawing),
+const plates = localSets(
+  library.flatMap((entry) => (entry.scene ? [entry.scene] : [])),
 );
 const text = read("scripts/motion/gallery.html")
   .replace("SWITZER_FILE", file("font/woff2", "public/fonts/switzer-600.woff2"))
@@ -70,9 +65,9 @@ const text = read("scripts/motion/gallery.html")
     "PLEX_LICENSE",
     data("text/plain", read("public/fonts/IBM-Plex-Mono-LICENSE.txt")),
   )
-  .replace("PLAYBACK_MODULE", data("text/javascript", playback))
+  .replace("PLAYBACK_MODULE", localModule("motionPlayback"))
   .replace("CATALOG_DATA", () =>
-    JSON.stringify({ library, start }).replaceAll("<", "\\u003c"),
+    JSON.stringify({ library, start, plates }).replaceAll("<", "\\u003c"),
   );
 mkdirSync("verification/motion", { recursive: true });
 const path = resolve("verification/motion/watch.html");

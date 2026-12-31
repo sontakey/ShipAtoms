@@ -27,10 +27,16 @@ if (gained)
     gained.href,
   );
 const counts: Record<string, number> = {};
+const sets = new Set<string>();
+const sequences = new Set<string>();
 for (const project of projects) {
   const motion = motionFor(project);
   const key = "film" in motion ? "film" : motion.scene.subject;
   counts[key] = (counts[key] ?? 0) + 1;
+  if ("scene" in motion) {
+    sets.add(motion.scene.set);
+    sequences.add(motion.scene.cues.map((c) => c.kind).join("/"));
+  }
   if ("scene" in motion && Object.hasOwn(films, project.slug))
     console.warn(
       "Using an illustration until the film's source is reviewed again",
@@ -38,3 +44,11 @@ for (const project of projects) {
     );
 }
 console.log("Animation coverage", projects.length, counts);
+console.log(
+  projects.length - (counts.film ?? 0),
+  "generated loops using",
+  sequences.size,
+  "shot sequences and",
+  sets.size,
+  "sets",
+);

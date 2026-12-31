@@ -1,175 +1,256 @@
 "use client";
-import { Arrow } from "./Arrow";
+
 import { useEffect, useRef, useState } from "react";
-import { devices, phases } from "@/lib/construction";
+import { devices, shot } from "@/lib/construction";
+import { Arrow } from "./Arrow";
+import { ActionButton } from "./ShellKit";
 
-// The hero plays a pre-rendered loop of the lib/heroBricks.ts animation.
-// The recordings are cropped from the 900 CSS px square framing that
-// hero-bits.webp uses, so they share the fallback image's placement.
-const cycle = 9;
-const crop = { left: 68 / 1100, top: 106 / 1100, width: 964 / 1100 };
+type Player = { pause: (value: boolean) => void };
+type Display = "poster" | "blocked" | "ready";
 
-function phaseAt(seconds: number): [number, keyof typeof phases] {
-  const index = Math.floor(seconds / cycle) % devices.length;
-  const t = seconds % cycle;
-  const phase =
-    t < 1.55
-      ? "bits"
-      : t < 2.65
-        ? "pcb"
-        : t < 4.65
-          ? "assembly"
-          : t < 8.1
-            ? "hold"
-            : "scatter";
-  return [index, phase];
-}
-
-// Safari plays VP9 but drops its alpha channel, so WebKit gets the H.264
-// fallback composited over the light backdrop.
-function pickSource(stageWidth: number) {
-  const webm = document.createElement("video").canPlayType('video/webm; codecs="vp9"');
-  const webkit =
-    /apple/i.test(navigator.vendor) && !/crios|fxios|edgios/i.test(navigator.userAgent);
-  const size = stageWidth < 770 ? "mobile" : "desktop";
-  const alpha = Boolean(webm) && !webkit;
-  return `/hero-loop-${size}.${alpha ? "webm" : "mp4"}`;
+// The fallback uses the same clock and camera as the shader. Only download
+// the encode selected for the current theme and browser.
+function film(
+  stage: HTMLElement,
+  signal: AbortSignal,
+  show: (index: number) => void,
+  display: (value: Display) => void,
+): Player {
+  const root = document.documentElement;
+  const video = document.createElement("video");
+  video.preload = "none";
+  video.muted = video.defaultMuted = video.loop = video.playsInline = true;
+  video.disablePictureInPicture = true;
+  video.className = "hero-film";
+  let visible = false,
+    stopped = false,
+    position = 0,
+    triedWebM = false;
+  function sync() {
+    if (visible && !stopped && !document.hidden) {
+      void video.play().catch((error) => {
+        // Low power mode can decline autoplay. Leave the first frame and
+        // make the next button press start playback. Ignore interrupted loads.
+        if (!signal.aborted && error.name === "NotAllowedError" && video.paused)
+          display("blocked");
+      });
+    } else video.pause();
+  }
+  function select(webm: boolean) {
+    const theme = root.dataset.theme === "dark" ? "night" : "day";
+    triedWebM = webm;
+    video.src = "/hero/" + theme + (webm ? ".webm" : ".mp4");
+    sync();
+  }
+  function changeTheme() {
+    if (video.readyState) position = video.currentTime;
+    select(!video.canPlayType('video/mp4; codecs="avc1.640020"'));
+  }
+  const theme = new MutationObserver(changeTheme);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  observer.observe(stage);
+  theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  document.addEventListener("visibilitychange", sync, { signal });
+  video.addEventListener(
+    "loadedmetadata",
+    () => {
+      if (position) video.currentTime = position;
+    },
+    { signal },
+  );
+  video.addEventListener(
+    "loadeddata",
+    () => {
+      // Subsequent theme changes should also load a frame while paused.
+      video.preload = "auto";
+      display("ready");
+    },
+    { signal },
+  );
+  video.addEventListener("playing", () => display("ready"), { signal });
+  video.addEventListener(
+    "timeupdate",
+    () => {
+      if (video.readyState) show(shot(video.currentTime).index);
+    },
+    { signal },
+  );
+  video.addEventListener(
+    "error",
+    () => {
+      if (!triedWebM) return select(true);
+      display("poster");
+      show(0);
+    },
+    { signal },
+  );
+  stage.append(video);
+  changeTheme();
+  signal.addEventListener(
+    "abort",
+    () => {
+      observer.disconnect();
+      theme.disconnect();
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video.remove();
+    },
+    { once: true },
+  );
+  return {
+    pause(value) {
+      stopped = value;
+      sync();
+    },
+  };
 }
 
 export default function Construction() {
   const host = useRef<HTMLDivElement>(null);
-  const [{ index, phase }, show] = useState<{
-    index: number;
-    phase: keyof typeof phases;
-  }>({ index: 0, phase: "bits" });
-  const [ready, setReady] = useState(false);
+  const player = useRef<Player | undefined>(undefined);
+  const [index, show] = useState(0);
+  const [display, setDisplay] = useState<Display>("poster");
+  const [paused, setPaused] = useState(false);
+  const [following, setFollowing] = useState(false);
+  const held = useRef(false);
+
+  useEffect(() => {
+    held.current = paused || following;
+    player.current?.pause(held.current);
+  }, [paused, following]);
+
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (
+      navigator as Navigator & {
+        connection?: EventTarget & { saveData?: boolean };
+      }
+    ).connection;
+    const stage = host.current!;
     let controller: AbortController | undefined;
-    function sync() {
+
+    function reset() {
       controller?.abort();
-      setReady(false);
-      show({ index: 0, phase: "bits" });
-      if (motion.matches || !host.current) return;
+      player.current = undefined;
+      setDisplay("poster");
+      show(0);
+      if (motion.matches || connection?.saveData) return;
       controller = new AbortController();
       const { signal } = controller;
-      const stage = host.current;
-      const video = document.createElement("video");
-      video.muted = true;
-      video.defaultMuted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.preload = "none";
-      video.disablePictureInPicture = true;
-      video.setAttribute("aria-hidden", "true");
-      video.setAttribute("muted", "");
-      video.setAttribute("playsinline", "");
-      video.className = "heroLoop";
-      let visible = true;
-      const play = () => {
+      function fallback() {
         if (signal.aborted) return;
-        if (visible && document.visibilityState !== "hidden")
-          void video.play().catch(() => {
-            /* Autoplay can be deferred by the browser; retry on the next change. */
-          });
-        else video.pause();
-      };
-      const report = () => {
-        if (signal.aborted) return;
-        setReady(true);
-        const [index, phase] = phaseAt(video.currentTime);
-        show({ index, phase });
-      };
-      video.addEventListener("playing", report, { signal });
-      video.addEventListener("timeupdate", report, { signal });
-      type FrameVideo = HTMLVideoElement & {
-        requestVideoFrameCallback?: (cb: () => void) => number;
-      };
-      const framed = video as FrameVideo;
-      if (framed.requestVideoFrameCallback) {
-        const onFrame = () => {
-          if (signal.aborted) return;
-          if (!video.paused) report();
-          framed.requestVideoFrameCallback?.(onFrame);
-        };
-        framed.requestVideoFrameCallback(onFrame);
+        controller?.abort();
+        controller = new AbortController();
+        setDisplay("poster");
+        show(0);
+        player.current = film(stage, controller.signal, show, (next) => {
+          if (next === "blocked") setPaused(true);
+          setDisplay(next);
+        });
+        player.current.pause(held.current);
       }
-      video.addEventListener(
-        "error",
-        () => {
-          setReady(false);
-          video.remove();
-        },
-        { signal },
-      );
-      stage.append(video);
-      // Load the loop only after the page has loaded and the browser is idle,
-      // so the poster and LCP are not competing with the video download.
-      let started = false;
-      const start = () => {
-        if (signal.aborted || started) return;
-        started = true;
-        video.src = pickSource(stage.clientWidth);
-        play();
-      };
-      const idle = () => {
-        if (signal.aborted) return;
-        if (typeof window.requestIdleCallback === "function")
-          window.requestIdleCallback(start, { timeout: 2500 });
-        else window.setTimeout(start, 1200);
-      };
-      if (document.readyState === "complete") idle();
-      else window.addEventListener("load", idle, { once: true, signal });
-      const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        if (started) play();
-      });
-      observer.observe(stage);
-      document.addEventListener("visibilitychange", play, { signal });
-      signal.addEventListener(
-        "abort",
-        () => {
-          observer.disconnect();
-          video.pause();
-          video.removeAttribute("src");
-          video.load();
-          video.remove();
-        },
-        { once: true },
-      );
+      void import("@/lib/heroBricks")
+        .then(({ mount }) => {
+          if (!signal.aborted)
+            return mount(
+              stage,
+              signal,
+              (index) => {
+                show(index);
+                setDisplay("ready");
+              },
+              fallback,
+            );
+        })
+        .then((controls) => {
+          if (signal.aborted || !controls) return;
+          player.current = controls;
+          controls.pause(held.current);
+        })
+        .catch(fallback);
     }
-    sync();
-    motion.addEventListener("change", sync);
+    reset();
+    motion.addEventListener("change", reset);
+    connection?.addEventListener?.("change", reset);
     return () => {
-      motion.removeEventListener("change", sync);
       controller?.abort();
+      motion.removeEventListener("change", reset);
+      connection?.removeEventListener?.("change", reset);
     };
   }, []);
-  const [slug, name, thought] = devices[index];
+
+  const [slug, name] = devices[index];
+  const title = paused ? "Resume animation" : "Pause animation";
   return (
-    <div
-      className="viewer main-view"
-      data-device={slug}
-      data-phase={phase}
-      data-ready={ready}
-    >
-      <div className="stage" ref={host} aria-hidden="true">
-        <div className="glassDisc" />
-        <img className="buildFallback" src="/hero-bits.webp" fetchPriority="high" alt="" />
+    <>
+      <div
+        className="main-view"
+        data-device={slug}
+        data-ready={display === "ready"}
+      >
+        <div className="stage" ref={host} aria-hidden="true">
+          <div className="hero-focus">
+            <img
+              className="buildFallback"
+              src="/hero/stackchan.webp"
+              srcSet="/hero/stackchan-small.webp 720w, /hero/stackchan.webp 1440w"
+              sizes="(max-width: 800px) 100vw, min(60vw, 1080px)"
+              fetchPriority="high"
+              width="1440"
+              height="1440"
+              alt=""
+            />
+          </div>
+        </div>
       </div>
-      <div className="buildLabel">
-        <span>{phases[phase]}</span>
+      <div className="hero-caption">
         <a
           href={
             slug === "pollen-robotics-microduck"
               ? "/microduck"
               : "/products/" + slug
           }
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setFollowing(true);
+          }}
+          onPointerLeave={(e) => {
+            if (!e.currentTarget.matches(":focus-visible")) setFollowing(false);
+          }}
+          onFocus={(e) =>
+            setFollowing(e.currentTarget.matches(":focus-visible"))
+          }
+          onBlur={() => setFollowing(false)}
         >
+          <small>
+            0{index + 1} / 0{devices.length}
+          </small>
           {name} <Arrow />
         </a>
-        {phase === "bits" && <small>“{thought}”</small>}
+        {display !== "poster" && (
+          <ActionButton
+            title={title}
+            aria-label={title}
+            className="hero-pause"
+            onClick={() => setPaused(!paused)}
+          >
+            <svg
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d={paused ? "M5 3v14l11-7z" : "M5 4h3v12H5zm7 0h3v12h-3z"}
+              />
+            </svg>
+          </ActionButton>
+        )}
       </div>
-    </div>
+    </>
   );
 }

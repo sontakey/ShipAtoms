@@ -332,43 +332,6 @@ dialog .scene-capture {
   min-width: 0;
 }
 
-.hero:has(> .scene) {
-  isolation: isolate;
-  position: relative;
-}
-.hero > .scene-backdrop {
-  z-index: -1;
-  bottom: auto;
-  height: clamp(190px, 16vw, 265px);
-  background: transparent;
-  border-radius: 0;
-}
-.hero > .scene-backdrop[data-visible]::before {
-  /* The visible hero art is capped at 480 CSS pixels. */
-  background-image: image-set(var(--sm) 1x, var(--md) 2x);
-  left: auto;
-  width: min(33vw, 480px);
-  background-size: cover;
-  background-position: right center;
-  mask-image: radial-gradient(
-    ellipse 34% 49% at 66% 50%,
-    black 32%,
-    transparent 100%
-  );
-  opacity: 0.8;
-}
-[data-theme="dark"] .hero > .scene-backdrop[data-visible]::before {
-  mask-image: radial-gradient(
-    ellipse 36% 50% at 64% 50%,
-    black 15%,
-    transparent 100%
-  );
-}
-@media (max-width: 900px) {
-  .hero > .scene-backdrop {
-    display: none;
-  }
-}
 .pf-grid > a > .scene-frame,
 .shelf a[href^="/platforms/"] > .scene-frame {
   margin: -22px -22px 20px;

@@ -116,19 +116,24 @@ async function run(width, light = false) {
         0,
       );
       const canvas = page.locator(".main-view canvas");
-      await canvas.waitFor();
+      await page.locator(".main-view[data-ready=true] canvas").waitFor();
       const stats = await canvas.evaluate((c) => ({ ...c.dataset }));
-      assert.ok(+stats.vertices >= 10000 && +stats.draws === 1);
-      if (mobile) await canvas.tap();
-      else await canvas.click();
-      await page.locator(".main-view .stage").press("ArrowLeft");
+      assert.ok(+stats.vertices >= 10000 && [2, 3].includes(+stats.draws));
+      const pause = page.locator(".hero-pause");
+      if (mobile) await pause.tap();
+      else await pause.press("Space");
+      await page.getByRole("button", { name: "Resume animation" }).waitFor();
+      await pause.click();
       await page
         .locator("#pipeline")
         .evaluate((el) => el.scrollIntoView({ block: "start" }));
       await page.waitForTimeout(440);
       await shot(save("assembly"));
       await page.waitForTimeout(1450);
-      assert.equal(await page.locator("#pipeline button, #pipeline .hint").count(), 0);
+      assert.equal(
+        await page.locator("#pipeline button, #pipeline .hint").count(),
+        0,
+      );
       await page.waitForTimeout(960);
       await shot(save("pipeline"), "#pipeline");
       await shot(save("pillars"), "#pillars");
@@ -152,18 +157,19 @@ async function run(width, light = false) {
       const matrix = page.locator(".matrix");
       assert.equal(await matrix.locator("tbody").count(), 2);
       assert.ok(
-        await matrix.evaluate(
-          (el) =>
-            matchMedia("(max-width:850px)").matches
-              ? el.scrollWidth <= el.clientWidth &&
-                [...el.querySelectorAll("td")].every(cell =>
-                  cell.querySelector(".cell-label")?.offsetHeight > 0)
-              : getComputedStyle(el.querySelector("thead th")).position === "sticky",
+        await matrix.evaluate((el) =>
+          matchMedia("(max-width:850px)").matches
+            ? el.scrollWidth <= el.clientWidth &&
+              [...el.querySelectorAll("td")].every(
+                (cell) => cell.querySelector(".cell-label")?.offsetHeight > 0,
+              )
+            : getComputedStyle(el.querySelector("thead th")).position ===
+              "sticky",
         ),
       );
     }
     if (name === "guide" && !mobile) {
-      await page.locator(".rail-search").click();
+      await page.locator("header a.search").click();
       await page.locator(".command input").fill("heat-set insert calculator");
       await page.locator(".matches a").first().waitFor();
       assert.equal(
@@ -174,14 +180,26 @@ async function run(width, light = false) {
     }
     if (name === "directory") {
       await page.locator("#search").fill("iphone-agent");
-      await page.getByLabel("Licenses").selectOption("MIT");
+      await page.locator(".browse-trigger").click();
+      const licenses = page.getByRole("group", { name: "Licenses" });
+      await licenses.getByRole("searchbox").fill("MIT");
+      await licenses.getByRole("button", { name: "MIT", exact: true }).click();
+      await page
+        .locator(".browse-foot")
+        .getByRole("button", { name: /^Show\b/ })
+        .click();
+      await page.waitForURL(/license=MIT/);
       await page
         .locator('a[href="/projects/onehumanbeing--esp32-iphone-agent"]')
         .waitFor({ state: "visible", timeout: 4000 });
     }
     if (name === "heat") {
       await page.getByRole("button", { name: "M6", exact: true }).click();
-      assert.ok((await page.locator("dl").innerText()).includes("8.10"));
+      assert.ok(
+        (await page.locator('dl[aria-live="polite"]').innerText()).includes(
+          "8.10",
+        ),
+      );
       await page.locator(".allowance summary").click();
       assert.ok(
         (await page.locator(".allowance output").innerText()).includes("20.70"),

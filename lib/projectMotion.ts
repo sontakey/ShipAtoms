@@ -1,6 +1,8 @@
 import films from "@/data/project-films.json";
 import { projectLabel, type projects } from "./catalog";
 import type { Illustration, Subject } from "./motionArt";
+import { profiles } from "./profiles";
+import { storyFor } from "./motionStory";
 import { sources } from "./source";
 import { voiceBySlug } from "./voice";
 
@@ -53,7 +55,7 @@ function reference(url: string, revision?: string, readme?: string | null) {
 }
 
 export function motionFor(p: Project): ProjectMotion {
-  const source = sources[p.slug];
+  const source = sources[p.slug]?.repo === p.repo ? sources[p.slug] : undefined;
   const ref = reference(p.url, source?.sha, source?.readme);
   const reviewed = currentFilm(p, source?.sha);
   if (reviewed) {
@@ -71,28 +73,52 @@ export function motionFor(p: Project): ProjectMotion {
     };
   }
 
+  const reviewedVoice = voiceBySlug.get(p.slug);
+  const voice = reviewedVoice?.repo === p.repo ? reviewedVoice : undefined;
+  const profile = source ? profiles[p.slug] : undefined;
+  const detail = profile?.tagline ?? "";
   const illustrate = (
     subject: Subject,
     label: string,
     title: string,
     description: string,
-    link = ref,
-  ): ProjectMotion => ({
-    scene: {
-      subject,
-      seed: seedFor(p.slug),
-      name: projectLabel(p.repo) ? p.repo : p.name,
-      label,
-    },
-    title,
-    description,
-    reference: link,
-  });
-  const voice = voiceBySlug.get(p.slug);
-  if (voice && voice.repo === p.repo) {
-    // The voice review can have a different pin from the general source index.
-    const subject = /wake[- ]?(?:word|phrase|net)/i.test(
-      voice.name + " " + voice.summary,
+  ): ProjectMotion => {
+    const story = storyFor(subject, label, {
+      ...p,
+      voice,
+      detail,
+      files: source?.files,
+      language: source?.language,
+    });
+    const text = voice?.summary ?? p.summary;
+    // Word lengths from the entry drive the rhythm of its lights and waves.
+    // They are illustrative and contain no recorded sound or sensor data.
+    const rhythm = text
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 24)
+      .map((word) => Math.min(14, word.length));
+    return {
+      scene: {
+        subject: story.subject ?? subject,
+        seed: seedFor(
+          [p.slug, text, ...story.cues.map((c) => c.label)].join("/"),
+        ),
+        name: projectLabel(p.repo) ? p.repo : p.name,
+        label,
+        rhythm: rhythm.length ? rhythm : [1],
+        set: story.set,
+        backdrop: "/motion/sets/" + story.set + ".webp",
+        cues: story.cues,
+      },
+      title: story.title ?? title,
+      description: story.description ?? description,
+      reference: voice ? reference(p.url, voice.revision, voice.readme) : ref,
+    };
+  };
+  if (voice) {
+    const subject = /wake[- ]?(?:word|phrase|net)|keyword spotting/i.test(
+      voice.summary + " " + voice.explanation,
     )
       ? "wake"
       : voice.group === "Speech components"
@@ -100,41 +126,27 @@ export function motionFor(p: Project): ProjectMotion {
         : voice.group === "SDKs and backends"
           ? "stream"
           : "voice";
-    const [title, concept] = {
-      wake: [
-        "Listening for a wake phrase",
-        "The top pattern represents a wake phrase. Watch the window light up when it passes through. A real detector learns features of speech.",
-      ],
-      voice: [
-        "The shape of speech",
-        "The ribbon shows how the strength of a voice signal rises and falls.",
-      ],
-      spectrum: [
-        "Inside a voice signal",
-        "The bars separate speech into frequency bands, from low tones on the left to high ones on the right.",
-      ],
-      stream: [
-        "Two-way audio",
-        "The two streams illustrate a spoken request and a reply traveling in opposite directions.",
-      ],
-    }[subject];
-    const processing: Record<string, string> = {
-      "On device": "Here, speech processing runs on the device.",
-      Cloud: "This project uses a cloud service for speech processing.",
-      "Local server": "This setup uses a local server for speech processing.",
-      Hybrid: "This project splits the work across more than one system.",
-      Configurable: "The settings determine where speech is processed.",
-    };
     return illustrate(
       subject,
       (subject === "wake" ? "Wake phrase" : "Speech") +
         " · " +
         voice.processing,
-      title,
-      [concept, processing[voice.processing]].filter(Boolean).join(" "),
-      reference(p.url, voice.revision, voice.readme),
+      "The path of a voice signal",
+      voice.explanation,
     );
   }
+  if (
+    p.category === "AI Voice Assistants" ||
+    /\b(?:voice assistant|wake[- ]?(?:word|phrase)|text.to.speech|speech.to.text)\b/i.test(
+      p.summary,
+    )
+  )
+    return illustrate(
+      "voice",
+      "Speech",
+      "The shape of speech",
+      "Follow the changing amplitude of the voice signal in this illustration.",
+    );
 
   // Teach a concept backed by the catalog. A README mention alone is never
   // evidence for the identity, appearance, topology or specs of a device.
@@ -142,7 +154,10 @@ export function motionFor(p: Project): ProjectMotion {
     ...p.capabilities,
     ...Object.values(source?.features ?? {}).flat(),
   ]);
-  const topic = (p.name + " " + p.summary).replaceAll("_", " ");
+  const topic = [p.name, p.summary, detail]
+    .join(" ")
+    .replaceAll("_", " ")
+    .replace(/[‐‑–—]/g, "-");
   const has = (...values: string[]) => values.some((key) => tags.has(key));
   // Prefer the project's purpose over an optional peripheral or an example
   // file. A radio library with an OLED example still teaches radio.
@@ -167,7 +182,11 @@ export function motionFor(p: Project): ProjectMotion {
       "Following a connection",
       "A schematic shows which points connect. The layout gives each connection a physical route. Follow the highlighted traces between pads.",
     );
-  if (/\bsatellite (?:reception|pass|tracking)|\bsatellites\b/i.test(topic))
+  if (
+    /\bsatellite (?:reception|pass|tracking|LTE|signal)|\bsatellites\b|orbital|sky map/i.test(
+      topic,
+    )
+  )
     return illustrate(
       "orbit",
       "Satellite pass",
@@ -251,7 +270,7 @@ export function motionFor(p: Project): ProjectMotion {
       "e-paper",
       "cap-camera-vision",
     ) ||
-      /\b(?:displays?|e-?paper|LEDs?|LCD|cameras?|touchscreen|screen|graphics|pixels?|AMOLED|OLED|NeoPixel|emulator|emulation|frame buffer|computer vision|face detection|video capture|game consoles?|VGA)\b/i.test(
+      /\b(?:displays?|e-?paper|LEDs?|LCD|cameras?|RTSP|touchscreen|screen|graphics|pixels?|AMOLED|OLED|NeoPixel|emulator|emulation|frame buffer|computer vision|face detection|video capture|game consoles?|VGA)\b/i.test(
         topic,
       ))
   )

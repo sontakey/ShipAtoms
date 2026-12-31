@@ -4,22 +4,42 @@
     "name": "Project concept illustrations",
     "kind": "abstract-brand",
     "modulePath": "lib/motionArt.ts",
-    "description": "Mathematical illustrations of signals, toolpaths, motion and data. Shared fallback stills show a sample for each subject. No product geometry.",
+    "description": "Original animations of project concepts assembled from catalog evidence. Signals, sampling and movement are illustrative. The set lighting, cue order and motion are separate from the verified product photos.",
     "posters": {
-      "bits.webp": "98fb8096ed098ddc5ec06d51df852117cb1dc33436afcd1584a5e0bbe4ae2cb1",
-      "joints.webp": "199b2e755613134e531f1e680b59a093b76e163662448545f5514336036667d1",
-      "layers.webp": "72afbf76686f50c886def4a0772ae965e8c22a838d4c871b1c7cf4b8819d3694",
-      "mesh.webp": "f44e312d1da3fcd425fcb26106f989dd903deff5d0889ce1d76781674ef0b0ff",
-      "orbit.webp": "77efdbf5a1685cde243a3bbb5ddbdd55dd687f38add6c2c071c46632e239fc09",
-      "pixels.webp": "c233352f31f9c89a377aa6412bb9137754b39d44eef86f5967090bd9687b8f03",
-      "profile.webp": "69fca160adb7af776801a4773368842cd0e5f094742e369cdf06218b035818f2",
-      "radio.webp": "77b0f59766110efae4d3eb1f5b4da99ead87852b6dedfa9364b6b4e3805bb16b",
-      "scope.webp": "b9dc94c32a9b479858de7286f028792428bb3dfae6fdf1b80dbcabac21d99b7a",
-      "spectrum.webp": "1f30b840e9b1fcf7871d8c64df79398a3325d2ef4ee41208fef533dea564af66",
-      "stream.webp": "110757a881f67f2c871f33cbbe726ee24e74b368c31668757cafeb5d8796cbe9",
-      "traces.webp": "f5a20c988503fec69393501008f9a5103a89c2206a6889b72f4e36486242c43d",
-      "voice.webp": "242b7260f1e0e541442a9497b16c4bb5b8b9f84fbef8de2e8243b631e84cc42e",
-      "wake.webp": "48cfe29b62516fa38154db443803e3a1bcc969fe0eb0b49a7a748a515383750d"
+      "bits.webp": "b012455c58f9874b8c264df9d33626c9234d728eeca7e1784e3de7979231ec97",
+      "dial.webp": "8df2e2af9e6e0687f5e12c03e5acf0937b03ea40b8c81e29dfb46fb35b570069",
+      "joints.webp": "d9697b5bef48f91fafae98ad1d39b3206ed989b2511050a9a7c9ebb3b49dabcd",
+      "layers.webp": "4725899b1f08ceff5402d0088aa4d3a0fc7538b25e08f29aee3b93c7f9191398",
+      "light.webp": "c7301a88f9de156e32b966dc69d9e1f0d3ffe7b54365663364d64aed216b35b5",
+      "mesh.webp": "cfcffa5004f5c930ccf374677d61f1154882d6f75329ab58e27a55d3bcfef2f4",
+      "orbit.webp": "fb3a97f0572bd81c75b64e06719067ed029395eeca249f780b22f78eefd29142",
+      "pixels.webp": "9db910422525e883afb5067f5a5095e619e841c2f9b031a520b97d6812a2d181",
+      "profile.webp": "938cc77ecbcdadc874e758bfc36b90680cce6cc61a1613ac1fe6f45f4d2d31d2",
+      "radio.webp": "b3b0db0079b739d0984458dfaf4e1954b94fa9f50e6f63ee35c2bd623084d09c",
+      "scope.webp": "aa35bcff1fe60a32decb37b03b52f1e3800ca0986aa7ab40ed5bf24e896f1156",
+      "sensors.webp": "5baf05af3d9645db625bfcd8609db6e90eec9547b5eb80833f9d443a1e4cfb61",
+      "spectrum.webp": "696c8f96861764c5a346a6072504a3ae1bf4edd5138bda89255c11408c54ac73",
+      "stream.webp": "0599168e7d46d54c0e50fbc27ff9d48c2d18a8ae7f3b6dfcdd1f42fb382b5850",
+      "traces.webp": "c3829f8fcedc18255c50b3c5105208733f28d0e3a68f236a8b253062659fdf28",
+      "voice.webp": "16b68b9b0771463a18329297b13d6441b0c470dec4ca7d8962e23578f17fa109",
+      "wake.webp": "b11899ef8928519ead04c1e6b9b28862471d3a72d7796a2e1b90eae4fb265389"
+    }
+  },
+  {
+    "slug": "project-sets",
+    "name": "Miniature environments for project animations",
+    "kind": "abstract-brand",
+    "modulePath": "scripts/motion/sets.py",
+    "description": "Seven original Vork stage renders. Includes the RuView living room, a model valley and observatory, two projection stages, an acoustic studio and a workbench. No product models.",
+    "reviewedAt": "2026-12-31",
+    "files": {
+      "acoustic.webp": "95ec000f8e9507eb59acb9029e0e0198fa566faee0dcccf6a45b7b6d8d6c8b4a",
+      "atrium.webp": "ec8dc9cdfb9a4fc707f2d091bd6112c944e6bfd3f4d78bd04b290f272cf392df",
+      "bench.webp": "22a47236478a5cbddc59898dca05b2b077278a87ad90090127beeba44183f45e",
+      "home.webp": "c34467609aa0c9d2e5f39ece74516425b1f1ce7d4bab7050cf25f8c1880ac1d1",
+      "lab.webp": "89c68891caffe48028ca0db9c9bf344b471b97cb3423ae6faf82d7d888cbd216",
+      "sky.webp": "94dd4f40bd95a58a265e02b6fa82af0c0fb5d13f7aa7f56379d575db776bfc3e",
+      "valley.webp": "2a1d909f0aea15346f66945ca5e636f9c4b0ee62d90fc3438d8c41d70840455f"
     }
   },
   {
@@ -41,7 +61,21 @@
     "name": "Bits to atoms",
     "kind": "abstract-brand",
     "modulePath": "lib/heroBricks.ts",
-    "description": "Orbital bits and illustrative circuit. Product surfaces sampled from the registered simulator and showcase assets by scripts/hero-bricks.mjs."
+    "description": "WebGL particles peel away from the four registered heroBricks surfaces, form a trefoil, twin helices, a twisted band and three intersecting orbits, then settle on the next surface. Original lighting, tile finish, reflections and StackChan expression. The poster and films use the same shader.",
+    "reviewedAt": "2026-12-31",
+    "files": {
+      "day.mp4": "cccbdba5e62cddb8b6041abe28dea1424b721029b796d1429c45fcde7803aec2",
+      "day.webm": "33a575a051fc92e84ac92e8d3aea2bb4d77f844810743503a1ba4e2414966077",
+      "night.mp4": "f74f8b683cd06e58c4b28aa3a3485baa9eaa37fabdfaa0c6bf810da509c740c2",
+      "night.webm": "0e6439ea0256697694cc23f32bf6f9820c777fa13d4cf83b19b18261a2f8f4ca",
+      "stackchan-small.webp": "f23ee31015adf9c660c228fff56b26dd2507dbf1566d634fc760f14899ae724f",
+      "stackchan.webp": "88ab74c09236e64db06f9d76e090e22462aaed34678f361833623677ad173ce0"
+    },
+    "comparisons": {
+      "docs/model-verification/bits-to-atoms-angles.jpg": "63470c98f429ccccb9cfc245875f1d7dcdd718c808cc6eb1aaafc4024dd52ab7",
+      "docs/model-verification/bits-to-atoms-page.webp": "bec80b823ad797c3b9a6d0ff9c79da3fa1cc3bd83ac3eaa24d07a1a7f684525e"
+    },
+    "comparisonNotes": "Compared the default homepage view and front, three-quarter, side and rear views to the retained manufacturer references. Checked the StackChan screen, vents and base, Jetson fan and connectors, Microduck lens and legs, and both Reachy Mini lenses and antennae. The luminous face, moving highlights and mint palette are stylized. The registered surfaces, source versions, licenses and credits are unchanged."
   },
   {
     "slug": "voxel-field",
@@ -65,7 +99,7 @@
       "referenceImagePath": "docs/model-verification/microduck-reference.webp",
       "referenceSha256": "07697da85e127859b6b90d1d845a1ebc7269e3069833636c06a35ecc5e0e1991",
       "sourceUrl": "https://pollen-robotics.com/assets/microduck/squad.webp",
-      "reviewedAt": "2026-12-28",
+      "reviewedAt": "2026-12-31",
       "views": [
         "front",
         "three-quarter",
@@ -117,7 +151,7 @@
       "referenceImagePath": "docs/model-verification/pollen-robotics-reachy-mini-hero.webp",
       "referenceSha256": "cc1799184dc16e76445ae47f6372bbf151871700765c81f8a890307cc7a2f587",
       "sourceUrl": "https://cdn.shopify.com/s/files/1/0988/4640/9078/files/reachy-mini-wireless.png?v=1776692666",
-      "reviewedAt": "2026-12-28",
+      "reviewedAt": "2026-12-31",
       "views": [
         "front",
         "three-quarter",
@@ -160,7 +194,7 @@
       "referenceImagePath": "docs/model-verification/m5stack-stackchan-hero.webp",
       "referenceSha256": "9b2297faf7d44e3f334d97545ef1bd6a9e5b2781af8e2fefcd5538d3f796e768",
       "sourceUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_04.webp",
-      "reviewedAt": "2026-12-28",
+      "reviewedAt": "2026-12-31",
       "views": [
         "front",
         "three-quarter",
@@ -207,7 +241,7 @@
       "referenceImagePath": "docs/model-verification/nvidia-jetson-orin-nano-super-developer-kit-hero.webp",
       "referenceSha256": "dc939b642f36a963ed9af930cd29726aacab953f75520917a80e9c71d01a84d5",
       "sourceUrl": "https://www.nvidia.com/content/dam/en-zz/Solutions/autonomous-machines/embedded-systems/nano-super-developer-kit/jetson-orin-nano-super-developer-kit-bbm-iat-p.jpg",
-      "reviewedAt": "2026-12-28",
+      "reviewedAt": "2026-12-31",
       "views": [
         "front",
         "three-quarter",

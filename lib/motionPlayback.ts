@@ -3,13 +3,11 @@ import type { FilmUrls } from "./projectMotion";
 
 type Connection = EventTarget & { saveData?: boolean };
 
-// Keep focus and play intent across scrolling and tab switches. No render loop
-// runs offscreen. For a film, the media clock always owns the timeline.
+// The video element owns its clock. Only procedural scenes need animation
+// frames. Keep the user's pause independent from viewport and tab visibility.
 export function playhead(
   element: HTMLCanvasElement | HTMLVideoElement,
   media: Illustration | FilmUrls,
-  range: HTMLInputElement,
-  clock: HTMLElement,
   change: (playing: boolean) => void,
   unavailable: () => void,
 ) {
@@ -28,91 +26,71 @@ export function playhead(
   let visible = false,
     running = false,
     closed = false;
-  let manual: boolean | undefined, pendingSeek: number | undefined;
+  let manual: boolean | undefined;
   let seconds = 0,
     lastTick = 0,
     raf = 0,
     attempt = 0;
-  let lastTime = "";
+  let plate: HTMLImageElement | undefined;
+  const events = new AbortController();
+  const { signal } = events;
 
-  // Some browsers fetch video despite preload="none". Supply sources only
-  // when playback or a seek is requested. A failed first codec is recoverable.
+  // No video URL reaches the browser's media loader until motion is wanted.
+  // A second <source> recovers from an unavailable first codec.
   function prepare() {
     if (!video || !("mp4" in media) || video.childElementCount) return;
     video.preload = "auto";
-    const mp4 = document.createElement("source");
-    mp4.type = 'video/mp4; codecs="avc1.640028"';
-    mp4.src = media.mp4;
-    const webm = document.createElement("source");
-    webm.type = 'video/webm; codecs="vp9"';
-    webm.src = media.webm;
-    webm.onerror = () => {
-      if (!closed) unavailable();
-    };
-    video.append(mp4, webm);
+    for (const codec of ["mp4", "webm"] as const) {
+      if (!media[codec]) continue;
+      const source = document.createElement("source");
+      source.type =
+        codec === "mp4"
+          ? 'video/mp4; codecs="avc1.640028"'
+          : 'video/webm; codecs="vp9"';
+      source.src = media[codec];
+      if (codec === "webm")
+        source.addEventListener("error", unavailable, { signal });
+      video.append(source);
+    }
     video.load();
   }
 
   function paint() {
-    if ("subject" in media && ctx) drawFrame(ctx, media, seconds, fonts);
-    const time = seconds.toFixed(1);
-    range.style.setProperty("--played", (seconds / duration) * 100 + "%");
-    if (time !== lastTime) {
-      lastTime = time;
-      range.value = time;
-      range.setAttribute(
-        "aria-valuetext",
-        time + " of " + duration + " seconds",
-      );
-    }
-    const label = "0:0" + Math.floor(seconds);
-    if (clock.textContent !== label) clock.textContent = label;
+    if (!closed && ctx && "subject" in media)
+      drawFrame(ctx, media, seconds, fonts, plate);
   }
-
   function tick(now: number) {
     if (!running || closed) return;
     raf = requestAnimationFrame(tick);
-    // Match the 30 fps studio films. Measure elapsed time rather than counting frames.
     if (now - lastTick < 1000 / 30 - 1) return;
-    seconds = video
-      ? video.currentTime
-      : (seconds + (now - lastTick) / 1000) % duration;
+    seconds = (seconds + (now - lastTick) / 1000) % duration;
     lastTick = now;
     paint();
   }
-
   function sync() {
-    const autoplay = !motion.matches && !connection?.saveData;
-    const play = (manual ?? autoplay) && visible && !document.hidden && !closed;
+    const auto = !motion.matches && !connection?.saveData;
+    const play = (manual ?? auto) && visible && !document.hidden && !closed;
     if (running === play) return;
     running = play;
     const version = ++attempt;
     if (!closed) change(play);
+    if (video) video.autoplay = play;
     if (!play) {
       cancelAnimationFrame(raf);
       video?.pause();
-      return;
-    }
-    if (video) {
-      prepare();
-      if (video.ended || video.currentTime >= duration) video.currentTime = 0;
+    } else if (video) {
       video.muted = true;
+      prepare();
       video.play().catch(() => {
-        if (attempt !== version || closed) return;
+        if (version !== attempt || closed) return;
         manual = false;
         sync();
       });
+    } else {
+      lastTick = performance.now();
+      raf = requestAnimationFrame(tick);
     }
-    lastTick = performance.now();
-    raf = requestAnimationFrame(tick);
   }
-
-  function seekVideo() {
-    if (!video || pendingSeek == null || !video.readyState) return;
-    video.currentTime = pendingSeek;
-    pendingSeek = undefined;
-  }
-
   function preferences() {
     if (manual && (motion.matches || connection?.saveData)) manual = undefined;
     sync();
@@ -124,56 +102,51 @@ export function playhead(
       1920,
       Math.max(640, Math.round(canvas.clientWidth * density)),
     );
-    canvas.width = width;
-    canvas.height = Math.round((width * 9) / 16);
+    if (canvas.width !== width) {
+      canvas.width = width;
+      canvas.height = Math.round((width * 9) / 16);
+    }
     paint();
   }
   const view = new IntersectionObserver(
     ([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+      visible = entry.isIntersecting;
+      if (visible && canvas && "subject" in media && !plate) {
+        plate = new Image();
+        plate.addEventListener("load", paint, { signal });
+        plate.src = media.backdrop;
+      }
       sync();
     },
-    { threshold: [0, 0.2] },
+    { threshold: 0 },
   );
   view.observe(element);
   const sizes = new ResizeObserver(resize);
   if (canvas) {
     sizes.observe(canvas);
     resize();
-    document.fonts.ready.then(() => {
-      if (!closed) paint();
-    });
+    document.fonts.ready.then(paint);
   }
-  video?.addEventListener("loadedmetadata", seekVideo);
-  motion.addEventListener("change", preferences);
-  connection?.addEventListener?.("change", preferences);
-  document.addEventListener("visibilitychange", sync);
-
+  video?.addEventListener("error", unavailable, { signal });
+  motion.addEventListener("change", preferences, { signal });
+  connection?.addEventListener?.("change", preferences, { signal });
+  document.addEventListener("visibilitychange", sync, { signal });
   return {
     toggle() {
       manual = !running;
       sync();
     },
-    seek(time: number) {
-      manual = false;
-      sync();
-      seconds = time;
-      if (video) {
-        pendingSeek = time;
-        prepare();
-        seekVideo();
-      }
-      paint();
-    },
     dispose() {
       closed = true;
       sync();
+      events.abort();
       sizes.disconnect();
       view.disconnect();
-      video?.removeEventListener("loadedmetadata", seekVideo);
-      motion.removeEventListener("change", preferences);
-      connection?.removeEventListener?.("change", preferences);
-      document.removeEventListener("visibilitychange", sync);
+      if (video && video.childElementCount) {
+        video.replaceChildren();
+        video.removeAttribute("src");
+        video.load();
+      }
     },
   };
 }

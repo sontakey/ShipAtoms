@@ -7,7 +7,8 @@ import { projectLabel, projects } from "../lib/catalog";
 import { sources } from "../lib/source";
 import { voiceBySlug } from "../lib/voice";
 import { currentFilm, motionFor } from "../lib/projectMotion";
-import { subjects } from "../lib/motionArt";
+import { sets, subjects } from "../lib/motionArt";
+import { storyFor } from "../lib/motionStory";
 import { motionErrors } from "./verify-integrity.mjs";
 
 test("every catalog project gets one stable animation with its own reference", () => {
@@ -24,6 +25,15 @@ test("every catalog project gets one stable animation with its own reference", (
     assert.equal("scene" in motion, !("film" in motion));
     if ("scene" in motion) {
       assert.ok(subjects.includes(motion.scene.subject), p.slug);
+      const { cues, set, backdrop, rhythm } = motion.scene;
+      assert.ok(sets.includes(set), p.slug);
+      assert.equal(backdrop, "/motion/sets/" + set + ".webp");
+      assert.ok(cues.length >= 2 && cues.length <= 4, p.slug);
+      assert.ok(
+        cues.every((c) => c.label.trim()),
+        p.slug,
+      );
+      assert.ok(rhythm.length && rhythm.every((n) => n > 0 && n <= 14), p.slug);
       assert.equal(motion.scene.name, projectLabel(p.repo) ? p.repo : p.name);
       assert.ok(Number.isInteger(motion.scene.seed));
       assert.ok(!recipes.has(JSON.stringify(motion.scene)), p.slug);
@@ -65,6 +75,78 @@ test("future entries need no special film, product model, network access or per-
   assert.notEqual(changed.scene.seed, generic.scene.seed);
 });
 
+test("updating the same entry changes its artwork and shot order from project evidence", () => {
+  const scene = (summary: string) => {
+    const motion = motionFor({
+      name: "Test bench",
+      repo: "demo/test",
+      slug: "demo--test",
+      url: "https://github.com/demo/test",
+      category: "Other",
+      summary,
+      groups: [],
+      capabilities: [],
+    });
+    assert.ok("scene" in motion);
+    return [motion.scene.set, ...motion.scene.cues.map((c) => c.kind)];
+  };
+  assert.deepEqual(scene("LoRa mesh network with position sharing."), [
+    "valley",
+    "mesh",
+    "locate",
+    "reroute",
+  ]);
+  assert.deepEqual(scene("Sky map for satellite LTE and terrestrial towers."), [
+    "sky",
+    "orbit",
+    "pass",
+    "ground",
+  ]);
+  assert.deepEqual(
+    scene(
+      "Earphone sensors measure motion, pulse, skin temperature and pressure.",
+    ),
+    ["lab", "tilt", "pulse", "heat", "pressure"],
+  );
+  assert.deepEqual(scene("Haptic knob with virtual detents and end stops."), [
+    "bench",
+    "dial",
+    "detents",
+    "stops",
+  ]);
+  assert.deepEqual(scene("Addressable RGB LEDs over Wi-Fi."), [
+    "acoustic",
+    "radio",
+    "light",
+    "pixels",
+  ]);
+});
+
+test("speech triggers and processing locations affect the sequence", () => {
+  const voice = (summary: string, processing: string) =>
+    storyFor("voice", "Speech", {
+      name: "Speaker",
+      groups: [],
+      capabilities: [],
+      summary,
+      voice: { summary, processing, group: "Assistants", explanation: "" },
+    }).cues.map((c) => c.kind);
+  assert.deepEqual(voice("Wake word and an OLED display.", "On device"), [
+    "wake",
+    "local",
+    "pixels",
+  ]);
+  assert.deepEqual(
+    voice("Push to talk with Whisper and Piper.", "Local server"),
+    ["press", "text", "server", "spectrum"],
+  );
+  assert.deepEqual(voice("Microphone input and spoken replies.", "Cloud"), [
+    "voice",
+    "cloud",
+    "voice",
+  ]);
+});
+
 test("a project's purpose takes priority over incidental hardware examples", () => {
   const examples = {
     "meshtastic--firmware": "mesh",
@@ -81,6 +163,17 @@ test("a project's purpose takes priority over incidental hardware examples", () 
     const motion = motionFor(p);
     if ("film" in motion) continue;
     assert.equal(motion.scene.subject, subject, slug);
+  }
+  for (const [slug, kinds] of Object.entries({
+    "rzeldent--esp32cam-rtsp": ["focus", "pixels", "stream"],
+    "crosspoint-reader--crosspoint-reader": ["pixels", "text"],
+  })) {
+    const motion = motionFor(projects.find((p) => p.slug === slug)!);
+    if ("scene" in motion)
+      assert.deepEqual(
+        motion.scene.cues.map((c) => c.kind),
+        kinds,
+      );
   }
 });
 
@@ -107,11 +200,29 @@ test("the approval gate catches missing reviews, changed video and a swapped ill
   const altered = structuredClone(registry);
   altered.find((m) => m.slug === "project-illustrations")!.modulePath =
     "lib/daylight.ts";
+  altered.find((m) => m.slug === "project-sets")!.files!["sky.webp"] =
+    "0".repeat(64);
   const errors = motionErrors(altered, changed).join("\n");
   assert.match(errors, /changed motion asset/);
   assert.match(errors, /invalid project film review/);
   assert.match(errors, /unregistered motion illustration/);
+  assert.match(errors, /sets\/sky\.webp: missing or changed motion asset/);
   assert.match(motionErrors(registry, {}).join("\n"), /missing film review/);
+});
+
+test("the full set of approved Vork backdrops decodes at 1440 × 810", async () => {
+  const approved = registry.find((m) => m.slug === "project-sets")!.files!;
+  assert.deepEqual(
+    Object.keys(approved).sort(),
+    sets.map((s) => s + ".webp").sort(),
+  );
+  for (const name of Object.keys(approved)) {
+    const { info } = await sharp("public/motion/sets/" + name)
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    assert.equal(info.width, 1440, name);
+    assert.equal(info.height, 810, name);
+  }
 });
 
 test("all fallback stills and film posters decode at 16:9", async () => {

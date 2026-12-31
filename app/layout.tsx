@@ -1,4 +1,3 @@
-import scenes from "@/data/scene-files.json";
 import Subscribe, { NewsletterPrompts } from "@/components/Subscribe";
 import "./tokens.css";
 import "./globals.css";
@@ -15,24 +14,6 @@ import "./reading.css";
 import "./interactions.css";
 import "./card-art.css";
 import localFont from "next/font/local";
-// CSS picks these backgrounds only after the blocking stylesheets arrive.
-// Resolve the stored theme first so dark visits never preload light artwork.
-const homeScene = `
-if (location.pathname === "/") {
-  const mobile = matchMedia("(max-width: 900px)").matches;
-  const dark = document.documentElement.dataset.theme === "dark";
-  const art = dark ? "${scenes["dark-projects"]}" : mobile ? "${scenes["featured-robots"]}" : "${scenes["featured-hero"]}";
-  const link = document.createElement("link");
-  link.rel = "preload";
-  link.as = "image";
-  link.fetchPriority = "high";
-  const tablet = mobile && matchMedia("(min-width: 641px)").matches;
-  const base = "/scenes/" + art;
-  link.imageSrcset = tablet
-    ? base + "-960.webp 1x, " + base + "-1600.webp 2x"
-    : base + "-480.webp 1x, " + base + "-960.webp 2x";
-  document.head.appendChild(link);
-}`;
 const plex = localFont({
   src: [
     {
@@ -192,7 +173,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               "try{if(localStorage.getItem('shipatoms-theme-v2')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#000000';document.querySelector('meta[name=color-scheme]').content='dark'}}catch{}",
           }}
         />
-        <script dangerouslySetInnerHTML={{ __html: homeScene }} />
         <script dangerouslySetInnerHTML={{ __html: analytics }} />
       </head>
       <body className={plex.variable}>
