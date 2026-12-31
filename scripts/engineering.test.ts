@@ -25,3 +25,18 @@ test("wake and sleep charge share one reporting interval", () => {
   assert.equal(t.hours, 960 / t.average);
   assert.ok(Math.abs(t.joules - 1.3474623) < 1e-9);
 });
+
+import { readSetup, setupQuery } from "../lib/engineering";
+
+test("calculator links restore units, copper choices and optional blanks", () => {
+  for (const [id, raw, unit, layer, weight] of [
+    ["pcb-trace-width-calculator", ["2", "10", ""], 1, 1, 3],
+    ["battery-life-calculator", ["500", "80", "5", "2", "0", "0.5", "3.7"], 1, 0, 1],
+    ["led-resistor-calculator", ["12", "3.2", "1e+1", "2"], 0, 0, 1],
+  ] as [string, string[], number, number, number][]) {
+    const query = setupQuery(id, raw, unit, layer, weight);
+    assert.deepEqual(readSetup(id, query), { raw, unit, layer, weight });
+    assert.equal(readSetup(id, query.split("&").slice(1).join("&")), undefined);
+    assert.equal(readSetup(id, query.replace(/=[^&]*/, "=bad")), undefined);
+  }
+});

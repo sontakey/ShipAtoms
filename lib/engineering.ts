@@ -43,3 +43,37 @@ export function battery(
     joules: (charge * volts) / 1000,
   };
 }
+
+const fields = {
+  "pcb-trace-width-calculator": ["amps", "rise", "length"],
+  "led-resistor-calculator": ["supply", "forward", "ma", "count"],
+  "battery-life-calculator": ["mah", "usable", "activeMa", "activeSec", "sleepUa", "interval", "volts"],
+};
+export const weights = ["0.5", "1", "2", "3"];
+
+export function setupQuery(id: string, raw: string[], unit: number, layer: number, weight: number) {
+  const params = new URLSearchParams();
+  fields[id as keyof typeof fields].forEach((name, i) => params.set(name, raw[i]));
+  if (id === "pcb-trace-width-calculator") {
+    params.set("unit", unit ? "in" : "mm");
+    params.set("layer", layer ? "internal" : "external");
+    params.set("oz", weights[weight]);
+  } else if (id === "battery-life-calculator") {
+    params.set("unit", unit ? "min" : "s");
+  }
+  return params.toString();
+}
+
+export function readSetup(id: string, search: string) {
+  const params = new URLSearchParams(search);
+  const raw = fields[id as keyof typeof fields].map(name => params.get(name) ?? "");
+  if (!raw.some(Boolean)) return;
+  const unit = Number(params.get("unit") === (id === "pcb-trace-width-calculator" ? "in" : "min"));
+  const layer = Number(params.get("layer") === "internal");
+  const weight = weights.indexOf(params.get("oz") ?? "1");
+  // Require a complete setup so missing settings never silently change a result.
+  const expected = new URLSearchParams(setupQuery(id, raw, unit, layer, weight));
+  if (weight < 0 || [...expected].some(([key, value]) => params.get(key) !== value)) return;
+  if (raw.some(v => v && (!/^-?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(v) || !Number.isFinite(+v)))) return;
+  return { raw, unit, layer, weight };
+}

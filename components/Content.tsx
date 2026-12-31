@@ -91,6 +91,13 @@ export function CollectionPage({
       {directory && <Library path={path} />}
       <div className="collection">
         <Intro path={path} detail={path.startsWith("/lessons/")} />
+        {path === "/tools" && (
+          <SectionNav label="Electronics calculators" wrap>
+            <a href="/tools/pcb-trace-width-calculator#convert">IPC-2221 trace width</a>
+            <a href="/tools/led-resistor-calculator#convert">LED resistor</a>
+            <a href="/tools/battery-life-calculator#convert">Battery life</a>
+          </SectionNav>
+        )}
         {!path.startsWith("/lessons/") && (
           <CollectionHighlights group={group} category={category} />
         )}

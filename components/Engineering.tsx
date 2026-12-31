@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChoiceStrip, ActionButton } from "./ShellKit";
 import { Copy } from "./Copy";
-import { battery, standard, trace } from "@/lib/engineering";
+import { battery, standard, trace, readSetup, setupQuery, weights } from "@/lib/engineering";
 
 const profiles = [
   ["S3 Wi-Fi sensor", "120", "3", "7", "597"],
@@ -23,7 +23,7 @@ const cells = [
   "2500 mAh 18650",
   "2000 mAh 2xAA",
 ];
-const weights = ["0.5", "1", "2", "3"];
+
 const format = (x: number) => String(Number(x.toPrecision(9)));
 
 export default function Engineering({ id }: { id: string }) {
@@ -39,6 +39,18 @@ export default function Engineering({ id }: { id: string }) {
   const [layer, setLayer] = useState(0),
     [weight, setWeight] = useState(1),
     [unit, setUnit] = useState(0);
+  const [base, setBase] = useState("");
+  useEffect(() => {
+    setBase(location.origin + location.pathname);
+    const setup = readSetup(id, location.search);
+    if (setup) {
+      set(setup.raw);
+      setUnit(setup.unit);
+      setLayer(setup.layer);
+      setWeight(setup.weight);
+    }
+  }, [id]);
+  const link = base + "?" + setupQuery(id, raw, unit, layer, weight) + "#convert";
   const labels = pcb
     ? [
         "Current (A)",
@@ -237,7 +249,10 @@ export default function Engineering({ id }: { id: string }) {
       {warning ? (
         <p role="alert">{warning}</p>
       ) : (
-        <div className="rounded-xl border border-[var(--line)] p-4">
+        <div className="min-w-0 rounded-xl border border-[var(--line)] bg-[var(--panel)] p-4 [overflow-wrap:anywhere]">
+          <h3 className="mb-3 text-[var(--green)]">
+            {pcb ? "Minimum trace width" : led ? "Resistor options" : "Battery estimate"}
+          </h3>
           <div
             aria-live="polite"
             className="grid gap-3 mb-4 font-mono sm:grid-cols-2"
@@ -261,11 +276,11 @@ export default function Engineering({ id }: { id: string }) {
               results.map((r, i) => <div key={i}>{r}</div>)
             )}
           </div>
-          <Copy
-            key={results.join()}
-            value={results.join("\n")}
-            label="Copy results"
-          />
+          <div className="flex flex-wrap gap-2 border-t border-[var(--line)] pt-3">
+            <Copy key={results.join()} value={results.join("\n")} label="Copy results" />
+            {base && <Copy key={link} value={link} label="Copy setup link" />}
+          </div>
+          <p className="mt-2 text-sm">The link reopens this calculator with your inputs and units.</p>
         </div>
       )}
       <p>
