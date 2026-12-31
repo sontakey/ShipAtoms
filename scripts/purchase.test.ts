@@ -10,7 +10,8 @@ test("approved stores keep Amazon secondary, Waveshare remains exclusive", () =>
     const row = purchase(p);
     assert.equal(
       row.sponsored,
-      ["Seeed Studio", "SparkFun"].includes(p.brand) ||
+      // The Clip uses a descriptive URL without an approved numeric SKU.
+      (["Seeed Studio", "SparkFun"].includes(p.brand) && p.slug !== "seeed-respeaker-clip") ||
         !!lilygoLink((stores as Record<string, string>)[p.slug] ?? p.officialUrl),
       p.slug,
     );

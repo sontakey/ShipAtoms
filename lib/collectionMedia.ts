@@ -1,4 +1,5 @@
 export const collectionMedia: Record<string, string> = {
+  "ai-hardware": "/products/brilliant-labs-halo.webp",
   "x-hardware-discoveries": "/products/pollen-robotics-reachy-mini.webp",
   "voice-assistants": "/projects/basedhardware--omi.webp",
   "open-wearables": "/projects/sqfmi--watchy.webp",

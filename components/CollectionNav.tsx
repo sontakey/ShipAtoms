@@ -11,6 +11,7 @@ const shortNames: Record<string, string> = {
   "ai-lab-instruments": "Lab instruments",
   "ai-drones-rovers": "Drones & rovers",
   "ai-smart-home": "Smart home",
+  "ai-hardware": "AI hardware",
   stackchan: "StackChan",
   microduck: "Microduck",
   "open-wearables": "Wearables",
@@ -31,6 +32,7 @@ export function CollectionNav({
   const order = Object.keys(shortNames);
   function rank(slug: string) {
     if (current === "ai-precision-agriculture" && ["edge-ai-vision", "tinyml-sensors"].includes(slug)) return -1;
+    if (slug === "ai-hardware" && ["ai-smart-glasses", "open-wearables", "stackchan", "microduck"].includes(current || "")) return -1;
     if (current === "ai-audio-dsp" && ["tinyml-sensors", "voice-assistants", "esp32-s3"].includes(slug)) return -1;
     if (current === "ai-3d-printing" && ["ai-hardware-design", "edge-ai-vision", "local-ai-devices", "ai-lab-instruments"].includes(slug)) return -1;
     if (current === "open-biosignal-ai" && slug === "open-wearables") return -2;

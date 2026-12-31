@@ -1,4 +1,5 @@
 import { projects as firmware, appPath } from "./flash";
+import { hardwareGroups } from "./hardwareGroups";
 import { pages, index, directory, scoped, mapEntries } from "./index";
 import { group, projectCard, projects } from "./catalog";
 import { ranked } from "./ranking";
@@ -19,6 +20,10 @@ export function listing(path: string): Entry[] {
     return Object.values(firmware)
       .filter((app) => app.collection === "app-pixels")
       .map((app) => ({ name: app.name, href: appPath(app) }));
+  if (path === "/collections/ai-hardware")
+    return hardwareGroups.flatMap(group => group.devices.map(([href, , label]) => ({
+      href, name: label || items.find(row => row.href === href)!.name,
+    })));
   if (path === "/catalog") return items.slice(0, 36);
   if (path === "/build-packs")
     return packRows()

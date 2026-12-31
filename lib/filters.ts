@@ -52,6 +52,13 @@ export function match(x: Item, s: State, skip?: Key) {
 export const hubs = [
   ...aiCategories.map(({ slug, name, summary }) => ({ slug, name, summary, guide: summary, filter: { topic: slug, device: undefined } })),
   {
+    slug: "ai-hardware",
+    name: "AI hardware directory",
+    filter: { topic: "ai-hardware" },
+    summary: "Explore desktop robots, AI glasses and AI wearables. Compare sensors, find firmware and try one small experiment before connecting a model.",
+    guide: "Trace one input from a sensor to a screen, speaker or motor.",
+  },
+  {
     slug: "x-hardware-discoveries",
     name: "Hardware discoveries from X",
     filter: { topic: "x-hardware-discoveries" },

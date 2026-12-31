@@ -1,0 +1,33 @@
+.group {
+  margin-block: 2.5rem;
+}
+.group > p {
+  max-width: var(--measure);
+  margin-bottom: 1.5rem;
+}
+.group article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.group article > a {
+  flex: 1;
+}
+.group article img {
+  object-fit: contain;
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0.25rem 1rem;
+  font-size: 0.875rem;
+}
+.sources span {
+  margin-right: auto;
+}
+.sources a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

@@ -9446,5 +9446,322 @@
   "schematicUrl": null,
   "memorySource": "https://www.adafruit.com/product/5768",
   "referenceNote": "Official Adafruit reference for product 5768. Check the pin labels against the linked guide before wiring."
+ },
+ {
+  "slug": "hachimodock",
+  "name": "HachimoDock",
+  "brand": "AI Maker Lab",
+  "platformSlug": "",
+  "category": "Desktop companion",
+  "chip": "ESP32-P4",
+  "cpu": "Unverified",
+  "ram": "Unverified",
+  "flash": "Unverified",
+  "psram": "Unverified",
+  "wireless": "Wi-Fi 6 and Bluetooth on WiFi6 boards only",
+  "usb": "USB data connection",
+  "gpioAndInterfaces": "Three buttons, four-way joystick with center press and touch input",
+  "display": "2.8-inch MIPI-DSI, 480 × 640",
+  "camera": "Unverified",
+  "audio": "Onboard microphone, desktop speech recognition",
+  "sensors": "Unverified",
+  "powerAndBattery": "Unverified",
+  "dimensions": "Unverified",
+  "variants": "WiFi6 and Pico, each in v1 and v3",
+  "frameworks": [
+   "Unverified"
+  ],
+  "officialUrl": "https://github.com/ai-maker-lab/HachimoDock",
+  "docsUrl": "https://github.com/ai-maker-lab/HachimoDock",
+  "summary": "A desktop pet shows what a coding agent is doing. A companion app sends task updates to the screen while you work.",
+  "vibeCodingNotes": "Start with a local task and watch the face change as the task finishes. Keep the desktop client running.",
+  "knownGotchas": "Pico firmware has no radio support. Match both the board family and revision before flashing. The source has noncommercial restrictions.",
+  "compatibleSoftware": [
+   "ai-maker-lab--hachimodock"
+  ],
+  "relatedProjects": [],
+  "relatedProducts": [
+   "m5stack-stackchan"
+  ],
+  "faqs": [
+   {
+    "question": "Why does wireless pairing fail on Pico?",
+    "answer": "Pico firmware has no radio support. Match both the board family and revision before flashing. The source has noncommercial restrictions."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://image.lceda.cn/oshwhub/pullImage/0187d6df22f74724acda54e111c7c850.png",
+   "author": "AI Maker Lab",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-31",
+   "width": 1200,
+   "height": 675,
+   "alt": "AI Maker Lab HachimoDock",
+   "path": "/products/hachimodock.webp",
+   "sha256": "dbfabfab43777895be642b64fd6252e0dc8f6c09a21d5d14345b6f2ea45682cd"
+  },
+  "pinSource": null,
+  "buildTarget": "ai-maker-lab/HachimoDock",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://github.com/ai-maker-lab/HachimoDock",
+  "referenceNote": "Hardware reference from AI Maker Lab. See ai-maker-lab/HachimoDock for software and license terms.",
+  "collection": "ai-hardware"
+ },
+ {
+  "slug": "seeed-respeaker-clip",
+  "name": "reSpeaker Clip",
+  "brand": "Seeed Studio",
+  "platformSlug": "",
+  "category": "Wearable recorder",
+  "chip": "nRF5340",
+  "cpu": "Unverified",
+  "ram": "Unverified",
+  "flash": "8 MB SPI flash plus 2 GB microSD storage",
+  "psram": "Unverified",
+  "wireless": "Bluetooth LE 5.3, Wi-Fi 6 via nRF7002",
+  "usb": "CDC serial and mass storage via magnetic base",
+  "gpioAndInterfaces": "Unverified",
+  "display": "88 × 48 OLED",
+  "camera": "Unverified",
+  "audio": "Two PDM microphones",
+  "sensors": "Unverified",
+  "powerAndBattery": "240 mAh Li-Po",
+  "dimensions": "Unverified",
+  "variants": "Unverified",
+  "frameworks": [
+   "Zephyr"
+  ],
+  "officialUrl": "https://www.seeedstudio.com/respeaker-clip-wearable-ai-recorder.html",
+  "docsUrl": "https://seeed-studio.github.io/reSpeaker_Clip/",
+  "summary": "Record speech locally and transfer the file to a phone. The app can send audio to a transcription provider of your choice.",
+  "vibeCodingNotes": "Run the USB console sample first. Record your own voice for five seconds and check the file locally.",
+  "knownGotchas": "Check the destination configured in the app before syncing. Ask everyone present before recording or sharing audio.",
+  "compatibleSoftware": [
+   "seeed-studio--respeaker_clip"
+  ],
+  "relatedProjects": [],
+  "relatedProducts": [
+   "brilliant-labs-halo"
+  ],
+  "faqs": [
+   {
+    "question": "Where does transcription happen?",
+    "answer": "Check the destination configured in the app before syncing. Ask everyone present before recording or sharing audio."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://raw.githubusercontent.com/Seeed-Studio/reSpeaker_Clip/ea4e9f2ea9bf83c1746853be7e2f9ff00fb04108/docs/assets/product/front.webp",
+   "author": "Seeed Studio",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-31",
+   "width": 1050,
+   "height": 941,
+   "alt": "Seeed Studio reSpeaker Clip",
+   "path": "/products/seeed-respeaker-clip.webp",
+   "sha256": "9b72f453e6f4ed92fb49398ad1a87773d9f87e684f05d464ff215426607356a8"
+  },
+  "pinSource": null,
+  "buildTarget": "Seeed-Studio/reSpeaker_Clip",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://github.com/Seeed-Studio/reSpeaker_Clip",
+  "referenceNote": "Hardware reference from Seeed Studio. See Seeed-Studio/reSpeaker_Clip for software and license terms.",
+  "collection": "ai-hardware"
+ },
+ {
+  "slug": "brilliant-labs-halo",
+  "name": "Halo",
+  "brand": "Brilliant Labs",
+  "platformSlug": "",
+  "category": "AI glasses",
+  "chip": "Alif Balletto B1",
+  "cpu": "Cortex-M55 with Ethos-U55 neural processor",
+  "ram": "Unverified",
+  "flash": "Unverified",
+  "psram": "Unverified",
+  "wireless": "Bluetooth LE 5.3",
+  "usb": "Unverified",
+  "gpioAndInterfaces": "Unverified",
+  "display": "MIPI-DSI",
+  "camera": "Unverified",
+  "audio": "On-device echo cancellation",
+  "sensors": "Unverified",
+  "powerAndBattery": "Unverified",
+  "dimensions": "Unverified",
+  "variants": "Unverified",
+  "frameworks": [
+   "Zephyr",
+   "Lua"
+  ],
+  "officialUrl": "https://brilliant.xyz/products/halo",
+  "docsUrl": "https://github.com/brilliantlabsAR/halo-firmware",
+  "summary": "Halo pairs a near-eye display with a Lua runtime. The firmware separates voice processing from the code that draws on the display.",
+  "vibeCodingNotes": "Trace a Lua drawing command to the display driver before building a new firmware image.",
+  "knownGotchas": "Use the documented Bluetooth test boot and confirmation procedure. Review the separate Alif license before redistributing a build.",
+  "compatibleSoftware": [
+   "brilliantlabsar--halo-firmware"
+  ],
+  "relatedProjects": [],
+  "relatedProducts": [
+   "seeed-respeaker-clip"
+  ],
+  "faqs": [
+   {
+    "question": "Can I update Halo wirelessly?",
+    "answer": "Use the documented Bluetooth test boot and confirmation procedure. Review the separate Alif license before redistributing a build."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://brilliant.xyz/cdn/shop/files/Halo_1.png?v=1753738731",
+   "author": "Brilliant Labs",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-31",
+   "width": 1200,
+   "height": 1200,
+   "alt": "Brilliant Labs Halo",
+   "path": "/products/brilliant-labs-halo.webp",
+   "sha256": "db2f2368d8589b34b921dd354e8cdd57d0f0f486e5aaf594365c8637766983f5"
+  },
+  "pinSource": null,
+  "buildTarget": "brilliantlabsAR/halo-firmware",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://github.com/brilliantlabsAR/halo-firmware",
+  "referenceNote": "Hardware reference from Brilliant Labs. See brilliantlabsAR/halo-firmware for software and license terms.",
+  "collection": "ai-hardware"
+ },
+ {
+  "slug": "pine64-pinetime",
+  "name": "PineTime",
+  "brand": "PINE64",
+  "platformSlug": "",
+  "category": "Smartwatch",
+  "chip": "nRF52832",
+  "cpu": "64 MHz",
+  "ram": "Unverified",
+  "flash": "Unverified",
+  "psram": "Unverified",
+  "wireless": "Bluetooth 5, Bluetooth LE",
+  "usb": "Unverified",
+  "gpioAndInterfaces": "Unverified",
+  "display": "1.3-inch 240 × 240 IPS touchscreen",
+  "camera": "Unverified",
+  "audio": "Unverified",
+  "sensors": "Accelerometer and heart rate sensor",
+  "powerAndBattery": "Unverified",
+  "dimensions": "37.5 × 40 × 11 mm",
+  "variants": "Unverified",
+  "frameworks": [
+   "InfiniTime"
+  ],
+  "officialUrl": "https://pine64.org/devices/pinetime/",
+  "docsUrl": "https://github.com/InfiniTimeOrg/InfiniTime",
+  "summary": "Study how InfiniTime turns wrist movement into a step count. The watch gives you a small display for checking sensor events as they happen.",
+  "vibeCodingNotes": "Compare the step count before and after ten steps. Trace the displayed value back to the motion sensor in InfiniTime.",
+  "knownGotchas": "Repeat the test while seated and moving only your arm. Count any false steps before using the signal in an activity classifier.",
+  "compatibleSoftware": [
+   "infinitimeorg--infinitime"
+  ],
+  "relatedProjects": [],
+  "relatedProducts": [
+   "espruino-bangle-js-2"
+  ],
+  "faqs": [
+   {
+    "question": "Does a wrist movement always mean a step?",
+    "answer": "Repeat the test while seated and moving only your arm. Count any false steps before using the signal in an activity classifier."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://pine64.org/devices/images/pinetime.png",
+   "author": "PINE64",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-31",
+   "width": 542,
+   "height": 605,
+   "alt": "PINE64 PineTime",
+   "path": "/products/pine64-pinetime.webp",
+   "sha256": "de19f2e8ec8ba3b576331665b7ff769209996dc703e56535526f6e8cf8cf3beb"
+  },
+  "pinSource": null,
+  "buildTarget": "InfiniTimeOrg/InfiniTime",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://github.com/InfiniTimeOrg/InfiniTime",
+  "referenceNote": "Hardware reference from PINE64. See InfiniTimeOrg/InfiniTime for software and license terms.",
+  "collection": "ai-hardware"
+ },
+ {
+  "slug": "espruino-bangle-js-2",
+  "name": "Bangle.js 2",
+  "brand": "Espruino",
+  "platformSlug": "",
+  "category": "Smartwatch",
+  "chip": "nRF52840",
+  "cpu": "64 MHz Arm Cortex-M4",
+  "ram": "256 KB",
+  "flash": "1024 KB internal and 8 MB external",
+  "psram": "Unverified",
+  "wireless": "Bluetooth LE",
+  "usb": "Unverified",
+  "gpioAndInterfaces": "Unverified",
+  "display": "1.3-inch 176 × 176 always-on color LCD",
+  "camera": "Unverified",
+  "audio": "Unverified",
+  "sensors": "KX022 accelerometer, GPS and heart rate monitor",
+  "powerAndBattery": "Unverified",
+  "dimensions": "Unverified",
+  "variants": "Unverified",
+  "frameworks": [
+   "Espruino",
+   "JavaScript"
+  ],
+  "officialUrl": "https://www.espruino.com/Bangle.js2",
+  "docsUrl": "https://github.com/espruino/BangleApps",
+  "summary": "Write a JavaScript watch app that reacts to motion. The browser app loader lets you try a gesture experiment without rebuilding the operating system.",
+  "vibeCodingNotes": "Plot one accelerometer axis in a watch app. Compare a deliberate wrist turn with normal walking before choosing a gesture threshold.",
+  "knownGotchas": "Check coordinates against the 176 × 176 screen and test text at the edges on Bangle.js 2.",
+  "compatibleSoftware": [
+   "espruino--bangleapps"
+  ],
+  "relatedProjects": [],
+  "relatedProducts": [
+   "pine64-pinetime"
+  ],
+  "faqs": [
+   {
+    "question": "Will a first-generation watch layout fit?",
+    "answer": "Check coordinates against the 176 × 176 screen and test text at the edges on Bangle.js 2."
+   }
+  ],
+  "image": {
+   "sourceUrl": "https://www.espruino.com/refimages/Banglejs2_main.jpg",
+   "author": "Espruino",
+   "license": "Official product image",
+   "licenseUrl": null,
+   "verifiedDate": "2026-12-31",
+   "width": 600,
+   "height": 337,
+   "alt": "Espruino Bangle.js 2",
+   "path": "/products/espruino-bangle-js-2.webp",
+   "sha256": "ec68082e3aae349b1b51d063c00d0319124065ffc29fce07ea3c162b81ed2cd9"
+  },
+  "pinSource": null,
+  "buildTarget": "espruino/BangleApps",
+  "drawingUrl": null,
+  "memorySource": null,
+  "schematicUrl": null,
+  "setupUrl": "https://github.com/espruino/BangleApps",
+  "referenceNote": "Hardware reference from Espruino. See espruino/BangleApps for software and license terms.",
+  "collection": "ai-hardware"
  }
 ]

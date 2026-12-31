@@ -52,6 +52,18 @@ test("every indexable description, social card and editorial date is valid", () 
   }
 });
 
+test("AI hardware lists each device once in display order with a verified card", () => {
+  const hub = hubs.find(h => h.slug === "ai-hardware")!;
+  const rows = listing("/collections/ai-hardware");
+  const devices = items.filter(row => match(row, hub.filter));
+  assert.equal(rows.length, new Set(rows.map(row => row.href)).size);
+  assert.deepEqual(new Set(rows.map(row => row.href)), new Set(devices.map(row => row.href)));
+  assert.ok(devices.every(row => row.image));
+  assert.equal(rows[0].href, "/products/m5stack-stackchan");
+  assert.ok(rows.some(row => row.name === "OpenGlass"));
+  assert.ok(rows.some(row => row.name === "Watchy"));
+});
+
 test("collection membership resolves to canonical pages", async () => {
   const redirects = new Set((await config.redirects!()).map((r) => r.source));
   for (const hub of hubs) {

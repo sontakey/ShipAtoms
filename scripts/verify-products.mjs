@@ -11,6 +11,9 @@ const hashes = new Set(),
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 assert(boards.length >= 118 && repos.length >= 162);
 const domains = {
+  "Brilliant Labs": "brilliant.xyz",
+  PINE64: "pine64.org",
+  Espruino: "espruino.com",
   "Pollen Robotics": "pollen-robotics.com",
   Espressif: "espressif.com",
   "Ai-Thinker": "ai-thinker.com",
@@ -31,6 +34,7 @@ const domains = {
   "Orange Pi": "orangepi.org",
 };
 const githubOwners = {
+  "AI Maker Lab": "ai-maker-lab",
   "Pollen Robotics": "pollen-robotics",
   "Antoine Pirrone": "apirrone",
   "Luwu Dynamics": "luwudynamics",
@@ -173,7 +177,10 @@ for (const p of boards) {
   }
   for (const k of ["sourceUrl", "author", "license", "alt", "verifiedDate"])
     assert(p.image[k], p.slug + " " + k);
-  assert(p.relatedProjects.length);
+  // A standalone firmware page can be the device's only build reference.
+  assert(p.relatedProjects.length || repos.some((r) =>
+    !r.projectSlug && r.url === p.setupUrl && p.compatibleSoftware.includes(r.slug)
+  ), p.slug + " missing project or direct firmware reference");
   assert(p.compatibleSoftware.length);
   for (const id of p.compatibleSoftware)
     assert(

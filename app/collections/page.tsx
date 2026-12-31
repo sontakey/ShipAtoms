@@ -11,6 +11,7 @@ import { pageInfo } from "@/lib";
 import { hubs } from "@/lib/filters";
 const covers: Record<string, string> = {
   "ai-precision-agriculture": "/card-media/crop-plantcv.webp",
+  "ai-hardware": "/products/brilliant-labs-halo.webp",
   "ai-audio-dsp": "/card-media/audio-guitarpedalstm32.webp",
   "ai-3d-printing": "/card-media/print-forgetti.webp",
   "open-biosignal-ai": "/card-media/bio-max30003.webp",
