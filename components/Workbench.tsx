@@ -93,6 +93,7 @@ export function Workbench({ current }: { current?: string }) {
   const [index, setIndex] = useState<Map<string, Entry>>();
   const [incoming, setIncoming] = useState<string[]>([]);
   const [choice, choose] = useState<number>();
+  const [manual, setManual] = useState("");
   const [message, say] = useState("");
   const [expanded, expand] = useState(false);
   const panel = useRef<HTMLElement>(null);
@@ -149,13 +150,14 @@ export function Workbench({ current }: { current?: string }) {
     return null;
   const limit = current ? 3 : 6;
   async function copy() {
+    const link = location.origin + "/" + shortlist(saved);
     try {
-      await navigator.clipboard.writeText(
-        location.origin + "/" + shortlist(saved),
-      );
+      await navigator.clipboard.writeText(link);
+      setManual("");
       say("Shortlist link copied.");
     } catch {
-      say("Clipboard unavailable. Allow clipboard access to copy the link.");
+      setManual(link);
+      say("Clipboard unavailable. Select the link and choose Copy.");
     }
   }
   return (
@@ -179,6 +181,7 @@ export function Workbench({ current }: { current?: string }) {
           value={active}
           onChange={(i) => {
             choose(i);
+            setManual("");
             expand(false);
             say("");
           }}
@@ -190,15 +193,15 @@ export function Workbench({ current }: { current?: string }) {
           return (
             <div key={path}>
               <a href={path}>
-                <HardwareThumb wide src={row.img} />
+                <div className="bench-image">
+                  <HardwareThumb wide src={row.img} />
+                  {row.img.startsWith("/products/") && (
+                    <small>Hardware reference</small>
+                  )}
+                </div>
                 <span>
                   {row.name}
-                  <small>
-                    {row.img.startsWith("/products/")
-                      ? "Hardware reference · "
-                      : ""}
-                    {row.owner}
-                  </small>
+                  <small>{row.owner}</small>
                 </span>
               </a>
               {active === 0 && (
@@ -208,6 +211,7 @@ export function Workbench({ current }: { current?: string }) {
                   onClick={() => {
                     update((d) => remove(d, path));
                     choose(0);
+                    setManual("");
                     say(row.name + " removed.");
                   }}
                 >
@@ -250,6 +254,7 @@ export function Workbench({ current }: { current?: string }) {
               onClick={() => {
                 update((d) => merge(d, links));
                 choose(0);
+                setManual("");
                 say("Shortlist added to saved projects.");
               }}
             >
@@ -257,6 +262,17 @@ export function Workbench({ current }: { current?: string }) {
             </ActionButton>
           ))}
         <span role="status">{message}</span>
+        {manual && active === 0 && (
+          <input
+            type="text"
+            readOnly
+            autoFocus
+            aria-label="Shortlist link"
+            value={manual}
+            onFocus={(event) => event.currentTarget.select()}
+            onClick={(event) => event.currentTarget.select()}
+          />
+        )}
       </div>
     </aside>
   );

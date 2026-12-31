@@ -77,13 +77,27 @@
 .bench-list small {
   display: block;
   margin-top: 4px;
-  font-size: 11px;
+  font: 400 13px/1.35 var(--sans);
   color: var(--dim);
-  font-weight: 400;
+}
+.bench-image {
+  flex: 0 0 104px;
+  text-align: center;
+}
+.bench-image small {
+  font-size: 12px;
+}
+.bench-foot input {
+  flex-basis: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ui);
+  border-radius: 8px;
+  font-size: 16px;
 }
 body .bench-list img.hardware-thumb {
-  width: 76px;
-  height: 54px;
+  width: 100%;
+  height: 72px;
   flex: none;
   object-fit: contain;
   background: #f5faf6;
@@ -110,9 +124,11 @@ body .bench-list img.hardware-thumb {
     gap: 9px;
     font-size: 15px;
   }
+  .bench-image {
+    flex-basis: 80px;
+  }
   body .bench-list img.hardware-thumb {
-    width: 54px;
-    height: 46px;
+    height: 62px;
   }
   .project-bench .seg {
     width: 100%;
@@ -124,4 +140,21 @@ body .bench-list img.hardware-thumb {
   .project-save {
     gap: 8px;
   }
+}
+
+@media (max-width: 355px) {
+  .bench-list a {
+    padding: 8px 0 8px 8px;
+    gap: 8px;
+  }
+  .bench-image {
+    flex-basis: 68px;
+  }
+  .bench-list button {
+    width: 40px;
+  }
+}
+.bench-foot input::selection {
+  background: var(--green);
+  color: var(--void);
 }

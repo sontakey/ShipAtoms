@@ -46,7 +46,7 @@ export const metadata = {
 // Queue the page view and early interactions immediately. Load each vendor once
 // after load, or sooner if the visitor is already leaving the page.
 const analytics = `
-if (!location.hash.startsWith("#shortlist=") && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl && ["shipatoms.com","www.shipatoms.com"].includes(location.hostname)) {
+if (navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl && ["shipatoms.com","www.shipatoms.com"].includes(location.hostname)) {
 window.dataLayer = window.dataLayer || [];
 window.gtag = function(){dataLayer.push(arguments)};
 gtag('js', new Date());
@@ -122,7 +122,11 @@ gtag('config', 'G-TY7HHWE8EP', {
     tag.async = true;
     tag.fetchPriority = 'low';
     tag.src = src;
-    if (key) tag.dataset.key = key;
+    if (key) {
+      tag.dataset.key = key;
+      // Ahrefs retains fragments when it filters query parameters.
+      tag.dataset.pageLocation = analyticsUrl(location.href);
+    }
     document.head.appendChild(tag);
   }
   function start() {
