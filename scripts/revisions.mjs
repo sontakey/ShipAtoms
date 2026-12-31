@@ -7,6 +7,8 @@ export function fingerprint(html) {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   if (!main) throw Error("Missing main content");
   const content = main
+    // Production renders a signup form where offline builds show a fallback.
+    .replace(/<aside\b[^>]*class="subscribe(?: [^"]*)?"[^>]*>[\s\S]*?<\/aside>/g, "")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, "")
     .replace(/·\s*Updated\s*<time[^>]*>[^<]*<\/time>/g, "")
     .replace(/<[^>]+>/g, tag => " " + (tag.match(/\s(?:href|src|alt|poster|aria-label)="[^"]*"/g) ?? []).join(" ") + " ")
