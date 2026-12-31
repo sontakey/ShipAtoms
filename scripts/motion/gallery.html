@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="license" href="PLEX_LICENSE" title="IBM Plex Mono" />
+    <title>ShipAtoms · Motion library</title>
+    <style>
+      @font-face {
+        font-family: Switzer;
+        src: url(SWITZER_FILE) format("woff2");
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: Plex;
+        src: url(PLEX_FILE) format("woff2");
+        font-weight: 500;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        font: 14px/1.4 var(--font-sans, system-ui);
+        color: var(--foreground, #172623);
+        margin: 0;
+      }
+      main {
+        max-width: 980px;
+        margin: auto;
+        container-type: inline-size;
+      }
+      #media {
+        position: relative;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        border-radius: var(--radius, 12px);
+        width: 100%;
+        background: #071316;
+        cursor: pointer;
+      }
+      #media > * {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+      }
+      #media > [hidden] {
+        display: none;
+      }
+      button,
+      select {
+        font: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: inherit;
+        background: none;
+        padding: 8px 12px;
+        border: 1px solid var(--border, #b8c8c3);
+        border-radius: var(--radius, 8px);
+        height: 38px;
+      }
+      button[aria-pressed="true"] {
+        background: var(--foreground, #10211d);
+        color: var(--background, #fff);
+        border-color: var(--foreground, #10211d);
+      }
+      select {
+        width: 100%;
+        padding-right: 25px;
+        background: var(--background, white);
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--ring, #14885e);
+        outline-offset: 2px;
+      }
+      button:hover:not([aria-pressed="true"]) {
+        background: var(--secondary, #eef4f2);
+      }
+      nav {
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        gap: 8px;
+        margin: 0 0 10px;
+      }
+      #bar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 6px 0 8px;
+      }
+      #bar button {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 36px;
+        border: 0;
+        padding: 0;
+      }
+      svg {
+        display: block;
+        fill: currentColor;
+        height: 21px;
+        width: 21px;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+        accent-color: var(--success, #0c8960);
+        cursor: pointer;
+      }
+      output {
+        font:
+          500 12px Plex,
+          monospace;
+        margin: 0 6px;
+        white-space: nowrap;
+      }
+      #caption {
+        display: flex;
+        align-items: baseline;
+        gap: 8px 15px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      h2 {
+        font:
+          600 21px/1.2 Switzer,
+          system-ui;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      small {
+        font:
+          500 11px/1.4 Plex,
+          monospace;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      p {
+        line-height: 1.52;
+        margin: 6px 0 0;
+        max-width: 79ch;
+      }
+      @container (max-width:530px) {
+        nav {
+          grid-template-columns: auto auto minmax(0, 1fr);
+          gap: 5px;
+        }
+        nav button,
+        select {
+          font-size: 12px;
+          padding: 7px 8px;
+        }
+        #bar {
+          gap: 4px;
+        }
+        #bar button {
+          width: 29px;
+        }
+        output {
+          font-size: 11px;
+          margin: 0 3px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        small {
+          font-size: 10px;
+        }
+        p {
+          font-size: 13px;
+        }
+      }
+      @container (max-width:340px) {
+        nav {
+          grid-template-columns: 1fr 1fr;
+        }
+        select {
+          grid-column: 1/-1;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          color: var(--foreground, #ebf6f1);
+        }
+        select {
+          background: var(--background, #18201e);
+        }
+        button[aria-pressed="true"] {
+          background: var(--foreground, #d6f7ea);
+          color: var(--background, #17241f);
+        }
+        button:hover:not([aria-pressed="true"]) {
+          background: var(--secondary, #35423e);
+        }
+      }
+      #media canvas {
+        font-family: Switzer, sans-serif;
+        --mono: Plex, monospace;
+      }
+      p,
+      small {
+        color: inherit;
+        opacity: 0.82;
+      }
+      #track {
+        appearance: none;
+        cursor: pointer;
+        height: 32px;
+        margin: 0;
+        background: linear-gradient(
+            90deg,
+            var(--success, #11835c) var(--played, 0%),
+            var(--muted-foreground, #91a49e) var(--played, 0%)
+          )
+          center/100% 4px no-repeat;
+      }
+      #track::-webkit-slider-thumb {
+        appearance: none;
+        width: 14px;
+        height: 14px;
+        background: var(--success, #11835c);
+        border-radius: 50%;
+      }
+      #track::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border: none;
+        background: var(--success, #11835c);
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Choose an animation">
+        <button type="button" id="ru" aria-pressed="true">RuView</button>
+        <button type="button" id="bl" aria-pressed="false">
+          MCP for Blender
+        </button>
+        <select id="more" aria-label="Choose a project"></select>
+      </nav>
+      <div id="media">
+        <video
+          id="video"
+          playsinline
+          muted
+          loop
+          preload="metadata"
+          aria-describedby="desc"
+        ></video>
+        <canvas
+          id="art"
+          width="1440"
+          height="810"
+          role="img"
+          aria-describedby="desc"
+          hidden
+        ></canvas>
+      </div>
+      <div id="bar">
+        <button type="button" id="play" aria-label="Play">
+          <svg viewBox="0 0 24 24"><path id="symbol" d="M6 4v16l14-8z" /></svg>
+        </button>
+        <input
+          id="track"
+          type="range"
+          min="0"
+          max="8"
+          step="0.1"
+          value="0"
+          aria-label="Playback position"
+        />
+        <output for="track" aria-hidden="true"
+          ><span id="time">0:00</span> / 0:08</output
+        >
+        <button
+          type="button"
+          id="prev"
+          title="Previous project"
+          aria-label="Previous project"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="2"
+              d="m15 5-7 7 7 7"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="next"
+          title="Next project"
+          aria-label="Next project"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="2"
+              d="m9 5 7 7-7 7"
+            />
+          </svg>
+        </button>
+      </div>
+      <div id="caption">
+        <h2 id="title"></h2>
+        <small id="kind"></small>
+      </div>
+      <p id="desc" aria-live="polite"></p>
+    </main>
+    <script type="application/json" id="catalog">
+      CATALOG_DATA
+    </script>
+    <script type="module">
+      import { playhead } from "PLAYBACK_MODULE";
+      const get = (id) => document.getElementById(id);
+      const { library, start } = JSON.parse(get("catalog").textContent);
+      const video = get("video"),
+        canvas = get("art"),
+        slider = get("track"),
+        menu = get("more");
+      let index, player;
+
+      function change(playing) {
+        const label = playing ? "Pause" : "Play";
+        get("play").setAttribute("aria-label", label);
+        get("play").title = label;
+        get("symbol").setAttribute(
+          "d",
+          playing ? "M5 4h5v16H5zM14 4h5v16h-5z" : "M6 4v16l14-8z",
+        );
+      }
+
+      function choose(n) {
+        player?.dispose();
+        index = (n + library.length) % library.length;
+        const item = library[index];
+        get("ru").setAttribute("aria-pressed", index === 0);
+        get("bl").setAttribute("aria-pressed", index === 1);
+        menu.value = index < 2 ? "" : String(index);
+        get("title").textContent = item.title;
+        get("desc").textContent = item.description;
+        get("kind").textContent = item.scene
+          ? "Generated illustration"
+          : "ShipAtoms film";
+        video.hidden = !!item.scene;
+        canvas.hidden = !item.scene;
+        const picture = item.scene ? canvas : video;
+        picture.setAttribute("aria-label", item.repo + " · " + item.title);
+        if (!item.scene) {
+          video.poster = item.poster;
+          video.src = item.webm;
+          video.load();
+        }
+        change(false);
+        slider.value = 0;
+        slider.style.setProperty("--played", "0%");
+        slider.setAttribute("aria-valuetext", "0 of 8 seconds");
+        get("time").textContent = "0:00";
+        player = playhead(
+          picture,
+          item.scene ?? item,
+          slider,
+          get("time"),
+          change,
+          showError,
+        );
+      }
+
+      function showError() {
+        if (video.hidden) return;
+        get("desc").textContent =
+          "This browser could not play the WebM file. Try a browser with VP9 support.";
+      }
+      video.onerror = showError;
+      menu.add(new Option("More projects (" + (library.length - 2) + ")", ""));
+      menu.options[0].disabled = true;
+      for (let i = 2; i < library.length; i++) {
+        const item = library[i];
+        menu.add(new Option(item.name + " · " + item.repo, String(i)));
+      }
+      get("ru").onclick = () => choose(0);
+      get("bl").onclick = () => choose(1);
+      get("next").onclick = () => choose(index + 1);
+      get("prev").onclick = () => choose(index - 1);
+      menu.onchange = () => choose(Number(menu.value));
+      get("play").onclick = get("media").onclick = () => player?.toggle();
+      slider.oninput = () => player?.seek(slider.valueAsNumber);
+      choose(library.findIndex((p) => p.slug === start));
+    </script>
+  </body>
+</html>

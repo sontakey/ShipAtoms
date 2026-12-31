@@ -1,0 +1,33 @@
+{
+  "title": "ESP32-S3-BOX-3",
+  "description": "An exploded study of the standalone enclosure. The glass and inactive display are approximations. The electronics, fasteners and dock are omitted. The order is illustrative.",
+  "source": "https://github.com/espressif/esp-box/tree/aae1b7a6d193d968cf53e42f291a60c4ca1c622c/hardware/esp32_s3_box_3_shell",
+  "license": "Apache-2.0",
+  "attribution": "Espressif Systems, official enclosure CAD. ShipAtoms assembled and shaded the model and added an approximate display surface.",
+  "models": [{ "registered": "espressif-esp32-s3-box-3" }],
+  "up": "z",
+  "right": "x",
+  "spacing": 0.30,
+  "steps": [
+    {
+      "parts": [1],
+      "label": "Lower shell",
+      "title": "Find the lower shell",
+      "instruction": "Start with the back of the case. The open cavity faces the upper shell. Internal electronics are omitted from this study."
+    },
+    {
+      "parts": [2],
+      "label": "Upper shell",
+      "title": "Follow the case seam",
+      "instruction": "Watch the upper shell meet the rim of the lower shell. Look for the cutouts around the edge of the enclosure."
+    },
+    {
+      "parts": [0, 3, 4],
+      "label": "Display surface",
+      "title": "Compare the display opening",
+      "instruction": "The glass and screen are approximations. Compare the front of this model with the official hardware before making any parts.",
+      "roughness": 0.20,
+      "metal": 0.11
+    }
+  ]
+}

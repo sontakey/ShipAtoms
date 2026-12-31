@@ -1,0 +1,11 @@
+# Optional offline studio (Python 3.12). The Next.js app uses none of these.
+numpy>=2.0,<2.6
+Pillow>=10.2,<14
+
+# CAD imports and geometry tests
+cadquery>=2.8,<2.9
+# Keep CadQuery's transitive JIT compatible with Python 3.12 and NumPy 2.
+numba>=0.60
+trimesh>=5.2,<6
+networkx>=3.4,<4
+lxml>=6,<7

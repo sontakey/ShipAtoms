@@ -14,6 +14,73 @@ const file = (p) =>
 const hash = (p) =>
   createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 const mesh = /\.(glb|gltf|stl)$/i;
+
+// Only these three modules draw original diagrams or sculptures. This list
+// never authorizes new product geometry, CAD files or Three.js imports.
+const motionModules = new Map([
+  ["project-illustrations", "lib/motionArt.ts"],
+  ["film-ruvnet--ruview", "scripts/motion/ruview.py"],
+  ["film-ahujasid--mcp-for-blender", "scripts/motion/sculpture.py"],
+]);
+
+export function motionErrors(
+  registry,
+  films = JSON.parse(read("data/project-films.json")),
+) {
+  const errors = [];
+  const projects = new Map(
+    JSON.parse(read("data/projects.json")).map((p) => [p.slug, p.repo]),
+  );
+  const approved = new Set();
+  const check = (name, digest) => {
+    const path = "public/motion/" + name;
+    if (!file(path) || hash(path) !== digest)
+      errors.push(path + ": missing or changed motion asset");
+    approved.add(name);
+  };
+  for (const [id, modulePath] of motionModules) {
+    const registered = registry.find((m) => m.slug === id);
+    if (
+      registered?.kind !== "abstract-brand" ||
+      registered.modulePath !== modulePath
+    )
+      errors.push(id + ": unregistered motion illustration");
+    if (id.startsWith("film-") && !Object.hasOwn(films, id.slice(5)))
+      errors.push(id + ": missing film review");
+  }
+  const stills =
+    registry.find((m) => m.slug === "project-illustrations")?.posters ?? {};
+  if (!Object.keys(stills).length) errors.push("missing motion posters");
+  for (const [name, digest] of Object.entries(stills)) {
+    if (/^[a-z]+\.webp$/.test(name)) check("illustrations/" + name, digest);
+    else errors.push("invalid illustration poster: " + name);
+  }
+  for (const [slug, film] of Object.entries(films)) {
+    if (
+      !motionModules.has("film-" + slug) ||
+      !projects.has(slug) ||
+      projects.get(slug) !== film.repo ||
+      !/^[a-f0-9]{40}$/.test(film.revision) ||
+      !valid(film.title) ||
+      !valid(film.description) ||
+      !valid(film.reviewedAt) ||
+      !Number.isFinite(Date.parse(film.reviewedAt))
+    ) {
+      errors.push(slug + ": invalid project film review");
+      continue;
+    }
+    for (const name of ["product.mp4", "product.webm", "poster.webp"])
+      check(slug + "/" + name, film.files?.[name]);
+  }
+  for (const name of fs.readdirSync("public/motion", { recursive: true }))
+    if (
+      file("public/motion/" + name) &&
+      !approved.has(name.replaceAll("\\", "/"))
+    )
+      errors.push(name + ": unregistered motion asset");
+  return errors;
+}
+
 export function shoppingErrors(source) {
   const errors = [];
   const text = source
@@ -41,7 +108,7 @@ export function verify(
   registry = JSON.parse(read("data/3d-models-registry.json")),
   extra = {},
 ) {
-  const errors = [],
+  const errors = motionErrors(registry),
     modules = new Set(),
     assets = new Set(),
     slugs = new Set();
@@ -72,7 +139,9 @@ export function verify(
         m.slug === "footer-cast" && m.modulePath === "scripts/footer-cast.py";
       const approved = footerArt
         ? ["base", "rim"].every((pass) => file(`public/brand/footer-cast-${pass}.webp`))
-        : /^lib\/(daylight|heroBricks|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath);
+        : motionModules.has(m.slug)
+          ? m.modulePath === motionModules.get(m.slug)
+          : /^lib\/(daylight|heroBricks|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath);
       if (!valid(m.description) || !approved)
         error("unapproved abstract-brand module");
       if (m.rendererPath) {
@@ -162,7 +231,7 @@ export function verify(
       /(?:["'`](?:three(?:\/|["'`])|@react-three\/)|\b(?:THREE|T)\.|\bnew\s+\w*Geometry\s*\()/.test(
         source,
       ) &&
-      !modules.has(path)
+      (!modules.has(path) || path === "lib/motionArt.ts")
     )
       errors.push(path + ": unregistered Three.js module");
     if (

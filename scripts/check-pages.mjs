@@ -364,6 +364,17 @@ for (const path of paths) {
     const nav = html.match(/<nav class="reading-nav"[^>]*>([\s\S]*?)<\/nav>/g) || [];
     assert.equal(nav.length, 1, path + " needs one shared reading navigation");
     const keys = Array.from(nav[0].matchAll(/href="#([^"]+)"/g), m => m[1]);
+    if (/^\/projects\/[^/]+$/.test(path)) {
+      assert.ok(
+        keys.includes("animation"),
+        path + " missing animation in the outline",
+      );
+      assert.equal(
+        (html.match(/<figure\b[^>]*\bdata-project-motion=/g) || []).length,
+        1,
+        path + " needs one project animation",
+      );
+    }
     assert.ok(keys.length && keys.length === new Set(keys).size, path + " invalid contents");
     for (const key of keys)
       assert.equal(html.split(' id="' + key + '"').length, 2, path + "#" + key);

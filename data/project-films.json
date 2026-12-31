@@ -1,0 +1,26 @@
+{
+  "ruvnet--ruview": {
+    "repo": "ruvnet/RuView",
+    "revision": "b7742c9e9a97eb34e34b38d21d6080c76a996e49",
+    "title": "How Wi-Fi senses motion",
+    "description": "Watch the trace change as someone walks across the room. The figure and signal are simulated to show how movement can disturb the Wi-Fi path.",
+    "reviewedAt": "2026-12-31",
+    "files": {
+      "product.mp4": "a91a302d3064f28cb4167cbb1ca30c38651cf994aa897d0e93057a67ea55afa9",
+      "product.webm": "6741b453aca3cba4201867a3eda9fb788eab72b135d7dcb791907f1666fb9255",
+      "poster.webp": "5f93d6d031871461aa51e1346ef276a1eae1a940e126d230e0bfcda7990c9df2"
+    }
+  },
+  "ahujasid--mcp-for-blender": {
+    "repo": "ahujasid/mcp-for-blender",
+    "revision": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6",
+    "title": "One mesh, 24 layers",
+    "description": "A single Blender mesh becomes a twisted sculpture. This scripted example illustrates three edits you can request through MCP, from stacking the rings to applying a glaze.",
+    "reviewedAt": "2026-12-31",
+    "files": {
+      "product.mp4": "2f28c321817ce15ac56b1f63b282fe398e172ca6acf345ff7695084314ff8bab",
+      "product.webm": "cee67259108a728657b1e8f5c01cbab993c14ce815b17f172892293e8cef16b6",
+      "poster.webp": "4618e13a11edded078f6508c90a94c5f084fafe2ab15606543e1afb01d18cfbc"
+    }
+  }
+}

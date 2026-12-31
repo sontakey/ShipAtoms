@@ -30,6 +30,10 @@ try {
       "/glossary/bits-to-atoms",
       "/directory",
       "/projects/armoredturtle--boxturtle",
+      "/projects/ruvnet--ruview",
+      "/projects/ahujasid--mcp-for-blender",
+      "/projects/78--xiaozhi-esp32",
+      "/projects/pollen-robotics--microduck",
       "/guides/prompt-to-pcb",
       "/vibe-manufacturing",
     ]) {
@@ -40,17 +44,26 @@ try {
       );
       await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
       if (path === "/") {
-        await page.locator(".main-view .stage canvas").waitFor();
+        // Construction now uses a still instead of creating the video when
+        // motion is reduced. Verify the actual fallback in the current hero.
+        const poster = page.locator(".main-view .stage .buildFallback");
+        await poster.waitFor();
         assert.ok(
-          await page
-            .locator(".main-view .stage canvas")
-            .evaluate((c) => !!c.getContext("2d")),
+          await poster.evaluate((img) => img.complete && img.naturalWidth > 0),
         );
+        assert.equal(await page.locator(".main-view .stage video").count(), 0);
         await page.screenshot({
           path: "verification/fallback-" + theme + ".png",
         });
         await page.locator(".main-view .stage").hover();
         await page.locator("nav button").first().click();
+      }
+      if (path.startsWith("/projects/")) {
+        const player = page.locator("#animation [data-ready]");
+        await player.scrollIntoViewIfNeeded();
+        await player.getByRole("button", { name: "Play animation" }).waitFor();
+        assert.equal(await player.locator("video source").count(), 0);
+        assert.equal(await player.getByRole("slider").inputValue(), "0");
       }
       const result = await page.evaluate(async () => {
         const report = await axe.run(document, {

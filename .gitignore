@@ -11,3 +11,7 @@ verification/
 
 .verify-shots/
 .newsletter*/
+
+# Optional offline animation studio
+__pycache__/
+*.pyc

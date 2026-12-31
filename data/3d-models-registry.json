@@ -1,5 +1,42 @@
 [
   {
+    "slug": "project-illustrations",
+    "name": "Project concept illustrations",
+    "kind": "abstract-brand",
+    "modulePath": "lib/motionArt.ts",
+    "description": "Mathematical illustrations of signals, toolpaths, motion and data. Shared fallback stills show a sample for each subject. No product geometry.",
+    "posters": {
+      "bits.webp": "98fb8096ed098ddc5ec06d51df852117cb1dc33436afcd1584a5e0bbe4ae2cb1",
+      "joints.webp": "199b2e755613134e531f1e680b59a093b76e163662448545f5514336036667d1",
+      "layers.webp": "72afbf76686f50c886def4a0772ae965e8c22a838d4c871b1c7cf4b8819d3694",
+      "mesh.webp": "f44e312d1da3fcd425fcb26106f989dd903deff5d0889ce1d76781674ef0b0ff",
+      "orbit.webp": "77efdbf5a1685cde243a3bbb5ddbdd55dd687f38add6c2c071c46632e239fc09",
+      "pixels.webp": "c233352f31f9c89a377aa6412bb9137754b39d44eef86f5967090bd9687b8f03",
+      "profile.webp": "69fca160adb7af776801a4773368842cd0e5f094742e369cdf06218b035818f2",
+      "radio.webp": "77b0f59766110efae4d3eb1f5b4da99ead87852b6dedfa9364b6b4e3805bb16b",
+      "scope.webp": "b9dc94c32a9b479858de7286f028792428bb3dfae6fdf1b80dbcabac21d99b7a",
+      "spectrum.webp": "1f30b840e9b1fcf7871d8c64df79398a3325d2ef4ee41208fef533dea564af66",
+      "stream.webp": "110757a881f67f2c871f33cbbe726ee24e74b368c31668757cafeb5d8796cbe9",
+      "traces.webp": "f5a20c988503fec69393501008f9a5103a89c2206a6889b72f4e36486242c43d",
+      "voice.webp": "242b7260f1e0e541442a9497b16c4bb5b8b9f84fbef8de2e8243b631e84cc42e",
+      "wake.webp": "48cfe29b62516fa38154db443803e3a1bcc969fe0eb0b49a7a748a515383750d"
+    }
+  },
+  {
+    "slug": "film-ruvnet--ruview",
+    "name": "RuView signal simulation",
+    "kind": "abstract-brand",
+    "modulePath": "scripts/motion/ruview.py",
+    "description": "Original Vork room cutaway, abstract radio markers, animated point cloud and illustrative signal trace. The project reference and reviewed encodes are in data/project-films.json."
+  },
+  {
+    "slug": "film-ahujasid--mcp-for-blender",
+    "name": "MCP for Blender editing example",
+    "kind": "abstract-brand",
+    "modulePath": "scripts/motion/sculpture.py",
+    "description": "Original Blender ring study with animated mesh instances and materials. Illustrative edits, with project reference and reviewed encodes in data/project-films.json."
+  },
+  {
     "slug": "construction",
     "name": "Bits to atoms",
     "kind": "abstract-brand",

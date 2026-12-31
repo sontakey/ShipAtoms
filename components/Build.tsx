@@ -1,4 +1,5 @@
 import { OpenEarable } from "./OpenEarable";
+import { ProjectMotion } from "./ProjectMotion";
 import { Observatory } from "./Observatory";
 import { InlineNotes } from "@/components/Subscribe";
 import { setupFor } from "@/lib/projectSetup";
@@ -198,6 +199,7 @@ export function Build({
   return (
     <ReadingLayout
       items={[
+        ["animation", "Animation"],
         ...(earable ? [["bench", "Inside the earphone"], ["requirements", "Licenses"], ["setup", "Study the boards"], ["build-pack", "Build and use"]] : observatory ? [["bench", "Try the demo"], ["hardware", "What you need"], ["getting-started", "First reception"], ["build-pack", "Field notes"]] : [
         ["bench", "Overview"],
         [profile ? "requirements" : "hardware", "What you need"],
@@ -210,6 +212,7 @@ export function Build({
         ["record", "Credits & license"],
       ]}
     >
+      <ProjectMotion project={p} />
       {earable ? <OpenEarable /> : observatory ? <Observatory repo={p.url} /> : profile ? (
         <RichProfile profile={profile} slug={p.slug} />
       ) : (

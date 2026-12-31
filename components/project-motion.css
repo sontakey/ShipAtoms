@@ -1,0 +1,201 @@
+/* The verified lead stays in DetailIntro. The film and its explanation resize
+   together within the reading column, including when the outline moves. */
+main .project-motion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(250px, 1fr);
+  gap: var(--gutter);
+  align-items: center;
+  margin: 0 0 var(--gutter);
+}
+.project-motion figcaption {
+  min-width: 0;
+}
+.project-motion figcaption > small {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font: 500 var(--type-label)/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--green);
+}
+main .project-motion h2.section-heading {
+  margin: var(--space-3) 0;
+  font-size: clamp(1.375rem, 3.15cqi, 1.875rem);
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+main .project-motion figcaption p {
+  color: var(--dim);
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0;
+}
+main .project-motion .motion-reference.btn:any-link {
+  color: var(--green);
+  font: 500 var(--type-small)/1.4 var(--sans);
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  margin-top: var(--space-2);
+  gap: var(--space-2);
+}
+main .project-motion .motion-reference svg {
+  width: 16px;
+  height: 16px;
+}
+main .project-motion .motion-reference.btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.motion-player {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.motion-picture {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  color: white;
+  background: #071316;
+}
+.motion-player[data-ready] .motion-picture {
+  cursor: pointer;
+}
+.motion-picture :is(img, canvas, video) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+  border-radius: 0;
+}
+.motion-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  color: var(--text);
+  background: var(--panel);
+}
+.motion-player:not([data-ready]) .motion-controls {
+  visibility: hidden;
+}
+@media (scripting: none) {
+  .motion-player .motion-controls,
+  .motion-picture > video,
+  .motion-picture > canvas {
+    display: none;
+  }
+}
+main .motion-controls .btn {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+main .motion-controls .btn::after,
+main .project-motion .motion-reference::after {
+  content: none;
+}
+main .motion-controls .btn:is(:hover, :focus-visible) {
+  background: var(--mist);
+  color: var(--green);
+}
+.motion-controls input[type="range"] {
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--green);
+}
+@media (forced-colors: none) {
+  .motion-controls input[type="range"] {
+    appearance: none;
+    background: linear-gradient(
+        90deg,
+        var(--green) var(--played, 0%),
+        var(--rim) var(--played, 0%)
+      )
+      center / 100% 4px no-repeat;
+  }
+  .motion-controls input::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--green);
+    border-radius: 50%;
+  }
+  .motion-controls input::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: var(--green);
+    border-radius: 50%;
+    border: 0;
+  }
+}
+.motion-time {
+  font: 500 var(--type-label)/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.motion-player:not([data-mode="inline"]) {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: none;
+  border-radius: 0;
+  background: #071316;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+}
+.motion-player:not([data-mode="inline"]) .motion-picture {
+  width: min(
+    100%,
+    (100dvh - 52px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) *
+      16 / 9
+  );
+}
+.motion-player:not([data-mode="inline"]) .motion-controls {
+  width: 100%;
+  padding-inline: max(var(--space-2), (100% - var(--max-page)) / 2);
+  gap: var(--space-4);
+}
+@container reading (max-width: 690px) {
+  main .project-motion {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+  main .project-motion h2.section-heading {
+    margin-block: var(--space-2);
+    font-size: var(--type-section);
+  }
+}
+@container reading (max-width: 360px) {
+  .motion-controls {
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
+  }
+}

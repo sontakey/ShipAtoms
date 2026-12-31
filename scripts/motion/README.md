@@ -1,0 +1,97 @@
+# ShipAtoms motion studio
+
+## Add a project
+
+Follow the [catalog workflow](../../README.md#project-evidence-and-author-map). During static generation, [motionFor](../../lib/projectMotion.ts) chooses a subject, a caption and a source for the project's `#animation` section. Both detail templates use [ProjectMotion](../../components/ProjectMotion.tsx). No render job, GPU, account or API key is needed for a normal site build.
+
+- A reviewed film takes priority while the repository and revision match [the source index](../../data/sources.json). A changed pin immediately selects an illustration. The report lists films needing another review.
+- The [illustrations](../../lib/motionArt.ts) teach a concept. The subject comes from the project summary, category, capabilities and available source evidence. Voice projects use their own [reviewed README and processing label](../../data/voice.json). The project slug seeds the drawing. An entry without a matching topic gets its name encoded as UTF-8 bytes.
+- Each illustration is drawn in the browser. The site stores one fallback still per subject. Real product images, credits and any dedicated viewers stay in their usual places.
+- The eight-second loops start paused with reduced motion or data saver. Scrolling away or hiding the tab suspends playback. The player supports keyboard seeking and fullscreen. Without JavaScript, visitors get a still or native video controls.
+
+Run commands from the repository root. Use Node 24 for the optional artwork tools and the Playwright version in the lockfile.
+
+```sh
+npm ci
+npm run motion:gallery
+npx playwright install chromium
+npm run motion:report
+npm run motion:check
+npm run verify:integrity
+npm run check
+npm test
+npm run build
+npm run unicode
+npm start -- -H 127.0.0.1 -p 34871
+```
+
+Open `verification/motion/watch.html` locally to browse every animation without starting a server. The gallery embeds the VP9 films, the site player and the project data. Rebuild it after catalog changes. To start on a particular entry, run `npm run motion:gallery -- meshtastic--firmware` with its slug.
+
+The report reads the dated trend snapshot. It shows total GitHub stars and the gain over the available short window separately. The artwork check draws every generated scene in Chromium and checks for visible movement and loop closure. The production build checks that each project has one animation and a matching outline link.
+
+In a second shell, exercise a local production server. Use the project page with `#animation` to jump straight to the player.
+
+```sh
+export BASE=http://127.0.0.1:34871
+MOTION_SHOTS=.cache/motion/screens npm run motion:browser
+node scripts/scenes.test.mjs
+npm run access
+```
+
+The motion test uses Chromium by default. For all engines, run `npx playwright install chromium firefox webkit` and set `BROWSERS=chromium,firefox,webkit`. You can set `CHROMIUM_EXECUTABLE_PATH`, `FIREFOX_EXECUTABLE_PATH` or `WEBKIT_EXECUTABLE_PATH` for local builds. The wider site scene and accessibility tests use the Chrome channel. Check both themes at 320, 390, 768, 1024 and 1440 pixels. Review framing, controls and the official lead alongside the animation.
+
+## Export a film
+
+The optional local studio uses Python 3.12, FFmpeg with libx264 and libvpx-vp9, and ffprobe. The full [requirements](requirements.txt) include CAD readers. A copy of a reviewed MP4 only needs Python. A fresh illustration export also needs NumPy, Pillow and Playwright Chromium.
+
+```sh
+python3.12 -m venv .cache/motion/studio
+. .cache/motion/studio/bin/activate
+python -m pip install -r scripts/motion/requirements.txt
+python -m unittest scripts.motion.test_studio -v
+python -m scripts.motion verify
+python -m scripts.motion export ruvnet--ruview verification/motion/ruview.mp4
+python -m scripts.motion export 78--xiaozhi-esp32 verification/motion/xiaozhi.mp4
+```
+
+Choose a new path outside `public`. A current film is copied after checking its hash. Other entries use the same frame function as the site at 1440 × 810 and 30 fps. Exports are silent H.264 MP4s. The drawing tool works offline and samples exact timestamps. It never records a live browser tab.
+
+## Rebuild the authored scenes
+
+Install [Vork](https://github.com/voyager-so/vork) with a compatible GPU and run `vork setup` first. The ring scene also needs Blender. Tested with Vork 0.9.10 and Blender 5.3.0. Executables can be selected with `SHIPATOMS_VORK`, `SHIPATOMS_BLENDER`, `SHIPATOMS_FFMPEG` and `SHIPATOMS_FFPROBE`. The studio also recognizes FFmpeg and ffprobe in `~/.local/lib/vork/vork-media`.
+
+```sh
+python -m scripts.motion render ruvnet--ruview
+python -m scripts.motion render ahujasid--mcp-for-blender
+```
+
+RuView uses a Vork room, a walking point cloud with planted feet and a simulated signal. The waveform is illustrative. MCP for Blender builds one mesh in Blender and animates 24 instances in Vork. The edits are scripted locally, with no connection to a live MCP session. Both use deterministic motion. [Physika](https://github.com/voyager-so/physika) can bake physics for future scenes that need it. These two scenes need no physics bake.
+
+Each render gets a fresh directory in `.cache/motion`. Inspect the Vork reports, the contact sheet and the movies in its `output` directory. Play the loop through the seam. Check titles, contrast, clipping, motion, lighting, claim accuracy, the poster and source attribution before updating public assets.
+
+For an existing approved abstract film, copy only `product.mp4`, `product.webm` and `poster.webp` into `public/motion/<slug>/` after review. Copy the matching repository, revision and file hashes from `output/review.json` to [project-films.json](../../data/project-films.json). Check the description and update the review date. New original scenes also need an entry in the [art registry](../../data/3d-models-registry.json), a matching approved module in [the integrity gate](../verify-integrity.mjs) and a render branch in [the CLI](__main__.py). Rerun verification. Unregistered media and mismatched hashes fail the build.
+
+For illustration changes, render samples and fresh shared stills into a review directory. Inspect all changed subjects. Copy the approved WebPs into `public/motion/illustrations/` and update their SHA-256 values under `project-illustrations` in the art registry.
+
+```sh
+node scripts/motion/illustrate.mjs review .cache/motion/samples
+node scripts/motion/illustrate.mjs posters .cache/motion/posters
+sha256sum .cache/motion/posters/*.webp
+```
+
+## Study an assembly locally
+
+The [example recipe](box-study.json) uses [Espressif's enclosure CAD](https://github.com/espressif/esp-box/tree/aae1b7a6d193d968cf53e42f291a60c4ca1c622c/hardware/esp32_s3_box_3_shell) through the existing registered ESP32-S3-BOX-3 model. Espressif Systems supplies the case geometry under [Apache 2.0](../../public/models/showcase/LICENSE.txt). ShipAtoms assembled and shaded it and approximated the glass and inactive display. Electronics, fasteners and the dock are omitted. The order is illustrative. Keep this study local.
+
+```sh
+python -m scripts.motion inspect public/models/showcase/espressif-esp32-s3-box-3.glb
+python -m scripts.motion cad scripts/motion/box-study.json
+```
+
+For your own model, put a recipe beside trusted STEP, STP, STL, 3MF or untextured GLB files in a private working directory. List files in the order used by `inspect`. Use `{"file":"case.step"}` for a local file or `{"registered":"espressif-esp32-s3-box-3"}` to check and load a registered product. Record the source, license, modifications and attribution.
+
+1. Inspect part numbers, units, alignment and colors. STL coordinates are interpreted in millimetres. Optional per-model `rotation` applies XYZ degrees before the `offset` in millimetres. Set perpendicular `right` and `up` axes such as `x` and `z`. Use a minus sign to reverse an axis.
+2. Group zero-based part numbers into ordered `steps` from the base outward. Each part must appear exactly once. Each step supplies `parts`, `label`, `title` and `instruction`. Optional `spacing` sets separation as a fraction of the longest assembled dimension.
+3. Run `cad` on the recipe. One group produces a rotating study. Multiple groups add a labeled exploded still, step images and a captioned assembly movie. Review motion paths, clearance, readability and the actual assembly sequence. The studio does not infer fit, fastening or safety.
+
+Nothing here publishes a product model. Follow the [hardware review rules](../../AGENTS.md) for any new depiction. Compare the exact revision from every required angle, retain the official reference, document the side-by-side page review and preserve the license. Keep uncertain geometry outside public serving.

@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 
 export async function checkPhotos(page) {
+  // Wait for source assignment before decode(). Chromium can reject an
+  // immediate decode on a newly visible lazy image before its first request.
+  const loaded = async (image) =>
+    page.waitForFunction(
+      (el) => el.currentSrc && el.complete,
+      await image.elementHandle(),
+      { timeout: 8000 },
+    );
   // Keep the newsletter dialog from covering the card under test.
   await page.addInitScript(() =>
     localStorage.setItem("sa-dismiss", String(Date.now() + 3600000)),
@@ -67,6 +75,7 @@ export async function checkPhotos(page) {
         await img.evaluate((el) =>
           el.scrollIntoView({ block: "center", behavior: "instant" }),
         );
+        await loaded(img);
         assert(
           await img.evaluate(async (el) => {
             await el.decode();
@@ -127,6 +136,7 @@ export async function checkPhotos(page) {
   await search.fill("Cardputer");
   const thumb = page.locator('.matches a[href^="/products/"] img').first();
   await thumb.waitFor({ timeout: 5000 });
+  await loaded(thumb);
   assert(
     await thumb.evaluate(async (img) => {
       await img.decode();

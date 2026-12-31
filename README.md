@@ -36,6 +36,12 @@ The global search shortcut opens a dialog. It fetches the static page and tool i
 - Render the custom images with `sh scripts/run blender -b --factory-startup -P scripts/studio.py`, then `node scripts/phosphor.mjs` and `sh scripts/run node scripts/og.mjs`. These are editorial illustrations.
 - [The shared page index](lib/index.ts) drives static generation, sections, metadata and internal links. [Export helpers](lib/exports.ts) produce the sitemaps and both Markdown catalogs.
 
+## Project animations
+
+Add a project through the regular catalog workflow and run `npm run build`. Both project templates include an eight-second loop at `/projects/<slug>#animation`. The site chooses an illustration from the entry's subject and reviewed metadata. It keeps the official lead image and credits. A project with a reviewed film uses it while the repository and source revision match.
+
+Run `npm run motion:gallery` to browse the full library offline in `verification/motion/watch.html`. Use `npm run motion:report` for coverage, stale film pins and the leaders in the current trend snapshot. With Playwright Chromium installed, `npm run motion:check` checks movement and loop closure across the catalog. See the [motion studio guide](scripts/motion/README.md) for browser tests, MP4 exports, the RuView and Blender scenes, and local CAD studies.
+
 ## Verification
 
 Run `npm run check` and `npm run build`. With the production server on port 3328, run `sh scripts/run npm run audit`, `sh scripts/run npm run verify`, `sh scripts/run npm run access` and `sh scripts/run npm run metrics`. Run `sh scripts/run npm run gpu` separately from other browser jobs to sample actual render calls without competing tests. Run `npm run unicode` after building to check the project text, generated pages, response bodies and client chunks for emoji. Use SVG icons or plain text for interface elements. Metrics use a local browser and simulated touch. Run the metrics check only with subscriptions off. Playwright checks block external traffic. Loopback hosts skip external analytics, including during local Lighthouse runs.

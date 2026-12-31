@@ -4,3 +4,6 @@ node_modules
 .next
 *.tsbuildinfo
 internal
+
+__pycache__
+*.pyc

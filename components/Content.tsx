@@ -53,6 +53,7 @@ import { index, base } from "@/lib";
 import { projects, projectCard, evidence, sitesList } from "@/lib/catalog";
 
 import { Build, faqFor } from "./Build";
+import { ProjectMotion } from "./ProjectMotion";
 import { Icon } from "./Icon";
 import { Avatar } from "./Avatar";
 import { ownerAvatar } from "@/lib/ownerAvatars";
@@ -641,6 +642,7 @@ export function Project({ slug }: { slug: string }) {
         <DailyLinks path={card.href} />
         <ReadingLayout
           items={[
+            ["animation", "Animation"],
             ["before-build", "Before you build"],
             ["build-pack", "Build pack"],
             ...(hasLogs ? [["build-logs", "Build logs"]] : []),
@@ -648,6 +650,7 @@ export function Project({ slug }: { slug: string }) {
             ["record", "Credits & license"],
           ]}
         >
+          <ProjectMotion project={p} />
           <SectionHeading id="before-build">Before you build</SectionHeading>
           <p>
             {software.find((s) => s.projectSlug === slug)?.usage ||
