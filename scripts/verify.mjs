@@ -115,15 +115,24 @@ async function run(width, light = false) {
           .count(),
         0,
       );
-      const canvas = page.locator(".main-view canvas");
-      await page.locator(".main-view[data-ready=true] canvas").waitFor();
-      const stats = await canvas.evaluate((c) => ({ ...c.dataset }));
-      assert.ok(+stats.vertices >= 10000 && [2, 3].includes(+stats.draws));
-      const pause = page.locator(".hero-pause");
-      if (mobile) await pause.tap();
-      else await pause.press("Space");
-      await page.getByRole("button", { name: "Resume animation" }).waitFor();
-      await pause.click();
+      // Film-first hero: the pre-rendered film plays with no pause control.
+      // Only a capable desktop upgrades to the live canvas later.
+      const movie = page.locator(".main-view video.hero-film");
+      await movie.waitFor({ state: "attached" });
+      await page.waitForFunction(
+        () => document.querySelector(".hero video.hero-film")?.currentTime > 0.2,
+      );
+      assert.ok(
+        await movie.evaluate(
+          (v) => v.muted && v.loop && v.playsInline && !v.controls && !v.paused,
+        ),
+      );
+      assert.equal(await page.locator(".hero-pause").count(), 0);
+      if (mobile)
+        assert.ok(
+          await movie.evaluate((v) => v.currentSrc.includes("-mobile.")),
+          "phones play the small mobile film",
+        );
       await page
         .locator("#pipeline")
         .evaluate((el) => el.scrollIntoView({ block: "start" }));

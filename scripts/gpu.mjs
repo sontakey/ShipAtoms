@@ -14,6 +14,7 @@ fs.mkdirSync(dir, { recursive: true });
 try {
   for (const variant of [
     "auto",
+    "upgrade",
     "webgl",
     "lost",
     "broken-model",
@@ -58,6 +59,31 @@ try {
           });
         if (v === "canvas" || v === "webgl")
           Object.defineProperty(navigator, "gpu", { value: undefined });
+        if (v === "upgrade" || v === "lost") {
+          // Pretend to be a fast desktop with a real GPU so the film-first
+          // hero upgrades to the live particle scene after load.
+          const mm = window.matchMedia.bind(window);
+          window.matchMedia = (q) =>
+            /pointer: fine|hover: hover/.test(q)
+              ? {
+                  matches: true,
+                  media: q,
+                  addEventListener() {},
+                  removeEventListener() {},
+                  addListener() {},
+                  removeListener() {},
+                }
+              : mm(q);
+          Object.defineProperty(navigator, "hardwareConcurrency", { value: 8 });
+          Object.defineProperty(navigator, "deviceMemory", { value: 8 });
+          const gp = WebGL2RenderingContext.prototype.getParameter;
+          WebGL2RenderingContext.prototype.getParameter = function (k) {
+            const value = gp.call(this, k);
+            return typeof value === "string" && /swiftshader/i.test(value)
+              ? "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070)"
+              : value;
+          };
+        }
         if (v === "autoplay-blocked") {
           const play = HTMLVideoElement.prototype.play;
           let interacted = false;
@@ -116,17 +142,15 @@ try {
         continue;
       }
       if (variant === "autoplay-blocked") {
-        const resume = page.getByRole("button", { name: "Resume animation" });
-        await resume.waitFor();
+        // The film has no controls. If autoplay is declined, the poster stays.
+        await movie.waitFor({ state: "attached" });
+        await page.waitForTimeout(800);
+        assert.equal(await pause.count(), 0);
         assert.equal(
           await poster.evaluate((img) => getComputedStyle(img).opacity),
           "1",
         );
-        await resume.click();
-        await page.waitForFunction(
-          () => document.querySelector(".hero video").currentTime > 0.2,
-        );
-        await page.locator(".main-view[data-ready=true] video").waitFor();
+        assert.equal(await movie.evaluate((v) => v.paused), true);
         assert.deepEqual(errors, []);
         await page.close();
         continue;
@@ -146,16 +170,21 @@ try {
           assert.equal(await page.locator(".assemblyStill:visible").count(), 3);
           await page.evaluate(() => scrollTo(0, 0));
           await page.emulateMedia({ reducedMotion: "no-preference" });
-          await page.locator(".main-view[data-ready=true] canvas").waitFor();
+          // Leaving reduced motion starts the film, not the live scene.
+          await page.locator(".main-view video.hero-film").waitFor();
           await page.emulateMedia({ reducedMotion: "reduce" });
-          await canvas.waitFor({ state: "detached" });
+          await movie.waitFor({ state: "detached" });
         }
         assert.deepEqual(errors, []);
         await page.close();
         continue;
       }
-      if (variant === "lost") {
-        await page.locator(".main-view[data-ready=true] canvas").waitFor();
+      if (variant === "lost" && width >= 1024) {
+        // Only a spoofed capable desktop reaches the live scene, where a
+        // lost context falls back to the film.
+        await page
+          .locator('.main-view[data-ready=true] canvas[data-loaded="4"]')
+          .waitFor({ timeout: 20000 });
         await canvas.evaluate((c) =>
           c
             .getContext("webgl2")
@@ -163,7 +192,7 @@ try {
             .loseContext(),
         );
       }
-      if (["canvas", "broken-model", "lost"].includes(variant)) {
+      if (["canvas", "broken-model"].includes(variant) || (variant === "lost" && width >= 1024)) {
         await movie.waitFor();
         await page.waitForFunction(
           () => document.querySelector(".hero video")?.currentTime > 0.2,
@@ -174,10 +203,8 @@ try {
             (v) => v.muted && v.loop && v.playsInline && !v.controls,
           ),
         );
-        await pause.click();
-        await page.waitForFunction(
-          () => document.querySelector(".hero video").paused,
-        );
+        // The film plays without a pause control.
+        assert.equal(await pause.count(), 0);
         const time = await movie.evaluate((v) => v.currentTime);
         await page.locator(".theme").click();
         await page.waitForFunction(() => {
@@ -185,19 +212,19 @@ try {
           return (
             v.readyState >= 2 &&
             !v.seeking &&
-            v.currentSrc.includes("/hero/night.")
+            /\/hero\/night(-mobile)?\./.test(v.currentSrc)
           );
         });
+        // Theme changes keep the film playing from the same moment.
         assert.ok(
           await movie.evaluate(
-            (v, t) => v.paused && Math.abs(t - v.currentTime) < 0.08,
+            (v, t) => !v.paused && v.currentTime + 0.05 >= t,
             time,
           ),
         );
         await page.screenshot({
           path: dir + "/film-" + variant + "-" + width + ".png",
         });
-        await pause.click();
         await page.waitForFunction(
           (t) => document.querySelector(".hero video").currentTime > t + 0.18,
           time,
@@ -216,16 +243,47 @@ try {
         await page.close();
         continue;
       }
+      if (["auto", "webgl"].includes(variant) || ((variant === "upgrade" || variant === "lost") && width < 1024)) {
+        await movie.waitFor();
+        await page.waitForFunction(
+          () => document.querySelector(".hero video.hero-film")?.currentTime > 0.2,
+        );
+        await page.waitForTimeout(3500);
+        assert.equal(await canvas.count(), 0, variant + " keeps the film");
+        assert.equal(
+          requests.some((u) => u.includes("/models/bricks")),
+          false,
+          "no particle models without the upgrade",
+        );
+        assert.equal(await pause.count(), 0);
+        if (width < 1024)
+          assert.ok(await movie.evaluate((v) => v.currentSrc.includes("-mobile.")));
+        assert.deepEqual(errors, []);
+        results.push({ variant, width, film: await movie.evaluate((v) => v.currentSrc) });
+        await page.close();
+        continue;
+      }
+      if (variant === "upgrade") {
+        await movie.waitFor();
+        assert.equal(
+          requests.some((u) => u.includes("/models/bricks")),
+          false,
+          "particle models wait until after the film",
+        );
+      }
       await page
         .locator('.main-view[data-ready=true] canvas[data-loaded="4"]')
-        .waitFor();
+        .waitFor({ timeout: 20000 });
       assert.equal(await movie.count(), 0);
       assert.deepEqual(await canvas.boundingBox(), viewport);
-      assert.equal(fieldRequested, false, "WebGL draws its own background");
-      assert.equal(
-        requests.some((u) => u.includes("/hero/")),
-        false,
+      // The film plays first, so its field mask and encode are requested
+      // before the live scene takes over.
+      assert.equal(fieldRequested, true, "the film used the field mask");
+      assert.ok(
+        requests.some((u) => /\/hero\/(day|night)\./.test(u)),
+        "the full-size film played before the upgrade",
       );
+      assert.equal(await page.locator(".main-view").getAttribute("data-live"), "on");
       await pause.press("Space");
       await page.getByRole("button", { name: "Resume animation" }).waitFor();
       assert.equal((await sample(canvas, 180)).rendered, 0);
@@ -349,6 +407,9 @@ try {
         });
         document.dispatchEvent(new Event("visibilitychange"));
       });
+      // Let a frame that was already in flight finish, then confirm the
+      // pipeline stays stopped while the tab is hidden.
+      await page.waitForTimeout(120);
       row.hidden = await sample(pipeline, 200);
       assert.equal(row.hidden.rendered, 0);
       assert.deepEqual(errors, []);

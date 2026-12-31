@@ -70,7 +70,11 @@
       "night.webm": "0e6439ea0256697694cc23f32bf6f9820c777fa13d4cf83b19b18261a2f8f4ca",
       "field.webp": "8ba2fae51ca86a102668e10ba05d7b41b97ab5f9e986055e8073b9881dc7d1b1",
       "stackchan-small.webp": "f23ee31015adf9c660c228fff56b26dd2507dbf1566d634fc760f14899ae724f",
-      "stackchan.webp": "88ab74c09236e64db06f9d76e090e22462aaed34678f361833623677ad173ce0"
+      "stackchan.webp": "88ab74c09236e64db06f9d76e090e22462aaed34678f361833623677ad173ce0",
+      "day-mobile.mp4": "7ccf48128cac439be771adc60794e6daea4264f099457230dde405eaddab0177",
+      "day-mobile.webm": "f5e572275eeb8ed048041cbaf7b003e0f08895b81da7b83447adb576648a0ab6",
+      "night-mobile.mp4": "b3889b527b3dd26448854191a19410210b9abcd2dc0c340b8dc43350967f7ae7",
+      "night-mobile.webm": "c3ab1545c3266b3e4a90ee42963a19d3737b88a7dc263342da1e7b6a8876c1c2"
     },
     "comparisons": {
       "docs/model-verification/bits-to-atoms-angles.jpg": "63470c98f429ccccb9cfc245875f1d7dcdd718c808cc6eb1aaafc4024dd52ab7",

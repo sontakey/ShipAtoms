@@ -100,10 +100,16 @@ function film(
       });
     } else video.pause();
   }
+  // Phones and small screens get the 608 px mobile encodes (under about
+  // 1 MB). Desktops keep the full-size film.
+  // Width, not pointer type: a touchscreen desktop is still a desktop and
+  // keeps the crisp full-size film.
+  const small = window.innerWidth < 1024;
   function select(webm: boolean) {
     const theme = root.dataset.theme === "dark" ? "night" : "day";
     triedWebM = webm;
-    video.src = "/hero/" + theme + (webm ? ".webm" : ".mp4");
+    video.src =
+      "/hero/" + theme + (small ? "-mobile" : "") + (webm ? ".webm" : ".mp4");
     sync();
   }
   function changeTheme() {
@@ -311,8 +317,29 @@ export default function Construction() {
       show(0);
       if (motion.matches || connection?.saveData) return;
       controller = new AbortController();
-      startFilm();
-      scheduleUpgrade();
+      const phone = window.innerWidth < 1024;
+      if (!phone) {
+        startFilm();
+        scheduleUpgrade();
+      } else {
+        // On phones keep the poster alone through load, then start the
+        // small film when the browser is idle.
+        const begin = () => {
+          if (!controller || controller.signal.aborted || filmControl) return;
+          startFilm();
+        };
+        const idle = () => {
+          if ("requestIdleCallback" in window)
+            requestIdleCallback(begin, { timeout: 2500 });
+          else setTimeout(begin, 1200);
+        };
+        if (document.readyState === "complete") idle();
+        else
+          window.addEventListener("load", idle, {
+            once: true,
+            signal: controller.signal,
+          });
+      }
     }
     reset();
     motion.addEventListener("change", reset);
@@ -340,7 +367,7 @@ export default function Construction() {
                 className="buildFallback"
                 src="/hero/stackchan.webp"
                 srcSet="/hero/stackchan-small.webp 720w, /hero/stackchan.webp 1440w"
-                sizes="min(139vw, 94vh)"
+                sizes="(max-width: 1023px) 360px, min(139vw, 94vh)"
                 fetchPriority="high"
                 width="1440"
                 height="1440"

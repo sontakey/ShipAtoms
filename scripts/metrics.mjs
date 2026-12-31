@@ -30,26 +30,31 @@ try {
     await page.setViewportSize({ width, height: width > 600 ? 960 : 844 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(base);
-    await page.locator(".main-view .stage canvas").waitFor();
+    // Film-first hero: every visitor starts with the pre-rendered film.
+    await page.locator(".main-view .stage video.hero-film").waitFor();
     await page.waitForTimeout(1500);
     const sample = await page.evaluate(async () => {
-      const canvas = document.querySelector(".main-view .stage canvas"),
-        first = canvas.renderedFrames;
+      const video = document.querySelector(".main-view .stage video.hero-film");
+      const frames = () =>
+        video.getVideoPlaybackQuality?.().totalVideoFrames ??
+        video.currentTime * 24;
+      const first = frames();
       const start = performance.now();
       await new Promise((resolve) => setTimeout(resolve, 2500));
       return {
         fps:
-          Math.round(
-            ((canvas.renderedFrames - first) * 10000) /
-              (performance.now() - start),
-          ) / 10,
-        renderer: canvas.dataset.renderer,
+          Math.round(((frames() - first) * 10000) / (performance.now() - start)) /
+          10,
+        renderer: "film " + (video.currentSrc.split("/").pop() || ""),
+        canvas: !!document.querySelector(".main-view .stage canvas"),
         lcpMs: Math.round(window.lcp),
         cls: window.shifts,
       };
     });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.locator(".main-view canvas").waitFor({ state: "detached" });
+    await page
+      .locator(".main-view :is(canvas, video.hero-film)")
+      .waitFor({ state: "detached" });
     const el = page.locator(".main-view .stage");
     // Drag the hardware itself. The full-size stage now also runs behind
     // selectable text, where a selection highlight would change the pixels.
