@@ -9,6 +9,12 @@
   ],
   "/blog/3d-printing-for-beginners": [
     {
+      "href": "/software/electronic-parts-3d",
+      "cluster": "Electronic Parts 3D",
+      "topKw": "electronic component 3D models",
+      "vol": null
+    },
+    {
       "href": "/blog/3d-printing-projects-for-beginners",
       "cluster": "3D printing projects for beginners",
       "topKw": "things to 3d print",

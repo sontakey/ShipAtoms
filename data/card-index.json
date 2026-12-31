@@ -248,6 +248,7 @@
     "source-robotics--parol6-desktop-robot-arm",
     "stack-of-tasks--pinocchio",
     "zswatch--zswatch",
+    "electronic-parts-3d",
     "solidcraft",
     "arminjo--talkie",
     "arpy8--esp32_voice_assistant",

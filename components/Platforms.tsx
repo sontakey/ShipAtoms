@@ -354,6 +354,7 @@ export function Platforms({ slug }: { slug?: string }) {
         >
           <BoardGuide item={item} />
           <SectionNav label="Platform resources">
+            {item.slug === "m5stack" && <a href="/software/electronic-parts-3d">Electronic Parts 3D</a>}
             <a href={"/products?q=" + encodeURIComponent(item.name)}>
               Compare products
             </a>

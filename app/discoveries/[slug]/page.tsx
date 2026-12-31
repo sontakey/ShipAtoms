@@ -163,6 +163,7 @@ export default async function Guide({ params }: Props) {
               </p>
             </Panel>
           )}
+          {g.repo === "sin1n24/electronic-parts-3d" && <SectionNav label="Enclosure walkthrough"><a href="/software/electronic-parts-3d">Check a connector opening in CAD</a></SectionNav>}
           <Panel title="First experiment" id="start">
             <p>{g.task}</p>
             {g.href === "/discoveries/espargos--esp-sdr" && <p>See how <a href="/projects/keven-crick--esp32-space-observatory">ESP32 Space Observatory</a> uses these samples to identify passing satellites.</p>}

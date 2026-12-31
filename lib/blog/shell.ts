@@ -5,6 +5,8 @@ export default `Design a 3D printed electronics enclosure around the board and i
 
 ## measure | Which measurements matter in PCB enclosure design?
 
+Search [Electronic Parts 3D](/software/electronic-parts-3d) for the exact connector. Use its model to locate the socket, then measure the plastic shoulder on your own cable.
+
 Choosing between a downloaded model and your own 3D printed PCB enclosure starts with the same check. Compare the drawing for the exact board revision with the openings in the case. A mounting pattern that matches is only part of the decision. Look for a photo of the plug in place.
 
 Set an unplugged board on the desk next to the cable you intend to use. Put a scrap of card against the connector edge. Push the plug in fully. Slide the card back toward the board until it touches the plastic shoulder of the plug. That shoulder often determines where the outer face of the case can sit. Measuring the metal receptacle alone leaves this question unanswered.

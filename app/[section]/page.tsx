@@ -165,6 +165,7 @@ export default async function Page({ params }: Props) {
         )}
         {s === "additive-manufacturing" && (
           <SectionNav label="Printing resources">
+            <a href="/software/electronic-parts-3d">Electronic Parts 3D</a>
             <a href="/charts/3d-print-tolerance-chart">
               Print tolerances
             </a>

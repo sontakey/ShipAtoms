@@ -73,6 +73,8 @@ If you use a general assistant such as Claude to draft source, keep the code rev
 
 ## enclosure | How do I build a parametric enclosure from a PCB STEP file?
 
+For a connector missing from your board export, look up its model number in [Electronic Parts 3D](/software/electronic-parts-3d). Check for a STEP download before asking the script to import a solid.
+
 For this exercise, use a fictional 50 by 30 mm rectangular printed circuit board (PCB). It has four mounting holes and one USB socket. The dimensions below illustrate the arithmetic. Replace them with the board drawing, measured hardware and the cable you intend to use. If you still control the board layout, the [AI PCB design guide](/blog/ai-pcb-design-tools) explains how to check its component models before export.
 
 ## datum | Step 1. Put the board and case in the same coordinate system

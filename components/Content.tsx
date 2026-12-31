@@ -92,6 +92,7 @@ export function CollectionPage({
       {directory && <Library path={path} />}
       <div className="collection">
         <Intro path={path} detail={path.startsWith("/lessons/")} />
+        {path === "/directory/body" && <SectionNav label="Component models"><a href="/software/electronic-parts-3d">Electronic Parts 3D</a></SectionNav>}
         {path === "/tools" && (
           <SectionNav label="Electronics calculators" wrap>
             <a href="/tools/pcb-trace-width-calculator#convert">IPC-2221 trace width</a>
