@@ -16,6 +16,102 @@ const sheets: Source[] = ["esp32", "esp32-s3", "esp32-c3", "esp32-c6"].map(
 export const engineeringPages: Resource[] = [
   {
     section: "tools",
+    slug: "ohm-law-calculator",
+    title: "Ohm’s law calculator",
+    art: "layers",
+    checkedOn: "2026-12-31",
+    answer:
+      "Ohm’s law is V = I × R. Enter any two of voltage, current, resistance and power to find the other two. For example, 5 V across 500 Ω draws 10 mA and dissipates 50 mW.",
+    referenceTitle: "Ohm’s law and power formulas",
+    headers: ["Known values", "First result", "Second result"],
+    rows: [
+      ["Voltage and resistance", "I = V / R", "P = V² / R"],
+      ["Voltage and current", "R = V / I", "P = V × I"],
+      ["Voltage and power", "I = P / V", "R = V² / P"],
+      ["Current and resistance", "V = I × R", "P = I² × R"],
+      ["Current and power", "V = P / I", "R = P / I²"],
+      ["Resistance and power", "V = √(P × R)", "I = √(P / R)"],
+    ],
+    notes: [
+      [
+        "Read the units first",
+        "Use volts (V), amperes (A), ohms (Ω) and watts (W) in the table. The letter I means current. A milliamp is 0.001 A and a microamp is 0.000001 A. A kilohm is 1,000 Ω. Try 3.3 V across 4.7 kΩ with a pull-up held low. Divide 3.3 by 4,700 to get 0.702 mA. Multiply by 3.3 V to get 2.32 mW.",
+      ],
+      [
+        "How hot will a load resistor run?",
+        "A 120 Ω dummy load across 5 V takes 41.7 mA. It turns 25 / 120 = 0.208 W into heat. At 5.25 V and the low end of a 5% tolerance, the same design reaches 27.5625 / 114 = 0.242 W. A 0.25 W rating leaves just 8 mW of margin before temperature derating.",
+      ],
+      [
+        "Check the actual part",
+        "Vishay rates the D12/CRCW0805 e3 at 0.125 W in standard operation at 70 °C. Even the nominal load above exceeds that limit. Read the standard derating graph on page 6 at the hottest local ambient temperature. Above 70 °C the allowable power falls. Choose a part with margin at that temperature, then check its working voltage, board cooling and pulse limits. Watts alone cannot predict surface temperature.",
+      ],
+      [
+        "Two resistors on a 6 V rail",
+        "In series, 100 Ω and 200 Ω add to 300 Ω. Both carry 20 mA, so the drops are 2 V and 4 V. In parallel, use R1 × R2 / (R1 + R2) = 66.7 Ω. Both see 6 V. Their currents add to 60 + 30 = 90 mA. Check each branch separately. The 100 Ω part now dissipates 0.36 W, nine times its series loss.",
+      ],
+      [
+        "LEDs and other nonlinear loads",
+        "An LED’s current changes steeply with voltage. Apply Ohm’s law to its series resistor. With a 5 V supply and an assumed 2 V forward drop at 10 mA, enter 3 V and 10 mA to get 300 Ω and 30 mW. Use the [LED resistor calculator](/tools/led-resistor-calculator) to compare standard values. For a motor at startup or a switching regulator, a single V / I reading describes only one operating point.",
+      ],
+      [
+        "Check a surprising meter reading",
+        "Measure voltage across the resistor. To measure current, turn off the supply, select the correct fused current jack and range, then break the branch and insert the meter in series. Connecting a current input straight across a supply can short it. Return the lead to the voltage jack afterward. Disconnect power and discharge capacitors before measuring resistance. If the reading is low, lift one resistor lead to exclude parallel paths.",
+      ],
+      [
+        "Find a wiring loss",
+        "Suppose a 2 A load sees 4.8 V from a 5 V source. Enter the missing 200 mV and 2 A. The loop accounts for 0.1 Ω and 0.4 W. Probe each connector and both conductors under load to locate the drop. Use the [PCB trace calculator](/tools/pcb-trace-width-calculator) to estimate the copper contribution.",
+      ],
+    ],
+    noteSources: [[0, 1], [1], [2], [3], [4], [5], [1]],
+    sources: [
+      ["NIST SI units", "https://physics.nist.gov/cuu/Units/units.html"],
+      [
+        "SparkFun electric power",
+        "https://learn.sparkfun.com/tutorials/electric-power/all",
+      ],
+      [
+        "Vishay D/CRCW e3 datasheet",
+        "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      ],
+      [
+        "SparkFun series and parallel circuits",
+        "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits/all",
+      ],
+      [
+        "SparkFun Ohm’s law and LED example",
+        "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all",
+      ],
+      [
+        "SparkFun multimeter walkthrough",
+        "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/all",
+      ],
+    ],
+    faq: [
+      [
+        "Why can’t I solve for resistance with zero volts and zero amps?",
+        "Every finite resistor can have zero current at zero voltage. Enter a known positive resistance with zero volts to get zero current and power.",
+      ],
+      [
+        "Why is my answer off by a factor of 1,000?",
+        "Check the unit selector. Enter 10 with mA selected or 0.01 with A selected. Converting twice makes the current a thousand times too small.",
+      ],
+      [
+        "Can I use this for AC?",
+        "For a pure resistor use RMS voltage and RMS current to find average power. For reactive loads you also need phase information or a direct measurement of real power.",
+      ],
+    ],
+    link: "/guides/electronics-fundamentals-and-calculators",
+    related: [
+      "/tools/led-resistor-calculator",
+      "/tools/pcb-trace-width-calculator",
+      "/blog/kicad-tutorial",
+      "/glossary/erc-drc",
+      "/projects/wled--wled",
+      "/research/analogcoder",
+    ],
+  },
+  {
+    section: "tools",
     slug: "pcb-trace-width-calculator",
     art: "layers",
     title: "PCB trace width calculator",
@@ -37,7 +133,7 @@ export const engineeringPages: Resource[] = [
       ],
       [
         "Check the voltage budget",
-        "R = resistivity x length / area in SI units. Copper resistivity is modeled as 1.724e-8 ohm m at 20 C times (1 + 0.00393 x rise). Drop is IR and loss is I squared times R. A 50 mV budget at 2 A allows only 25 milliohms across the entire loop. Include connectors and vias.",
+        "R = resistivity x length / area in SI units. Copper resistivity is modeled as 1.724e-8 ohm m at 20 C times (1 + 0.00393 x rise). Use the [Ohm’s law calculator](/tools/ohm-law-calculator) with current and trace resistance. Drop is IR and loss is I squared times R. A 50 mV budget at 2 A allows only 25 milliohms across the entire loop. Include connectors and vias.",
       ],
     ],
     faq: [
@@ -78,7 +174,7 @@ export const engineeringPages: Resource[] = [
     notes: [
       [
         "Start with the voltage left over",
-        "Subtract count times forward voltage from the supply. Divide by current in amperes for ohms. At 12 V with one 2 V LED and 20 mA, E12 gives 560 ohm and E24 gives 510 ohm. Divide 10 V by each value for actual nominal current.",
+        "Check resistor power in the [Ohm’s law calculator](/tools/ohm-law-calculator). Subtract count times forward voltage from the supply. Divide by current in amperes for ohms. At 12 V with one 2 V LED and 20 mA, E12 gives 560 ohm and E24 gives 510 ohm. Divide 10 V by each value for actual nominal current.",
       ],
       [
         "Check the hottest corner",

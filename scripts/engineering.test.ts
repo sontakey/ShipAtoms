@@ -40,3 +40,32 @@ test("calculator links restore units, copper choices and optional blanks", () =>
     assert.equal(readSetup(id, query.replace(/=[^&]*/, "=bad")), undefined);
   }
 });
+
+import { solveOhm, ohmPairs } from "../lib/engineering";
+
+test("all six pairs reconstruct the same DC operating point", () => {
+  const expected = { V: 5, I: 0.01, R: 500, P: 0.05 };
+  for (const pair of ohmPairs) {
+    const [a, b] = [...pair] as (keyof typeof expected)[];
+    const result = solveOhm(pair, expected[a], expected[b]);
+    assert.ok(result);
+    for (const k of Object.keys(expected) as (keyof typeof expected)[])
+      assert.ok(Math.abs(result[k] - expected[k]) < 1e-10, pair + k);
+    for (const bad of [-1, NaN, Infinity, -Infinity]) {
+      assert.equal(solveOhm(pair, bad, 1), null);
+      assert.equal(solveOhm(pair, 1, bad), null);
+    }
+  }
+});
+test("distinguish unpowered loads, ideal shorts and undefined results", () => {
+  const off = { V: 0, I: 0, R: 10, P: 0 };
+  assert.deepEqual(solveOhm("VR", 0, 10), off);
+  assert.deepEqual(solveOhm("IR", 0, 10), off);
+  assert.deepEqual(solveOhm("RP", 10, 0), off);
+  for (const pair of ["VI", "VP", "IP", "VR", "RP"] as const)
+    assert.equal(solveOhm(pair, 0, 0), null);
+  assert.deepEqual(solveOhm("IP", 2, 0), { V: 0, I: 2, R: 0, P: 0 });
+  assert.equal(solveOhm("VI", 1, 0), null);
+  assert.equal(solveOhm("IR", 1e300, 1e300), null);
+  assert.equal(solveOhm("VI", 1e-300, 1e-300), null);
+});

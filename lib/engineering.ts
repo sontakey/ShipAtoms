@@ -77,3 +77,54 @@ export function readSetup(id: string, search: string) {
   if (raw.some(v => v && (!/^-?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(v) || !Number.isFinite(+v)))) return;
   return { raw, unit, layer, weight };
 }
+
+export const ohmPairs = ["VR", "VI", "VP", "IR", "IP", "RP"] as const;
+export type OhmPair = (typeof ohmPairs)[number];
+
+// Nonnegative DC magnitudes. A short can carry a known current at zero drop.
+export function solveOhm(pair: OhmPair, a: number, b: number) {
+  if (![a, b].every((x) => Number.isFinite(x) && x >= 0)) return null;
+  let V: number, I: number, R: number, P: number;
+  switch (pair) {
+    case "VR":
+      V = a;
+      R = b;
+      I = V / R;
+      P = V * I;
+      break;
+    case "VI":
+      V = a;
+      I = b;
+      R = V / I;
+      P = V * I;
+      break;
+    case "VP":
+      V = a;
+      P = b;
+      I = P / V;
+      R = V / I;
+      break;
+    case "IR":
+      I = a;
+      R = b;
+      V = I * R;
+      P = V * I;
+      break;
+    case "IP":
+      I = a;
+      P = b;
+      V = P / I;
+      R = V / I;
+      break;
+    case "RP":
+      R = a;
+      P = b;
+      V = Math.sqrt(R) * Math.sqrt(P);
+      I = V / R;
+      break;
+  }
+  const values = { V, I, R, P };
+  if (!Object.values(values).every(Number.isFinite)) return null;
+  if (a > 0 && b > 0 && Object.values(values).includes(0)) return null;
+  return values;
+}

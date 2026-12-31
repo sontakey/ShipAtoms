@@ -218,7 +218,7 @@ function checkPage(path, html, tags) {
     if (!n || typeof n !== "object") return;
     const type = n["@type"];
     const freeConverter = type === "WebApplication" &&
-      ["/tools/mm-to-mil-converter", "/tools/pcb-trace-width-calculator", "/tools/led-resistor-calculator", "/tools/battery-life-calculator"].includes(path) && n.url === origin + path &&
+      ["/tools/ohm-law-calculator", "/tools/mm-to-mil-converter", "/tools/pcb-trace-width-calculator", "/tools/led-resistor-calculator", "/tools/battery-life-calculator"].includes(path) && n.url === origin + path &&
       n.applicationCategory === "UtilitiesApplication" &&
       n.isAccessibleForFree === true && !("offers" in n);
     if (!freeConverter && ["Product", "SoftwareApplication", "WebApplication"].includes(type))
@@ -518,7 +518,7 @@ if (process.argv.includes("--pillars")) {
   const clusters = JSON.parse(readFileSync("data/pillar-clusters.json", "utf8"));
   assert.equal(pillars.length, 13);
   assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
-  assert.equal(new Set(pillars.flatMap(p => p.paths)).size, 319);
+  assert.equal(new Set(pillars.flatMap(p => p.paths)).size, 320);
   for (const pillar of pillars) {
     assert.deepEqual(pillar.paths, clusters[pillar.href].map(row => row.href));
     const html = mainHtml(pillar.href);

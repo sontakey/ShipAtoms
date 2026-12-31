@@ -1219,6 +1219,7 @@
     "/software/boardui": "/card-media/midub--boardui.webp",
     "/software/universal-netlist": "/card-media/intelligentelectron--universal-netlist.webp",
     "/projects/openearable--open-earable-2": "/wearables/openearable--open-earable-2.webp",
-    "/software/ceda-studio": "/card-media/ceda-studio.webp"
+    "/software/ceda-studio": "/card-media/ceda-studio.webp",
+    "/software/pomelo-desktop": "/card-media/pomelo-desktop.webp"
   }
 }

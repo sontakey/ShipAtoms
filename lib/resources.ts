@@ -20,6 +20,7 @@ export type Resource = {
   headers: string[];
   rows: string[][];
   sources: Source[];
+  noteSources?: number[][];
   faq: Pair[];
   notes: Pair[];
   art: string;
@@ -289,7 +290,7 @@ const deeper: Record<string, string> = {
   "cpl-pick-and-place":
     "Pick one polarized part on each populated side. Compare pin one in the placement preview to the mark on the silkscreen. A mirrored bottom layer can look convincing at first glance. The [JLCPCB ordering guide](/blog/how-to-order-pcb-from-jlcpcb) walks through checking the assembly preview before approval.",
   "erc-drc":
-    "Try disconnecting a power pin in a copy of the schematic. If the check stays silent, review the pin types before trusting a clean report.",
+    "Try disconnecting a power pin in a copy of the schematic. If the check stays silent, review the pin types before trusting a clean report. Check resistor dissipation separately with the [Ohm’s law calculator](/tools/ohm-law-calculator).",
   "4-layer-stackup":
     "Follow a fast trace from its driver to its receiver. Look at the adjacent plane along the entire route. A split under the trace forces return current to take a detour.",
   mpn: "Copy the complete code from the manufacturer drawing. Look up that exact suffix at the distributor and compare the package dimensions before accepting a substitute.",

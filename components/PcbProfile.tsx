@@ -14,6 +14,10 @@ import { Schema } from "@/components/Schema";
 import { pcbTools, pcbHub, type PcbTool } from "@/lib/pcb";
 
 const projectImages: Record<string, { caption: string; alt: string }> = {
+  "pomelo-desktop": {
+    caption: "3D view from HaiwenZhang/Pomelo-Desktop (Apache-2.0)",
+    alt: "Eight-layer LPDDR4 board between the layer matrix and 3D display controls",
+  },
   "ceda-studio": {
     caption: "editor showing the schematic and 3D board",
     alt: "Selected chip on a routed board beside its schematic pins and 3D footprint",

@@ -1074,7 +1074,8 @@
     "nuv1": "https://nuv1.com/media/og-nuv1.jpg",
     "castor": "https://opencastor.com/assets/icon-64.png",
     "echo": "https://echokit.dev/media/XroT7a0DLkw.jpg",
-    "ceda-studio": "https://ceda.studio/img/still-inset.webp"
+    "ceda-studio": "https://ceda.studio/img/still-inset.webp",
+    "pomelo-desktop": "https://raw.githubusercontent.com/HaiwenZhang/Pomelo-Desktop/main/images/pcb-example-3d.png"
   },
   "links": {
     "https://www.raspberrypi.com/news/introducing-the-raspberry-pi-ai-hat-plus-2-generative-ai-on-raspberry-pi-5/": "/card-media/ai-hat-2.webp",
@@ -1101,7 +1102,8 @@
     "/software/boardui": "/card-media/midub--boardui.webp",
     "/software/universal-netlist": "/card-media/intelligentelectron--universal-netlist.webp",
     "/projects/openearable--open-earable-2": "/wearables/openearable--open-earable-2.webp",
-    "/software/ceda-studio": "/card-media/ceda-studio.webp"
+    "/software/ceda-studio": "/card-media/ceda-studio.webp",
+    "/software/pomelo-desktop": "/card-media/pomelo-desktop.webp"
   },
   "githubCards": [
     "0ct0sec--m5porkchop",

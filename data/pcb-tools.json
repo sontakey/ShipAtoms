@@ -4658,5 +4658,42 @@
     "activityFlag": "",
     "input": "A copy of a KiCad schematic and board",
     "output": "KiCad files, Gerber and drill files, placement data, parts list, ODB++, IPC-2581 and STEP. Check the enclosure around the board before exporting a printable shell."
+  },
+  {
+    "name": "Pomelo Desktop",
+    "slug": "pomelo-desktop",
+    "href": "/software/pomelo-desktop",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://github.com/HaiwenZhang/Pomelo-Desktop",
+    "repoUrl": "https://github.com/HaiwenZhang/Pomelo-Desktop",
+    "license": "Apache-2.0",
+    "source": "Open source",
+    "delivery": [
+      "Desktop"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local workflow",
+    "formats": [
+      "Allegro",
+      "Altium",
+      "ODB++",
+      "PADS",
+      "KiCad",
+      "HFSS EDB"
+    ],
+    "maintenance": "README and license checked 2026-12-31.",
+    "summary": "Inspect PCB files locally on Windows, macOS or Linux. Pomelo Desktop uses native Rust readers to trace nets in 2D and inspect vias across layers in 3D.",
+    "limitations": "Pomelo labels inferred groups and assumed stack thicknesses. Confirm the stack with your fabricator before relying on vertical distances. Run design rule checks in the original editor.",
+    "verificationSources": [
+      "https://github.com/HaiwenZhang/Pomelo-Desktop",
+      "https://github.com/HaiwenZhang/Pomelo-Desktop/blob/main/README.md",
+      "https://github.com/HaiwenZhang/Pomelo-Desktop/blob/main/LICENSE"
+    ],
+    "start": "Open a board you know. Select a connector pin, follow its net to the first via and measure the routed length. Switch to 3D and isolate the net to see where the via changes layers. Compare the length with the straight-line distance between pins.",
+    "privacyNote": "The project documents read-only local parsing without uploading the board. Review exported images for sensitive labels before sharing.",
+    "activityFlag": "",
+    "input": "Allegro, Altium, ODB++, PADS, KiCad or HFSS EDB board files",
+    "output": "2D and 3D measurements, PNG or SVG views and CSV length comparisons"
   }
 ]

@@ -1425,6 +1425,12 @@
       "vol": 1900
     },
     {
+      "href": "/tools/ohm-law-calculator",
+      "cluster": "Ohm law calculator",
+      "topKw": "ohm law calculator",
+      "vol": 14800
+    },
+    {
       "href": "/tools/led-resistor-calculator",
       "cluster": "LED resistor calculator",
       "topKw": "led resistor calculator",

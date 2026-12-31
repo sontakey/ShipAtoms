@@ -1862,3 +1862,16 @@ button.file-download {
   text-underline-offset: .2em;
   cursor: pointer;
 }
+
+.ohm-results {
+  background: radial-gradient(color-mix(in srgb, var(--green) 14%, transparent) 0.8px, transparent 1px) 0 0 / 5px 5px var(--mist);
+  border: 1px solid var(--rim);
+  overflow-wrap: anywhere;
+}
+.ohm-results strong { color: var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+  .ohm-results { transition: border-color 150ms; }
+  #convert:focus-within .ohm-results { border-color: var(--green); }
+}
+#convert:has(.ohm-results) .seg { margin-bottom: 0; }
+#convert:has(.ohm-results) .seg button { white-space: nowrap; }

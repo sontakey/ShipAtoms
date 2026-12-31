@@ -1,7 +1,7 @@
 import { pageDates } from "@/lib/pageDates";
 import { pillars } from "@/lib/pillars";
 import { RelatedPillars, PillarHero, PillarDiagram, PillarClusterDirectory } from "./Pillar";
-import Engineering from "./Engineering";
+import Engineering, { OhmCalculator } from "./Engineering";
 import LengthConverter from "./LengthConverter";
 import { CodeBlock } from "./CodeBlock";
 import { InlineNotes } from "./Subscribe";
@@ -95,6 +95,7 @@ export function CollectionPage({
         {path === "/directory/body" && <SectionNav label="Component models"><a href="/software/electronic-parts-3d">Electronic Parts 3D</a></SectionNav>}
         {path === "/tools" && (
           <SectionNav label="Electronics calculators" wrap>
+            <a href="/tools/ohm-law-calculator#convert">Ohm’s law</a>
             <a href="/tools/pcb-trace-width-calculator#convert">IPC-2221 trace width</a>
             <a href="/tools/led-resistor-calculator#convert">LED resistor</a>
             <a href="/tools/battery-life-calculator#convert">Battery life</a>
@@ -185,8 +186,9 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
       acceptedAnswer: { "@type": "Answer", text },
     })),
   };
+  const ohm = r.slug === "ohm-law-calculator";
   const main = {
-    "@type": chart ? "Dataset" : pillar ? "Article" : "TechArticle",
+    "@type": chart ? "Dataset" : pillar || ohm ? "Article" : "TechArticle",
     name: r.title,
     headline: r.title,
     url,
@@ -201,7 +203,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
   };
   const schema: object[] = [main, faq];
   const converter = r.slug === "mm-to-mil-converter";
-  const calculator = tool && r.slug.endsWith("-calculator") && ["pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
+  const calculator = tool && r.slug.endsWith("-calculator") && ["ohm-law-calculator","pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
   const simulation = r.slug === "esp32-simulator";
   const sourceDate = r.checkedOn === undefined ? checked : r.checkedOn;
   if(converter || calculator) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
@@ -243,7 +245,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
     ["reference", r.referenceTitle ?? (pillar ? pillarReference[pillar.slug] ?? "Reference table" : compare ? "At a glance" : "Reference table")],
     ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
     ...(r.steps && !pillar && !r.stepsTitle ? [["steps", "Release steps"]] : []),
-    ...(pillar || r.noteTables
+    ...(pillar || ohm || r.noteTables
       ? r.notes.flatMap(([name], i) => name.startsWith("### ") ? [] : [["note-" + (i + 1), name]])
       : r.notes.length ? [["note-1", "Notes"]] : []),
     ...(chart ? [["cite", "Citation"]] : []),
@@ -284,7 +286,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
       />
       <ReadingLayout items={sections}>
         {converter && <LengthConverter />}
-        {calculator && <Engineering id={r.slug} />}
+        {ohm ? <OhmCalculator /> : calculator && <Engineering id={r.slug} />}
         {pillar ? (
           <>
             {badge}
@@ -452,6 +454,9 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
             <p>{txt.split(/(\[[^\]]+\]\(\/[a-z0-9_/-]+\))/g).map((part, index) => {
               const link = /^\[([^\]]+)\]\((\/[a-z0-9_/-]+)\)$/.exec(part);
               return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
+            })}{r.noteSources?.[i]?.map(n => {
+              const [label, href] = r.sources[n];
+              return <span key={href}> <a href={href}>{label}</a></span>;
             })}</p>
             {afterNote?.(name)}
             {r.noteTables?.[name] && <Table {...r.noteTables[name]} stackOnMobile />}

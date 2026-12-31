@@ -138,7 +138,9 @@ export function Schema({
     }
   }
   const article = entities.find((n) => articleTypes.has(n["@type"]));
-  const primary = rows.length || path.startsWith("/projects/") ? entities[0] : article ?? entities[0];
+  const primary = rows.length || path.startsWith("/projects/") || path.startsWith("/software/")
+    ? entities[0]
+    : article ?? entities[0];
   const page = {
     ...existing,
     "@type": rows.length

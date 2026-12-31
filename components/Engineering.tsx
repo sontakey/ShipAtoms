@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import { ChoiceStrip, ActionButton } from "./ShellKit";
 import { Copy } from "./Copy";
-import { battery, standard, trace, readSetup, setupQuery, weights } from "@/lib/engineering";
+import { FilterSelect } from "./Filters";
+import { ohmPairs, solveOhm, battery, standard, trace, readSetup, setupQuery, weights } from "@/lib/engineering";
 
 const profiles = [
   ["S3 Wi-Fi sensor", "120", "3", "7", "597"],
@@ -320,5 +321,108 @@ function SetupLink({ link }: { link: string }) {
         </label>
       )}
     </>
+  );
+}
+
+const quantities = {
+  V: ["Voltage", ["V", "mV"], [1, 0.001]],
+  I: ["Current", ["A", "mA", "µA"], [1, 0.001, 0.000001]],
+  R: ["Resistance", ["Ω", "kΩ", "MΩ", "mΩ"], [1, 1000, 1000000, 0.001]],
+  P: ["Power", ["W", "mW", "µW"], [1, 0.001, 0.000001]],
+} as const;
+type Quantity = keyof typeof quantities;
+const keys = Object.keys(quantities) as Quantity[];
+
+export function OhmCalculator() {
+  const [mode, setMode] = useState(0);
+  const [raw, setRaw] = useState({ V: "5", I: "10", R: "500", P: "50" });
+  const [units, setUnits] = useState({ V: 0, I: 1, R: 0, P: 1 });
+  const pair = ohmPairs[mode];
+  const known = keys.filter((k) => pair.includes(k));
+  const scale = (k: Quantity) => quantities[k][2][units[k]];
+  const [a, b] = known.map((k) =>
+    raw[k].trim() ? Number(raw[k]) * scale(k) : NaN,
+  );
+  const result = solveOhm(pair, a, b);
+  return (
+    <section id="convert" className="grid gap-4">
+      <h2>Choose two known values</h2>
+      <ChoiceStrip
+        label="Known quantities"
+        items={ohmPairs.map((p) => p.split("").join(" + "))}
+        value={mode}
+        onChange={setMode}
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {known.map((k) => {
+          const [name, labels] = quantities[k];
+          return (
+            <div key={k}>
+              <label htmlFor={"ohm-" + k}>
+                {name} ({k})
+              </label>
+              <div className="flex gap-2 mt-2 font-mono">
+                <input
+                  className="min-w-0 w-full rounded-lg border border-[var(--ui)] p-3"
+                  id={"ohm-" + k}
+                  type="number"
+                  step="any"
+                  min="0"
+                  value={raw[k]}
+                  onChange={(e) => setRaw({ ...raw, [k]: e.target.value })}
+                />
+                <FilterSelect
+                  className="rounded-lg border border-[var(--ui)] p-2"
+                  label={name + " unit"}
+                  value={String(units[k])}
+                  onSelect={(v) => setUnits({ ...units, [k]: Number(v) })}
+                  options={Object.fromEntries(labels.map((label, i) => [String(i), label]))}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div
+        role="status"
+        aria-atomic="true"
+        className="ohm-results grid gap-4 sm:grid-cols-2 rounded-xl p-5"
+      >
+        {result ? (
+          keys
+            .filter((k) => !pair.includes(k))
+            .map((k) => {
+              const [name, labels, factors] = quantities[k];
+              const idx =
+                result[k] === 0
+                  ? 0
+                  : factors.findIndex(
+                      (f) => result[k] / f >= 1 && result[k] / f < 1000,
+                    );
+              const u = Math.max(0, idx);
+              return (
+                <div key={k}>
+                  {name} ({k})
+                  <strong className="block font-mono text-xl">
+                    {format(result[k] / factors[u])} {labels[u]}
+                  </strong>
+                </div>
+              );
+            })
+        ) : (
+          <span className="col-span-full">
+            {![a, b].every(Number.isFinite)
+              ? "Enter two finite numbers."
+              : a < 0 || b < 0
+                ? "Use positive magnitudes or zero."
+                : "No unique finite solution. Check the zeros, units and range."}
+          </span>
+        )}
+      </div>
+      <small>
+        Use DC magnitudes across the same resistor. Each quantity keeps its last
+        input when you switch pairs.
+      </small>
+    </section>
   );
 }

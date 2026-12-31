@@ -15,6 +15,13 @@ import { base, pageInfo } from "@/lib";
 import { projects } from "@/lib/catalog";
 import { owner } from "@/lib/source";
 import { Schema } from "@/components/Schema";
+const comparisons = [
+  ["cadre", "cad-recode"],
+  ["mate-cad", "omnicad"],
+  ["vista-cad", "cadflow"],
+  ["pcbrouteagent", "omnirouting"],
+];
+
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -161,6 +168,8 @@ export default async function Entry({ params }: Props) {
               .filter((x) => x.slug !== slug && x.topic === r.topic)
               .sort(
                 (a, b) =>
+                  Number(comparisons.some(pair => pair.includes(slug) && pair.includes(b.slug))) -
+                  Number(comparisons.some(pair => pair.includes(slug) && pair.includes(a.slug))) ||
                   Number(b.projects.some((p) => r.projects.includes(p))) -
                   Number(a.projects.some((p) => r.projects.includes(p))),
               )

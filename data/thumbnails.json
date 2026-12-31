@@ -292,5 +292,11 @@
     "width": 1500,
     "height": 920,
     "small": 400
+  },
+  "/card-media/pomelo-desktop.webp": {
+    "hash": "db778369ed56",
+    "width": 1600,
+    "height": 849,
+    "small": 400
   }
 }

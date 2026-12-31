@@ -1,6 +1,6 @@
 export default `For a first KiCad board, make a 5 V indicator with a keyed input, one resistor and a red LED. Follow the positive terminal all the way to the LED anode, then follow the cathode back to ground. You can check that entire circuit on paper before ordering it.
 
-! At 2 V forward voltage, 330 ohms gives about 9.1 mA. Check your part with the [LED resistor calculator](/tools/led-resistor-calculator).
+! At 2 V forward voltage, 330 ohms gives about 9.1 mA. Enter 3 V and 330 ohms in the [Ohm’s law calculator](/tools/ohm-law-calculator) to check resistor heating. Check your part with the [LED resistor calculator](/tools/led-resistor-calculator).
 ! Download the connector drawing before choosing a footprint.
 ! Keep fabrication and assembly files in separate folders for each revision.
 

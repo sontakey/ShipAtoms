@@ -82,6 +82,12 @@ export function Connections({
       title: "App Pixels firmware collection",
       image: "/flash/amoled18.webp",
     });
+  if (href === "/projects/wled--wled" || href === "/research/analogcoder")
+    add("reading", "Related reading", {
+      href: "/tools/ohm-law-calculator",
+      title: "Ohm’s law calculator",
+      description: "Check voltage drop and resistor dissipation.",
+    });
   for (const item of hardware) add("hardware", "Related hardware", item);
   for (const item of references) {
     if (item.href.startsWith("/research/"))

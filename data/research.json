@@ -1144,5 +1144,128 @@
       "source": "https://runzeliu.com/iRing_site/assets/assembly-8.webp",
       "caption": "Assembling iRing · Liu et al."
     }
+  },
+  {
+    "slug": "cadre",
+    "name": "CADre",
+    "kind": "Paper",
+    "topic": "CAD",
+    "summary": "CADre turns a static 3D shape into an editable CAD program by letting language-model agents measure and render the shape. It uses existing models without training a separate 3D encoder.",
+    "check": "Open the reconstructed program and compare critical dimensions with measurements from the original part before editing or printing it.",
+    "paper": "2612.41858",
+    "title": "CADre: Agentic CAD Reverse Engineering via Programmatic Geometry Inspection",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-31",
+    "authors": [
+      "Chung-Shien Brian Wang",
+      "Ruyu Wang",
+      "Jonas Kälble",
+      "Dan Zhang",
+      "Jiayi Wang"
+    ],
+    "date": "2026-12-25",
+    "projects": [
+      "cadquery--cadquery",
+      "emirmrkaljevic--mesh2cad"
+    ],
+    "method": "One group of agents inspects the target geometry using Python and renders. Another writes construction programs, and a verifier checks the reconstruction against the target. The authors evaluated the approach on DeepCAD, Fusion 360 and ABC, using Qwen3.6-27B and Gemini-3.1-Pro.",
+    "limits": "The authors report gains of up to 39 intersection-over-union points over earlier methods on the hardest shapes. That is the largest reported gain, not an average, and matching the volume does not prove that a reconstruction uses the same design features as the original engineer.",
+    "exercise": "Draw a small plate with two holes in CadQuery and export it as a STEP file. Ask another person to rebuild it only from the exported solid and rendered views, then compare hole spacing and wall thickness.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "mate-cad",
+    "name": "MATE-CAD",
+    "kind": "Benchmark",
+    "topic": "CAD",
+    "summary": "MATE-CAD tests whether generated assemblies connect their parts correctly and allow the intended motion. It scores mechanical relationships as well as the shape of each part.",
+    "check": "Inspect joints and collisions separately from visual similarity. Two assemblies can have nearly the same geometric overlap and behave very differently.",
+    "paper": "2612.24648",
+    "title": "MATE-CAD: Mechanical Assembly Testing and Evaluation for CAD Generation",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "https://github.com/562590763/MATE-CAD-Benchmark",
+    "verified": "2026-12-31",
+    "authors": [
+      "Fengxiao Fan",
+      "Fan Sang",
+      "Xiaolong Yin",
+      "Ruofeng Tong",
+      "Min Tang",
+      "Peng Du"
+    ],
+    "date": "2026-12-15",
+    "projects": [
+      "cadquery--cadquery",
+      "contextform--freecad-mcp"
+    ],
+    "method": "The benchmark contains 411 complete assemblies and 2,668 two-part assemblies curated from Fusion 360 Gallery. Each has everyday and engineering descriptions. Another 57 executable specifications change design parameters and drive inputs to test how mechanisms respond.",
+    "limits": "The underlying Fusion 360 Gallery data is licensed for non-commercial research with redistribution restrictions. The separate evaluation code is AGPL-3.0. The scores compare generated models with reference assemblies, so they do not replace a physical test of a printed mechanism.",
+    "exercise": "Model a two-part hinge in CadQuery. Rotate one part around the intended axis and check for collisions at several angles, then change the pin diameter and repeat the check.",
+    "code": "https://github.com/562590763/MATE-CAD-Benchmark",
+    "codeLicense": "AGPL-3.0",
+    "dataLicense": "Fusion 360 Gallery Dataset License, non-commercial research only"
+  },
+  {
+    "slug": "vista-cad",
+    "name": "VISTA-CAD",
+    "kind": "Paper",
+    "topic": "CAD",
+    "summary": "VISTA-CAD lets a vision-language model suggest edits to a CAD program, while a deterministic check decides which edits to keep.",
+    "check": "Slice the finished solid and look for hidden cavities. The image-based check cannot see features that are absent from every rendered view.",
+    "paper": "2612.02631",
+    "title": "VISTA-CAD: Vision-Informed Structured Text-to-Parametric CAD with Deterministic Verification",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-31",
+    "authors": [
+      "Mohammed Musthafa Rafi",
+      "Aditya Balu",
+      "Adarsh Krishnamurthy"
+    ],
+    "date": "2026-12-01",
+    "projects": [
+      "cadquery--cadquery",
+      "openscad--openscad"
+    ],
+    "method": "The model first builds an editable program with named dimensions. It then proposes changes after comparing renders from fixed camera positions. A judge scores silhouettes, edges and appearance, accepting an edit only when the average improves and no single view gets worse beyond a chosen tolerance.",
+    "limits": "The check needs a reference that can be rendered or reference views from known cameras. On ABC, the authors report that the initial programs alone already achieved higher overlap than one-shot generation. ShipAtoms could not access the code repository named in the paper on 2026-12-31.",
+    "exercise": "Render an OpenSCAD enclosure base from the front, side and top. Make one change, such as widening a mounting tab, render the same views again, and record which views improved.",
+    "code": "",
+    "codeLicense": "",
+    "dataLicense": ""
+  },
+  {
+    "slug": "pcbrouteagent",
+    "name": "PCBRouteAgent",
+    "kind": "Paper",
+    "topic": "Board",
+    "summary": "PCBRouteAgent splits circuit board routing into a planning stage and an execution stage. A planner chooses the routing strategy, and an executor follows it with KiCad's routing engine.",
+    "check": "Run a design rule check and review signal-specific constraints after routing. Connecting every net does not by itself validate the electrical design.",
+    "paper": "2611.08175",
+    "title": "PCBRouteAgent: How Close Are LLM Agents to Becoming PCB Routing Engineers?",
+    "paperLicense": "arXiv non-exclusive distribution",
+    "dataset": "",
+    "verified": "2026-12-31",
+    "authors": [
+      "Yue Zhang",
+      "Jilei Sun",
+      "Liqiang Jing",
+      "Yijie Wei",
+      "Ruohan Yang"
+    ],
+    "date": "2026-11-05",
+    "projects": [
+      "freerouting--freerouting",
+      "mixelpixx--kicad-mcp-server"
+    ],
+    "method": "The planner combines board images with electrical and geometric data to choose connection order, corridors and layer changes. The executor attempts limited local repairs and returns unresolved failures to the planner while preserving accepted routes. The study used 247 synthetic and real boards from four PCBWorld-Bench splits.",
+    "limits": "Clean-pass rates on D2, D3-A, D3-B and D3-C were 100 percent, 94.9 percent, 100 percent and 40 percent respectively. The authors describe remaining problems with routing order and signal-specific constraints. The agent code is BSD-3-Clause; its separate PCBWorld routing engine is GPLv3 and builds on KiCad.",
+    "exercise": "Route a small two-layer board with Freerouting and note which connections fail first. Reorder one difficult net, route again, and compare the design rule reports.",
+    "code": "https://github.com/chip-ai-agent/PCBRouteAgent",
+    "codeLicense": "BSD-3-Clause",
+    "dataLicense": ""
   }
 ]

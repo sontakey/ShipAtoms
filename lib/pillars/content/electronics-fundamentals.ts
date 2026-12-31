@@ -74,7 +74,7 @@ export const guide: Resource = {
     ],
     [
       "1. Use Ohm’s law to find a hot resistor",
-      "Voltage is the difference in electrical potential between two points. Current is the rate at which charge flows. For a resistor, voltage equals current times resistance, or V = I × R. Put a 100 ohm resistor across 5 V and it draws 5 / 100 = 0.05 A, which is 50 mA. Electrical power is P = V × I, so the tiny part has to release 0.25 W as heat. You can also use P = I²R when you know the current through a wire or a switch."
+      "Voltage is the difference in electrical potential between two points. Current is the rate at which charge flows. For a resistor, voltage equals current times resistance, or V = I × R. Try the [Ohm’s law calculator](/tools/ohm-law-calculator) with these values. Put a 100 ohm resistor across 5 V and it draws 5 / 100 = 0.05 A, which is 50 mA. Electrical power is P = V × I, so the tiny part has to release 0.25 W as heat. You can also use P = I²R when you know the current through a wire or a switch."
     ],
     [
       "### Read the small print on the power rating",
