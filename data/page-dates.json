@@ -1247,5 +1247,10 @@
   "/trends/daily/2026-12-29": ["2026-12-29", "2026-12-30"],
   "/trends/daily/2026-12-30": ["2026-12-30", "2026-12-31"],
   "/trends/daily/2026-12-31": ["2026-12-31", "2026-12-31"],
-  "/vibe-manufacturing": ["2026-12-26", "2026-12-31"]
+  "/vibe-manufacturing": ["2026-12-26", "2026-12-31"],
+  "/products/brilliant-labs-halo": ["2026-12-31", "2026-12-31"],
+  "/products/espruino-bangle-js-2": ["2026-12-31", "2026-12-31"],
+  "/products/hachimodock": ["2026-12-31", "2026-12-31"],
+  "/products/pine64-pinetime": ["2026-12-31", "2026-12-31"],
+  "/products/seeed-respeaker-clip": ["2026-12-31", "2026-12-31"]
 }
