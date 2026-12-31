@@ -907,5 +907,77 @@
     "url": "https://x.com/seeedstudio/status/2138224829354393665",
     "poster": "/demos/2138224829354393665.jpg",
     "addedAt": "2026-12-30"
+  },
+  {
+    "postId": "2138214322304438689",
+    "creatorHandle": "metrox_eth",
+    "creatorName": "metr0x",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/1976156820336177152/AQST9cHr_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/amplify_video_thumb/2138213963141947393/img/cITL2NVzWcFXDtpB.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2138213963141947393/vid/avc1/480x360/gypxOuC_SIC63tsJ.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2138213963141947393/vid/avc1/960x720/ELlKNMqDEzSL6eHE.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2138213963141947393/vid/avc1/1440x1080/rCmjMzPs8ukyi52z.mp4",
+    "mediaType": "video",
+    "title": "SILEX litter-picking robot dog",
+    "summary": "SILEX equips a quadruped robot with a robotic arm.",
+    "detail": "The creator of SILEX shows the robot dog project, which combines a Unitree Go2, dimOS and an ElRobot arm to pick up litter.",
+    "durationSec": 28,
+    "width": 1440,
+    "height": 1080,
+    "likes": 65,
+    "views": 2664,
+    "postedAt": "2026-12-30T10:03:15.000Z",
+    "metricsCapturedAt": "2026-12-31",
+    "featured": false,
+    "projects": [
+      "metrox-eth--silex"
+    ],
+    "categories": [
+      "physical-ai",
+      "x-hardware-discoveries"
+    ],
+    "platforms": [],
+    "orientation": "landscape",
+    "id": "x-2138214322304438689",
+    "creatorUrl": "https://x.com/metrox_eth",
+    "url": "https://x.com/metrox_eth/status/2138214322304438689",
+    "poster": "/demos/2138214322304438689.jpg",
+    "addedAt": "2026-12-31"
+  },
+  {
+    "postId": "2138333940050006466",
+    "creatorHandle": "sourccey",
+    "creatorName": "Sourccey",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/1989777911662997504/R68Xo9Mk_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/amplify_video_thumb/2138333873167577088/img/t3B4jVVSi5tZpjaU.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2138333873167577088/vid/avc1/640x360/CKPYpFw6tgiD-sc5.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2138333873167577088/vid/avc1/1280x720/NbA6Djb8mfDWqtST.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2138333873167577088/vid/avc1/1920x1080/YS_Rojg9NN0uDVLY.mp4",
+    "mediaType": "video",
+    "title": "Sourccey open-source mobile robot",
+    "summary": "Sourccey is an open-source mobile robot with two arms.",
+    "detail": "The Sourccey team introduces its mobile manipulator, whose mechanical CAD and URDF files are published in the sourccey-hardware repository.",
+    "durationSec": 156,
+    "width": 1920,
+    "height": 1080,
+    "likes": 76,
+    "views": 3767,
+    "postedAt": "2026-12-30T17:58:34.000Z",
+    "metricsCapturedAt": "2026-12-31",
+    "featured": false,
+    "projects": [
+      "vulcan-forge--sourccey-hardware"
+    ],
+    "categories": [
+      "physical-ai",
+      "x-hardware-discoveries"
+    ],
+    "platforms": [],
+    "orientation": "landscape",
+    "id": "x-2138333940050006466",
+    "creatorUrl": "https://x.com/sourccey",
+    "url": "https://x.com/sourccey/status/2138333940050006466",
+    "poster": "/demos/2138333940050006466.jpg",
+    "addedAt": "2026-12-31"
   }
 ]

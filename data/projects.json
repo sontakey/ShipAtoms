@@ -20434,7 +20434,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Try a simulated sky map, then use a XIAO ESP32-C6 to receive public LTE announcements from Starlink Direct to Cell satellites and compare them with nearby LTE and 5G towers."
+  "summary": "Use a XIAO ESP32-C6 or a supported ESP32-S3 to compare Starlink satellite passes with nearby LTE and 5G broadcasts on a live sky map."
  },
  {
   "repo": "OpenEarable/open-earable-2",

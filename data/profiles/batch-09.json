@@ -279,7 +279,7 @@
     }
   },
   "keven-crick--esp32-space-observatory": {
-    "tagline": "Try a simulated sky map, then use a XIAO ESP32-C6 to receive public LTE announcements from Starlink Direct to Cell satellites and compare them with nearby LTE and 5G towers.",
+    "tagline": "ESP32 Space Observatory uses a XIAO ESP32-C6 or a supported ESP32-S3 as a receive-only station that decodes Starlink Direct to Cell, LTE and 5G broadcasts and shows them on a live sky page.",
     "overview": [
       "Compare public signals from moving satellites and local cell towers on a sky map."
     ],
@@ -287,6 +287,10 @@
       {
         "title": "Demo mode",
         "detail": "Explore synthetic signals before connecting a receiver."
+      },
+      {
+        "title": "Viewing and comparison",
+        "detail": "Use TV viewing modes for a larger display, compare satellite passes or review reception along a route in local drive-test mode."
       }
     ],
     "howItWorks": [
@@ -298,7 +302,7 @@
         "ESP32-S3"
       ],
       "prerequisites": [
-        "Linux, macOS or Raspberry Pi",
+        "Windows, Linux, macOS or Raspberry Pi",
         "USB-C data cable and U.FL antenna"
       ],
       "notes": "Start with a window out of direct sunlight."

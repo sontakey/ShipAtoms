@@ -6469,14 +6469,15 @@
     ],
     "post": "https://x.com/Alacritic_Super/status/2137426623989469261",
     "name": "ESP32 Space Observatory",
-    "summary": "Try a simulated sky map, then use a XIAO ESP32-C6 to receive public LTE announcements from Starlink Direct to Cell satellites and compare them with nearby LTE and 5G towers.",
+    "summary": "ESP32 Space Observatory uses a XIAO ESP32-C6 or a supported ESP32-S3 as a receive-only station that decodes Starlink Direct to Cell, LTE and 5G broadcasts and shows them on a live sky page.",
     "task": "Run the observatory page in demo mode without hardware, then compare its synthetic satellite tracks with the decoder notes.",
     "license": "GPL-3.0",
     "archived": false,
-    "stars": 722,
-    "date": "2026-12-28",
+    "stars": 767,
+    "date": "2026-12-31",
     "chips": [
-      "ESP32-C6"
+      "ESP32-C6",
+      "ESP32-S3"
     ],
     "devices": [
       "seeed-studio-xiao-esp32c6"
@@ -7901,19 +7902,23 @@
     ],
     "post": "https://x.com/keven_ink/status/2137791210060156928",
     "name": "Hardwire",
-    "summary": "Hardwire is a local workbench where a coding agent plans microcontroller wiring, writes and flashes firmware, tests virtual or physical boards, and generates printable cases.",
+    "summary": "Hardwire is a local workbench where a coding agent plans microcontroller wiring, writes and flashes firmware, tests virtual or physical boards including virtual ESP32-C6 boards and the M5Stack Cardputer, and generates printable cases.",
     "task": "Open an included example on a virtual board and inspect the generated wiring before using real hardware.",
     "license": "MIT",
     "archived": false,
-    "stars": 4,
-    "date": "2026-12-29",
+    "stars": 279,
+    "date": "2026-12-31",
     "chips": [
       "ESP32",
       "ESP32-S3",
-      "RP2040"
+      "RP2040",
+      "ESP32-C3",
+      "ESP32-C6"
     ],
     "devices": [
-      "raspberry-pi-pico"
+      "raspberry-pi-pico",
+      "seeed-studio-xiao-esp32c6",
+      "m5stack-cardputer-adv"
     ],
     "files": [
       "LICENSE",
@@ -9185,6 +9190,841 @@
       "docs",
       "openrunpod-android",
       "xiao"
+    ]
+  },
+  {
+    "repo": "vulcan-forge/sourccey-hardware",
+    "href": "/discoveries/vulcan-forge--sourccey-hardware",
+    "topics": [
+      "Robotics",
+      "CAD",
+      "Physical AI"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2138511897435791773",
+    "name": "Sourccey Hardware",
+    "summary": "Sourccey publishes STEP files and URDF models for its mobile robot, including the body, arms and dome, together with the matching teleoperator enclosure.",
+    "task": "Open the robot URDF in a viewer and identify which of the listed mechanical assemblies correspond to the arms and dome.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 52,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "README.md",
+      "Robot",
+      "Sourccey Assembly Manual Draft 1.0.pdf",
+      "Teleoperator",
+      "URDF"
+    ]
+  },
+  {
+    "repo": "metrox-eth/silex",
+    "href": "/discoveries/metrox-eth--silex",
+    "topics": [
+      "Robotics",
+      "Physical AI",
+      "3D Printing"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2138301751086473246",
+    "name": "SILEX",
+    "summary": "SILEX is an early prototype backpack for the Unitree Go2 Air that uses a Jetson and a robotic arm to pick up litter, with assembly instructions, a bill of materials and recorded pickup data.",
+    "task": "Read the validation record, then replay the recorded measurements with the offline collection example before assembling any hardware.",
+    "license": "Apache-2.0 (code); CC-BY-NC-SA-4.0 (hardware)",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "3DPrinting.md",
+      "Assembly.md",
+      "BOM.md",
+      "CHANGELOG.md",
+      "LICENSE",
+      "LICENSE-HARDWARE",
+      "NOTICE",
+      "README.md",
+      "Software.md",
+      "docs",
+      "hardware",
+      "licenses",
+      "media",
+      "software",
+      "tools"
+    ]
+  },
+  {
+    "repo": "ZJU-FAST-Lab/ego-planner-swarm",
+    "href": "/discoveries/zju-fast-lab--ego-planner-swarm",
+    "topics": [
+      "Robotics",
+      "Flight control"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2138281742167601258",
+    "name": "EGO-Swarm",
+    "summary": "EGO-Swarm is a decentralized trajectory planner that lets multiple multicopters navigate unknown environments filled with obstacles, and it includes a separate ROS 2 branch.",
+    "task": "Run the simple_run launch file in ROS and observe how the planned trajectory changes around the environment.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 2314,
+    "date": "2025-03-08",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "pictures",
+      "src"
+    ]
+  },
+  {
+    "repo": "jimmyyhwu/tidybot2",
+    "href": "/discoveries/jimmyyhwu--tidybot2",
+    "topics": [
+      "Robotics",
+      "Physical AI"
+    ],
+    "post": "https://x.com/ArvenMind/status/2138323287595737303",
+    "name": "TidyBot++",
+    "summary": "TidyBot++ provides the arm, base and camera software for an open-source holonomic mobile manipulator designed for robot learning research.",
+    "task": "Inspect the base and arm server code and trace how camera observations are collected alongside robot commands.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 629,
+    "date": "2025-12-18",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "arm_controller.py",
+      "arm_server.py",
+      "base_controller.py",
+      "base_server.py",
+      "cameras.py",
+      "constants.py",
+      "convert_to_robomimic_hdf5.py",
+      "diffusion-policy.patch",
+      "episode_storage.py",
+      "gamepad_teleop.py",
+      "ik_solver.py",
+      "kinova.py",
+      "main.py",
+      "models",
+      "mujoco_env.py",
+      "plot_base_state.py",
+      "plot_demos.ipynb",
+      "policies.py",
+      "policy_server.py",
+      "real_env.py",
+      "replay_episodes.py",
+      "requirements.txt",
+      "static",
+      "templates",
+      "utils.py"
+    ]
+  },
+  {
+    "repo": "mlihgenel/arm-lab",
+    "href": "/discoveries/mlihgenel--arm-lab",
+    "topics": [
+      "Robotics",
+      "Physical AI",
+      "MCP"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138369533526282672",
+    "name": "arm-lab",
+    "summary": "Arm-lab runs a local browser panel for teleoperating a LeRobot SO-101 arm, recording demonstrations, training a model and running it on the real or a simulated arm.",
+    "task": "Start with the simulated arm, record a short demonstration, and inspect the resulting LeRobot dataset.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 8,
+    "date": "2026-12-30",
+    "chips": [],
+    "devices": [],
+    "files": [
+      ".github",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "Makefile",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "armlab",
+      "assistant",
+      "docs",
+      "examples",
+      "install.sh",
+      "mcp-bridge",
+      "pyproject.toml",
+      "scripts",
+      "start.cmd",
+      "tests",
+      "tools",
+      "uv.lock",
+      "web"
+    ]
+  },
+  {
+    "repo": "yegors/true-horizon",
+    "href": "/discoveries/yegors--true-horizon",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/yegor/status/2137950368935911872",
+    "name": "True Horizon",
+    "summary": "True Horizon is an experimental, uncertified flight display built around an ESP32-P4 and a wireless sensor pod, with a browser simulator that runs the panel firmware and has not been flown.",
+    "task": "Use the browser simulator and bench simulator to introduce a sensor failure and observe how the display responds, without connecting it to an aircraft.",
+    "license": "GPL-3.0 (code); CERN-OHL-S-2.0 (hardware)",
+    "archived": false,
+    "stars": 5,
+    "date": "2026-12-29",
+    "chips": [
+      "ESP32-P4",
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      "AGENTS.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "app",
+      "docs",
+      "firmware",
+      "hardware",
+      "requirements.txt",
+      "sim-nxi",
+      "tests",
+      "tools",
+      "web"
+    ]
+  },
+  {
+    "repo": "PiTracLM/PiTrac",
+    "href": "/discoveries/pitraclm--pitrac",
+    "topics": [
+      "Embedded devices",
+      "3D Printing",
+      "Edge AI"
+    ],
+    "post": "https://x.com/keven_ink/status/2138309858663493738",
+    "name": "PiTrac",
+    "summary": "PiTrac is a DIY camera-based golf launch monitor that shares its software, printed parts and hardware designs so builders can measure golf shots at home.",
+    "task": "Read the PiTrac Start Here guide and make a parts list from the Hardware directory, separating printed parts from electronics.",
+    "license": "GPL-2.0 (software and hardware); separate model license",
+    "archived": false,
+    "stars": 461,
+    "date": "2026-10-16",
+    "chips": [],
+    "devices": [],
+    "files": [
+      ".github",
+      "3D Printed Parts",
+      "Credits",
+      "Hardware",
+      "LICENSE",
+      "LICENSE.ED_LIB.md",
+      "LICENSE.MODEL.md",
+      "LICENSE.MODEL.v1.0.md",
+      "LICENSE.RPICAM-APPS.md",
+      "LICENSE.SHEDSKIN.md",
+      "README.md",
+      "Software",
+      "detect_pi_cameras.sh",
+      "package-lock.json",
+      "package.json",
+      "packaging",
+      "scripts"
+    ]
+  },
+  {
+    "repo": "Lafarik/futterhaus-kamera-home-assistant",
+    "href": "/discoveries/lafarik--futterhaus-kamera-home-assistant",
+    "topics": [
+      "Edge AI",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/adafruit/status/2137927241795588378",
+    "name": "BirdBrain Home Assistant Feeder",
+    "summary": "This BirdBrain feeder configuration streams a Raspberry Pi camera into Frigate, identifies visiting bird species and sends videos and names to the owner through Home Assistant.",
+    "task": "Trace a detection through the Frigate and Home Assistant configuration files and note where the notification message is composed.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 0,
+    "date": "2026-12-05",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "checks",
+      "frigate",
+      "home-assistant",
+      "raspberry-pi"
+    ]
+  },
+  {
+    "repo": "Maestro8484/ChronoBloom",
+    "href": "/discoveries/maestro8484--chronobloom",
+    "topics": [
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/seeedstudio/status/2138424900373328351",
+    "name": "ChronoBloom",
+    "summary": "ChronoBloom is a three-ring NeoPixel clock running on a XIAO ESP32-C3, with a web interface, automatic ambient-light dimming and gentle focus reminders.",
+    "task": "Compare the wiring documentation with the platformio configuration and work out which LEDs represent the seconds.",
+    "license": "Apache-2.0 (code); CC-BY-4.0 (hardware)",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32-C3"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      "CHANGELOG.md",
+      "LICENSE",
+      "LICENSE-HARDWARE",
+      "NOTICE",
+      "README.md",
+      "docs",
+      "platformio.ini",
+      "platformio.local.ini.example",
+      "scripts",
+      "src"
+    ]
+  },
+  {
+    "repo": "LocalizedTech/rgb-candle",
+    "href": "/discoveries/localizedtech--rgb-candle",
+    "topics": [
+      "Wireless",
+      "Embedded devices",
+      "3D Printing",
+      "PCB"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138357896748364180",
+    "name": "RGB Candle",
+    "summary": "This battery-powered RGB candle uses a XIAO nRF52840 and ESPHome over Thread to connect to Home Assistant, and its printed top can be swapped for other models.",
+    "task": "Read the firmware configuration and compare two lighting effects, then check which power budget the electronics files assume.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 135,
+    "date": "2026-12-31",
+    "chips": [
+      "nRF52840"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "cad",
+      "electronics",
+      "firmware",
+      "images"
+    ]
+  },
+  {
+    "repo": "Tony-Emad/TonyOS",
+    "href": "/discoveries/tony-emad--tonyos",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138424913400639508",
+    "name": "TonyOS",
+    "summary": "TonyOS is a touch interface for four-inch square ESP32-S3 panels, featuring an app library, a web control panel and a macOS companion that shows computer and coding-agent activity.",
+    "task": "Check the exact panel model against the supported boards, then use the project documentation to review its flashing steps.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "CMakeLists.txt",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "Makefile",
+      "README.md",
+      "SECURITY.md",
+      "THIRD_PARTY_NOTICES.md",
+      "assets",
+      "bootloader_components",
+      "companion",
+      "dependencies.lock",
+      "docs",
+      "include",
+      "lib",
+      "llms.txt",
+      "ota",
+      "partitions.csv",
+      "platformio.ini",
+      "sdkconfig.defaults",
+      "sdkconfig.perf.defaults",
+      "src",
+      "tools"
+    ]
+  },
+  {
+    "repo": "walidbadar/zspot",
+    "href": "/discoveries/walidbadar--zspot",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138417350462390616",
+    "name": "zspot",
+    "summary": "Zspot is a Spotify Connect player built on Zephyr that streams audio through an I2S DAC and displays album art, synced lyrics and playlists.",
+    "task": "Run the native_sim demo and follow how screen input changes the playback controls.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 7,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      "CMakeLists.txt",
+      "Kconfig",
+      "LICENSE",
+      "README.md",
+      "app",
+      "boards",
+      "doc",
+      "include",
+      "lib",
+      "scripts",
+      "tests",
+      "west.yml",
+      "zephyr"
+    ]
+  },
+  {
+    "repo": "rh1tech/frank-video",
+    "href": "/discoveries/rh1tech--frank-video",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/adafruit/status/2137999327519739961",
+    "name": "FRANK Video",
+    "summary": "FRANK Video plays MPEG-1 videos with stereo sound from an SD card over HDMI on RP2350 boards equipped with 8 MB of PSRAM.",
+    "task": "Match a supported board and output type to the listed firmware images and read the conversion requirements for video files.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 3,
+    "date": "2026-12-28",
+    "chips": [
+      "RP2350"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      "CMakeLists.txt",
+      "LICENSE",
+      "README.md",
+      "build.sh",
+      "flash.sh",
+      "fonts",
+      "frank-sdk",
+      "frank",
+      "host",
+      "release.sh",
+      "screenshots",
+      "sdcard",
+      "src",
+      "tools",
+      "version.txt"
+    ]
+  },
+  {
+    "repo": "andrei-staicu/picolinux",
+    "href": "/discoveries/andrei-staicu--picolinux",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/adafruit/status/2138391488962728394",
+    "name": "PicoLinux",
+    "summary": "PicoLinux runs Linux 6.12 natively on a stock Raspberry Pi Pico 2 W without external PSRAM or an SD card, providing a shell and a small collection of user programs.",
+    "task": "Read the build documentation and identify which kernel and user-space components are stored in the board's internal flash.",
+    "license": "GPL-2.0",
+    "archived": false,
+    "stars": 86,
+    "date": "2026-12-31",
+    "chips": [
+      "RP2350"
+    ],
+    "devices": [
+      "raspberry-pi-pico-2-w"
+    ],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "apply.sh",
+      "boot",
+      "build.sh",
+      "cc",
+      "docs",
+      "kernel",
+      "kit",
+      "libc",
+      "mac",
+      "packages",
+      "picolyne",
+      "repack.sh",
+      "test",
+      "tools",
+      "user"
+    ]
+  },
+  {
+    "repo": "LeafCutterLabs/fire_talker",
+    "href": "/discoveries/leafcutterlabs--fire_talker",
+    "topics": [
+      "ESP32",
+      "Wireless",
+      "Voice assistants"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138447551569203620",
+    "name": "FireTalker",
+    "summary": "FireTalker uses an ESP32-S3 to pair with an Amazon Fire TV voice remote and present its microphone and buttons to a computer as a standard USB microphone and keyboard.",
+    "task": "Compare the hardware wiring with the firmware configuration and list which remote buttons are mapped to keyboard shortcuts.",
+    "license": "Unlicense",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "docs",
+      "firmware",
+      "hardware",
+      "media",
+      "software"
+    ]
+  },
+  {
+    "repo": "Bogi09/cardos",
+    "href": "/discoveries/bogi09--cardos",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138283239122891117",
+    "name": "CardOS",
+    "summary": "CardOS turns an M5Stack Cardputer into a handheld control panel for a self-hosted server, communicating with a small server agent that monitors services such as Docker and Home Assistant.",
+    "task": "Review the server agent documentation and identify which endpoints require the authentication token.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-30",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "agent",
+      "docs",
+      "firmware",
+      "sd",
+      "tools"
+    ]
+  },
+  {
+    "repo": "zhac-project/zhac-wired-core",
+    "href": "/discoveries/zhac-project--zhac-wired-core",
+    "topics": [
+      "Wireless",
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138338764300677494",
+    "name": "ZHAC Wired Hub",
+    "summary": "ZHAC runs a complete Zigbee hub on an ESP32 board, and this wired version is designed around the Waveshare ESP32-P4-NANO with an Ethernet connection.",
+    "task": "Read the board documentation and trace how the ESP32-P4 communicates with the Zigbee radio.",
+    "license": "AGPL-3.0-or-later",
+    "archived": false,
+    "stars": 9,
+    "date": "2026-12-31",
+    "chips": [
+      "ESP32-P4"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      "CHANGELOG.md",
+      "CLA.md",
+      "CMakeLists.txt",
+      "LICENSE",
+      "LICENSES",
+      "NOTICE",
+      "README.md",
+      "api",
+      "components",
+      "docs",
+      "eim_config.toml",
+      "main",
+      "partitions.csv",
+      "rcp",
+      "release-manifest.json",
+      "sdkconfig.defaults",
+      "sdkconfig.defaults.esp32p4",
+      "sdkconfig.defaults.esp32s31",
+      "sdkconfig.defaults.p4rev3x",
+      "sdkconfig.defaults.wifi-hosted",
+      "sdkconfig.defaults.wifi-hosted.esp32s31",
+      "test",
+      "tools"
+    ]
+  },
+  {
+    "repo": "jlcjak/sonic_camera",
+    "href": "/discoveries/jlcjak--sonic_camera",
+    "topics": [
+      "PCB",
+      "KiCad",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/OwnYourCompute/status/2138296558625996871",
+    "name": "SonicCam-64",
+    "summary": "SonicCam-64 is a shared open-hardware design for a 64-microphone ultrasonic acoustic camera that combines an FPGA and an optical camera and streams to Linux or Android.",
+    "task": "Read the assembly guide and compare the board, FPGA and mechanical directories to see how audio and video reach the host.",
+    "license": "License unconfirmed",
+    "archived": false,
+    "stars": 579,
+    "date": "2026-12-21",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "README.md",
+      "android",
+      "boards",
+      "docs",
+      "fpga",
+      "fw",
+      "host",
+      "mech",
+      "mfg"
+    ]
+  },
+  {
+    "repo": "zhupingqi/HoloSpin",
+    "href": "/discoveries/zhupingqi--holospin",
+    "topics": [
+      "PCB",
+      "Embedded devices",
+      "3D Printing"
+    ],
+    "post": "https://x.com/DaYanMyriad/status/2138459304026075260",
+    "name": "HoloSpin",
+    "summary": "HoloSpin creates rotating LED imagery through persistence of vision, sharing its PCB design, STM32H743 firmware, mobile controller, slicing tool and printable mechanical parts.",
+    "task": "Inspect the hardware schematics on screen and identify how the firmware synchronizes the rotating LED assembly.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-24",
+    "chips": [
+      "STM32H743"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "docs",
+      "firmware",
+      "hardware",
+      "images",
+      "models"
+    ]
+  },
+  {
+    "repo": "dilshan/fpga-tetris",
+    "href": "/discoveries/dilshan--fpga-tetris",
+    "topics": [
+      "Embedded devices"
+    ],
+    "post": "https://x.com/hackaday/status/2138425839465148658",
+    "name": "FPGA Tetris",
+    "summary": "This Verilog project implements a complete Tetris game as dedicated logic on a Sipeed Tang Primer 20K FPGA, including HDMI video and music generation, without using a processor.",
+    "task": "Open the collision logic and trace how the design detects that a falling piece can no longer move.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 10,
+    "date": "2026-12-12",
+    "chips": [
+      "Gowin GW2A"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "constraints",
+      "impl",
+      "resources",
+      "src",
+      "tetris.gprj"
+    ]
+  },
+  {
+    "repo": "peperotnik/MicroLab-3D",
+    "href": "/discoveries/peperotnik--microlab-3d",
+    "topics": [
+      "CAD",
+      "Embedded devices",
+      "ESP32"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138340337701511544",
+    "name": "MicroLab 3D",
+    "summary": "MicroLab 3D is a virtual electronics workshop where learners place and wire components, write microcontroller sketches and run circuits before building them physically.",
+    "task": "Build the documented circuit with an Uno and an LED, change the blink timing and observe the simulated result.",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "archived": false,
+    "stars": 10,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "CREDITS.md",
+      "LICENSE",
+      "README.md",
+      "assets",
+      "data",
+      "docs",
+      "export_presets.cfg",
+      "project.godot",
+      "scenes",
+      "scripts",
+      "tests"
+    ]
+  },
+  {
+    "repo": "amitabhsh/makoslicer",
+    "href": "/discoveries/amitabhsh--makoslicer",
+    "topics": [
+      "CAD",
+      "3D Printing",
+      "MCP"
+    ],
+    "post": "https://x.com/amitabh/status/2138145710885441622",
+    "name": "MakoSlicer",
+    "summary": "MakoSlicer is an early MIT-licensed slicer that converts STL, 3MF and OBJ models into G-code for Klipper, Marlin and RepRapFirmware printers through a command line, an MCP server or a browser preview.",
+    "task": "Slice the included or a simple test model, run the G-code checker, and inspect the preview before sending anything to a printer.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 4,
+    "date": "2026-12-31",
+    "chips": [],
+    "devices": [],
+    "files": [
+      ".github",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "Dockerfile",
+      "LICENSE",
+      "README.md",
+      "app",
+      "bench",
+      "calib",
+      "conf",
+      "cut",
+      "docs",
+      "engine",
+      "examples",
+      "gcode",
+      "geom",
+      "infill",
+      "model",
+      "models",
+      "path",
+      "server.json",
+      "skills",
+      "support",
+      "surf",
+      "tools",
+      "tower",
+      "walls",
+      "workspace.blood"
+    ]
+  },
+  {
+    "repo": "Seb14-Mod/pixel-fr",
+    "href": "/discoveries/seb14-mod--pixel-fr",
+    "topics": [
+      "ESP32",
+      "Embedded devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2138364512906707044",
+    "name": "pixel-fr",
+    "summary": "Pixel-fr is alternative firmware for the 64 by 32 GeekMagic Pixel Display, adding a web settings page in English and French to this ESP32-based clock.",
+    "task": "Read the installation documentation and list the settings that can be changed from the web page.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 5,
+    "date": "2026-12-28",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.md",
+      "THIRD-PARTY-NOTICES.md",
+      "build_opt.h",
+      "commun.h",
+      "config.h",
+      "docs",
+      "donnees.h",
+      "ecrans.h",
+      "ephemeride.h",
+      "fetes.h",
+      "generer-langue-en.cjs",
+      "horloges.h",
+      "icones.h",
+      "images.h",
+      "langue-en.h",
+      "langue-en.json",
+      "memoire.h",
+      "page-installation.h",
+      "page-reglages.h",
+      "pixel-fr.ino",
+      "plantage.h",
+      "reglages.h",
+      "reseau.h",
+      "reserve.h",
+      "secrets.exemple.h",
+      "sequence.h",
+      "texte.h",
+      "web.h"
     ]
   }
 ]

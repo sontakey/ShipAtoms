@@ -20,6 +20,11 @@ export function Observatory({ repo }: { repo: string }) {
           computer. Follow one track across the sky. The signals are synthetic,
           so a busy map here tells you nothing about reception at your window.
         </p>
+        <p>
+          Compare satellite passes to see how their tracks differ. For a larger
+          display, switch to a TV viewing mode. The local drive-test mode lets
+          you review reception along a route.
+        </p>
         <h3>What gives a satellite away?</h3>
         <p>
           About 360 km overhead, Starlink Direct to Cell satellites send the
@@ -42,7 +47,7 @@ export function Observatory({ repo }: { repo: string }) {
           Use a{" "}
           <a href="/products/seeed-studio-xiao-esp32c6">Seeed XIAO ESP32-C6</a>,
           a stick-on antenna with a tiny U.FL snap connector and a USB-C data
-          cable. The computer runs the decoder. Windows is unsupported. No
+          cable. The computer runs the decoder. Windows is now supported. No
           soldering or amplifier is needed. The ESP32-S3 also works, but Crick
           recommends the C6 for satellites.
         </p>
