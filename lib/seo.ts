@@ -1,4 +1,5 @@
 const titles: Record<string, string> = {
+  "/software/viewmate": "ViewMate: Desktop Gerber Viewer for PCB Files",
   "/collections/ai-hardware": "AI hardware: desktop robots, glasses & wearables",
   "/guides/ai-cad-and-3d-printing": "AI CAD and 3D printing for enclosures",
   "/guides/open-source-wearable-hardware": "How to build an open source smartwatch",
@@ -62,6 +63,8 @@ const titles: Record<string, string> = {
 };
 
 const descriptions: Record<string, string> = {
+  "/software/viewmate": "ViewMate is a desktop Gerber viewer with a free edition for inspecting PCB fabrication drawings. Open a plot set to review files before manufacturing.",
+  "/glossary/erc-drc": "Electrical rules checking (ERC) reviews schematic connections. Design rule checking (DRC) tests PCB layout rules such as minimum copper spacing.",
   "/guides/open-source-wearable-hardware": "Learn how to build an open source smartwatch, smart ring, DIY smart glasses or earable, from board and battery fit to enclosure and firmware.",
   "/projects/xinnan-tech--xiaozhi-esp32-server": "Xiaozhi ESP32 Server runs conversations for Xiaozhi voice devices. Choose speech services, language models and tools for your device.",
   "/software/trace-boardviewer": "Trace Boardviewer opens boardview and GenCAD files offline for PCB repair. View a schematic or PDF beside the board as you trace connections.",
