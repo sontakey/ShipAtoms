@@ -11,15 +11,17 @@ type Content = { children: ReactNode };
 export function SectionHeading({
   children,
   id,
+  tabIndex,
   meta,
   action,
 }: Content & {
   id?: string;
+  tabIndex?: number;
   meta?: ReactNode;
   action?: ReactNode;
 }) {
   return (
-    <h2 className="section-heading" id={id}>
+    <h2 className="section-heading" id={id} tabIndex={tabIndex}>
       <span>{children}</span>
       {meta != null && <small>{meta}</small>}
       {action}

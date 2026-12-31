@@ -679,7 +679,8 @@ main .reading-body .connections .compact .resource-link > :is(.scene, img.resour
 main .connections .resource-link:hover strong { color: var(--green); }
 main .connections .connection-group .supplement { margin-top: var(--space-3); }
 main .connections > section { margin-block: var(--space-6); }
-main #record .project-credit {
+main #record .project-credit,
+main #record + .project-credit {
   background: var(--panel);
   padding: var(--space-5) var(--gutter);
   border: var(--hairline);
@@ -773,6 +774,17 @@ main .reading-body .project-paths strong {
   text-overflow: ellipsis;
   text-wrap: balance;
 }
+.project-return-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: var(--space-3);
+}
+.project-return-row small {
+  font: 500 12px/1.5 var(--mono);
+  white-space: nowrap;
+}
 .project-return {
   display: flex;
   align-items: center;
@@ -780,7 +792,6 @@ main .reading-body .project-paths strong {
   width: fit-content;
   max-width: 100%;
   min-height: 44px;
-  margin-bottom: var(--space-3);
   padding: 6px 12px;
   border: var(--hairline);
   border-radius: var(--radius-card);

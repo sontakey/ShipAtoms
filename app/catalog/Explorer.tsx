@@ -40,7 +40,11 @@ export default function Explorer({
   labels: Record<Key, Record<string, string>>;
 }) {
   const { data, status } = useIndex<Item[]>(
-    total <= initial.length ? "" : collection ? "collection-" + collection.slug : "catalog",
+    total <= initial.length
+      ? ""
+      : collection
+        ? "collection-" + collection.slug
+        : "catalog",
   );
   const items = data || initial;
   const batch = embedded ? 9 : 36;
@@ -88,7 +92,13 @@ export default function Explorer({
           >
             {collection?.name ?? "Catalog"}
           </Breadcrumb>
-          {!collection && <ProjectReturn items={items} filters={s} />}
+          {!collection && (
+            <ProjectReturn
+              items={items}
+              filters={s}
+              count={data ? rows.length : undefined}
+            />
+          )}
           <PageHero
             art="featured-collections"
             summary={

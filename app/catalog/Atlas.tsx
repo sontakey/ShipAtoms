@@ -191,12 +191,21 @@ export default function Atlas({
   state: State;
   filter: (s: State) => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const [compact, small] = useState(false),
     [sector, turn] = useState(0),
     [page, flip] = useState(0),
     [selected, pick] = useState(""),
     [sub, setSub] = useState(""),
     [pause, stop] = useState(false);
+  useEffect(() => {
+    const openTarget = () => {
+      if (location.hash === "#atlas") setExpanded(true);
+    };
+    openTarget();
+    window.addEventListener("hashchange", openTarget);
+    return () => window.removeEventListener("hashchange", openTarget);
+  }, []);
   useEffect(() => {
     const media = matchMedia("(max-width:700px)");
     const sync = () => small(media.matches);
@@ -334,6 +343,8 @@ export default function Atlas({
     [signature, compact, active],
   );
   if (!projects.length) return null;
+  const collapsible =
+    compact && state.type === "project" && Boolean(state.chip || state.device || state.topic);
   function narrow(k: "device" | "topic", value: string) {
     turn(0);
     flip(0);
@@ -378,8 +389,8 @@ export default function Atlas({
       .sort((a, b) => subtopics[b] - subtopics[a])
       .map((t) => [t, labels.topic[t]]),
   );
-  return (
-    <section id="atlas" aria-label="Project map">
+  const map = (
+    <section id="atlas" hidden={collapsible && !expanded} aria-label="Project map">
       <div className="atlasHeading">
         <div>
           <small>INTERACTIVE ATLAS</small>
@@ -637,5 +648,19 @@ export default function Atlas({
         </aside>
       </div>
     </section>
+  );
+  if (!collapsible) return map;
+  return (
+    <>
+      <ActionButton
+        className="atlas-toggle"
+        aria-expanded={expanded}
+        aria-controls="atlas"
+        onClick={() => setExpanded(!expanded)}
+      >
+        {expanded ? "Hide" : "Show"} project map
+      </ActionButton>
+      {map}
+    </>
   );
 }

@@ -420,8 +420,8 @@ export function Build({
       >
         <DailyLinks path={"/projects/" + p.slug} />
       </Connections>
-      <section id="record">
-        <SectionHeading>Credits &amp; license</SectionHeading>
+      <section>
+        <SectionHeading id="record" tabIndex={-1}>Credits &amp; license</SectionHeading>
         <div className="project-credit">
           {account && (
             <div className="credit-owner">
