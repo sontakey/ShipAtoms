@@ -129,10 +129,10 @@
       "what_it_does": "TypeScript and React electronics-as-code framework with live 2D/3D previews, an MIT-licensed autorouter, BOM generation, and JLCPCB/Gerber fab export via CLI (tsci).",
       "maturity": "production",
       "verdict": "Use now (top code-first stack)",
-      "latest_release": "v0.0.3396",
-      "release_date": "2026-12-30",
-      "last_commit_date": "2026-12-30",
-      "stars": 3271,
+      "latest_release": "v0.0.3397",
+      "release_date": "2026-12-31",
+      "last_commit_date": "2026-12-31",
+      "stars": 3273,
       "notable_news": "Shipping near-daily npm releases and active MIT autorouter (tscircuit-autorouter, 107 stars) with official AI agent prompting guides."
     },
     {
@@ -399,11 +399,11 @@
       "what_it_does": "Open-source parametric mechanical CAD (Fusion/SolidWorks-style) with STEP/3MF/DXF export, assemblies, sheet metal, a built-in MCP server, and an in-app AI agent.",
       "maturity": "active-beta",
       "verdict": "Use / Try now (breakout OSS agent-native mechanical CAD)",
-      "latest_release": "v0.78.0",
-      "release_date": "2026-12-30",
+      "latest_release": "v0.79.0",
+      "release_date": "2026-12-31",
       "last_commit_date": "2026-12-31",
-      "stars": 23806,
-      "notable_news": "Surged to 23.8k GitHub stars with v0.78.0 on Dec 30, 2026; native MCP server lets agents model full parametric assemblies."
+      "stars": 23838,
+      "notable_news": "v0.79.0 (Dec 31, 2026) removes Assistant folder limits for installed agents such as Claude Code and Codex and for MCP apps, which can read, write, and delete files by default; use Ask first or restrict MCP servers with --allow-path."
     },
     {
       "name": "Adam (CADAM)",
@@ -597,9 +597,9 @@
       "what_it_does": "Full-spectrum PCB/PCBA, CNC, 3DP, and sheet-metal prototype fab with an approval-gated partner API and community MCP wrapper for instant quoting and order queries.",
       "maturity": "production",
       "verdict": "Use now (strong alternative to JLCPCB with broader mechanical fab)",
-      "latest_release": "v0.1.35 (pcbway-mcp-server)",
-      "release_date": "2026-12-30",
-      "last_commit_date": "2026-12-30",
+      "latest_release": "v0.1.36 (pcbway-mcp-server)",
+      "release_date": "2026-12-31",
+      "last_commit_date": "2026-12-31",
       "stars": 3,
       "notable_news": "singlebarrellabs/pcbway-mcp-server reached v0.1.35 on Dec 30, 2026 wrapping PCBWay quoting and shipping endpoints."
     },
