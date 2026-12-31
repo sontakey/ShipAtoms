@@ -90,7 +90,7 @@ export const guide: Resource = {
     ],
     [
       "### What to ask an AI hardware design agent",
-      "Ask for a table showing each proposed connection, its purpose, the supporting datasheet section and the behavior you expect at startup. Give the agent a second task of listing facts it could not establish. A missing connector dimension is easier to resolve in a table than in a finished enclosure. Compare [AI hardware design tools](/vibe-manufacturing) with the same brief and count unresolved dimensions, assumptions and manual corrections. Include the time spent resolving them in your budget. The [guide to AI agents for hardware design](/blog/ai-agents-for-hardware-design) explains how to divide research, editing and verification between tools and people."
+      "If an agent will edit the board, use the [vibe hardware walkthrough](/guides/vibe-hardware) to practice reviewing a single pin change. Ask for a table showing each proposed connection, its purpose, the supporting datasheet section and the behavior you expect at startup. Give the agent a second task of listing facts it could not establish. A missing connector dimension is easier to resolve in a table than in a finished enclosure. Compare [AI hardware design tools](/vibe-manufacturing) with the same brief and count unresolved dimensions, assumptions and manual corrections. Include the time spent resolving them in your budget. The [guide to AI agents for hardware design](/blog/ai-agents-for-hardware-design) explains how to divide research, editing and verification between tools and people."
     ],
     [
       "Stage 2. Build a development board and breadboard prototype",

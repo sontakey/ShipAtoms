@@ -130,7 +130,7 @@ export default function Home() {
               <h3>Start with a design file.</h3>
               <p>
                 Compare circuit languages and see how each workspace handles a
-                board change.
+                board change. Try a <a href="/guides/vibe-hardware">vibe hardware</a> project with one LED.
               </p>
               <div className="flex gap-3 flex-wrap">
                 <ActionLink primary href="/guides/code-first-eda">

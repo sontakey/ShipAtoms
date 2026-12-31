@@ -11,6 +11,8 @@ export default `Vibe manufacturing means describing an object to an AI assistant
 4. Make a [test section](@pfit) through the tightest opening. Try the real scanner and record where it rubs.
 5. Revise the opening, then make the complete dock. Check insertion, removal and charging with the usual cable. Save the passing revision with a photo and the measurements.
 
+For a device with a circuit inside, follow the [vibe hardware guide](/guides/vibe-hardware) to check the wiring and firmware together.
+
 ## examples | What can you make?
 
 These open projects show the kinds of objects you can adapt. Their authors document the designs. We make no assumption about whether they used AI. The last column suggests a first check for your version.

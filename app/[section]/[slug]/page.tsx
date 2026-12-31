@@ -86,7 +86,15 @@ export default async function Page({ params }: Props) {
   if (section === "authors") return <Authors slug={slug} />;
   if (section === "projects") return <Project slug={slug} />;
   const r = resources.find((r) => r.section === section && r.slug === slug);
-  if (r) return <Article r={r} />;
+  if (r) return <Article r={r} afterNote={r.section === "guides" && r.slug === "vibe-hardware"
+    ? heading => heading === "Backplane" && (
+      <figure>
+        <img src="/card-media/backplane-viewers.webp" width={1600} height={1331}
+          loading="lazy" style={{ width: "100%", height: "auto" }}
+          alt="Backplane showing a 3D board and copper layout above the circuit schematic" />
+        <figcaption>Design viewers in Backplane. Screenshot from the <a href="https://github.com/BackplaneWorks/Backplane">BackplaneWorks/Backplane README</a> (MIT).</figcaption>
+      </figure>
+    ) : undefined} />;
   const items =
     section === "directory"
       ? scoped(slug)

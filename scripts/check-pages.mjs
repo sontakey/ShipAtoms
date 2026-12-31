@@ -516,9 +516,9 @@ if (process.argv.includes("--pillars")) {
   );
   const mainHtml = (path) => read(path + ".html").split("<main")[1].split("</main>")[0].replace(/<script[\s\S]*?<\/script>/g, "");
   const clusters = JSON.parse(readFileSync("data/pillar-clusters.json", "utf8"));
-  assert.equal(pillars.length, 12);
+  assert.equal(pillars.length, 13);
   assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
-  assert.equal(new Set(pillars.flatMap(p => p.paths)).size, 317);
+  assert.equal(new Set(pillars.flatMap(p => p.paths)).size, 318);
   for (const pillar of pillars) {
     assert.deepEqual(pillar.paths, clusters[pillar.href].map(row => row.href));
     const html = mainHtml(pillar.href);

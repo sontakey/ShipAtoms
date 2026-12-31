@@ -7,4 +7,6 @@ import { guide as robotics } from "./content/physical-ai-and-open-robotics";
 
 import { guide as landscape } from "./content/vibe-manufacturing-platforms";
 
-export const guides: Resource[] = [electronics, manufacturing, prototype, wearable, robotics, landscape];
+import { guide as hardware } from "./content/vibe-hardware";
+
+export const guides: Resource[] = [electronics, manufacturing, prototype, wearable, robotics, landscape, hardware];

@@ -23,6 +23,16 @@ type Topic = {
 
 const topics: Topic[] = [
   {
+    href: "/guides/vibe-hardware",
+    keyword: "vibe hardware",
+    label: "Vibe hardware",
+    summary: "Build a USB-powered status light and check the agent’s files against a working circuit.",
+    source: ["Kelvin Agent Mode manual", "https://trykelvin.app/manual/ai/#agent-mode"],
+    keyFacts: [["Example supply", "3.3 V"], ["Red LED example", "2 V"], ["Series resistor", "470 ohms"], ["Estimated current", "2.8 mA"]],
+    diagram: { steps: ["Output pin", "Resistor", "LED", "Ground"], caption: "Follow the current when the output goes high. Compare the pin number in the program with the header label and the copper trace leading to the resistor." },
+    heroProjects: [board, weather],
+  },
+  {
     href: "/blog/3d-printing-for-beginners",
     keyword: "3d printing for beginners",
     label: "3D printing for beginners",

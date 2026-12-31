@@ -1,4 +1,12 @@
 {
+  "/guides/vibe-hardware": [
+    {
+      "href": "/discoveries/jlcjak--sonic_camera",
+      "cluster": "SonicCam-64 acoustic camera",
+      "topKw": "acoustic camera",
+      "vol": null
+    }
+  ],
   "/blog/3d-printing-for-beginners": [
     {
       "href": "/blog/3d-printing-projects-for-beginners",
