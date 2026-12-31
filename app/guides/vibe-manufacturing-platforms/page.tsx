@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { Article } from "@/components/Content";
 import styles from "@/components/Pillar.module.css";
 import tracker from "@/data/vibe-platforms.json";
@@ -17,6 +18,17 @@ function platformList(heading: string) {
       <span className={styles.badge}>{p.maturity.replaceAll("-", " ")}</span>
       <small>{p.model} · {p.license}</small>
       <p>{p.what_it_does}</p>
+      {p.slug === "ceda-studio" && (
+        <figure>
+          <a href="/software/ceda-studio">
+            <Photo src="/card-media/ceda-studio.webp" alt="CEDA Studio board editor with schematic and 3D views" />
+          </a>
+          <figcaption>
+            Editor screenshot by <a href={p.website || undefined}>{p.name}</a>
+            {" · "}<a href="/software/ceda-studio">Try a KiCad file round trip</a>
+          </figcaption>
+        </figure>
+      )}
       <small>
         <a href={p.repo_url || p.website || undefined}>{p.latest_release}</a>
         {" · "}{p.release_date || "Release date unavailable"}

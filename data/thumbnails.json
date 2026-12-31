@@ -286,5 +286,11 @@
     "width": 510,
     "height": 356,
     "small": 401
+  },
+  "/card-media/ceda-studio.webp": {
+    "hash": "9c37d029680b",
+    "width": 1500,
+    "height": 920,
+    "small": 400
   }
 }

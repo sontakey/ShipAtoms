@@ -14,6 +14,10 @@ import { Schema } from "@/components/Schema";
 import { pcbTools, pcbHub, type PcbTool } from "@/lib/pcb";
 
 const projectImages: Record<string, { caption: string; alt: string }> = {
+  "ceda-studio": {
+    caption: "editor showing the schematic and 3D board",
+    alt: "Selected chip on a routed board beside its schematic pins and 3D footprint",
+  },
   boardui: {
     caption: "3D board viewer",
     alt: "A circuit board with gold contacts beside the layer controls",
@@ -56,12 +60,12 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
         }
         summary={t.summary}
         media={
-          image?.startsWith("/card-media/") && t.repoUrl && artwork ? (
+          image?.startsWith("/card-media/") && artwork ? (
             <Photo
               priority
               src={image}
               alt={artwork.alt}
-              caption={<a href={t.repoUrl}>{t.name} {artwork.caption}</a>}
+              caption={<a href={t.repoUrl ?? t.officialUrl}>{t.name} {artwork.caption}</a>}
             />
           ) : undefined
         }
@@ -72,6 +76,9 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
                 ? "View repository"
                 : "Visit tool site"}
             </ActionLink>
+            {t.slug === "ceda-studio" && (
+              <ActionLink href="https://web.ceda.studio/">Try the browser preview</ActionLink>
+            )}
             {t.activityFlag && (
               <strong style={{ fontSize: 15 }}>{t.maintenance}</strong>
             )}
@@ -183,6 +190,9 @@ export function PcbProfile({ tool: t }: { tool: PcbTool }) {
           </>
         )}
         <SectionNav label="Tool guide">
+          {t.slug === "ceda-studio" && (
+            <a href="/guides/vibe-manufacturing-platforms#ceda-studio">Compare AI EDA platforms</a>
+          )}
           <a href="/pcb-tools">All PCB tools</a>
           <a href="/pcb-tools#checks">Conversion guide</a>
           {t.delivery.includes("MCP") && <a href="/mcp">MCP guide</a>}

@@ -4619,5 +4619,44 @@
     "activityFlag": "",
     "input": "Binary SchDoc or SchDot",
     "output": "SVG preview, parts and inferred nets"
+  },
+  {
+    "name": "CEDA Studio",
+    "slug": "ceda-studio",
+    "href": "/software/ceda-studio",
+    "existing": false,
+    "category": "Boards and schematics",
+    "officialUrl": "https://ceda.studio/",
+    "repoUrl": null,
+    "license": "Currently proprietary; open-source release planned",
+    "source": "Proprietary",
+    "delivery": [
+      "Browser"
+    ],
+    "pricing": "Pricing unpublished. No account needed for the preview.",
+    "filePrivacy": "Local browser",
+    "formats": [
+      "KiCad",
+      "Gerber",
+      "BOM",
+      "Pick and place",
+      "ODB++",
+      "IPC-2581",
+      "STEP"
+    ],
+    "maintenance": "0.1.0 pre-alpha. Only the browser preview was available on December 31, 2026.",
+    "summary": "Trace a pin from its datasheet to the schematic and the 3D board. CEDA Studio opens and saves KiCad files directly. You draw the circuit and route the board yourself.",
+    "limitations": "Keep the original and check every saved file before fabrication. We would keep production boards out of this pre-alpha. The browser lacks LCSC lookup, simulation and Git. The optional AI assistant and full command line are planned for desktop.",
+    "verificationSources": [
+      "https://ceda.studio/",
+      "https://web.ceda.studio/",
+      "https://ceda.studio/privacy/",
+      "https://x.com/cedastudio"
+    ],
+    "start": "Open a copy of a small KiCad project in the browser preview. Pick a connector and find pin 1 in the datasheet. Follow its connection to the matching pad, then check which way the connector faces in 3D. Save a copy and reopen it in KiCad to check the pin numbers and routing.",
+    "privacyNote": "CEDA Studio says files stay local and it collects no telemetry. The planned desktop assistant uses your own model address and key. Check the provider’s data policy and fees before connecting it.",
+    "activityFlag": "",
+    "input": "A copy of a KiCad schematic and board",
+    "output": "KiCad files, Gerber and drill files, placement data, parts list, ODB++, IPC-2581 and STEP. Check the enclosure around the board before exporting a printable shell."
   }
 ]

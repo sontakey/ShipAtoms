@@ -764,6 +764,24 @@
       "last_commit_date": "2026-12-10",
       "stars": 11,
       "notable_news": "v0.5.0 shipped Dec 10, 2026 bringing MCP automation to Fusion Electronics."
+    },
+    {
+      "name": "CEDA Studio",
+      "slug": "ceda-studio",
+      "category": "pcb-schematic",
+      "model": "closed-source",
+      "license": "Currently proprietary; open-source release planned",
+      "repo_url": null,
+      "website": "https://ceda.studio/",
+      "docs_url": "https://ceda.studio/",
+      "what_it_does": "Lightweight native C electronics editor that opens and saves KiCad files directly. It combines schematics, PCB routing, foldable rigid-flex boards, datasheets linked to pins, and enclosures generated around the board. Desktop features include an optional bring-your-own-model AI assistant, a local MCP server, simulations and a headless command line that exports manufacturing files.",
+      "maturity": "alpha",
+      "verdict": "Worth testing now on a copy of a KiCad project; not for production boards until the pre-alpha matures",
+      "latest_release": "0.1.0 (pre-alpha)",
+      "release_date": null,
+      "last_commit_date": null,
+      "stars": null,
+      "notable_news": "Announced Dec 30, 2026 with a no-account browser preview. The browser version lacks LCSC access, simulation and Git; desktop apps add the AI assistant and command line. Desktop apps and source code are planned for the coming weeks."
     }
   ]
 }
