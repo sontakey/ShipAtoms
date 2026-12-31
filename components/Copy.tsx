@@ -4,10 +4,12 @@ import "./hub.css";
 import "./growth.css";
 export function Copy({
   onCopied,
+  onCopyFailed,
   label = "Copy",
   value,
   url,
 }: {
+  onCopyFailed?: () => void;
   onCopied?: () => void;
   label?: string;
   value?: string;
@@ -35,7 +37,8 @@ export function Copy({
           set("Copied");
           onCopied?.();
         } catch {
-          set("Copy failed");
+          set(onCopyFailed ? "Copy manually" : "Copy failed");
+          onCopyFailed?.();
         }
         clearTimeout(timer.current);
         timer.current = window.setTimeout(() => set(""), 2000);

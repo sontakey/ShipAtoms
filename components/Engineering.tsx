@@ -278,7 +278,7 @@ export default function Engineering({ id }: { id: string }) {
           </div>
           <div className="flex flex-wrap gap-2 border-t border-[var(--line)] pt-3">
             <Copy key={results.join()} value={results.join("\n")} label="Copy results" />
-            {base && <Copy key={link} value={link} label="Copy setup link" />}
+            {base && <SetupLink key={link} link={link} />}
           </div>
           <p className="mt-2 text-sm">The link reopens this calculator with your inputs and units.</p>
         </div>
@@ -291,5 +291,34 @@ export default function Engineering({ id }: { id: string }) {
             : "One cycle includes active time plus sleep. The voltage sets energy, while capacity and current set runtime."}
       </p>
     </section>
+  );
+}
+
+function SetupLink({ link }: { link: string }) {
+  const [manual, setManual] = useState(false);
+  return (
+    <>
+      <Copy
+        value={link}
+        label="Copy setup link"
+        onCopyFailed={() => setManual(true)}
+        onCopied={() => setManual(false)}
+      />
+      {manual && (
+        <label className="grid min-w-0 basis-full gap-2 text-sm">
+          Clipboard unavailable. Select the link and choose Copy.
+          <input
+            type="text"
+            readOnly
+            autoFocus
+            aria-label="Setup link"
+            className="min-w-0 w-full rounded-lg border border-[var(--line)] bg-transparent p-3 font-mono text-base"
+            value={link}
+            onFocus={(event) => event.currentTarget.select()}
+            onClick={(event) => event.currentTarget.select()}
+          />
+        </label>
+      )}
+    </>
   );
 }
