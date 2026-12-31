@@ -1,3 +1,4 @@
+import { FeaturedSlot } from "@/components/FeaturedSlot";
 import AiHardware from "../AiHardware";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { ActionLink } from "@/components/ShellKit";
@@ -97,6 +98,7 @@ export default async function Collection({ params }: Props) {
                 related={category.related}
               />
             </div>
+            <FeaturedSlot path={"/collections/" + slug} />
           </ReadingLayout>
         </div>
       </>
@@ -133,6 +135,7 @@ export default async function Collection({ params }: Props) {
               <summary>Complete index by type ({rows.length})</summary>
               <Groups rows={rows} />
             </details>
+            <FeaturedSlot path={"/collections/" + slug} />
           </ReadingLayout>
         </div>
       </>
@@ -286,6 +289,7 @@ export default async function Collection({ params }: Props) {
               </details>
             </>
           )}
+          <FeaturedSlot path={"/collections/" + slug} />
         </ReadingLayout>
       </div>
     </>

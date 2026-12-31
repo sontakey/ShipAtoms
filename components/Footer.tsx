@@ -73,7 +73,7 @@ const groups = [
     links: [
       ["About", "/about"],
       ["FAQ", "/faq"],
-      ["Sponsorships", "/sponsors"],
+      ["Advertise", "/advertise"],
       ["Hardware research", "/research"],
       ["Project badges", "/badges"],
       ["Catalog data", "/data"],

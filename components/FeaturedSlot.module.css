@@ -1,0 +1,21 @@
+.slot {
+  padding: var(--gutter);
+  background: var(--mist);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+  overflow-wrap: anywhere;
+}
+.slot span {
+  display: block;
+  font: 600 var(--type-label)/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green);
+}
+.slot a {
+  font-size: var(--type-subhead);
+  font-weight: 600;
+}
+.slot div {
+  color: var(--dim);
+}

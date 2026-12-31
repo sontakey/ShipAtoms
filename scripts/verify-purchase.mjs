@@ -149,7 +149,11 @@ try {
           ".png",
       });
     }
-    await page.goto(base + "/sponsors", { waitUntil: "networkidle" });
+    await page.goto(base + "/advertise", { waitUntil: "networkidle" });
+    const views = await page.evaluate(() =>
+      window.events.filter((e) => e[1] === "advertise_view").map((e) => e[2]),
+    );
+    assert.deepEqual(views, privacy ? [] : [{ page_path: "/advertise" }]);
     await page.locator("[data-inquiry]").evaluate((a) => {
       a.removeAttribute("href");
       for (const [type, button] of [
@@ -166,7 +170,7 @@ try {
     );
     assert.deepEqual(
       inquiries,
-      privacy ? [] : [{ page_path: "/sponsors" }, { page_path: "/sponsors" }],
+      privacy ? [] : [{ page_path: "/advertise" }, { page_path: "/advertise" }],
     );
     await context.close();
     console.log(width, dark, privacy || "tracking allowed", "passed");

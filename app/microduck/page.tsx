@@ -1,3 +1,4 @@
+import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { Download } from "@/components/Download";
 import { PillarBacklink } from "@/components/PillarBacklink";
 import { pageInfo } from "@/lib";
@@ -445,6 +446,7 @@ export default function Page() {
           </details>
         ))}
       </section>
+      <FeaturedSlot path="/microduck" />
       <Purchase boards={products.filter(p => p.slug === "pollen-robotics-microduck")} />
     </div>
   <PillarBacklink path="/microduck" /></>);

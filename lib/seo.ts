@@ -147,7 +147,7 @@ const descriptions: Record<string, string> = {
     "Read ShipAtoms Field Notes for weekly hardware projects, bench experiments and starter downloads. Explore past issues and their build guides.",
   "/privacy":
     "Learn how ShipAtoms handles analytics, newsletter signups, affiliate links and MCP server logs, and what stays in your browser.",
-  "/sponsors":
+  "/advertise":
     "Support hands-on hardware education through a ShipAtoms build guide, a Field Notes issue or a clearly labeled product placement.",
   "/tools":
     "Check a dev kit pinout, calculate a bore for a heat-set insert or compare PCB trace widths and gaps with fabrication limits.",

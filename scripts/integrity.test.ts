@@ -1,3 +1,4 @@
+import { browseErrors } from "./browse-guard.mjs";
 import { gunzipSync } from "node:zlib";
 import { beat, devices, opening, period, pieces, shot } from "../lib/construction";
 import { surface } from "../lib/heroSurface";
@@ -268,4 +269,10 @@ test("home films and the visual review belong to the current renderer", () => {
   const errors = verify(swapped).join("\n");
   assert.match(errors, /changed homepage render/);
   assert.match(errors, /changed comparison sheet/);
+});
+
+test("advertising inquiry permits only one native placement select", () => {
+  const path = "app/advertise/Inquiry.tsx";
+  assert.deepEqual(browseErrors(path, "<select />"), []);
+  assert.deepEqual(browseErrors(path, "<select /><select />"), ["use FilterSelect"]);
 });

@@ -1,6 +1,8 @@
 // Instrument inputs configure a model, chart or plan, never a results list.
 // Cap existing native selects so a new control in these files still fails.
 const instruments = new Map([
+  // The inquiry select submits a named form field, never a results filter.
+  ["app/advertise/Inquiry.tsx", 1],
   ["app/build-planner/Planner.tsx", 3],
   ["app/lessons/microduck/Lab.tsx", 1],
   ["app/mcp/Agents.tsx", 2],

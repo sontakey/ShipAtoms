@@ -392,9 +392,9 @@ const contentPages = [
     section: "static",
   },
   {
-  href: "/sponsors",
-    name: "Sponsor ShipAtoms",
-    summary: "Support hands-on hardware education through Field Notes, tutorials, labeled placements and product launches.",
+  href: "/advertise",
+    name: "Advertise on ShipAtoms",
+    summary: "Reach hardware builders through featured listings, Field Notes and sponsored build guides.",
     section: "static",
   },
   {

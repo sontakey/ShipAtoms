@@ -1,3 +1,4 @@
+import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { ReadingLayout } from "./ReadingKit";
 import photos from "@/data/platform-photos.json";
 import { ActionLink } from "./ShellKit";
@@ -432,6 +433,7 @@ export function Platforms({ slug }: { slug?: string }) {
               <Cards items={works.slice(6).map(projectCard)} />
             </details>
           )}
+          <FeaturedSlot path={path} />
           <Purchase
             boards={devices.filter((p) => p.platformSlug === item.slug)}
           />

@@ -1,3 +1,4 @@
+import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import {
   ResourceCard,
@@ -89,6 +90,7 @@ export default function AiHardware({
           </ResourceGrid>
         </section>
       ))}
+      <FeaturedSlot path="/collections/ai-hardware" />
       <CollectionNav current="ai-hardware" label="Related collections">
         {null}
       </CollectionNav>

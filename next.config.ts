@@ -17,6 +17,7 @@ const config: NextConfig = {
       { source: "/guides/esp32-and-embedded-hardware", destination: "/blog/esp32-projects-for-beginners", statusCode: 301 as const },
     ];
     return [...movedGuides, ...Object.entries({
+      "/sponsors": "/advertise",
       "/discoveries/keven-crick--esp32-space-observatory": "/projects/keven-crick--esp32-space-observatory",
       "/software/raspberrypi--picamera2": "/projects/raspberrypi--picamera2",
       "/software/espressif--esp32-camera": "/projects/espressif--esp32-camera",

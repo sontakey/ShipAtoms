@@ -64,6 +64,10 @@ export function Events() {
         !privacyOptOut()
       )
         track("catalog_download", { file: anchor.pathname.split("/").pop()! });
+      if (anchor?.dataset.featured) {
+        track("featured_click", { featured_id: anchor.dataset.featured });
+        return;
+      }
       if (anchor?.dataset.inquiry === "sponsorship") {
         track("sponsorship_inquiry_click");
         return;

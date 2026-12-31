@@ -1,3 +1,4 @@
+import { featuredFor } from "../lib/featured";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { products } from "../lib/bench";
@@ -130,4 +131,19 @@ test("LILYGO tags store pages and preserves existing URL state", () => {
   }
   assert.equal(lilygoLink("/platforms/lilygo"), null);
   assert.equal(lilygoLink("mailto:test@lilygo.cc"), null);
+});
+
+test("featured placements match exact paths and a half-open date range", () => {
+  const path = "/platforms/m5stack";
+  const item = {
+    id: "demo", kind: "tool" as const, name: "Demo", description: "Example",
+    href: "https://example.com", placements: [path],
+    starts: "2026-01-01", ends: "2026-02-01",
+  };
+  const start = Date.parse(item.starts);
+  assert.equal(featuredFor(path), undefined);
+  assert.equal(featuredFor(path, start, [item]), item);
+  assert.equal(featuredFor("/platforms", start, [item]), undefined);
+  assert.equal(featuredFor(path, start - 1, [item]), undefined);
+  assert.equal(featuredFor(path, Date.parse(item.ends), [item]), undefined);
 });

@@ -314,7 +314,7 @@ export function Prompts({ mock }: { mock: boolean }) {
         /bot|crawl|spider|lighthouse|pagespeed|slurp/i.test(
           navigator.userAgent,
         ) ||
-        location.pathname === "/sponsors" ||
+        location.pathname === "/advertise" ||
         location.pathname.startsWith("/newsletter") ||
         document.cookie.includes("sa_sub=1") ||
         sessionStorage.getItem("sa-shown") ||
@@ -329,7 +329,7 @@ export function Prompts({ mock }: { mock: boolean }) {
           !engaged ||
           Number(localStorage.getItem("sa-dismiss")) > Date.now() ||
           document.activeElement?.closest("form, [contenteditable=true]") ||
-          location.pathname === "/sponsors" ||
+          location.pathname === "/advertise" ||
           location.pathname.startsWith("/newsletter") ||
           document.cookie.includes("sa_sub=1") ||
           sessionStorage.getItem("sa-shown") ||

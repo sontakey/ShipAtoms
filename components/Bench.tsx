@@ -1,3 +1,4 @@
+import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { ScultaGuide } from "@/components/ScultaGuide";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { Photo } from "./Photo";
@@ -433,6 +434,7 @@ export function ProductPage({ p }: { p: Product }) {
             Compare {p.collection === "microduck" ? "robots" : "board"}
           </a>
         </SectionNav>
+        <FeaturedSlot path={path} />
       </ReadingLayout>
       <Purchase boards={[p]} />
     </div>

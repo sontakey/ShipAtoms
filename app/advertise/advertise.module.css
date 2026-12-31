@@ -1,0 +1,88 @@
+.page {
+  padding-block: 2rem 4rem;
+}
+.formats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.page p {
+  max-width: 64ch;
+  line-height: 1.6;
+}
+.formats section {
+  margin: 0;
+}
+@media (max-width: 48rem) {
+  .formats {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .formats section {
+    transition: transform 180ms ease-out;
+  }
+  .formats section:hover {
+    transform: translateY(-2px);
+  }
+}
+.rates {
+  background: var(--surface);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+}
+.rates > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--gutter);
+  color: var(--dim);
+}
+.rates > div + div {
+  border-top: var(--hairline);
+}
+.rates strong {
+  display: block;
+  color: var(--text);
+  font-size: var(--type-subhead);
+}
+.rates dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+  font: 500 var(--type-caption)/1.6 var(--mono);
+}
+.rates dd strong {
+  color: var(--green);
+}
+.form,
+.fields,
+.form label {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.form {
+  max-width: var(--measure);
+  margin-top: 1rem;
+}
+.fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.form label {
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.form :is(input, select, textarea) {
+  min-width: 0;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--ui);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: 400 1rem/1.5 var(--sans);
+}
+.form button {
+  justify-self: start;
+}
