@@ -51,9 +51,11 @@ try {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.locator(".main-view canvas").waitFor({ state: "detached" });
     const el = page.locator(".main-view .stage");
-    const rect = await el.boundingBox(),
-      x = rect.x + rect.width * 0.62,
-      y = rect.y + rect.height * 0.68;
+    // Drag the hardware itself. The full-size stage now also runs behind
+    // selectable text, where a selection highlight would change the pixels.
+    const rect = await el.locator(".hero-focus").boundingBox(),
+      x = rect.x + rect.width / 2,
+      y = rect.y + rect.height / 2;
     const before = await el.screenshot();
     if (width === 390) {
       const cdp = await context.newCDPSession(page);

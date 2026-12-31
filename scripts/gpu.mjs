@@ -91,10 +91,13 @@ try {
       const pause = page.locator(".hero-pause");
       const hero = page.locator(".hero");
       const area = await hero.boundingBox();
-      assert.equal(area.width, width);
-      assert.ok(
-        Math.abs(area.y + area.height - page.viewportSize().height) < 2,
-      );
+      const viewport = { x: 0, y: 0, ...page.viewportSize() };
+      assert.deepEqual(area, viewport, "the hero extends underneath the header");
+      assert.deepEqual(await hero.locator(".stage").boundingBox(), viewport);
+      const target = await hero.locator(".hero-focus").boundingBox();
+      const title = await hero.locator("h1").boundingBox();
+      assert.ok(Math.abs(target.x + target.width / 2 - width / 2) < 1);
+      assert.ok(title.y < target.y + target.height, "copy overlays the scene");
       const poster = page.locator(".main-view .buildFallback");
       await poster.evaluate((img) => img.decode());
       if (variant === "media-failure") {
@@ -214,6 +217,7 @@ try {
         .locator('.main-view[data-ready=true] canvas[data-loaded="4"]')
         .waitFor();
       assert.equal(await movie.count(), 0);
+      assert.deepEqual(await canvas.boundingBox(), viewport);
       assert.equal(
         requests.some((u) => u.includes("/hero/")),
         false,

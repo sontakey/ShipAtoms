@@ -249,7 +249,11 @@ test("hero surfaces share one particle count and hand off on the same orbit", ()
     assert.equal(left.orbit, right.orbit);
     assert.ok(Math.abs(left.turn - right.turn) < 0.00003);
     assert.ok(Math.min(left.scatter, right.scatter) > 0.999);
-    assert.equal(shot(at - beat / 2).phase, "hold");
+    assert.equal(left.pullback, 1);
+    assert.equal(right.pullback, 1);
+    const hold = shot(at - beat / 2);
+    assert.equal(hold.phase, "hold");
+    assert.equal(hold.pullback, slug.includes("jetson") ? 1 : 0);
   }
   assert.ok(Math.abs(shot(0).scatter - shot(period).scatter) < 1e-10);
   assert.equal(shot(0).index, shot(period).index);

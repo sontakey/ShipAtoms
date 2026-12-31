@@ -2,6 +2,7 @@ import type { surface } from "./heroSurface";
 import { beat, devices, period, shot, pieces, poses } from "./construction";
 import {
   loose,
+  field,
   surfaceVertex,
   surfaceFragment,
   particleVertex,
@@ -72,7 +73,13 @@ function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
   return { pipeline, uniforms };
 }
 
-type View = { x: number; y: number; radius: number; dark: boolean };
+type View = {
+  x: number;
+  y: number;
+  radius: number;
+  dark: boolean;
+  fullBleed?: boolean;
+};
 export function createStage(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("webgl2", {
     alpha: true,
@@ -127,7 +134,10 @@ export function createStage(canvas: HTMLCanvasElement) {
           roll + Math.sin(4 * a) * 0.05,
         );
     const { width, height } = canvas;
-    const { radius, x, y } = view;
+    const { x, y } = view;
+    const radius =
+      view.radius - Math.max(0, view.radius - width * 0.51) * pose.pullback;
+    const background = loose + (view.fullBleed ? field : 0);
     const blink = 1 - 0.87 * Math.exp(-(((local - 3.23) / 0.082) ** 2));
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -177,13 +187,15 @@ export function createStage(canvas: HTMLCanvasElement) {
     gl.disableVertexAttribArray(0);
     gl.vertexAttrib4f(0, 0, 0, 0, 0);
     gl.depthMask(false);
-    gl.drawArrays(gl.POINTS, pieces, loose);
+    gl.drawArrays(gl.POINTS, pieces, background);
     gl.depthMask(true);
     return {
       ...pose,
       draws: Number(surfaceVisible) + Number(scatter > 0) + 1,
       vertices:
-        (surfaceVisible ? model.count : 0) + (scatter > 0 ? pieces : 0) + loose,
+        (surfaceVisible ? model.count : 0) +
+        (scatter > 0 ? pieces : 0) +
+        background,
     };
   }
   return {
@@ -225,7 +237,7 @@ export function mount(
     dy = 0,
     targetX = 0,
     targetY = 0;
-  const view: View = { x: 0, y: 0, radius: 0, dark: false };
+  const view: View = { x: 0, y: 0, radius: 0, dark: false, fullBleed: true };
 
   function draw() {
     const state = stage.draw(elapsed, view, dx, dy);
@@ -332,6 +344,7 @@ export function mount(
   host.append(canvas);
   layout.observe(host);
   layout.observe(focus);
+  layout.observe(host.querySelector(".hero-frame")!);
   theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   visibility.observe(host);
   document.addEventListener("visibilitychange", sync, { signal });

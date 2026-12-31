@@ -59,7 +59,7 @@ Choose a new path outside `public`. A current film is copied after checking its 
 
 ## Rebuild the homepage
 
-The opening screen runs a 25.6-second loop. [The shot clock](../../lib/construction.ts) assigns each device a 6.4-second interval. A worker expands the four verified [surface files](../../public/models/bricks) and samples 16,384 particles. The [shaders](../../lib/heroShaders.ts) release them from the surface, gather them into an orbit and attach them to the next piece of hardware. The WebGL renderer and the offline frames share the same camera and clock.
+The opening screen runs a 25.6-second loop. [The shot clock](../../lib/construction.ts) assigns each device a 6.4-second interval. A worker expands the four verified [surface files](../../public/models/bricks) and samples 16,384 particles. The [shaders](../../lib/heroShaders.ts) release them from the surface, gather them into an orbit and attach them to the next piece of hardware. The [homepage layout](../../components/hero.css) places the navigation, centered headline and links over the full viewport. The camera fits the space between the navigation and headline. On narrow displays it moves closer to the upright robots and eases back for the wider Jetson board and the four transitions. Both the WebGL renderer and the fallback video use the same shot clock. The viewport has its own stream of particles, drawn in the background pass. The preview remains still for readers who prefer reduced motion.
 
 Use an empty destination for each pass. The offline tools use Node 24, Playwright Chromium with WebGL2, and the Python video tools described above.
 
@@ -69,7 +69,7 @@ node scripts/motion/hero.mjs render .cache/motion/hero-render
 python -m scripts.motion.hero .cache/motion/hero-render
 ```
 
-Review `angles.jpg` against the official references, then check `cycle.jpg` and the actual page in both themes. Save the page and angle comparisons under `docs/model-verification`. The render pass writes two opening WebPs and 768 transparent frames per theme. The encoder composites daylight and night backgrounds, checks the splice and outputs a silent MP4 and WebM for each theme. Inspect those files on the page with WebGL disabled. Update `public/hero` and the `construction` comparison and asset hashes in the registry only after review. See the [hardware review rules](../../AGENTS.md) before changing the device list or meshes.
+Review `angles.jpg` against the official references, then check `cycle.jpg` and the actual page in both themes. The review pass also writes `field.webp`, the alpha mask that extends the fallback beyond the square film. Check the mask behind the header, headline and device link in both themes. Save the page and angle comparisons under `docs/model-verification`. The render pass writes two opening WebPs and 768 transparent frames per theme. The encoder composites daylight and night backgrounds, checks the splice and outputs a silent MP4 and WebM for each theme. Inspect those files on the page with WebGL disabled. Update `public/hero` and the `construction` comparison and asset hashes in the registry only after review. See the [hardware review rules](../../AGENTS.md) before changing the device list or meshes.
 
 ## Rebuild the authored scenes
 

@@ -61,21 +61,22 @@
     "name": "Bits to atoms",
     "kind": "abstract-brand",
     "modulePath": "lib/heroBricks.ts",
-    "description": "WebGL particles peel away from the four registered heroBricks surfaces, form a trefoil, twin helices, a twisted band and three intersecting orbits, then settle on the next surface. Original lighting, tile finish, reflections and StackChan expression. The poster and films use the same shader.",
+    "description": "WebGL particles peel away from the four registered heroBricks surfaces, form a trefoil, twin helices, a twisted band and three intersecting orbits, then settle on the next surface. Original lighting, tile finish, reflections and StackChan expression. The poster and films use the same shader. A second particle stream spans the viewport behind the headline and navigation. The fallback uses an alpha mask from the background pass.",
     "reviewedAt": "2026-12-31",
     "files": {
       "day.mp4": "cccbdba5e62cddb8b6041abe28dea1424b721029b796d1429c45fcde7803aec2",
       "day.webm": "33a575a051fc92e84ac92e8d3aea2bb4d77f844810743503a1ba4e2414966077",
       "night.mp4": "f74f8b683cd06e58c4b28aa3a3485baa9eaa37fabdfaa0c6bf810da509c740c2",
       "night.webm": "0e6439ea0256697694cc23f32bf6f9820c777fa13d4cf83b19b18261a2f8f4ca",
+      "field.webp": "8ba2fae51ca86a102668e10ba05d7b41b97ab5f9e986055e8073b9881dc7d1b1",
       "stackchan-small.webp": "f23ee31015adf9c660c228fff56b26dd2507dbf1566d634fc760f14899ae724f",
       "stackchan.webp": "88ab74c09236e64db06f9d76e090e22462aaed34678f361833623677ad173ce0"
     },
     "comparisons": {
       "docs/model-verification/bits-to-atoms-angles.jpg": "63470c98f429ccccb9cfc245875f1d7dcdd718c808cc6eb1aaafc4024dd52ab7",
-      "docs/model-verification/bits-to-atoms-page.webp": "bec80b823ad797c3b9a6d0ff9c79da3fa1cc3bd83ac3eaa24d07a1a7f684525e"
+      "docs/model-verification/bits-to-atoms-page.webp": "f15eacef84f33d27af9b588517c98010f5817221cee4fc0c8c7be1868f7b981d"
     },
-    "comparisonNotes": "Compared the default homepage view and front, three-quarter, side and rear views to the retained manufacturer references. Checked the StackChan screen, vents and base, Jetson fan and connectors, Microduck lens and legs, and both Reachy Mini lenses and antennae. The luminous face, moving highlights and mint palette are stylized. The registered surfaces, source versions, licenses and credits are unchanged."
+    "comparisonNotes": "Compared the full-screen desktop and portrait layouts and front, three-quarter, side and rear views to the retained manufacturer references. Verified that the camera pulls back for Jetson and centers the robots above the title in both themes. Checked the StackChan screen, vents and base, Jetson fan and connectors, Microduck lens and legs, and both Reachy Mini lenses and antennae. The luminous face, moving highlights and mint palette are stylized. The registered surfaces, source versions, licenses and credits are unchanged."
   },
   {
     "slug": "voxel-field",

@@ -74,7 +74,10 @@ function film(
   video.addEventListener(
     "timeupdate",
     () => {
-      if (video.readyState) show(shot(video.currentTime).index);
+      if (!video.readyState) return;
+      const { index, pullback } = shot(video.currentTime);
+      video.style.setProperty("--pullback", String(pullback));
+      show(index);
     },
     { signal },
   );
@@ -87,7 +90,7 @@ function film(
     },
     { signal },
   );
-  stage.append(video);
+  stage.querySelector(".hero-focus")!.append(video);
   changeTheme();
   signal.addEventListener(
     "abort",
@@ -193,17 +196,19 @@ export default function Construction() {
         data-ready={display === "ready"}
       >
         <div className="stage" ref={host} aria-hidden="true">
-          <div className="hero-focus">
-            <img
-              className="buildFallback"
-              src="/hero/stackchan.webp"
-              srcSet="/hero/stackchan-small.webp 720w, /hero/stackchan.webp 1440w"
-              sizes="(max-width: 800px) 100vw, min(60vw, 1080px)"
-              fetchPriority="high"
-              width="1440"
-              height="1440"
-              alt=""
-            />
+          <div className="hero-frame">
+            <div className="hero-focus">
+              <img
+                className="buildFallback"
+                src="/hero/stackchan.webp"
+                srcSet="/hero/stackchan-small.webp 720w, /hero/stackchan.webp 1440w"
+                sizes="min(139vw, 94vh)"
+                fetchPriority="high"
+                width="1440"
+                height="1440"
+                alt=""
+              />
+            </div>
           </div>
         </div>
       </div>

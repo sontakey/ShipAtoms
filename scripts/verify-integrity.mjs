@@ -142,6 +142,7 @@ export function verify(
     "night.webm",
     "stackchan.webp",
     "stackchan-small.webp",
+    "field.webp",
   ];
   if (
     hero?.modulePath !== "lib/heroBricks.ts" ||

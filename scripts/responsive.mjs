@@ -126,7 +126,7 @@ async function run(theme) {
           )
           .map(label);
         const controls = active(
-          "button,select,input,header a,summary,.btn,.journal-mobile a",
+          "button,select,input,header a,summary,.btn,.hero-caption a,.journal-mobile a",
         );
         const tiny = controls
           .filter(
@@ -177,17 +177,15 @@ async function run(theme) {
       if (name === "home") {
         const hero = await page.locator(".hero").boundingBox();
         const caption = await page.locator(".hero-caption").boundingBox();
+        const offset = await page.evaluate(() => scrollY);
         assert.equal(hero.width, width);
+        assert.ok(Math.abs(hero.y + offset) < 1);
         assert.ok(
-          Math.abs(
-            hero.y +
-              hero.height +
-              (await page.evaluate(() => scrollY)) -
-              height,
-          ) < 2,
+          Math.abs(hero.height - height) < 2,
           "Opening screen does not fit " + width + "x" + height,
         );
         assert.ok(caption.x >= 0 && caption.x + caption.width <= width);
+        assert.ok(caption.y + offset + caption.height <= height);
         const menu = page.locator(".burger");
         if (await menu.isVisible()) {
           await menu.tap();

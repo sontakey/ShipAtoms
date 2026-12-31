@@ -4,6 +4,8 @@ const motes = 1480;
 const laneCount = 18;
 const laneLength = 512;
 export const loose = motes + laneLength * laneCount;
+// These points live outside the square used by the poster and film.
+export const field = 7680;
 const common = `#version 300 es
 precision highp float;
 uniform vec2 scale, origin;
@@ -233,6 +235,34 @@ void main() {
     size = unit * mix(cell*1.31, .004+.0155*a*a, smoothstep(.0,.62,t));
     alpha = mix(.99,.45+.52*b,smoothstep(.0,.74,t));
     soft = max(.0,p.z-.4)*t*.75;
+  } else if (gl_VertexID >= count+${loose}) {
+    // Sweep the entire viewport, even beyond the model's projection on a
+    // wide monitor. The far bands converge behind the rotating hardware.
+    float phase = TAU*cycle;
+    float u = fract(rng.x+cycle*(1.+step(.5,rng.z)));
+    float x = (u-.5)*2.2;
+    float row = (rng.y-.5)*2.;
+    float portrait = smoothstep(.7,1.7,scale.x/scale.y);
+    float wave = 3.4*x + .46*sin(phase*2.);
+    float rise = -.33*x + .12*sin(wave*1.7-phase) + .10*cos(wave+phase);
+    float width = .102+.093*cos(wave+phase*2.);
+    float y = rise + row*width + (w-.5)*.038;
+    y += portrait*(.28+.12*sin(wave-phase));
+    float crest = pow(.5+.5*cos(16.*u-phase*3.+row*.45),7.);
+    float lens = pow(rng.z,15.);
+    float spread = smoothstep(.73,1.,b);
+    y += (a-.5)*1.9*spread;
+    y += .115*sin(phase*4.+w*TAU)*spread;
+    p = vec3(vec2(x,y)/scale, -1.55);
+    float pixel = unit*inversesqrt(scale.x*scale.y);
+    size = pixel*(.0025+.0021*a+.0016*crest + spread*(.008+.042*lens));
+    alpha = (.21+.21*crest+.085*scatter)*(.48+.52*w);
+    alpha *= 1.-.72*lens*spread;
+    alpha *= mix(1.,.56,portrait);
+    soft = spread*(.16+.84*lens);
+    angle += phase;
+    dye = mix(sparks,vec3(.035,.86,.65),.25+crest*.42);
+    dye = mix(dye,tint,spread*.85);
   } else if (gl_VertexID >= count+${motes}) {
     // Filaments of fine metal filings travel around the same axis as the
     // large pieces. Each row has a distinct speed and a shared crest.

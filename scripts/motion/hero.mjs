@@ -42,12 +42,38 @@ try {
   mkdirSync(dest);
   const page = await browser.newPage();
   await page.route(/^https?:/, (req) => req.abort());
-  await page.evaluate(
-    async ([src, model]) => {
+  const field = await page.evaluate(
+    async ([src, model, review]) => {
       const { surface } = await import(model);
       window.surface = surface;
       const { createStage } = await import(src);
       const canvas = document.createElement("canvas");
+      // Use the loose-particle pass alone for the full-viewport still.
+      // Its alpha channel also surrounds the square fallback films.
+      let field;
+      if (review) {
+        canvas.width = 1920;
+        canvas.height = 1200;
+        const background = createStage(canvas);
+        background.add(
+          {
+            vertices: new Float32Array(),
+            cloud: new Float32Array(),
+            count: 0,
+            cell: 0.028,
+          },
+          0,
+        );
+        background.draw(0.5, {
+          x: 960,
+          y: 540,
+          radius: 470,
+          dark: false,
+          fullBleed: true,
+        });
+        field = canvas.toDataURL("image/png").split(",")[1];
+        background.dispose();
+      }
       const stage = createStage(canvas);
       window.stage = stage;
       window.frame = ({ time, width, dark, angle }) => {
@@ -64,8 +90,9 @@ try {
           throw Error("Hero render failed");
         return canvas.toDataURL("image/png").split(",")[1];
       };
+      return field;
     },
-    [data(code), data(mesh)],
+    [data(code), data(mesh), job === "review"],
   );
   for (const [i, [slug]] of devices.entries()) {
     const asset = registry.find((m) => m.slug === slug).heroBricks;
@@ -96,6 +123,11 @@ try {
     );
   }
   if (job === "review") {
+    await sharp(Buffer.from(field, "base64"))
+      .resize(1280)
+      .linear([0, 0, 0, 1], [0, 0, 0, 0])
+      .webp({ alphaQuality: 26, effort: 6 })
+      .toFile(join(dest, "field.webp"));
     const captures = [];
     for (const [index, [slug]] of devices.entries()) {
       const time = (index + 0.45) * beat - opening;

@@ -22,7 +22,11 @@ export function shot(time: number) {
   const orbit = (index + (arriving ? devices.length - 1 : 0)) % devices.length;
   const scatter = Math.max(0, 1 - Math.abs(turn) / 2.15);
   const phase = scatter === 0 ? "hold" : arriving ? "forming" : "scatter";
-  return { index, orbit, turn, scatter, phase, seconds, local };
+  // Portrait cameras can get closer to the three upright robots. Ease back
+  // to the board's framing before every handoff to keep the orbits aligned.
+  const ease = Math.min(1, Math.max(0, (scatter - 0.2) / 0.68));
+  const pullback = index === 1 ? 1 : ease * ease * (3 - 2 * ease);
+  return { index, orbit, turn, scatter, phase, seconds, local, pullback };
 }
 
 // x/y/z in [-1,1] refer to the square reserved for the assembled object.
