@@ -6,9 +6,9 @@
     "description": "Watch the trace change as someone walks across the room. The figure and signal are simulated to show how movement can disturb the Wi-Fi path.",
     "reviewedAt": "2026-12-31",
     "files": {
-      "product.mp4": "a91a302d3064f28cb4167cbb1ca30c38651cf994aa897d0e93057a67ea55afa9",
-      "product.webm": "6741b453aca3cba4201867a3eda9fb788eab72b135d7dcb791907f1666fb9255",
-      "poster.webp": "5f93d6d031871461aa51e1346ef276a1eae1a940e126d230e0bfcda7990c9df2"
+      "product.mp4": "992b03437c670043f064916a024b33e53644d0e1c11a58926927d2b94fc28374",
+      "product.webm": "2cb8ffea44c27646e70cd0441799ab895838165fbdfb87c049ac1fcf0db60972",
+      "poster.webp": "78a9f2b4b8d1db1ff344709b7f8c5d0a3aff69c57c6f6e8f99061045af69ff78"
     }
   },
   "ahujasid--mcp-for-blender": {
@@ -18,9 +18,9 @@
     "description": "A single Blender mesh becomes a twisted sculpture. This scripted example illustrates three edits you can request through MCP, from stacking the rings to applying a glaze.",
     "reviewedAt": "2026-12-31",
     "files": {
-      "product.mp4": "2f28c321817ce15ac56b1f63b282fe398e172ca6acf345ff7695084314ff8bab",
-      "product.webm": "cee67259108a728657b1e8f5c01cbab993c14ce815b17f172892293e8cef16b6",
-      "poster.webp": "4618e13a11edded078f6508c90a94c5f084fafe2ab15606543e1afb01d18cfbc"
+      "product.mp4": "820ee088712d84cc986d6b8f73b62df98c4e40bfee492bf5e5c9b6f02f27458c",
+      "product.webm": "61221b818abbcdfa77e74e1e2e8842a6915766b1c2e85eaeb981be110d5edc92",
+      "poster.webp": "1c0045b5f471fd88ba340c4b36de8f37fc7f3df10fa28d9e70ba1f495effe990"
     }
   }
 }

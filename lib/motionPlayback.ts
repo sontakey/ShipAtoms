@@ -39,7 +39,8 @@ export function playhead(
   // A second <source> recovers from an unavailable first codec.
   function prepare() {
     if (!video || !("mp4" in media) || video.childElementCount) return;
-    video.preload = "auto";
+    // Metadata is enough to start; playback streams the rest on demand.
+    video.preload = "metadata";
     for (const codec of ["mp4", "webm"] as const) {
       if (!media[codec]) continue;
       const source = document.createElement("source");
@@ -108,9 +109,15 @@ export function playhead(
     }
     paint();
   }
+  // A film that only peeks into the first viewport (a thin strip at the
+  // bottom on phones) waits until a meaningful part of it is on screen, so
+  // its download does not compete with the largest paint. Procedural scenes
+  // keep the original any-pixel rule.
   const view = new IntersectionObserver(
     ([entry]) => {
-      visible = entry.isIntersecting;
+      visible = video
+        ? entry.isIntersecting && entry.intersectionRatio >= 0.4
+        : entry.isIntersecting;
       if (visible && canvas && "subject" in media && !plate) {
         plate = new Image();
         plate.addEventListener("load", paint, { signal });
@@ -118,7 +125,7 @@ export function playhead(
       }
       sync();
     },
-    { threshold: 0 },
+    { threshold: video ? [0, 0.4] : 0 },
   );
   view.observe(element);
   const sizes = new ResizeObserver(resize);
