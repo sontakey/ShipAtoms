@@ -19,6 +19,7 @@ export default function Page() {
         Image to PCB Art &amp; Business Card Generator
       </PageHero>
       <SectionNav label="PCB art resources">
+        <a href="/tools/pcb-art-studio">PCB Art Studio</a>
         <a href="/guides/pcb-art">PCB art guide</a>
         <a href="/guides/pcb-art/business-cards">Business cards</a>
         <a href="/guides/pcb-art/backlit-lamps">Backlit lamps</a>
