@@ -159,6 +159,7 @@ export function furtherReading(path: string) {
 export const pageSize = 60;
 
 import {physicalPages} from "./physical-ai"
+import leadersData from "@/data/leaders.json";
 import {catalogPages} from "./unified"
 const contentPages = [
   ...programPages,
@@ -211,6 +212,18 @@ const contentPages = [
       " AI hardware, from ESP32 voice agents to shipped edge accelerators and open robot arms.",
     section: "hacker-tools",
   },
+  {
+    name: "Hardware category leaders",
+    href: "/leaders",
+    section: "hacker-tools",
+    summary: "Daily ranked leaders in every hardware category, from AI PCB design and text-to-CAD to boards and open wearables, scored from GitHub stars, growth, releases and demo engagement.",
+  },
+  ...leadersData.categories.map((c) => ({
+    name: c.name + " leaders",
+    href: "/leaders/" + c.slug,
+    section: "hacker-tools",
+    summary: "Daily ranked leaders in " + c.name.toLowerCase() + ": " + c.about,
+  })),
   {
     name: "ShipAtoms MCP",
     href: "/mcp",

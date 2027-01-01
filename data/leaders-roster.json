@@ -1,0 +1,890 @@
+{
+  "updated": "2027-01-01",
+  "note": "Membership of each Leaders category, drawn from the ShipAtoms catalog (projects, software, PCB tools, vibe-manufacturing platform tracker, AI category collections, physical AI directory, open wearables collection and product catalog). repo is the GitHub owner/name; entries without repo are closed-source or hosted tools.",
+  "categories": [
+    {
+      "slug": "ai-pcb-design",
+      "name": "AI PCB design and routing",
+      "short": "AI PCB design",
+      "about": "Tools that use AI agents or autorouters to place parts and route copper on a circuit board, usually working inside or exporting to KiCad. A leader here is widely adopted, still shipping releases, and gaining attention quickly.",
+      "why": "Rank reflects adoption (GitHub stars), momentum (recent star growth and release activity) and maintenance quality. Always open the routed board and run DRC yourself before ordering.",
+      "links": [
+        [
+          "/blog/ai-pcb-design-tools",
+          "AI PCB design tools compared"
+        ],
+        [
+          "/pcb-tools",
+          "PCB tools directory"
+        ],
+        [
+          "/compare/pcb-design-software",
+          "PCB design software compared"
+        ],
+        [
+          "/guides/vibe-manufacturing-platforms",
+          "Vibe manufacturing platforms"
+        ]
+      ],
+      "members": [
+        {
+          "name": "fabPlane",
+          "repo": "fabPlane/fabdesk"
+        },
+        {
+          "name": "Kelvin",
+          "repo": "hridaya423/kelvin"
+        },
+        {
+          "name": "Backplane",
+          "repo": "BackplaneWorks/Backplane",
+          "href": "/guides/vibe-manufacturing-platforms#backplane"
+        },
+        {
+          "name": "Hardwire",
+          "repo": "Keven-Crick/hardwire"
+        },
+        {
+          "name": "HeyPCB",
+          "repo": "HeyPCB/heypcb-mcp"
+        },
+        {
+          "name": "Cherry Blossom",
+          "repo": "cherryblossomhq/pcb-editor",
+          "href": "/guides/vibe-manufacturing-platforms#cherry-blossom"
+        },
+        {
+          "name": "KiCad Pilot",
+          "repo": "Ssbullock/kicad-pilot"
+        },
+        {
+          "name": "kicad-agent",
+          "repo": "cfscewed/kicad-agent"
+        },
+        {
+          "name": "Freerouting",
+          "repo": "freerouting/freerouting"
+        },
+        {
+          "name": "tscircuit autorouter",
+          "repo": "tscircuit/tscircuit-autorouter"
+        },
+        {
+          "name": "PCBCraft",
+          "repo": "tangency-labs/pcbcraft-gpl"
+        },
+        {
+          "name": "KiCAD-MCP-Server",
+          "repo": "mixelpixx/KiCAD-MCP-Server"
+        },
+        {
+          "name": "Quilter",
+          "href": "/guides/vibe-manufacturing-platforms#quilter",
+          "kind": "Commercial, closed source"
+        },
+        {
+          "name": "DeepPCB",
+          "href": "/guides/vibe-manufacturing-platforms#deeppcb",
+          "kind": "Commercial, closed source"
+        },
+        {
+          "name": "Flux.ai",
+          "href": "/software/flux",
+          "kind": "Commercial, closed source"
+        }
+      ]
+    },
+    {
+      "slug": "ai-schematic-generators",
+      "name": "AI schematic generators",
+      "short": "AI schematics",
+      "about": "Tools that turn a description, a parts list or an agent prompt into a circuit schematic: code-first EDA, KiCad agents and hosted AI schematic assistants. The output to check is a reviewable connection list with correct nets and footprints.",
+      "why": "Rank reflects adoption, momentum and maintenance. A generated schematic still needs an ERC and a pin-by-pin check against the datasheets.",
+      "links": [
+        [
+          "/compare/ai-schematic-generators",
+          "AI schematic generators compared"
+        ],
+        [
+          "/blog/prompt-to-pcb-design",
+          "Design a PCB in KiCad"
+        ],
+        [
+          "/pcb-tools",
+          "PCB tools directory"
+        ]
+      ],
+      "members": [
+        {
+          "name": "atopile",
+          "repo": "atopile/atopile"
+        },
+        {
+          "name": "tscircuit",
+          "repo": "tscircuit/tscircuit"
+        },
+        {
+          "name": "SKiDL",
+          "repo": "devbisme/skidl"
+        },
+        {
+          "name": "Diode pcb (Zener)",
+          "repo": "diodeinc/pcb"
+        },
+        {
+          "name": "circuit-synth",
+          "repo": "circuit-synth/circuit-synth"
+        },
+        {
+          "name": "KiCad Pilot",
+          "repo": "Ssbullock/kicad-pilot"
+        },
+        {
+          "name": "fabPlane",
+          "repo": "fabPlane/fabdesk"
+        },
+        {
+          "name": "kicad-agent",
+          "repo": "cfscewed/kicad-agent"
+        },
+        {
+          "name": "JITX",
+          "repo": "JITx-Inc/jitx-skills",
+          "href": "/guides/vibe-manufacturing-platforms#jitx",
+          "kind": "Commercial; only its public skills repo is on GitHub"
+        },
+        {
+          "name": "Flux.ai",
+          "href": "/software/flux",
+          "kind": "Commercial, closed source"
+        },
+        {
+          "name": "Circuit Mind",
+          "href": "/guides/vibe-manufacturing-platforms#circuit-mind",
+          "kind": "Commercial, closed source"
+        },
+        {
+          "name": "CELUS",
+          "href": "/guides/vibe-manufacturing-platforms#celus",
+          "kind": "Commercial, closed source"
+        },
+        {
+          "name": "CEDA Studio",
+          "href": "/software/ceda-studio",
+          "kind": "Closed source"
+        }
+      ]
+    },
+    {
+      "slug": "text-to-cad",
+      "name": "Text-to-CAD and AI CAD",
+      "short": "Text-to-CAD",
+      "about": "Tools that generate or edit 3D models and enclosures from text, images or an AI agent, including CAD agents that drive Blender or FreeCAD through MCP.",
+      "why": "Rank reflects adoption, momentum and maintenance. Check exported STEP files for real dimensions before printing.",
+      "links": [
+        [
+          "/blog/text-to-cad",
+          "Text-to-CAD guide"
+        ],
+        [
+          "/compare/zoo-kittycad-vs-build123d",
+          "Zoo KittyCAD vs build123d"
+        ],
+        [
+          "/directory/body",
+          "CAD and enclosure directory"
+        ]
+      ],
+      "members": [
+        {
+          "name": "mcp-for-blender",
+          "repo": "ahujasid/mcp-for-blender"
+        },
+        {
+          "name": "SolidCraft",
+          "repo": "tangency-labs/solidcraft"
+        },
+        {
+          "name": "Adam (CADAM)",
+          "repo": "Adam-CAD/CADAM"
+        },
+        {
+          "name": "FreeCAD MCP",
+          "repo": "neka-nat/freecad-mcp"
+        },
+        {
+          "name": "sculta",
+          "repo": "wrong-nebula/sculta"
+        },
+        {
+          "name": "Zoo (KittyCAD)",
+          "repo": "KittyCAD/modeling-app"
+        },
+        {
+          "name": "build123d MCP",
+          "repo": "pzfreo/build123d-mcp"
+        },
+        {
+          "name": "mesh2cad",
+          "repo": "emirmrkaljevic/mesh2cad"
+        },
+        {
+          "name": "open3dbuilds",
+          "repo": "open3dbuilds/open3dbuilds"
+        },
+        {
+          "name": "form-studio",
+          "repo": "kaizensx/form-studio"
+        },
+        {
+          "name": "MecAgent",
+          "href": "/guides/vibe-manufacturing-platforms#mecagent",
+          "kind": "Commercial, closed source"
+        }
+      ]
+    },
+    {
+      "slug": "cad-as-code",
+      "name": "CAD-as-code",
+      "short": "CAD-as-code",
+      "about": "Parametric CAD written as code: Python libraries such as build123d and CadQuery, and OpenSCAD's scripting language. Code-first models are easy for AI agents to write, diff and regenerate.",
+      "why": "Rank reflects adoption, momentum and maintenance, plus package downloads where the project publishes them.",
+      "links": [
+        [
+          "/compare/zoo-kittycad-vs-build123d",
+          "Zoo KittyCAD vs build123d"
+        ],
+        [
+          "/directory/body",
+          "CAD and enclosure directory"
+        ],
+        [
+          "/blog/text-to-cad",
+          "Text-to-CAD guide"
+        ]
+      ],
+      "members": [
+        {
+          "name": "OpenSCAD",
+          "repo": "openscad/openscad"
+        },
+        {
+          "name": "CadQuery",
+          "repo": "CadQuery/cadquery"
+        },
+        {
+          "name": "build123d",
+          "repo": "build123d/build123d"
+        },
+        {
+          "name": "BOSL2",
+          "repo": "BelfrySCAD/BOSL2"
+        },
+        {
+          "name": "gridfinity-rebuilt-openscad",
+          "repo": "kennetek/gridfinity-rebuilt-openscad"
+        },
+        {
+          "name": "SolidCraft",
+          "repo": "tangency-labs/solidcraft"
+        },
+        {
+          "name": "Zoo (KittyCAD)",
+          "repo": "KittyCAD/modeling-app"
+        },
+        {
+          "name": "YAPP_Box",
+          "repo": "mrWheel/YAPP_Box"
+        },
+        {
+          "name": "cq-gridfinity",
+          "repo": "michaelgale/cq-gridfinity"
+        }
+      ]
+    },
+    {
+      "slug": "pcb-as-code",
+      "name": "PCB-as-code",
+      "short": "PCB-as-code",
+      "about": "Circuit boards described in code, such as atopile, tscircuit, Diode's Zener, SKiDL and JITX. Designs live in version control, so an AI agent can edit them and a reviewer can read the diff.",
+      "why": "Rank reflects adoption, momentum and maintenance. Export to KiCad and run ERC and DRC before fabrication.",
+      "links": [
+        [
+          "/compare/atopile-vs-tscircuit",
+          "atopile vs tscircuit"
+        ],
+        [
+          "/compare/ai-schematic-generators",
+          "AI schematic generators compared"
+        ],
+        [
+          "/guides/vibe-manufacturing-platforms",
+          "Vibe manufacturing platforms"
+        ]
+      ],
+      "members": [
+        {
+          "name": "atopile",
+          "repo": "atopile/atopile"
+        },
+        {
+          "name": "tscircuit",
+          "repo": "tscircuit/tscircuit"
+        },
+        {
+          "name": "SKiDL",
+          "repo": "devbisme/skidl"
+        },
+        {
+          "name": "Diode pcb (Zener)",
+          "repo": "diodeinc/pcb"
+        },
+        {
+          "name": "circuit-synth",
+          "repo": "circuit-synth/circuit-synth"
+        },
+        {
+          "name": "PCBCraft",
+          "repo": "tangency-labs/pcbcraft-gpl"
+        },
+        {
+          "name": "JITX",
+          "repo": "JITx-Inc/jitx-skills",
+          "href": "/guides/vibe-manufacturing-platforms#jitx",
+          "kind": "Commercial; only its public skills repo is on GitHub"
+        }
+      ]
+    },
+    {
+      "slug": "fab-mcps",
+      "name": "Fab and EDA MCP servers",
+      "short": "Fab MCPs",
+      "about": "MCP servers and APIs that let an AI agent drive EDA tools, look up parts, or prepare files for fabrication services such as JLCPCB and PCBWay.",
+      "why": "Rank reflects adoption, momentum and maintenance. An MCP that can place an order should never submit one without your confirmation.",
+      "links": [
+        [
+          "/directory/fab",
+          "Fab directory"
+        ],
+        [
+          "/mcp",
+          "ShipAtoms MCP"
+        ],
+        [
+          "/guides/prototype-to-manufacturing",
+          "Prototype to manufacturing"
+        ]
+      ],
+      "members": [
+        {
+          "name": "KiCAD-MCP-Server",
+          "repo": "mixelpixx/KiCAD-MCP-Server"
+        },
+        {
+          "name": "Altium Monkey",
+          "repo": "wavenumber-eng/altium_monkey"
+        },
+        {
+          "name": "Seeed Studio KiCad MCP",
+          "repo": "Seeed-Studio/kicad-mcp-server"
+        },
+        {
+          "name": "pcbparts-mcp",
+          "repo": "Averyy/pcbparts-mcp",
+          "href": "/guides/vibe-manufacturing-platforms#jlcpcb-lcsc"
+        },
+        {
+          "name": "Copper KiCad MCP",
+          "repo": "claynicholson/copper-kicad-mcp"
+        },
+        {
+          "name": "OpenSCAD MCP Server",
+          "repo": "jhacksman/OpenSCAD-MCP-Server",
+          "href": "/guides/vibe-manufacturing-platforms#openscad-mcp-server"
+        },
+        {
+          "name": "HeyPCB MCP",
+          "repo": "HeyPCB/heypcb-mcp"
+        },
+        {
+          "name": "jlcpcb-parts-mcp",
+          "repo": "nvsofts/jlcpcb-parts-mcp"
+        },
+        {
+          "name": "jlcpcb-account-mcp",
+          "repo": "sctg-development/jlcpcb-account-mcp"
+        },
+        {
+          "name": "jlcpcb-mcp",
+          "repo": "Eyalm321/jlcpcb-mcp"
+        },
+        {
+          "name": "/fab",
+          "repo": "toolordie/fab"
+        },
+        {
+          "name": "pcbway-mcp-server",
+          "repo": "singlebarrellabs/pcbway-mcp-server",
+          "href": "/guides/vibe-manufacturing-platforms#pcbway"
+        },
+        {
+          "name": "Fusion Electronics MCP",
+          "repo": "groundplane-studio/fusion-electronics-mcp"
+        },
+        {
+          "name": "JLCPCB",
+          "href": "/compare/jlcpcb-vs-pcbway",
+          "kind": "Fab service, no public GitHub repo"
+        },
+        {
+          "name": "PCBWay",
+          "href": "/compare/jlcpcb-vs-pcbway",
+          "kind": "Fab service, no public GitHub repo"
+        },
+        {
+          "name": "MacroFab",
+          "href": "/guides/vibe-manufacturing-platforms#macrofab",
+          "kind": "Fab service, no public GitHub repo"
+        },
+        {
+          "name": "SendCutSend",
+          "href": "/guides/vibe-manufacturing-platforms#sendcutsend",
+          "kind": "Fab service, no public GitHub repo"
+        }
+      ]
+    },
+    {
+      "slug": "parts-bom",
+      "name": "Parts and BOM tools",
+      "short": "Parts and BOM",
+      "about": "Tools that build a bill of materials, pull part libraries and footprints from LCSC, DigiKey or Mouser, and prepare assembly outputs such as pick-and-place files.",
+      "why": "Rank reflects adoption, momentum and maintenance, plus package downloads where available.",
+      "links": [
+        [
+          "/guides/prototype-to-manufacturing",
+          "Prototype to manufacturing"
+        ],
+        [
+          "/directory/fab",
+          "Fab directory"
+        ],
+        [
+          "/tools/fab-estimator",
+          "Fab estimator"
+        ]
+      ],
+      "members": [
+        {
+          "name": "KiKit",
+          "repo": "yaqwsx/KiKit"
+        },
+        {
+          "name": "easyeda2kicad.py",
+          "repo": "uPesy/easyeda2kicad.py"
+        },
+        {
+          "name": "jlcparts",
+          "repo": "yaqwsx/jlcparts"
+        },
+        {
+          "name": "KiBot",
+          "repo": "INTI-CMNB/KiBot"
+        },
+        {
+          "name": "pcbparts-mcp",
+          "repo": "Averyy/pcbparts-mcp",
+          "href": "/guides/vibe-manufacturing-platforms#jlcpcb-lcsc"
+        },
+        {
+          "name": "digikey_mcp",
+          "repo": "bengineer19/digikey_mcp"
+        },
+        {
+          "name": "jlcpcb-parts-mcp",
+          "repo": "nvsofts/jlcpcb-parts-mcp"
+        },
+        {
+          "name": "Partuno",
+          "repo": "JPMarhefka/Partuno"
+        },
+        {
+          "name": "mouser-search-mcp",
+          "repo": "cmaurer/mouser-search-mcp"
+        }
+      ]
+    },
+    {
+      "slug": "hardware-benchmarks",
+      "name": "AI hardware models and benchmarks",
+      "short": "Models and benchmarks",
+      "about": "Open models and benchmark suites for AI that designs or controls hardware: robot foundation models, simulation and CAD or PCB benchmarks. Benchmark papers mostly score general AI models, not the tools in this catalog, so leaders here are ranked on adoption and activity like other open-source projects.",
+      "why": "Rank reflects adoption, momentum and maintenance of the open repository. Read each benchmark's method before comparing scores across papers.",
+      "links": [
+        [
+          "/research/benchcad",
+          "BenchCAD"
+        ],
+        [
+          "/research/hwe-bench",
+          "HWE-Bench"
+        ],
+        [
+          "/research",
+          "Hardware research"
+        ],
+        [
+          "/guides/physical-ai-and-open-robotics",
+          "Physical AI and open robotics"
+        ]
+      ],
+      "members": [
+        {
+          "name": "LeRobot",
+          "repo": "huggingface/lerobot"
+        },
+        {
+          "name": "MuJoCo",
+          "repo": "google-deepmind/mujoco"
+        },
+        {
+          "name": "openpi",
+          "repo": "Physical-Intelligence/openpi"
+        },
+        {
+          "name": "OpenVLA",
+          "repo": "openvla/openvla"
+        },
+        {
+          "name": "Isaac GR00T",
+          "repo": "NVIDIA/Isaac-GR00T"
+        },
+        {
+          "name": "BenchCAD",
+          "repo": "BenchCAD/BenchCAD-main",
+          "href": "/research/benchcad"
+        },
+        {
+          "name": "ManiSkill",
+          "repo": "mani-skill/ManiSkill",
+          "href": "/physical-ai"
+        },
+        {
+          "name": "Isaac Lab",
+          "repo": "isaac-sim/IsaacLab",
+          "href": "/physical-ai"
+        },
+        {
+          "name": "LIBERO",
+          "repo": "Lifelong-Robot-Learning/LIBERO",
+          "href": "/physical-ai"
+        }
+      ]
+    },
+    {
+      "slug": "boards",
+      "name": "Boards and dev kits",
+      "short": "Boards",
+      "kind": "boards",
+      "about": "Development boards and kits from M5Stack, Seeed XIAO, Espressif, Raspberry Pi, Adafruit, Waveshare, LILYGO and others. Boards are products, not repositories, so they are ranked by how many catalog projects and software guides use them and by demo videos on X.",
+      "why": "Rank reflects catalog adoption (projects and software that list the board), demo engagement on X, and how many new catalog uses appeared recently.",
+      "links": [
+        [
+          "/products",
+          "Hardware catalog"
+        ],
+        [
+          "/directory/board",
+          "Board directory"
+        ],
+        [
+          "/platforms",
+          "Platforms"
+        ],
+        [
+          "/collections/esp32-s3",
+          "ESP32-S3"
+        ]
+      ],
+      "members": []
+    },
+    {
+      "slug": "physical-ai",
+      "name": "Physical AI and robots",
+      "short": "Physical AI",
+      "about": "Open robot hardware and the software that trains and runs it: desktop arms, bipeds, quadrupeds, robot learning frameworks and simulators.",
+      "why": "Rank reflects adoption, momentum and maintenance, plus demo engagement on X.",
+      "links": [
+        [
+          "/physical-ai",
+          "Physical AI directory"
+        ],
+        [
+          "/guides/physical-ai-and-open-robotics",
+          "Physical AI and open robotics"
+        ],
+        [
+          "/collections/microduck",
+          "Microduck"
+        ]
+      ],
+      "members": [
+        {
+          "name": "LeRobot",
+          "repo": "huggingface/lerobot"
+        },
+        {
+          "name": "microduck",
+          "repo": "pollen-robotics/microduck"
+        },
+        {
+          "name": "MuJoCo",
+          "repo": "google-deepmind/mujoco"
+        },
+        {
+          "name": "SO-ARM100",
+          "repo": "TheRobotStudio/SO-ARM100"
+        },
+        {
+          "name": "Open Duck Mini",
+          "repo": "apirrone/Open_Duck_Mini"
+        },
+        {
+          "name": "OpenCat",
+          "repo": "PetoiCamp/OpenCat-Quadruped-Robot"
+        },
+        {
+          "name": "openpi",
+          "repo": "Physical-Intelligence/openpi"
+        },
+        {
+          "name": "microduck_rl",
+          "repo": "pollen-robotics/microduck_rl"
+        },
+        {
+          "name": "Reachy Mini",
+          "repo": "pollen-robotics/reachy_mini"
+        },
+        {
+          "name": "StackChan",
+          "repo": "m5stack/StackChan"
+        },
+        {
+          "name": "stack-chan",
+          "repo": "stack-chan/stack-chan"
+        },
+        {
+          "name": "OpenVLA",
+          "repo": "openvla/openvla"
+        },
+        {
+          "name": "Isaac GR00T",
+          "repo": "NVIDIA/Isaac-GR00T"
+        },
+        {
+          "name": "Mini Pupper",
+          "repo": "mangdangroboticsclub/minipupper"
+        },
+        {
+          "name": "OpenArm",
+          "repo": "enactic/openarm"
+        }
+      ]
+    },
+    {
+      "slug": "open-wearables",
+      "name": "Open wearables",
+      "short": "Open wearables",
+      "about": "Open-source watches, rings, bands, earbuds and biosignal sensors, including their firmware and hardware design files.",
+      "why": "Rank reflects adoption, momentum and maintenance, plus demo engagement on X.",
+      "links": [
+        [
+          "/collections/open-wearables",
+          "Open-source wearables"
+        ],
+        [
+          "/guides/open-source-wearable-hardware",
+          "Open-source wearable hardware guide"
+        ]
+      ],
+      "members": [
+        {
+          "name": "omi",
+          "repo": "BasedHardware/omi"
+        },
+        {
+          "name": "InfiniTime",
+          "repo": "InfiniTimeOrg/InfiniTime"
+        },
+        {
+          "name": "ZSWatch",
+          "repo": "ZSWatch/ZSWatch"
+        },
+        {
+          "name": "Watchy",
+          "repo": "sqfmi/Watchy"
+        },
+        {
+          "name": "OpenEarable 2",
+          "repo": "OpenEarable/open-earable-2"
+        },
+        {
+          "name": "BioAmp EXG Pill",
+          "repo": "upsidedownlabs/BioAmp-EXG-Pill"
+        },
+        {
+          "name": "LOOP0",
+          "repo": "Het-Bhavsar/loop0"
+        },
+        {
+          "name": "Halo firmware",
+          "repo": "brilliantlabsAR/halo-firmware"
+        },
+        {
+          "name": "Open-Smartwatch OS",
+          "repo": "Open-Smartwatch/open-smartwatch-os"
+        },
+        {
+          "name": "Frame codebase",
+          "repo": "brilliantlabsAR/frame-codebase"
+        },
+        {
+          "name": "OpenBCI Ultracortex",
+          "repo": "OpenBCI/Ultracortex"
+        }
+      ]
+    },
+    {
+      "slug": "3d-printing",
+      "name": "3D printing tools",
+      "short": "3D printing",
+      "about": "Slicers, printer firmware, print hosts and AI or MCP tools for 3D printing, from OrcaSlicer and Klipper to printer MCP servers.",
+      "why": "Rank reflects adoption, momentum and maintenance.",
+      "links": [
+        [
+          "/blog/3d-printing-for-beginners",
+          "3D printing for beginners"
+        ],
+        [
+          "/collections/ai-3d-printing",
+          "AI 3D printing"
+        ]
+      ],
+      "members": [
+        {
+          "name": "Marlin",
+          "repo": "MarlinFirmware/Marlin"
+        },
+        {
+          "name": "OrcaSlicer",
+          "repo": "OrcaSlicer/OrcaSlicer"
+        },
+        {
+          "name": "Klipper",
+          "repo": "Klipper3d/klipper"
+        },
+        {
+          "name": "PrusaSlicer",
+          "repo": "prusa3d/PrusaSlicer"
+        },
+        {
+          "name": "OctoPrint",
+          "repo": "OctoPrint/OctoPrint"
+        },
+        {
+          "name": "Cura",
+          "repo": "Ultimaker/Cura"
+        },
+        {
+          "name": "Bambu Studio",
+          "repo": "bambulab/BambuStudio"
+        },
+        {
+          "name": "SuperSlicer",
+          "repo": "supermerill/SuperSlicer"
+        },
+        {
+          "name": "Mainsail",
+          "repo": "mainsail-crew/mainsail"
+        },
+        {
+          "name": "fluidd",
+          "repo": "fluidd-core/fluidd"
+        },
+        {
+          "name": "Moonraker",
+          "repo": "Arksine/moonraker"
+        },
+        {
+          "name": "Kiln",
+          "repo": "codeofaxel/Kiln"
+        },
+        {
+          "name": "print3d",
+          "repo": "mfranzon/print3d"
+        },
+        {
+          "name": "mcp-3D-printer-server",
+          "repo": "DMontgomery40/mcp-3D-printer-server"
+        },
+        {
+          "name": "bambu-printer-mcp",
+          "repo": "DMontgomery40/bambu-printer-mcp"
+        },
+        {
+          "name": "open3dbuilds",
+          "repo": "open3dbuilds/open3dbuilds"
+        }
+      ]
+    },
+    {
+      "slug": "end-to-end",
+      "name": "End-to-end prompt-to-hardware platforms",
+      "short": "End-to-end platforms",
+      "about": "Platforms that try to cover the whole path from a prompt or schematic to a manufacturable board, combining design, checking, BOM and fab output.",
+      "why": "Rank reflects adoption, momentum and maintenance. Closed-source platforms are listed with the signals they lack.",
+      "links": [
+        [
+          "/guides/vibe-manufacturing-platforms",
+          "Vibe manufacturing platforms"
+        ],
+        [
+          "/guides/prompt-to-hardware-prototype",
+          "Prompt to hardware prototype"
+        ],
+        [
+          "/guides/vibe-hardware",
+          "Vibe hardware"
+        ]
+      ],
+      "members": [
+        {
+          "name": "Backplane",
+          "repo": "BackplaneWorks/Backplane",
+          "href": "/guides/vibe-manufacturing-platforms#backplane"
+        },
+        {
+          "name": "Kelvin",
+          "repo": "hridaya423/kelvin"
+        },
+        {
+          "name": "Hardwire",
+          "repo": "Keven-Crick/hardwire"
+        },
+        {
+          "name": "HeyPCB",
+          "repo": "HeyPCB/heypcb-mcp"
+        },
+        {
+          "name": "Cherry Blossom",
+          "repo": "cherryblossomhq/pcb-editor",
+          "href": "/guides/vibe-manufacturing-platforms#cherry-blossom"
+        },
+        {
+          "name": "Flux.ai",
+          "href": "/software/flux",
+          "kind": "Commercial, closed source"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { PillarBacklink } from "@/components/PillarBacklink";
+import { LeadersLink } from "@/components/LeadersLink";
 import { Breadcrumb, PageHero } from "@/components/PageKit";
 import { ResearchIndex } from "@/components/ResearchIndex";
 import records from "@/data/research.json";
@@ -9,7 +10,7 @@ export default function ResearchWithGuide() {
   return (
     <>
       <Research />
-      <PillarBacklink path="/research" />
+      <PillarBacklink path="/research" /><LeadersLink from="/research" />
     </>
   );
 }

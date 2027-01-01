@@ -1,4 +1,5 @@
 import { PillarBacklink } from "@/components/PillarBacklink";
+import { LeadersLink } from "@/components/LeadersLink";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { PageHero, SectionNav, Breadcrumb } from "@/components/PageKit";
 import { Questions, Panel } from "@/components/LibraryKit";
@@ -136,5 +137,5 @@ export default function Page() {
         </SectionNav>
       </ReadingLayout>
     </article>
-  <PillarBacklink path="/compare/ai-schematic-generators" /></>);
+  <PillarBacklink path="/compare/ai-schematic-generators" /><LeadersLink from="/compare/ai-schematic-generators" /></>);
 }

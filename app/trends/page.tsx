@@ -1,4 +1,5 @@
 import { PillarBacklink } from "@/components/PillarBacklink";
+import { LeadersLink } from "@/components/LeadersLink";
 import { SectionNav } from "@/components/PageKit";
 import { hubs } from "@/lib/filters";
 import { index } from "@/lib";
@@ -15,7 +16,7 @@ export default function PageWithGuide() {
   return (
     <>
       <Page />
-      <PillarBacklink path="/trends" />
+      <PillarBacklink path="/trends" /><LeadersLink from="/trends" />
     </>
   );
 }

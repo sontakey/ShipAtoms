@@ -1,0 +1,104 @@
+{
+ "day": "2027-01-01",
+ "previousDay": null,
+ "changes": [],
+ "movers": [],
+ "fastestGrowing": [
+  {
+   "category": "ai-pcb-design",
+   "categoryName": "AI PCB design and routing",
+   "name": "Hardwire",
+   "href": "/discoveries/keven-crick--hardwire",
+   "image": "/card-media/keven-crick--hardwire.webp",
+   "rank": 4,
+   "weekChange": null,
+   "growth": 89,
+   "growthDays": 2,
+   "stars": 293
+  },
+  {
+   "category": "ai-pcb-design",
+   "categoryName": "AI PCB design and routing",
+   "name": "Kelvin",
+   "href": "/discoveries/hridaya423--kelvin",
+   "image": "/card-media/hridaya423--kelvin.webp",
+   "rank": 2,
+   "weekChange": null,
+   "growth": 517,
+   "growthDays": 4,
+   "stars": 1771
+  },
+  {
+   "category": "open-wearables",
+   "categoryName": "Open wearables",
+   "name": "LOOP0",
+   "href": "/projects/het-bhavsar--loop0",
+   "image": "/projects/het-bhavsar--loop0.webp",
+   "rank": 2,
+   "weekChange": null,
+   "growth": 112,
+   "growthDays": 4,
+   "stars": 813
+  },
+  {
+   "category": "ai-pcb-design",
+   "categoryName": "AI PCB design and routing",
+   "name": "kicad-agent",
+   "href": "/software/cfscewed--kicad-agent",
+   "image": null,
+   "rank": 10,
+   "weekChange": null,
+   "growth": 1,
+   "growthDays": 4,
+   "stars": 11
+  },
+  {
+   "category": "ai-pcb-design",
+   "categoryName": "AI PCB design and routing",
+   "name": "KiCad Pilot",
+   "href": "/software/ssbullock--kicad-pilot",
+   "image": "/card-media/ssbullock--kicad-pilot.webp",
+   "rank": 7,
+   "weekChange": null,
+   "growth": 8,
+   "growthDays": 4,
+   "stars": 97
+  },
+  {
+   "category": "fab-mcps",
+   "categoryName": "Fab and EDA MCP servers",
+   "name": "jlcpcb-account-mcp",
+   "href": "/projects/sctg-development--jlcpcb-account-mcp",
+   "image": "/projects/sctg-development--jlcpcb-account-mcp.webp",
+   "rank": 9,
+   "weekChange": null,
+   "growth": 1,
+   "growthDays": 4,
+   "stars": 15
+  },
+  {
+   "category": "text-to-cad",
+   "categoryName": "Text-to-CAD and AI CAD",
+   "name": "sculta",
+   "href": "/software/wrong-nebula--sculta",
+   "image": "/card-media/wrong-nebula--sculta.webp",
+   "rank": 1,
+   "weekChange": null,
+   "growth": 2462,
+   "growthDays": 4,
+   "stars": 43472
+  },
+  {
+   "category": "ai-pcb-design",
+   "categoryName": "AI PCB design and routing",
+   "name": "HeyPCB",
+   "href": "/projects/heypcb--heypcb-mcp",
+   "image": "/projects/heypcb--heypcb-mcp.webp",
+   "rank": 8,
+   "weekChange": null,
+   "growth": 6,
+   "growthDays": 4,
+   "stars": 133
+  }
+ ]
+}

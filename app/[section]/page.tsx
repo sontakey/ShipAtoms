@@ -1,4 +1,5 @@
 import { PillarBacklink } from "@/components/PillarBacklink";
+import { LeadersLink } from "@/components/LeadersLink";
 import { RelatedPillars } from "@/components/Pillar";
 import { ProgramPage, ComparisonLinks } from "@/components/Programmatic";
 import { HardwareThumb } from "@/components/ShellKit";
@@ -138,6 +139,7 @@ export default async function Page({ params }: Props) {
         <Schema path={path} objects={objects} />
         {s === "guides" && <RelatedPillars />}
         <PillarBacklink path={path}/>
+        <LeadersLink from={path} />
         {s === "directory" && (
           <SectionNav label="Directory resources">
             <a href="/chips">Projects by chip</a>

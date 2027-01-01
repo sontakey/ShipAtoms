@@ -1,4 +1,5 @@
 import { PillarBacklink } from "@/components/PillarBacklink";
+import { LeadersLink } from "@/components/LeadersLink";
 import { CollectionHighlights } from "@/components/CollectionHighlights";
 import { ActionLink } from "@/components/ShellKit";
 import { pageInfo, base } from "@/lib";
@@ -94,5 +95,5 @@ export default function Hub() {
         Official hardware references from Pollen Robotics and M5Stack.
       </p>
     </>
-  <PillarBacklink path="/physical-ai" /></>);
+  <PillarBacklink path="/physical-ai" /><LeadersLink from="/physical-ai" /></>);
 }

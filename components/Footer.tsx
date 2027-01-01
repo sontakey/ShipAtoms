@@ -38,6 +38,7 @@ const groups = [
       ["Build logs", "/build-logs"],
       ["AI hardware trends", "/trends"],
       ["Weekly Top 10", "/top"],
+      ["Category leaders", "/leaders"],
       ["Monthly picks", "/picks"],
       ["Hardware news", "/news"],
       ["Daily five", "/trends/daily"],

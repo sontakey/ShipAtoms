@@ -1,4 +1,5 @@
 import { PillarBacklink } from "@/components/PillarBacklink";
+import { LeadersLink } from "@/components/LeadersLink";
 import { DemoStrip } from "@/components/DemoStrip";
 import { CategoryTrendingStrip } from "@/components/CategoryTrendingStrip";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
@@ -13,7 +14,7 @@ export default function PageWithGuide() {
   return (
     <>
       <Page />
-      <PillarBacklink path="/pcb-tools" />
+      <PillarBacklink path="/pcb-tools" /><LeadersLink from="/pcb-tools" />
       <p style={{ marginBlock: "12px 20px" }}>Looking to turn graphics into copper and ENIG gold? Try the <a href="/tools/pcb-art">Image to PCB Art &amp; Business Card Generator</a> or read the <a href="/guides/pcb-art">PCB Art Guide</a>.</p>
     </>
   );
