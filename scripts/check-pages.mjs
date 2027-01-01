@@ -194,9 +194,16 @@ function checkPage(path, html, tags) {
         article.dateModified !== page.dateModified || article.datePublished !== page.datePublished ||
         ![article.datePublished, article.dateModified].every(d => html.includes('<time dateTime="' + d + '"') || html.includes('<time datetime="' + d + '"')))
       error("inconsistent primary article, visible dates or sitemap");
-    if (path.startsWith("/research/") && (!article?.citation || article.about?.["@id"] !== article.citation ||
-        article.citation === article.url || article.about?.datePublished))
-      error("ambiguous research citation");
+    if (path.startsWith("/research/")) {
+      const paper = article?.about;
+      if (paper?.["@type"] !== "ScholarlyArticle" ||
+          !paper.name?.trim() || !paper.url || paper.url === article.url ||
+          paper["@id"] !== article.citation || paper.url !== article.citation ||
+          !/^\d{4}(-\d{2}-\d{2})?$/.test(paper.datePublished) ||
+          !Array.isArray(paper.author) || !paper.author.length ||
+          !paper.author.every(a => a["@type"] === "Person" && a.name?.trim()))
+        error("missing or ambiguous research paper metadata");
+    }
   }
   if (
     (articleRoute.test(path) || path === "/newsletter/pack") &&

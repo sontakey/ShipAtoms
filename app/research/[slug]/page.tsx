@@ -48,7 +48,14 @@ export default async function Entry({ params }: Props) {
             description: r.summary,
             url: base + path,
             citation: source,
-            about: { "@id": source },
+            about: {
+              "@type": "ScholarlyArticle",
+              "@id": source,
+              name: r.title,
+              url: source,
+              datePublished: r.date,
+              author: r.authors.map((name) => ({ "@type": "Person", name })),
+            },
           },
         ]}
       />
