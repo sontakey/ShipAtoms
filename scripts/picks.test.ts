@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { index } from "../lib";
-import { picks } from "../lib/picks";
+import { archives, picks, previousEditions } from "../lib/picks";
 import projects from "../data/projects.json";
 test("monthly picks have unique live catalog pages and verified local images", () => {
   assert.ok(picks.items.length >= 5 && picks.items.length <= 8);
@@ -27,5 +27,15 @@ test("monthly picks have unique live catalog pages and verified local images", (
             "https://repository-images.githubusercontent.com/",
           )),
     );
+  }
+});
+
+test("December becomes public only after the monthly rollover", () => {
+  assert.deepEqual(previousEditions("2026-12"), []);
+  assert.deepEqual(previousEditions("2027-01").map((p) => p.month), ["2026-12"]);
+  assert.equal(index.has("/picks/" + picks.month), false);
+  for (const edition of archives) {
+    assert.ok(edition.month < picks.month);
+    assert.equal(index.get("/picks/" + edition.month)?.section, "hacker-tools");
   }
 });

@@ -1,4 +1,5 @@
 import { iterxPages } from "./iterx";
+import { archives } from "./picks";
 import { months, monthLabel } from "./news";
 import { pageDates } from "./pageDates";
 import { candidates } from "./searchFacts";
@@ -170,9 +171,15 @@ const contentPages = [
   {
     name: "Worth building this month",
     href: "/picks",
-    summary: "Seven projects hand-picked by ShipAtoms for December 2026. Explore what each build teaches, from robot motion to circuit design, independently of the scored Weekly Top 10.",
+    summary: "Seven projects hand-picked by ShipAtoms for January 2027. Explore hardware projects to build this month and what each teaches, from programming a desktop robot to designing circuits and training a robot arm, independently of the scored Weekly Top 10.",
     section: "hacker-tools",
   },
+  ...archives.map(({ month }) => ({
+    name: "Worth building archive · " + monthLabel(month),
+    href: "/picks/" + month,
+    summary: "Revisit the hardware projects ShipAtoms picked in " + monthLabel(month) + " and the original lesson from each build.",
+    section: "hacker-tools",
+  })),
   ...["",...months].map(month=>({
     name:month?"Hardware news · "+monthLabel(month):"AI hardware news",
     href:month?"/news/"+month:"/news",
