@@ -2,6 +2,12 @@ import rawDemos from "@/data/x-demos.json";
 import { index, base } from "@/lib";
 import { demos, demoAddedAt, projectResource, categoryResource, options, type Demo } from "@/lib/demos";
 
+export type ReelSort = "hot" | "newest" | "popular";
+
+export const INITIAL_REELS_COUNT = 12;
+export const REELS_PAGE_SIZE = 24;
+export const STATIC_PREBUILD_REELS = 12;
+
 export type ReelChip = {
   href: string;
   label: string;
@@ -19,6 +25,7 @@ export type ReelItem = {
   url: string;
   poster: string;
   posterWebp: string;
+  posterOg: string;
   videoUrl: string;
   videoFallbackUrl: string;
   videoHdUrl?: string;
@@ -29,6 +36,8 @@ export type ReelItem = {
   postedAt: string;
   addedAt: string;
   likes: number;
+  reposts: number;
+  bookmarks: number;
   views: number;
   featured: boolean;
   isNewToday: boolean;
@@ -41,9 +50,21 @@ export type ReelItem = {
   chips: ReelChip[];
 };
 
+export type ReelsPageResult = {
+  items: ReelItem[];
+  total: number;
+  nextCursor: number | null;
+  sort: ReelSort;
+};
+
 const REMOTE_DEMOS_URL =
   "https://raw.githubusercontent.com/sontakey/ShipAtoms/main/data/x-demos.json";
 const PROJECT_PATH_RE = /^\/projects\/[a-z0-9_-][a-z0-9._-]{0,180}$/;
+
+export function parseReelSort(value: string | null | undefined): ReelSort {
+  if (value === "newest" || value === "popular" || value === "hot") return value;
+  return "hot";
+}
 
 function safePlatformLabel(slug: string): string | null {
   if (slug in options.platforms) return options.platforms[slug];
@@ -89,6 +110,45 @@ export function isNewToday(
   return false;
 }
 
+/** Weighted engagement score blending likes, reposts, bookmarks and views. */
+export function reelPopularityScore(r: {
+  likes: number;
+  reposts?: number;
+  bookmarks?: number;
+  views: number;
+}): number {
+  const likes = Math.max(0, r.likes || 0);
+  const reposts = Math.max(0, r.reposts || 0);
+  const bookmarks = Math.max(0, r.bookmarks || 0);
+  const views = Math.max(0, r.views || 0);
+  return likes + 2 * reposts + 1.5 * bookmarks + 0.01 * views;
+}
+
+/**
+ * Hot ranking score blending recency and log-scaled engagement with gravity time decay.
+ * Fresh popular clips surface first; older viral hits stay competitive without burying today's builds.
+ */
+export function reelHotScore(
+  r: {
+    likes: number;
+    reposts?: number;
+    bookmarks?: number;
+    views: number;
+    postedAt: string;
+    featured?: boolean;
+  },
+  nowMs = Date.now(),
+): number {
+  const pop = reelPopularityScore(r);
+  const engagement = Math.log10(1 + pop);
+  const postedMs = Date.parse(r.postedAt);
+  const ageDays = Number.isFinite(postedMs)
+    ? Math.max(0, (nowMs - postedMs) / 86_400_000)
+    : 365;
+  const featuredBonus = r.featured ? 0.15 : 0;
+  return (engagement + 0.5 + featuredBonus) / Math.pow(ageDays + 2, 0.65);
+}
+
 export function toReelItem(d: Demo, nowMs = Date.now()): ReelItem {
   const chips: ReelChip[] = [];
   const seen = new Set<string>();
@@ -119,10 +179,16 @@ export function toReelItem(d: Demo, nowMs = Date.now()): ReelItem {
   const savePath =
     d.resources.find((r) => PROJECT_PATH_RE.test(r.href))?.href ?? null;
 
+  const isRemotePoster = d.poster.startsWith("https://");
   const poster = d.poster;
-  const posterWebp = poster.endsWith(".jpg")
-    ? poster.slice(0, -4) + ".webp"
-    : poster;
+  const posterWebp = isRemotePoster
+    ? poster
+    : poster.endsWith(".jpg")
+      ? poster.slice(0, -4) + ".webp"
+      : poster;
+  const posterOg = isRemotePoster
+    ? d.sourcePosterUrl || poster
+    : base + poster;
 
   const orientation =
     d.orientation === "portrait" || d.orientation === "square"
@@ -141,6 +207,7 @@ export function toReelItem(d: Demo, nowMs = Date.now()): ReelItem {
     url: d.url,
     poster,
     posterWebp,
+    posterOg,
     videoUrl: d.videoUrl,
     videoFallbackUrl: d.videoFallbackUrl,
     videoHdUrl: d.videoHdUrl,
@@ -151,6 +218,8 @@ export function toReelItem(d: Demo, nowMs = Date.now()): ReelItem {
     postedAt: d.postedAt,
     addedAt: demoAddedAt(d),
     likes: d.likes,
+    reposts: d.reposts ?? 0,
+    bookmarks: d.bookmarks ?? 0,
     views: d.views,
     featured: Boolean(d.featured),
     isNewToday: isNewToday(d, nowMs),
@@ -160,26 +229,66 @@ export function toReelItem(d: Demo, nowMs = Date.now()): ReelItem {
   };
 }
 
-/**
- * Freshest and most impressive clips first.
- * Scores recency, featured status, engagement (views/likes), and linked build guides.
- */
+export function sortReels(
+  items: readonly ReelItem[],
+  sort: ReelSort = "hot",
+  nowMs = Date.now(),
+): ReelItem[] {
+  const copy = items.slice();
+  if (sort === "newest") {
+    return copy.sort(
+      (a, b) =>
+        b.postedAt.localeCompare(a.postedAt) ||
+        b.likes - a.likes ||
+        b.id.localeCompare(a.id),
+    );
+  }
+  if (sort === "popular") {
+    return copy.sort(
+      (a, b) =>
+        reelPopularityScore(b) - reelPopularityScore(a) ||
+        b.postedAt.localeCompare(a.postedAt) ||
+        b.id.localeCompare(a.id),
+    );
+  }
+  return copy.sort(
+    (a, b) =>
+      reelHotScore(b, nowMs) - reelHotScore(a, nowMs) ||
+      b.postedAt.localeCompare(a.postedAt) ||
+      b.id.localeCompare(a.id),
+  );
+}
+
+/** Alias for default hot ordering. */
 export function orderReels(items: readonly ReelItem[], nowMs = Date.now()): ReelItem[] {
-  const score = (r: ReelItem) => {
-    const addedMs = Date.parse(r.addedAt.includes("T") ? r.addedAt : r.addedAt + "T12:00:00Z");
-    const postedMs = Date.parse(r.postedAt);
-    const refMs = Number.isFinite(addedMs) ? Math.max(addedMs, postedMs || 0) : postedMs || 0;
-    const ageDays = Math.max(0, (nowMs - refMs) / 86_400_000);
-    const recency = Math.max(0, 36 - ageDays * 0.45);
-    const engagement = Math.log10(r.views + 10) * 3.5 + Math.log10(r.likes + 10) * 4.5;
-    const featuredBoost = r.featured ? 8 : 0;
-    const buildBoost = r.savePath ? 4 : 0;
-    const portraitBoost = r.orientation === "portrait" ? 3 : 0;
-    return recency + engagement + featuredBoost + buildBoost + portraitBoost;
+  return sortReels(items, "hot", nowMs);
+}
+
+export function getReelsPage(
+  reels: readonly ReelItem[],
+  opts: {
+    sort?: ReelSort;
+    cursor?: number;
+    limit?: number;
+    excludeId?: string | null;
+    nowMs?: number;
+  } = {},
+): ReelsPageResult {
+  const sort = opts.sort ?? "hot";
+  const cursor = Math.max(0, Math.floor(opts.cursor ?? 0));
+  const limit = Math.min(50, Math.max(1, Math.floor(opts.limit ?? REELS_PAGE_SIZE)));
+  const sorted = sortReels(reels, sort, opts.nowMs ?? Date.now());
+  const filtered = opts.excludeId
+    ? sorted.filter((r) => r.id !== opts.excludeId)
+    : sorted;
+  const items = filtered.slice(cursor, cursor + limit);
+  const nextCursor = cursor + items.length < filtered.length ? cursor + items.length : null;
+  return {
+    items,
+    total: filtered.length,
+    nextCursor,
+    sort,
   };
-  return items
-    .slice()
-    .sort((a, b) => score(b) - score(a) || b.postedAt.localeCompare(a.postedAt) || b.id.localeCompare(a.id));
 }
 
 export function getStaticReels(nowMs = Date.now()): ReelItem[] {
@@ -188,7 +297,7 @@ export function getStaticReels(nowMs = Date.now()): ReelItem[] {
 }
 
 /**
- * Loads reels for Server Components.
+ * Loads reels for Server Components and API routes.
  * Uses bundled data during build/tests and checks raw GitHub main on Vercel ISR
  * so daily X discovery additions appear without a code deploy.
  */
@@ -224,9 +333,15 @@ export async function loadReels(): Promise<ReelItem[]> {
       ) {
         continue;
       }
-      const projects: string[] = Array.isArray(row.projects) ? row.projects.filter((x: unknown): x is string => typeof x === "string") : [];
-      const categories: string[] = Array.isArray(row.categories) ? row.categories.filter((x: unknown): x is string => typeof x === "string") : [];
-      const platforms: string[] = Array.isArray(row.platforms) ? row.platforms.filter((x: unknown): x is string => typeof x === "string") : [];
+      const projects: string[] = Array.isArray(row.projects)
+        ? row.projects.filter((x: unknown): x is string => typeof x === "string")
+        : [];
+      const categories: string[] = Array.isArray(row.categories)
+        ? row.categories.filter((x: unknown): x is string => typeof x === "string")
+        : [];
+      const platforms: string[] = Array.isArray(row.platforms)
+        ? row.platforms.filter((x: unknown): x is string => typeof x === "string")
+        : [];
       const resources = projects
         .map(safeProjectResource)
         .filter((x): x is { href: string; name: string } => x !== null);
@@ -308,7 +423,7 @@ export function reelVideoSchema(reel: ReelItem, path: string) {
         "@id": pageUrl + "#video",
         name: reel.title,
         description: reel.summary,
-        thumbnailUrl: [base + reel.poster],
+        thumbnailUrl: [reel.posterOg],
         contentUrl: reel.videoUrl,
         embedUrl: pageUrl,
         uploadDate: reel.postedAt,
@@ -332,8 +447,12 @@ export function reelVideoSchema(reel: ReelItem, path: string) {
   };
 }
 
-export function staticReelIds(): string[] {
-  return rawDemos
-    .filter((d) => !("unavailable" in d && d.unavailable) && d.videoUrl && d.poster)
-    .map((d) => d.postId);
+/**
+ * Returns only the top hot clip IDs for static prebuilding so build time stays
+ * constant as the catalog scales to thousands. Remaining clips render on-demand via ISR.
+ */
+export function staticReelIds(limit = STATIC_PREBUILD_REELS): string[] {
+  return getStaticReels()
+    .slice(0, limit)
+    .map((r) => r.id);
 }

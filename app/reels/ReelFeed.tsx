@@ -7,11 +7,24 @@ import {
   read as readWorkbench,
   toggleSaved as toggleWorkbenchSaved,
 } from "@/lib/workbench";
-import type { ReelItem } from "@/lib/reels";
+import type { ReelItem, ReelSort, ReelsPageResult } from "@/lib/reels";
 import s from "./reels.module.css";
 
 const REEL_SAVES_KEY = "shipatoms-saved-reels-v1";
-const SESSION_SEED_KEY = "shipatoms-reels-seed-v1";
+const PREFETCH_THRESHOLD = 6;
+const VIRTUAL_WINDOW = 3;
+
+const SORT_OPTIONS: { id: ReelSort; label: string }[] = [
+  { id: "hot", label: "For you" },
+  { id: "newest", label: "Newest" },
+  { id: "popular", label: "Most popular" },
+];
+
+type SortBucket = {
+  items: ReelItem[];
+  nextCursor: number | null;
+  total: number;
+};
 
 function readReelSaves(): string[] {
   try {
@@ -22,27 +35,6 @@ function readReelSaves(): string[] {
   } catch {
     return [];
   }
-}
-
-function seededShuffleTiers(items: ReelItem[], seed: number): ReelItem[] {
-  if (items.length <= 3) return items;
-  const head = items.slice(0, 2);
-  const rest = items.slice(2);
-  let state = seed >>> 0;
-  const nextRand = () => {
-    state = (state * 1664525 + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-  const out: ReelItem[] = [...head];
-  for (let i = 0; i < rest.length; i += 4) {
-    const tier = rest.slice(i, i + 4);
-    for (let j = tier.length - 1; j > 0; j--) {
-      const k = Math.floor(nextRand() * (j + 1));
-      [tier[j], tier[k]] = [tier[k], tier[j]];
-    }
-    out.push(...tier);
-  }
-  return out;
 }
 
 function XLogo() {
@@ -187,8 +179,6 @@ function ReelSlide({
   return (
     <article
       className={s.slide}
-      data-reel-index={index}
-      data-reel-id={reel.id}
       data-orientation={reel.orientation}
     >
       <div className={s.topBar}>
@@ -206,7 +196,7 @@ function ReelSlide({
             </span>
           )}
           <span className={s.counter}>
-            {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            {index + 1} / {total}
           </span>
         </div>
       </div>
@@ -391,11 +381,20 @@ function ReelSlide({
 export function ReelFeed({
   reels: initialReels,
   initialId,
+  totalCount,
+  initialNextCursor = null,
 }: {
   reels: ReelItem[];
   initialId?: string;
+  totalCount?: number;
+  initialNextCursor?: number | null;
 }) {
+  const initialTotal = totalCount ?? initialReels.length;
+  const [sort, setSort] = useState<ReelSort>("hot");
   const [items, setItems] = useState<ReelItem[]>(initialReels);
+  const [nextCursor, setNextCursor] = useState<number | null>(initialNextCursor);
+  const [total, setTotal] = useState<number>(initialTotal);
+  const [loadingSort, setLoadingSort] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [hydrated, setHydrated] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -408,6 +407,120 @@ export function ReelFeed({
   const feedRef = useRef<HTMLDivElement>(null);
   const viewedRef = useRef<Set<string>>(new Set());
   const flashTimer = useRef<number | null>(null);
+  const loadingMoreRef = useRef(false);
+  const sortRef = useRef<ReelSort>("hot");
+  const cacheRef = useRef<Map<ReelSort, SortBucket>>(
+    new Map([
+      [
+        "hot",
+        {
+          items: initialReels,
+          nextCursor: initialNextCursor,
+          total: initialTotal,
+        },
+      ],
+    ]),
+  );
+
+  const fetchMore = useCallback(
+    async (targetSort: ReelSort, cursor: number) => {
+      if (loadingMoreRef.current) return;
+      loadingMoreRef.current = true;
+      try {
+        const params = new URLSearchParams({
+          sort: targetSort,
+          cursor: String(cursor),
+          limit: "24",
+        });
+        if (initialId && targetSort === "hot") {
+          params.set("exclude", initialId);
+        }
+        const res = await fetch("/api/reels?" + params.toString());
+        if (!res.ok) return;
+        const data = (await res.json()) as ReelsPageResult;
+        if (sortRef.current !== targetSort) return;
+
+        setItems((prev) => {
+          const seen = new Set(prev.map((x) => x.id));
+          const fresh = data.items.filter((x) => !seen.has(x.id));
+          const merged = [...prev, ...fresh];
+          const nextTotal =
+            initialId && targetSort === "hot" ? data.total + 1 : data.total;
+          cacheRef.current.set(targetSort, {
+            items: merged,
+            nextCursor: data.nextCursor,
+            total: nextTotal,
+          });
+          setTotal(nextTotal);
+          return merged;
+        });
+        setNextCursor(data.nextCursor);
+      } catch {
+        /* Network error - user can keep scrolling existing clips */
+      } finally {
+        loadingMoreRef.current = false;
+      }
+    },
+    [initialId],
+  );
+
+  const handleSortChange = useCallback(
+    async (nextSort: ReelSort, syncUrl = true) => {
+      if (nextSort === sortRef.current) return;
+      sortRef.current = nextSort;
+      setSort(nextSort);
+      setActiveIndex(0);
+
+      if (syncUrl && !initialId) {
+        try {
+          const url = new URL(window.location.href);
+          if (nextSort === "hot") url.searchParams.delete("sort");
+          else url.searchParams.set("sort", nextSort);
+          window.history.replaceState(null, "", url.pathname + url.search);
+        } catch {
+          /* History API blocked */
+        }
+      }
+
+      track("reel_sort", { sort: nextSort });
+
+      const cached = cacheRef.current.get(nextSort);
+      if (cached) {
+        setItems(cached.items);
+        setNextCursor(cached.nextCursor);
+        setTotal(cached.total);
+        feedRef.current?.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        return;
+      }
+
+      setLoadingSort(true);
+      try {
+        const params = new URLSearchParams({
+          sort: nextSort,
+          cursor: "0",
+          limit: "24",
+        });
+        const res = await fetch("/api/reels?" + params.toString());
+        if (!res.ok) return;
+        const data = (await res.json()) as ReelsPageResult;
+        if (sortRef.current !== nextSort) return;
+        cacheRef.current.set(nextSort, {
+          items: data.items,
+          nextCursor: data.nextCursor,
+          total: data.total,
+        });
+        setItems(data.items);
+        setNextCursor(data.nextCursor);
+        setTotal(data.total);
+        feedRef.current?.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      } catch {
+        /* Keep previous feed on error */
+      } finally {
+        if (sortRef.current === nextSort) setLoadingSort(false);
+      }
+    },
+    [initialId],
+  );
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -419,12 +532,9 @@ export function ReelFeed({
       setSavedProjects(readWorkbench(localStorage.getItem(workbenchKey)).saved);
       setSavedReels(readReelSaves());
       if (!initialId) {
-        const prev = Number(sessionStorage.getItem(SESSION_SEED_KEY) || "0");
-        if (prev > 0) {
-          setItems((cur) => seededShuffleTiers(cur, prev));
-        } else {
-          const seed = Math.floor(Date.now() / 1000) % 100000;
-          sessionStorage.setItem(SESSION_SEED_KEY, String(seed + 1));
+        const qsSort = new URLSearchParams(window.location.search).get("sort");
+        if (qsSort === "newest" || qsSort === "popular") {
+          void handleSortChange(qsSort, false);
         }
       }
     } catch {
@@ -433,12 +543,12 @@ export function ReelFeed({
 
     const timer = window.setTimeout(() => setHydrated(true), 350);
     return () => window.clearTimeout(timer);
-  }, [initialId]);
+  }, [initialId, handleSortChange]);
 
   useEffect(() => {
     const root = feedRef.current;
     if (!root) return;
-    const slides = root.querySelectorAll<HTMLElement>("[data-reel-index]");
+    const slots = root.querySelectorAll<HTMLElement>("[data-reel-index]");
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -450,31 +560,39 @@ export function ReelFeed({
       },
       { root, threshold: [0.6, 0.85] },
     );
-    slides.forEach((el) => observer.observe(el));
+    slots.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [items]);
 
+  // Prefetch next chunk smoothly when approaching end of loaded items
+  useEffect(() => {
+    if (nextCursor === null) return;
+    if (items.length - activeIndex <= PREFETCH_THRESHOLD) {
+      void fetchMore(sort, nextCursor);
+    }
+  }, [activeIndex, items.length, nextCursor, sort, fetchMore]);
+
   useEffect(() => {
     const current = items[activeIndex];
-    if (!current || !hydrated) return;
+    if (!current) return;
     if (!viewedRef.current.has(current.id)) {
       viewedRef.current.add(current.id);
-      track("reel_view", { index: activeIndex, id: current.id });
+      track("reel_view", {
+        index: activeIndex,
+        id: current.id,
+      });
     }
-    const targetPath = "/reels/" + current.id;
-    if (window.location.pathname !== targetPath && (activeIndex > 0 || initialId)) {
-      window.history.replaceState(null, "", targetPath);
-    }
-  }, [activeIndex, items, hydrated, initialId]);
+  }, [activeIndex, items, sort]);
 
   const scrollToIndex = useCallback(
-    (next: number) => {
-      const clamped = Math.max(0, Math.min(items.length - 1, next));
-      const root = feedRef.current;
-      const target = root?.querySelector<HTMLElement>('[data-reel-index="' + clamped + '"]');
-      target?.scrollIntoView({ behavior: autoPlayAllowed ? "smooth" : "auto", block: "start" });
+    (target: number) => {
+      const clamped = Math.max(0, Math.min(items.length - 1, target));
+      const el = feedRef.current?.querySelector<HTMLElement>(
+        `[data-reel-index="${clamped}"]`,
+      );
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
     },
-    [items.length, autoPlayAllowed],
+    [items.length],
   );
 
   const toggleSound = useCallback(() => {
@@ -568,37 +686,70 @@ export function ReelFeed({
       <meta name="referrer" content="same-origin" />
       {!initialId && <h1 className="sr-only">Hardware demo reels</h1>}
       <div className={s.stageWrap}>
-        <div
-          ref={feedRef}
-          className={s.feed}
-          role="feed"
-          aria-label="Hardware demo reels"
-        >
-          {items.map((reel, i) => {
-            const isSaved = reel.savePath
-              ? savedProjects.includes(reel.savePath)
-              : savedReels.includes(reel.id);
-            return (
-              <ReelSlide
-                key={reel.id}
-                reel={reel}
-                index={i}
-                total={items.length}
-                useH1={Boolean(initialId) && i === 0}
-                isActive={i === activeIndex}
-                isNext={i === activeIndex + 1}
-                hydrated={hydrated}
-                muted={muted}
-                autoPlayAllowed={autoPlayAllowed}
-                saved={isSaved}
-                copied={copiedId === reel.id}
-                soundFlash={i === activeIndex ? soundFlash : null}
-                onToggleSound={toggleSound}
-                onToggleSave={() => toggleSave(reel)}
-                onShare={() => void shareReel(reel)}
-              />
-            );
-          })}
+        <div className={s.feedFrame}>
+          <div
+            className={s.sortDock}
+            role="tablist"
+            aria-label="Sort reels"
+            data-loading={loadingSort ? "true" : "false"}
+          >
+            {SORT_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                role="tab"
+                aria-selected={sort === opt.id}
+                className={s.sortPill}
+                data-active={sort === opt.id}
+                onClick={() => void handleSortChange(opt.id)}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            ref={feedRef}
+            className={s.feed}
+            role="feed"
+            aria-label="Hardware demo reels"
+            aria-busy={loadingSort}
+          >
+            {items.map((reel, i) => {
+              const inWindow = Math.abs(i - activeIndex) <= VIRTUAL_WINDOW;
+              const isSaved = reel.savePath
+                ? savedProjects.includes(reel.savePath)
+                : savedReels.includes(reel.id);
+              return (
+                <div
+                  key={reel.id}
+                  className={s.slideSlot}
+                  data-reel-index={i}
+                  data-reel-id={reel.id}
+                >
+                  {inWindow ? (
+                    <ReelSlide
+                      reel={reel}
+                      index={i}
+                      total={total}
+                      useH1={Boolean(initialId) && i === 0}
+                      isActive={i === activeIndex}
+                      isNext={i === activeIndex + 1}
+                      hydrated={hydrated}
+                      muted={muted}
+                      autoPlayAllowed={autoPlayAllowed}
+                      saved={isSaved}
+                      copied={copiedId === reel.id}
+                      soundFlash={i === activeIndex ? soundFlash : null}
+                      onToggleSound={toggleSound}
+                      onToggleSave={() => toggleSave(reel)}
+                      onShare={() => void shareReel(reel)}
+                    />
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <nav className={s.deskNav} aria-label="Reel navigation">
@@ -614,7 +765,7 @@ export function ReelFeed({
           <button
             type="button"
             className={s.deskBtn}
-            disabled={activeIndex >= items.length - 1}
+            disabled={activeIndex >= items.length - 1 && nextCursor === null}
             aria-label="Next clip"
             onClick={() => scrollToIndex(activeIndex + 1)}
           >

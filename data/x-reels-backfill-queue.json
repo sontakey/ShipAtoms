@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-31T23:45:00Z",
+  "target_clips": 2000,
+  "current_clips": 455,
+  "queries": [
+    {
+      "id": "q-esp32-s3",
+      "query": "(ESP32 OR \"ESP32-S3\" OR \"ESP32-P4\" OR M5Stack OR Cardputer OR StackChan) has:videos -is:retweet -is:reply lang:en",
+      "status": "ready",
+      "last_cursor": null
+    },
+    {
+      "id": "q-lerobot-physai",
+      "query": "(LeRobot OR \"SO-100\" OR \"SO-101\" OR \"physical AI\" OR \"robot arm\" OR \"robotic hand\") has:videos -is:retweet -is:reply lang:en",
+      "status": "ready",
+      "last_cursor": null
+    },
+    {
+      "id": "q-pcb-eda",
+      "query": "(KiCad OR tscircuit OR atopile OR Quilter OR JLCPCB OR \"custom PCB\" OR \"pick and place\") has:videos -is:retweet -is:reply lang:en",
+      "status": "ready",
+      "last_cursor": null
+    },
+    {
+      "id": "q-cad-3dp",
+      "query": "(OpenSCAD OR CadQuery OR Build123d OR Voron OR \"compliant mechanism\" OR \"CNC milled\") has:videos -is:retweet -is:reply lang:en",
+      "status": "ready",
+      "last_cursor": null
+    },
+    {
+      "id": "q-wearables-eink",
+      "query": "(\"smart glasses\" OR \"smart ring\" OR \"open wearable\" OR \"e-ink\" OR TRMNL OR cyberdeck OR Meshtastic) (ESP32 OR DIY OR built OR PCB) has:videos -is:retweet -is:reply lang:en",
+      "status": "ready",
+      "last_cursor": null
+    },
+    {
+      "id": "q-claude-hardware",
+      "query": "(\"Claude Code\" OR Codex OR Claude) (ESP32 OR KiCad OR PCB OR Arduino OR robot OR STM32 OR firmware) has:videos -is:retweet -is:reply lang:en",
+      "status": "ready",
+      "last_cursor": null
+    },
+    {
+      "id": "q-drones-motors",
+      "query": "(SimpleFOC OR ODrive OR PX4 OR ArduPilot OR \"open-source drone\" OR \"cycloidal drive\" OR \"brushless motor\") has:videos -is:retweet -is:reply lang:en",
+      "status": "ready",
+      "last_cursor": null
+    },
+    {
+      "id": "q-fpga-synth-kbd",
+      "query": "(FPGA OR \"Tiny Tapeout\" OR \"DIY synth\" OR Eurorack OR \"split keyboard\" OR ZMK OR QMK) (PCB OR built OR demo) has:videos -is:retweet -is:reply lang:en",
+      "status": "ready",
+      "last_cursor": null
+    }
+  ]
+}

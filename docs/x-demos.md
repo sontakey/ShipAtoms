@@ -26,3 +26,35 @@ Every verified record in `data/x-demos.json` (without `unavailable: true`) autom
 3. Commit `data/x-demos.json`, `public/demos/<postId>.jpg`, and `public/demos/<postId>.webp` to `main`.
    - Clips with `addedAt` or `postedAt` within the last 24 hours automatically display a subtle **New today** badge in `/reels`.
    - Both `/reels` and `/reels/[id]` use daily ISR (`revalidate = 86400`) and read `raw.githubusercontent.com/sontakey/ShipAtoms/main/data/x-demos.json` on Vercel runtime revalidation, so fresh clips surface even without a code deploy.
+
+
+## Scaling to Hundreds and Thousands of Reels
+
+### Ranking and Sort Modes
+
+The `/reels` feed supports three sort modes via the top pill switch (and `?sort=newest` / `?sort=popular` query parameters):
+
+- **For you (`hot`, default)**: Blends recency and engagement using a gravity time-decay score:
+  - Weighted engagement: `popularity = likes + 2 * reposts + 1.5 * bookmarks + 0.01 * views`
+  - Hot score: `(log10(1 + popularity) + 0.5 + featuredBonus) / (ageDays + 2)^0.65`
+  - Fresh, high-engagement builds surface first; older viral hits remain competitive without burying today's builds.
+- **Newest (`newest`)**: Sorted strictly by `postedAt` descending (tie-broken by `likes`).
+- **Most popular (`popular`)**: Sorted strictly by weighted `popularity` descending.
+
+### Pagination, Virtualization, and ISR
+
+- **Initial SSR payload**: `/reels` and `/reels/[id]` server-render only the first 12 clips (`INITIAL_REELS_COUNT = 12`), keeping page HTML well under the 400 KB budget regardless of total clip count.
+- **Paginated API**: `GET /api/reels?sort=hot|newest|popular&cursor=<offset>&limit=24` returns chunks with `Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400`. The client prefetches the next 24 clips when within 6 slides of the end and caches each sort tab in memory.
+- **DOM Virtualization**: `ReelFeed` keeps stable scroll-snap slots for every loaded clip, mounts full slide DOM only within `[activeIndex - 3, activeIndex + 3]`, and mounts `<video>` elements only for `activeIndex` and `activeIndex + 1`.
+- **Per-clip pages**: `generateStaticParams()` prebuilds only the top 36 hot clips; all other `/reels/<postId>` URLs render on-demand via ISR (`dynamicParams = true`, `revalidate = 86400`). All active clip URLs remain in `/sitemap/reels.xml`.
+
+### Poster Strategy at Scale
+
+- Curated local demos keep `/demos/<postId>.jpg` and `/demos/<postId>.webp` under `public/demos/`.
+- Scaled backfill clips store X's native WebP thumbnail URL (`https://pbs.twimg.com/...?...format=webp&name=small`, typically 20-35 KB) directly in `poster` and the original JPEG URL in `sourcePosterUrl` (used for Open Graph unfurls). This avoids committing thousands of binary images to git while keeping LCP fast over X's CDN.
+
+### Daily Growth and Metric Refresh
+
+1. **Add new clips**: `node scripts/add-x-demo.mjs <verified.json>` (accepts optional `reposts`, `bookmarks`, and remote `pbs.twimg.com` WebP `poster` URLs).
+2. **Refresh engagement metrics**: `node scripts/refresh-x-demos.mjs <metrics.json>` updates `likes`, `reposts`, `bookmarks`, `views`, and `metricsCapturedAt` in place.
+3. **Resumable backfill queue**: `data/x-reels-backfill-queue.json` stores topic queries and pagination cursors so the daily X scan can continue scaling the catalog toward thousands without duplicating work.

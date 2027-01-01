@@ -38,6 +38,8 @@ const schema = z.strictObject({
   width: number.positive(),
   height: number.positive(),
   likes: number,
+  reposts: number.optional(),
+  bookmarks: number.optional(),
   views: number,
   postedAt: z.iso.datetime(),
   metricsCapturedAt: z.iso.date(),
@@ -67,7 +69,7 @@ export function validate(input) {
     id: "x-" + d.postId,
     creatorUrl,
     url: creatorUrl + "/status/" + d.postId,
-    poster: "/demos/" + d.postId + ".jpg",
+    poster: d.poster && d.poster.startsWith("https://pbs.twimg.com/") ? d.poster : "/demos/" + d.postId + ".jpg",
   };
   for (const [key, value] of Object.entries(fields))
     if (d[key] !== undefined && d[key] !== value)
@@ -103,6 +105,13 @@ async function run(file) {
         !response.headers.get("content-type")?.startsWith("video/mp4")
       )
         throw Error("Invalid MP4 " + response.status + " " + url);
+    }
+    if (d.poster.startsWith("https://pbs.twimg.com/")) {
+      const pRes = await fetch(d.poster, { method: "HEAD", redirect: "error", signal: AbortSignal.timeout(20000) });
+      if (!pRes.ok || !pRes.headers.get("content-type")?.startsWith("image/"))
+        throw Error("Remote poster fetch failed " + pRes.status);
+      byId.set(d.postId, d);
+      continue;
     }
     const poster = "public" + d.poster;
     const cached = await readFile(poster).catch(() => null);

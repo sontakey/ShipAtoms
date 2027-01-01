@@ -10,6 +10,8 @@ type DemoRecord = Omit<
   categories: string[];
   platforms: string[];
   detail?: string;
+  reposts?: number;
+  bookmarks?: number;
   addedAt?: string;
   unavailable?: boolean;
 };
@@ -137,7 +139,7 @@ export function selectHomeDemos<T extends Pickable>(
   return picked;
 }
 
-export const homeDemos = selectHomeDemos(demos);
+export const homeDemos = selectHomeDemos(demos.filter((d) => d.poster.startsWith("/demos/")));
 
 export function homeDemosFreshness(list: readonly Pickable[] = homeDemos) {
   const latest = list.map(demoAddedAt).sort().at(-1) || "";

@@ -4,6 +4,8 @@ import { Breadcrumb } from "@/components/PageKit";
 import { base } from "@/lib";
 import {
   findReelById,
+  getReelsPage,
+  INITIAL_REELS_COUNT,
   loadReels,
   reelSeoDescription,
   reelSeoTitle,
@@ -32,7 +34,7 @@ export async function generateMetadata({
   const url = base + path;
   const title = reelSeoTitle(reel);
   const description = reelSeoDescription(reel);
-  const posterUrl = base + reel.poster;
+  const posterUrl = reel.posterOg;
   return {
     title,
     description,
@@ -81,7 +83,13 @@ export default async function ReelClipPage({
   const target = findReelById(reels, id);
   if (!target) notFound();
 
-  const ordered = [target, ...reels.filter((r) => r.id !== target.id)];
+  const restPage = getReelsPage(reels, {
+    sort: "hot",
+    cursor: 0,
+    limit: INITIAL_REELS_COUNT - 1,
+    excludeId: target.id,
+  });
+  const initialItems = [target, ...restPage.items];
   const schema = reelVideoSchema(target, "/reels/" + target.id);
 
   return (
@@ -96,7 +104,12 @@ export default async function ReelClipPage({
       <div className="sr-only">
         <Breadcrumb parent={["/reels", "Reels"]}>{target.title}</Breadcrumb>
       </div>
-      <ReelFeed reels={ordered} initialId={target.id} />
+      <ReelFeed
+        reels={initialItems}
+        initialId={target.id}
+        totalCount={reels.length}
+        initialNextCursor={restPage.nextCursor}
+      />
     </>
   );
 }

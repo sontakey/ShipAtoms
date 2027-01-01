@@ -4,6 +4,7 @@ import { index, pageInfo } from "@/lib";
 import { demos, options } from "@/lib/demos";
 import Browser from "./Browser";
 export const metadata = pageInfo("/demos");
+const curatedDemos = demos.filter((d) => d.poster.startsWith("/demos/"));
 export default function Demos() {
   return (
     <div className="wrap unified">
@@ -14,11 +15,11 @@ export default function Demos() {
       </PageHero>
       <SectionNav label="Explore hardware">
         <a href="#videos">Videos</a>
-        <a href="/reels">Reels feed</a>
+        <a href="/reels">Reels feed ({demos.length} clips)</a>
         <a href="/collections">Collections</a>
         <a href="/directory">Project library</a>
       </SectionNav>
-      <Browser demos={demos} options={options} />
+      <Browser demos={curatedDemos} options={options} />
     </div>
   );
 }

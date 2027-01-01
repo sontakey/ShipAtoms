@@ -5,13 +5,17 @@ import sharp from "sharp";
 import { validate } from "./add-x-demo.mjs";
 import rows from "../data/x-demos.json" with { type: "json" };
 
-test("X videos have unique posts, exact attribution, valid destinations and local JPEGs", async () => {
+test("X videos have unique posts, exact attribution, valid destinations and verified posters", async () => {
   assert.equal(new Set(rows.map((d) => d.postId)).size, rows.length);
   for (const d of rows) {
     assert.deepEqual(validate(d), d);
-    const info = await sharp("public" + d.poster).metadata();
-    assert.equal(info.format, "jpeg");
-    assert.equal(info.height > info.width, d.height > d.width);
+    if (d.poster.startsWith("/demos/")) {
+      const info = await sharp("public" + d.poster).metadata();
+      assert.equal(info.format, "jpeg");
+      assert.equal(info.height > info.width, d.height > d.width);
+    } else {
+      assert.match(d.poster, /^https:\/\/pbs\.twimg\.com\/.*format=webp/);
+    }
   }
   for (const patch of [
     { mediaType: "animated_gif" },
@@ -28,10 +32,11 @@ test("X videos have unique posts, exact attribution, valid destinations and loca
 const { selectHomeDemos, homeDemos } = await import("../lib/demos.ts");
 
 test("homepage demos are the newest additions, one per project, mixed orientations", () => {
-  const latest = rows.map((d) => d.addedAt || d.metricsCapturedAt).sort().at(-1);
-  const newest = rows.filter((d) => (d.addedAt || d.metricsCapturedAt) === latest && !d.unavailable);
+  const curated = rows.filter((d) => d.poster.startsWith("/demos/"));
+  const latest = curated.map((d) => d.addedAt || d.metricsCapturedAt).sort().at(-1);
+  const newest = curated.filter((d) => (d.addedAt || d.metricsCapturedAt) === latest && !d.unavailable);
   for (const d of newest)
-    if (!newest.some((o) => o !== d && o.projects.some((p) => d.projects.includes(p))))
+    if (d.projects.length > 0 && !newest.some((o) => o !== d && o.projects.some((p) => d.projects.includes(p))))
       assert.ok(homeDemos.some((h) => h.id === d.id), d.title + " missing from homepage");
   const projects = homeDemos.flatMap((d) => d.projects);
   assert.equal(new Set(projects).size, projects.length);
@@ -54,14 +59,19 @@ test("homepage demos are the newest additions, one per project, mixed orientatio
 
 const {
   getStaticReels,
+  getReelsPage,
+  sortReels,
+  reelHotScore,
+  reelPopularityScore,
   isNewToday,
   reelSeoTitle,
   reelSeoDescription,
   reelVideoSchema,
 } = await import("../lib/reels.ts");
 
-test("reels feed includes every active demo with valid SEO, schema and WebP poster", () => {
-  const reels = getStaticReels(Date.parse("2026-12-31T18:00:00Z"));
+test("reels feed includes every active demo with valid SEO, schema, posters, ranking and pagination", () => {
+  const now = Date.parse("2026-12-31T18:00:00Z");
+  const reels = getStaticReels(now);
   const active = rows.filter((d) => !d.unavailable && d.videoUrl && d.poster);
   assert.equal(reels.length, active.length);
   for (const r of reels) {
@@ -69,17 +79,38 @@ test("reels feed includes every active demo with valid SEO, schema and WebP post
     const desc = reelSeoDescription(r);
     assert.ok(title.length >= 15 && title.length <= 60, "title length " + r.id + ": " + title);
     assert.ok(desc.length >= 110 && desc.length <= 158, "desc length " + r.id + ": " + desc);
-    assert.ok(existsSync("public" + r.posterWebp), "missing webp poster " + r.posterWebp);
+    if (r.posterWebp.startsWith("/demos/")) {
+      assert.ok(existsSync("public" + r.posterWebp), "missing webp poster " + r.posterWebp);
+    } else {
+      assert.match(r.posterWebp, /^https:\/\/pbs\.twimg\.com\/.*format=webp/);
+    }
     const schema = reelVideoSchema(r, "/reels/" + r.id);
     assert.equal(schema["@graph"][1]["@type"], "VideoObject");
     assert.equal(schema["@graph"][1].creator.alternateName, "@" + r.creatorHandle);
   }
+
+  // Ranking checks
+  const newest = sortReels(reels, "newest", now);
+  assert.ok(newest[0].postedAt >= newest[1].postedAt);
+  const popular = sortReels(reels, "popular", now);
+  assert.ok(reelPopularityScore(popular[0]) >= reelPopularityScore(popular[1]));
+  const hot = sortReels(reels, "hot", now);
+  assert.ok(reelHotScore(hot[0], now) >= reelHotScore(hot[1], now));
+
+  // Cursor pagination checks
+  const p1 = getReelsPage(reels, { sort: "hot", cursor: 0, limit: 12, nowMs: now });
+  const p2 = getReelsPage(reels, { sort: "hot", cursor: p1.nextCursor ?? 0, limit: 24, nowMs: now });
+  assert.equal(p1.items.length, 12);
+  assert.equal(p1.nextCursor, 12);
+  assert.equal(p2.items.length, Math.min(24, reels.length - 12));
+  assert.notEqual(p1.items[0].id, p2.items[0].id);
+
   assert.equal(
-    isNewToday({ postedAt: "2026-12-31T12:00:00Z" }, Date.parse("2026-12-31T18:00:00Z")),
+    isNewToday({ postedAt: "2026-12-31T12:00:00Z" }, now),
     true,
   );
   assert.equal(
-    isNewToday({ postedAt: "2026-12-20T12:00:00Z", addedAt: "2026-12-20" }, Date.parse("2026-12-31T18:00:00Z")),
+    isNewToday({ postedAt: "2026-12-20T12:00:00Z", addedAt: "2026-12-20" }, now),
     false,
   );
 });

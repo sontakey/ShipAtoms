@@ -32,9 +32,9 @@ export function listing(path: string): Entry[] {
   if (path === "/demos")
     return demos.map((d) => ({ href: d.url, name: d.title }));
   if (path === "/reels")
-    return demos
-      .filter((d) => !d.unavailable && d.videoUrl && d.poster)
-      .map((d) => ({ href: "/reels/" + d.postId, name: d.title }));
+    return pages
+      .filter((p) => p.section === "reels" && p.href !== "/reels")
+      .map(({ href, name }) => ({ href, name }));
   if (path === "/pcb-tools") return pcbTools;
   if (path === "/trends")
     return [

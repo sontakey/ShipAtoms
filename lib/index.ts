@@ -250,18 +250,31 @@ const contentPages = [
   },
   ...xDemosRaw
     .filter((d) => !("unavailable" in d && d.unavailable) && d.videoUrl && d.poster)
+    .slice()
+    .sort((a, b) => {
+      const score = (d: (typeof xDemosRaw)[number]) => {
+        const reposts = "reposts" in d && typeof d.reposts === "number" ? d.reposts : 0;
+        const bookmarks = "bookmarks" in d && typeof d.bookmarks === "number" ? d.bookmarks : 0;
+        const pop = Math.max(0, d.likes || 0) + 2 * reposts + 1.5 * bookmarks + 0.01 * Math.max(0, d.views || 0);
+        const ageDays = Math.max(0, (Date.now() - Date.parse(d.postedAt)) / 86_400_000);
+        const featuredBonus = d.featured ? 0.15 : 0;
+        return (Math.log10(1 + pop) + 0.5 + featuredBonus) / Math.pow(ageDays + 2, 0.65);
+      };
+      return score(b) - score(a) || b.postedAt.localeCompare(a.postedAt) || b.postId.localeCompare(a.postId);
+    })
+    .slice(0, 12)
     .map((d) => {
-      const cleanTitle = d.title.replace(/s+/g, " ").trim();
+      const cleanTitle = d.title.replace(/\s+/g, " ").trim();
       const shortName =
         cleanTitle.length <= 42
           ? cleanTitle
-          : cleanTitle.slice(0, 42).replace(/s+S*$/, "").replace(/[.,;:-s]+$/, "");
-      const cleanSummary = d.summary.replace(/s+/g, " ").trim().replace(/[.!?]+$/, "");
+          : cleanTitle.slice(0, 42).replace(/\s+\S*$/, "").replace(/[.,;:\-\s]+$/, "");
+      const cleanSummary = d.summary.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
       let desc = cleanSummary + ". Watch @" + d.creatorHandle + " demo this build on ShipAtoms Reels and see how to build it.";
       if (desc.length > 155) {
-        desc = desc.slice(0, 154).replace(/s+S*$/, "").replace(/[.,;:-s]+$/, "") + ".";
+        desc = desc.slice(0, 154).replace(/\s+\S*$/, "").replace(/[.,;:\-\s]+$/, "") + ".";
       } else if (desc.length < 112) {
-        desc = (desc + " Swipe more ESP32, robotics and open hardware demos.").slice(0, 154).replace(/s+S*$/, "") + ".";
+        desc = (desc + " Swipe more ESP32, robotics and open hardware demos.").slice(0, 154).replace(/\s+\S*$/, "") + ".";
       }
       return {
         name: shortName.length >= 8 ? shortName : cleanTitle.slice(0, 42),
