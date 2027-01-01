@@ -619,14 +619,11 @@
     "amitabhsh--makoslicer": "https://raw.githubusercontent.com/amitabhsh/makoslicer/HEAD/docs/images/ui-dark.png",
     "seb14-mod--pixel-fr": "https://raw.githubusercontent.com/Seb14-Mod/pixel-fr/HEAD/docs/images/en-meteo-2.png",
     "toolordie--fab": "https://avatars.githubusercontent.com/u/373286470?v=4",
-<<<<<<< HEAD
     "fabplane--vaio-p-boards": "https://raw.githubusercontent.com/fabPlane/vaio-p-boards/2a88f4d3b495d93ff0ffd274cacbe5dce5d98731/cm5-carrier/renders/perspective.png",
     "fabplane--open-stream-pad": "https://raw.githubusercontent.com/fabPlane/open-stream-pad/83f7859a60dc209e0f327872cfe47fae3e98fa42/renders/open-stream-pad.jpg",
     "fabplane--ps1-memory-card-usb": "https://raw.githubusercontent.com/fabPlane/ps1-memory-card-usb/5f4ee1731f452a945cee60ef862902148782b52a/renders/top.png",
-    "fabplane--playbridge-ps1-wireless-adapter": "https://raw.githubusercontent.com/fabPlane/playbridge-ps1-wireless-adapter/5089178128781beb8695825247c6574ed7e1f1b0/firmware/playbridge_wifi_test/images/ps1-bench-hardware.jpeg"
-=======
+    "fabplane--playbridge-ps1-wireless-adapter": "https://raw.githubusercontent.com/fabPlane/playbridge-ps1-wireless-adapter/5089178128781beb8695825247c6574ed7e1f1b0/firmware/playbridge_wifi_test/images/ps1-bench-hardware.jpeg",
     "open3dbuilds--open3dbuilds": "https://raw.githubusercontent.com/open3dbuilds/open3dbuilds/aa4516cd51c5658e4a431df1678b62d7793bf849/docs/media/try-it-desk.webp"
->>>>>>> 5d38d36 (Add open3dbuilds as an AI CAD and 3D printing tool)
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",

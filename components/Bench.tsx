@@ -501,13 +501,10 @@ export function RepoPage({ s }: { s: Repo }) {
               priority
               src={image}
               alt={
-<<<<<<< HEAD
                 s.slug === "fabplane--fabdesk"
                   ? "fabPlane desktop project overview showing a routed circuit board and saved-board checks"
-=======
-                s.slug === "open3dbuilds--open3dbuilds"
+                  : s.slug === "open3dbuilds--open3dbuilds"
                   ? "open3dbuilds showing an adjustable phone stand in its physics sandbox on a desk"
->>>>>>> 5d38d36 (Add open3dbuilds as an AI CAD and 3D printing tool)
                   : s.slug === "cpq--stm32"
                   ? "Live STM32 browser IDE with the Nucleo-C5A3ZG blink example open"
                   : s.slug === "wrong-nebula--sculta"
@@ -515,13 +512,10 @@ export function RepoPage({ s }: { s: Repo }) {
                     : s.repo + " reference"
               }
               caption={
-<<<<<<< HEAD
                 s.slug === "fabplane--fabdesk"
                   ? "Desktop project overview from the fabPlane repository (Apache-2.0)."
-=======
-                s.slug === "open3dbuilds--open3dbuilds"
+                  : s.slug === "open3dbuilds--open3dbuilds"
                   ? "Image from the open3dbuilds repository (MIT): the adjustable phone stand example in the physics sandbox."
->>>>>>> 5d38d36 (Add open3dbuilds as an AI CAD and 3D printing tool)
                   : s.slug === "cpq--stm32"
                   ? "Screenshot of the live IDE at cpq.github.io/stm32, with a generated Nucleo-C5A3ZG project open."
                   : s.slug === "wrong-nebula--sculta"

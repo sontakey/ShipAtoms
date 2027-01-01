@@ -104,11 +104,7 @@
   "/guides/prompt-to-pcb": "66161c11fff23c2ffe557ba8f5932b94e03e4a4641e72728a9920e8f96651316",
   "/guides/prototype-to-manufacturing": "70734705801f1b448ae64430b0425fe3ddd11c0792e69be0c887356750cdd7af",
   "/guides/snap-fit-3d-printing": "b12a1e876e64b14a32e004476b6a7fe3f447433c73e2c449493b9c067a939db1",
-<<<<<<< HEAD
   "/guides/vibe-hardware": "95d6c4e77140d6b1a857a28632a2731ea90fb476c22cfda5ea84735ba10dd989",
-=======
-  "/guides/vibe-hardware": "4b05337522df4fedbccbc201323ae365f2b0a3b476d980a80914b671fdb18d4d",
->>>>>>> 5d38d36 (Add open3dbuilds as an AI CAD and 3D printing tool)
   "/guides/vibe-manufacturing-platforms": "d7b757c9183d0ad56e76eeecc613ce992a0a149a23b0069d06f3715543276eca",
   "/how-to-flash": "a7cc51ba1628bf427cd522637964a6bd9cff85318bff98c2100ca6d03a8ee1fd",
   "/how-to-flash/generic-esp32": "40b64c6d02f05bffca180056dbf0edabc1f7708dca36bbd40fbc6870b10fd199",
