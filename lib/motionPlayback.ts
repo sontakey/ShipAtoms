@@ -69,7 +69,7 @@ export function playhead(
     paint();
   }
   function sync() {
-    const auto = !motion.matches && !connection?.saveData;
+    const auto = !!video && !motion.matches && !connection?.saveData;
     const play = (manual ?? auto) && visible && !document.hidden && !closed;
     if (running === play) return;
     running = play;
@@ -118,11 +118,6 @@ export function playhead(
       visible = video
         ? entry.isIntersecting && entry.intersectionRatio >= 0.4
         : entry.isIntersecting;
-      if (visible && canvas && "subject" in media && !plate) {
-        plate = new Image();
-        plate.addEventListener("load", paint, { signal });
-        plate.src = media.backdrop;
-      }
       sync();
     },
     { threshold: video ? [0, 0.4] : 0 },
@@ -141,6 +136,11 @@ export function playhead(
   return {
     toggle() {
       manual = !running;
+      if (manual && canvas && "subject" in media && !plate) {
+        plate = new Image();
+        plate.addEventListener("load", paint, { signal });
+        plate.src = media.backdrop;
+      }
       sync();
     },
     dispose() {

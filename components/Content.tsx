@@ -628,22 +628,7 @@ export function Project({ slug }: { slug: string }) {
           facts={[...facts, ["Project type", p.groups[1]]]}
           title={title(p.name)}
           summary={p.summary}
-          media={
-            robot && (
-              <Photo
-                priority
-                src={robot.image.path}
-                alt={robot.image.alt}
-                caption={
-                  p.groups[1] !== "Official" && (
-                    <a href={productPath(robot)}>
-                      Hardware reference · {robot.name}
-                    </a>
-                  )
-                }
-              />
-            )
-          }
+          media={<ProjectMotion project={p} />}
         >
           <div className="lead-actions">
             <ActionLink primary href={p.url}>
@@ -658,7 +643,6 @@ export function Project({ slug }: { slug: string }) {
         <DailyLinks path={card.href} />
         <ReadingLayout
           items={[
-            ["animation", "Animation"],
             ["before-build", "Before you build"],
             ["build-pack", "Build pack"],
             ...(hasLogs ? [["build-logs", "Build logs"]] : []),
@@ -666,7 +650,18 @@ export function Project({ slug }: { slug: string }) {
             ["record", "Credits & license"],
           ]}
         >
-          <ProjectMotion project={p} />
+          {robot && (
+            <Photo
+              reference
+              src={robot.image.path}
+              alt={robot.image.alt}
+              caption={
+                <a href={productPath(robot)}>
+                  Hardware reference · {robot.name}
+                </a>
+              }
+            />
+          )}
           <SectionHeading id="before-build">Before you build</SectionHeading>
           <p>
             {software.find((s) => s.projectSlug === slug)?.usage ||
@@ -818,31 +813,7 @@ export function Project({ slug }: { slug: string }) {
         summary={summary}
         context={ownerLabel}
         facts={facts}
-        media={
-          wearable ? (
-            <WearableMedia repo={wearable.repo} priority />
-          ) : (
-            foreground(card.img) && (
-              <Photo
-                priority
-                src={card.img}
-                caption={
-                  slug === "keven-crick--esp32-space-observatory" ? (<>Demo mode with synthetic signals. <a href={p.url + "/blob/main/docs/demo.png"}>Keven Crick / ESP32 Space Observatory</a> · GPL-3.0</>) : /^\/(products|platform-photos)\//.test(card.img) && (
-                    <MediaCredit href={card.href} src={card.img} />
-                  )
-                }
-                alt={
-                  slug === "keven-crick--esp32-space-observatory" ? "ESP32 Space Observatory demo showing simulated satellite tracks over a globe and a radio spectrum waterfall" : design
-                    ? design.name + " · " + design.credit
-                    : p.name +
-                      (card.img.startsWith("/products/")
-                        ? " compatible hardware"
-                        : " repository preview")
-                }
-              />
-            )
-          )
-        }
+        media={<ProjectMotion project={p} />}
       >
         {slug === "crosspoint-reader--crosspoint-reader" && (
           <p>
@@ -884,6 +855,31 @@ export function Project({ slug }: { slug: string }) {
         <SaveProject path={card.href} />
       </DetailIntro>
       <Build
+        projectMedia={
+          wearable ? (
+            <WearableMedia repo={wearable.repo} />
+          ) : (
+            foreground(card.img) && (
+              <Photo
+                reference
+                src={card.img}
+                caption={
+                  slug === "keven-crick--esp32-space-observatory" ? (<>Demo mode with synthetic signals. <a href={p.url + "/blob/main/docs/demo.png"}>Keven Crick / ESP32 Space Observatory</a> · GPL-3.0</>) : /^\/(products|platform-photos)\//.test(card.img) ? (
+                    <MediaCredit href={card.href} src={card.img} />
+                  ) : <a href={p.url}>{design?.credit ?? p.repo}</a>
+                }
+                alt={
+                  slug === "keven-crick--esp32-space-observatory" ? "ESP32 Space Observatory demo showing simulated satellite tracks over a globe and a radio spectrum waterfall" : design
+                    ? design.name + " · " + design.credit
+                    : p.name +
+                      (card.img.startsWith("/products/")
+                        ? " compatible hardware"
+                        : " repository preview")
+                }
+              />
+            )
+          )
+        }
         p={p}
         compatible={compatible}
         resources={

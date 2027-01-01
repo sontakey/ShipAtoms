@@ -152,18 +152,18 @@ async function automatic(browser) {
     viewport: { width: 1024, height: 360 },
     reducedMotion: "no-preference",
   });
-  for (const slug of [primary, examples[2]]) {
+  for (const slug of currentFilms) {
     await page.goto("/projects/" + slug);
     const box = page.locator("#animation .motion-player[data-ready]");
     await box.waitFor();
     const scrollOut = () =>
-      page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
     const scrollIn = () =>
       box.evaluate((e) =>
         e.scrollIntoView({ block: "center", behavior: "instant" }),
       );
-    await still(box, "Starts offscreen");
-    assert.equal(await box.locator("video source").count(), 0);
+    await scrollOut();
+    await still(box, "Offscreen");
     await scrollIn();
     await moving(box);
     await scrollOut();
@@ -185,7 +185,7 @@ async function automatic(browser) {
       value: { saveData: true },
     }),
   );
-  for (const slug of [primary, examples[2]]) {
+  for (const slug of currentFilms) {
     const box = await visit(page, slug);
     await still(box, "Data saver");
     assert.equal(await box.locator("video source").count(), 0);
@@ -235,7 +235,7 @@ async function fallbacks(browser) {
     isMobile: true,
     reducedMotion: "no-preference",
   });
-  for (const slug of [primary, examples[2]]) {
+  for (const slug of currentFilms) {
     const box = await visit(page, slug);
     await moving(box);
     await control(box, "Pause").tap();
@@ -307,10 +307,10 @@ async function layouts(browser) {
         );
         assert.equal(
           await page.locator('.reading-nav a[href="#animation"]').count(),
-          1,
+          0,
         );
         assert.equal(
-          await page.locator(".detail-lead > .lead-media").count(),
+          await page.locator(".detail-lead > .project-motion").count(),
           1,
         );
         if (shots)

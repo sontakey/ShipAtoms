@@ -105,7 +105,7 @@ try {
     }
     await page.goto("/projects/pollen-robotics--microduck");
     const hero = page.locator("article > .detail-lead");
-    assert.equal(await hero.locator(":scope > .lead-media img").count(), 1);
+    assert.equal(await hero.locator(":scope > .project-motion img").count(), 1);
     const actions = hero.locator(".lead-actions");
     const [source, explore, logs] = await actions.locator(".btn").evaluateAll(
       (buttons) => buttons.map((button) => button.getBoundingClientRect().toJSON()),

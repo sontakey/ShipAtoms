@@ -1,7 +1,7 @@
 import type { projects } from "@/lib/catalog";
 import { motionFor } from "@/lib/projectMotion";
 import { Icon } from "./Icon";
-import { SectionHeading } from "./LibraryKit";
+import { preload } from "react-dom";
 import { MotionPlayer } from "./MotionPlayer";
 import { ActionLink } from "./ShellKit";
 import "./project-motion.css";
@@ -13,6 +13,7 @@ export function ProjectMotion({
 }) {
   const motion = motionFor(project);
   const film = "film" in motion;
+  if (film) preload(motion.film.poster, { as: "image", fetchPriority: "high" });
   return (
     <figure
       id="animation"
@@ -29,8 +30,8 @@ export function ProjectMotion({
         <small>
           <Icon kind="video" /> {film ? "ShipAtoms film" : "Illustration"}
         </small>
-        <SectionHeading>{motion.title}</SectionHeading>
-        <p id="animation-description">{motion.description}</p>
+        <strong>{motion.title}</strong>
+        <p className="sr-only" id="animation-description">{motion.description}</p>
         <ActionLink className="motion-reference" href={motion.reference}>
           {motion.reference === project.url
             ? "Project source"
