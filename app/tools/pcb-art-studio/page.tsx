@@ -37,15 +37,6 @@ export default function Page() {
             __html: JSON.stringify([
               {
                 "@context": "https://schema.org",
-                "@type": "SoftwareApplication",
-                url,
-                name: "PCB Art Studio",
-                applicationCategory: "UtilitiesApplication",
-                operatingSystem: "Any",
-                isAccessibleForFree: true,
-              },
-              {
-                "@context": "https://schema.org",
                 "@type": "HowTo",
                 name: "Make PCB art from an image",
                 step: [

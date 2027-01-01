@@ -141,9 +141,11 @@ export function Schema({
   const primary = rows.length || path.startsWith("/projects/") || path.startsWith("/software/")
     ? entities[0]
     : article ?? entities[0];
-  // Resolve the primary node before expanding the subtype on the same entity.
+  // Resolve the primary node before normalizing the subtype on the same entity.
+  // Ahrefs only counts a plain "Article" type, not the ["Article","TechArticle"] array,
+  // so technical articles are emitted as Article.
   for (const node of entities)
-    if (node["@type"] === "TechArticle") node["@type"] = ["Article", "TechArticle"];
+    if (node["@type"] === "TechArticle") node["@type"] = "Article";
   const page = {
     ...existing,
     "@type": rows.length

@@ -159,7 +159,7 @@ async function worker() {
       assert.ok(schemas.length);
       const graph = schemas.flatMap((m) => JSON.parse(m[1])["@graph"]);
       if (path.startsWith("/projects/") && body.includes('id="architecture"')) {
-        assert.ok(graph.some((x) => [x["@type"]].flat().includes("TechArticle")));
+        assert.ok(graph.some((x) => [x["@type"]].flat().includes("Article")));
         assert.equal(
           graph.some((x) => x["@type"] === "FAQPage"),
           body.includes('id="faq"'),
