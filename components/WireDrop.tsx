@@ -23,6 +23,20 @@ export function WireDrop() {
       <SectionHeading>DC voltage drop calculator</SectionHeading>
       <p>Enter the distance from source to load once. The return wire is included. Use the expected copper temperature under load.</p>
       <div className="workbench grid gap-5">
+        <svg viewBox="0 0 360 76" className="w-full max-w-lg mx-auto" role="img"
+          aria-label="Current flows from supply positive to the load, then returns to negative over the same distance.">
+          <g fill="none" stroke="var(--green)" strokeWidth="2">
+            <rect x="2" y="12" width="74" height="52" rx="6" />
+            <rect x="284" y="12" width="74" height="52" rx="6" />
+            <path d="M76 21H284 M76 55H284 M245 16l7 5-7 5 M115 50l-7 5 7 5" />
+          </g>
+          <g fill="currentColor" fontFamily="var(--mono)" fontSize="13" textAnchor="middle">
+            <text x="35" y="42">Source</text><text x="321" y="42">Load</text>
+            <text x="65" y="25">+</text><text x="65" y="59">−</text>
+            <text x="180" y="14">Outgoing</text><text x="180" y="72">Return</text>
+            <text x="180" y="42">{result ? format(m) + " m each" : "Equal leads"}</text>
+          </g>
+        </svg>
         <div className="grid gap-4 sm:grid-cols-2">
           {fields.map(([label, min, max], i) => (
             <label className="grid gap-2 min-w-0" key={label}>

@@ -395,7 +395,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
             <ol>{r.steps.map(step => <li key={step}>{step}</li>)}</ol>
           </section>
         )}
-        <section id="reference">
+        <section id="reference" className={wire ? "wire-chart" : undefined}>
           <SectionHeading>
             {r.referenceTitle || (converter ? "PCB fab quick reference" : compare
               ? "At a glance"
@@ -409,7 +409,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
           </SectionHeading>
           {wire && <p>
             <a href={r.sources[0][1]}>PowerStream’s chassis amps</a> apply to individual wires in air.
-            Do not use them as fuse sizes or bundle ratings. Diameter, area and resistance are
+            They are guidelines, not fuse sizes or bundle ratings. Diameter (Ø), area and resistance are
             estimates for bare solid copper from <a href={r.sources[1][1]}>NBS Handbook 100</a>.
             {" "}<a href="#convert">Check voltage drop</a>
           </p>}
@@ -493,6 +493,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
         <section id="faq">
           <SectionHeading>Frequently asked questions</SectionHeading>
           <Questions expanded items={r.faq} />
+          {wire && <p>Compare the <a href={r.sources[0][1]}>chassis figures</a> with <a href={r.sources[2][1]}>Cerrowire’s building wire table</a> before interpreting the 14 AWG example.</p>}
         </section>
         <section id="references">
           <SectionHeading>References</SectionHeading>

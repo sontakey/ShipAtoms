@@ -598,7 +598,7 @@ export function RepoPage({ s }: { s: Repo }) {
             </Panel>
           }
         >
-          <Panel id="usage" title={<>Using {s.repo.split("/")[1]}</>}>
+          <Panel id="usage" title={<>Using {name}</>}>
             <p>{s.usage}</p>
             {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
             {flux && <p>Compare the <a href="/blog/text-to-cad">CAD workflows</a> for creating a starting shape or explore <a href="/software/open3dbuilds--open3dbuilds">parametric design in open3dbuilds</a>. View the <a href={s.url + "/blob/94daefe47b039f58c755d54381e77ff68b63762f/media/wing-rib.webp"}>original wing rib animation</a> and <a href="/card-media/gokayfem--flux-topology-optimization.LICENSE.txt">MIT notice</a>.</p>}

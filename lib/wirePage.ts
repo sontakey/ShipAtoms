@@ -4,12 +4,12 @@ import { chassisAmps, copper } from "./wire";
 export const wirePage: Resource = {
   section: "charts",
   slug: "wire-gauge-amp-chart",
-  title: "Wire gauge amp chart and DC voltage drop calculator",
+  title: "Wire gauge amp chart and voltage drop calculator",
   art: "layers",
   checkedOn: "2027-01-01",
   answer: "A wire can stay cool and still lose enough voltage to reset a board. Compare common copper sizes in free air, then check the voltage at the far end of your cable.",
   referenceTitle: "Copper wire in free air",
-  headers: ["AWG", "Chassis A", "Diameter mm", "Area mm²", "mΩ/m at 20 °C"],
+  headers: ["AWG", "Chassis A", "Ø mm", "Area mm²", "mΩ/m 20 °C"],
   rows: Array.from(chassisAmps, ([awg, amps]) => {
     const wire = copper(awg);
     return [String(awg), String(amps), wire.diameter.toFixed(3), wire.area.toFixed(3),
@@ -22,7 +22,7 @@ export const wirePage: Resource = {
   ],
   notes: [
     ["A 12 V robot with two 2 m leads",
-      "Suppose the drive draws 5 A. Each 18 AWG lead measures 2 m, so current travels 4 m through copper. At 20 °C the loop adds about 4 × 20.95 = 83.8 mΩ. By [Ohm’s law](/tools/ohm-law-calculator), 5 A × 0.0838 Ω costs 0.419 V. That leaves 11.58 V at the drive and heats the pair by about 2.1 W. Switching to 14 AWG cuts the drop to about 0.166 V. Repeat with the motor’s startup current and the lowest loaded battery voltage."],
+      "Suppose the drive draws 5 A. Each 18 AWG lead measures 2 m, so current travels 4 m through copper. At 20 °C the loop adds about 4 × 20.95 = 83.8 mΩ. By [Ohm’s law](/tools/ohm-law-calculator), 5 A × 0.0838 Ω costs 0.419 V. That leaves 11.58 V at the drive and dissipates about 2.1 W in the pair. Switching to 14 AWG cuts the drop to about 0.166 V. Repeat with the motor’s startup current and the lowest loaded battery voltage."],
     ["Set a voltage budget",
       "Subtract the device’s minimum input voltage from the lowest voltage at the source under load. Reserve some of that difference for contacts, fuses and [PCB traces](/charts/pcb-trace-width-current-chart). For a 5 V supply and a board that needs 4.75 V, reserving 0.10 V leaves 0.15 V for the wire. At 2 A that allows 75 mΩ round trip. With 1 m each way, 22 AWG loses about 0.212 V and 20 AWG loses 0.133 V at 20 °C. Check again when warm."],
     ["Check heat and fault protection",

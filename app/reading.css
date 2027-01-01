@@ -815,3 +815,17 @@ main .reading-body .project-paths a:is(:hover, :focus-visible) {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
+
+/* Keep the five short copper measurements together on phone screens. */
+@media (max-width: 760px) {
+  main .reading-body .wire-chart .tablewrap #specifications :is(th, td) {
+    min-width: 0;
+    padding: 10px 5px;
+    font-size: 12px;
+    text-align: right;
+    overflow-wrap: normal;
+  }
+  main .reading-body .wire-chart #specifications tbody :is(th, td) {
+    white-space: nowrap;
+  }
+}
