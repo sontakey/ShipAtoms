@@ -876,10 +876,9 @@ html[data-theme] .calculator .fabrows .caution,
 }
 .tool-card {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) auto;
-  gap: 20px;
-  align-items: center;
-  padding: 20px;
+  grid-template-columns: 39% minmax(0, 1fr);
+  min-height: 204px;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--panel);
@@ -905,14 +904,25 @@ html[data-theme] .calculator .fabrows .caution,
   font-size: var(--type-small);
   line-height: 1.4;
 }
-.tool-card .link-arrow {
-  align-self: start;
-  color: var(--green);
-  margin-top: 4px;
+.tool-copy {
+  align-self: center;
+  padding: 20px 24px;
+  overflow-wrap: anywhere;
 }
-.tool-preview {
-  width: 100%;
-  border-radius: var(--radius-control);
+.tool-copy:only-child {
+  grid-column: 1 / -1;
+}
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--green);
+  font: 600 15px var(--sans);
+}
+.tool-panel {
+  display: grid;
+  place-items: center;
   background:
     radial-gradient(
         color-mix(in srgb, var(--green) 14%, transparent) 0.8px,
@@ -920,9 +930,12 @@ html[data-theme] .calculator .fabrows .caution,
       )
       center/12px 12px,
     var(--void);
-  border: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.tool-preview {
+  width: min(94%, 210px);
   color: var(--green);
-  font: 600 12px var(--mono);
+  font: 600 11px var(--mono);
 }
 .tool-preview text {
   fill: var(--text);
@@ -936,6 +949,14 @@ html[data-theme] .calculator .fabrows .caution,
   fill: var(--led);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .tool-measure {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+  .tool-card:is(:hover, :focus-visible) .tool-measure {
+    transform: scale(1.1);
+  }
   .tool-highlight {
     transition: fill 0.2s;
   }
@@ -947,23 +968,24 @@ html[data-theme] .calculator .fabrows .caution,
   }
 }
 @media (max-width: 1100px) {
-  .tool-card {
-    grid-template-columns: 112px minmax(0, 1fr);
+  .tool-copy {
     padding: 16px;
-    gap: 14px;
-    position: relative;
   }
-  .tool-card .link-arrow {
-    position: absolute;
-    right: 16px;
-    top: 16px;
+  .tool-preview {
+    font-size: 12px;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .tool-card {
-    grid-template-columns: 104px minmax(0, 1fr);
-    gap: 12px;
-    padding: 12px;
+    grid-template-columns: 41% minmax(0, 1fr);
+    min-height: 174px;
+  }
+  .tool-copy {
+    padding: 14px 12px;
+  }
+  .tool-preview {
+    width: 100%;
+    font-size: 12px;
   }
   .tool-card h3 {
     font-size: 1.075rem;
@@ -974,13 +996,19 @@ html[data-theme] .calculator .fabrows .caution,
   .tool-card .preview-label {
     font-size: 11px;
   }
-}
-@media (max-width: 360px) {
-  .tool-card .link-arrow {
-    display: none;
+  .tool-link {
+    margin-top: 12px;
+    font-size: 14px;
   }
 }
-
+@media (max-width: 360px) {
+  .tool-card {
+    grid-template-columns: 43% minmax(0, 1fr);
+  }
+  .tool-copy {
+    padding: 12px 8px;
+  }
+}
 .tool-preview .tool-result {
   fill: #13241f;
 }
