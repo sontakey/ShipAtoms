@@ -103,7 +103,7 @@ try {
     const jar = await cookies();
     assert(jar.sa_vid && jar.sa_ft && jar.sa_lt);
     await page.locator(".buy-panel summary").first().click();
-    await page.locator('a[data-network="amazon"]').first().click();
+    await page.locator('a[data-purchase^="amazon"]').first().click();
     await page.waitForTimeout(6000);
     const events = (await commands()).filter((a) => a[0] === "event");
     for (const name of ["affiliate_click", "purchase_click", "page_view"])

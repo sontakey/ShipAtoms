@@ -12,6 +12,26 @@ export function recordEvent(
     new CustomEvent("shipatoms", { detail: { name, fields } }),
   );
 }
+function merchantNetwork(a: HTMLAnchorElement) {
+  const host = a.hostname.replace(/^www\./, "");
+  const q = new URL(a.href).searchParams;
+  if (host === "awin1.com") return "awin";
+  if (host === "amazon.com" || host.endsWith(".amazon.com")) return "amazon";
+  if (host === "omi.me") return "omi";
+  if (host === "pcbway.com" && a.pathname.startsWith("/g/")) return "pcbway";
+  if (host === "dfrobot.com" && q.has("tracking")) return "dfrobot";
+  if (host === "seeedstudio.com" && q.has("sensecap_affiliate")) return "seeed";
+  if (host === "sparkfun.com" && q.has("affiliate_code")) return "sparkfun";
+  if (host === "lilygo.cc" && q.has("bg_ref")) return "bixgrow";
+  return "direct";
+}
+function merchantPlacement(a: HTMLAnchorElement) {
+  if (a.closest(".buy-row")) return "where_to_buy";
+  if (a.closest("table")) return "comparison_table";
+  if (a.closest("details.buy-panel")) return "detail_cta";
+  if (a.closest("article, li, .card, [class*='card']")) return "card";
+  return "inline";
+}
 function report({
   name,
   value,
@@ -55,11 +75,13 @@ function click(e: MouseEvent) {
   if (data.purchase && data.board) {
     const merchant = data.merchant || a.hostname;
     track("affiliate_click", {
-      network: data.network || "direct",
+      network: merchantNetwork(a),
       merchant,
       product_id: data.board,
-      product_name: data.product || data.board,
-      placement: data.placement || "inline",
+      product_name:
+        a.closest(".buy-row")?.querySelector("strong")?.textContent?.trim() ||
+        data.board,
+      placement: merchantPlacement(a),
       link_url,
       outbound: true,
       ...(data.price ? { price: Number(data.price) } : {}),

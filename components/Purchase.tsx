@@ -26,7 +26,7 @@ export function Purchase({
         </p>
       )}
       {rows.map(
-        ({ p, model, store, sponsored, network, amazon, asin, variant }) => (
+        ({ p, model, store, sponsored, amazon, asin, variant }) => (
           <div className="buy-row" key={p.slug}>
             <strong>{model}</strong>
             <a
@@ -34,9 +34,6 @@ export function Purchase({
               aria-label={flashHub ? model + " official site" : undefined}
               data-board={p.slug}
               data-merchant={p.brand}
-              data-network={network}
-              data-product={model}
-              data-placement="where_to_buy"
               data-purchase="manufacturer"
               rel={sponsored ? "sponsored nofollow noopener" : "noopener"}
             >
@@ -51,9 +48,6 @@ export function Purchase({
                     : undefined
                 }
                 data-board={p.slug}
-                data-network="amazon"
-                data-product={model}
-                data-placement="where_to_buy"
                 data-merchant="Amazon"
                 data-purchase={asin ? "amazon_listing" : "amazon_search"}
                 rel="sponsored nofollow noopener"

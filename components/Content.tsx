@@ -1051,7 +1051,7 @@ export function Project({ slug }: { slug: string }) {
               <a
                 href={merchant(url)?.href ?? url}
                 rel={merchant(url) ? "sponsored nofollow noopener" : "noopener"}
-                data-board={slug} data-network={merchant(url)?.network ?? "direct"} data-placement="detail_cta" data-product={p.name}
+                data-board={slug}
                 data-purchase="manufacturer"
                 data-merchant={new URL(url).hostname}
               >

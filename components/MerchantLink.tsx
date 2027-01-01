@@ -7,7 +7,7 @@ export function MerchantLink({
   children,
   price,
   button,
-  placement = "inline",
+  placement: _placement = "inline",
 }: {
   href?: string;
   name: string;
@@ -32,11 +32,8 @@ export function MerchantLink({
         href={link.href}
         rel={link.rel}
         data-purchase="manufacturer"
-        data-network={link.network}
         data-merchant={new URL(href).hostname}
-        data-product={name}
         data-board={name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-        data-placement={placement}
       >
         {children} <small>We may earn a commission.</small>
       </a>
