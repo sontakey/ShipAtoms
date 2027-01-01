@@ -1,3 +1,4 @@
+import { BuildReports } from "./BuildReports";
 import { MerchantLink } from "@/components/MerchantLink";
 import { SaveProject, Workbench } from "./Workbench";
 import { pageDates } from "@/lib/pageDates";
@@ -188,9 +189,10 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
       acceptedAnswer: { "@type": "Answer", text },
     })),
   };
+  const lessons = guide && r.slug === "vibe-hardware-lessons";
   const ohm = r.slug === "ohm-law-calculator";
   const main = {
-    "@type": chart ? "Dataset" : pillar || ohm ? "Article" : "TechArticle",
+    "@type": chart ? "Dataset" : pillar || ohm || lessons ? "Article" : "TechArticle",
     name: r.title,
     headline: r.title,
     url,
@@ -241,13 +243,13 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
   const sections = [
     ...(calculator?[["convert","Calculator"]]:[]),
     ...(converter?[["convert","Converter"]]:[]),
-    ["key-facts", "Key facts"],
+    ...(lessons ? [["preflight", "PCB preflight checklist"], ["reports", "Build reports"]] : [["key-facts", "Key facts"]]),
     ...(pillar ? [["build-diagram", "How it works"]] : []),
     ...(r.stepsTitle ? [["steps", r.stepsTitle]] : []),
     ["reference", r.referenceTitle ?? (pillar ? pillarReference[pillar.slug] ?? "Reference table" : compare ? "At a glance" : "Reference table")],
     ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
     ...(r.steps && !pillar && !r.stepsTitle ? [["steps", "Release steps"]] : []),
-    ...(pillar || ohm || r.noteTables
+    ...(pillar || ohm || lessons || r.noteTables
       ? r.notes.flatMap(([name], i) => name.startsWith("### ") ? [] : [["note-" + (i + 1), name]])
       : r.notes.length ? [["note-1", "Notes"]] : []),
     ...(chart ? [["cite", "Citation"]] : []),
@@ -289,7 +291,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
       <ReadingLayout items={sections}>
         {converter && <LengthConverter />}
         {ohm ? <OhmCalculator /> : calculator && <Engineering id={r.slug} />}
-        {pillar ? (
+        {lessons ? <BuildReports /> : pillar ? (
           <>
             {badge}
             <PillarHero pillar={pillar} />

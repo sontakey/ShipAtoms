@@ -1,6 +1,12 @@
 {
   "/guides/vibe-hardware": [
     {
+      "href": "/guides/vibe-hardware-lessons",
+      "cluster": "Lessons from real AI-designed hardware builds",
+      "topKw": "ai hardware design lessons",
+      "vol": null
+    },
+    {
       "href": "/discoveries/jlcjak--sonic_camera",
       "cluster": "SonicCam-64 acoustic camera",
       "topKw": "acoustic camera",

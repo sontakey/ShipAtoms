@@ -24,7 +24,7 @@ test("all pillar routes and every mapped cluster are live and unique", async () 
   assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
   assert.equal(new Set(pillars.map(p => p.keyword.trim().toLowerCase())).size, 14);
   const paths = pillars.flatMap(p => p.paths);
-  assert.equal(paths.length, 330);
+  assert.equal(paths.length, 331);
   assert.equal(new Set(paths).size, paths.length);
   const llms = await digest(false).text();
   for (const section of ["blog", "guides"]) {
@@ -96,4 +96,23 @@ test("platform tracker covers each category and links each record to a source", 
     assert.doesNotMatch(JSON.stringify(p), overlap);
     assert.doesNotMatch(JSON.stringify(p), emoji);
   }
+});
+
+test("the hardware lessons checklist cites the build reports in every phase", async () => {
+  const { checklist, reports, guide } = await import("../lib/pillars/content/vibe-hardware-lessons");
+  assert.equal(checklist.length, 7);
+  const checks = checklist.flatMap(group => group.items);
+  assert.deepEqual(checks.map(item => item.number), Array.from({ length: 38 }, (_, i) => i + 1));
+  for (const item of checks) {
+    assert.ok(item.refs.length > 0);
+    for (const ref of item.refs) assert.match(reports[ref].url, /^https:\/\//);
+  }
+  assert.equal(new Set(guide.sources.map(([, url]) => url)).size, 18);
+  assert.equal(guide.rows.length, 8);
+  const path = "/guides/" + guide.slug;
+  assert.ok(clusters["/guides/vibe-hardware"].some(row => row.href === path));
+  const xml = await GET(new Request(base), {
+    params: Promise.resolve({ file: "guides.xml" }),
+  }).then(response => response.text());
+  assert.ok(xml.includes("<loc>" + base + path + "</loc>"));
 });

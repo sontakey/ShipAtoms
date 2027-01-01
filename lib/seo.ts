@@ -71,6 +71,7 @@ const titles: Record<string, string> = {
 };
 
 const descriptions: Record<string, string> = {
+  "/guides/vibe-hardware-lessons": "Use a 38-step PCB preflight checklist drawn from 18 AI-assisted hardware builds. Compare real costs, delivery times and fixes for assembly mistakes.",
   "/software/viewmate": "ViewMate is a desktop Gerber viewer with a free edition for inspecting PCB fabrication drawings. Open a plot set to review files before manufacturing.",
   "/glossary/erc-drc": "Electrical rules checking (ERC) reviews schematic connections. Design rule checking (DRC) tests PCB layout rules such as minimum copper spacing.",
   "/guides/open-source-wearable-hardware": "Learn how to build an open source smartwatch, smart ring, DIY smart glasses or earable, from board and battery fit to enclosure and firmware.",

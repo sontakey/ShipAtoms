@@ -1272,5 +1272,6 @@
   "/tools/pcb-art": ["2026-12-26", "2026-12-26"],
   "/software/iterxai": ["2027-01-01", "2027-01-01"],
   "/software/iterxlab--iterx-cli": ["2027-01-01", "2027-01-01"],
-  "/products/iterx-a1": ["2027-01-01", "2027-01-01"]
+  "/products/iterx-a1": ["2027-01-01", "2027-01-01"],
+  "/guides/vibe-hardware-lessons": ["2027-01-01", "2027-01-01"]
 }
