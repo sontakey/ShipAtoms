@@ -12,7 +12,7 @@ export function selectManual(frame: Element) {
 }
 
 function observe() {
-  const mobile = matchMedia("(max-width: 767px), (any-pointer: coarse)");
+  const mobile = matchMedia("(max-width: 767px), (pointer: coarse)");
   const reduce = matchMedia(
     "(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)",
   );

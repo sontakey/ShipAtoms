@@ -56,7 +56,8 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
   }, [mode]);
 
   function play(preview: boolean, autoplay = false) {
-    const continuing = !preview && player.current && !player.current.paused;
+    const continuing =
+      !preview && automatic.current && player.current && !player.current.paused;
     if (!preview) selectManual(frame.current!);
     automatic.current = autoplay;
     counted.current = false;
