@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { ScultaGuide } from "@/components/ScultaGuide";
 import { thumbnailProps } from "@/lib/thumbnails";
@@ -253,7 +254,7 @@ export function ProductPage({ p }: { p: Product }) {
             <ActionLink primary href={"/build-finder?device=" + p.slug}>
               Find builds
             </ActionLink>
-            <ActionLink href={p.docsUrl}>Documentation</ActionLink>
+            <MerchantLink name={p.name} button href={p.docsUrl}>Documentation</MerchantLink>
           </div>
         </DetailIntro>
         <figure>
@@ -524,7 +525,7 @@ export function RepoPage({ s }: { s: Repo }) {
           </ActionLink>
           <ActionLink href={s.url + "#readme"}>Readme</ActionLink>
           {/^https?:\/\//.test(s.homepage) && (
-            <ActionLink href={s.homepage}>Project site</ActionLink>
+            <MerchantLink name={s.slug} button href={s.homepage}>Project site</MerchantLink>
           )}
         </div>
       </DetailIntro>

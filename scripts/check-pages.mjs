@@ -334,16 +334,33 @@ for (const path of paths) {
       html.includes('property="article:modified_time" content="' + modified + '"'), path + " stale revision");
   }
   for (const [tag] of html.matchAll(/<a\b[^>]*>/gi)) {
-    if (!tag.includes('data-purchase="manufacturer"')) continue;
     const raw = tag.match(/\shref="([^"]*)"/i)?.[1];
-    if (!raw || !/lilygo\.cc/i.test(raw)) continue;
-    const href = decode(raw);
-    if (!URL.canParse(href, "https://shipatoms.com")) continue;
-    const url = new URL(href, "https://shipatoms.com");
-    if (!["lilygo.cc", "www.lilygo.cc"].includes(url.hostname)) continue;
-    if (!["http:", "https:"].includes(url.protocol)) continue;
-    assert.deepEqual(url.searchParams.getAll("bg_ref"), ["aNk7pOaN9b"], path + " LILYGO link: " + href);
-    assert.equal(tag.match(/\srel="([^"]*)"/i)?.[1], "sponsored noopener", path + " LILYGO rel: " + href);
+    if (!raw || !/^https?:\/\//i.test(raw)) continue;
+    const url = new URL(decode(raw));
+    const host = url.hostname.replace(/^www\./,"");
+    const codes = {
+      "amazon.com": {tag:"shvetasonta0d-20"},
+      "lilygo.cc": {bg_ref:"aNk7pOaN9b"},
+      "sparkfun.com": {affiliate_code:"elQKL74XBb"},
+      "seeedstudio.com": {sensecap_affiliate:"laBHQ5v",referring_service:"link"},
+      "omi.me": {ref:"sameersontakey"},
+      "dfrobot.com": {tracking:"OqlcFz"},
+      "awin1.com": {awinmid:"82721",awinaffid:"3208103"},
+      "pcbway.com": {},
+    };
+    if(host==="elecrow.com")assert.fail(path+" missing Awin redirect");
+    if(!Object.hasOwn(codes,host))continue;
+    if(host==="lilygo.cc" && url.pathname.startsWith("/cdn/"))continue;
+    if(host==="seeedstudio.com" && url.pathname.startsWith("/blog/"))continue;
+    if(host==="pcbway.com"){
+      if(!["/","/g/UEB5kp"].includes(url.pathname))continue;
+      assert.equal(url.href,"https://pcbway.com/g/UEB5kp");
+    }
+    if(host==="awin1.com")assert.match(url.searchParams.get("ued"),/^https:\/\/(www\.)?elecrow\.com\//);
+    for(const [key,value] of Object.entries(codes[host]))
+      assert.deepEqual(url.searchParams.getAll(key),[value],path+" "+raw);
+    assert.equal(tag.match(/\srel="([^"]*)"/i)?.[1],"sponsored nofollow noopener",path+" affiliate rel "+raw);
+    assert.match(tag,/data-purchase=/,path+" missing merchant event "+raw);
   }
   if (/^\/(blog|projects|guides)\/[^/]+$/.test(path) || html.includes('class="reading-layout"')) {
     const nav = html.match(/<nav class="reading-nav"[^>]*>([\s\S]*?)<\/nav>/g) || [];

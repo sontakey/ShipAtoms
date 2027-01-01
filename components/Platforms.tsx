@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { ReadingLayout } from "./ReadingKit";
 import photos from "@/data/platform-photos.json";
@@ -210,12 +211,12 @@ function BoardGuide({ item }: { item: Platform }) {
                     ]}
                   />
                 </details>
-                <a href={url}>
+                <MerchantLink name={name} placement="card" href={url}>
                   <span>
                     Official {name} {url.endsWith(".pdf") ? "PDF" : "reference"}
                   </span>
                   <Arrow />
-                </a>
+                </MerchantLink>
               </article>
             );
           })}

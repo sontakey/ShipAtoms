@@ -330,7 +330,7 @@ async function run(width, theme) {
         const before = window.dataLayer.length;
         for (const css of [
           ".journal-copy > .btn",
-          ".journal-download a",
+          ".journal-download [data-blog-event]",
           'article a[href^="https://github.com/"]',
         ]) {
           const target = document.querySelector(css);
@@ -345,7 +345,10 @@ async function run(width, theme) {
       });
       assert.deepEqual(recorded, [
         ["blog_cta_click", path],
+        ["file_download", path],
         [p.id === "first" ? "catalog_download" : "checklist_download", path],
+        ["outbound_click",path],
+        ["repo_click",path],
         ["outbound_repo_click", path],
       ]);
       result.events.push(...recorded);

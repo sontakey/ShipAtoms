@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import { useEffect, useState, useRef } from "react";
 import { ActionButton, ChoiceStrip, HardwareThumb } from "./ShellKit";
 import {
@@ -46,7 +47,7 @@ export function SaveGrid({
           "button[data-save]",
         );
         const path = button?.dataset.save;
-        if (path) update((data) => toggleSaved(data, path));
+        if (path) update((data) => toggleSaved(data, path), "card");
       }}
     >
       {children}
@@ -62,8 +63,17 @@ function load() {
     return empty;
   }
 }
-function update(change: (value: Lists) => Lists) {
-  const next = change(load());
+function update(change: (value: Lists) => Lists, placement = "workbench") {
+  const previous = load();
+  const next = change(previous);
+  for (const path of new Set([...previous.saved, ...next.saved])) {
+    const saved = next.saved.includes(path);
+    if (saved !== previous.saved.includes(path))
+      track(saved ? "save_project" : "unsave_project", {
+        project_slug: path.split("/").pop(),
+        placement,
+      });
+  }
   try {
     localStorage.setItem(key, JSON.stringify(next));
     fallback = undefined;
@@ -97,7 +107,7 @@ export function SaveProject({ path }: { path: string }) {
     <div className="project-save">
       <ActionButton
         aria-pressed={saved}
-        onClick={() => update((data) => toggleSaved(data, path))}
+        onClick={() => update((data) => toggleSaved(data, path), "detail")}
       >
         <Bookmark saved={saved} />
         {saved ? "Saved" : "Save project"}
@@ -179,6 +189,7 @@ export function Workbench({ current }: { current?: string }) {
     const link = location.origin + "/" + shortlist(saved);
     try {
       await navigator.clipboard.writeText(link);
+      track("share_shortlist");
       setManual("");
       say("Shortlist link copied.");
     } catch {

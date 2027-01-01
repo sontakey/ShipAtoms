@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { CodeBlock } from "./ReadingKit";
 import { SectionHeading } from "./LibraryKit";
 
@@ -121,13 +122,13 @@ export function Observatory({ repo }: { repo: string }) {
           <summary>Optional parts and prices</summary>
           <p>
             On December 30, 2026, the{" "}
-            <a href="https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html">
+            <MerchantLink name="Seeed Studio XIAO ESP32C6" price={5.20} href="https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html">
               Seeed board
-            </a>{" "}
+            </MerchantLink>{" "}
             was $5.20 and a{" "}
-            <a href="https://www.sparkfun.com/pcb-antenna-u-fl-2-4ghz.html">
+            <MerchantLink name="SparkFun adhesive antenna" price={1.95} href="https://www.sparkfun.com/pcb-antenna-u-fl-2-4ghz.html">
               SparkFun adhesive antenna
-            </a>{" "}
+            </MerchantLink>{" "}
             was $1.95. That totals $7.15 before shipping and tax from two
             stores, assuming you have the cable and computer. This matches the
             recommended US antenna type. Testing of this exact model is

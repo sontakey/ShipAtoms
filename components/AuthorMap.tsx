@@ -1,4 +1,5 @@
 "use client";
+import { MerchantLink } from "@/components/MerchantLink";
 import { useIndex } from "@/components/useIndex";
 import { ActionLink } from "@/components/ShellKit";
 import { useBrowseState } from "./useBrowseState";
@@ -550,10 +551,10 @@ function MapView({
                   GitHub
                 </a>
                 {active.website && (
-                  <a href={active.website}>
+                  <MerchantLink href={active.website} name={active.handle} placement="card">
                     <Icon kind="website" />
                     Website
-                  </a>
+                  </MerchantLink>
                 )}
               </div>
               <ActionLink primary href={"/authors/" + active.id}>

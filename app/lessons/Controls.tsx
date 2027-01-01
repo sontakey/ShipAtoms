@@ -1,3 +1,4 @@
+import {track} from "@/lib/analytics";
 import { useState } from "react";
 export function Range({
   label,
@@ -40,6 +41,7 @@ export function Save({ name, text }: { name: string; text: string }) {
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(text);
+          if(name.endsWith("ino")) track("copy_code");
             set("Copied");
           } catch {
             set("Clipboard unavailable. Select the text below.");

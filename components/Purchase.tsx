@@ -25,43 +25,51 @@ export function Purchase({
             " As an Amazon Associate I earn from qualifying purchases."}
         </p>
       )}
-      {rows.map(({ p, model, store, sponsored, amazon, asin, variant }) => (
-        <div className="buy-row" key={p.slug}>
-          <strong>{model}</strong>
-          <a
-            href={store}
-            aria-label={flashHub ? model + " official site" : undefined}
-            data-board={p.slug}
-            data-merchant={p.brand}
-            data-purchase="manufacturer"
-            rel={sponsored ? "sponsored noopener" : "noopener"}
-          >
-            {flashHub ? "Official site" : p.brand + " official site"}
-          </a>
-          {amazon && (
+      {rows.map(
+        ({ p, model, store, sponsored, network, amazon, asin, variant }) => (
+          <div className="buy-row" key={p.slug}>
+            <strong>{model}</strong>
             <a
-              href={amazon}
-              aria-label={
-                flashHub
-                  ? (asin ? "View " : "Search for ") + model + " on Amazon"
-                  : undefined
-              }
+              href={store}
+              aria-label={flashHub ? model + " official site" : undefined}
               data-board={p.slug}
-              data-merchant="Amazon"
-              data-purchase={asin ? "amazon_listing" : "amazon_search"}
-              rel="sponsored noopener"
+              data-merchant={p.brand}
+              data-network={network}
+              data-product={model}
+              data-placement="where_to_buy"
+              data-purchase="manufacturer"
+              rel={sponsored ? "sponsored nofollow noopener" : "noopener"}
             >
-              {flashHub
-                ? "Amazon"
-                : asin
-                  ? variant
-                    ? "View on Amazon (" + variant + ")"
-                    : "View on Amazon"
-                  : "Search Amazon for " + model}
+              {flashHub ? "Official site" : p.brand + " official site"}
             </a>
-          )}
-        </div>
-      ))}
+            {amazon && (
+              <a
+                href={amazon}
+                aria-label={
+                  flashHub
+                    ? (asin ? "View " : "Search for ") + model + " on Amazon"
+                    : undefined
+                }
+                data-board={p.slug}
+                data-network="amazon"
+                data-product={model}
+                data-placement="where_to_buy"
+                data-merchant="Amazon"
+                data-purchase={asin ? "amazon_listing" : "amazon_search"}
+                rel="sponsored nofollow noopener"
+              >
+                {flashHub
+                  ? "Amazon"
+                  : asin
+                    ? variant
+                      ? "View on Amazon (" + variant + ")"
+                      : "View on Amazon"
+                    : "Search Amazon for " + model}
+              </a>
+            )}
+          </div>
+        ),
+      )}
     </>
   );
   return (

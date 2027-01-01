@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { ReadingLayout } from "./ReadingKit";
 import { SectionHeading } from "@/components/LibraryKit";
 import { Scene } from "./Scene";
@@ -50,10 +51,10 @@ export function Authors({ slug }: { slug?: string }) {
                   GitHub
                 </a>
                 {a.website && (
-                  <a href={a.website}>
+                  <MerchantLink href={a.website} name={a.slug} placement="card">
                     <Icon kind="website" />
                     {new URL(a.website).hostname}
-                  </a>
+                  </MerchantLink>
                 )}
                 {a.twitter_username && (
                   <a href={"https://x.com/" + a.twitter_username}>

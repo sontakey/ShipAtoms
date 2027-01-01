@@ -49,24 +49,26 @@ const analytics = `
 if (navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl && ["shipatoms.com","www.shipatoms.com"].includes(location.hostname)) {
 window.dataLayer = window.dataLayer || [];
 window.gtag = function(){dataLayer.push(arguments)};
-gtag('js', new Date());
 // Keep attribution on landing pages without forwarding directory searches or planner inputs.
 function analyticsUrl(value) {
-  const url = new URL(value);
+  const url = new URL(value, location.origin);
   if (!/^https?:$/.test(url.protocol)) return "";
   const clean = new URL(url.origin + url.pathname);
+  if (url.origin === location.origin && document.querySelector(".missing-page")) clean.pathname = "/404";
   for (const [key, value] of url.searchParams) {
     if (key === "ref" && ["mcp", "flash-button", "leaderboard"].includes(value))
       clean.searchParams.set(key, value);
     if (/^(utm_[a-z0-9_]+|gclid|dclid|gclsrc|gbraid|wbraid|gad_source|gad_campaignid|srsltid|msclkid|fbclid|ttclid|twclid|li_fat_id|_gl)$/i.test(key))
-      clean.searchParams.append(key, value);
+      if (!value.includes("@") && !/\\d{3}[-. ]?\\d{3}[-. ]?\\d{4}/.test(value)) clean.searchParams.append(key, value);
   }
   return clean.href;
 }
-gtag('config', 'G-TY7HHWE8EP', {
+window.setAnalyticsLocation = function(){gtag('set', {
+  cookie_domain: "auto", cookie_flags: "SameSite=Lax;Secure",
+  send_page_view: false,
   page_location: analyticsUrl(location.href),
   page_referrer: document.referrer ? analyticsUrl(document.referrer) : ''
-});
+});};
 // Enhanced measurement reads the raw document URL, so clean each GA4 hit on its way out.
 // The tag stays in this document, which keeps scroll, click and engagement tracking.
 (function () {
@@ -76,7 +78,7 @@ gtag('config', 'G-TY7HHWE8EP', {
       if (at < 0) return pair;
       const key = decodeURIComponent(pair.slice(0, at));
       if (key === 'ep.search_term') return 'ep.search_term=redacted';
-      if (key !== 'dl' && key !== 'dr' && key !== 'ep.form_destination') return pair;
+      if (key !== 'dl' && key !== 'dr' && key !== 'ep.link_url' && key !== 'ep.form_destination') return pair;
       const value = decodeURIComponent(pair.slice(at + 1).replace(/\\+/g, ' '));
       return value ? key + '=' + encodeURIComponent(analyticsUrl(value)) : pair;
     }).join('&');
@@ -116,7 +118,7 @@ gtag('config', 'G-TY7HHWE8EP', {
   }
 })();
 (function () {
-  let started = false;
+  let started = false, ready = false, idle = false;
   function load(src, key) {
     const tag = document.createElement('script');
     tag.async = true;
@@ -130,12 +132,14 @@ gtag('config', 'G-TY7HHWE8EP', {
     document.head.appendChild(tag);
   }
   function start() {
-    if (started) return;
+    idle = true;
+    if (started || !ready) return;
     started = true;
     removeEventListener('pagehide', start);
     load('https://www.googletagmanager.com/gtag/js?id=G-TY7HHWE8EP');
-    load('https://analytics.ahrefs.com/analytics.js', 'cO8vWL/pKU+nSSDuT4ozqw');
+    if (document.cookie.includes('sa_vid=')) load('https://analytics.ahrefs.com/analytics.js', 'cO8vWL/pKU+nSSDuT4ozqw');
   }
+  window.startAnalytics = function(){ready=true; if(idle) start()};
   addEventListener('pagehide', start, {once: true});
   addEventListener('load', function () {
     if (window.requestIdleCallback) requestIdleCallback(start, {timeout: 1000});

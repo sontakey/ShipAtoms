@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { SaveProject, Workbench } from "./Workbench";
 import { pageDates } from "@/lib/pageDates";
 import { pillars } from "@/lib/pillars";
@@ -6,7 +7,7 @@ import Engineering, { OhmCalculator } from "./Engineering";
 import LengthConverter from "./LengthConverter";
 import { CodeBlock } from "./CodeBlock";
 import { InlineNotes } from "./Subscribe";
-import { lilygoLink } from "@/lib/lilygo";
+import { merchant } from "@/lib/merchant";
 import { browserProjects, appPath } from "@/lib/flash";
 import { ShareKit } from "@/components/ShareKit";
 import { DemoStrip } from "@/components/DemoStrip";
@@ -342,7 +343,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
                 (c) => c.img === "/snapshots/" + x + ".webp",
               );
               return (
-                <a
+                <MerchantLink name={x} placement="comparison_table"
                   key={x}
                   href={
                     r.slug.startsWith("esp32-")
@@ -374,7 +375,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
                     {item?.logo && <Logo className="logo" name={item.logo} />}
                     {r.headers[i + 1]} <Arrow />
                   </span>
-                </a>
+                </MerchantLink>
               );
             })}
           </div>
@@ -457,7 +458,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
               return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
             })}{r.noteSources?.[i]?.map(n => {
               const [label, href] = r.sources[n];
-              return <span key={href}> <a href={href}>{label}</a></span>;
+              return <span key={href}> <MerchantLink name={label} href={href}>{label}</MerchantLink></span>;
             })}</p>
             {afterNote?.(name)}
             {r.noteTables?.[name] && <Table {...r.noteTables[name]} stackOnMobile />}
@@ -481,9 +482,9 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
           <SectionHeading>References</SectionHeading>
           {sourceDate && <small>Checked {sourceDate}</small>}
           {r.sources.map(([n, h]) => (
-            <a href={h} key={h}>
+            <MerchantLink name={n} href={h} key={h}>
               {n} <Arrow />
-            </a>
+            </MerchantLink>
           ))}
         </section>
         {tool && (
@@ -1042,15 +1043,15 @@ export function Project({ slug }: { slug: string }) {
           ) && (
             <details className="buy-panel" key={url}>
               <summary>{labels[k]}</summary>
-              {lilygoLink(url) && (
+              {merchant(url) && (
                 <p className="buy-note">
                   ShipAtoms may earn a commission from purchases through these links.
                 </p>
               )}
               <a
-                href={lilygoLink(url) ?? url}
-                rel={lilygoLink(url) ? "sponsored noopener" : "noopener"}
-                data-board={slug}
+                href={merchant(url)?.href ?? url}
+                rel={merchant(url) ? "sponsored nofollow noopener" : "noopener"}
+                data-board={slug} data-network={merchant(url)?.network ?? "direct"} data-placement="detail_cta" data-product={p.name}
                 data-purchase="manufacturer"
                 data-merchant={new URL(url).hostname}
               >

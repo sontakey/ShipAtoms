@@ -1,4 +1,5 @@
 "use client";
+import {track} from "@/lib/analytics";
 import { Download } from "@/components/Download";
 import { useEffect, useRef, useState } from "react";
 import "./hub.css";
@@ -35,6 +36,7 @@ export function Copy({
           }
           if (!text) throw Error();
           await navigator.clipboard.writeText(text);
+          if(url || !/^https?:\/\//.test(text)) track("copy_code");
           set("Copied");
           onCopied?.();
         } catch {

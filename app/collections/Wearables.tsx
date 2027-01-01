@@ -1,4 +1,5 @@
 "use client";
+import { MerchantLink } from "@/components/MerchantLink";
 import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { SectionNav, SearchField } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
@@ -289,7 +290,7 @@ export default function Wearables() {
                   {w.name === "OpenRing 1.0" && (
                     <a href="https://github.com/OpenEarable/app">App</a>
                   )}
-                  {w.extra && <a href={w.extra}>{studyFiles[w.name] ? "Paper" : "More evidence"}</a>}
+                  {w.extra && <MerchantLink name={w.name} href={w.extra}>{studyFiles[w.name] ? "Paper" : "More evidence"}</MerchantLink>}
                   {Object.entries(studyFiles[w.name] ?? {}).map(([label, href]) => (
                     <a key={label} href={href}>{label}</a>
                   ))}

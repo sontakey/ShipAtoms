@@ -12,7 +12,9 @@ test("approved stores keep Amazon secondary, Waveshare remains exclusive", () =>
     assert.equal(
       row.sponsored,
       ["Seeed Studio", "SparkFun"].includes(p.brand) ||
-        !!lilygoLink((stores as Record<string, string>)[p.slug] ?? p.officialUrl),
+        !!lilygoLink(
+          (stores as Record<string, string>)[p.slug] ?? p.officialUrl,
+        ),
       p.slug,
     );
     assert.equal(!!row.amazon, p.brand !== "Waveshare", p.slug);
@@ -136,9 +138,14 @@ test("LILYGO tags store pages and preserves existing URL state", () => {
 test("featured placements match exact paths and a half-open date range", () => {
   const path = "/platforms/m5stack";
   const item = {
-    id: "demo", kind: "tool" as const, name: "Demo", description: "Example",
-    href: "https://example.com", placements: [path],
-    starts: "2026-01-01", ends: "2026-02-01",
+    id: "demo",
+    kind: "tool" as const,
+    name: "Demo",
+    description: "Example",
+    href: "https://example.com",
+    placements: [path],
+    starts: "2026-01-01",
+    ends: "2026-02-01",
   };
   const start = Date.parse(item.starts);
   assert.equal(featuredFor(path), undefined);
@@ -146,4 +153,44 @@ test("featured placements match exact paths and a half-open date range", () => {
   assert.equal(featuredFor("/platforms", start, [item]), undefined);
   assert.equal(featuredFor(path, start - 1, [item]), undefined);
   assert.equal(featuredFor(path, Date.parse(item.ends), [item]), undefined);
+});
+
+import { merchant, sponsoredRel } from "../lib/merchant";
+test("merchant attribution and disclosure rel survive rendering inputs", () => {
+  for (const [href, key, value] of [
+    [
+      "https://www.elecrow.com/kit?a=1&b=2",
+      "ued",
+      "https://www.elecrow.com/kit?a=1&b=2",
+    ],
+    ["https://omi.me", "ref", "sameersontakey"],
+    ["https://www.dfrobot.com/product-2513.html", "tracking", "OqlcFz"],
+    ["https://www.amazon.com/dp/B0DCKH85WR", "tag", "shvetasonta0d-20"],
+    [
+      "https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html",
+      "sensecap_affiliate",
+      "laBHQ5v",
+    ],
+    ["https://www.sparkfun.com/products/17745", "affiliate_code", "elQKL74XBb"],
+    ["https://lilygo.cc/products/t-glass", "bg_ref", "aNk7pOaN9b"],
+  ]) {
+    const link = merchant(href)!;
+    assert.equal(link.rel, "sponsored nofollow noopener");
+    assert.equal(new URL(link.href).searchParams.get(key), value);
+    if (key === "ued")
+      assert.match(
+        link.href,
+        /^https:\/\/www.awin1.com\/cread.php\?awinmid=82721&awinaffid=3208103&ued=/,
+      );
+  }
+  assert.deepEqual(merchant("https://www.pcbway.com/"), {
+    network: "pcbway",
+    href: "https://pcbway.com/g/UEB5kp",
+    rel: sponsoredRel,
+  });
+  assert.equal(
+    merchant("https://www.pcbway.com/project/shareproject/board"),
+    null,
+  );
+  assert.equal(merchant("https://dfrobot.com.example.org/"), null);
 });

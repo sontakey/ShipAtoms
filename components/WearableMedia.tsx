@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import media from "@/data/wearable-media.json";
 import styles from "./WearableMedia.module.css";
 
@@ -52,7 +53,7 @@ export function WearableMedia({
         />
       </div>
       <figcaption>
-        {source && <a href={source}>{imageType}</a>} {source && " · "}
+        {source && <MerchantLink name={name} href={source}>{imageType}</MerchantLink>} {source && " · "}
         {credit}
       </figcaption>
     </figure>

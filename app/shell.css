@@ -222,3 +222,31 @@ main img.resource-photo {
   from { opacity: .72; }
   to { opacity: 1; }
 }
+
+.cookie-choice {
+  position: fixed;
+  inset: auto 12px 12px auto;
+  margin: 0;
+  width: min(380px, calc(100vw - 24px));
+  max-height: 85dvh;
+  z-index: 1000;
+  padding: 18px;
+  border: 1px solid #a3b9ae;
+  border-radius: 16px;
+  color: #17392f;
+  background: #f8faf8;
+  box-shadow: 0 8px 36px #183a3026;
+  font: 16px/1.45 Switzer, sans-serif;
+  text-align: left;
+}
+.cookie-choice p { margin: 8px 0 14px; }
+.cookie-choice a { color: inherit; text-decoration: underline; }
+.cookie-choice button {
+  font: 500 14px "IBM Plex Mono", monospace;
+  padding: 12px 18px;
+  min-height: 44px;
+  border-radius: 10px;
+  color: #17392f;
+  background: #acedd2;
+}
+.cookie-choice button + button { margin-left: 8px; background: #ffdbc6; }

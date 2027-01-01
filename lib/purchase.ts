@@ -1,53 +1,12 @@
 import type { Product } from "./bench";
 import stores from "@/data/stores.json";
-import { lilygoUrl } from "./lilygo";
+import { merchant } from "./merchant";
 
-export type PurchaseBoard = Pick<Product, "slug" | "brand" | "name" | "officialUrl">;
+export type PurchaseBoard = Pick<
+  Product,
+  "slug" | "brand" | "name" | "officialUrl"
+>;
 
-type Program = {
-  manufacturerOnly?: boolean;
-  // After approval replace null with a function returning the approved direct
-  // store URL for eligible SKUs and null for others. Keep the store origin.
-  affiliate: null | ((product: PurchaseBoard, store: URL) => URL | null);
-};
-const programs: Record<string, Program> = {
-  Waveshare: { manufacturerOnly: true, affiliate: null },
-  "Seeed Studio": {
-    affiliate(_, store) {
-      if (
-        store.origin !== "https://www.seeedstudio.com" ||
-        !(
-          /^\/[^/]+-p-\d+\.html$/.test(store.pathname) ||
-          store.pathname === "/respeaker-clip-wearable-ai-recorder.html"
-        )
-      )
-        return null;
-      store.searchParams.set("sensecap_affiliate", "laBHQ5v");
-      store.searchParams.set("referring_service", "link");
-      return store;
-    },
-  },
-  M5Stack: { affiliate: null },
-  Pimoroni: { affiliate: null },
-  SparkFun: {
-    affiliate(_, store) {
-      // Only the verified SparkFun Original SKUs qualify.
-      if (
-        store.origin !== "https://www.sparkfun.com" ||
-        ![
-          "/products/17745",
-          "/products/24870",
-          "/sparkfun-thing-plus-rp2040.html",
-          "/sparkfun-pro-micro-rp2350.html",
-        ].includes(store.pathname)
-      )
-        return null;
-      store.searchParams.set("affiliate_code", "elQKL74XBb");
-      return store;
-    },
-  },
-  LILYGO: { affiliate: (_, store) => lilygoUrl(store) },
-};
 const tag = "shvetasonta0d-20";
 const exact: Record<string, string> = {
   "raspberry-pi-pico-2": "B0DCKH85WR",
@@ -77,24 +36,27 @@ const exact: Record<string, string> = {
 };
 const storeUrls: Record<string, string> = stores;
 
-export function purchase(p: PurchaseBoard, context: "default" | "flash" = "default") {
-  const program = programs[p.brand];
+export function purchase(
+  p: PurchaseBoard,
+  context: "default" | "flash" = "default",
+) {
   const official = storeUrls[p.slug] ?? p.officialUrl;
-  const storeUrl = new URL(official);
-  const direct = program?.affiliate?.(p, storeUrl) ?? lilygoUrl(storeUrl);
+  const direct = merchant(official);
   const model = p.name.startsWith(p.brand + " ")
     ? p.name
     : p.brand + " " + p.name;
   const asin = exact[p.slug];
-  const amazon = program?.manufacturerOnly && context !== "flash"
-    ? null
-    : asin
-      ? "https://www.amazon.com/dp/" + asin + "?tag=" + tag
-      : "https://www.amazon.com/s?" + new URLSearchParams({ k: model, tag });
+  const amazon =
+    p.brand === "Waveshare" && context !== "flash"
+      ? null
+      : asin
+        ? "https://www.amazon.com/dp/" + asin + "?tag=" + tag
+        : "https://www.amazon.com/s?" + new URLSearchParams({ k: model, tag });
   return {
     model,
     store: direct?.href ?? official,
     sponsored: !!direct,
+    network: direct?.network ?? "direct",
     amazon,
     asin,
     variant: p.slug === "pjrc-teensy-4-1" ? "without Ethernet chip" : null,

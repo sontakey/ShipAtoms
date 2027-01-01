@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import {
@@ -80,7 +81,7 @@ export default function AiHardware({
                     <a href={device.github}>Official site (GitHub)</a>
                   ) : (
                     <>
-                      <a href={device.official}>Official site</a>
+                      <MerchantLink href={device.official} name={device.title} placement="card">Official site</MerchantLink>
                       <a href={device.github}>GitHub</a>
                     </>
                   )}

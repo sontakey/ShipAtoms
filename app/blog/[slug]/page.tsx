@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { Download } from "@/components/Download";
 import { pageDates } from "@/lib/pageDates";
 import { pillars } from "@/lib/pillars";
@@ -125,7 +126,7 @@ function References({ p }: { p: Post }) {
           <div key={item.id} id={"entity-" + item.id}>
             <dt>
               <span>{item.category}</span>
-              <a href={item.officialUrl}>{item.name}</a>
+              <MerchantLink href={item.officialUrl} name={item.name} placement="inline">{item.name}</MerchantLink>
             </dt>
             <dd>
               {item.role}

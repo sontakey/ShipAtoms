@@ -7,7 +7,7 @@ export function FeaturedSlot({ path }: { path: string }) {
   return (
     <aside className={styles.slot}>
       <span>Featured</span>
-      <a href={item.href} rel="sponsored noopener" data-featured={item.id}>
+      <a href={item.href} rel="sponsored nofollow noopener" data-featured={item.id}>
         {item.name}
       </a>
       <div>{item.description}</div>

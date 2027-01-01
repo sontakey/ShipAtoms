@@ -18,7 +18,7 @@ export default function Privacy() {
       >
         Privacy policy
       </PageHero>
-      <p className={styles.updated}>Last updated December 29, 2026</p>
+      <p className={styles.updated}>Last updated December 31, 2026</p>
       <SectionNav label="Privacy policy">
         <a href="#analytics">Analytics</a>
         <a href="#hosting">Hosting</a>
@@ -30,6 +30,9 @@ export default function Privacy() {
         <a href="#contact">Contact</a>
       </SectionNav>
 
+      <SectionHeading id="cookies">Cookies</SectionHeading>
+      <p>Google uses _ga and _ga_TY7HHWE8EP for visits and sessions for up to two years. For 13 months sa_vid holds a random visitor ID, sa_ft and sa_lt remember the first and latest campaign, landing path, referring site and date, and sa_consent remembers your choice. sa_region remembers for one day whether we need to ask.</p>
+      <p>In the EU, EEA, UK and Switzerland, we ask first. Decline in the banner or open Cookie settings in the footer anytime. Google can still receive cookieless measurements. Turn on Do Not Track or Global Privacy Control to stop both analytics services. Staff can mark visits as internal for 13 months with ?internal=1 and clear sa_internal with ?internal=0. This label lets us filter reports and does not stop collection.</p>
       <SectionHeading id="analytics">Analytics</SectionHeading>
       <p>
         ShipAtoms uses Google Analytics 4 (measurement ID G-TY7HHWE8EP) and
@@ -134,7 +137,7 @@ export default function Privacy() {
       <SectionHeading id="affiliates">Affiliate and store links</SectionHeading>
       <p>
         Some links to buy hardware are affiliate links to Amazon (Amazon
-        Associates), Seeed Studio, SparkFun and LILYGO. If you buy through one of
+        Associates), Seeed Studio, SparkFun, LILYGO, Elecrow via Awin, Omi, PCBWay and DFRobot. If you buy through one of
         them, ShipAtoms may earn a commission at no extra cost to you. When
         you follow a link, the store receives the visit and may set its own
         cookies under its own privacy policy. ShipAtoms does not receive your

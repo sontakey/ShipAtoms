@@ -88,7 +88,7 @@ try {
           ),
         );
         const a = links.first();
-        assert.equal(await a.getAttribute("rel"), "sponsored noopener");
+        assert.equal(await a.getAttribute("rel"), "sponsored nofollow noopener");
       }
       // Exercise delegated events on inert copies. Never navigate to a referral.
       const expected = await panel
@@ -111,7 +111,7 @@ try {
             }
             copy.remove();
             const row = {
-              page_path: location.pathname,
+              page_path: location.pathname, page_type:location.pathname.split("/")[1],
               product: node.dataset.board,
               destination: node.dataset.purchase,
               merchant: node.dataset.merchant,
@@ -153,7 +153,7 @@ try {
     const views = await page.evaluate(() =>
       window.events.filter((e) => e[1] === "advertise_view").map((e) => e[2]),
     );
-    assert.deepEqual(views, privacy ? [] : [{ page_path: "/advertise" }]);
+    assert.deepEqual(views, privacy ? [] : [{ page_path: "/advertise", page_type:"advertise" }]);
     await page.locator("[data-inquiry]").evaluate((a) => {
       a.removeAttribute("href");
       for (const [type, button] of [
@@ -170,7 +170,7 @@ try {
     );
     assert.deepEqual(
       inquiries,
-      privacy ? [] : [{ page_path: "/advertise" }, { page_path: "/advertise" }],
+      privacy ? [] : [{ page_path: "/advertise", page_type:"advertise" }, { page_path: "/advertise", page_type:"advertise" }],
     );
     await context.close();
     console.log(width, dark, privacy || "tracking allowed", "passed");

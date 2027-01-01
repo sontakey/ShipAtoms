@@ -1,3 +1,4 @@
+import { Consent } from "./Consent";
 import { pillars } from "@/lib/pillars";
 import Kinetic from "./Kinetic";
 import { FooterGroup } from "./FooterGroup";
@@ -206,6 +207,7 @@ export default function Footer() {
       <div className={styles.meta}>
         <span>© ShipAtoms</span>
         <a href="/privacy">Privacy</a>
+        <Consent />
         <a href="/sitemap-html">Site map</a>
         <a href="/sitemap.xml">Sitemap XML</a>
         <a href="/llms.txt">llms.txt</a>

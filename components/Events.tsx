@@ -1,12 +1,9 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-export function privacyOptOut() {
-  return (
-    navigator.doNotTrack === "1" ||
-    (navigator as Navigator & { globalPrivacyControl?: boolean })
-      .globalPrivacyControl === true
-  );
-}
+import { useReportWebVitals } from "next/web-vitals";
+import { events, track, privacyOptOut, type EventName } from "@/lib/analytics";
+export { privacyOptOut };
 export function recordEvent(
   name: string,
   fields: Record<string, string | number> = {},
@@ -15,96 +12,140 @@ export function recordEvent(
     new CustomEvent("shipatoms", { detail: { name, fields } }),
   );
 }
+function report({
+  name,
+  value,
+  rating,
+  id,
+}: Parameters<typeof useReportWebVitals>[0] extends (metric: infer M) => void
+  ? M
+  : never) {
+  if (name === "LCP" || name === "CLS" || name === "INP")
+    track(name, { value, metric_rating: rating, metric_id: id });
+}
+function click(e: MouseEvent) {
+  if (
+    e.button !== (e.type === "auxclick" ? 1 : 0) ||
+    !(e.target instanceof Element)
+  )
+    return;
+  const node = e.target;
+  if (node.closest(".workbench button")) track("tool_used");
+  if (
+    node.closest(
+      "#convert button,.calculator button,.allowance button,.trace-width button",
+    )
+  )
+    calculator();
+  const a = node.closest("a");
+  if (!a) return;
+  const data = a.dataset;
+  const link_url = /^https?:$/.test(a.protocol) ? a.origin + a.pathname : "";
+  if (
+    a.hasAttribute("download") ||
+    /\.(pdf|zip|csv|stl|step|ino|json|md)$/i.test(a.pathname)
+  ) {
+    const file = link_url ? a.pathname.split("/").pop() : "download";
+    track("file_download", { file_name: file, link_url });
+    if (/^\/data\/(research|catalog)\.(csv|json)$/.test(a.pathname))
+      track("catalog_download", { file });
+  }
+  if (data.featured) track("featured_click", { featured_id: data.featured });
+  if (data.inquiry === "sponsorship") track("sponsorship_inquiry_click");
+  if (data.purchase && data.board) {
+    const merchant = data.merchant || a.hostname;
+    track("affiliate_click", {
+      network: data.network || "direct",
+      merchant,
+      product_id: data.board,
+      product_name: data.product || data.board,
+      placement: data.placement || "inline",
+      link_url,
+      outbound: true,
+      ...(data.price ? { price: Number(data.price) } : {}),
+    });
+    track("purchase_click", {
+      product: data.board,
+      destination: data.purchase,
+      merchant,
+      affiliate: Number(a.relList.contains("sponsored")),
+    });
+    return;
+  }
+  if (data.blogEvent === "blog_cta_click")
+    track("blog_cta_click", { link_url: a.pathname });
+  if (
+    a.origin === location.origin &&
+    a.closest(".save-preview") &&
+    a.pathname.startsWith("/projects/")
+  )
+    track("select_item", { items: [{ item_id: a.pathname.split("/")[2] }] });
+  if (!link_url || a.origin === location.origin) return;
+  track("outbound_click", { link_url, outbound: true });
+  if (a.origin === "https://github.com") {
+    const repo = /^\/([\w-]+)\/([\w.-]+)(?:\/|$)/.exec(a.pathname);
+    if (repo) {
+      const repository = repo[1] + "/" + repo[2];
+      const fields = {
+        repository,
+        link_url: a.origin + "/" + repository,
+        outbound: true,
+      };
+      track("repo_click", fields);
+      track("outbound_repo_click", fields);
+    }
+  }
+}
+function calculator() {
+  track("calculator_use", { calculator: location.pathname.split("/").pop() });
+}
+function change(e: Event) {
+  if (!(e.target instanceof Element)) return;
+  if (e.target.closest(".workbench,.trace-width,.allowance"))
+    track("tool_used");
+  if (e.target.closest("#convert,.calculator,.trace-width,.allowance"))
+    calculator();
+}
+function video(e: Event) {
+  const v = e.target;
+  if (!(v instanceof HTMLVideoElement) || v.loop) return;
+  const video_id = v.closest<HTMLElement>("[data-x-demo]")?.dataset.xDemo;
+  if (video_id)
+    track(e.type === "play" ? "video_play" : "video_complete", { video_id });
+}
+function handle(e: Event) {
+  const d = (e as CustomEvent).detail;
+  const name = typeof d === "string" ? d : d?.name;
+  if (typeof name === "string" && Object.hasOwn(events, name))
+    track(name as EventName, d.fields);
+}
 export function Events() {
+  const path = usePathname();
+  useReportWebVitals(report);
   useEffect(() => {
-    const track = (
-      name: string,
-      fields: Record<string, string | number> = {},
-    ) => {
-      if (privacyOptOut()) return;
-      try {
-        (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
-          "event",
-          name,
-          {
-            page_path: location.pathname,
-            ...fields,
-          },
-        );
-      } catch {
-        /* A blocked analytics provider must not interrupt site actions. */
-      }
-    };
-    const handle = (e: Event) => {
-      const detail = (e as CustomEvent).detail;
-      if (typeof detail === "string") track(detail);
-      else if (detail?.name) track(detail.name, detail.fields);
-    };
+    if (privacyOptOut()) return;
     if (
-      !privacyOptOut() &&
       location.pathname.startsWith("/projects/") &&
       new URLSearchParams(location.search).get("ref") === "badge"
     )
       track("badge_referral");
-    // Native change fires when an edit is committed, including range releases.
-    function change(e: Event) {
-      if (
-        e.target instanceof Element &&
-        e.target.closest(".workbench, .trace-width, .allowance")
-      )
-        track("tool_used");
+    const thresholds = [25, 50, 75, 90];
+    function scroll() {
+      const depth =
+        (100 * (scrollY + innerHeight)) / document.documentElement.scrollHeight;
+      while (thresholds.length && depth >= thresholds[0])
+        track("scroll_depth", { percent_scrolled: thresholds.shift() });
     }
-    function click(e: MouseEvent) {
-      if (e.button !== (e.type === "auxclick" ? 1 : 0)) return;
-      const anchor = (e.target as Element)?.closest?.("a");
-      if (
-        e.type === "click" &&
-        anchor?.hasAttribute("download") &&
-        /^\/data\/(research|catalog)\.(csv|json)$/.test(anchor.pathname) &&
-        !privacyOptOut()
-      )
-        track("catalog_download", { file: anchor.pathname.split("/").pop()! });
-      if (anchor?.dataset.featured) {
-        track("featured_click", { featured_id: anchor.dataset.featured });
-        return;
-      }
-      if (anchor?.dataset.inquiry === "sponsorship") {
-        track("sponsorship_inquiry_click");
-        return;
-      }
-      if (anchor?.dataset.purchase && anchor.dataset.board) {
-        track("purchase_click", {
-          product: anchor.dataset.board,
-          destination: anchor.dataset.purchase,
-          merchant: anchor.dataset.merchant || anchor.hostname,
-          affiliate: Number(anchor.relList.contains("sponsored")),
-        });
-        return;
-      }
-      if (e.type === "auxclick") return;
-      const event = anchor?.dataset.blogEvent;
-      if (anchor && event) track(event, { link_url: anchor.pathname });
-      if (anchor?.origin === "https://github.com") {
-        const repo = /^\/([\w-]+)\/([\w.-]+)(?:\/|$)/.exec(anchor.pathname);
-        if (repo)
-          track("outbound_repo_click", {
-            repository: repo[1] + "/" + repo[2],
-            link_url: anchor.origin + "/" + repo[1] + "/" + repo[2],
-          });
-      }
-      if ((e.target as Element)?.closest?.(".workbench button"))
-        track("tool_used");
-    }
-    document.addEventListener("change", change);
-    document.addEventListener("click", click);
-    document.addEventListener("auxclick", click);
-    window.addEventListener("shipatoms", handle);
-    return () => {
-      document.removeEventListener("change", change);
-      document.removeEventListener("click", click);
-      document.removeEventListener("auxclick", click);
-      window.removeEventListener("shipatoms", handle);
-    };
-  }, []);
+    const controller = new AbortController();
+    const { signal } = controller;
+    window.addEventListener("scroll", scroll, { signal, passive: true });
+    document.addEventListener("change", change, { signal });
+    document.addEventListener("click", click, { signal });
+    document.addEventListener("auxclick", click, { signal });
+    for (const event of ["play", "ended"])
+      document.addEventListener(event, video, { capture: true, signal });
+    window.addEventListener("shipatoms", handle, { signal });
+    return () => controller.abort();
+  }, [path]);
   return null;
 }

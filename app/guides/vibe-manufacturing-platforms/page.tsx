@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { Photo } from "@/components/Photo";
 import { Article } from "@/components/Content";
 import styles from "@/components/Pillar.module.css";
@@ -30,7 +31,7 @@ function platformList(heading: string) {
         </figure>
       )}
       <small>
-        <a href={p.repo_url || p.website || undefined}>{p.latest_release}</a>
+        <MerchantLink href={p.repo_url || p.website || undefined} name={p.name} placement="comparison_table">{p.latest_release}</MerchantLink>
         {" · "}{p.release_date || "Release date unavailable"}
         {" · "}{p.stars == null ? "Stars unavailable" : p.stars.toLocaleString("en-US") + " stars"}
       </small>

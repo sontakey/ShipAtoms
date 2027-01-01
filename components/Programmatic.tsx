@@ -1,3 +1,4 @@
+import { MerchantLink } from "@/components/MerchantLink";
 import { CardPreview, ReadingLayout } from "./ReadingKit";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { index } from "@/lib";
@@ -77,7 +78,7 @@ function matrix(headers: string[], rows: string[][], id: string) {
       renderCell={(v) => {
         const [href, label] = v.split("|");
         return label && /^(https:\/\/|\/)/.test(href) ? (
-          <a href={href}>{label}</a>
+          <MerchantLink href={href} name={label} placement="comparison_table">{label}</MerchantLink>
         ) : (
           v
         );
@@ -342,7 +343,7 @@ export function ProgramPage({ path }: { path: string }) {
             <Panel id="board" title={b.brand + " / " + b.chip}>
               <p>
                 {b.spec?.summary || b.note}{" "}
-                <a href={b.officialUrl}>Official board reference</a>
+                <MerchantLink href={b.officialUrl} name={b.name} placement="inline">Official board reference</MerchantLink>
               </p>
               {b.spec && (
                 <p>
@@ -428,7 +429,7 @@ export function ProgramPage({ path }: { path: string }) {
             <p>
               {example?.spec && (
                 <>
-                  The <a href={example.spec.docsUrl}>{example.name}</a> uses{" "}
+                  The <MerchantLink name={example.name} placement="comparison_table" href={example.spec.docsUrl}>{example.name}</MerchantLink> uses{" "}
                   {c.chip} with {example.spec.cpu} and {example.spec.flash}{" "}
                   flash.{" "}
                 </>

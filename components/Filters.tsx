@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import { ActionButton } from "@/components/ShellKit";
 import {
   Children,
@@ -56,7 +57,13 @@ export function FilterSelect({
       className={className}
       aria-label={label}
       value={value}
-      onChange={(e) => onSelect(e.target.value)}
+      onChange={(e) => {
+        const value = e.target.value;
+        if (e.target.closest(".browse-sort") || /sort|order/i.test(label))
+          track("sort_change", { sort_by: value });
+        else track("filter_apply", { filter_name: label, filter_value: value });
+        onSelect(value);
+      }}
     >
       {placeholder && <option value="">{placeholder}</option>}
       {entries(options).map(([v, name]) => (
@@ -204,7 +211,11 @@ function FacetGroup({
             key={v}
             type="button"
             aria-pressed={value === v}
-            onClick={() => onSelect(value === v ? initial : v)}
+            onClick={() => {
+              const next = value === v ? initial : v;
+              track("filter_apply", { filter_name: label, filter_value: next });
+              onSelect(next);
+            }}
           >
             <span>
               <svg
@@ -275,6 +286,19 @@ export function FilterBar({
   const [open, setOpen] = useState(false),
     [version, restart] = useState(0);
   const drag = useRef(0);
+  const previous = useRef(term);
+  useEffect(() => {
+    if (!term?.trim()) {
+      previous.current = term;
+      return;
+    }
+    if (term === previous.current) return;
+    const timer = setTimeout(() => {
+      previous.current = term;
+      track("search", { search_term: "redacted", results_count: count });
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [term, count]);
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement,
@@ -500,7 +524,10 @@ export function FilterChips({
           type="button"
           key={key}
           aria-pressed={key === value}
-          onClick={() => onSelect(key)}
+          onClick={() => {
+            track("filter_apply", { filter_name: label, filter_value: key });
+            onSelect(key);
+          }}
         >
           {name}
         </button>
