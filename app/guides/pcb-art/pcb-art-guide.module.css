@@ -154,6 +154,7 @@
 }
 
 .galleryCard {
+  overflow-wrap: anywhere;
   background: #ffffff;
   border: 1px solid #dce6df;
   border-radius: 12px;
@@ -295,4 +296,25 @@
   margin: 0;
   font-size: 0.88rem;
   color: #42594d;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: var(--gutter);
+  margin-block: 2rem;
+}
+.example > div:first-child {
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+.example > div:first-child a {
+  text-decoration: underline;
+}
+.clips {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 23rem);
+  justify-self: center;
 }

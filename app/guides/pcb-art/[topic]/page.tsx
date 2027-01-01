@@ -1,3 +1,4 @@
+import { ForbiddenCity } from "../ForbiddenCity";
 import { notFound } from "next/navigation";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { PillarBacklink } from "@/components/PillarBacklink";
@@ -101,6 +102,8 @@ export default async function Page({ params }: Props) {
           </a>
         </div>
       </div>
+
+      {spec.slug === "wall-art" && <ForbiddenCity />}
 
       {spec.sections.map((sec) => (
         <section key={sec.heading} className={styles.proseSection}>

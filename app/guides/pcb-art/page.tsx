@@ -1,3 +1,4 @@
+import { ForbiddenCity } from "./ForbiddenCity";
 import { Article } from "@/components/Content";
 import { pageInfo } from "@/lib";
 import { guide } from "@/lib/pillars/content/pcb-art";
@@ -49,6 +50,7 @@ function afterNote(heading: string) {
           </svg>
           <figcaption>Standard two-layer FR-4 gives you five distinct optical finishes without custom inks or extra fabrication steps.</figcaption>
         </figure>
+        <ForbiddenCity />
       </>
     );
   }
