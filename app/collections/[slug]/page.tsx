@@ -275,6 +275,11 @@ export default async function Collection({ params }: Props) {
                   {h.guide}
                 </LearningCTA>
               </div>
+              {(slug === "ai-hardware" || slug === "esp32-s3") && (
+                <p>
+                  Featured build: the <a href="/guides/esp32-iphone-agent">ESP32 iPhone Agent guide</a> shows how a XIAO ESP32S3 lets an AI control a stock iPhone.
+                </p>
+              )}
               {slug === "microduck" && (
                 <a href="/microduck">Play with Microduck in 3D</a>
               )}

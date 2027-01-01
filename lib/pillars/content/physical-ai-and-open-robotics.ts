@@ -155,8 +155,10 @@ export const guide: Resource = {
     [
       "A glossary for your first run log",
       "An observation is the information available at a particular moment. An action is the command the policy proposes. A trajectory is the sequence of states or movements through time. An episode is one attempt from reset to finish. An encoder reports shaft position. An end effector is the tool at the end of an arm. Use these terms in a short run log alongside the starting position, outcome and reason for stopping. The [physical AI lessons](/physical-ai/learn) provide further exercises once you can reproduce a run."
-    ]
+    ],
+    ["Agents that operate devices", "Physical AI is not only robots. The [ESP32 iPhone Agent guide](/guides/esp32-iphone-agent) shows an ESP32-S3 board that lets a vision model see a mirrored iPhone screen and tap it through mouse and keyboard input."],
   ],
+
   "faq": [
     [
       "Do I need a GPU to build an arm?",

@@ -1,5 +1,6 @@
 import { Workbench } from "@/components/Workbench";
 import { DemoStrip } from "@/components/DemoStrip";
+import { FeaturedBuild } from "@/components/FeaturedBuild";
 import { SectionNav, ShelfHeading } from "@/components/PageKit";
 import { ActionLink } from "@/components/ShellKit";
 import { exhibits } from "@/lib/showcases";
@@ -38,6 +39,7 @@ export default function Home() {
           <a href="/tools/led-resistor-calculator">LED resistor</a>
         </SectionNav>
         <Workbench />
+        <FeaturedBuild />
         <DemoStrip home />
         <LearningCTA href="/physical-ai" title="Build your first physical AI device" art="featured-robots">
           Describe a robot in chat, design its circuit board and printed body, then teach it to move.

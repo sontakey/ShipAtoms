@@ -83,6 +83,27 @@ export function Connections({
       title: "App Pixels firmware collection",
       image: "/flash/amoled18.webp",
     });
+  if (href === "/projects/onehumanbeing--esp32-iphone-agent") {
+    add("reading", "Build guide", {
+      href: "/guides/esp32-iphone-agent",
+      title: "ESP32 iPhone Agent guide",
+      description: "How the board sees the iPhone over AirPlay, the parts list and a step-by-step setup.",
+    });
+    add("device", "Board used in this build", {
+      href: "/products/seeed-studio-xiao-esp32s3",
+      title: "Seeed Studio XIAO ESP32S3",
+    });
+    add("device", "Board used in this build", {
+      href: "/flash/xiao-esp32s3",
+      title: "XIAO ESP32S3 browser flasher",
+    });
+  }
+  if (href === "/products/seeed-studio-xiao-esp32s3" || href === "/flash/xiao-esp32s3")
+    add("reading", "Featured build", {
+      href: "/guides/esp32-iphone-agent",
+      title: "ESP32 iPhone Agent guide",
+      description: "Let an AI control a stock iPhone with this board.",
+    });
   if (href === "/projects/wled--wled" || href === "/research/analogcoder")
     add("reading", "Related reading", {
       href: "/tools/ohm-law-calculator",

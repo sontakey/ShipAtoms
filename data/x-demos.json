@@ -979,5 +979,41 @@
     "url": "https://x.com/sourccey/status/2138333940050006466",
     "poster": "/demos/2138333940050006466.jpg",
     "addedAt": "2026-12-31"
+  },
+  {
+    "postId": "2138326348309446889",
+    "creatorHandle": "ardchain",
+    "creatorName": "ard",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/2106500468234936320/-cJ4GfEh_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/amplify_video_thumb/2138325765267591170/img/cSBj4l0giEnuJ4V_.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2138325765267591170/vid/avc1/480x600/onzS0sLQ-pOEB9di.mp4",
+    "videoFallbackUrl": "https://video.twimg.com/amplify_video/2138325765267591170/vid/avc1/720x900/UOV7x028aa92exFL.mp4",
+    "videoHdUrl": "https://video.twimg.com/amplify_video/2138325765267591170/vid/avc1/1080x1350/k8k2v89ncoYiO-5S.mp4",
+    "mediaType": "video",
+    "title": "A $7 ESP32-S3 lets an AI agent operate an iPhone",
+    "summary": "The board mirrors the iPhone screen over AirPlay and acts as a Bluetooth mouse and keyboard.",
+    "detail": "ardchain shows the ESP32 iPhone Agent, also called Manina AI, driving an unmodified iPhone. The ESP32-S3 receives the screen over AirPlay and sends taps, swipes and typing as mouse and keyboard input.",
+    "durationSec": 14,
+    "width": 1080,
+    "height": 1350,
+    "likes": 1284,
+    "views": 160535,
+    "postedAt": "2026-12-30T17:28:24.000Z",
+    "metricsCapturedAt": "2026-12-31",
+    "featured": true,
+    "addedAt": "2026-12-30",
+    "projects": [
+      "onehumanbeing--esp32-iphone-agent"
+    ],
+    "categories": [
+      "esp32-projects",
+      "ai-hardware"
+    ],
+    "platforms": [],
+    "orientation": "portrait",
+    "id": "x-2138326348309446889",
+    "creatorUrl": "https://x.com/ardchain",
+    "url": "https://x.com/ardchain/status/2138326348309446889",
+    "poster": "/demos/2138326348309446889.jpg"
   }
 ]

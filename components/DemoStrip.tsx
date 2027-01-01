@@ -1,4 +1,5 @@
 import { demos, homeDemos, homeDemosFreshness } from "@/lib/demos";
+import { featuredBuildDemo } from "./FeaturedBuild";
 import { ShelfHeading } from "./PageKit";
 import { DemoCard } from "./DemoCard";
 import s from "./Demos.module.css";
@@ -40,7 +41,7 @@ export function DemoStrip({
   project?: string;
 }) {
   const rows = home
-    ? homeDemos
+    ? homeDemos.filter((d) => d.id !== featuredBuildDemo)
     : demos.filter((d) =>
        (category && d.categories.includes(category)) ||
         (platform && d.platforms.includes(platform)) ||

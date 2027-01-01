@@ -1,3 +1,4 @@
+import { DemoStrip } from "@/components/DemoStrip";
 import { ProgramPage } from "@/components/Programmatic";
 import { programPages } from "@/lib/programmatic";
 import { SectionNav } from "@/components/PageKit";
@@ -94,7 +95,7 @@ export default async function Page({ params }: Props) {
           alt="Backplane showing a 3D board and copper layout above the circuit schematic" />
         <figcaption>Design viewers in Backplane. Screenshot from the <a href="https://github.com/BackplaneWorks/Backplane">BackplaneWorks/Backplane README</a> (MIT).</figcaption>
       </figure>
-    ) : undefined} />;
+    ) : r.section === "guides" && r.slug === "esp32-iphone-agent" ? heading => heading === "How it works, in plain English" && <DemoStrip project="onehumanbeing--esp32-iphone-agent" /> : undefined} />;
   const items =
     section === "directory"
       ? scoped(slug)

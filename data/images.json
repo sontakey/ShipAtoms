@@ -896,8 +896,8 @@
     "url": "https://opengraph.githubassets.com/47cc62e734e891adf9abc29c58b7c854a2d35acd986c950b541b150ef4260083/oliverbravery/PrintGuard"
   },
   "onehumanbeing--esp32-iphone-agent": {
-    "kind": "OpenGraph",
-    "url": "https://opengraph.githubassets.com/fbc3be39fcb96072f0569416be68e51b03c0234e166ba0f40608d325993e3cac/onehumanbeing/esp32-iphone-agent"
+    "kind": "README",
+    "url": "https://raw.githubusercontent.com/onehumanbeing/esp32-iphone-agent/main/docs/images/hero.png"
   },
   "open-smartwatch--open-smartwatch-os": {
     "kind": "README",

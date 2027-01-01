@@ -9,4 +9,6 @@ import { guide as landscape } from "./content/vibe-manufacturing-platforms";
 
 import { guide as hardware } from "./content/vibe-hardware";
 
-export const guides: Resource[] = [electronics, manufacturing, prototype, wearable, robotics, landscape, hardware];
+import { guide as phoneAgent } from "./content/esp32-iphone-agent";
+
+export const guides: Resource[] = [electronics, manufacturing, prototype, wearable, robotics, landscape, hardware, phoneAgent];

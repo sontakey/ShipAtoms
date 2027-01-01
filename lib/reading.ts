@@ -5,6 +5,7 @@ import { productPath } from "./bench";
 
 // Curated examples work in both directions. Never infer a device from a topic.
 const examples: Record<string, string[]> = {
+  "/guides/esp32-iphone-agent": ["onehumanbeing--esp32-iphone-agent"],
   "/guides/prompt-to-hardware-prototype": ["atopile--atopile", "build123d--build123d"],
   "/guides/electronics-bom-and-component-sourcing": ["nvsofts--jlcpcb-parts-mcp"],
   "/guides/code-first-eda": ["atopile--atopile", "tscircuit--tscircuit"],

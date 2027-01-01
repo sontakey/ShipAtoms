@@ -91,6 +91,9 @@ export default function AiHardware({
           </ResourceGrid>
         </section>
       ))}
+      <p>
+        Featured build: the <a href="/guides/esp32-iphone-agent">ESP32 iPhone Agent guide</a> shows how a XIAO ESP32S3 lets an AI control a stock iPhone.
+      </p>
       <FeaturedSlot path="/collections/ai-hardware" />
       <CollectionNav current="ai-hardware" label="Related collections">
         {null}

@@ -155,6 +155,8 @@ When you browse the [ESP32 project library](/esp32-projects), choose a repositor
 
 GPIO means general-purpose input or output. A header is the physical row of pins. A pull-up holds an otherwise unconnected input high. Firmware is the program stored on the board. Flash is the memory that keeps that program when power goes away. A serial monitor displays messages the program sends to your computer. Baud rate is a communication speed setting that must match at both ends of a typical serial link.
 
+Once the basics work, the [ESP32 iPhone Agent guide](/guides/esp32-iphone-agent) shows a different ESP32 job: a XIAO ESP32S3 that mirrors an iPhone screen over AirPlay and acts as a mouse and keyboard so an AI agent can tap through apps.
+
 ## faq | Frequently asked questions
 
 ? What are some basic projects I can do with ESP32? | Start with a custom serial greeting. Read a pushbutton next, then expose its state in Home Assistant. Each step adds a single new place to look when something fails.
