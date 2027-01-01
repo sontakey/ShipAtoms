@@ -19,6 +19,10 @@ const save = [
 const file = ["Download", "file", "file_name", "link_url"] as const;
 const item = ["Project discovery", "items"] as const;
 export const events = {
+  studio_template_select: ["Select PCB template", "template"],
+  studio_export: ["Download artwork", "template", "mask_color", "finish"],
+  studio_order_click: ["Open fab quote", "fab", "template"],
+  studio_share: ["Share board", "method", "template"],
   page_view: ["One document view including missing pages"],
   view_item: item,
   select_item: item,

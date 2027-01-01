@@ -90,6 +90,13 @@
     "description": "Abstract data markers and educational voxel diagrams. No product geometry."
   },
   {
+    "slug": "pcb-art-studio",
+    "name": "PCB artwork preview",
+    "kind": "abstract-brand",
+    "modulePath": "app/tools/pcb-art-studio/Tilt.tsx",
+    "description": "Extrusion of the editable artwork outline and drill paths from the Gerber design. No catalog product."
+  },
+  {
     "slug": "lost-voxel",
     "name": "Missing piece",
     "kind": "abstract-brand",

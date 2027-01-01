@@ -161,6 +161,13 @@
   ],
   "/blog/ai-pcb-design-tools": [
     {
+      "href": "/tools/pcb-art-studio",
+      "cluster": "PCB art designer",
+      "topKw": "pcb art generator",
+      "keywords": ["pcb art designer", "image to pcb", "pcb business card maker"],
+      "vol": null
+    },
+    {
       "href": "/compare/ai-schematic-generators",
       "cluster": "schematic generator",
       "topKw": "schematic generator",

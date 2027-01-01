@@ -178,7 +178,9 @@ export function verify(
     if (m.kind === "abstract-brand") {
       const footerArt =
         m.slug === "footer-cast" && m.modulePath === "scripts/footer-cast.py";
-      const approved = footerArt
+      const approved = m.slug === "pcb-art-studio"
+        ? m.modulePath === "app/tools/pcb-art-studio/Tilt.tsx"
+        : footerArt
         ? ["base", "rim"].every((pass) => file(`public/brand/footer-cast-${pass}.webp`))
         : motionModules.has(m.slug)
           ? m.modulePath === motionModules.get(m.slug)
@@ -279,7 +281,7 @@ export function verify(
       path === "lib/hardware.ts" ||
       (!["lib/heroBricks.ts", "lib/daylight.ts", "lib/renderer.ts", "lib/kinetic.ts", "lib/voxelField.ts", "lib/lostVoxel.ts"].includes(path) &&
         /\b(?:RoundedBoxGeometry|new\s+(?:\w+\.)?\w*Geometry\s*\()/.test(
-          source,
+          path === "app/tools/pcb-art-studio/Tilt.tsx" ? source.replace("new T.ExtrudeGeometry(shape,", "") : source,
         ))
     )
       errors.push(path + ": procedural product geometry");

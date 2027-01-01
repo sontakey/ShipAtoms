@@ -477,6 +477,12 @@ const contentPages = [
     section: "static",
   },
   {
+    href: "/tools/pcb-art-studio",
+    name: "PCB Art Studio",
+    summary: "Turn an image into PCB artwork, preview copper, mask and silk on five board shapes, then download Gerbers for fabrication.",
+    section: "static",
+  },
+  {
     href: "/faq",
     name: "ShipAtoms FAQ",
     summary:

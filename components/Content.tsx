@@ -99,6 +99,7 @@ export function CollectionPage({
         {path === "/directory/body" && <SectionNav label="Component models"><a href="/software/electronic-parts-3d">Electronic Parts 3D</a></SectionNav>}
         {path === "/tools" && (
           <SectionNav label="Electronics calculators" wrap>
+            <a href="/tools/pcb-art-studio">PCB Art Studio</a>
             <a href="/tools/ohm-law-calculator#convert">Ohm’s law</a>
             <a href="/tools/pcb-trace-width-calculator#convert">IPC-2221 trace width</a>
             <a href="/tools/led-resistor-calculator#convert">LED resistor</a>

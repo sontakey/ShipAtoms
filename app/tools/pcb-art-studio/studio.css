@@ -1,0 +1,243 @@
+.pcbStudio .page-hero {
+  min-height: 0;
+  padding-block: 24px;
+  margin-bottom: 24px;
+}
+.pcbStudio .page-hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+}
+.pcbStudio :is(button, select, input, textarea) {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--green);
+}
+.pcbStudio
+  :is(button, select, textarea, input[type="text"], input[type="file"]) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 14px;
+  min-width: 0;
+}
+.pcbStudio button,
+.pcbStudio summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.pcbStudio button:hover {
+  border-color: var(--green);
+}
+.pcbStudio button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pcbTabs,
+.pcbGrid,
+.pcbLearn dl {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 18px 0;
+}
+.pcbTabs button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.pcbTabs button[aria-pressed="true"] {
+  background: #c8f2db;
+  color: #103c2c;
+  border-color: #68af8a;
+}
+.pcbGrid {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 32%);
+  gap: 24px;
+  align-items: start;
+}
+.pcbGrid aside,
+.pcbChecks,
+.pcbLearn,
+#order {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 24px;
+}
+.pcbOutput {
+  position: sticky;
+  top: 20px;
+  min-width: 0;
+}
+.pcbStage {
+  padding: 20px;
+  border-radius: 22px;
+  background:
+    radial-gradient(#59886939 0.8px, transparent 1px) 0 0/16px 16px,
+    linear-gradient(135deg, #eff8ee, #dcece3);
+  color: #153127;
+  font: 500 13px var(--mono);
+}
+.pcbStage button {
+  background: #ffffffdb;
+  border-color: #bacfc2;
+}
+.pcbStage a {
+  color: #154432;
+}
+.pcbCanvas,
+.pcbCanvas > div {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.pcbCanvas {
+  height: clamp(320px, 46vh, 540px);
+}
+.pcbCanvas canvas {
+  display: block;
+  max-width: 90%;
+  width: 90%;
+  object-fit: contain;
+  height: auto;
+  max-height: clamp(280px, 39vh, 460px);
+  filter: drop-shadow(0 3px 0 #826f45) drop-shadow(0 16px 13px #163d3038);
+}
+.pcbRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pcbOutput > .pcbRow,
+.pcbLearn,
+#order {
+  margin: 20px 0;
+}
+.pcbStudio .pcbApp button.pcbPrimary {
+  background: #124c36;
+  color: white;
+  padding: 14px 22px;
+}
+.pcbApp label {
+  display: block;
+  margin: 14px 0;
+  font-size: 15px;
+  font-weight: 550;
+}
+.pcbApp input:not([type="checkbox"]),
+.pcbApp select,
+.pcbApp textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.pcbApp input[type="checkbox"] {
+  margin-right: 9px;
+}
+.pcbApp output {
+  float: right;
+  font: 14px var(--mono);
+}
+.pcbApp details {
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+.pcbApp p,
+.pcbLearn dd {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 8px 0;
+  color: var(--dim);
+}
+.pcbLearn dt {
+  font-weight: 650;
+}
+.pcbApp .pcbError {
+  color: #852c14;
+  background: #ffe1cc;
+  padding: 10px;
+  border-radius: 8px;
+}
+.pcbApp :is(h2, h3),
+.pcbLearn h2 {
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.pcbChecks h2,
+.pcbApp h3 {
+  font-size: 19px;
+}
+#order h3 {
+  margin: 22px 0 12px;
+}
+.pcbStudio a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pcbStudio button {
+    transition:
+      background 0.16s,
+      border-color 0.16s;
+  }
+}
+@media (max-width: 850px) {
+  .pcbGrid,
+  .pcbLearn dl {
+    grid-template-columns: 1fr;
+  }
+  .pcbGrid aside,
+  .pcbOutput {
+    position: static;
+    min-width: 0;
+  }
+  .pcbTabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .pcbTabs button {
+    font-size: 14px;
+    padding: 8px;
+    gap: 6px;
+  }
+  .pcbTabs button:last-child {
+    grid-column: span 2;
+  }
+  .pcbCanvas {
+    height: 260px;
+  }
+  .pcbCanvas canvas {
+    max-height: 230px;
+    max-width: 96%;
+  }
+  .pcbStage {
+    padding: 12px;
+    font-size: 11px;
+  }
+  .pcbGrid aside,
+  .pcbChecks,
+  .pcbLearn,
+  #order {
+    padding: 16px;
+  }
+}
+
+.pcbLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 14px 0;
+  font: 12px var(--mono);
+  color: var(--dim);
+}
+.pcbLegend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 3px;
+  border: 1px solid #85858566;
+}

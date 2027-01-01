@@ -15,3 +15,4 @@ verification/
 # Optional offline animation studio
 __pycache__/
 *.pyc
+/artifacts/pcb-art-studio/
