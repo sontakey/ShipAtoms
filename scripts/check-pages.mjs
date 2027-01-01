@@ -396,8 +396,8 @@ for (const path of paths) {
     const keys = Array.from(nav[0].matchAll(/href="#([^"]+)"/g), m => m[1]);
     if (/^\/projects\/[^/]+$/.test(path)) {
       assert.ok(
-        keys.includes("animation"),
-        path + " missing animation in the outline",
+        !keys.includes("animation"),
+        path + " stale animation in the outline",
       );
       assert.equal(
         (html.match(/<figure\b[^>]*\bdata-project-motion=/g) || []).length,
@@ -406,6 +406,11 @@ for (const path of paths) {
       );
       const player =
         html.match(/<figure\b[^>]*\bdata-project-motion=[\s\S]*?<\/figure>/)?.[0] ?? "";
+      const lead = html.indexOf('class="detail-lead"');
+      assert.ok(
+        lead >= 0 && html.indexOf(player) > lead && html.indexOf(player) < html.indexOf(nav[0]),
+        path + " missing hero media",
+      );
       assert.doesNotMatch(
         player,
         /<input\b|<video\b[^>]*\scontrols\b|role="(?:slider|dialog)"/i,

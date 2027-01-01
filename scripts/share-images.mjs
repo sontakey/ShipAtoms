@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { chromium } from "playwright";
 import { readFileSync, readdirSync, mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -101,6 +102,18 @@ try {
       ".jpg";
     writeFileSync("public" + path, bytes);
     paths[route] = path;
+  }
+  // Preserve the edge labels on the two reviewed film posters.
+  for (const slug of ["ruvnet--ruview", "ahujasid--mcp-for-blender"]) {
+    const bytes = await sharp("public/motion/" + slug + "/poster.webp")
+      .resize(1120, 630)
+      .extend({ left: 40, right: 40, extendWith: "copy" })
+      .jpeg({ quality: 92 })
+      .toBuffer();
+    const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 8);
+    const path = "/share/" + slug + "-" + hash + ".jpg";
+    writeFileSync("public" + path, bytes);
+    paths["/projects/" + slug] = path;
   }
   writeFileSync(
     "data/share-images.json",

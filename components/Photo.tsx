@@ -9,11 +9,13 @@ export async function Photo({
   src,
   alt,
   priority = false,
+  reference = false,
   caption,
 }: {
   src: string;
   alt: string;
   priority?: boolean;
+  reference?: boolean;
   caption?: ReactNode;
 }) {
   const { width, height } = await sharp("public" + src).metadata();
@@ -41,12 +43,12 @@ export async function Photo({
       fetchPriority={priority ? "high" : undefined}
     />
   );
-  if (!priority) return photo;
+  if (!priority && !reference) return photo;
   return (
-    <figure className="lead-media" data-shape={shape}>
+    <figure className={reference ? "project-reference" : "lead-media"} data-shape={shape}>
       <a href={src} aria-label={"Open full image · " + alt}>
         {photo}
-        {shape === "landscape" && width >= 2 * height && (
+        {priority && shape === "landscape" && width >= 2 * height && (
           <span className="full-image-label">Open full image</span>
         )}
       </a>

@@ -16,6 +16,7 @@ export function MotionPlayer({
   const player = useRef<ReturnType<typeof playhead>>(undefined);
   const box = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -24,7 +25,10 @@ export function MotionPlayer({
     const element = box.current!.querySelector<
       HTMLCanvasElement | HTMLVideoElement
     >("canvas, video")!;
-    const controls = playhead(element, media, setPlaying, () =>
+    const controls = playhead(element, media, (active) => {
+      setPlaying(active);
+      if (active) setStarted(true);
+    }, () =>
       setFailed(true),
     );
     player.current = controls;
@@ -80,13 +84,13 @@ export function MotionPlayer({
               aria-label={label}
               aria-describedby="animation-description"
             />
-            {!ready && (
+            {!started && (
               <img
                 src={poster}
                 width={768}
                 height={432}
                 alt=""
-                loading="lazy"
+                fetchPriority="high"
               />
             )}
           </>

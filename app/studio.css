@@ -108,14 +108,13 @@ main .viewer .figure {
 .rail {
   color: var(--dim);
 }
-.matches .current,
-.rail a[aria-current] {
+.matches .current {
   color: var(--green);
   background: var(--selected);
 }
 @media (hover: hover) and (pointer: fine) {
 .matches a:hover,
-.rail a:hover {
+.rail a:hover:not([aria-current]) {
   color: var(--green);
   background: var(--selected);
 }
