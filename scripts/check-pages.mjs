@@ -575,3 +575,17 @@ if (process.argv.includes("--pillars")) {
   }
   console.log("Verified reciprocal guide links across", pillars.flatMap(p => p.paths).length, "cluster pages");
 }
+
+// Include unlisted pages, error pages and both standard and adapter output.
+import { readdirSync } from "node:fs";
+import { hasEscapedNewline } from "./rendered-text.mjs";
+
+const rendered = readdirSync(".next/server", { recursive: true }).filter(
+  (file) => file.endsWith(".html"),
+);
+assert.ok(rendered.length, "No rendered HTML pages found");
+const stray = rendered.filter((file) =>
+  hasEscapedNewline(readFileSync(".next/server/" + file, "utf8")),
+);
+assert.deepEqual(stray, [], "Literal \\n in rendered text: " + stray.join(", "));
+console.log("Checked rendered text on", rendered.length, "HTML pages");

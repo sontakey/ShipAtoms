@@ -362,7 +362,7 @@ export default function Flash({
     : [{ category: "", groups: results.slice(0, limit) }];
   return (
     <section id="installers">
-      \n {limited && single && <small role="status">{storageNote}</small>}
+      {limited && single && <small role="status">{storageNote}</small>}
       {!single && (
         <FilterChips
           label="Board vendor"

@@ -170,3 +170,16 @@ test("only rendered changes advance the revision", async () => {
     hash('Board<aside class="subscribe dispatch" data-source="content">Live</aside>'));
   assert.notEqual(hash('<a href="/a">A</a>'), hash('<a href="/b">A</a>'));
 });
+
+import { hasEscapedNewline } from "./rendered-text.mjs";
+
+test("reject escaped newlines in rendered text, including the installer rail", () => {
+  assert.ok(hasEscapedNewline('<section id="installers">\\n <!-- -->All vendors</section>'));
+  assert.ok(hasEscapedNewline("<p>First&#92;nSecond</p>"));
+  assert.equal(
+    hasEscapedNewline(
+      '<div title="\\n">\n<script>"\\n"</script><pre><span>\\n</span></pre><code>\\n</code></div>',
+    ),
+    false,
+  );
+});
