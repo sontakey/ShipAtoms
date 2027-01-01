@@ -177,7 +177,7 @@ const contentPages = [
   ...archives.map(({ month }) => ({
     name: "Worth building archive · " + monthLabel(month),
     href: "/picks/" + month,
-    summary: "Archived in " + monthLabel(month) + ". Revisit the hardware projects hand-picked by ShipAtoms and read the original lesson for each build.",
+    summary: monthLabel(month) + " archive. Revisit the hardware projects hand-picked by ShipAtoms and read the original lesson for each build.",
     section: "hacker-tools",
   })),
   ...["",...months].map(month=>({
