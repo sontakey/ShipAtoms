@@ -389,7 +389,7 @@
     {
       "href": "/projects/simoneluconi--skaftsarv-to-wled",
       "cluster": "GSC: /projects/simoneluconi--skaftsarv-to-wled",
-      "topKw": "skafts\u00e4rv wled",
+      "topKw": "skaftsärv wled",
       "vol": 0
     },
     {
@@ -1966,6 +1966,44 @@
       "href": "/projects/diodeinc--pcb",
       "cluster": "Diode Zener",
       "topKw": "diode zener",
+      "vol": null
+    }
+  ],
+  "/guides/pcb-art": [
+    {
+      "href": "/tools/pcb-art",
+      "cluster": "Image to PCB Art Converter",
+      "topKw": "image to pcb",
+      "vol": 10
+    },
+    {
+      "href": "/guides/pcb-art/business-cards",
+      "cluster": "PCB business cards",
+      "topKw": "pcb business card",
+      "vol": 390
+    },
+    {
+      "href": "/guides/pcb-art/wall-art",
+      "cluster": "PCB wall art and coasters",
+      "topKw": "pcb wall art",
+      "vol": 50
+    },
+    {
+      "href": "/guides/pcb-art/badges",
+      "cluster": "PCB conference badges",
+      "topKw": "pcb badge",
+      "vol": 70
+    },
+    {
+      "href": "/guides/pcb-art/backlit-lamps",
+      "cluster": "Backlit PCB art lamps",
+      "topKw": "backlit pcb art",
+      "vol": null
+    },
+    {
+      "href": "/guides/pcb-art/kicad",
+      "cluster": "How to make PCB art in KiCad",
+      "topKw": "pcb art kicad",
       "vol": null
     }
   ]

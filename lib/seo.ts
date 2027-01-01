@@ -36,6 +36,14 @@ const titles: Record<string, string> = {
   "/blog/from-esp32-breadboard-to-custom-pcb": "ESP32 breadboard to custom PCB with JLCPCB",
   "/blog/automated-dfm-checks": "PCB DFM checklist and automated pre-fab checks",
   "/guides/vibe-manufacturing-platforms": "AI EDA tools and vibe manufacturing platforms",
+  "/tools/pcb-art": "Image to PCB Art & Business Card Generator",
+  "/guides/pcb-art": "PCB Art Guide: Wall Art, Lamps & Badges",
+  "/guides/pcb-art/business-cards": "PCB Business Cards: Design & Fab Pricing",
+  "/guides/pcb-art/wall-art": "PCB Wall Art, Coasters & Jewelry Guide",
+  "/guides/pcb-art/badges": "PCB Conference Badges & Badge Life Guide",
+  "/guides/pcb-art/backlit-lamps": "Backlit PCB Art Lamps: Translucent FR-4",
+  "/guides/pcb-art/kicad": "How to Make PCB Art in KiCad & SVG Tools",
+
   "/guides/prompt-to-hardware-prototype": "Prompt to prototype: electronics prototyping",
   "/guides/prototype-to-manufacturing": "PCBA prototype guide: board to manufacturing",
   "/guides/evt-dvt-pvt": "EVT DVT PVT explained with stage exit criteria",
@@ -208,6 +216,20 @@ const descriptions: Record<string, string> = {
   "/software/solidcraft":
     "Design a parametric enclosure with SolidCraft, adjust its dimensions and export the model for CAD or 3D printing using the project tools.",
 
+  "/tools/pcb-art":
+    "Convert any PNG, JPG or SVG into fab-ready RS-274X Gerber files for PCB wall art, backlit lamps, coasters and business cards directly in your browser.",
+  "/guides/pcb-art":
+    "Learn how PCB art works across silkscreen, ENIG gold, copper under soldermask and backlit FR-4. Compare fab costs, KiCad tools and real builds.",
+  "/guides/pcb-art/business-cards":
+    "Design and order 85 x 55 mm PCB business cards with ENIG gold QR codes, custom outlines and optional NFC. Compare fab prices and export Gerbers free.",
+  "/guides/pcb-art/wall-art":
+    "Turn illustrations into framed PCB wall art, 90 mm hex coasters or lead-free ENIG gold jewelry. Learn layer contrast, mounting holes and fab pricing.",
+  "/guides/pcb-art/badges":
+    "Learn how DEF CON, leHack and SAO electronic conference badges combine hand-drawn PCB art, reverse-mount LEDs and microcontrollers.",
+  "/guides/pcb-art/backlit-lamps":
+    "Design backlit PCB art lamps where rear LEDs shine through exposed FR-4 fiberglass. Learn exact mask openings, 0.8 mm thickness and LED diffuser spacing.",
+  "/guides/pcb-art/kicad":
+    "Make PCB art in KiCad with copper polygons, GND nets, Image Converter, svg2shenzhen, Gerbolyze and PCBmodE, or export Gerbers in your browser.",
   "/tools/esp32-pinout":
     "Choose a board in the interactive ESP32 pinout explorer, search by pin or function and check boot and memory restrictions.",
   "/tools/heat-set-insert-calculator":

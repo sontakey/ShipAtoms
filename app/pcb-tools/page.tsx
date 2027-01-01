@@ -14,6 +14,7 @@ export default function PageWithGuide() {
     <>
       <Page />
       <PillarBacklink path="/pcb-tools" />
+      <p style={{ marginBlock: "12px 20px" }}>Looking to turn graphics into copper and ENIG gold? Try the <a href="/tools/pcb-art">Image to PCB Art &amp; Business Card Generator</a> or read the <a href="/guides/pcb-art">PCB Art Guide</a>.</p>
     </>
   );
 }

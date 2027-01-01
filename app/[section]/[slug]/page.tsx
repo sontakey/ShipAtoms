@@ -31,6 +31,8 @@ export function generateStaticParams() {
     .filter(
       (p) =>
         p.href !== "/guides/vibe-manufacturing-platforms" &&
+        p.href !== "/guides/pcb-art" &&
+        p.href !== "/tools/pcb-art" &&
         p.section !== "collections" &&
         p.section !== "blog" &&
         p.section !== "research" &&

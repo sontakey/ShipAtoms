@@ -19,12 +19,12 @@ const emoji =
 const overlap =
   /\b(ppg|photoplethysm\w*|hrv|spo2|pulse oxim\w*|sleep stag\w*|blood pressure|afib|heart rate|bvp|physiology|clinical algorithms?|apple watch|oura|whoop|garmin|fitbit)\b/i;
 test("all pillar routes and every mapped cluster are live and unique", async () => {
-  assert.equal(pillars.length, 13);
+  assert.equal(pillars.length, 14);
   assert.equal(pillars.filter(p => p.kind === "blog").length, 6);
   assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
-  assert.equal(new Set(pillars.map(p => p.keyword.trim().toLowerCase())).size, 13);
+  assert.equal(new Set(pillars.map(p => p.keyword.trim().toLowerCase())).size, 14);
   const paths = pillars.flatMap(p => p.paths);
-  assert.equal(paths.length, 324);
+  assert.equal(paths.length, 330);
   assert.equal(new Set(paths).size, paths.length);
   const llms = await digest(false).text();
   for (const section of ["blog", "guides"]) {

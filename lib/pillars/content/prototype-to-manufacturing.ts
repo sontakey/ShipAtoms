@@ -182,6 +182,7 @@ export const guide: Resource = {
       "Retrieve the approved package and compare stock, assembly mappings and process options with the prior lot. Ask for a written list of changes and inspect a new first article when any material difference appears."
     ]
   ],
+  related: ["/guides/pcb-art", "/tools/pcb-art"],
   sources: [
     [
       "Ucamco Gerber format specifications",

@@ -358,6 +358,42 @@ const contentPages = [
   {name:"PCBX",href:"/software/pcbx",section:"software",summary:"View and convert current and legacy PCB layouts and schematics in your browser."},
   {name:"EspHub",href:"/software/esphub",section:"software",summary:"An MCP server for ESP32 builds, wireless firmware updates and rollback."},
   {
+    name: "Image to PCB Art & Business Card Generator",
+    href: "/tools/pcb-art",
+    summary: "Convert any PNG, JPG or SVG into a 5-tone circuit board design or custom PCB business card and export fab-ready RS-274X Gerbers locally in your browser.",
+    section: "static",
+  },
+  {
+    name: "PCB business cards: design, QR codes, NFC and ordering guide",
+    href: "/guides/pcb-art/business-cards",
+    summary: "Design and order 85 x 55 mm PCB business cards with ENIG gold QR codes, custom outlines and optional NFC.",
+    section: "static",
+  },
+  {
+    name: "PCB wall art, coasters and jewelry: sizing, frames and ENIG gold",
+    href: "/guides/pcb-art/wall-art",
+    summary: "Turn illustrations into framed PCB wall art, 90 mm hex coasters or lead-free ENIG earrings.",
+    section: "static",
+  },
+  {
+    name: "Electronic conference badges and badge life: PCB art that runs code",
+    href: "/guides/pcb-art/badges",
+    summary: "How DEF CON, leHack and SAO conference badges combine hand-drawn PCB art, rear LEDs and microcontrollers.",
+    section: "static",
+  },
+  {
+    name: "Backlit PCB art lamps: designing translucent FR-4 light panels",
+    href: "/guides/pcb-art/backlit-lamps",
+    summary: "Design backlit PCB art lamps where rear LEDs shine through exposed 0.8 mm FR-4 fiberglass windows.",
+    section: "static",
+  },
+  {
+    name: "How to make PCB art in KiCad: polygons, GND nets and SVG tools",
+    href: "/guides/pcb-art/kicad",
+    summary: "Copper polygons vs GND nets, KiCad Image Converter, svg2shenzhen, Gerbolyze and PCBmodE workflows.",
+    section: "static",
+  },
+  {
     name: "Hardware build planner",
     href: "/build-planner",
     summary:

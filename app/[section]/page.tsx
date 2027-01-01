@@ -234,6 +234,20 @@ export default async function Page({ params }: Props) {
             <h2>Hardware workspaces</h2>
           </>
         )}
+        {s === "tools" && (
+          <SectionNav label="PCB art tools">
+            <a href="/tools/pcb-art">Image to PCB art &amp; business card generator</a>
+          </SectionNav>
+        )}
+        {s === "guides" && (
+          <SectionNav label="PCB art guides">
+            <a href="/guides/pcb-art/business-cards">PCB business cards</a>
+            <a href="/guides/pcb-art/wall-art">PCB wall art &amp; coasters</a>
+            <a href="/guides/pcb-art/badges">PCB conference badges</a>
+            <a href="/guides/pcb-art/backlit-lamps">Backlit PCB art lamps</a>
+            <a href="/guides/pcb-art/kicad">PCB art in KiCad</a>
+          </SectionNav>
+        )}
         {s === "compare" && <ComparisonLinks/>}
         {items ? (
           <>
