@@ -21,11 +21,11 @@
       "what_it_does": "Open-source Rust PCB design suite that opens and saves native KiCad 10/11 files directly, combines all six KiCad editors in one wgpu window, includes a native Rust autorouter, BOM pricing view, multi-board assembly, and a local MCP server (kelvin mcp --attach) for AI agents.",
       "maturity": "active-beta",
       "verdict": "Try now",
-      "latest_release": "v0.3.4",
-      "release_date": "2026-12-30",
-      "last_commit_date": "2026-12-31",
-      "stars": 1663,
-      "notable_news": "v0.3.4 (Dec 30) added dedicated BOM view, ODB++ opening, and shaped track corners; v0.3.3 added multi-board product assembly; Dec 31 commits added EasyEDA Pro library reading."
+      "latest_release": "v0.3.6",
+      "release_date": "2027-01-01",
+      "last_commit_date": "2027-01-01",
+      "stars": 1803,
+      "notable_news": "v0.3.6 (Jan 1, 2027) lets users drop a BOM, placement (CPL) file, or Gerber ZIP into Chief's chat for manufacturing-file review, and edit or withdraw queued instructions. v0.3.5 added pasting or dropping images into chat and importing symbols and footprints from EasyEDA Pro libraries."
     },
     {
       "name": "Hardwire",
@@ -39,11 +39,11 @@
       "what_it_does": "Open-source agent workbench for microcontroller builds that orchestrates firmware, simulation, KiCad schematics/boards, and enclosure steps from a single agent loop.",
       "maturity": "alpha",
       "verdict": "Watch / experiment",
-      "latest_release": "v1.1.28",
-      "release_date": "2026-12-31",
-      "last_commit_date": "2026-12-31",
-      "stars": 279,
-      "notable_news": "Shipping rapid daily releases (v1.1.28 on Dec 31, 2026) expanding ESP32/microcontroller agent workflows."
+      "latest_release": "v1.2.1",
+      "release_date": "2027-01-01",
+      "last_commit_date": "2027-01-01",
+      "stars": 296,
+      "notable_news": "v1.2.0 adds hands-free voice control for 14 coding agents, a standalone MCP server for editors and terminal agents, virtual I2C/SPI/UART/PWM tracing that links errors such as I2C NACKs to source code, lookup of real part dimensions, and checked 3D-printable enclosures without external CAD. It also adds community HC-SR04, SHT40 and BMP280 sensor models and the Waveshare ESP32-S3-LCD-1.85. v1.2.1 (Jan 1, 2027) fixes mirrored breadboard row labels that could misplace parts in v1.2.0 and fixes printed-case fit; some v1.2.0 cases need reprinting, and the project says physical printing is still untested. It also adds an 830-point breadboard, stronger polarity checks before power-on, and 8 more boards."
     },
     {
       "name": "HeyPCB",
@@ -147,8 +147,8 @@
       "what_it_does": "TypeScript and React electronics-as-code framework with live 2D/3D previews, an MIT-licensed autorouter, BOM generation, and JLCPCB/Gerber fab export via CLI (tsci).",
       "maturity": "production",
       "verdict": "Use now (top code-first stack)",
-      "latest_release": "v0.0.3397",
-      "release_date": "2026-12-31",
+      "latest_release": "v0.0.3398",
+      "release_date": "2027-01-01",
       "last_commit_date": "2026-12-31",
       "stars": 3273,
       "notable_news": "Shipping near-daily npm releases and active MIT autorouter (tscircuit-autorouter, 107 stars) with official AI agent prompting guides."
@@ -165,8 +165,8 @@
       "what_it_does": "Code-first PCB compiler written in Zener (Starlark-based) that builds modular schematics and emits native KiCad layouts from a CI-friendly CLI.",
       "maturity": "active-beta",
       "verdict": "Use now (best KiCad-native code-first CLI)",
-      "latest_release": "v0.4.122",
-      "release_date": "2026-12-26",
+      "latest_release": "v0.4.123",
+      "release_date": "2027-01-01",
       "last_commit_date": "2026-12-31",
       "stars": 563,
       "notable_news": "Active daily commits through Dec 31, 2026; named partner in OpenAI's Voyager / GPT-Ada hardware program (Dec 2026)."
@@ -388,6 +388,24 @@
       "notable_news": "v2.6.0 shipped Nov 25, 2026 with active commits through Dec 30."
     },
     {
+      "name": "pcbsmith",
+      "slug": "pcbsmith",
+      "category": "pcb-schematic",
+      "model": "open-source",
+      "license": "MIT",
+      "repo_url": "https://github.com/wellkilo/pcbsmith",
+      "website": "https://wellkilo.github.io/pcbsmith/",
+      "docs_url": "https://github.com/wellkilo/pcbsmith#readme",
+      "what_it_does": "Open-source tool that turns a YAML circuit description from an AI agent into a placed and routed KiCad board. It uses Freerouting and KiCad checks, exports manufacturing files, and offers a CLI, MCP server, Docker image, and browser playground.",
+      "maturity": "active-beta",
+      "verdict": "Try now; review before ordering",
+      "latest_release": "v0.7.0",
+      "release_date": "2026-12-31",
+      "last_commit_date": "2026-12-31",
+      "stars": 18,
+      "notable_news": "v0.7.0 (Dec 31, 2026 UTC) added printable enclosures based on part dimensions, preflight checks before ordering, and production test points and fixture specifications. Available on PyPI; release and CI checks passed."
+    },
+    {
       "name": "Zoo (KittyCAD)",
       "slug": "zoo-kittycad",
       "category": "cad-enclosure",
@@ -417,11 +435,11 @@
       "what_it_does": "Open-source parametric mechanical CAD (Fusion/SolidWorks-style) with STEP/3MF/DXF export, assemblies, sheet metal, a built-in MCP server, and an in-app AI agent.",
       "maturity": "active-beta",
       "verdict": "Use / Try now (breakout OSS agent-native mechanical CAD)",
-      "latest_release": "v0.79.0",
-      "release_date": "2026-12-31",
-      "last_commit_date": "2026-12-31",
-      "stars": 23838,
-      "notable_news": "v0.79.0 (Dec 31, 2026) removes Assistant folder limits for installed agents such as Claude Code and Codex and for MCP apps, which can read, write, and delete files by default; use Ask first or restrict MCP servers with --allow-path."
+      "latest_release": "v0.80.0",
+      "release_date": "2027-01-01",
+      "last_commit_date": "2027-01-01",
+      "stars": 23919,
+      "notable_news": "v0.80.0 (Jan 1, 2027) expands welding support to fillet, groove, plug, spot and seam welds on tubes, curved sheets and stacked sheets, and adds weld symbol standards including JIS Z 3021 and GB/T. Agents can drive this open-source Rust parametric CAD tool through solidcraft-cli mcp."
     },
     {
       "name": "Adam (CADAM)",
