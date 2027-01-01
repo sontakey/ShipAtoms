@@ -311,10 +311,11 @@ export async function loadReels(): Promise<ReelItem[]> {
     return getStaticReels(nowMs);
   }
 
+  const bundled = getStaticReels(nowMs);
   try {
     const res = await fetch(REMOTE_DEMOS_URL, {
-      next: { revalidate: 86400 },
-      signal: AbortSignal.timeout(2500),
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) return getStaticReels(nowMs);
     const rows = (await res.json()) as unknown;
@@ -354,7 +355,7 @@ export async function loadReels(): Promise<ReelItem[]> {
       };
       parsed.push(toReelItem(demo, nowMs));
     }
-    return parsed.length ? orderReels(parsed, nowMs) : getStaticReels(nowMs);
+    return parsed.length >= bundled.length ? orderReels(parsed, nowMs) : bundled;
   } catch {
     return getStaticReels(nowMs);
   }
