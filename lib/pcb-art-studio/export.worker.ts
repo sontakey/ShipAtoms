@@ -1,16 +1,16 @@
-import { archive } from "./gerber";
-import { validateArchive } from "./validate";
-import type { Board } from "./design";
+import { verifyExport } from "./verifyExport";
+import type { JobBoard } from "./gerber";
+import type { Fab } from "./fabricators";
 
-self.onmessage = (event: MessageEvent<Omit<Board, "edge">>) => {
+self.onmessage = async ({
+  data,
+}: MessageEvent<{ board: JobBoard; fab: Fab }>) => {
   try {
-    const bytes = archive(event.data);
-    validateArchive(bytes, event.data);
-    self.postMessage({ bytes }, { transfer: [bytes.buffer] });
-  } catch (error) {
-    self.postMessage({
-      error:
-        error instanceof Error ? error.message : "Gerber verification failed.",
+    const result = await verifyExport(data.board, data.fab);
+    self.postMessage(result, {
+      transfer: result.zip ? [result.zip.bytes.buffer] : [],
     });
+  } catch {
+    self.postMessage(null);
   }
 };

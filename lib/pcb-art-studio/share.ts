@@ -67,6 +67,7 @@ const fields = [
   "windows",
   "bites",
   "mark",
+  "wideMargin",
 ] as const satisfies readonly (keyof Design)[];
 export const textLimits = { title: 80, subtitle: 100, lines: 240, qr: 300 };
 export function cleanText(s: string) {

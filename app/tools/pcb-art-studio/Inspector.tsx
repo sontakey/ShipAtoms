@@ -1,8 +1,7 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/Filters";
-import { ActionButton, ChoiceStrip } from "@/components/ShellKit";
-import { MerchantLink } from "@/components/MerchantLink";
+import { ChoiceStrip } from "@/components/ShellKit";
 import PcbBoard3D from "@/components/PcbBoard3D";
 import { PcbIcon as Icon } from "@/components/PcbIcon";
 import {
@@ -23,7 +22,6 @@ import {
 } from "@/lib/pcb-art-studio/share";
 import { boardToSpec } from "@/lib/pcb-art-studio/surface";
 import { track } from "@/lib/analytics";
-import { settings } from "@/lib/pcb-art-studio/gerber";
 
 type Preview = ReturnType<typeof compose>;
 export type Change = (patch: Partial<Design>, group?: string) => void;
@@ -382,6 +380,11 @@ export function BoardPanel(props: Options) {
         </>
       )}
       {t === 4 && check("stand", "Leave 10 mm clear for a stand")}
+      {check("wideMargin", "Wide margins")}
+      <p className="pcbNote">
+        Trim art around edges and holes to leave at least 0.7 mm for routing.
+        Useful for Elecrow.
+      </p>
       {check("bites", "Mouse-bite perforations")}
       {d.bites && (
         <p className="pcbNote">
@@ -443,6 +446,26 @@ export function FinishPanel({ d, change }: Options) {
           </button>
         ))}
       </div>
+      <p className="pcbNote">
+        {
+          (
+            {
+              Black:
+                "Glossy black makes metal stand out and hides most of the copper beneath it.",
+              "Matte Black":
+                "A matte surface softens reflections. Fine traces beneath the black coating can disappear.",
+              White:
+                "White reflects more light. It pairs well with black lettering, but silver details can fade into it.",
+              Green:
+                "Green often lets you see the copper underneath as a second, lighter shade.",
+              Blue: "Blue gives warm gold a cool background. Darker shades can hide covered traces.",
+              Red: "Red warms up gold reflections. Silver gives the artwork a sharper contrast.",
+              Purple:
+                "Purple contrasts with gold and white ink. The shade changes with the shop and the batch.",
+            } as Record<string, string>
+          )[d.mask]
+        }
+      </p>
       <h3>Exposed metal</h3>
       <div role="group" aria-label="Metal finish" className="pcbFinishes">
         {choices.finish.map((name, i) => (
@@ -458,8 +481,8 @@ export function FinishPanel({ d, change }: Options) {
               {i ? "HASL Silver" : "ENIG Gold"}
               <small>
                 {i
-                  ? "Lead-free solder with a softly rippled shine."
-                  : "Thin gold over nickel for sharp, reflective details."}
+                  ? "Lead-free solder gives silver highlights a rippled shine. Small details can look softer."
+                  : "Flat gold over nickel keeps edges sharp and usually costs more."}
               </small>
             </span>
             {name === d.finish && <Icon name="check" />}
@@ -467,132 +490,10 @@ export function FinishPanel({ d, change }: Options) {
         ))}
       </div>
       <p className="pcbNote">
-        {d.mask === "White" ? "Black" : "White"} silkscreen.{" "}
-        {d.mask === "White" && d.finish === "Lead-free HASL Silver"
-          ? "Silver can blend into white mask. Tilt the board to check contrast."
-          : "Colors and reflectivity vary by fabricator."}
+        {d.mask === "White" ? "Black" : "White"} silkscreen adds raised, opaque
+        ink. Shops may trim ink near exposed metal. Thin strips of mask between
+        openings can wash away.
       </p>
-    </>
-  );
-}
-
-function proof(n: number) {
-  return Number.isFinite(n) ? n.toFixed(2) + " mm" : "None";
-}
-export function OrderPanel({
-  b,
-  share,
-  download,
-  busy,
-  stale,
-}: {
-  b?: Preview;
-  share: () => void;
-  download: () => void;
-  busy: boolean;
-  stale: boolean;
-}) {
-  const [copied, setCopied] = useState("");
-  useEffect(() => setCopied(""), [b]);
-  if (!b || stale) return <p role="status">Preparing your board...</p>;
-  const template = templates[b.d.template];
-  return (
-    <>
-      <h2>Share &amp; order</h2>
-      <ActionButton className="pcbWide" onClick={share}>
-        <Icon name="share" />
-        Share a remix link or PNG
-      </ActionButton>
-      <h3>Fabrication checks</h3>
-      <div className="pcbProof">
-        <strong>
-          {b.errors.length ? "Fix before export" : "Geometry passed"}
-        </strong>
-        {b.errors.map((e) => (
-          <p key={e} className="pcbError">
-            {e}
-          </p>
-        ))}
-        {b.warnings.map((w) => (
-          <p key={w}>{w}</p>
-        ))}
-        <dl>
-          {[
-            ["Minimum copper", b.copper],
-            ["Minimum ink", b.silk],
-            ["Edge clearance", b.clearance],
-            ["Smallest drill", b.minDrill],
-            ["Smallest text", b.min],
-          ].map(([label, n]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{proof(+n)}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <ActionButton
-        primary
-        className="pcbWide"
-        onClick={download}
-        disabled={stale || !!b.errors.length || busy}
-      >
-        <Icon name="download" />
-        {busy ? "Checking every layer..." : "Download Gerber ZIP"}
-      </ActionButton>
-      <p className="pcbNote">
-        The ZIP is parsed and plotted before download. Inspect diagonal
-        contacts, mask slivers, drill plating and registration in the fab
-        viewer.
-      </p>
-      <details id="order">
-        <summary>Order this board</summary>
-        <p>
-          Upload the ZIP to your fabricator. Match the settings below and
-          approve the preview before paying.
-        </p>
-        <p className="pcbJob">{settings(b)}</p>
-        <ActionButton
-          className="pcbWide"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(settings(b));
-              setCopied("Settings copied.");
-            } catch {
-              setCopied("Select the settings above to copy manually.");
-            }
-          }}
-        >
-          <Icon name="copy" />
-          Copy fab settings
-        </ActionButton>
-        {copied && <p role="status">{copied}</p>}
-        {[
-          ["PCBWay", "https://pcbway.com/g/UEB5kp"],
-          ["Elecrow", "https://www.elecrow.com/pcb-manufacturing.html"],
-          ["JLCPCB", "https://cart.jlcpcb.com/quote"],
-          ["OSH Park", "https://oshpark.com/"],
-        ].map(([fab, href]) => (
-          <div
-            key={fab}
-            className="pcbFab"
-            onClick={(e) => {
-              if ((e.target as Element).closest("a"))
-                track("studio_order_click", { fab, template });
-            }}
-          >
-            <MerchantLink name={fab} href={href}>
-              {fab}
-              <Icon name="external" size={16} />
-            </MerchantLink>
-          </div>
-        ))}
-        <p>
-          Check current color, thickness and finish options. OSH Park offers a
-          limited set. For backlighting, request translucent FR-4 and test a
-          sample.
-        </p>
-      </details>
     </>
   );
 }

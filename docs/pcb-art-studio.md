@@ -26,6 +26,33 @@ The positive Gerber flashes follow a 0.20 mm grid. Mask layers represent opening
 
 Before download the export worker unpacks the ZIP and uses Tracespace to parse and plot the six films, router outline and Excellon file. It compares geometry and plating annotations to the current design. The included settings sheet describes the intended finish and substrate. Check mask registration, diagonal contacts, plating, slots, breakaway tabs, QR readability and material availability with the selected fabricator before ordering.
 
+### Reading a fabrication report
+
+The order panel checks the current board with the selected shop before enabling the download. Switching profiles invalidates the previous package. Changing margins or applying the purple OSH Park stack changes the design and can be undone. A board link includes those design changes. The recipient chooses their own shop.
+
+Each result has a status and a reason. A missing, malformed or mismatched file blocks export. An unperformed check is marked skipped. A valid no-hole design still gets its empty drill file verified and the diameter test is skipped. If the worker or digest fails, the download remains disabled. Warnings call out registration, mask slivers and corner-only contacts for human review.
+
+The checker reconstructs the six separate plotted films and compares them cell for cell, including the reverse side. It checks aperture size and location, slot geometry and drill plating per tool. It plots dense absolute flashes in bounded blocks with the original header and current aperture. The routed outer polygon is checked segment by segment and interior cuts are checked against their intended capsule radius, path length and area. Every printable letter and digit has its height measured in the exported ink. The back mark uses individual mirrored glyph boxes. The studio also checks for ink on openings or drill cuts. Reading fine decorative text baked into an uploaded image and physically scanning QR codes require a proof.
+
+### Fabrication profiles
+
+Limits were reviewed on 2027-01-01 for two-layer, 1 oz FR-4. The values in `lib/pcb-art-studio/fabricators.ts` include conservative studio choices. Widths and internal gaps use horizontal and vertical runs. Copper width, gap and annular ring must still meet the profile minimum after a 20 percent reduction. That allowance is a design choice based on published track tolerances. It does not predict a factory yield. Corner-only contacts can open and thin mask webs may disappear. Inspect them in the factory proof. Apply Wide margins to allow extra room at edges and cuts.
+
+| Profile and sources | Rules and service assumptions |
+| --- | --- |
+| [PCBWay capabilities](https://www.pcbway.com/capabilities.html) | Standard 0.10 mm trace and space, 0.15 mm ink and 0.8 mm legend. The studio reserves 0.254 mm component rings and 0.30 mm from the routed edge. Confirm G85 slots with CAM. |
+| [Elecrow regular PCB](https://www.elecrow.com/pcb-manufacturing.html) and [specification](https://www.elecrow.com/download/quote/PCB_Specification_FAQ.pdf) | 6 mil trace and space, 0.70 mm to the outline, 0.30 mm drills and 0.80 mm slots. The 0.25 mm IC dam guidance is advisory for decorative slivers. Use an outline cutout. |
+| [JLCPCB rigid board capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) | 0.10 mm trace and space, 1 mm lettering, 0.50 mm non-plated holes and 1 mm non-plated slots. Black or white needs a wider mask bridge. Use an outline cutout. Matte black needs confirmation. |
+| [OSH Park two-layer service](https://docs.oshpark.com/services/two-layer/) and [drill slots](https://docs.oshpark.com/submitting-orders/slots/) | Purple, 1.6 mm, ENIG, three copies. 6 mil trace and space, 15 mil to the edge, 10 mil drill and 20 mil G85 slot. The thinner service uses a different copper weight. |
+
+The shop selector changes the quantity, slot callout and check limits. Request a live quote before paying. The published entry offers at [JLCPCB](https://jlcpcb.com/) and [PCBWay](https://www.pcbway.com/) cover different batch sizes. The dimension-based reference uses OSH Park’s [standard](https://docs.oshpark.com/services/two-layer/) and [Super Swift](https://docs.oshpark.com/services/super-swift/) prices of $5 and $10 per square inch, respectively, for three copies. The estimate uses the enclosing rectangle, including for a coaster. Allow for shipping, tax, customs, holidays and CAM approval. Assembly costs from field reports do not estimate a bare art board.
+
+The studio only emits partner order links that resolve through `lib/merchant.ts`. PCBWay starts at its referral landing page and requires a separate quote upload. Elecrow goes through Awin. JLCPCB and OSH Park retain copyable settings without unregistered purchase links. Nothing is sent to a shop automatically.
+
+### Export history
+
+The worker fingerprints the final nine-file ZIP with SHA-256. ZIP timestamps are fixed so equivalent jobs reproduce the same bytes. Each download records the real export time, selected profile, rule version, measurements, warnings, skipped checks, full hash and order settings in a separate JSON receipt. IndexedDB stores the receipt and ZIP in one transaction. The history view rechecks the hash before downloading a saved file. The downloadable receipt survives browser storage failures if the user saves it when prompted. Clearing site data removes local history. Keep a separate copy of the receipt and the actual ordered ZIP. The fingerprint identifies the file and supplies no evidence of physical production or factory approval.
+
 ## Reproducing the evidence
 
 Run these commands from the repository root. Use a local production server with filesystem snapshots for the workflow and upload checks. Those two checks write only test snapshots on that server. Run FPS and Lighthouse separately on an idle machine with hardware acceleration enabled.
@@ -43,6 +70,9 @@ node --import tsx scripts/pcb-art-browser.mjs --gallery
 node --import tsx scripts/pcb-art-browser.mjs --materials
 node --import tsx scripts/pcb-art-browser.mjs --responsive
 node --import tsx scripts/pcb-art-browser.mjs --workflow
+node --import tsx scripts/pcb-art-browser.mjs --fabrication
+node --import tsx scripts/pcb-art-browser.mjs --dense
+node --import tsx scripts/pcb-art-browser.mjs --delivery
 node --import tsx scripts/pcb-art-browser.mjs --upload
 node --import tsx scripts/pcb-art-browser.mjs --storage
 node --import tsx scripts/pcb-art-browser.mjs --meta

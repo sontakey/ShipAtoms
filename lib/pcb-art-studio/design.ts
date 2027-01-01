@@ -63,6 +63,7 @@ export const initial = {
   windows: false,
   bites: false,
   mark: false,
+  wideMargin: false,
 };
 export type Design = typeof initial;
 export const slugs = [
@@ -250,12 +251,26 @@ function letteringMargin(bits: Uint8Array, W: number, H: number) {
     }
   return clear;
 }
-export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
+// Half-open cell bounds identify the lettering in the exported silk. The
+// validator reads the printed rows inside each box from the plotted files.
+export type LetterBox = {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+};
+export function board(
+  d: Design,
+  image?: Uint8Array,
+  text?: Uint8Array,
+  letters: LetterBox[] = [],
+) {
   const g = geometry(d),
     { w, h, holes, edge } = g,
     W = w * 5,
     H = h * 5;
   image ??= engraving(d, W, H);
+  const keepout = d.wideMargin ? 0.9 : 0.65;
   const marginForInk = text ? letteringMargin(text, W, H) : undefined;
   const backInk = d.mark ? signature(W, H, d.template) : undefined;
   const cells = new Uint8Array(W * H),
@@ -293,12 +308,12 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
       const header =
         d.template === 1 && d.sao && x > 5 && x < 15 && y > 9 && y < 22;
       if (
-        e < 0.65 ||
+        e < keepout ||
         holes.some(
           (p) =>
             Math.abs(y - p.y) < p.r + 1.65 &&
             Math.max(0, Math.abs(x - p.x) - p.slot / 2) ** 2 + (y - p.y) ** 2 <
-              ((p.pad ? 1 : p.r) + 0.65) ** 2,
+              ((p.pad ? 1 : p.r) + keepout) ** 2,
         ) ||
         (d.template === 4 && d.stand && y > h - 10) ||
         header
@@ -471,6 +486,7 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
     ...g,
     cells,
     backInk,
+    letters,
     W,
     H,
     errors,

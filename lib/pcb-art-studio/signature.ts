@@ -15,16 +15,32 @@ const letters: Record<string, number[]> = {
   m: [0, 0, 26, 21, 21, 21, 21],
   s: [0, 0, 15, 16, 14, 1, 30],
 };
-export function signature(W: number, H: number, template: number) {
-  const bits = new Uint8Array(W * H);
+export function signatureLetters(W: number, H: number, template: number) {
   const line = "Made at ShipAtoms";
   const top = H - (template === 4 ? 73 : template === 2 ? 28 : 20);
-  const right = Math.floor((W + line.length * 6) / 2) - 1;
-  Array.from(line).forEach((letter, i) =>
-    letters[letter]?.forEach((row, j) => {
+  const end = Math.floor((W + line.length * 6) / 2);
+  return Array.from(line).flatMap((letter, i) => {
+    const right = end - i * 6;
+    return letters[letter]
+      ? [
+          {
+            rows: letters[letter],
+            top,
+            bottom: top + 7,
+            right,
+            left: right - 5,
+          },
+        ]
+      : [];
+  });
+}
+
+export function signature(W: number, H: number, template: number) {
+  const bits = new Uint8Array(W * H);
+  for (const { rows, top, right } of signatureLetters(W, H, template))
+    rows.forEach((row, j) => {
       for (let k = 0; k < 5; k++)
-        if (row & (16 >> k)) bits[(top + j) * W + right - i * 6 - k] = 1;
-    }),
-  );
+        if (row & (16 >> k)) bits[(top + j) * W + right - 1 - k] = 1;
+    });
   return bits;
 }

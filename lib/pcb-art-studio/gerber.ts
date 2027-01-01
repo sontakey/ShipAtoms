@@ -1,6 +1,7 @@
 import { zipSync, strToU8 } from "fflate";
 import {
   type Board,
+  type Point,
   templates,
   METAL,
   COVERED,
@@ -8,12 +9,13 @@ import {
   INK,
   pitch,
 } from "./design";
-export function settings({
-  w,
-  h,
-  thickness,
-  d,
-}: Pick<Board, "w" | "h" | "thickness" | "d">) {
+import { defaultFab, processFor, rulesVersion, type Fab } from "./fabricators";
+export type JobBoard = Omit<Board, "edge">;
+
+export function settings(
+  { w, h, thickness, d }: Pick<Board, "w" | "h" | "thickness" | "d">,
+  fab: Fab = defaultFab,
+) {
   return (
     templates[d.template] +
     " / " +
@@ -28,12 +30,32 @@ export function settings({
     d.finish +
     " / " +
     (d.mask === "White" ? "black" : "white") +
-    " silk / 5 copies (3 at OSH Park)"
+    " silk / " +
+    processFor(fab, d.mask).quantity +
+    " copies / " +
+    fab
   );
 }
-export function archive(b: Omit<Board, "edge">) {
+// The router follows the centre of the thin stroke. Two semicircles
+// and two straight sides make one closed, non-plated slot cutout.
+function slotOutline({ x, y, slot, r }: Board["holes"][number]): Point[] {
+  const path: Point[] = [];
+  for (const side of [1, -1])
+    for (let i = 0; i <= 48; i++) {
+      const angle = Math.PI * (i / 48 - 0.5);
+      path.push([
+        x + side * (slot / 2 + r * Math.cos(angle)),
+        y + side * r * Math.sin(angle),
+      ]);
+    }
+  return [...path, path[0]];
+}
+export function archive(b: JobBoard, fab: Fab = defaultFab) {
   if (b.errors.length) throw Error(b.errors.join(" "));
   const { cells, W, H, h, holes, outline } = b;
+  const routed = processFor(fab, b.d.mask).slotFile === "outline";
+  const cuts = holes.filter((p) => p.slot && routed);
+  const drills = holes.filter((p) => !p.slot || !routed);
   const files: Record<string, Uint8Array> = {};
   function save(name: string, body: string) {
     files[name] = strToU8(body + "\n");
@@ -86,12 +108,20 @@ export function archive(b: Omit<Board, "edge">) {
     "Edge_Cuts.gm1",
     head +
       "%ADD10C,0.05*%\nD10*\nG01*\n" +
-      outline
-        .map(([x, y], i) => coord(x, y) + (i ? "D01*" : "D02*"))
+      [outline, ...cuts.map(slotOutline)]
+        .map((path) =>
+          path
+            .map(([x, y], i) => coord(x, y) + (i ? "D01*" : "D02*"))
+            .join("\n"),
+        )
         .join("\n") +
       "\nM02*",
   );
-  const tools = [...new Set(holes.map((p) => p.r))];
+  // PTH and NPTH can have the same diameter. Never collapse them onto a
+  // single Excellon tool because that would lose the plating instruction.
+  const tools = drills.filter(
+    (p, i) => drills.findIndex((q) => q.r === p.r && q.pad === p.pad) === i,
+  );
   const drill = (x: number, y: number) =>
     "X" + x.toFixed(3) + "Y" + (h - y).toFixed(3);
   save(
@@ -99,18 +129,18 @@ export function archive(b: Omit<Board, "edge">) {
     [
       "M48",
       "METRIC,TZ",
-      ...tools.flatMap((r, i) => [
-        holes.some((p) => p.r === r && p.pad)
+      ...tools.flatMap(({ r, pad }, i) => [
+        pad
           ? "; #@! TA.AperFunction,Plated,PTH,ComponentDrill"
           : "; #@! TA.AperFunction,NonPlated,NPTH,MechanicalDrill",
         "T0" + (i + 1) + "C" + (2 * r).toFixed(3),
       ]),
       "M95",
       "G90",
-      ...tools.flatMap((r, i) => [
+      ...tools.flatMap(({ r, pad }, i) => [
         "T0" + (i + 1),
-        ...holes
-          .filter((p) => p.r === r)
+        ...drills
+          .filter((p) => p.r === r && p.pad === pad)
           .map(
             (p) =>
               drill(p.x - p.slot / 2, p.y) +
@@ -123,8 +153,23 @@ export function archive(b: Omit<Board, "edge">) {
   save(
     "README.txt",
     [
-      settings(b),
-      "Review drill plating with CAM. Header 1.00 mm plated, other holes and G85 slot non-plated. No electrical routing.",
+      settings(b, fab),
+      "ShipAtoms PCB Art Studio / rule set " + rulesVersion,
+      "Bare board only. No electrical routing or assembly.",
+      ...(holes.some((p) => p.pad)
+        ? ["Six 1.00 mm plated header holes. Confirm plating with CAM."]
+        : []),
+      ...(holes.some((p) => !p.pad && !p.slot)
+        ? ["All round holes outside the header are non-plated."]
+        : []),
+      ...(holes.some((p) => p.slot)
+        ? [
+            "Non-plated lanyard slot in " +
+              (routed
+                ? "Edge_Cuts.gm1 only (closed cutout)."
+                : "drill.drl only (G85)."),
+          ]
+        : []),
       "Mask files are openings. Keep both faces clear at translucent windows. Check layer registration and optical contrast in a proof.",
       ...(b.d.bites
         ? [
@@ -134,5 +179,7 @@ export function archive(b: Omit<Board, "edge">) {
       ...b.warnings,
     ].join("\n"),
   );
-  return zipSync(files);
+  // Receipt time is stored separately. Fixed local ZIP timestamps make
+  // a repeated export of unchanged manufacturing data byte-identical.
+  return zipSync(files, { mtime: new Date(2000, 0, 1) });
 }

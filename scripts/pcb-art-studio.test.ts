@@ -18,7 +18,29 @@ import {
 } from "../lib/pcb-art-studio/design";
 import { filmCell } from "../lib/pcb-art-studio/render";
 import { archive } from "../lib/pcb-art-studio/gerber";
-import { validateArchive } from "../lib/pcb-art-studio/validate";
+import { createHash } from "node:crypto";
+import { brokenBoards } from "./fixtures/pcb-art";
+import { merchant, sponsoredRel } from "../lib/merchant";
+import { Checks, summarize } from "../lib/pcb-art-studio/checks";
+import { measureRuns } from "../lib/pcb-art-studio/dfm";
+import {
+  fabs,
+  priceGuide,
+  processFor,
+  orderDestination,
+  type Fab,
+} from "../lib/pcb-art-studio/fabricators";
+import { verifyExport } from "../lib/pcb-art-studio/verifyExport";
+import {
+  receiptFor,
+  recentExports,
+  saveExport,
+  verifiedBlob,
+} from "../lib/pcb-art-studio/receipts";
+import {
+  inspectArchive,
+  validateArchive,
+} from "../lib/pcb-art-studio/validate";
 import { compose, fitImage } from "../lib/pcb-art-studio/artwork";
 import {
   edit,
@@ -304,6 +326,7 @@ test("versioned share links preserve every setting and open legacy designs", () 
       light: true,
       mark: true,
       bites: true,
+      wideMargin: true,
     };
     const code = encodeDesign(edited);
     assert.match(code, /^v2[0-4]_[A-Za-z0-9_-]+$/);
@@ -867,4 +890,291 @@ test("registered originals include all WebGL posters, variants and social images
     ).metadata();
     assert.deepEqual([width, height, format], [1200, 630, "png"]);
   }
+});
+
+for (const fault of brokenBoards)
+  test("DFM rejects " + fault.name, () => {
+    const b = fault.master();
+    const fab = fault.fab ?? "PCBWay";
+    const good = archive(b, fab);
+    const clean = inspectArchive(good, b, fab);
+    assert.equal(
+      clean.readyToHash,
+      true,
+      "the undamaged fixture must be releasable",
+    );
+    assert.equal(
+      clean.list().find((c) => c.id === fault.expected)?.status,
+      "passed",
+    );
+    let broken: Uint8Array;
+    if ("file" in fault) {
+      const files = unzipSync(good);
+      const value = strFromU8(files[fault.file]);
+      const altered = fault.damage(value);
+      assert.notEqual(altered, value, "the fault must alter the file");
+      files[fault.file] = strToU8(altered);
+      broken = zipSync(files);
+    } else {
+      fault.breakBoard(b);
+      broken = archive(b, fab);
+    }
+    const result = inspectArchive(broken, b, fab);
+    const check = result.list().find((c) => c.id === fault.expected);
+    assert.equal(check?.status, "failed", JSON.stringify(check));
+    assert.equal(result.readyToHash, false);
+  });
+
+test("all four profiles inspect routed or drilled slots in exactly one file", async () => {
+  for (const fab of fabs) {
+    const b = board(presets[1]);
+    const result = await verifyExport(b, fab);
+    assert.ok(
+      result.zip,
+      fab + JSON.stringify(result.checks.filter((c) => c.status === "failed")),
+    );
+    const files = unzipSync(result.zip.bytes);
+    const routed = fab === "Elecrow" || fab === "JLCPCB";
+    const drill = strFromU8(files["drill.drl"]);
+    const edge = strFromU8(files["Edge_Cuts.gm1"]);
+    assert.equal(drill.includes("G85"), !routed);
+    assert.equal(edge.match(/D02\*/g)?.length, routed ? 2 : 1);
+    assert.equal((drill.match(/^X/gm) ?? []).length, routed ? 6 : 7);
+    for (const name of [
+      "drills",
+      "slots",
+      "outline",
+      "F_Cu.gtl",
+      "B_Cu.gbl",
+      "F_Mask.gts",
+      "B_Mask.gbs",
+      "F_Silkscreen.gto",
+      "B_Silkscreen.gbo",
+      "hash",
+    ])
+      assert.equal(
+        result.checks.find((c) => c.id === name)?.status,
+        "passed",
+        fab + " " + name,
+      );
+    assert.match(strFromU8(files["README.txt"]), new RegExp(fab));
+    assert.equal(
+      result.checks.find((c) => c.id === "lettering")?.status,
+      "skipped",
+    );
+  }
+  const noHeader = board({ ...presets[1], sao: false });
+  const job = await verifyExport(noHeader, "JLCPCB");
+  assert.ok(job.zip);
+  assert.equal(job.checks.find((c) => c.id === "drillSize")?.status, "skipped");
+  assert.equal(job.checks.find((c) => c.id === "slots")?.status, "passed");
+});
+
+test("all starters work with standard and wide margins and a compatible process", async () => {
+  for (const d of presets) {
+    for (const fab of ["PCBWay", "Elecrow"] as const) {
+      const b = board({ ...d, wideMargin: fab === "Elecrow" });
+      const result = await verifyExport(b, fab);
+      assert.ok(
+        result.zip,
+        JSON.stringify(result.checks.filter((c) => c.status === "failed")),
+      );
+      assert.equal(summarize(result.checks).failed, 0);
+      assert.equal(
+        result.checks.find((c) => c.id === "edge")?.status,
+        "passed",
+      );
+      assert.equal(
+        result.checks.find((c) => c.id === "mask")?.status,
+        "warning",
+      );
+    }
+  }
+});
+
+test("per-fab stock, edge and letter limits block incompatible downloads", async () => {
+  const d = presets[0];
+  const incompatible = await verifyExport(board(d), "OSH Park");
+  assert.equal(incompatible.zip, undefined);
+  assert.deepEqual(
+    incompatible.checks.filter((c) => c.status === "failed").map((c) => c.id),
+    ["stock", "finish"],
+  );
+  assert.ok(incompatible.checks.slice(3).every((c) => c.status === "skipped"));
+  const edge = await verifyExport(board(d), "Elecrow");
+  assert.equal(edge.zip, undefined);
+  assert.equal(edge.checks.find((c) => c.id === "edge")?.status, "failed");
+  const small = compose(
+    { design: { ...d, title: "A", subtitle: "one", size: 2 } },
+    silkFont(),
+  );
+  assert.deepEqual(small.errors, []);
+  const proof = await verifyExport(small, "JLCPCB");
+  assert.equal(proof.zip, undefined);
+  assert.equal(
+    proof.checks.find((c) => c.id === "lettering")?.status,
+    "failed",
+  );
+  assert.match(
+    proof.checks.find((c) => c.id === "lettering")!.detail,
+    /0.6 mm.*1 mm/,
+  );
+  assert.equal(processFor("JLCPCB", "White").maskWeb, 0.13);
+  assert.equal(processFor("JLCPCB", "Green").maskWeb, 0.1);
+  assert.throws(() => processFor("toString" as Fab, d.mask), /supported/);
+  assert.equal(processFor("PCBWay", d.mask).letter, 0.8);
+  assert.equal(processFor("OSH Park", d.mask).quantity, 3);
+});
+
+test("mask strips, internal gaps and diagonal contacts are measured on both axes", () => {
+  const a = measureRuns(Uint8Array.from([0, 1, 0, 1, 0, 0, 1, 0, 1, 0]), 5);
+  assert.equal(a.line, 0.2);
+  assert.equal(a.gap, 0.2);
+  const b = measureRuns(Uint8Array.from([1, 1, 0, 0, 1, 1]), 2);
+  assert.equal(b.gap, 0.2);
+  assert.equal(measureRuns(Uint8Array.from([0, 1, 1, 0]), 2).corners, 1);
+  assert.equal(measureRuns(Uint8Array.from([0, 0, 1, 0]), 4).gap, Infinity);
+  assert.equal(measureRuns(new Uint8Array(50), 10).line, Infinity);
+});
+
+test("skipped checks never count as passes or unlock a partial export", async () => {
+  const blank = new Checks();
+  assert.equal(blank.readyToHash, false);
+  assert.ok(blank.list().every((c) => c.status === "skipped"));
+  const partial = inspectArchive(archive(board(presets[0])), board(presets[0]));
+  assert.equal(partial.readyToHash, true);
+  partial.skip("drills", "Drill check not configured.");
+  assert.equal(partial.readyToHash, false);
+  const invalid = await verifyExport(
+    board({ ...presets[0], high: 1 }),
+    "PCBWay",
+  );
+  assert.equal(invalid.zip, undefined);
+  assert.equal(invalid.checks.find((c) => c.id === "design")?.status, "failed");
+  assert.equal(
+    invalid.checks.find((c) => c.id === "package")?.status,
+    "skipped",
+  );
+  const b = board(presets[1]);
+  const files = unzipSync(archive(b));
+  delete files["F_Silkscreen.gto"];
+  const report = inspectArchive(zipSync(files), b);
+  const rows = report.list();
+  assert.equal(report.readyToHash, false);
+  assert.equal(rows.find((c) => c.id === "F_Silkscreen.gto")?.status, "failed");
+  assert.equal(rows.find((c) => c.id === "ink")?.status, "skipped");
+  assert.equal(rows.find((c) => c.id === "outline")?.status, "passed");
+  const { passed, warning, failed, skipped } = summarize(rows);
+  assert.equal(passed + warning + failed + skipped, rows.length);
+  assert.ok(skipped > 0 && failed > 0);
+  const corrupt = inspectArchive(new Uint8Array([1, 2]), b);
+  assert.equal(corrupt.readyToHash, false);
+  assert.ok(
+    corrupt
+      .list()
+      .slice(4)
+      .every((c) => c.status === "skipped"),
+  );
+  const extra = inspectArchive(
+    zipSync({ ...unzipSync(archive(b)), "old.gtl": strToU8("old") }),
+    b,
+  );
+  assert.equal(extra.list().find((c) => c.id === "package")?.status, "failed");
+});
+
+test("a receipt verifies the downloaded ZIP, detects substitutions and remains local", async () => {
+  const b = board({ ...presets[0], mark: true });
+  const { zip, checks } = await verifyExport(b, "PCBWay");
+  assert.ok(zip);
+  const receipt = receiptFor(b, "PCBWay", zip, checks);
+  assert.equal(
+    receipt.sha256,
+    createHash("sha256").update(zip.bytes).digest("hex"),
+  );
+  assert.deepEqual(zip.bytes, archive(b));
+  assert.deepEqual(receipt.checks, checks);
+  assert.equal(receipt.etchAllowance, 0.2);
+  assert.equal(receipt.limits.letter, 0.8);
+  assert.match(receipt.filename, new RegExp(receipt.sha256.slice(0, 12)));
+  assert.notEqual(receipt.id, receiptFor(b, "PCBWay", zip, checks).id);
+  const blob = new Blob([zip.bytes]);
+  assert.equal(await verifiedBlob(receipt, blob), blob);
+  const altered = zip.bytes.slice();
+  altered[130] ^= 1;
+  await assert.rejects(verifiedBlob(receipt, new Blob([altered])), /hash/);
+  await assert.rejects(verifiedBlob(receipt), /missing/);
+  await assert.rejects(saveExport(receipt, blob), /indexedDB/);
+  await assert.rejects(recentExports(), /indexedDB/);
+});
+
+test("quotes disclose batch sizes and handoffs only use registered referrals", () => {
+  const sized = priceGuide(board(presets[0]), "PCBWay");
+  assert.match(sized.guidance, /\$2 to \$5/);
+  assert.match(sized.reference, /\$36\.23 to \$72\.46/);
+  assert.match(
+    priceGuide(board(presets[3]), "Elecrow").guidance,
+    /larger than 100/,
+  );
+  assert.match(
+    priceGuide(board(presets[1]), "OSH Park").lead,
+    /9 to 12 calendar/,
+  );
+  const way = merchant(orderDestination("PCBWay")!);
+  assert.equal(way?.href, "https://pcbway.com/g/UEB5kp");
+  assert.equal(way?.rel, sponsoredRel);
+  assert.equal(merchant("https://www.pcbway.com/capabilities.html"), null);
+  const crow = merchant(orderDestination("Elecrow")!);
+  assert.equal(crow?.rel, sponsoredRel);
+  const url = new URL(crow!.href);
+  assert.equal(url.hostname, "www.awin1.com");
+  assert.deepEqual(url.searchParams.getAll("awinmid"), ["82721"]);
+  assert.deepEqual(url.searchParams.getAll("awinaffid"), ["3208103"]);
+  assert.equal(
+    url.searchParams.get("ued"),
+    "https://www.elecrow.com/pcb-manufacturing.html",
+  );
+  for (const fab of ["JLCPCB", "OSH Park"] as const)
+    assert.equal(orderDestination(fab), undefined);
+});
+
+test("a dense layer is checked through the last flash and never overflows the parser stack", () => {
+  const w = 110,
+    side = w * 5;
+  const source = Uint8Array.from({ length: side * side }, (_, i) =>
+    i % 2 ? 85 : 0,
+  );
+  const b = board({ ...presets[3], width: w, height: w }, source);
+  const bytes = archive(b);
+  const files = unzipSync(bytes);
+  const film = strFromU8(files["F_Cu.gtl"]);
+  assert.ok(film.length > 3_000_000);
+  validateArchive(bytes, b);
+  files["F_Cu.gtl"] = strToU8(
+    film.replace(/X\d+Y\d+D03\*\nM02\*\n$/, "M02*\n"),
+  );
+  assert.ok(files["F_Cu.gtl"].length < film.length);
+  const damaged = inspectArchive(zipSync(files), b);
+  assert.equal(
+    damaged.list().find((c) => c.id === "F_Cu.gtl")?.status,
+    "failed",
+  );
+  assert.equal(damaged.readyToHash, false);
+});
+
+test("rear ink checks each mirrored letter and rejects an opening behind it", () => {
+  const b = board({ ...presets[4], mark: true });
+  const ok = inspectArchive(archive(b), b);
+  const height = ok.list().find((c) => c.id === "lettering")!;
+  assert.equal(height.status, "passed");
+  assert.match(height.detail, /^1 mm/);
+  const cell = b.backInk!.indexOf(1);
+  b.cells[cell] = GLASS;
+  const bad = inspectArchive(archive(b), b);
+  assert.equal(bad.list().find((c) => c.id === "overlap")?.status, "failed");
+  const row = Math.floor(cell / b.W);
+  const column = cell % b.W;
+  for (let n = row; n < row + 7; n++)
+    b.backInk!.fill(0, n * b.W + column - 4, n * b.W + column + 5);
+  const gone = inspectArchive(archive(b), b);
+  assert.equal(gone.list().find((c) => c.id === "lettering")?.status, "failed");
 });

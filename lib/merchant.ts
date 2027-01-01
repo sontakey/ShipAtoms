@@ -30,8 +30,14 @@ export function merchant(href: string) {
       url.searchParams.set("ref", "sameersontakey");
       return tagged("omi");
     case "pcbway.com":
-      // Preserve project, capability and API deep links. The referral redirects home.
-      if (url.pathname !== "/" && url.pathname !== "/g/UEB5kp") return null;
+      // Order handoffs start at the referral landing page. Leave technical
+      // references, project pages and API links at their actual destination.
+      if (
+        !["/", "/g/ueb5kp", "/orderonline.aspx"].includes(
+          url.pathname.toLowerCase(),
+        )
+      )
+        return null;
       url = new URL("https://pcbway.com/g/UEB5kp");
       return tagged("pcbway");
     case "dfrobot.com":

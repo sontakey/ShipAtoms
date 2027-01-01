@@ -9,7 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import PcbBoard3D, { type PcbBoard3DHandle } from "@/components/PcbBoard3D";
-import PcbShareSheet, { downloadFile } from "@/components/PcbShareSheet";
+import PcbShareSheet from "@/components/PcbShareSheet";
 import { PcbIcon as Icon, type IconName } from "@/components/PcbIcon";
 import { ActionButton, ChoiceStrip } from "@/components/ShellKit";
 import { track } from "@/lib/analytics";
@@ -48,9 +48,10 @@ import {
   StylePanel,
   BoardPanel,
   FinishPanel,
-  OrderPanel,
   type Change,
 } from "./Inspector";
+import OrderPanel from "./OrderPanel";
+import { defaultFab, type Fab } from "@/lib/pcb-art-studio/fabricators";
 
 const posterFrames = presets.map((d) => {
   const { halfWidth, halfHeight } = studioProjection(geometry(d));
@@ -227,7 +228,7 @@ export default function Studio({
     [saveStatus, setSaveStatus] = useState<"pending" | "saved" | "failed">(
       "pending",
     ),
-    [busy, setBusy] = useState(false);
+    [fab, setFab] = useState<Fab>(defaultFab);
   const [active, activate] = useState(!!initialCode),
     [offline, setOffline] = useState(false),
     [reading, setReading] = useState(false);
@@ -236,8 +237,7 @@ export default function Studio({
   const [queue] = useState(previewQueue);
   const warnedAboutStorage = useRef(false);
   const stage = useRef<HTMLDivElement>(null),
-    viewer = useRef<PcbBoard3DHandle>(null),
-    job = useRef<Worker | null>(null);
+    viewer = useRef<PcbBoard3DHandle>(null);
   const b = preview?.b,
     stale = loading || preview?.draft !== draft;
   const spec = useMemo(
@@ -360,7 +360,6 @@ export default function Studio({
     document.addEventListener("keydown", key);
     return () => document.removeEventListener("keydown", key);
   }, [share, loading]);
-  useEffect(() => () => job.current?.terminate(), []);
   useEffect(() => {
     flip(false);
   }, [t, w, h, d.chamfer, d.bites]);
@@ -392,54 +391,6 @@ export default function Studio({
     }
   }
 
-  function download() {
-    if (!b || stale || b.errors.length || busy) return;
-    setBusy(true);
-    say("");
-    const finish = () => {
-      job.current?.terminate();
-      job.current = null;
-      setBusy(false);
-    };
-    try {
-      const worker = new Worker(
-        new URL(
-          "../../../lib/pcb-art-studio/export.worker.ts",
-          import.meta.url,
-        ),
-        { type: "module" },
-      );
-      job.current = worker;
-      worker.onmessage = ({ data }) => {
-        finish();
-        if (data.error) {
-          say(data.error);
-          return;
-        }
-        downloadFile(
-          new Blob([data.bytes], { type: "application/zip" }),
-          "shipatoms-" + slugs[t] + ".zip",
-        );
-        track("studio_export", {
-          template: templates[t],
-          mask_color: d.mask,
-          finish: d.finish,
-        });
-        say(
-          "Checked ZIP downloaded. Review the layers in your fabricator’s preview.",
-        );
-      };
-      worker.onerror = () => {
-        finish();
-        say("Could not start Gerber verification. Reconnect and try again.");
-      };
-      const { edge: _, ...data } = b;
-      worker.postMessage(data);
-    } catch {
-      finish();
-      say("Could not package the board. Try again in a current browser.");
-    }
-  }
   const capture = useCallback(
     async (small: boolean) => {
       if (!b || stale) return null;
@@ -752,7 +703,7 @@ export default function Studio({
               </button>
             ))}
           </div>
-          <fieldset disabled={loading || reading || busy} className="pcbPanel">
+          <fieldset disabled={loading || reading} className="pcbPanel">
             {step === 0 && (
               <ArtPanel
                 draft={draft}
@@ -767,8 +718,10 @@ export default function Studio({
             {step === 4 && (
               <OrderPanel
                 b={b}
-                download={download}
-                busy={busy}
+                fab={fab}
+                select={setFab}
+                change={change}
+                notify={say}
                 share={showShare}
                 stale={stale}
               />

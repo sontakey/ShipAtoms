@@ -1,4 +1,4 @@
-import { board, geometry, type Design } from "./design";
+import { board, geometry, type Design, type LetterBox } from "./design";
 
 export type Artwork = { width: number; height: number; pixels: Uint8Array };
 export type Draft = { design: Design; art?: Artwork };
@@ -32,6 +32,7 @@ export type SilkFont = {
 // platform text metrics, font substitution or image data in the share URL.
 function typeset(d: Design, W: number, H: number, font: SilkFont) {
   const bits = new Uint8Array(W * H);
+  const letters: LetterBox[] = [];
   let y = (d.y * H) / 100,
     min = Infinity,
     overflow = false,
@@ -48,6 +49,8 @@ function typeset(d: Design, W: number, H: number, font: SilkFont) {
     const advance = font.advanceWidth * scale;
     let x = (d.x * W) / 100 - (run.length * advance) / 2;
     const lines = new Map<number, number[]>();
+    const startBox = letters.length;
+    const firstX = x;
     for (const char of run) {
       const glyph = font.glyphs[char.codePointAt(0)!];
       const gx = x,
@@ -57,6 +60,8 @@ function typeset(d: Design, W: number, H: number, font: SilkFont) {
         missing = true;
         continue;
       }
+      let firstRow = H,
+        lastRow = 0;
       let u = 0,
         v = 0,
         x0 = 0,
@@ -65,6 +70,10 @@ function typeset(d: Design, W: number, H: number, font: SilkFont) {
         if (a < 0 || a > W || b < 0 || b > H) overflow = true;
         const lo = Math.max(0, Math.ceil(Math.min(v, b) - 0.5));
         const hi = Math.min(H, Math.ceil(Math.max(v, b) - 0.5));
+        if (hi > lo) {
+          firstRow = Math.min(firstRow, lo);
+          lastRow = Math.max(lastRow, hi);
+        }
         for (let row = lo; row < hi; row++) {
           const intersections = lines.get(row) ?? [];
           intersections.push(u + ((a - u) * (row + 0.5 - v)) / (b - v));
@@ -96,7 +105,24 @@ function typeset(d: Design, W: number, H: number, font: SilkFont) {
           }
         }
       }
+      // Punctuation has intentionally short marks. Measure every letter
+      // and digit separately so a tall neighbour cannot hide a tiny glyph.
+      if (/[\p{L}\p{N}]/u.test(char)) {
+        letters.push({
+          left: Math.round(gx),
+          right: Math.round(x),
+          top: firstRow,
+          bottom: lastRow,
+        });
+      }
     }
+    if (startBox === letters.length && lines.size)
+      letters.push({
+        left: Math.round(firstX),
+        right: Math.round(x),
+        top: Math.min(...lines.keys()),
+        bottom: Math.max(...lines.keys()) + 1,
+      });
     min = Math.min(min, lines.size / 5);
     for (const [j, xx] of lines) {
       xx.sort((a, b) => a - b);
@@ -108,7 +134,7 @@ function typeset(d: Design, W: number, H: number, font: SilkFont) {
     }
     y += em * 1.25;
   }
-  return { bits, min, overflow, missing };
+  return { bits, letters, min, overflow, missing };
 }
 
 export function compose({ design: d, art }: Draft, font?: SilkFont) {
@@ -117,7 +143,7 @@ export function compose({ design: d, art }: Draft, font?: SilkFont) {
   const text = font ? typeset(d, w * 5, h * 5, font) : undefined;
   if (!font && (d.title || d.subtitle || d.lines))
     throw Error("The lettering font has not loaded.");
-  const result = board(d, image, text?.bits);
+  const result = board(d, image, text?.bits, text?.letters);
   if (text?.overflow)
     result.errors.push(
       "Text extends beyond the board. Shorten it or move the baseline.",
