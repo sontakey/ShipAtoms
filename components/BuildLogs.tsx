@@ -1,3 +1,4 @@
+import { EditorialDates } from "@/components/EditorialDates";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { CodeBlock } from "./ReadingKit";
 import { logs, logCard, logPath, type BuildLog } from "@/lib/build-logs";
@@ -153,7 +154,7 @@ export function LogDetail({ log: l }: { log: BuildLog }) {
         summary={l.summary}
         details={
           <small>
-            {l.type} · {l.outcome} · {l.date} · {l.seconds.toFixed(2)} s total
+            {l.type} · {l.outcome} · <EditorialDates label={l.date} path={logPath(l)} /> · {l.seconds.toFixed(2)} s total
           </small>
         }
       >

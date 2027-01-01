@@ -1,3 +1,4 @@
+import { EditorialDates } from "@/components/EditorialDates";
 import { paperUrl } from "@/lib/paper";
 import { ActionLink } from "@/components/ShellKit";
 import { ReadingLayout } from "@/components/ReadingKit";
@@ -47,13 +48,7 @@ export default async function Entry({ params }: Props) {
             description: r.summary,
             url: base + path,
             citation: source,
-            about: {
-              "@type": "ScholarlyArticle",
-              name: r.title,
-              url: source,
-              datePublished: r.date,
-              author: r.authors.map((name) => ({ "@type": "Person", name })),
-            },
+            about: { "@id": source },
           },
         ]}
       />
@@ -64,6 +59,7 @@ export default async function Entry({ params }: Props) {
         detail
         details={
           <div className="lead-actions">
+            <EditorialDates path={path} />
             <ActionLink primary href={source}>
               Read paper
             </ActionLink>

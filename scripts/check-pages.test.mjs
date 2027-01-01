@@ -163,6 +163,7 @@ test("only rendered changes advance the revision", async () => {
   const { fingerprint, revision } = await import("./revisions.mjs");
   const hash = text => fingerprint("<main>" + text + "</main>");
   const before = hash('<p>Board</p>');
+  assert.equal(before, hash('<p>Board</p><small data-editorial-dates="">Published <time>2026-12-28</time></small>'));
   const same = hash('<p class="new">Board</p> · Updated <time>2026-12-30</time>');
   assert.equal(revision(before, same, "2026-12-29", "2026-12-31"), "2026-12-29");
   assert.equal(revision(before, hash("Chip"), "2026-12-29", "2026-12-31"), "2026-12-31");

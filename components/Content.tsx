@@ -1,4 +1,5 @@
 import { BuildReports } from "./BuildReports";
+import { EditorialDates } from "@/components/EditorialDates";
 import { MerchantLink } from "@/components/MerchantLink";
 import { SaveProject, Workbench } from "./Workbench";
 import { pageDates } from "@/lib/pageDates";
@@ -288,6 +289,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
           )
         }
       />
+      {pillar && <EditorialDates path={path} />}
       <ReadingLayout items={sections}>
         {converter && <LengthConverter />}
         {ohm ? <OhmCalculator /> : calculator && <Engineering id={r.slug} />}
@@ -841,6 +843,25 @@ export function Project({ slug }: { slug: string }) {
           )
         }
       >
+        {slug === "crosspoint-reader--crosspoint-reader" && (
+          <p>
+            Using an X3 or original X4? Choose the ESP32-C3 target. The X4 Pro
+            and Classic use the ESP32-S3. Check USB flashing is unlocked in the
+            <a href={p.url + "#readme"}> CrossPoint instructions</a> before installing.
+            For a first test, open an EPUB and try a StarDict lookup.
+            Compare <a href="/projects/bigbag--papyrix-reader">PapyriX release files</a>
+            {" "}or explore <a href="/chips/esp32-c3">ESP32-C3 projects</a>. See the <a href="/newsletter/pack">board selection checklist</a>.
+          </p>
+        )}
+        {slug === "bigbag--papyrix-reader" && (
+          <p>
+            The X3 and original X4 share <code>papyrix-xteink-c3.bin</code>.
+            The X4 Pro uses <code>papyrix-x4pro.bin</code> and the Classic uses
+            {" "}<code>papyrix-x4c.bin</code>. Check the <a href={p.url + "#readme"}>model list and USB lock warning</a>
+            {" "}before flashing. Compare <a href="/projects/crosspoint-reader--crosspoint-reader">CrossPoint for EPUB reading</a>
+            {" "}or browse <a href="/chips/esp32-c3">ESP32-C3 projects</a>. See the <a href="/newsletter/pack">board selection checklist</a>.
+          </p>
+        )}
         {design && (
           <p>
             <strong>{design.status}</strong>

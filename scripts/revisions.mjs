@@ -10,6 +10,7 @@ export function fingerprint(html) {
     // Production renders a signup form where offline builds show a fallback.
     .replace(/<aside\b[^>]*class="subscribe(?: [^"]*)?"[^>]*>[\s\S]*?<\/aside>/g, "")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, "")
+    .replace(/<small data-editorial-dates="">[\s\S]*?<\/small>/g, "")
     .replace(/·\s*Updated\s*<time[^>]*>[^<]*<\/time>/g, "")
     .replace(/<[^>]+>/g, tag => " " + (tag.match(/\s(?:href|src|alt|poster|aria-label)="[^"]*"/g) ?? []).join(" ") + " ")
     .replace(/\s+/g, " ").trim();

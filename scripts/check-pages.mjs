@@ -15,8 +15,12 @@ function locations(path) {
     },
   );
 }
+const lastmod = new Map();
 const maps = locations("/sitemap.xml");
 const urls = maps.flatMap(locations);
+for (const map of maps)
+  for (const [, url, date] of read(map + ".body").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g))
+    lastmod.set(new URL(url).pathname, date);
 assert.equal(urls.filter(url => url === "/new/feed.xml").length, 1);
 const feed = read("/new/feed.xml.body");
 assert.match(feed, /<rss version="2.0"/);
@@ -178,9 +182,25 @@ function checkPage(path, html, tags) {
     (page?.["@type"] !== "CollectionPage" || primary?.["@type"] !== "ItemList")
   )
     error("missing primary ItemList");
+  const types = n => [n?.["@type"]].flat();
+  const articles = graph.filter(n => types(n).some(t => t === "Article" || t === "BlogPosting"));
+  if (graph.some(n => types(n).includes("TechArticle") && !types(n).includes("Article")))
+    error("missing explicit Article type");
+  if (/^\/(research|build-logs|how-to-flash|newsletter\/issues|trends\/daily)\//.test(path) ||
+      path === "/newsletter/pack" || path === "/guides/vibe-hardware") {
+    const article = articles[0];
+    if (!article || primary !== article || articles.length !== 1 ||
+        article.dateModified !== lastmod.get(path) ||
+        article.dateModified !== page.dateModified || article.datePublished !== page.datePublished ||
+        ![article.datePublished, article.dateModified].every(d => html.includes('<time dateTime="' + d + '"') || html.includes('<time datetime="' + d + '"')))
+      error("inconsistent primary article, visible dates or sitemap");
+    if (path.startsWith("/research/") && (!article?.citation || article.about?.["@id"] !== article.citation ||
+        article.citation === article.url || article.about?.datePublished))
+      error("ambiguous research citation");
+  }
   if (
-    articleRoute.test(path) &&
-    (!graph.some(n => ["Article", "BlogPosting", "TechArticle"].includes(n["@type"])) ||
+    (articleRoute.test(path) || path === "/newsletter/pack") &&
+    (articles.length !== 1 ||
       tags["og:type"] !== "article")
   )
     error("missing top-level article");
@@ -254,7 +274,7 @@ function checkPage(path, html, tags) {
           error("invalid or unlinked list item " + x.url);
       }
     }
-    if (["Article", "TechArticle", "BlogPosting"].includes(type)) {
+    if (types(n).some(t => ["Article", "TechArticle", "BlogPosting"].includes(t))) {
       const valid = (d) =>
         /^\d{4}-\d\d-\d\d$/.test(d) &&
         Number.isFinite(Date.parse(d)) &&

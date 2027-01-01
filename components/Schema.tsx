@@ -141,6 +141,9 @@ export function Schema({
   const primary = rows.length || path.startsWith("/projects/") || path.startsWith("/software/")
     ? entities[0]
     : article ?? entities[0];
+  // Resolve the primary node before expanding the subtype on the same entity.
+  for (const node of entities)
+    if (node["@type"] === "TechArticle") node["@type"] = ["Article", "TechArticle"];
   const page = {
     ...existing,
     "@type": rows.length

@@ -1,3 +1,4 @@
+import { EditorialDates } from "@/components/EditorialDates";
 import { InlineNotes } from "@/components/Subscribe";
 import { ActionLink } from "@/components/ShellKit";
 import { Schema } from "@/components/Schema";
@@ -52,6 +53,7 @@ export default async function Edition({ params }: Props) {
   return (
     <CollectionPage path={path + date}>
       <Schema path={path + date} />
+      <EditorialDates path={path + date} />
       <SectionNav label="Daily five">
         <a href="/news">Hardware news</a>
         <a href="/trends/daily">Archive</a>

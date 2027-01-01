@@ -1,3 +1,4 @@
+import { EditorialDates } from "@/components/EditorialDates";
 import { MerchantLink } from "@/components/MerchantLink";
 import { CardPreview, ReadingLayout } from "./ReadingKit";
 import { thumbnailProps } from "@/lib/thumbnails";
@@ -318,8 +319,17 @@ export function ProgramPage({ path }: { path: string }) {
           )
         }
       />
+      {(b || path === "/newsletter/pack") && <EditorialDates path={path} />}
       {!sections.length && siblings}
       <Schema path={path} objects={objects} />
+      {(path === "/chips/esp32-c3" || path === "/newsletter/pack") && (
+        <p>
+          Choosing firmware for an Xteink X3 or original X4? Compare
+          {" "}<a href="/projects/crosspoint-reader--crosspoint-reader">CrossPoint for dictionaries and reading progress sync</a>
+          {" "}with <a href="/projects/bigbag--papyrix-reader">PapyriX and its model-specific downloads</a>.
+          Check the model first. The X4 Pro and Classic use a different chip.
+        </p>
+      )}
       <ReadingLayout items={sections}>
         {path === "/newsletter/pack" && <Pack />}
         {path === "/chips" && <CardGrid items={destinations(chips)} />}

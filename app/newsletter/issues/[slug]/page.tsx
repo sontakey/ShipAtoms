@@ -1,3 +1,4 @@
+import { EditorialDates } from "@/components/EditorialDates";
 import { Schema } from "@/components/Schema";
 import { Breadcrumb } from "@/components/PageKit";
 import { Cover } from "../../Preview";
@@ -24,7 +25,7 @@ export default async function Page({ params }: Props) {
         <Cover slug={i.slug} />
         <div>
           <small>
-            ISSUE {i.number} / {i.date}
+            ISSUE {i.number} / <EditorialDates label={i.date} path={issuePath(i.slug)} />
           </small>
           <h1>{i.title}</h1>
           <p>{i.intro}</p>
