@@ -1,7 +1,7 @@
 import { PillarBacklink } from "@/components/PillarBacklink";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { ActionLink } from "@/components/ShellKit";
-import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
+import { Checklist, RobotScene } from "@/components/RobotLab";
 import { PathPicker } from "./PathPicker";
 import { base, pageInfo } from "@/lib";
 import { hub, learn, physicalPages } from "@/lib/physical-ai";
@@ -180,7 +180,6 @@ export default function Learn() {
             </li>
           ))}
         </ol>
-        <KnowledgeCheck phase="test" />
         <SectionHeading id="pack">Microduck build pack</SectionHeading>
         <BuildPack slug="pollen-robotics--microduck" />
         <CardGrid

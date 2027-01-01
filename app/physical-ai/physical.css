@@ -480,7 +480,6 @@ main .pa .page-hero:has(.pa-loop) > div > p {
 }
 .pa-console,
 .pa-list,
-.pa-quiz,
 .pa-picker,
 .pa-related {
   padding: 20px;
@@ -496,7 +495,6 @@ main .pa .page-hero:has(.pa-loop) > div > p {
   font-family: inherit;
 }
 .pa-console > div:last-child,
-.pa-quiz > div,
 .pa-tags {
   display: flex;
   flex-wrap: wrap;
@@ -509,7 +507,6 @@ main .pa .page-hero:has(.pa-loop) > div > p {
   margin: 10px 0;
 }
 .pa-console button,
-.pa-quiz button,
 .pa-picker button,
 .pa-tags a {
   cursor: pointer;
@@ -521,7 +518,6 @@ main .pa .page-hero:has(.pa-loop) > div > p {
 }
 .pa .pa-console button[aria-pressed="true"],
 .pa .pa-picker button[aria-pressed="true"],
-.pa-quiz button[aria-pressed="true"],
 .pa-console > div:last-child button:last-child {
   color: var(--void);
   background: var(--green);
@@ -552,8 +548,7 @@ main .pa .page-hero:has(.pa-loop) > div > p {
 .pa-picker a,
 .pa-related a,
 .pa summary,
-.pa-list legend,
-.pa-quiz legend {
+.pa-list legend {
   color: var(--green);
   font-weight: 550;
 }
@@ -584,13 +579,9 @@ main .pa .page-hero:has(.pa-loop) > div > p {
 .pa-list small {
   color: var(--dim);
 }
-.pa-quiz > div,
 .pa-tags {
   justify-content: start;
   margin: 12px 0;
-}
-.pa-quiz p:empty {
-  display: none;
 }
 .pa .library-panel .pa-list {
   grid-template-columns: 1fr;
@@ -760,7 +751,6 @@ main .pa .page-hero:has(.pa-loop) > div > p {
   margin: 0;
 }
 .pa-console button:hover,
-.pa-quiz button:hover,
 .pa-tags a:hover,
 .pa-picker button:hover {
   box-shadow: inset 0 0 0 1px var(--green);

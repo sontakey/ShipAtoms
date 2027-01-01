@@ -2,7 +2,7 @@ import { ReadingLayout } from "@/components/ReadingKit";
 import { ShareKit } from "@/components/ShareKit";
 import { droneLinks } from "@/lib/drone-links";
 import { ActionLink } from "@/components/ShellKit";
-import { Checklist, KnowledgeCheck, RobotScene } from "@/components/RobotLab";
+import { Checklist, RobotScene } from "@/components/RobotLab";
 import { media, ResourceMedia } from "../Media";
 import lessons from "@/data/physical-lessons.json";
 import { Mark, stage } from "../Signals";
@@ -186,7 +186,6 @@ export default async function Guide({ params }: Props) {
                   "Record the result and the stop condition",
                 ]}
               />
-              <KnowledgeCheck phase={stage(x.type)} />
               <blockquote>{prompt}</blockquote>
               <Copy label="Copy experiment prompt" value={prompt} />
             </Panel>
