@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
+import { registerDemo, selectManual } from "./demoAutoplay";
 import type { Demo } from "@/lib/demos";
 import s from "./Demos.module.css";
 
@@ -14,12 +16,25 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
   const [visible, setVisible] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  const automatic = useRef(false);
+  const counted = useRef(false);
+
+  useEffect(
+    () =>
+      registerDemo(frame.current!, (start) => {
+        if (start) play(true, true);
+        else if (automatic.current) stop();
+      }),
+    [],
+  );
+
   function stop() {
     const video = player.current;
     if (video) {
       video.pause();
       if (active === video) active = null;
     }
+    automatic.current = false;
     setVisible(false);
     setMode(null);
   }
@@ -40,7 +55,11 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
     };
   }, [mode]);
 
-  function play(preview: boolean) {
+  function play(preview: boolean, autoplay = false) {
+    const continuing = !preview && player.current && !player.current.paused;
+    if (!preview) selectManual(frame.current!);
+    automatic.current = autoplay;
+    counted.current = false;
     if (active && active !== player.current) active.pause();
     flushSync(() => {
       setFailed(false);
@@ -49,7 +68,11 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
     const video = player.current!;
     active = video;
     video.muted = preview;
-    if (!preview) video.focus({ preventScroll: true });
+    if (!preview) {
+      video.focus({ preventScroll: true });
+      // Promoting a running preview does not dispatch another play event.
+      if (continuing) track("video_play", { video_id: d.postId });
+    }
     void video.play().catch((error) => {
       if (player.current === video && error.name !== "AbortError") {
         stop();
@@ -75,7 +98,7 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
           play(true);
       }}
       onPointerLeave={() => {
-        if (mode === "preview") stop();
+        if (mode === "preview" && !automatic.current) stop();
       }}
     >
       <div
@@ -94,11 +117,19 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
           <video
             ref={player}
             aria-label={d.title}
+            preload="none"
+            muted={mode === "preview"}
             playsInline
             loop={mode === "preview"}
             controls={mode === "controls"}
             data-visible={visible}
-            onPlaying={() => setVisible(true)}
+            onPlaying={() => {
+              setVisible(true);
+              if (automatic.current && !counted.current) {
+                counted.current = true;
+                track("video_autoplay", { video_id: d.postId });
+              }
+            }}
             onPlay={(e) => {
               if (!e.currentTarget.paused && active !== e.currentTarget) {
                 active?.pause();
@@ -144,6 +175,26 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
                 </span>
               </>
             )}
+          </button>
+        )}
+        {visible && mode === "preview" && automatic.current && (
+          <button
+            type="button"
+            className={s.sound}
+            aria-label={"Unmute " + d.title}
+            onClick={() => play(false)}
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6" />
+            </svg>
           </button>
         )}
         {failed && (

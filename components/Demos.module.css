@@ -363,3 +363,23 @@
     grid-column: 1 / -1;
   }
 }
+
+.card .media .sound {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  color: white;
+  background: #091b16da;
+  cursor: pointer;
+}
+.sound:focus-visible {
+  outline: 3px solid #ffbe91;
+}

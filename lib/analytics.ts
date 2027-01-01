@@ -48,6 +48,7 @@ export const events = {
     "link_url",
     "outbound",
   ],
+  video_autoplay: ["X demo autoplay started", "video_id"],
   video_play: ["X demo started", "video_id"],
   video_complete: ["X demo finished", "video_id"],
   search: [
