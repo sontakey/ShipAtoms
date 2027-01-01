@@ -213,6 +213,9 @@ export default async function Page({ params }: Props) {
             <a href="/guides/fab-mcps-and-apis">
               Factory API access
             </a>
+            <a href="/projects/toolordie--fab">
+              Shop MCP directory
+            </a>
             <a href="/tools/fab-estimator">
               Fab checks
             </a>

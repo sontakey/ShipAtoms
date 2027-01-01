@@ -370,5 +370,90 @@
     "links": {
       "docs": "https://open-earable.teco.edu/"
     }
+  },
+  "toolordie--fab": {
+    "tagline": "Tool or Die /fab is an open directory of instant-quote manufacturing shops, with the official MCP server for each shop that runs one. It helps an AI assistant find who can quote a part. It does not quote or order anything itself.",
+    "overview": [
+      "MCP, the Model Context Protocol, is a standard way for an AI assistant to call an outside tool. A growing number of small factories and print farms now run their own MCP server, so an assistant can ask for materials, design rules or a price directly. The hard part is knowing which shops have one. /fab collects those servers, plus shops that only offer a web instant quote, into files an agent can read.",
+      "On December 31, 2026 the repository listed 120 shops across 17 categories, from sheet metal and CNC to 3D printing, PCBs, wire harnesses, packaging and labels. 87 of those shops had an official MCP, and 33 were web instant-quote shops without one. A scheduled GitHub Actions job checks the remote MCP servers every six hours and records whether each one responds and which tools it lists.",
+      "We sent read-only connection checks to 20 of the listed endpoints. All ten shops named in the December 31 announcement answered and listed their tools, including Standard Wood Co., Austin Custom CNC, NOX Metals, PartFab, RREV Labs, Pluribus, Teilwunsch, 3DnaKlik, St. Johns 3D and Seabright Mechanical. Servers that need a login, such as Fabworks, correctly refused the check until credentials are supplied."
+    ],
+    "features": [
+      {
+        "title": "Small index first",
+        "detail": "index.tsv has one line per shop and is about 10 KB. An agent can shortlist by process, file format and shipping region before opening a larger file."
+      },
+      {
+        "title": "Category slices",
+        "detail": "The categories folder splits the directory into 17 files, such as pcb-electronics, sheet-metal and 3d-printing, so an agent loads only the slice it needs."
+      },
+      {
+        "title": "Live status",
+        "detail": "status.json records the last poll for each MCP: online or not, whether it needs authentication, and its tool names. Four local-only servers are never polled, so their status is unknown."
+      },
+      {
+        "title": "Cached tool lists",
+        "detail": "The cache folder stores each open server's tool descriptions. The repository labels this cached vendor text as untrusted data, which is the right way to treat text written by outside servers."
+      },
+      {
+        "title": "Safety rules in the skill",
+        "detail": "SKILL.md tells the agent to ask before connecting to a remote MCP or uploading CAD files, and to stop at a verified quote or cart link rather than placing an order."
+      }
+    ],
+    "howItWorks": [
+      "A maintainer edits shops.yaml, the human-readable catalog. Each entry records the shop, its category, processes, accepted file formats, materials, limits in millimeters, location, shipping regions, and the MCP URL, login type and checkout style when a server exists.",
+      "The poller calls each remote server with the MCP handshake and a tool listing, then optionally runs a few read-only capability tools. It merges those results into directory.json, index.tsv, llms.txt and the category files, and commits only when something changed.",
+      "An agent using the /fab skill reads the smallest index that fits, picks candidate shops, checks whether each has a live MCP or only a web quote page, and asks the user before connecting or uploading files."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Any computer that can run an AI assistant with agent skills or read a URL",
+        "Claude Code, Cursor, Codex or another MCP client for connecting to a shop server"
+      ],
+      "prerequisites": [
+        "A CAD or artwork file in a format the shop accepts, such as STEP, STL, DXF or Gerber",
+        "An account or API key for shops whose MCP requires sign-in"
+      ],
+      "notes": "No installation is needed to browse. Point an assistant at the raw llms.txt file, or install the skill with npx skills add toolordie/fab."
+    },
+    "setupAndUsage": [
+      "Ask an assistant to read https://raw.githubusercontent.com/toolordie/fab/main/llms.txt and shortlist shops for your part.",
+      "Open the matching category file and compare accepted formats, materials, size limits and shipping regions.",
+      "Check status.json or the live field to see whether the shop MCP responded on the last poll.",
+      "Connect only the shop you chose, and start with read-only tools such as design rules or material lists.",
+      "Review any quote yourself, including shipping and lead time, before approving payment."
+    ],
+    "useCases": [
+      "Find which 3D printing services let an assistant request a price directly.",
+      "Compare sheet metal shops that accept DXF or STEP files and ship to your country.",
+      "Learn how factory MCP servers differ in login requirements and checkout style.",
+      "Give a coding agent a maintained list instead of searching the web for each shop."
+    ],
+    "alternatives": "The [fab MCP guide](/guides/fab-mcps-and-apis) explains factory API access for JLCPCB, PCBWay and MacroFab, and the [fab MCP collection](/fab-mcps) lists design, parts and printer MCP servers. Community servers such as jlcpcb-mcp search parts catalogs rather than listing shops.",
+    "limitations": [
+      "A listing shows that a shop runs an MCP. It does not show that the server can place an order. Many servers return a cart link that a person must pay.",
+      "13 of the 87 MCPs require a login or API key before they reveal their tools.",
+      "JLCPCB, PCBWay, Xometry, SendCutSend, MacroFab and Protolabs appear only as web instant-quote shops, because none has an official MCP listed.",
+      "Many entries are small regional shops in Europe, the UK or Asia, so check shipping to your location.",
+      "Shop capabilities and prices change. Confirm details with the shop before relying on a cached entry."
+    ],
+    "faqs": [
+      {
+        "q": "Does /fab place orders?",
+        "a": "No. It is a directory and an agent skill. Orders happen on the shop's own MCP or website, and payment should stay with a person."
+      },
+      {
+        "q": "Is every listed shop an MCP server?",
+        "a": "No. 87 of the 120 shops had an official MCP on December 31, 2026. The other 33 are web instant-quote shops."
+      },
+      {
+        "q": "Can I trust the cached tool descriptions?",
+        "a": "Treat them as reference data from outside servers. The repository itself marks cached vendor text as untrusted."
+      }
+    ],
+    "links": {
+      "docs": "https://github.com/toolordie/fab/blob/1f12caec9cab6296f6914476255440bb890bf8fd/README.md",
+      "skill": "https://github.com/toolordie/fab/blob/1f12caec9cab6296f6914476255440bb890bf8fd/SKILL.md"
+    }
   }
 }

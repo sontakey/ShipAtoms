@@ -20462,5 +20462,23 @@
    "Wearables"
   ],
   "summary": "OpenEarable 2 is a research earphone. Use its board drawings to see how it measures motion, pulse, skin temperature and pressure in the ear canal."
+ },
+ {
+  "repo": "toolordie/fab",
+  "slug": "toolordie--fab",
+  "name": "Tool or Die /fab",
+  "url": "https://github.com/toolordie/fab",
+  "stars": 10,
+  "license": "MIT",
+  "pushed": "2026-12-31",
+  "category": "Parts & fabrication",
+  "category_slug": "",
+  "chips": [],
+  "capabilities": [],
+  "summary": "An MIT directory and /fab agent skill that lists instant-quote manufacturing shops and shows which ones run an official MCP server.",
+  "groups": [
+   "Design tools",
+   "MCP"
+  ]
  }
 ]

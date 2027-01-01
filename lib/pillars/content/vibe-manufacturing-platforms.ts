@@ -20,7 +20,7 @@ export const categories = [
   },
   {
     id: "fab-api-mcp", title: "Fab APIs and manufacturing MCPs",
-    intro: "A parts lookup, a quote and a purchase need different permissions. Check the [fabrication interface directory](/fab-mcps) before assuming a public connector can submit a job. A community adapter can have its own releases while access to the factory remains restricted.",
+    intro: "A parts lookup, a quote and a purchase need different permissions. Check the [fabrication interface directory](/fab-mcps) before assuming a public connector can submit a job. A community adapter can have its own releases while access to the factory remains restricted. [Tool or Die /fab](/projects/toolordie--fab) tracks which instant-quote shops run an official MCP and polls those servers every six hours.",
   },
   {
     id: "agent-mcp-tooling", title: "Agent bridges and EDA/CAD MCPs",

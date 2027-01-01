@@ -617,7 +617,8 @@
     "dilshan--fpga-tetris": "https://raw.githubusercontent.com/dilshan/fpga-tetris/HEAD/resources/fpgatetris-720p.jpg",
     "peperotnik--microlab-3d": "https://raw.githubusercontent.com/peperotnik/MicroLab-3D/HEAD/docs/media/shot_bench_psu.jpg",
     "amitabhsh--makoslicer": "https://raw.githubusercontent.com/amitabhsh/makoslicer/HEAD/docs/images/ui-dark.png",
-    "seb14-mod--pixel-fr": "https://raw.githubusercontent.com/Seb14-Mod/pixel-fr/HEAD/docs/images/en-meteo-2.png"
+    "seb14-mod--pixel-fr": "https://raw.githubusercontent.com/Seb14-Mod/pixel-fr/HEAD/docs/images/en-meteo-2.png",
+    "toolordie--fab": "https://avatars.githubusercontent.com/u/373286470?v=4"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",

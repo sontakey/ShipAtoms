@@ -109,7 +109,7 @@ export const guide: Resource = {
     ],
     [
       "### How fab MCPs handle automated quoting",
-      "A Model Context Protocol server can let an assistant call specific supplier or design tools. Check the [fab MCP directory](/fab-mcps) for supported operations and distinguish a local file checker from a service that transmits design data. Ask for a comparison at five and one hundred units with the same finish, lead time and test coverage. Save the request, returned line items, currency and quote expiration. Verify that quantities mean assembled units rather than panels. Follow the [factory API permissions guide](/guides/fab-mcps-and-apis) and require separate approval for design uploads, substitutions and purchases. An estimated price cannot reserve stock or authorize a build."
+      "A Model Context Protocol server can let an assistant call specific supplier or design tools. Check the [fab MCP directory](/fab-mcps) for supported operations, and use [Tool or Die /fab](/projects/toolordie--fab) to see which instant-quote shops run an official MCP server and distinguish a local file checker from a service that transmits design data. Ask for a comparison at five and one hundred units with the same finish, lead time and test coverage. Save the request, returned line items, currency and quote expiration. Verify that quantities mean assembled units rather than panels. Follow the [factory API permissions guide](/guides/fab-mcps-and-apis) and require separate approval for design uploads, substitutions and purchases. An estimated price cannot reserve stock or authorize a build."
     ],
     [
       "PCBA prototype costs and lead times for three builds",

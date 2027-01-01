@@ -825,6 +825,10 @@ guide(
       "A community integration can search cached parts without having access to a factory account. Check the upstream endpoint and the permissions attached to the key before sharing any design.",
     ],
     [
+      "Where can I find shops that run their own MCP?",
+      "[Tool or Die /fab](/projects/toolordie--fab) is an open directory of instant-quote shops that marks which ones run an official MCP server. Use it to find candidates, then check each shop's login requirements and keep payment with a person.",
+    ],
+    [
       "What stays with the buyer?",
       "Freeze the files and quantities. Have a person inspect substitutes and shipping charges. Approve a single order against that revision only.",
     ],

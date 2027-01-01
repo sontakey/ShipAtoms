@@ -26385,5 +26385,38 @@
         "Audio license": "LICENSE"
       }
     }
+  },
+  "toolordie--fab": {
+    "features": {
+      "Integration": [
+        "MCP server",
+        "agent skill"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "toolordie",
+    "org": true,
+    "repo": "toolordie/fab",
+    "sha": "1f12caec9cab6296f6914476255440bb890bf8fd",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "Python",
+      "MCP"
+    ],
+    "files": {
+      "License": "LICENSE",
+      "Agent skill": "SKILL.md"
+    },
+    "folders": [
+      "categories",
+      "cache",
+      "scripts"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "MIT"
   }
 }
