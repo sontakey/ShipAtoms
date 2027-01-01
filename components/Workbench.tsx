@@ -1,4 +1,5 @@
 "use client";
+import type { Notice } from "./SaveNotice";
 import dynamic from "next/dynamic";
 import { BoardMemory } from "./BoardMemory";
 import { track } from "@/lib/analytics";
@@ -84,18 +85,35 @@ function update(change: (value: Lists) => Lists, placement = "workbench") {
   } catch {
     fallback = next;
   }
-  if (next.saved !== previous.saved) {
-    const top = window.scrollY;
-    requestAnimationFrame(() => window.scrollTo({ top, behavior: "instant" }));
+  // Compensate for browser scroll anchoring only when a row disappears or returns.
+  const origin = document.activeElement;
+  const route = location.pathname;
+  const top = window.scrollY;
+  if (
+    placement === "undo" ||
+    (previous.saved.length > next.saved.length &&
+      origin?.matches("[data-remove], [data-save]"))
+  ) {
+    requestAnimationFrame(() => {
+      if (
+        (placement === "undo" || !origin?.isConnected) &&
+        window.scrollY !== top &&
+        location.pathname === route
+      )
+        window.scrollTo({ top, behavior: "instant" });
+    });
   }
   window.dispatchEvent(new Event(key));
   const removed = previous.saved.find((x) => !next.saved.includes(x));
   if (removed || (fallback && next.saved !== previous.saved)) {
     const detail: Notice = {
       removed,
-      before: previous.saved,
+      undo: removed
+        ? () => update((d) => restore(d, previous.saved, removed), "undo")
+        : undefined,
+      isRestored: () => !!removed && load().saved.includes(removed),
       warning: !!fallback,
-      origin: document.activeElement,
+      origin,
     };
     window.dispatchEvent(new CustomEvent("save-notice", { detail }));
   }
@@ -161,79 +179,6 @@ export function SaveProject({ path }: { path: string }) {
   );
 }
 
-type Notice = {
-  removed?: string;
-  before: string[];
-  warning: boolean;
-  origin: Element | null;
-};
-export function SaveNotice() {
-  const [notice, set] = useState<Notice>();
-  const undo = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const receive = (e: Event) => set((e as CustomEvent<Notice>).detail);
-    const sync = () =>
-      set((n) =>
-        n?.removed && load().saved.includes(n.removed) ? undefined : n,
-      );
-    window.addEventListener(key, sync);
-    window.addEventListener("storage", sync);
-    window.addEventListener("save-notice", receive);
-    return () => {
-      window.removeEventListener("save-notice", receive);
-      window.removeEventListener(key, sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, []);
-  useEffect(() => {
-    if (!notice) return;
-    if (notice.origin && !notice.origin.isConnected)
-      undo.current?.focus({ preventScroll: true });
-  }, [notice]);
-  function finish(revert: boolean) {
-    if (!notice) return;
-    const { removed, origin, before } = notice;
-    set(undefined);
-    if (revert && removed) update((d) => restore(d, before, removed), "undo");
-    requestAnimationFrame(() => {
-      const target =
-        origin instanceof HTMLElement && origin.isConnected
-          ? origin
-          : (document.querySelector<HTMLElement>(
-              '[data-save="' + removed + '"],[data-remove="' + removed + '"]',
-            ) ??
-            document.querySelector<HTMLElement>(
-              ".saved-filter button,.project-bench",
-            ));
-      target?.focus({ preventScroll: true });
-    });
-  }
-  return (
-    <div
-      className="save-notice"
-      onKeyDown={(e) => {
-        if (e.key === "Escape") finish(false);
-      }}
-    >
-      <span role="status">
-        {notice?.removed ? "Project removed. " : ""}
-        {notice?.warning
-          ? "Storage unavailable. Changes last only on this page."
-          : ""}
-      </span>
-      {notice?.removed && (
-        <button ref={undo} onClick={() => finish(true)}>
-          Undo
-        </button>
-      )}
-      {notice && (
-        <button aria-label="Dismiss notification" onClick={() => finish(false)}>
-          ×
-        </button>
-      )}
-    </div>
-  );
-}
 const Comparison = dynamic(() => import("./ProjectComparison"), {
   loading: () => <p role="status">Loading comparison…</p>,
 });

@@ -1,4 +1,4 @@
-import { SaveNotice } from "@/components/Workbench";
+import { SaveNotice } from "@/components/SaveNotice";
 import Subscribe, { NewsletterPrompts } from "@/components/Subscribe";
 import "./tokens.css";
 import "./globals.css";

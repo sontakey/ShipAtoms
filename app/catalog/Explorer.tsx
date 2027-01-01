@@ -1,6 +1,6 @@
 "use client";
 import { SaveGrid, useLists } from "@/components/Workbench";
-import { SaveCard } from "@/components/Bookmark";
+import { Bookmark, SaveCard } from "@/components/Bookmark";
 import { ProjectReturn } from "@/components/ProjectReturn";
 import { useIndex } from "@/components/useIndex";
 import { CardTitle } from "@/components/LibraryKit";
@@ -151,7 +151,7 @@ export default function Explorer({
                 show(batch);
               }}
             >
-              Saved only
+              <Bookmark saved={only} /> Saved only
               {saved.length
                 ? " · " + items.filter((x) => bookmarks.has(x.href)).length
                 : ""}
