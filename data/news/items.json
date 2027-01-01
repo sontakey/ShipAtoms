@@ -1,5 +1,42 @@
 [
   {
+    "id": "inmachines-oisk-metal-printer",
+    "publishedAt": "2026-12-31T01:38:38Z",
+    "title": "InMachines releases the open-source OISK metal 3D printer",
+    "category": "Fabrication",
+    "kind": "Fab news",
+    "summary": "The OISK laser powder bed fusion printer from InMachines shares its hardware and software designs and uses three RP2350B microcontrollers to control a machine that has printed stainless steel parts.",
+    "source": "Circuit Digest",
+    "credit": "Aswinth Raj",
+    "url": "https://circuitdigest.com/news/open-source-metal-3d-printer-uses-dual-lasers-to-fuse-steel-powder-into-solid-parts",
+    "pick": false
+  },
+  {
+    "id": "picolinux-pico-2-w",
+    "publishedAt": "2026-12-30T21:46:31Z",
+    "title": "PicoLinux brings native Linux to the Raspberry Pi Pico 2 W",
+    "category": "Boards",
+    "kind": "Tool release",
+    "summary": "Andrei-Alexandru Staicu's public beta runs Linux 6.12 directly on an unmodified Raspberry Pi Pico 2 W, providing a shell, Wi-Fi and SSH access without extra memory or an SD card.",
+    "source": "Adafruit",
+    "credit": "Anne Barela",
+    "url": "https://blog.adafruit.com/2026/12/30/picolinux-linux-6-12-running-natively-on-a-stock-raspberry-pi-pico-2-w-520-kb-of-ram-no-psram-no-sd-card/",
+    "repo": "andrei-staicu/picolinux",
+    "pick": false
+  },
+  {
+    "id": "esp32-s3-multi-die-package",
+    "publishedAt": "2027-01-01T00:00:51Z",
+    "title": "ESP32-S3 teardown reveals three dies inside one package",
+    "category": "Embedded hardware",
+    "kind": "Hardware analysis",
+    "summary": "Hackaday examines an ESP32-S3 teardown that exposes separate dies for the radio, digital processing and PSRAM within a single chip package.",
+    "source": "Hackaday",
+    "credit": "Maya Posch",
+    "url": "https://hackaday.com/2026/12/31/a-look-inside-the-esp32-s3s-multi-die-package/",
+    "pick": false
+  },
+  {
     "id": "waveshare-esp32-c5-relay-1ch-u",
     "publishedAt": "2026-12-31T04:46:11Z",
     "title": "Waveshare introduces an ESP32-C5 DIN rail relay",

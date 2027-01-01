@@ -54,7 +54,7 @@
     "name": "ESP-Claw",
     "category": "Edge AI",
     "device": "m5stack-cores3",
-    "what": "A small board lets an AI assistant use tools connected to physical sensors. The tool definition is a useful boundary between the model and the electronics. It lets you inspect what the assistant can read before connecting a sensor.",
+    "what": "ESP-Claw is Espressif's AI agent framework for connected devices, including the M5Stack CoreS3. Users describe the behavior they want in a conversation, and the agent turns those instructions into actions involving sensors and other hardware on the device.",
     "hack": "Trace a sensor request back to the pin map. Try replacing the sensor reading with a constant to isolate wiring errors.",
     "aliases": ["ESP-Claw"],
     "related": "/products/m5stack-cores3"
@@ -303,5 +303,57 @@
     "hack": "Open one of the showcase boards and trace its power connections in the schematic. On a copy, ask the agent to explain each design-rule check result before changing any traces.",
     "aliases": ["easyeda-agent"],
     "guide": "https://github.com/zhoushoujianwork/easyeda-agent/blob/main/README.en.md"
+  },
+  {
+    "repo": "hridaya423/kelvin",
+    "name": "Kelvin",
+    "category": "PCB",
+    "device": null,
+    "related": "/directory/board",
+    "what": "Kelvin is an open-source circuit board editor written in Rust that opens and saves KiCad 10 projects. People can edit schematics and boards by hand, or connect an AI assistant through its MCP server. The assistant can make changes, run design checks and render the board for review.",
+    "hack": "Open a copy of a small LED circuit and follow one component from the schematic to its footprint on the board. Ask the assistant to move a connector, then compare the rendered boards and their design-rule reports.",
+    "aliases": ["hridaya423/kelvin", "trykelvin"],
+    "productHunt": "kelvin-2",
+    "guide": "https://github.com/hridaya423/kelvin/blob/main/docs/ax/mcp.md"
+  },
+  {
+    "repo": "open3dbuilds/open3dbuilds",
+    "name": "open3dbuilds",
+    "category": "Fabrication",
+    "device": null,
+    "related": "/additive-manufacturing",
+    "what": "open3dbuilds is a browser-based CAD tool that uses an AI model to turn a written description or reference photo into a 3D part. Users can select a spot on the model and request a change, simulate the part in MuJoCo, and check it for printing problems. Finished designs export as 3MF, STL or STEP files.",
+    "hack": "Describe a simple phone stand and pin a request to one face to widen its base. Run the physics simulation before and after the change to compare how easily each version tips over.",
+    "aliases": ["open3dbuilds"]
+  },
+  {
+    "repo": "wrong-nebula/sculta",
+    "name": "Sculta",
+    "category": "CAD",
+    "device": null,
+    "related": "/directory/body",
+    "what": "Sculta is a 3D modeling engine that AI assistants can control with short scripts or through an MCP server. It builds solid parts, checks the resulting geometry for gaps and broken edges, and can render a preview. The engine runs without Blender or a graphics processor.",
+    "hack": "Create a small mounting plate with two holes and record the reported dimensions and volume. Change the spacing between the holes and check that the plate remains a closed solid.",
+    "aliases": ["wrong-nebula/sculta", "sculta-3d"]
+  },
+  {
+    "repo": "NikeSong/desk-harness",
+    "name": "Desk Harness",
+    "category": "Robotics",
+    "device": null,
+    "related": "/physical-ai",
+    "what": "Desk Harness lets people give instructions in everyday language to an SO-101 desktop robot arm. A language model examines camera images and chooses tools, while the surrounding software locates objects and plans movements. The project supports a MuJoCo simulation and defines the same interface for a physical arm, and its documentation is mainly in Chinese.",
+    "hack": "Start with the simulated SO-101 arm and ask it to move one object to another part of the desk. Read the action log to see how the model chooses between locating, picking and placing.",
+    "aliases": ["NikeSong/desk-harness"]
+  },
+  {
+    "repo": "neuphonic/neutts",
+    "name": "NeuTTS",
+    "category": "Audio",
+    "device": "raspberry-pi-5",
+    "related": "/products/raspberry-pi-5",
+    "what": "NeuTTS is a family of small text-to-speech models that generate spoken audio on the user's own device. Its NeuTTS Mini 1 model supports nine languages and can stream speech without a graphics processor. The developer lists Raspberry Pi 5 among the ARM Linux devices that meet its Python runtime requirements.",
+    "hack": "Generate the same short status message with two built-in voices and record how long each takes. Use those measurements to decide how early a voice gadget should begin preparing a spoken reply.",
+    "aliases": ["NeuTTS"]
   }
 ]
