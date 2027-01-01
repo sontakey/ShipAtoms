@@ -131,7 +131,7 @@ export function Consent() {
           referrals? Browser privacy signals always take priority.{" "}
           <a href="/privacy#cookies">Details</a>
         </p>
-        <button type="button" onClick={() => choose(true)}>
+        <button type="button" autoFocus onClick={() => choose(true)}>
           Accept
         </button>
         <button type="button" onClick={() => choose(false)}>

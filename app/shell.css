@@ -240,7 +240,8 @@ main img.resource-photo {
   text-align: left;
 }
 .cookie-choice p { margin: 8px 0 14px; }
-.cookie-choice a { color: inherit; text-decoration: underline; }
+.cookie-choice a { display: inline; color: inherit; text-decoration: underline; }
+.cookie-choice :focus-visible { outline: 2px solid #3f7d68; outline-offset: 2px; }
 .cookie-choice button {
   font: 500 14px "IBM Plex Mono", monospace;
   padding: 12px 18px;
