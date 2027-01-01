@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import sharp from "sharp";
@@ -49,4 +50,36 @@ test("homepage demos are the newest additions, one per project, mixed orientatio
   ];
   const picked = selectHomeDemos(sample, 4).map((d) => d.id);
   assert.deepEqual(picked, ["a", "b", "f", "g"]);
+});
+
+const {
+  getStaticReels,
+  isNewToday,
+  reelSeoTitle,
+  reelSeoDescription,
+  reelVideoSchema,
+} = await import("../lib/reels.ts");
+
+test("reels feed includes every active demo with valid SEO, schema and WebP poster", () => {
+  const reels = getStaticReels(Date.parse("2026-12-31T18:00:00Z"));
+  const active = rows.filter((d) => !d.unavailable && d.videoUrl && d.poster);
+  assert.equal(reels.length, active.length);
+  for (const r of reels) {
+    const title = reelSeoTitle(r);
+    const desc = reelSeoDescription(r);
+    assert.ok(title.length >= 15 && title.length <= 60, "title length " + r.id + ": " + title);
+    assert.ok(desc.length >= 110 && desc.length <= 158, "desc length " + r.id + ": " + desc);
+    assert.ok(existsSync("public" + r.posterWebp), "missing webp poster " + r.posterWebp);
+    const schema = reelVideoSchema(r, "/reels/" + r.id);
+    assert.equal(schema["@graph"][1]["@type"], "VideoObject");
+    assert.equal(schema["@graph"][1].creator.alternateName, "@" + r.creatorHandle);
+  }
+  assert.equal(
+    isNewToday({ postedAt: "2026-12-31T12:00:00Z" }, Date.parse("2026-12-31T18:00:00Z")),
+    true,
+  );
+  assert.equal(
+    isNewToday({ postedAt: "2026-12-20T12:00:00Z", addedAt: "2026-12-20" }, Date.parse("2026-12-31T18:00:00Z")),
+    false,
+  );
 });

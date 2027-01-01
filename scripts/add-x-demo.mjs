@@ -118,11 +118,17 @@ async function run(file) {
       const { format } = await image.metadata();
       if (!["jpeg", "webp", "png"].includes(format))
         throw Error("Invalid poster");
+      const buf = await image
+        .resize({ width: 1280, withoutEnlargement: true })
+        .jpeg({ quality: 88 })
+        .toBuffer();
+      await save(poster, buf);
+      const webpPoster = poster.replace(/\.jpg$/, ".webp");
       await save(
-        poster,
-        await image
-          .resize({ width: 1280, withoutEnlargement: true })
-          .jpeg({ quality: 88 })
+        webpPoster,
+        await sharp(buf)
+          .resize({ width: 720, height: 1280, fit: "inside", withoutEnlargement: true })
+          .webp({ quality: 76, effort: 5 })
           .toBuffer(),
       );
     }

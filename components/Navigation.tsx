@@ -71,6 +71,7 @@ const nav: Record<string, string[][]> = {
     ["Fab estimator", "Compare track and gap rules", "tools/fab-estimator"],
   ],
   Resources: [
+    ["Demo reels", "Swipe real hardware builds from X", "reels"],
     ["Hardware news", "New releases, repositories and fabrication", "news"],
     ["Firmware Hub", "Browse ESP32 builds and flash over USB", "flash"],
     [

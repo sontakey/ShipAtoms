@@ -72,6 +72,7 @@ const groups = [
     title: "ShipAtoms",
     icon: "map",
     links: [
+      ["Demo reels", "/reels"],
       ["About", "/about"],
       ["FAQ", "/faq"],
       ["Advertise", "/advertise"],

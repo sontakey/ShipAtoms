@@ -14,6 +14,7 @@ export default function Demos() {
       </PageHero>
       <SectionNav label="Explore hardware">
         <a href="#videos">Videos</a>
+        <a href="/reels">Reels feed</a>
         <a href="/collections">Collections</a>
         <a href="/directory">Project library</a>
       </SectionNav>

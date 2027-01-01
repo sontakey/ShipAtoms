@@ -505,7 +505,7 @@ for (const path of paths) {
     path === "/" ? 0 : 1,
     path + " must use one shared Breadcrumb outside the homepage",
   );
-  const dedicated = ["/", "/showcase", "/microduck"].includes(path);
+  const dedicated = ["/", "/showcase", "/microduck", "/reels"].includes(path) || path.startsWith("/reels/");
   if (
     !dedicated &&
     path !== "/newsletter" &&

@@ -2,9 +2,15 @@ import shareImages from "./data/share-images.json";
 import type { NextConfig } from "next";
 const config: NextConfig = {
   async headers() {
-    return ["/api/context/:path*", "/models/microduck/ATTRIBUTION.txt", "/models/showcase/ATTRIBUTION.txt"].map(source => ({
-      source, headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-    }));
+    return [
+      ...["/api/context/:path*", "/models/microduck/ATTRIBUTION.txt", "/models/showcase/ATTRIBUTION.txt"].map(source => ({
+        source, headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
+      {
+        source: "/demos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
   async redirects() {
     const legacyPreview = {

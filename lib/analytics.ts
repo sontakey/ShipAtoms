@@ -51,6 +51,11 @@ export const events = {
   video_autoplay: ["X demo autoplay started", "video_id"],
   video_play: ["X demo started", "video_id"],
   video_complete: ["X demo finished", "video_id"],
+  reel_view: ["Reel clip viewed", "index", "id"],
+  reel_complete: ["Reel clip completed", "index", "id"],
+  reel_sound_on: ["Reel sound enabled", "index", "id"],
+  reel_share: ["Reel shared", "id", "method"],
+  reel_build_click: ["Reel build link clicked", "id", "link_url"],
   search: [
     "Committed directory search, text always redacted",
     "search_term",

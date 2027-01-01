@@ -31,6 +31,10 @@ export function listing(path: string): Entry[] {
       .map((x) => ({ href: x.path, name: x.repo }));
   if (path === "/demos")
     return demos.map((d) => ({ href: d.url, name: d.title }));
+  if (path === "/reels")
+    return demos
+      .filter((d) => !d.unavailable && d.videoUrl && d.poster)
+      .map((d) => ({ href: "/reels/" + d.postId, name: d.title }));
   if (path === "/pcb-tools") return pcbTools;
   if (path === "/trends")
     return [

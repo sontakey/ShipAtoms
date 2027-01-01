@@ -61,6 +61,7 @@ export function digest(full: boolean) {
     "- Build a robot step by step: " + base + "/physical-ai/learn",
     "- AI voice assistants and speech processing: " + base + "/collections/voice-assistants",
     "- Real hardware demos: " + base + "/demos",
+    "- Hardware demo reels feed: " + base + "/reels",
     "- Hardware studio: " + base + "/showcase",
     ...exhibits.map(e => "- " + e.name + " hardware guide: " + base + "/products/" + e.slug),
     "- Read-only MCP (POST JSON-RPC, GET discovery): " + base + "/api/mcp",

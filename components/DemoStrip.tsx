@@ -61,6 +61,7 @@ export function DemoStrip({
         <span className={s.kicker}>
           Real demos from X
           <FreshnessLabel />
+          <a href="/reels" style={{ marginLeft: "auto", textDecoration: "underline", textUnderlineOffset: "3px" }}>Watch Reels</a>
         </span>
       )}
       <ShelfHeading

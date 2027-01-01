@@ -7,6 +7,7 @@ import { searchTitle, searchDescription } from "./seo";
 import { discoveryPages } from "./discoveries";
 import { pcbPages } from "./pcb";
 import shareImages from "@/data/share-images.json";
+import xDemosRaw from "@/data/x-demos.json";
 import { readableDay } from "./daily";
 import { logPages } from "./build-logs";
 import {issues,issuePath} from "./newsletter/issues";
@@ -241,6 +242,34 @@ const contentPages = [
     name: "Real hardware demos", href: "/demos", section: "directory",
     summary: "Watch builders test robots, wearables and ESP32 projects on X. Explore their designs and learn how each build works.",
   },
+  {
+    name: "Hardware demo reels",
+    href: "/reels",
+    section: "reels",
+    summary: "Swipe through real hardware demo videos from builders on X. Watch ESP32, robotics and wearable builds in action, then open how to build each one.",
+  },
+  ...xDemosRaw
+    .filter((d) => !("unavailable" in d && d.unavailable) && d.videoUrl && d.poster)
+    .map((d) => {
+      const cleanTitle = d.title.replace(/s+/g, " ").trim();
+      const shortName =
+        cleanTitle.length <= 42
+          ? cleanTitle
+          : cleanTitle.slice(0, 42).replace(/s+S*$/, "").replace(/[.,;:-s]+$/, "");
+      const cleanSummary = d.summary.replace(/s+/g, " ").trim().replace(/[.!?]+$/, "");
+      let desc = cleanSummary + ". Watch @" + d.creatorHandle + " demo this build on ShipAtoms Reels and see how to build it.";
+      if (desc.length > 155) {
+        desc = desc.slice(0, 154).replace(/s+S*$/, "").replace(/[.,;:-s]+$/, "") + ".";
+      } else if (desc.length < 112) {
+        desc = (desc + " Swipe more ESP32, robotics and open hardware demos.").slice(0, 154).replace(/s+S*$/, "") + ".";
+      }
+      return {
+        name: shortName.length >= 8 ? shortName : cleanTitle.slice(0, 42),
+        href: "/reels/" + d.postId,
+        section: "reels",
+        summary: desc,
+      };
+    }),
   {
     name: "Hardware studio",
     href: "/showcase",
