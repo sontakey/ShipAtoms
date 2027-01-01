@@ -147,6 +147,10 @@ export function Catalog({ hardware = false }: { hardware?: boolean }) {
         ) : (
           <a href="/pcb-tools">PCB viewers and converters</a>
         )}
+        {hardware ? <a href="/products/iterx-a1">Iterx A1 PCB mill</a> : <>
+          <a href="/software/iterxai">IterxAI desktop</a>
+          <a href="/software/iterxlab--iterx-cli">Iterx CLI and MCP</a>
+        </>}
         <a href="/catalog">Search the unified catalog</a>
       </SectionNav>
       <Directory

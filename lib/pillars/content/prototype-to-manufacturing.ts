@@ -150,7 +150,8 @@ export const guide: Resource = {
     [
       "PCBA glossary for reading a factory quote",
       "A lot is a group of units built together under recorded conditions. A panel holds several boards together for processing before they are separated. A stencil controls where solder paste lands, while a feeder presents components to the placement machine. Reflow heats the paste to form solder joints. Automated optical inspection (AOI) checks visible features against a reference. Ask which defects the inspection covers, especially when a package hides its joints underneath. A nonrecurring engineering charge (NRE) pays for work such as developing a fixture. Ask whether it applies again when the board revision changes."
-    ]
+    ],
+    ["Mill a carrier or send it out?", "If the question is whether two headers line up, a desktop mill such as the [Iterx A1](/products/iterx-a1) can cut isolation gaps around copper traces. Budget for blanks, cutters and setup. If the test depends on plated holes, solder mask or repeatable assembly across a batch, send the design to a board house and inspect its fabrication preview."],
   ],
   faq: [
     [

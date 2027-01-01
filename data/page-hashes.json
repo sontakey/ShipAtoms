@@ -32,7 +32,7 @@
   "/charts/pcb-fab-capabilities-matrix": "ec5e05b4da3ae48f30a1006b1dd604e285bd281aa594f6c99d7a41237a9f1493",
   "/charts/pcb-trace-width-current-chart": "bb68b66908b2d0c07989568b5bdbbd084fd9ffe6c8f56186d7136570f3c7eb47",
   "/compare": "cb7d66bec44b10943aa53f26d4e38c40d1155854942f550ec776e27afe54542c",
-  "/compare/ai-schematic-generators": "5ff791fb963d005934fda496a358d74de0ccfecb8b59bc4eaf003e950c9e44b2",
+  "/compare/ai-schematic-generators": "c0407b0fb003a9ee1361b836225978ec1193e6ee67937b5524b38ab28624c51b",
   "/compare/arduino-vs-esp32": "78f0b6a6af0cf5faaba9e9ed9a05bde8905b59752573acd7f8a4a96d81f01b77",
   "/compare/atopile-vs-tscircuit": "94dd4f72db4663b439477bd851ee4ff261565734213faff347d61331dc981745",
   "/compare/esp32-s3-vs-esp32-c3": "70a25b5b6c99b4b5f02aec076575fcd725c1dc111e66139cfcf6f3de9639eb2e",
@@ -1244,7 +1244,7 @@
   "/software/pomelo-desktop": "198c6fd255a7125a61b0c476001c72da76122657a49930bc7845489055a07830",
   "/tools/battery-life-calculator": "0762e4f4574d2f321a54fbe0a51eb495cbe5b262386796f60353f558e4a2ceaa",
   "/tools/esp32-pinout": "a75082405405774f3171b567bf35ecd3da5e0509799c4358576b4b75ed0eff40",
-  "/tools/esp32-simulator": "f2abd9a63032c94f1023a8e5007898c499e9f73b76a1d95bf9e09bb12d7d02eb",
+  "/tools/esp32-simulator": "f9b48e2e0b33574f22f2d0d07b9f89483fbccefd5e90ea8e0a56b4440ac63f26",
   "/tools/fab-estimator": "fdcb0cc21f9c68cd7f16d79d19a1553a76c41dabbdd4c080f39416adf7f3b534",
   "/tools/heat-set-insert-calculator": "92e9045730fe21cf0217ba19ec030c35530ff880a4c7c6bc0b7e1d31caac9133",
   "/tools/led-resistor-calculator": "9b8dc8abe2b2cea4f57e624a2d1ff8fa5ce68eed166514be98797a678240aaa2",
@@ -1258,5 +1258,8 @@
   "/trends/daily/2026-12-30": "b7f9041ded16a3e77e13ed45fc2f8183b9cfd117232f1675ee3826e4347e85f7",
   "/trends/daily/2026-12-31": "77a13812dc1987bc609735356489d913c3d05e33922765f9247bbb4ffa19c978",
   "/trends/daily/2027-01-01": "3399c3a5c84c920cd11b6620a4303d21fb1ab83543ecb2b2b76eed4bf3f36da0",
-  "/vibe-manufacturing": "14abc87d90e4ee9642f962245ca9a6245af972fed74d32c1546a62ddad19658f"
+  "/vibe-manufacturing": "14abc87d90e4ee9642f962245ca9a6245af972fed74d32c1546a62ddad19658f",
+  "/products/iterx-a1": "5c8fa92d945a4c41d59c93f49dadb1faa46429eb2cb2d7d1b6a3952af84953ae",
+  "/software/iterxai": "4813cf2ae4d23306b4ccaa0771a7e65c454ab04a31b0fd4fe09a6b8722d33df0",
+  "/software/iterxlab--iterx-cli": "565af478727ea7c0b26fea0f672d2e5245fd099ca68a724ef0df5a7ccf70ed76"
 }

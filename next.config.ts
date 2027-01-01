@@ -23,6 +23,7 @@ const config: NextConfig = {
       { source: "/guides/esp32-and-embedded-hardware", destination: "/blog/esp32-projects-for-beginners", statusCode: 301 as const },
     ];
     return [...movedGuides, ...Object.entries({
+      "/discoveries/iterxlab--iterx-cli": "/software/iterxlab--iterx-cli",
       "/sponsors": "/advertise",
       "/discoveries/keven-crick--esp32-space-observatory": "/projects/keven-crick--esp32-space-observatory",
       "/software/raspberrypi--picamera2": "/projects/raspberrypi--picamera2",

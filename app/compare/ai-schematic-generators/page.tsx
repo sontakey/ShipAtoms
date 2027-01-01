@@ -94,6 +94,7 @@ export default function Page() {
             The checks below are review steps for the engineer.
           </p>
           <Matrix />
+          <p>Already have a working display module? <a href="/software/iterxai">IterxAI</a> can draft a carrier around its headers. Compare the connector pitch and pin order with your module before asking a generator to recreate the display circuit from individual parts.</p>
           <p>
             Project references: <a href="/projects/atopile--atopile">atopile</a>
             , <a href="/projects/tscircuit--tscircuit">tscircuit</a>,{" "}

@@ -283,6 +283,7 @@ export const engineeringPages: Resource[] = [
         "Choose an emulator by its machine definition",
         "For Espressif QEMU, build for a supported target and capture boot logs with idf.py qemu monitor. In Renode inspect the platform description before loading firmware. A RISC-V CPU alone cannot boot an arbitrary C3 or C6 image. If devices are absent, test portable logic with a modeled UART or move to hardware.",
       ],
+      ["From simulation to a carrier", "Wokwi is convenient for a browser experiment. Use [IterxAI](/software/iterxai) when the same module choices need to feed a carrier board. Compare the simulated pin labels with the physical headers and measure supply voltage on the bench."],
     ],
     faq: [
       [

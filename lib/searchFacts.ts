@@ -62,6 +62,7 @@ function pageFacts(path: string, name: string) {
       "By " + g.repo.split("/")[0],
     ];
   }
+  if (path === "/products/iterx-a1") return ["Desktop CNC milling", "Manufacturer: IterxAI", "Preorder only"];
   if (section === "products") {
     const p = products.find((p) => p.slug === slug)!;
     return [

@@ -1222,6 +1222,9 @@
     "vdlaptrinh--py_xiaozhi_vietnamese": "raspberry-pi-5"
   },
   "links": {
+    "/products/iterx-a1": "/card-media/iterx-a1.webp",
+    "/software/iterxai": "/card-media/iterxai.webp",
+    "/software/iterxlab--iterx-cli": "/card-media/iterx-cli.webp",
     "https://www.raspberrypi.com/news/introducing-the-raspberry-pi-ai-hat-plus-2-generative-ai-on-raspberry-pi-5/": "/card-media/ai-hat-2.webp",
     "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/": "/products/nvidia-jetson-orin-nano-super-developer-kit.webp",
     "https://store.arduino.cc/products/uno-q": "/card-media/uno-q.webp",

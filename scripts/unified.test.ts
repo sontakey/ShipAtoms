@@ -373,3 +373,17 @@ test("canonical hardware prefixes lead exact project titles", () => {
     "Collections", "Boards and devices", "Projects",
   ]);
 });
+
+test("IterxAI has one catalog record per tool and preserves the discovery collection", () => {
+  const rows = items.filter(x => match(x, { q: "iterx" }));
+  assert.deepEqual(rows.map(x => x.href).sort(), [
+    "/products/iterx-a1",
+    "/software/iterxai",
+    "/software/iterxlab--iterx-cli",
+  ]);
+  assert.ok(rows.every(x => x.image && match(x, { topic: "pcb" })));
+  assert.ok(rows.some(x => x.href === "/products/iterx-a1" && match(x, { type: "hardware" })));
+  const cli = rows.find(x => x.href.endsWith("--iterx-cli"))!;
+  assert.ok(match(cli, { topic: "x-hardware-discoveries" }));
+  assert.ok(match(cli, { type: "software", topic: "mcp" }));
+});

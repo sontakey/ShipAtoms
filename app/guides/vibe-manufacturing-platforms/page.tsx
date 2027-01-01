@@ -15,7 +15,7 @@ function platformList(heading: string) {
   if (!category) return null;
   return tracker.platforms.filter(p => p.category === category.id).map(p => (
     <section className={styles.platform} key={p.slug} id={p.slug}>
-      <h3><a href={p.docs_url || p.website || p.repo_url || undefined}>{p.name}</a></h3>
+      <h3><a href={p.slug === "iterxai" ? "/software/iterxai" : p.docs_url || p.website || p.repo_url || undefined}>{p.name}</a></h3>
       <span className={styles.badge}>{p.maturity.replaceAll("-", " ")}</span>
       <small>{p.model} · {p.license}</small>
       <p>{p.what_it_does}</p>

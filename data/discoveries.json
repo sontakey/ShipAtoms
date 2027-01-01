@@ -7238,49 +7238,13 @@
   },
   {
     "repo": "iterxlab/iterx-cli",
-    "href": "/discoveries/iterxlab--iterx-cli",
+    "href": "/software/iterxlab--iterx-cli",
     "topics": [
       "ESP32",
       "Embedded devices",
       "MCP"
     ],
-    "post": "https://x.com/azeships/status/2137882668637544498",
-    "name": "Iterx",
-    "summary": "Iterx gives coding agents a command-line toolchain for checking Arduino and ESP32 wiring, building firmware, simulating circuits, and flashing boards; most commands require an IterxAI account.",
-    "task": "Review the command documentation and run a simulated build before connecting a physical board.",
-    "license": "Apache-2.0",
-    "archived": false,
-    "stars": 7,
-    "date": "2026-12-28",
-    "chips": [
-      "ESP32"
-    ],
-    "devices": [],
-    "files": [
-      "AGENTS.md",
-      "CLAUDE.md",
-      "CODE_OF_CONDUCT.md",
-      "CONTRIBUTING.md",
-      "LICENSE",
-      "NOTICE",
-      "README.md",
-      "SECURITY.md",
-      "SPEC.md",
-      "THIRD_PARTY_NOTICES.md",
-      "aliases",
-      "bin",
-      "create-iterx",
-      "docs",
-      "package-lock.json",
-      "package.json",
-      "plugins",
-      "scripts",
-      "server.json",
-      "skills",
-      "src",
-      "templates",
-      "test"
-    ]
+    "post": "https://x.com/azeships/status/2137882668637544498"
   },
   {
     "repo": "oluyemi30/engimcp",

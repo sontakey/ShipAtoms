@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "categories": [
     "end-to-end",
     "pcb-schematic",
@@ -116,6 +116,24 @@
       "last_commit_date": "2026-12-31",
       "stars": 1857,
       "notable_news": "v0.17.5 (Dec 29, 2026) added navigation into schematic sub-sheets, faster board and schematic rendering, and a check that the approved files are the ones sent for quotes and orders."
+    },
+    {
+      "name": "IterxAI",
+      "slug": "iterxai",
+      "category": "end-to-end",
+      "model": "Free download",
+      "license": "Desktop license unspecified",
+      "repo_url": null,
+      "website": "https://www.iterx.ai/en/download",
+      "docs_url": "https://www.iterx.ai/en/products/ai-ide",
+      "what_it_does": "Connect finished modules, simulate firmware and turn the wiring into a carrier board and enclosure.",
+      "maturity": "stable",
+      "verdict": "Check the header layout against the modules you own.",
+      "latest_release": "v0.3.1",
+      "release_date": "2026-12-29",
+      "last_commit_date": null,
+      "stars": null,
+      "notable_news": "Local enclosure edits and assembly checks."
     },
     {
       "name": "tscircuit",

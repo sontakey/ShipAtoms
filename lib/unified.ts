@@ -1,3 +1,4 @@
+import { iterxPages } from "./iterx";
 import { hardwareGroups } from "./hardwareGroups";
 import aiProjects from "@/data/ai-categories.json";
 import { cardMedia } from "./cardMedia";
@@ -138,6 +139,11 @@ const rows: Item[] = [
   ),
   make("software","electronic-parts-3d","Electronic Parts 3D","Find a free 3D model of your board or connector, line it up inside a case and check that the cable fits before you print.",["CAD","3D Printing","MCP"],"2026-12-31",0,[],["sin1n24 Akizuki M5Stack STEP STL 3MF enclosure"]),
   make("software","solidcraft","SolidCraft","Design a parametric enclosure, adjust its dimensions and export it for CAD or 3D printing.",["CAD","3D Printing","Tools","MCP"],"2026-12-27",23226,[],["Tangency Labs Rust STEP 3MF solidcraft-cli"],[],[],["MIT","Apache-2.0"]),
+  ...iterxPages.map(p => make(
+    p.section === "products" ? "hardware" : "software", p.slug, p.name, p.summary,
+    p.topics, "2027-01-01", p.stars, [], p.keywords, ["IterxAI"],
+    p.section === "software" ? ["ESP32"] : [], p.license,
+  )),
   make("software","pcbx","PCBX","View and convert current and legacy PCB layouts and schematics in your browser.",["PCB","EDA","Tools","MCP"],"2026-12-27",0,[],["KiCad Altium Gerber EAGLE OrCAD Protel P-CAD converter"]),
   make("software","esphub","EspHub","Build and roll back ESP32 firmware over the air with an MCP server.",["ESP32","Tools","MCP"],"2026-12-27",0,[],[],["Espressif"],["ESP32"]),
   ...products.map((b) =>

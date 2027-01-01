@@ -179,6 +179,7 @@ export default async function Page({ params }: Props) {
         )}
         {s === "esp32-projects" && (
           <SectionNav label="ESP32 resources">
+            <a href="/software/iterxai">Simulate an ESP32 carrier</a>
           <a href="/collections/voice-assistants">AI voice assistants</a>
             <a href="/build-finder">Find builds for your hardware</a>
             <a href="/esp32-build-planner">
@@ -210,6 +211,7 @@ export default async function Page({ params }: Props) {
         )}
         {s === "fab-mcps" && (
           <SectionNav label="Fabrication resources">
+            <a href="/software/iterxlab--iterx-cli">Iterx MCP fabrication exports</a>
             <a href="/guides/fab-mcps-and-apis">
               Factory API access
             </a>
