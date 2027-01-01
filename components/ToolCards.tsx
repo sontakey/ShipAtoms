@@ -8,7 +8,7 @@ const peach = "#ffb68a";
 const paper = "var(--panel)";
 const highlight = "tool-highlight";
 
-const previews: Record<string, [string, React.ReactNode]> = {
+const previews: Partial<Record<string, [string, React.ReactNode]>> = {
   "/tools/heat-set-insert-calculator": [
     "Size the bore for a heat-set insert.",
     <>
@@ -19,8 +19,12 @@ const previews: Record<string, [string, React.ReactNode]> = {
         fill={peach}
         d="M39 26h14v40H39l-3-7 4-6-4-6 4-6-4-6ZM81 26H67v40h14l3-7-4-6 4-6-4-6 4-6Z"
       />
-      <path d="M53 32l-6 4 6 4-6 4 6 4-6 4 6 4-6 4M67 32l6 4-6 4 6 4-6 4 6 4-6 4 6 4M39 22V11m42 11V11M18 16h21l-5-3m5 3-5 3m68-3H81l5-3m-5 3 5 3" />
-      <text x="60" y="19">
+      <path d="M53 32l-6 4 6 4-6 4 6 4-6 4 6 4-6 4M67 32l6 4-6 4 6 4-6 4 6 4-6 4 6 4" />{" "}
+      <path
+        className="tool-measure"
+        d="M39 21V7m42 14V7M12 14h27l-5-3m5 3-5 3m74-3H81l5-3m-5 3 5 3"
+      />
+      <text x="60" y="18">
         4 mm
       </text>
     </>,
@@ -52,25 +56,24 @@ const previews: Record<string, [string, React.ReactNode]> = {
   "/tools/fab-estimator": [
     "Check trace and gap limits by fab.",
     <>
+      <path fill={mint} d="M7 9h106v11H7zM7 48h106v11H7z" />
       <path
-        strokeWidth="10"
-        stroke={mint}
-        d="M10 36h35l14-14h50M10 54h41l14-14h44"
+        className="tool-measure"
+        d="M25 21v26m-4-20 4-6 4 6m-8 14 4 6 4-6"
       />
-      <path d="M10 36h35l14-14h50M10 54h41l14-14h44M30 10v20l-3-5m3 5 3-5M30 78V60l-3 5m3-5 3 5" />
-      <rect
-        className={highlight}
-        x="46"
-        y="58"
-        width="67"
-        height="29"
-        rx="5"
-        fill={paper}
-      />
-      <text x="80" y="71">
+      <text x="75" y="38">
         0.10 mm
       </text>
-      <text x="80" y="83">
+      <rect
+        x="28"
+        y="68"
+        width="64"
+        height="22"
+        rx="6"
+        fill="var(--selected)"
+      />
+      <path d="M36 79l4 4 7-8" />
+      <text x="68" y="83">
         PASS
       </text>
     </>,
@@ -78,23 +81,23 @@ const previews: Record<string, [string, React.ReactNode]> = {
   "/tools/ohm-law-calculator": [
     "Enter two values to solve for the rest.",
     <>
-      <text x="60" y="19" fontSize="16">
+      <text x="60" y="17" fontSize="15">
         V = I × R
       </text>
-      <path d="M9 48h22l5-8 8 16 8-16 8 16 8-16 8 16 8-16 5 8h22" />
-      <text x="60" y="34">
+      <path d="M9 51h22l5-8 8 16 8-16 8 16 8-16 8 16 8-16 5 8h22" />
+      <text x="60" y="35">
         500 Ω
       </text>
       <rect
         className={highlight}
         x="7"
-        y="63"
+        y="66"
         width="106"
         height="23"
         rx="5"
         fill={peach}
       />
-      <text className="tool-result" x="60" y="79">
+      <text className="tool-result" x="60" y="82">
         5 V → 10 mA
       </text>
     </>,
@@ -103,7 +106,11 @@ const previews: Record<string, [string, React.ReactNode]> = {
     "Size copper traces for a target current.",
     <>
       <path fill={peach} d="M7 66h21l30-30h55v20H66L36 86H7Z" />
-      <path d="M7 76h25l30-30h51M91 13v22l-4-6m4 6 4-6M91 80V57l-4 6m4-6 4 6" />
+      <path d="M7 76h25l30-30h51" />{" "}
+      <path
+        className="tool-measure"
+        d="M91 13v22l-4-6m4 6 4-6M91 80V57l-4 6m4-6 4 6"
+      />
       <circle className={highlight} cx="18" cy="76" r="6" fill={paper} />
       <text x="44" y="23">
         0.5 mm
@@ -190,33 +197,40 @@ export function ToolCards() {
     {
       href: "/charts",
       name: "Reference charts",
+      summary: "",
       previewLabel: insertRows.length + " bore sizes",
     },
   ];
   return (
     <div className="features utilities">
-      {items.map(({ href, name, previewLabel }) => {
-        const [description, drawing] = previews[href];
+      {items.map(({ href, name, previewLabel, summary }) => {
+        const [description, drawing] = previews[href] ?? [summary, null];
         return (
           <a key={href} href={href} className="tool-card">
-            <svg
-              className="tool-preview"
-              viewBox="0 0 120 96"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            >
-              {drawing}
-            </svg>
-            <div>
+            {drawing && (
+              <div className="tool-panel">
+                <svg
+                  className="tool-preview"
+                  viewBox="0 0 120 96"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                >
+                  {drawing}
+                </svg>
+              </div>
+            )}
+            <div className="tool-copy">
               <PreviewLabel text={previewLabel} />
               <h3>{name}</h3>
               <p>{description}</p>
+              <span className="tool-link">
+                Learn more <Arrow />
+              </span>
             </div>
-            <Arrow />
           </a>
         );
       })}
