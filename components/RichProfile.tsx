@@ -57,22 +57,29 @@ export function RichProfile({
   slug: string;
 }) {
   const guide = setupFor(slug);
+  const haystack = slug === "seemoo-lab--openhaystack";
   const h = r.hardwareAndRequirements;
   return (
-    <div className="profileText">
+    <div className={haystack ? "profileText openHaystack" : "profileText"}>
       <section id="bench">
         <SectionHeading>What it does</SectionHeading>
         {r.overview.map((t, i) => (
           <p key={i}>{t}</p>
         ))}
       </section>
-      {slug === "seemoo-lab--openhaystack" && (
-        <section>
+      {haystack && (
+        <section id="architecture">
           <SectionHeading>From a radio signal to a map</SectionHeading>
-          {r.howItWorks.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-          <figure style={{ marginInline: 0 }}>
+          <p>
+            Think of the public key as a lock anyone can close. Only the
+            matching private key can unlock the location report.
+          </p>
+          <ol>
+            {r.howItWorks.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ol>
+          <figure>
             <img
               src="/projects/seemoo-lab--openhaystack-overview.webp"
               width="492"
@@ -89,18 +96,12 @@ export function RichProfile({
               .
             </figcaption>
           </figure>
-          <p>
-            These simple beacons have no speaker or built-in alert. We have not
-            verified whether they trigger{" "}
-            <a href="https://support.apple.com/en-us/119874">
-              Apple’s unwanted-tracking alerts
-            </a>
-            . Never count on an alert to warn someone.
-          </p>
         </section>
       )}
       <details className="supplement">
-        <summary>Features and architecture</summary>
+        <summary>
+          {haystack ? "Technical details" : "Features and architecture"}
+        </summary>
         <section id="features">
           <SectionHeading>Key features</SectionHeading>
           <div className="bench">
@@ -112,7 +113,7 @@ export function RichProfile({
             ))}
           </div>
         </section>
-        {slug !== "seemoo-lab--openhaystack" && (
+        {!haystack && (
           <section id="architecture">
             <SectionHeading>How it works</SectionHeading>
             {r.howItWorks.map((t, i) => (
@@ -122,24 +123,40 @@ export function RichProfile({
         )}
       </details>
       <section id="requirements">
-        <SectionHeading>Hardware & prerequisites</SectionHeading>
+        <SectionHeading>
+          {haystack ? "What you need" : "Hardware & prerequisites"}
+        </SectionHeading>
         <div className="bench">
           <div>
-            <h3>Supported hardware & tools</h3>
+            <h3>
+              {haystack ? "Parts and software" : "Supported hardware & tools"}
+            </h3>
             {list(h.supportedHardware)}
           </div>
           <div>
-            <h3>Before you start</h3>
+            <h3>{haystack ? "Board compatibility" : "Before you start"}</h3>
             {list(h.prerequisites)}
           </div>
         </div>
+        {haystack && <h3>macOS and report access</h3>}
         <p>{h.notes}</p>
+        {haystack && (
+          <p>
+            The README describes an older Apple Mail plug-in for macOS 13 and
+            earlier. The newer, unreleased source uses a Find My token from
+            Keychain by default. The app calls it Search Party Token. It expires
+            periodically. Avoid unofficial binaries and keep Mac security
+            protections enabled.
+          </p>
+        )}
       </section>
       {guide ? (
         <ProjectSetup guide={guide} />
       ) : (
         <section id="setup">
-          <SectionHeading>Setup & usage</SectionHeading>
+          <SectionHeading>
+            {haystack ? "Try it with your backpack" : "Setup & usage"}
+          </SectionHeading>
           <ol>
             {r.setupAndUsage.map((t, i) => (
               <li key={i}>{t}</li>
@@ -147,47 +164,71 @@ export function RichProfile({
           </ol>
         </section>
       )}
-      {slug === "seemoo-lab--openhaystack" && (
-        <figure style={{ marginInline: 0 }}>
-          <img
-            src="/projects/seemoo-lab--openhaystack-setup.webp"
-            width="880"
-            height="654"
-            loading="lazy"
-            style={{ width: "100%", height: "auto" }}
-            alt="BBC micro:bit connected by USB to a Mac running OpenHaystack"
-          />
-          <figcaption>
-            SEEMOO’s{" "}
-            <a href="https://github.com/seemoo-lab/openhaystack/blob/main/Resources/Setup.jpg">
-              micro:bit setup
-            </a>
-            . The{" "}
-            <a href="https://github.com/seemoo-lab/openhaystack/blob/main/Resources/Icon/OpenHaystackIcon.png">
-              icon
-            </a>{" "}
-            and{" "}
-            <a href="https://github.com/seemoo-lab/openhaystack/blob/main/Resources/OpenHaystack-Screenshot.png">
-              app screenshot
-            </a>{" "}
-            are also from SEEMOO.
-          </figcaption>
-          <p>
-            Read Heinrich et al.,{" "}
-            <a href="https://doi.org/10.2478/popets-2021-0045">
-              Who Can Find My Devices?
-            </a>{" "}
-            (PoPETs 2021). OpenHaystack is independent of Apple and has no Apple
-            endorsement. For commercial accessories, see{" "}
-            <a href="https://developer.apple.com/find-my/">
-              Apple’s Find My network program
-            </a>
-            .
-          </p>
-        </figure>
+      {haystack && (
+        <>
+          <figure>
+            <img
+              src="/projects/seemoo-lab--openhaystack-setup.webp"
+              width="880"
+              height="654"
+              loading="lazy"
+              style={{ width: "100%", height: "auto" }}
+              alt="BBC micro:bit connected by USB to a Mac running OpenHaystack"
+            />
+            <figcaption>
+              A BBC micro:bit v1 connected to a Mac by USB.{" "}
+              <a href="https://github.com/seemoo-lab/openhaystack/blob/main/Resources/Setup.jpg">
+                Photo by SEEMOO
+              </a>
+              .
+            </figcaption>
+          </figure>
+          <section id="limitations">
+            <SectionHeading>Limits and privacy</SectionHeading>
+            {list(r.limitations)}
+            <p>
+              These simple beacons have no speaker or built-in alert. We have
+              not verified whether they trigger{" "}
+              <a href="https://support.apple.com/en-us/119874">
+                Apple’s unwanted-tracking alerts
+              </a>
+              . Never count on an alert to warn someone.
+            </p>
+          </section>
+          <section>
+            <SectionHeading>Research and credits</SectionHeading>
+            <p>
+              Read Heinrich et al.,{" "}
+              <a href="https://doi.org/10.2478/popets-2021-0045">
+                Who Can Find My Devices?
+              </a>{" "}
+              (PoPETs 2021). OpenHaystack is independent of Apple and has no
+              Apple endorsement. For commercial accessories, see{" "}
+              <a href="https://developer.apple.com/find-my/">
+                Apple’s Find My network program
+              </a>
+              .
+            </p>
+            <p>
+              OpenHaystack{" "}
+              <a href="https://github.com/seemoo-lab/openhaystack/blob/main/Resources/Icon/OpenHaystackIcon.png">
+                icon
+              </a>{" "}
+              and{" "}
+              <a href="https://github.com/seemoo-lab/openhaystack/blob/main/Resources/OpenHaystack-Screenshot.png">
+                app screenshot
+              </a>{" "}
+              by SEEMOO, TU Darmstadt.
+            </p>
+          </section>
+        </>
       )}
       <details className="supplement">
-        <summary>Use cases, alternatives and limitations</summary>
+        <summary>
+          {haystack
+            ? "Use cases and alternatives"
+            : "Use cases, alternatives and limitations"}
+        </summary>
         <section id="uses">
           <SectionHeading>Use cases</SectionHeading>
           {list(r.useCases)}
@@ -196,10 +237,12 @@ export function RichProfile({
           <SectionHeading>Alternatives & ecosystem</SectionHeading>
           <p>{context(r.alternatives, slug)}</p>
         </section>
-        <section id="limitations">
-          <SectionHeading>Limitations & tradeoffs</SectionHeading>
-          {list(r.limitations)}
-        </section>
+        {!haystack && (
+          <section id="limitations">
+            <SectionHeading>Limitations & tradeoffs</SectionHeading>
+            {list(r.limitations)}
+          </section>
+        )}
       </details>
     </div>
   );

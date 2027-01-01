@@ -691,43 +691,51 @@
     }
   },
   "seemoo-lab--openhaystack": {
-    "tagline": "Build a Bluetooth tag for your own tool case and learn how a passing Apple device supplies the location in an encrypted report.",
+    "tagline": "OpenHaystack is an open-source research framework from TU Darmstadt that turns a Bluetooth board into a tag for finding your own belongings through Apple’s Find My network. It is experimental. Its authors describe it as untested and incomplete.",
     "overview": [
-      "Mark the spot where you left your tool case. Now compare it with the dot in OpenHaystack. The dot records where a nearby Apple device heard your tag. The case could have moved since then, so read the timestamp first.",
-      "SEEMOO at TU Darmstadt built this experimental framework to study Apple’s Find My network. The tag needs no GPS receiver, cellular plan or internet connection. Reports appear in OpenHaystack, outside Apple’s Find My app. Treat this as a bench experiment. Current macOS compatibility is unverified.",
-      "Use only your own objects or obtain explicit informed consent. Never put a tag on someone or their belongings without consent. The ESP32, micro:bit v1 and Linux examples repeat a fixed public key. A nearby Bluetooth scanner can recognize that signal over time, even without reading any reports."
+      "Put the tag in your backpack. When a nearby Apple device hears the tag, it can send a location report. OpenHaystack shows that sighting on a map on your Mac. The tag does not appear in Apple’s Find My app.",
+      "The tag needs no GPS receiver, internet connection or cellular plan. The map shows where the other device was when it heard the tag, so always check the time of the sighting."
     ],
     "features": [
       {
-        "title": "What the radio sends",
-        "detail": "A Bluetooth Low Energy advertisement carries a public key. The simple beacon has no speaker or built-in alert. Do not rely on unwanted-tracking alerts for these tags. Their behavior has not been verified."
+        "title": "Keys",
+        "detail": "OpenHaystack uses a P-224 key pair for each accessory."
       },
       {
-        "title": "What stays on the Mac",
-        "detail": "The Mac app generates a P-224 key pair and stores the private key in Keychain. The owner uses it to decrypt reports locally."
+        "title": "Mobile access",
+        "detail": "The Android and iOS apps need a proxy server on Mac hardware to retrieve reports."
       }
     ],
     "howItWorks": [
-      "A passing Apple device encrypts its location with the advertised public key and uploads the report. The owner’s Mac requests matching reports and decrypts them. Seeing a Bluetooth signal confirms only the first step."
+      "Your Mac creates two linked keys, one public and one private. It keeps the private key in macOS Keychain.",
+      "The board broadcasts the public key over Bluetooth Low Energy, a radio signal that uses very little power.",
+      "A nearby Apple device uses the public key to encrypt its own location and uploads the locked report to Apple.",
+      "Your Mac downloads the report and uses the private key to unlock it and show the location on the map."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "For a first build, use an original ESP32-WROOM or ESP32-WROVER development board, a USB data cable and power. The firmware was tested with ESP-IDF 4.2. ESP32-S2 is unsupported. C3 and S3 are separate ports.",
-        "The nRF51822 firmware was tested on BBC micro:bit v1. The v2 uses nRF52833 and needs a community port. The micro:bit firmware carries an MIT license.",
-        "The app bundles rotating-key firmware for nRF52832 and nRF52840. Check the board layout and programmer before choosing a target.",
-        "The Linux Bluetooth controller script was tested on Raspberry Pi 4."
+        "One original ESP32 development board with an ESP32-WROOM or ESP32-WROVER module, or a BBC micro:bit v1.",
+        "A USB data cable that fits the board. A charge-only cable cannot install firmware.",
+        "A Mac signed in to your Apple account.",
+        "For ESP32, Python 3 with venv, the tool for creating a separate Python environment.",
+        "Optional USB power bank to keep the tag running away from your Mac."
       ],
       "prerequisites": [
-        "A Mac, Python 3 for ESP32 deployment and a clearly labeled case that stays with you.",
-        "Check software compatibility first. The last official release, v0.5.3 from October 2023, covers macOS 13.0 through 13.6. Avoid unofficial binaries."
+        "ESP32 firmware was tested with ESP-IDF 4.2. ESP32-S2 is unsupported. C3 and S3 need separate projects.",
+        "The micro:bit firmware is MIT licensed and was tested on v1 (nRF51822). The v2 (nRF52833) needs a community port.",
+        "The Mac app includes firmware that rotates keys for nRF52832 and nRF52840. Check your specific board before flashing.",
+        "The Linux Bluetooth script was tested on Raspberry Pi 4."
       ],
-      "notes": "The README describes an older Mail plug-in. Since July 2024 the unreleased source defaults to a periodically expiring Find My token from Keychain, called Search Party Token in Settings. It also uses Apple’s private AOSKit framework. The optional Mail fallback is limited to macOS 13 and earlier. Keep Mac security protections enabled."
+      "notes": "The minimum is macOS 11. The latest official release, v0.5.3 from October 2023, supports macOS 13.0 through 13.6. Compatibility with current macOS is unverified."
     },
     "setupAndUsage": [
-      "Choose a private workbench and write down the time. Keep the board visible beside your own case throughout the test.",
-      "In a compatible OpenHaystack build, create an accessory named Tool case. Connect the board by USB, select the original ESP32 target and allow up to three minutes for deployment.",
-      "Keep the board powered. Allow up to 30 minutes for a first report. Compare its time and position with your notes. If the map stays empty, check power and Bluetooth advertising separately from account access.",
-      "Disconnect power when finished. Remove the test firmware before lending the board to anyone."
+      "Get OpenHaystack from the official repository linked above. Check the macOS notes and confirm that the app can request reports with your account before you flash anything. If authentication fails, stop here.",
+      "Create a new accessory in OpenHaystack. Name it Backpack so you can recognize it on the map.",
+      "Connect the board to your Mac with the USB data cable. Flashing replaces the existing firmware, so save anything you need first. Select your board in OpenHaystack and deploy the accessory. Allow up to three minutes for ESP32.",
+      "If the ESP32 does not start broadcasting, press its reset button once. Keep the board powered by USB.",
+      "Switch to a power bank or another USB power source for the walk. Put the board in your own backpack and carry it through a busy place where people with Apple devices are likely to pass.",
+      "Allow up to 30 minutes for the first report. Reload reports in OpenHaystack and select Backpack. Compare the timestamp and map location with where you were at that time.",
+      "Unplug the board when you finish. Remove the tag from your backpack before lending it to anyone."
     ],
     "useCases": [
       "Compare the time you powered the board with the time of the first observation.",
@@ -735,8 +743,11 @@
     ],
     "alternatives": "Go Haystack supports selected ESP32-C3 and S3 boards through TinyGo. Macless-Haystack offers a Docker service and web client, though registration may still require a real or virtual Mac. FindMy.py is a Python library for investigating the protocol.",
     "limitations": [
-      "Apple can change private interfaces without notice. Community reports in 2025 and 2026 include a successful ESP32 test, missing reports and intermittent updates on iOS 26. These anecdotes cannot predict reliability.",
-      "The authors describe the project as untested and incomplete. The August 2026 update changed documentation only. The last code change was in July 2024."
+      "Updates can be late, sporadic or missing. A nearby Apple device has to hear the tag and upload a report. Do not depend on it to recover a lost item.",
+      "OpenHaystack relies on Apple’s private software interfaces (APIs). Apple can change them without warning. In October 2026, community Find My projects reported changes to Apple authentication. The original OpenHaystack code has not changed since July 2024.",
+      "If you lose the private key, you cannot decrypt reports for that tag.",
+      "The ESP32, micro:bit v1 and Linux examples repeat the same public key. Anyone nearby with a Bluetooth scanner can recognize the tag over time.",
+      "Use the tag only on your own belongings or with explicit informed consent. Never track a person or their property without consent."
     ],
     "faqs": [
       {

@@ -513,3 +513,24 @@
 .detail section :is(h2, h3) {
   overflow-wrap: anywhere;
 }
+
+.openHaystack figure {
+  margin: 24px 0;
+}
+.openHaystack figure img {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.openHaystack figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.openHaystack .bench + h3 {
+  margin: 24px 0 12px;
+}
+.openHaystack ul + p,
+.openHaystack p + ol {
+  margin-top: 16px;
+}

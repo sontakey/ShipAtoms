@@ -179,7 +179,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Build a Bluetooth tag for your own tool case and learn how a passing Apple device supplies the location in an encrypted report."
+  "summary": "OpenHaystack is an open-source research framework from TU Darmstadt that turns a Bluetooth board into a tag for finding your own belongings through Apple’s Find My network."
  },
  {
   "repo": "BasedHardware/omi",

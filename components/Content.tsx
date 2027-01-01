@@ -582,7 +582,7 @@ export function Project({ slug }: { slug: string }) {
       name={p.repo.split("/")[0]}
       href={account?.href || "https://github.com/" + p.repo.split("/")[0]}
       avatar={
-        <Avatar name={p.repo.split("/")[0]} url={ownerAvatar(sources[slug] ? owner(p) : p.repo.split("/")[0])} />
+        <Avatar name={p.repo.split("/")[0]} url={slug === "seemoo-lab--openhaystack" ? "/card-media/seemoo-lab--openhaystack.webp" : ownerAvatar(sources[slug] ? owner(p) : p.repo.split("/")[0])} />
       }
     />
   );
@@ -594,7 +594,7 @@ export function Project({ slug }: { slug: string }) {
     </>
   );
   const facts: [string, string][] = [
-    ["Chip", p.chips.join(", ")],
+    ["Chip", p.chips.join(slug === "seemoo-lab--openhaystack" ? " · " : ", ")],
     ["License", p.license],
     ["Stars", p.stars.toLocaleString("en-US")],
     ["Last push", p.pushed],
