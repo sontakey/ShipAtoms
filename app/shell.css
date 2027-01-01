@@ -251,3 +251,100 @@ main img.resource-photo {
   background: #acedd2;
 }
 .cookie-choice button + button { margin-left: 8px; background: #ffdbc6; }
+
+/* Keep the mobile navigation available in both scroll directions without JavaScript. */
+@media screen and (max-width: 920px),
+       screen and (orientation: landscape) and (max-height: 540px) and (hover: none) and (pointer: coarse) {
+  html {
+    --mobile-header-height: calc(67px + env(safe-area-inset-top, 0px));
+    --mobile-anchor-offset: calc(var(--mobile-header-height) + 12px);
+    scroll-padding-top: var(--mobile-anchor-offset);
+  }
+
+  html body > header {
+    position: sticky;
+    inset: 0 auto auto 0;
+    z-index: 40;
+    background: var(--surface);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    box-shadow: 0 4px 24px #173a2914;
+  }
+
+  /* Preserve the homepage overlay without adding space above the hero. */
+  html body:has(> #main-content > .hero) > header {
+    position: sticky;
+    background: var(--surface);
+    margin-bottom: calc(-1 * var(--mobile-header-height));
+    border: 0;
+    box-shadow: inset 0 -1px 0 var(--line), 0 4px 24px #173a2914;
+  }
+
+  html body > header nav.expanded {
+    top: calc(66px + env(safe-area-inset-top, 0px));
+    max-height: calc(100dvh - var(--mobile-header-height) - env(safe-area-inset-bottom, 0px));
+  }
+
+  html body > header .skip-content {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: calc(8px + env(safe-area-inset-left, 0px));
+  }
+
+  html body :is(#main-content, footer) :is([id], :focus-visible),
+  html body #main-content {
+    scroll-margin-top: 0;
+  }
+
+  html body main .browse:has(.browse-search) {
+    top: var(--mobile-header-height);
+  }
+
+  html body .lab .lab-preview,
+  html body .rail,
+  html body .calculator .results-panel {
+    top: calc(var(--mobile-header-height) + 12px);
+  }
+
+  html body main .matrix thead th {
+    top: var(--mobile-header-height);
+  }
+}
+
+@media screen and (max-width: 920px) {
+  html:has(body > #main-content > .hero) {
+    --mobile-header-height: calc(66px + env(safe-area-inset-top, 0px));
+  }
+}
+
+@media screen and (min-width: 921px) and (orientation: landscape) and (max-height: 540px) and (hover: none) and (pointer: coarse) {
+  html {
+    --mobile-header-height: calc(81px + env(safe-area-inset-top, 0px));
+  }
+  html:has(body > #main-content > .hero) {
+    --mobile-header-height: calc(80px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Leave room below the sticky preview panel used by mobile lessons. */
+@media screen and (max-width: 820px) {
+  html body #main-content .lab .lab-preview {
+    top: var(--mobile-header-height);
+  }
+
+  html body #main-content .lab .library-panel {
+    scroll-margin-top: calc(clamp(220px, 35svh, 340px) + 110px);
+  }
+}
+
+/* Catalog and firmware filters remain sticky directly below the header. */
+@media screen and (max-width: 740px) {
+  html body #main-content .browse:has(.browse-search) ~ * :focus-visible,
+  html body #main-content .browse:has(.browse-search) ~ :focus-visible {
+    scroll-margin-top: 90px;
+  }
+
+  html body #main-content .browse:has(.browse-search) ~ :is(section, div, article, [id]) {
+    scroll-margin-top: 90px;
+  }
+}
