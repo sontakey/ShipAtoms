@@ -1,3 +1,4 @@
+import { CodeBlock } from "@/components/CodeBlock";
 import { IterxGuide } from "@/components/IterxGuide";
 import { pageInfo } from "@/lib";
 export const metadata = pageInfo("/software/iterxlab--iterx-cli");
@@ -17,6 +18,18 @@ export default function Page() {
               interprets your request. Iterx supplies part records, build tools
               and simulation.
             </p>
+            <ul>
+              <li>Look up a module and its documented pins.</li>
+              <li>
+                Check the netlist for wiring conflicts and missing connections.
+              </li>
+              <li>
+                Build firmware with the project’s recorded libraries and
+                toolchain.
+              </li>
+              <li>Run a simulated input sequence and inspect the outputs.</li>
+              <li>Prepare a fabrication package for human review.</li>
+            </ul>
             <p>
               Ask for a display module’s pin list and a netlist, the list of
               pins wired together. Compare power and ground with the actual
@@ -25,6 +38,44 @@ export default function Page() {
               uploads, flashing and orders subject to separate approval.
             </p>
           </>,
+        ],
+        [
+          "setup",
+          "Set up Claude Code",
+          <>
+            <p>
+              Use Node.js 22 or newer and npm. Open a terminal in the project
+              you want Claude Code to work on. The first command installs the
+              published package globally. The second opens the IterxAI account
+              authorization flow. The last configures Claude Code for the
+              project.
+            </p>
+            <CodeBlock
+              label="Terminal"
+              text={"npm i -g @iterx/cli\niterx login\niterx setup claude"}
+            />
+            <p>
+              Review the generated project rules, skill and{" "}
+              <code>.mcp.json</code> before enabling the server. For Codex,
+              Cursor or Trae, follow the client-specific instructions in the{" "}
+              <a href="https://www.iterx.ai/en/docs/cli-mcp">setup guide</a>.
+            </p>
+          </>,
+        ],
+        [
+          "simulation",
+          "When to use Wokwi",
+          <p>
+            For a first button circuit, Wokwi lets you move wires on a virtual
+            breadboard and share a browser link. Choose Iterx when you want an
+            agent to repeat the same firmware build and simulation after each
+            wiring change. Compare the{" "}
+            <a href="/tools/esp32-simulator">
+              supported boards and peripherals
+            </a>{" "}
+            first. Neither environment can confirm the current your physical
+            display draws at startup.
+          </p>,
         ],
         [
           "access",
@@ -58,6 +109,8 @@ export default function Page() {
         ],
       ]}
       sources={[
+        ["IterxAI and the published npm command", "https://www.iterx.ai/en"],
+        ["Wokwi ESP32 simulation", "https://docs.wokwi.com/guides/esp32"],
         ["CLI and MCP documentation", "https://www.iterx.ai/en/docs/cli-mcp"],
         [
           "CLI repository and feedback settings",

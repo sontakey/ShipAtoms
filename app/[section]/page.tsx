@@ -210,8 +210,9 @@ export default async function Page({ params }: Props) {
           </details>
         )}
         {s === "fab-mcps" && (
+          <>
+          <p>Check what the server sends. The <a href="/software/iterxlab--iterx-cli">Iterx MCP server</a> can prepare Gerber files for review. A factory account connector may also expose quotes or orders, which need separate permission.</p>
           <SectionNav label="Fabrication resources">
-            <a href="/software/iterxlab--iterx-cli">Iterx MCP fabrication exports</a>
             <a href="/guides/fab-mcps-and-apis">
               Factory API access
             </a>
@@ -225,6 +226,7 @@ export default async function Page({ params }: Props) {
               Capabilities matrix
             </a>
           </SectionNav>
+          </>
         )}
         {s === "vibe-manufacturing" && (
           <>

@@ -4,7 +4,7 @@ export const iterxPages = [
     section: "software",
     name: "IterxAI desktop",
     summary:
-      "Start with an ESP32 board and a display module. Follow the wiring from a simulated circuit to a carrier PCB and a case that fits.",
+      "IterxAI is a desktop app from a Shenzhen hardware team. It helps makers turn a project description into wiring, firmware, a circuit board and a case.",
     topics: ["PCB", "EDA", "Simulation", "ESP32", "CAD"],
     keywords: ["Arduino STM32 vibe hardware BOM Gerber JLCPCB"],
     stars: 0,
@@ -18,7 +18,7 @@ export const iterxPages = [
     section: "products",
     name: "Iterx A1 desktop PCB mill",
     summary:
-      "The A1 cuts copper away to make one or two layers of traces. Learn when to mill a prototype and when to use a board house. Preorder only.",
+      "The Iterx A1 is a desktop circuit board mill from Shenzhen-based IterxAI. It cuts copper for one-off prototypes in labs, classrooms and workshops. Preorder only.",
     topics: ["PCB", "Tools", "CNC"],
     keywords: ["milling fabrication printer prototyping G-code"],
     stars: 0,
@@ -32,12 +32,14 @@ export const iterxPages = [
     section: "software",
     name: "Iterx CLI and MCP server",
     summary:
-      "Give a coding agent access to part pinouts, wiring checks, firmware builds and simulation. Review the fabrication package before sharing it.",
+      "IterxAI’s open-source tools let developers check wiring, build firmware and simulate hardware from a terminal or a coding agent.",
     topics: ["PCB", "Tools", "MCP", "ESP32", "Simulation"],
     keywords: [
       "@iterx/cli iterxlab/iterx-cli @iterx/builder Claude Code Codex Cursor Trae",
     ],
     stars: 13,
+    repo: "iterxlab/iterx-cli",
+    pushed: "2026-12-28T14:28:02Z",
     license: ["Apache-2.0"],
     image: "/card-media/iterx-cli.webp",
     alt: "IterxAI wordmark",

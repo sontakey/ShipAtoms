@@ -13,7 +13,7 @@ export function repositoryPhoto(repo: string) {
 
 export function isOwnerLogo(src: string) {
   const key = src.match(/^\/card-media\/([^/]+)\.webp$/)?.[1];
-  return !!key && (logos.has(key) || key === "solidcraft");
+  return !!key && (logos.has(key) || key === "solidcraft" || key === "iterx-cli");
 }
 
 // Only exact identities. A chip family or platform tag alone cannot identify a build.

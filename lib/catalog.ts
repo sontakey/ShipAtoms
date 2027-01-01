@@ -1,3 +1,4 @@
+import { iterxPages } from "./iterx";
 import { cardMedia } from "@/lib/cardMedia";
 import scenes from "@/data/scene-files.json";
 import signals from "@/data/trend-signals.json";
@@ -135,4 +136,11 @@ export const all = [...projects]
   .sort((a, b) => b.stars - a.stars)
   .map(projectCard);
 export const sitesList = tools.map(siteCard);
-export const group = (g: string) => all.filter((p) => p.facets?.includes(g));
+export const iterxCards: Card[] = iterxPages.map(p => ({
+  name: p.name, href: p.href, summary: p.summary, img: p.image,
+  tag: p.repo ? "Hardware MCP" : p.section === "products" ? "PCB mill" : "Desktop software",
+  facets: [...p.topics, "IterxAI"], license: p.license[0],
+  meta: p.repo, pushed: p.pushed, stars: p.repo ? p.stars : undefined,
+}));
+export const group = (g: string) =>
+  (g === "MCP" ? [...all, ...iterxCards] : all).filter(p => p.facets?.includes(g));

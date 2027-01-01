@@ -188,3 +188,14 @@ test("new additions and RSS share ordered, unique catalog destinations", async (
     cursor = position;
   }
 });
+
+test("Iterx MCP is searchable across the fab and board directories", () => {
+  const href = "/software/iterxlab--iterx-cli";
+  for (const rows of [directory, group("MCP"), scoped("fab"), scoped("board")]) {
+    const matches = rows.filter(row => row.href === href);
+    assert.equal(matches.length, 1);
+    assert.ok("license" in matches[0]);
+    assert.equal(matches[0].license, "Apache-2.0");
+    assert.ok(matches[0].facets?.includes("ESP32"));
+  }
+});

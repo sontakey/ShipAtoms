@@ -275,6 +275,7 @@ export default async function Collection({ params }: Props) {
                   {h.guide}
                 </LearningCTA>
               </div>
+              {slug === "esp32-s3" && <p>Moving from jumper wires to a carrier? See the <a href="/software/iterxai">IterxAI module workflow</a>. Check the exact S3 board revision and header spacing before routing.</p>}
               {(slug === "ai-hardware" || slug === "esp32-s3") && (
                 <p>
                   Featured build: the <a href="/guides/esp32-iphone-agent">ESP32 iPhone Agent guide</a> shows how a XIAO ESP32S3 lets an AI control a stock iPhone.

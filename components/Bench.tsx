@@ -425,6 +425,9 @@ export function ProductPage({ p }: { p: Product }) {
           {p.collection === "microduck" && (
             <a href="/microduck">Microduck in 3D</a>
           )}
+          {p.brand === "Espressif" && p.slug.includes("-devkit") && (
+            <a href="/software/iterxai">Plan a carrier with IterxAI</a>
+          )}
           {p.pinSource && <a href={p.pinSource}>Pin definitions</a>}
           {p.drawingUrl &&
             p.drawingUrl !== p.officialUrl &&

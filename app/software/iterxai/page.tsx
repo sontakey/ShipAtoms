@@ -7,6 +7,59 @@ export default function Page() {
       slug="iterxai"
       sections={[
         [
+          "workflow",
+          "From a brief to a working device",
+          <>
+            <p>
+              IterxAI combines a circuit editor, a programming environment and a
+              board layout tool. It suits a maker who can describe what a device
+              should do and wants to see how the parts connect before soldering.
+            </p>
+            <ol>
+              <li>
+                Describe the inputs, outputs, power source and size limit.
+                Review the proposed architecture, a diagram of which modules
+                handle each job.
+              </li>
+              <li>
+                Check the bill of materials against the exact boards you can
+                obtain. Compare the supply voltage, connector orientation and
+                pin names before wiring.
+              </li>
+              <li>
+                Generate the firmware and run a simulation. Repeat the same test
+                on wired modules to catch real timing, power and connector
+                problems.
+              </li>
+              <li>
+                Replace the jumper wires with a carrier board. Inspect the
+                routed traces and fabrication files, then check the case around
+                the assembled parts.
+              </li>
+            </ol>
+          </>,
+        ],
+        [
+          "tradeoffs",
+          "Finished modules or individual parts?",
+          <>
+            <p>
+              A display breakout may already contain the controller, connector
+              and supporting resistors. A beginner can concentrate on the
+              signals between boards while keeping a proven circuit intact. If a
+              module fails, a socket can make replacement easy.
+            </p>
+            <p>
+              Stacked boards add height. Buying a connector and regulator on
+              every module can also raise the unit cost. A custom circuit using
+              individual chips can fit a narrower case and share a power supply,
+              but you must design and validate that supply, lay out smaller
+              footprints and arrange assembly. Price both versions at the
+              quantity you expect to build.
+            </p>
+          </>,
+        ],
+        [
           "modules",
           "What goes on the carrier?",
           <>
@@ -65,8 +118,20 @@ export default function Page() {
             listed. AI features draw on an account quota.
           </p>,
         ],
+        [
+          "background",
+          "Who makes IterxAI?",
+          <p>
+            IterxAI says the team came through Innox at Shenzhen X-Institute.
+            Its <a href="https://www.iterx.ai/en">homepage</a> credits Ciyuan
+            Kaiwu with winning the Hardware Interaction track of the TRAE AI
+            Creativity Competition on August 21, 2026, for its AI hardware
+            design system.
+          </p>,
+        ],
       ]}
       sources={[
+        ["About IterxAI and Innox", "https://www.iterx.ai/en/about"],
         ["IterxAI platform and location", "https://www.iterx.ai/en"],
         ["Desktop workflow", "https://www.iterx.ai/en/products/ai-ide"],
         [

@@ -1,6 +1,6 @@
 import { ReadingLayout } from "./ReadingKit";
 import { Schema } from "./Schema";
-import { PageHero, Breadcrumb, SectionNav } from "./PageKit";
+import { DetailIntro, Breadcrumb, SectionNav, RepositoryOwner } from "./PageKit";
 import { Panel } from "./LibraryKit";
 import { Photo } from "./Photo";
 import { iterxPages } from "@/lib/iterx";
@@ -20,11 +20,11 @@ export function IterxGuide({
       <Schema
         path={p.href}
         objects={
-          p.license.length
+          p.repo
             ? [
                 {
                   "@type": "SoftwareSourceCode",
-                  codeRepository: "https://github.com/iterxlab/iterx-cli",
+                  codeRepository: "https://github.com/" + p.repo,
                   license: "https://www.apache.org/licenses/LICENSE-2.0",
                 },
               ]
@@ -39,9 +39,24 @@ export function IterxGuide({
       >
         {p.name}
       </Breadcrumb>
-      <PageHero
-        detail
-        art="featured-software"
+      <DetailIntro
+        title={p.name}
+        context={
+          !p.repo && (
+            <RepositoryOwner
+              href="https://www.iterx.ai/en/about"
+              name="About IterxAI"
+              avatar={
+                <img
+                  src="/card-media/iterx-cli.webp"
+                  width={112}
+                  height={24}
+                  alt="IterxAI"
+                />
+              }
+            />
+          )
+        }
         summary={p.summary}
         media={
           <Photo
@@ -57,9 +72,7 @@ export function IterxGuide({
             }
           />
         }
-      >
-        {p.name}
-      </PageHero>
+      />
       <ReadingLayout
         items={[
           ...sections.map(([id, title]): [string, string] => [id, title]),

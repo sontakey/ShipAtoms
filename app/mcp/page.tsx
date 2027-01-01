@@ -26,6 +26,7 @@ function Page() {
         <a href="/software/fabplane--fabdesk#fabplane-tools">fabPlane’s two MCP servers</a>.
         One works on the circuit itself; the other manages parts lists and inventory.
       </p>
+      <p>For firmware builds and circuit simulation, the <a href="/software/iterxlab--iterx-cli">Iterx MCP server</a> can check a module netlist and prepare fabrication files. These actions run through IterxAI’s tools and require a separate account.</p>
       <Agents
         products={products.map(({ slug, name, brand }) => ({
           slug,

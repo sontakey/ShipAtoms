@@ -23,7 +23,7 @@ import { profiles } from "./profiles";
 import { authors } from "./source";
 import meta from "./blog/meta.json";
 import { resources } from "./resources";
-import { all, group, projects, sitesList, tools } from "./catalog";
+import { all, iterxCards, group, projects, sitesList, tools } from "./catalog";
 import catalog from "@/data/catalog.json";
 export const base = "https://shipatoms.com";
 export const sections: Record<string, [string, string]> = {
@@ -111,6 +111,7 @@ export const resourceCards = resources.map((r) => ({
   facets: ["Hardware tools", r.section],
 }));
 export const directory = [
+  ...iterxCards,
   ...all,
   ...sitesList,
   ...resourceCards.filter((r) => r.tag === "tools"),
@@ -124,6 +125,10 @@ export function scoped(slug: string) {
         : ["Parts & fabrication", "MCP"];
   return [
     ...sitesList.filter((x) => x.tag.toLowerCase() === slug),
+    ...iterxCards.filter(x =>
+      (slug === "fab" && (x.facets?.includes("CNC") || x.facets?.includes("MCP"))) ||
+      (slug === "board" && x.facets?.includes("ESP32")),
+    ),
     ...all.filter((x) => byGroup.some((g) => x.facets?.includes(g))),
   ];
 }
