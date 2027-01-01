@@ -21,7 +21,7 @@ const schema = z.strictObject({
   creatorAvatarUrl: z.url({
     protocol: /^https$/,
     hostname: /^pbs\.twimg\.com$/,
-  }),
+  }).or(z.literal("https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png")),
   sourcePosterUrl: z.url({
     protocol: /^https$/,
     hostname: /^pbs\.twimg\.com$/,

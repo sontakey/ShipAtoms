@@ -644,7 +644,12 @@
     "hugofara--pylinkage": "https://raw.githubusercontent.com/HugoFara/pylinkage/main/docs/assets/synthesis_path_generation.gif",
     "usetrmnl--oxidepaper": "https://raw.githubusercontent.com/usetrmnl/oxidepaper/main/OxidePaper.svg",
     "petus--esp32_fairy_curtain": "https://raw.githubusercontent.com/petus/ESP32_Fairy_Curtain/main/docs/preview.png",
-    "seemoo-lab--openhaystack": "https://raw.githubusercontent.com/seemoo-lab/openhaystack/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Resources/Icon/OpenHaystackIcon.png"
+    "seemoo-lab--openhaystack": "https://raw.githubusercontent.com/seemoo-lab/openhaystack/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Resources/Icon/OpenHaystackIcon.png",
+    "el--oriole": "https://raw.githubusercontent.com/el/oriole/HEAD/docs/screenshots/face_classic.png",
+    "arrow-air--project-spearhead": "https://raw.githubusercontent.com/Arrow-air/project-spearhead/HEAD/docs/information-note/phase-1/Aerodynamics/0001-Preliminary-Design/assets/images/isometric.png",
+    "cpaczek--skylight": "https://raw.githubusercontent.com/cpaczek/skylight/HEAD/docs/skylight.png",
+    "klaci--musicbox": "https://raw.githubusercontent.com/KLaci/musicbox/HEAD/docs/images/hero.png",
+    "coretechr--zerobug": "https://raw.githubusercontent.com/CoretechR/ZeroBug/HEAD/ZeroBug.JPG"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",
@@ -1134,7 +1139,8 @@
     "/software/universal-netlist": "/card-media/intelligentelectron--universal-netlist.webp",
     "/projects/openearable--open-earable-2": "/wearables/openearable--open-earable-2.webp",
     "/software/ceda-studio": "/card-media/ceda-studio.webp",
-    "/software/pomelo-desktop": "/card-media/pomelo-desktop.webp"
+    "/software/pomelo-desktop": "/card-media/pomelo-desktop.webp",
+    "/discoveries/minkgx1--pocket-buddy": "/projects/minkgx1--pocket-buddy.webp"
   },
   "githubCards": [
     "0ct0sec--m5porkchop",
@@ -1273,6 +1279,7 @@
     "vroland--epdiy",
     "wangzongming--esp-ai",
     "wavenumber-eng--kicad_monkey",
-    "mfranzon--print3d"
+    "mfranzon--print3d",
+    "minkgx1--pocket-buddy"
   ]
 }

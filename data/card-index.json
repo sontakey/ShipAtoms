@@ -644,7 +644,12 @@
     "hugofara--pylinkage",
     "usetrmnl--oxidepaper",
     "petus--esp32_fairy_curtain",
-    "seemoo-lab--openhaystack"
+    "seemoo-lab--openhaystack",
+    "el--oriole",
+    "arrow-air--project-spearhead",
+    "cpaczek--skylight",
+    "klaci--musicbox",
+    "coretechr--zerobug"
   ],
   "logos": [
     "waveshareteam",
@@ -1051,7 +1056,8 @@
     "vroland--epdiy",
     "wangzongming--esp-ai",
     "wavenumber-eng--kicad_monkey",
-    "mfranzon--print3d"
+    "mfranzon--print3d",
+    "minkgx1--pocket-buddy"
   ],
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",
@@ -1251,6 +1257,7 @@
     "/software/universal-netlist": "/card-media/intelligentelectron--universal-netlist.webp",
     "/projects/openearable--open-earable-2": "/wearables/openearable--open-earable-2.webp",
     "/software/ceda-studio": "/card-media/ceda-studio.webp",
-    "/software/pomelo-desktop": "/card-media/pomelo-desktop.webp"
+    "/software/pomelo-desktop": "/card-media/pomelo-desktop.webp",
+    "/discoveries/minkgx1--pocket-buddy": "/projects/minkgx1--pocket-buddy.webp"
   }
 }

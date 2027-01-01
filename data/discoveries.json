@@ -10889,5 +10889,245 @@
       "tsconfig.json",
       "vite.config.ts"
     ]
+  },
+  {
+    "repo": "el/oriole",
+    "href": "/discoveries/el--oriole",
+    "topics": [
+      "ESP32-S3",
+      "Wearables",
+      "Firmware",
+      "Voice assistants"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2139087182841446652",
+    "name": "Oriole",
+    "summary": "Oriole turns the Waveshare ESP32-S3-Touch-AMOLED-1.75C into a wearable companion with a Gemini voice assistant, clock faces, Bluetooth phone notifications and everyday apps.",
+    "task": "Read the installation guide, then compare the browser installer with building the firmware from source.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 10,
+    "date": "2026-11-30",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".gitignore",
+      "LICENSE",
+      "Oriole",
+      "README.md",
+      "docs",
+      "libraries",
+      "tools"
+    ],
+    "platforms": [
+      "waveshare"
+    ]
+  },
+  {
+    "repo": "minkgx1/pocket-buddy",
+    "href": "/discoveries/minkgx1--pocket-buddy",
+    "topics": [
+      "ESP32-S3",
+      "Wearables",
+      "Voice assistants",
+      "AI devices"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2139086056481775721",
+    "name": "Pocket Buddy",
+    "summary": "Pocket Buddy uses a Waveshare ESP32-S3-Touch-LCD-1.46 to animate a face while cloud services handle speech and conversation over Wi-Fi.",
+    "task": "Review the hardware requirements and set a spending limit on the API keys before flashing.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 22,
+    "date": "2026-08-04",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".clang-format",
+      ".claude",
+      ".gitattributes",
+      ".gitignore",
+      "CLAUDE.md",
+      "CMakeLists.txt",
+      "LICENSE",
+      "README.md",
+      "config.example.h",
+      "main",
+      "partitions.csv",
+      "sdkconfig.defaults"
+    ],
+    "platforms": [
+      "waveshare"
+    ]
+  },
+  {
+    "repo": "Arrow-air/project-spearhead",
+    "href": "/discoveries/arrow-air--project-spearhead",
+    "topics": [
+      "Drones",
+      "VTOL",
+      "Open-source hardware",
+      "Robotics"
+    ],
+    "post": "https://x.com/ArrowAir_/status/2139045122801008980",
+    "name": "Project Spearhead",
+    "summary": "Project Spearhead is a fixed-wing prototype under validation. Electric motors provide vertical lift. Arrow plans to use a combustion engine for cruising.",
+    "task": "Study the documented prototype structure and compare vertical takeoff with forward flight.",
+    "license": "CERN-OHL-S-2.0",
+    "archived": false,
+    "stars": 28,
+    "date": "2026-12-29",
+    "chips": [],
+    "devices": [],
+    "files": [
+      ".commitlintrc.yml",
+      ".cspell.config.yaml",
+      ".cspell.project-words.txt",
+      ".editorconfig",
+      ".editorconfig-checker.json",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".make",
+      ".terraform_init",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "Makefile",
+      "README.md",
+      "docs",
+      "reports",
+      "requirements.txt",
+      "reviews",
+      "src"
+    ]
+  },
+  {
+    "repo": "cpaczek/skylight",
+    "href": "/discoveries/cpaczek--skylight",
+    "topics": [
+      "Raspberry Pi",
+      "Radio",
+      "Projection",
+      "Open-source hardware"
+    ],
+    "post": "https://x.com/xiaomovps/status/2139014240216494338",
+    "name": "Skylight",
+    "summary": "Skylight decodes aircraft broadcasts with an RTL-SDR and projects those aircraft, satellites and the night sky onto a ceiling in real time.",
+    "task": "Compare the build options with and without a radio, then follow the installation guide.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 3524,
+    "date": "2026-10-17",
+    "chips": [],
+    "devices": [
+      "raspberry-pi-5"
+    ],
+    "files": [
+      ".dockerignore",
+      ".gitignore",
+      ".npmrc",
+      "Dockerfile",
+      "LICENSE",
+      "README.md",
+      "compose.yaml",
+      "docs",
+      "package.json",
+      "passes",
+      "pi-setup",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "scripts",
+      "server",
+      "shared",
+      "stabilizer",
+      "stream",
+      "telemetry",
+      "tracker",
+      "tsconfig.base.json",
+      "vitest.config.ts",
+      "web"
+    ],
+    "platforms": [
+      "raspberry-pi"
+    ]
+  },
+  {
+    "repo": "KLaci/musicbox",
+    "href": "/discoveries/klaci--musicbox",
+    "topics": [
+      "Raspberry Pi",
+      "RFID",
+      "Audio",
+      "3D printing"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2139062829252542921",
+    "name": "MusicBox",
+    "summary": "MusicBox is a screen-free, offline audio player for children that plays a song or story from an inserted RFID card and stops when the card is removed.",
+    "task": "Read the parts and wiring sections and plan the three-part printed enclosure.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 2,
+    "date": "2026-12-26",
+    "chips": [],
+    "devices": [
+      "raspberry-pi-zero-2-w"
+    ],
+    "files": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "app",
+      "case",
+      "docs",
+      "install.sh",
+      "musicbox.env.example",
+      "musicbox.service",
+      "requirements.txt",
+      "tools"
+    ],
+    "platforms": [
+      "raspberry-pi"
+    ]
+  },
+  {
+    "repo": "CoretechR/ZeroBug",
+    "href": "/discoveries/coretechr--zerobug",
+    "topics": [
+      "Robots",
+      "Hexapod",
+      "Raspberry Pi",
+      "STM32",
+      "3D printing"
+    ],
+    "post": "https://x.com/ArvenMind/status/2139050008930591224",
+    "name": "ZeroBug",
+    "summary": "ZeroBug is a 3D-printed hexapod robot in which a Raspberry Pi Zero handles user controls and an STM32 drives 18 servos for leg movement.",
+    "task": "Review how the Raspberry Pi and STM32 divide control before studying the leg assembly.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 304,
+    "date": "2026-01-28",
+    "chips": [
+      "STM32F103"
+    ],
+    "devices": [],
+    "files": [
+      "CAD Files",
+      "EAGLE Files",
+      "LICENSE",
+      "README.md",
+      "Raspberry Pi Software",
+      "ZeroBug.JPG",
+      "ZeroBug",
+      "simulation.gif",
+      "walking.gif",
+      "walktestHex3D"
+    ],
+    "platforms": [
+      "raspberry-pi"
+    ]
   }
 ]

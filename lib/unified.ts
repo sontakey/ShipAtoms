@@ -16,6 +16,7 @@ import projects from "@/data/projects.json";
 import studies from "@/data/research.json";
 import posts from "./blog/meta.json";
 import { products, software, repoPath, productPath } from "./bench";
+import { platforms } from "./platforms";
 import { platformsFor } from "./membership";
 import {
   norm,
@@ -275,7 +276,7 @@ for (const d of discoveries) {
     if (!d.name || !d.summary) throw new Error("Missing catalog target " + d.href);
     row = {
       ...make("project", d.repo, d.name, d.summary, d.topics, d.date!, d.stars!,
-        d.devices!, [d.repo], [], d.chips!, [d.license!]),
+        d.devices!, [d.repo], platforms.filter(p => d.platforms?.includes(p.slug)).map(p => p.name), d.chips!, [d.license!]),
       href: d.href,
       image: cardMedia(d.href) || "",
     };

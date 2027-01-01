@@ -26,7 +26,7 @@ export function BuildReports() {
         ))}
       </section>
       <section id="reports">
-        <SectionHeading>18 build reports</SectionHeading>
+        <SectionHeading>{Object.keys(reports).length} build reports</SectionHeading>
         <p>These accounts include factory tests, enclosure prints and firmware trials. Costs and timing appear where the builders reported them.</p>
         <div className={styles.grid}>
           {Object.values(reports).map(r => (

@@ -24,6 +24,7 @@ test("X videos have unique posts, exact attribution, valid destinations and veri
     { orientation: "portrait" },
     { creatorHandle: "other" },
     { projects: ["missing"] },
+    { creatorAvatarUrl: "https://abs.twimg.com/other.png" },
     { sourcePosterUrl: "https://example.com/poster" },
   ])
     assert.throws(() => validate({ ...rows[0], ...patch }));

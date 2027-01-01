@@ -1,6 +1,26 @@
 import type { Resource } from "../../resources";
 
 export const reports = {
+  "Family camera": {
+    "title": "Family camera with a custom PCB",
+    "author": "@ashirsc",
+    "url": "https://x.com/ashirsc/status/2137645655514607719",
+    "tools": "ESP32-P4, 2 MP camera, ring light, AI-assisted case design",
+    "fab": "Perfboard in a printed tray, then a custom PCB",
+    "outcome": "Working prototype with lid and button revisions",
+    "lesson": "The first tray held a perfboard prototype. When the finished board arrived, the lid and buttons needed more work. Test the button travel with the lid closed before printing the final case.",
+    "order": "October to December 2026"
+  },
+  "Trazo": {
+    "title": "Trazo pen plotter",
+    "author": "@aileenvl",
+    "url": "https://x.com/aileenvl/status/2138683104273285208",
+    "tools": "Raspberry Pi 5, Arduino Uno, Codex",
+    "fab": "Borrowed 3D printer",
+    "outcome": "Plotter demonstrated after repeated adjustments",
+    "lesson": "The builder showed Codex photos and video of the plotter. Record the same pen stroke before and after each suggested adjustment so you can see whether it helped.",
+    "order": "Built for meetups in Monterrey"
+  },
   "Nazarov": {
     "title": "Boat controller and ESC",
     "author": "Yaroslav Nazarov",
@@ -367,8 +387,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 21,
-        "text": "For enclosures, use datasheet dimensions with sources, render and inspect, then print and send photos of problems.",
+        "text": "For enclosures, use datasheet dimensions with sources, render and inspect, then print a test case. Recheck the lid and button travel with the manufactured board installed.",
         "refs": [
+          "Family camera",
           "Böttger",
           "Harizanov"
         ]
@@ -501,8 +522,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 36,
-        "text": "Test on the real target system, not only simulators, and under messy real conditions.",
+        "text": "Test on the real hardware under realistic conditions. Show the agent a photo or video of the fault, then test one suggested adjustment at a time.",
         "refs": [
+          "Trazo",
           "Hutchison",
           "Groundrun"
         ]
@@ -582,7 +604,7 @@ export const guide: Resource = {
   section: "guides",
   slug: "vibe-hardware-lessons",
   title: "Lessons from real AI-designed hardware builds",
-  answer: "Across 18 build reports, AI agents helped turn briefs into working boards, cases and firmware. The builders caught costly mistakes by simulating startup under load, checking the files the factory would use and testing on real hardware. In one boat controller revision, the power switch passed both rule checks but failed the startup simulation.",
+  answer: "Across 20 build reports, AI agents helped turn briefs into working boards, cases and firmware. The builders caught costly mistakes by simulating startup under load, checking the files the factory would use and testing on real hardware. In one boat controller revision, the power switch passed both rule checks but failed the startup simulation.",
   art: "layers",
   checkedOn: "2027-01-01",
   link: "/guides/vibe-hardware",

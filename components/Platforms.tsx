@@ -20,6 +20,7 @@ import { products as devices } from "@/lib/bench";
 import { base } from "@/lib";
 import { projects, projectCard } from "@/lib/catalog";
 import { platforms, type Platform } from "@/lib/platforms";
+import { guides as discoveries } from "@/lib/discoveries";
 import { platformsFor } from "@/lib/membership";
 import { guides } from "@/lib/platform-guides";
 import specs from "@/data/board-guides.json";
@@ -247,6 +248,7 @@ export function Platforms({ slug }: { slug?: string }) {
   const path = item ? "/platforms/" + item.slug : "/platforms";
   const photo = item && photos[item.slug as keyof typeof photos];
   const works = item ? catalog(item) : [];
+  const discovered = item ? discoveries.filter(d => d.platforms?.includes(item.slug)) : [];
   const official = works.filter(
     (p) => p.repo.split("/")[0].toLowerCase() === guide?.org.toLowerCase(),
   );
@@ -435,6 +437,16 @@ export function Platforms({ slug }: { slug?: string }) {
               </summary>
               <Cards items={works.slice(6).map(projectCard)} />
             </details>
+          )}
+          {discovered.length > 0 && (
+            <section>
+              <SectionHeading>Hardware discoveries</SectionHeading>
+              <CardGrid items={discovered.map(d => ({
+                href: d.href,
+                title: d.name!,
+                description: d.summary!,
+              }))} />
+            </section>
           )}
           <FeaturedSlot path={path} />
           <Purchase
