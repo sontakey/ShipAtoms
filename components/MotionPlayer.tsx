@@ -25,11 +25,14 @@ export function MotionPlayer({
     const element = box.current!.querySelector<
       HTMLCanvasElement | HTMLVideoElement
     >("canvas, video")!;
-    const controls = playhead(element, media, (active) => {
-      setPlaying(active);
-      if (active) setStarted(true);
-    }, () =>
-      setFailed(true),
+    const controls = playhead(
+      element,
+      media,
+      (active) => {
+        setPlaying(active);
+        if (active) setStarted(true);
+      },
+      () => setFailed(true),
     );
     player.current = controls;
     setReady(!!controls);
@@ -43,7 +46,7 @@ export function MotionPlayer({
   const poster =
     "poster" in media
       ? media.poster
-      : "/motion/illustrations/" + media.subject + ".webp";
+      : "/motion/illustrations/" + media.set + ".webp";
   return (
     <div
       className="motion-player"

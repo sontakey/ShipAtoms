@@ -454,6 +454,11 @@ for (const path of paths) {
           set && existsSync("public/motion/sets/" + set + ".webp"),
           path + " missing animation set",
         );
+        assert.equal(
+          poster,
+          "/motion/illustrations/" + set + ".webp",
+          path + " illustration poster does not match its set",
+        );
       }
     }
     assert.ok(keys.length && keys.length === new Set(keys).size, path + " invalid contents");

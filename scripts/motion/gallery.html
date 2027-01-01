@@ -307,6 +307,7 @@
         const picture = item.scene ? canvas : video;
         picture.setAttribute("aria-label", item.repo + " · " + item.title);
         if (!item.scene) video.poster = item.poster;
+        else canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
         change(false);
         const media = item.scene
           ? { ...item.scene, backdrop: plates[item.scene.backdrop] }

@@ -10,10 +10,34 @@ import numpy as np
 
 from . import cad, ruview, sculpture
 from .__main__ import export
-from .studio import ROOT
+from .scenery import build
+from .sets import SETS
+from .studio import ROOT, view
 
 
 class FilmTests(unittest.TestCase):
+    def test_project_sets_share_the_overlay_lens(self):
+        for name, spec in SETS.items():
+            with self.subTest(set=name):
+                scene = build(spec)
+                [camera] = [node for node in scene.nodes if node["type"] == "camera"]
+                azimuth, elevation, width, height = spec["camera"]
+                lens = camera["material"]["inputs"]
+                self.assertEqual(lens["projection"], "ortho")
+                self.assertEqual(lens["ortho_scale"], width)
+                self.assertEqual(tuple(camera["target"]), (0, height, 0))
+                axes = np.array(view(azimuth, elevation, width))
+                direction = np.subtract(camera["translation"], camera["target"])
+                np.testing.assert_allclose(direction / np.linalg.norm(direction), axes[2])
+                # The corners of the stage can reach into the background.
+                # Its center and moving subject must remain inside the shot.
+                for y in (0.14, 1.8):
+                    x, v, _ = axes @ np.array([0, y - height, 0])
+                    self.assertLess(abs(x), width / 2)
+                    self.assertLess(abs(v), width * 9 / 32)
+                self.assertTrue(scene.geometry)
+                json.dumps(scene.nodes, allow_nan=False)
+
     def test_walking_contact_and_reach(self):
         last = None
         for t in np.linspace(0, 8, 481):

@@ -120,7 +120,8 @@ async function interactions(browser) {
   const page = await open(browser);
   let requests = 0;
   page.on("request", (r) => {
-    if (videoFile.test(r.url()) || r.url().includes("/motion/sets/")) requests++;
+    if (videoFile.test(r.url()) || r.url().includes("/motion/sets/"))
+      requests++;
   });
   for (const slug of examples) {
     const before = requests;
@@ -160,7 +161,9 @@ async function automatic(browser) {
     const box = page.locator("#animation .motion-player[data-ready]");
     await box.waitFor();
     const scrollOut = () =>
-      page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+      page.evaluate(() =>
+        scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+      );
     const scrollIn = () =>
       box.evaluate((e) =>
         e.scrollIntoView({ block: "center", behavior: "instant" }),
@@ -262,6 +265,23 @@ async function fallbacks(browser) {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await moving(box);
   }
+  await page.route(/\/motion\/sets\/.+\.webp/, (r) => r.abort());
+  await page.goto("/projects/" + generated + "?media=unavailable#animation");
+  const stillImage = page.locator(
+    '#animation img[aria-describedby="animation-description"]',
+  );
+  await stillImage.waitFor();
+  await stillImage.evaluate((img) => img.decode());
+  const set = await page.locator("#animation").getAttribute("data-motion-set");
+  assert.equal(
+    await stillImage.getAttribute("src"),
+    "/motion/illustrations/" + set + ".webp",
+  );
+  assert.equal(
+    await page.locator("#animation button, #animation canvas").count(),
+    0,
+  );
+  console.log("Unavailable set keeps its matching still");
   if (!currentFilms.length) {
     console.log("No film at a current pin. Skipped codec recovery.");
     await page.close();

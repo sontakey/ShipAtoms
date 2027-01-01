@@ -29,12 +29,15 @@ if (gained)
 const counts: Record<string, number> = {};
 const sets = new Set<string>();
 const sequences = new Set<string>();
+const stages: Record<string, number> = {};
 for (const project of projects) {
   const motion = motionFor(project);
   const key = "film" in motion ? "film" : motion.scene.subject;
   counts[key] = (counts[key] ?? 0) + 1;
   if ("scene" in motion) {
     sets.add(motion.scene.set);
+    const { stage } = motion.scene;
+    stages[stage] = (stages[stage] ?? 0) + 1;
     sequences.add(motion.scene.cues.map((c) => c.kind).join("/"));
   }
   if ("scene" in motion && Object.hasOwn(films, project.slug))
@@ -52,3 +55,4 @@ console.log(
   sets.size,
   "sets",
 );
+console.log("Scene families", Object.keys(stages).length, stages);

@@ -1,7 +1,7 @@
 // Build the actual shot list on the server. A missing review can still teach
 // the concept in the summary. Features found in an example file never become
 // claims about the appearance, wiring or default settings of a device.
-import type { Cue, SetName, Subject } from "./motionArt";
+import type { Cue, Theme, Subject } from "./motionArt";
 
 type Voice = {
   summary: string;
@@ -19,9 +19,9 @@ type Evidence = {
   files?: Record<string, string>;
   language?: string | null;
 };
-type Story = {
+export type Story = {
   subject?: Subject;
-  set: SetName;
+  theme: Theme;
   cues: Cue[];
   title?: string;
   description?: string;
@@ -45,9 +45,27 @@ function voiceStory(voice: Voice): Story {
   const synth =
     /\b(?:TTS|text.to.speech|synthesi[sz]|Piper|Flite|eSpeak)/i.test(text);
   const transcribe =
+    !/without transcrib|no transcription|does not transcrib/i.test(text) &&
     /transcri|speech.to.text|\b(?:Whisper|STT|ASR|MultiNet)\b|recogniz(?:e|ing) commands/i.test(
       text,
     );
+  if (
+    !transcribe &&
+    /\bVAD\b|voice activity|detect(?:s|ing)? pauses|speech boundar/i.test(
+      voice.summary,
+    ) &&
+    (voice.group === "Speech components" || !voice.group)
+  )
+    return {
+      theme: "acoustic",
+      cues: [
+        cue("voice", "Microphone signal"),
+        cue("activity", "Speech and pauses"),
+      ],
+      title: "Where speech begins and ends",
+      description:
+        "The bright sections mark speech in a simulated microphone signal. Gaps between them show where a detector can separate phrases.",
+    };
   const component = voice.group === "Speech components";
   const conversation = !component && !/speech.to.text only/i.test(text);
   const service = text.match(
@@ -134,7 +152,7 @@ function voiceStory(voice: Voice): Story {
     stages.push(cue("light", "Lighting control"));
   if (stages.length === 1) stages.push(cue("spectrum", "Frequency bands"));
   return {
-    set: room
+    theme: room
       ? "home"
       : voice.processing === "Cloud" || voice.group === "SDKs and backends"
         ? "atrium"
@@ -184,6 +202,27 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
   const vision = has(
     /computer vision|image (?:detection|classification)|face (?:recognition|detection)|camera|webcam|video capture|RTSP|machine vision/i,
   );
+  if (subject === "spectrum" && has(/\b(?:walkie.talkie|intercom|VoIP)\b/i))
+    return {
+      theme: "acoustic",
+      cues: [
+        cue("voice", "Voice signal"),
+        cue(
+          "stream",
+          has(/ESP-NOW/i)
+            ? "ESP-NOW"
+            : has(/\bUDP\b/i)
+              ? "UDP broadcast"
+              : has(/\bSIP\b/i)
+                ? "SIP"
+                : "Audio transmission",
+        ),
+        cue("spectrum", "Received audio"),
+      ],
+      title: "Sending a voice signal",
+      description:
+        "Follow a voice waveform to the microphone, then watch the channel levels rise as the sound reaches the speaker.",
+    };
   const home = has(
     /home assistant|smart home|home ?automation|local automation|switches, lights/i,
   );
@@ -240,7 +279,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     const labels = active.map((c) => c.label.toLowerCase());
     return {
       subject: "sensors",
-      set: "lab",
+      theme: "lab",
       cues:
         active.length > 1
           ? active
@@ -264,7 +303,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     !has(/haptic|detents?/i)
   )
     return {
-      set: "bench",
+      theme: "bench",
       subject: "dial",
       cues: [
         ...(touch ? [cue("press", "Key input")] : []),
@@ -278,7 +317,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
   if (has(/\bhaptic|detents?|input knob/i))
     return {
       subject: "dial",
-      set: "bench",
+      theme: "bench",
       cues: [
         cue("dial", "Rotation"),
         cue("detents", has(/detent/i) ? "Virtual detents" : "Haptic positions"),
@@ -292,7 +331,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     const lte = has(/\bLTE\b/i);
     const ground = has(/\btowers?|terrestrial/i);
     return {
-      set: "sky",
+      theme: "sky",
       cues: [
         cue("orbit", "Sky map"),
         cue("pass", lte ? "Satellite LTE" : "Satellite pass"),
@@ -315,7 +354,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
         ? "LoRa"
         : "Radio";
     return {
-      set: "valley",
+      theme: "valley",
       cues: [
         cue("mesh", network + " mesh"),
         ...(has(/position sharing/i)
@@ -327,7 +366,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
   }
   if (has(/\b(?:CNC|Grbl|motion control firmware)\b/i))
     return {
-      set: "bench",
+      theme: "bench",
       cues: [cue("travel", "Tool motion"), cue("digital", "Step pulses")],
       title: "From coordinates to motion",
       description:
@@ -335,7 +374,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     };
   if (has(/\b(?:reflow|soldering)\b/i) && subject === "scope")
     return {
-      set: "bench",
+      theme: "bench",
       cues: [cue("heat", "Heating"), cue("scope", "Temperature samples")],
     };
   if (
@@ -347,7 +386,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
       /\b(?:CAN[- ]?bus|OBD[ -]?2|OBD-II|CAN interface|Modbus|OpenTherm)\b/i,
     )?.[0];
     return {
-      set: "lab",
+      theme: "lab",
       cues: [
         cue("digital", protocol ?? "Logic levels"),
         cue("bits", "Byte values"),
@@ -366,7 +405,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     const solar = has(/solar|photovoltaic|microinverter/i);
     const storage = has(/batter(?:y|ies)|EVSE|charging|storage/i);
     return {
-      set: "lab",
+      theme: "lab",
       cues: [
         ...(solar ? [cue("sun", "Sunlight")] : []),
         cue("scope", "Power over time"),
@@ -388,7 +427,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     ["pixels", "radio"].includes(subject)
   ) {
     return {
-      set: "valley",
+      theme: "valley",
       cues: [cue("locate", "Position fix"), cue("route", "Position trail")],
       title: "Putting a position on the map",
       description:
@@ -402,7 +441,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     (!vision || has(/\bradar (?:sensor|system|module)|millimeter.wave radar/i))
   ) {
     return {
-      set: "home",
+      theme: "home",
       cues: [cue("radio", "Signal path"), cue("scope", "Signal changes")],
       title: "Measuring a change in the room",
       description:
@@ -415,7 +454,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     !has(/LED strip|addressable/i)
   )
     return {
-      set: "home",
+      theme: "home",
       cues: [
         touch ? cue("press", "Touch input") : cue("stream", "Control signal"),
         cue("local", "Control logic"),
@@ -437,7 +476,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
   ) {
     const network = has(/wi-?fi|wireless|WLAN|networked/i);
     return {
-      set: home || has(/lamp|room/i) ? "home" : "acoustic",
+      theme: home || has(/lamp|room/i) ? "home" : "acoustic",
       subject: "light",
       cues: [
         ...(network ? [cue("radio", "Wireless control")] : []),
@@ -451,7 +490,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
   }
   if (has(/\b(?:drone|quadcopters?|flight controller)\b/i))
     return {
-      set: "valley",
+      theme: "valley",
       cues: [cue("tilt", "Attitude"), cue("link", "Radio path")],
       title: "Steering in three dimensions",
       description:
@@ -461,7 +500,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     const local = home || has(/\b(?:room|Matter|HomeKit)\b/i);
     if (has(/\b(?:SDR|software.defined radio|spectrum analy[zs]er)\b/i))
       return {
-        set: "lab",
+        theme: "lab",
         cues: [cue("radio", "Radio pulse"), cue("spectrum", "Frequency bands")],
         title: "How a radio signal looks",
         description:
@@ -482,7 +521,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
       text.toLowerCase().replaceAll("wifi", "wi-fi").includes(x.toLowerCase()),
     );
     return {
-      set: local ? "home" : "valley",
+      theme: local ? "home" : "valley",
       cues: [
         cue("radio", bands[0] ?? "Radio pulse"),
         cue(
@@ -493,20 +532,38 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     };
   }
   if (subject === "joints") {
+    if (
+      has(
+        /desktop (?:companion|robots?\b)|desk[ -](?:buddy|pet|robot)|companion robot|expressive (?:face|twin antennas)|animated eyes/i,
+      ) &&
+      !has(/\b(?:walking|biped|legged|quadruped|robot(?:ic)? arm)\b/i)
+    )
+      return {
+        theme: "bench",
+        cues: [
+          cue("joints", "Head rotation"),
+          cue("gesture", "Arm gesture"),
+          cue("pixels", "Expression"),
+        ],
+        title: "Giving a robot expression",
+        description:
+          "Watch the head tilt, hands wave and eyes blink. Combining these small movements gives a desktop companion a readable gesture.",
+      };
     const leg =
-      has(/walk|biped|legged|balance|quadruped/i) ||
-      e.groups.includes("Microduck");
+      has(
+        /\b(?:walk|walks|walking|biped\w*|legged|balanc\w*|quadruped\w*)\b/i,
+      ) || e.groups.includes("Microduck");
 
     if (leg)
       return {
-        set: "lab",
+        theme: "lab",
         cues: [cue("tilt", "Balance"), cue("gait", "Foot placement"), base],
         title: "Balancing a step",
         description:
-          "Follow the moving center of mass and the alternating footfalls. The final linkage shows how two joint angles work together to place a foot.",
+          "Follow the moving center of mass and the alternating footfalls. Each linkage coordinates two joint angles to place a foot.",
       };
     return {
-      set: "bench",
+      theme: "bench",
       cues: [
         base,
         cue("tilt", has(/\barm\b/i) ? "Tool orientation" : "Orientation"),
@@ -563,11 +620,27 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
             : "Sketch",
         ),
       );
-    return { set: "bench", cues: cues.slice(-4) };
+    return {
+      theme: "bench",
+      cues: cues.slice(-4),
+      ...(grid
+        ? {
+            title: "Building a modular grid",
+            description:
+              "Follow the shared edges as each compartment changes height. The spacing of the grid keeps neighboring profiles aligned.",
+          }
+        : form.label === "Enclosure profile"
+          ? {
+              title: "Fitting a lid to an enclosure",
+              description:
+                "The lid and mounting points follow the outline of the box. Watch them stay aligned as its dimensions change.",
+            }
+          : {}),
+    };
   }
   if (subject === "traces") {
     return {
-      set: "bench",
+      theme: "bench",
       cues: [
         cue(
           "pads",
@@ -586,12 +659,23 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     };
   }
   if (subject === "pixels") {
+    if (
+      /\b(?:arcade buttons|gamepads?|game controllers?)\b/i.test(purpose) &&
+      !vision
+    )
+      return {
+        theme: "atrium",
+        cues: [cue("press", "Button input"), cue("pixels", "Screen response")],
+        title: "From a button to a pixel",
+        description:
+          "Each press moves the glider. A controller sends the input, then the next frame shows the result.",
+      };
     const ink = has(/\be[ -]?ink|e-?paper|e-?reader|EPUB/i);
     const input = touch || has(/controller|game console|emulat/i);
     const audio = has(/radio|audio|music|headphone|DAC\b/i);
     if (vision && has(/RTSP|streaming (?:video|image)|Motion JPEG|MJPEG/i))
       return {
-        set: "lab",
+        theme: "lab",
         cues: [
           cue("focus", "Image capture"),
           cue("pixels", "Video frame"),
@@ -601,9 +685,9 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
         description:
           "The camera samples an image into pixels. A stream carries successive frames to a viewer.",
       };
-    if (has(/weather|forecast/i))
+    if (has(/weather|forecast/i) && !clock)
       return {
-        set: "valley",
+        theme: "valley",
         cues: [
           cue("weather", "Weather layers"),
           cue("route", "Across the landscape"),
@@ -613,7 +697,26 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
           "Follow the animated clouds over the ridges. A forecast map places changing conditions in their geographic context.",
       };
     return {
-      set: vision ? "lab" : ink ? "bench" : "atrium",
+      theme: vision ? "lab" : ink ? "bench" : "atrium",
+      ...(vision
+        ? {
+            title: "Tracking a moving subject",
+            description:
+              "Compare the butterfly's movement with each sampled image. The brackets mark the part of the frame that contains the subject.",
+          }
+        : clock
+          ? {
+              title: "Updating a clock face",
+              description:
+                "The hand sweeps across the dial and the indicator below follows its position. Time is accelerated in this illustration.",
+            }
+          : ink
+            ? {
+                title: "Refreshing an e-paper page",
+                description:
+                  "Follow the changing marks across the panel as the text and picture are redrawn. The refresh timing is illustrative.",
+              }
+            : {}),
       cues: [
         ...(input
           ? [cue("press", touch ? "Touch input" : "Button input")]
@@ -636,28 +739,9 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
       ],
     };
   }
-  if (subject === "spectrum" && has(/walkie.talkie|\bintercom\b/i))
-    return {
-      set: "acoustic",
-      cues: [
-        cue("voice", "Voice signal"),
-        cue(
-          "stream",
-          has(/ESP-NOW/i)
-            ? "ESP-NOW"
-            : has(/\bUDP\b/i)
-              ? "UDP broadcast"
-              : "Audio transmission",
-        ),
-        cue("spectrum", "Received audio"),
-      ],
-      title: "Sending a voice signal",
-      description:
-        "Watch a voice waveform travel between two endpoints. The final columns separate the received sound into frequency bands.",
-    };
   if (subject === "spectrum" || subject === "wake")
     return {
-      set: "acoustic",
+      theme: "acoustic",
       cues: [
         cue("voice", "Waveform"),
         cue("spectrum", has(/MIDI/i) ? "Frequency bands" : label),
@@ -674,7 +758,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
       "UART",
     ].find((t) => text.toUpperCase().includes(t));
     return {
-      set: "atrium",
+      theme: "atrium",
       cues: [
         cue("stream", protocol ?? "Request and reply"),
         cue("local", "Processing"),
@@ -682,7 +766,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     };
   }
   if (subject === "scope")
-    return { set: "lab", cues: [base, cue("digital", "Digital readings")] };
+    return { theme: "lab", cues: [base, cue("digital", "Digital readings")] };
   if (
     has(
       /firmware|boards?|microcontroller|Arduino|Pico|Web Serial|ESP-IDF|flash/i,
@@ -692,7 +776,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
       /\.(py|cpp|ino|rs|ts|c)$/i.test(file),
     );
     return {
-      set: "bench",
+      theme: "bench",
       cues: [
         cue("text", source?.split("/").at(-1) ?? e.language ?? "Source text"),
         cue("bits", "Byte encoding"),
@@ -707,7 +791,7 @@ export function storyFor(subject: Subject, label: string, e: Evidence): Story {
     .map((file) => file.split("/").at(-1)!)
     .filter(Boolean);
   return {
-    set: "bench",
+    theme: "bench",
     cues: [
       cue("text", "Project name"),
       base,

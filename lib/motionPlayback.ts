@@ -22,6 +22,7 @@ export function playhead(
   const fonts = {
     sans: style.fontFamily,
     mono: style.getPropertyValue("--mono"),
+    width: element.clientWidth,
   };
   let visible = false,
     running = false,
@@ -57,7 +58,13 @@ export function playhead(
   }
 
   function paint() {
-    if (!closed && ctx && plate?.complete && "subject" in media)
+    if (
+      !closed &&
+      ctx &&
+      plate?.complete &&
+      plate.naturalWidth &&
+      "subject" in media
+    )
       drawFrame(ctx, media, seconds, fonts, plate);
   }
   function tick(now: number) {
@@ -68,20 +75,28 @@ export function playhead(
     lastTick = now;
     paint();
   }
+  function loadPlate(url: string) {
+    const image = new Image();
+    image.addEventListener(
+      "load",
+      () => {
+        sync();
+        if (!running) paint();
+      },
+      { signal },
+    );
+    image.addEventListener("error", unavailable, { signal });
+    image.src = url;
+    return image;
+  }
   function sync() {
     const auto = !motion.matches && !connection?.saveData;
     const play = (manual ?? auto) && visible && !document.hidden && !closed;
     if (running === play) return;
     if (play && canvas && "subject" in media) {
       // Keep the server poster in place until the first scene can be drawn.
-      // A missing backdrop still allows the built-in gradient to play.
-      if (!plate) {
-        plate = new Image();
-        plate.addEventListener("load", sync, { signal });
-        plate.addEventListener("error", sync, { signal });
-        plate.src = media.backdrop;
-      }
-      if (!plate.complete) return;
+      plate ??= loadPlate(media.backdrop);
+      if (!plate.complete || !plate.naturalWidth) return;
       paint();
     }
     running = play;
@@ -110,10 +125,11 @@ export function playhead(
   }
   function resize() {
     if (!canvas || closed) return;
+    fonts.width = canvas.clientWidth;
     const density = Math.max(1.5, Math.min(2, devicePixelRatio));
     const width = Math.min(
       1920,
-      Math.max(640, Math.round(canvas.clientWidth * density)),
+      Math.max(640, Math.round(fonts.width * density)),
     );
     if (canvas.width !== width) {
       canvas.width = width;
@@ -133,6 +149,10 @@ export function playhead(
   view.observe(element);
   const sizes = new ResizeObserver(resize);
   if (canvas) {
+    // The offline gallery embeds each set. Draw a still there even with
+    // reduced motion, without preloading any external image on the site.
+    if ("backdrop" in media && media.backdrop.startsWith("data:"))
+      plate = loadPlate(media.backdrop);
     sizes.observe(canvas);
     resize();
     document.fonts.ready.then(paint);

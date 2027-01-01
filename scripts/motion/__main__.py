@@ -146,7 +146,9 @@ def verify():
         if {name: digest(folder / name) for name in FILES} != approved["files"]:
             raise ValueError(f"Unreviewed film change for {slug}")
         movie = folder / "product.mp4"
-        check_movie(movie, 240, (1440, 810), 30)
+        # Published AVC files are the 720p delivery encodes, downsampled
+        # from the studio masters. Their VP9 alternatives are 1120 × 630.
+        check_movie(movie, 240, (1280, 720), 30)
         verify_webm(movie)
         contact_sheet(movie, work / "output" / (slug + ".jpg"))
 

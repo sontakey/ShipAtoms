@@ -55,21 +55,52 @@ export function motionErrors(
     if (id.startsWith("film-") && !Object.hasOwn(films, id.slice(5)))
       errors.push(id + ": missing film review");
   }
-  const stills =
-    registry.find((m) => m.slug === "project-illustrations")?.posters ?? {};
-  if (!Object.keys(stills).length) errors.push("missing motion posters");
+  const art = registry.find((m) => m.slug === "project-illustrations");
+  const sets = registry.find((m) => m.slug === "project-sets");
+  const stills = art?.posters ?? {};
+  const files = sets?.files ?? {};
+  const manifest = "data/motion-stages.json";
+  const proof = "docs/model-verification/project-motion-review.webp";
+  const reviewed = (record) =>
+    valid(record?.reviewedAt) &&
+    Number.isFinite(Date.parse(record.reviewedAt)) &&
+    valid(record.comparisonNotes);
+  if (!reviewed(art)) errors.push("missing illustration review");
+  if (!reviewed(sets)) errors.push("missing set review");
+  if (!file(proof) || hash(proof) !== art?.comparisons?.[proof])
+    errors.push(proof + ": missing or changed motion comparison");
+  if (!file(manifest) || hash(manifest) !== sets?.manifestSha256)
+    errors.push(manifest + ": missing or changed motion stage manifest");
+  const stages = file(manifest) ? JSON.parse(read(manifest)) : {};
+  if (!Object.keys(stages).length) errors.push("missing motion environments");
+  for (const [name, spec] of Object.entries(stages)) {
+    const camera = spec?.camera;
+    if (
+      !/^[a-z]+$/.test(name) ||
+      !valid(spec?.stage) ||
+      !Number.isInteger(spec?.variant) ||
+      spec.variant < 0 ||
+      !Array.isArray(camera) ||
+      camera.length !== 4 ||
+      !camera.every(Number.isFinite) ||
+      camera[1] <= 0 ||
+      camera[1] >= 90 ||
+      camera[2] <= 0
+    )
+      errors.push(name + ": invalid motion stage or camera");
+    if (!Object.hasOwn(stills, name + ".webp"))
+      errors.push(name + ": missing matching illustration");
+    if (!Object.hasOwn(files, name + ".webp"))
+      errors.push(name + ": missing matching backdrop");
+  }
+  const listed = (name) =>
+    /^[a-z]+\.webp$/.test(name) && Object.hasOwn(stages, name.slice(0, -5));
   for (const [name, digest] of Object.entries(stills)) {
-    if (/^[a-z]+\.webp$/.test(name)) check("illustrations/" + name, digest);
+    if (listed(name)) check("illustrations/" + name, digest);
     else errors.push("invalid illustration poster: " + name);
   }
-  const sets = registry.find((m) => m.slug === "project-sets");
-  if (
-    !Number.isFinite(Date.parse(sets?.reviewedAt)) ||
-    !Object.keys(sets?.files ?? {}).length
-  )
-    errors.push("missing set review");
-  for (const [name, digest] of Object.entries(sets?.files ?? {})) {
-    if (/^[a-z]+\.webp$/.test(name)) check("sets/" + name, digest);
+  for (const [name, digest] of Object.entries(files)) {
+    if (listed(name)) check("sets/" + name, digest);
     else errors.push("invalid project backdrop: " + name);
   }
   for (const [slug, film] of Object.entries(films)) {

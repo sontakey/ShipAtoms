@@ -2,6 +2,7 @@ import films from "@/data/project-films.json";
 import { projectLabel, type projects } from "./catalog";
 import type { Illustration, Subject } from "./motionArt";
 import { profiles } from "./profiles";
+import { directionFor } from "./motionDirection";
 import { storyFor } from "./motionStory";
 import { sources } from "./source";
 import { voiceBySlug } from "./voice";
@@ -98,17 +99,25 @@ export function motionFor(p: Project): ProjectMotion {
       .filter(Boolean)
       .slice(0, 24)
       .map((word) => Math.min(14, word.length));
+    const topic = story.subject ?? subject;
+    const seed = seedFor(
+      [p.slug, text, ...story.cues.map((c) => c.label)].join("/"),
+    );
+    const direction = directionFor(
+      story,
+      topic,
+      label,
+      seed,
+      [p.name, p.summary, detail, voice?.summary, voice?.explanation].join(" "),
+      !!voice,
+    );
     return {
       scene: {
-        subject: story.subject ?? subject,
-        seed: seedFor(
-          [p.slug, text, ...story.cues.map((c) => c.label)].join("/"),
-        ),
+        subject: topic,
+        seed,
+        ...direction,
         name: projectLabel(p.repo) ? p.repo : p.name,
-        label,
         rhythm: rhythm.length ? rhythm : [1],
-        set: story.set,
-        backdrop: "/motion/sets/" + story.set + ".webp",
         cues: story.cues,
       },
       title: story.title ?? title,
@@ -137,7 +146,7 @@ export function motionFor(p: Project): ProjectMotion {
   }
   if (
     p.category === "AI Voice Assistants" ||
-    /\b(?:voice assistant|wake[- ]?(?:word|phrase)|text.to.speech|speech.to.text)\b/i.test(
+    /\b(?:voice assistant|voice activity detection|wake[- ]?(?:word|phrase)|text.to.speech|speech.to.text)\b/i.test(
       p.summary,
     )
   )
@@ -236,12 +245,17 @@ export function motionFor(p: Project): ProjectMotion {
       "Following a toolpath",
       "The orange point follows the outline of a slice. Each new pass adds another layer, gradually turning a flat path into a volume.",
     );
+  const purpose = p.name + " " + p.summary;
+  const gamepad =
+    /\b(?:gamepads?|arcade buttons|game controllers?)\b/i.test(purpose) &&
+    !/\b(?:robot\w*|servos?|drone)\b/i.test(purpose);
   if (
-    p.robotArt ||
-    p.category === "Firmware & robotics" ||
-    p.category === "Robotics" ||
-    has("Jansen linkage") ||
-    /\b(?:robots?|robotics|roarm|servos?)\b/i.test(topic)
+    !gamepad &&
+    (p.robotArt ||
+      p.category === "Firmware & robotics" ||
+      p.category === "Robotics" ||
+      has("Jansen linkage") ||
+      /\b(?:robots?|robotics|roarm|servos?)\b/i.test(topic))
   )
     return illustrate(
       "joints",
@@ -249,39 +263,66 @@ export function motionFor(p: Project): ProjectMotion {
       "Two angles, one path",
       "Track the tip of the linkage as both joints rotate. Changing either angle moves the tip, so the controller has to coordinate them.",
     );
+  const bytes = () =>
+    illustrate(
+      "bits",
+      "UTF-8 encoding",
+      "A project name in bits",
+      "Each column encodes one byte of text. Read it from the top down, with lit dots for ones and dim dots for zeros.",
+    );
   if (
-    /\b(?:oscilloscope|logic ?analyzer|inverters?|microinverters?|batter(?:y|ies)|energy meter|energy monitor|can[- ]?bus|EVSE|reflow|bio ?sensors?)\b/i.test(
+    /\b(?:firmware platform|operating system|native (?:MMU )?Linux|BIOS)\b/i.test(
+      purpose,
+    ) &&
+    !/watch|clock|display|game|emulat|camera/i.test(purpose)
+  )
+    return bytes();
+  const screenFirst =
+    gamepad ||
+    /\b(?:camera|computer vision|video streaming|emulation|VGA|game console|graphic(?:s|al)|e[- ]?paper|weather display|timepiece|smartwatch|clock|HDMI)\b/i.test(
+      purpose,
+    );
+  if (
+    !screenFirst &&
+    /\b(?:oscilloscope|biopotential|heating system\w*|logic ?analyzer|inverters?|microinverters?|batter(?:y|ies)|energy meter|energy monitor|can[- ]?bus|EVSE|reflow|bio ?sensors?)\b/i.test(
       topic,
     )
   )
     return sample();
   const audio =
-    /\b(?:audio|synth|synthesizer|MIDI|music streaming|internet radio|web[- ]?radio|spectrum analyzer)\b/i.test(
+    !screenFirst &&
+    /\b(?:audio|synth|synthesizer|MIDI|music streaming|internet radio|web[- ]?radio|spectrum analyzer|walkie.talkie|intercom|VoIP|I2S|Opus)\b/i.test(
       topic,
     );
   if (
-    !audio &&
-    (has(
-      "LED matrix",
-      "cap-display-tft-oled",
-      "cap-eink",
-      "OLED",
-      "TFT",
-      "e-paper",
-      "cap-camera-vision",
-    ) ||
-      /\b(?:displays?|e-?paper|LEDs?|LCD|cameras?|RTSP|touchscreen|screen|graphics|pixels?|AMOLED|OLED|NeoPixel|emulator|emulation|frame buffer|computer vision|face detection|video capture|game consoles?|VGA)\b/i.test(
-        topic,
-      ))
+    screenFirst ||
+    (!audio &&
+      (has(
+        "LED matrix",
+        "cap-display-tft-oled",
+        "cap-eink",
+        "OLED",
+        "TFT",
+        "e-paper",
+        "cap-camera-vision",
+      ) ||
+        /\b(?:displays?|e-?paper|LEDs?|LCD|cameras?|RTSP|touchscreen|screen|graphics|pixels?|AMOLED|OLED|NeoPixel|emulator|emulation|frame buffer|computer vision|face detection|video capture|game consoles?|VGA)\b/i.test(
+          topic,
+        )))
   )
     return illustrate(
       "pixels",
       has("LED matrix") ? "LED matrix" : "Pixel grid",
       "Painting with pixels",
-      "Look at one dot as the pattern travels across the grid. Each pixel changes in place, creating the impression of a moving wave.",
+      "Watch one dot as the landscape scrolls. Each pixel changes color in place to create the moving picture.",
     );
   if (p.has_kicad && !audio) return circuit();
-  if (audio || has("cap-audio-voice", "I2S", "MIDI", "Opus"))
+  if (
+    audio ||
+    p.capabilities.some((c) =>
+      ["I2S", "MIDI", "Opus", "cap-audio-voice"].includes(c),
+    )
+  )
     return illustrate(
       "spectrum",
       "Audio spectrum",
@@ -326,10 +367,5 @@ export function motionFor(p: Project): ProjectMotion {
       "How a shape takes form",
       "Follow the outlines from bottom to top. Joining a sequence of profiles creates a surface, a modeling operation known as a loft.",
     );
-  return illustrate(
-    "bits",
-    "UTF-8 encoding",
-    "A project name in bits",
-    "Each column encodes one byte of text. Read it from the top down, with lit dots for ones and dim dots for zeros.",
-  );
+  return bytes();
 }
