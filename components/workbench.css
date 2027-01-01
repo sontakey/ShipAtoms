@@ -158,3 +158,58 @@ body .bench-list img.hardware-thumb {
   background: var(--green);
   color: var(--void);
 }
+
+.save-preview {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+main .save-preview > button.card-save {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--rim);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+main .save-preview > button.card-save[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--green);
+  border-color: currentColor;
+}
+.card-save[aria-pressed="true"] path {
+  fill: currentColor;
+}
+main .save-preview > button.card-save:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  main .save-preview > button.card-save:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-save svg {
+    transition: transform 150ms ease-out;
+  }
+  .card-save:active svg {
+    transform: scale(.82);
+  }
+  .card-save[aria-pressed="true"] svg {
+    animation: bookmark-in 210ms ease-out;
+  }
+}
+@keyframes bookmark-in {
+  45% { transform: translateY(-2px) scale(1.12); }
+}

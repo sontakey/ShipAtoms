@@ -51,3 +51,7 @@ export function shared(hash: string) {
       .map((x) => "/projects/" + x),
   );
 }
+
+export function toggleSaved(data: Lists, path: string) {
+  return data.saved.includes(path) ? remove(data, path) : merge(data, [path]);
+}

@@ -1,4 +1,6 @@
 "use client";
+import { SaveGrid } from "@/components/Workbench";
+import { SaveCard } from "@/components/Bookmark";
 import { ProjectReturn } from "@/components/ProjectReturn";
 import { useIndex } from "@/components/useIndex";
 import { CardTitle } from "@/components/LibraryKit";
@@ -185,53 +187,57 @@ export default function Explorer({
       {(data || total === initial.length) && !rows.length && (
         <NoMatches term={s.q} reset={() => update({})} />
       )}
-      <div className="uGrid">
+      <SaveGrid className="uGrid">
         {rows.slice(0, limit).map((x, position) => (
-          <a
-            className={
-              x.topic.includes("microduck") ? "uCard duckArt" : "uCard"
-            }
-            key={x.href}
-            href={x.href}
-          >
-            <Scene
-              eager={!embedded && position < 3}
-              art={
-                x.image
-                  ? sceneFor(x.href, position)
-                  : illustrationFor(illustration++)
+          <SaveCard key={x.href} path={x.href} name={x.name}>
+            <a
+              className={
+                x.topic.includes("microduck") ? "uCard duckArt" : "uCard"
               }
-              variant={x.image ? "frame" : "tile"}
+
+              href={x.href}
             >
-              {x.image && (
-                <img
-                  width={460}
-                  height={250}
-                  loading={!embedded && position < 3 ? "eager" : "lazy"}
-                  src={x.image}
-                  data-logo={isOwnerLogo(x.image) || undefined}
-                  {...cardThumbnailProps(x.image)}
-                  alt=""
-                />
-              )}
-            </Scene>
-            <MediaCredit href={x.href} src={x.image} />
-            <small>
-              {labels.type[x.type[0]]}
-              {x.score > 0 && x.type[0] !== "hardware"
-                ? " / " + x.score.toLocaleString("en-US") + " stars"
-                : ""}
-            </small>
-            <h2>
-              <CardTitle>{x.name}</CardTitle>
-              {x.href.startsWith("/products/") &&
-                exhibitIndex(x.href.slice(10)) >= 0 && <small> · Studio</small>}
-            </h2>
-            <p>{x.summary}</p>
-            <FreshnessBadge href={x.href} />
-          </a>
+              <Scene
+                eager={!embedded && position < 3}
+                art={
+                  x.image
+                    ? sceneFor(x.href, position)
+                    : illustrationFor(illustration++)
+                }
+                variant={x.image ? "frame" : "tile"}
+              >
+                {x.image && (
+                  <img
+                    width={460}
+                    height={250}
+                    loading={!embedded && position < 3 ? "eager" : "lazy"}
+                    src={x.image}
+                    data-logo={isOwnerLogo(x.image) || undefined}
+                    {...cardThumbnailProps(x.image)}
+                    alt=""
+                  />
+                )}
+              </Scene>
+              <MediaCredit href={x.href} src={x.image} />
+              <small>
+                {labels.type[x.type[0]]}
+                {x.score > 0 && x.type[0] !== "hardware"
+                  ? " / " + x.score.toLocaleString("en-US") + " stars"
+                  : ""}
+              </small>
+              <h2>
+                <CardTitle>{x.name}</CardTitle>
+                {x.href.startsWith("/products/") &&
+                  exhibitIndex(x.href.slice(10)) >= 0 && (
+                    <small> · Studio</small>
+                  )}
+              </h2>
+              <p>{x.summary}</p>
+              <FreshnessBadge href={x.href} />
+            </a>
+          </SaveCard>
         ))}
-      </div>
+      </SaveGrid>
       {(rows.length > limit || (!data && total > limit)) && (
         <button onClick={() => show(limit + batch)}>Show more</button>
       )}

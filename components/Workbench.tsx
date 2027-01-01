@@ -6,13 +6,53 @@ import {
   empty,
   read,
   visit,
+  toggleSaved,
   remove,
   merge,
   shared,
   shortlist,
   type Lists,
 } from "@/lib/workbench";
+import { Bookmark } from "./Bookmark";
 import "./workbench.css";
+
+// One subscription and one click handler per grid, including filtered and appended rows.
+export function SaveGrid({
+  className,
+  children,
+}: {
+  className: string;
+  children: React.ReactNode;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const { saved } = useLists();
+  useEffect(() => {
+    const paths = new Set(saved);
+    root.current
+      ?.querySelectorAll<HTMLButtonElement>("button[data-save]")
+      .forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(paths.has(button.dataset.save!)),
+        );
+      });
+  }, [children, saved]);
+  return (
+    <div
+      className={className}
+      ref={root}
+      onClick={(event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>(
+          "button[data-save]",
+        );
+        const path = button?.dataset.save;
+        if (path) update((data) => toggleSaved(data, path));
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 let fallback: Lists | undefined;
 function load() {
@@ -57,23 +97,9 @@ export function SaveProject({ path }: { path: string }) {
     <div className="project-save">
       <ActionButton
         aria-pressed={saved}
-        onClick={() =>
-          update((data) =>
-            data.saved.includes(path)
-              ? remove(data, path)
-              : merge(data, [path]),
-          )
-        }
+        onClick={() => update((data) => toggleSaved(data, path))}
       >
-        <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
-          <path
-            d="M3 2h10v14l-5-3-5 3Z"
-            stroke="currentColor"
-            strokeLinejoin="round"
-            strokeWidth="1.5"
-            fill={saved ? "currentColor" : "none"}
-          />
-        </svg>
+        <Bookmark saved={saved} />
         {saved ? "Saved" : "Save project"}
       </ActionButton>
       <span role="status">

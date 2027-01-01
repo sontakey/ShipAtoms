@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   empty,
   visit,
+  toggleSaved,
   read,
   merge,
   remove,
@@ -55,4 +56,12 @@ test("reject corrupt storage, foreign paths and malformed fragments", () => {
 test("all project paths survive fragment sharing", () => {
   const list = projects.map((p) => "/projects/" + p.slug);
   assert.deepEqual(shared(shortlist(list)), list);
+});
+
+test("card saves never count as visits and can be reversed on detail pages", () => {
+  const start = visit(empty, b);
+  const saved = toggleSaved(start, a);
+  assert.deepEqual(saved, { saved: [a], recent: [b] });
+  assert.deepEqual(toggleSaved(read(JSON.stringify(saved)), a), start);
+  assert.deepEqual(toggleSaved(start, "/tools"), start);
 });

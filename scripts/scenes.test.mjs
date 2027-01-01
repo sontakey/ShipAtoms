@@ -220,6 +220,26 @@ try {
       "passed, results:",
       await page.locator(".uCard").count(),
     );
+    const save = page.locator(".uGrid .card-save").first();
+    await save.waitFor();
+    const path = await save.getAttribute("data-save");
+    assert(path?.startsWith("/projects/"));
+    assert.equal(await page.locator("a .card-save").count(), 0);
+    const link = save.locator("..").locator("a.uCard");
+    assert.equal(await link.getAttribute("href"), path);
+    const before = page.url();
+    await link.focus();
+    await page.keyboard.press("Tab");
+    assert(await save.evaluate(el => el === document.activeElement));
+    await page.keyboard.press("Space");
+    await page.locator('.uGrid .card-save[aria-pressed="true"]').first().waitFor();
+    assert.equal(page.url(), before);
+    await page.goto(path);
+    await page.locator('.project-save button[aria-pressed="true"]').waitFor();
+    await page.locator(".project-save button").click();
+    await page.locator('.project-save button[aria-pressed="false"]').waitFor();
+    await page.goto(before, { waitUntil: "networkidle" });
+    await page.locator('.card-save[data-save="' + path + '"][aria-pressed="false"]').waitFor();
     await search.fill("zz-no-matching-entry-zz");
     await page.locator(".no-matches").waitFor();
     await page.getByRole("button", { name: "Clear all" }).click();
