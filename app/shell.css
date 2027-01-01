@@ -17,9 +17,175 @@
 body > header {
   box-shadow: 0 4px 24px #173a2907;
 }
+body > header nav > div {
+  position: static;
+}
 body > header .dropdown {
-  border-radius: 16px;
-  box-shadow: 0 16px 38px #102b211a;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 25%;
+  gap: 16px;
+  width: min(1100px, calc(100% - 32px));
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: auto;
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  padding: 24px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 16px 48px #102b2126;
+  white-space: normal;
+}
+.dropdown strong {
+  display: block;
+  font: 600 11px/16px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--green);
+  margin: 6px 8px 12px;
+}
+.dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body > header .dropdown a {
+  display: flex;
+  gap: 10px;
+  padding: 10px 8px;
+  font: 600 15px/20px var(--sans);
+  letter-spacing: -0.015em;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.dropdown a svg {
+  flex: none;
+  color: var(--green);
+}
+.dropdown small {
+  display: block;
+  color: var(--dim);
+  font: 400 13px/18px var(--sans);
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+body > header .dropdown .nav-feature {
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 0 18px;
+  background: color-mix(in srgb, var(--selected) 54%, var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 19px;
+  line-height: 1.2;
+}
+.nav-feature img {
+  width: 100%;
+  height: auto;
+}
+.nav-feature span,
+.nav-feature b {
+  padding-inline: 18px;
+}
+.nav-feature small {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.nav-feature b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--green);
+  font-size: 14px;
+}
+body > header .dropdown a:is(:hover, :focus-visible) {
+  background: var(--selected);
+  color: var(--green);
+}
+.dropdown a:is(:hover, :focus-visible) svg {
+  color: var(--lime);
+}
+@media (min-width: 921px) {
+  body > header .dropdown[data-section="Resources"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 22%;
+    gap: 8px;
+    padding: 20px;
+  }
+  body > header .dropdown:is([data-section="Body"], [data-section="Fab"]) {
+    width: min(860px, calc(100% - 32px));
+    grid-template-columns: 1.2fr 1fr 1.1fr;
+  }
+  .dropdown:is([data-section="Body"], [data-section="Fab"]) img {
+    height: 112px;
+    object-fit: cover;
+  }
+}
+@media (min-width: 921px) and (max-width: 1080px) {
+  body > header .dropdown[data-section="Board"] {
+    grid-template-columns: 1fr 1fr 1.12fr 22%;
+    padding: 16px;
+    gap: 8px;
+  }
+  body > header .dropdown[data-section="Board"] li a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  body > header .dropdown[data-section="Resources"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  body > header .dropdown[data-section="Resources"] .nav-feature {
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+  }
+  .dropdown[data-section="Resources"] img {
+    width: 144px;
+  }
+  .dropdown[data-section="Resources"] b {
+    margin: 0 0 0 auto;
+  }
+}
+@media (max-width: 920px) {
+  body > header .dropdown {
+    display: block;
+    max-height: none;
+    width: 100%;
+    padding: 4px 0 16px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  body > header nav.expanded {
+    background: var(--surface);
+    gap: 0;
+    overscroll-behavior: contain;
+  }
+  body > header nav.expanded > div {
+    border-bottom: 1px solid var(--line);
+  }
+  body > header nav.expanded button {
+    min-height: 50px;
+  }
+  body > header .dropdown strong {
+    margin: 16px 8px 6px;
+  }
+  body > header .nav-feature {
+    margin-top: 12px;
+  }
+  body > header .burger,
+  body > header .theme,
+  body > header .search {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 main nav.trail {
   display: flex;

@@ -1,114 +1,161 @@
 "use client";
-import { HardwareThumb } from "@/components/ShellKit";
-import { collectionMedia } from "@/lib/collectionMedia";
-import { useState, useEffect, useRef } from "react";
+import { Icon } from "./Icon";
+import { useState, useEffect, useRef, type ComponentProps } from "react";
 import { Command, openSearch, searchIntent } from "./Command";
-const examples: Record<string, string> = {
-  microduck: collectionMedia.microduck,
-  "collections/open-wearables": collectionMedia["open-wearables"],
-  flash: "/products/m5stack-cardputer.webp",
-  products: "/products/m5stack-cardputer-adv.webp",
-  platforms: "/platform-photos/uno.webp",
-  showcase: "/products/m5stack-stackchan.webp",
-  "esp32-projects": "/products/espressif-esp32-s3-devkitc-1-n8r8.webp",
-  "tools/esp32-pinout": "/products/espressif-esp32-devkitc-v4-wroom-32e.webp",
+
+type Item = [
+  title: string,
+  description: string,
+  path: string,
+  icon: ComponentProps<typeof Icon>["kind"],
+];
+type Menu = {
+  groups: Record<string, Item[]>;
+  feature: [
+    image: string,
+    title: string,
+    copy: string,
+    path: string,
+    action: string,
+  ];
 };
-const nav: Record<string, string[][]> = {
-  Board: [
-    ["Newly added", "Recent hardware, firmware, software and builds", "new"],
-    [
-      "PCB viewers and converters",
-      "Open a schematic or translate a layout",
-      "pcb-tools",
+const pcb: Item = [
+  "PCB viewers and converters",
+  "Inspect and convert layouts",
+  "pcb-tools",
+  "pcb",
+];
+const studio = (image: string): Menu["feature"] => [
+  image,
+  "PCB Art Studio",
+  "Turn artwork into a circuit board. Preview layers and export Gerbers.",
+  "tools/pcb-art-studio",
+  "Open studio",
+];
+const nav: Record<string, Menu> = {
+  Board: {
+    groups: {
+      Explore: [
+        ["Newly added", "Latest builds and releases", "new", "download"],
+        ["Real demos", "Hardware in action", "demos", "video"],
+        ["Hardware studio", "Explore devices in 3D", "showcase", "model"],
+        ["Microduck", "Try the walking robot", "microduck", "demo"],
+        [
+          "Open-Source Wearables",
+          "Compare wearable designs",
+          "collections/open-wearables",
+          "chip",
+        ],
+      ],
+      Catalogs: [
+        ["Hardware products", "Compare board specs", "products", "chip"],
+        ["Software and firmware", "Find code by board", "software", "docs"],
+        ["Hardware platforms", "Boards and build guides", "platforms", "model"],
+        ["ESP32 projects", "Connected devices", "esp32-projects", "pcb"],
+        ["Board directory", "Parts and schematics", "directory/board", "map"],
+      ],
+      "Plan and learn": [
+        ["Build finder", "Use parts you own", "build-finder", "map"],
+        ["Build planner", "Plan a bench test", "build-planner", "docs"],
+        ["Hardware lessons", "Robot gaits and expressions", "lessons", "demo"],
+        pcb,
+        [
+          "ESP32 pinout",
+          "Check pins before wiring",
+          "tools/esp32-pinout",
+          "chip",
+        ],
+      ],
+    },
+    feature: [
+      "stackchan",
+      "Hardware studio",
+      "Inspect real hardware in 3D and try the Microduck simulator.",
+      "showcase",
+      "Explore studio",
     ],
-    [
-      "Open-Source Wearables",
-      "Compare designs and build a first prototype",
-      "collections/open-wearables",
-    ],
-    ["Hardware lessons", "Program robot motion and expressions", "lessons"],
-    ["Real demos", "Watch builders test their hardware", "demos"],
-    ["Hardware studio", "Inspect hardware and try Microduck in 3D", "showcase"],
-    ["Microduck", "Try the 3D robot and explore biped builds", "microduck"],
-    [
-      "Hardware products",
-      "Search specifications and compare boards",
-      "products",
-    ],
-    ["Software and firmware", "Find repositories by board", "software"],
-    ["Hardware platforms", "Compare boards and project guides", "platforms"],
-    ["Build finder", "Find projects for hardware you own", "build-finder"],
-    ["Build planner", "Plan a bench test", "build-planner"],
-    [
-      "ESP32 projects",
-      "Boards, firmware and connected devices",
-      "esp32-projects",
-    ],
-    ["Board directory", "Schematics, components and layout", "directory/board"],
-    ["ESP32 pinout", "Check your header before wiring", "tools/esp32-pinout"],
-  ],
-  Body: [
-    [
+  },
+  Body: {
+    groups: {
+      Make: [
+        [
+          "Additive manufacturing",
+          "Printers and slicers",
+          "additive-manufacturing",
+          "model",
+        ],
+        ["Body directory", "CAD and enclosures", "directory/body", "map"],
+      ],
+      Tools: [
+        [
+          "Heat-set inserts",
+          "Size pockets and walls",
+          "tools/heat-set-insert-calculator",
+          "chip",
+        ],
+      ],
+    },
+    feature: [
+      "feature-collections",
       "Additive manufacturing",
-      "Printers, slicers and printed mechanisms",
+      "Explore the printers, tools and mechanisms behind a build.",
       "additive-manufacturing",
+      "Explore printing",
     ],
-    ["Body directory", "Parametric CAD and enclosures", "directory/body"],
-    [
-      "Heat-set inserts",
-      "Calculate a pocket and wall thickness",
-      "tools/heat-set-insert-calculator",
-    ],
-  ],
-  Fab: [
-    [
-      "PCB viewers and converters",
-      "Review Gerbers, drills and assembly files",
-      "pcb-tools",
-    ],
-    ["Fab MCPs", "Connect design tools to parts catalogs", "fab-mcps"],
-    ["Fab directory", "Factory APIs and assembly", "directory/fab"],
-    ["Fab estimator", "Compare track and gap rules", "tools/fab-estimator"],
-  ],
-  Resources: [
-    ["Demo reels", "Swipe real hardware builds from X", "reels"],
-    ["Hardware news", "New releases, repositories and fabrication", "news"],
-    ["Firmware Hub", "Browse ESP32 builds and flash over USB", "flash"],
-    [
-      "Daily five",
-      "Five AI hardware projects to explore today",
-      "trends/daily",
-    ],
-    ["Build logs", "Repeat timed tests and trace failures", "build-logs"],
-    ["Field Notes", "Weekly hardware projects and bench tests", "newsletter"],
-    [
-      "Hardware research",
-      "Papers, benchmarks, datasets and models for PCB design, analog circuits and editable CAD.",
-      "research",
-    ],
-    [
-      "Project badges",
-      "Copy a Featured on ShipAtoms badge for a project README or website.",
-      "badges",
-    ],
-    [
-      "Catalog data",
-      "Download verified hardware records in JSON or CSV with license evidence and checksums.",
-      "data",
-    ],
-    ["Blog", "Field notes from the hardware bench", "blog"],
-    [
-      "Vibe manufacturing",
-      "From a prompt to a physical part",
-      "vibe-manufacturing",
-    ],
-    ["Charts", "Printable engineering references", "charts"],
-    ["Compare", "Board and tool tradeoffs", "compare"],
-    ["Guides", "Walk through a build decision", "guides"],
-    ["Glossary", "Look up a term", "glossary"],
-    ["Author Map", "Project owners and shared hardware", "authors"],
-    ["About", "Who makes ShipAtoms", "about"],
-  ],
+  },
+  Fab: {
+    groups: {
+      Fabrication: [
+        pcb,
+        ["Fab directory", "Factory APIs and assembly", "directory/fab", "fab"],
+        ["Fab MCPs", "Connect parts catalogs", "fab-mcps", "map"],
+      ],
+      Tools: [
+        [
+          "Fab estimator",
+          "Check track and gap rules",
+          "tools/fab-estimator",
+          "chip",
+        ],
+      ],
+    },
+    feature: studio("feature-projects"),
+  },
+  Resources: {
+    groups: {
+      "Watch and discover": [
+        ["Demo reels", "Short build videos", "reels", "video"],
+        ["Hardware news", "Releases and updates", "news", "docs"],
+        ["Daily five", "Today’s AI projects", "trends/daily", "chip"],
+        ["Field Notes", "Weekly newsletter", "newsletter", "download"],
+        ["Blog", "From the bench", "blog", "demo"],
+      ],
+      Learn: [
+        ["Guides", "Step-by-step help", "guides", "docs"],
+        [
+          "Vibe manufacturing",
+          "From prompt to part",
+          "vibe-manufacturing",
+          "model",
+        ],
+        ["Charts", "Printable references", "charts", "map"],
+        ["Compare", "Boards and tools", "compare", "license"],
+        ["Glossary", "Hardware terms", "glossary", "website"],
+      ],
+      Build: [
+        ["Firmware Hub", "Flash ESP32 via USB", "flash", "chip"],
+        ["Build logs", "Track bench tests", "build-logs", "docs"],
+        ["Project badges", "For your README", "badges", "demo"],
+        ["Author Map", "Meet project owners", "authors", "author"],
+      ],
+      "Data and research": [
+        ["Hardware research", "Papers and datasets", "research", "pcb"],
+        ["Catalog data", "Get JSON or CSV", "data", "download"],
+        ["About", "Who runs ShipAtoms", "about", "website"],
+      ],
+    },
+    feature: studio("bench"),
+  },
 };
 export function Brand() {
   return (
@@ -134,11 +181,21 @@ export default function Navigation() {
   const [open, set] = useState(""),
     [mobile, toggle] = useState(false);
   const el = useRef<HTMLElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const hovered = useRef("");
+  function cancel() {
+    window.clearTimeout(timer.current);
+  }
+  function dismiss() {
+    cancel();
+    hovered.current = "";
+    set("");
+    toggle(false);
+  }
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        set("");
-        toggle(false);
+        dismiss();
       }
       const target = e.target;
       if (
@@ -155,37 +212,47 @@ export default function Navigation() {
         (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey)
       ) {
         e.preventDefault();
-        set("");
-        toggle(false);
+        dismiss();
         openSearch();
       }
     }
     function close(e: Event) {
       if (!el.current?.contains(e.target as Node)) {
-        set("");
-        toggle(false);
+        dismiss();
       }
     }
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", close);
     return () => {
+      cancel();
       document.removeEventListener("keydown", key);
       document.removeEventListener("pointerdown", close);
     };
   }, []);
   return (
-    <header ref={el}>
+    <header
+      ref={el}
+      onClick={(e) => {
+        if ((e.target as Element).closest("a")) dismiss();
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+          dismiss();
+      }}
+    >
       <a className="skip-content" href="#main-content">
         Skip to content
       </a>
       <div className="wrap row">
         <Brand />
         <nav
+          id="main-navigation"
           aria-label="Main"
           className={mobile ? "expanded" : ""}
           onKeyDown={(event) => {
             if (event.key !== "Escape") return;
             event.stopPropagation();
+            cancel();
             const trigger =
               event.currentTarget.querySelector<HTMLButtonElement>(
                 'button[aria-expanded="true"]',
@@ -198,37 +265,141 @@ export default function Navigation() {
             }
           }}
         >
-          {Object.keys(nav).map((k) => (
-            <div key={k}>
-              <button
-                aria-expanded={open === k}
-                onClick={() => set(open === k ? "" : k)}
+          {Object.entries(nav).map(
+            ([
+              k,
+              {
+                groups,
+                feature: [image, title, copy, path, action],
+              },
+            ]) => (
+              <div
+                key={k}
+                onPointerEnter={(e) => {
+                  if (
+                    e.pointerType !== "mouse" ||
+                    !matchMedia("(min-width:921px) and (hover:hover)").matches
+                  )
+                    return;
+                  cancel();
+                  if (open !== k)
+                    timer.current = window.setTimeout(() => {
+                      hovered.current = k;
+                      set(k);
+                    }, 100);
+                }}
+                onPointerLeave={(e) => {
+                  if (
+                    e.pointerType !== "mouse" ||
+                    !matchMedia("(min-width:921px)").matches
+                  )
+                    return;
+                  cancel();
+                  if (!e.currentTarget.querySelector(".dropdown:focus-within"))
+                    timer.current = window.setTimeout(() => set(""), 200);
+                }}
+                onBlur={(e) => {
+                  if (
+                    !e.currentTarget.contains(e.relatedTarget) &&
+                    open === k
+                  ) {
+                    cancel();
+                    set("");
+                  }
+                }}
               >
-                {k}
-                <svg
-                  width="13"
-                  height="13"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  viewBox="0 0 16 16"
+                <button
+                  aria-expanded={open === k}
+                  aria-controls={"nav-" + k}
+                  onClick={() => {
+                    cancel();
+                    set(open === k && hovered.current !== k ? "" : k);
+                    hovered.current = "";
+                  }}
+                  onKeyDown={(e) => {
+                    if (!["Enter", " ", "ArrowDown"].includes(e.key)) return;
+                    e.preventDefault();
+                    cancel();
+                    hovered.current = "";
+                    set(k);
+                    const group = e.currentTarget.parentElement;
+                    requestAnimationFrame(() =>
+                      group?.querySelector("a")?.focus(),
+                    );
+                  }}
                 >
-                  <path d="m3 6 5 5 5-5" />
-                </svg>
-              </button>
-              {open === k && (
-                <div className="dropdown">
-                  {nav[k].map(([title, desc, url]) => (
-                    <a href={"/" + url} key={url}>
-                      <HardwareThumb src={examples[url]} />
-                      {title}
-                      <p>{desc}</p>
-                    </a>
-                  ))}
+                  {k}
+                  <svg
+                    width="13"
+                    height="13"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    viewBox="0 0 16 16"
+                    aria-hidden
+                  >
+                    <path d="m3 6 5 5 5-5" />
+                  </svg>
+                </button>
+                <div id={"nav-" + k} hidden={open !== k}>
+                  {open === k && (
+                    <div className="dropdown" data-section={k}>
+                      {Object.entries(groups).map(([label, items]) => (
+                        <div key={label}>
+                          <strong>{label}</strong>
+                          <ul>
+                            {items.map(([name, desc, url, icon]) => (
+                              <li key={url}>
+                                <a href={"/" + url}>
+                                  <Icon kind={icon} />
+                                  <span>
+                                    {name}
+                                    <small>{desc}</small>
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                      <a className="nav-feature" href={"/" + path}>
+                        <img
+                          src={"/images/nav/" + image + ".webp"}
+                          width="480"
+                          height="300"
+                          alt={
+                            image === "stackchan"
+                              ? "StackChan, official hardware reference"
+                              : ""
+                          }
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>
+                          {title}
+                          <small>{copy}</small>
+                        </span>
+                        <b>
+                          {action}
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            aria-hidden
+                          >
+                            <path d="M1 8h13m-5-5 5 5-5 5" />
+                          </svg>
+                        </b>
+                      </a>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          ))}
+              </div>
+            ),
+          )}
           <a href="/physical-ai">Physical AI</a>
           <a href="/catalog">Catalog</a>
           <a href="/tools">Tools</a>
@@ -311,7 +482,17 @@ export default function Navigation() {
             className="burger"
             aria-label="Menu"
             aria-expanded={mobile}
-            onClick={() => toggle(!mobile)}
+            aria-controls="main-navigation"
+            onClick={(event) => {
+              if (mobile) return dismiss();
+              toggle(true);
+              if (!event.detail)
+                requestAnimationFrame(() =>
+                  el.current
+                    ?.querySelector<HTMLButtonElement>("nav button")
+                    ?.focus(),
+                );
+            }}
           >
             <svg
               width="22"
