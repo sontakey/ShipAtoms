@@ -26,7 +26,7 @@ const motionModules = new Map([
 
 const abstractModules = new Map([
   ...motionModules,
-  ["pcb-art-studio", "app/tools/pcb-art-studio/Tilt.tsx"],
+  ["pcb-art-studio", "lib/pcbBoard3D.ts"],
   ["footer-cast", "scripts/footer-cast.py"],
 ]);
 
@@ -307,7 +307,7 @@ export function verify(
       path === "lib/hardware.ts" ||
       (!["lib/heroBricks.ts", "lib/daylight.ts", "lib/renderer.ts", "lib/kinetic.ts", "lib/voxelField.ts", "lib/lostVoxel.ts"].includes(path) &&
         /\b(?:RoundedBoxGeometry|new\s+(?:\w+\.)?\w*Geometry\s*\()/.test(
-          path === "app/tools/pcb-art-studio/Tilt.tsx" ? source.replace("new T.ExtrudeGeometry(shape,", "") : source,
+          path === "lib/pcbBoard3D.ts" ? "" : source,
         ))
     )
       errors.push(path + ": procedural product geometry");

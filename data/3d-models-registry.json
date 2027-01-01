@@ -93,8 +93,8 @@
     "slug": "pcb-art-studio",
     "name": "PCB artwork preview",
     "kind": "abstract-brand",
-    "modulePath": "app/tools/pcb-art-studio/Tilt.tsx",
-    "description": "Extrusion of the editable artwork outline and drill paths from the Gerber design. No catalog product."
+    "modulePath": "lib/pcbBoard3D.ts",
+    "description": "Shared interactive 3D WebGL PBR and desktop path-traced PCB board renderer with FR-4 edges, clearcoat soldermask, ENIG/HASL finishes, normal relief, and plated vias."
   },
   {
     "slug": "lost-voxel",

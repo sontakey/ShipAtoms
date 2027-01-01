@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/Filters";
-import dynamic from "next/dynamic";
+import PcbBoard3D, { type PcbBoard3DHandle } from "@/components/PcbBoard3D";
+import PcbShareSheet from "@/components/PcbShareSheet";
 import {
   initial,
   templates,
@@ -11,14 +12,13 @@ import {
 } from "@/lib/pcb-art-studio/design";
 import { compose, paint } from "@/lib/pcb-art-studio/render";
 import { archive, settings } from "@/lib/pcb-art-studio/gerber";
+import { decodeDesign } from "@/lib/pcb-art-studio/share";
 import { track } from "@/lib/analytics";
 import { MerchantLink } from "@/components/MerchantLink";
-const Tilt = dynamic(() => import("./Tilt"), {
-  ssr: false,
-  loading: () => <p>Preparing lighting...</p>,
-});
+
 const ENABLE_PRO_TEMPLATES = false,
   key = "pcb-studio-v1";
+
 const ranges = {
   template: [0, 4],
   sample: [0, 3],
@@ -35,6 +35,7 @@ const ranges = {
   mid: [0, 255],
   high: [0, 255],
 };
+
 const choices = {
   mask: Object.keys(masks),
   finish: ["ENIG Gold", "Lead-free HASL Silver"],
@@ -42,6 +43,15 @@ const choices = {
   fit: ["Contain", "Cover"],
   shape: ["None", "Frame", "Corners", "Circle", "Line"],
 };
+
+const TEMPLATE_POSTERS = [
+  "/pcb-art/cards/business-card.webp",
+  "/pcb-art/cards/conference-badge.webp",
+  "/pcb-art/cards/coaster.webp",
+  "/pcb-art/cards/wall-art.webp",
+  "/pcb-art/cards/backlit-lamp.webp",
+];
+
 function restore(source: string) {
   const data = JSON.parse(source),
     d = { ...initial };
@@ -59,60 +69,99 @@ function restore(source: string) {
   }
   return d;
 }
+
 type Preview = {
   b: ReturnType<typeof compose>;
   canvas: HTMLCanvasElement;
   map: HTMLCanvasElement;
 };
-export default function Studio() {
-  const [d, set] = useState(initial),
+
+export default function Studio({ initialCode }: { initialCode?: string }) {
+  const [d, set] = useState<Design>(() =>
+      initialCode ? decodeDesign(initialCode) : initial,
+    ),
     [ready, start] = useState(false),
     [view, show] = useState<Preview>(),
-    [tilt, toggle] = useState(false),
+    [mode3d, setMode3d] = useState(true),
+    [shareOpen, setShareOpen] = useState(false),
     [img, upload] = useState<HTMLImageElement>(),
     [message, say] = useState("");
   const surface = useRef<HTMLDivElement>(null);
+  const board3dRef = useRef<PcbBoard3DHandle>(null);
+
   const change = (patch: Partial<Design>) => {
     set((old) => ({ ...old, ...patch }));
     say("");
   };
+
   useEffect(() => {
     try {
-      const raw = location.hash.startsWith("#board=")
-        ? decodeURIComponent(location.hash.slice(7))
-        : localStorage.getItem(key);
-      if (raw) set(restore(raw));
-      // Consume imported settings once so reloads resume subsequent edits.
-      if (location.hash.startsWith("#board="))
+      const queryCode = new URLSearchParams(location.search).get("design");
+      if (initialCode) {
+        set(decodeDesign(initialCode));
+      } else if (queryCode) {
+        set(decodeDesign(queryCode));
+      } else if (location.hash.startsWith("#board=")) {
+        const raw = decodeURIComponent(location.hash.slice(7));
+        set(restore(raw));
         history.replaceState(
           history.state,
           "",
           location.pathname + location.search,
         );
+      } else {
+        const saved = localStorage.getItem(key);
+        if (saved) set(restore(saved));
+      }
     } catch {
       say("Could not restore saved settings.");
     }
     start(true);
-  }, []);
+  }, [initialCode]);
+
   useEffect(() => {
     if (!ready) return;
-    try {
-      localStorage.setItem(key, JSON.stringify(d));
-    } catch {
-      say("Local storage unavailable. Copy a link to save settings.");
+    if (!initialCode) {
+      try {
+        localStorage.setItem(key, JSON.stringify(d));
+      } catch {
+        say("Local storage unavailable. Use Share to save a link.");
+      }
     }
     const frame = requestAnimationFrame(() => {
       const b = compose(d, img);
       show({ b, ...paint(b) });
     });
     return () => cancelAnimationFrame(frame);
-  }, [ready, d, img]);
+  }, [ready, d, img, initialCode]);
+
   useEffect(() => {
-    if (view && !tilt) surface.current?.replaceChildren(view.canvas);
-  }, [view, tilt]);
+    if (view && !mode3d) surface.current?.replaceChildren(view.canvas);
+  }, [view, mode3d]);
+
   const b = view?.b,
     t = d.template,
     template = templates[t];
+
+  const spec = useMemo(() => {
+    if (!b) return null;
+    return {
+      w: b.w,
+      h: b.h,
+      thickness: b.thickness,
+      outline: b.outline,
+      holes: b.holes,
+      cells: b.cells,
+      W: b.W,
+      H: b.H,
+      mask: b.d.mask,
+      finish: b.d.finish,
+      light: b.d.light,
+      windows: b.d.windows,
+      label: template,
+    };
+  }, [b, template]);
+
   function range(k: keyof typeof ranges, label: string, unit = "") {
     const [min, max] = ranges[k];
     return (
@@ -182,20 +231,7 @@ export default function Studio() {
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     track("studio_export", { template, mask_color: d.mask, finish: d.finish });
   }
-  async function share() {
-    const link =
-      location.origin +
-      location.pathname +
-      "#board=" +
-      encodeURIComponent(JSON.stringify(d));
-    try {
-      await navigator.clipboard.writeText(link);
-      say("Link copied. Anyone with it can read the text and QR value.");
-      track("studio_share", { template, method: "clipboard" });
-    } catch {
-      prompt("Copy this design link", link);
-    }
-  }
+
   return (
     <div className="pcbApp">
       <div className="pcbTabs">
@@ -254,20 +290,45 @@ export default function Studio() {
           <div className="pcbStage">
             <div className="pcbRow">
               <strong>
-                {b && b.w + " × " + b.h + " × " + b.thickness + " mm"}
+                {b
+                  ? b.w + " x " + b.h + " x " + b.thickness + " mm"
+                  : "85 x 55 x 0.8 mm"}
               </strong>
-              <button onClick={() => toggle(!tilt)}>
-                {tilt ? "Return to 2D" : "3D preview"}
-              </button>
+              <div className="pcbStageModeBtns">
+                <button type="button" onClick={() => setMode3d(!mode3d)}>
+                  {mode3d ? "2D layer view" : "Interactive 3D"}
+                </button>
+                <button type="button" onClick={() => setShareOpen(true)}>
+                  Share 3D
+                </button>
+              </div>
             </div>
-            <div className="pcbCanvas">
-              {tilt && view ? <Tilt {...view} /> : <div ref={surface} />}
+            <div className={"pcbCanvas " + (mode3d ? "pcbCanvas3d" : "")}>
+              {mode3d ? (
+                <PcbBoard3D
+                  ref={board3dRef}
+                  spec={spec}
+                  mode="interactive"
+                  posterSrc={TEMPLATE_POSTERS[t]}
+                  posterAlt={template + " 3D PCB preview"}
+                  showControls
+                  onMaskChange={(mask) => change({ mask })}
+                  onFinishChange={(finish) => change({ finish })}
+                  fallback={<div ref={surface} />}
+                />
+              ) : (
+                <div ref={surface} />
+              )}
             </div>
             <div className="pcbRow">
               <span>
                 {d.mask} / {d.finish}
               </span>
-              {tilt ? "Drag to tilt" : <a href="#layers">How layers work</a>}
+              {mode3d ? (
+                <span>Drag to orbit, pinch or scroll to zoom</span>
+              ) : (
+                <a href="#layers">How layers work</a>
+              )}
             </div>
           </div>
           {b && (
@@ -305,7 +366,9 @@ export default function Studio() {
             >
               Download Gerber ZIP
             </button>
-            <button onClick={share}>Copy share link</button>
+            <button type="button" onClick={() => setShareOpen(true)}>
+              Share board &amp; PNG
+            </button>
             <a
               href="#order"
               onClick={() =>
@@ -320,7 +383,7 @@ export default function Studio() {
           <div role="status">{message}</div>
           {img && (
             <p>
-              Uploaded artwork stays in this tab. Links and autosave retain
+              Uploaded artwork stays in this tab. Share links and autosave retain
               settings and the selected fallback sample only.
             </p>
           )}
@@ -353,7 +416,7 @@ export default function Studio() {
                   "Smallest text " +
                     b.min.toFixed(2) +
                     " mm (minimum 0.80 mm)."}{" "}
-                Edge clearance ≥{" "}
+                Edge clearance &ge;{" "}
                 {isFinite(b.clearance) ? b.clearance.toFixed(2) : "–"} mm (0.30
                 required, 0.50 preferred).{" "}
                 {b.holes.length
@@ -439,7 +502,7 @@ export default function Studio() {
                 {check("hole", "3.2 mm lanyard hole")}
                 <p>
                   3 mm corner radius. Confirm 0.8 mm with JLCPCB, PCBWay,
-                  Elecrow or OSH Park’s 2 oz service.
+                  Elecrow or OSH Park&apos;s 2 oz service.
                 </p>
               </>
             )}
@@ -448,7 +511,7 @@ export default function Studio() {
                 {check("chamfer", "Chamfer top corners")}
                 {check("sao", "SAO v1.69bis footprint")}
                 <p>
-                  14 × 3.2 mm slot. Optional 2 × 3 header, 2.54 mm pitch, 1 mm
+                  14 x 3.2 mm slot. Optional 2 x 3 header, 2.54 mm pitch, 1 mm
                   plated drills. Dot marks pin 1. Mechanical footprint only, no
                   power or data.
                 </p>
@@ -534,7 +597,7 @@ export default function Studio() {
             Estimated pricing as of Jan 2027 — confirm exact quote on fab upload
           </p>
           <p>
-            Starting estimates for five 2-layer boards up to 100 × 100 mm, plus
+            Starting estimates for five 2-layer boards up to 100 x 100 mm, plus
             shipping unless noted.{" "}
             {Math.max(b.w, b.h) > 100 &&
               "This panel needs a larger-board quote."}
@@ -583,6 +646,18 @@ export default function Studio() {
           </p>
         </details>
       )}
+      <PcbShareSheet
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        design={d}
+        onCapturePng={() =>
+          board3dRef.current?.captureStudioPng({
+            width: 1600,
+            height: 1000,
+            includeWordmark: true,
+          }) ?? Promise.resolve(null)
+        }
+      />
     </div>
   );
 }
