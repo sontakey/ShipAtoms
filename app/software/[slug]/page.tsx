@@ -12,7 +12,12 @@ export function generateStaticParams() {
   );
 }
 export async function generateMetadata({ params }: Params) {
-  return pageInfo("/software/" + (await params).slug);
+  const { slug } = await params;
+  const metadata = pageInfo("/software/" + slug);
+  // X rejects media requests carrying a third-party Referer.
+  return slug === "josssphzhou--unbolt"
+    ? { ...metadata, referrer: "no-referrer" as const }
+    : metadata;
 }
 export default async function Page({ params }: Params) {
   const { slug } = await params;
