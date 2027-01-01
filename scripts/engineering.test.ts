@@ -91,5 +91,5 @@ test("two equal leads, copper temperature and constant current loss", () => {
 test("invalid wire inputs yield no estimate", () => {
   for (const args of [[17,12,1,1,20],[18,0,1,1,20],[18,61,1,1,20],[18,12,-1,1,20],
     [18,12,1,0,20],[18,12,1,1,106],[18,12,NaN,1,20],[18,12,1,Infinity,20]] as const)
-    assert.equal(wireDrop(...args), null);
+    assert.equal(wireDrop(args[0], args[1], args[2], args[3], args[4]), null);
 });

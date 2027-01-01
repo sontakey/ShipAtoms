@@ -1,3 +1,4 @@
+import { wirePage } from "./wirePage";
 import { guides as pillarGuides } from "./pillars/guides";
 import { hardware } from "./prototypeGuides";
 import { workshop } from "./workshop";
@@ -263,6 +264,7 @@ for (const [i, title] of types.entries()) {
     notes: [
       ["How to read this chart", explain[i]],
       ["What should I check on the bench?", advice[i]],
+      ...(i === 4 ? [["From pad to harness", "Check the [wire gauge amp chart](/charts/wire-gauge-amp-chart) for the leads between the board and supply."] as Pair] : []),
     ],
     link: "/tools/" + toolSlugs[i === 3 ? 0 : i === 4 ? 2 : i],
   });
@@ -843,6 +845,7 @@ guide(
 export { checked };
 
 resources.push(...hardware);
+resources.push(wirePage);
 resources.push(...workshop.map(r => ({ ...r, checkedOn: null })));
 
 resources.push(...pillarGuides);

@@ -59,7 +59,7 @@ export const engineeringPages: Resource[] = [
       ],
       [
         "Find a wiring loss",
-        "Suppose a 2 A load sees 4.8 V from a 5 V source. Enter the missing 200 mV and 2 A. The loop accounts for 0.1 Ω and 0.4 W. Probe each connector and both conductors under load to locate the drop. Use the [PCB trace calculator](/tools/pcb-trace-width-calculator) to estimate the copper contribution.",
+        "Suppose a 2 A load sees 4.8 V from a 5 V source. Enter the missing 200 mV and 2 A. The loop accounts for 0.1 Ω and 0.4 W. Probe each connector and both conductors under load to locate the drop. Estimate the cable loss with the [wire gauge amp chart](/charts/wire-gauge-amp-chart). Use the [PCB trace calculator](/tools/pcb-trace-width-calculator) to estimate the copper contribution.",
       ],
     ],
     noteSources: [[0, 1], [1], [2], [3], [4], [5], [1]],
@@ -224,7 +224,7 @@ export const engineeringPages: Resource[] = [
       ],
       [
         "Measure at the battery connector",
-        "Capture association, retries and transmit peaks over several cycles. Disconnect USB and include regulator losses, power LEDs and sensor standby. Check for brownouts near cutoff. A radio burst can reset a board even when average current is low.",
+        "Capture association, retries and transmit peaks over several cycles. Disconnect USB and include regulator losses, power LEDs and sensor standby. Check for brownouts near cutoff. A radio burst can reset a board even when average current is low. Check peak sag with the [wire voltage drop calculator](/charts/wire-gauge-amp-chart).",
       ],
     ],
     faq: [

@@ -64,6 +64,7 @@ import { ownerAvatar } from "@/lib/ownerAvatars";
 import { profiles } from "@/lib/profiles";
 import { sources, identity, owner, accountsBySlug } from "@/lib/source";
 import Instruments, { Copy } from "./Instruments";
+import { WireDrop } from "./WireDrop";
 import { Chart } from "./Charts";
 import { Schema } from "./Schema";
 import Subscribe from "./Subscribe";
@@ -103,6 +104,7 @@ export function CollectionPage({
             <a href="/tools/ohm-law-calculator#convert">Ohm’s law</a>
             <a href="/tools/pcb-trace-width-calculator#convert">IPC-2221 trace width</a>
             <a href="/tools/led-resistor-calculator#convert">LED resistor</a>
+            <a href="/charts/wire-gauge-amp-chart#convert">Wire voltage drop</a>
             <a href="/tools/battery-life-calculator#convert">Battery life</a>
           </SectionNav>
         )}
@@ -192,6 +194,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
     })),
   };
   const lessons = guide && r.slug === "vibe-hardware-lessons";
+  const wire = r.slug === "wire-gauge-amp-chart";
   const ohm = r.slug === "ohm-law-calculator";
   const main = {
     "@type": chart ? "Dataset" : pillar || ohm || lessons ? "Article" : "TechArticle",
@@ -212,7 +215,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
   const calculator = tool && r.slug.endsWith("-calculator") && ["ohm-law-calculator","pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
   const simulation = r.slug === "esp32-simulator";
   const sourceDate = r.checkedOn === undefined ? checked : r.checkedOn;
-  if(converter || calculator) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
+  if(converter || calculator || wire) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
   if (r.steps)
     schema.push({
       "@type": "HowTo",
@@ -227,7 +230,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
     "ShipAtoms. “" +
     r.title +
     ".” Checked " +
-    checked +
+    (sourceDate ?? checked) +
     ". " +
     url +
     "#specifications";
@@ -245,13 +248,14 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
   const sections = [
     ...(calculator?[["convert","Calculator"]]:[]),
     ...(converter?[["convert","Converter"]]:[]),
-    ...(lessons ? [["preflight", "PCB preflight checklist"], ["reports", "Build reports"]] : [["key-facts", "Key facts"]]),
+    ...(lessons ? [["preflight", "PCB preflight checklist"], ["reports", "Build reports"]] : wire ? [] : [["key-facts", "Key facts"]]),
     ...(pillar ? [["build-diagram", "How it works"]] : []),
     ...(r.stepsTitle ? [["steps", r.stepsTitle]] : []),
     ["reference", r.referenceTitle ?? (pillar ? pillarReference[pillar.slug] ?? "Reference table" : compare ? "At a glance" : "Reference table")],
+    ...(wire ? [["convert", "DC voltage drop"]] : []),
     ...(r.slug === "esp32-pinout" ? [["headers", "Header reference"]] : []),
     ...(r.steps && !pillar && !r.stepsTitle ? [["steps", "Release steps"]] : []),
-    ...(pillar || ohm || lessons || r.noteTables
+    ...(wire || pillar || ohm || lessons || r.noteTables
       ? r.notes.flatMap(([name], i) => name.startsWith("### ") ? [] : [["note-" + (i + 1), name]])
       : r.notes.length ? [["note-1", "Notes"]] : []),
     ...(chart ? [["cite", "Citation"]] : []),
@@ -300,7 +304,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
             <PillarHero pillar={pillar} />
             <PillarDiagram pillar={pillar} />
           </>
-        ) : (
+        ) : wire ? null : (
           <aside className="key" id="key-facts">
             <small>KEY FACTS{updated && <> · Updated <time dateTime={updated}>{updated}</time></>}</small>
             <KeyFacts
@@ -331,7 +335,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
             {sub}
           </>
         )}
-        {chart && (
+        {chart && !wire && (
           <>
             <Chart
               trace={r.slug === "pcb-trace-width-current-chart"}
@@ -403,6 +407,12 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
                     ? "What should I compare?"
                     : "Reference table")}
           </SectionHeading>
+          {wire && <p>
+            <a href={r.sources[0][1]}>PowerStream’s chassis amps</a> apply to individual wires in air.
+            Do not use them as fuse sizes or bundle ratings. Diameter, area and resistance are
+            estimates for bare solid copper from <a href={r.sources[1][1]}>NBS Handbook 100</a>.
+            {" "}<a href="#convert">Check voltage drop</a>
+          </p>}
           <Table
             headers={r.headers}
             rows={tableRows}
@@ -427,6 +437,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
             </>
           )}
         </section>
+        {wire && <WireDrop />}
         {r.slug === "esp32-pinout" && (
           <section id="headers">
             <SectionHeading>Header reference</SectionHeading>
@@ -531,6 +542,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
           items={links}
           compact
         />
+        {wire && sub}
         <Related
           hrefs={[
             ...furtherReading(path),
