@@ -1,0 +1,63 @@
+{
+  "month": "2027-01",
+  "title": "Worth building this month",
+  "byline": "ShipAtoms",
+  "items": [
+    {
+      "slug": "stack-chan--stack-chan",
+      "name": "stack-chan",
+      "lesson": "Writing a JavaScript MOD for this desktop robot teaches you how to coordinate a display, servo motion and user input in one interactive device.",
+      "category": "AI Agents, Voice Assistants & Edge AI",
+      "image": "/projects/stack-chan--stack-chan-picks-2027-01.webp",
+      "imageSource": "https://raw.githubusercontent.com/stack-chan/stack-chan/f7cc97620be7d6828133d42774425a57e9926263/docs/images/stackchan.gif"
+    },
+    {
+      "slug": "tscircuit--tscircuit",
+      "name": "tscircuit",
+      "lesson": "Following this motor controller from TypeScript to a finished layout teaches you to compare a schematic, a flat PCB and a 3D preview as one editable design.",
+      "category": "PCB design",
+      "image": "/card-media/tscircuit--tscircuit.webp",
+      "imageSource": "https://raw.githubusercontent.com/tscircuit/tscircuit/2d70b864a6ba4b9267ea922fb561ef5eb4200789/docs/showcase/rp2040-motor-controller-pcb.png"
+    },
+    {
+      "slug": "emirmrkaljevic--mesh2cad",
+      "name": "mesh2cad",
+      "lesson": "Turning a scanned or printed part's mesh back into parametric CAD teaches you the difference between a surface of triangles and a solid defined by named dimensions.",
+      "category": "Mechanical CAD",
+      "image": "/card-media/emirmrkaljevic--mesh2cad.webp",
+      "imageSource": "https://raw.githubusercontent.com/emirmrkaljevic/mesh2cad/06d4662bfc4b7314c51e47f87681c3e1a344a5cd/docs/demo.gif"
+    },
+    {
+      "slug": "e2002--yoradio",
+      "name": "yoradio",
+      "lesson": "Assembling an ESP32 internet radio teaches you how to connect audio hardware, route a network stream and expose playback controls through a physical interface.",
+      "category": "Robotics, Drones, Cameras & Audio/Synths/MIDI",
+      "image": "/projects/e2002--yoradio.webp",
+      "imageSource": "https://github.com/e2002/yoradio/raw/main/images/img0_2.jpg"
+    },
+    {
+      "slug": "szybet--yatchy",
+      "name": "Yatchy",
+      "lesson": "Assembling this modular DIY wristwatch teaches you how the circuit board, battery, buttons and printed case constrain one another in a wearable device.",
+      "category": "Wearables, Smartwatches, Badges & Health/Bio Sensors",
+      "image": "/projects/szybet--yatchy.webp",
+      "imageSource": "https://github.com/Szybet/Yatchy/raw/main/img/Yatchy1.png"
+    },
+    {
+      "slug": "huggingface--lerobot",
+      "name": "lerobot",
+      "lesson": "Recording demonstrations with a robot arm teaches you how camera and joint observations become a dataset that can train a policy to imitate your movements.",
+      "category": "Firmware & robotics",
+      "image": "/projects/huggingface--lerobot-picks-2027-01.webp",
+      "imageSource": "https://raw.githubusercontent.com/huggingface/lerobot/bba596a450a12705ae1641bd7e42354af137d54f/media/readme/so100_video.webp"
+    },
+    {
+      "slug": "fluidd-core--fluidd",
+      "name": "fluidd",
+      "lesson": "Setting up this browser interface for a Klipper printer teaches you how a host service relays printer state, temperatures and motion commands to a remote dashboard.",
+      "category": "Printers & firmware",
+      "image": "/projects/fluidd-core--fluidd.webp",
+      "imageSource": "https://github.com/fluidd-core/fluidd/raw/develop/docs/docs/assets/images/preview_sliced.png"
+    }
+  ]
+}

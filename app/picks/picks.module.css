@@ -63,3 +63,14 @@
     transform: scale(1.025);
   }
 }
+
+main .navigation :global(.section-nav) a[aria-current="page"] {
+  border: 0;
+  border-left: 3px solid var(--green);
+  border-radius: 0;
+  background: transparent;
+  font-weight: 700;
+}
+main .navigation :global(.section-nav) a[aria-current="page"]::before {
+  content: none;
+}
