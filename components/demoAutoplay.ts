@@ -60,7 +60,7 @@ function observe() {
   const controller = new AbortController();
   const { signal } = controller;
   for (const target of [mobile, reduce, connection])
-    target?.addEventListener("change", choose, { signal });
+    target?.addEventListener?.("change", choose, { signal });
   document.addEventListener("visibilitychange", choose, { signal });
   cleanup = () => {
     controller.abort();

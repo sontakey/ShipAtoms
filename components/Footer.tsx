@@ -1,6 +1,6 @@
 import { Consent } from "./Consent";
 import { pillars } from "@/lib/pillars";
-import Kinetic from "./Kinetic";
+import FooterCast from "./FooterCast";
 import { FooterGroup } from "./FooterGroup";
 import { platforms } from "@/lib/platforms";
 import { Brand } from "./Navigation";
@@ -133,7 +133,7 @@ export default function Footer() {
       <div id="newsletter">
         <Subscribe source="footer" />
       </div>
-      <div className={styles.intro}>
+      <div className={styles.intro} id="footer-animation">
         <div>
           <Brand />
           <h2>
@@ -146,7 +146,7 @@ export default function Footer() {
             own boards and parts.
           </p>
         </div>
-        <Kinetic kind="cast" />
+        <FooterCast />
       </div>
       <nav aria-label="Footer" className={styles.groups}>
         {groups.map(({ title, icon, links }) => (

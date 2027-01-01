@@ -324,7 +324,23 @@
     "name": "Ceramic loop",
     "kind": "abstract-brand",
     "modulePath": "scripts/footer-cast.py",
-    "description": "Original twisted ring of 528 ceramic and frosted glass voxels. Blender Cycles studio passes in public/brand/footer-cast-base.webp and public/brand/footer-cast-rim.webp, blended in Kinetic."
+    "description": "An orange tile leads 528 beveled ceramic and glass tiles from the original twisted ring into the ShipAtoms mark and back. Rendered in Blender Cycles and composited with scripts/motion/footer.py.",
+    "reviewedAt": "2027-01-01",
+    "comparisonNotes": "Compared the opening ring with the original footer, the assembled cube and loose tiles with public/brand/shipatoms-mark.svg, and both transitions against the daylight and night backgrounds. The silent 300-frame loop stays inside the edge fade.",
+    "files": {
+      "footer-cast-day-mobile.mp4": "3d43ea8df48af937fb05e1deb8c1938463a09c1ba7bf81286a9526fc64bf99c2",
+      "footer-cast-day-mobile.webm": "a8a428fdbb0acfbfdbdf89505a4f7beaae3db5258ec1b1b9a0a39556cb02c499",
+      "footer-cast-day.mp4": "5bdd29c4292c9761aae0b4100eb0a9fdf0560a75c2e13f1226b8aa4fcce11769",
+      "footer-cast-day.webm": "27d1c4d86341320cd7b7ef8f1d343ff5d12287aaed0b3fcf7c7c1c285f42994d",
+      "footer-cast-night-mobile.mp4": "dd42482f58f85657eb913a80071cabbcf554bc8d67414718fdcc3d5ba41ac6d6",
+      "footer-cast-night-mobile.webm": "9891f1bcd49500f05c4930ac187e3c7c0b140ff136e02dcb43e0b90493367d02",
+      "footer-cast-night.mp4": "77f7305852b6366af873a56de74d2145325337df9e74e9b7d7595e41fac6bcbd",
+      "footer-cast-night.webm": "9bab258ee8374adcd92565e25a933c1c8a0ebebd01da1ef8429fa928b2f05be8",
+      "footer-cast.webp": "b6eca5dc7acae6957911e8b4c4b956f1211fe9347c6449eaa5c13f99a60a523f"
+    },
+    "comparisons": {
+      "docs/model-verification/footer-cast-review.webp": "916add4d0e534b82cc41cf2802cfbf6a7fa5d623efed573a861263423ec518ef"
+    }
   },
   {
     "slug": "courier",

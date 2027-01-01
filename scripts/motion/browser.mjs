@@ -27,6 +27,9 @@ const currentFilms = projects
   .filter((p) => "film" in motionFor(p))
   .map((p) => p.slug);
 const primary = currentFilms[0] ?? examples[0];
+const generated = examples.find((slug) => !currentFilms.includes(slug));
+assert.ok(generated, "Include a generated project in the playback fixtures");
+const autoplay = [...currentFilms, generated];
 
 async function open(browser, options = {}, theme = "light") {
   const page = await browser.newPage({
@@ -117,7 +120,7 @@ async function interactions(browser) {
   const page = await open(browser);
   let requests = 0;
   page.on("request", (r) => {
-    if (videoFile.test(r.url())) requests++;
+    if (videoFile.test(r.url()) || r.url().includes("/motion/sets/")) requests++;
   });
   for (const slug of examples) {
     const before = requests;
@@ -135,7 +138,7 @@ async function interactions(browser) {
       currentFilms.includes(slug),
     );
     await still(box, "Reduced motion");
-    assert.equal(requests, before, slug + " should not preload a movie");
+    assert.equal(requests, before, slug + " should not preload a movie or set");
     await control(box, "Play").press("Space");
     await moving(box);
     await control(box, "Pause").press("Enter");
@@ -152,7 +155,7 @@ async function automatic(browser) {
     viewport: { width: 1024, height: 360 },
     reducedMotion: "no-preference",
   });
-  for (const slug of currentFilms) {
+  for (const slug of autoplay) {
     await page.goto("/projects/" + slug);
     const box = page.locator("#animation .motion-player[data-ready]");
     await box.waitFor();
@@ -185,7 +188,7 @@ async function automatic(browser) {
       value: { saveData: true },
     }),
   );
-  for (const slug of currentFilms) {
+  for (const slug of autoplay) {
     const box = await visit(page, slug);
     await still(box, "Data saver");
     assert.equal(await box.locator("video source").count(), 0);
@@ -235,7 +238,7 @@ async function fallbacks(browser) {
     isMobile: true,
     reducedMotion: "no-preference",
   });
-  for (const slug of currentFilms) {
+  for (const slug of autoplay) {
     const box = await visit(page, slug);
     await moving(box);
     await control(box, "Pause").tap();

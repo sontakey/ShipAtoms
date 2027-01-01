@@ -1,14 +1,16 @@
 export function Bookmark({ saved = false }: { saved?: boolean }) {
   return (
-    <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
-      <path
-        d="M3 2h10v14l-5-3-5 3Z"
-        stroke="currentColor"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        fill={saved ? "currentColor" : "none"}
-      />
-    </svg>
+    <span className="bookmark" aria-hidden="true">
+      <svg width="16" height="18" viewBox="0 0 16 18">
+        <path
+          d="M3 2h10v14l-5-3-5 3Z"
+          stroke="currentColor"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          fill={saved ? "currentColor" : "none"}
+        />
+      </svg>
+    </span>
   );
 }
 

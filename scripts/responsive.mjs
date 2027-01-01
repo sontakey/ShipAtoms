@@ -77,6 +77,9 @@ async function run(theme) {
           .locator("details.allowance")
           .evaluate((e) => (e.open = true));
       const metrics = await page.evaluate(async () => {
+        // Start each viewport at the same position. A tap or fill in the
+        // previous viewport may have scrolled controls behind the sticky bar.
+        scrollTo({ top: 0, behavior: "instant" });
         await new Promise((r) =>
           requestAnimationFrame(() => requestAnimationFrame(r)),
         );

@@ -48,7 +48,7 @@ export function SaveGrid({
           "button[data-save]",
         );
         const path = button?.dataset.save;
-        if (path) update((data) => toggleSaved(data, path), "card");
+        if (button && path) saveFrom(button, path, "card");
       }}
     >
       {children}
@@ -82,6 +82,25 @@ function update(change: (value: Lists) => Lists, placement = "workbench") {
     fallback = next;
   }
   window.dispatchEvent(new Event(key));
+  return next;
+}
+
+// Animate only a new save here, never restored bookmarks or other open tabs.
+function saveFrom(
+  button: HTMLButtonElement,
+  path: string,
+  placement: "card" | "detail",
+) {
+  const next = update((data) => toggleSaved(data, path), placement);
+  if (!next.saved.includes(path)) {
+    button.removeAttribute("data-collect");
+    return;
+  }
+  const stamp = String(performance.now());
+  button.dataset.collect = stamp;
+  window.setTimeout(() => {
+    if (button.dataset.collect === stamp) button.removeAttribute("data-collect");
+  }, 550);
 }
 function useLists() {
   const [data, set] = useState(empty);
@@ -108,7 +127,7 @@ export function SaveProject({ path }: { path: string }) {
     <div className="project-save">
       <ActionButton
         aria-pressed={saved}
-        onClick={() => update((data) => toggleSaved(data, path), "detail")}
+        onClick={(e) => saveFrom(e.currentTarget, path, "detail")}
       >
         <Bookmark saved={saved} />
         {saved ? "Saved" : "Save project"}

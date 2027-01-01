@@ -947,6 +947,9 @@ html[data-theme] .calculator .fabrows .caution,
 .tool-card:is(:hover, :focus-visible) .tool-highlight {
   fill: var(--led);
 }
+.tool-signal {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   .tool-measure {
     transform-box: fill-box;
@@ -964,6 +967,47 @@ html[data-theme] .calculator .fabrows .caution,
   }
   .tool-card:is(:hover, :focus-visible) .link-arrow {
     transform: translate(2px, -2px);
+  }
+  .tool-card:is(:hover, :focus-visible) .tool-signal {
+    stroke: var(--led);
+    stroke-width: 3;
+    stroke-dasharray: .16 1;
+    animation: follow-trace .86s ease-in-out;
+  }
+  .tool-card:is(:hover, :focus-visible) .tool-draw {
+    stroke-dasharray: 1;
+    animation: mark-scale .4s ease-out backwards;
+  }
+  .tool-card:is(:hover, :focus-visible) .tool-insert {
+    animation: seat-insert .6s ease;
+  }
+  .tool-card:is(:hover, :focus-visible) .tool-light {
+    animation: emit-light .65s ease-out;
+  }
+  .tool-card:is(:hover, :focus-visible) .tool-bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: level-rise .5s ease-in-out;
+  }
+  @keyframes follow-trace {
+    from { stroke-dashoffset: .16; }
+    18%, 82% { opacity: 1; }
+    to { stroke-dashoffset: -1; }
+  }
+  @keyframes mark-scale {
+    from { stroke-dashoffset: 1; }
+  }
+  @keyframes seat-insert {
+    28% { translate: 0 -4px; }
+    66% { translate: 0 1.5px; }
+  }
+  @keyframes emit-light {
+    0% { opacity: .1; translate: -5px 5px; }
+    56% { opacity: 1; translate: 3px -3px; }
+  }
+  @keyframes level-rise {
+    24% { scale: 1 .4; }
+    72% { scale: 1 1.06; }
   }
 }
 @media (max-width: 1100px) {

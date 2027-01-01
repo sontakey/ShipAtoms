@@ -8,18 +8,30 @@ const peach = "#ffb68a";
 const paper = "var(--panel)";
 const highlight = "tool-highlight";
 
+// A second stroke lets the signal move while the schematic stays readable.
+function Signal({ d }: { d: string }) {
+  return (
+    <>
+      <path d={d} />
+      <path className="tool-signal" d={d} pathLength="1" />
+    </>
+  );
+}
+
 const previews: Partial<Record<string, [string, React.ReactNode]>> = {
   "/tools/heat-set-insert-calculator": [
     "Size the bore for a heat-set insert.",
     <>
       <path fill={paper} d="M9 26h31v47h40V26h31v58H9Z" />
       <path d="M10 40l14-14M10 55l29-29M10 70l29-29M11 84l28-28M26 84l13-13M81 40l14-14M81 55l29-29M81 70l29-29M82 84l28-28M97 84l13-13" />
-      <path
-        className={highlight}
-        fill={peach}
-        d="M39 26h14v40H39l-3-7 4-6-4-6 4-6-4-6ZM81 26H67v40h14l3-7-4-6 4-6-4-6 4-6Z"
-      />
-      <path d="M53 32l-6 4 6 4-6 4 6 4-6 4 6 4-6 4M67 32l6 4-6 4 6 4-6 4 6 4-6 4 6 4" />{" "}
+      <g className="tool-insert">
+        <path
+          className={highlight}
+          fill={peach}
+          d="M39 26h14v40H39l-3-7 4-6-4-6 4-6-4-6ZM81 26H67v40h14l3-7-4-6 4-6-4-6 4-6Z"
+        />
+        <path d="M53 32l-6 4 6 4-6 4 6 4-6 4 6 4-6 4M67 32l6 4-6 4 6 4-6 4 6 4-6 4 6 4" />
+      </g>
       <path
         className="tool-measure"
         d="M39 21V7m42 14V7M12 14h27l-5-3m5 3-5 3m74-3H81l5-3m-5 3 5 3"
@@ -46,7 +58,8 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
           />
         )),
       )}
-      <path d="M69 42h11l7-8h24M69 52h11l7 8h24" />
+      <Signal d="M69 42h11l7-8h24" />
+      <Signal d="M69 52h11l7 8h24" />
       <text x="98" y="28">
         GPIO
       </text>
@@ -72,7 +85,7 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
         rx="6"
         fill="var(--selected)"
       />
-      <path d="M36 79l4 4 7-8" />
+      <path className="tool-draw" pathLength="1" d="M36 79l4 4 7-8" />
       <text x="68" y="83">
         PASS
       </text>
@@ -84,7 +97,7 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
       <text x="60" y="17" fontSize="15">
         V = I × R
       </text>
-      <path d="M9 51h22l5-8 8 16 8-16 8 16 8-16 8 16 8-16 5 8h22" />
+      <Signal d="M9 51h22l5-8 8 16 8-16 8 16 8-16 8 16 8-16 5 8h22" />
       <text x="60" y="35">
         500 Ω
       </text>
@@ -106,7 +119,7 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
     "Size copper traces for a target current.",
     <>
       <path fill={peach} d="M7 66h21l30-30h55v20H66L36 86H7Z" />
-      <path d="M7 76h25l30-30h51" />{" "}
+      <Signal d="M7 76h25l30-30h51" />
       <path
         className="tool-measure"
         d="M91 13v22l-4-6m4 6 4-6M91 80V57l-4 6m4-6 4 6"
@@ -122,7 +135,10 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
     <>
       <path d="M16 47h13l5-9 8 18 8-18 8 18 5-9h12m18 0h13v30H64m-8 0H16V47M56 67v20m8-16v12M93 35v24" />
       <path className={highlight} fill={peach} d="M75 35v24l18-12Z" />
-      <path d="M76 27l12-12h-6m6 0v6m0 9 12-12h-6m6 0v6" />
+      <path
+        className="tool-light"
+        d="M76 27l12-12h-6m6 0v6m0 9 12-12h-6m6 0v6"
+      />
       <text x="40" y="26">
         330 Ω
       </text>
@@ -133,16 +149,27 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
     <>
       <rect x="22" y="12" width="72" height="33" rx="5" fill={paper} />
       <path d="M94 22h5v13h-5" />
-      <path fill={mint} d="M28 18h11v21H28zM44 18h11v21H44zM60 18h11v21H60z" />
-      <path className={highlight} fill={peach} d="M76 18h11v21H76z" />
-      <path d="M9 80h12V57h8v23h26V57h8v23h26V57h8v23h14" />
+      {[28, 44, 60, 76].map((x, i) => (
+        <rect
+          key={x}
+          className={i === 3 ? "tool-bar tool-highlight" : "tool-bar"}
+          style={{ animationDelay: i * 65 + "ms" }}
+          x={x}
+          y="18"
+          width="11"
+          height="21"
+          fill={i === 3 ? peach : mint}
+        />
+      ))}
+      <Signal d="M9 80h12V57h8v23h26V57h8v23h26V57h8v23h14" />
     </>,
   ],
   "/tools/esp32-simulator": [
     "Compare virtual boards and firmware support.",
     <>
       <rect x="10" y="11" width="100" height="74" rx="6" fill={paper} />
-      <path d="M10 28h100M18 20h2m5 0h2m5 0h2M22 44l7 6-7 6m11 0h9M20 73h25V62h13v11h22V62h13v11h7" />
+      <path d="M10 28h100M18 20h2m5 0h2m5 0h2M22 44l7 6-7 6m11 0h9" />
+      <Signal d="M20 73h25V62h13v11h22V62h13v11h7" />
       <text x="61" y="52">
         RUN
       </text>
@@ -164,7 +191,15 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
         rx="3"
         fill={peach}
       />
-      <path d="M20 32v11m10-11v16m10-16v11m10-11v16m10-16v11m10-11v16m10-16v11m10-11v16m10-16v11" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <path
+          key={i}
+          className="tool-draw"
+          pathLength="1"
+          style={{ animationDelay: i * 32 + "ms" }}
+          d={`M${20 + 10 * i} 32v${i % 2 ? 16 : 11}`}
+        />
+      ))}
       <text x="60" y="83">
         100 mil
       </text>
@@ -176,7 +211,8 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
       {insertRows.map(([size, , , bore], i) => (
         <rect
           key={size}
-          className={i === 5 ? highlight : undefined}
+          className={i === 5 ? "tool-bar tool-highlight" : "tool-bar"}
+          style={{ animationDelay: i * 45 + "ms" }}
           x={10 + i * 17}
           y={70 - bore * 7}
           width="13"

@@ -187,6 +187,57 @@ body > header .dropdown a:is(:hover, :focus-visible) {
     min-height: 44px;
   }
 }
+/* The three loose tiles are crops of the same 212 × 46 lockup. Keep the
+   wordmark and link stationary while the tiles lift and click back into place. */
+.brand-lockup {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+.brand-bits { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (clip-path: inset(0)) {
+    .brand:is(:hover, :focus-visible) .brand-lockup img {
+      clip-path: polygon(7.36% 0, 100% 0, 100% 100%, 0 100%, 0 49.5%, 7.36% 49.5%);
+    }
+    .brand:is(:hover, :focus-visible) .brand-bits {
+      display: block;
+      pointer-events: none;
+    }
+    .brand-bits i {
+      position: absolute;
+      inset: 0;
+      background: url("/brand/shipatoms-ink.svg?v=b1") center / contain no-repeat;
+      animation: tile-return 650ms cubic-bezier(.32, 0, .18, 1);
+    }
+    [data-theme="dark"] .brand-bits i {
+      background-image: url("/brand/shipatoms-lockup.svg?v=b1");
+    }
+    .brand-bits i:first-child {
+      clip-path: inset(15% 94% 68% 0);
+      transform-origin: 3.2% 24%;
+      --lift: -4px -7px;
+    }
+    .brand-bits i:nth-child(2) {
+      clip-path: inset(32% 96.4% 50.5% 0);
+      transform-origin: 1.8% 42%;
+      --lift: -8px 2px;
+      animation-delay: 55ms;
+    }
+    .brand-bits i:last-child {
+      clip-path: inset(32% 92.64% 50.5% 3.6%);
+      transform-origin: 5.8% 41%;
+      --lift: -3px -4px;
+      animation-delay: 110ms;
+    }
+    @keyframes tile-return {
+      34% { translate: var(--lift); rotate: -32deg; scale: 1.22; }
+      77% { translate: 0 1px; rotate: 8deg; scale: .9; }
+    }
+  }
+}
+
 main nav.trail {
   display: flex;
   width: 100%;

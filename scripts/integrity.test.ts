@@ -44,6 +44,20 @@ test("rejects incomplete verification or swapped evidence", () => {
   single.find((m) => m.kind === "product")!.verification!.anglesChecked = 1;
   assert.match(verify(single).join("\n"), /two angles/);
 });
+test("requires reviewed footer movies, poster and comparison", () => {
+  const broken = structuredClone(registry);
+  const cast = broken.find((m) => m.slug === "footer-cast")!;
+  Object.assign(cast, {
+    reviewedAt: "",
+    comparisons: {},
+    files: { ...cast.files, "footer-cast-night-mobile.webm": "changed", "footer-cast.webp": "" },
+  });
+  const errors = verify(broken).join("\n");
+  assert.match(errors, /missing footer animation review/);
+  assert.match(errors, /footer-cast-night-mobile\.webm: missing or changed/);
+  assert.match(errors, /footer-cast\.webp: missing or changed/);
+  assert.match(errors, /missing or changed footer comparison/);
+});
 test("rejects shopping language, navigation and nested prices", () => {
   for (const input of [
     "<a>Visit store · $399</a>",

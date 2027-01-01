@@ -26,18 +26,13 @@ function reconcile() {
     });
 }
 
-export default function Kinetic({ kind }: { kind: Kind | "cast" }) {
+export default function Kinetic({ kind }: { kind: Kind }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const host = ref.current!;
     if (!window.IntersectionObserver) return;
-    // The studio render has two baked light passes and needs no WebGL context.
     let inView = false;
     const update = () => {
-      if (kind === "cast") {
-        host.toggleAttribute("data-playing", inView && !document.hidden);
-        return;
-      }
       if (inView) visible.set(host, kind);
       else visible.delete(host);
       reconcile();
@@ -55,32 +50,6 @@ export default function Kinetic({ kind }: { kind: Kind | "cast" }) {
       reconcile();
     };
   }, [kind]);
-  if (kind === "cast")
-    return (
-      <span
-        ref={ref}
-        className={styles.cast}
-        data-kinetic="cast"
-        aria-hidden="true"
-      >
-        <img
-          src="/brand/footer-cast-base.webp"
-          width="1180"
-          height="820"
-          loading="lazy"
-          fetchPriority="low"
-          alt=""
-        />
-        <img
-          src="/brand/footer-cast-rim.webp"
-          width="1180"
-          height="820"
-          loading="lazy"
-          fetchPriority="low"
-          alt=""
-        />
-      </span>
-    );
   return (
     <span
       ref={ref}

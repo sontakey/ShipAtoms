@@ -7,7 +7,7 @@ Follow the [catalog workflow](../../README.md#project-evidence-and-author-map). 
 - A reviewed film takes priority while the repository and revision match [the source index](../../data/sources.json). A changed pin immediately selects an illustration. The report lists films needing another review.
 - The [shot list](../../lib/motionStory.ts) pairs one of seven Vork environments with two to four animated actions. The project summary, category, capabilities, profile and source files supply the evidence. Voice projects use their [reviewed README and processing label](../../data/voice.json). For example, a satellite receiver can get a sky map, satellite pass and ground stations. An earphone can show four distinct sensor readings. An entry without a matching topic gets its name encoded as UTF-8 bytes.
 - [Canvas artwork](../../lib/motionArt.ts) adds animated paths, moving light and text to one shared WebP set. The entry determines the shapes and timing. The signal values are illustrative. Real product images, credits and dedicated viewers stay in their usual places.
-- Each eight-second loop plays silently when it enters view. The only playback control is a small pause or resume button available on hover, focus and touch. Playback stops offscreen and in hidden tabs. Reduced motion and data saver start on a still and wait for an explicit request to play. JavaScript-free pages have a film poster or a shared subject illustration.
+- The lead film or generated illustration plays silently once 40% of its area is visible. The only playback control is a small pause or resume button available on hover, focus and touch. Playback stops offscreen and in hidden tabs. Reduced motion and data saver start on a still and wait for an explicit request to play. JavaScript-free pages have a film poster or a shared subject illustration.
 
 Run commands from the repository root. Use Node 24 for the optional artwork tools and the Playwright version in the lockfile.
 
@@ -27,19 +27,20 @@ npm start -- -H 127.0.0.1 -p 34871
 
 Open `verification/motion/watch.html` locally to browse every animation without starting a server. The gallery embeds the VP9 films, the site player and the project data. Rebuild it after catalog changes. To start on a particular entry, run `npm run motion:gallery -- meshtastic--firmware` with its slug.
 
-The report reads the dated trend snapshot. It shows total GitHub stars and the gain over the available short window separately, along with subjects, shot sequences and sets. The artwork check renders every scene in Chromium with captions disabled. It checks for duplicate imagery, visible movement and loop closure. The production build checks for one animation and one outline link per project, the required media and the absence of editor controls.
+The report reads the dated trend snapshot. It shows total GitHub stars and the gain over the available short window separately, along with subjects, shot sequences and sets. The artwork check renders every scene in Chromium with captions disabled. It checks for duplicate imagery, visible movement and loop closure. The production build checks for one animation per project, the required media and the absence of editor controls.
 
 In a second shell, exercise a local production server. Use the project page with `#animation` to jump straight to the player.
 
 ```sh
 export BASE=http://127.0.0.1:34871
 MOTION_SHOTS=.cache/motion/screens npm run motion:browser
+node scripts/motion/accents.mjs
 npm run gpu
 node scripts/scenes.test.mjs
 npm run access
 ```
 
-The motion test uses Chromium by default. For all engines, run `npx playwright install chromium firefox webkit` and set `BROWSERS=chromium,firefox,webkit`. You can set `CHROMIUM_EXECUTABLE_PATH`, `FIREFOX_EXECUTABLE_PATH` or `WEBKIT_EXECUTABLE_PATH` for local builds. The wider site scene and accessibility tests use the Chrome channel. Check both themes at 320, 390, 768, 1024 and 1440 pixels. Review framing, controls and the official lead alongside the animation.
+Both motion tests use Chromium by default. For all engines, run `npx playwright install chromium firefox webkit` and set `BROWSERS=chromium,firefox,webkit`. You can set `CHROMIUM_EXECUTABLE_PATH`, `FIREFOX_EXECUTABLE_PATH` or `WEBKIT_EXECUTABLE_PATH` for local builds. The wider site scene and accessibility tests use the Chrome channel. Check both themes at 320, 390, 768, 1024 and 1440 pixels. Review framing, controls and the official lead alongside the animation.
 
 ## Export a film
 
@@ -70,6 +71,22 @@ python -m scripts.motion.hero .cache/motion/hero-render
 ```
 
 Review `angles.jpg` against the official references, then check `cycle.jpg` and the actual page in both themes. The review pass also writes `field.webp`, the alpha mask that extends the fallback beyond the square film. Check the mask behind the header, headline and device link in both themes. Save the page and angle comparisons under `docs/model-verification`. The render pass writes two opening WebPs and 768 transparent frames per theme. The encoder composites daylight and night backgrounds, checks the splice and outputs a silent MP4 and WebM for each theme. Inspect those files on the page with WebGL disabled. Update `public/hero` and the `construction` comparison and asset hashes in the registry only after review. See the [hardware review rules](../../AGENTS.md) before changing the device list or meshes.
+
+## Rebuild the footer
+
+The [Blender scene](../footer-cast.py) pairs the 528 tiles of the ceramic ring with the ShipAtoms mark. The orange tile travels to the core first and returns last. The scene checks every pose including the unencoded endpoint for clipping, jumps and loop closure. Use Blender 5.3 and a fresh output directory for each run. Add `--optix` after the destination on a supported GPU.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P scripts/footer-cast.py -- .cache/motion/footer-study --draft --frames 0 60 120 150 222 277 299
+blender -b --factory-startup --python-exit-code 1 -P scripts/footer-cast.py -- .cache/motion/footer
+python -m scripts.motion.footer .cache/motion/footer
+```
+
+The [encoder](footer.py) takes 300 transparent 1152 × 800 PNGs. It writes a transparent poster and ten-second silent films at 30 fps, in MP4 and WebM for two themes and two sizes. Keep its pool colors and edge margins aligned with [the footer styles](../../components/Footer.module.css). Review `footer-cast-review.webp` and watch the loop in both themes. Check the isolated orange tile, the three loose bits in the mark, the floating shadow and the return to frame zero.
+
+Copy reviewed files from `output/` into `public/brand/` and the review sheet into `docs/model-verification/`. Update the review date, notes and SHA-256 digests in the `footer-cast` entry of [the registry](../../data/3d-models-registry.json). Leave the PNGs outside public assets. Run the build checks and the browser commands above.
+
+Open [the footer](https://shipatoms.com/#footer-animation) to see the published loop. [FooterCast](../../components/FooterCast.tsx) keeps the poster in the server HTML. Once a quarter of the artwork is in view, it selects one film for the current theme and display width. The logo, tool diagrams, calculator illustrations and save feedback use short CSS animations. Their resting states work with reduced motion.
 
 ## Rebuild the authored scenes
 

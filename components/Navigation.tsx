@@ -160,20 +160,27 @@ const nav: Record<string, Menu> = {
 export function Brand() {
   return (
     <a className="brand" href="/">
-      <img
-        className="inkbrand"
-        src="/brand/shipatoms-ink.svg?v=b1"
-        width="175"
-        height="38"
-        alt="ShipAtoms"
-      />
-      <img
-        className="darkbrand"
-        src="/brand/shipatoms-lockup.svg?v=b1"
-        width="175"
-        height="38"
-        alt="ShipAtoms"
-      />
+      <span className="brand-lockup">
+        <img
+          className="inkbrand"
+          src="/brand/shipatoms-ink.svg?v=b1"
+          width="175"
+          height="38"
+          alt="ShipAtoms"
+        />
+        <img
+          className="darkbrand"
+          src="/brand/shipatoms-lockup.svg?v=b1"
+          width="175"
+          height="38"
+          alt="ShipAtoms"
+        />
+        <span className="brand-bits" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+      </span>
     </a>
   );
 }
@@ -194,12 +201,14 @@ export default function Navigation() {
   }
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      // A disclosure may already have consumed Escape and unmounted its link.
+      if (e.defaultPrevented) return;
       if (e.key === "Escape") {
         dismiss();
+        return;
       }
       const target = e.target;
       if (
-        e.defaultPrevented ||
         e.isComposing ||
         e.repeat ||
         document.querySelector("dialog[open]") ||
@@ -251,6 +260,7 @@ export default function Navigation() {
           className={mobile ? "expanded" : ""}
           onKeyDown={(event) => {
             if (event.key !== "Escape") return;
+            event.preventDefault();
             event.stopPropagation();
             cancel();
             const trigger =

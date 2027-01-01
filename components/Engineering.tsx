@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { ChoiceStrip, ActionButton } from "./ShellKit";
 import { Copy } from "./Copy";
+import { CellArt, LampArt, TraceArt } from "./InstrumentArt";
+import art from "./InstrumentArt.module.css";
 import { FilterSelect } from "./Filters";
 import { ohmPairs, solveOhm, battery, standard, trace, readSetup, setupQuery, weights } from "@/lib/engineering";
 
@@ -11,13 +13,13 @@ const profiles = [
   ["C6 periodic sensor", "25", "1", "7", "59"],
 ];
 const leds = [
-  "Red 2.0",
-  "Amber 2.1",
-  "Green 2.2",
-  "Blue 3.2",
-  "White 3.2",
-  "IR 1.4",
-];
+  ["Red", "2.0", "#ff342c"],
+  ["Amber", "2.1", "#ffa00c"],
+  ["Green", "2.2", "#0ae575"],
+  ["Blue", "3.2", "#3676ff"],
+  ["White", "3.2", "#f8fbff"],
+  ["IR", "1.4", ""],
+] as const;
 const cells = [
   "500 mAh LiPo",
   "1200 mAh LiPo",
@@ -41,6 +43,7 @@ export default function Engineering({ id }: { id: string }) {
     [weight, setWeight] = useState(1),
     [unit, setUnit] = useState(0);
   const [base, setBase] = useState("");
+  const [preset, setPreset] = useState<(typeof leds)[number] | undefined>(leds[0]);
   useEffect(() => {
     setBase(location.origin + location.pathname);
     const setup = readSetup(id, location.search);
@@ -49,9 +52,16 @@ export default function Engineering({ id }: { id: string }) {
       setUnit(setup.unit);
       setLayer(setup.layer);
       setWeight(setup.weight);
+      if (led) {
+        // Forward voltage alone cannot distinguish blue from white.
+        const color = new URLSearchParams(location.search).get("color");
+        setPreset(leds.find(([name, voltage]) =>
+          name === color && Number(voltage) === Number(setup.raw[1])));
+      }
     }
-  }, [id]);
-  const link = base + "?" + setupQuery(id, raw, unit, layer, weight) + "#convert";
+  }, [id, led]);
+  const link = base + "?" + setupQuery(id, raw, unit, layer, weight)
+    + (led && preset ? "&color=" + preset[0] : "") + "#convert";
   const labels = pcb
     ? [
         "Current (A)",
@@ -86,6 +96,7 @@ export default function Engineering({ id }: { id: string }) {
   }
   const [a, b, c, d, e, f, g] = raw.map(Number);
   let warning = "";
+  let traceMil = 0;
   const results: string[] = [];
   const add = (name: string, x: number, u: string) => {
     if (!Number.isFinite(x))
@@ -112,6 +123,7 @@ export default function Engineering({ id }: { id: string }) {
       warning =
         "Outside the curve limits. Use a thermal model for this design.";
     else {
+      traceMil = t.mil;
       add("Width", t.mil, "mil");
       add("Width", t.mil * 0.0254, "mm");
       if (c) {
@@ -157,13 +169,22 @@ export default function Engineering({ id }: { id: string }) {
   }
   return (
     <section id="convert" className="grid gap-4">
-      <h2>
-        {pcb
-          ? "Size a copper trace"
-          : led
-            ? "Choose a series resistor"
-            : "Estimate time between charges"}
-      </h2>
+      <div className={art.heading}>
+        <h2>
+          {pcb
+            ? "Size a copper trace"
+            : led
+              ? "Choose a series resistor"
+              : "Estimate time between charges"}
+        </h2>
+        {pcb ? (
+          <TraceArt mil={warning ? 0 : traceMil} internal={!!layer} />
+        ) : led ? (
+          <LampArt color={warning ? undefined : preset?.[2]} />
+        ) : (
+          <CellArt usable={warning ? 0 : b} capacity={a} />
+        )}
+      </div>
       {pcb ? (
         <>
           <ChoiceStrip
@@ -180,10 +201,17 @@ export default function Engineering({ id }: { id: string }) {
           />
         </>
       ) : led ? (
-        <div className="flex flex-wrap gap-2">
-          {leds.map((l) => (
-            <ActionButton key={l} onClick={() => edit(1, l.split(" ")[1])}>
-              {l} V
+        <div className={art.presets}>
+          {leds.map((lamp) => (
+            <ActionButton
+              key={lamp[0]}
+              aria-pressed={preset === lamp}
+              onClick={() => {
+                setPreset(lamp);
+                edit(1, lamp[1]);
+              }}
+            >
+              {lamp[0]} {lamp[1]} V
             </ActionButton>
           ))}
         </div>
@@ -242,7 +270,10 @@ export default function Engineering({ id }: { id: string }) {
               type="number"
               step="any"
               value={raw[i]}
-              onChange={(ev) => edit(i, ev.target.value)}
+              onChange={(ev) => {
+                if (led && i === 1) setPreset(undefined);
+                edit(i, ev.target.value);
+              }}
             />
           </label>
         ))}
