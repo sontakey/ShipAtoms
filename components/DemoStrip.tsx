@@ -48,6 +48,14 @@ export function DemoStrip({
         (project && d.projects.includes(project)),
     );
   if (!rows.length) return null;
+  const cards = rows.slice(0, home ? rows.length : stripLimit).map((d) => (
+    <DemoCard key={d.id} demo={d} />
+  ));
+  // A tall lead column can balance two independent stacks beside it.
+  const paired = home && rows.length === 6 &&
+    rows[1].height / rows[1].width >= 1.6 &&
+    rows[2].orientation === "portrait" &&
+    rows.slice(3).every((d) => d.orientation === "landscape");
   const more = !home && rows.length > stripLimit;
   const href =
     (more || preview) && category
@@ -73,9 +81,14 @@ export function DemoStrip({
       {/* X rejects cross-site referrers on MP4 requests. */}
       <meta name="referrer" content="same-origin" />
       <div className={preview ? s.grid + " " + s.preview : s.grid}>
-        {rows.slice(0, home ? homeDemos.length : stripLimit).map((d) => (
-          <DemoCard key={d.id} demo={d} />
-        ))}
+        {paired ? (
+          <>
+            {cards[0]}
+            {cards[1]}
+            <div className={s.stack}>{cards.slice(2, 4)}</div>
+            <div className={s.stack}>{cards.slice(4)}</div>
+          </>
+        ) : cards}
       </div>
     </section>
   );

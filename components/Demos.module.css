@@ -1,7 +1,7 @@
 .strip {
   margin: 32px 0;
   min-width: 0;
-  container-type: inline-size;
+  container: demos / inline-size;
 }
 .kicker {
   color: var(--green);
@@ -9,9 +9,10 @@
   text-transform: uppercase;
   letter-spacing: 0.09em;
 }
+/* Balance complete cards using their intrinsic media and copy heights. */
 .grid {
   columns: 3 290px;
-  column-gap: 20px;
+  column-gap: 16px;
   margin-top: 18px;
 }
 .grid:has(> :last-child:nth-child(2)) {
@@ -20,9 +21,35 @@
 .grid:has(> :only-child) {
   columns: 1;
 }
-.grid > .card {
+.grid .card {
   break-inside: avoid;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+.home .grid > .card:first-child {
+  column-span: all;
+}
+.stack {
+  display: contents;
+}
+@container demos (min-width: 980px) {
+  .grid:has(> .stack) {
+    display: grid;
+    grid-template-columns: 36fr 24fr 40fr;
+    align-items: start;
+    gap: 16px;
+  }
+  .grid:has(> .stack) .card {
+    margin: 0;
+  }
+  .grid:has(> .stack) > .card:first-child {
+    grid-column: 1 / -1;
+  }
+  .stack {
+    container-type: inline-size;
+    display: grid;
+    min-width: 0;
+    gap: 16px;
+  }
 }
 .card {
   display: flex;
@@ -112,7 +139,6 @@
 }
 .copy {
   padding: 14px 16px 16px;
-  flex: 1;
   overflow-wrap: anywhere;
 }
 .card .copy h3 {
@@ -179,49 +205,28 @@
   border: 1px solid var(--line);
 }
 
-@container (min-width: 591px) {
-  .home .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .home .grid > .card {
-    margin: 0;
-  }
-  .home .grid > .card:first-child {
-    grid-column: 1/-1;
-  }
-  .home .grid > .card:nth-child(3) {
-    grid-column: 1;
-    grid-row: 3;
-  }
-  .home .grid > .card:last-child {
-    grid-column: 2/-1;
-  }
-}
 @container (min-width: 760px) {
-  .grid > :is(.card:only-child, .home .card:first-child) {
-    grid-column: 1 / -1;
+  .grid > :is(.card:only-child, .home .grid > .card:first-child) {
     display: grid;
     grid-template-columns: 50% minmax(0, 1fr);
     grid-template-rows: 1fr auto;
   }
-  :is(.card:only-child, .home .card:first-child) .media {
+  :is(.card:only-child, .home .grid > .card:first-child) .media {
     grid-row: span 2;
     align-self: center;
   }
-  :is(.card:only-child, .home .card:first-child) .copy {
+  :is(.card:only-child, .home .grid > .card:first-child) .copy {
     align-self: center;
     padding: clamp(18px, 3cqw, 40px);
   }
-  :is(.card:only-child, .home .card:first-child) .copy h3 {
+  :is(.card:only-child, .home .grid > .card:first-child) .copy h3 {
     font-size: clamp(20px, 2.3cqw, 32px);
   }
-  :is(.card:only-child, .home .card:first-child) .copy p {
+  :is(.card:only-child, .home .grid > .card:first-child) .copy p {
     white-space: normal;
     line-height: 1.5;
   }
-  :is(.card:only-child, .home .card:first-child) .credit {
+  :is(.card:only-child, .home .grid > .card:first-child) .credit {
     padding-inline: clamp(18px, 3cqw, 40px);
   }
 }
@@ -237,6 +242,8 @@
   font-weight: 500;
 }
 @container (max-width: 300px) {
+  .stack .copy { padding-block: 12px; }
+  .stack .credit { padding-block: 10px; }
   .card .credit {
     padding-inline: 10px;
     font-size: 0.79rem;
@@ -249,40 +256,11 @@
   }
 }
 
-@container (min-width: 650px) {
-  .grid:has(> :nth-child(2):last-child) {
-    display: flex;
-    align-items: stretch;
-  }
-  .grid:has(> :nth-child(2):last-child) > .card {
-    flex-basis: 0;
-    min-width: 220px;
-  }
-}
-@container (min-width: 940px) {
-  .grid:has(> :nth-child(3):last-child) {
-    display: flex;
-  }
-  .grid:has(> :nth-child(3):last-child) > .card {
-    flex-basis: 0;
-    min-width: 245px;
-  }
-}
 @container (min-width:760px) {
   .grid > .card:only-child[data-orientation="portrait"] {
     grid-template-columns: min(34%, 320px) 1fr;
   }
 }
-@container (min-width:591px) and (max-width:870px) {
-  .home .card .credit {
-    grid-template-columns: 1fr;
-    padding: 10px;
-  }
-  .home .watch {
-    justify-self: end;
-  }
-}
-
 /* Keep single demos at their native aspect ratio, including phone video. */
 @container (max-width: 539px) {
   .strip:not(.home) .grid > .card:only-child[data-orientation="portrait"] .media {
@@ -314,7 +292,6 @@
     padding: var(--space-3) var(--space-6);
   }
 }
-.strip:not(.home) .grid:has(> .card:nth-child(2)) { align-items: flex-start; }
 .strip:not(.home) .card .resources a { min-height: 44px; align-items: center; }
 
 @media (max-width: 760px) {
@@ -351,18 +328,6 @@
   text-transform: none;
 }
 
-
-/* Seven or more homepage demos: the lead stays wide and the rest fill an even three-column grid. */
-@container (min-width: 591px) {
-  .home .grid:has(> :nth-child(7)) > .card:nth-child(3),
-  .home .grid:has(> :nth-child(7)) > .card:last-child {
-    grid-column: auto;
-    grid-row: auto;
-  }
-  .home .grid:has(> :nth-child(7)) > .card:first-child {
-    grid-column: 1 / -1;
-  }
-}
 
 .card .media .sound {
   position: absolute;

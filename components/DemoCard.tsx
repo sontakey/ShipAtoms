@@ -85,7 +85,6 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
   return (
     <article
       className={s.card}
-      style={{ flexGrow: d.width / d.height }}
       data-x-demo={d.postId}
       data-orientation={d.orientation}
       onPointerEnter={(e) => {
