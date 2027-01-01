@@ -520,5 +520,6 @@
   "/projects/fabplane--open-stream-pad": "2026-12-31",
   "/projects/fabplane--ps1-memory-card-usb": "2026-12-31",
   "/projects/fabplane--playbridge-ps1-wireless-adapter": "2026-12-31",
-  "/software/open3dbuilds--open3dbuilds": "2026-12-31"
+  "/software/open3dbuilds--open3dbuilds": "2026-12-31",
+  "/software/gokayfem--flux-topology-optimization": "2027-01-01"
 }

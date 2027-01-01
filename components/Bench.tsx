@@ -456,7 +456,9 @@ export function RepoPage({ s }: { s: Repo }) {
         p.compatibleSoftware.includes(s.slug),
     ),
     related = software.filter((r) => r !== s && r.category === s.category);
-  const [owner, name] = s.repo.split("/");
+  const [owner, repoName] = s.repo.split("/");
+  const flux = s.slug === "gokayfem--flux-topology-optimization";
+  const name = flux ? "Flux" : repoName;
   const account = accountsBySlug.get(owner.toLowerCase());
   const image = cardMedia(repoPath(s));
   return (
@@ -508,6 +510,7 @@ export function RepoPage({ s }: { s: Repo }) {
               priority
               src={image}
               alt={
+                flux ? "Flux wing rib with a von Mises stress map between the mounting holes" :
                 s.slug === "fabplane--fabdesk"
                   ? "fabPlane desktop project overview showing a routed circuit board and saved-board checks"
                   : s.slug === "open3dbuilds--open3dbuilds"
@@ -519,6 +522,7 @@ export function RepoPage({ s }: { s: Repo }) {
                     : s.repo + " reference"
               }
               caption={
+                flux ? "Wing rib stress map from gokayfem’s Flux repository (MIT)." :
                 s.slug === "fabplane--fabdesk"
                   ? "Desktop project overview from the fabPlane repository (Apache-2.0)."
                   : s.slug === "open3dbuilds--open3dbuilds"
@@ -597,9 +601,10 @@ export function RepoPage({ s }: { s: Repo }) {
           <Panel id="usage" title={<>Using {s.repo.split("/")[1]}</>}>
             <p>{s.usage}</p>
             {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
+            {flux && <p>Compare the <a href="/blog/text-to-cad">CAD workflows</a> for creating a starting shape or explore <a href="/software/open3dbuilds--open3dbuilds">parametric design in open3dbuilds</a>. View the <a href={s.url + "/blob/94daefe47b039f58c755d54381e77ff68b63762f/media/wing-rib.webp"}>original wing rib animation</a> and <a href="/card-media/gokayfem--flux-topology-optimization.LICENSE.txt">MIT notice</a>.</p>}
             {s.slug === "open3dbuilds--open3dbuilds" && (
               <p>
-                Learn more in the <a href="/blog/text-to-cad#browser-alternative">AI CAD and text-to-CAD guide</a>,
+                For flat plates on Apple Silicon, explore <a href="/software/gokayfem--flux-topology-optimization">Flux topology optimization</a>. Learn more in the <a href="/blog/text-to-cad#browser-alternative">AI CAD and text-to-CAD guide</a>,
                 the <a href="/compare/zoo-kittycad-vs-build123d">Zoo and build123d comparison</a>,
                 and the <a href="/blog/3d-printing-for-beginners">3D printing guide for beginners</a>.
                 Browse related tools in <a href="/collections/ai-hardware-design">AI hardware design</a> and{" "}

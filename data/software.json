@@ -7721,5 +7721,35 @@
    "6. Agent skill & MCP server"
   ],
   "compatibilityNote": "ShipAtoms tested the hosted phone stand on December 31, 2026 without a key: increasing its base width from 96 to 106 mm widened the exported STL by 10 mm, and the 3MF, STEP and offline kit downloads opened. AI generation was not tested. The STEP export of procedural examples is a faceted solid, while Replicad code builds can export analytic surfaces. The stress test is a simplified cantilever estimate, not a solved finite element analysis. Projects are stored in the browser's IndexedDB, so download a .o3d.json backup; API keys are stored in browser localStorage. The seven-tool MCP bridge needs a local copy of the workbench by default. You can self-host with Node.js and pnpm or on Vercel. The project was created on December 25, 2026. Check every export in your slicer and print a small fit sample first."
+ },
+ {
+  "slug": "gokayfem--flux-topology-optimization",
+  "repo": "gokayfem/flux-topology-optimization",
+  "category": "Design and simulation",
+  "url": "https://github.com/gokayfem/flux-topology-optimization",
+  "projectSlug": null,
+  "stars": 121,
+  "forks": 7,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2026-12-30T22:43:33Z",
+  "description": "Flux is an experimental topology optimizer for flat CAD plates on Apple Silicon Macs. Set supports, loads and a material budget to see where stiffening ribs form in real time.",
+  "topics": [
+   "CAD",
+   "topology optimization",
+   "Metal",
+   "finite elements"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2027-01-01",
+  "usage": "On an Apple Silicon Mac, install the Xcode command line tools and Python 3.12. Follow the README to create a virtual environment and install requirements. Launch Fields.command in a WebGL 2 browser. In the wing rib study, press V for stress and D for displacement. Compare the thin webs with the load path between the mounts.",
+  "compatibleHardware": [],
+  "guideSections": [
+   "Run locally",
+   "Ten worked examples",
+   "Verification and limits"
+  ],
+  "compatibilityNote": "The local solver uses Metal and Accelerate. It models constant-thickness plates under in-plane loads. Check buckling, fatigue, contact, out-of-plane bending and minimum machinable widths separately before making a part. Reviewed from the repository on January 1, 2027. ShipAtoms has not run the solver."
  }
 ]

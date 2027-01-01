@@ -74,7 +74,9 @@ If you use a general assistant such as Claude to draft source, keep the code rev
 
 ## browser-alternative | Is there an open-source Claude 3D Builds alternative?
 
-[open3dbuilds](/software/open3dbuilds--open3dbuilds) is an independent MIT-licensed alternative to Claude 3D Builds. You describe a part, and the browser builds editable geometry rather than only a fixed mesh. Start with one of its seven examples to learn the controls without an API key. Open Parts, change a parameter, and watch which dimensions move together.
+[open3dbuilds](/software/open3dbuilds--open3dbuilds) is an independent MIT-licensed alternative to Claude 3D Builds. You describe a part, and the browser builds editable geometry rather than only a fixed mesh. For a separate stiffness study on an Apple Silicon Mac, [Flux](/software/gokayfem--flux-topology-optimization) shows how material redistributes in a loaded plate.
+
+Start with one of the seven open3dbuilds examples to learn the controls without an API key. Open Parts, change a parameter, and watch which dimensions move together.
 
 Connect your own AI provider when you want to generate a new part from text or a photo. For a self-hosted setup, you can connect Ollama, LM Studio or vLLM instead. Pin-to-Edit attaches an instruction to a specific spot on the model, which is clearer than describing that spot in words.
 
