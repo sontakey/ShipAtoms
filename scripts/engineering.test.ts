@@ -69,3 +69,27 @@ test("distinguish unpowered loads, ideal shorts and undefined results", () => {
   assert.equal(solveOhm("IR", 1e300, 1e300), null);
   assert.equal(solveOhm("VI", 1e-300, 1e-300), null);
 });
+
+import { copper, wireDrop } from "../lib/wire";
+
+test("nominal AWG endpoints and 18 AWG copper at 20 C", () => {
+  assert.equal(copper(36).diameter, 0.127);
+  assert.ok(Math.abs(copper(-3).diameter - 11.684) < 1e-9);
+  assert.equal(copper(18).area.toFixed(3), "0.823");
+  assert.equal(copper(18).ohmsPerMeter.toFixed(5), "0.02095");
+});
+test("two equal leads, copper temperature and constant current loss", () => {
+  const pair = wireDrop(18, 12, 5, 2, 20)!;
+  assert.ok(Math.abs(pair.drop - 0.419) < 0.001);
+  assert.equal(pair.load, 12 - pair.drop);
+  assert.equal(pair.loss, 5 * pair.drop);
+  assert.equal(pair.percent, 100 * pair.drop / 12);
+  assert.equal(wireDrop(18, 12, 5, 2, 70)!.drop, pair.drop * 1.1965);
+  assert.equal(wireDrop(18, 12, 0, 2, 20)!.load, 12);
+  assert.ok(wireDrop(30, 5, 2, 10, 20)!.load < 0);
+});
+test("invalid wire inputs yield no estimate", () => {
+  for (const args of [[17,12,1,1,20],[18,0,1,1,20],[18,61,1,1,20],[18,12,-1,1,20],
+    [18,12,1,0,20],[18,12,1,1,106],[18,12,NaN,1,20],[18,12,1,Infinity,20]] as const)
+    assert.equal(wireDrop(...args), null);
+});
