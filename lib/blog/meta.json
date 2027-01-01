@@ -346,8 +346,8 @@
   {
     "id": "agent",
     "topic": "Fab",
-    "title": "KiCad MCP servers compared with a read-only first test",
-    "description": "Compare Seeed Studio and mixelpixx KiCad MCP servers. Test a netlist with a sample board and set permission boundaries for Claude, a slicer or a fab.",
+    "title": "KiCad MCP server setup for Claude Code and Codex",
+    "description": "Compare three KiCad MCP servers, connect Claude Code or Codex, then trace a net and check a sample board before exporting Gerbers and a BOM.",
     "alt": "A controller linked to three circuit nodes through separate signal paths",
     "media": "kicad",
     "caption": "KiCad project home page. The MCP servers discussed here are separate projects",

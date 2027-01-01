@@ -9,6 +9,15 @@ type Guide = {
   questions: [string, string][];
 };
 
+export const restoreSteps = [
+  "Photograph the model and revision. Compare the connectors and touch option with the wiki before choosing a file.",
+  "Save settings and back up the original flash using the board’s documented tools. Keep the backup private. If you need the original state and cannot recover it, stop here.",
+  "Search Waveshare WaveHub by model. Check official and community listings separately. Keep the matching recovery image and instructions before experimenting.",
+  "Use the browser link for a listed ESP32 build or follow the wiki’s offline procedure for your file. Copy the file layout and offsets only from that release. Keep power connected throughout.",
+  "Restart and compare the display with the demo. Check each corner for touch response on touch models. Power cycle and repeat.",
+  "To restore, reconnect in the model’s documented download mode and write the saved backup or matching factory package with its own settings. Verify the original demo again.",
+];
+
 export const guides: Record<string, Guide> = {
   waveshare: {
     org: "waveshareteam",
@@ -23,6 +32,7 @@ export const guides: Record<string, Guide> = {
       "Draw a border and label the corners. Test rotation and touch coordinates together before mounting the panel in a case.",
     ],
     docs: [
+      ["WaveHub firmware directory", "https://hub.waveshare.com/"],
       ["Waveshare product wiki", "https://www.waveshare.com/wiki/Main_Page"],
       [
         "Pico e-paper wiring and demos",
@@ -38,6 +48,9 @@ export const guides: Record<string, Guide> = {
       ["lilygo", "Compare portable displays with built-in controls."],
     ],
     questions: [
+      ["Where can I find Waveshare ESP32 firmware?", "Search WaveHub with the complete board name. Check the publisher and revision, then compare the release notes with the model wiki. Some demos require compiling source."],
+      ["How do I restore the original screen demo?", "Use a verified backup or the matching factory image with that board’s flashing instructions. If only source is available, rebuilding the demo may produce a different image."],
+      ["Why does the display work but touch fails?", "Check the touch variant, controller and pin configuration. Test the official touch example before changing rotation or calibration."],
       [
         "Does Pico-ePaper-2.13 run code by itself?",
         "It needs a host. The wiki maps the Pico’s GP11 and GP10 to data and clock, GP9 to chip select, GP8 to data or command, GP12 to reset and GP13 to busy. Check the driver revision and supply before wiring.",

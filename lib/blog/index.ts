@@ -158,7 +158,7 @@ export const posts = meta.map((p) => {
   return {
     ...p,
     published: p.published ?? date,
-    modified: p.id === "idea" ? "2026-12-30" : p.id === "cad" ? "2026-12-29" : p.published ?? date,
+    modified: p.id === "agent" ? "2027-01-01" : p.id === "idea" ? "2026-12-30" : p.id === "cad" ? "2026-12-29" : p.published ?? date,
     ...parse(drafts[p.id]),
     entities: references(p.slug),
     workedExample: roles[p.slug] ? "lmarzen--esp32-weather-epd" : null,

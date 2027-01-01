@@ -80,7 +80,7 @@ const descriptions: Record<string, string> = {
   "/software/trace-boardviewer": "Trace Boardviewer opens boardview and GenCAD files offline for PCB repair. View a schematic or PDF beside the board as you trace connections.",
   "/projects/raspberrypi--pico-examples": "Try Raspberry Pi Pico C and C++ examples one peripheral at a time. Use blink to check the LED and hello_usb to test output over USB.",
   "/software/fabplane--fabdesk": "Learn how fabPlane turns a description or sketch into a KiCad board, which MCP server to use, and what is open source.",
-  "/platforms/waveshare": "Compare Waveshare boards, firmware and projects for round LCDs, touch panels and e-paper displays. Match the display driver to your board.",
+  "/platforms/waveshare": "Waveshare ESP32 firmware by exact board model. Find official demos, back up your display, flash a compatible image and check touch response.",
   "/glossary/heat-set-insert": "A heat-set insert gives a plastic part reusable metal threads. Learn how the knurled sleeve grips cooling plastic and how to test the fit.",
   "/projects/keven-crick--esp32-space-observatory": "Receive Starlink Direct to Cell signals with a XIAO ESP32-C6 and sticker antenna. Try the demo sky map and compare C6 and S3 receive-only support.",
   "/software/lvgl--lvgl": "LVGL is a free, MIT-licensed graphics library for building user interfaces on MCUs and MPUs. Learn the lv_init setup, memory needs and supported displays.",

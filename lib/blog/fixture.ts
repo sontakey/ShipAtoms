@@ -5,7 +5,7 @@ export default `To design your first PCB, draw the connections in a schematic, c
 
 ## brief | How do you design a PCB step by step?
 
-Start with the connections on paper. In [KiCad](@kicad), create a project and draw those connections as a schematic. Assign each symbol a footprint, the pattern of pads that holds the real part. Update the PCB from the schematic, draw the board outline and place the parts. Route the tracks between pads, run the checks and inspect the exported layers.
+Start with the connections on paper. In [KiCad](@kicad), create a project and draw those connections as a schematic. Assign each symbol a footprint, the pattern of pads that holds the real part. Update the PCB from the schematic, draw the board outline and place the parts. For a second check, [trace the saved nets with KiCad MCP](/blog/kicad-mcp). Route the tracks between pads, run the checks and inspect the exported layers.
 
 Try a cable identification exercise. Imagine a small board with two rows of accessible contacts. A lead on one side should reach a particular contact on the other. All you need to establish is which contacts share copper. The exercise has no power source, no firmware and no reason to connect to a running device.
 

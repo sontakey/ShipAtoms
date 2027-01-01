@@ -91,7 +91,7 @@ function Block({ text, post, id }: { text: string; post: Post; id: string }) {
     return post.faq.map((q) => (
       <div key={q.name}>
         <h3>{q.name}</h3>
-        <p>{q.answer}</p>
+        <p>{inline(q.answer)}</p>
       </div>
     ));
   if (text.startsWith("|")) {
@@ -189,7 +189,7 @@ export default async function Page({ params }: Props) {
     mainEntity: p.faq.map((q) => ({
       "@type": "Question",
       name: q.name,
-      acceptedAnswer: { "@type": "Answer", text: q.answer },
+      acceptedAnswer: { "@type": "Answer", text: q.answer.replace(linkPattern, "$1") },
     })),
   };
   const links = learningLinks(p.href);

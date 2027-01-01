@@ -1,3 +1,4 @@
+import { lessons } from "@/lib/chip-lessons";
 import catalog from "@/data/projects.json";
 import hub from "@/data/flash-hub.json";
 import { products } from "./bench";
@@ -147,8 +148,8 @@ export const programPages = [
   })),
   ...chips.map(({ chip, rows, href, matches }) => ({
     href,
-    name: "Best projects for " + chip,
-    summary:
+    name: lessons[href]?.name ?? "Best projects for " + chip,
+    summary: lessons[href]?.summary ??
       "Browse " +
       rows.length +
       " " +

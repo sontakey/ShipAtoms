@@ -19,7 +19,7 @@ If your immediate question is whether mounting holes line up with the case, an u
 
 ## release | How do I prepare Gerber files for JLCPCB?
 
-Check [JLCPCB’s Gerber preparation guide](@gerber). Save the board revision and run your layout checks with the intended fabrication rules. In KiCad, follow the [plot and drill instructions](@kicad). Create an empty directory for the release. Export each intended copper layer, the outline and the applicable mask and legend layers. Generate the drill files from the same board. If you use another editor, follow its exporter documentation for that version.
+Check [JLCPCB’s Gerber preparation guide](@gerber). Save the board revision and run your layout checks with the intended fabrication rules. If an assistant changed the board, [check its KiCad MCP edits independently](/blog/kicad-mcp#checks). In KiCad, follow the [plot and drill instructions](@kicad). Create an empty directory for the release. Export each intended copper layer, the outline and the applicable mask and legend layers. Generate the drill files from the same board. If you use another editor, follow its exporter documentation for that version.
 
 A [Gerber file](/glossary/gerbers) describes an image for a manufacturing layer. Your CAD project contains additional information that a plot may leave behind. Keep the original project in your archive. Give the manufacturer a deliberately assembled fabrication package, without earlier exports or unrelated drafts.
 

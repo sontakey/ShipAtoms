@@ -1,3 +1,4 @@
+import { lessons } from "@/lib/chip-lessons";
 import { EditorialDates } from "@/components/EditorialDates";
 import { MerchantLink } from "@/components/MerchantLink";
 import { CardPreview, ReadingLayout } from "./ReadingKit";
@@ -25,6 +26,7 @@ import { ActionLink } from "./ShellKit";
 import { SectionNav } from "./PageKit";
 import { Schema } from "./Schema";
 import { programData } from "@/lib/program-schema";
+import { ChipLesson } from "./ChipLesson";
 import Finder from "./Finder";
 
 function destinations(items: { href: string }[]) {
@@ -111,12 +113,20 @@ function breakdown(values: string[]) {
     .sort((a, b) => b[1] - a[1])
     .map(([v, n]) => [v, String(n)]);
 }
-function Projects({ rows }: { rows: (typeof chips)[number]["rows"] }) {
+function Projects({ rows, path }: { path: string; rows: (typeof chips)[number]["rows"] }) {
+  const lesson = lessons[path];
   const top = rows
     .filter((p, i) => rows.findIndex((x) => x.category === p.category) === i)
     .slice(0, 6);
   return (
     <>
+      {lesson ? <>
+        <Heading id="first-projects">Which project should I start with?</Heading>
+        {matrix(["Goal", "Project", "Hardware", "Instructions"], lesson.goals.map(([goal, slug, hardware]) => {
+          const project = rows.find(p => p.slug === slug)!;
+          return [goal, "/projects/" + slug + "|" + project.name, hardware, project.url + "|" + project.repo];
+        }), "shortlist")}
+      </> : <>
       <Heading id="first-projects">Start with one project per category</Heading>
       <p>
         We picked the most starred project in each category and show up to six
@@ -131,6 +141,7 @@ function Projects({ rows }: { rows: (typeof chips)[number]["rows"] }) {
         ]),
         "shortlist",
       )}
+      </>}
       <Heading id="browse">Browse all projects</Heading>
       <Finder items={rows.map(projectCard)} priorityRow={false} />
       <details className="supplement">
@@ -208,6 +219,7 @@ function Pack() {
 }
 export function ProgramPage({ path }: { path: string }) {
   const { b, c, pair, faq, objects } = programData(path);
+  const lesson = lessons[path];
   const example = c?.matches.find((x) => x.spec);
   const sections = [
     ...(path === "/how-to-flash"
@@ -231,7 +243,7 @@ export function ProgramPage({ path }: { path: string }) {
           [pair.b.slug, pair.b.name],
         ]
       : []),
-    ...(faq.length ? [["questions", "Questions"]] : []),
+    ...(faq.length && !lesson ? [["questions", "Questions"]] : []),
     ...(c
       ? [
           ["on-the-bench", "Overview"],
@@ -239,6 +251,7 @@ export function ProgramPage({ path }: { path: string }) {
           ["browse", "All projects"],
           ["breakdown", "Breakdown"],
           ["firmware", "Firmware targets"],
+          ...(lesson ? [["build", "First build"], ["radios", "Radios"], ["questions", "Questions"]] : []),
         ]
       : []),
     ...(b ? [["targets", "Related boards"]] : []),
@@ -319,7 +332,7 @@ export function ProgramPage({ path }: { path: string }) {
           )
         }
       />
-      {(b || path === "/newsletter/pack") && <EditorialDates path={path} />}
+      {(b || lesson || path === "/newsletter/pack") && <EditorialDates path={path} />}
       {!sections.length && siblings}
       <Schema path={path} objects={objects} />
       {(path === "/chips/esp32-c3" || path === "/newsletter/pack") && (
@@ -427,7 +440,7 @@ export function ProgramPage({ path }: { path: string }) {
             <Firmware b={pair.b} />
           </>
         )}
-        {faq.length > 0 && (
+        {!lesson && faq.length > 0 && (
           <>
             <Heading id="questions">Common questions</Heading>
             <Questions items={faq} />
@@ -447,9 +460,14 @@ export function ProgramPage({ path }: { path: string }) {
               A chip match is a starting point. Confirm the board revision,
               memory layout and peripheral wiring in the project documentation.
             </p>
-            <Projects rows={c.rows} />
+            <Projects rows={c.rows} path={path} />
             <Heading id="firmware">Matching firmware targets</Heading>
             <BoardLinks list={c.matches} />
+            {lesson && <>
+              <ChipLesson kit={lesson.kit} />
+              <Heading id="questions">Common questions</Heading>
+              <Questions items={faq} />
+            </>}
           </>
         )}
         {b && (

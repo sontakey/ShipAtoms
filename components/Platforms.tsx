@@ -17,7 +17,9 @@ import {
 import { PlatformArt } from "./PlatformArt";
 import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { products as devices } from "@/lib/bench";
-import { base } from "@/lib";
+import { EditorialDates } from "./EditorialDates";
+import { WaveshareFirmware } from "./WaveshareFirmware";
+import { base, index } from "@/lib";
 import { projects, projectCard } from "@/lib/catalog";
 import { platforms, type Platform } from "@/lib/platforms";
 import { guides as discoveries } from "@/lib/discoveries";
@@ -263,7 +265,7 @@ export function Platforms({ slug }: { slug?: string }) {
           {
             "@type": "CollectionPage",
             url: base + path,
-            name: item
+            name: slug === "waveshare" ? index.get(path)!.name : item
               ? item.name + " boards and projects"
               : "Hardware platforms",
             about: item?.boards.map(([name, , url]) => ({
@@ -333,8 +335,9 @@ export function Platforms({ slug }: { slug?: string }) {
                 " platforms. Start with a task, compare the hardware and find a project you can test on the bench."
             }
           >
-            {item?.name || "Hardware platforms"}
+            {slug === "waveshare" ? index.get(path)!.name : item?.name || "Hardware platforms"}
           </PageHero>
+          {slug === "waveshare" && <EditorialDates path={path} />}
           {!item && (
             <SectionNav label="Platform resources">
               <a href="/products">Compare products</a>
@@ -350,6 +353,7 @@ export function Platforms({ slug }: { slug?: string }) {
       {item && guide ? (
         <ReadingLayout
           items={[
+            ...(slug === "waveshare" ? [["firmware", "Firmware by model"], ["restore", "Flash and restore"]] : []),
             ["boards", "Choose a board"],
             ["start", "Getting started"],
             ["docs", "Documentation"],
@@ -358,6 +362,7 @@ export function Platforms({ slug }: { slug?: string }) {
             ["projects", "Projects"],
           ]}
         >
+          {slug === "waveshare" && <WaveshareFirmware />}
           <BoardGuide item={item} />
           <SectionNav label="Platform resources">
             {item.slug === "m5stack" && <a href="/software/electronic-parts-3d">Electronic Parts 3D</a>}
@@ -376,7 +381,7 @@ export function Platforms({ slug }: { slug?: string }) {
             )}
             <a href={"/build-planner?platform=" + item.slug}>Plan a build</a>
           </SectionNav>
-          <FlashBanner vendor={item.slug} />
+          {slug !== "waveshare" && <FlashBanner vendor={item.slug} />}
           <DemoStrip platform={item.slug} />
           <div className="pf-grid" id="docs">
             <section className="pf-resources">

@@ -357,7 +357,7 @@ const contentPages = [
     section: "platforms",
   },
   ...platforms.map((p) => ({
-    name: p.name + " boards and projects",
+    name: p.slug === "waveshare" ? "Waveshare ESP32 firmware and board guide" : p.name + " boards and projects",
     href: "/platforms/" + p.slug,
     summary: p.summary,
     section: "platforms",

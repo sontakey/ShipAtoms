@@ -1,3 +1,4 @@
+import { lessons } from "./chip-lessons";
 import { paperUrl } from "./paper";
 import { pageDates } from "./pageDates";
 import { pcbTools } from "./pcb";
@@ -10,7 +11,7 @@ import {
   specs as productSpecs,
   values,
 } from "./bench";
-import { guides } from "./platform-guides";
+import { guides, restoreSteps } from "./platform-guides";
 import { builds } from "./planner/platform-builds";
 import specs from "@/data/board-guides.json";
 import { platformsFor } from "./membership";
@@ -140,6 +141,14 @@ export function digest(full: boolean) {
         const repo = software.find((item) => repoPath(item) === p.href);
         if (repo) lines.push(repo.description, repo.usage, repo.url);
       }
+      const lesson = lessons[p.href];
+      if (full && lesson) {
+        lines.push(
+          "First build on the " + lesson.kit,
+          ...lesson.goals.map(([goal, slug, board]) => goal + " · " + board + " · " + base + "/projects/" + slug),
+          ...lesson.faq.map(pair => pair.join(" ")),
+        );
+      }
       const platform = platforms.find((x) => p.href === "/platforms/" + x.slug);
       if (platform) {
         const g = guides[platform.slug];
@@ -157,6 +166,7 @@ export function digest(full: boolean) {
         );
         if (full)
           lines.push(
+            ...(platform.slug === "waveshare" ? restoreSteps : []),
             ...g.steps,
             g.ecosystem,
             ...g.docs.map(([title, url]) => title + " " + url),

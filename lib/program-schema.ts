@@ -1,3 +1,4 @@
+import { lessons } from "@/lib/chip-lessons";
 import { base, index } from "./index";
 import { guides, pairs, chips, steps, questions } from "./programmatic";
 import { faqSchema } from "@/components/BuildReference";
@@ -5,7 +6,7 @@ export function programData(path: string) {
   const b = guides.find((b) => b.href === path),
     pair = pairs.find((p) => p.href === path),
     c = chips.find((c) => c.href === path);
-  const faq = b ? questions(b) : pair ? questions(pair.a, pair.b) : [];
+  const faq = b ? questions(b) : pair ? questions(pair.a, pair.b) : lessons[path]?.faq ?? [];
   const page = index.get(path)!;
   const links = c
     ? c.rows.map((p) => "/projects/" + p.slug)

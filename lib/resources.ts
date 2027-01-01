@@ -801,7 +801,7 @@ guide(
     ],
     [
       "When is an editor simpler?",
-      "If a mounting hole moves, dragging the outline over a mechanical drawing can be clearer than reviewing a coordinate diff. Keep a board plot in the review either way. If an assistant will inspect the schematic, try the [read-only KiCad MCP test](/blog/kicad-mcp) on a copy first.",
+      "If a mounting hole moves, dragging the outline over a mechanical drawing can be clearer than reviewing a coordinate diff. Keep a board plot in the review either way. If an assistant will inspect the schematic, try the [KiCad MCP setup and read-only test](/blog/kicad-mcp) on a copy first.",
     ],
   ],
   [
@@ -824,7 +824,7 @@ guide(
   [
     [
       "Where do the permissions live?",
-      "A community integration can search cached parts without having access to a factory account. Check the upstream endpoint and the permissions attached to the key before sharing any design.",
+      "A community integration can search cached parts without having access to a factory account. Check the upstream endpoint and the permissions attached to the key before sharing any design. Try a [local KiCad MCP netlist review](/blog/kicad-mcp) before enabling supplier tools.",
     ],
     [
       "Where can I find shops that run their own MCP?",
