@@ -5424,20 +5424,20 @@
   },
   "josssphzhou": {
     "login": "JosssphZhou",
-    "name": "JosssphZhou",
+    "name": "Joseph",
     "type": "User",
     "avatar_url": "https://avatars.githubusercontent.com/u/260232027?u=19fac39c695cd88ab74f98153b6db1f9f07fa427&v=4",
     "bio": null,
-    "blog": "",
+    "blog": "https://josephzhou.me/ai/",
     "location": null,
     "company": null,
-    "twitter_username": null,
+    "twitter_username": "openmys",
     "followers": 155,
     "public_repos": null,
     "html_url": "https://github.com/JosssphZhou",
     "field": "Voice interfaces",
     "summary": "Give a CoreS3 robot a wake phrase and a conversational personality with Groki Bot.",
-    "description": "JosssphZhou maintains groki-bot. Give a CoreS3 robot a wake phrase and a conversational personality with Groki Bot."
+    "description": "Joseph maintains Unbolt and groki-bot. Give a CoreS3 robot a wake phrase and a conversational personality with Groki Bot."
   },
   "liwuyuee": {
     "login": "Liwuyuee",

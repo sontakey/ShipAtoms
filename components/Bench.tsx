@@ -1,3 +1,6 @@
+import { DemoCard } from "./DemoCard";
+import { CodeBlock } from "./ReadingKit";
+import unboltDemo from "@/data/unbolt-demo.json";
 import { MerchantLink } from "@/components/MerchantLink";
 import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { ScultaGuide } from "@/components/ScultaGuide";
@@ -458,7 +461,8 @@ export function RepoPage({ s }: { s: Repo }) {
     related = software.filter((r) => r !== s && r.category === s.category);
   const [owner, repoName] = s.repo.split("/");
   const flux = s.slug === "gokayfem--flux-topology-optimization";
-  const name = flux ? "Flux" : repoName;
+  const unbolt = s.slug === "josssphzhou--unbolt";
+  const name = unbolt ? "Unbolt" : flux ? "Flux" : repoName;
   const account = accountsBySlug.get(owner.toLowerCase());
   const image = cardMedia(repoPath(s));
   return (
@@ -510,6 +514,7 @@ export function RepoPage({ s }: { s: Repo }) {
               priority
               src={image}
               alt={
+                unbolt ? "Seven groups of the M5Stack LLM630 Compute Kit separated along the assembly axis" :
                 flux ? "Flux wing rib with a von Mises stress map between the mounting holes" :
                 s.slug === "fabplane--fabdesk"
                   ? "fabPlane desktop project overview showing a routed circuit board and saved-board checks"
@@ -522,6 +527,7 @@ export function RepoPage({ s }: { s: Repo }) {
                     : s.repo + " reference"
               }
               caption={
+                unbolt ? "LLM630 Compute Kit (K143). Render by JosssphZhou from M5Stack CAD, MIT." :
                 flux ? "Wing rib stress map from gokayfem’s Flux repository (MIT)." :
                 s.slug === "fabplane--fabdesk"
                   ? "Desktop project overview from the fabPlane repository (Apache-2.0)."
@@ -600,6 +606,18 @@ export function RepoPage({ s }: { s: Repo }) {
         >
           <Panel id="usage" title={<>Using {name}</>}>
             <p>{s.usage}</p>
+            {unbolt && <>
+              <CodeBlock label="Terminal" text="npx skills add JosssphZhou/unbolt" />
+              <h3>First experiment</h3>
+              <p>Choose Take apart. Rotate the head until you can see the gap between the display and its frame. Move the slider back toward the assembled position. Which edges meet first? The spacing in an exploded view helps you follow the layers. It does not measure clearance.</p>
+              <DemoCard demo={unboltDemo} />
+              <h3>Check the evidence</h3>
+              <p>Open Info and compare the source of two parts. Of StackChan’s 21 groups, 10 come from official CAD, one borrows geometry from a related model and 10 are inferred. Choose Line drawing at the same angle and export the editable SVG. Compare its labels with the interactive GLB model. Both keep the evidence for each part.</p>
+              <h3>Read a STEP assembly</h3>
+              <p>In the <a href={s.url + "/blob/main/docs/images/llm630-en.svg"}>LLM630 drawing</a>, follow the compute board down to its socket on the carrier. The <a href="https://github.com/m5stack/M5_Hardware/blob/49f8ba5873e6414d56b2ce9a257cfbde892cae67/Products/K143_LLM630_Compute_Kit/Structures/LLM630_Compute_Kit.stp">M5Stack K143 STEP assembly</a> records the shapes and positions of the parts. Unbolt separates them into seven display groups. The web model omits the original CAD constraints.</p>
+              <p>Explore the <a href={s.url + "/blob/main/docs/devices.md"}>device index</a>, <a href={s.url + "/releases/tag/v0.3.1"}>release films and K143 viewer</a> or <a href="/card-media/josssphzhou--unbolt.LICENSE.txt">image credits and licenses</a>.</p>
+              <p>Compare <a href="/collections/stackchan">StackChan projects</a>, <a href="/collections/ai-hardware-design">AI hardware design tools</a> and <a href="/collections/ai-3d-printing">AI 3D printing projects</a>.</p>
+            </>}
             {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
             {flux && <p>Compare the <a href="/blog/text-to-cad">CAD workflows</a> for creating a starting shape or explore <a href="/software/open3dbuilds--open3dbuilds">parametric design in open3dbuilds</a>. View the <a href={s.url + "/blob/94daefe47b039f58c755d54381e77ff68b63762f/media/wing-rib.webp"}>original wing rib animation</a> and <a href="/card-media/gokayfem--flux-topology-optimization.LICENSE.txt">MIT notice</a>.</p>}
             {s.slug === "open3dbuilds--open3dbuilds" && (

@@ -87,6 +87,9 @@ export default async function Collection({ params }: Props) {
           >
             <CollectionHighlights group={slug} category={slug} />
             <div id="collection-guide">
+              {(slug === "ai-hardware-design" || slug === "ai-3d-printing") && (
+                <p>Before modeling a replacement part, <a href="/software/josssphzhou--unbolt">inspect an exploded assembly with Unbolt</a> and check which surfaces come from manufacturer CAD.</p>
+              )}
               <AiCategoryCollection
                 current={slug}
                 firstBuild={category.firstBuild}

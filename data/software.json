@@ -7751,5 +7751,40 @@
    "Verification and limits"
   ],
   "compatibilityNote": "The local solver uses Metal and Accelerate. It models constant-thickness plates under in-plane loads. Check buckling, fatigue, contact, out-of-plane bending and minimum machinable widths separately before making a part. Reviewed from the repository on January 1, 2027. ShipAtoms has not run the solver."
+ },
+ {
+  "slug": "josssphzhou--unbolt",
+  "repo": "JosssphZhou/unbolt",
+  "category": "Design and simulation",
+  "url": "https://github.com/JosssphZhou/unbolt",
+  "projectSlug": null,
+  "stars": 10,
+  "forks": 0,
+  "license": "MIT",
+  "language": "JavaScript",
+  "pushedAt": "2027-01-01T17:53:42Z",
+  "description": "Read an exploded view of StackChan and check which parts match factory drawings. Unbolt is a Claude Code and Codex skill that turns a device name, photo or link into an interactive 3D model and an editable SVG drawing.",
+  "topics": [
+   "stackchan",
+   "CAD",
+   "STEP",
+   "M5Stack",
+   "LLM630",
+   "GLB",
+   "SVG"
+  ],
+  "homepage": "https://josephzhou.me/ai/",
+  "archived": false,
+  "verifiedDate": "2027-01-01",
+  "usage": "Install the skill, then ask your agent to open the included StackChan demo. For a new device, give the agent web access so it can check the revision and look for open hardware files from the manufacturer.",
+  "compatibleHardware": [
+   "m5stack-stackchan"
+  ],
+  "guideSections": [
+   "What Unbolt is",
+   "Why Unbolt",
+   "How to use"
+  ],
+  "compatibilityNote": "Use inferred shapes to understand layout. Check the original drawings or measure the hardware before cutting an opening or placing a mounting hole."
  }
 ]

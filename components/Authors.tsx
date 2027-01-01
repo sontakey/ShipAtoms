@@ -61,6 +61,7 @@ export function Authors({ slug }: { slug?: string }) {
                     <Icon kind="twitter" />@{a.twitter_username}
                   </a>
                 )}
+                {a.slug === "josssphzhou" && <a href="/software/josssphzhou--unbolt">Unbolt exploded views</a>}
                 {a.slug === "raspberrypi" && (
                   <a href="/collections/ai-underwater-robots">Underwater robots</a>
                 )}
