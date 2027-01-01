@@ -7,7 +7,7 @@ export const wirePage: Resource = {
   title: "Wire gauge amp chart and voltage drop calculator",
   art: "layers",
   checkedOn: "2027-01-01",
-  answer: "A wire can stay cool and still lose enough voltage to reset a board. Compare common copper sizes in free air, then check the voltage at the far end of your cable.",
+  answer: "A smaller AWG number means thicker copper and less resistance. Compare free-air current figures, then check how much voltage reaches your device.",
   referenceTitle: "Copper wire in free air",
   headers: ["AWG", "Chassis A", "Ø mm", "Area mm²", "mΩ/m 20 °C"],
   rows: Array.from(chassisAmps, ([awg, amps]) => {

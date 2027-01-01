@@ -215,7 +215,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
   const calculator = tool && r.slug.endsWith("-calculator") && ["ohm-law-calculator","pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
   const simulation = r.slug === "esp32-simulator";
   const sourceDate = r.checkedOn === undefined ? checked : r.checkedOn;
-  if(converter || calculator || wire) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
+  if(converter || calculator) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
   if (r.steps)
     schema.push({
       "@type": "HowTo",
