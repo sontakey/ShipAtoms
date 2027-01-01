@@ -76,6 +76,8 @@ Check the imported dimensions before scaling. If the intended desktop tray occup
 
 6. Let the plate cool, release the part as directed and remove supports with eye protection. Trim stray plastic away from your hands. Try the part before sanding so you can distinguish a design error from material removed during cleanup.
 
+If you want to make your own model in a browser, open a built-in example in [open3dbuilds](/software/open3dbuilds--open3dbuilds). Change one slider, choose your printer under Build it, and export 3MF or STL. This works without an AI key. Treat its printer check as an early warning and still inspect the layers in your slicer.
+
 ## profile | How do you choose a nozzle profile and layer height?
 
 At a shared workshop, start with the operator’s checked profile. Verify the installed nozzle and spool, especially on a borrowed machine. Choose a supported layer-height preset. Layer height controls the vertical step between successive slices. It does not tell you the smallest possible horizontal gap between parts. If you are trying to solve a tight sliding fit by choosing a finer layer height, measure the feature first and identify which direction is actually wrong.

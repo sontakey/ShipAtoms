@@ -501,8 +501,13 @@ export function RepoPage({ s }: { s: Repo }) {
               priority
               src={image}
               alt={
+<<<<<<< HEAD
                 s.slug === "fabplane--fabdesk"
                   ? "fabPlane desktop project overview showing a routed circuit board and saved-board checks"
+=======
+                s.slug === "open3dbuilds--open3dbuilds"
+                  ? "open3dbuilds showing an adjustable phone stand in its physics sandbox on a desk"
+>>>>>>> 5d38d36 (Add open3dbuilds as an AI CAD and 3D printing tool)
                   : s.slug === "cpq--stm32"
                   ? "Live STM32 browser IDE with the Nucleo-C5A3ZG blink example open"
                   : s.slug === "wrong-nebula--sculta"
@@ -510,8 +515,13 @@ export function RepoPage({ s }: { s: Repo }) {
                     : s.repo + " reference"
               }
               caption={
+<<<<<<< HEAD
                 s.slug === "fabplane--fabdesk"
                   ? "Desktop project overview from the fabPlane repository (Apache-2.0)."
+=======
+                s.slug === "open3dbuilds--open3dbuilds"
+                  ? "Image from the open3dbuilds repository (MIT): the adjustable phone stand example in the physics sandbox."
+>>>>>>> 5d38d36 (Add open3dbuilds as an AI CAD and 3D printing tool)
                   : s.slug === "cpq--stm32"
                   ? "Screenshot of the live IDE at cpq.github.io/stm32, with a generated Nucleo-C5A3ZG project open."
                   : s.slug === "wrong-nebula--sculta"
@@ -586,6 +596,16 @@ export function RepoPage({ s }: { s: Repo }) {
           <Panel id="usage" title={<>Using {s.repo.split("/")[1]}</>}>
             <p>{s.usage}</p>
             {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
+            {s.slug === "open3dbuilds--open3dbuilds" && (
+              <p>
+                Learn more in the <a href="/blog/text-to-cad#browser-alternative">AI CAD and text-to-CAD guide</a>,
+                the <a href="/compare/zoo-kittycad-vs-build123d">Zoo and build123d comparison</a>,
+                and the <a href="/blog/3d-printing-for-beginners">3D printing guide for beginners</a>.
+                Browse related tools in <a href="/collections/ai-hardware-design">AI hardware design</a> and{" "}
+                <a href="/collections/ai-3d-printing">AI 3D printing</a>, or see where an enclosure fits in a{" "}
+                <a href="/guides/vibe-hardware">vibe hardware build</a>.
+              </p>
+            )}
             {s.guideSections.length > 0 && (
               <>
                 <h3>Upstream documentation</h3>

@@ -58,6 +58,7 @@ Zoo takes prompts directly. The other three tools run source code that you or an
 | [CadQuery](@cad) | Python source, STEP or STL | Select a mounting face and exchange a solid with another CAD tool |
 | [FreeCAD](@freecad) with AI-written scripts | Python macro and native document, with STEP for exchange | Inspect the feature tree and change a sketch constraint after running the macro |
 | Blender MCP | An assistant operates Blender through a connector, often producing a mesh | Shape a sculpted grip or render a concept around a fixed mechanical reference |
+| [open3dbuilds](/software/open3dbuilds--open3dbuilds) | Browser sliders, Replicad JavaScript code, 3MF, STL or STEP | Adjust a printable part and check it against a printer bed before exporting |
 
 Use a mesh for surface texture and keep the mating collar as a solid to check its bore. In FreeCAD, inspect whether the macro created constrained features or inserted a single finished shape.
 
@@ -70,6 +71,14 @@ Choose the environment in which you can catch a bad edit. [Zoo’s Zookeeper des
 For Python users, [CadQuery’s examples](@cadd) show sketching profiles and selecting faces for subsequent operations. [build123d](/projects/build123d--build123d) offers another Python modeling approach. The [upstream library](@build) is the right place to check its current examples. Read the [Zoo and build123d comparison](/compare/zoo-kittycad-vs-build123d) if the choice is between interactive editing and generating a family of parts.
 
 If you use a general assistant such as Claude to draft source, keep the code review separate from the geometry review. A program can run successfully and select the opposite face. Read generated code before executing it, especially imports and file operations. Start with a clean project and no credentials or private drawings.
+
+## browser-alternative | Is there an open-source Claude 3D Builds alternative?
+
+[open3dbuilds](/software/open3dbuilds--open3dbuilds) is an independent MIT-licensed alternative to Claude 3D Builds. You describe a part, and the browser builds editable geometry rather than only a fixed mesh. Start with one of its seven examples to learn the controls without an API key. Open Parts, change a parameter, and watch which dimensions move together.
+
+Connect your own AI provider when you want to generate a new part from text or a photo. For a self-hosted setup, you can connect Ollama, LM Studio or vLLM instead. Pin-to-Edit attaches an instruction to a specific spot on the model, which is clearer than describing that spot in words.
+
+Before printing, select your printer in Build it and export a small version or a fit sample. If you need to edit curved surfaces in another CAD program, check whether the STEP file came from the Replicad code editor or from a mesh-based model. Mesh-based models export as faceted STEP solids. Keep the editable .o3d.json project as well as the print file.
 
 ## enclosure | How do I build a parametric enclosure from a PCB STEP file?
 

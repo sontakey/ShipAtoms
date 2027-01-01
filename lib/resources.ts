@@ -712,7 +712,7 @@ compare(
     ["Model", "Parametric solid", "Open Cascade solid"],
   ],
   [ref.zoo, ref.build],
-  "A visual editor makes a face selection easier to inspect. A Python loop makes a family of parts easy to reproduce but needs a viewer to check the result.",
+  "A visual editor makes a face selection easier to inspect. A Python loop makes a family of parts easy to reproduce but needs a viewer to check the result. A third option for printable parts is [open3dbuilds](/software/open3dbuilds--open3dbuilds), an open-source browser workbench where you can adjust sliders or write Replicad JavaScript and connect your own AI model.",
   "Regenerate the lid after changing the board width. Check the screw bosses before deciding which model to keep.",
   [
     "What should I keep with the export?",

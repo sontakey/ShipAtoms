@@ -68,6 +68,8 @@ Check those values in the [insert dimensions chart](/charts/heat-set-insert-dime
 
 ## release | What should you save before sharing the enclosure?
 
+Save a packaged copy if someone else will print the enclosure. The offline kit from [open3dbuilds](/software/open3dbuilds--open3dbuilds) bundles individual STL parts, a 3MF plate, a STEP assembly, a full-size paper template and a viewer that opens without an internet connection.
+
 Save the measured board sketch, editable source and the orientation that passed the fit test. Include a picture of the plug seated and another with the lid open. For a customizable case, save the exact parameter values with each unit. A later change to the default board offset should never erase the dimensions of a replacement lid someone already owns. The [print-on-demand handoff](/blog/print-on-demand-3d-printing#release) ties those settings to the inspected part.
 
 A 3D printed electrical enclosure for a powered installation has requirements beyond this desktop fit exercise. Keep the claims narrow. A successful fit check on a desk says nothing about ingress protection, heat under sustained load or suitability for mains wiring. Leave those questions to a separate engineering review. For this exercise the finish line is straightforward. You can disconnect the cable, open the case and lift the board out without forcing a part.

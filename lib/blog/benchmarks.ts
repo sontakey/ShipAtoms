@@ -104,6 +104,8 @@ Run each task three times and record every attempt, including the ones that neve
 
 Match the evidence to the job. For a single replacement part, look at CADBench or Text2CAD-Bench and then measure your own critical dimensions. For a mechanism, look for assembly and design-rule results. For work inside an existing project, CADFlow is the closest public test.
 
+[open3dbuilds](/software/open3dbuilds--open3dbuilds) suits a parametric resizing exercise: open its phone stand, widen the base by 10 mm, and check that both the export and the displayed dimensions change by the same amount.
+
 If you want to try an agent workflow locally, [text-to-cad](/discoveries/earthtojake--text-to-cad) turns a written description into CAD geometry, [build123d-mcp](/projects/pzfreo--build123d-mcp) and the [CadQuery MCP server](/projects/rishigundakaram--cadquery-mcp-server) expose code-based CAD to an assistant, and [FreeCAD MCP](/projects/contextform--freecad-mcp) works in FreeCAD. [Sculta](/software/wrong-nebula--sculta) is a 3D modeling engine built for agents. Keep the checker separate from the generator, as described in [AI agents for hardware design](/blog/ai-agents-for-hardware-design). The same separation matters for [a hardware startup](/blog/ai-hardware-startup-after-cheap-design) that has to stand behind what it ships.
 
 The full set of papers is in the [research library](/research), and related tools are collected under [AI hardware design](/collections/ai-hardware-design).

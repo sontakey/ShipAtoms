@@ -952,6 +952,26 @@
       ],
       "image": "/ai-categories/kiln.webp",
       "imageSource": "https://raw.githubusercontent.com/codeofaxel/Kiln/main/docs/assets/kiln-hero.webp"
+    },
+    {
+      "repo": "open3dbuilds/open3dbuilds",
+      "name": "open3dbuilds",
+      "track": "Mechanical",
+      "platform": "Browser",
+      "summary": "AI text-to-CAD in the browser with adjustable parameters, physics and printer checks. Examples and exports need no key; generating a new design needs your own AI provider or a local model.",
+      "start": "Open the phone stand example, widen its base with the parameter slider, and measure the exported STL in your slicer.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/open3dbuilds/open3dbuilds/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 101,
+      "updated": "2026-12-29",
+      "links": [
+        "/software/open3dbuilds--open3dbuilds"
+      ],
+      "image": "/card-media/open3dbuilds--open3dbuilds.webp",
+      "imageSource": "https://raw.githubusercontent.com/open3dbuilds/open3dbuilds/aa4516cd51c5658e4a431df1678b62d7793bf849/docs/media/try-it-desk.webp",
+      "imageAlt": "open3dbuilds showing an adjustable phone stand in its MuJoCo physics sandbox on a desk"
     }
   ],
   "tinyml-sensors": [
@@ -3109,6 +3129,26 @@
       "image": "/ai-categories/print-9.webp",
       "imageSource": "https://raw.githubusercontent.com/joeltelling/print-farm-manager/main/docs/images/fleet.png",
       "imageAlt": "Fleet view with individual printer states and operator controls"
+    },
+    {
+      "repo": "open3dbuilds/open3dbuilds",
+      "name": "open3dbuilds",
+      "track": "Part preparation",
+      "platform": "Browser",
+      "summary": "AI text-to-CAD in the browser with adjustable parameters, physics and printer checks. Examples and exports need no key; generating a new design needs your own AI provider or a local model.",
+      "start": "Open the phone stand example, widen its base with the parameter slider, and measure the exported STL in your slicer.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/open3dbuilds/open3dbuilds/blob/main/LICENSE",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 101,
+      "updated": "2026-12-29",
+      "links": [
+        "/software/open3dbuilds--open3dbuilds"
+      ],
+      "image": "/card-media/open3dbuilds--open3dbuilds.webp",
+      "imageSource": "https://raw.githubusercontent.com/open3dbuilds/open3dbuilds/aa4516cd51c5658e4a431df1678b62d7793bf849/docs/media/try-it-desk.webp",
+      "imageAlt": "open3dbuilds showing an adjustable phone stand in its MuJoCo physics sandbox on a desk"
     }
   ],
   "ai-audio-dsp": [

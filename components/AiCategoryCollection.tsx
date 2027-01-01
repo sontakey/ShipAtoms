@@ -15,6 +15,7 @@ const sorts = ["Recommended", "Most stars", "Last updated", "Beginners first"];
 const linkLabels: Record<string, string> = {
   "/platforms/raspberry-pi": "Raspberry Pi",
   "/software/openocd-org--openocd": "OpenOCD guide",
+  "/software/open3dbuilds--open3dbuilds": "open3dbuilds guide",
   "/software/raspberrypi--debugprobe": "Pi Debug Probe",
   "/projects/pschatzmann--arduino-audio-tools": "Arduino Audio Tools",
   "/projects/shorepine--alles": "Alles synth",

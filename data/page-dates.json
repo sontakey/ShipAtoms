@@ -1126,7 +1126,7 @@
   "/compare/t-display-s3-vs-t-display-s3-amoled": ["2026-12-28", "2026-12-30"],
   "/compare/xiao-esp32c3-vs-xiao-esp32c6": ["2026-12-28", "2026-12-30"],
   "/compare/xiao-esp32s3-vs-xiao-esp32c3": ["2026-12-28", "2026-12-30"],
-  "/compare/zoo-kittycad-vs-build123d": ["2026-12-26", "2026-12-30"],
+  "/compare/zoo-kittycad-vs-build123d": ["2026-12-26", "2026-12-31"],
   "/esp32-build-planner": ["2026-12-26", "2026-12-30"],
   "/glossary": ["2026-12-26", "2026-12-30"],
   "/glossary/4-layer-stackup": ["2026-12-26", "2026-12-31"],

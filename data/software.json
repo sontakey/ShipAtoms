@@ -7686,5 +7686,40 @@
    "Will a first-generation watch layout fit? Check coordinates against the 176 × 176 screen and test text at the edges on Bangle.js 2."
   ],
   "compatibilityNote": null
+ },
+ {
+  "slug": "open3dbuilds--open3dbuilds",
+  "repo": "open3dbuilds/open3dbuilds",
+  "category": "Design and simulation",
+  "url": "https://github.com/open3dbuilds/open3dbuilds",
+  "projectSlug": null,
+  "stars": 101,
+  "forks": 12,
+  "license": "MIT",
+  "language": "TypeScript",
+  "pushedAt": "2026-12-29T22:47:28Z",
+  "description": "open3dbuilds is an MIT-licensed AI CAD workbench that runs in the browser. It turns a written description into parametric parts you can resize, test in a MuJoCo physics sandbox and export for 3D printing. It is an independent open-source alternative to Claude 3D Builds.",
+  "topics": [
+   "AI CAD",
+   "text-to-CAD",
+   "3D printing",
+   "CAD",
+   "parametric",
+   "FDM",
+   "MuJoCo",
+   "MCP"
+  ],
+  "homepage": "https://open3dbuilds.com",
+  "archived": false,
+  "verifiedDate": "2026-12-31",
+  "usage": "Open the live workbench and choose Editor on the Adjustable Phone Stand example; no account or API key is needed. Open Parts and then Params, change one dimension, and check the overall size. Build it shows the parts on a chosen printer bed. Download 3MF or STL for a slicer, STEP to continue in another CAD tool, or the offline kit, which bundles the files with a 3D viewer. To describe a new part or change one with Pin-to-Edit, connect your own AI provider key or a local model through Ollama, LM Studio or vLLM.",
+  "compatibleHardware": [],
+  "guideSections": [
+   "1. Quick start",
+   "2. BYOK AI setup (18 providers)",
+   "5. Import & export formats",
+   "6. Agent skill & MCP server"
+  ],
+  "compatibilityNote": "ShipAtoms tested the hosted phone stand on December 31, 2026 without a key: increasing its base width from 96 to 106 mm widened the exported STL by 10 mm, and the 3MF, STEP and offline kit downloads opened. AI generation was not tested. The STEP export of procedural examples is a faceted solid, while Replicad code builds can export analytic surfaces. The stress test is a simplified cantilever estimate, not a solved finite element analysis. Projects are stored in the browser's IndexedDB, so download a .o3d.json backup; API keys are stored in browser localStorage. The seven-tool MCP bridge needs a local copy of the workbench by default. You can self-host with Node.js and pnpm or on Vercel. The project was created on December 25, 2026. Check every export in your slicer and print a small fit sample first."
  }
 ]

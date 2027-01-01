@@ -619,10 +619,14 @@
     "amitabhsh--makoslicer",
     "seb14-mod--pixel-fr",
     "toolordie--fab",
+<<<<<<< HEAD
     "fabplane--vaio-p-boards",
     "fabplane--open-stream-pad",
     "fabplane--ps1-memory-card-usb",
     "fabplane--playbridge-ps1-wireless-adapter"
+=======
+    "open3dbuilds--open3dbuilds"
+>>>>>>> 5d38d36 (Add open3dbuilds as an AI CAD and 3D printing tool)
   ],
   "logos": [
     "waveshareteam",
