@@ -5,7 +5,10 @@ import { Panel } from "./LibraryKit";
 export function VoiceDetails({ slug }: { slug: string }) {
   const v = voiceBySlug.get(slug);
   if (!v) return null;
-  const root = "https://github.com/" + v.repo + "/blob/" + v.revision + "/";
+  const repository = slug === "mohoel--home-assistant-voice-display"
+    ? "Lumi-Family/lumi-voice"
+    : v.repo;
+  const root = "https://github.com/" + repository + "/blob/" + v.revision + "/";
   const peers = [...voiceBySlug.values()].filter((x) => x !== v);
   const rank = (x: (typeof peers)[number]) =>
     Number(x.processing === v.processing) +
@@ -29,6 +32,12 @@ export function VoiceDetails({ slug }: { slug: string }) {
         )}
         {slug === "meta--muse-gadget-sdk" && (
           <a href="/projects/raullenchai--esp32-thinks">Try esp32-thinks</a>
+        )}
+        {repository !== v.repo && (
+          <a href={"https://github.com/" + repository}>Current Lumi Voice repository</a>
+        )}
+        {slug === "alexpg05--stm32f411-keyword-spotting" && (
+          <a href="https://github.com/alexpg05/tinykw/tree/main/examples/stm32f4">Current STM32F4 example</a>
         )}
         <a href={root + v.readme}>Reviewed README</a>
         {v.licenseFile && <a href={root + v.licenseFile}>License terms</a>}

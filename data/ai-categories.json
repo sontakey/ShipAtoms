@@ -16,7 +16,8 @@
       "links": [
         "/projects/raspberrypi--picamera2",
         "/products/raspberry-pi-5",
-        "/collections/ai-precision-agriculture"
+        "/collections/ai-precision-agriculture",
+        "/collections/ai-underwater-robots"
       ],
       "image": "/ai-categories/picamera2.webp",
       "imageSource": "/products/raspberry-pi-5.webp"
@@ -248,13 +249,13 @@
       "track": "Generation",
       "platform": "Desktop",
       "summary": "Serve local language models on a Mac or Linux computer. Cloud models require a connection.",
-      "start": "Download a small local model, disconnect the network and repeat a short prompt.",
+      "start": "Download one small model. Disconnect the network and time the first word of the same prompt twice. Use ollama ps to see how much of the model fits on the GPU.",
       "license": "MIT",
       "licenseUrl": "https://github.com/ollama/ollama/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 191651,
-      "updated": "2026-12-28",
+      "stars": 192140,
+      "updated": "2027-01-01",
       "links": [],
       "image": "/ai-categories/ollama-reference.webp",
       "imageAlt": "Ollama desktop app with the prompt field and model selector",
@@ -271,7 +272,7 @@
       "licenseUrl": "https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 56521,
+      "stars": 56660,
       "updated": "2026-12-11",
       "links": [
         "/projects/ggml-org--whisper.cpp"
@@ -286,13 +287,13 @@
       "track": "Speech",
       "platform": "Raspberry Pi",
       "summary": "Generate speech locally from text and a voice file. Individual voices carry their own terms.",
-      "start": "Render a street address to WAV on a Pi and listen for misread numbers.",
+      "start": "On a Pi, render the same address twice with one voice. Write the house number as digits and then as words. Compare the two WAV files for missing or grouped digits.",
       "license": "GPL-3.0",
       "licenseUrl": "https://github.com/OHF-Voice/piper1-gpl/blob/main/COPYING",
       "maturity": "Active",
       "beginner": true,
-      "stars": 6779,
-      "updated": "2026-12-26",
+      "stars": 6872,
+      "updated": "2027-01-01",
       "links": [
         "/projects/ohf-voice--piper1-gpl"
       ],
@@ -306,13 +307,13 @@
       "track": "Generation",
       "platform": "Desktop",
       "summary": "Run quantized GGUF models on a CPU or GPU. Longer conversations consume additional memory.",
-      "start": "Benchmark the same prompt at two context sizes and record peak RAM.",
+      "start": "Load one GGUF file at two context sizes. Keep GPU offload and the prompt fixed. Record peak memory and tokens per second for each run.",
       "license": "MIT",
       "licenseUrl": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 141000,
-      "updated": "2026-12-28",
+      "stars": 141560,
+      "updated": "2027-01-01",
       "links": [],
       "image": "/ai-categories/llama.cpp.webp",
       "imageSource": "https://raw.githubusercontent.com/ggml-org/llama-brand/refs/heads/master/logo/svg/cover/llama-cpp/cover-llama-cpp-dark.svg"
@@ -328,8 +329,8 @@
       "licenseUrl": "https://github.com/PiSugar/whisplay-ai-chatbot/blob/master/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 555,
-      "updated": "2026-12-28",
+      "stars": 557,
+      "updated": "2026-12-31",
       "links": [
         "/products/raspberry-pi-zero-2-w"
       ],
@@ -366,7 +367,7 @@
       "maturity": "Active",
       "beginner": false,
       "stars": 77,
-      "updated": "2026-11-18",
+      "updated": "2026-12-30",
       "links": [],
       "image": "/ai-categories/stackflow.webp",
       "imageSource": "https://avatars.githubusercontent.com/u/17420673?v=4"
@@ -382,7 +383,7 @@
       "licenseUrl": "https://github.com/NotPunchnox/rkllama/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 635,
+      "stars": 636,
       "updated": "2026-10-28",
       "links": [],
       "image": "/ai-categories/rkllama.webp",
@@ -399,8 +400,8 @@
       "licenseUrl": "https://github.com/mudler/LocalAI/blob/master/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 51185,
-      "updated": "2026-12-28",
+      "stars": 51265,
+      "updated": "2027-01-01",
       "links": [],
       "image": "/ai-categories/localai.webp",
       "imageSource": "https://raw.githubusercontent.com/mudler/LocalAI/master/docs/static/images/readme/hero.jpg"
@@ -416,7 +417,7 @@
       "licenseUrl": "https://github.com/moonshine-ai/moonshine/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 11788,
+      "stars": 11814,
       "updated": "2026-11-10",
       "links": [],
       "image": "/ai-categories/moonshine.webp",
@@ -433,7 +434,7 @@
       "licenseUrl": "https://github.com/mlc-ai/mlc-llm/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 23718,
+      "stars": 23763,
       "updated": "2026-12-12",
       "links": [],
       "image": "/ai-categories/mlc-llm.webp",
@@ -450,7 +451,7 @@
       "licenseUrl": "https://github.com/LlamaEdge/LlamaEdge/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 1668,
+      "stars": 1667,
       "updated": "2026-02-08",
       "links": [],
       "image": "/ai-categories/llamaedge.webp",
@@ -467,7 +468,7 @@
       "licenseUrl": "https://github.com/karpathy/llama2.c/blob/master/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 20607,
+      "stars": 20628,
       "updated": "2024-08-06",
       "links": [],
       "image": "/ai-categories/llama2.c.webp",
@@ -484,7 +485,7 @@
       "licenseUrl": "https://github.com/openinterpreter/01/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 5169,
+      "stars": 5171,
       "updated": "2024-11-01",
       "links": [
         "/projects/openinterpreter--01"
@@ -1621,7 +1622,8 @@
       "stars": 16700,
       "updated": "2026-12-30",
       "links": [
-        "/discoveries/ardupilot--ardupilot"
+        "/discoveries/ardupilot--ardupilot",
+        "/collections/ai-underwater-robots"
       ],
       "image": "/ai-categories/air-pixhawk.webp",
       "imageAlt": "Holybro Pixhawk 6C flight controller",
@@ -1647,7 +1649,8 @@
       "stars": 5236,
       "updated": "2026-12-30",
       "links": [
-        "/discoveries/px4--px4-autopilot"
+        "/discoveries/px4--px4-autopilot",
+        "/collections/ai-underwater-robots"
       ],
       "image": "/ai-categories/air-qgc.webp",
       "imageAlt": "QGroundControl Plan view",
@@ -2926,13 +2929,13 @@
       "track": "Camera setup",
       "platform": "Klipper",
       "summary": "A webcam and a Klipper host such as a Raspberry Pi send frames through the Moonraker integration to Obico. The plugin needs a separate detection server.",
-      "start": "Link your server in the installer. With heaters off, slide a printed grid across the cold bed and check that all four corners stay in frame.",
+      "start": "Link the server in the installer. With the machine cold and idle, place a printed grid on the bed. Compare the remote snapshot with the local feed for cropped corners or a mirrored axis.",
       "license": "AGPL-3.0",
       "licenseUrl": "https://github.com/TheSpaghettiDetective/moonraker-obico/blob/master/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 189,
-      "updated": "2026-12-29",
+      "stars": 190,
+      "updated": "2026-12-31",
       "links": [
         "/projects/thespaghettidetective--obico-server",
         "/products/raspberry-pi-5"
@@ -2968,13 +2971,13 @@
       "track": "Failure detection",
       "platform": "MJPEG",
       "summary": "A computer running YOLOv8 looks for loose filament in a camera stream. Forgetti expects MJPEG, and larger models can fall behind on slower hosts.",
-      "start": "Draw a box around the bed to exclude the spool. Compare false detections with the full frame on the same saved clip served as MJPEG.",
+      "start": "Replay a saved MJPEG clip twice, first with the full frame and then with the spool masked out. Count false alarms and check that the first loose strand still triggers a warning.",
       "license": "MIT",
       "licenseUrl": "https://github.com/willuhmjs/forgetti/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
       "stars": 20,
-      "updated": "2026-12-29",
+      "updated": "2027-01-01",
       "links": [
         "/collections/local-ai-devices",
         "/projects/oliverbravery--printguard"
@@ -2994,7 +2997,7 @@
       "licenseUrl": "https://github.com/kdmukAI-bot/3d-print-monitor/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 131,
+      "stars": 148,
       "updated": "2026-12-16",
       "links": [
         "/projects/dmontgomery40--bambu-printer-mcp"
@@ -3014,7 +3017,7 @@
       "licenseUrl": "https://github.com/Aleksusss/ha-p1s-ai-print-monitor/blob/main/LICENSE",
       "maturity": "Experimental",
       "beginner": false,
-      "stars": 2,
+      "stars": 3,
       "updated": "2026-12-22",
       "links": [
         "/collections/ai-smart-home",
@@ -3100,7 +3103,7 @@
       "maturity": "Experimental",
       "beginner": true,
       "stars": 7,
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "links": [
         "/projects/maxellis--orcaslicer-mcp",
         "/collections/ai-lab-instruments"
@@ -3120,8 +3123,8 @@
       "licenseUrl": "https://github.com/joeltelling/print-farm-manager/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": false,
-      "stars": 239,
-      "updated": "2026-12-27",
+      "stars": 240,
+      "updated": "2026-12-31",
       "links": [
         "/projects/codeofaxel--kiln",
         "/projects/dmontgomery40--mcp-3d-printer-server"
@@ -3141,8 +3144,8 @@
       "licenseUrl": "https://github.com/open3dbuilds/open3dbuilds/blob/main/LICENSE",
       "maturity": "Active",
       "beginner": true,
-      "stars": 101,
-      "updated": "2026-12-29",
+      "stars": 123,
+      "updated": "2027-01-01",
       "links": [
         "/software/open3dbuilds--open3dbuilds"
       ],
@@ -3663,6 +3666,265 @@
       ],
       "beginner": false,
       "maturity": "Active"
+    }
+  ],
+  "ai-underwater-robots": [
+    {
+      "repo": "VIAME/VIAME",
+      "name": "VIAME",
+      "track": "Dive video",
+      "platform": "Workstation",
+      "summary": "Find fish in survey footage on a computer before connecting a camera. VIAME draws boxes around candidates. A fish crossing ten frames can produce ten detections.",
+      "start": "Install the default-fish add-on. In DIVE Desktop, open Run Pipeline and choose the fish model under Detectors. Mark missed fish and false boxes separately.",
+      "license": "BSD-3-Clause core",
+      "licenseUrl": "https://github.com/VIAME/VIAME/blob/e4b41fcb6f73a04daad80c7705919ca0d77012de/LICENSE.txt",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 352,
+      "updated": "2026-12-30",
+      "links": [
+        "/collections/edge-ai-vision"
+      ],
+      "relatedRepos": [
+        "mbari-org/vars-annotation"
+      ],
+      "image": "/ai-categories/marine-viame.webp",
+      "imageSource": "https://github.com/VIAME/VIAME/blob/e4b41fcb6f73a04daad80c7705919ca0d77012de/docs/manual/_static/images/skate_detection.jpg",
+      "imageAlt": "Skate detection on a seabed image in VIAME"
+    },
+    {
+      "repo": "bluerobotics/BlueOS",
+      "name": "BlueOS",
+      "track": "Vehicle control",
+      "platform": "Raspberry Pi",
+      "summary": "BlueOS connects a camera and autopilot to the surface computer through a Raspberry Pi on the vehicle. ArduSub runs the control loops. BlueOS does not steer by itself.",
+      "start": "Leave motor power isolated. Open the vehicle dashboard over Ethernet, check the autopilot heartbeat and cover the camera to identify its stream.",
+      "license": "AGPL-3.0-only (SPDX) vs GPLv3 (text) · BlueOS Custom option",
+      "licenseUrl": "https://github.com/bluerobotics/BlueOS/blob/4af0fb0a6538c1113573c42fd45c65413e700606/LICENSE.md",
+      "maturity": "Production",
+      "beginner": false,
+      "stars": 484,
+      "updated": "2026-12-21",
+      "links": [
+        "/products/raspberry-pi-pi-4-model-b",
+        "/platforms/raspberry-pi",
+        "/discoveries/ardupilot--ardupilot",
+        "/projects/raspberrypi--picamera2"
+      ],
+      "relatedRepos": [
+        "bluerobotics/cockpit",
+        "IWIN-FINS/FinsROV-An-Underwater-Camera-Based-Multi-Robot-Platform"
+      ],
+      "image": "/ai-categories/marine-blueos.webp",
+      "imageSource": "https://github.com/bluerobotics/BlueOS/blob/4af0fb0a6538c1113573c42fd45c65413e700606/core/frontend/public/assets/vehicles/images/bluerov2.png",
+      "imageAlt": "BlueROV2 vehicle from Blue Robotics"
+    },
+    {
+      "repo": "IWIN-FINS/FinsROV-An-Underwater-Camera-Based-Multi-Robot-Platform",
+      "name": "FinsROV",
+      "track": "Vehicle control",
+      "platform": "STM32F4",
+      "summary": "Eight thrusters move a camera platform with two gimbals. The RoboMaster C board runs the lower controller. Its v1.1 firmware expects a heartbeat that the older joystick app never sends.",
+      "start": "With motor power isolated, connect the matching Host Console over serial. Log a slow tilt and return to level. Check the attitude trace and event log before fitting the enclosure.",
+      "license": "MIT root · GPL-3.0 controller",
+      "licenseUrl": "https://github.com/IWIN-FINS/FinsROV-An-Underwater-Camera-Based-Multi-Robot-Platform/blob/44d48274cafe28607afb34f8221ddbacec57ce21/Code/Lower_Level_Controller/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 360,
+      "updated": "2026-12-16",
+      "links": [
+        "/physical-ai"
+      ],
+      "relatedRepos": [
+        "vortexntnu/vortex-auv"
+      ],
+      "image": "/ai-categories/marine-finsrov.webp",
+      "imageSource": "https://avatars.githubusercontent.com/u/266458503?v=4",
+      "imageAlt": "IWIN-FINS project team logo"
+    },
+    {
+      "repo": "bluerobotics/cockpit",
+      "name": "Cockpit",
+      "track": "Vehicle control",
+      "platform": "Laptop",
+      "summary": "A pilot watches video and telemetry side by side on a laptop. A smooth depth readout can hide a delayed picture when the tether link is busy.",
+      "start": "Point the dry camera at a running stopwatch. Photograph the display and the watch together. Compare their readings before and during a recording.",
+      "license": "AGPL-3.0-only or Cockpit Custom",
+      "licenseUrl": "https://github.com/bluerobotics/cockpit/blob/f39d6dde03b74eb2a95d5cbc76e756627f4ed213/LICENSE.md",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 205,
+      "updated": "2026-12-15",
+      "links": [
+        "/collections/ai-drones-rovers#mavlink--qgroundcontrol"
+      ],
+      "relatedRepos": [
+        "bluerobotics/BlueOS"
+      ],
+      "image": "/ai-categories/marine-cockpit.webp",
+      "imageSource": "https://github.com/bluerobotics/cockpit/blob/f39d6dde03b74eb2a95d5cbc76e756627f4ed213/public/images/screen.avif",
+      "imageAlt": "Cockpit ground station with a video feed and instrument overlay"
+    },
+    {
+      "repo": "bluerobotics/ping-viewer",
+      "name": "Ping Viewer",
+      "track": "Sonar",
+      "platform": "Ping sonar",
+      "summary": "Connect a Ping single-beam sonar to a laptop to see echoes below a vehicle. The strongest return may come from a wall or vegetation instead of the bottom.",
+      "start": "Suspend the transducer underwater above a flat target within its rated range. Move it 20 cm farther away and compare the change in the reported distance.",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/bluerobotics/ping-viewer/blob/af93ef604678ac62007d1d68b111366d0e45a870/LICENSE.md",
+      "maturity": "Active",
+      "beginner": true,
+      "stars": 66,
+      "updated": "2026-08-12",
+      "links": [
+        "/collections/ai-lab-instruments"
+      ],
+      "relatedRepos": [
+        "echostack-org/echopype"
+      ],
+      "image": "/ai-categories/marine-ping-viewer.webp",
+      "imageSource": "https://github.com/bluerobotics/ping-viewer/blob/af93ef604678ac62007d1d68b111366d0e45a870/qml/imgs/pingviewer.png",
+      "imageAlt": "Ping Viewer application logo"
+    },
+    {
+      "repo": "echostack-org/echopype",
+      "name": "Echopype",
+      "track": "Sonar",
+      "platform": "Scientific echosounder",
+      "summary": "Process calibrated echoes from a survey echosounder such as a Simrad EK80 on a workstation. These returns describe scattering in the water column. Species identification needs other evidence.",
+      "start": "Open a recorded EK80 file. Match waveform and encoding to the recording, then use compute_Sv to compare the same depth band on two passes.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/echostack-org/echopype/blob/ce1333c7ca60a5585863d4f48f8daf7e54c5c4a3/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 146,
+      "updated": "2026-12-27",
+      "links": [
+        "/collections/ai-lab-instruments"
+      ],
+      "relatedRepos": [
+        "bluerobotics/ping-viewer"
+      ],
+      "image": "/ai-categories/marine-echopype.webp",
+      "imageSource": "https://github.com/echostack-org/echopype/blob/ce1333c7ca60a5585863d4f48f8daf7e54c5c4a3/docs/source/_static/echopype_logo_square.png",
+      "imageAlt": "Echopype project logo"
+    },
+    {
+      "repo": "vortexntnu/vortex-auv",
+      "name": "Vortex AUV",
+      "track": "Navigation",
+      "platform": "ROS 2 computer",
+      "summary": "The Vortex NTNU stack turns motion requests into individual thruster forces on an autonomous underwater vehicle. A different hull needs its own thruster geometry.",
+      "start": "Run the allocator tests with motor drivers disconnected. Compare the force vectors for a forward push and a turn in place. Check which thrusters reverse.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/vortexntnu/vortex-auv/blob/b71655fb31156253a04d97da51f85a9f3dbcd72d/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 135,
+      "updated": "2026-12-27",
+      "links": [
+        "/physical-ai"
+      ],
+      "relatedRepos": [
+        "rsasaki0109/aqua_localization"
+      ],
+      "image": "/ai-categories/marine-vortex-auv.webp",
+      "imageSource": "https://github.com/vortexntnu/vortex-auv/blob/b71655fb31156253a04d97da51f85a9f3dbcd72d/docs/banner_image.png",
+      "imageAlt": "Vortex NTNU team banner"
+    },
+    {
+      "repo": "rsasaki0109/aqua_localization",
+      "name": "Aqua Localization",
+      "track": "Navigation",
+      "platform": "ROS 2 computer",
+      "summary": "Replay real underwater recordings to estimate motion from camera, pressure and inertial data. A public harbor sequence can expose drift, but cannot validate your own vehicle.",
+      "start": "Start with the harbor_07 replay. Find a low-texture interval in the camera view and compare the estimated path before and after it.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/rsasaki0109/aqua_localization/blob/0a465d287307d365b2b44e87ed11973631c0976b/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 28,
+      "updated": "2026-10-12",
+      "links": [
+        "/collections/ai-drones-rovers"
+      ],
+      "relatedRepos": [
+        "vortexntnu/vortex-auv"
+      ],
+      "image": "/ai-categories/marine-aqua-localization.webp",
+      "imageSource": "https://github.com/rsasaki0109/aqua_localization/blob/0a465d287307d365b2b44e87ed11973631c0976b/docs/media/aqualoc_harbor_07_rerun.png",
+      "imageAlt": "Harbor camera replay and motion traces from the AQUALOC dataset"
+    },
+    {
+      "repo": "hydronautics-team/stingray",
+      "name": "Stingray",
+      "track": "Robot vision",
+      "platform": "ROS 2 computer",
+      "summary": "Stingray passes camera detections to robot missions through ROS 2. Its YOLO detector needs compatible weights and camera settings. The detector has separate licensing.",
+      "start": "Keep movement actions disconnected. Replay a recorded camera topic and count frames where a target vanishes as it crosses the edge of the image.",
+      "license": "MIT stack",
+      "licenseUrl": "https://github.com/hydronautics-team/stingray/blob/15ea18411ee4efda55a77b6a7c28542c61b4f4b6/LICENSE",
+      "maturity": "Experimental",
+      "beginner": false,
+      "stars": 28,
+      "updated": "2026-11-14",
+      "links": [
+        "/collections/edge-ai-vision"
+      ],
+      "relatedRepos": [
+        "VIAME/VIAME"
+      ],
+      "image": "/ai-categories/marine-stingray.webp",
+      "imageSource": "https://github.com/hydronautics-team/stingray/blob/15ea18411ee4efda55a77b6a7c28542c61b4f4b6/logo.jpg",
+      "imageAlt": "Hydronautics Stingray logo"
+    },
+    {
+      "repo": "mbari-org/vars-annotation",
+      "name": "VARS Annotation",
+      "track": "Dive video",
+      "platform": "Workstation",
+      "summary": "MBARI’s annotation client ties observations to dive video. A workstation needs the VARS services behind it. Use a review copy before editing a shared survey.",
+      "start": "Have two people independently mark the first appearance of one animal. Compare timestamps and agreed labels before scoring the detector.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/mbari-org/vars-annotation/blob/7286154752c35798f6d7a47aa172afcefafb00ec/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 19,
+      "updated": "2026-12-31",
+      "links": [
+        "/collections/edge-ai-vision"
+      ],
+      "relatedRepos": [
+        "mbari-org/mbari-ml"
+      ],
+      "image": "/ai-categories/marine-vars-annotation.webp",
+      "imageSource": "https://github.com/mbari-org/vars-annotation/blob/7286154752c35798f6d7a47aa172afcefafb00ec/docs/assets/images/vars-annotation.png",
+      "imageAlt": "MBARI video annotation interface and observation editor"
+    },
+    {
+      "repo": "mbari-org/mbari-ml",
+      "name": "MBARI ML",
+      "track": "Robot vision",
+      "platform": "Workstation",
+      "summary": "Group similar detections from a survey camera on a workstation and review them before training. Adjacent frames often repeat the same animal and can inflate a test score.",
+      "start": "Open mbariml review on an imported survey. Inspect a cluster of similar crops in their full frames. Reserve a separate dive for evaluation.",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mbari-org/mbari-ml/blob/7ebd94150cbd28c19d79e94441c49dbb24d2afaf/LICENSE",
+      "maturity": "Active",
+      "beginner": false,
+      "stars": 3,
+      "updated": "2026-12-22",
+      "links": [
+        "/collections/edge-ai-vision"
+      ],
+      "relatedRepos": [
+        "mbari-org/vars-annotation"
+      ],
+      "image": "/ai-categories/marine-mbari-ml.webp",
+      "imageSource": "https://github.com/mbari-org/mbari-ml/blob/7ebd94150cbd28c19d79e94441c49dbb24d2afaf/docs/review_gui.png",
+      "imageAlt": "MBARI review grid beside the source underwater frame"
     }
   ]
 }

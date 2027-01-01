@@ -6,7 +6,7 @@ import { cardMedia } from "@/lib/cardMedia";
 import { ActionLink } from "@/components/ShellKit";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { DemoStrip } from "@/components/DemoStrip";
-import { droneLinks } from "@/lib/drone-links";
+import { droneLinks, underwaterLinks } from "@/lib/drone-links";
 import { tinymlLinks } from "@/lib/tinyml-links";
 import { WearableMedia, WearableMark } from "@/components/WearableMedia";
 import media from "@/data/wearable-media.json";
@@ -198,6 +198,9 @@ export default async function Guide({ params }: Props) {
           }))}
         />
         <SectionNav label="Project resources">
+          {underwaterLinks.has(href) && (
+            <a href="/collections/ai-underwater-robots">Underwater robots</a>
+          )}
           {droneLinks.has(href) && (
             <a href="/collections/ai-drones-rovers">Drones &amp; rovers</a>
           )}

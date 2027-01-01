@@ -109,8 +109,10 @@ main :global(.unified):has(> .library) :global(.trail) {
 }
 .path summary { cursor: pointer; font-weight: 600; text-transform: none; }
 .path ol { padding-left: 22px; margin: 10px 0 0; }
+.library[data-collection="ai-underwater-robots"] .path ol { list-style: decimal; }
 .library[data-collection="ai-precision-agriculture"] .path ol { list-style: decimal; }
 .library[data-collection="ai-audio-dsp"] .path ol { list-style: decimal; }
+.library[data-collection="ai-underwater-robots"] .path li::marker { font-weight: 600; }
 .library[data-collection="ai-precision-agriculture"] .path li::marker { font-weight: 600; }
 .library[data-collection="ai-audio-dsp"] .path li::marker { font-weight: 600; }
 .path li + li { margin-top: 5px; }

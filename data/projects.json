@@ -2684,7 +2684,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Home Assistant Voice PE"
+  "summary": "Inspect the ESPHome firmware for Home Assistant Voice Preview Edition. Use the project installer to restore the device firmware."
  },
  {
   "repo": "lukeswitz/AntiHunter",
@@ -6448,7 +6448,7 @@
   "category_slug": "",
   "chips": [],
   "capabilities": [],
-  "summary": "A compact, enclosed CoreXY printer.",
+  "summary": "Build a compact Voron Zero printer from the V0.2r1 files. Match the printed parts guide to the bill of materials before ordering hardware.",
   "groups": [
    "Additive"
   ],
@@ -6899,7 +6899,7 @@
   "category_slug": "",
   "chips": [],
   "capabilities": [],
-  "summary": "BigTreeTech Eddy eddy-current sensor",
+  "summary": "Set up an Eddy USB or Eddy Coil bed probe in Klipper. Match the wiring and configuration to the probe variant before calibration.",
   "groups": [
    "Additive"
   ],
@@ -7100,7 +7100,7 @@
   "category_slug": "",
   "chips": [],
   "capabilities": [],
-  "summary": "Klipper extension for toolchanging",
+  "summary": "Add tool changes to Klipper with the extensions developed for Tapchanger. Review the pickup and drop sequence against your dock geometry.",
   "groups": [
    "Additive"
   ],
@@ -10831,7 +10831,7 @@
  {
   "repo": "mohoel/home-assistant-voice-display",
   "slug": "mohoel--home-assistant-voice-display",
-  "name": "home-assistant-voice-display",
+  "name": "Lumi Voice",
   "url": "https://github.com/mohoel/home-assistant-voice-display",
   "stars": 35,
   "license": "MIT",
@@ -10851,7 +10851,7 @@
   "groups": [
    "ESP32"
   ],
-  "summary": "Use Lumi's round display to show the state of a Home Assistant conversation."
+  "summary": "Follow a Home Assistant conversation on the round Waveshare ESP32-S3 AMOLED display. Check the wake animation before testing speech."
  },
  {
   "repo": "MichalZaniewicz/esphome-esp32-s3-box-3-va",
@@ -18910,7 +18910,7 @@
   "groups": [
    "Voice"
   ],
-  "summary": "Explore keyword detection on a Cortex-M4 using a prebuilt recognition library."
+  "summary": "Archived STM32F411 microphone example. For the maintained version, use the STM32F4 example in alexpg05/tinykw."
  },
  {
   "repo": "worthant/edge-ai-voice-recognition",

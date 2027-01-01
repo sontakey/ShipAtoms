@@ -1134,9 +1134,9 @@
     "href": "/projects/mohoel--home-assistant-voice-display",
     "slug": "mohoel--home-assistant-voice-display",
     "repo": "mohoel/home-assistant-voice-display",
-    "name": "home-assistant-voice-display",
+    "name": "Lumi Voice",
     "group": "Assistants",
-    "summary": "Use Lumi's round display to show the state of a Home Assistant conversation.",
+    "summary": "Follow a Home Assistant conversation on the round Waveshare ESP32-S3 AMOLED display. Check the wake animation before testing speech.",
     "devices": [
       "Waveshare ESP32-S3-Touch-AMOLED-1.75"
     ],
@@ -7545,14 +7545,14 @@
     "repo": "alexpg05/stm32f411-keyword-spotting",
     "name": "STM32 TinyKW",
     "group": "Speech components",
-    "summary": "Explore keyword detection on a Cortex-M4 using a prebuilt recognition library.",
+    "summary": "Archived STM32F411 microphone example. For the maintained version, use the STM32F4 example in alexpg05/tinykw.",
     "devices": [
       "STM32F411"
     ],
     "processing": "On device",
     "explanation": "TinyKW listens for keywords on the STM32F411 using samples from the digital microphone.",
     "license": "MIT code, Apache-2.0 TinyKW",
-    "archived": false,
+    "archived": true,
     "revision": "5c24c7569d210c5794a393be9d66423ee99d0552",
     "readme": "README.md",
     "licenseFile": "LICENSE"

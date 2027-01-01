@@ -62,6 +62,9 @@ export function Authors({ slug }: { slug?: string }) {
                   </a>
                 )}
                 {a.slug === "raspberrypi" && (
+                  <a href="/collections/ai-underwater-robots">Underwater robots</a>
+                )}
+                {a.slug === "raspberrypi" && (
                   <a href="/collections/ai-precision-agriculture">Crop monitoring</a>
                 )}
                 {["marcel-licence", "shorepine"].includes(a.slug) && (

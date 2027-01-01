@@ -3,6 +3,7 @@ import { hubs } from "@/lib/filters";
 import { SectionNav } from "./PageKit";
 
 const shortNames: Record<string, string> = {
+  "ai-underwater-robots": "Underwater robots",
   "ai-precision-agriculture": "Crop monitoring",
   "ai-audio-dsp": "Audio & DSP",
   "ai-3d-printing": "3D printing",
@@ -31,6 +32,7 @@ export function CollectionNav({
 }) {
   const order = Object.keys(shortNames);
   function rank(slug: string) {
+    if (current === "ai-underwater-robots" && ["edge-ai-vision", "ai-drones-rovers"].includes(slug)) return -1;
     if (current === "ai-precision-agriculture" && ["edge-ai-vision", "tinyml-sensors"].includes(slug)) return -1;
     if (slug === "ai-hardware" && ["ai-smart-glasses", "open-wearables", "stackchan", "microduck"].includes(current || "")) return -1;
     if (current === "ai-audio-dsp" && ["tinyml-sensors", "voice-assistants", "esp32-s3"].includes(slug)) return -1;

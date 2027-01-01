@@ -23,6 +23,9 @@ const linkLabels: Record<string, string> = {
   "/products/raspberry-pi-pi-4-model-b": "Pi 4",
   "/products/raspberry-pi-5": "Pi 5",
   "/projects/raspberrypi--picamera2": "Picamera2",
+  "/collections/ai-underwater-robots": "Underwater robots",
+  "/discoveries/ardupilot--ardupilot": "ArduPilot",
+  "/collections/ai-drones-rovers#mavlink--qgroundcontrol": "QGroundControl",
   "/collections/ai-precision-agriculture": "Crop monitoring",
   "/collections/ai-drones-rovers": "Drones and rovers",
   "/products/raspberry-pi-zero-2-w": "Pi Zero 2 W",
@@ -93,6 +96,26 @@ export default function AiCategoryCollection({
         <details className={styles.path}>
           <summary>First build · {firstBuild} in {steps.length} steps</summary>
           <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
+          {current === "ai-underwater-robots" && (
+            <>
+              <p>
+                With a laptop, try the <a href="/collections/ai-underwater-robots#viame--viame">fish detector</a>. With a tethered robot, start with{" "}
+                <a href="/collections/ai-underwater-robots#bluerobotics--blueos">BlueOS</a>. For a recorded mission, try{" "}
+                <a href="/collections/ai-underwater-robots#rsasaki0109--aqua_localization">harbor replay</a>.
+              </p>
+              <p>
+                <a href="https://github.com/VIAME/VIAME/tree/main/examples/object_detection">VIAME detection guide</a> ·{" "}
+                <a href="https://ardupilot.org/sub/">ArduSub manual</a> ·{" "}
+                <a href="https://blueos.cloud/cockpit/docs/">Cockpit setup</a> ·{" "}
+                <a href="/collections/ai-drones-rovers#ardupilot--ardupilot">ArduPilot firmware</a>
+              </p>
+              <p>
+                Licenses cover the listed software. Check model weights, training images, add-ons and hardware separately.
+                FinsROV also shows a CC BY-SA 4.0 badge without specifying which design files it covers.
+                BlueOS lists AGPL-3.0-only in its license identifier and GPLv3 in the opening sentence. Confirm terms before redistributing.
+              </p>
+            </>
+          )}
           {current === "ai-precision-agriculture" && (
             <>
               <p>
@@ -214,10 +237,13 @@ export default function AiCategoryCollection({
               <small className={styles.metadata}>
                 <span>{r.maturity}</span>
                 {r.beginner && <span>Beginner-friendly</span>}
-                <span>{r.stars.toLocaleString("en-US")} stars</span>
+                <span>{r.stars.toLocaleString("en-US")} {r.stars === 1 ? "star" : "stars"}</span>
                 <FreshnessBadge href={"/collections/"+current+"#"+cardId(r.repo)} fallback={"Pushed "+r.updated} />
               </small>
               <a href={r.licenseUrl}>{r.license}</a>
+              {current === "ai-underwater-robots" && (
+                <small><a href={r.imageSource}>Image by {r.repo.split("/")[0]}</a></small>
+              )}
               {r.repo === "maxsitt/insect-detect" && (
                 <small><a href={r.imageSource}>Photo by maxsitt (resized)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
               )}

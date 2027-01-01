@@ -17,6 +17,7 @@ export const aiCategories = [
     summary:
       "Start with Picamera2. Lock exposure, run a detector, then count false alarms as the light changes.",
     related: [
+      ["/collections/ai-underwater-robots", "Underwater robots"],
       ["/platforms/raspberry-pi", "Raspberry Pi"],
       ["/platforms/seeed-studio", "Seeed Studio"],
       ["/collections/local-ai-devices", "Local AI"],
@@ -53,6 +54,29 @@ export const aiCategories = [
       ["/pcb-tools", "PCB tools"],
       ["/physical-ai", "Physical AI"],
       ["/compare/ai-schematic-generators", "Schematic generators"],
+    ],
+  },
+  {
+    slug: "ai-underwater-robots",
+    name: "Underwater Robots & Marine AI",
+    summary: "Start here with VIAME. Find fish in recorded dive footage, then explore how a robot sees, measures depth and finds its way without GPS.",
+    firstBuild: "Detect fish in dive footage",
+    steps: [
+      "Start on a laptop with VIAME Desktop and the default-fish add-on. Open examples/object_detection and launch the run_fish_without_motion script on the supplied image list. Inspect the boxes before trying your own dive footage. A GPU can speed up inference.",
+      "Pick 20 frames from a different dive before looking at predictions. Mark visible fish by hand. Match each detection to at most one fish. Count misses and extra boxes separately. Raise the confidence threshold and repeat on the same frames.",
+      "Compare clear water with a cloudy section. Move lights away from the camera axis to reduce bright reflections from suspended particles. Keep the original recording and timestamps. A track can break when a fish turns, so count crossings at a fixed line instead of adding boxes.",
+      "For a tethered remotely operated vehicle (ROV), check the BlueOS camera feed in Cockpit with thruster power isolated. Pressure measures depth below the surface. Downward sonar measures clearance. An autonomous underwater vehicle (AUV) also needs a position estimate. Replay a harbor run to see how that estimate drifts.",
+      "Before a supervised shallow-water test, check seals, buoyancy, tether strain relief and loss-of-link behavior. Keep people clear of propellers, follow the thruster maker’s immersion limits and isolate power before handling the vehicle. Keep detections advisory until a pilot has reviewed the failures.",
+    ],
+    related: [
+      ["/collections/ai-drones-rovers", "Drones and rovers"],
+      ["/collections/edge-ai-vision", "Edge AI vision"],
+      ["/collections/ai-lab-instruments", "Lab instruments"],
+      ["/physical-ai", "Physical AI"],
+      ["/platforms/raspberry-pi", "Raspberry Pi"],
+      ["/projects/raspberrypi--picamera2", "Picamera2"],
+      ["/authors/raspberrypi", "Raspberry Pi projects"],
+      ["/catalog?topic=ai-underwater-robots#atlas", "Project map"],
     ],
   },
   {
@@ -176,6 +200,7 @@ export const aiCategories = [
       "Move the second cursor to the next rising edge. Divide the high time by this full period and multiply by 100 to find the duty cycle.",
     ],
     related: [
+      ["/collections/ai-underwater-robots", "Underwater robots"],
       ["/pcb-tools", "PCB tools"],
       ["/collections/ai-hardware-design", "Hardware design"],
       ["/catalog?topic=ai-lab-instruments#atlas", "Project map"],
@@ -194,6 +219,7 @@ export const aiCategories = [
       "Place a box in front of the camera in Gazebo. Move it closer and compare the depth images. Detecting the box is only the first step toward avoiding it.",
     ],
     related: [
+      ["/collections/ai-underwater-robots", "Underwater robots"],
       ["/physical-ai", "Physical AI"],
       ["/collections/edge-ai-vision", "Edge AI vision"],
       ["/catalog?topic=ai-drones-rovers#atlas", "Project map"],

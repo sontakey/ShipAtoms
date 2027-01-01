@@ -10,6 +10,7 @@ import { Schema } from "@/components/Schema";
 import { pageInfo } from "@/lib";
 import { hubs } from "@/lib/filters";
 const covers: Record<string, string> = {
+  "ai-underwater-robots": "/card-media/marine-blueos.webp",
   "ai-precision-agriculture": "/card-media/crop-plantcv.webp",
   "ai-hardware": "/products/brilliant-labs-halo.webp",
   "ai-audio-dsp": "/card-media/audio-guitarpedalstm32.webp",
