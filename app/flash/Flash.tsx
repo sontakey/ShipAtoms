@@ -422,6 +422,14 @@ export default function Flash({
             placeholder="All vendors"
             options={vendors}
             {...props("vendor")}
+            onSelect={(vendor) => {
+              const selected = boards.find((b) => b.slug === state.board);
+              change(
+                !pixels && vendor && selected && selected.vendor !== vendor
+                  ? { vendor, board: "" }
+                  : { vendor },
+              );
+            }}
           />
         )}
         {!single && (

@@ -456,6 +456,19 @@ main .flash-hub .firmware-photo[data-reference="true"] img.resource-photo {
     flex: none;
   }
 }
+.flash-hub #featured-boards .phone-resources {
+  display: none;
+}
+@media (max-width: 740px) {
+  /* The shared Filters sheet already contains vendor and category. */
+  .flash-hub[data-directory] #installers > .filter-chips,
+  .flash-hub[data-directory] .illustrated > .section-nav {
+    display: none;
+  }
+  .flash-hub #featured-boards .phone-resources {
+    display: contents;
+  }
+}
 @media (max-width: 370px) {
   .flash-hub .page-hero .btn {
     padding-inline: 8px;

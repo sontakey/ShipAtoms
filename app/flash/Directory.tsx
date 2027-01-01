@@ -109,15 +109,8 @@ export function Directory({ board }: { board?: Board }) {
       title: board.name + " specs",
       art: "devices",
     });
-  const siblings = (
-    <SectionNav label="Firmware resources">
-      {board ? (
-        <a href={"/flash?vendor=" + board.vendor}>
-          All {vendors[board.vendor]}
-        </a>
-      ) : (
-        <a href="#featured-boards">Featured boards</a>
-      )}
+  const resources = (
+    <>
       {(!board || board.slug === "waveshare-amoled18") && (
         <a href="/flash/collections/app-pixels">App Pixels collection</a>
       )}
@@ -133,10 +126,22 @@ export function Directory({ board }: { board?: Board }) {
       {!board && <a href="#boards">All boards</a>}
       <a href={board ? "/flash#submit" : "#submit"}>Submit firmware</a>
       <a href="/build-packs">Build packs</a>
+    </>
+  );
+  const siblings = (
+    <SectionNav label="Firmware resources">
+      {board ? (
+        <a href={"/flash?vendor=" + board.vendor}>
+          All {vendors[board.vendor]}
+        </a>
+      ) : (
+        <a href="#featured-boards">Featured boards</a>
+      )}
+      {resources}
     </SectionNav>
   );
   return (
-    <div className="wrap flash-hub">
+    <div className="wrap flash-hub" data-directory={!board || undefined}>
       <Schema
         path={path}
         objects={[
@@ -243,7 +248,7 @@ export function Directory({ board }: { board?: Board }) {
         )}
         {!board && (
           <div id="featured-boards">
-            <SectionNav label="Featured boards">
+            <SectionNav label="Featured boards and resources">
               {[
                 "m5stack-cardputer",
                 "waveshare-amoled18",
@@ -263,6 +268,7 @@ export function Directory({ board }: { board?: Board }) {
                   </a>
                 );
               })}
+              <span className="phone-resources">{resources}</span>
             </SectionNav>
           </div>
         )}
