@@ -16,6 +16,7 @@ const references: Record<string, string[]> = {
   "raspberry-pi": [
     "fabplane--vaio-p-boards",
     "fabplane--ps1-memory-card-usb",
+    "seemoo-lab--openhaystack",
     "hybridgroup--go-haystack",
     "hardcoreerik--orcsdr",
     "koosoli--esphomedesigner",

@@ -643,7 +643,8 @@
     "gchen19--ankusdrive": "https://raw.githubusercontent.com/gchen19/AnkusDrive/main/logo/wordmark/ankusdrive-wordmark-1280.png",
     "hugofara--pylinkage": "https://raw.githubusercontent.com/HugoFara/pylinkage/main/docs/assets/synthesis_path_generation.gif",
     "usetrmnl--oxidepaper": "https://raw.githubusercontent.com/usetrmnl/oxidepaper/main/OxidePaper.svg",
-    "petus--esp32_fairy_curtain": "https://raw.githubusercontent.com/petus/ESP32_Fairy_Curtain/main/docs/preview.png"
+    "petus--esp32_fairy_curtain": "https://raw.githubusercontent.com/petus/ESP32_Fairy_Curtain/main/docs/preview.png",
+    "seemoo-lab--openhaystack": "https://raw.githubusercontent.com/seemoo-lab/openhaystack/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Resources/Icon/OpenHaystackIcon.png"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",

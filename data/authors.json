@@ -12000,5 +12000,22 @@
     "field": "PCB & Open Hardware",
     "summary": "fabPlane develops an AI PCB design agent for KiCad and publishes boards designed with it.",
     "description": "fabPlane develops an AI PCB design agent for KiCad and publishes boards designed with it."
+  },
+  "seemoo-lab": {
+    "login": "seemoo-lab",
+    "name": "Secure Mobile Networking Lab",
+    "type": "Organization",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7370084?v=4",
+    "bio": null,
+    "blog": "https://seemoo.de",
+    "location": "Darmstadt, Germany",
+    "company": null,
+    "twitter_username": null,
+    "followers": 1105,
+    "public_repos": 119,
+    "html_url": "https://github.com/seemoo-lab",
+    "field": "RF, Mesh & Comms",
+    "summary": "The Secure Mobile Networking Lab at TU Darmstadt studies wireless networks and privacy.",
+    "description": "SEEMOO researchers built OpenHaystack to study how nearby devices relay encrypted location reports for Bluetooth tags."
   }
 }

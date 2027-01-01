@@ -154,6 +154,34 @@
   "summary": "Ultra-mini 6-DOF desktop robotic arm with custom PCB, 3D-printed mechanics, and FOC stepper control."
  },
  {
+  "repo": "seemoo-lab/openhaystack",
+  "slug": "seemoo-lab--openhaystack",
+  "name": "OpenHaystack",
+  "url": "https://github.com/seemoo-lab/openhaystack",
+  "stars": 15437,
+  "license": "AGPL-3.0",
+  "pushed": "2026-08-17",
+  "category": "Wireless, Mesh, LoRa, RF & Security Tools",
+  "category_slug": "wireless-mesh-rf-security",
+  "chips": [
+   "ESP32",
+   "nRF51822",
+   "nRF52832",
+   "nRF52840"
+  ],
+  "hardware_type": "Dev Board / Firmware",
+  "capabilities": [
+   "cap-ble"
+  ],
+  "has_cad": false,
+  "has_pcb": false,
+  "has_kicad": false,
+  "groups": [
+   "ESP32"
+  ],
+  "summary": "Build a Bluetooth tag for your own tool case and learn how a passing Apple device supplies the location in an encrypted report."
+ },
+ {
   "repo": "BasedHardware/omi",
   "slug": "basedhardware--omi",
   "name": "omi",

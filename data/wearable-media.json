@@ -1183,5 +1183,17 @@
     "source": "https://shawnljn.github.io/papers/aquatag-imwut-2026.pdf#page=10",
     "credit": "Li et al. · Fig. 4c · CC BY 4.0",
     "missing": null
+  },
+  "https://github.com/seemoo-lab/openhaystack": {
+    "name": "OpenHaystack",
+    "logo": "/card-media/seemoo-lab--openhaystack.webp",
+    "logoType": "Project logo",
+    "logoSource": "https://raw.githubusercontent.com/seemoo-lab/openhaystack/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Resources/Icon/OpenHaystackIcon.png",
+    "image": "/projects/seemoo-lab--openhaystack.webp",
+    "imageType": "Mac app screenshot",
+    "source": "https://raw.githubusercontent.com/seemoo-lab/openhaystack/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Resources/OpenHaystack-Screenshot.png",
+    "credit": "SEEMOO, TU Darmstadt · AGPL-3.0",
+    "missing": null,
+    "backdrop": "linear-gradient(90deg, #202024, #202024)"
   }
 }

@@ -77,6 +77,20 @@ export function Connections({
     group.push(item);
     groups[kind].set(heading, group);
   };
+  const haystack = "/projects/seemoo-lab--openhaystack";
+  const tinyGo = "/projects/hybridgroup--go-haystack";
+  if (href === haystack)
+    add("reading", "Related firmware", {
+      href: tinyGo,
+      title: "go-haystack",
+      description: "Compare TinyGo beacon targets including ESP32-C3 and ESP32-S3.",
+    });
+  if (href === tinyGo || ["/products/seeed-studio-xiao-nrf52840-sense", "/products/adafruit-feather-nrf52840-express"].includes(href))
+    add("reading", "Bluetooth research", {
+      href: haystack,
+      title: "OpenHaystack",
+      description: "Study encrypted location reports and rotating keys. The bundled nRF52840 firmware targets the chip. Board compatibility needs separate verification.",
+    });
   if (["/projects/mediacutlet--pocket-tank", "/projects/openai--openai-live-esp32"].includes(href))
     add("device", "Same device · Waveshare AMOLED 1.8", {
       href: "/flash/collections/app-pixels",

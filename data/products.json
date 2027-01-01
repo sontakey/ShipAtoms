@@ -95,7 +95,8 @@
    "adafruit--adafruit-gfx-library",
    "ruvnet--ruview",
    "78--xiaozhi-esp32",
-   "scottbez1--smartknob"
+   "scottbez1--smartknob",
+   "seemoo-lab--openhaystack"
   ],
   "faqs": [
    {
@@ -2583,7 +2584,8 @@
   ],
   "relatedProjects": [
    "raspberrypi--picamera2",
-   "raspberrypi--rpicam-apps"
+   "raspberrypi--rpicam-apps",
+   "seemoo-lab--openhaystack"
   ],
   "faqs": [
    {

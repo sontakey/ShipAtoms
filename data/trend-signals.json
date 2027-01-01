@@ -1378,6 +1378,15 @@
       "recent": true
     },
     {
+      "repo": "seemoo-lab/openhaystack",
+      "url": "https://github.com/seemoo-lab/openhaystack",
+      "stars": 15437,
+      "pushed": "2026-08-17",
+      "score": 41,
+      "recent": false,
+      "checked": "2027-01-01"
+    },
+    {
       "repo": "pollen-robotics/microduck",
       "url": "https://github.com/pollen-robotics/microduck",
       "stars": 14724,

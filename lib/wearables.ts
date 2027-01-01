@@ -102,6 +102,22 @@ const strong = "Open · CERN-OHL-S-2.0",
   gpl = "Open · GPLv3";
 export const wearables = [
   entry(
+    "seemoo-lab/openhaystack",
+    "OpenHaystack",
+    "Item tag",
+    "ESP32, nRF51822, nRF52832, nRF52840",
+    "Bluetooth LE",
+    "Advanced",
+    "Built",
+    "Development board",
+    "Open · AGPL-3.0 (micro:bit firmware MIT)",
+    "No enclosure required",
+    "Study how a passing phone reports a Bluetooth tag on your own bag. Fixed identifiers can be followed, so keep the test private and never track people.",
+    "seemoo-lab--openhaystack",
+    undefined,
+    "Firmware",
+  ),
+  entry(
     "Hongk69hust/Hair-Clip-Display",
     "Hair Clip Display",
     "Head / ear",

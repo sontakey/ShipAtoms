@@ -1482,5 +1482,9 @@
   "fabplane--playbridge-ps1-wireless-adapter": {
     "kind": "README",
     "url": "https://github.com/fabPlane/playbridge-ps1-wireless-adapter/blob/5089178128781beb8695825247c6574ed7e1f1b0/firmware/playbridge_wifi_test/images/ps1-bench-hardware.jpeg"
+  },
+  "seemoo-lab--openhaystack": {
+    "kind": "README",
+    "url": "https://raw.githubusercontent.com/seemoo-lab/openhaystack/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Resources/OpenHaystack-Screenshot.png"
   }
 }

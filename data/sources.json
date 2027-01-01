@@ -26571,5 +26571,39 @@
       "note": "No license file was found when ShipAtoms checked this repository on December 31, 2026. Public visibility does not grant permission to reuse the design.",
       "references": {}
     }
+  },
+  "seemoo-lab--openhaystack": {
+    "features": {
+      "Connectivity": [
+        "Bluetooth"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "seemoo-lab",
+    "org": true,
+    "repo": "seemoo-lab/openhaystack",
+    "sha": "ea05dadb9e6e71075ef08afb5c2087302fbb7210",
+    "language": "Swift",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "ESP32",
+      "nRF51822",
+      "nRF52832",
+      "nRF52840",
+      "Raspberry Pi",
+      "BLE"
+    ],
+    "files": {
+      "License": "LICENSE"
+    },
+    "folders": [
+      "Firmware",
+      "OpenHaystack"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "AGPL-3.0"
   }
 }
