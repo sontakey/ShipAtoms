@@ -464,17 +464,6 @@ main .resource-photo {
   letter-spacing: 0.035em;
   text-transform: uppercase;
 }
-main .utilities .visual {
-  background: var(--tint);
-}
-main .dimension-plot {
-  fill: var(--text, #e6ffe8);
-}
-main .utilities .visual .scene[data-visible]::before {
-  background-size: auto 160%;
-  background-position: right 86%;
-  filter: contrast(1.07) saturate(1.2);
-}
 main .journal .journal-lead .scene-frame[data-visible]::before {
   background-position: right bottom;
   background-size: 145% auto;
