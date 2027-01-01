@@ -20480,5 +20480,108 @@
    "Design tools",
    "MCP"
   ]
+ },
+ {
+  "repo": "fabPlane/vaio-p-boards",
+  "slug": "fabplane--vaio-p-boards",
+  "name": "VAIO P replacement boards",
+  "url": "https://github.com/fabPlane/vaio-p-boards",
+  "stars": 5,
+  "license": "CERN-OHL-S-2.0",
+  "pushed": "2026-12-16",
+  "category": "Raspberry Pi",
+  "category_slug": "",
+  "chips": [
+   "Raspberry Pi CM5"
+  ],
+  "hardware_type": "Custom PCB",
+  "capabilities": [
+   "cap-battery-portable"
+  ],
+  "has_cad": true,
+  "has_pcb": true,
+  "has_kicad": true,
+  "groups": [
+   "Raspberry Pi",
+   "DIY"
+  ],
+  "summary": "Study a set of boards that puts a Raspberry Pi Compute Module 5 inside a 2009 Sony VAIO P while keeping its screen, keyboard and pointing stick."
+ },
+ {
+  "repo": "fabPlane/open-stream-pad",
+  "slug": "fabplane--open-stream-pad",
+  "name": "Open Stream Pad",
+  "url": "https://github.com/fabPlane/open-stream-pad",
+  "stars": 0,
+  "license": "MIT firmware; CC BY 4.0 hardware",
+  "pushed": "2026-12-22",
+  "category": "Seeed Studio",
+  "category_slug": "",
+  "chips": [
+   "nRF52840"
+  ],
+  "hardware_type": "Custom PCB + CAD",
+  "capabilities": [
+   "cap-display-tft-oled"
+  ],
+  "has_cad": true,
+  "has_pcb": true,
+  "has_kicad": true,
+  "groups": [
+   "Seeed Studio",
+   "DIY",
+   "Additive"
+  ],
+  "summary": "A USB-C shortcut pad built around the Seeed Studio XIAO nRF52840, with 15 keys, three mode buttons, a small OLED and a volume dial."
+ },
+ {
+  "repo": "fabPlane/ps1-memory-card-usb",
+  "slug": "fabplane--ps1-memory-card-usb",
+  "name": "PS1 Memory Card USB",
+  "url": "https://github.com/fabPlane/ps1-memory-card-usb",
+  "stars": 0,
+  "license": "GPL-3.0",
+  "pushed": "2026-09-03",
+  "category": "Retro Gaming, Emulators, Keyboards & Input Devices",
+  "category_slug": "retro-gaming-keyboards",
+  "chips": [
+   "RP2040"
+  ],
+  "hardware_type": "Custom PCB",
+  "capabilities": [],
+  "has_cad": false,
+  "has_pcb": true,
+  "has_kicad": true,
+  "groups": [
+   "Raspberry Pi",
+   "DIY"
+  ],
+  "summary": "An RP2040 replacement memory card for the original PlayStation stores saves on microSD and connects to a computer over USB-C."
+ },
+ {
+  "repo": "fabPlane/playbridge-ps1-wireless-adapter",
+  "slug": "fabplane--playbridge-ps1-wireless-adapter",
+  "name": "PlayBridge PS1 Wireless Adapter",
+  "url": "https://github.com/fabPlane/playbridge-ps1-wireless-adapter",
+  "stars": 0,
+  "license": "No license identified",
+  "pushed": "2026-11-03",
+  "category": "Retro Gaming, Emulators, Keyboards & Input Devices",
+  "category_slug": "retro-gaming-keyboards",
+  "chips": [
+   "ESP32"
+  ],
+  "hardware_type": "Custom PCB",
+  "capabilities": [
+   "cap-wifi"
+  ],
+  "has_cad": false,
+  "has_pcb": true,
+  "has_kicad": true,
+  "groups": [
+   "ESP32",
+   "DIY"
+  ],
+  "summary": "PlayBridge uses an ESP32 to receive controller commands over Wi-Fi and send them to an original PlayStation controller port."
  }
 ]

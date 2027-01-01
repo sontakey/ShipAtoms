@@ -149,6 +149,8 @@ For teams already working in code, start with the [code-first EDA guide](/guides
 
 Before choosing a layout tool, check where its exports fit in the [hardware prototype workflow](/guides/prompt-to-hardware-prototype). Run the same [pre-fab checks](/blog/automated-dfm-checks) on each candidate board.
 
+[fabPlane](/software/fabplane--fabdesk) is a free desktop option with Apache-2.0 source for its original code. Give it a description, a sketch or a copy of an existing KiCad project, review the proposed changes, and then inspect the routed board. Check its approval mode before editing, and review the separate licenses of its bundled components if you plan to redistribute it.
+
 ## costs | How much time and money should I budget?
 
 KiCad and the local source tools in [atopile](@ato) and [tscircuit](@tsrepo) offer a $0 software starting point. Compare [free PCB editors](/compare/free-pcb-design-software) before paying for hosted generation. For a subscription, check private project access, included runs and export rights. A trial that ends before your boards arrive may leave you paying for a month just to revise a connector.

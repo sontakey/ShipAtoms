@@ -14,6 +14,8 @@ const references: Record<string, string[]> = {
     "bdring--fluidnc",
   ],
   "raspberry-pi": [
+    "fabplane--vaio-p-boards",
+    "fabplane--ps1-memory-card-usb",
     "hybridgroup--go-haystack",
     "hardcoreerik--orcsdr",
     "koosoli--esphomedesigner",
@@ -37,6 +39,7 @@ const references: Record<string, string[]> = {
     "waveshareteam--wm8960-audio-hat",
   ],
   "seeed-studio": [
+    "fabplane--open-stream-pad",
     "keven-crick--esp32-space-observatory",
     "basedhardware--omi",
     "basedhardware--openglass",

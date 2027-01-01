@@ -7163,31 +7163,37 @@
  {
   "slug": "fabplane--fabdesk",
   "repo": "fabPlane/fabdesk",
-  "category": "Design and simulation",
+  "category": "AI PCB design agent",
   "url": "https://github.com/fabPlane/fabdesk",
   "projectSlug": null,
   "stars": 3,
   "forks": 1,
   "license": "Apache-2.0",
   "language": "TypeScript",
-  "pushedAt": "2026-12-27T13:13:06Z",
-  "description": "fabPlane (fabdesk) is a desktop PCB app with a local KiCad MCP server.",
+  "pushedAt": "2027-01-01T02:53:03Z",
+  "description": "fabPlane is an AI PCB design agent. Describe or sketch a circuit board and review the agent’s changes in KiCad, then route traces, run design checks and design an enclosure in FreeCAD.",
   "topics": [
+   "AI PCB design",
    "KiCad",
    "PCB",
-   "MCP"
+   "MCP",
+   "CLI",
+   "EDA",
+   "FreeCAD"
   ],
-  "homepage": "",
+  "homepage": "https://fabplane.com/",
   "archived": false,
-  "verifiedDate": "2026-12-27",
-  "usage": "Open a copy of the board and compare changed nets before saving.",
+  "verifiedDate": "2026-12-31",
+  "usage": "Install fabPlane 0.4.87 on an Apple Silicon Mac, Windows x64 or Linux x64. Open a copy of a KiCad project (.kicad_pro), or describe a small board such as a USB-C powered LED. Ask the agent for a list of parts and connections first. Review each proposed change, then run the autorouter and KiCad’s electrical and design rule checks.",
   "compatibleHardware": [],
   "guideSections": [
    "Install fabPlane",
    "Start a PCB design",
-   "Inspect a KiCad board with an agent"
+   "Inspect a KiCad board with an agent",
+   "Auth",
+   "License"
   ],
-  "compatibilityNote": "The desktop app runs on macOS, Linux and Windows. You can inspect a saved KiCad board offline without connecting hardware."
+  "compatibilityNote": "Works directly with KiCad project files. The bundled engine is fabPlane’s own KiCad development build, so keep a backup before opening files that you also use in an older KiCad release. Claude Code or Codex access and any model usage depend on your account with that provider."
  },
  {
   "slug": "nelsenew--rost2",

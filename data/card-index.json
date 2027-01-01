@@ -618,7 +618,11 @@
     "peperotnik--microlab-3d",
     "amitabhsh--makoslicer",
     "seb14-mod--pixel-fr",
-    "toolordie--fab"
+    "toolordie--fab",
+    "fabplane--vaio-p-boards",
+    "fabplane--open-stream-pad",
+    "fabplane--ps1-memory-card-usb",
+    "fabplane--playbridge-ps1-wireless-adapter"
   ],
   "logos": [
     "waveshareteam",
@@ -699,7 +703,8 @@
     "bitandpin",
     "makerclasscz",
     "botrunner64",
-    "boltbird-ai"
+    "boltbird-ai",
+    "fabplane"
   ],
   "previews": [
     "1technophile--openmqttgateway",

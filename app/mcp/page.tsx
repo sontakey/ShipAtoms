@@ -21,6 +21,11 @@ function Page() {
         Compare PCB viewers, converters and MCP servers
       </ActionLink>
       <ActionLink href="/collections/ai-lab-instruments">Explore lab instruments and scope control</ActionLink>
+      <p>
+        For an MCP server that drafts and checks KiCad boards, read about{" "}
+        <a href="/software/fabplane--fabdesk#fabplane-tools">fabPlane’s two MCP servers</a>.
+        One works on the circuit itself; the other manages parts lists and inventory.
+      </p>
       <Agents
         products={products.map(({ slug, name, brand }) => ({
           slug,

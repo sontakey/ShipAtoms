@@ -3898,31 +3898,38 @@
     "slug": "fabplane--fabdesk",
     "href": "/software/fabplane--fabdesk",
     "existing": true,
-    "category": "Libraries and automation",
-    "officialUrl": "https://github.com/fabPlane/fabdesk",
+    "category": "AI PCB design agent",
+    "officialUrl": "https://fabplane.com/",
     "repoUrl": "https://github.com/fabPlane/fabdesk",
-    "license": "Apache-2.0 (original code)",
+    "license": "Apache-2.0 (original desktop code); separate CLI under MIT",
     "source": "Open source",
     "delivery": [
       "Desktop",
+      "CLI",
       "MCP"
     ],
-    "pricing": "Free source code",
+    "pricing": "Free desktop app",
     "filePrivacy": "Local + AI client",
     "formats": [
-      "KiCad"
+      "KiCad",
+      "FreeCAD",
+      "Gerber"
     ],
-    "maintenance": "Last repository push 2026-12-27 UTC",
-    "summary": "fabPlane is a desktop PCB app with a local MCP server that reads saved KiCad boards and schematics and lists their components.",
-    "limitations": "Use review mode and check the connected assistant's data policy before sharing results.",
+    "maintenance": "v0.4.87 released 2027-01-01 UTC",
+    "summary": "fabPlane is an AI PCB design agent that drafts, reviews, routes and checks boards in a bundled KiCad, with FreeCAD for enclosures.",
+    "limitations": "Check which approval mode the session uses. Supervised mode pauses writes, while full mode does not ask before each write.",
     "verificationSources": [
-      "https://github.com/fabPlane/fabdesk"
+      "https://fabplane.com/",
+      "https://github.com/fabPlane/fabdesk",
+      "https://fabplane.com/docs/cli/",
+      "https://github.com/fabPlane/fabplane-cli",
+      "https://github.com/fabPlane/fabdesk/releases/tag/v0.4.87"
     ],
-    "start": "Use the documented review mode on the offline example project and request its parts inventory.",
-    "privacyNote": "The server or editor works on a local project. A connected assistant can send excerpts or results to its model provider. Review permissions and disable writes for inspection.",
+    "start": "Open a copy of a KiCad project or create a small board, and ask the agent to explain the schematic before making one reviewed change.",
+    "privacyNote": "Design files stay in a local project. A connected AI agent can send project details to its model provider. The optional fabplane.com account stores team parts lists and inventory.",
     "activityFlag": "",
-    "input": "Saved KiCad board and schematic",
-    "output": "Parts inventory and design inspection responses"
+    "input": "Text description, sketch or existing KiCad project",
+    "output": "KiCad schematic and routed board, design checks, fabrication files and parts lists"
   },
   {
     "name": "Gerbolyze",

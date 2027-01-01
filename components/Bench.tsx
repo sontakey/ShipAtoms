@@ -1,6 +1,7 @@
 import { MerchantLink } from "@/components/MerchantLink";
 import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { ScultaGuide } from "@/components/ScultaGuide";
+import { FabPlaneGuide } from "@/components/FabPlaneGuide";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { Photo } from "./Photo";
 import { ActionLink } from "./ShellKit";
@@ -470,11 +471,11 @@ export function RepoPage({ s }: { s: Repo }) {
           },
         ]}
       />
-      <Breadcrumb parent={["/software", "Software"]}>{name}</Breadcrumb>
+      <Breadcrumb parent={["/software", "Software"]}>{s.slug === "fabplane--fabdesk" ? "fabPlane" : name}</Breadcrumb>
       <DetailIntro
         title={
           <>
-            {name}
+            {s.slug === "fabplane--fabdesk" ? "fabPlane" : name}
             <span className="sr-only"> · Software by {owner}</span>
           </>
         }
@@ -500,14 +501,18 @@ export function RepoPage({ s }: { s: Repo }) {
               priority
               src={image}
               alt={
-                s.slug === "cpq--stm32"
+                s.slug === "fabplane--fabdesk"
+                  ? "fabPlane desktop project overview showing a routed circuit board and saved-board checks"
+                  : s.slug === "cpq--stm32"
                   ? "Live STM32 browser IDE with the Nucleo-C5A3ZG blink example open"
                   : s.slug === "wrong-nebula--sculta"
                     ? "Sculta four-view studio showing a flange with five holes from the front, right, top and an angle, beside its semantic edge selectors and check report"
                     : s.repo + " reference"
               }
               caption={
-                s.slug === "cpq--stm32"
+                s.slug === "fabplane--fabdesk"
+                  ? "Desktop project overview from the fabPlane repository (Apache-2.0)."
+                  : s.slug === "cpq--stm32"
                   ? "Screenshot of the live IDE at cpq.github.io/stm32, with a generated Nucleo-C5A3ZG project open."
                   : s.slug === "wrong-nebula--sculta"
                     ? "Image from the Sculta README: the flange example rendered from four directions, with the named edges an agent can select and the watertight check report."
@@ -538,6 +543,14 @@ export function RepoPage({ s }: { s: Repo }) {
               ]
             : []),
           ["usage", "Get started"],
+          ...(s.slug === "fabplane--fabdesk"
+            ? [
+                ["fabplane-workflow", "Design workflow"],
+                ["fabplane-tools", "Desktop, CLI and MCP"],
+                ["fabplane-builds", "Hardware builds"],
+                ["fabplane-licenses", "Licenses and limits"],
+              ]
+            : []),
           ["snapshot", "Repository"],
           ...(boards.length ? [["compatible", "Hardware"]] : []),
           ...(related.length ? [["related-software", "Related software"]] : []),
@@ -558,6 +571,7 @@ export function RepoPage({ s }: { s: Repo }) {
               <small>Checked {s.verifiedDate}</small>
               <Specs
                 rows={Object.entries({
+                  ...(s.slug === "fabplane--fabdesk" ? { Delivery: "Desktop, CLI, MCP" } : {}),
                   Stars: s.stars,
                   Forks: s.forks ?? "Unverified",
                   Language: s.language,
@@ -600,6 +614,7 @@ export function RepoPage({ s }: { s: Repo }) {
             )}
           </Panel>
         </DetailLayout>
+        {s.slug === "fabplane--fabdesk" && <FabPlaneGuide />}
         <CardGrid
           compact
           items={[

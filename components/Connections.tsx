@@ -1,4 +1,5 @@
 import { tinymlLinks } from "@/lib/tinyml-links";
+import { fabPlaneHardware } from "@/components/FabPlaneGuide";
 import { CardPreview } from "./ReadingKit";
 import { SectionNav } from "./PageKit";
 import { CardGrid, SectionHeading, type Destination } from "@/components/LibraryKit";
@@ -88,6 +89,24 @@ export function Connections({
       title: "Ohm’s law calculator",
       description: "Check voltage drop and resistor dissipation.",
     });
+  const fabSlug = href.replace("/projects/", "");
+  if (href.startsWith("/projects/") && Object.hasOwn(fabPlaneHardware, fabSlug)) {
+    add("hardware", "Related hardware", fabPlaneHardware[fabSlug]);
+    add("reading", "Related reading", {
+      href: "/software/fabplane--fabdesk",
+      title: "fabPlane AI PCB design agent",
+      description: "See how the desktop app, design server and parts CLI fit together.",
+    });
+  }
+  for (const [slug, device] of Object.entries(fabPlaneHardware)) {
+    if (href === device.href && href.startsWith("/products/")) {
+      add("reading", "Related reading", {
+        href: "/projects/" + slug,
+        title: slug === "fabplane--open-stream-pad" ? "Open Stream Pad" : "PS1 Memory Card USB",
+        description: device.description,
+      });
+    }
+  }
   for (const item of hardware) add("hardware", "Related hardware", item);
   for (const item of references) {
     if (item.href.startsWith("/research/"))

@@ -21,6 +21,8 @@ There are multiple independent implementations. Compare the [Seeed Studio catalo
 | [Seeed Studio](@seeed) | Component lists, net tracing and command-line checks | Confirm the KiCad command line is available in the server environment |
 | [mixelpixx](@mix) | Schematic edits, component placement and routing | Check its Node.js and Python requirements before configuring a client |
 
+[fabPlane](/software/fabplane--fabdesk) ships two servers. Its desktop release includes fabplane-mcp for designing and checking boards; start it with --mode review for read-only inspection. The separate @fabplane/cli package runs fabplane mcp for parts lists, carts and inventory, and fabplane mcp --desktop adds a bridge to the desktop app.
+
 The mixelpixx quick start specifies KiCad 9.0 or later, Node.js 18 or later and Python 3.11 or later. Its README also discusses a separate native plugin. Decide which implementation you are evaluating before following the installation steps.
 
 ## setup | How do I connect Claude to KiCad without granting broad access?

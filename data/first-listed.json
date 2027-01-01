@@ -515,5 +515,9 @@
   "/software/wrong-nebula--sculta": "2026-12-29",
   "/software/zephyrproject-rtos--zephyr": "2026-12-26",
   "/software/zziying--stackchan-openapi": "2026-12-27",
-  "/projects/openearable--open-earable-2": "2026-12-30"
+  "/projects/openearable--open-earable-2": "2026-12-30",
+  "/projects/fabplane--vaio-p-boards": "2026-12-31",
+  "/projects/fabplane--open-stream-pad": "2026-12-31",
+  "/projects/fabplane--ps1-memory-card-usb": "2026-12-31",
+  "/projects/fabplane--playbridge-ps1-wireless-adapter": "2026-12-31"
 }

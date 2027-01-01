@@ -43,6 +43,7 @@ function Page() {
       <nav className="pcb-start" aria-label="Start by task">
         <CardGrid
           items={[
+            ["AI PCB design agent", "Design with an AI agent", "devices"],
             ["Boards and schematics", "Open a design", "devices"],
             ["Design conversion", "Convert files", "featured-software"],
             ["Fabrication viewers", "Inspect layers", "manufacturing"],

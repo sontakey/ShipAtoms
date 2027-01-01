@@ -267,6 +267,12 @@
       "cluster": "GSC: /software/horizon-eda",
       "topKw": "horizon eda",
       "vol": 0
+    },
+    {
+      "href": "/software/fabplane--fabdesk",
+      "cluster": "fabPlane AI PCB design",
+      "topKw": "fabplane",
+      "vol": null
     }
   ],
   "/blog/cyberdeck": [
@@ -1205,12 +1211,6 @@
       "vol": 0
     },
     {
-      "href": "/software/fabplane--fabdesk",
-      "cluster": "GSC: /software/fabplane--fabdesk",
-      "topKw": "fabdesk",
-      "vol": 0
-    },
-    {
       "href": "/software/gerbv",
       "cluster": "GSC: /software/gerbv",
       "topKw": "gerbv",
@@ -1323,6 +1323,12 @@
       "cluster": "GSC: /software/viewmate",
       "topKw": "viewmate",
       "vol": 0
+    },
+    {
+      "href": "/projects/fabplane--playbridge-ps1-wireless-adapter",
+      "cluster": "PlayBridge PS1 Wireless Adapter",
+      "topKw": "PlayBridge PS1 Wireless Adapter",
+      "vol": null
     }
   ],
   "/blog/text-to-cad": [
@@ -1759,6 +1765,24 @@
       "cluster": "Hub: /trends/daily",
       "topKw": "",
       "vol": 0
+    },
+    {
+      "href": "/projects/fabplane--vaio-p-boards",
+      "cluster": "VAIO P replacement boards",
+      "topKw": "VAIO P replacement boards",
+      "vol": null
+    },
+    {
+      "href": "/projects/fabplane--open-stream-pad",
+      "cluster": "Open Stream Pad",
+      "topKw": "Open Stream Pad",
+      "vol": null
+    },
+    {
+      "href": "/projects/fabplane--ps1-memory-card-usb",
+      "cluster": "PS1 Memory Card USB",
+      "topKw": "PS1 Memory Card USB",
+      "vol": null
     }
   ],
   "/guides/prototype-to-manufacturing": [

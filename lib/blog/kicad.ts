@@ -33,6 +33,8 @@ Plot Gerbers for all used copper layers, both solder masks, required silkscreens
 
 Measure the outline and connector pitch. Toggle the drills over copper and look for centered holes. Check that mask openings expose pads, the board has one perimeter and bottom text reads correctly from below. Compare with the [Gerber guide](/glossary/gerbers).
 
+If you want an agent to help with an existing project, [fabPlane](/software/fabplane--fabdesk) opens KiCad projects with its bundled KiCad build. Keep an untouched copy first, because files saved by a newer development build may not open in an older KiCad release. The [VAIO P replacement boards](/projects/fabplane--vaio-p-boards) show this version difference in practice.
+
 ## assembly | Reconcile the BOM and placement file
 
 Export a bill of materials from Schematic Editor with references, quantities, values, footprints and manufacturer part numbers. In PCB Editor generate component placement files (CPL) with X, Y, side and rotation. Confirm units and origin in the assembly preview. Through-hole parts may require manual placement. Agree on the populated subset before comparing counts.

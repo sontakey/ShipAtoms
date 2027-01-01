@@ -26418,5 +26418,158 @@
     "limited": "",
     "video": null,
     "license": "MIT"
+  },
+  "fabplane--vaio-p-boards": {
+    "features": {
+      "Board design": [
+        "KiCad"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fabPlane",
+    "org": true,
+    "repo": "fabPlane/vaio-p-boards",
+    "sha": "2a88f4d3b495d93ff0ffd274cacbe5dce5d98731",
+    "language": null,
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "KiCad",
+      "Raspberry Pi CM5"
+    ],
+    "files": {
+      "KiCad project": "cm5-carrier/vaio_cm5_carrier.kicad_pro",
+      "KiCad board": "cm5-carrier/vaio_cm5_carrier.kicad_pcb",
+      "Schematic": "cm5-carrier/CM5.kicad_sch",
+      "STEP": "cm5-carrier/B2_JLC_MICROSD.3dshapes/TF-SMD_TF-123-ARP9H17-easyeda-source.step",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "battery-test-board",
+      "cm5-carrier",
+      "combined-io",
+      "combined-peripheral-a0",
+      "rh-port-board"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "CERN-OHL-S-2.0"
+  },
+  "fabplane--open-stream-pad": {
+    "features": {
+      "Board design": [
+        "KiCad"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fabPlane",
+    "org": true,
+    "repo": "fabPlane/open-stream-pad",
+    "sha": "83f7859a60dc209e0f327872cfe47fae3e98fa42",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "KiCad",
+      "nRF52840"
+    ],
+    "files": {
+      "KiCad project": "hardware/board.kicad_pro",
+      "KiCad board": "hardware/board.kicad_pcb",
+      "Schematic": "hardware/board.kicad_sch",
+      "License": "LICENSE.md",
+      "Setup guide": "docs/assembly.md"
+    },
+    "folders": [
+      "docs",
+      "enclosure",
+      "firmware",
+      "hardware",
+      "manufacturing",
+      "renders"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "NOASSERTION",
+    "licenseReview": {
+      "note": "Original scripts and firmware are MIT. Hardware changes, mechanical designs, renders and documentation are CC BY 4.0. Bundled CircuitPython keeps its own license.",
+      "references": {
+        "Project licenses": "LICENSE.md"
+      }
+    }
+  },
+  "fabplane--ps1-memory-card-usb": {
+    "features": {
+      "Board design": [
+        "KiCad"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fabPlane",
+    "org": true,
+    "repo": "fabPlane/ps1-memory-card-usb",
+    "sha": "5f4ee1731f452a945cee60ef862902148782b52a",
+    "language": "TypeScript",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "KiCad",
+      "RP2040"
+    ],
+    "files": {
+      "KiCad project": "board.kicad_pro",
+      "KiCad board": "board.kicad_pcb",
+      "Schematic": "board.kicad_sch",
+      "License": "LICENSE"
+    },
+    "folders": [
+      "exports",
+      "renders",
+      "reports"
+    ],
+    "limited": "",
+    "video": null,
+    "license": "GPL-3.0"
+  },
+  "fabplane--playbridge-ps1-wireless-adapter": {
+    "features": {
+      "Board design": [
+        "KiCad"
+      ]
+    },
+    "demo": null,
+    "boards": [],
+    "owner": "fabPlane",
+    "org": true,
+    "repo": "fabPlane/playbridge-ps1-wireless-adapter",
+    "sha": "5089178128781beb8695825247c6574ed7e1f1b0",
+    "language": "Python",
+    "archived": false,
+    "readme": "README.md",
+    "mentions": [
+      "KiCad",
+      "ESP32"
+    ],
+    "files": {
+      "KiCad project": "versions/v4.1-controller-serial-bridge/board.kicad_pro",
+      "KiCad board": "versions/v4.1-controller-serial-bridge/board.kicad_pcb",
+      "Schematic": "versions/v4.1-controller-serial-bridge/board.kicad_sch",
+      "STEP": "versions/v4.1-controller-serial-bridge/PlayBridge.3dshapes/HC-USB3.0-L168-ZP_C7501856.step"
+    },
+    "folders": [
+      "docs",
+      "firmware",
+      "versions"
+    ],
+    "limited": "",
+    "video": null,
+    "license": null,
+    "licenseReview": {
+      "note": "No license file was found when ShipAtoms checked this repository on December 31, 2026. Public visibility does not grant permission to reuse the design.",
+      "references": {}
+    }
   }
 }

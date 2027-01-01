@@ -463,7 +463,7 @@
     "madeintaly--coralchemy": "https://raw.githubusercontent.com/MadeinTaly/Coralchemy/60a853b651fc45aacee49428ed3d5b1554aba7de/docs/cover.png",
     "onehumanbeing--stackchan-agent": "https://raw.githubusercontent.com/onehumanbeing/stackchan-agent/bd38ea4be3109f250bd3e44178c7638d1b9764e0/docs/images/twin.png",
     "asirive--asirive-cortex": "https://raw.githubusercontent.com/Asirive/Asirive-Cortex/7442fb6c63a33656d6050dcb62f0d003eb0014b6/miscellaneous/IVP_Slides/Pictures/Asirive%20Cortex%20Standalone.png",
-    "fabplane--fabdesk": "https://raw.githubusercontent.com/fabPlane/fabdesk/5c01b8e411b82675f59eb14988887fa67fc7e255/docs/screenshots/placement-preview.png",
+    "fabplane--fabdesk": "https://raw.githubusercontent.com/fabPlane/fabdesk/96fd062fb1fb9e6d6d8a584c1c2323c2172d5eaf/docs/screenshots/automatic-model-previews/comparisons/overview-after.png",
     "le-tarantino--stackchan-m5-tara": "https://raw.githubusercontent.com/LE-tarantino/StackChan-M5-Tara/b9058dd5c1bf1b8c93a144234aa03a0eb0771ba0/docs/images/overview.png",
     "victorliu0725--pnc-diag-mcp": "https://raw.githubusercontent.com/VictorLiu0725/pnc-diag-mcp/c8c05b02b274e0c224efc05aa91618abb462c3ad/docs/media/pnc_diag_pro_demo_preview.gif",
     "gurates--sim1": "https://raw.githubusercontent.com/Gurates/Sim1/8c810b318af2408e61477cbe673476b34d600027/docs/images/rsim2.png",
@@ -618,7 +618,11 @@
     "peperotnik--microlab-3d": "https://raw.githubusercontent.com/peperotnik/MicroLab-3D/HEAD/docs/media/shot_bench_psu.jpg",
     "amitabhsh--makoslicer": "https://raw.githubusercontent.com/amitabhsh/makoslicer/HEAD/docs/images/ui-dark.png",
     "seb14-mod--pixel-fr": "https://raw.githubusercontent.com/Seb14-Mod/pixel-fr/HEAD/docs/images/en-meteo-2.png",
-    "toolordie--fab": "https://avatars.githubusercontent.com/u/373286470?v=4"
+    "toolordie--fab": "https://avatars.githubusercontent.com/u/373286470?v=4",
+    "fabplane--vaio-p-boards": "https://raw.githubusercontent.com/fabPlane/vaio-p-boards/2a88f4d3b495d93ff0ffd274cacbe5dce5d98731/cm5-carrier/renders/perspective.png",
+    "fabplane--open-stream-pad": "https://raw.githubusercontent.com/fabPlane/open-stream-pad/83f7859a60dc209e0f327872cfe47fae3e98fa42/renders/open-stream-pad.jpg",
+    "fabplane--ps1-memory-card-usb": "https://raw.githubusercontent.com/fabPlane/ps1-memory-card-usb/5f4ee1731f452a945cee60ef862902148782b52a/renders/top.png",
+    "fabplane--playbridge-ps1-wireless-adapter": "https://raw.githubusercontent.com/fabPlane/playbridge-ps1-wireless-adapter/5089178128781beb8695825247c6574ed7e1f1b0/firmware/playbridge_wifi_test/images/ps1-bench-hardware.jpeg"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",
@@ -868,7 +872,8 @@
     "bitandpin": "https://avatars.githubusercontent.com/u/174802435?v=4&s=256",
     "makerclasscz": "https://avatars.githubusercontent.com/u/140444979?v=4&s=256",
     "botrunner64": "https://avatars.githubusercontent.com/u/115090484?v=4&s=256",
-    "boltbird-ai": "https://avatars.githubusercontent.com/u/370810741?v=4&s=256"
+    "boltbird-ai": "https://avatars.githubusercontent.com/u/370810741?v=4&s=256",
+    "fabplane": "https://fabplane.com/brand/lightmode.webp"
   },
   "daily": {
     "cad": "https://media.githubusercontent.com/media/Pan-Chera/Multi-Agent-CAD/HEAD/assets/parts/overview.jpg",

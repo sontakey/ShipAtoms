@@ -4261,6 +4261,15 @@
       "recent": false
     },
     {
+      "repo": "fabPlane/open-stream-pad",
+      "url": "https://github.com/fabPlane/open-stream-pad",
+      "stars": 0,
+      "pushed": "2026-12-22",
+      "score": 18,
+      "recent": true,
+      "checked": "2026-12-31"
+    },
+    {
       "repo": "HeyPCB/simulators",
       "url": "https://github.com/HeyPCB/simulators",
       "stars": 0,
@@ -5220,6 +5229,15 @@
       "pushed": "2026-11-24",
       "score": 13,
       "recent": false
+    },
+    {
+      "repo": "fabPlane/vaio-p-boards",
+      "url": "https://github.com/fabPlane/vaio-p-boards",
+      "stars": 5,
+      "pushed": "2026-12-16",
+      "score": 13,
+      "recent": true,
+      "checked": "2026-12-31"
     },
     {
       "repo": "fabiolantermo-arch/StackChan",
@@ -6996,6 +7014,24 @@
       "pushed": "2026-10-25",
       "score": 3,
       "recent": false
+    },
+    {
+      "repo": "fabPlane/playbridge-ps1-wireless-adapter",
+      "url": "https://github.com/fabPlane/playbridge-ps1-wireless-adapter",
+      "stars": 0,
+      "pushed": "2026-11-03",
+      "score": 0,
+      "recent": false,
+      "checked": "2026-12-31"
+    },
+    {
+      "repo": "fabPlane/ps1-memory-card-usb",
+      "url": "https://github.com/fabPlane/ps1-memory-card-usb",
+      "stars": 0,
+      "pushed": "2026-09-03",
+      "score": 0,
+      "recent": false,
+      "checked": "2026-12-31"
     },
     {
       "repo": "kunsen-an/openjtalk-m5stack-onchip-tts",

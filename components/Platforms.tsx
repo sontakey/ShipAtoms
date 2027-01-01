@@ -1,4 +1,5 @@
 import { MerchantLink } from "@/components/MerchantLink";
+import { FabPlanePlatformNote } from "@/components/FabPlaneGuide";
 import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { ReadingLayout } from "./ReadingKit";
 import photos from "@/data/platform-photos.json";
@@ -234,6 +235,7 @@ function BoardGuide({ item }: { item: Platform }) {
         </ol>
         <SectionHeading>Software and tools</SectionHeading>
         <p>{guide.ecosystem}</p>
+        <FabPlanePlatformNote slug={item.slug} />
       </section>
     </>
   );

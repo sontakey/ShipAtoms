@@ -455,5 +455,239 @@
       "docs": "https://github.com/toolordie/fab/blob/1f12caec9cab6296f6914476255440bb890bf8fd/README.md",
       "skill": "https://github.com/toolordie/fab/blob/1f12caec9cab6296f6914476255440bb890bf8fd/SKILL.md"
     }
+  },
+  "fabplane--vaio-p-boards": {
+    "tagline": "Study a set of boards that puts a Raspberry Pi Compute Module 5 inside a 2009 Sony VAIO P while keeping its screen, keyboard and pointing stick.",
+    "overview": [
+      "The design splits the laptop into a Compute Module 5 carrier, a combined input and display board, and a right-hand port board. Standard cables connect the three, so each board can be studied separately."
+    ],
+    "features": [
+      {
+        "title": "Compute Module 5 carrier",
+        "detail": "Six copper layers carry the CM5, an M.2 NVMe drive, USB 3, microSD and HDMI over a flat cable."
+      },
+      {
+        "title": "Display and keyboard board",
+        "detail": "An eight-layer board drives the original LVDS display and reads the keyboard and pointing stick."
+      },
+      {
+        "title": "Separate battery experiment",
+        "detail": "A bench-only battery board was used to test the charger circuit before it moved onto the combined board."
+      }
+    ],
+    "howItWorks": [
+      "The carrier supplies power and storage to the Compute Module 5 and connects to the input board through a 40-pin link.",
+      "The input board translates display signals for the original panel and handles USB-C power and battery charging."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi Compute Module 5",
+        "Sony VAIO P (2009)"
+      ],
+      "prerequisites": [
+        "KiCad nightly build for the three main boards",
+        "Printed full-size outlines to check the fit"
+      ],
+      "notes": "KiCad 10 can open only the battery test board. Most symbol and footprint libraries are included in each project."
+    },
+    "setupAndUsage": [
+      "Start with the smaller battery test board if your KiCad version is 10.",
+      "Open cm5-carrier in a KiCad nightly build and follow the connections from the Compute Module to storage and the input board.",
+      "Compare the current carrier with earlier revisions described on fabPlane’s build page."
+    ],
+    "useCases": [
+      "Study how the circuit, board layout and device requirements fit together.",
+      "Compare a real board designed with fabPlane against your own PCB project."
+    ],
+    "alternatives": "The other fabPlane hardware projects show the same design workflow on different processors.",
+    "limitations": [
+      "The released carrier and combined input board had passed file checks but had not been manufactured or powered. Earlier carrier revisions did boot a Compute Module 5.",
+      "Some simplified models are missing, so a few components render without bodies.",
+      "The carrier and display circuit build on earlier CERN-OHL-S-2.0 projects; keep their attribution and share changes under the same license."
+    ],
+    "faqs": [
+      {
+        "q": "How many revisions did the carrier take?",
+        "a": "fabPlane reports 66 carrier revisions in five weeks. The repository holds selected released revisions rather than necessarily every revision."
+      }
+    ],
+    "links": {
+      "docs": "https://fabplane.com/team/vaio-p/"
+    }
+  },
+  "fabplane--open-stream-pad": {
+    "tagline": "A USB-C shortcut pad built around the Seeed Studio XIAO nRF52840, with 15 keys, three mode buttons, a small OLED and a volume dial.",
+    "overview": [
+      "Three modes give the 15 keys 45 shortcuts. The pad acts as a USB keyboard and media controller, and its display shows the last command sent."
+    ],
+    "features": [
+      {
+        "title": "Shortcut banks",
+        "detail": "Edit the shortcut map in a browser or in the firmware’s banks.json file."
+      },
+      {
+        "title": "Choice of assembly",
+        "detail": "The OLED can be soldered by a factory or attached by hand."
+      },
+      {
+        "title": "Printed enclosure",
+        "detail": "The repository includes the case, buttons, dial and test pieces."
+      }
+    ],
+    "howItWorks": [
+      "CircuitPython reads the button matrix and sends keyboard or media reports over USB.",
+      "RGB buttons select the active shortcut bank."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Seeed Studio XIAO nRF52840"
+      ],
+      "prerequisites": [
+        "USB-C data cable",
+        "3D printer for the enclosure"
+      ],
+      "notes": "The design specifies XIAO part 102010448. Compare its pinout before substituting another XIAO variant."
+    },
+    "setupAndUsage": [
+      "Run python verify.py from the full repository download to check the board, firmware and case files offline.",
+      "Read docs/assembly.md and print the enclosure test pieces before printing the whole case.",
+      "Change one shortcut in firmware/CIRCUITPY/banks.json and map that function key in the desktop app."
+    ],
+    "useCases": [
+      "Study how the circuit, board layout and device requirements fit together.",
+      "Compare a real board designed with fabPlane against your own PCB project."
+    ],
+    "alternatives": "The other fabPlane hardware projects show the same design workflow on different processors.",
+    "limitations": [
+      "The current Value 07 prototype has passed file checks and simulations but has not been built.",
+      "The OLED cannot show whether an app such as OBS actually changed state."
+    ],
+    "faqs": [
+      {
+        "q": "Does the shortcut pad work over Bluetooth?",
+        "a": "The documented firmware uses the XIAO as a wired USB-C keyboard and media controller."
+      }
+    ],
+    "links": {
+      "docs": "https://fabplane.com/team/open-stream-pad/"
+    }
+  },
+  "fabplane--ps1-memory-card-usb": {
+    "tagline": "An RP2040 replacement memory card for the original PlayStation stores saves on microSD and connects to a computer over USB-C.",
+    "overview": [
+      "The four-layer board fits the outline of a PlayStation memory card. It follows the pinout of the open-source PicoMemcard firmware."
+    ],
+    "features": [
+      {
+        "title": "Two ways to reach saved games",
+        "detail": "The console reads the card through its normal edge contacts, while a computer connects over USB-C."
+      },
+      {
+        "title": "Power isolation",
+        "detail": "Schottky diodes separate power coming from the console and from USB."
+      },
+      {
+        "title": "Complete design files",
+        "detail": "The repository includes the original TypeScript circuit, KiCad files, routing output and fabrication files."
+      }
+    ],
+    "howItWorks": [
+      "The RP2040 communicates with the console using the PlayStation memory-card protocol.",
+      "Save data lives on a microSD socket mounted on the bottom of the board."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Raspberry Pi RP2040",
+        "Original Sony PlayStation"
+      ],
+      "prerequisites": [
+        "KiCad",
+        "PicoMemcard firmware"
+      ],
+      "notes": "This is a custom board with an RP2040 chip on it, not a Raspberry Pi Pico carrier."
+    },
+    "setupAndUsage": [
+      "Open board.kicad_pro and compare the schematic with the pin table in the repository.",
+      "Read reports/final-drc.json and distinguish silkscreen warnings from electrical errors.",
+      "Keep a copy of the routed board before rebuilding it from circuit.tsx."
+    ],
+    "useCases": [
+      "Study how the circuit, board layout and device requirements fit together.",
+      "Compare a real board designed with fabPlane against your own PCB project."
+    ],
+    "alternatives": "The other fabPlane hardware projects show the same design workflow on different processors.",
+    "limitations": [
+      "The board has not been manufactured or tested on a console.",
+      "Rebuilding from circuit.json produces an unrouted board and can overwrite the saved routing.",
+      "The maintainers report that their converter writes incorrect metadata for some custom symbols, so they rely on the original circuit, netlist and PCB checks.",
+      "Assembly is required on both sides of the board."
+    ],
+    "faqs": [
+      {
+        "q": "Can I treat the exported files as a finished product?",
+        "a": "No. The exported fabrication files are a starting point. Check parts, edge-contact finish and console fit before manufacturing."
+      }
+    ],
+    "links": {
+      "docs": "https://fabplane.com/team/ps1-super-control/"
+    }
+  },
+  "fabplane--playbridge-ps1-wireless-adapter": {
+    "tagline": "PlayBridge uses an ESP32 to receive controller commands over Wi-Fi and send them to an original PlayStation controller port.",
+    "overview": [
+      "Each hardware version has its own KiCad project. Comparing versions shows how the design moved from a board plugged directly into the controller port to a modular adapter with wiring harnesses."
+    ],
+    "features": [
+      {
+        "title": "Controller input over Wi-Fi",
+        "detail": "A computer sends controller state to the ESP32, which responds to the console’s controller polls."
+      },
+      {
+        "title": "Serial connection",
+        "detail": "Later versions also connect to the console’s serial port through the ESP32’s second serial interface."
+      },
+      {
+        "title": "Power selection",
+        "detail": "Version 4 can take power from USB-C or the console through a power multiplexer."
+      }
+    ],
+    "howItWorks": [
+      "The ESP32 receives commands from a host computer over Wi-Fi.",
+      "Open-drain driver circuits send the controller signals to the PlayStation."
+    ],
+    "hardwareAndRequirements": {
+      "supportedHardware": [
+        "Espressif ESP32",
+        "Original Sony PlayStation"
+      ],
+      "prerequisites": [
+        "KiCad",
+        "Current-limited power supply for bench testing"
+      ],
+      "notes": "Open an individual version directory as the project root. The repository root only lists the versions."
+    },
+    "setupAndUsage": [
+      "Read the version table in the repository README.",
+      "Open the v4.1 directory and compare its board with an earlier version to see which changes were made for manufacturing.",
+      "Trace how the circuit selects between USB and console power."
+    ],
+    "useCases": [
+      "Study how the circuit, board layout and device requirements fit together.",
+      "Compare a real board designed with fabPlane against your own PCB project."
+    ],
+    "alternatives": "The other fabPlane hardware projects show the same design workflow on different processors.",
+    "limitations": [
+      "No license file was found in this repository. The files are public to read, but reuse and redistribution rights are not stated.",
+      "The v4.1 board is waiting for physical tests of its power switching, programming and console connections. fabPlane reports that earlier controller experiments worked on a real console."
+    ],
+    "faqs": [
+      {
+        "q": "Can I redistribute a modified PlayBridge board?",
+        "a": "The repository does not include a license. Ask the authors for permission before copying or redistributing the design."
+      }
+    ],
+    "links": {
+      "docs": "https://fabplane.com/team/ps1-super-control/"
+    }
   }
 }

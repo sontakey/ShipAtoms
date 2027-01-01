@@ -69,11 +69,11 @@ const rows = [
   [
     "fabPlane",
     "KiCad agent",
-    "Apache-2.0",
-    "Local KiCad MCP",
-    "Run ERC and DRC in KiCad",
-    "Desktop board edits",
-    "Check which files the server can write.",
+    "Apache-2.0 desktop core",
+    "Edits native KiCad projects",
+    "Bundled routing, KiCad ERC and DRC",
+    "Drafting new boards and editing existing KiCad projects",
+    "Check supervised versus full mode; bridge repositories lack declared licenses.",
   ],
   [
     "Tokito MCP",

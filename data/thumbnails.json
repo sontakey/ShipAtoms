@@ -298,5 +298,35 @@
     "width": 1600,
     "height": 849,
     "small": 400
+  },
+  "/card-media/fabplane--fabdesk.webp": {
+    "hash": "f7e1045dd78d",
+    "width": 1200,
+    "height": 750,
+    "small": 400
+  },
+  "/card-media/fabplane--vaio-p-boards.webp": {
+    "hash": "7009b7ef348a",
+    "width": 1000,
+    "height": 626,
+    "small": 400
+  },
+  "/card-media/fabplane--open-stream-pad.webp": {
+    "hash": "2bd9d12992f0",
+    "width": 1000,
+    "height": 750,
+    "small": 400
+  },
+  "/card-media/fabplane--ps1-memory-card-usb.webp": {
+    "hash": "a81262821658",
+    "width": 748,
+    "height": 1176,
+    "small": 400
+  },
+  "/card-media/fabplane--playbridge-ps1-wireless-adapter.webp": {
+    "hash": "5004b3605c9f",
+    "width": 1000,
+    "height": 747,
+    "small": 400
   }
 }

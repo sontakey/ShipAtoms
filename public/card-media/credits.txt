@@ -997,9 +997,9 @@ Repository license: GPL-3.0 [6f78214530d6]
 https://github.com/Asirive/Asirive-Cortex/blob/7442fb6c63a33656d6050dcb62f0d003eb0014b6/LICENSE
 
 fabplane--fabdesk.webp | fabPlane/fabdesk | Repository image
-https://raw.githubusercontent.com/fabPlane/fabdesk/5c01b8e411b82675f59eb14988887fa67fc7e255/docs/screenshots/placement-preview.png
+https://raw.githubusercontent.com/fabPlane/fabdesk/96fd062fb1fb9e6d6d8a584c1c2323c2172d5eaf/docs/screenshots/automatic-model-previews/comparisons/overview-after.png
 Repository license: Apache-2.0 [283ea6cc2997]
-https://github.com/fabPlane/fabdesk/blob/5c01b8e411b82675f59eb14988887fa67fc7e255/LICENSE
+https://github.com/fabPlane/fabdesk/blob/96fd062fb1fb9e6d6d8a584c1c2323c2172d5eaf/LICENSE
 
 le-tarantino--stackchan-m5-tara.webp | LE-tarantino/StackChan-M5-Tara | Repository image
 https://raw.githubusercontent.com/LE-tarantino/StackChan-M5-Tara/b9058dd5c1bf1b8c93a144234aa03a0eb0771ba0/docs/images/overview.png
@@ -17911,3 +17911,35 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
 ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+fabplane--vaio-p-boards.webp | fabPlane/vaio-p-boards | Repository image
+https://raw.githubusercontent.com/fabPlane/vaio-p-boards/2a88f4d3b495d93ff0ffd274cacbe5dce5d98731/cm5-carrier/renders/perspective.png
+Repository license: CERN-OHL-S-2.0
+https://github.com/fabPlane/vaio-p-boards/blob/2a88f4d3b495d93ff0ffd274cacbe5dce5d98731/LICENSE
+
+fabplane--open-stream-pad.webp | fabPlane/open-stream-pad | Repository image
+https://raw.githubusercontent.com/fabPlane/open-stream-pad/83f7859a60dc209e0f327872cfe47fae3e98fa42/renders/open-stream-pad.jpg
+Repository license: MIT firmware; CC BY 4.0 hardware
+https://github.com/fabPlane/open-stream-pad/blob/83f7859a60dc209e0f327872cfe47fae3e98fa42/LICENSE.md
+
+fabplane--ps1-memory-card-usb.webp | fabPlane/ps1-memory-card-usb | Repository image
+https://raw.githubusercontent.com/fabPlane/ps1-memory-card-usb/5f4ee1731f452a945cee60ef862902148782b52a/renders/top.png
+Repository license: GPL-3.0
+https://github.com/fabPlane/ps1-memory-card-usb/blob/5f4ee1731f452a945cee60ef862902148782b52a/LICENSE
+
+fabplane--playbridge-ps1-wireless-adapter.webp | fabPlane/playbridge-ps1-wireless-adapter | Repository image
+https://raw.githubusercontent.com/fabPlane/playbridge-ps1-wireless-adapter/5089178128781beb8695825247c6574ed7e1f1b0/firmware/playbridge_wifi_test/images/ps1-bench-hardware.jpeg
+Repository license: No license identified
+
+fabplane.webp | fabPlane/fabdesk | Official logo
+https://fabplane.com/brand/lightmode.webp
+Official fabPlane logo; trademark of fabPlane
+
+../brand/fabplane-logo.webp | fabPlane | Official logo
+https://fabplane.com/brand/lightmode.webp
+Official fabPlane logo; trademark of fabPlane
+
+../brand/fabplane-review.webp | fabPlane/fabdesk | Repository image
+https://raw.githubusercontent.com/fabPlane/fabdesk/96fd062fb1fb9e6d6d8a584c1c2323c2172d5eaf/docs/screenshots/automatic-model-previews/comparisons/review-after.png
+Repository license: Apache-2.0
+https://github.com/fabPlane/fabdesk/blob/96fd062fb1fb9e6d6d8a584c1c2323c2172d5eaf/LICENSE

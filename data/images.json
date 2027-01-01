@@ -1466,5 +1466,21 @@
   "openearable--open-earable-2": {
     "kind": "README",
     "url": "https://github.com/OpenEarable/open-earable-2#readme"
+  },
+  "fabplane--vaio-p-boards": {
+    "kind": "README",
+    "url": "https://github.com/fabPlane/vaio-p-boards/blob/2a88f4d3b495d93ff0ffd274cacbe5dce5d98731/cm5-carrier/renders/perspective.png"
+  },
+  "fabplane--open-stream-pad": {
+    "kind": "README",
+    "url": "https://github.com/fabPlane/open-stream-pad/blob/83f7859a60dc209e0f327872cfe47fae3e98fa42/renders/open-stream-pad.jpg"
+  },
+  "fabplane--ps1-memory-card-usb": {
+    "kind": "README",
+    "url": "https://github.com/fabPlane/ps1-memory-card-usb/blob/5f4ee1731f452a945cee60ef862902148782b52a/renders/top.png"
+  },
+  "fabplane--playbridge-ps1-wireless-adapter": {
+    "kind": "README",
+    "url": "https://github.com/fabPlane/playbridge-ps1-wireless-adapter/blob/5089178128781beb8695825247c6574ed7e1f1b0/firmware/playbridge_wifi_test/images/ps1-bench-hardware.jpeg"
   }
 }

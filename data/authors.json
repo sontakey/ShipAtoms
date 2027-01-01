@@ -11983,5 +11983,22 @@
     "field": "Fab APIs & MCPs",
     "summary": "Tool or Die maintains /fab, an MIT directory and agent skill of instant-quote manufacturing shops and the official MCP servers some of them run.",
     "description": "Tool or Die maintains /fab, an MIT directory and agent skill of instant-quote manufacturing shops and the official MCP servers some of them run."
+  },
+  "fabplane": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/324065861?v=4",
+    "followers": 5,
+    "html_url": "https://github.com/fabPlane",
+    "login": "fabPlane",
+    "name": "fabPlane",
+    "public_repos": 25,
+    "type": "Organization",
+    "bio": null,
+    "blog": "https://fabplane.com",
+    "location": null,
+    "company": null,
+    "twitter_username": null,
+    "field": "PCB & Open Hardware",
+    "summary": "fabPlane develops an AI PCB design agent for KiCad and publishes boards designed with it.",
+    "description": "fabPlane develops an AI PCB design agent for KiCad and publishes boards designed with it."
   }
 }

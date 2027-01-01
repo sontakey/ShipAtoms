@@ -80,7 +80,11 @@ export default function Page() {
           <p>
             <strong>KiCad agents</strong> use the Model Context Protocol (MCP)
             to call tools in a local workflow. Start with read-only pin lookup.
-            Allow one edit on a copy and inspect the change in KiCad.
+            Allow one edit on a copy and inspect the change in KiCad.{" "}
+            <a href="/software/fabplane--fabdesk">fabPlane</a> bundles KiCad with
+            its agent, so it can draft a board from a description or sketch and
+            continue through routing and checks. Its separate npm CLI handles
+            parts lists and inventory.
           </p>
         </Panel>
         <Panel id="matrix" title="Nine tools by design stage">
