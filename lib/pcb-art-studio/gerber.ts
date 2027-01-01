@@ -8,7 +8,12 @@ import {
   INK,
   pitch,
 } from "./design";
-export function settings({ w, h, thickness, d }: Board) {
+export function settings({
+  w,
+  h,
+  thickness,
+  d,
+}: Pick<Board, "w" | "h" | "thickness" | "d">) {
   return (
     templates[d.template] +
     " / " +
@@ -26,7 +31,7 @@ export function settings({ w, h, thickness, d }: Board) {
     " silk / 5 copies (3 at OSH Park)"
   );
 }
-export function archive(b: Board) {
+export function archive(b: Omit<Board, "edge">) {
   if (b.errors.length) throw Error(b.errors.join(" "));
   const { cells, W, H, h, holes, outline } = b;
   const files: Record<string, Uint8Array> = {};
@@ -36,17 +41,17 @@ export function archive(b: Board) {
   const coord = (x: number, y: number) =>
     "X" + Math.round(x * 1e6) + "Y" + Math.round((h - y) * 1e6);
   const head = "%FSLAX46Y46*%\n%MOMM*%\n%LPD*%\n";
-  function layer(name: string, accept: number[], pad = 0) {
+  function layer(name: string, accept: number[], pad = 0, layerCells = cells) {
     const runs = new Map<number, string[]>();
     if (accept.length)
       for (let j = 0; j < H; j++)
         for (let i = 0; i < W;) {
-          if (!accept.includes(cells[j * W + i])) {
+          if (!accept.includes(layerCells[j * W + i])) {
             i++;
             continue;
           }
           const start = i++;
-          while (i < W && accept.includes(cells[j * W + i])) i++;
+          while (i < W && accept.includes(layerCells[j * W + i])) i++;
           const len = i - start;
           if (!runs.has(len)) runs.set(len, []);
           runs
@@ -76,7 +81,7 @@ export function archive(b: Board) {
   layer("F_Mask.gts", [METAL, GLASS], 2);
   layer("B_Mask.gbs", [GLASS], 2);
   layer("F_Silkscreen.gto", [INK]);
-  layer("B_Silkscreen.gbo", []);
+  layer("B_Silkscreen.gbo", b.backInk ? [1] : [], 0, b.backInk);
   save(
     "Edge_Cuts.gm1",
     head +
@@ -94,7 +99,12 @@ export function archive(b: Board) {
     [
       "M48",
       "METRIC,TZ",
-      ...tools.map((r, i) => "T0" + (i + 1) + "C" + (2 * r).toFixed(3)),
+      ...tools.flatMap((r, i) => [
+        holes.some((p) => p.r === r && p.pad)
+          ? "; #@! TA.AperFunction,Plated,PTH,ComponentDrill"
+          : "; #@! TA.AperFunction,NonPlated,NPTH,MechanicalDrill",
+        "T0" + (i + 1) + "C" + (2 * r).toFixed(3),
+      ]),
       "M95",
       "G90",
       ...tools.flatMap((r, i) => [
@@ -116,6 +126,11 @@ export function archive(b: Board) {
       settings(b),
       "Review drill plating with CAM. Header 1.00 mm plated, other holes and G85 slot non-plated. No electrical routing.",
       "Mask files are openings. Keep both faces clear at translucent windows. Check layer registration and optical contrast in a proof.",
+      ...(b.d.bites
+        ? [
+            "Confirm 0.50 mm non-plated perforations and 1.20 mm radius tab notches with the panel supplier.",
+          ]
+        : []),
       ...b.warnings,
     ].join("\n"),
   );

@@ -54,6 +54,7 @@ function analyticsUrl(value) {
   const url = new URL(value, location.origin);
   if (!/^https?:$/.test(url.protocol)) return "";
   const clean = new URL(url.origin + url.pathname);
+  if (clean.pathname.startsWith("/tools/pcb-art-studio/s/")) clean.pathname = "/tools/pcb-art-studio/s/shared";
   if (url.origin === location.origin && document.querySelector(".missing-page")) clean.pathname = "/404";
   for (const [key, value] of url.searchParams) {
     if (key === "ref" && ["mcp", "flash-button", "leaderboard"].includes(value))
@@ -66,6 +67,7 @@ function analyticsUrl(value) {
 window.setAnalyticsLocation = function(){gtag('set', {
   cookie_domain: "auto", cookie_flags: "SameSite=Lax;Secure",
   send_page_view: false,
+  ...(location.pathname.startsWith("/tools/pcb-art-studio/s/") ? {page_title:"Shared PCB art"} : {}),
   page_location: analyticsUrl(location.href),
   page_referrer: document.referrer ? analyticsUrl(document.referrer) : ''
 });};

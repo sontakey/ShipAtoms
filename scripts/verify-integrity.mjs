@@ -121,11 +121,33 @@ export function shoppingErrors(source) {
     errors.push("price in link or button");
   return errors;
 }
+// These are user-designed plates, not catalog hardware. Authorize only the
+// CAM substrate, revolved plated drills and shadow plane in this one module.
+const studioModule = "lib/pcbBoard3D.ts";
+export function pcbArtErrors(registry) {
+  const errors = [];
+  const entry = registry.find(m => m.slug === "pcb-art-studio");
+  if (entry?.kind !== "abstract-brand" || entry.modulePath !== studioModule ||
+      !valid(entry.description) || !Number.isFinite(Date.parse(entry.reviewedAt)))
+    errors.push("pcb-art-studio: missing registered original artwork");
+  const plates = ["business-card", "conference-badge", "coaster", "wall-art", "backlit-lamp"];
+  const expected = [
+    ...plates.flatMap(slug => ["", "-medium", "-small"].map(s => "cards/" + slug + s + ".webp")),
+    ...[...plates, "studio", "converter", "guide-pillar"].map(slug => "og/" + slug + ".png"),
+  ];
+  for (const name of expected) {
+    const path = "public/pcb-art/" + name;
+    if (!file(path) || hash(path) !== entry?.files?.[name])
+      errors.push(path + ": missing or changed PCB artwork");
+  }
+  return errors;
+}
+
 export function verify(
   registry = JSON.parse(read("data/3d-models-registry.json")),
   extra = {},
 ) {
-  const errors = motionErrors(registry),
+  const errors = [...motionErrors(registry), ...pcbArtErrors(registry)],
     modules = new Set(),
     assets = new Set(),
     slugs = new Set();
@@ -303,11 +325,14 @@ export function verify(
       (!modules.has(path) || path === "lib/motionArt.ts")
     )
       errors.push(path + ": unregistered Three.js module");
+    const geometrySource = path === studioModule && modules.has(path)
+      ? source.replace(/\bnew\s+THREE\.(?:Extrude|Lathe|Plane)Geometry\s*\(/g, "")
+      : source;
     if (
       path === "lib/hardware.ts" ||
       (!["lib/heroBricks.ts", "lib/daylight.ts", "lib/renderer.ts", "lib/kinetic.ts", "lib/voxelField.ts", "lib/lostVoxel.ts"].includes(path) &&
         /\b(?:RoundedBoxGeometry|new\s+(?:\w+\.)?\w*Geometry\s*\()/.test(
-          path === "lib/pcbBoard3D.ts" ? "" : source,
+          geometrySource,
         ))
     )
       errors.push(path + ": procedural product geometry");

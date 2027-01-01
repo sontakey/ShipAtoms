@@ -132,7 +132,7 @@ export function privacyOptOut() {
 }
 export function context() {
   const missing = !!document.querySelector(".missing-page");
-  const page_path = missing ? "/404" : location.pathname;
+  const page_path = missing ? "/404" : location.pathname.startsWith("/tools/pcb-art-studio/s/") ? "/tools/pcb-art-studio/s/shared" : location.pathname;
   return {
     page_path,
     page_type: missing ? "404" : page_path.split("/")[1] || "home",

@@ -33,6 +33,7 @@ const manifest = JSON.parse(
   readFileSync(".next/prerender-manifest.json", "utf8"),
 );
 const indexed = new Set(paths);
+const routes = JSON.parse(readFileSync(".next/routes-manifest.json", "utf8"));
 // Dynamic account responses are intentionally noindex. Require review of any
 // new page template that emits no prerenders, including server-only routes.
 const templates = new Set(Object.values(manifest.routes).map((r) => r.srcRoute));
@@ -40,6 +41,16 @@ const appRoutes = JSON.parse(readFileSync(".next/app-path-routes-manifest.json",
 for (const [key, path] of Object.entries(appRoutes)) {
   if (!key.endsWith("/page") || path.startsWith("/_")) continue;
   if (["/newsletter/confirmed", "/newsletter/unsubscribed"].includes(path)) continue;
+  // Shared snapshots may contain personal artwork. Keep the actual studio
+  // indexed, and require an explicit noindex response for its dynamic copies.
+  if (path === "/tools/pcb-art-studio/s/[code]") {
+    assert.ok(indexed.has("/tools/pcb-art-studio"), "Studio missing from sitemap");
+    assert.ok((routes.headers ?? []).some(rule =>
+      rule.source === "/tools/pcb-art-studio/s/:code" &&
+      rule.headers.some(h => /^x-robots-tag$/i.test(h.key) && h.value === "noindex")
+    ), "Shared PCB designs require noindex");
+    continue;
+  }
   assert.ok(templates.has(path), path + " needs prerenders or an explicit exclusion");
 }
 for (const [path, route] of Object.entries(manifest.routes)) {
@@ -91,7 +102,6 @@ function decode(value = "") {
 }
 const origin = "https://shipatoms.com";
 const incoming = new Map(paths.map((path) => [path, new Set()]));
-const routes = JSON.parse(readFileSync(".next/routes-manifest.json", "utf8"));
 const noindexRoutes = (routes.headers ?? [])
   .filter(rule => rule.headers.some(h => /^x-robots-tag$/i.test(h.key) && /noindex/i.test(h.value)))
   .map(rule => new RegExp(rule.regex));

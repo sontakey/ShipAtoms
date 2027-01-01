@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   async headers() {
     return [
-      ...["/api/context/:path*", "/models/microduck/ATTRIBUTION.txt", "/models/showcase/ATTRIBUTION.txt"].map(source => ({
+      ...["/api/context/:path*", "/tools/pcb-art-studio/s/:code", "/models/microduck/ATTRIBUTION.txt", "/models/showcase/ATTRIBUTION.txt"].map(source => ({
         source, headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       })),
       {
@@ -68,6 +68,14 @@ const config: NextConfig = {
     })), legacyPreview];
   },
   outputFileTracingIncludes: {
+    "/api/pcb-art-og": [
+      "./public/pcb-art/cards/*.webp",
+      "./public/brand/shipatoms-mark-128.png",
+      "./public/fonts/field-mono.woff2",
+      "./public/fonts/switzer-700.woff2",
+      "./node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-700-normal.woff2",
+      "./node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-700-normal.woff2",
+    ],
     "/api/flash-binary": ["./public/flash/firmware/app-pixels/*.bin"],
   },
   poweredByHeader: false,

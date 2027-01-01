@@ -1,3 +1,5 @@
+import { engraving } from "./engravings";
+import { signature } from "./signature";
 import QRCode from "qrcode";
 export const templates = [
   "Business card",
@@ -11,6 +13,11 @@ export const samples = [
   "Sunburst",
   "Pixel bot",
   "Mountain skyline",
+  "Afterglow",
+  "Luna",
+  "Helios",
+  "Undercurrent",
+  "Nocturne",
 ];
 export const masks = {
   Black: "#191e22",
@@ -54,10 +61,61 @@ export const initial = {
   qrSize: 20,
   light: false,
   windows: false,
+  bites: false,
+  mark: false,
 };
 export type Design = typeof initial;
+export const slugs = [
+  "business-card",
+  "conference-badge",
+  "coaster",
+  "wall-art",
+  "backlit-lamp",
+];
+export const presets: Design[] = templates.map((_, template) => ({
+  ...initial,
+  template,
+  sample: template + 4,
+  thin: template === 0 ? 0.8 : 1.6,
+  mask: ["Black", "Purple", "Green", "Blue", "Matte Black"][template],
+  finish: template === 3 ? "Lead-free HASL Silver" : "ENIG Gold",
+  windows: template === 4,
+  light: template === 4,
+}));
 export type Point = [number, number];
 export const pitch = 0.2;
+const tabOffset = 4.8,
+  notchRadius = 1.2;
+
+// Split the two intersections with the cutter and follow its inner arc.
+// This also works on the coaster, where the router enters a curved edge.
+function routNotch(path: Point[], cx: number, cy: number) {
+  const hits: { index: number; angle: number }[] = [];
+  for (let i = 0; i < path.length - 1; i++) {
+    const [x, y] = path[i],
+      dx = path[i + 1][0] - x,
+      dy = path[i + 1][1] - y;
+    const u = x - cx,
+      v = y - cy;
+    const a = dx * dx + dy * dy,
+      b = u * dx + v * dy;
+    const det = b * b - a * (u * u + v * v - notchRadius ** 2);
+    if (det <= 0) continue;
+    for (const t of [(-b - Math.sqrt(det)) / a, (-b + Math.sqrt(det)) / a]) {
+      if (t >= 0 && t < 1)
+        hits.push({ index: i, angle: Math.atan2(v + t * dy, u + t * dx) });
+    }
+  }
+  if (hits.length !== 2)
+    throw Error("Cannot place the breakaway notch on this contour.");
+  const [from, to] = hits;
+  const sweep = (from.angle - to.angle + 2 * Math.PI) % (2 * Math.PI);
+  const arc = Array.from({ length: 25 }, (_, i): Point => {
+    const a = from.angle - (sweep * i) / 24;
+    return [cx + notchRadius * Math.cos(a), cy + notchRadius * Math.sin(a)];
+  });
+  path.splice(from.index + 1, to.index - from.index, ...arc);
+}
 export function geometry(d: Design) {
   const [w, h] = [
     [85, 55],
@@ -66,7 +124,7 @@ export function geometry(d: Design) {
     [d.width, d.height],
     [120, 160],
   ][d.template];
-  const thickness = d.template === 0 ? d.thin : 1.6;
+  const thickness = d.thin;
   const holes: {
     x: number;
     y: number;
@@ -86,6 +144,11 @@ export function geometry(d: Design) {
   }
   if (d.template === 3)
     for (const x of [6.5, w - 6.5]) for (const y of [6.5, h - 6.5]) drill(x, y);
+  // Breakaway tabs are represented by two rows of non-plated perforations.
+  // Keep the drills inside the router path and reserve the whole tab for CAM.
+  if (d.bites)
+    for (const y of [0.7, h - 0.7])
+      for (let i = -3; i <= 3; i++) drill(w / 2 + i * 0.9, y, 0.25);
   const circle = d.template === 2,
     cut = d.template === 1 && d.chamfer ? 8 : 0;
   const outline: Point[] = [];
@@ -111,12 +174,25 @@ export function geometry(d: Design) {
     );
   if (!circle) outline.push(outline[0]);
   else outline[outline.length - 1] = outline[0];
+  if (d.bites) {
+    for (const y of [0, h])
+      for (const side of [-1, 1])
+        routNotch(outline, w / 2 + side * tabOffset, y);
+  }
   function edge(x: number, y: number) {
-    if (circle) return w / 2 - Math.hypot(x - w / 2, y - h / 2);
     const a = Math.min(x, w - x),
       b = Math.min(y, h - y);
-    if (!d.template && a < 3 && b < 3) return 3 - Math.hypot(a - 3, b - 3);
-    return Math.min(a, b, cut ? (a + y - cut) / Math.SQRT2 : Infinity);
+    const distance = circle
+      ? w / 2 - Math.hypot(x - w / 2, y - h / 2)
+      : !d.template && a < 3 && b < 3
+        ? 3 - Math.hypot(a - 3, b - 3)
+        : Math.min(a, b, cut ? (a + y - cut) / Math.SQRT2 : Infinity);
+    return d.bites
+      ? Math.min(
+          distance,
+          Math.hypot(Math.abs(x - w / 2) - tabOffset, b) - notchRadius,
+        )
+      : distance;
   }
   return { w, h, holes, outline, thickness, edge };
 }
@@ -152,11 +228,36 @@ export function minimumRun(cells: Uint8Array, width: number, silk: boolean) {
   }
   return shortest * pitch;
 }
+// Reserve 0.6 mm of plain mask around each silk stroke. Clear copper,
+// exposed metal, other ink and windows on the fabrication grid itself so
+// the lettering stays legible on detailed art, including white boards.
+function letteringMargin(bits: Uint8Array, W: number, H: number) {
+  const clear = new Uint8Array(W * H);
+  for (let i = 0; i < bits.length; i++)
+    if (bits[i]) {
+      const x = i % W,
+        y = Math.floor(i / W);
+      for (let dy = -3; dy <= 3; dy++) {
+        const row = y + dy;
+        if (row < 0 || row >= H) continue;
+        const reach = Math.floor(Math.sqrt(9 - dy * dy));
+        clear.fill(
+          1,
+          row * W + Math.max(0, x - reach),
+          row * W + Math.min(W, x + reach + 1),
+        );
+      }
+    }
+  return clear;
+}
 export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
   const g = geometry(d),
     { w, h, holes, edge } = g,
     W = w * 5,
     H = h * 5;
+  image ??= engraving(d, W, H);
+  const marginForInk = text ? letteringMargin(text, W, H) : undefined;
+  const backInk = d.mark ? signature(W, H, d.template) : undefined;
   const cells = new Uint8Array(W * H),
     errors: string[] = [],
     warnings: string[] = [];
@@ -195,8 +296,9 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
         e < 0.65 ||
         holes.some(
           (p) =>
-            Math.hypot(Math.max(0, Math.abs(x - p.x) - p.slot / 2), y - p.y) <
-            (p.pad ? 1 : p.r) + 0.65,
+            Math.abs(y - p.y) < p.r + 1.65 &&
+            Math.max(0, Math.abs(x - p.x) - p.slot / 2) ** 2 + (y - p.y) ** 2 <
+              ((p.pad ? 1 : p.r) + 0.65) ** 2,
         ) ||
         (d.template === 4 && d.stand && y > h - 10) ||
         header
@@ -210,14 +312,15 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
               y > 12 &&
               y < 20) ||
             (Math.abs(y - 20.2) < 0.2 && x > 6 && x < 14))
-        )
+        ) {
           cells[k] = INK;
+          counts[INK]++;
+        } else if (e >= 0) counts[MASK]++;
         continue;
       }
       const u = (((x - w / 2) / Math.min(w, h)) * 100) / d.scale,
         v = (((y - h / 2) / Math.min(w, h)) * 100) / d.scale;
-      const r = Math.hypot(u, v),
-        a = Math.atan2(v, u);
+      const r = !image || d.shape === "Circle" ? Math.hypot(u, v) : 0;
       let n = image?.[k] ?? 0;
       if (!image) {
         if (d.sample === 0) {
@@ -243,7 +346,7 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
               ? 180
               : r < 0.19
                 ? 85
-                : r < 0.44 && Math.cos(a * 32 + r * 12) > 0.1
+                : r < 0.44 && Math.cos(Math.atan2(v, u) * 32 + r * 12) > 0.1
                   ? r > 0.39
                     ? 255
                     : 180
@@ -300,6 +403,7 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
       )
         c = METAL;
       if (text?.[k]) c = INK;
+      else if (marginForInk?.[k]) c = MASK;
       if (code && qr) {
         if (text?.[k]) trim = true;
         const row = Math.floor((j - top) / module) - 4,
@@ -312,6 +416,7 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
           qr.get(row, col);
         c = dark ? (d.mask === "White" ? INK : METAL) : MASK;
       }
+      if (c === GLASS && backInk?.[k]) c = MASK;
       if (c)
         clearance = Math.min(clearance, e - (Math.SQRT2 * pitch) / 2 - 0.005);
       cells[k] = c;
@@ -326,7 +431,7 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
     minimumRun(cells, W, false),
     ...holes.filter((p) => p.pad).map((p) => 0.9 - p.r),
   );
-  const silk = minimumRun(cells, W, true);
+  const silk = Math.min(minimumRun(cells, W, true), backInk ? pitch : Infinity);
   if (copper < 0.15 || silk < 0.15)
     errors.push("Widen copper and silk features to at least 0.15 mm.");
   const minDrill = Math.min(...holes.map((p) => 2 * p.r));
@@ -365,6 +470,7 @@ export function board(d: Design, image?: Uint8Array, text?: Uint8Array) {
   return {
     ...g,
     cells,
+    backInk,
     W,
     H,
     errors,

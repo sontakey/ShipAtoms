@@ -1,183 +1,279 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
-import type { Design } from "@/lib/pcb-art-studio/design";
+import { ActionButton, ActionLink } from "./ShellKit";
+import { PcbIcon as Icon } from "./PcbIcon";
+import { samples, slugs } from "@/lib/pcb-art-studio/design";
+import type { Draft } from "@/lib/pcb-art-studio/artwork";
+import { saveDraft } from "@/lib/pcb-art-studio/history";
 import {
   designShareUrl,
   designSummary,
+  encodeDesign,
   linkedinShareIntentUrl,
   xShareIntentUrl,
 } from "@/lib/pcb-art-studio/share";
 
-export type PcbShareSheetProps = {
-  open: boolean;
+export function downloadFile(blob: Blob, name: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+type Props = {
   onClose: () => void;
-  design: Design;
-  onCapturePng: () => Promise<Blob | null>;
+  draft: Draft;
+  existingCode?: string;
+  onCapturePng: (preview: boolean) => Promise<Blob | null>;
+  hasWebGL: boolean;
 };
-
 export default function PcbShareSheet({
-  open,
   onClose,
-  design,
+  draft,
+  existingCode,
   onCapturePng,
-}: PcbShareSheetProps) {
-  const [status, setStatus] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  if (!open) return null;
-
-  const origin = typeof window !== "undefined" ? window.location.origin : "https://shipatoms.com";
-  const { template, label } = designSummary(design);
-  const copyUrl = designShareUrl(
-    design,
-    { source: "copy", medium: "share", campaign: "pcb_art_share" },
-    origin,
+  hasWebGL,
+}: Props) {
+  const dialog = useRef<HTMLDialogElement>(null),
+    input = useRef<HTMLInputElement>(null);
+  const [code, setCode] = useState(
+    existingCode || (!draft.art ? encodeDesign(draft.design) : ""),
   );
-  const nativeUrl = designShareUrl(
-    design,
-    { source: "web_share", medium: "share", campaign: "pcb_art_share" },
-    origin,
-  );
-  const xUrl = xShareIntentUrl(design, origin);
-  const liUrl = linkedinShareIntentUrl(design, origin);
-  const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
-
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(copyUrl);
-      setStatus("Shareable 3D link copied to clipboard.");
-      track("studio_share", { template, method: "copy_link" });
-    } catch {
-      setStatus("Copy failed. Select and copy the URL below.");
-    }
-  }
-
-  async function nativeShare() {
-    if (!canNativeShare) return;
-    setBusy(true);
-    try {
-      const blob = await onCapturePng();
-      const shareData: ShareData = {
-        title: label + " — ShipAtoms PCB Art",
-        text:
-          "Spin my " +
-          design.mask.toLowerCase() +
-          " & " +
-          design.finish +
-          " PCB " +
-          template.toLowerCase() +
-          " in 3D on @ShipAtoms:",
-        url: nativeUrl,
-      };
-      if (blob && typeof File !== "undefined") {
-        const file = new File([blob], "shipatoms-pcb-art.png", { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          shareData.files = [file];
+  const [status, say] = useState(""),
+    [busy, setBusy] = useState(false),
+    [preview, setPreview] = useState("");
+  const { design: d } = draft;
+  const { template, label } = designSummary(d);
+  const origin = location.origin;
+  const url = (source: string) =>
+    designShareUrl(d, { source, medium: "share" }, origin, code);
+  const capture = useRef(onCapturePng);
+  capture.current = onCapturePng;
+  useEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    const prior = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    let cancelled = false,
+      src = "";
+    capture
+      .current(true)
+      .then((blob) => {
+        if (blob && !cancelled) {
+          src = URL.createObjectURL(blob);
+          setPreview(src);
         }
-      }
-      await navigator.share(shareData);
-      setStatus("Shared.");
-      track("studio_share", { template, method: "native_share" });
-    } catch (err) {
-      if ((err as Error)?.name !== "AbortError") {
-        setStatus("Share cancelled or unavailable.");
-      }
-    } finally {
-      setBusy(false);
-    }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (src) URL.revokeObjectURL(src);
+      document.body.style.overflow = prior;
+      el.close();
+    };
+  }, [hasWebGL]);
+  function event(method: string) {
+    track("studio_share", { template, method });
   }
-
-  async function downloadPng() {
+  async function publish() {
     setBusy(true);
+    say("");
     try {
-      const blob = await onCapturePng();
-      if (!blob) {
-        setStatus("3D render not ready yet. Wait a second and try again.");
+      const res = await fetch("/api/pcb-art-design", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: saveDraft(draft),
+        signal: AbortSignal.timeout(12000),
+      });
+      if (res.status === 429) {
+        say("Too many links at once. Try again in a minute.");
         return;
       }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "shipatoms-" + template.toLowerCase().replaceAll(" ", "-") + "-3d.png";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 15000);
-      setStatus("High-resolution 3D PNG downloaded.");
-      track("studio_share", { template, method: "download_png" });
+      if (res.status === 503) {
+        say(
+          "Short links are unavailable right now. " +
+            (draft.art
+              ? "Download a PNG or try again later."
+              : "The full remix link still works."),
+        );
+        return;
+      }
+      if (!res.ok) throw Error();
+      const { code: short } = await res.json();
+      if (!/^[ud]-[a-zA-Z0-9_-]{22}$/.test(short)) throw Error();
+      setCode(short);
+      event(draft.art ? "create_link" : "shorten_link");
+      say("Short link ready.");
+    } catch {
+      say(
+        "Could not create a link. Your draft is safe here. Download a PNG or reconnect and try again.",
+      );
     } finally {
       setBusy(false);
     }
   }
-
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url("copy"));
+      say("Remix link copied.");
+      event("copy_link");
+    } catch {
+      input.current?.focus();
+      input.current?.select();
+      say("Select and copy the link in the field above.");
+    }
+  }
+  async function native() {
+    // A capture before navigator.share can exhaust the transient user gesture.
+    try {
+      await navigator.share({
+        title: label + " · ShipAtoms PCB Art",
+        text: "Spin my " + template.toLowerCase() + " in 3D or make it yours.",
+        url: url("web_share"),
+      });
+      event("native_share");
+      say("Shared.");
+    } catch (error) {
+      if ((error as Error).name !== "AbortError")
+        say("Sharing is unavailable. Copy the link instead.");
+    }
+  }
+  async function download() {
+    setBusy(true);
+    try {
+      const blob = await onCapturePng(false);
+      if (!blob) throw Error();
+      downloadFile(
+        blob,
+        "shipatoms-" +
+          slugs[d.template] +
+          (hasWebGL ? "-3d" : "-layers") +
+          ".png",
+      );
+      event("download_png");
+      say("PNG downloaded.");
+    } catch {
+      say("Could not render this image. Reset the view and try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
-    <div
-      className="pcbShareBackdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Share 3D PCB design"
-      onClick={onClose}
+    <dialog
+      className="pcbSheet"
+      aria-labelledby="pcbShareTitle"
+      ref={dialog}
+      onCancel={onClose}
+      onClick={(e) => {
+        if (e.target === dialog.current) onClose();
+      }}
     >
-      <div className="pcbShareCard" onClick={(e) => e.stopPropagation()}>
+      <div className="pcbSheetInner">
         <div className="pcbRow">
+          <h2 id="pcbShareTitle">Share your board</h2>
+          <button
+            type="button"
+            className="pcbTool"
+            onClick={onClose}
+            aria-label="Close share dialog"
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+        <div className="pcbSnapshot">
+          {preview && <img src={preview} alt={template + " preview"} />}
           <div>
-            <h2>Share this 3D board</h2>
-            <p className="pcbShareSub">
-              Link reopens this exact board in 3D with a custom preview image.
-            </p>
+            <strong>
+              {d.title || (draft.art ? template : samples[d.sample])}
+            </strong>
+            <small>
+              {d.mask} · {d.finish}
+            </small>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close share dialog">
-            Close
-          </button>
         </div>
-
-        <div className="pcbShareUrlRow">
-          <input
-            type="text"
-            readOnly
-            value={copyUrl}
-            aria-label="Shareable 3D design URL"
-            onFocus={(e) => e.currentTarget.select()}
-          />
-          <button type="button" className="pcbPrimary" onClick={copyLink}>
-            Copy link
-          </button>
-        </div>
-
-        <div className="pcbShareActions">
-          {canNativeShare && (
-            <button type="button" disabled={busy} onClick={nativeShare}>
-              Share via device
-            </button>
-          )}
-          <a
-            href={xUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pcbShareLinkBtn"
-            onClick={() => track("studio_share", { template, method: "x" })}
-          >
-            Share on X
-          </a>
-          <a
-            href={liUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pcbShareLinkBtn"
-            onClick={() => track("studio_share", { template, method: "linkedin" })}
-          >
-            Share on LinkedIn
-          </a>
-          <button type="button" disabled={busy} onClick={downloadPng}>
-            {busy ? "Rendering PNG..." : "Download high-res PNG"}
-          </button>
-        </div>
-
+        {code ? (
+          <>
+            <p>
+              Anyone with this link can spin the board, remix a copy and
+              download the fabrication files.
+            </p>
+            <div className="pcbUrl">
+              <input
+                aria-label="Remix link"
+                ref={input}
+                readOnly
+                value={url("copy")}
+                onFocus={(e) => e.target.select()}
+              />
+              <ActionButton primary onClick={copy}>
+                <Icon name="copy" size={17} />
+                Copy link
+              </ActionButton>
+            </div>
+            {code.length > 42 && (
+              <div className="pcbShort">
+                <small>
+                  Save these settings on ShipAtoms for a shorter link.
+                </small>
+                <ActionButton onClick={publish} disabled={busy}>
+                  Shorten link
+                </ActionButton>
+              </div>
+            )}
+            {typeof navigator.share === "function" && (
+              <ActionButton className="pcbWide" onClick={native}>
+                <Icon name="share" />
+                Share via device
+              </ActionButton>
+            )}
+            <div className="pcbSocial">
+              <ActionLink
+                href={xShareIntentUrl(d, origin, code)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => event("x")}
+              >
+                Share on X<Icon name="external" size={16} />
+              </ActionLink>
+              <ActionLink
+                href={linkedinShareIntentUrl(d, origin, code)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => event("linkedin")}
+              >
+                LinkedIn
+                <Icon name="external" size={16} />
+              </ActionLink>
+            </div>
+          </>
+        ) : (
+          <>
+            <p>
+              Creating a public link saves a grayscale copy of your artwork and
+              its settings on the server. Anyone with the link can remix it.
+              Download a PNG to keep it on this device.
+            </p>
+            <ActionButton
+              primary
+              className="pcbWide"
+              onClick={publish}
+              disabled={busy}
+            >
+              Create remix link
+            </ActionButton>
+          </>
+        )}
+        <ActionButton className="pcbWide" onClick={download} disabled={busy}>
+          <Icon name="download" />
+          {hasWebGL ? "Download high-res PNG" : "Download 2D PNG"}
+        </ActionButton>
         {status && (
-          <p className="pcbShareStatus" role="status">
+          <p className="pcbFeedback" role="status">
             {status}
           </p>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }

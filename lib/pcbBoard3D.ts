@@ -1,1188 +1,930 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import type { Board, Point } from "@/lib/pcb-art-studio/design";
+import { ProceduralEquirectTexture } from "three-gpu-pathtracer";
+import type {
+  DenoiseMaterial,
+  WebGLPathTracer,
+} from "three-gpu-pathtracer-webgl";
+import {
+  surface,
+  studioPose,
+  finishTint,
+  textureDensity,
+  type PcbBoardSpec,
+} from "./pcb-art-studio/surface";
 
-export type PcbHole = {
-  x: number;
-  y: number;
-  r: number;
-  slot: number;
-  pad: boolean;
-};
-
-export type PcbBoardSpec = {
-  w: number;
-  h: number;
-  thickness: number;
-  outline: Point[];
-  holes: PcbHole[];
-  cells: Uint8Array;
-  W: number;
-  H: number;
-  mask: string;
-  finish: string;
-  light?: boolean;
-  windows?: boolean;
-  label?: string;
-};
-
-export type PcbRenderMode = "pbr" | "raytracing" | "raytraced";
+export { boardToSpec, type PcbBoardSpec } from "./pcb-art-studio/surface";
 
 export type PcbStats = {
   fps: number;
   dpr: number;
-  mode: PcbRenderMode;
+  mode: "pbr" | "raytracing" | "raytraced";
   samples: number;
 };
+export type CaptureOptions = {
+  width?: number;
+  height?: number;
+  includeWordmark?: boolean;
+  transparent?: boolean;
+  reset?: boolean;
+};
+export type PcbViewerHandle = {
+  updateSpec(spec: PcbBoardSpec): void;
+  interrupt(): void;
+  pause(paused: boolean): void;
+  setAutoTilt(enabled: boolean): void;
+  resetView(view?: "front" | "back" | "studio"): void;
+  zoom(factor: number): void;
+  captureStudioPng(opts?: CaptureOptions): Promise<Blob | null>;
+  dispose(): void;
+};
+type Options = {
+  canvas: HTMLCanvasElement;
+  ptCanvas?: HTMLCanvasElement | null;
+  spec: PcbBoardSpec;
+  card?: boolean;
+  autoTilt?: boolean;
+  enableRayTracing?: boolean;
+  onStats?: (stats: PcbStats) => void;
+  onInteraction?: () => void;
+};
 
-export function boardToSpec(b: Board, label?: string): PcbBoardSpec {
-  return {
-    w: b.w,
-    h: b.h,
-    thickness: b.thickness,
-    outline: b.outline,
-    holes: b.holes,
-    cells: b.cells,
-    W: b.W,
-    H: b.H,
-    mask: b.d.mask,
-    finish: b.d.finish,
-    light: b.d.light,
-    windows: b.d.windows,
-    label,
+// A compact half-float panorama. The broad diffusers have feathered edges,
+// with narrow strip lights and black flags to delineate the plated metal.
+function studioLight() {
+  const hdr = new ProceduralEquirectTexture(512, 256);
+  hdr.colorSpace = THREE.LinearSRGBColorSpace;
+  hdr.generationCallback = (s, uv, _, color) => {
+    const x = Math.cos(s.theta) * Math.sin(s.phi),
+      y = Math.cos(s.phi),
+      z = Math.sin(s.theta) * Math.sin(s.phi);
+    const box = (x: number, w: number) => 1 / (1 + (x / w) ** 8);
+    const key =
+      4.4 *
+      box(x + 0.48 + 0.13 * y, 0.32) *
+      box(y - 0.55, 0.44) *
+      Math.max(0, z);
+    const strip =
+      4.5 *
+      box(x + 0.56 * y - 0.13, 0.07) *
+      box(y - 0.43, 0.6) *
+      Math.max(0, z);
+    const fill =
+      2.9 * box(x + 0.56, 0.31) * box(y - 0.37, 0.54) * Math.max(0, -z);
+    const edge = 2.4 * box(x + 0.89, 0.14) * box(y - 0.14, 0.59);
+    const floor =
+      0.09 +
+      0.13 * (y + 1) * 0.5 +
+      0.46 * box(x + 0.56 * y - 0.36, 0.105) * Math.max(0, z);
+    const glint =
+      5.8 *
+      box(x - 0.38 * y - 0.036, 0.034) *
+      box(y - 0.48, 0.47) *
+      Math.max(0, z);
+    const value =
+      glint +
+      floor * (1 - 0.84 * box(y - 0.05, 0.12) * box(x + 0.22, 0.48)) +
+      key +
+      strip +
+      fill +
+      edge;
+    color.setRGB(
+      value + 0.12 * key + 0.17 * glint,
+      value + 0.045 * fill,
+      value + 0.13 * fill - 0.09 * key - 0.17 * glint,
+    );
   };
+  hdr.update();
+  return hdr;
 }
 
-type MaskProfile = {
-  base: [number, number, number];
-  covered: [number, number, number];
-  roughness: number;
-  coveredRoughness: number;
-  clearcoat: number;
-  clearcoatRoughness: number;
-  ink: [number, number, number];
-  fr4EdgeTint: [number, number, number];
-};
-
-const MASK_PROFILES: Record<string, MaskProfile> = {
-  Black: {
-    base: [16, 20, 24],
-    covered: [32, 39, 46],
-    roughness: 0.17,
-    coveredRoughness: 0.12,
-    clearcoat: 0.96,
-    clearcoatRoughness: 0.06,
-    ink: [244, 245, 239],
-    fr4EdgeTint: [152, 139, 98],
-  },
-  "Matte Black": {
-    base: [23, 25, 28],
-    covered: [36, 39, 44],
-    roughness: 0.56,
-    coveredRoughness: 0.48,
-    clearcoat: 0.16,
-    clearcoatRoughness: 0.42,
-    ink: [242, 243, 237],
-    fr4EdgeTint: [138, 128, 92],
-  },
-  White: {
-    base: [236, 235, 229],
-    covered: [216, 214, 205],
-    roughness: 0.2,
-    coveredRoughness: 0.16,
-    clearcoat: 0.88,
-    clearcoatRoughness: 0.09,
-    ink: [24, 29, 26],
-    fr4EdgeTint: [176, 165, 124],
-  },
-  Green: {
-    base: [9, 86, 60],
-    covered: [22, 122, 84],
-    roughness: 0.16,
-    coveredRoughness: 0.11,
-    clearcoat: 0.95,
-    clearcoatRoughness: 0.06,
-    ink: [245, 246, 241],
-    fr4EdgeTint: [166, 158, 108],
-  },
-  Blue: {
-    base: [14, 62, 108],
-    covered: [28, 92, 148],
-    roughness: 0.17,
-    coveredRoughness: 0.12,
-    clearcoat: 0.94,
-    clearcoatRoughness: 0.07,
-    ink: [245, 246, 241],
-    fr4EdgeTint: [158, 150, 108],
-  },
-  Red: {
-    base: [132, 32, 38],
-    covered: [168, 48, 54],
-    roughness: 0.17,
-    coveredRoughness: 0.12,
-    clearcoat: 0.94,
-    clearcoatRoughness: 0.07,
-    ink: [246, 246, 241],
-    fr4EdgeTint: [164, 150, 108],
-  },
-  Purple: {
-    base: [74, 32, 104],
-    covered: [104, 52, 138],
-    roughness: 0.16,
-    coveredRoughness: 0.11,
-    clearcoat: 0.95,
-    clearcoatRoughness: 0.06,
-    ink: [246, 246, 241],
-    fr4EdgeTint: [156, 146, 106],
-  },
-};
-
-function getMaskProfile(name: string): MaskProfile {
-  return MASK_PROFILES[name] || MASK_PROFILES.Black;
-}
-
-function hash2(x: number, y: number): number {
-  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
-  return n - Math.floor(n);
-}
-
-function smoothNoise(x: number, y: number): number {
-  const ix = Math.floor(x);
-  const iy = Math.floor(y);
-  const fx = x - ix;
-  const fy = y - iy;
-  const ux = fx * fx * (3 - 2 * fx);
-  const uy = fy * fy * (3 - 2 * fy);
-  const a = hash2(ix, iy);
-  const b = hash2(ix + 1, iy);
-  const c = hash2(ix, iy + 1);
-  const d = hash2(ix + 1, iy + 1);
-  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-}
-
-function createStudioHdrEnvironment(): THREE.DataTexture {
-  const width = 256;
-  const height = 128;
-  const data = new Float32Array(width * height * 4);
-
-  for (let y = 0; y < height; y++) {
-    const v = (y + 0.5) / height;
-    const theta = v * Math.PI;
-    const sinT = Math.sin(theta);
-    const cosT = Math.cos(theta);
-
-    for (let x = 0; x < width; x++) {
-      const u = (x + 0.5) / width;
-      const phi = u * Math.PI * 2;
-      const dx = sinT * Math.cos(phi);
-      const dy = cosT;
-      const dz = sinT * Math.sin(phi);
-
-      let r = 0.24;
-      let g = 0.26;
-      let b = 0.25;
-
-      if (dy > 0) {
-        const sky = Math.pow(dy, 0.7);
-        r = 0.22 + 0.55 * sky;
-        g = 0.25 + 0.56 * sky;
-        b = 0.24 + 0.54 * sky;
-      } else {
-        const bounce = Math.min(1, -dy * 1.4);
-        r = 0.18 + 0.24 * bounce;
-        g = 0.22 + 0.3 * bounce;
-        b = 0.2 + 0.25 * bounce;
-      }
-
-      // Dark studio contrast flags on left/right horizon for high-contrast ENIG gold reflections
-      const sideFlag = Math.exp(-Math.pow(dy * 3.8, 2)) * Math.exp(-Math.pow(dz * 2.5, 2));
-      r *= 1 - 0.55 * sideFlag;
-      g *= 1 - 0.55 * sideFlag;
-      b *= 1 - 0.55 * sideFlag;
-
-      // Key overhead studio softbox
-      const kDot = Math.max(0, dx * -0.35 + dy * 0.84 + dz * 0.42);
-      const keyBox = Math.pow(kDot, 16) * 4.4;
-      r += keyBox * 1.04;
-      g += keyBox * 1.01;
-      b += keyBox * 0.96;
-
-      // Crisp specular strip light sweeping across ENIG gold
-      const sDot = Math.max(0, dx * 0.58 + dy * 0.58 + dz * 0.57);
-      const strip = Math.pow(sDot, 42) * 8.2;
-      r += strip * 1.06;
-      g += strip * 1.03;
-      b += strip * 0.98;
-
-      // Cool mint rim strip on back-left edge for PCB bevel & fiberglass edge glint
-      const rDot = Math.max(0, dx * -0.72 + dy * 0.45 + dz * -0.52);
-      const rim = Math.pow(rDot, 22) * 3.6;
-      r += rim * 0.86;
-      g += rim * 1.04;
-      b += rim * 0.96;
-
-      // Secondary warm accent strip for oblique gold highlights
-      const aDot = Math.max(0, dx * 0.22 + dy * 0.34 + dz * -0.91);
-      const accent = Math.pow(aDot, 28) * 3.2;
-      r += accent * 1.05;
-      g += accent * 0.98;
-      b += accent * 0.9;
-
-      const idx = (y * width + x) * 4;
-      data[idx] = r;
-      data[idx + 1] = g;
-      data[idx + 2] = b;
-      data[idx + 3] = 1.0;
-    }
-  }
-
-  const tex = new THREE.DataTexture(data, width, height, THREE.RGBAFormat, THREE.FloatType);
-  tex.mapping = THREE.EquirectangularReflectionMapping;
-  tex.colorSpace = THREE.LinearSRGBColorSpace;
+function texture(
+  bytes: Uint8ClampedArray,
+  width: number,
+  height: number,
+  color = false,
+) {
+  const tex = new THREE.DataTexture(
+    new Uint8Array(bytes.buffer),
+    width,
+    height,
+  );
+  tex.flipY = true;
+  if (color) tex.colorSpace = THREE.SRGBColorSpace;
   tex.magFilter = THREE.LinearFilter;
-  tex.minFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.anisotropy = 4;
   tex.needsUpdate = true;
   return tex;
 }
 
-function createFr4EdgeTexture(tint: [number, number, number]): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 128;
-  const ctx = c.getContext("2d")!;
-  const img = ctx.createImageData(c.width, c.height);
-
-  for (let y = 0; y < c.height; y++) {
-    const v = y / c.height;
-    const ply = Math.sin(v * Math.PI * 14) * 10 + Math.sin(v * Math.PI * 34) * 5;
-    const edgeDark = v < 0.08 || v > 0.92 ? -22 : 0;
-    for (let x = 0; x < c.width; x++) {
-      const mill = Math.sin(x * 0.85) * 4 + (hash2(x, y) - 0.5) * 11;
-      const weave = Math.sin(x * 0.22 + (y % 4) * 1.4) * 6;
-      const delta = ply + edgeDark + mill + weave;
-      const idx = (y * c.width + x) * 4;
-      img.data[idx] = Math.max(0, Math.min(255, tint[0] + delta));
-      img.data[idx + 1] = Math.max(0, Math.min(255, tint[1] + delta * 0.96));
-      img.data[idx + 2] = Math.max(0, Math.min(255, tint[2] + delta * 0.78));
-      img.data[idx + 3] = 255;
-    }
+function laminate() {
+  const w = 384,
+    h = 96,
+    data = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < w * h; i++) {
+    const x = i % w,
+      y = Math.floor(i / w);
+    const ply = 14 * Math.cos(y * 0.51) + 7 * Math.sin(y * 1.34);
+    const grain = 9 * Math.sin(x * 0.87) + 8 * Math.sin(x * 971 + y * 811);
+    const fiber =
+      y < 5 || y > h - 6 ? -69 : ply + grain + 6 * Math.cos(x * 0.33 + y);
+    data[4 * i] = 164 + fiber;
+    data[4 * i + 1] = 143 + fiber;
+    data[4 * i + 2] = 95 + fiber * 0.76;
+    data[4 * i + 3] = 255;
   }
-  ctx.putImageData(img, 0, 0);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.ClampToEdgeWrapping;
-  tex.anisotropy = 4;
-  return tex;
+  const map = texture(data, w, h, true);
+  map.wrapS = THREE.RepeatWrapping;
+  return new THREE.MeshStandardMaterial({ map, roughness: 0.57 });
 }
 
-function createContactShadowTexture(): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = 256;
-  c.height = 256;
-  const ctx = c.getContext("2d")!;
-  const grad = ctx.createRadialGradient(128, 128, 12, 128, 128, 122);
-  grad.addColorStop(0, "rgba(18, 46, 36, 0.34)");
-  grad.addColorStop(0.45, "rgba(18, 46, 36, 0.16)");
-  grad.addColorStop(0.78, "rgba(18, 46, 36, 0.04)");
-  grad.addColorStop(1, "rgba(18, 46, 36, 0)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 256, 256);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-type PcbMaps = {
-  albedo: THREE.CanvasTexture;
-  normal: THREE.CanvasTexture;
-  roughMetal: THREE.CanvasTexture;
-  clearcoat: THREE.CanvasTexture;
-  emissive: THREE.CanvasTexture | null;
-  dispose: () => void;
-};
-
-function buildPcbMaps(spec: PcbBoardSpec): PcbMaps {
-  const { W, H, cells, holes, mask, finish, light } = spec;
-  const profile = getMaskProfile(mask);
-  const isEnig = finish === "ENIG Gold";
-
-  const albedoCanvas = document.createElement("canvas");
-  albedoCanvas.width = W;
-  albedoCanvas.height = H;
-  const albedoCtx = albedoCanvas.getContext("2d")!;
-  const albedoImg = albedoCtx.createImageData(W, H);
-
-  const rmCanvas = document.createElement("canvas");
-  rmCanvas.width = W;
-  rmCanvas.height = H;
-  const rmCtx = rmCanvas.getContext("2d")!;
-  const rmImg = rmCtx.createImageData(W, H);
-
-  const ccCanvas = document.createElement("canvas");
-  ccCanvas.width = W;
-  ccCanvas.height = H;
-  const ccCtx = ccCanvas.getContext("2d")!;
-  const ccImg = ccCtx.createImageData(W, H);
-
-  const normalCanvas = document.createElement("canvas");
-  normalCanvas.width = W;
-  normalCanvas.height = H;
-  const normalCtx = normalCanvas.getContext("2d")!;
-  const normalImg = normalCtx.createImageData(W, H);
-
-  let emissiveCanvas: HTMLCanvasElement | null = null;
-  let emissiveImg: ImageData | null = null;
-  if (light) {
-    emissiveCanvas = document.createElement("canvas");
-    emissiveCanvas.width = W;
-    emissiveCanvas.height = H;
-    emissiveImg = emissiveCanvas.getContext("2d")!.createImageData(W, H);
-  }
-
-  const heightField = new Float32Array(W * H);
-  const platedHoles = holes.filter((p) => p.pad);
-
-  for (let j = 0; j < H; j++) {
-    const yMm = (j + 0.5) * (spec.h / H);
-    const wy = Math.sin(j * 0.92);
-    for (let i = 0; i < W; i++) {
-      const k = j * W + i;
-      const xMm = (i + 0.5) * (spec.w / W);
-      let c = cells[k];
-
-      for (let hIdx = 0; hIdx < platedHoles.length; hIdx++) {
-        const p = platedHoles[hIdx];
-        if (Math.hypot(xMm - p.x, yMm - p.y) < p.r + 0.48) {
-          c = 2;
-          break;
-        }
-      }
-
-      const wx = Math.sin(i * 0.92);
-      const weave = wx * wy;
-      const grain = (hash2(i, j) - 0.5) * 2;
-
-      let r = profile.base[0];
-      let g = profile.base[1];
-      let b = profile.base[2];
-      let rough = profile.roughness;
-      let metal = 0.0;
-      let clearcoat = profile.clearcoat;
-      let hVal = 0.38;
-
-      if (c === 0) {
-        const wDelta = weave * (mask === "Matte Black" ? 1.5 : 2.2) + grain * 1.4;
-        r += wDelta;
-        g += wDelta;
-        b += wDelta;
-        rough = profile.roughness + grain * 0.015;
-        hVal = 0.38 + weave * 0.035;
-      } else if (c === 1) {
-        const wDelta = weave * 0.8 + grain * 1.0;
-        r = profile.covered[0] + wDelta;
-        g = profile.covered[1] + wDelta;
-        b = profile.covered[2] + wDelta;
-        rough = profile.coveredRoughness + grain * 0.01;
-        clearcoat = Math.min(1, profile.clearcoat + 0.03);
-        hVal = 0.78 + weave * 0.01;
-      } else if (c === 2) {
-        if (isEnig) {
-          const brushed = (smoothNoise(i * 0.18, j * 0.65) - 0.5) * 8 + grain * 3.5;
-          r = 244 + brushed;
-          g = 198 + brushed * 0.86;
-          b = 88 + brushed * 0.55;
-          rough = 0.125 + smoothNoise(i * 0.25, j * 0.25) * 0.045;
-          metal = 0.985;
-          clearcoat = 0.0;
-          hVal = 0.26 + grain * 0.012;
-        } else {
-          const lump = smoothNoise(i * 0.14, j * 0.14);
-          const shade = (lump - 0.5) * 14 + grain * 3;
-          r = 212 + shade;
-          g = 219 + shade;
-          b = 225 + shade;
-          rough = 0.23 + lump * 0.09;
-          metal = 0.935;
-          clearcoat = 0.0;
-          hVal = 0.34 + lump * 0.14;
-        }
-      } else if (c === 3) {
-        const inkGrain = grain * 2.5;
-        r = profile.ink[0] + inkGrain;
-        g = profile.ink[1] + inkGrain;
-        b = profile.ink[2] + inkGrain;
-        rough = 0.46 + grain * 0.03;
-        metal = 0.0;
-        clearcoat = 0.14;
-        hVal = 0.66 + grain * 0.025;
-      } else {
-        const glassWeave = Math.sin(i * 1.15) * Math.sin(j * 1.15) * 10 + grain * 4;
-        if (light) {
-          r = 255;
-          g = 228 + glassWeave * 0.5;
-          b = 148 + glassWeave * 0.5;
-          if (emissiveImg) {
-            emissiveImg.data[k * 4] = 255;
-            emissiveImg.data[k * 4 + 1] = 204;
-            emissiveImg.data[k * 4 + 2] = 98;
-            emissiveImg.data[k * 4 + 3] = 255;
-          }
-        } else {
-          r = 198 + glassWeave;
-          g = 178 + glassWeave * 0.9;
-          b = 122 + glassWeave * 0.7;
-        }
-        rough = 0.44 + grain * 0.03;
-        metal = 0.0;
-        clearcoat = 0.22;
-        hVal = 0.12 + weave * 0.055;
-      }
-
-      const o = k * 4;
-      albedoImg.data[o] = Math.max(0, Math.min(255, r));
-      albedoImg.data[o + 1] = Math.max(0, Math.min(255, g));
-      albedoImg.data[o + 2] = Math.max(0, Math.min(255, b));
-      albedoImg.data[o + 3] = 255;
-
-      rmImg.data[o] = 0;
-      rmImg.data[o + 1] = Math.max(0, Math.min(255, Math.round(rough * 255)));
-      rmImg.data[o + 2] = Math.max(0, Math.min(255, Math.round(metal * 255)));
-      rmImg.data[o + 3] = 255;
-
-      const ccByte = Math.max(0, Math.min(255, Math.round(clearcoat * 255)));
-      ccImg.data[o] = ccByte;
-      ccImg.data[o + 1] = ccByte;
-      ccImg.data[o + 2] = ccByte;
-      ccImg.data[o + 3] = 255;
-
-      heightField[k] = hVal;
-    }
-  }
-
-  const strength = 2.6;
-  for (let j = 0; j < H; j++) {
-    const jm = Math.max(0, j - 1);
-    const jp = Math.min(H - 1, j + 1);
-    for (let i = 0; i < W; i++) {
-      const im = Math.max(0, i - 1);
-      const ip = Math.min(W - 1, i + 1);
-
-      const tl = heightField[jm * W + im];
-      const t = heightField[jm * W + i];
-      const tr = heightField[jm * W + ip];
-      const l = heightField[j * W + im];
-      const r = heightField[j * W + ip];
-      const bl = heightField[jp * W + im];
-      const b = heightField[jp * W + i];
-      const br = heightField[jp * W + ip];
-
-      const dx = (tr + 2 * r + br - (tl + 2 * l + bl)) * strength;
-      const dy = (bl + 2 * b + br - (tl + 2 * t + tr)) * strength;
-      const dz = 1.0;
-      const invLen = 1 / Math.hypot(dx, dy, dz);
-
-      const o = (j * W + i) * 4;
-      normalImg.data[o] = Math.round((-dx * invLen * 0.5 + 0.5) * 255);
-      normalImg.data[o + 1] = Math.round((dy * invLen * 0.5 + 0.5) * 255);
-      normalImg.data[o + 2] = Math.round((dz * invLen * 0.5 + 0.5) * 255);
-      normalImg.data[o + 3] = 255;
-    }
-  }
-
-  albedoCtx.putImageData(albedoImg, 0, 0);
-  rmCtx.putImageData(rmImg, 0, 0);
-  ccCtx.putImageData(ccImg, 0, 0);
-  normalCtx.putImageData(normalImg, 0, 0);
-
-  const albedo = new THREE.CanvasTexture(albedoCanvas);
-  albedo.colorSpace = THREE.SRGBColorSpace;
-  const normal = new THREE.CanvasTexture(normalCanvas);
-  normal.colorSpace = THREE.LinearSRGBColorSpace;
-  const roughMetal = new THREE.CanvasTexture(rmCanvas);
-  roughMetal.colorSpace = THREE.LinearSRGBColorSpace;
-  const clearcoat = new THREE.CanvasTexture(ccCanvas);
-  clearcoat.colorSpace = THREE.LinearSRGBColorSpace;
-
-  let emissive: THREE.CanvasTexture | null = null;
-  if (emissiveCanvas && emissiveImg) {
-    emissiveCanvas.getContext("2d")!.putImageData(emissiveImg, 0, 0);
-    emissive = new THREE.CanvasTexture(emissiveCanvas);
-    emissive.colorSpace = THREE.SRGBColorSpace;
-  }
-
-  for (const tex of [albedo, normal, roughMetal, clearcoat, emissive]) {
-    if (!tex) continue;
-    tex.anisotropy = 8;
-    tex.wrapS = THREE.ClampToEdgeWrapping;
-    tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.needsUpdate = true;
-  }
-
+function face(
+  s: PcbBoardSpec,
+  back: boolean,
+  card: boolean,
+  previous?: THREE.MeshPhysicalMaterial,
+) {
+  const maps =
+    s.prepared?.[back ? 1 : 0] ??
+    surface(s, back, textureDensity(s, back, card));
+  const tex = (bytes: Uint8ClampedArray, color = false) =>
+    texture(bytes, maps.width, maps.height, color);
+  const map = tex(maps.rgb, true),
+    normalMap = tex(maps.normal),
+    packed = tex(maps.properties);
+  const windowMap = maps.glow ? tex(maps.glow, true) : null;
+  const matte = s.mask === "Matte Black";
+  const material = new THREE.MeshPhysicalMaterial({
+    map,
+    normalMap,
+    normalScale: new THREE.Vector2(1.18, 1.18),
+    roughness: 1,
+    metalness: 1,
+    roughnessMap: packed,
+    metalnessMap: packed,
+    clearcoat: 1,
+    clearcoatMap: packed,
+    clearcoatNormalMap: normalMap,
+    clearcoatNormalScale: new THREE.Vector2(0.84, 0.84),
+    clearcoatRoughness: matte ? 0.52 : 0.185,
+    ior: 1.49,
+    specularIntensity: matte ? 0.26 : 0.25,
+    transmission: windowMap ? 0.16 : 0,
+    transmissionMap: windowMap,
+    thickness: s.thickness,
+    attenuationColor: new THREE.Color(0xffd486),
+    attenuationDistance: 2.1,
+    emissive: s.light && windowMap ? 0xffdf98 : 0,
+    emissiveMap: windowMap,
+    emissiveIntensity: s.light ? 2 : 0,
+  });
+  // Crossfade the actual sRGB albedo in linear light. Only finish changes
+  // keep a second set of textures alive, and only for the duration of the fade.
+  const mix = { value: previous ? 0 : 1 },
+    from = { value: previous?.map ?? map };
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.pcbMix = mix;
+    shader.uniforms.pcbFrom = from;
+    shader.fragmentShader =
+      "uniform float pcbMix; uniform sampler2D pcbFrom;\n" +
+      shader.fragmentShader
+        .replace(
+          "#include <map_fragment>",
+          "diffuseColor *= mix(texture2D(pcbFrom, vMapUv), texture2D(map, vMapUv), pcbMix);",
+        )
+        .replace(
+          "#include <tonemapping_fragment>",
+          `#include <tonemapping_fragment>\n      // The punchy AgX print look, before conversion to display sRGB.\n      vec3 film = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(1.27));\n      float luma = dot(film,vec3(.2126,.7152,.0722));\n      gl_FragColor.rgb = max(vec3(0.),mix(vec3(luma),film,1.15)) * 1.08;`,
+        );
+  };
   return {
-    albedo,
-    normal,
-    roughMetal,
-    clearcoat,
-    emissive,
+    material,
+    fade(t: number) {
+      mix.value = t;
+      if (t === 1) from.value = map;
+    },
     dispose() {
-      albedo.dispose();
-      normal.dispose();
-      roughMetal.dispose();
-      clearcoat.dispose();
-      emissive?.dispose();
+      material.dispose();
+      map.dispose();
+      normalMap.dispose();
+      packed.dispose();
+      windowMap?.dispose();
     },
   };
 }
 
-function isCapableDesktopForPathTracing(renderer: THREE.WebGLRenderer): boolean {
-  if (typeof window === "undefined") return false;
-  const isTouch = window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 1;
-  if (isTouch || window.innerWidth < 900) return false;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
-  if ((navigator.hardwareConcurrency || 2) < 4) return false;
-  const gl = renderer.getContext();
-  if (!gl || !(gl instanceof WebGL2RenderingContext)) return false;
-  const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-  if (dbg) {
-    const gpu = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "").toLowerCase();
-    if (gpu.includes("swiftshader") || gpu.includes("llvmpipe") || gpu.includes("software")) {
-      return false;
-    }
+function substrate(s: PcbBoardSpec) {
+  const { w, h, thickness } = s;
+  const shape = new THREE.Shape(
+    s.outline.map(([x, y]) => new THREE.Vector2(x, h - y)),
+  );
+  for (const { x, y, r, slot } of s.holes) {
+    const hole = new THREE.Path();
+    if (slot) {
+      hole.absarc(x + slot / 2, h - y, r, -Math.PI / 2, Math.PI / 2, false);
+      hole.absarc(x - slot / 2, h - y, r, Math.PI / 2, Math.PI * 1.5, false);
+    } else hole.absarc(x, h - y, r, 0, Math.PI * 2, false);
+    shape.holes.push(hole);
   }
-  return !!gl.getExtension("EXT_color_buffer_float");
+  const bevel = 0.052;
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: thickness - 2 * bevel,
+    bevelEnabled: true,
+    bevelSegments: 3,
+    bevelSize: bevel,
+    bevelThickness: bevel,
+    bevelOffset: -bevel,
+    curveSegments: 18,
+  });
+  // ExtrudeGeometry puts both lids in group zero, bottom triangles first.
+  // Split them instead of masking the front with a second coplanar mesh.
+  const [{ count }, sides] = geometry.groups;
+  geometry.clearGroups();
+  geometry.addGroup(0, count / 2, 1);
+  geometry.addGroup(count / 2, count / 2, 0);
+  geometry.addGroup(sides.start, sides.count, 2);
+  const { uv, position } = geometry.attributes;
+  for (let i = 0; i < uv.count; i++) {
+    if (i < count) uv.setXY(i, position.getX(i) / w, position.getY(i) / h);
+    else uv.setXY(i, uv.getX(i) / 9, (position.getZ(i) + bevel) / thickness);
+  }
+  geometry.translate(-w / 2, -h / 2, -thickness / 2 + bevel);
+  return geometry;
 }
 
-export type PcbViewerOptions = {
-  canvas: HTMLCanvasElement;
-  ptCanvas?: HTMLCanvasElement | null;
-  spec: PcbBoardSpec;
-  autoTilt?: boolean;
-  enableRayTracing?: boolean;
-  onStats?: (stats: PcbStats) => void;
-};
+function boardModel(
+  s: PcbBoardSpec,
+  card: boolean,
+  previous?: ReturnType<typeof face>[],
+) {
+  const group = new THREE.Group();
+  const faces = [
+    face(s, false, card, previous?.[0].material),
+    face(s, true, card, previous?.[1].material),
+  ];
+  const edge = laminate();
+  const geo = substrate(s);
+  group.add(new THREE.Mesh(geo, [faces[0].material, faces[1].material, edge]));
+  const [r, g, b] = finishTint(s.finish);
+  const metal = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color().setRGB(
+      r / 255,
+      g / 255,
+      b / 255,
+      THREE.SRGBColorSpace,
+    ),
+    metalness: 0.98,
+    roughness: s.finish === "ENIG Gold" ? 0.14 : 0.26,
+    side: THREE.DoubleSide,
+  });
+  const parts: THREE.BufferGeometry[] = [];
+  for (const p of s.holes)
+    if (p.pad) {
+      const x = p.x - s.w / 2,
+        y = s.h / 2 - p.y,
+        z = s.thickness / 2;
+      // One revolved wall includes both 1.8 mm annuli and the plated barrel.
+      const barrel = new THREE.LatheGeometry(
+        [
+          [0.9, -z - 0.002],
+          [0.88, -z - 0.028],
+          [p.r + 0.03, -z - 0.028],
+          [p.r - 0.003, -z],
+          [p.r - 0.003, z],
+          [p.r + 0.03, z + 0.028],
+          [0.88, z + 0.028],
+          [0.9, z + 0.002],
+        ].map(([x, y]) => new THREE.Vector2(x, y)),
+        32,
+      );
+      barrel.rotateX(Math.PI / 2);
+      const mesh = new THREE.Mesh(barrel, metal);
+      mesh.position.set(x, y, 0);
+      group.add(mesh);
+      parts.push(barrel);
+    }
+  return {
+    group,
+    faces,
+    dispose() {
+      for (const f of faces) f.dispose();
+      for (const part of parts) part.dispose();
+      geo.dispose();
+      metal.dispose();
+      edge.map?.dispose();
+      edge.dispose();
+    },
+  };
+}
 
-export type PcbViewerHandle = {
-  updateSpec: (spec: PcbBoardSpec) => void;
-  setAutoTilt: (enabled: boolean) => void;
-  resetView: () => void;
-  triggerRayTrace: () => void;
-  captureStudioPng: (opts?: { width?: number; height?: number; includeWordmark?: boolean }) => Promise<Blob | null>;
-  dispose: () => void;
-};
+function contactShadow(s: PcbBoardSpec) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 384;
+  const ctx = canvas.getContext("2d")!;
+  ctx.beginPath();
+  for (const [x, y] of s.outline)
+    ctx.lineTo(58 + (x * 268) / s.w, 58 + (y * 268) / s.h);
+  ctx.closePath();
+  ctx.fillStyle = "#0b291d";
+  ctx.filter = "blur(16px)";
+  ctx.globalAlpha = 0.23;
+  ctx.fill();
+  ctx.filter = "blur(4px)";
+  ctx.globalAlpha = 0.28;
+  ctx.fill();
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({
+    map,
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    side: THREE.DoubleSide,
+  });
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry((s.w * 384) / 268, (s.h * 384) / 268),
+    mat,
+  );
+  return {
+    mesh,
+    dispose() {
+      map.dispose();
+      mat.dispose();
+      mesh.geometry.dispose();
+    },
+  };
+}
 
-export function createPcbViewer(options: PcbViewerOptions): PcbViewerHandle {
-  const { canvas, ptCanvas } = options;
-  let currentSpec = options.spec;
-  let autoTilt = options.autoTilt ?? true;
-  const allowRayTrace = options.enableRayTracing ?? true;
+function capable(renderer: THREE.WebGLRenderer) {
+  if (
+    matchMedia(
+      "(pointer:coarse), (prefers-reduced-motion:reduce), (max-width:899px)",
+    ).matches ||
+    (navigator.hardwareConcurrency || 2) < 4 ||
+    navigator.maxTouchPoints > 1
+  )
+    return false;
+  const gl = renderer.getContext(),
+    dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpu = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+  return (
+    !/swiftshader|llvmpipe|software/i.test(gpu) &&
+    !!gl.getExtension("EXT_color_buffer_float")
+  );
+}
 
+const samples = 48;
+export function createPcbViewer(options: Options): PcbViewerHandle {
+  const { canvas, ptCanvas, card = false } = options;
+  const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const mobile = matchMedia("(pointer:coarse), (max-width:767px)").matches;
+  let spec = options.spec,
+    tilt = !!options.autoTilt && !reduced;
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
     antialias: true,
-    powerPreference: "high-performance",
-    preserveDrawingBuffer: false,
+    powerPreference: card ? "low-power" : "high-performance",
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping;
-  renderer.toneMappingExposure = 1.1;
-  renderer.shadowMap.enabled = false;
-
-  const isMobile = typeof window !== "undefined" && (window.innerWidth < 768 || navigator.maxTouchPoints > 1);
-  const maxDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2);
-  let currentDpr = maxDpr;
-  renderer.setPixelRatio(currentDpr);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 4000);
-
-  const hdrTex = createStudioHdrEnvironment();
+  renderer.toneMappingExposure = 1.02;
+  renderer.setClearColor(0, 0);
+  const maxDpr = Math.min(
+    devicePixelRatio || 1,
+    card ? 1.25 : mobile ? 1.75 : 2,
+  );
+  let dpr = maxDpr;
+  renderer.setPixelRatio(dpr);
+  const scene = new THREE.Scene(),
+    camera = new THREE.PerspectiveCamera(30, 1, 0.3, 4000);
+  const hdr = studioLight();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  pmrem.compileEquirectangularShader();
-  const envRT = pmrem.fromEquirectangular(hdrTex);
-  scene.environment = envRT.texture;
-  scene.environmentIntensity = 1.25;
-
-  const keyLight = new THREE.DirectionalLight(0xfff8ec, 1.35);
-  keyLight.position.set(-90, 125, 160);
-  const rimLight = new THREE.DirectionalLight(0xd9f7e8, 0.65);
-  rimLight.position.set(110, -70, -90);
-  const fillLight = new THREE.HemisphereLight(0xf6fbf8, 0xcbdcd3, 0.35);
-  scene.add(keyLight, rimLight, fillLight);
-
-  const boardGroup = new THREE.Group();
-  scene.add(boardGroup);
-
-  const shadowTex = createContactShadowTexture();
-  const shadowGeo = new THREE.PlaneGeometry(1, 1);
-  const shadowMat = new THREE.MeshBasicMaterial({
-    map: shadowTex,
-    transparent: true,
-    opacity: 0.72,
-    depthWrite: false,
-  });
-  const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
-  shadowPlane.position.set(0, -18, -28);
-  shadowPlane.rotation.x = -0.35;
-  scene.add(shadowPlane);
-
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.075;
+  const env = pmrem.fromEquirectangular(hdr);
+  scene.environment = env.texture;
+  scene.environmentIntensity = 0.92;
+  const key = new THREE.DirectionalLight(0xfff8ec, 1.2),
+    rim = new THREE.DirectionalLight(0xe3f8ff, 0.8);
+  key.position.set(-85, 110, 150);
+  rim.position.set(112, -60, -81);
+  let model = boardModel(spec, card);
+  let shadow = contactShadow(spec);
+  const mount = new THREE.Group();
+  mount.add(model.group);
+  scene.add(mount, shadow.mesh, key, rim);
+  const controls = new OrbitControls(camera, card ? null : canvas);
   controls.enablePan = false;
-  controls.rotateSpeed = 0.78;
-  controls.zoomSpeed = 0.85;
-  controls.minPolarAngle = 0.2;
-  controls.maxPolarAngle = Math.PI - 0.2;
-
-  let boardDisposables: (() => void)[] = [];
-  let activeMaps: PcbMaps | null = null;
-  let lastGeometryKey = "";
-  let frontMaterial: THREE.MeshPhysicalMaterial | null = null;
-  let backMaterial: THREE.MeshPhysicalMaterial | null = null;
-  let edgeMaterial: THREE.MeshStandardMaterial | null = null;
-  let barrelMaterial: THREE.MeshPhysicalMaterial | null = null;
-
-  function geometryKey(s: PcbBoardSpec): string {
-    return [
-      s.w,
-      s.h,
-      s.thickness,
-      s.outline.length,
-      s.holes
-        .map(
-          (p) =>
-            p.x.toFixed(1) +
-            "," +
-            p.y.toFixed(1) +
-            "," +
-            p.r.toFixed(2) +
-            "," +
-            p.slot.toFixed(1) +
-            "," +
-            (p.pad ? 1 : 0),
-        )
-        .join(";"),
-    ].join("|");
+  controls.enableDamping = !reduced;
+  controls.dampingFactor = 0.14;
+  controls.rotateSpeed = 0.66;
+  controls.zoomSpeed = 0.83;
+  controls.minPolarAngle = 0.15;
+  controls.maxPolarAngle = Math.PI - 0.15;
+  let w = 0,
+    h = 0,
+    disposed = false,
+    visible = true,
+    paused = false,
+    dragging = false,
+    frame = 0;
+  let previous: typeof model | undefined,
+    fadeStart = 0;
+  let mode: PcbStats["mode"] = "pbr",
+    fps = 0,
+    rendered = 0,
+    period = 0,
+    last = 0,
+    fast = 0;
+  let allowTrace =
+    !card &&
+    !!ptCanvas &&
+    options.enableRayTracing !== false &&
+    capable(renderer);
+  let tracer: WebGLPathTracer | undefined,
+    traceRenderer: THREE.WebGLRenderer | undefined;
+  let denoise: DenoiseMaterial | undefined;
+  const traceMaterials: THREE.MeshPhysicalMaterial[] = [];
+  function releaseTraceMaterials() {
+    for (const m of traceMaterials) m.dispose();
+    traceMaterials.length = 0;
   }
-
-  function positionCameraForBoard(s: PcbBoardSpec) {
-    const maxDim = Math.max(s.w, s.h);
-    const dist = maxDim * 2.15;
-    camera.position.set(-dist * 0.24, -dist * 0.16, dist * 0.96);
-    controls.target.set(0, 0, 0);
-    controls.minDistance = maxDim * 0.95;
-    controls.maxDistance = maxDim * 4.2;
-    controls.update();
-    shadowPlane.scale.set(s.w * 1.42, s.h * 1.32, 1);
-    shadowPlane.position.set(0, -s.h * 0.28, -Math.max(18, maxDim * 0.22));
+  function releaseTracer() {
+    releaseTraceMaterials();
+    denoise?.dispose();
+    tracer?.dispose();
+    traceRenderer?.dispose();
+    denoise = undefined;
+    tracer = undefined;
+    traceRenderer = undefined;
   }
-
-  function buildBoardMeshes(s: PcbBoardSpec, resetCam: boolean) {
-    const gKey = geometryKey(s);
-    const profile = getMaskProfile(s.mask);
-    const isEnig = s.finish === "ENIG Gold";
-
-    const nextMaps = buildPcbMaps(s);
-    for (const tex of [nextMaps.albedo, nextMaps.normal, nextMaps.roughMetal, nextMaps.clearcoat, nextMaps.emissive]) {
-      if (!tex) continue;
-      tex.repeat.set(1 / s.w, 1 / s.h);
-    }
-
-    if (gKey === lastGeometryKey && frontMaterial && backMaterial && edgeMaterial && barrelMaterial) {
-      frontMaterial.map = nextMaps.albedo;
-      frontMaterial.normalMap = nextMaps.normal;
-      frontMaterial.roughnessMap = nextMaps.roughMetal;
-      frontMaterial.metalnessMap = nextMaps.roughMetal;
-      frontMaterial.clearcoatMap = nextMaps.clearcoat;
-      frontMaterial.clearcoatRoughness = profile.clearcoatRoughness;
-      frontMaterial.emissiveMap = nextMaps.emissive;
-      frontMaterial.emissive.setHex(s.light ? 0xffc75f : 0x000000);
-      frontMaterial.emissiveIntensity = s.light ? 1.45 : 0;
-      frontMaterial.needsUpdate = true;
-
-      backMaterial.color.setRGB(profile.base[0] / 255, profile.base[1] / 255, profile.base[2] / 255);
-      backMaterial.roughness = profile.roughness;
-      backMaterial.clearcoat = profile.clearcoat;
-      backMaterial.clearcoatRoughness = profile.clearcoatRoughness;
-      backMaterial.needsUpdate = true;
-
-      barrelMaterial.color.setHex(isEnig ? 0xf5c85c : 0xd6dde4);
-      barrelMaterial.roughness = isEnig ? 0.14 : 0.25;
-      barrelMaterial.metalness = isEnig ? 0.98 : 0.93;
-      barrelMaterial.needsUpdate = true;
-
-      activeMaps?.dispose();
-      activeMaps = nextMaps;
-      return;
-    }
-
-    for (const fn of boardDisposables) fn();
-    boardDisposables = [];
-    while (boardGroup.children.length) boardGroup.remove(boardGroup.children[0]);
-    activeMaps?.dispose();
-    activeMaps = nextMaps;
-    lastGeometryKey = gKey;
-
-    const { w, h, thickness } = s;
-    const shape = new THREE.Shape(s.outline.map(([x, y]) => new THREE.Vector2(x, h - y)));
-
-    for (const { x, y, r, slot } of s.holes) {
-      const holePath = new THREE.Path();
-      if (slot > 0) {
-        holePath.absarc(x + slot / 2, h - y, r, -Math.PI / 2, Math.PI / 2, false);
-        holePath.absarc(x - slot / 2, h - y, r, Math.PI / 2, Math.PI * 1.5, false);
-      } else {
-        holePath.absarc(x, h - y, r, 0, Math.PI * 2, false);
-      }
-      shape.holes.push(holePath);
-    }
-
-    const bevel = Math.min(0.055, thickness * 0.08);
-    const boardGeo = new THREE.ExtrudeGeometry(shape, {
-      depth: Math.max(0.2, thickness - bevel * 2),
-      bevelEnabled: true,
-      bevelThickness: bevel,
-      bevelSize: bevel,
-      bevelSegments: 3,
-      curveSegments: 48,
+  let epoch = 0,
+    settle: ReturnType<typeof setTimeout> | undefined,
+    sceneDirty = true;
+  const direction = new THREE.Vector3(),
+    shift = new THREE.Vector3();
+  const stats = () =>
+    options.onStats?.({
+      mode,
+      fps,
+      dpr,
+      samples: mode === "pbr" ? 0 : Math.floor(tracer?.samples ?? 0),
     });
-    boardGeo.translate(-w / 2, -h / 2, -(thickness - bevel * 2) / 2);
-    boardGeo.computeVertexNormals();
-
-    frontMaterial = new THREE.MeshPhysicalMaterial({
-      map: nextMaps.albedo,
-      normalMap: nextMaps.normal,
-      normalScale: new THREE.Vector2(0.85, 0.85),
-      roughnessMap: nextMaps.roughMetal,
-      metalnessMap: nextMaps.roughMetal,
-      roughness: 1.0,
-      metalness: 1.0,
-      clearcoat: 1.0,
-      clearcoatMap: nextMaps.clearcoat,
-      clearcoatRoughness: profile.clearcoatRoughness,
-      ior: 1.52,
-      reflectivity: 0.78,
-      envMapIntensity: 1.35,
-      emissive: new THREE.Color(s.light ? 0xffc75f : 0x000000),
-      emissiveMap: nextMaps.emissive,
-      emissiveIntensity: s.light ? 1.45 : 0,
-    });
-
-    const edgeTex = createFr4EdgeTexture(profile.fr4EdgeTint);
-    edgeTex.repeat.set(0.12, 1 / Math.max(0.6, thickness));
-    edgeMaterial = new THREE.MeshStandardMaterial({
-      map: edgeTex,
-      roughness: 0.54,
-      metalness: 0.04,
-      envMapIntensity: 0.75,
-    });
-
-    backMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(profile.base[0] / 255, profile.base[1] / 255, profile.base[2] / 255),
-      roughness: profile.roughness,
-      metalness: 0.0,
-      clearcoat: profile.clearcoat,
-      clearcoatRoughness: profile.clearcoatRoughness,
-      ior: 1.52,
-      envMapIntensity: 1.1,
-    });
-
-    const boardMesh = new THREE.Mesh(boardGeo, [frontMaterial, edgeMaterial]);
-    boardGroup.add(boardMesh);
-
-    const backShapeGeo = new THREE.ShapeGeometry(shape, 48);
-    backShapeGeo.translate(-w / 2, -h / 2, 0);
-    const backMesh = new THREE.Mesh(backShapeGeo, backMaterial);
-    backMesh.rotation.y = Math.PI;
-    backMesh.position.z = -thickness / 2 - 0.008;
-    backMesh.scale.x = -1;
-    boardGroup.add(backMesh);
-
-    barrelMaterial = new THREE.MeshPhysicalMaterial({
-      color: isEnig ? 0xf5c85c : 0xd6dde4,
-      metalness: isEnig ? 0.98 : 0.93,
-      roughness: isEnig ? 0.14 : 0.25,
-      envMapIntensity: 1.45,
-      side: THREE.DoubleSide,
-    });
-
-    for (const p of s.holes) {
-      if (p.slot > 0) continue;
-      const cx = p.x - w / 2;
-      const cy = h - p.y - h / 2;
-      if (p.pad) {
-        const cylGeo = new THREE.CylinderGeometry(p.r, p.r, thickness + 0.04, 24, 1, true);
-        cylGeo.rotateX(Math.PI / 2);
-        const cyl = new THREE.Mesh(cylGeo, barrelMaterial);
-        cyl.position.set(cx, cy, 0);
-        boardGroup.add(cyl);
-
-        const ringGeo = new THREE.RingGeometry(p.r, p.r + 0.45, 24);
-        const topRing = new THREE.Mesh(ringGeo, barrelMaterial);
-        topRing.position.set(cx, cy, thickness / 2 + 0.025);
-        const botRing = new THREE.Mesh(ringGeo, barrelMaterial);
-        botRing.rotation.y = Math.PI;
-        botRing.position.set(cx, cy, -thickness / 2 - 0.025);
-        boardGroup.add(topRing, botRing);
-        boardDisposables.push(() => {
-          cylGeo.dispose();
-          ringGeo.dispose();
-        });
-      }
-    }
-
-    boardDisposables.push(() => {
-      boardGeo.dispose();
-      backShapeGeo.dispose();
-      edgeTex.dispose();
-      frontMaterial?.dispose();
-      edgeMaterial?.dispose();
-      backMaterial?.dispose();
-      barrelMaterial?.dispose();
-    });
-
-    if (resetCam) positionCameraForBoard(s);
-  }
-
-  buildBoardMeshes(currentSpec, true);
-
-  let width = Math.max(1, canvas.clientWidth || 600);
-  let height = Math.max(1, canvas.clientHeight || 400);
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    width = Math.max(1, Math.round(rect.width || canvas.clientWidth || 600));
-    height = Math.max(1, Math.round(rect.height || canvas.clientHeight || 400));
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
-    if (ptCanvas && ptRenderer) {
-      ptRenderer.setSize(width, height, false);
-      ptTracer?.updateCamera();
-    }
-  }
-  resize();
-  const ro = new ResizeObserver(() => {
-    resize();
-    cancelPathTrace();
-  });
-  ro.observe(canvas);
-
-  const canPathTrace = allowRayTrace && !!ptCanvas && isCapableDesktopForPathTracing(renderer);
-  let ptRenderer: THREE.WebGLRenderer | null = null;
-  let ptTracer: {
-    bounces: number;
-    renderScale: number;
-    tiles: THREE.Vector2;
-    samples?: number;
-    setSceneAsync: (s: THREE.Scene, c: THREE.Camera) => Promise<void>;
-    updateCamera: () => void;
-    renderSample: () => void;
-    dispose?: () => void;
-  } | null = null;
-  let ptLoading = false;
-  let ptActive = false;
-  let ptSamples = 0;
-  let ptSettleTimer: ReturnType<typeof setTimeout> | null = null;
-  const PT_MAX_SAMPLES = 48;
-
-  function hidePtCanvas() {
+  function cancelTrace() {
+    epoch++;
+    clearTimeout(settle);
+    settle = undefined;
     if (ptCanvas) {
+      ptCanvas.style.transition = "none";
       ptCanvas.style.opacity = "0";
-      ptCanvas.style.pointerEvents = "none";
+    }
+    if (mode !== "pbr") {
+      mode = "pbr";
+      stats();
     }
   }
-
-  function cancelPathTrace() {
-    if (ptSettleTimer) {
-      clearTimeout(ptSettleTimer);
-      ptSettleTimer = null;
-    }
-    ptActive = false;
-    ptSamples = 0;
-    hidePtCanvas();
+  function failTrace() {
+    if (disposed) return;
+    allowTrace = false;
+    cancelTrace();
+    releaseTracer();
+    wake();
   }
-
-  async function startPathTrace() {
-    if (!canPathTrace || !ptCanvas || disposed || autoTilt) return;
-    if (!ptTracer) {
-      if (ptLoading) return;
-      ptLoading = true;
-      try {
-        const mod = (await import("three-gpu-pathtracer")) as unknown as {
-          WebGLPathTracer?: new (r: THREE.WebGLRenderer) => NonNullable<typeof ptTracer>;
-        };
-        if (disposed || !mod.WebGLPathTracer) return;
-        ptRenderer = new THREE.WebGLRenderer({
+  async function startTrace(ticket: number) {
+    if (!allowTrace || !ptCanvas || disposed || ticket !== epoch) return;
+    try {
+      if (!tracer) {
+        // 0.0.31 supplies the HDR texture but removed WebGLPathTracer. The
+        // aliased WebGL build is the same MIT library, loaded only on idle.
+        const { WebGLPathTracer, DenoiseMaterial } =
+          await import("three-gpu-pathtracer-webgl");
+        if (disposed || ticket !== epoch) return;
+        traceRenderer = new THREE.WebGLRenderer({
           canvas: ptCanvas,
           alpha: true,
-          antialias: true,
           powerPreference: "high-performance",
         });
-        ptRenderer.outputColorSpace = THREE.SRGBColorSpace;
-        ptRenderer.toneMapping = THREE.AgXToneMapping;
-        ptRenderer.toneMappingExposure = 1.1;
-        ptRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-        ptRenderer.setSize(width, height, false);
-        const tracer = new mod.WebGLPathTracer(ptRenderer);
-        tracer.bounces = 4;
-        tracer.renderScale = 0.85;
+        traceRenderer.outputColorSpace = renderer.outputColorSpace;
+        traceRenderer.toneMapping = renderer.toneMapping;
+        traceRenderer.toneMappingExposure = renderer.toneMappingExposure;
+        traceRenderer.setPixelRatio(
+          Math.min(Math.max(devicePixelRatio, 1.25), 1.5),
+        );
+        tracer = new WebGLPathTracer(traceRenderer);
+        tracer.bounces = 3;
+        const filter = (denoise = new DenoiseMaterial({
+          sigma: 1.45,
+          kSigma: 1.3,
+          threshold: 0.04,
+        }));
+        // Bring the settled image closer to the contrast of the moving PBR pass.
+        filter.fragmentShader = filter.fragmentShader.replace(
+          "#include <tonemapping_fragment>",
+          `#include <tonemapping_fragment>
+          vec3 film = pow(max(gl_FragColor.rgb,vec3(0.0)),vec3(1.15));
+          float luma = dot(film,vec3(.2126,.7152,.0722));
+          gl_FragColor.rgb = max(vec3(0.),mix(vec3(luma),film,1.09)) * 1.045;`,
+        );
+        // Filter complete samples only. Partial tiles never flash on screen.
+        tracer.renderToCanvasCallback = (target, renderer, quad) => {
+          if (!tracer || tracer.samples % 1 !== 0) return;
+          const pass = quad.material;
+          filter.map = target.texture;
+          quad.material = filter;
+          quad.render(renderer);
+          quad.material = pass;
+        };
         tracer.tiles.set(2, 2);
-        ptTracer = tracer;
-      } catch {
-        ptLoading = false;
-        return;
+        tracer.renderDelay = 0;
+        tracer.minSamples = 1;
+        tracer.fadeDuration = 0;
+        tracer.rasterizeScene = false;
       }
-      ptLoading = false;
-    }
-    if (!ptTracer || disposed) return;
-    const prevEnv = scene.environment;
-    scene.environment = hdrTex;
-    try {
-      await ptTracer.setSceneAsync(scene, camera);
+      traceRenderer!.setSize(w, h, false);
+      if (sceneDirty) {
+        // The tracer samples the equirectangular light directly. The PBR
+        // pass keeps its prefiltered texture and contact shadow throughout.
+        const traced = new THREE.Scene();
+        traced.environment = hdr;
+        traced.environmentIntensity = scene.environmentIntensity;
+        releaseTraceMaterials();
+        const plates = mount.clone();
+        // The WebGL tracer can return black pixels for the second dielectric
+        // lobe on Metal. Fold the mask into one specular lobe just for this
+        // pass. The physical preview keeps its full clearcoat and relief.
+        plates.traverse((node) => {
+          if (!(node instanceof THREE.Mesh) || !Array.isArray(node.material))
+            return;
+          node.material = node.material.map((m) => {
+            if (!(m instanceof THREE.MeshPhysicalMaterial) || !m.clearcoatMap)
+              return m;
+            const copy = m.clone();
+            copy.clearcoat = 0;
+            copy.clearcoatNormalMap = null;
+            copy.clearcoatMap = null;
+            copy.specularIntensity = spec.mask === "Matte Black" ? 0.32 : 0.91;
+            traceMaterials.push(copy);
+            return copy;
+          });
+        });
+        traced.add(plates, key.clone(), rim.clone());
+        tracer.setScene(traced, camera);
+        sceneDirty = false;
+      } else tracer.updateCamera();
+      ptCanvas.style.transition = "opacity .14s linear";
+      mode = "raytracing";
+      stats();
+      wake();
     } catch {
-      scene.environment = prevEnv;
+      failTrace();
+    }
+  }
+  function settleTrace() {
+    if (
+      !allowTrace ||
+      dragging ||
+      tilt ||
+      settle ||
+      disposed ||
+      paused ||
+      !visible ||
+      document.hidden
+    )
+      return;
+    const ticket = epoch;
+    settle = setTimeout(() => {
+      settle = undefined;
+      void startTrace(ticket);
+    }, 850);
+  }
+  function pose(view: "studio" | "front" | "back" = "studio") {
+    const dim = Math.max(spec.w, spec.h);
+    const studio = view === "studio";
+    mount.rotation.set(0, 0, studio ? studioPose.roll : 0);
+    controls.target.set(0, 0, 0);
+    // Clear angular damping before positioning the camera.
+    controls.enableDamping = false;
+    controls.update();
+    controls.minDistance = dim * 0.55;
+    controls.maxDistance = dim * 8;
+    camera.position
+      .set(
+        studio ? studioPose.x : 0,
+        studio ? studioPose.y : 0,
+        view === "back" ? -1 : 1,
+      )
+      .normalize()
+      .multiplyScalar(dim * studioPose.distance);
+    controls.update();
+    controls.enableDamping = !reduced;
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    const v = new THREE.Vector3();
+    let size = 0;
+    for (const [x, y] of spec.outline) {
+      v.set(x - spec.w / 2, spec.h / 2 - y, spec.thickness / 2)
+        .applyQuaternion(mount.quaternion)
+        .project(camera);
+      size = Math.max(size, Math.abs(v.x), Math.abs(v.y));
+    }
+    camera.zoom = (card ? 0.86 : studio ? (mobile ? 0.86 : 0.87) : 0.9) / size;
+    camera.updateProjectionMatrix();
+    sceneDirty = true;
+  }
+  function resize() {
+    const width = canvas.clientWidth || 1,
+      height = canvas.clientHeight || 1;
+    if (width === w && height === h) return;
+    cancelTrace();
+    w = width;
+    h = height;
+    camera.aspect = w / h;
+    renderer.setSize(w, h, false);
+    pose();
+    wake();
+  }
+  function render() {
+    shadow.mesh.quaternion.copy(mount.quaternion);
+    camera.getWorldDirection(direction);
+    const scale = Math.max(spec.w, spec.h);
+    shift.set(0.006, -0.027, 0).applyQuaternion(camera.quaternion);
+    shadow.mesh.position
+      .copy(direction)
+      .multiplyScalar(0.024)
+      .add(shift)
+      .multiplyScalar(scale);
+    shadow.mesh.material.opacity = Math.min(1, Math.abs(direction.z) * 2.5);
+    renderer.render(scene, camera);
+  }
+  function wake() {
+    if (!disposed && !paused && visible && !document.hidden && !frame)
+      frame = requestAnimationFrame(tick);
+  }
+  function governor(now: number) {
+    if (now - last > 160) {
+      period = now;
+      rendered = 0;
+    }
+    last = now;
+    rendered++;
+    if (now - period < 500) return;
+    const avg = (now - period) / rendered;
+    fps = Math.round(1000 / avg);
+    const before = dpr;
+    if (avg > 19.4) {
+      dpr = Math.max(0.75, dpr - 0.25);
+      fast = 0;
+    } else if (avg < 17 && ++fast >= 4) {
+      dpr = Math.min(maxDpr, dpr + 0.25);
+      fast = 0;
+    }
+    if (dpr !== before) renderer.setPixelRatio(dpr);
+    period = now;
+    rendered = 0;
+    stats();
+  }
+  function tick(now: number) {
+    frame = 0;
+    if (disposed || paused || !visible || document.hidden) return;
+    if (mode === "raytracing" && tracer && ptCanvas) {
+      try {
+        const before = Math.floor(tracer.samples);
+        tracer.renderSample();
+        const after = Math.floor(tracer.samples);
+        if (after !== before) {
+          ptCanvas.style.opacity = String(
+            Math.min(1, Math.max(0, (after - 3) / 14)),
+          );
+          if (after >= samples) mode = "raytraced";
+          stats();
+        }
+        if (after < samples) wake();
+      } catch {
+        failTrace();
+      }
       return;
     }
-    scene.environment = prevEnv;
-    ptSamples = 0;
-    ptActive = true;
+    if (mode === "raytraced") return;
+    if (previous) {
+      const t = Math.min(1, (now - fadeStart) / 260);
+      for (const f of model.faces) f.fade(Math.max(0, t));
+      if (t === 1) {
+        previous.dispose();
+        previous = undefined;
+      }
+    }
+    if (tilt) {
+      mount.rotation.y = Math.sin(now * 0.00085) * 0.175;
+      mount.rotation.x = Math.sin(now * 0.0013) * 0.06;
+      sceneDirty = true;
+    }
+    const moving = controls.update();
+    if (moving) cancelTrace();
+    governor(now);
+    render();
+    if (tilt || dragging || moving || previous) wake();
+    else {
+      if (dpr !== maxDpr) wakeRestore();
+      settleTrace();
+    }
   }
-
-  function schedulePathTrace() {
-    if (!canPathTrace || autoTilt) return;
-    cancelPathTrace();
-    ptSettleTimer = setTimeout(() => {
-      void startPathTrace();
-    }, 550);
+  function wakeRestore() {
+    // Restore a crisp still without starting an idle animation loop.
+    dpr = maxDpr;
+    renderer.setPixelRatio(dpr);
+    render();
+    stats();
   }
-
-  let userInteracting = false;
-  let idleTime = 0;
+  function interact() {
+    cancelTrace();
+    tilt = false;
+    options.onInteraction?.();
+    wake();
+  }
   controls.addEventListener("start", () => {
-    userInteracting = true;
-    autoTilt = false;
-    cancelPathTrace();
+    dragging = true;
+    interact();
   });
   controls.addEventListener("end", () => {
-    userInteracting = false;
-    schedulePathTrace();
+    dragging = false;
+    wake();
   });
-
-  let visible = true;
-  const io = new IntersectionObserver(
-    (entries) => {
-      visible = entries.some((e) => e.isIntersecting);
-    },
-    { threshold: 0.01 },
-  );
-  io.observe(canvas);
-
-  let disposed = false;
-  let rafId = 0;
-  let lastTs = performance.now();
-  let frameCount = 0;
-  let fpsAccum = 0;
-  let smoothedFps = 60;
-  let slowFrames = 0;
-  let fastFrames = 0;
-  let lastStatsEmit = 0;
-
-  function emitStats(now: number) {
-    if (!options.onStats || now - lastStatsEmit < 320) return;
-    lastStatsEmit = now;
-    const mode: PcbRenderMode = ptActive
-      ? ptSamples >= PT_MAX_SAMPLES
-        ? "raytraced"
-        : "raytracing"
-      : "pbr";
-    options.onStats({
-      fps: Math.round(smoothedFps),
-      dpr: Number(currentDpr.toFixed(2)),
-      mode,
-      samples: ptSamples,
-    });
+  controls.addEventListener("change", wake);
+  const ro = new ResizeObserver(resize);
+  const io =
+    typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver((entries) => {
+          visible = entries.some((e) => e.isIntersecting);
+          visibility();
+        });
+  function visibility() {
+    if (paused || !visible || document.hidden) {
+      cancelTrace();
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else wake();
   }
-
-  function tick(now: number) {
-    if (disposed) return;
-    rafId = requestAnimationFrame(tick);
-    if (!visible || document.hidden) {
-      lastTs = now;
-      return;
-    }
-
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
-    lastTs = now;
-
-    if (autoTilt && !userInteracting) {
-      idleTime += dt;
-      boardGroup.rotation.y = Math.sin(idleTime * 0.65) * 0.32;
-      boardGroup.rotation.x = Math.sin(idleTime * 0.42 + 0.6) * 0.14 - 0.06;
-      boardGroup.position.y = Math.sin(idleTime * 0.85) * 0.9;
-    } else {
-      boardGroup.rotation.y += (0 - boardGroup.rotation.y) * Math.min(1, dt * 8);
-      boardGroup.rotation.x += (0 - boardGroup.rotation.x) * Math.min(1, dt * 8);
-      boardGroup.position.y += (0 - boardGroup.position.y) * Math.min(1, dt * 8);
-    }
-
-    controls.update();
-
-    if (ptActive && ptTracer && ptSamples < PT_MAX_SAMPLES) {
-      ptTracer.renderSample();
-      ptSamples = Math.floor(ptTracer.samples || ptSamples + 1);
-      if (ptCanvas && ptSamples >= 4) {
-        ptCanvas.style.opacity = String(Math.min(1, (ptSamples - 2) / 10));
-      }
-      emitStats(now);
-      return;
-    }
-
-    if (ptActive && ptSamples >= PT_MAX_SAMPLES) {
-      emitStats(now);
-      return;
-    }
-
-    renderer.render(scene, camera);
-
-    frameCount++;
-    fpsAccum += dt;
-    if (fpsAccum >= 0.45) {
-      const instFps = frameCount / fpsAccum;
-      smoothedFps = smoothedFps * 0.6 + instFps * 0.4;
-      const avgMs = (fpsAccum / frameCount) * 1000;
-      if (avgMs > 19.5 && currentDpr > 1.0) {
-        slowFrames++;
-        fastFrames = 0;
-        if (slowFrames >= 2) {
-          currentDpr = Math.max(1.0, Number((currentDpr - 0.25).toFixed(2)));
-          renderer.setPixelRatio(currentDpr);
-          slowFrames = 0;
-        }
-      } else if (avgMs < 13.5 && currentDpr < maxDpr) {
-        fastFrames++;
-        slowFrames = 0;
-        if (fastFrames >= 5) {
-          currentDpr = Math.min(maxDpr, Number((currentDpr + 0.25).toFixed(2)));
-          renderer.setPixelRatio(currentDpr);
-          fastFrames = 0;
-        }
-      }
-      frameCount = 0;
-      fpsAccum = 0;
-    }
-    emitStats(now);
-  }
-
-  rafId = requestAnimationFrame(tick);
-
+  // The optional progressive overlay owns a second context. Losing it
+  // should leave the interactive surface and the current camera intact.
+  ptCanvas?.addEventListener("webglcontextlost", failTrace);
+  document.addEventListener("visibilitychange", visibility);
+  ro.observe(canvas);
+  io?.observe(canvas);
+  resize();
+  render();
+  stats();
   return {
-    updateSpec(nextSpec: PcbBoardSpec) {
-      const prevGeom = geometryKey(currentSpec);
-      currentSpec = nextSpec;
-      cancelPathTrace();
-      buildBoardMeshes(nextSpec, prevGeom !== geometryKey(nextSpec));
-      if (!autoTilt) schedulePathTrace();
+    pause(value) {
+      paused = value;
+      visibility();
     },
-    setAutoTilt(enabled: boolean) {
-      autoTilt = enabled;
-      if (enabled) cancelPathTrace();
-      else schedulePathTrace();
+    interrupt() {
+      cancelTrace();
+      wake();
     },
-    resetView() {
-      cancelPathTrace();
-      positionCameraForBoard(currentSpec);
-      if (!autoTilt) schedulePathTrace();
+    updateSpec(next) {
+      if (next === spec) return;
+      cancelTrace();
+      previous?.dispose();
+      previous = undefined;
+      const reset =
+        spec.w !== next.w ||
+        spec.h !== next.h ||
+        spec.outline.length !== next.outline.length;
+      const morph =
+        !reduced &&
+        !reset &&
+        (spec.mask !== next.mask || spec.finish !== next.finish);
+      const old = model;
+      model = boardModel(next, card, morph ? old.faces : undefined);
+      mount.remove(old.group);
+      mount.add(model.group);
+      if (morph) {
+        previous = old;
+        fadeStart = performance.now();
+      } else old.dispose();
+      spec = next;
+      if (reset) {
+        scene.remove(shadow.mesh);
+        shadow.dispose();
+        shadow = contactShadow(next);
+        scene.add(shadow.mesh);
+        pose();
+      }
+      sceneDirty = true;
+      wake();
     },
-    triggerRayTrace() {
-      autoTilt = false;
-      void startPathTrace();
+    setAutoTilt(enabled) {
+      cancelTrace();
+      tilt = enabled;
+      wake();
     },
-    async captureStudioPng(opts = {}) {
-      const outW = opts.width || 1600;
-      const outH = opts.height || 1000;
-      const includeWordmark = opts.includeWordmark ?? true;
-
-      const prevW = width;
-      const prevH = height;
-      const prevDpr = renderer.getPixelRatio();
-      renderer.setPixelRatio(1);
-      camera.aspect = outW / outH;
-      camera.updateProjectionMatrix();
-      renderer.setSize(outW, outH, false);
-      renderer.render(scene, camera);
-
+    resetView(view) {
+      interact();
+      pose(view);
+      wake();
+    },
+    zoom(factor) {
+      interact();
+      camera.position.setLength(
+        THREE.MathUtils.clamp(
+          camera.position.length() / factor,
+          controls.minDistance,
+          controls.maxDistance,
+        ),
+      );
+      controls.update();
+      wake();
+    },
+    async captureStudioPng({
+      width = 2400,
+      height = 1500,
+      includeWordmark = true,
+      transparent = false,
+      reset = false,
+    } = {}) {
       const out = document.createElement("canvas");
-      out.width = outW;
-      out.height = outH;
+      out.width = width;
+      out.height = height;
       const ctx = out.getContext("2d");
       if (!ctx) return null;
-
-      const grad = ctx.createLinearGradient(0, 0, outW, outH);
-      grad.addColorStop(0, "#eff8ee");
-      grad.addColorStop(1, "#dcece3");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, outW, outH);
-
-      ctx.fillStyle = "rgba(89, 136, 105, 0.22)";
-      const step = Math.round(outW / 64);
-      for (let y = step; y < outH; y += step) {
-        for (let x = step; x < outW; x += step) {
-          ctx.fillRect(x, y, 2, 2);
+      cancelTrace();
+      const oldCamera = camera.clone(),
+        rotation = mount.rotation.clone();
+      const oldDamping = controls.enableDamping;
+      try {
+        renderer.setPixelRatio(1);
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        if (reset) pose();
+        else {
+          camera.zoom *= Math.min(1, camera.aspect / oldCamera.aspect);
+          camera.updateProjectionMatrix();
         }
+        for (const f of model.faces) f.fade(1);
+        render();
+        if (!transparent) {
+          const grad = ctx.createLinearGradient(0, 0, width, height);
+          grad.addColorStop(0, "#eff8ee");
+          grad.addColorStop(1, "#dcece3");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+        }
+        ctx.drawImage(canvas, 0, 0, width, height);
+        if (includeWordmark) {
+          const pad = width * 0.04;
+          ctx.fillStyle = "#143b2e";
+          ctx.font = "600 " + width * 0.021 + "px Switzer, sans-serif";
+          ctx.fillText("ShipAtoms", pad, height - pad * 0.76);
+          ctx.textAlign = "right";
+          ctx.font = "500 " + width * 0.012 + "px monospace";
+          ctx.fillText(
+            spec.w +
+              " x " +
+              spec.h +
+              " x " +
+              spec.thickness +
+              " mm   /   " +
+              spec.mask +
+              "   /   " +
+              spec.finish,
+            width - pad,
+            height - pad * 0.76,
+          );
+        }
+      } finally {
+        camera.copy(oldCamera);
+        mount.rotation.copy(rotation);
+        controls.enableDamping = oldDamping;
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(w, h, false);
+        render();
+        wake();
       }
-
-      ctx.drawImage(canvas, 0, 0, outW, outH);
-
-      if (includeWordmark) {
-        const pad = Math.round(outW * 0.036);
-        ctx.fillStyle = "#153127";
-        ctx.font = "600 " + Math.round(outW * 0.02) + "px ui-sans-serif, system-ui, -apple-system, sans-serif";
-        ctx.fillText("ShipAtoms", pad, outH - pad);
-
-        ctx.fillStyle = "rgba(21, 49, 39, 0.72)";
-        ctx.font = "500 " + Math.round(outW * 0.0135) + "px ui-monospace, SFMono-Regular, monospace";
-        const specText =
-          currentSpec.w +
-          " x " +
-          currentSpec.h +
-          " x " +
-          currentSpec.thickness +
-          " mm  /  " +
-          currentSpec.mask +
-          "  /  " +
-          currentSpec.finish;
-        const m = ctx.measureText(specText);
-        ctx.fillText(specText, outW - pad - m.width, outH - pad);
-      }
-
-      renderer.setPixelRatio(prevDpr);
-      camera.aspect = prevW / prevH;
-      camera.updateProjectionMatrix();
-      renderer.setSize(prevW, prevH, false);
-      renderer.render(scene, camera);
-
-      return new Promise((resolve) => out.toBlob((blob) => resolve(blob), "image/png"));
+      return new Promise((resolve) => out.toBlob(resolve, "image/png"));
     },
     dispose() {
       disposed = true;
-      cancelAnimationFrame(rafId);
-      cancelPathTrace();
-      io.disconnect();
+      cancelTrace();
+      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", visibility);
+      ptCanvas?.removeEventListener("webglcontextlost", failTrace);
       ro.disconnect();
-      controls.dispose();
-      for (const fn of boardDisposables) fn();
-      activeMaps?.dispose();
-      shadowGeo.dispose();
-      shadowMat.dispose();
-      shadowTex.dispose();
-      hdrTex.dispose();
-      envRT.dispose();
+      io?.disconnect();
+      // Passive cards never connect OrbitControls to a DOM node.
+      if (controls.domElement) controls.dispose();
+      releaseTracer();
+      previous?.dispose();
+      model.dispose();
+      shadow.dispose();
+      hdr.dispose();
+      env.dispose();
       pmrem.dispose();
-      ptTracer?.dispose?.();
-      ptRenderer?.dispose();
       renderer.dispose();
+      if (card && !canvas.isConnected) renderer.forceContextLoss();
     },
   };
 }
