@@ -1,11 +1,16 @@
 "use client";
+import {
+  rememberBoard,
+  useRememberBoard,
+  storageNote,
+} from "@/components/BoardMemory";
 import { useState, useEffect, useRef } from "react";
 import { DetailLayout, SectionHeading } from "@/components/LibraryKit";
 import { FilterSelect } from "@/components/Filters";
 import { ActionButton, ActionLink, HardwareThumb } from "@/components/ShellKit";
 import { Purchase } from "@/components/Purchase";
 import { useBrowseState } from "@/components/useBrowseState";
-import { methods, projects, type AppMedia, type Entry } from "@/lib/flash";
+import { appPath, methods, projects, type AppMedia, type Entry } from "@/lib/flash";
 import type { Board } from "@/lib/flash-boards";
 import { Installer, PlayIcon } from "./Flash";
 
@@ -183,6 +188,14 @@ export function Showcase({
   const invalid =
     (state.board && state.board !== board.slug) ||
     (state.variant && state.variant !== entry.variant);
+  const limited = useRememberBoard(
+    ready &&
+      !invalid &&
+      (state.board || state.variant || boards.length === 1 || target)
+      ? board.slug
+      : undefined,
+    chooseVariant ? undefined : appPath(p, entry),
+  );
   const media = p.media ?? [
     {
       image: board.image,
@@ -222,6 +235,7 @@ export function Showcase({
                 />
               </label>
             )}
+            {limited && <small role="status">{storageNote}</small>}
             <a className="selected-board" href={"/flash/" + board.slug}>
               <HardwareThumb src={board.image} wide />
               <span>
@@ -277,7 +291,11 @@ export function Showcase({
                 Flash in browser
               </ActionButton>
             ) : (
-              <ActionLink primary href={entry.url}>
+              <ActionLink
+                primary
+                href={entry.url}
+                onClick={() => rememberBoard(board.slug, appPath(p, entry))}
+              >
                 {methods[entry.mode]}
               </ActionLink>
             )}

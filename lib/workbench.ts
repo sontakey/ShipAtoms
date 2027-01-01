@@ -55,3 +55,34 @@ export function shared(hash: string) {
 export function toggleSaved(data: Lists, path: string) {
   return data.saved.includes(path) ? remove(data, path) : merge(data, [path]);
 }
+
+export const boardKey = "shipatoms-boards-v1";
+export type Selection = { board: string; href?: string };
+export function readBoards(raw: string | null): Selection[] {
+  try {
+    const rows: unknown = JSON.parse(raw || "[]");
+    if (!Array.isArray(rows)) return [];
+    const seen = new Set<string>();
+    return rows
+      .flatMap((row) => {
+        if (typeof row?.board !== "string" || seen.has(row.board)) return [];
+        seen.add(row.board);
+        return [
+          {
+            board: row.board,
+            href: typeof row.href === "string" ? row.href : undefined,
+          },
+        ];
+      })
+      .slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+export function selectBoard(rows: Selection[], board: string, href?: string) {
+  // Browsing the board directory again keeps its most recent firmware.
+  return [
+    { board, href: href ?? rows.find((r) => r.board === board)?.href },
+    ...rows.filter((r) => r.board !== board),
+  ].slice(0, 3);
+}

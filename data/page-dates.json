@@ -1031,7 +1031,7 @@
   "/projects/*": ["2026-12-31", "2026-12-31"],
   "/products/*": ["2026-12-31", "2026-12-31"],
   "/research/*": ["2026-12-31", "2026-12-31"],
-  "/flash/collections/app-pixels": ["2026-12-29", "2026-12-29"],
+  "/flash/collections/app-pixels": ["2026-12-29", "2026-12-31"],
   "/how-to-flash/waveshare-amoled18": ["2026-12-29", "2026-12-30"],
   "/flash/apps/app-pixels-1x1-flappy": ["2026-12-29", "2026-12-29"],
   "/flash/apps/app-pixels-1x1": ["2026-12-29", "2026-12-29"],

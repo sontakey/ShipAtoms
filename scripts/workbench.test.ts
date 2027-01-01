@@ -65,3 +65,21 @@ test("card saves never count as visits and can be reversed on detail pages", () 
   assert.deepEqual(toggleSaved(read(JSON.stringify(saved)), a), start);
   assert.deepEqual(toggleSaved(start, "/tools"), start);
 });
+
+import { readBoards, selectBoard } from "../lib/workbench";
+test("board history keeps the exact build per model, updates recency and caps at three", () => {
+  const href = "/flash/apps/test?board=a&variant=one";
+  const first = selectBoard([], "a", href);
+  const again = selectBoard(selectBoard(first, "b"), "a");
+  assert.deepEqual(again[0], first[0]);
+  assert.equal(selectBoard(again, "a", "new")[0].href, "new");
+  assert.deepEqual(
+    selectBoard(selectBoard(again, "c"), "d").map((r) => r.board),
+    ["d", "c", "a"],
+  );
+  assert.deepEqual(
+    readBoards(JSON.stringify([null, ...first, ...first])),
+    first,
+  );
+  assert.deepEqual(readBoards("{"), []);
+});

@@ -1,3 +1,6 @@
+import { flashBoards } from "@/lib/flash-boards";
+import hub from "@/data/flash-hub.json";
+import { projects, appPath } from "@/lib/flash";
 import { directory } from "@/lib";
 import { hubs, match } from "@/lib/filters";
 import { items } from "@/lib/unified";
@@ -13,6 +16,20 @@ const sources: Record<string, () => unknown> = {
       () => items.filter((item) => match(item, h.filter)),
     ]),
   ),
+  "board-memory": () =>
+    flashBoards.map(({ slug, name, image }) => ({
+      slug,
+      name,
+      image,
+      apps: hub.entries
+        .filter((e) => e.board === slug)
+        .map((e) => ({
+          href: appPath(projects[e.project], e),
+          label: [projects[e.project].name, e.variant]
+            .filter(Boolean)
+            .join(" · "),
+        })),
+    })),
   catalog: () => items,
   directory: () => directory,
   authors: authorNodes,

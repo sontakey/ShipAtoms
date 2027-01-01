@@ -1,3 +1,4 @@
+import { BoardMemory } from "@/components/BoardMemory";
 import { ReadingLayout } from "@/components/ReadingKit";
 import { GuideLinks } from "@/components/Programmatic";
 import { guides } from "@/lib/programmatic";
@@ -198,6 +199,7 @@ export function Directory({ board }: { board?: Board }) {
         >
           {board ? info.name : "ESP32 Web Flasher and Firmware Hub"}
         </PageHero>
+        {!board && <BoardMemory />}
         {!board && siblings}
       </div>
       <ReadingLayout

@@ -1,4 +1,5 @@
 "use client";
+import { BoardMemory } from "./BoardMemory";
 import { track } from "@/lib/analytics";
 import { useEffect, useState, useRef } from "react";
 import { ActionButton, ChoiceStrip, HardwareThumb } from "./ShellKit";
@@ -125,6 +126,15 @@ export function SaveProject({ path }: { path: string }) {
 
 type Entry = { href: string; name: string; owner: string; img: string };
 export function Workbench({ current }: { current?: string }) {
+  return (
+    <>
+      {!current && <BoardMemory />}
+      <ProjectLists current={current} />
+    </>
+  );
+}
+
+function ProjectLists({ current }: { current?: string }) {
   const data = useLists();
   const [index, setIndex] = useState<Map<string, Entry>>();
   const [incoming, setIncoming] = useState<string[]>([]);

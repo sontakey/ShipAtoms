@@ -1,4 +1,5 @@
 "use client";
+import { useRememberBoard, storageNote } from "@/components/BoardMemory";
 import { useState, useRef, useEffect } from "react";
 import { useBrowseState } from "@/components/useBrowseState";
 import { SectionHeading } from "@/components/LibraryKit";
@@ -282,6 +283,9 @@ export default function Flash({
   const [state, change, reset] = useBrowseState(defaults);
   const [limit, setLimit] = useState(12);
   const single = boards.length === 1;
+  const limited = useRememberBoard(
+    single ? boards[0].slug : boards.find((b) => b.slug === state.board)?.slug,
+  );
   const rows = hub.entries.flatMap((entry) => {
     const model = boards.find((b) => b.slug === entry.board);
     if (!model) return [];
@@ -358,6 +362,7 @@ export default function Flash({
     : [{ category: "", groups: results.slice(0, limit) }];
   return (
     <section id="installers">
+      \n {limited && single && <small role="status">{storageNote}</small>}
       {!single && (
         <FilterChips
           label="Board vendor"
