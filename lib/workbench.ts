@@ -86,3 +86,40 @@ export function selectBoard(rows: Selection[], board: string, href?: string) {
     ...rows.filter((r) => r.board !== board),
   ].slice(0, 3);
 }
+
+// Reinsert beside a surviving neighbor in the latest list.
+export function restore(data: Lists, before: string[], path: string) {
+  const pos = before.indexOf(path);
+  if (pos < 0 || data.saved.includes(path)) return data;
+  const saved = [...data.saved];
+  const right = before.slice(pos + 1).find((x) => saved.includes(x));
+  const left = before
+    .slice(0, pos)
+    .reverse()
+    .find((x) => saved.includes(x));
+  saved.splice(
+    right
+      ? saved.indexOf(right)
+      : left
+        ? saved.indexOf(left) + 1
+        : Math.min(pos, saved.length),
+    0,
+    path,
+  );
+  return { ...data, saved };
+}
+export function readingList(rows: { name: string; href: string }[]) {
+  return (
+    "# ShipAtoms reading list\n\n" +
+    rows
+      .map(
+        ({ name, href }) =>
+          "- [" +
+          name.replace(/[\\[\]]/g, "\\$&") +
+          "](https://shipatoms.com" +
+          href +
+          ")\n",
+      )
+      .join("")
+  );
+}

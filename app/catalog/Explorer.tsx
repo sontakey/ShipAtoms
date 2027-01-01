@@ -1,5 +1,5 @@
 "use client";
-import { SaveGrid } from "@/components/Workbench";
+import { SaveGrid, useLists } from "@/components/Workbench";
 import { SaveCard } from "@/components/Bookmark";
 import { ProjectReturn } from "@/components/ProjectReturn";
 import { useIndex } from "@/components/useIndex";
@@ -71,7 +71,15 @@ export default function Explorer({
     set(next);
     show(batch);
   }
-  const rows = items.filter((x) => match(x, s));
+  const { saved } = useLists();
+  const [only, setOnly] = useState(false);
+  const bookmarks = new Set(saved);
+  const pool = only ? items.filter((x) => bookmarks.has(x.href)) : items;
+  function reset() {
+    setOnly(false);
+    update({});
+  }
+  const rows = pool.filter((x) => match(x, s));
   // Keep direct device matches ahead of widely used dependencies.
   const term = norm(
     s.q || items.find((x) => x.href === "/products/" + s.device)?.name || "",
@@ -128,11 +136,33 @@ export default function Explorer({
         <a href="/badges">Creator badges</a>
       </CollectionNav>
       {trends}
-      {status(Boolean(query(s)) || limit > batch)}
+      {status(only || Boolean(query(s)) || limit > batch)}
       <FilterBar
         label="Browse catalog"
-        count={!data && !query(s) ? total : rows.length}
-        reset={() => update({})}
+        count={!only && !data && !query(s) ? total : rows.length}
+        reset={reset}
+        summaryAction={
+          <div className="saved-filter">
+            <button
+              type="button"
+              aria-pressed={only}
+              onClick={() => {
+                setOnly(!only);
+                show(batch);
+              }}
+            >
+              Saved only
+              {saved.length
+                ? " · " + items.filter((x) => bookmarks.has(x.href)).length
+                : ""}
+            </button>
+            {only && (
+              <button type="button" onClick={reset}>
+                Reset
+              </button>
+            )}
+          </div>
+        }
         term={s.q}
         clearSearch={() => update({ ...s, q: "" })}
         search={
@@ -154,7 +184,7 @@ export default function Explorer({
         {(["type", "device", "chip", "brand", "topic", "license"] as Key[]).map(
           (k) => {
             const counts = new Map<string, number>();
-            for (const x of items)
+            for (const x of pool)
               if (match(x, s, k))
                 for (const v of x[k]) counts.set(v, (counts.get(v) || 0) + 1);
             return (
@@ -175,7 +205,7 @@ export default function Explorer({
           },
         )}
       </FilterBar>
-      {!embedded && !collection && (
+      {!only && !embedded && !collection && (
         <Atlas
           rows={rows}
           items={items}
@@ -184,9 +214,23 @@ export default function Explorer({
           filter={update}
         />
       )}
-      {(data || total === initial.length) && !rows.length && (
-        <NoMatches term={s.q} reset={() => update({})} />
-      )}
+      {(data || total === initial.length) &&
+        !rows.length &&
+        (only ? (
+          <div className="saved-empty">
+            <p role="status">
+              {saved.length
+                ? "No saved projects match this view."
+                : "No saved projects yet."}{" "}
+              Use the bookmark on a project card to save it here.
+            </p>
+            <button type="button" onClick={reset}>
+              Show all results
+            </button>
+          </div>
+        ) : (
+          <NoMatches term={s.q} reset={reset} />
+        ))}
       <SaveGrid className="uGrid">
         {rows.slice(0, limit).map((x, position) => (
           <SaveCard key={x.href} path={x.href} name={x.name}>

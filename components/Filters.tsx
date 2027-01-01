@@ -255,6 +255,7 @@ function FacetGroup({
 }
 
 export function FilterBar({
+  summaryAction,
   label,
   children,
   search,
@@ -271,6 +272,7 @@ export function FilterBar({
   label: string;
   children?: ReactNode;
   search?: ReactNode;
+  summaryAction?: ReactNode;
   sort?: ReactElement<SelectProps>;
   count?: number;
   total?: number;
@@ -489,6 +491,7 @@ export function FilterBar({
               </span>
             </small>
           )}
+          {summaryAction}
           {help && (
             <details>
               <summary>{help.label}</summary>

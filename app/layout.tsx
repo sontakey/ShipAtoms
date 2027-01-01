@@ -1,3 +1,4 @@
+import { SaveNotice } from "@/components/Workbench";
 import Subscribe, { NewsletterPrompts } from "@/components/Subscribe";
 import "./tokens.css";
 import "./globals.css";
@@ -194,6 +195,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main id="main-content" tabIndex={-1}>{children}<div className="wrap nl-tail"><Subscribe source="content" /></div></main>
         <Footer />
         <NewsletterPrompts />
+        <SaveNotice />
       </body>
     </html>
   );

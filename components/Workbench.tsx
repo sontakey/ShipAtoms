@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { BoardMemory } from "./BoardMemory";
 import { track } from "@/lib/analytics";
 import { useEffect, useState, useRef } from "react";
@@ -10,6 +11,8 @@ import {
   visit,
   toggleSaved,
   remove,
+  restore,
+  readingList,
   merge,
   shared,
   shortlist,
@@ -81,7 +84,21 @@ function update(change: (value: Lists) => Lists, placement = "workbench") {
   } catch {
     fallback = next;
   }
+  if (next.saved !== previous.saved) {
+    const top = window.scrollY;
+    requestAnimationFrame(() => window.scrollTo({ top, behavior: "instant" }));
+  }
   window.dispatchEvent(new Event(key));
+  const removed = previous.saved.find((x) => !next.saved.includes(x));
+  if (removed || (fallback && next.saved !== previous.saved)) {
+    const detail: Notice = {
+      removed,
+      before: previous.saved,
+      warning: !!fallback,
+      origin: document.activeElement,
+    };
+    window.dispatchEvent(new CustomEvent("save-notice", { detail }));
+  }
   return next;
 }
 
@@ -99,10 +116,11 @@ function saveFrom(
   const stamp = String(performance.now());
   button.dataset.collect = stamp;
   window.setTimeout(() => {
-    if (button.dataset.collect === stamp) button.removeAttribute("data-collect");
+    if (button.dataset.collect === stamp)
+      button.removeAttribute("data-collect");
   }, 550);
 }
-function useLists() {
+export function useLists() {
   const [data, set] = useState(empty);
   useEffect(() => {
     const sync = () => set(load());
@@ -143,6 +161,82 @@ export function SaveProject({ path }: { path: string }) {
   );
 }
 
+type Notice = {
+  removed?: string;
+  before: string[];
+  warning: boolean;
+  origin: Element | null;
+};
+export function SaveNotice() {
+  const [notice, set] = useState<Notice>();
+  const undo = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const receive = (e: Event) => set((e as CustomEvent<Notice>).detail);
+    const sync = () =>
+      set((n) =>
+        n?.removed && load().saved.includes(n.removed) ? undefined : n,
+      );
+    window.addEventListener(key, sync);
+    window.addEventListener("storage", sync);
+    window.addEventListener("save-notice", receive);
+    return () => {
+      window.removeEventListener("save-notice", receive);
+      window.removeEventListener(key, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+  useEffect(() => {
+    if (!notice) return;
+    if (notice.origin && !notice.origin.isConnected)
+      undo.current?.focus({ preventScroll: true });
+  }, [notice]);
+  function finish(revert: boolean) {
+    if (!notice) return;
+    const { removed, origin, before } = notice;
+    set(undefined);
+    if (revert && removed) update((d) => restore(d, before, removed), "undo");
+    requestAnimationFrame(() => {
+      const target =
+        origin instanceof HTMLElement && origin.isConnected
+          ? origin
+          : (document.querySelector<HTMLElement>(
+              '[data-save="' + removed + '"],[data-remove="' + removed + '"]',
+            ) ??
+            document.querySelector<HTMLElement>(
+              ".saved-filter button,.project-bench",
+            ));
+      target?.focus({ preventScroll: true });
+    });
+  }
+  return (
+    <div
+      className="save-notice"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") finish(false);
+      }}
+    >
+      <span role="status">
+        {notice?.removed ? "Project removed. " : ""}
+        {notice?.warning
+          ? "Storage unavailable. Changes last only on this page."
+          : ""}
+      </span>
+      {notice?.removed && (
+        <button ref={undo} onClick={() => finish(true)}>
+          Undo
+        </button>
+      )}
+      {notice && (
+        <button aria-label="Dismiss notification" onClick={() => finish(false)}>
+          ×
+        </button>
+      )}
+    </div>
+  );
+}
+const Comparison = dynamic(() => import("./ProjectComparison"), {
+  loading: () => <p role="status">Loading comparison…</p>,
+});
 type Entry = { href: string; name: string; owner: string; img: string };
 export function Workbench({ current }: { current?: string }) {
   return (
@@ -161,6 +255,8 @@ function ProjectLists({ current }: { current?: string }) {
   const [manual, setManual] = useState("");
   const [message, say] = useState("");
   const [expanded, expand] = useState(false);
+  const [picked, pick] = useState<string[]>([]);
+  const [comparing, compare] = useState(false);
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (current) return;
@@ -196,9 +292,25 @@ function ProjectLists({ current }: { current?: string }) {
   const saved = data.saved.filter(known),
     recent = data.recent.filter((x) => x !== current && known(x)),
     links = incoming.filter(known);
+  useEffect(() => {
+    if (saved.length && choice === undefined) choose(0);
+  }, [saved.length, choice]);
   const tab = choice === 2 && !links.length ? undefined : choice;
   const active = tab ?? (saved.length ? 0 : 1);
   const items = [saved, recent, links][active];
+  const selected = picked.filter((path) => items.includes(path));
+  function download() {
+    const url = URL.createObjectURL(
+      new Blob([readingList(items.map((path) => index!.get(path)!))], {
+        type: "text/markdown;charset=utf-8",
+      }),
+    );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "shipatoms-reading-list.md";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   useEffect(() => {
     if (links.length && choice === 2)
       panel.current?.scrollIntoView({ block: "center" });
@@ -227,7 +339,12 @@ function ProjectLists({ current }: { current?: string }) {
     }
   }
   return (
-    <aside className="project-bench" aria-label="Your workbench" ref={panel}>
+    <aside
+      tabIndex={-1}
+      className="project-bench"
+      aria-label="Your workbench"
+      ref={panel}
+    >
       <div className="bench-head">
         <div>
           <h2>Your workbench</h2>
@@ -247,17 +364,42 @@ function ProjectLists({ current }: { current?: string }) {
           value={active}
           onChange={(i) => {
             choose(i);
+            pick([]);
+            compare(false);
             setManual("");
             expand(false);
             say("");
           }}
         />
       </div>
+      {active !== 1 && items.length >= 2 && (
+        <p className="compare-guide">
+          Select two or three projects to compare.
+        </p>
+      )}
       <div className="bench-list">
         {items.slice(0, expanded ? undefined : limit).map((path) => {
           const row = index!.get(path)!;
           return (
             <div key={path}>
+              {active !== 1 && items.length >= 2 && (
+                <label className="bench-pick">
+                  <input
+                    type="checkbox"
+                    aria-label={"Compare " + row.name}
+                    checked={selected.includes(path)}
+                    disabled={selected.length === 3 && !selected.includes(path)}
+                    onChange={(e) => {
+                      pick(
+                        e.target.checked
+                          ? [...selected, path]
+                          : selected.filter((x) => x !== path),
+                      );
+                      compare(false);
+                    }}
+                  />
+                </label>
+              )}
               <a href={path}>
                 <div className="bench-image">
                   <HardwareThumb wide src={row.img} />
@@ -273,12 +415,13 @@ function ProjectLists({ current }: { current?: string }) {
               {active === 0 && (
                 <button
                   type="button"
+                  data-remove={path}
                   aria-label={"Remove " + row.name + " from saved projects"}
                   onClick={() => {
                     update((d) => remove(d, path));
                     choose(0);
                     setManual("");
-                    say(row.name + " removed.");
+                    say("");
                   }}
                 >
                   ×
@@ -327,6 +470,20 @@ function ProjectLists({ current }: { current?: string }) {
               Add to saved projects
             </ActionButton>
           ))}
+        {active !== 1 && items.length >= 2 && (
+          <ActionButton
+            disabled={selected.length < 2}
+            aria-expanded={comparing && selected.length >= 2}
+            onClick={() => compare(!comparing)}
+          >
+            {comparing && selected.length >= 2
+              ? "Hide comparison"
+              : "Compare (" + selected.length + ")"}
+          </ActionButton>
+        )}
+        {active !== 1 && items.length > 0 && (
+          <ActionButton onClick={download}>Download Markdown</ActionButton>
+        )}
         <span role="status">{message}</span>
         {manual && active === 0 && (
           <input
@@ -340,6 +497,9 @@ function ProjectLists({ current }: { current?: string }) {
           />
         )}
       </div>
+      {active !== 1 && comparing && selected.length >= 2 && (
+        <Comparison rows={selected.map((path) => index.get(path)!)} />
+      )}
     </aside>
   );
 }

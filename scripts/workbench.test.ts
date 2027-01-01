@@ -83,3 +83,22 @@ test("board history keeps the exact build per model, updates recency and caps at
   );
   assert.deepEqual(readBoards("{"), []);
 });
+import { restore, readingList } from "../lib/workbench";
+test("undo preserves other tabs' edits, visits and re-saves", () => {
+  const c = "/projects/c",
+    d = "/projects/d";
+  const latest = { saved: [c, d], recent: [d] };
+  assert.deepEqual(restore(latest, [a, b, c], b), {
+    saved: [b, c, d],
+    recent: [d],
+  });
+  assert.deepEqual(restore(latest, [c, b], b).saved, [c, b, d]);
+  assert.equal(restore(latest, [a, c], c), latest);
+  assert.deepEqual(restore(empty, [a], a).saved, [a]);
+});
+test("reading list escapes link labels", () => {
+  assert.equal(
+    readingList([{ name: "A [kit]", href: a }]),
+    "# ShipAtoms reading list\n\n- [A \\[kit\\]](https://shipatoms.com/projects/a)\n",
+  );
+});
