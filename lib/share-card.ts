@@ -5,14 +5,14 @@ import { mark, xml } from "./share-art";
 import type { Listing } from "./sharing";
 
 // Serverless hosts may have no system fonts. Outline glyphs before rasterization.
-const mono = create(
+export const mono = create(
   readFileSync(join(process.cwd(), "public/fonts/field-mono.woff2")),
 ) as Font;
-const bold = create(
+export const bold = create(
   readFileSync(join(process.cwd(), "public/fonts/switzer-700.woff2")),
 ) as Font;
 
-function lettering(
+export function lettering(
   value: string,
   x: number,
   y: number,

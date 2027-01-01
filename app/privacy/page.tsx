@@ -18,7 +18,7 @@ export default function Privacy() {
       >
         Privacy policy
       </PageHero>
-      <p className={styles.updated}>Last updated December 31, 2026</p>
+      <p className={styles.updated}>Last updated January 1, 2027</p>
       <SectionNav label="Privacy policy">
         <a href="#analytics">Analytics</a>
         <a href="#hosting">Hosting</a>
@@ -146,6 +146,13 @@ export default function Privacy() {
 
       <SectionHeading id="storage">What stays in your browser</SectionHeading>
       <ul>
+        <li>
+          <code>pcb-studio-v2</code> saves your PCB Art Studio draft, including
+          converted artwork, on this device. Remix links include your settings,
+          text and QR content. Choosing a short link saves these settings on the
+          server. A link for an upload also saves a grayscale copy of your
+          artwork. Anyone with the link can view and remix the design.
+        </li>
         <li>
           <code>shipatoms-theme-v2</code> in local storage remembers whether
           you chose the light or dark theme.

@@ -1,0 +1,97 @@
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.heading > svg {
+  flex: none;
+  width: clamp(82px, 26%, 150px);
+  overflow: visible;
+}
+.heading h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+.presets {
+  display: grid;
+  container-type: inline-size;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.presets button {
+  grid-column: span 3;
+  padding-inline: var(--space-1);
+}
+@container (min-width: 23rem) {
+  .presets button {
+    grid-column: span 2;
+  }
+}
+@container (min-width: 44rem) {
+  .presets button {
+    grid-column: span 1;
+  }
+}
+.presets button[aria-pressed="true"] {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--selected);
+}
+.current {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .charge {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition: opacity 0.24s ease-out;
+    animation: fill-cell 0.32s ease-out backwards;
+  }
+  .trace {
+    transition: stroke-width 0.38s ease;
+  }
+  .current {
+    stroke-dasharray: 0.26 1;
+    animation: copper 0.8s ease-out;
+  }
+  .lamp {
+    transition: color 0.24s ease;
+  }
+  .light {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: warm 0.46s ease-out;
+  }
+  @keyframes copper {
+    from {
+      stroke-dashoffset: 0.26;
+      opacity: 0;
+    }
+    30%,
+    70% {
+      opacity: 0.9;
+    }
+    to {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+  @keyframes fill-cell {
+    from {
+      transform: scaleY(0.12);
+    }
+    70% {
+      transform: scaleY(1.08);
+    }
+  }
+  @keyframes warm {
+    from {
+      opacity: 0;
+      scale: 0.28;
+    }
+    55% {
+      scale: 1.12;
+    }
+  }
+}

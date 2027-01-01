@@ -57,7 +57,7 @@ export function playhead(
   }
 
   function paint() {
-    if (!closed && ctx && "subject" in media)
+    if (!closed && ctx && plate?.complete && "subject" in media)
       drawFrame(ctx, media, seconds, fonts, plate);
   }
   function tick(now: number) {
@@ -69,9 +69,21 @@ export function playhead(
     paint();
   }
   function sync() {
-    const auto = !!video && !motion.matches && !connection?.saveData;
+    const auto = !motion.matches && !connection?.saveData;
     const play = (manual ?? auto) && visible && !document.hidden && !closed;
     if (running === play) return;
+    if (play && canvas && "subject" in media) {
+      // Keep the server poster in place until the first scene can be drawn.
+      // A missing backdrop still allows the built-in gradient to play.
+      if (!plate) {
+        plate = new Image();
+        plate.addEventListener("load", sync, { signal });
+        plate.addEventListener("error", sync, { signal });
+        plate.src = media.backdrop;
+      }
+      if (!plate.complete) return;
+      paint();
+    }
     running = play;
     const version = ++attempt;
     if (!closed) change(play);
@@ -109,18 +121,14 @@ export function playhead(
     }
     paint();
   }
-  // A film that only peeks into the first viewport (a thin strip at the
-  // bottom on phones) waits until a meaningful part of it is on screen, so
-  // its download does not compete with the largest paint. Procedural scenes
-  // keep the original any-pixel rule.
+  // Lead media can peek into the first viewport on phones. Keep the
+  // poster alone until enough of the scene is visible to start playback.
   const view = new IntersectionObserver(
     ([entry]) => {
-      visible = video
-        ? entry.isIntersecting && entry.intersectionRatio >= 0.4
-        : entry.isIntersecting;
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.4;
       sync();
     },
-    { threshold: video ? [0, 0.4] : 0 },
+    { threshold: [0, 0.4] },
   );
   view.observe(element);
   const sizes = new ResizeObserver(resize);
@@ -136,11 +144,6 @@ export function playhead(
   return {
     toggle() {
       manual = !running;
-      if (manual && canvas && "subject" in media && !plate) {
-        plate = new Image();
-        plate.addEventListener("load", paint, { signal });
-        plate.src = media.backdrop;
-      }
       sync();
     },
     dispose() {

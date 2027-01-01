@@ -1,587 +1,772 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
-import { FilterSelect } from "@/components/Filters";
-import dynamic from "next/dynamic";
 import {
-  initial,
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import PcbBoard3D, { type PcbBoard3DHandle } from "@/components/PcbBoard3D";
+import PcbShareSheet from "@/components/PcbShareSheet";
+import { PcbIcon as Icon, type IconName } from "@/components/PcbIcon";
+import { ActionButton, ChoiceStrip } from "@/components/ShellKit";
+import { track } from "@/lib/analytics";
+import {
+  geometry,
+  presets,
   templates,
-  masks,
   samples,
+  slugs,
   type Design,
 } from "@/lib/pcb-art-studio/design";
-import { compose, paint } from "@/lib/pcb-art-studio/render";
-import { archive, settings } from "@/lib/pcb-art-studio/gerber";
-import { track } from "@/lib/analytics";
-import { MerchantLink } from "@/components/MerchantLink";
-const Tilt = dynamic(() => import("./Tilt"), {
-  ssr: false,
-  loading: () => <p>Preparing lighting...</p>,
+import { compose, type Draft } from "@/lib/pcb-art-studio/artwork";
+import {
+  importImage,
+  paint,
+  films,
+  type Film,
+} from "@/lib/pcb-art-studio/render";
+import { previewQueue, type PreviewFrame } from "@/lib/pcb-art-studio/preview";
+import { boardToSpec, studioProjection } from "@/lib/pcb-art-studio/surface";
+import {
+  edit,
+  historyFor,
+  readDraft,
+  saveDraft,
+} from "@/lib/pcb-art-studio/history";
+import {
+  parseDesign,
+  restoreDesign,
+  studioPath,
+  encodeDesign,
+} from "@/lib/pcb-art-studio/share";
+import {
+  LayerBalance,
+  ArtPanel,
+  StylePanel,
+  BoardPanel,
+  FinishPanel,
+  type Change,
+} from "./Inspector";
+import OrderPanel from "./OrderPanel";
+import { defaultFab, type Fab } from "@/lib/pcb-art-studio/fabricators";
+
+const posterFrames = presets.map((d) => {
+  const { halfWidth, halfHeight } = studioProjection(geometry(d));
+  const aspect = halfWidth / halfHeight;
+  // Fit the board, allowing transparent margins of the 1.28:1 WebP to crop.
+  const span = Math.max(1.28, aspect);
+  return {
+    "--pcb-poster-width": `min(${((span / aspect) * 100).toFixed(3)}cqw, ${(span * 100).toFixed(3)}cqh)`,
+  } as CSSProperties;
 });
-const ENABLE_PRO_TEMPLATES = false,
-  key = "pcb-studio-v1";
-const ranges = {
-  template: [0, 4],
-  sample: [0, 3],
-  diameter: [90, 100],
-  width: [50, 200],
-  height: [50, 200],
-  scale: [25, 200],
-  x: [0, 100],
-  y: [0, 100],
-  size: [1, 16],
-  qrSize: [10, 40],
-  bands: [2, 4],
-  low: [0, 255],
-  mid: [0, 255],
-  high: [0, 255],
-};
-const choices = {
-  mask: Object.keys(masks),
-  finish: ["ENIG Gold", "Lead-free HASL Silver"],
-  corner: ["Bottom right", "Bottom left", "Top right", "Top left"],
-  fit: ["Contain", "Cover"],
-  shape: ["None", "Frame", "Corners", "Circle", "Line"],
-};
-function restore(source: string) {
-  const data = JSON.parse(source),
-    d = { ...initial };
-  for (const k of Object.keys(d) as (keyof Design)[]) {
-    const v = data[k];
-    if (typeof v !== typeof d[k]) continue;
-    if (k in ranges) {
-      const [min, max] = ranges[k as keyof typeof ranges];
-      if (!Number.isInteger(v) || v < min || v > max) continue;
-    }
-    if (k in choices && !choices[k as keyof typeof choices].includes(v))
-      continue;
-    if (k === "thin" && ![0.8, 1].includes(v)) continue;
-    Object.assign(d, { [k]: typeof v === "string" ? v.slice(0, 300) : v });
-  }
-  return d;
+const storageKey = "pcb-studio-v2";
+const steps = ["Art", "Style", "Board", "Finish", "Share & order"];
+const icons: IconName[] = ["art", "style", "board", "finish", "share"];
+type Preview = ReturnType<typeof compose>;
+
+function Flat({
+  b,
+  film = "All",
+  rear = false,
+}: {
+  b: Preview;
+  film?: Film;
+  rear?: boolean;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    root.current?.replaceChildren(paint(b, film, rear));
+  }, [b, film, rear]);
+  return <div className="pcbFlat" ref={root} />;
 }
-type Preview = {
-  b: ReturnType<typeof compose>;
-  canvas: HTMLCanvasElement;
-  map: HTMLCanvasElement;
-};
-export default function Studio() {
-  const [d, set] = useState(initial),
-    [ready, start] = useState(false),
-    [view, show] = useState<Preview>(),
-    [tilt, toggle] = useState(false),
-    [img, upload] = useState<HTMLImageElement>(),
-    [message, say] = useState("");
-  const surface = useRef<HTMLDivElement>(null);
-  const change = (patch: Partial<Design>) => {
-    set((old) => ({ ...old, ...patch }));
-    say("");
-  };
-  useEffect(() => {
-    try {
-      const raw = location.hash.startsWith("#board=")
-        ? decodeURIComponent(location.hash.slice(7))
-        : localStorage.getItem(key);
-      if (raw) set(restore(raw));
-      // Consume imported settings once so reloads resume subsequent edits.
-      if (location.hash.startsWith("#board="))
-        history.replaceState(
-          history.state,
-          "",
-          location.pathname + location.search,
-        );
-    } catch {
-      say("Could not restore saved settings.");
-    }
-    start(true);
-  }, []);
-  useEffect(() => {
-    if (!ready) return;
-    try {
-      localStorage.setItem(key, JSON.stringify(d));
-    } catch {
-      say("Local storage unavailable. Copy a link to save settings.");
-    }
-    const frame = requestAnimationFrame(() => {
-      const b = compose(d, img);
-      show({ b, ...paint(b) });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [ready, d, img]);
-  useEffect(() => {
-    if (view && !tilt) surface.current?.replaceChildren(view.canvas);
-  }, [view, tilt]);
-  const b = view?.b,
-    t = d.template,
-    template = templates[t];
-  function range(k: keyof typeof ranges, label: string, unit = "") {
-    const [min, max] = ranges[k];
-    return (
-      <label>
-        {label}{" "}
-        <output>
-          {d[k]}
-          {unit}
-        </output>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          value={d[k]}
-          onChange={(e) => change({ [k]: +e.target.value })}
-        />
-      </label>
-    );
-  }
-  function select(k: keyof typeof choices, label: string) {
-    return (
-      <label>
-        {label}
-        <FilterSelect
-          label={label}
-          value={d[k]}
-          options={choices[k]}
-          onSelect={(v) => change({ [k]: v })}
-        />
-      </label>
-    );
-  }
-  function check(k: keyof Design, label: string) {
-    return (
-      <label>
-        <input
-          type="checkbox"
-          checked={!!d[k]}
-          onChange={(e) => change({ [k]: e.target.checked })}
-        />
-        {label}
-      </label>
-    );
-  }
-  function field(k: "title" | "subtitle" | "qr", label: string) {
-    return (
-      <label>
-        {label}
-        <input
-          type="text"
-          maxLength={300}
-          value={d[k]}
-          onChange={(e) => change({ [k]: e.target.value })}
-        />
-      </label>
-    );
-  }
-  function download() {
-    if (!b || b.d !== d || b.errors.length) return;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob([new Uint8Array(archive(b))], { type: "application/zip" }),
-    );
-    a.download =
-      "shipatoms-" + template.toLowerCase().replaceAll(" ", "-") + ".zip";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-    track("studio_export", { template, mask_color: d.mask, finish: d.finish });
-  }
-  async function share() {
-    const link =
-      location.origin +
-      location.pathname +
-      "#board=" +
-      encodeURIComponent(JSON.stringify(d));
-    try {
-      await navigator.clipboard.writeText(link);
-      say("Link copied. Anyone with it can read the text and QR value.");
-      track("studio_share", { template, method: "clipboard" });
-    } catch {
-      prompt("Copy this design link", link);
-    }
-  }
+function FilmLegend({
+  b,
+  film,
+  rear,
+}: {
+  b: Preview;
+  film: Film;
+  rear: boolean;
+}) {
+  if (film === "All" && !rear) return <LayerBalance b={b} />;
+  const pads = b.holes.filter((p) => p.pad).length;
+  const title =
+    film === "All"
+      ? "Combined layers"
+      : film === "Mask"
+        ? "Mask openings"
+        : film === "Ink"
+          ? "Silkscreen"
+          : film;
+  const filename = {
+    Copper: rear ? "B_Cu.gbl" : "F_Cu.gtl",
+    Mask: rear ? "B_Mask.gbs" : "F_Mask.gts",
+    Ink: rear ? "B_Silkscreen.gbo" : "F_Silkscreen.gto",
+    All: "Mirrored for back-side viewing",
+    Drills: "drill.drl",
+  }[film];
+  const hasArt =
+    film === "Copper"
+      ? pads || (!rear && (b.counts[1] || b.counts[2]))
+      : film === "Mask"
+        ? pads || b.counts[4] || (!rear && b.counts[2])
+        : film === "Ink"
+          ? rear
+            ? b.backInk
+            : b.counts[3]
+          : film === "Drills"
+            ? b.holes.length
+            : true;
   return (
-    <div className="pcbApp">
-      <div className="pcbTabs">
-        {templates.map((name, i) => (
-          <button
-            key={name}
-            aria-pressed={i === t}
+    <div className="pcbLegend" role="status">
+      <strong>
+        {rear ? "Back" : "Front"} · {title}
+      </strong>
+      <span>
+        {!hasArt
+          ? "Empty layer"
+          : film === "Drills"
+            ? filename +
+              " · " +
+              pads +
+              " plated · " +
+              (b.holes.length - pads) +
+              " non-plated"
+            : filename}
+      </span>
+    </div>
+  );
+}
+function Tool({
+  icon,
+  label,
+  run,
+  pressed,
+  disabled,
+}: {
+  icon: IconName;
+  label: string;
+  run: () => void;
+  pressed?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      className="pcbTool"
+      type="button"
+      title={label}
+      aria-label={label}
+      disabled={disabled}
+      onClick={run}
+      aria-pressed={pressed}
+    >
+      <Icon name={icon} />
+    </button>
+  );
+}
+function localDraft(): Draft | undefined {
+  const query = new URLSearchParams(location.search).get("design");
+  if (query) {
+    const design = parseDesign(query);
+    const url = new URL(location.href);
+    url.searchParams.delete("design");
+    history.replaceState(
+      history.state,
+      "",
+      url.pathname + url.search + url.hash,
+    );
+    return { design };
+  }
+  if (location.hash.startsWith("#board=")) {
+    const design = restoreDesign(
+      JSON.parse(decodeURIComponent(location.hash.slice(7))),
+    );
+    if (design.template) design.thin = 1.6;
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname + location.search,
+    );
+    return { design };
+  }
+  const saved = localStorage.getItem(storageKey);
+  if (saved) return readDraft(saved);
+  const legacy = localStorage.getItem("pcb-studio-v1");
+  if (legacy) {
+    const design = restoreDesign(JSON.parse(legacy));
+    if (design.template) design.thin = 1.6;
+    return { design };
+  }
+}
+
+export default function Studio({
+  initialCode,
+  initialDesign = presets[0],
+}: {
+  initialCode?: string;
+  initialDesign?: Design;
+}) {
+  const [state, dispatch] = useReducer(
+    edit,
+    historyFor({ design: initialDesign }, !!initialCode),
+  );
+  const { shared, present: draft, past, future } = state;
+  const d = draft.design,
+    t = d.template;
+  const [step, stepTo] = useState(0),
+    [share, setShare] = useState(false),
+    [flat, setFlat] = useState(false);
+  const [film, selectFilm] = useState<Film>("All"),
+    [rear, showRear] = useState(false);
+  const [loading, start] = useState(true),
+    [ready, ready3D] = useState(false),
+    [tilt, setTilt] = useState(false);
+  const [message, say] = useState(""),
+    [saveStatus, setSaveStatus] = useState<"pending" | "saved" | "failed">(
+      "pending",
+    ),
+    [fab, setFab] = useState<Fab>(defaultFab);
+  const [active, activate] = useState(!!initialCode),
+    [offline, setOffline] = useState(false),
+    [reading, setReading] = useState(false);
+  const [retry, setRetry] = useState(0),
+    [preview, setPreview] = useState<PreviewFrame>();
+  const [queue] = useState(previewQueue);
+  const warnedAboutStorage = useRef(false);
+  const stage = useRef<HTMLDivElement>(null),
+    viewer = useRef<PcbBoard3DHandle>(null);
+  const b = preview?.b,
+    stale = loading || preview?.draft !== draft;
+  const spec = useMemo(
+    () =>
+      preview ? { ...boardToSpec(preview.b), prepared: preview.maps } : null,
+    [preview],
+  );
+  const { w, h, thickness } = geometry(d);
+  const uploadLink = !!initialCode?.startsWith("u-");
+  const preset = !draft.art && !uploadLink && encodeDesign(d) === "v2" + t;
+  const title =
+    d.title.trim() ||
+    (draft.art || (uploadLink && shared) ? "Your artwork" : samples[d.sample]);
+  const [back, flip] = useState(false),
+    [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const update = () => setOffline(!navigator.onLine);
+    update();
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    async function restore() {
+      try {
+        let next: Draft | undefined;
+        if (uploadLink) {
+          const response = await fetch(
+            "/api/pcb-art-design?code=" + initialCode,
+            { signal: AbortSignal.timeout(12000) },
+          );
+          if (!response.ok) throw Error();
+          next = readDraft(await response.text());
+        } else if (!initialCode) next = localDraft();
+        if (cancelled) return;
+        if (next)
+          dispatch({ type: "restore", draft: next, shared: !!initialCode });
+        start(false);
+      } catch {
+        if (cancelled) return;
+        if (!uploadLink) start(false);
+        say(
+          uploadLink
+            ? "Could not load the shared artwork. Reconnect and retry."
+            : "Could not restore saved settings. You can still edit this board.",
+        );
+      }
+    }
+    if (loading) void restore();
+    return () => {
+      cancelled = true;
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
+    };
+  }, [initialCode, uploadLink, retry, loading]);
+
+  useEffect(() => {
+    if (loading || shared) return;
+    if (initialCode && location.pathname.includes("/s/"))
+      history.replaceState(history.state, "", studioPath);
+    setSaveStatus("pending");
+    function store() {
+      try {
+        localStorage.setItem(storageKey, saveDraft(draft));
+        setSaveStatus("saved");
+        warnedAboutStorage.current = false;
+      } catch {
+        setSaveStatus("failed");
+        if (!warnedAboutStorage.current) {
+          warnedAboutStorage.current = true;
+          say(
+            "Autosave is unavailable. Use Share to save your work before leaving.",
+          );
+        }
+      }
+    }
+    const timer = setTimeout(store, 220);
+    window.addEventListener("pagehide", store);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("pagehide", store);
+    };
+  }, [draft, shared, loading, initialCode]);
+
+  useEffect(() => () => queue.dispose(), [queue]);
+  const interactive = useRef(false);
+  interactive.current = active && !unavailable;
+  useEffect(() => {
+    if (loading) return;
+    viewer.current?.interrupt();
+    let cancel: (() => void) | undefined;
+    const id = requestAnimationFrame(() => {
+      cancel = queue.request(draft, interactive.current, setPreview, () =>
+        say("Could not prepare this preview. Check your connection and retry."),
+      );
+    });
+    return () => {
+      cancel?.();
+      cancelAnimationFrame(id);
+    };
+  }, [draft, loading, retry, queue]);
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (
+        share ||
+        loading ||
+        e.altKey ||
+        (!e.metaKey && !e.ctrlKey) ||
+        e.key.toLowerCase() !== "z"
+      )
+        return;
+      if (
+        e.target instanceof Element &&
+        e.target.closest('input[type="text"],textarea,[contenteditable]')
+      )
+        return;
+      e.preventDefault();
+      dispatch({ type: e.shiftKey ? "redo" : "undo" });
+      say("");
+    }
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [share, loading]);
+  useEffect(() => {
+    flip(false);
+  }, [t, w, h, d.chamfer, d.bites]);
+
+  function replace(next: Draft, group?: string) {
+    dispatch({ type: "replace", draft: next, group });
+    say("");
+    activate(true);
+  }
+  const change: Change = (patch, group) =>
+    replace({ ...draft, design: { ...d, ...patch } }, group);
+  const options = { d, change, commit: () => dispatch({ type: "commit" }) };
+  function go(index: number) {
+    options.commit();
+    stepTo(index);
+    const grid = stage.current?.querySelector(".pcbGrid");
+    if (grid && grid.getBoundingClientRect().top < 0)
+      grid.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  async function upload(file: File) {
+    setReading(true);
+    try {
+      const art = await importImage(file);
+      replace({ design: { ...d, fit: "Contain", scale: 100 }, art });
+    } catch (error) {
+      say((error as Error).message);
+    } finally {
+      setReading(false);
+    }
+  }
+
+  const capture = useCallback(
+    async (small: boolean) => {
+      if (!b || stale) return null;
+      const width = small ? 720 : 2400,
+        height = small ? 480 : 1500;
+      if (ready && viewer.current)
+        return viewer.current.captureStudioPng({
+          width,
+          height,
+          reset: small,
+          transparent: small,
+          includeWordmark: !small,
+        });
+      const ctx = document.createElement("canvas").getContext("2d");
+      if (!ctx) return null;
+      ctx.canvas.width = width;
+      ctx.canvas.height = height;
+      if (!small) {
+        ctx.fillStyle = "#e6f3e9";
+        ctx.fillRect(0, 0, width, height);
+      }
+      const k = 0.86 * Math.min(width / b.W, height / b.H);
+      ctx.drawImage(
+        paint(b),
+        (width - k * b.W) / 2,
+        (height - k * b.H) / 2,
+        k * b.W,
+        k * b.H,
+      );
+      return new Promise<Blob | null>((resolve) =>
+        ctx.canvas.toBlob(resolve, "image/png"),
+      );
+    },
+    [b, stale, ready],
+  );
+  const showShare = () => {
+    activate(true);
+    setShare(true);
+  };
+  const stageTool = (op: (v: PcbBoard3DHandle) => void) => {
+    activate(true);
+    if (viewer.current) op(viewer.current);
+  };
+
+  return (
+    <div className="pcbApp" ref={stage}>
+      {shared && (
+        <div className="pcbRemix">
+          <div>
+            <strong>Make it yours</strong>
+            <span>Edits create your own copy. The original stays intact.</span>
+          </div>
+          <ActionButton
+            primary
+            disabled={loading}
             onClick={() => {
-              change({
-                template: i,
-                windows: i === 4,
-                light: false,
-                sample: [0, 2, 1, 0, 3][i],
+              dispatch({ type: "fork" });
+              track("studio_share", {
+                method: "remix",
+                template: templates[t],
               });
-              track("studio_template_select", { template: name });
             }}
           >
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 28 28"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              aria-hidden
-            >
-              {i === 2 ? (
-                <circle cx="14" cy="14" r="11" />
-              ) : (
-                <rect
-                  x={i === 0 ? 2 : 5}
-                  y={i === 0 ? 6 : 3}
-                  width={i === 0 ? 24 : 18}
-                  height={i === 0 ? 16 : 22}
-                  rx="3"
-                />
-              )}
-              <path
-                d={
-                  [
-                    "M6 12h9M6 16h5",
-                    "M11 7h6M9 18l4-5 5 5",
-                    "M14 8v12M8 14h12",
-                    "M8 7h1m10 0h1M8 21h1m10 0h1",
-                    "M9 17l4-6 6 6M9 21h10",
-                  ][i]
-                }
-              />
-            </svg>
-            {name}
-          </button>
-        ))}
-      </div>
+            Remix this board
+            <Icon name="arrow" />
+          </ActionButton>
+        </div>
+      )}
       <div className="pcbGrid">
-        <div className="pcbOutput">
-          <div className="pcbStage">
-            <div className="pcbRow">
-              <strong>
-                {b && b.w + " × " + b.h + " × " + b.thickness + " mm"}
-              </strong>
-              <button onClick={() => toggle(!tilt)}>
-                {tilt ? "Return to 2D" : "3D preview"}
+        <div className="pcbStage" aria-label="Board preview">
+          <div className="pcbRow pcbActions">
+            <div className="pcbPill">
+              <button
+                type="button"
+                aria-pressed={!flat}
+                onClick={() => {
+                  activate(true);
+                  setFlat(false);
+                  if (unavailable) viewer.current?.retry();
+                }}
+              >
+                <Icon name="cube" size={17} />
+                3D
+              </button>
+              <button
+                type="button"
+                aria-pressed={flat}
+                onClick={() => {
+                  if (!flat) showRear(back);
+                  setFlat(true);
+                  if (tilt) viewer.current?.setAutoTilt(false);
+                  setTilt(false);
+                }}
+              >
+                <Icon name="layers" size={17} />
+                Layers
               </button>
             </div>
-            <div className="pcbCanvas">
-              {tilt && view ? <Tilt {...view} /> : <div ref={surface} />}
-            </div>
-            <div className="pcbRow">
-              <span>
-                {d.mask} / {d.finish}
-              </span>
-              {tilt ? "Drag to tilt" : <a href="#layers">How layers work</a>}
+            <div className="pcbHistory">
+              <Tool
+                icon="undo"
+                label="Undo"
+                disabled={!past.length}
+                run={() => {
+                  dispatch({ type: "undo" });
+                  say("");
+                }}
+              />
+              <Tool
+                icon="redo"
+                label="Redo"
+                disabled={!future.length}
+                run={() => {
+                  dispatch({ type: "redo" });
+                  say("");
+                }}
+              />
+              <ActionButton primary onClick={showShare} disabled={stale}>
+                <Icon name="share" size={17} />
+                Share
+              </ActionButton>
             </div>
           </div>
-          {b && (
-            <div className="pcbLegend">
-              {["Mask", "Under mask", "Exposed", "Ink", "FR-4"].map(
-                (label, i) => (
-                  <span key={label}>
-                    <i
-                      style={{
-                        background: [
-                          masks[d.mask as keyof typeof masks],
-                          "#738781",
-                          d.finish === "ENIG Gold" ? "#e6ae54" : "#bec6cf",
-                          d.mask === "White" ? "#131b17" : "#fff",
-                          "#cdac77",
-                        ][i],
-                      }}
-                    />
-                    {label}{" "}
-                    {Math.round(
-                      (100 * b.counts[i]) / b.counts.reduce((a, v) => a + v, 0),
-                    )}
-                    %
+          <div className="pcbViewport">
+            <div
+              className="pcbLive"
+              style={posterFrames[t]}
+              data-hide={flat}
+              aria-hidden={flat}
+              inert={flat}
+            >
+              <PcbBoard3D
+                ref={viewer}
+                spec={spec}
+                mode="interactive"
+                active={active}
+                paused={flat}
+                onReady={ready3D}
+                onFailure={setUnavailable}
+                onInteraction={() => setTilt(false)}
+                posterSrc={
+                  preset ? "/pcb-art/cards/" + slugs[t] + ".webp" : undefined
+                }
+                posterSrcSet={
+                  preset
+                    ? `/pcb-art/cards/${slugs[t]}-small.webp 384w, /pcb-art/cards/${slugs[t]}-medium.webp 640w, /pcb-art/cards/${slugs[t]}.webp 1344w`
+                    : undefined
+                }
+                posterAlt={
+                  title +
+                  " · " +
+                  templates[t] +
+                  " in " +
+                  d.mask +
+                  " and " +
+                  d.finish
+                }
+                fallback={
+                  b ? (
+                    <Flat b={b} />
+                  ) : (
+                    <span className="pcbLoading">Preparing artwork...</span>
+                  )
+                }
+              />
+            </div>
+            {flat && b && <Flat b={b} film={film} rear={rear} />}
+          </div>
+          <div className="pcbBottom">
+            {flat && b ? (
+              <div className="pcbPill pcbCamera pcbFilms">
+                <ChoiceStrip
+                  label="Preview fabrication layers"
+                  items={[...films]}
+                  value={films.indexOf(film)}
+                  onChange={(i) => selectFilm(films[i])}
+                />
+                <Tool
+                  label={rear ? "Show front layers" : "Show back layers"}
+                  icon="flip"
+                  pressed={rear}
+                  run={() => showRear(!rear)}
+                />
+              </div>
+            ) : unavailable ? (
+              <div className="pcbFallback" role="status">
+                <span>2D preview · 3D unavailable</span>
+                <button type="button" onClick={() => viewer.current?.retry()}>
+                  Retry
+                </button>
+              </div>
+            ) : (
+              <div
+                className="pcbPill pcbCamera"
+                role="group"
+                aria-label="Camera"
+              >
+                <Tool
+                  icon="zoomOut"
+                  label="Zoom out"
+                  disabled={stale}
+                  run={() => stageTool((v) => v.zoom(0.82))}
+                />
+                <Tool
+                  icon="zoomIn"
+                  label="Zoom in"
+                  disabled={stale}
+                  run={() => stageTool((v) => v.zoom(1.22))}
+                />
+                <span />
+                <Tool
+                  icon="flip"
+                  label={back ? "View front" : "View back"}
+                  disabled={stale}
+                  run={() =>
+                    stageTool((v) => {
+                      v.resetView(back ? "front" : "back");
+                      flip(!back);
+                    })
+                  }
+                />
+                <Tool
+                  icon={tilt ? "pause" : "tilt"}
+                  label={tilt ? "Pause tilt" : "Auto tilt"}
+                  disabled={stale}
+                  pressed={tilt}
+                  run={() =>
+                    stageTool((v) => {
+                      v.setAutoTilt(!tilt);
+                      setTilt(!tilt);
+                    })
+                  }
+                />
+                <Tool
+                  icon="reset"
+                  label="Reset view"
+                  disabled={stale}
+                  run={() =>
+                    stageTool((v) => {
+                      v.resetView();
+                      flip(false);
+                    })
+                  }
+                />
+              </div>
+            )}
+            {flat && b ? (
+              <FilmLegend b={b} film={film} rear={rear} />
+            ) : (
+              <div className="pcbDetails">
+                <div>
+                  <strong>{title}</strong>
+                  <span>{templates[t]}</span>
+                </div>
+                <div>
+                  <span>
+                    {w} × {h} × {thickness.toFixed(1)} mm
                   </span>
-                ),
-              )}
-            </div>
-          )}
-          {t === 4 && check("light", "Simulate Rear LED Backlight")}
-          <div className="pcbRow">
-            <button
-              className="pcbPrimary"
-              disabled={!b || b.d !== d || !!b.errors.length}
-              onClick={download}
-            >
-              Download Gerber ZIP
-            </button>
-            <button onClick={share}>Copy share link</button>
-            <a
-              href="#order"
-              onClick={() =>
-                document
-                  .querySelector("details#order")
-                  ?.setAttribute("open", "")
-              }
-            >
-              Order this board
-            </a>
+                  <span>
+                    {d.mask} ·{" "}
+                    {d.finish === "ENIG Gold" ? "ENIG Gold" : "HASL Silver"}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
-          <div role="status">{message}</div>
-          {img && (
-            <p>
-              Uploaded artwork stays in this tab. Links and autosave retain
-              settings and the selected fallback sample only.
-            </p>
-          )}
-          {b && (
-            <div className="pcbChecks" aria-live="polite">
-              <h2>
-                {b.errors.length
-                  ? "Fix before export"
-                  : b.warnings.length
-                    ? "Review warnings"
-                    : "Geometry passed"}
-              </h2>
-              {b.errors.map((e) => (
-                <p key={e} className="pcbError">
-                  {e}
-                </p>
-              ))}
-              {b.warnings.map((e) => (
-                <p key={e}>Advisory · {e}</p>
-              ))}
-              <p>
-                Minimum solid runs · copper{" "}
-                {Number.isFinite(b.copper)
-                  ? b.copper.toFixed(2) + " mm"
-                  : "absent"}
-                , silk{" "}
-                {Number.isFinite(b.silk) ? b.silk.toFixed(2) + " mm" : "absent"}{" "}
-                (minimum 0.15 mm / 6 mil).{" "}
-                {isFinite(b.min) &&
-                  "Smallest text " +
-                    b.min.toFixed(2) +
-                    " mm (minimum 0.80 mm)."}{" "}
-                Edge clearance ≥{" "}
-                {isFinite(b.clearance) ? b.clearance.toFixed(2) : "–"} mm (0.30
-                required, 0.50 preferred).{" "}
-                {b.holes.length
-                  ? "Smallest drill " +
-                    b.minDrill.toFixed(2) +
-                    " mm (minimum 0.30)."
-                  : "No drills."}
-              </p>
-              <p>
-                Check thin gaps, diagonal contacts and mask slivers in the fab
-                viewer.{" "}
-                {d.mask === "Matte Black" &&
-                  d.finish === "ENIG Gold" &&
-                  "Matte black with ENIG may cost extra and take longer."}
-              </p>
+          {message && (
+            <div className="pcbMessage" role="status">
+              {message}
+              {stale ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    say("");
+                    setRetry((v) => v + 1);
+                  }}
+                >
+                  Retry
+                </button>
+              ) : (
+                <Tool
+                  icon="close"
+                  label="Dismiss message"
+                  run={() => say("")}
+                />
+              )}
             </div>
           )}
         </div>
-        <aside>
-          <h2>Artwork</h2>
-          <p>
-            Dark pixels become mask. Brighter pixels reveal copper, then ink or
-            translucent glass. Adjust the cutoffs under Layer mapping.
-          </p>
-          <label>
-            Original sample
-            <FilterSelect
-              label="Original sample"
-              value={img ? "upload" : String(d.sample)}
-              options={{
-                ...Object.fromEntries(samples.map((v, i) => [i, v])),
-                ...(img ? { upload: "Uploaded image" } : {}),
-              }}
-              onSelect={(v) => {
-                upload(undefined);
-                change({ sample: +v });
-              }}
-            />
-          </label>
-          <label>
-            PNG, JPG, WebP or SVG
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/svg+xml"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-                e.target.value = "";
-                const image = new Image(),
-                  url = URL.createObjectURL(file);
-                try {
-                  image.src = url;
-                  await image.decode();
-                  if (!image.width) throw Error();
-                  upload(image);
-                  change({});
-                } catch {
-                  say("Image unreadable. Try a PNG export.");
-                } finally {
-                  URL.revokeObjectURL(url);
-                }
-              }}
-            />
-          </label>
-          {select("mask", "Soldermask")}
-          {select("finish", "Surface finish")}
-          <details open>
-            <summary>Board geometry</summary>
-            {!t && (
-              <>
-                <label>
-                  Thickness
-                  <FilterSelect
-                    label="Thickness"
-                    value={String(d.thin)}
-                    options={{
-                      "0.8": "0.8 mm · sleek, recommended",
-                      "1": "1.0 mm",
-                    }}
-                    onSelect={(v) => change({ thin: +v })}
-                  />
-                </label>
-                {check("hole", "3.2 mm lanyard hole")}
-                <p>
-                  3 mm corner radius. Confirm 0.8 mm with JLCPCB, PCBWay,
-                  Elecrow or OSH Park’s 2 oz service.
-                </p>
-              </>
-            )}
-            {t === 1 && (
-              <>
-                {check("chamfer", "Chamfer top corners")}
-                {check("sao", "SAO v1.69bis footprint")}
-                <p>
-                  14 × 3.2 mm slot. Optional 2 × 3 header, 2.54 mm pitch, 1 mm
-                  plated drills. Dot marks pin 1. Mechanical footprint only, no
-                  power or data.
-                </p>
-              </>
-            )}
-            {t === 2 && (
-              <>
-                {range("diameter", "Diameter", " mm")}
-                {check("ring", "Metal border ring")}
-              </>
-            )}
-            {t === 3 && (
-              <>
-                {range("width", "Width", " mm")}
-                {range("height", "Height", " mm")}
-                <p>Four M3 holes, 3.2 mm drills inset 6.5 mm.</p>
-              </>
-            )}
-            {t === 4 && (
-              <>
-                {check("stand", "Reserve 10 mm for stand")}
-                <p>
-                  Slide the lower edge into a USB LED wood or acrylic base. Warm
-                  LEDs soften the amber glass. Cool LEDs bring out fine skyline
-                  details.
-                </p>
-              </>
-            )}
-          </details>
-          <details>
-            <summary>Layer mapping</summary>
-            {range("bands", "Tonal bands")}
-            {range("low", "Mask cutoff")}
-            {d.bands === 4 && range("mid", "Covered copper cutoff")}
-            {d.bands >= 3 && range("high", "Highlight cutoff")}
-            {d.bands >= 3 &&
-              check("windows", "Clear both faces for backlit highlights")}
-            {check("invert", "Invert brightness")}
-            {range("scale", "Scale", "%")}
-            {img && select("fit", "Image fit")}
-          </details>
-          <details>
-            <summary>Text and shapes</summary>
-            {field("title", "Title")}
-            {field("subtitle", "Subtitle")}
-            <label>
-              Custom lines
-              <textarea
-                value={d.lines}
-                maxLength={300}
-                onChange={(e) => change({ lines: e.target.value })}
+        <aside className="pcbInspector" aria-label="Design your board">
+          <div className="pcbSteps" role="group" aria-label="Studio steps">
+            {steps.map((name, i) => (
+              <button
+                type="button"
+                key={name}
+                aria-label={name}
+                aria-current={step === i ? "step" : undefined}
+                onClick={() => go(i)}
+              >
+                <Icon name={icons[i]} />
+                <span>
+                  {i === 4 ? (
+                    <>
+                      Share<span className="pcbOrderLabel"> &amp; order</span>
+                    </>
+                  ) : (
+                    name
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+          <fieldset disabled={loading || reading} className="pcbPanel">
+            {step === 0 && (
+              <ArtPanel
+                draft={draft}
+                replace={replace}
+                upload={upload}
+                loading={reading}
               />
-            </label>
-            {range("x", "Horizontal", "%")}
-            {range("y", "Baseline", "%")}
-            {range("size", "Type size", " mm")}
-            {select("shape", "Metal accent")}
-          </details>
-          <details>
-            <summary>QR code</summary>
-            {field("qr", "URL or text")}
-            {range("qrSize", "Maximum side", " mm")}
-            {select("corner", "Placement")}
-            <p>
-              Four clear modules surround the code. White boards use black ink.
-            </p>
-          </details>
-          {ENABLE_PRO_TEMPLATES && <p>Pro templates</p>}
+            )}
+            {step === 1 && <StylePanel {...options} b={b} />}
+            {step === 2 && <BoardPanel {...options} />}
+            {step === 3 && <FinishPanel {...options} />}
+            {step === 4 && (
+              <OrderPanel
+                b={b}
+                fab={fab}
+                select={setFab}
+                change={change}
+                notify={say}
+                share={showShare}
+                stale={stale}
+              />
+            )}
+            {b && b.errors.length > 0 && step !== 4 && (
+              <button
+                type="button"
+                onClick={() => go(4)}
+                className="pcbProblem"
+              >
+                {b.errors[0]} Review checks
+              </button>
+            )}
+            <div className="pcbRow pcbNext">
+              <span>
+                {loading
+                  ? "Loading..."
+                  : shared
+                    ? "Shared design"
+                    : saveStatus === "failed"
+                      ? "Unsaved"
+                      : offline
+                        ? "Offline"
+                        : saveStatus === "saved"
+                          ? "Saved on device"
+                          : "Saving..."}
+              </span>
+              {step < 4 && (
+                <ActionButton primary onClick={() => go(step + 1)}>
+                  {steps[step + 1]}
+                  <Icon name="arrow" size={18} />
+                </ActionButton>
+              )}
+            </div>
+          </fieldset>
         </aside>
       </div>
-      <div id="materials">
-        <a href="#layers">Learn about the five physical layers</a>
-      </div>
-      {b && (
-        <details id="order">
-          <summary>Order this board</summary>
-          <h3>1. Download the checked ZIP</h3>
-          <button disabled={!!b.errors.length || b.d !== d} onClick={download}>
-            Download Gerber ZIP
-          </button>
-          <h3>2. Open a fab and upload the ZIP</h3>
-          <p>
-            Estimated pricing as of Jan 2027 — confirm exact quote on fab upload
-          </p>
-          <p>
-            Starting estimates for five 2-layer boards up to 100 × 100 mm, plus
-            shipping unless noted.{" "}
-            {Math.max(b.w, b.h) > 100 &&
-              "This panel needs a larger-board quote."}
-          </p>
-          {[
-            [
-              "PCBWay",
-              "https://pcbway.com/g/UEB5kp",
-              "From $5 HASL or $21–25 ENIG.",
-            ],
-            [
-              "Elecrow",
-              "https://www.elecrow.com/pcb-manufacturing.html",
-              "From $4.90 HASL. ENIG and color options extra.",
-            ],
-            [
-              "JLCPCB",
-              "https://cart.jlcpcb.com/quote",
-              "From $2 HASL. Add about $16.60 for ENIG.",
-            ],
-            [
-              "OSH Park",
-              "https://oshpark.com/",
-              "About $" +
-                ((5 * b.w * b.h) / 645.16).toFixed(2) +
-                " for three at $5 per square inch of bounding box. ENIG and worldwide shipping included. Purple or After Dark black FR-4 with clear mask only. Check thickness and service pricing.",
-            ],
-          ].map(([fab, href, note]) => (
-            <p key={fab}>
-              <span
-                onClick={() => track("studio_order_click", { fab, template })}
-              >
-                <MerchantLink name={fab} href={href}>
-                  {fab}
-                </MerchantLink>
-              </span>{" "}
-              {note}
-            </p>
-          ))}
-          <h3>3. Apply these settings</h3>
-          <p>{settings(b)}</p>
-          <p>
-            Confirm plating, slot placement and layer alignment before approval.
-            PCBWay and JLCPCB partner APIs require approval. Direct ZIP upload
-            is the fastest reliable route without a partner account.
-          </p>
-        </details>
+      {share && (
+        <PcbShareSheet
+          onClose={() => setShare(false)}
+          draft={draft}
+          hasWebGL={ready}
+          existingCode={shared ? initialCode : undefined}
+          onCapturePng={capture}
+        />
       )}
     </div>
   );

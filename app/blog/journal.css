@@ -105,6 +105,9 @@
 .journal-byline {
   margin-top: 24px;
 }
+.journal-byline button.file-download {
+  min-height: 24px;
+}
 .journal-byline a,
 .journal-lead .eyebrow a,
 .journal-copy a:not(.btn),

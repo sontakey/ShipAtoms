@@ -93,8 +93,34 @@
     "slug": "pcb-art-studio",
     "name": "PCB artwork preview",
     "kind": "abstract-brand",
-    "modulePath": "app/tools/pcb-art-studio/Tilt.tsx",
-    "description": "Extrusion of the editable artwork outline and drill paths from the Gerber design. No catalog product."
+    "modulePath": "lib/pcbBoard3D.ts",
+    "description": "Original PCB Art Studio designs made on the fabrication grid. Interactive Three.js material previews, progressive path tracing and WebGL posters show user artwork on FR-4. No catalog hardware is depicted.",
+    "reviewedAt": "2027-01-01",
+    "files": {
+      "cards/backlit-lamp-medium.webp": "75b1cf0fb4468b426d352175f037186da05eef7c63c933fcd0c4c67659dea20d",
+      "cards/backlit-lamp-small.webp": "d79e8c3c652a201fa7630d83a1a0098c7528b66d7f74365454a24052d9dc1a48",
+      "cards/backlit-lamp.webp": "9892088528f425fb560fd8545a3b0be2315d7c4959e738f22cddf3ad4f4813f5",
+      "cards/business-card-medium.webp": "7abe1127e014436822e074965ed5397f46d9047d370e5534cb189cb3a0a44d55",
+      "cards/business-card-small.webp": "ba91d3354a946be808a9d6a86156eb6c09463dbbd153b9338b1a3ff1b93e446b",
+      "cards/business-card.webp": "894295413c4967b8be25540ec2fc6eb1a2b300214fb4acc16c3cd32be1edd0bf",
+      "cards/coaster-medium.webp": "67502d2f30d8ef1468dfb06d5b5d3d65025fdd9f96449d952ec6773b46a799e3",
+      "cards/coaster-small.webp": "f6665f5236ed7f5f5b6a1389404b80737b1c364363938fb355a9ae41021d3e91",
+      "cards/coaster.webp": "c777a0920400930d9ef65abb05ebcffe6de0cb9c0a4ba6afa15978d77c2b072a",
+      "cards/conference-badge-medium.webp": "44b151a035f8888178ae4962e2d10127682f4b2fc844e29784e869589032dbf9",
+      "cards/conference-badge-small.webp": "840a8d35fb71d3a8b1902f57f55d9482352a7463ff267c2d8dd9ef5a3c856db4",
+      "cards/conference-badge.webp": "323758a19e1a85eba30c978e75d722b3f4ebe9bc953bd140844e871aa0bdec8d",
+      "cards/wall-art-medium.webp": "fff395e0246b93932bb415bf15214e686d463248a700f102e6b41636d151a0de",
+      "cards/wall-art-small.webp": "63dd8d24e5d1428b8d5f476796c4f87b87757f4a35bdbcec79661305781c231c",
+      "cards/wall-art.webp": "292568e5657d215f2b2dc26c76222d865dab680feb59e79f0c52845e86a6c31e",
+      "og/backlit-lamp.png": "b5632426ab60c652fad5d28cf06b07e548e825b2a089a98629f608f7ffee72a4",
+      "og/business-card.png": "08354090ed9d249f3c3ac67078051318396766d52560e3a071c4659fda9f8bf0",
+      "og/coaster.png": "fee425c41729099bc91eae09c22ddb06bf211fb670ed759c528aa51b5f99e7d9",
+      "og/conference-badge.png": "ae9521bbf5ac1c95c2515bf214a827734adac3d03d02d05a985b113511b6bcb9",
+      "og/converter.png": "03f44707bc64b5ab38c328114e70da61f32333f4d405bf327480e884abc39cb3",
+      "og/guide-pillar.png": "fbcafdda9e2794c1a910e5d47c2e298aeea93e9f869fa9cc4dd04ea395f2910c",
+      "og/studio.png": "9f388a023a5e5536dd765d46d2296ad153ad4be0787d83c5f4bc07da01905e3d",
+      "og/wall-art.png": "c9837bca26a9c40567d73f723e58d4b7079fe9fccd8fb7a709569fa16d6e5624"
+    }
   },
   {
     "slug": "lost-voxel",
@@ -324,7 +350,23 @@
     "name": "Ceramic loop",
     "kind": "abstract-brand",
     "modulePath": "scripts/footer-cast.py",
-    "description": "Original twisted ring of 528 ceramic and frosted glass voxels. Blender Cycles studio passes in public/brand/footer-cast-base.webp and public/brand/footer-cast-rim.webp, blended in Kinetic."
+    "description": "An orange tile leads 528 beveled ceramic and glass tiles from the original twisted ring into the ShipAtoms mark and back. Rendered in Blender Cycles and composited with scripts/motion/footer.py.",
+    "reviewedAt": "2027-01-01",
+    "comparisonNotes": "Compared the opening ring with the original footer, the assembled cube and loose tiles with public/brand/shipatoms-mark.svg, and both transitions against the daylight and night backgrounds. The silent 300-frame loop stays inside the edge fade.",
+    "files": {
+      "footer-cast-day-mobile.mp4": "3d43ea8df48af937fb05e1deb8c1938463a09c1ba7bf81286a9526fc64bf99c2",
+      "footer-cast-day-mobile.webm": "a8a428fdbb0acfbfdbdf89505a4f7beaae3db5258ec1b1b9a0a39556cb02c499",
+      "footer-cast-day.mp4": "5bdd29c4292c9761aae0b4100eb0a9fdf0560a75c2e13f1226b8aa4fcce11769",
+      "footer-cast-day.webm": "27d1c4d86341320cd7b7ef8f1d343ff5d12287aaed0b3fcf7c7c1c285f42994d",
+      "footer-cast-night-mobile.mp4": "dd42482f58f85657eb913a80071cabbcf554bc8d67414718fdcc3d5ba41ac6d6",
+      "footer-cast-night-mobile.webm": "9891f1bcd49500f05c4930ac187e3c7c0b140ff136e02dcb43e0b90493367d02",
+      "footer-cast-night.mp4": "77f7305852b6366af873a56de74d2145325337df9e74e9b7d7595e41fac6bcbd",
+      "footer-cast-night.webm": "9bab258ee8374adcd92565e25a933c1c8a0ebebd01da1ef8429fa928b2f05be8",
+      "footer-cast.webp": "b6eca5dc7acae6957911e8b4c4b956f1211fe9347c6449eaa5c13f99a60a523f"
+    },
+    "comparisons": {
+      "docs/model-verification/footer-cast-review.webp": "916add4d0e534b82cc41cf2802cfbf6a7fa5d623efed573a861263423ec518ef"
+    }
   },
   {
     "slug": "courier",

@@ -1,243 +1,1446 @@
-.pcbStudio .page-hero {
+.pcbStudio {
+  --pcb-ink: #113b30;
+  --pcb-accent: #115d45;
+  --pcb-faint: color-mix(in srgb, var(--green) 6%, var(--panel));
+  --pcb-edge: color-mix(in srgb, var(--green) 20%, var(--panel));
+  --pcb-h: clamp(590px, calc(100svh - 248px), 900px);
+  width: min(1480px, calc(100% - 2 * var(--page-inset)));
+  margin-inline: auto;
+  font-family: var(--sans);
+  color: var(--text);
+}
+main .pcbStudio .page-hero {
+  display: block;
   min-height: 0;
-  padding-block: 24px;
-  margin-bottom: 24px;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  margin: 12px 0 22px;
+  padding: 0;
 }
-.pcbStudio .page-hero h1 {
-  font-size: clamp(36px, 5vw, 60px);
+.pcbStudio .page-hero[data-visible]::before {
+  display: none;
 }
-.pcbStudio :is(button, select, input, textarea) {
-  font: inherit;
-  color: inherit;
-  accent-color: var(--green);
+main .pcbStudio .page-hero > div {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
 }
-.pcbStudio
-  :is(button, select, textarea, input[type="text"], input[type="file"]) {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 11px 14px;
+main .pcbStudio .hero-identity {
+  min-height: 0;
+  padding: 0;
+}
+main .pcbStudio .page-hero .hero-identity h1 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  word-spacing: 0;
+}
+main .pcbStudio .page-hero > div > p {
+  margin: 0;
+  font-size: clamp(15px, 1.24vw, 18px);
+  letter-spacing: -0.015em;
+}
+.pcbApp {
+  isolation: isolate;
+  position: relative;
+  scroll-margin-top: 12px;
+}
+.pcbGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(374px, 31vw, 438px);
+  gap: 20px;
+  align-items: start;
+}
+.pcbRow,
+.pcbHistory,
+.pcbPill,
+.pcbTool,
+.pcbPill button,
+.pcbRow .btn,
+.pcbApp .btn,
+.pcbUpload,
+.pcbSelected,
+.pcbSwitch,
+.pcbRemix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pcbRow,
+.pcbSwitch,
+.pcbRemix {
+  justify-content: space-between;
+}
+.pcbStudio :is(button, input, textarea, select) {
+  font-family: inherit;
   min-width: 0;
+  color: inherit;
 }
 .pcbStudio button,
 .pcbStudio summary {
   cursor: pointer;
-  font-weight: 600;
-}
-.pcbStudio button:hover {
-  border-color: var(--green);
+  font-weight: 550;
 }
 .pcbStudio button:disabled {
-  opacity: 0.55;
+  opacity: 0.43;
   cursor: default;
 }
-.pcbTabs,
-.pcbGrid,
-.pcbLearn dl {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(5, 1fr);
-  margin: 18px 0;
+.pcbStudio :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #249567;
+  outline-offset: 2px;
 }
-.pcbTabs button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-align: left;
+.pcbStudio :is(button, summary, .btn) {
+  min-height: 44px;
 }
-.pcbTabs button[aria-pressed="true"] {
-  background: #c8f2db;
-  color: #103c2c;
-  border-color: #68af8a;
+.pcbStudio svg {
+  flex-shrink: 0;
 }
-.pcbGrid {
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 32%);
-  gap: 24px;
-  align-items: start;
-}
-.pcbGrid aside,
-.pcbChecks,
-.pcbLearn,
-#order {
-  border: 1px solid var(--line);
-  border-radius: 20px;
+main .pcbApp .btn {
+  border-radius: 11px;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 550;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid var(--pcb-edge);
   background: var(--surface);
-  padding: 24px;
+  color: var(--green);
+  text-decoration: none;
+  gap: 9px;
 }
-.pcbOutput {
-  position: sticky;
-  top: 20px;
-  min-width: 0;
+main .pcbApp .btn.primary {
+  background: var(--green);
+  color: var(--accent-text);
+  border-color: transparent;
+}
+.pcbWide {
+  width: 100%;
+  margin-block: 14px;
+}
+.pcbRemix {
+  border: 1px solid var(--pcb-edge);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--pcb-faint);
+}
+.pcbRemix strong {
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  margin-right: 14px;
+}
+.pcbRemix span {
+  font-size: 15px;
+  color: var(--dim);
+}
+.pcbRemix button {
+  flex: none;
 }
 .pcbStage {
-  padding: 20px;
-  border-radius: 22px;
+  color-scheme: light;
+  position: sticky;
+  top: calc(var(--mobile-header-height, 0px) + 14px);
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  height: var(--pcb-h);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  border: 1px solid #c8dece;
+  border-radius: 24px;
+  color: var(--pcb-ink);
   background:
-    radial-gradient(#59886939 0.8px, transparent 1px) 0 0/16px 16px,
-    linear-gradient(135deg, #eff8ee, #dcece3);
-  color: #153127;
-  font: 500 13px var(--mono);
+    radial-gradient(ellipse at 58% 36%, #f9fcf427 15%, transparent 76%),
+    linear-gradient(138deg, #eff8ee 12%, #dcece3);
+  box-shadow: inset 0 1px 0 #ffffffbf;
 }
-.pcbStage button {
-  background: #ffffffdb;
-  border-color: #bacfc2;
+.pcbStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(#41675032 0.8px, transparent 1px) center / 19px
+    19px;
+  mask-image: radial-gradient(ellipse, #0005, #000);
 }
-.pcbStage a {
-  color: #154432;
+.pcbStage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse at 90% -10%, #ffdfbb4a, transparent 50%);
 }
-.pcbCanvas,
-.pcbCanvas > div {
+.pcbActions {
+  padding: 20px 22px 0;
+  z-index: 1;
+  gap: 4px;
+}
+.pcbHistory {
+  gap: 1px;
+}
+main .pcbApp .pcbActions .btn.primary {
+  background: var(--pcb-accent);
+  color: white;
+  margin-left: 8px;
+}
+.pcbPill {
+  padding: 3px;
+  border-radius: 15px;
+  gap: 0;
+  background: #ffffffc4;
+  box-shadow:
+    0 1px 2px #15312709,
+    0 5px 14px #1a472608,
+    inset 0 0 0 1px #55796225;
+}
+.pcbPill button {
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  border-radius: 11px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.pcbPill button[aria-pressed="true"] {
+  color: white;
+  background: var(--pcb-ink);
+}
+.pcbStudio .pcbTool {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 11px;
+  position: relative;
+}
+.pcbViewport,
+.pcbLive,
+.pcb3dRoot,
+.pcbView,
+.pcbView canvas,
+.pcbFlat,
+.pcbPoster,
+.pcbLoad {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.pcbViewport {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+}
+.pcbLive,
+.pcbView,
+.pcbView canvas,
+.pcbFlat,
+.pcbPoster,
+.pcbLoad {
+  position: absolute;
+  inset: 0;
+}
+.pcbLive[data-hide="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.pcb3dRoot,
+.pcbFlat {
   display: grid;
   place-items: center;
-  width: 100%;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.pcb3dRoot {
+  position: relative;
+}
+.pcbFlat canvas {
+  width: 90%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(1px 8px 10px #2036322e);
+}
+.pcbPoster {
+  object-fit: contain;
+  pointer-events: none;
+}
+@supports (container-type: size) {
+  .pcbLive .pcb3dRoot {
+    container-type: size;
+  }
+  .pcbLive .pcbPoster {
+    width: var(--pcb-poster-width);
+    max-width: none;
+    height: auto;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+  }
+  @media (pointer: coarse), (max-width: 767px) {
+    .pcbLive .pcbPoster {
+      transform: translate(-50%, -50%) scale(0.9885);
+    }
+  }
+}
+.pcbLoad,
+.pcbView canvas {
+  cursor: grab;
+}
+.pcbView canvas {
+  touch-action: none;
+}
+.pcbStarting {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--pcb-ink);
+  background: #fafffcdb;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font: 12px var(--mono);
+  pointer-events: none;
+}
+.pcbView canvas:active {
+  cursor: grabbing;
+}
+.pcbView canvas.pcbTrace {
+  pointer-events: none;
+  opacity: 0;
+}
+.pcbFallback,
+.pcbLoading,
+.pcbMessage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fbfffcf5;
+  border-radius: 12px;
+  padding: 8px 13px;
+  font-size: 14px;
+  line-height: 1.35;
+  box-shadow: var(--shadow-card);
+}
+.pcbFallback {
+  justify-self: center;
+  padding-block: 2px;
+}
+.pcb3dRoot > .pcbFallback {
+  position: absolute;
+  bottom: 6px;
+}
+.pcbFallback button {
+  min-width: 44px;
+  color: #11533d;
+  text-decoration: underline;
+}
+.pcbMessage {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94%;
+  bottom: 12px;
+  box-shadow: 0 7px 24px #09261a25;
+}
+.pcbMessage button {
+  flex: none;
+}
+.pcbBottom {
+  display: grid;
+  gap: 18px;
+  padding: 0 24px 22px;
+  z-index: 1;
+}
+.pcbCamera {
+  justify-self: center;
+  box-shadow:
+    0 2px 4px #0f30120b,
+    0 10px 28px #1037200b,
+    inset 0 0 0 1px #5579622e;
+}
+.pcbCamera > span {
+  height: 20px;
+  width: 1px;
+  background: #ccddd2;
+  margin-inline: 4px;
+}
+.pcbFilms .seg {
+  display: flex;
+  padding: 0;
+  gap: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+.pcbFilms .seg button {
+  min-width: 44px;
+  color: var(--pcb-ink);
+  border: 0;
+  background: none;
+}
+.pcbFilms .seg button[aria-pressed="true"] {
+  background: var(--pcb-ink);
+  color: white;
+}
+.pcbLegend {
+  min-height: 40px;
+  line-height: 1.3;
+  text-align: center;
+}
+.pcbLegend span {
+  display: block;
+  font: 12px/1.6 var(--mono);
+  color: #33584b;
+}
+.pcbBottom .pcbBalance {
+  min-height: 40px;
+  margin: 0;
+  gap: 3px;
+}
+.pcbBottom .pcbBalance ul {
+  justify-content: center;
+}
+.pcbDetails,
+.pcbDetails > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-width: 0;
 }
-.pcbCanvas {
-  height: clamp(320px, 46vh, 540px);
+.pcbDetails {
+  justify-content: space-between;
 }
-.pcbCanvas canvas {
+.pcbDetails > div {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+.pcbDetails > div:last-child {
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+.pcbDetails strong {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pcbDetails span,
+.pcbNext > span {
+  font: 500 12px/1.55 var(--mono);
+  color: #33584b;
+}
+.pcbDetails > div:last-child span:first-child {
+  color: #18362e;
+}
+.pcbInspector {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  min-width: 0;
+  box-shadow: var(--shadow-card);
+}
+.pcbSteps {
+  position: sticky;
+  top: var(--mobile-header-height, 0px);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  padding: 9px 10px;
+  background: var(--panel);
+  border-radius: 22px 22px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.pcbSteps button {
+  border-radius: 12px;
+  line-height: 1.2;
+  font-size: 13px;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+  color: var(--dim);
+}
+.pcbSteps button[aria-current] {
+  color: var(--green);
+  background: var(--selected);
+  font-weight: 650;
+}
+.pcbPanel {
+  padding: 20px 22px;
+  min-inline-size: 0;
+}
+.pcbApp h2,
+.pcbLearn h2 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin: 0;
+}
+.pcbApp h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  font-size: 16px;
+  letter-spacing: -0.018em;
+  margin: 21px 0 10px;
+}
+.pcbApp :is(.pcbNote, .pcbProof p, details p, .pcbSheet p) {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--dim);
+  margin: 10px 0 0;
+}
+.pcbApp .pcbUpload {
+  padding: 13px 14px;
+  gap: 13px;
+  width: 100%;
+  margin-top: 14px;
+  background: var(--pcb-faint);
+  border: 1px dashed var(--ui);
+  border-radius: 14px;
+  text-align: left;
+}
+.pcbUpload > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--green);
+  border: 1px solid var(--pcb-edge);
+  flex: none;
+}
+.pcbUpload > span + span {
+  line-height: 1.3;
+  font-size: 15px;
+}
+.pcbApp small {
   display: block;
-  max-width: 90%;
-  width: 90%;
-  object-fit: contain;
-  height: auto;
-  max-height: clamp(280px, 39vh, 460px);
-  filter: drop-shadow(0 3px 0 #826f45) drop-shadow(0 16px 13px #163d3038);
+  color: var(--dim);
+  font: 400 13px/1.4 var(--sans);
+  margin-top: 2px;
+  letter-spacing: 0;
 }
-.pcbRow {
+.pcbGallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pcbPreset,
+.pcbMask,
+.pcbMetal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  min-width: 0;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.pcbPreset {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 4px 4px 10px;
+  gap: 7px;
+  overflow: hidden;
+}
+.pcbTileArt {
+  display: block;
+  position: relative;
+  height: clamp(90px, 7.6vw, 118px);
+  border-radius: 10px;
+  background: linear-gradient(130deg, #f1f7ee, #d6e7dc);
+}
+.pcbPreset:nth-child(2) .pcbTileArt {
+  background: linear-gradient(135deg, #f6efe9, #e3ded9);
+}
+.pcbPreset:nth-child(4) .pcbTileArt {
+  background: linear-gradient(135deg, #eaf5fa, #d3e5e9);
+}
+.pcbPreset:last-child .pcbTileArt {
+  background: linear-gradient(135deg, #fff3dc, #efdfcb);
+}
+.pcb3dCard {
+  pointer-events: none;
+}
+.pcb3dCard .pcbPoster {
+  transform: scale(1.09);
+}
+.pcbTileLabel {
+  display: block;
+  padding-inline: 7px;
+  line-height: 1.18;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.pcbTileLabel small {
+  line-height: 1.25;
+}
+.pcbSelected {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 23px;
+  height: 23px;
+  background: #115d45;
+  color: #fff;
+  border-radius: 50%;
+  justify-content: center;
+  border: 1.5px solid white;
+}
+.pcbPreset:first-child {
+  grid-column: 1/-1;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px;
+}
+.pcbPreset:first-child .pcbTileArt {
+  width: 48%;
+  height: 98px;
+}
+.pcbPreset:first-child .pcbTileLabel {
+  font-size: 17px;
+  padding: 0;
+}
+.pcbPreset:first-child .pcbSelected {
+  top: 50%;
+  transform: translateY(-50%);
+  right: 12px;
+}
+.pcbApp :is(.pcbPreset, .pcbMask, .pcbMetal)[aria-pressed="true"] {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.pcbField,
+.pcbRange {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 550;
+  margin-top: 15px;
+}
+.pcbStudio :is(input[type="text"], textarea, select, .pcbUrl input) {
+  appearance: auto;
+  width: 100%;
+  border: 1px solid var(--pcb-edge);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 16px;
+  font-weight: 450;
+}
+.pcbStudio textarea {
+  resize: vertical;
+}
+.pcbRange > span {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
 }
-.pcbOutput > .pcbRow,
-.pcbLearn,
-#order {
-  margin: 20px 0;
+.pcbRange output {
+  font-size: 13px;
+  color: var(--green);
 }
-.pcbStudio .pcbApp button.pcbPrimary {
-  background: #124c36;
-  color: white;
-  padding: 14px 22px;
-}
-.pcbApp label {
-  display: block;
-  margin: 14px 0;
-  font-size: 15px;
-  font-weight: 550;
-}
-.pcbApp input:not([type="checkbox"]),
-.pcbApp select,
-.pcbApp textarea {
-  display: block;
+.pcbRange input {
   width: 100%;
-  margin-top: 6px;
+  min-height: 32px;
+  margin: -4px 0;
+  accent-color: var(--green);
 }
-.pcbApp input[type="checkbox"] {
-  margin-right: 9px;
-}
-.pcbApp output {
-  float: right;
-  font: 14px var(--mono);
-}
-.pcbApp details {
-  border-top: 1px solid var(--line);
-  padding-block: 14px;
-}
-.pcbApp p,
-.pcbLearn dd {
+.pcbSwitch {
+  min-height: 46px;
+  gap: 14px;
+  cursor: pointer;
   font-size: 15px;
-  line-height: 1.55;
-  margin: 8px 0;
+}
+.pcbSwitch + .pcbSwitch {
+  border-top: 1px solid var(--line);
+}
+.pcbStudio .pcbSwitch input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.pcbSwitch input::before,
+.pcbSwitch input::after {
+  content: "";
+  position: absolute;
+  border-radius: 20px;
+}
+.pcbSwitch input::before {
+  inset: 10px 1px;
+  background: var(--ui);
+}
+.pcbSwitch input::after {
+  width: 18px;
+  height: 18px;
+  inset: 13px auto auto 4px;
+  background: white;
+  box-shadow: 0 1px 3px #1233;
+}
+.pcbSwitch input:checked::before {
+  background: var(--green);
+}
+.pcbSwitch input:checked::after {
+  left: 22px;
+  background: var(--accent-text);
+}
+@media (forced-colors: active) {
+  .pcbStudio .pcbSwitch input[type="checkbox"] {
+    appearance: auto;
+  }
+  .pcbSwitch input::before,
+  .pcbSwitch input::after {
+    display: none;
+  }
+}
+.pcbPanel .seg {
+  display: flex;
+  width: 100%;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 12px;
+  margin: 0 0 10px;
+  background: var(--mist);
+  border: 1px solid var(--line);
+}
+.pcbPanel .seg button {
+  flex: 1;
+  font-size: 14px;
+  white-space: nowrap;
+  padding: 6px;
+  border-radius: 9px;
+  color: var(--dim);
+  background: transparent;
+  min-height: 44px;
+}
+.pcbPanel .seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--green);
+  box-shadow: 0 1px 4px #143a2a26;
+}
+.pcbNext {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 20px;
+}
+.pcbNext > span {
+  font-size: 11px;
   color: var(--dim);
 }
-.pcbLearn dt {
-  font-weight: 650;
+.pcbBalance {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
 }
-.pcbApp .pcbError {
-  color: #852c14;
-  background: #ffe1cc;
-  padding: 10px;
+.pcbBalance > div {
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+  height: 12px;
+  border: 1px solid #132b2324;
+}
+.pcbBalance ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+}
+.pcbBalance li {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+}
+.pcbBalance li i {
+  width: 11px;
+  height: 11px;
+  border: 1px solid #61776b50;
+  border-radius: 3px;
+}
+.pcbBalance li span {
+  font: 12px var(--mono);
+}
+.pcbMasks,
+.pcbFinishes {
+  display: grid;
+  gap: 9px;
+}
+.pcbMasks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pcbMask {
+  padding: 9px 11px;
+  gap: 8px;
+  font-size: 14px;
+}
+.pcbMask svg,
+.pcbMetal svg {
+  margin-left: auto;
+  color: var(--green);
+}
+.pcbMask span {
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #14282414;
+  background-image: linear-gradient(
+    125deg,
+    transparent 15%,
+    #fff4 34%,
+    transparent 48%,
+    #0003 92%
+  );
+}
+.pcbMask span[data-matte="true"] {
+  background-image: linear-gradient(125deg, #fff1, transparent);
+}
+.pcbMetal {
+  padding: 11px;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.pcbMetal i {
+  flex: none;
+  width: 54px;
+  height: 62px;
   border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #0e332912;
+  background: linear-gradient(
+    120deg,
+    #995710,
+    #e4ad42 22%,
+    #fff4bb 39%,
+    #e6b355 60%,
+    #ad6e23 83%,
+    #fed66e
+  );
 }
-.pcbApp :is(h2, h3),
-.pcbLearn h2 {
+.pcbMetal i[data-metal="1"] {
+  filter: grayscale(1) brightness(1.1);
+}
+.pcbProof {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+  background: var(--pcb-faint);
+  border-radius: 14px;
+  padding: 15px;
+}
+.pcbProof strong {
+  color: var(--green);
+  font-size: 16px;
+}
+.pcbApp .pcbProof[data-ready="no"] > div > strong,
+.pcbApp .pcbProof .pcbError,
+.pcbApp .pcbExports .pcbError,
+.pcbApp .pcbProblem {
+  color: light-dark(#9b4023, #ffb694);
+}
+.pcbProblem {
+  font-size: 14px;
+  margin-top: 16px;
+  line-height: 1.45;
+  text-align: left;
+}
+.pcbApp .pcbProof .pcbTally {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 0;
+}
+.pcbApp .pcbProof details {
+  padding-top: 0;
+  margin-top: 10px;
+  border: none;
+}
+.pcbApp .pcbProof summary {
+  font-size: 14px;
+  padding: 11px 10px;
+}
+.pcbApp .pcbWarnings summary {
+  color: light-dark(#774016, #ffcd98);
+  background: light-dark(#fff3e5, #34261d);
+  border-color: light-dark(#edd9c3, #624b37);
+}
+.pcbResults summary span,
+.pcbExports summary span {
+  float: right;
+  margin-left: 4px;
+  font: 500 12px/1.8 var(--mono);
+  color: var(--dim);
+}
+.pcbResults ol {
   margin: 0;
-  letter-spacing: -0.025em;
+  padding: 0;
+  list-style: none;
 }
-.pcbChecks h2,
-.pcbApp h3 {
+.pcbResults li,
+.pcbRevision {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--pcb-edge);
+}
+.pcbResults li:last-child {
+  border: none;
+  padding-bottom: 0;
+}
+.pcbResults li > div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.pcbApp .pcbResults strong,
+.pcbRevision strong {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text);
+}
+.pcbResults li span {
+  font: 500 12px/1.5 var(--mono);
+  color: var(--green);
+  text-transform: capitalize;
+}
+.pcbResults [data-status="skipped"] span {
+  color: var(--dim);
+}
+.pcbResults :is([data-status="warning"], [data-status="failed"]) span {
+  color: light-dark(#8f4216, #ffb694);
+}
+.pcbApp .pcbResults p,
+.pcbApp .pcbRevision p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.pcbApp p.pcbDigest {
+  font: 12px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.pcbRevision .pcbRow {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+main .pcbApp .pcbRevision .btn {
+  font-size: 14px;
+  flex: 1 0 auto;
+  padding-inline: 9px;
+  gap: 6px;
+}
+.pcbUnsaved {
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: 12px;
+  background: var(--pcb-faint);
+}
+.pcbUnsaved .btn {
+  margin-top: 12px;
+}
+.pcbApp details {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.pcbApp summary {
+  display: list-item;
+  background: var(--surface);
+  color: var(--text);
+  font: 550 15px/1.5 var(--sans);
+  text-transform: none;
+  padding: 11px 14px;
+  border: 1px solid var(--pcb-edge);
+  border-radius: 10px;
+}
+.pcbApp summary:hover {
+  background: var(--pcb-faint);
+  color: var(--green);
+}
+.pcbOrderLabel {
+  display: none;
+}
+@media (min-width: 1270px) {
+  .pcbSteps button:last-child {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .pcbOrderLabel {
+    display: inline;
+  }
+}
+.pcbJob {
+  font-family: var(--mono);
+}
+.pcbFab a {
+  font-weight: 550;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  color: var(--green);
+  border-bottom: 1px solid var(--line);
+}
+.pcbFab small {
+  margin-left: auto;
+  max-width: 160px;
+  font-size: 11px;
+  text-align: right;
+}
+.pcbSheet {
+  position: fixed;
+  margin: auto;
+  background: var(--panel);
+  color: var(--text);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  width: min(460px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  box-shadow: 0 20px 80px #0b211846;
+}
+.pcbSheet::backdrop {
+  background: #081f19a1;
+  backdrop-filter: blur(5px);
+}
+.pcbSheetInner {
+  padding: 20px 24px 22px;
+}
+.pcbSnapshot {
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px 12px 0;
+  min-height: 94px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eff8ee, #dcece3);
+  color: var(--pcb-ink);
+  overflow: hidden;
+}
+.pcbSnapshot img {
+  width: 43%;
+  flex: none;
+}
+.pcbSnapshot > div {
+  min-width: 0;
+}
+.pcbSnapshot strong {
+  overflow-wrap: anywhere;
   font-size: 19px;
+  font-weight: 600;
+  line-height: 1.22;
 }
-#order h3 {
-  margin: 22px 0 12px;
+.pcbSnapshot small {
+  color: #365447;
 }
-.pcbStudio a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.pcbUrl,
+.pcbSocial {
+  display: flex;
+  gap: 9px;
+  margin: 14px 0;
+}
+.pcbSocial a {
+  flex: 1;
+}
+.pcbUrl .btn,
+.pcbShort .btn {
+  flex: none;
+}
+.pcbShort {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pcbSheet .pcbWide:last-child {
+  margin-bottom: 0;
+}
+.pcbApp .pcbSheet p.pcbFeedback {
+  color: var(--green);
+  font-weight: 500;
+}
+.pcbLearn {
+  border-top: 1px solid var(--line);
+  margin: 44px 0 32px;
+  padding-top: 32px;
+}
+.pcbLearn > p {
+  color: var(--dim);
+  margin: 10px 0 24px;
+}
+.pcbLearn dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.pcbLearn dt {
+  font: 600 17px var(--sans);
+  letter-spacing: -0.02em;
+}
+.pcbLearn dd {
+  font-size: 15px;
+  color: var(--dim);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+@media (hover: hover) {
+  .pcbApp :is(.pcbPreset, .pcbUpload, .pcbMask, .pcbMetal):hover,
+  .pcbUpload[data-drag="true"] {
+    border-color: var(--green);
+    background: var(--pcb-faint);
+  }
+  .pcbStage
+    :is(.pcbTool, .pcbPill button):not(:disabled, [aria-pressed="true"]):hover {
+    background: #163b3012;
+  }
+  main .pcbApp .btn:not(:disabled):hover {
+    border-color: var(--green);
+    filter: brightness(0.95);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pcbStudio button {
+  .pcbApp button,
+  .pcbApp .btn {
     transition:
-      background 0.16s,
-      border-color 0.16s;
+      background 0.18s,
+      border-color 0.18s,
+      box-shadow 0.18s;
+  }
+  .pcbView {
+    transition: opacity 0.18s;
+  }
+  .pcbSwitch input::before {
+    transition: background-color 0.17s;
+  }
+  .pcbSwitch input::after {
+    transition:
+      left 0.17s,
+      background-color 0.17s;
+  }
+}
+@media (min-width: 851px) and (max-height: 839px) {
+  .pcbStudio {
+    --pcb-h: clamp(460px, calc(100svh - 208px), 640px);
+  }
+  main .pcbStudio .trail {
+    padding-block: 0;
+    min-height: 0;
+    margin-block: 10px 6px;
+  }
+  main .pcbStudio .page-hero {
+    margin: 6px 0 14px;
+  }
+  main .pcbStudio .page-hero .hero-identity h1 {
+    font-size: 38px;
+  }
+  .pcbBottom {
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+  .pcbActions {
+    padding-top: 12px;
+  }
+}
+@media (max-width: 1080px) {
+  .pcbStudio {
+    width: calc(100% - 48px);
+  }
+  .pcbGrid {
+    grid-template-columns: minmax(0, 1fr) 354px;
+    gap: 14px;
+  }
+  .pcbPanel {
+    padding: 18px;
+  }
+  .pcbActions {
+    padding: 14px 14px 0;
+  }
+  .pcbBottom {
+    padding: 0 18px 18px;
+  }
+  .pcbActions .pcbPill button {
+    padding: 0 10px;
   }
 }
 @media (max-width: 850px) {
-  .pcbGrid,
-  .pcbLearn dl {
-    grid-template-columns: 1fr;
+  .pcbStudio {
+    --pcb-h: clamp(252px, 46svh, 530px);
+    width: 100%;
   }
-  .pcbGrid aside,
-  .pcbOutput {
-    position: static;
-    min-width: 0;
+  main .pcbStudio .trail,
+  main .pcbStudio .page-hero,
+  .pcbLearn,
+  .pcbRemix {
+    width: calc(100% - 2 * var(--page-inset));
+    margin-inline: auto;
   }
-  .pcbTabs {
-    grid-template-columns: repeat(2, 1fr);
+  main .pcbStudio .trail {
+    padding-top: 5px;
+    padding-bottom: 0;
+    margin-bottom: 4px;
+    min-height: 0;
+  }
+  main .pcbStudio .page-hero {
+    margin-block: 4px 12px;
+  }
+  main .pcbStudio .page-hero > div {
+    display: block;
+  }
+  main .pcbStudio .page-hero > div > p {
+    margin-top: 4px;
+  }
+  .pcbGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .pcbStage {
+    top: var(--mobile-header-height, 0px);
+    z-index: 4;
+    border-radius: 0;
+    border-inline: 0;
+  }
+  .pcbStage::before {
+    background-size: 16px 16px;
+  }
+  .pcbViewport {
+    width: 100%;
+    height: calc(100% + 32px);
+    margin-block: -16px;
+    top: -8px;
+  }
+  .pcbBottom,
+  .pcbActions {
+    pointer-events: none;
+  }
+  :is(.pcbActions, .pcbBottom) > * {
+    pointer-events: auto;
+  }
+  .pcbBottom {
+    position: relative;
+  }
+  .pcbViewport:has(.pcbFlat) {
+    height: 100%;
+    margin: 0;
+    top: 0;
+  }
+  .pcbInspector {
+    border-radius: 0 0 20px 20px;
+    border-inline: none;
+    border-top: 0;
+  }
+  .pcbSteps {
+    top: calc(var(--mobile-header-height, 0px) + var(--pcb-h));
+    border-radius: 0;
+    padding: 6px 10px;
+  }
+  .pcbSteps button {
+    min-height: 53px;
+    gap: 3px;
+  }
+  .pcbPanel {
+    padding: 20px var(--page-inset) 24px;
+  }
+  .pcbApp h2 {
+    font-size: 23px;
+  }
+  .pcbActions {
+    padding: 8px 12px 0;
+    gap: 0;
+  }
+  .pcbActions .pcbPill button {
+    padding-inline: 10px;
+  }
+  .pcbPill button {
+    font-size: 13px;
+  }
+  main .pcbApp .pcbActions .btn.primary {
+    margin-left: 4px;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .pcbBottom {
+    padding: 0 14px 10px;
     gap: 6px;
   }
-  .pcbTabs button {
+  .pcbDetails > div {
+    gap: 0;
+  }
+  .pcbDetails strong {
+    font-size: 17px;
+  }
+  .pcbDetails span {
+    font-size: 10.5px;
+  }
+  .pcbTileArt {
+    height: clamp(105px, 29vw, 145px);
+  }
+  .pcbPreset:first-child .pcbTileArt {
+    height: clamp(105px, 29vw, 145px);
+  }
+  .pcbPreset:first-child .pcbTileLabel {
+    font-size: 16px;
+  }
+  .pcbApp .pcbUpload {
+    min-height: 76px;
+  }
+  .pcbRange input {
+    min-height: 44px;
+  }
+  .pcbPanel :is(input, select, textarea, button, summary) {
+    scroll-margin-top: calc(var(--pcb-h) + 94px);
+  }
+  .pcbRemix {
+    gap: 10px;
+  }
+  .pcbRemix span {
+    display: none;
+  }
+  .pcbRemix strong {
+    font-size: 16px;
+    margin-right: 0;
+  }
+  .pcbBalance {
+    margin-top: 4px;
+  }
+  .pcbBalance ul {
+    gap: 2px 8px;
+  }
+  .pcbBalance li,
+  .pcbBalance li span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 450px) {
+  .pcbFilms .seg button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  .pcbFilms .seg {
+    gap: 0;
+  }
+  .pcbBottom .pcbBalance ul {
+    gap: 1px 8px;
+  }
+  .pcbBottom .pcbBalance li {
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 390px) {
+  .pcbActions {
+    padding-inline: 8px;
+  }
+  .pcbActions .pcbPill button {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .pcbHistory {
+    gap: 0;
+  }
+  .pcbHistory .btn svg {
+    display: none;
+  }
+  .pcbSheetInner {
+    padding: 14px;
+  }
+  main .pcbApp .pcbSheet .btn {
+    padding-inline: 10px;
+    gap: 6px;
     font-size: 14px;
+  }
+  .pcbPreset:first-child .pcbSelected {
+    top: 9px;
+    right: 9px;
+    transform: none;
+  }
+  .pcbMask {
+    font-size: 13px;
     padding: 8px;
     gap: 6px;
   }
-  .pcbTabs button:last-child {
-    grid-column: span 2;
+  .pcbMask span {
+    width: 24px;
+    height: 24px;
   }
-  .pcbCanvas {
-    height: 260px;
+  .pcbRemix {
+    padding: 8px 10px;
   }
-  .pcbCanvas canvas {
-    max-height: 230px;
-    max-width: 96%;
-  }
-  .pcbStage {
-    padding: 12px;
-    font-size: 11px;
-  }
-  .pcbGrid aside,
-  .pcbChecks,
-  .pcbLearn,
-  #order {
-    padding: 16px;
+  main .pcbApp .pcbRemix button {
+    padding: 9px;
+    font-size: 14px;
   }
 }
-
-.pcbLegend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 14px 0;
-  font: 12px var(--mono);
-  color: var(--dim);
+@media (max-width: 349px) {
+  .pcbActions .pcbPill button {
+    padding: 0 9px;
+    min-width: 44px;
+  }
+  .pcbActions .pcbPill button svg,
+  .pcbMask svg,
+  .pcbSocial svg {
+    display: none;
+  }
+  .pcbApp .pcbUpload {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  .pcbUpload > span + span small {
+    font-size: 12px;
+  }
+  .pcbTileLabel {
+    font-size: 14px;
+    padding-inline: 4px;
+  }
+  .pcbDetails span {
+    font-size: 9px;
+  }
+  .pcbRemix > div {
+    display: none;
+  }
+  .pcbRemix button {
+    width: 100%;
+  }
 }
-.pcbLegend i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 5px;
-  border-radius: 3px;
-  border: 1px solid #85858566;
+@media (max-width: 850px) and (max-height: 540px) {
+  .pcbStudio {
+    --pcb-h: 260px;
+  }
+  .pcbStage,
+  .pcbSteps {
+    position: relative;
+    top: 0;
+  }
+  .pcbPanel :is(input, select, textarea, button, summary) {
+    scroll-margin-top: 12px;
+  }
 }

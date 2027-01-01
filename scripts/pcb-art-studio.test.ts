@@ -1,12 +1,81 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { createParser } from "@tracespace/parser";
 import { plot } from "@tracespace/plotter";
-import { unzipSync, strFromU8 } from "fflate";
+import { unzipSync, strFromU8, strToU8, zipSync } from "fflate";
 import sharp from "sharp";
-import { board, initial, templates } from "../lib/pcb-art-studio/design";
+import {
+  board,
+  initial,
+  geometry,
+  templates,
+  presets,
+  slugs,
+  GLASS,
+  METAL,
+  INK,
+} from "../lib/pcb-art-studio/design";
+import { filmCell } from "../lib/pcb-art-studio/render";
 import { archive } from "../lib/pcb-art-studio/gerber";
+import { createHash } from "node:crypto";
+import { brokenBoards } from "./fixtures/pcb-art";
+import { merchant, sponsoredRel } from "../lib/merchant";
+import { Checks, summarize } from "../lib/pcb-art-studio/checks";
+import { measureRuns } from "../lib/pcb-art-studio/dfm";
+import {
+  fabs,
+  priceGuide,
+  processFor,
+  orderDestination,
+  type Fab,
+} from "../lib/pcb-art-studio/fabricators";
+import { verifyExport } from "../lib/pcb-art-studio/verifyExport";
+import {
+  receiptFor,
+  recentExports,
+  saveExport,
+  verifiedBlob,
+} from "../lib/pcb-art-studio/receipts";
+import {
+  inspectArchive,
+  validateArchive,
+} from "../lib/pcb-art-studio/validate";
+import { compose, fitImage } from "../lib/pcb-art-studio/artwork";
+import {
+  edit,
+  historyFor,
+  saveDraft,
+  readDraft,
+} from "../lib/pcb-art-studio/history";
+import { boardToSpec, surface } from "../lib/pcb-art-studio/surface";
+import {
+  encodeDesign,
+  parseDesign,
+  parseArt,
+  serializeArt,
+  restoreDesign,
+  designShareUrl,
+  xShareIntentUrl,
+  linkedinShareIntentUrl,
+} from "../lib/pcb-art-studio/share";
+import {
+  snapshotBudget,
+  storageEnabled,
+  publish,
+  resolveDraft,
+} from "../lib/pcb-art-studio/storage";
+import { sharedMetadata } from "../lib/pcb-art-studio/metadata";
+import { silkFont } from "../lib/pcb-art-studio/lettering.server";
+import { GET as outlines } from "../app/pcb-art/lettering-v2.json/route";
+import { GET as imageResponse } from "../app/api/pcb-art-og/route";
+import {
+  POST as upload,
+  GET as snapshot,
+} from "../app/api/pcb-art-design/route";
+import { pcbArtErrors } from "./verify-integrity.mjs";
+import registry from "../data/3d-models-registry.json";
+import shareImages from "../data/share-images.json";
 
 const dir = "artifacts/pcb-art-studio";
 mkdirSync(dir, { recursive: true });
@@ -148,6 +217,38 @@ templates.forEach((name, template) =>
         .toFile(dir + "/" + ["card", "badge", "coaster"][template] + ".png");
   }),
 );
+test("the individual film previews agree with copper, mask, silk and drill deposits", () => {
+  for (const cell of [0, 1, METAL, INK, GLASS]) {
+    assert.equal(
+      filmCell("Copper", cell, false, false),
+      cell === 1 || cell === METAL,
+    );
+    assert.equal(
+      filmCell("Mask", cell, false, false),
+      cell === METAL || cell === GLASS,
+    );
+    assert.equal(filmCell("Ink", cell, false, false), cell === INK);
+    assert.equal(filmCell("Drills", cell, false, false), false);
+  }
+  for (const film of ["Copper", "Mask", "Drills"] as const)
+    assert.ok(filmCell(film, 0, true, true));
+  assert.equal(filmCell("Ink", 0, true, true), false);
+});
+
+test("routed tab contours remain closed and aligned at every coaster diameter", () => {
+  for (let diameter = 90; diameter <= 100; diameter++) {
+    const g = geometry({ ...presets[2], diameter, bites: true });
+    for (const [i, [x, y]] of g.outline.entries()) {
+      assert.ok(Math.abs(g.edge(x, y)) < 0.005);
+      if (i)
+        assert.ok(
+          Math.hypot(x - g.outline[i - 1][0], y - g.outline[i - 1][1]) > 0.0001,
+        );
+    }
+    assert.deepEqual(g.outline.at(-1), g.outline[0]);
+  }
+});
+
 test("block overlapping QR and permit clear modules", () => {
   assert.throws(() =>
     archive(board({ ...initial, template: 1, corner: "Top left", qr: "test" })),
@@ -184,4 +285,896 @@ test("overlay keepouts and measured features follow the active board", () => {
   const lamp = board({ ...initial, template: 4, sample: 3, windows: true });
   assert.ok(lamp.cells.includes(4));
   assert.ok(!lamp.cells.slice(-50 * lamp.W).some(Boolean));
+});
+
+test("versioned share links preserve every setting and open legacy designs", () => {
+  for (const [i, d] of presets.entries()) {
+    assert.equal(encodeDesign(d), "v2" + i);
+    assert.deepEqual(parseDesign("v2" + i), d);
+    const edited = {
+      ...d,
+      sample: 0,
+      mask: "White",
+      finish: "Lead-free HASL Silver",
+      thin: 1,
+      diameter: 98,
+      width: 125,
+      height: 180,
+      hole: true,
+      sao: false,
+      chamfer: false,
+      ring: false,
+      stand: false,
+      low: 47,
+      mid: 124,
+      high: 195,
+      bands: 3,
+      invert: true,
+      scale: 86,
+      fit: "Cover",
+      title: "Art #7 & <light>",
+      subtitle: "Café",
+      lines: "Line one\nLine two",
+      x: 44,
+      y: 32,
+      size: 3,
+      shape: "Corners",
+      qr: "https://shipatoms.com/?a=1&b=2",
+      corner: "Top left",
+      qrSize: 22,
+      windows: true,
+      light: true,
+      mark: true,
+      bites: true,
+      wideMargin: true,
+    };
+    const code = encodeDesign(edited);
+    assert.match(code, /^v2[0-4]_[A-Za-z0-9_-]+$/);
+    assert.deepEqual(parseDesign(code), edited);
+    const link = new URL(designShareUrl(edited, { source: "copy" }));
+    assert.equal(link.pathname, "/tools/pcb-art-studio/s/" + code);
+    assert.equal(link.searchParams.get("utm_campaign"), "pcb_art_share");
+    const x = new URL(xShareIntentUrl(edited)),
+      linkedin = new URL(linkedinShareIntentUrl(edited));
+    assert.match(x.searchParams.get("text")!, /@ShipAtoms/);
+    for (const [url, channel] of [
+      [x, "x"],
+      [linkedin, "linkedin"],
+    ] as const) {
+      const share = new URL(url.searchParams.get("url")!);
+      assert.equal(share.pathname, link.pathname);
+      assert.equal(share.searchParams.get("utm_source"), channel);
+    }
+  }
+  const legacy = Buffer.from(
+    JSON.stringify({ template: 2, mask: "Red", sample: 3 }),
+  ).toString("base64url");
+  assert.deepEqual(parseDesign(legacy), {
+    ...initial,
+    template: 2,
+    thin: 1.6,
+    mask: "Red",
+    sample: 3,
+  });
+});
+
+test("malformed and out-of-range inputs fail before geometry or memory allocation", () => {
+  for (const input of [
+    null,
+    [],
+    {},
+    { mask: "toString" },
+    { finish: "Copper" },
+    { x: 110 },
+    { template: -1 },
+    { thin: 1.2 },
+    { sample: 9 },
+    { width: 200.1 },
+    { height: 2e7 },
+    { lines: "A".repeat(241) },
+    { invert: 1 },
+    { title: 5 },
+    { bands: 5 },
+    { fit: "Stretch" },
+    { size: NaN },
+  ]) {
+    if (
+      input &&
+      Object.getPrototypeOf(input) === Object.prototype &&
+      !Object.keys(input).length
+    )
+      assert.deepEqual(restoreDesign(input), initial);
+    else assert.throws(() => restoreDesign(input));
+  }
+  for (const code of [
+    "",
+    "v29",
+    "v20_",
+    "!!!",
+    "a".repeat(4097),
+    ...[
+      [2],
+      [57, 9],
+      [1, "Yellow"],
+      [2, false],
+      [-1, "test"],
+      [1.1, "Blue"],
+    ].map((v) => "v20_" + Buffer.from(JSON.stringify(v)).toString("base64url")),
+  ])
+    assert.throws(() => parseDesign(code));
+  for (const art of [
+    "0x1.AA",
+    "1001x1.AA",
+    "1000x1000.AA",
+    "1x1.AAAA",
+    "1x2.a.",
+    "a".repeat(1_333_351),
+  ])
+    assert.throws(() => parseArt(art));
+  assert.throws(() => readDraft('{"art":"1x1.AA"}'));
+});
+
+test("artwork stays byte-exact across autosave, resize, remix and undo", () => {
+  const art = {
+    width: 4,
+    height: 2,
+    pixels: new Uint8Array([0, 92, 168, 255, 255, 120, 220, 16]),
+  };
+  assert.deepEqual(parseArt(serializeArt(art)), art);
+  const a = { design: presets[0], art };
+  assert.deepEqual(readDraft(saveDraft(a)), a);
+  const contained = fitImage(a.design, art, 4, 4);
+  assert.deepEqual(contained.slice(0, 4), new Uint8Array(4));
+  assert.deepEqual(contained.slice(4, 12), art.pixels);
+  assert.notDeepEqual(
+    fitImage({ ...a.design, fit: "Cover" }, art, 4, 4),
+    contained,
+  );
+  const original = historyFor(a, true);
+  const fork = edit(original, { type: "fork" });
+  assert.ok(original.shared && !fork.shared);
+  assert.equal(fork.present.art, art);
+  assert.equal(edit(original, { type: "replace", draft: a }), original);
+  const move = (scale: number) => ({
+    type: "replace" as const,
+    group: "scale",
+    draft: { ...a, design: { ...a.design, scale } },
+  });
+  const first = edit(edit(original, move(80)), move(93));
+  assert.ok(!first.shared);
+  assert.equal(first.past.length, 1);
+  const second = edit(edit(first, { type: "commit" }), move(101));
+  assert.equal(second.past.length, 2);
+  const undo = edit(second, { type: "undo" });
+  assert.equal(undo.present.design.scale, 93);
+  assert.equal(edit(undo, { type: "redo" }).present.design.scale, 101);
+  assert.equal(edit(undo, move(65)).future.length, 0);
+  assert.deepEqual(original.present.design, presets[0]);
+  let current = original;
+  for (let i = 0; i < 55; i++)
+    current = edit(current, { ...move(30 + i), group: undefined });
+  assert.equal(current.past.length, 40);
+  assert.equal(current.present.art, art);
+  assert.equal(
+    edit(current, { type: "restore", draft: a, shared: true }).future.length,
+    0,
+  );
+});
+
+test("five original plates reopen with aligned masks, drills, windows and rear ink", () => {
+  for (const [i, d] of presets.entries()) {
+    const b = compose({
+      design: {
+        ...d,
+        bites: true,
+        mark: true,
+        hole: true,
+        thin: [0.8, 1, 1.6][i % 3],
+      },
+    });
+    assert.deepEqual(b.errors, []);
+    assert.equal(b.holes.filter((p) => p.r === 0.25).length, 14);
+    for (const side of [-1, 1])
+      for (const y of [0.5, b.h - 0.5]) {
+        assert.ok(b.edge(b.w / 2 + side * 4.8, y) < 0);
+        assert.ok(b.edge(b.w / 2, y) > 0);
+      }
+    assert.ok(b.outline.length > board(d).outline.length);
+    assert.deepEqual(b.outline[0], b.outline.at(-1));
+    assert.equal(b.holes.filter((p) => p.pad).length, i === 1 ? 6 : 0);
+    assert.ok(b.backInk?.some(Boolean));
+    assert.ok(b.cells.includes(METAL));
+    assert.ok(
+      b.clearance >= 0.3 &&
+        b.copper >= 0.15 &&
+        b.silk >= 0.15 &&
+        b.minDrill === 0.5,
+    );
+    if (i === 4) {
+      assert.ok(b.cells.includes(GLASS));
+      assert.ok(!b.cells.some((cell, k) => cell === GLASS && !!b.backInk?.[k]));
+      const spec = boardToSpec(b),
+        front = surface(spec),
+        back = surface(spec, true);
+      assert.deepEqual(front.glow, back.glow);
+      assert.ok(front.glow![4 * b.cells.indexOf(GLASS)] > 0);
+      const metal = b.cells.indexOf(METAL) * 4;
+      assert.equal(front.properties[metal], 0);
+      assert.ok(
+        front.properties[metal + 1] / 255 >= 0.11 &&
+          front.properties[metal + 1] / 255 < 0.16,
+      );
+      assert.ok(front.properties[metal + 2] / 255 > 0.97);
+      assert.ok(back.rgb[4 * b.backInk!.indexOf(1)] > 230);
+    }
+    const bytes = archive(b);
+    assert.doesNotThrow(() => validateArchive(bytes, b));
+    const files = unzipSync(bytes);
+    assert.ok(strFromU8(files["README.txt"]).includes(b.thickness + " mm"));
+    if (i === 1) assert.match(strFromU8(files["drill.drl"]), /Plated,PTH/);
+  }
+});
+
+test("printable glyphs share one deterministic plate in the browser and social card", async () => {
+  const payload = await outlines().json();
+  assert.equal(payload.license, "/fonts/IBM-Plex-Mono-LICENSE.txt");
+  assert.ok(Object.keys(payload.glyphs).length > 350);
+  const design = { ...presets[0], title: "Café", subtitle: "029" };
+  const server = compose({ design }, silkFont());
+  const client = compose(
+    { design: { ...design, title: "Cafe\u0301" } },
+    payload,
+  );
+  assert.deepEqual(server.errors, []);
+  assert.deepEqual(server.cells, client.cells);
+  assert.ok(server.cells.includes(INK));
+  const invalid = compose({ design: { ...design, title: "\u4e00" } }, payload);
+  assert.throws(() => archive(invalid), /cannot print/);
+});
+
+test("custom lettering uses the bundled outlines with hard manufacturing limits", () => {
+  const d = {
+    ...presets[0],
+    title: "ATOMS",
+    subtitle: "Board 04",
+    x: 42,
+    y: 35,
+    size: 5,
+    qr: "https://shipatoms.com",
+    qrSize: 22,
+  };
+  const b = compose({ design: d }, silkFont());
+  assert.deepEqual(b.errors, []);
+  assert.ok(b.min >= 0.8 && b.cells.includes(INK));
+  validateArchive(archive(b), b);
+  assert.throws(() => compose({ design: d }), /font/);
+  for (const invalid of [
+    { x: 0 },
+    { y: 100 },
+    { size: 1 },
+    { x: 80, y: 80 },
+    { qr: "abc".repeat(90), qrSize: 10 },
+  ]) {
+    const bad = compose({ design: { ...d, ...invalid } }, silkFont());
+    assert.ok(bad.errors.length, JSON.stringify(invalid));
+    assert.throws(() => archive(bad));
+  }
+});
+
+test("silk has a plain mask margin on busy artwork and the lighting follows real windows", () => {
+  const d = { ...presets[0], mask: "White", mark: true };
+  const width = 425,
+    height = 275;
+  const metal = new Uint8Array(width * height).fill(175);
+  const text = new Uint8Array(metal.length);
+  const k = width * 102 + 170;
+  text[k] = 1;
+  const lettering = board(d, metal, text);
+  assert.equal(lettering.cells[k], INK);
+  for (const offset of [1, -3, 3 * width, -2 * width + 2])
+    assert.equal(lettering.cells[k + offset], 0);
+  assert.equal(lettering.cells[k + 4], METAL);
+  validateArchive(archive(lettering), lettering);
+  const shut = boardToSpec(board({ ...d, light: true, windows: false }));
+  assert.ok(!shut.light && !shut.windows);
+  const noHighlights = boardToSpec(
+    board({ ...d, light: true, windows: true, bands: 2 }),
+  );
+  assert.ok(!noHighlights.light && !noHighlights.windows);
+  const opening = new Uint8Array(width * height);
+  for (let j = -10; j <= 10; j++)
+    opening.fill(255, k + j * width - 10, k + j * width + 11);
+  const lit = boardToSpec(
+    board({ ...d, mask: "Black", light: true, windows: true }, opening),
+  );
+  const on = surface(lit),
+    off = surface({ ...lit, light: false });
+  assert.ok(on.rgb[4 * (k + 11)] > off.rgb[4 * (k + 11)]);
+  assert.equal(on.rgb[4 * (k + 55)], off.rgb[4 * (k + 55)]);
+  assert.equal(on.glow![4 * (k + 11)], 0);
+});
+
+test("ZIP verification rejects equal-area shifts, wrong plating, bad slots, missing and truncated layers", () => {
+  const b = board({ ...presets[1], mark: true });
+  const original = archive(b);
+  const change = (file: string, fn: (s: string) => string) => {
+    const files = unzipSync(original);
+    const input = strFromU8(files[file]),
+      body = fn(input);
+    assert.notEqual(input, body);
+    files[file] = strToU8(body);
+    assert.throws(() => validateArchive(zipSync(files), b), file);
+  };
+  change("F_Cu.gtl", (v) =>
+    v.replace("X9000000Y82000000", "X9100000Y82000000"),
+  );
+  change("B_Mask.gbs", (v) => v.replace("C,2*", "C,1.6*"));
+  change("drill.drl", (v) => v.replace("X32.100", "X32.500"));
+  change("drill.drl", (v) => v.replace("C1.000", "C1.200"));
+  change("drill.drl", (v) =>
+    v.replace("Plated,PTH,ComponentDrill", "NonPlated,NPTH,MechanicalDrill"),
+  );
+  change("F_Mask.gts", (v) => v.replace("LPD", "LPC"));
+  change("Edge_Cuts.gm1", (v) => v.replace("C,0.05", "C,0.25"));
+  change("F_Silkscreen.gto", (v) => v.replace(/X\d+Y/, "X300000Y"));
+  change("B_Silkscreen.gbo", (v) => v.replace("M02*", ""));
+  change("Edge_Cuts.gm1", (v) =>
+    v.replace("X8000000Y95000000", "X7000000Y95000000"),
+  );
+  const files = unzipSync(original);
+  delete files["B_Cu.gbl"];
+  assert.throws(() => validateArchive(zipSync(files), b), /B_Cu/);
+});
+
+test("social routes expose canonical, noindex and exact-design PNG metadata", async () => {
+  assert.equal(shareImages["/tools/pcb-art-studio"], "/pcb-art/og/studio.png");
+  const cards = [
+    presets[1],
+    {
+      ...presets[1],
+      mask: "Green",
+      sao: false,
+      chamfer: false,
+      title: "Moth",
+      qr: "shipatoms.com",
+    },
+  ];
+  const files: Buffer[] = [];
+  for (const design of cards) {
+    const code = encodeDesign(design);
+    const meta = sharedMetadata(design, code);
+    const url = "https://shipatoms.com/api/pcb-art-og?code=" + code;
+    assert.equal(meta.alternates.canonical, "/tools/pcb-art-studio");
+    assert.equal(meta.robots.index, false);
+    assert.equal(meta.openGraph.url, designShareUrl(design));
+    assert.equal(meta.openGraph.images[0].url, url);
+    assert.equal(meta.twitter.card, "summary_large_image");
+    assert.deepEqual(meta.twitter.images, [url]);
+    const result = await imageResponse(new Request(url));
+    assert.equal(result.status, 200);
+    assert.equal(result.headers.get("Content-Type"), "image/png");
+    assert.match(result.headers.get("Cache-Control")!, /s-maxage/);
+    const png = Buffer.from(await result.arrayBuffer());
+    const { format, width, height } = await sharp(png).metadata();
+    assert.deepEqual([format, width, height], ["png", 1200, 630]);
+    files.push(png);
+  }
+  const crop = (data: Buffer) =>
+    sharp(data)
+      .extract({ left: 530, top: 80, width: 520, height: 460 })
+      .raw()
+      .toBuffer();
+  assert.notDeepEqual(await crop(files[0]), await crop(files[1]));
+  const invalid = await imageResponse(
+    new Request("https://shipatoms.com/api/pcb-art-og?code=v29"),
+  );
+  assert.equal(invalid.status, 404);
+  assert.equal(invalid.headers.get("cache-control"), "no-store");
+});
+
+test("only bounded same-origin snapshots can reach the artwork store", async () => {
+  const site = "https://shipatoms.com";
+  const request = (
+    origin: string,
+    body: string,
+    more: Record<string, string> = {},
+  ) =>
+    new Request(site + "/api/pcb-art-design", {
+      method: "POST",
+      headers: {
+        host: "shipatoms.com",
+        origin,
+        "content-type": "application/json",
+        ...more,
+      },
+      body,
+    });
+  assert.equal(
+    (await upload(request("https://other.invalid", "{}"))).status,
+    403,
+  );
+  assert.equal(
+    (await snapshot(new Request(site + "/api/pcb-art-design?code=bad-name")))
+      .status,
+    400,
+  );
+  if (!process.env.VERCEL && process.env.PCB_ART_SHARES !== "supabase") {
+    assert.equal((await upload(request(site, "{}"))).status, 400);
+    assert.equal(
+      (await upload(request(site, "{}", { "content-type": "text/plain" })))
+        .status,
+      415,
+    );
+    assert.equal(
+      (await upload(request(site, "{}", { "content-length": "1400000" })))
+        .status,
+      413,
+    );
+    assert.equal(
+      (
+        await upload(
+          request(site, JSON.stringify({ code: "v20", art: "900x900.AA" })),
+        )
+      ).status,
+      400,
+    );
+  }
+});
+
+test("snapshot writes have a bounded short-lived burst allowance", () => {
+  const allowed = snapshotBudget();
+  for (let n = 0; n < 12; n++) assert.equal(allowed("one", n), true);
+  assert.equal(allowed("one", 59999), false);
+  assert.equal(allowed("two", 59999), true);
+  assert.equal(allowed("one", 60000), true);
+});
+
+test("settings and uploads get different immutable, deduplicated short links", async () => {
+  // Keep this test strictly local, including on CI with hosted credentials.
+  if (process.env.VERCEL || process.env.PCB_ART_SHARES === "supabase") return;
+  const site = "http://127.0.0.1:3598",
+    endpoint = site + "/api/pcb-art-design";
+  const design = {
+    ...presets[1],
+    title: "Short link",
+    mask: "Blue",
+    bites: true,
+    qr: "shipatoms.com",
+  };
+  const art = {
+    width: 6,
+    height: 1,
+    pixels: new Uint8Array([0, 74, 81, 191, 202, 255]),
+  };
+  for (const draft of [{ design }, { design, art }]) {
+    const body = saveDraft(draft);
+    const save = async () => {
+      const response = await upload(
+        new Request(endpoint, {
+          method: "POST",
+          headers: {
+            host: "127.0.0.1:3598",
+            origin: site,
+            "content-type": "application/json",
+          },
+          body,
+        }),
+      );
+      assert.equal(response.status, 201);
+      return (await response.json()).code as string;
+    };
+    const [code, duplicate] = await Promise.all([save(), save()]);
+    assert.equal(code, duplicate);
+    assert.match(
+      code,
+      "art" in draft ? /^u-[A-Za-z0-9_-]{22}$/ : /^d-[A-Za-z0-9_-]{22}$/,
+    );
+    const stored = await snapshot(new Request(endpoint + "?code=" + code));
+    assert.equal(stored.status, 200);
+    assert.match(stored.headers.get("cache-control")!, /immutable/);
+    assert.equal(await stored.text(), body);
+    assert.equal(
+      sharedMetadata(design, code).twitter.images[0],
+      "https://shipatoms.com/api/pcb-art-og?code=" + code,
+    );
+  }
+});
+
+test("hosted snapshots fail closed and use one immutable record through the Data API", async (t) => {
+  const overrides = {
+    VERCEL: "1",
+    PCB_ART_SHARES: "supabase",
+    SUPABASE_URL: "https://studio.invalid/",
+    SUPABASE_SERVICE_ROLE_KEY: "local-test-value",
+  };
+  const before = new Map(
+    Object.keys(overrides).map((key) => [key, process.env[key]]),
+  );
+  t.after(() => {
+    for (const [name, value] of before) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+  // Intercept requests before selecting the adapter. No cloud credentials or network.
+  const calls: Request[] = [];
+  let record: { code: string; snapshot: string } | undefined;
+  let outage = false;
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (input: string, init: RequestInit) => {
+      const req = new Request(input, init);
+      calls.push(req);
+      const url = new URL(req.url);
+      assert.equal(url.origin, "https://studio.invalid");
+      assert.equal(url.pathname, "/rest/v1/pcb_art_designs");
+      assert.equal(req.redirect, "error");
+      assert.equal(
+        req.headers.get("apikey"),
+        overrides.SUPABASE_SERVICE_ROLE_KEY,
+      );
+      assert.equal(
+        req.headers.get("authorization"),
+        "Bearer " + overrides.SUPABASE_SERVICE_ROLE_KEY,
+      );
+      if (outage) return new Response(null, { status: 500 });
+      if (req.method === "POST") {
+        assert.match(
+          req.headers.get("prefer") ?? "",
+          /resolution=ignore-duplicates/,
+        );
+        const incoming = await req.json();
+        if (record) assert.deepEqual(incoming, record);
+        else record = incoming;
+        return new Response(null, { status: 201 });
+      }
+      assert.equal(req.method, "GET");
+      assert.equal(url.searchParams.get("select"), "snapshot");
+      assert.equal(url.searchParams.get("limit"), "1");
+      return Response.json(
+        record && url.searchParams.get("code") === "eq." + record.code
+          ? [record]
+          : [],
+      );
+    },
+  );
+  Object.assign(process.env, overrides);
+  const draft = {
+    design: { ...presets[4], title: "North" },
+    art: { width: 2, height: 1, pixels: new Uint8Array([0, 255]) },
+  };
+  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  assert.ok(!storageEnabled());
+  await assert.rejects(() => publish(draft), /unavailable/);
+  delete process.env.PCB_ART_SHARES;
+  assert.ok(!storageEnabled());
+  assert.equal(calls.length, 0);
+  assert.deepEqual((await resolveDraft("v24"))?.design, presets[4]);
+  Object.assign(process.env, overrides);
+  const code = await publish(draft);
+  assert.match(code, /^u-[a-zA-Z0-9_-]{22}$/);
+  assert.equal(await publish(draft), code);
+  assert.deepEqual(record, { code, snapshot: saveDraft(draft) });
+  assert.deepEqual(await resolveDraft(code), draft);
+  assert.equal(await resolveDraft("d-" + "A".repeat(22)), null);
+  outage = true;
+  const res = await snapshot(
+    new Request("https://studio.invalid/api/pcb-art-design?code=" + code),
+  );
+  assert.equal(res.status, 503);
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.equal(calls.length, 5);
+});
+
+test("registered originals include all WebGL posters, variants and social images", async () => {
+  assert.deepEqual(pcbArtErrors(registry), []);
+  const removed = registry.filter((m) => m.slug !== "pcb-art-studio");
+  assert.match(pcbArtErrors(removed).join(" "), /missing registered original/);
+  for (const name of slugs) {
+    for (const [suffix, w] of [
+      ["", 1344],
+      ["-medium", 640],
+      ["-small", 384],
+    ] as const) {
+      const poster = await sharp(
+        "public/pcb-art/cards/" + name + suffix + ".webp",
+      ).metadata();
+      assert.equal(poster.width, w);
+      assert.ok(poster.hasAlpha);
+    }
+  }
+  for (const name of [...slugs, "studio", "guide-pillar", "converter"]) {
+    const { width, height, format } = await sharp(
+      readFileSync("public/pcb-art/og/" + name + ".png"),
+    ).metadata();
+    assert.deepEqual([width, height, format], [1200, 630, "png"]);
+  }
+});
+
+for (const fault of brokenBoards)
+  test("DFM rejects " + fault.name, () => {
+    const b = fault.master();
+    const fab = fault.fab ?? "PCBWay";
+    const good = archive(b, fab);
+    const clean = inspectArchive(good, b, fab);
+    assert.equal(
+      clean.readyToHash,
+      true,
+      "the undamaged fixture must be releasable",
+    );
+    assert.equal(
+      clean.list().find((c) => c.id === fault.expected)?.status,
+      "passed",
+    );
+    let broken: Uint8Array;
+    if ("file" in fault) {
+      const files = unzipSync(good);
+      const value = strFromU8(files[fault.file]);
+      const altered = fault.damage(value);
+      assert.notEqual(altered, value, "the fault must alter the file");
+      files[fault.file] = strToU8(altered);
+      broken = zipSync(files);
+    } else {
+      fault.breakBoard(b);
+      broken = archive(b, fab);
+    }
+    const result = inspectArchive(broken, b, fab);
+    const check = result.list().find((c) => c.id === fault.expected);
+    assert.equal(check?.status, "failed", JSON.stringify(check));
+    assert.equal(result.readyToHash, false);
+  });
+
+test("all four profiles inspect routed or drilled slots in exactly one file", async () => {
+  for (const fab of fabs) {
+    const b = board(presets[1]);
+    const result = await verifyExport(b, fab);
+    assert.ok(
+      result.zip,
+      fab + JSON.stringify(result.checks.filter((c) => c.status === "failed")),
+    );
+    const files = unzipSync(result.zip.bytes);
+    const routed = fab === "Elecrow" || fab === "JLCPCB";
+    const drill = strFromU8(files["drill.drl"]);
+    const edge = strFromU8(files["Edge_Cuts.gm1"]);
+    assert.equal(drill.includes("G85"), !routed);
+    assert.equal(edge.match(/D02\*/g)?.length, routed ? 2 : 1);
+    assert.equal((drill.match(/^X/gm) ?? []).length, routed ? 6 : 7);
+    for (const name of [
+      "drills",
+      "slots",
+      "outline",
+      "F_Cu.gtl",
+      "B_Cu.gbl",
+      "F_Mask.gts",
+      "B_Mask.gbs",
+      "F_Silkscreen.gto",
+      "B_Silkscreen.gbo",
+      "hash",
+    ])
+      assert.equal(
+        result.checks.find((c) => c.id === name)?.status,
+        "passed",
+        fab + " " + name,
+      );
+    assert.match(strFromU8(files["README.txt"]), new RegExp(fab));
+    assert.equal(
+      result.checks.find((c) => c.id === "lettering")?.status,
+      "skipped",
+    );
+  }
+  const noHeader = board({ ...presets[1], sao: false });
+  const job = await verifyExport(noHeader, "JLCPCB");
+  assert.ok(job.zip);
+  assert.equal(job.checks.find((c) => c.id === "drillSize")?.status, "skipped");
+  assert.equal(job.checks.find((c) => c.id === "slots")?.status, "passed");
+});
+
+test("all starters work with standard and wide margins and a compatible process", async () => {
+  for (const d of presets) {
+    for (const fab of ["PCBWay", "Elecrow"] as const) {
+      const b = board({ ...d, wideMargin: fab === "Elecrow" });
+      const result = await verifyExport(b, fab);
+      assert.ok(
+        result.zip,
+        JSON.stringify(result.checks.filter((c) => c.status === "failed")),
+      );
+      assert.equal(summarize(result.checks).failed, 0);
+      assert.equal(
+        result.checks.find((c) => c.id === "edge")?.status,
+        "passed",
+      );
+      assert.equal(
+        result.checks.find((c) => c.id === "mask")?.status,
+        "warning",
+      );
+    }
+  }
+});
+
+test("per-fab stock, edge and letter limits block incompatible downloads", async () => {
+  const d = presets[0];
+  const incompatible = await verifyExport(board(d), "OSH Park");
+  assert.equal(incompatible.zip, undefined);
+  assert.deepEqual(
+    incompatible.checks.filter((c) => c.status === "failed").map((c) => c.id),
+    ["stock", "finish"],
+  );
+  assert.ok(incompatible.checks.slice(3).every((c) => c.status === "skipped"));
+  const edge = await verifyExport(board(d), "Elecrow");
+  assert.equal(edge.zip, undefined);
+  assert.equal(edge.checks.find((c) => c.id === "edge")?.status, "failed");
+  const small = compose(
+    { design: { ...d, title: "A", subtitle: "one", size: 2 } },
+    silkFont(),
+  );
+  assert.deepEqual(small.errors, []);
+  const proof = await verifyExport(small, "JLCPCB");
+  assert.equal(proof.zip, undefined);
+  assert.equal(
+    proof.checks.find((c) => c.id === "lettering")?.status,
+    "failed",
+  );
+  assert.match(
+    proof.checks.find((c) => c.id === "lettering")!.detail,
+    /0.6 mm.*1 mm/,
+  );
+  assert.equal(processFor("JLCPCB", "White").maskWeb, 0.13);
+  assert.equal(processFor("JLCPCB", "Green").maskWeb, 0.1);
+  assert.throws(() => processFor("toString" as Fab, d.mask), /supported/);
+  assert.equal(processFor("PCBWay", d.mask).letter, 0.8);
+  assert.equal(processFor("OSH Park", d.mask).quantity, 3);
+});
+
+test("mask strips, internal gaps and diagonal contacts are measured on both axes", () => {
+  const a = measureRuns(Uint8Array.from([0, 1, 0, 1, 0, 0, 1, 0, 1, 0]), 5);
+  assert.equal(a.line, 0.2);
+  assert.equal(a.gap, 0.2);
+  const b = measureRuns(Uint8Array.from([1, 1, 0, 0, 1, 1]), 2);
+  assert.equal(b.gap, 0.2);
+  assert.equal(measureRuns(Uint8Array.from([0, 1, 1, 0]), 2).corners, 1);
+  assert.equal(measureRuns(Uint8Array.from([0, 0, 1, 0]), 4).gap, Infinity);
+  assert.equal(measureRuns(new Uint8Array(50), 10).line, Infinity);
+});
+
+test("skipped checks never count as passes or unlock a partial export", async () => {
+  const blank = new Checks();
+  assert.equal(blank.readyToHash, false);
+  assert.ok(blank.list().every((c) => c.status === "skipped"));
+  const partial = inspectArchive(archive(board(presets[0])), board(presets[0]));
+  assert.equal(partial.readyToHash, true);
+  partial.skip("drills", "Drill check not configured.");
+  assert.equal(partial.readyToHash, false);
+  const invalid = await verifyExport(
+    board({ ...presets[0], high: 1 }),
+    "PCBWay",
+  );
+  assert.equal(invalid.zip, undefined);
+  assert.equal(invalid.checks.find((c) => c.id === "design")?.status, "failed");
+  assert.equal(
+    invalid.checks.find((c) => c.id === "package")?.status,
+    "skipped",
+  );
+  const b = board(presets[1]);
+  const files = unzipSync(archive(b));
+  delete files["F_Silkscreen.gto"];
+  const report = inspectArchive(zipSync(files), b);
+  const rows = report.list();
+  assert.equal(report.readyToHash, false);
+  assert.equal(rows.find((c) => c.id === "F_Silkscreen.gto")?.status, "failed");
+  assert.equal(rows.find((c) => c.id === "ink")?.status, "skipped");
+  assert.equal(rows.find((c) => c.id === "outline")?.status, "passed");
+  const { passed, warning, failed, skipped } = summarize(rows);
+  assert.equal(passed + warning + failed + skipped, rows.length);
+  assert.ok(skipped > 0 && failed > 0);
+  const corrupt = inspectArchive(new Uint8Array([1, 2]), b);
+  assert.equal(corrupt.readyToHash, false);
+  assert.ok(
+    corrupt
+      .list()
+      .slice(4)
+      .every((c) => c.status === "skipped"),
+  );
+  const extra = inspectArchive(
+    zipSync({ ...unzipSync(archive(b)), "old.gtl": strToU8("old") }),
+    b,
+  );
+  assert.equal(extra.list().find((c) => c.id === "package")?.status, "failed");
+});
+
+test("a receipt verifies the downloaded ZIP, detects substitutions and remains local", async () => {
+  const b = board({ ...presets[0], mark: true });
+  const { zip, checks } = await verifyExport(b, "PCBWay");
+  assert.ok(zip);
+  const receipt = receiptFor(b, "PCBWay", zip, checks);
+  assert.equal(
+    receipt.sha256,
+    createHash("sha256").update(zip.bytes).digest("hex"),
+  );
+  assert.deepEqual(zip.bytes, archive(b));
+  assert.deepEqual(receipt.checks, checks);
+  assert.equal(receipt.etchAllowance, 0.2);
+  assert.equal(receipt.limits.letter, 0.8);
+  assert.match(receipt.filename, new RegExp(receipt.sha256.slice(0, 12)));
+  assert.notEqual(receipt.id, receiptFor(b, "PCBWay", zip, checks).id);
+  const blob = new Blob([zip.bytes]);
+  assert.equal(await verifiedBlob(receipt, blob), blob);
+  const altered = zip.bytes.slice();
+  altered[130] ^= 1;
+  await assert.rejects(verifiedBlob(receipt, new Blob([altered])), /hash/);
+  await assert.rejects(verifiedBlob(receipt), /missing/);
+  await assert.rejects(saveExport(receipt, blob), /indexedDB/);
+  await assert.rejects(recentExports(), /indexedDB/);
+});
+
+test("quotes disclose batch sizes and handoffs only use registered referrals", () => {
+  const sized = priceGuide(board(presets[0]), "PCBWay");
+  assert.match(sized.guidance, /\$2 to \$5/);
+  assert.match(sized.reference, /\$36\.23 to \$72\.46/);
+  assert.match(
+    priceGuide(board(presets[3]), "Elecrow").guidance,
+    /larger than 100/,
+  );
+  assert.match(
+    priceGuide(board(presets[1]), "OSH Park").lead,
+    /9 to 12 calendar/,
+  );
+  const way = merchant(orderDestination("PCBWay")!);
+  assert.equal(way?.href, "https://pcbway.com/g/UEB5kp");
+  assert.equal(way?.rel, sponsoredRel);
+  assert.equal(merchant("https://www.pcbway.com/capabilities.html"), null);
+  const crow = merchant(orderDestination("Elecrow")!);
+  assert.equal(crow?.rel, sponsoredRel);
+  const url = new URL(crow!.href);
+  assert.equal(url.hostname, "www.awin1.com");
+  assert.deepEqual(url.searchParams.getAll("awinmid"), ["82721"]);
+  assert.deepEqual(url.searchParams.getAll("awinaffid"), ["3208103"]);
+  assert.equal(
+    url.searchParams.get("ued"),
+    "https://www.elecrow.com/pcb-manufacturing.html",
+  );
+  for (const fab of ["JLCPCB", "OSH Park"] as const)
+    assert.equal(orderDestination(fab), undefined);
+});
+
+test("a dense layer is checked through the last flash and never overflows the parser stack", () => {
+  const w = 110,
+    side = w * 5;
+  const source = Uint8Array.from({ length: side * side }, (_, i) =>
+    i % 2 ? 85 : 0,
+  );
+  const b = board({ ...presets[3], width: w, height: w }, source);
+  const bytes = archive(b);
+  const files = unzipSync(bytes);
+  const film = strFromU8(files["F_Cu.gtl"]);
+  assert.ok(film.length > 3_000_000);
+  validateArchive(bytes, b);
+  files["F_Cu.gtl"] = strToU8(
+    film.replace(/X\d+Y\d+D03\*\nM02\*\n$/, "M02*\n"),
+  );
+  assert.ok(files["F_Cu.gtl"].length < film.length);
+  const damaged = inspectArchive(zipSync(files), b);
+  assert.equal(
+    damaged.list().find((c) => c.id === "F_Cu.gtl")?.status,
+    "failed",
+  );
+  assert.equal(damaged.readyToHash, false);
+});
+
+test("rear ink checks each mirrored letter and rejects an opening behind it", () => {
+  const b = board({ ...presets[4], mark: true });
+  const ok = inspectArchive(archive(b), b);
+  const height = ok.list().find((c) => c.id === "lettering")!;
+  assert.equal(height.status, "passed");
+  assert.match(height.detail, /^1 mm/);
+  const cell = b.backInk!.indexOf(1);
+  b.cells[cell] = GLASS;
+  const bad = inspectArchive(archive(b), b);
+  assert.equal(bad.list().find((c) => c.id === "overlap")?.status, "failed");
+  const row = Math.floor(cell / b.W);
+  const column = cell % b.W;
+  for (let n = row; n < row + 7; n++)
+    b.backInk!.fill(0, n * b.W + column - 4, n * b.W + column + 5);
+  const gone = inspectArchive(archive(b), b);
+  assert.equal(gone.list().find((c) => c.id === "lettering")?.status, "failed");
 });

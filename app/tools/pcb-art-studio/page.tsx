@@ -1,6 +1,6 @@
 import { Schema } from "@/components/Schema";
 import { index, pageInfo } from "@/lib";
-import { PageHero, Breadcrumb } from "@/components/PageKit";
+import { PageHero, Breadcrumb, SectionNav } from "@/components/PageKit";
 import { PillarBacklink } from "@/components/PillarBacklink";
 import Studio from "./Studio";
 import "./studio.css";
@@ -27,7 +27,7 @@ export default function Page() {
         <Breadcrumb parent={["/pcb-tools", "PCB tools"]}>Art studio</Breadcrumb>
         <PageHero
           art="featured-software"
-          summary="Turn an image into copper, soldermask and ink. Preview the physical layers and download fabrication files in your browser."
+          summary="Turn your artwork into copper, ink and light."
         >
           PCB Art Studio
         </PageHero>
@@ -49,9 +49,9 @@ export default function Page() {
                 "@type": "HowTo",
                 name: "Make PCB art from an image",
                 step: [
-                  "Select a board outline and thickness.",
-                  "Choose a sample or upload an image.",
-                  "Map brightness to physical layers and inspect the preview.",
+                  "Remix a starter or upload your artwork.",
+                  "Map brightness to the physical layers.",
+                  "Choose a board shape, thickness and finish.",
                   "Resolve fabrication errors and download the Gerber ZIP.",
                   "Upload the ZIP to a fabricator and confirm the settings.",
                 ].map((text) => ({ "@type": "HowToStep", text })),
@@ -95,7 +95,7 @@ export default function Page() {
               </div>
             ))}
           </dl>
-          <div className="pcbRow">
+          <SectionNav label="More PCB art resources">
             {links
               .filter(([href]) => index.has(href))
               .map(([href, name]) => (
@@ -105,7 +105,7 @@ export default function Page() {
               ))}
             <a href="/submit">Submit your board to the gallery</a>
             <a href="/advertise">Sponsor this tool</a>
-          </div>
+          </SectionNav>
         </section>
       </div>
       <PillarBacklink path={path} />

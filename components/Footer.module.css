@@ -17,19 +17,71 @@
   column-gap: 20px;
   padding: 32px clamp(28px, 5vw, 76px);
   margin: 24px 0 36px;
-  background:
-    radial-gradient(ellipse at 76% 65%, #bae7d661, transparent 52%),
-    linear-gradient(
-      115deg,
-      var(--panel),
-      color-mix(in srgb, var(--green) 5%, var(--void))
-    );
+  --pool: #e9f4ee;
+  --glow: #dcf3ea;
+  background: linear-gradient(110deg, var(--panel), var(--pool) 60%);
   border: 1px solid var(--line);
   border-radius: 22px;
 }
 :global([data-theme="dark"]) .intro {
-  background:
-    radial-gradient(ellipse at 75% 64%, #103729, transparent 50%), var(--void);
+  --pool: #0f231e;
+  --glow: #154637;
+  background: linear-gradient(110deg, var(--void), var(--pool) 60%);
+}
+.cast {
+  display: block;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 510px);
+  background: radial-gradient(ellipse 50% 50%, var(--glow), transparent);
+}
+.cast img,
+.cast video {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.cast video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mask-image:
+    linear-gradient(transparent, black 4% 96%, transparent),
+    linear-gradient(90deg, transparent, black 5% 95%, transparent);
+  mask-composite: intersect;
+}
+.cast[data-ready] video {
+  opacity: 1;
+}
+.cast[data-ready] img {
+  opacity: 0;
+}
+.cast button.pause {
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+  padding: 0;
+  min-height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  border: 0;
+  color: var(--green);
+  background: radial-gradient(circle closest-side, var(--panel) 62%, transparent 67%);
+  box-shadow: none;
+}
+.cast button.pause::after {
+  content: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cast:not(:hover, :focus-within) .pause {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cast button.pause {
+    transition: opacity 160ms ease;
+  }
 }
 .intro h2 {
   margin: 22px 0 16px;
@@ -141,6 +193,10 @@
   font: 12px/1.5 var(--mono);
   color: var(--dim);
 }
+.meta > button {
+  min-height: 44px;
+  text-align: left;
+}
 .meta span {
   margin-right: auto;
 }
@@ -190,10 +246,14 @@
 }
 @media (max-width: 780px) {
   .intro {
+    background: linear-gradient(var(--panel), var(--pool) 54%);
     grid-template-columns: minmax(0, 1fr);
     margin: 18px 0 24px;
     padding: 16px clamp(18px, 5vw, 32px) 10px;
     border-radius: 18px;
+  }
+  :global([data-theme="dark"]) .intro {
+    background: linear-gradient(var(--void), var(--pool) 54%);
   }
   .intro h2 {
     font-size: clamp(44px, 12vw, 68px);
@@ -234,13 +294,23 @@
     line-height: 1.35;
   }
   .group button::after {
-    content: "+";
+    content: "";
     margin-left: auto;
-    font: 18px var(--mono);
-    color: var(--green);
+    width: 14px;
+    height: 14px;
+    flex: none;
+    background:
+      linear-gradient(var(--green) 0 0) center / 100% 2px no-repeat,
+      linear-gradient(var(--green) 0 0) center / 2px 100% no-repeat;
   }
   .group button[aria-expanded="true"]::after {
-    content: "−";
+    background-size: 100% 2px, 2px 0%;
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .group button::after {
+      transition: transform 280ms ease-out, background-size 200ms ease;
+    }
   }
   .group ul[data-expanded="false"] {
     display: none;

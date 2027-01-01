@@ -24,6 +24,12 @@ const motionModules = new Map([
   ["film-ahujasid--mcp-for-blender", "scripts/motion/sculpture.py"],
 ]);
 
+const abstractModules = new Map([
+  ...motionModules,
+  ["pcb-art-studio", "lib/pcbBoard3D.ts"],
+  ["footer-cast", "scripts/footer-cast.py"],
+]);
+
 export function motionErrors(
   registry,
   films = JSON.parse(read("data/project-films.json")),
@@ -115,11 +121,33 @@ export function shoppingErrors(source) {
     errors.push("price in link or button");
   return errors;
 }
+// These are user-designed plates, not catalog hardware. Authorize only the
+// CAM substrate, revolved plated drills and shadow plane in this one module.
+const studioModule = "lib/pcbBoard3D.ts";
+export function pcbArtErrors(registry) {
+  const errors = [];
+  const entry = registry.find(m => m.slug === "pcb-art-studio");
+  if (entry?.kind !== "abstract-brand" || entry.modulePath !== studioModule ||
+      !valid(entry.description) || !Number.isFinite(Date.parse(entry.reviewedAt)))
+    errors.push("pcb-art-studio: missing registered original artwork");
+  const plates = ["business-card", "conference-badge", "coaster", "wall-art", "backlit-lamp"];
+  const expected = [
+    ...plates.flatMap(slug => ["", "-medium", "-small"].map(s => "cards/" + slug + s + ".webp")),
+    ...[...plates, "studio", "converter", "guide-pillar"].map(slug => "og/" + slug + ".png"),
+  ];
+  for (const name of expected) {
+    const path = "public/pcb-art/" + name;
+    if (!file(path) || hash(path) !== entry?.files?.[name])
+      errors.push(path + ": missing or changed PCB artwork");
+  }
+  return errors;
+}
+
 export function verify(
   registry = JSON.parse(read("data/3d-models-registry.json")),
   extra = {},
 ) {
-  const errors = motionErrors(registry),
+  const errors = [...motionErrors(registry), ...pcbArtErrors(registry)],
     modules = new Set(),
     assets = new Set(),
     slugs = new Set();
@@ -135,7 +163,7 @@ export function verify(
       errors.push(slug + ": official photo required, model withdrawn");
   }
   const hero = registry.find((m) => m.slug === "construction");
-  const renders = [
+  const movies = [
     "day.mp4",
     "day.webm",
     "night.mp4",
@@ -144,6 +172,9 @@ export function verify(
     "day-mobile.webm",
     "night-mobile.mp4",
     "night-mobile.webm",
+  ];
+  const renders = [
+    ...movies,
     "stackchan.webp",
     "stackchan-small.webp",
     "field.webp",
@@ -164,6 +195,29 @@ export function verify(
     if (!file(path) || hash(path) !== hero?.comparisons?.[path])
       errors.push(path + ": missing or changed comparison sheet");
   }
+  const cast = registry.find((m) => m.slug === "footer-cast");
+  if (
+    cast?.kind !== "abstract-brand" ||
+    cast.modulePath !== abstractModules.get("footer-cast") ||
+    !valid(cast.comparisonNotes) ||
+    !Number.isFinite(Date.parse(cast.reviewedAt))
+  )
+    errors.push("missing footer animation review");
+  const footerFiles = [
+    "footer-cast.webp",
+    ...movies.map((movie) => "footer-cast-" + movie),
+  ];
+  for (const name of footerFiles) {
+    const path = "public/brand/" + name;
+    if (!file(path) || hash(path) !== cast?.files?.[name])
+      errors.push(path + ": missing or changed footer render");
+  }
+  for (const name of fs.readdirSync("public/brand"))
+    if (name.startsWith("footer-cast") && !footerFiles.includes(name))
+      errors.push(name + ": unregistered footer render");
+  const proof = "docs/model-verification/footer-cast-review.webp";
+  if (!file(proof) || hash(proof) !== cast?.comparisons?.[proof])
+    errors.push(proof + ": missing or changed footer comparison");
   for (const m of registry) {
     const error = (msg) => errors.push(m.slug + ": " + msg);
     if (
@@ -176,15 +230,9 @@ export function verify(
     slugs.add(m.slug);
     modules.add(m.modulePath);
     if (m.kind === "abstract-brand") {
-      const footerArt =
-        m.slug === "footer-cast" && m.modulePath === "scripts/footer-cast.py";
-      const approved = m.slug === "pcb-art-studio"
-        ? m.modulePath === "app/tools/pcb-art-studio/Tilt.tsx"
-        : footerArt
-        ? ["base", "rim"].every((pass) => file(`public/brand/footer-cast-${pass}.webp`))
-        : motionModules.has(m.slug)
-          ? m.modulePath === motionModules.get(m.slug)
-          : /^lib\/(daylight|heroBricks|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath);
+      const approved = abstractModules.has(m.slug)
+        ? m.modulePath === abstractModules.get(m.slug)
+        : /^lib\/(daylight|heroBricks|renderer|kinetic|voxelField|lostVoxel)\.ts$/.test(m.modulePath);
       if (!valid(m.description) || !approved)
         error("unapproved abstract-brand module");
       if (m.rendererPath) {
@@ -277,11 +325,14 @@ export function verify(
       (!modules.has(path) || path === "lib/motionArt.ts")
     )
       errors.push(path + ": unregistered Three.js module");
+    const geometrySource = path === studioModule && modules.has(path)
+      ? source.replace(/\bnew\s+THREE\.(?:Extrude|Lathe|Plane)Geometry\s*\(/g, "")
+      : source;
     if (
       path === "lib/hardware.ts" ||
       (!["lib/heroBricks.ts", "lib/daylight.ts", "lib/renderer.ts", "lib/kinetic.ts", "lib/voxelField.ts", "lib/lostVoxel.ts"].includes(path) &&
         /\b(?:RoundedBoxGeometry|new\s+(?:\w+\.)?\w*Geometry\s*\()/.test(
-          path === "app/tools/pcb-art-studio/Tilt.tsx" ? source.replace("new T.ExtrudeGeometry(shape,", "") : source,
+          geometrySource,
         ))
     )
       errors.push(path + ": procedural product geometry");

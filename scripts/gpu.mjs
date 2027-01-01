@@ -274,6 +274,8 @@ try {
       await page
         .locator('.main-view[data-ready=true] canvas[data-loaded="4"]')
         .waitFor({ timeout: 20000 });
+      // The first canvas frame starts the crossfade. Wait for it to finish.
+      await movie.waitFor({ state: "detached" });
       assert.equal(await movie.count(), 0);
       assert.deepEqual(await canvas.boundingBox(), viewport);
       // The film plays first, so its field mask and encode are requested
