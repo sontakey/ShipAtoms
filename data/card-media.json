@@ -651,7 +651,8 @@
     "cpaczek--skylight": "https://raw.githubusercontent.com/cpaczek/skylight/HEAD/docs/skylight.png",
     "klaci--musicbox": "https://raw.githubusercontent.com/KLaci/musicbox/HEAD/docs/images/hero.png",
     "coretechr--zerobug": "https://raw.githubusercontent.com/CoretechR/ZeroBug/HEAD/ZeroBug.JPG",
-    "josssphzhou--unbolt": "https://raw.githubusercontent.com/JosssphZhou/unbolt/bedc1c9b569c92d950fd8cb9c30a17b3e8e7af93/docs/images/exploded.png"
+    "josssphzhou--unbolt": "https://raw.githubusercontent.com/JosssphZhou/unbolt/bedc1c9b569c92d950fd8cb9c30a17b3e8e7af93/docs/images/exploded.png",
+    "kouhei1970--kouroute": "https://raw.githubusercontent.com/kouhei1970/KouRoute/fe06d8e1f7b2ee1f320a697cab5be3c50c1c5902/docs/images/demo_4layer.svg"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",

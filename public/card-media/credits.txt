@@ -17943,3 +17943,18 @@ Official fabPlane logo; trademark of fabPlane
 https://raw.githubusercontent.com/fabPlane/fabdesk/96fd062fb1fb9e6d6d8a584c1c2323c2172d5eaf/docs/screenshots/automatic-model-previews/comparisons/review-after.png
 Repository license: Apache-2.0
 https://github.com/fabPlane/fabdesk/blob/96fd062fb1fb9e6d6d8a584c1c2323c2172d5eaf/LICENSE
+
+kouhei1970--kouroute.webp | kouhei1970/KouRoute | Repository image
+https://raw.githubusercontent.com/kouhei1970/KouRoute/fe06d8e1f7b2ee1f320a697cab5be3c50c1c5902/docs/images/demo_4layer.svg
+Repository license: MIT
+https://github.com/kouhei1970/KouRoute/blob/fe06d8e1f7b2ee1f320a697cab5be3c50c1c5902/LICENSE
+
+../brand/kouroute-negotiation.webp | kouhei1970/KouRoute | Repository image
+https://raw.githubusercontent.com/kouhei1970/KouRoute/fe06d8e1f7b2ee1f320a697cab5be3c50c1c5902/docs/images/negotiation.svg
+Repository license: MIT
+https://github.com/kouhei1970/KouRoute/blob/fe06d8e1f7b2ee1f320a697cab5be3c50c1c5902/LICENSE
+
+../brand/kouroute-placement.webp | kouhei1970/KouRoute | Repository image
+https://raw.githubusercontent.com/kouhei1970/KouRoute/fe06d8e1f7b2ee1f320a697cab5be3c50c1c5902/docs/images/placement_all.svg
+Repository license: MIT
+https://github.com/kouhei1970/KouRoute/blob/fe06d8e1f7b2ee1f320a697cab5be3c50c1c5902/LICENSE

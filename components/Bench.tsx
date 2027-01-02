@@ -5,6 +5,7 @@ import { MerchantLink } from "@/components/MerchantLink";
 import { FeaturedSlot } from "@/components/FeaturedSlot";
 import { ScultaGuide } from "@/components/ScultaGuide";
 import { FabPlaneGuide } from "@/components/FabPlaneGuide";
+import { KouRouteGuide, kouRouteSections } from "@/components/KouRouteGuide";
 import { thumbnailProps } from "@/lib/thumbnails";
 import { Photo } from "./Photo";
 import { ActionLink } from "./ShellKit";
@@ -462,6 +463,7 @@ export function RepoPage({ s }: { s: Repo }) {
   const [owner, repoName] = s.repo.split("/");
   const flux = s.slug === "gokayfem--flux-topology-optimization";
   const unbolt = s.slug === "josssphzhou--unbolt";
+  const kouroute = s.slug === "kouhei1970--kouroute";
   const name = unbolt ? "Unbolt" : flux ? "Flux" : repoName;
   const account = accountsBySlug.get(owner.toLowerCase());
   const image = cardMedia(repoPath(s));
@@ -514,6 +516,7 @@ export function RepoPage({ s }: { s: Repo }) {
               priority
               src={image}
               alt={
+                kouroute ? "KouRoute demo board after routing, shown as four copper layers: front, two inner layers and back, with tracks and vias" :
                 unbolt ? "Seven groups of the M5Stack LLM630 Compute Kit separated along the assembly axis" :
                 flux ? "Flux wing rib with a von Mises stress map between the mounting holes" :
                 s.slug === "fabplane--fabdesk"
@@ -527,6 +530,7 @@ export function RepoPage({ s }: { s: Repo }) {
                     : s.repo + " reference"
               }
               caption={
+                kouroute ? "The four-layer demo board after routing. Image by Kouhei from the KouRoute repository, MIT." :
                 unbolt ? "LLM630 Compute Kit (K143). Render by JosssphZhou from M5Stack CAD, MIT." :
                 flux ? "Wing rib stress map from gokayfem’s Flux repository (MIT)." :
                 s.slug === "fabplane--fabdesk"
@@ -564,6 +568,7 @@ export function RepoPage({ s }: { s: Repo }) {
               ]
             : []),
           ["usage", "Get started"],
+          ...(kouroute ? kouRouteSections : []),
           ...(s.slug === "fabplane--fabdesk"
             ? [
                 ["fabplane-workflow", "Design workflow"],
@@ -659,6 +664,7 @@ export function RepoPage({ s }: { s: Repo }) {
           </Panel>
         </DetailLayout>
         {s.slug === "fabplane--fabdesk" && <FabPlaneGuide />}
+        {kouroute && <KouRouteGuide />}
         <CardGrid
           compact
           items={[

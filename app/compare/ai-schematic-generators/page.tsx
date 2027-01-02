@@ -104,6 +104,7 @@ export default function Page() {
             <a href="https://www.quilter.ai/">Quilter</a>,{" "}
             <a href="/software/ssbullock--kicad-pilot">KiCad Pilot</a>,{" "}
             <a href="/software/fabplane--fabdesk">fabPlane</a>,{" "}
+            <a href="/software/kouhei1970--kouroute">KouRoute</a>,{" "}
             <a href="/software/tokitoai--tokito-mcp">Tokito MCP</a> and{" "}
             <a href="/software/cfscewed--kicad-agent">kicad-agent</a>.
           </p>

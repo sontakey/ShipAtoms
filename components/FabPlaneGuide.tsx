@@ -184,10 +184,16 @@ export function FabPlaneGuide() {
           rows={[
             ["Flux", "A hosted, collaborative circuit editor with an AI assistant."],
             ["Quilter", "Focuses on placing and routing a board from an existing circuit."],
+            ["KouRoute", "A free command-line autorouter for placed KiCad boards, with optional part placement."],
             ["atopile", "Describes reusable circuits as code and compiles them toward KiCad."],
             ["JITX", "A commercial code-first tool for parametric and high-speed board design."],
           ]}
         />
+        <p>
+          To route a placed KiCad board without an agent, try the{" "}
+          <a href="/software/kouhei1970--kouroute">KouRoute autorouter</a> on
+          its demo board.
+        </p>
         <CardGrid
           compact
           items={[
