@@ -356,17 +356,32 @@ export function freeShippingProgress(subtotalCents: number) {
   };
 }
 
+// Designs that look alike to a buyer. Never cross-sell one look-alike
+// beside another, or beside one already in the order.
+const lookAlike: Record<string, string> = {
+  "fire-goat-card": "fire-goat",
+  "sa-z08-goat": "fire-goat",
+  "fire-goat-ornament": "fire-goat",
+};
+const family = (slug: string) => lookAlike[slug] ?? slug;
+
 // Cross-sell: boards that pair with what the customer bought.
 export function companions(slugs: string[], count = 3): Design[] {
-  const owned = new Set(slugs);
-  const pool = sellableDesigns.filter((d) => !owned.has(d.slug));
+  const taken = new Set(slugs.map(family));
   const kindsOwned = new Set(
     slugs.map((s) => kinds[s]).filter(Boolean) as Kind[],
   );
   const score = (d: Design) =>
     (kindsOwned.has(d.kind) ? 0 : 2) +
     (d.slug.startsWith("fire-goat") ? 1 : 0);
-  return [...pool].sort((a, b) => score(b) - score(a)).slice(0, count);
+  const picks: Design[] = [];
+  for (const d of [...sellableDesigns].sort((a, b) => score(b) - score(a))) {
+    if (picks.length >= count) break;
+    if (taken.has(family(d.slug))) continue;
+    taken.add(family(d.slug));
+    picks.push(d);
+  }
+  return picks;
 }
 
 export const money = (cents: number) =>

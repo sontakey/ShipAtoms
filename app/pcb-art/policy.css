@@ -10,3 +10,14 @@
   font-size: var(--type-subhead);
   margin: var(--space-8) 0 var(--space-2);
 }
+.policyPage .policyBody p {
+  margin: 0 0 var(--space-3);
+}
+.policyPage .policyBody ul {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+.policyPage .policyBody li {
+  margin-bottom: var(--space-1);
+}

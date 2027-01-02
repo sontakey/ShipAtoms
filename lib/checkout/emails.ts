@@ -11,6 +11,7 @@ import {
   money,
   designFor,
   encodeCart,
+  productFor,
   type Design,
 } from "./catalog";
 import { testMode } from "./flags";
@@ -20,17 +21,23 @@ export const ADMIN_EMAIL = "hello@shipatoms.com";
 // Email images must load from the public site, even in previews.
 const PUBLIC_IMAGES = "https://shipatoms.com";
 const FROM = "ShipAtoms <hello@shipatoms.com>";
+// Site tokens (app/tokens.css) and the newsletter email (lib/newsletter/mail.mjs).
 const c = {
-  mint: "#eef6f1",
-  sage: "#2d5a43",
-  peach: "#f29e74",
-  ink: "#1c2a23",
-  muted: "#5b6b62",
-  line: "#d4e4da",
-  white: "#ffffff",
+  void: "#f8faf8",
+  card: "#ffffff",
+  border: "#dfe7df",
+  line: "#dce6df",
+  mist: "#edf5f0",
+  ink: "#13241f",
+  dim: "#475d56",
+  green: "#116447",
+  apricot: "#e79c72",
 };
-const sans = "'Switzer','Helvetica Neue',Arial,sans-serif";
+const sans = "Switzer,Arial,Helvetica,sans-serif";
 const mono = "'IBM Plex Mono',Menlo,Consolas,monospace";
+// Image host for this render. Templates set it; previews point it at the
+// local server before a deploy.
+let host = PUBLIC_IMAGES;
 
 export type Email = {
   template: "confirmation" | "shipped" | "admin" | "abandoned";
@@ -44,85 +51,113 @@ export type Email = {
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (ch) => "&#" + ch.charCodeAt(0) + ";");
 
-// Three stacked voxels: the ShipAtoms mark, drawn inline.
-const mark =
-  '<svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-  '<path d="M14 2l10 5.5v11L14 24 4 18.5v-11z" fill="' + c.sage + '"/>' +
-  '<path d="M14 2l10 5.5L14 13 4 7.5z" fill="' + c.peach + '"/>' +
-  '<path d="M14 13v11l10-5.5v-11z" fill="#1f4331"/>' +
-  '<rect x="12" y="9" width="4" height="4" fill="' + c.mint + '"/></svg>';
-
 // Commercial email needs a postal address. Reuse the newsletter's setting.
 function postal() {
   const address = process.env.NEWSLETTER_POSTAL_ADDRESS?.trim();
   return address && address !== "Local preview only" ? " · " + esc(address) : "";
 }
-function layout(title: string, preheader: string, body: string, footer = "") {
+// Same frame as the Field Notes email: web fonts with safe fallbacks, a
+// 600 px white card with a 20 px radius, the header lockup as a PNG, and an
+// optional voxel illustration from public/images/newsletter.
+function layout(
+  title: string,
+  preheader: string,
+  body: string,
+  { footer = "", art = "" }: { footer?: string; art?: string } = {},
+) {
+  const illustration = art
+    ? '<tr><td class="pad" style="padding:0 36px 6px"><img src="' + host + "/images/newsletter/" + art +
+      '" width="528" alt="A little robot checking the mail" style="display:block;width:100%;height:auto;border-radius:16px;font:14px/24px ' +
+      sans + ";color:" + c.dim + '"></td></tr>'
+    : "";
   return (
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<meta name="color-scheme" content="light"><title>' + esc(title) + "</title></head>" +
-    '<body style="margin:0;padding:0;background:' + c.mint + ";font-family:" + sans + ";color:" + c.ink + '">' +
-    '<div style="display:none;max-height:0;overflow:hidden">' + esc(preheader) + "</div>" +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + c.mint +
-    ';background-image:linear-gradient(' + c.line + " 1px,transparent 1px),linear-gradient(90deg," + c.line +
-    ' 1px,transparent 1px);background-size:24px 24px"><tr><td align="center" style="padding:32px 16px">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">' +
-    '<tr><td style="padding:0 0 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>' +
-    '<td style="vertical-align:middle">' + mark + "</td>" +
-    '<td style="vertical-align:middle;padding-left:10px;font-family:' + mono +
-    ";font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:" + c.sage + '">ShipAtoms PCB Art</td>' +
-    "</tr></table></td></tr>" +
-    '<tr><td style="background:' + c.white + ";border:1px solid " + c.line +
-    ';border-radius:4px;padding:28px 24px">' + body + "</td></tr>" +
-    '<tr><td style="padding:16px 4px;font-family:' + mono + ";font-size:11px;line-height:1.6;color:" + c.muted + '">' +
-    footer +
-    "ShipAtoms" + postal() + " · hello@shipatoms.com</td></tr></table></td></tr></table></body></html>"
+    '<meta name="color-scheme" content="light"><title>' + esc(title) + "</title><style>" +
+    "@font-face{font-family:Switzer;src:url(" + PUBLIC_IMAGES + "/fonts/switzer-400.woff2)}" +
+    "@font-face{font-family:Switzer;font-weight:700;src:url(" + PUBLIC_IMAGES + "/fonts/switzer-700.woff2)}" +
+    "@font-face{font-family:'IBM Plex Mono';src:url(" + PUBLIC_IMAGES + "/fonts/field-mono.woff2)}" +
+    "@media(max-width:620px){.outer{padding:12px!important}.pad{padding-left:22px!important;padding-right:22px!important}" +
+    "h1{font-size:28px!important}.stack{display:block!important;width:100%!important;box-sizing:border-box}" +
+    ".stack+.stack{padding-top:12px!important}.action,.action a{display:block!important;width:100%!important;box-sizing:border-box}}" +
+    "</style></head>" +
+    '<body style="margin:0;background:' + c.void + '">' +
+    '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">' + esc(preheader) + "</div>" +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:' + c.void +
+    '"><tr><td class="outer" align="center" style="padding:32px 12px">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:' + c.card +
+    ";color:" + c.ink + ";border:1px solid " + c.border + ";border-radius:20px;overflow:hidden;font:16px/1.55 " + sans + '">' +
+    '<tr><td class="pad" style="padding:24px 36px 18px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>' +
+    '<td><a href="' + PUBLIC_IMAGES + '" style="text-decoration:none"><img src="' + host +
+    '/brand/email-lockup.png" width="175" height="38" alt="ShipAtoms" style="display:block;border:0;font:700 22px ' + sans +
+    ";color:" + c.ink + '"></a></td>' +
+    '<td align="right" style="font:12px ' + mono + ";letter-spacing:1px;color:" + c.green + '">PCB ART</td>' +
+    "</tr></table></td></tr>" + illustration +
+    '<tr><td class="pad" style="padding:22px 36px 30px">' + body + "</td></tr>" +
+    '<tr><td class="pad" style="padding:18px 36px 24px;border-top:1px solid ' + c.line + ";font:12px/1.6 " + mono +
+    ";color:" + c.dim + '">' + footer + "ShipAtoms" + postal() + " · hello@shipatoms.com</td></tr>" +
+    "</table></td></tr></table></body></html>"
   );
 }
 const h1 = (s: string) =>
-  '<h1 style="margin:0 0 8px;font-size:24px;line-height:1.25;color:' + c.ink + '">' + esc(s) + "</h1>";
+  '<h1 style="margin:0 0 12px;font:700 32px/1.12 ' + sans + ";letter-spacing:-0.5px;color:" + c.ink + '">' + esc(s) + "</h1>";
 const p = (s: string) =>
-  '<p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:' + c.ink + '">' + s + "</p>";
+  '<p style="margin:0 0 16px;font:16px/1.55 ' + sans + ";color:" + c.ink + '">' + s + "</p>";
 const label = (s: string) =>
-  '<div style="margin:20px 0 8px;font-family:' + mono + ";font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:" + c.sage + '">' + esc(s) + "</div>";
+  '<div style="margin:26px 0 8px;font:12px ' + mono + ";letter-spacing:1px;text-transform:uppercase;color:" + c.green + '">' + esc(s) + "</div>";
 const button = (href: string, text: string) =>
-  '<a href="' + esc(href) + '" style="display:inline-block;background:' + c.sage + ";color:" + c.white +
-  ";text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:3px;border-left:4px solid " +
-  c.peach + '">' + esc(text) + "</a>";
+  '<table class="action" role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0 6px"><tr><td bgcolor="' + c.green +
+  '" align="center" style="border-radius:12px"><a href="' + esc(href) + '" style="display:block;padding:14px 24px;border-radius:12px;background:' +
+  c.green + ";color:#ffffff;font:700 16px/22px " + sans + ';text-decoration:none">' + esc(text) + "</a></td></tr></table>";
 const code = (s: string) =>
-  '<span style="font-family:' + mono + ";background:" + c.mint + ";border:1px dashed " + c.sage +
-  ";padding:2px 8px;color:" + c.sage + ';font-weight:600">' + esc(s) + "</span>";
+  '<span style="font:600 14px ' + mono + ";background:" + c.mist + ";border:1px dashed " + c.green +
+  ";padding:2px 8px;color:" + c.green + '">' + esc(s) + "</span>";
+// A straight left rule marks a highlighted block, like the site's active nav.
+const note = (s: string) =>
+  '<div style="margin:18px 0;padding:12px 16px;background:' + c.mist + ";border-left:3px solid " + c.green +
+  ";font:15px/1.5 " + sans + ";color:" + c.ink + '">' + s + "</div>";
+
+function thumbFor(sku: string) {
+  const product = productFor(sku);
+  const slug =
+    product?.type === "design" ? product.design.slug : product?.type === "bundle" ? product.bundle.components[0] : undefined;
+  const d = slug ? designFor(slug) : undefined;
+  return d ? host + d.photo : "";
+}
 
 function itemsTable(order: Order, prices = true) {
   const rows = order.items
     .map((item) => {
       const editions = item.editions
-        .map((e) => (designFor(e.slug)?.item.name ?? e.slug) + " " + certificate(e.number))
+        .map((e) => esc(designFor(e.slug)?.item.name ?? e.slug) + " " + certificate(e.number))
         .join("<br>");
+      const thumb = thumbFor(item.sku);
       return (
-        '<tr><td style="padding:10px 0;border-top:1px solid ' + c.line + ';font-size:14px;line-height:1.5">' +
-        "<strong>" + esc(item.name) + "</strong> × " + item.quantity +
-        (editions
-          ? '<div style="font-family:' + mono + ";font-size:12px;color:" + c.sage + '">' + editions + "</div>"
+        '<tr><td width="64" style="padding:12px 12px 12px 0;border-top:1px solid ' + c.line + ';vertical-align:top">' +
+        (thumb
+          ? '<img src="' + esc(thumb) + '" width="56" height="56" alt="" style="display:block;border-radius:8px;background:#101614">'
           : "") +
+        '</td><td style="padding:12px 0;border-top:1px solid ' + c.line + ";font:15px/1.45 " + sans + ';vertical-align:top">' +
+        "<strong>" + esc(item.name) + "</strong> × " + item.quantity +
+        (editions ? '<div style="margin-top:4px;font:12px/1.6 ' + mono + ";color:" + c.green + '">' + editions + "</div>" : "") +
         "</td>" +
         (prices
-          ? '<td align="right" style="padding:10px 0;border-top:1px solid ' + c.line +
-            ";font-family:" + mono + ';font-size:13px;vertical-align:top">' + money(item.totalCents) + "</td>"
+          ? '<td align="right" style="padding:12px 0 12px 12px;border-top:1px solid ' + c.line + ";font:14px " + mono +
+            ';vertical-align:top;white-space:nowrap">' + money(item.totalCents) + "</td>"
           : "") +
         "</tr>"
       );
     })
     .join("");
   const total = (name: string, cents: number, strong = false) =>
-    '<tr><td style="padding:4px 0;font-size:13px;color:' + c.muted + '">' + name +
-    '</td><td align="right" style="padding:4px 0;font-family:' + mono + ";font-size:13px" +
-    (strong ? ";font-weight:700;color:" + c.ink : "") + '">' + money(cents) + "</td></tr>";
+    '<tr><td></td><td style="padding:4px 0;font:14px ' + sans + ";color:" + (strong ? c.ink : c.dim) + (strong ? ";font-weight:700" : "") +
+    '">' + name + '</td><td align="right" style="padding:4px 0;font:14px ' + mono + (strong ? ";font-weight:700" : "") +
+    '">' + money(cents) + "</td></tr>";
   return (
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows +
     (prices
-      ? total("Subtotal", order.amountSubtotal) +
+      ? '<tr><td colspan="3" style="border-top:1px solid ' + c.line + ';padding-top:8px"></td></tr>' +
+        total("Subtotal", order.amountSubtotal) +
         (order.amountDiscount ? total("Discount" + (order.coupon ? " (" + esc(order.coupon) + ")" : ""), -order.amountDiscount) : "") +
         total("Shipping", order.amountShipping) +
         total("Total", order.amountTotal, true)
@@ -154,26 +189,25 @@ const certificate = (n: number) =>
   n ? "certificate " + editionLabel(n) : "edition cap reached";
 const br = (s: string) => esc(s).replace(/\n/g, "<br>");
 
-function crossSell(origin: string, picks: Design[], images = PUBLIC_IMAGES) {
+function crossSell(origin: string, picks: Design[]) {
   if (!picks.length) return { html: "", text: "" };
   const cells = picks
     .map(
       (d) =>
-        '<td width="33%" style="padding:6px;vertical-align:top"><a href="' + esc(origin + d.href) +
-        '" style="text-decoration:none;color:' + c.ink + '"><div style="background:' + c.mint +
-        ";border:1px solid " + c.line + ';padding:10px;font-size:13px;line-height:1.4">' +
-        '<img src="' + esc(images + d.photo) + '" alt="' + esc(d.name) +
-        '" width="140" style="display:block;width:100%;max-width:140px;height:auto;margin:0 auto 8px;border-radius:3px">' +
-        "<strong>" +
-        esc(d.name) + '</strong><div style="font-family:' + mono + ";font-size:12px;color:" + c.sage + '">' +
-        money(d.cents) + "</div></div></a></td>",
+        '<td class="stack" width="33%" style="padding:0 6px;vertical-align:top"><a href="' + esc(origin + d.href) +
+        '" style="display:block;text-decoration:none;color:' + c.ink + ";background:" + c.mist + ";border:1px solid " + c.line +
+        ';border-radius:12px;padding:12px;font:14px/1.4 ' + sans + '">' +
+        '<img src="' + esc(host + d.photo) + '" width="150" alt="' + esc(d.name) +
+        '" style="display:block;width:100%;max-width:150px;height:auto;margin:0 auto 10px;border-radius:8px">' +
+        "<strong>" + esc(d.name) + '</strong><div style="font:13px ' + mono + ";color:" + c.green + '">' + money(d.cents) +
+        "</div></a></td>",
     )
     .join("");
   return {
     html:
       label("Pairs well with your order") +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' + cells + "</tr></table>" +
-      p("Use " + code(RECOVERY_CODE) + " for 15% off your next order."),
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 -6px"><tr>' + cells + "</tr></table>" +
+      p('<span style="display:block;margin-top:14px">Use ' + code(RECOVERY_CODE) + " for 15% off your next order.</span>"),
     text:
       "\nPairs well with your order:\n" +
       picks.map((d) => "- " + d.name + " " + money(d.cents) + " " + origin + d.href).join("\n") +
@@ -183,10 +217,11 @@ function crossSell(origin: string, picks: Design[], images = PUBLIC_IMAGES) {
 
 // images overrides the public image host, for previews before a deploy.
 export function confirmationEmail(order: Order, origin: string, images = PUBLIC_IMAGES): Email {
+  host = images;
   const link = origin + "/pcb-art/checkout/success?session_id=" + encodeURIComponent(order.sessionId);
-  const sell = crossSell(origin, companions(order.items.flatMap((i) => i.boards)), images);
+  const sell = crossSell(origin, companions(order.items.flatMap((i) => i.boards)));
   const gift = order.gift.enabled
-    ? p("Gift order. " + (order.gift.hidePrices ? "The packing slip has no prices. " : "") +
+    ? note("Gift order. " + (order.gift.hidePrices ? "The packing slip has no prices. " : "") +
         (order.gift.note ? "Your note: &ldquo;" + esc(order.gift.note) + "&rdquo;" : ""))
     : "";
   const html = layout(
@@ -198,8 +233,8 @@ export function confirmationEmail(order: Order, origin: string, images = PUBLIC_
         "A numbered edition certificate comes in the box.") +
       label("Your boards") + itemsTable(order) + gift +
       label("Ship to") + p(br(address(order))) +
-      '<div style="margin:20px 0">' + button(link, "View your order") + "</div>" + sell.html,
-    "Questions? Reply to this email. ",
+      button(link, "View your order") + sell.html,
+    { footer: "Questions? Reply to this email.<br>", art: "email-mailbox.jpg" },
   );
   const text = [
     "Thanks, your order is in",
@@ -230,7 +265,8 @@ export function confirmationEmail(order: Order, origin: string, images = PUBLIC_
   };
 }
 
-export function shippedEmail(order: Order, origin: string): Email {
+export function shippedEmail(order: Order, origin: string, images = PUBLIC_IMAGES): Email {
+  host = images;
   const s = order.shipment ?? { carrier: "USPS", tracking: "TRACKING", shippedAt: "" };
   const care = [
     "Hold boards by the edges. Skin oil can spot the gold.",
@@ -246,10 +282,10 @@ export function shippedEmail(order: Order, origin: string): Email {
       p(esc(s.carrier) + " " + code(s.tracking)) +
       label("In the box") + itemsTable(order, false) +
       label("Caring for the gold finish") +
-      '<ul style="margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.6">' +
+      '<ul style="margin:0 0 14px;padding-left:18px;font:15px/1.6 ' + sans + '">' +
       care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" +
-      '<div style="margin:20px 0">' + button(origin + "/pcb-art/marketplace", "See new designs") + "</div>",
-    "Questions? Reply to this email. ",
+      button(origin + "/pcb-art/marketplace", "See new designs"),
+    { footer: "Questions? Reply to this email.<br>" },
   );
   const text = [
     "Your boards shipped",
@@ -265,7 +301,8 @@ export function shippedEmail(order: Order, origin: string): Email {
   return { template: "shipped", to: [order.email], subject: "Order " + order.id + " shipped", html, text };
 }
 
-export function adminEmail(order: Order, origin: string): Email {
+export function adminEmail(order: Order, origin: string, images = PUBLIC_IMAGES): Email {
+  host = images;
   const files = [
     ...new Set(order.items.flatMap((i) => i.boards)),
   ].map((slug) => {
@@ -277,14 +314,13 @@ export function adminEmail(order: Order, origin: string): Email {
     "Fulfill " + order.id,
     "New paid order " + order.id + " · " + money(order.amountTotal),
     h1("Fulfill order " + order.id) +
+      (order.livemode ? "" : note("<strong>Stripe test mode order. Do not fulfill.</strong>")) +
       p(esc(order.customerName || "Customer") + " · " + esc(order.email) + " · " + money(order.amountTotal) +
         " · " + esc(order.shippingChoice)) +
-      (order.flags.length
-        ? p('<strong style="color:#a4441e">Check: ' + esc(order.flags.join("; ")) + "</strong>")
-        : "") +
+      (order.flags.length ? note("<strong>Check:</strong> " + esc(order.flags.join("; "))) : "") +
       label("Ship to") + p(br(address(order))) +
       label("SKUs and certificate numbers") + itemsTable(order) +
-      '<p style="margin:6px 0 14px;font-family:' + mono + ';font-size:12px">' +
+      '<p style="margin:10px 0 14px;font:12px/1.7 ' + mono + ";color:" + c.dim + '">' +
       order.items.map((i) => esc(i.sku) + " × " + i.quantity).join("<br>") + "</p>" +
       label("Gift") +
       p(order.gift.enabled
@@ -297,10 +333,9 @@ export function adminEmail(order: Order, origin: string): Email {
           "<br>Build each personalized plate in the studio and pass DRC before ordering."
         : "None") +
       label("Gerber files for the fab") +
-      p(files.map((f) => esc(f.name) + '<br><a href="' + esc(f.url) + '" style="font-family:' + mono +
-        ";font-size:12px;color:" + c.sage + '">' + esc(f.url) + "</a>").join("<br>")) +
-      p("Bare boards, 1.6 mm FR-4, ENIG gold, 1 oz copper. Order 5 per design unless the count is higher. Print one numbered certificate card per board.") +
-      (order.livemode ? "" : p("<strong>Stripe test mode order. Do not fulfill.</strong>")),
+      p(files.map((f) => esc(f.name) + '<br><a href="' + esc(f.url) + '" style="font:12px ' + mono +
+        ";color:" + c.green + ';word-break:break-all">' + esc(f.url) + "</a>").join("<br>")) +
+      note("Fab spec: bare boards, 1.6 mm FR-4, ENIG gold, 1 oz copper. Order 5 per design unless the count is higher. Print one numbered certificate card per board."),
   );
   const text = [
     "Fulfill order " + order.id,
@@ -322,7 +357,8 @@ export function adminEmail(order: Order, origin: string): Email {
   return { template: "admin", to: [ADMIN_EMAIL], subject: "Fulfill " + order.id + " · " + money(order.amountTotal), html, text };
 }
 
-export function abandonedEmail(record: CheckoutRecord, origin: string): Email {
+export function abandonedEmail(record: CheckoutRecord, origin: string, images = PUBLIC_IMAGES): Email {
+  host = images;
   const unsubscribe = origin + "/api/checkout/unsubscribe?token=" + encodeURIComponent(record.recovery.token);
   const back = origin + "/pcb-art/marketplace?cart=" + encodeURIComponent(encodeCart(record.lines));
   const names = record.lines.map((l) => l.name + " × " + l.quantity);
@@ -331,12 +367,15 @@ export function abandonedEmail(record: CheckoutRecord, origin: string): Email {
     "You asked us to save your cart. Here it is.",
     h1("Your cart is saved") +
       p("You asked us to send a link if you left checkout. Here is what you picked:") +
-      '<ul style="margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.6">' +
+      '<ul style="margin:0 0 14px;padding-left:18px;font:15px/1.6 ' + sans + '">' +
       names.map((n) => "<li>" + esc(n) + "</li>").join("") + "</ul>" +
       p("Subtotal " + money(record.subtotalCents) + ". Use " + code(RECOVERY_CODE) + " for 15% off.") +
       '<div style="margin:20px 0">' + button(back, "Return to your cart") + "</div>" +
-      p('<span style="font-size:13px;color:' + c.muted + '">This is the only reminder we send for this cart.</span>'),
-    'You opted in at checkout. <a href="' + esc(unsubscribe) + '" style="color:' + c.sage + '">Unsubscribe</a>. ',
+      p('<span style="font-size:13px;color:' + c.dim + '">This is the only reminder we send for this cart.</span>'),
+    {
+      footer: 'You opted in at checkout. <a href="' + esc(unsubscribe) + '" style="color:' + c.green + '">Unsubscribe</a>.<br>',
+      art: "email-mailbox.jpg",
+    },
   );
   const text = [
     "Your cart is saved",

@@ -53,19 +53,6 @@ export default function BuyPanel({ slug }: { slug: string }) {
       <p className="buyEdition">
         {editionNote}. Edition of {EDITION_SIZE}.
       </p>
-      <dl className="buyCompare">
-        <div>
-          <dt>From ShipAtoms</dt>
-          <dd>{money(design.cents)} for one finished board, shipped to you</dd>
-        </div>
-        <div>
-          <dt>Make it yourself</dt>
-          <dd>
-            About {money(design.fabFiveCents)} for 5 from JLCPCB with gold
-            finish, before shipping and taxes
-          </dd>
-        </div>
-      </dl>
       <ActionButton
         primary
         onClick={() => {

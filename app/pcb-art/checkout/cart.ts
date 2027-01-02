@@ -19,6 +19,8 @@ export type CartState = {
   recovery: { optIn: boolean; email: string };
   busy: boolean;
   error: string;
+  // Back from Stripe with ?checkout=cancelled: reopen the cart with a note.
+  cancelled: boolean;
 };
 const KEY = "sa_cart_v1";
 const initial: CartState = {
@@ -28,6 +30,7 @@ const initial: CartState = {
   recovery: { optIn: false, email: "" },
   busy: false,
   error: "",
+  cancelled: false,
 };
 let state = initial;
 let loaded = false;
@@ -48,6 +51,16 @@ function load() {
       };
   } catch {
     /* storage blocked or malformed */
+  }
+  try {
+    const url = new URL(location.href);
+    if (url.searchParams.get("checkout") === "cancelled") {
+      state = { ...state, open: state.lines.length > 0, cancelled: true };
+      url.searchParams.delete("checkout");
+      history.replaceState(history.state, "", url);
+    }
+  } catch {
+    /* no URL */
   }
   // A recovery link carries the cart. It replaces the saved cart once.
   try {
@@ -114,7 +127,7 @@ export const cart = {
     set({ open: true, error: "" }, false);
   },
   close() {
-    set({ open: false }, false);
+    set({ open: false, cancelled: false }, false);
   },
   add(sku: string, quantity = 1, name = "") {
     const clean = name.trim().toUpperCase();

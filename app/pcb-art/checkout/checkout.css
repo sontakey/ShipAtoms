@@ -7,7 +7,7 @@
   height: 22px;
   margin-left: 6px;
   padding: 0 6px;
-  border-radius: 11px;
+  border-radius: 4px;
   background: var(--green);
   color: var(--accent-text);
   font: 600 12px/1 var(--mono);
@@ -445,4 +445,11 @@
   margin: 0;
   font: 500 13px var(--mono);
   color: var(--green);
+}
+.cartNotice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--mist);
+  border-left: 3px solid var(--green);
+  font-size: var(--type-small);
 }

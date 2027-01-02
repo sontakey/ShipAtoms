@@ -20,11 +20,11 @@ export async function GET(req: Request) {
   const template = url.searchParams.get("template") || "confirmation";
   const email =
     template === "shipped"
-      ? shippedEmail(sampleOrder(), origin)
+      ? shippedEmail(sampleOrder(), origin, origin)
       : template === "admin"
-        ? adminEmail(sampleOrder(), origin)
+        ? adminEmail(sampleOrder(), origin, origin)
         : template === "abandoned"
-          ? abandonedEmail(sampleCheckout(), origin)
+          ? abandonedEmail(sampleCheckout(), origin, origin)
           : template === "confirmation"
             ? confirmationEmail(sampleOrder(), origin, origin)
             : undefined;

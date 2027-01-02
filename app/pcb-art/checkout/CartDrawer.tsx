@@ -73,6 +73,11 @@ export default function CartDrawer() {
             <PcbIcon name="close" size={18} />
           </button>
         </div>
+        {s.cancelled && (
+          <p className="cartNotice" role="status">
+            Checkout cancelled. Your cart is saved here.
+          </p>
+        )}
         <div
           className="cartShip"
           role="progressbar"

@@ -14,10 +14,9 @@ export default function Shipping() {
     >
       <h2 id="lead-time">Lead time</h2>
       <p>
-        We order your boards from the fab after you pay. Fabrication and our
-        check take 5 to 10 business days. Then US delivery takes 3 to 5 days.
+        Every board is made to order after you pay. Making and checking it
+        takes 5 to 10 business days. Then US delivery takes 3 to 5 days.
       </p>
-      <p>Personalized boards can take 2 extra business days for the layout check.</p>
       <h2 id="rates">Rates</h2>
       <ul>
         <li>US orders of $75 or more ship free.</li>

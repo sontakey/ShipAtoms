@@ -15,9 +15,10 @@ const registry = JSON.parse(raw);
 const entry = registry.find((m) => m.slug === "pcb-art-studio");
 for (const d of designs) {
   const out = "public" + d.photo;
-  await sharp("public" + d.image)
-    .resize({ width: 560, height: 560, fit: "contain", background: "#101614" })
-    .extend({ top: 20, bottom: 20, left: 20, right: 20, background: "#101614" })
+  // Full front render, so Stripe and email thumbnails stay sharp at 2x.
+  await sharp("public" + d.image.replace(/-card\.webp$/, "-front.webp"))
+    .resize({ width: 1040, height: 1040, fit: "contain", background: "#101614" })
+    .extend({ top: 40, bottom: 40, left: 40, right: 40, background: "#101614" })
     .flatten({ background: "#101614" })
     .jpeg({ quality: 82, mozjpeg: true })
     .toFile(out);

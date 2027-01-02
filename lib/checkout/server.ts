@@ -30,13 +30,18 @@ import {
 // Images and the logo must be public https URLs, so they always point at
 // the production site even from a preview or localhost.
 export const PUBLIC_ORIGIN = "https://shipatoms.com";
+// Site tokens (app/tokens.css): --void #f8faf8, --green #116447. Stripe
+// has no Switzer; Inter is the closest neo-grotesk it offers. "rounded"
+// matches the site's 8 to 12 px controls. Logo and icon come from the
+// header lockup, public/brand/shipatoms-ink.svg (scripts/brand-lockup-png.mjs).
 export const branding = {
   display_name: "ShipAtoms",
   background_color: "#f8faf8",
-  button_color: "#2d5a43",
+  button_color: "#116447",
   border_style: "rounded" as const,
   font_family: "inter" as const,
-  icon: { type: "url" as const, url: PUBLIC_ORIGIN + "/app-icon-512.png" },
+  logo: { type: "url" as const, url: PUBLIC_ORIGIN + "/brand/stripe-logo.png" },
+  icon: { type: "url" as const, url: PUBLIC_ORIGIN + "/brand/stripe-icon.png" },
 };
 export function lineImage(sku: string) {
   const product = productFor(sku);

@@ -14,6 +14,7 @@ import {
   bundleSellable,
   bundleValue,
   bundles,
+  companions,
   decodeCart,
   designFor,
   designs,
@@ -229,7 +230,7 @@ test("checkout sessions use dynamic payment methods, promo codes and server pric
   assert.equal(params.metadata?.cart_0, "bundle:zodiac-set~1~24900");
   assert.equal(params.payment_intent_data?.metadata?.order_id, params.metadata?.order_id);
   assert.deepEqual(params.branding_settings, branding);
-  assert.equal(params.branding_settings?.button_color, "#2d5a43");
+  assert.equal(params.branding_settings?.button_color, "#116447");
   assert.equal(params.line_items?.[0].price_data?.product_data?.images?.[0], "https://shipatoms.com/pcb-art/checkout/sa-z08-goat.jpg");
   assert.doesNotMatch(JSON.stringify(params.line_items), /ENIG|FR-4/);
   assert.match(params.success_url!, /\/pcb-art\/checkout\/success\?session_id=\{CHECKOUT_SESSION_ID\}$/);
@@ -419,6 +420,7 @@ test("emails carry editions, gift notes, Gerbers and unsubscribe links without e
   const confirmation = confirmationEmail(order, origin);
   assert.match(confirmation.html, /certificate #001 \/ 250/);
   assert.match(confirmation.html, /<img src="https:\/\/shipatoms\.com\/pcb-art\/checkout\/[a-z0-9-]+\.jpg"/);
+  assert.match(confirmation.html, /email-mailbox\.jpg/);
   assert.doesNotMatch(confirmation.html + confirmation.text, /ENIG|FR-4|from the fab today/);
   assert.match(confirmation.text, /made to order/);
   assert.match(confirmation.html, /LAUNCH15/);
@@ -437,7 +439,12 @@ test("emails carry editions, gift notes, Gerbers and unsubscribe links without e
   for (const e of [confirmation, admin, abandoned, shipped]) {
     assert.doesNotMatch(e.html + e.text, /\u2014|&mdash;/);
     assert.doesNotMatch(e.html + e.text, /\p{Extended_Pictographic}/u);
-    assert.match(e.html, /#eef6f1/);
+    // Site frame: header lockup PNG, web fonts with fallbacks, no inline cube.
+    assert.match(e.html, /src="https:\/\/shipatoms\.com\/brand\/email-lockup\.png"/);
+    assert.match(e.html, /font-family:Switzer;src:url\(https:\/\/shipatoms\.com\/fonts\/switzer-400\.woff2\)/);
+    assert.match(e.html, /Switzer,Arial,Helvetica,sans-serif/);
+    assert.match(e.html, /Menlo,Consolas,monospace/);
+    assert.doesNotMatch(e.html, /<svg/);
   }
 });
 
@@ -523,4 +530,23 @@ test("email retries reuse one Resend idempotency key per order and template", ()
   assert.equal(idempotencyKey({ template: "confirmation" }, { orderId: "SA-1" }), "pcb-art/SA-1/confirmation");
   assert.notEqual(idempotencyKey({ template: "admin" }, { orderId: "SA-1" }), idempotencyKey({ template: "confirmation" }, { orderId: "SA-1" }));
   assert.equal(idempotencyKey({ template: "abandoned" }, { sessionId: "cs_1" }), "pcb-art/cs_1/abandoned");
+});
+
+test("cross-sell never repeats the order or shows two look-alike boards", () => {
+  const owned = ["fire-goat-ornament", "fire-goat-card", "koi-lotus-pendant"];
+  const picks = companions(owned).map((d) => d.slug);
+  assert.equal(picks.length, 3);
+  for (const slug of picks) assert.ok(!owned.includes(slug), slug);
+  assert.ok(!picks.includes("sa-z08-goat"), "Zodiac Fire Goat Card looks like the Fire Goat Card");
+  const fromRat = companions(["sa-z01-rat"]).map((d) => d.slug);
+  assert.ok(fromRat.filter((s) => ["fire-goat-card", "sa-z08-goat", "fire-goat-ornament"].includes(s)).length <= 1);
+});
+
+test("Stripe branding uses site tokens and the header lockup", () => {
+  assert.equal(branding.background_color, "#f8faf8");
+  assert.equal(branding.button_color, "#116447");
+  assert.equal(branding.font_family, "inter");
+  assert.equal(branding.border_style, "rounded");
+  assert.equal(branding.logo.url, "https://shipatoms.com/brand/stripe-logo.png");
+  assert.equal(branding.icon.url, "https://shipatoms.com/brand/stripe-icon.png");
 });
