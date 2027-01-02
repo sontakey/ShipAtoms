@@ -18,7 +18,11 @@ import {
 
 const dev = process.argv.includes("--dev");
 const base = process.env.BASE || "http://127.0.0.1:" + (dev ? "3597" : "3598");
-const output = "verification/pcb-art-v2";
+const output =
+  process.env.PCB_EVIDENCE ||
+  (process.argv.some((arg) => arg.startsWith("--motion"))
+    ? "verification/pcb-art-motion"
+    : "verification/pcb-art-v2");
 mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
@@ -192,6 +196,112 @@ async function gallery() {
   }
   report("gallery", results);
 }
+function instrumentDraws(page, motion = false) {
+  return page.addInitScript((motion) => {
+    let stage;
+    if (motion)
+      window.drawTimes = { intro: [], playing: [], still: [], paused: [] };
+    const proto = WebGL2RenderingContext.prototype;
+    for (const name of [
+      "drawElements",
+      "drawArrays",
+      "drawElementsInstanced",
+      "drawArraysInstanced",
+    ]) {
+      const draw = proto[name];
+      proto[name] = function (...args) {
+        if (motion) {
+          if (!stage && this.canvas.matches?.(".pcbLive canvas:not(.pcbTrace)"))
+            stage = {
+              canvas: this.canvas,
+              root: this.canvas.closest(".pcb3dRoot"),
+            };
+          if (this.canvas === stage?.canvas) {
+            const times = window.drawTimes[stage.root.dataset.motion];
+            const time = document.timeline.currentTime;
+            if (times && time != null && times.at(-1) !== time)
+              times.push(time);
+          }
+        }
+        const probe = window.frameProbe;
+        if (probe && this.canvas === probe.canvas) probe.drawn = true;
+        return Reflect.apply(draw, this, args);
+      };
+    }
+    window.addEventListener(
+      "pointerdown",
+      (e) =>
+        (window.pointer = {
+          pointerId: e.pointerId,
+          pointerType: e.pointerType,
+        }),
+      true,
+    );
+  }, motion);
+}
+
+// Use Chrome's native document timeline for distinct WebGL frames. This
+// probe never replaces requestAnimationFrame or advances the camera clock.
+async function motionFrameRate() {
+  const results = [];
+  for (const [width, height, cpuSlowdown] of [
+    [1440, 1152, 1],
+    [390, 844, 4],
+  ]) {
+    const mobile = width === 390;
+    const page = await setup(width, height, { scale: mobile ? 3 : 1 });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpuSlowdown });
+    await instrumentDraws(page, true);
+    await page.goto(studioPath, { waitUntil: "domcontentloaded" });
+    await page.locator('.pcbLive [data-motion="intro"]').waitFor();
+    await page.locator('.pcbLive [data-motion="still"]').waitFor();
+    await byName(page, "Cinematic preview").click();
+    await page.waitForFunction(
+      () => {
+        const { playing } = window.drawTimes;
+        return playing.at(-1) - playing[0] >= 12000;
+      },
+      null,
+      { timeout: 24000, polling: 100 },
+    );
+    const { stats, gpu, overflow } = await ui(page);
+    assert.equal(stats.motion, "playing");
+    assert.equal(overflow, 0);
+    const times = await page.evaluate(() => window.drawTimes);
+    for (const name of ["intro", "playing"]) {
+      const frames = times[name];
+      const duration = frames.at(-1) - frames[0];
+      const intervals = frames
+        .slice(1)
+        .map((t, i) => t - frames[i])
+        .sort((a, b) => a - b);
+      assert.ok(duration >= (name === "intro" ? 4500 : 12000));
+      results.push({
+        device: mobile ? "mobile" : "desktop",
+        cpuSlowdown,
+        browser: browser.version(),
+        viewport: page.viewportSize(),
+        gpu,
+        deviceDpr: mobile ? 3 : 1,
+        phase: name === "intro" ? name : "cinematic",
+        frames: frames.length,
+        elapsedMs: +duration.toFixed(1),
+        drawFps: +(((frames.length - 1) * 1000) / duration).toFixed(2),
+        p95FrameMs: +intervals[Math.floor(intervals.length * 0.95)].toFixed(2),
+        over33ms: intervals.filter((n) => n > 33.5).length,
+        worstMs: +intervals.at(-1).toFixed(1),
+        worstAtMs: Math.round(
+          frames.find((t, i) => i && t - frames[i - 1] === intervals.at(-1)) -
+            frames[0],
+        ),
+      });
+    }
+    await page.close();
+  }
+  report("motion-fps", results);
+}
+
 // Count distinct animation frames in which the interactive WebGL context
 // issued actual draw calls. An idle requestAnimationFrame loop cannot pass.
 async function frameRate() {
@@ -206,31 +316,7 @@ async function frameRate() {
       : await setup(1440, 1000);
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpuSlowdown });
-    await page.addInitScript(() => {
-      const proto = WebGL2RenderingContext.prototype;
-      for (const name of [
-        "drawElements",
-        "drawArrays",
-        "drawElementsInstanced",
-        "drawArraysInstanced",
-      ]) {
-        const draw = proto[name];
-        proto[name] = function (...args) {
-          const probe = window.frameProbe;
-          if (probe && this.canvas === probe.canvas) probe.drawn = true;
-          return Reflect.apply(draw, this, args);
-        };
-      }
-      window.addEventListener(
-        "pointerdown",
-        (e) =>
-          (window.pointer = {
-            pointerId: e.pointerId,
-            pointerType: e.pointerType,
-          }),
-        true,
-      );
-    });
+    await instrumentDraws(page);
     await live(page);
     const before = await ui(page);
     if (!mobile)
@@ -1729,9 +1815,198 @@ async function deliveryShots() {
   report("handoff", results);
 }
 
+// Exercise public controls with real mouse, touch and keyboard input. No
+// screenshot clock is installed for the motion or frame-rate checks.
+async function checkMotion() {
+  const rows = [];
+  for (const [w, h] of [
+    [1440, 1152],
+    [390, 844],
+  ]) {
+    const mobile = w === 390;
+    const page = await setup(w, h, { scale: mobile ? 3 : 1 });
+    const root = page.locator(".pcbLive .pcb3dRoot");
+    const canvas = root.locator("canvas").first();
+    const timeline = page.getByRole("slider", { name: "Cinematic timeline" });
+    const invoke = async (label) => {
+      const button = byName(page, label);
+      if (mobile) await button.tap();
+      else await button.click();
+    };
+    const mode = (m) =>
+      page.locator('.pcbLive [data-motion="' + m + '"]').waitFor();
+    const time = async () => Number(await timeline.inputValue());
+    const draws = async () =>
+      page.evaluate(() =>
+        Object.values(window.drawTimes).reduce(
+          (count, n) => count + n.length,
+          0,
+        ),
+      );
+    const stopped = async () => {
+      await page.waitForTimeout(160);
+      const start = await draws();
+      await page.waitForTimeout(380);
+      assert.equal(
+        await draws(),
+        start,
+        "hidden or paused viewer kept rendering",
+      );
+    };
+    const nativeTouch = async () => {
+      if (mobile) await canvas.tap();
+      else await canvas.click();
+    };
+    await instrumentDraws(page, true);
+    await page.goto(studioPath, { waitUntil: "domcontentloaded" });
+    await mode("intro");
+    await nativeTouch();
+    await mode("still");
+    await stopped();
+    await invoke("Cinematic preview");
+    await mode("playing");
+    await page.waitForFunction(
+      () => document.querySelector(".pcbTransport input")?.valueAsNumber > 0.15,
+    );
+    await invoke("Pause cinematic preview");
+    await mode("paused");
+    await stopped();
+    const bounds = await timeline.boundingBox();
+    assert.ok(bounds.width >= 44 && bounds.height >= 44);
+    const point = {
+      x: bounds.x + bounds.width * 0.38,
+      y: bounds.y + bounds.height / 2,
+    };
+    if (mobile) await page.touchscreen.tap(point.x, point.y);
+    else await page.mouse.click(point.x, point.y);
+    const seek = await time();
+    assert.ok(
+      seek > 4 && seek < 5,
+      "expected first close pass after scrubbing, got " + seek,
+    );
+    assert.ok(await root.evaluate((el) => el.hasAttribute("data-detail")));
+    await timeline.press("ArrowRight");
+    assert.equal(await time(), +(seek + 0.01).toFixed(2));
+    await page.mouse.move(0, 0);
+    // Keep the keyboard focus ring on the transport outside the sample.
+    const image = async () => {
+      const { x, y, width, height } = await canvas.boundingBox();
+      return page.screenshot({
+        scale: "css",
+        clip: {
+          x: x + 25,
+          y: y + 25,
+          width: width - 50,
+          height: height - 50,
+        },
+      });
+    };
+    await stopped();
+    const paused = await image();
+    await share(page);
+    const shareTime = Number(
+      await page.locator(".pcbTransport input").inputValue(),
+    );
+    const png = await getDownload(page, byName(page, "Download high-res PNG"));
+    const meta = await sharp(png).metadata();
+    assert.deepEqual([meta.width, meta.height], [2400, 1500]);
+    await invoke("Close share dialog");
+    await mode("paused");
+    await page.mouse.move(0, 0);
+    await stopped();
+    assert.equal(await time(), shareTime);
+    assert.ok(
+      (await image()).equals(paused),
+      "share changed the selected shot",
+    );
+
+    await invoke("Play cinematic preview");
+    await mode("playing");
+    await root.evaluate((el) => {
+      el.style.transform = "translateY(-400vh)";
+    });
+    await stopped();
+    const offscreen = await time();
+    await root.evaluate((el) => {
+      el.style.transform = "";
+    });
+    await page.waitForFunction(
+      (t) => document.querySelector(".pcbTransport input").valueAsNumber > t,
+      offscreen,
+    );
+    assert.ok(
+      (await time()) - offscreen < 0.25,
+      "resuming skipped hidden time",
+    );
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await mode("paused");
+    await stopped();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await mode("paused");
+    await invoke("Play cinematic preview");
+    await nativeTouch();
+    await mode("still");
+    await stopped();
+    await invoke("Reset view");
+    await invoke("Cinematic preview");
+    await invoke("Layers");
+    await page.locator(".pcbFlat canvas").waitFor();
+    await invoke("3D");
+    await mode("still");
+    await invoke("Cinematic preview");
+    await page.keyboard.press("Escape");
+    await mode("still");
+    await page.waitForFunction(() =>
+      document.activeElement?.classList.contains("pcbCinema"),
+    );
+    await invoke("Cinematic preview");
+    await page.locator(".pcbPreset").nth(1).click();
+    await mode("still");
+    await page.locator(".pcbActions .primary:enabled").waitFor();
+    assert.equal((await ui(page)).overflow, 0);
+    rows.push({
+      width: w,
+      input: mobile ? "touch" : "mouse",
+      seek,
+      offscreen,
+      pngBytes: png.length,
+    });
+    await page.close();
+  }
+
+  // Touch before import must cancel the queued intro. Reduced motion keeps
+  // the poster until activation and opens the film stopped at its first frame.
+  for (const motion of ["reduce", "no-preference"]) {
+    const page = await setup(320, 568, { motion });
+    await page.goto(studioPath, { waitUntil: "domcontentloaded" });
+    await page.locator(".pcbActions .primary:enabled").waitFor();
+    if (motion === "reduce") await page.waitForTimeout(2700);
+    assert.equal(await page.locator(".pcbLive canvas").count(), 0);
+    await page.locator(".pcbLive .pcb3dRoot").tap();
+    await page.locator('.pcbLive [data-motion="still"]').waitFor();
+    await byName(page, "Cinematic preview").tap();
+    const state = motion === "reduce" ? "paused" : "playing";
+    await page.locator('.pcbLive [data-motion="' + state + '"]').waitFor();
+    if (motion === "reduce") {
+      await page.waitForTimeout(350);
+      assert.equal(await page.locator(".pcbTransport input").inputValue(), "0");
+      await byName(page, "Play cinematic preview").tap();
+      await page.locator('.pcbLive [data-motion="playing"]').waitFor();
+    }
+    assert.equal((await ui(page)).overflow, 0);
+    await byName(page, "Done").tap();
+    await page.locator('.pcbLive [data-motion="still"]').waitFor();
+    rows.push({ width: 320, motion, initial: "still", cinematic: state });
+    await page.close();
+  }
+  report("motion-controls", rows);
+}
+
 // Main runner.
 try {
-  if (process.argv.includes("--fps")) await frameRate();
+  if (process.argv.includes("--motion-fps")) await motionFrameRate();
+  else if (process.argv.includes("--motion")) await checkMotion();
+  else if (process.argv.includes("--fps")) await frameRate();
   else if (process.argv.includes("--delivery")) await deliveryShots();
   else if (process.argv.includes("--dense")) await denseExport();
   else if (process.argv.includes("--fabrication")) await fabrication();

@@ -4,7 +4,8 @@ The studio and shared boards use the same editor. Five original illustrations li
 
 ## Rendering
 
-- The stage starts with a WebP. A nearby desktop stage loads Three.js after the first paint. On touch devices a preset waits for interaction. A gallery tile holds a WebGL context only while active and visible.
+- The stage starts with a WebP. A nearby stage loads Three.js after first paint, with a longer delay on touch devices so the first scroll stays responsive. Data Saver and slow 2G connections wait for interaction. A touch preset also waits when reduced motion is on. A gallery tile holds a WebGL context only while active and visible.
+- [Motion study](pcb-art-motion-reference.md) documents the sources, shot timing, lighting and limits of the measurements. The editor plays a single 4.8-second introduction. Cinematic starts a 12-second loop with pause, keyboard scrubbing and direct orbit takeover. Reduced motion skips the introduction and requires an explicit Play.
 - `lib/pcb-art-studio/preview.worker.ts` prepares edited designs and transfers texture buffers. When a worker cannot run, the browser can compose the same board locally. Missing WebGL leaves the 2D layer viewer and export controls available.
 - The interactive pass uses Three.js, a procedural studio panorama, AgX tone mapping and an adaptive pixel ratio. It pauses offscreen and while viewing layers. Capable desktops progressively accumulate 48 samples after the camera settles. Motion, zoom or an edit returns to the interactive pass. Reduced motion and touch devices skip the progressive pass.
 - The MIT package `three-gpu-pathtracer@0.0.31` supplies the procedural environment. That version removed `WebGLPathTracer`, so the idle import uses the same package at 0.0.28 under the npm alias `three-gpu-pathtracer-webgl`. Both use the installed Three.js and BVH packages. Only the progressive pass uses a single specular lobe to avoid black pixels on Metal.
@@ -63,7 +64,7 @@ npm run build
 npm run start -- --hostname 127.0.0.1 --port 3598
 ```
 
-In a second shell, run the checks below. The scripts write evidence under `verification/pcb-art-v2/`. The FPS probe counts frames with real WebGL draw calls during a five-second orbit after warmup. Mobile uses Chromium touch emulation and fourfold CPU throttling.
+In a second shell, run the checks below. The browser checks write evidence under `verification/pcb-art-v2/` or, for the motion checks, `verification/pcb-art-motion/`. The FPS probes count distinct frames with real WebGL draws on the main canvas. Use `--fps` for a five-second manual orbit after warmup, `--motion` for input, suspension and PNG checks, and `--motion-fps` for the automatic intro and at least one complete loop. Mobile uses Chromium touch emulation and fourfold CPU throttling.
 
 ```sh
 node --import tsx scripts/pcb-art-browser.mjs --gallery
@@ -77,6 +78,8 @@ node --import tsx scripts/pcb-art-browser.mjs --upload
 node --import tsx scripts/pcb-art-browser.mjs --storage
 node --import tsx scripts/pcb-art-browser.mjs --meta
 node --import tsx scripts/pcb-art-browser.mjs --fps
+node --import tsx scripts/pcb-art-browser.mjs --motion
+node --import tsx scripts/pcb-art-browser.mjs --motion-fps
 node scripts/pcb-art-lighthouse.mjs
 BASE=http://127.0.0.1:3598 node scripts/scenes.test.mjs
 ```

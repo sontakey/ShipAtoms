@@ -8,10 +8,11 @@ import {
   type ReactNode,
 } from "react";
 import type { PcbBoardSpec, PcbViewerHandle, PcbStats } from "@/lib/pcbBoard3D";
+import { isDetail, type Motion } from "@/lib/pcb-art-studio/motion";
 
 export type PcbBoard3DHandle = Pick<
   PcbViewerHandle,
-  "captureStudioPng" | "resetView" | "zoom" | "setAutoTilt" | "interrupt"
+  "captureStudioPng" | "resetView" | "zoom" | "cinematic" | "interrupt"
 > & { retry: () => void };
 type Props = {
   spec: PcbBoardSpec | null;
@@ -23,11 +24,33 @@ type Props = {
   enableRayTracing?: boolean;
   onReady?: (ready: boolean) => void;
   onFailure?: (failed: boolean) => void;
-  onInteraction?: () => void;
+  onMotion?: (mode: Motion, seconds: number) => void;
+  intro?: boolean;
   onStats?: (stats: PcbStats) => void;
   active?: boolean;
   paused?: boolean;
 };
+
+// The editor uses the same policy when deciding whether to prepare the
+// initial texture maps in its existing worker before Three.js arrives.
+export function autoPreviewDelay(hasPoster: boolean, intro: boolean) {
+  const c = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  if (c?.saveData || c?.effectiveType?.includes("2g")) return;
+  // Keep the initial touch scroll and first paint free of WebGL work.
+  // A tap or camera command always wins over automatic promotion.
+  const touch = hasPoster && matchMedia("(pointer:coarse)").matches;
+  if (
+    touch &&
+    (!intro || matchMedia("(prefers-reduced-motion: reduce)").matches)
+  )
+    return;
+
+  return touch ? 2400 : 650;
+}
 
 // A grid shares no render loops with the main stage. Only the pointed-at or
 // focused tile owns a context, and returning to the poster releases its maps.
@@ -42,7 +65,8 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
     enableRayTracing = true,
     onReady,
     onFailure,
-    onInteraction,
+    onMotion,
+    intro = false,
     onStats,
     active = false,
     paused = false,
@@ -53,8 +77,23 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
     canvas = useRef<HTMLCanvasElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null),
     viewer = useRef<PcbViewerHandle | null>(null);
-  const current = useRef({ spec, onInteraction, onReady, onStats, paused });
-  current.current = { spec, onInteraction, onReady, onStats, paused };
+  const touched = useRef(false);
+  const current = useRef({
+    spec,
+    onReady,
+    onStats,
+    onMotion,
+    intro,
+    paused,
+  });
+  current.current = {
+    spec,
+    onReady,
+    onStats,
+    onMotion,
+    intro,
+    paused,
+  };
   const pending = useRef<((v: PcbViewerHandle) => void) | null>(null);
   function control(action: (v: PcbViewerHandle) => void) {
     if (viewer.current) action(viewer.current);
@@ -70,6 +109,12 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
   const card = mode === "card";
   useEffect(() => {
     onFailure?.(failed);
+    if (failed) {
+      pending.current = null;
+      current.current.onMotion?.("still", 0);
+      root.current?.removeAttribute("data-detail");
+      root.current?.removeAttribute("data-motion");
+    }
   }, [onFailure, failed]);
   useImperativeHandle(
     ref,
@@ -78,11 +123,14 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
         setIntent(true);
         setFailed(false);
       },
-      interrupt: () => viewer.current?.interrupt(),
+      interrupt: () => {
+        pending.current = null;
+        viewer.current?.interrupt();
+      },
       captureStudioPng: (opts) =>
         viewer.current?.captureStudioPng(opts) ?? Promise.resolve(null),
       resetView: (view) => control((v) => v.resetView(view)),
-      setAutoTilt: (on) => control((v) => v.setAutoTilt(on)),
+      cinematic: (command) => control((v) => v.cinematic(command)),
       zoom: (amount) => control((v) => v.zoom(amount)),
     }),
     [],
@@ -103,20 +151,11 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
   }, []);
   useEffect(() => {
     if (paused || card || !near || intent || active) return;
-    const c = (
-      navigator as Navigator & {
-        connection?: { saveData?: boolean; effectiveType?: string };
-      }
-    ).connection;
-    if (c?.saveData || c?.effectiveType?.includes("2g")) return;
-    // On a touch screen the WebGL startup cost can block the first scroll.
-    // Public posters need no canvas until a tap, edit or camera command.
-    if (posterSrc && matchMedia("(pointer:coarse)").matches) return;
-    // Leave the first paint and font loads to the poster. A pointer or
-    // keyboard gesture always takes precedence over the idle promotion.
-    const timer = setTimeout(() => setIntent(true), 650);
+    const delay = autoPreviewDelay(!!posterSrc, intro);
+    if (delay === undefined) return;
+    const timer = setTimeout(() => setIntent(true), delay);
     return () => clearTimeout(timer);
-  }, [near, card, intent, active, posterSrc, paused]);
+  }, [near, card, intent, active, posterSrc, paused, intro]);
   const load = !!spec && !failed && (card ? near && active : intent || active);
   useEffect(() => {
     if (!load || !canvas.current) return;
@@ -127,16 +166,29 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
     }
     el.addEventListener("webglcontextlost", fail);
     import("@/lib/pcbBoard3D")
-      .then(({ createPcbViewer }) => {
+      .then(async ({ createPcbViewer }) => {
         if (cancelled || !current.current.spec) return;
-        const handle = createPcbViewer({
+        const handle = await createPcbViewer({
           canvas: el,
           ptCanvas: overlay.current,
           spec: current.current.spec,
           card,
-          autoTilt: card,
+          intro:
+            !card &&
+            current.current.intro &&
+            !touched.current &&
+            !pending.current,
+          onMotion: (mode, seconds) => {
+            const node = root.current;
+            if (!node || cancelled) return;
+            if (node.dataset.motion !== mode) node.dataset.motion = mode;
+            const detail =
+              (mode === "playing" || mode === "paused") && isDetail(seconds);
+            if (detail !== node.hasAttribute("data-detail"))
+              node.toggleAttribute("data-detail", detail);
+            current.current.onMotion?.(mode, seconds);
+          },
           enableRayTracing: !card && enableRayTracing,
-          onInteraction: () => current.current.onInteraction?.(),
           onStats: (stats) => {
             const node = root.current;
             if (!node || cancelled) return;
@@ -149,7 +201,14 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
             current.current.onStats?.(stats);
           },
         });
+        if (cancelled || !current.current.spec) {
+          handle.dispose();
+          return;
+        }
         viewer.current = handle;
+        // A tap, edit or new draft can arrive during shader compilation.
+        if (touched.current) handle.interrupt();
+        handle.updateSpec(current.current.spec);
         if (current.current.paused) handle.pause(true);
         pending.current?.(handle);
         pending.current = null;
@@ -187,8 +246,11 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
       onPointerEnter={() => {
         if (!card) setIntent(true);
       }}
-      onPointerDown={() => {
-        if (!card) setIntent(true);
+      onPointerDownCapture={() => {
+        if (card) return;
+        touched.current = true;
+        pending.current = null;
+        setIntent(true);
       }}
       onFocus={(e) => {
         if (!card && e.target === e.currentTarget) setIntent(true);

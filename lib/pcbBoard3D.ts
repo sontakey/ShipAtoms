@@ -1,6 +1,16 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { ProceduralEquirectTexture } from "three-gpu-pathtracer";
+import {
+  cameraFrame,
+  MotionClock,
+  sampleFilm,
+  sampleIntro,
+  introSeconds,
+  isDetail,
+  type FilmCommand,
+  type Motion,
+} from "./pcb-art-studio/motion";
 import type {
   DenoiseMaterial,
   WebGLPathTracer,
@@ -32,7 +42,7 @@ export type PcbViewerHandle = {
   updateSpec(spec: PcbBoardSpec): void;
   interrupt(): void;
   pause(paused: boolean): void;
-  setAutoTilt(enabled: boolean): void;
+  cinematic(command: FilmCommand): void;
   resetView(view?: "front" | "back" | "studio"): void;
   zoom(factor: number): void;
   captureStudioPng(opts?: CaptureOptions): Promise<Blob | null>;
@@ -43,22 +53,26 @@ type Options = {
   ptCanvas?: HTMLCanvasElement | null;
   spec: PcbBoardSpec;
   card?: boolean;
-  autoTilt?: boolean;
+  intro?: boolean;
+  onMotion?: (mode: Motion, seconds: number) => void;
   enableRayTracing?: boolean;
   onStats?: (stats: PcbStats) => void;
-  onInteraction?: () => void;
 };
 
 // A compact half-float panorama. The broad diffusers have feathered edges,
 // with narrow strip lights and black flags to delineate the plated metal.
-function studioLight() {
+function studioLight(bounce = 0) {
   const hdr = new ProceduralEquirectTexture(512, 256);
   hdr.colorSpace = THREE.LinearSRGBColorSpace;
   hdr.generationCallback = (s, uv, _, color) => {
     const x = Math.cos(s.theta) * Math.sin(s.phi),
       y = Math.cos(s.phi),
       z = Math.sin(s.theta) * Math.sin(s.phi);
-    const box = (x: number, w: number) => 1 / (1 + (x / w) ** 8);
+    const box = (x: number, w: number) => {
+      const t = x / w;
+      const fourth = t * t * t * t;
+      return 1 / (1 + fourth * fourth);
+    };
     const key =
       4.4 *
       box(x + 0.48 + 0.13 * y, 0.32) *
@@ -82,6 +96,7 @@ function studioLight() {
       box(y - 0.48, 0.47) *
       Math.max(0, z);
     const value =
+      bounce +
       glint +
       floor * (1 - 0.84 * box(y - 0.05, 0.12) * box(x + 0.22, 0.48)) +
       key +
@@ -184,15 +199,30 @@ function face(
   // keep a second set of textures alive, and only for the duration of the fade.
   const mix = { value: previous ? 0 : 1 },
     from = { value: previous?.map ?? map };
+  // An even tent fill keeps the metal readable between strips. Simulate a
+  // polarizing filter on the two dielectric lobes so the ink and mask
+  // remain distinct when the camera moves through a specular reflection.
+  const polarizer = { value: 0 };
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.pcbPolarizer = polarizer;
     shader.uniforms.pcbMix = mix;
     shader.uniforms.pcbFrom = from;
     shader.fragmentShader =
-      "uniform float pcbMix; uniform sampler2D pcbFrom;\n" +
+      "uniform float pcbMix; uniform float pcbPolarizer; uniform sampler2D pcbFrom;\n" +
       shader.fragmentShader
         .replace(
           "#include <map_fragment>",
           "diffuseColor *= mix(texture2D(pcbFrom, vMapUv), texture2D(map, vMapUv), pcbMix);",
+        )
+        .replace(
+          "#include <lights_fragment_end>",
+          `#include <lights_fragment_end>
+          float unpolarized = 1.0 - 0.885 * pcbPolarizer;
+          material.clearcoat *= unpolarized;
+          float pcbReflection = mix(unpolarized, 1.0, metalnessFactor);
+          reflectedLight.directSpecular *= pcbReflection;
+          reflectedLight.indirectSpecular *= pcbReflection;
+          reflectedLight.indirectSpecular += 0.54 * pcbPolarizer * metalnessFactor * diffuseColor.rgb;`,
         )
         .replace(
           "#include <tonemapping_fragment>",
@@ -201,6 +231,7 @@ function face(
   };
   return {
     material,
+    polarizer,
     fade(t: number) {
       mix.value = t;
       if (t === 1) from.value = map;
@@ -376,12 +407,37 @@ function capable(renderer: THREE.WebGLRenderer) {
 }
 
 const samples = 48;
-export function createPcbViewer(options: Options): PcbViewerHandle {
+export async function createPcbViewer(
+  options: Options,
+): Promise<PcbViewerHandle> {
   const { canvas, ptCanvas, card = false } = options;
-  const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const motionPreference = matchMedia("(prefers-reduced-motion:reduce)");
+  let reduced = motionPreference.matches;
   const mobile = matchMedia("(pointer:coarse), (max-width:767px)").matches;
-  let spec = options.spec,
-    tilt = !!options.autoTilt && !reduced;
+  let spec = options.spec;
+  const clock = new MotionClock(
+    reduced ? "still" : card ? "card" : options.intro ? "intro" : "still",
+  );
+  // Let the poster-aligned first draw reach the compositor before starting
+  // the camera. The first callback can carry a timestamp from before shader
+  // compilation and texture upload, especially on a throttled phone.
+  let firstFrame = true;
+  const framePose = cameraFrame();
+  let lastMotion: Motion | undefined;
+  let lastTime = -1;
+  function notifyMotion(force = false) {
+    if (
+      !force &&
+      lastMotion === clock.mode &&
+      (!clock.cinematic ||
+        (isDetail(clock.seconds) === isDetail(lastTime) &&
+          Math.abs(clock.seconds - lastTime) < 1 / 30))
+    )
+      return;
+    lastMotion = clock.mode;
+    lastTime = clock.seconds;
+    options.onMotion?.(lastMotion, lastTime);
+  }
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
@@ -400,8 +456,13 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
   renderer.setPixelRatio(dpr);
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(30, 1, 0.3, 4000);
-  const hdr = studioLight();
+  // Overlap GPU setup with CPU work and give pending input a turn between
+  // initialization passes. The poster stays in place until the first render.
   const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  const hdr = studioLight();
+  let tent: ReturnType<typeof studioLight> | undefined;
+  await new Promise<void>((resolve) => setTimeout(resolve, 0));
   const env = pmrem.fromEquirectangular(hdr);
   scene.environment = env.texture;
   scene.environmentIntensity = 0.92;
@@ -414,6 +475,9 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
   const mount = new THREE.Group();
   mount.add(model.group);
   scene.add(mount, shadow.mesh, key, rim);
+  await renderer.compileAsync(scene, camera);
+  reduced = motionPreference.matches;
+  if (reduced) clock.command("exit");
   const controls = new OrbitControls(camera, card ? null : canvas);
   controls.enablePan = false;
   controls.enableDamping = !reduced;
@@ -546,8 +610,12 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
         // The tracer samples the equirectangular light directly. The PBR
         // pass keeps its prefiltered texture and contact shadow throughout.
         const traced = new THREE.Scene();
-        traced.environment = hdr;
+        // A manual orbit can begin mid-shot. Carry the fill and polarizer
+        // into that view when replacing raster shading with path tracing.
+        const filter = model.faces[0].polarizer.value;
+        traced.environment = filter > 0.5 ? (tent ??= studioLight(0.38)) : hdr;
         traced.environmentIntensity = scene.environmentIntensity;
+        traced.environmentRotation.copy(scene.environmentRotation);
         releaseTraceMaterials();
         const plates = mount.clone();
         // The WebGL tracer can return black pixels for the second dielectric
@@ -563,7 +631,8 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
             copy.clearcoat = 0;
             copy.clearcoatNormalMap = null;
             copy.clearcoatMap = null;
-            copy.specularIntensity = spec.mask === "Matte Black" ? 0.32 : 0.91;
+            copy.specularIntensity =
+              (spec.mask === "Matte Black" ? 0.32 : 0.91) * (1 - 0.96 * filter);
             traceMaterials.push(copy);
             return copy;
           });
@@ -584,7 +653,8 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
     if (
       !allowTrace ||
       dragging ||
-      tilt ||
+      reduced ||
+      clock.mode !== "still" ||
       settle ||
       disposed ||
       paused ||
@@ -598,9 +668,32 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
       void startTrace(ticket);
     }, 850);
   }
+  let homeZoom = 1;
+  function polarize(amount: number) {
+    for (const face of model.faces) face.polarizer.value = amount;
+  }
+  const corner = new THREE.Vector3();
+  // Project the real contour. Bounding-box corners would make a coaster
+  // breathe as it rolls. The close passes intentionally leave the frame.
+  function projectedExtent() {
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    let size = 0;
+    for (const [x, y] of spec.outline) {
+      corner
+        .set(x - spec.w / 2, spec.h / 2 - y, spec.thickness / 2)
+        .applyQuaternion(mount.quaternion)
+        .project(camera);
+      size = Math.max(size, Math.abs(corner.x), Math.abs(corner.y));
+    }
+    return size;
+  }
   function pose(view: "studio" | "front" | "back" = "studio") {
     const dim = Math.max(spec.w, spec.h);
     const studio = view === "studio";
+    scene.environmentRotation.set(0, 0, 0);
+    scene.environmentIntensity = 0.92;
+    polarize(0);
     mount.rotation.set(0, 0, studio ? studioPose.roll : 0);
     controls.target.set(0, 0, 0);
     // Clear angular damping before positioning the camera.
@@ -619,17 +712,85 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
     controls.update();
     controls.enableDamping = !reduced;
     camera.zoom = 1;
+    camera.zoom =
+      (card ? 0.86 : studio ? (mobile ? 0.86 : 0.87) : 0.9) / projectedExtent();
+    if (studio) homeZoom = camera.zoom;
     camera.updateProjectionMatrix();
-    camera.updateMatrixWorld();
-    const v = new THREE.Vector3();
-    let size = 0;
-    for (const [x, y] of spec.outline) {
-      v.set(x - spec.w / 2, spec.h / 2 - y, spec.thickness / 2)
-        .applyQuaternion(mount.quaternion)
-        .project(camera);
-      size = Math.max(size, Math.abs(v.x), Math.abs(v.y));
+    sceneDirty = true;
+  }
+  const radians = Math.PI / 180;
+  const lens = Math.tan((camera.fov * radians) / 2);
+  const homePitch = Math.atan2(-studioPose.y, Math.hypot(studioPose.x, 1));
+  const homeYaw = Math.atan2(studioPose.x, 1);
+
+  function animateCamera() {
+    const dim = Math.max(spec.w, spec.h);
+    let pitch: number, yaw: number, distance: number, fit: boolean;
+    if (clock.cinematic) {
+      const f = sampleFilm(clock.seconds, spec.w / spec.h, framePose);
+      pitch = f.pitch * radians;
+      yaw = 0;
+      fit = f.scale <= 1;
+      mount.rotation.z = f.roll * radians;
+      controls.target
+        .set((f.u - 0.5) * spec.w, (0.5 - f.v) * spec.h, 0)
+        .applyQuaternion(mount.quaternion);
+
+      // Match the wide framing on either axis. A wide editor looking at a
+      // tall board needs a closer detail pass than a portrait view does.
+      const ratio = (camera.aspect * spec.h) / spec.w;
+      const crop = fit
+        ? 1
+        : Math.min(1.45, Math.sqrt(Math.max(ratio, 1 / ratio)));
+      const span =
+        Math.max(spec.h, spec.w / camera.aspect) / (0.88 * f.scale * crop);
+      const tangent = Math.tan((f.fov * radians) / 2);
+      camera.zoom = lens / tangent;
+      distance = span / (2 * tangent);
+      // Aim the existing prefiltered strip light at the changing reflection
+      // angle. The foil catches it, rough ink stays diffuse, and the mask
+      // picks up only the broader clearcoat reflection.
+      scene.environmentRotation.set(
+        0.52 - pitch,
+        -0.255 + f.sweep * 0.7,
+        0,
+        "XYZ",
+      );
+      scene.environmentIntensity = 1.06;
+      polarize(1 - 0.24 * THREE.MathUtils.smoothstep(f.pitch, 29, 56));
+    } else {
+      const amount = sampleIntro(clock.seconds);
+      const arc =
+        Math.sin((2 * Math.PI * clock.seconds) / introSeconds) * amount;
+      const travel = card ? 0.52 : 1;
+      polarize(travel * (1 - (1 - amount) ** 2));
+      pitch = homePitch - travel * (0.425 * amount + 0.032 * arc);
+      yaw = homeYaw + travel * (0.24 * amount + 0.11 * arc);
+      mount.rotation.z =
+        studioPose.roll - travel * (0.34 * amount - 0.07 * arc);
+      controls.target.set(0, 0, 0);
+      camera.zoom = homeZoom;
+      distance = dim * studioPose.distance;
+      fit = true;
+      scene.environmentRotation.set(
+        travel * (0.415 * amount + 0.045 * arc),
+        travel * (-0.21 * amount - 0.28 * arc),
+        0,
+      );
     }
-    camera.zoom = (card ? 0.86 : studio ? (mobile ? 0.86 : 0.87) : 0.9) / size;
+    const axial = Math.cos(pitch);
+    camera.position
+      .set(Math.sin(yaw) * axial, -Math.sin(pitch), Math.cos(yaw) * axial)
+      .multiplyScalar(distance)
+      .add(controls.target);
+    controls.minDistance = Math.min(dim * 0.55, distance * 0.55);
+    controls.maxDistance = Math.max(dim * 8, distance * 2);
+    controls.update();
+    if (fit) {
+      const size = projectedExtent();
+      const limit = mobile && !card ? 0.88 : 0.94;
+      if (size > limit) camera.zoom *= limit / size;
+    }
     camera.updateProjectionMatrix();
     sceneDirty = true;
   }
@@ -663,9 +824,11 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
       frame = requestAnimationFrame(tick);
   }
   function governor(now: number) {
-    if (now - last > 160) {
+    if (!last || now - last > 160) {
       period = now;
       rendered = 0;
+      last = now;
+      return;
     }
     last = now;
     rendered++;
@@ -715,16 +878,24 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
         previous = undefined;
       }
     }
-    if (tilt) {
-      mount.rotation.y = Math.sin(now * 0.00085) * 0.175;
-      mount.rotation.x = Math.sin(now * 0.0013) * 0.06;
-      sceneDirty = true;
+    if (firstFrame) {
+      firstFrame = false;
+      if (clock.mode === "intro" || clock.mode === "card") {
+        wake();
+        return;
+      }
     }
-    const moving = controls.update();
+    const wasRunning = clock.running;
+    clock.advance(now);
+    if (clock.mode !== "still") animateCamera();
+    else if (wasRunning) pose();
+    notifyMotion();
+    const moving = clock.mode === "still" && controls.update();
     if (moving) cancelTrace();
-    governor(now);
+    if (clock.running || dragging || moving) governor(now);
+    else last = 0;
     render();
-    if (tilt || dragging || moving || previous) wake();
+    if (clock.running || dragging || moving || previous) wake();
     else {
       if (dpr !== maxDpr) wakeRestore();
       settleTrace();
@@ -737,10 +908,31 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
     render();
     stats();
   }
+  function stopMotion(reset: boolean) {
+    if (clock.mode === "still") return;
+    clock.command("exit");
+    if (reset) pose();
+    notifyMotion();
+  }
   function interact() {
     cancelTrace();
-    tilt = false;
-    options.onInteraction?.();
+    // Leave the current camera and its off-center target in place. The
+    // user's first drag must start on the exact frame they touched.
+    stopMotion(false);
+    wake();
+  }
+  function touch() {
+    if (clock.mode !== "still") interact();
+  }
+  function preferenceChanged() {
+    reduced = motionPreference.matches;
+    controls.enableDamping = !reduced;
+    if (reduced) {
+      cancelTrace();
+      if (clock.cinematic) clock.command("pause");
+      else stopMotion(false);
+      notifyMotion();
+    }
     wake();
   }
   controls.addEventListener("start", () => {
@@ -761,6 +953,7 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
           visibility();
         });
   function visibility() {
+    clock.suspend();
     if (paused || !visible || document.hidden) {
       cancelTrace();
       cancelAnimationFrame(frame);
@@ -771,6 +964,9 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
   // should leave the interactive surface and the current camera intact.
   ptCanvas?.addEventListener("webglcontextlost", failTrace);
   document.addEventListener("visibilitychange", visibility);
+  motionPreference.addEventListener("change", preferenceChanged);
+  canvas.addEventListener("pointerdown", touch, true);
+  canvas.addEventListener("wheel", touch, { capture: true, passive: true });
   ro.observe(canvas);
   io?.observe(canvas);
   resize();
@@ -783,11 +979,13 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
     },
     interrupt() {
       cancelTrace();
+      stopMotion(true);
       wake();
     },
     updateSpec(next) {
       if (next === spec) return;
       cancelTrace();
+      stopMotion(true);
       previous?.dispose();
       previous = undefined;
       const reset =
@@ -817,9 +1015,15 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
       sceneDirty = true;
       wake();
     },
-    setAutoTilt(enabled) {
+    cinematic(command) {
+      if (card) return;
       cancelTrace();
-      tilt = enabled;
+      if (command === "exit") stopMotion(true);
+      else {
+        if (!clock.cinematic) pose();
+        clock.command(command);
+        notifyMotion(true);
+      }
       wake();
     },
     resetView(view) {
@@ -829,13 +1033,16 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
     },
     zoom(factor) {
       interact();
-      camera.position.setLength(
-        THREE.MathUtils.clamp(
-          camera.position.length() / factor,
-          controls.minDistance,
-          controls.maxDistance,
-        ),
-      );
+      camera.position.sub(controls.target);
+      camera.position
+        .setLength(
+          THREE.MathUtils.clamp(
+            camera.position.length() / factor,
+            controls.minDistance,
+            controls.maxDistance,
+          ),
+        )
+        .add(controls.target);
       controls.update();
       wake();
     },
@@ -855,6 +1062,13 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
       const oldCamera = camera.clone(),
         rotation = mount.rotation.clone();
       const oldDamping = controls.enableDamping;
+      const target = controls.target.clone();
+      const environment = scene.environmentRotation.clone();
+      const oldIntensity = scene.environmentIntensity;
+      const oldPolarizer = model.faces[0].polarizer.value;
+      const oldHome = homeZoom;
+      const minDistance = controls.minDistance,
+        maxDistance = controls.maxDistance;
       try {
         renderer.setPixelRatio(1);
         renderer.setSize(width, height, false);
@@ -898,6 +1112,13 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
       } finally {
         camera.copy(oldCamera);
         mount.rotation.copy(rotation);
+        controls.target.copy(target);
+        controls.minDistance = minDistance;
+        controls.maxDistance = maxDistance;
+        scene.environmentRotation.copy(environment);
+        scene.environmentIntensity = oldIntensity;
+        polarize(oldPolarizer);
+        homeZoom = oldHome;
         controls.enableDamping = oldDamping;
         renderer.setPixelRatio(dpr);
         renderer.setSize(w, h, false);
@@ -911,6 +1132,9 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
       cancelTrace();
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", visibility);
+      motionPreference.removeEventListener("change", preferenceChanged);
+      canvas.removeEventListener("pointerdown", touch, true);
+      canvas.removeEventListener("wheel", touch, true);
       ptCanvas?.removeEventListener("webglcontextlost", failTrace);
       ro.disconnect();
       io?.disconnect();
@@ -921,6 +1145,7 @@ export function createPcbViewer(options: Options): PcbViewerHandle {
       model.dispose();
       shadow.dispose();
       hdr.dispose();
+      tent?.dispose();
       env.dispose();
       pmrem.dispose();
       renderer.dispose();

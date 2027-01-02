@@ -8,7 +8,10 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import PcbBoard3D, { type PcbBoard3DHandle } from "@/components/PcbBoard3D";
+import PcbBoard3D, {
+  autoPreviewDelay,
+  type PcbBoard3DHandle,
+} from "@/components/PcbBoard3D";
 import PcbShareSheet from "@/components/PcbShareSheet";
 import { PcbIcon as Icon, type IconName } from "@/components/PcbIcon";
 import { ActionButton, ChoiceStrip } from "@/components/ShellKit";
@@ -30,6 +33,7 @@ import {
 } from "@/lib/pcb-art-studio/render";
 import { previewQueue, type PreviewFrame } from "@/lib/pcb-art-studio/preview";
 import { boardToSpec, studioProjection } from "@/lib/pcb-art-studio/surface";
+import { filmSeconds, type Motion } from "@/lib/pcb-art-studio/motion";
 import {
   edit,
   historyFor,
@@ -223,7 +227,13 @@ export default function Studio({
     [rear, showRear] = useState(false);
   const [loading, start] = useState(true),
     [ready, ready3D] = useState(false),
-    [tilt, setTilt] = useState(false);
+    [motion, setMotion] = useState<Motion>("still");
+  const playing = motion === "playing";
+  const cinema = playing || motion === "paused";
+  const slider = useRef<HTMLInputElement>(null);
+  const readout = useRef<HTMLTimeElement>(null);
+  const cinemaButton = useRef<HTMLButtonElement>(null);
+  const latestMotion = useRef<Motion>("still");
   const [message, say] = useState(""),
     [saveStatus, setSaveStatus] = useState<"pending" | "saved" | "failed">(
       "pending",
@@ -329,7 +339,10 @@ export default function Studio({
     viewer.current?.interrupt();
     let cancel: (() => void) | undefined;
     const id = requestAnimationFrame(() => {
-      cancel = queue.request(draft, interactive.current, setPreview, () =>
+      const prepare =
+        interactive.current ||
+        (autoPreviewDelay(preset, true) !== undefined && !unavailable);
+      cancel = queue.request(draft, prepare, setPreview, () =>
         say("Could not prepare this preview. Check your connection and retry."),
       );
     });
@@ -337,7 +350,7 @@ export default function Studio({
       cancel?.();
       cancelAnimationFrame(id);
     };
-  }, [draft, loading, retry, queue]);
+  }, [draft, loading, retry, queue, preset, unavailable]);
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (
@@ -426,6 +439,44 @@ export default function Studio({
     },
     [b, stale, ready],
   );
+  // Keep playback off the React editing path. Only a change of transport
+  // state needs a render. The native range is also a keyboard scrubber.
+  function playback(mode: Motion, seconds: number) {
+    if (mode === "intro" || mode === "card") return;
+    if (mode !== latestMotion.current) {
+      latestMotion.current = mode;
+      setMotion(mode);
+    }
+    const range = slider.current;
+    if (range && readout.current) {
+      const stamp = "0:" + String(Math.floor(seconds)).padStart(2, "0");
+      range.value = String(seconds);
+      range.style.setProperty("--played", (seconds / filmSeconds) * 100 + "%");
+      if (readout.current.textContent !== stamp)
+        readout.current.textContent = stamp;
+      range.setAttribute(
+        "aria-valuetext",
+        seconds.toFixed(1) + " seconds of " + filmSeconds,
+      );
+    }
+  }
+  function exitCinema() {
+    viewer.current?.cinematic("exit");
+    requestAnimationFrame(() =>
+      cinemaButton.current?.focus({ preventScroll: true }),
+    );
+  }
+  useEffect(() => {
+    if (!cinema || share) return;
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        exitCinema();
+      }
+    }
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [cinema, share]);
   const showShare = () => {
     activate(true);
     setShare(true);
@@ -460,7 +511,11 @@ export default function Studio({
         </div>
       )}
       <div className="pcbGrid">
-        <div className="pcbStage" aria-label="Board preview">
+        <div
+          className="pcbStage"
+          data-cinema={cinema && !unavailable}
+          aria-label="Board preview"
+        >
           <div className="pcbRow pcbActions">
             <div className="pcbPill">
               <button
@@ -481,8 +536,7 @@ export default function Studio({
                 onClick={() => {
                   if (!flat) showRear(back);
                   setFlat(true);
-                  if (tilt) viewer.current?.setAutoTilt(false);
-                  setTilt(false);
+                  viewer.current?.interrupt();
                 }}
               >
                 <Icon name="layers" size={17} />
@@ -527,10 +581,11 @@ export default function Studio({
                 spec={spec}
                 mode="interactive"
                 active={active}
-                paused={flat}
+                intro
+                paused={flat || share}
                 onReady={ready3D}
                 onFailure={setUnavailable}
-                onInteraction={() => setTilt(false)}
+                onMotion={playback}
                 posterSrc={
                   preset ? "/pcb-art/cards/" + slugs[t] + ".webp" : undefined
                 }
@@ -582,6 +637,52 @@ export default function Studio({
                   Retry
                 </button>
               </div>
+            ) : cinema ? (
+              <div
+                className="pcbPill pcbCamera pcbTransport"
+                role="group"
+                aria-label="Cinematic preview"
+              >
+                <button
+                  type="button"
+                  className="pcbTool"
+                  autoFocus
+                  title={playing ? "Pause" : "Play"}
+                  aria-label={
+                    playing
+                      ? "Pause cinematic preview"
+                      : "Play cinematic preview"
+                  }
+                  onClick={() =>
+                    viewer.current?.cinematic(playing ? "pause" : "play")
+                  }
+                >
+                  <Icon name={playing ? "pause" : "tilt"} />
+                </button>
+                <input
+                  ref={slider}
+                  aria-label="Cinematic timeline"
+                  type="range"
+                  min={0}
+                  max={filmSeconds}
+                  step={0.01}
+                  defaultValue={0}
+                  onPointerDown={() => viewer.current?.cinematic("pause")}
+                  onChange={(e) =>
+                    viewer.current?.cinematic(e.currentTarget.valueAsNumber)
+                  }
+                />
+                <div className="pcbTime" aria-hidden="true">
+                  <time ref={readout}>0:00</time> / 0:{filmSeconds}
+                </div>
+                <button
+                  type="button"
+                  onClick={exitCinema}
+                  title="Exit cinematic preview (Esc)"
+                >
+                  Done
+                </button>
+              </div>
             ) : (
               <div
                 className="pcbPill pcbCamera"
@@ -612,18 +713,27 @@ export default function Studio({
                     })
                   }
                 />
-                <Tool
-                  icon={tilt ? "pause" : "tilt"}
-                  label={tilt ? "Pause tilt" : "Auto tilt"}
+                <button
+                  type="button"
+                  className="pcbCinema"
+                  ref={cinemaButton}
+                  title="Preview the board in four shots over 12 seconds"
+                  aria-label="Cinematic preview"
                   disabled={stale}
-                  pressed={tilt}
-                  run={() =>
+                  onClick={() =>
                     stageTool((v) => {
-                      v.setAutoTilt(!tilt);
-                      setTilt(!tilt);
+                      flip(false);
+                      v.cinematic(
+                        matchMedia("(prefers-reduced-motion: reduce)").matches
+                          ? 0
+                          : "play",
+                      );
                     })
                   }
-                />
+                >
+                  <Icon name="tilt" size={16} />
+                  Cinematic
+                </button>
                 <Tool
                   icon="reset"
                   label="Reset view"

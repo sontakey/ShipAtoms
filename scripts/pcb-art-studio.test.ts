@@ -16,6 +16,15 @@ import {
   METAL,
   INK,
 } from "../lib/pcb-art-studio/design";
+import {
+  MotionClock,
+  sampleFilm,
+  sampleIntro,
+  cuts,
+  isDetail,
+  filmSeconds,
+  introSeconds,
+} from "../lib/pcb-art-studio/motion";
 import { filmCell } from "../lib/pcb-art-studio/render";
 import { archive } from "../lib/pcb-art-studio/gerber";
 import { createHash } from "node:crypto";
@@ -1177,4 +1186,106 @@ test("rear ink checks each mirrored letter and rejects an opening behind it", ()
     b.backInk!.fill(0, n * b.W + column - 4, n * b.W + column + 5);
   const gone = inspectArchive(archive(b), b);
   assert.equal(gone.list().find((c) => c.id === "lettering")?.status, "failed");
+});
+
+test("Cinematic cuts, direction and seam match the 24 fps reference timing", () => {
+  assert.deepEqual(
+    cuts.map((t) => t * 24),
+    [0, 72, 138, 204, 288],
+  );
+  const shot = (frame: number) => sampleFilm(frame / 24, 1);
+  assert.ok(shot(71).pitch < 24 && shot(71).pitch > 23.9);
+  assert.equal(shot(72).pitch, 49);
+  assert.equal(shot(72).roll, 21);
+  assert.ok(shot(137).pitch < 34 && shot(137).roll > 0);
+  assert.equal(shot(138).roll, -19);
+  assert.equal(shot(138).scale, 3.23);
+  assert.ok(shot(203).scale > 3);
+  assert.equal(shot(204).pitch, 46);
+  assert.equal(shot(204).roll, -25);
+  assert.equal(shot(18).pitch / 24, 0.15625);
+  const closeProgress = (49 - sampleFilm(3 + 2.75 / 4, 1).pitch) / 16;
+  assert.ok(Math.abs(closeProgress - 0.22) < 0.005);
+  assert.ok(shot(287).pitch < 0.02);
+  assert.ok(shot(1).pitch < 0.02);
+  const square = sampleFilm(5.75, 1);
+  const portrait = sampleFilm(5.75, 0.63);
+  assert.ok(sampleFilm(8.49, 1).u > square.u);
+  assert.ok(sampleFilm(8.49, 0.63).u < portrait.u);
+  assert.ok(portrait.pitch > square.pitch && portrait.scale < square.scale);
+});
+
+test("Every board starts and ends on the same camera and lighting", () => {
+  for (const preset of presets) {
+    const { w, h } = geometry(preset);
+    const ratio = w / h;
+    const pose = sampleFilm(0, ratio);
+    const end = sampleFilm(filmSeconds, ratio);
+    for (const key of Object.keys(pose) as (keyof typeof pose)[])
+      assert.ok(Math.abs(pose[key] - end[key]) < 1e-10, key);
+    for (let tick = 0; tick < 720; tick++) {
+      const t = tick / 60;
+      assert.equal(sampleFilm(t, ratio, pose), pose);
+      assert.ok(Object.values(pose).every(Number.isFinite));
+      assert.ok(pose.u > 0 && pose.u < 1 && pose.v > 0 && pose.v < 1);
+      assert.equal(pose.scale > 1, isDetail(t));
+      assert.ok(pose.fov >= 20 && pose.fov <= 23.1);
+    }
+  }
+});
+
+test("The clock keeps cuts on time and skips hidden, held and scrubbed intervals", () => {
+  for (const rate of [24, 30, 60, 120]) {
+    const clock = new MotionClock("playing");
+    for (let i = 0; i <= rate * 36; i++) {
+      clock.advance(500 + (1000 * i) / rate);
+      assert.ok(Math.abs(clock.seconds - (i % (rate * 12)) / rate) < 1e-10);
+    }
+    clock.advance(38000);
+    assert.equal(clock.seconds, 1.5);
+    clock.suspend();
+    clock.advance(120000);
+    assert.equal(clock.seconds, 1.5);
+    clock.advance(121500);
+    assert.equal(clock.seconds, 3);
+    clock.command("pause");
+    assert.ok(!clock.running && clock.cinematic);
+    clock.advance(190000);
+    assert.equal(clock.seconds, 3);
+    clock.command(5.75);
+    clock.command(NaN);
+    clock.command("play");
+    clock.advance(250000);
+    clock.advance(252750);
+    assert.equal(clock.seconds, 8.5);
+    clock.command(-1);
+    assert.equal(clock.seconds, 0);
+    clock.command(20);
+    assert.equal(clock.seconds, 12);
+    clock.command("play");
+    assert.equal(clock.seconds, 0);
+    clock.command("exit");
+    assert.ok(!clock.running && !clock.cinematic);
+  }
+});
+
+test("Intro returns once to the poster, and interruption never restarts it", () => {
+  assert.equal(sampleIntro(0), 0);
+  assert.equal(sampleIntro(introSeconds / 2), 1);
+  assert.equal(sampleIntro(introSeconds), 0);
+  for (const kind of ["intro", "card"] as const) {
+    const clock = new MotionClock(kind);
+    clock.advance(500);
+    clock.advance(500 + introSeconds * 1000);
+    assert.equal(clock.mode, "still");
+    assert.equal(clock.seconds, 0);
+    const interrupted = new MotionClock(kind);
+    interrupted.advance(10);
+    interrupted.advance(410);
+    interrupted.command("exit");
+    interrupted.suspend();
+    interrupted.advance(32000);
+    assert.equal(interrupted.mode, "still");
+    assert.equal(interrupted.seconds, 0);
+  }
 });

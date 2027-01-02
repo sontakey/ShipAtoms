@@ -364,6 +364,78 @@ main .pcbApp .pcbActions .btn.primary {
     0 10px 28px #1037200b,
     inset 0 0 0 1px #5579622e;
 }
+.pcbPill .pcbCinema {
+  margin-inline: 3px;
+  gap: 5px;
+  padding-inline: 12px;
+  background: #e1f2e8;
+  color: #0c553f;
+  letter-spacing: -0.01em;
+}
+.pcbCinema svg {
+  fill: currentColor;
+}
+.pcbStage[data-cinema="true"]::before {
+  opacity: 0;
+}
+.pcbStage[data-cinema="true"] {
+  background:
+    radial-gradient(ellipse at 22% 5%, #fffdf2a3, transparent 72%),
+    linear-gradient(155deg, #e6eee4, #cfdfd8);
+}
+/* Frame the two close-ups without resizing the camera on a cut or drag. */
+.pcbLive .pcb3dRoot[data-detail] {
+  clip-path: inset(14px 22px round 15px);
+}
+.pcbTransport {
+  width: min(400px, 100%);
+  min-width: 0;
+  padding-inline: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.pcbTransport input[type="range"] {
+  flex: 1;
+  min-width: 44px;
+  height: 44px;
+  appearance: none;
+  margin: 0 12px 0 4px;
+  background: linear-gradient(
+      to right,
+      #176345 var(--played, 0%),
+      #ceded4 var(--played, 0%)
+    )
+    center / 100% 4px no-repeat;
+  cursor: pointer;
+  touch-action: none;
+}
+.pcbTransport input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  background: #115d45;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+}
+.pcbTransport input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #115d45;
+}
+.pcbTime {
+  font: 500 11px var(--mono);
+  white-space: nowrap;
+  color: #456558;
+}
+.pcbTime time {
+  color: var(--pcb-ink);
+}
+.pcbTransport button:last-child {
+  background: var(--pcb-ink);
+  color: white;
+  margin-left: 12px;
+}
 .pcbCamera > span {
   height: 20px;
   width: 1px;
@@ -1121,8 +1193,17 @@ main .pcbApp .pcbRevision .btn {
     background: var(--pcb-faint);
   }
   .pcbStage
-    :is(.pcbTool, .pcbPill button):not(:disabled, [aria-pressed="true"]):hover {
+    :where(.pcbTool, .pcbPill button):not(
+      :disabled,
+      [aria-pressed="true"]
+    ):hover {
     background: #163b3012;
+  }
+  .pcbPill .pcbCinema:enabled:hover {
+    background: #cce9d9;
+  }
+  .pcbTransport button:last-child:hover {
+    background: #0c553f;
   }
   main .pcbApp .btn:not(:disabled):hover {
     border-color: var(--green);
@@ -1195,7 +1276,7 @@ main .pcbApp .pcbRevision .btn {
 }
 @media (max-width: 850px) {
   .pcbStudio {
-    --pcb-h: clamp(252px, 46svh, 530px);
+    --pcb-h: clamp(268px, 46svh, 530px);
     width: 100%;
   }
   main .pcbStudio .trail,
@@ -1235,9 +1316,8 @@ main .pcbApp .pcbRevision .btn {
   }
   .pcbViewport {
     width: 100%;
-    height: calc(100% + 32px);
-    margin-block: -16px;
-    top: -8px;
+    height: calc(100% + 12px);
+    margin-block: -6px;
   }
   .pcbBottom,
   .pcbActions {
@@ -1248,6 +1328,9 @@ main .pcbApp .pcbRevision .btn {
   }
   .pcbBottom {
     position: relative;
+  }
+  .pcbLive .pcb3dRoot[data-detail] {
+    clip-path: inset(13px 9px round 12px);
   }
   .pcbViewport:has(.pcbFlat) {
     height: 100%;
@@ -1401,6 +1484,15 @@ main .pcbApp .pcbRevision .btn {
   }
 }
 @media (max-width: 349px) {
+  .pcbCamera .pcbCinema {
+    padding-inline: 6px;
+    margin-inline: 0;
+    gap: 3px;
+  }
+  .pcbTransport button:last-child {
+    padding-inline: 10px;
+    margin-left: 7px;
+  }
   .pcbActions .pcbPill button {
     padding: 0 9px;
     min-width: 44px;
