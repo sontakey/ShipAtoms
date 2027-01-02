@@ -66,27 +66,27 @@
     }
   },
   "jonathanmuller--nomodem": {
-    "tagline": "NoModem is an experimental ESP32-S3 cellular research project. Its published tests separate detecting a nearby cell from sustaining a data session on a laboratory network.",
+    "tagline": "NoModem is an experimental ESP32-S3 cellular research project. Its tests separate finding a nearby cell from holding a data session on a lab network.",
     "overview": [
-      "The striking claim is that an ordinary S3 development board can participate in cellular experiments without a separate modem module. The most useful way to evaluate that claim is to read the project's results by role. A board looking for service plays the phone role. A board providing a test network plays the cell role. Success on one side tells you relatively little about the other.",
-      "The authors distinguish exchanges with independent equipment from demonstrations involving two of their own implementations. In one 20 MHz laboratory 4G test the phone example completed its sequence ten times out of ten. The same report describes dropped links over longer periods. Both observations matter for a sensor expected to stay online unattended for weeks."
+      "The claim: a plain S3 dev board can run cellular experiments with no modem module. Read results by role. The phone role seeks service and the cell role runs a test network. Success in one says little about the other.",
+      "Tests with independent equipment are kept apart from demos between the project’s own endpoints. In one 20 MHz lab 4G test, the phone example finished ten times out of ten, but links dropped over longer runs. That matters for a sensor left online for weeks."
     ],
     "features": [
       {
         "title": "Passive survey example",
-        "detail": "The scanner is a way to explore cell visibility with a development board and USB cable before considering any active radio experiments."
+        "detail": "The scanner lists visible cells using a dev board and USB cable, with no active radio work."
       },
       {
         "title": "Separate interoperability results",
-        "detail": "The project tracks progress by generation, channel width and endpoint role. Partial results include cases where only the project's own endpoints have worked together."
+        "detail": "Progress is tracked by generation, channel width and role. Some results cover only the project’s own endpoints."
       },
       {
         "title": "Application interface",
-        "detail": "An ESP-IDF network interface gives application authors a familiar place to observe connection state and test ordinary IP traffic."
+        "detail": "An ESP-IDF network interface lets you watch connection state and test ordinary IP traffic."
       }
     ],
     "howItWorks": [
-      "The proposed application model creates an LTE network interface, supplies a subscriber profile where required and starts the connection manager. This separates the application's need for an IP connection from the steps involved in joining a cell. A detected broadcast, successful registration and a reply to an IP packet are three different milestones. The example results illustrate why a demo should record each separately."
+      "Your app creates an LTE network interface, adds a subscriber profile if needed and starts the connection manager. Log each milestone apart: seeing a broadcast, registering, getting an IP reply."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -97,34 +97,34 @@
         "ESP-IDF environment matching the selected example",
         "Authorized isolated laboratory facilities for active cellular tests"
       ],
-      "notes": "The additional parts on the authors' custom board assisted debugging. The project identifies an ordinary S3 kit as the starting point for the scanner."
+      "notes": "The authors’ custom board adds debug parts. A plain S3 kit is enough for the scanner."
     },
     "setupAndUsage": [
-      "Read the status table for the generation and role you intend to evaluate.",
-      "Select the receive-only scanner example from the applications directory and check its build instructions.",
-      "Connect an ESP32-S3 with a data cable and build and flash the scanner for that target.",
-      "Open the serial output and record which cells appear during repeated observations at a fixed location.",
-      "Compare the observations with the project’s reported test conditions, keeping reception results separate from service availability."
+      "Read the status table for your generation and role.",
+      "Pick the receive-only scanner in the applications directory and read its build steps.",
+      "Connect an ESP32-S3 with a data cable, then build and flash the scanner.",
+      "Note which cells appear in the serial output over repeated runs at one spot.",
+      "Compare with the project’s test conditions. Keep reception separate from service."
     ],
     "useCases": [
-      "Teach the difference between finding a cell and obtaining IP service.",
-      "Compare repeated passive observations from two indoor locations.",
-      "Assess the evidence for using an experimental radio stack in a research prototype."
+      "Teach finding a cell versus getting IP service.",
+      "Compare passive observations from two indoor spots.",
+      "Judge the evidence for an experimental radio stack in a prototype."
     ],
-    "alternatives": "A SIM800 breakout provides a dedicated 2G modem where those networks remain available. A supported LTE-M module is a more conventional starting point for deployed telemetry. NoModem is particularly interesting when the cellular implementation itself is the subject of study.",
+    "alternatives": "A SIM800 breakout is a 2G modem where those networks still run. A supported LTE-M module suits deployed telemetry. NoModem fits when the cellular stack is your subject.",
     "limitations": [
       "The reported 5G phone tests include rejection by an independent laboratory network.",
-      "The 4G cell demonstration describes one Android handset at a time and throughput measured in kilobytes per second.",
+      "The 4G cell demo serves one Android handset at a time, at kilobytes per second.",
       "Active transmissions require appropriate authorization and containment."
     ],
     "faqs": [
       {
         "q": "Does the absence of a SIM socket mean free mobile data?",
-        "a": "No. The interface describes a subscriber profile supplied as data. Network access still depends on authorization and compatible service."
+        "a": "No. The subscriber profile is supplied as data. Access still needs authorization and compatible service."
       },
       {
         "q": "Can I infer download speed from a 20 MHz test?",
-        "a": "No. That number describes the radio channel. Look for measured application throughput, packet loss and session duration for the particular endpoint you plan to evaluate."
+        "a": "No. That’s channel width. Look for measured throughput, packet loss and session length for your endpoint."
       }
     ],
     "links": {
@@ -1010,27 +1010,27 @@
     }
   },
   "meatpihq--wican-fw": {
-    "tagline": "WiCAN firmware connects MeatPi vehicle adapters to diagnostic apps, CAN analysis tools and Home Assistant. A WiCAN PRO can publish selected vehicle readings without keeping a phone in the car.",
+    "tagline": "WiCAN firmware links MeatPi vehicle adapters to diagnostic apps, CAN tools and Home Assistant. WiCAN PRO can publish readings with no phone in the car.",
     "overview": [
-      "The adapter model determines the best starting point. WiCAN OBD plugs into a vehicle's diagnostic socket and speaks the familiar ELM327 interface used by apps such as Car Scanner and RealDash. WiCAN USB exposes screw terminals and USB serial for a bench or custom CAN installation. PRO adds more autonomous reporting, secure network options and onboard logging.",
-      "For a garage dashboard the central question is which measurements the particular car exposes. A vehicle profile maps diagnostic parameter identifiers, usually called PIDs, to useful values. Start with a supported profile and compare one familiar value with a trusted display. Once that agrees, MQTT discovery can make the reading available to Home Assistant alongside other sensors."
+      "WiCAN OBD plugs into the diagnostic socket and speaks ELM327 for apps like Car Scanner and RealDash. WiCAN USB has screw terminals and USB serial for bench or custom CAN use. PRO adds autonomous reporting, secure networking and onboard logging.",
+      "A vehicle profile maps parameter IDs (PIDs) to readings, and cars differ in what they expose. Check one familiar value against a trusted display. Once it matches, MQTT discovery adds it to Home Assistant."
     ],
     "features": [
       {
         "title": "Independent reporting",
-        "detail": "PRO can forward selected readings to MQTT, HTTP, HTTPS or A Better Routeplanner. A browser on a phone or laptop handles configuration."
+        "detail": "PRO sends readings to MQTT, HTTP, HTTPS or A Better Routeplanner. You configure it in a browser."
       },
       {
         "title": "Parked-car power management",
-        "detail": "PRO documents sleep current below 1 mA, a configurable voltage threshold, wake on motion or voltage and a low-battery alert. Actual time asleep matters as much as the quoted current."
+        "detail": "PRO documents sleep current below 1 mA, a configurable voltage threshold, wake on motion or voltage and a low-battery alert. Time actually asleep matters as much as the quoted current."
       },
       {
         "title": "Diagnostic compatibility",
-        "detail": "The project covers CAN over TCP, serial CAN and a Windows J2534 PassThru driver alongside ELM327. Check the model table for the required transport."
+        "detail": "Also CAN over TCP, serial CAN and a Windows J2534 PassThru driver. See the model table."
       }
     ],
     "howItWorks": [
-      "In app-driven operation the diagnostic client requests a value and the adapter bridges that exchange to the vehicle. In autonomous operation a configured profile defines the readings and the adapter publishes results itself. That difference explains why a working phone app does not automatically populate a home dashboard. The latter also requires a profile, network route and configured destination."
+      "With an app, the app requests values and the adapter bridges them to the car. In autonomous mode, a profile picks the readings and the adapter publishes them. A dashboard needs that profile plus a network route and a destination."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1039,23 +1039,23 @@
       ],
       "prerequisites": [
         "Supported vehicle or correctly powered CAN bench",
-        "Browser for setup and an MQTT broker for Home Assistant discovery"
+        "Browser for setup; MQTT broker for Home Assistant discovery"
       ],
-      "notes": "Check secure transport requirements before selecting hardware. The comparison distinguishes PRO support for HTTPS and MQTTS from simpler HTTP and MQTT options."
+      "notes": "Only PRO supports HTTPS and MQTTS; the others use HTTP and MQTT."
     },
     "setupAndUsage": [
-      "Identify the adapter and consult its manual and the vehicle support list.",
+      "Read your adapter's manual and the vehicle support list.",
       "With the vehicle safely parked, connect the adapter and open its configuration page.",
-      "Choose the applicable vehicle profile and verify a familiar read-only measurement.",
-      "Enter the broker details and enable the intended reporting and discovery settings.",
-      "Confirm the resulting entity updates and check sleep behavior after the vehicle shuts down."
+      "Pick the vehicle profile and verify a familiar read-only measurement.",
+      "Enter broker details and enable reporting and discovery.",
+      "Confirm the entity updates, then check sleep behavior after the vehicle shuts down."
     ],
     "useCases": [
       "Show a supported EV's charge level on a garage dashboard.",
-      "Record a trip with PRO's SD logging.",
+      "Log a trip to PRO's SD card.",
       "Connect a powered CAN test fixture to SavvyCAN over USB."
     ],
-    "alternatives": "A basic ELM327 dongle works well for occasional app-based readings. WiCAN PRO is useful when scheduled reporting, logging or encrypted delivery should continue independently. A dedicated SocketCAN interface remains a straightforward choice for a Linux-only bench.",
+    "alternatives": "A basic ELM327 dongle suits occasional app readings. PRO fits unattended reporting, logging or encrypted delivery. For a Linux-only bench, use SocketCAN.",
     "limitations": [
       "Manufacturer-specific readings vary by vehicle and model year.",
       "Persistent wake events can reduce parked battery life.",
@@ -1064,11 +1064,11 @@
     "faqs": [
       {
         "q": "Can Home Assistant receive data while my phone is away?",
-        "a": "Yes, with a configured autonomous reporting path such as WiCAN PRO and a reachable broker. The adapter still needs access to the vehicle data and network."
+        "a": "Yes, with autonomous reporting such as WiCAN PRO and a reachable broker. The adapter still needs vehicle data and network access."
       },
       {
         "q": "Should I install the newest image from another WiCAN model?",
-        "a": "No. Select the release for the exact adapter. The project provides web updates and model-specific USB recovery instructions."
+        "a": "No. Use the release for your exact adapter. Web updates and model-specific USB recovery are documented."
       }
     ],
     "links": {
@@ -2162,66 +2162,66 @@
     }
   },
   "xinyuan-lilygo--t-embed": {
-    "tagline": "LILYGO T-Embed combines an ESP32-S3, color TFT, rotary control and audio hardware in a compact handheld. The manufacturer supplies peripheral tests, factory firmware and editable enclosure models.",
+    "tagline": "LILYGO T-Embed is a small ESP32-S3 handheld with a color TFT, rotary dial and audio, plus peripheral tests, factory firmware and editable case models.",
     "overview": [
-      "The quickest way to learn which parts of a new T-Embed are working is to exercise them separately. The examples include a rainbow display test, LED control, microphone input and sound output. An unchanged factory image provides another reference when a custom sketch leaves the screen dark. This is especially useful when the USB connection works well enough to upload code.",
-      "The physical design is unusually well represented. The shell directory contains thin, standard and large variants, a bottom part and a printable front panel. STEP solids let a designer adjust an opening or inspect internal clearance, while STL meshes are useful for an initial fit check. DWG drawings and a PDF provide additional references for a panel or mounting plate."
+      "Test each part alone with the display, LED, microphone and sound examples. If a sketch uploads but the screen stays dark, flash the factory image to compare.",
+      "The shell folder has thin, standard and large cases, a bottom part and a front panel. Edit the STEP solids, print the STL meshes for a fit check, and use the DWG drawings and PDF for panels."
     ],
     "features": [
       {
         "title": "Peripheral examples",
-        "detail": "The tft and TFT_Rainbow sketches isolate screen operation. Separate mic and sound examples distinguish capture from playback when building an audio interface."
+        "detail": "The tft and TFT_Rainbow sketches test the screen. Separate mic and sound examples check capture and playback."
       },
       {
         "title": "Expansion choices",
-        "detail": "Examples cover an SI473x shield as well as the CC1101 accessory. The latter occupies hardware resources required by the onboard microphone."
+        "detail": "Examples cover an SI473x shield and the CC1101, which uses hardware the microphone needs."
       },
       {
         "title": "Factory recovery test",
-        "detail": "Prebuilt test files in the firmware directory offer a known display baseline before investigating changes to pin declarations or libraries."
+        "detail": "Prebuilt test files in the firmware folder give a known-good display before you change pins or libraries."
       }
     ],
     "howItWorks": [
-      "An ESP32-S3 application coordinates the local controls, TFT, LEDs and whichever audio or storage functions it needs. Wi-Fi and BLE give the unit ways to communicate without a tether. The example directories are useful as working peripheral configurations. Start with one sketch that owns the display, then incorporate the input handling from a second example while checking for shared hardware resources."
+      "One ESP32-S3 app runs the controls, TFT, LEDs, audio and storage, with Wi-Fi and BLE. Start from the display example, then add input code from another and watch for shared hardware."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "LILYGO T-Embed ESP32-S3 with TFT and TF card support",
-        "Documented CC1101 and SI473x shield configurations",
-        "STEP-capable CAD software for modifying the shell"
+        "Documented CC1101 and SI473x shield setups",
+        "STEP-capable CAD software to edit the shell"
       ],
       "prerequisites": [
-        "Arduino IDE with Espressif board support or VS Code with PlatformIO",
-        "USB data cable and the library versions supplied for the examples"
+        "Arduino IDE with Espressif board support, or VS Code with PlatformIO",
+        "USB data cable and the library versions supplied with the examples"
       ],
-      "notes": "Installing the CC1101 shield disables the microphone by hardware design. No software selection can make those two functions operate together on that arrangement."
+      "notes": "The CC1101 shield disables the microphone in hardware. No software setting fixes that."
     },
     "setupAndUsage": [
-      "Identify the board and shield combination and check the available flash and partition settings.",
-      "Open the manufacturer project in PlatformIO or install ESP32 support in Arduino IDE.",
-      "Load the factory test or TFT_Rainbow and check the full visible area of the screen.",
-      "Run the individual LED, sound or microphone example needed for the intended build.",
-      "Choose a shell model and dry-fit the controls, connector and any shield before printing the final enclosure."
+      "Check your board and shield's flash and partition settings.",
+      "Open the project in PlatformIO, or add ESP32 support to Arduino IDE.",
+      "Flash the factory test or TFT_Rainbow and check the whole screen.",
+      "Run the LED, sound or microphone example you need.",
+      "Dry-fit the controls, connector and any shield in a shell model before printing."
     ],
     "useCases": [
-      "Make a rotary-menu controller for a workshop device.",
-      "Prototype a small audio recorder on an unshielded unit.",
-      "Design a larger case around the SI473x receiver accessory."
+      "Build a rotary-menu controller for a workshop tool.",
+      "Prototype a small audio recorder without a shield.",
+      "Design a larger case for the SI473x receiver."
     ],
-    "alternatives": "An M5Stack Cardputer provides a keyboard for text-heavy interaction. T-Embed is better suited to a compact dial-driven menu. A bare ESP32-S3 development kit offers more freedom when a custom PCB will carry the screen and controls.",
+    "alternatives": "An M5Stack Cardputer adds a keyboard for text. T-Embed suits a dial menu. A bare ESP32-S3 dev kit fits when your own PCB carries the screen and controls.",
     "limitations": [
       "The microphone conflicts with the CC1101 shield.",
-      "Flash partition settings can vary by board.",
-      "Shell variants require a physical clearance check when accessories are fitted."
+      "Flash partition settings differ between boards.",
+      "Check shell clearance when accessories are fitted."
     ],
     "faqs": [
       {
         "q": "What should I try if a sketch uploads but the TFT stays black?",
-        "a": "Load the supplied factory test image and compare it with the dedicated TFT example. If both fail, inspect the board and display hardware as the manufacturer suggests."
+        "a": "Flash the factory test image and the TFT example. If both fail, check the board and display as LILYGO suggests."
       },
       {
         "q": "Which file should I edit for a connector cutout?",
-        "a": "Start with the relevant STP solid. Export a new STL after checking the opening against the board and plug."
+        "a": "Edit the matching STP solid, check the opening against the board and plug, then export a new STL."
       }
     ],
     "links": {

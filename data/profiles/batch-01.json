@@ -803,68 +803,68 @@
     }
   },
   "e2002--yoradio": {
-    "tagline": "yoRadio builds an internet radio around an ESP32 and either an I2S audio converter or a VS1053b decoder. A hardware configuration generator ties the wiring diagram to the firmware you compile.",
+    "tagline": "yoRadio is an ESP32 internet radio using an I2S converter or a VS1053b decoder. A config generator keeps wiring and firmware in step.",
     "overview": [
-      "A radio that lives on a kitchen shelf needs to remember stations and be easy to operate without a laptop. yoRadio puts the playback hardware in the appliance and exposes station management over the local network. The project also documents physical controls, display choices and Home Assistant integration.",
-      "Start with the audio path. An I2S build has the ESP32 deliver digital samples to a converter. A VS1053b module provides a dedicated decoder with its own control connections. Selecting one changes the pins available to the display and controls, which is why the generated connection table is worth keeping beside the soldering iron."
+      "yoRadio plays stations without a laptop; you manage them over the local network. Physical controls, displays and Home Assistant are documented.",
+      "Pick the audio path first. I2S feeds digital samples to a converter; a VS1053b is a dedicated decoder with its own control lines. Each frees different pins for display and controls, so keep the generated connection table at the bench."
     ],
     "features": [
       {
         "title": "Configuration generator",
-        "detail": "The web tool produces myoptions.h together with a connection table. Regenerate both when changing modules so the drawing and compiled assignments stay aligned."
+        "detail": "The web tool outputs myoptions.h and a connection table. Regenerate both when you swap modules."
       },
       {
         "title": "Station management",
-        "detail": "After the first Wi-Fi connection, the radio serves a page where a listener can add stations. That allows playlist changes without rebuilding the firmware."
+        "detail": "After first Wi-Fi setup, the radio serves a page for adding stations. No firmware rebuild needed."
       },
       {
         "title": "Home automation",
-        "detail": "The HA directory includes a sample configuration. MQTT support gives a home automation installation another way to interact with the radio."
+        "detail": "The HA folder has a sample configuration, and MQTT offers another control path."
       }
     ],
     "howItWorks": [
-      "The project uses ESP32-audioI2S or ESP32-vs1053_ext according to the selected hardware. In the documented I2S configuration, setting VS1053_CS to 255 disables the unused decoder selection. Check the complementary settings when moving to the dedicated module.",
-      "Web resources and initial data are uploaded separately from the sketch. The optional wifi.csv file lives in that data tree. Despite its extension, each access point entry uses a tab between the network name and password."
+      "It uses ESP32-audioI2S or ESP32-vs1053_ext, per your hardware. The documented I2S setup sets VS1053_CS to 255 to disable the unused decoder; check the matching settings if you switch.",
+      "Web files and initial data, including the optional wifi.csv, upload separately from the sketch. Despite the name, wifi.csv separates network and password with a tab."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "ESP32 development board",
         "I2S DAC or VS1053b module",
-        "Display and controls covered by the connection tables"
+        "Display and controls from the connection tables"
       ],
       "prerequisites": [
         "Arduino IDE with the project’s audio and graphics dependencies",
         "ESP32 sketch data upload support",
-        "An amplifier or powered speakers suitable for the chosen output"
+        "Amplifier or powered speakers for your output"
       ],
-      "notes": "Reserve pins for the complete front panel before soldering the decoder. A working audio-only prototype may otherwise require rewiring when the display arrives."
+      "notes": "Reserve pins for the whole front panel before soldering the decoder, or you may rewire later."
     },
     "setupAndUsage": [
-      "Generate myoptions.h for the chosen audio board and display, then place it beside yoRadio.ino.",
-      "Wire the modules against the generated table and confirm the unused audio option is disabled.",
-      "Back up the existing Adafruit GFX font file, follow the documented glcdfont.c replacement and restart Arduino IDE.",
-      "Upload the sketch data through ESP32 Sketch Data Upload, then upload the sketch itself.",
-      "Join yoRadioAP and configure Wi-Fi at 192.168.4.1, or provision the tab-separated wifi.csv before the data upload.",
-      "Browse to the assigned address and add one known working station before entering the rest of the playlist."
+      "Generate myoptions.h for your audio board and display; put it next to yoRadio.ino.",
+      "Wire to the generated table and confirm the unused audio option is disabled.",
+      "Back up the Adafruit GFX font file, do the documented glcdfont.c replacement and restart Arduino IDE.",
+      "Upload the data with ESP32 Sketch Data Upload, then the sketch.",
+      "Join yoRadioAP and set Wi-Fi at 192.168.4.1, or fill the tab-separated wifi.csv before the data upload.",
+      "Open the assigned address and add one known-good station before the rest."
     ],
     "useCases": [
       "Restore a tabletop radio cabinet with internet presets.",
-      "Build a workshop receiver with tactile controls.",
+      "Build a workshop receiver with real knobs.",
       "Add a station player to a Home Assistant morning routine."
     ],
-    "alternatives": "Squeezelite-ESP32 fits a synchronized media-server installation. yoRadio puts internet station selection and the physical radio front panel at the center of the build.",
+    "alternatives": "Squeezelite-ESP32 suits synchronized media-server setups. yoRadio centers on a physical front panel.",
     "limitations": [
-      "The documented font change affects a shared Arduino library.",
-      "Uploading the sketch alone can leave required web assets missing."
+      "The font change affects a shared Arduino library.",
+      "Uploading only the sketch can leave web files missing."
     ],
     "faqs": [
       {
         "q": "Why does my I2S radio stay silent?",
-        "a": "Check the generated wiring against the actual converter and verify VS1053_CS is disabled. Test with one known station before debugging the playlist."
+        "a": "Check wiring against the generated table and make sure VS1053_CS is disabled. Test one known station first."
       },
       {
         "q": "Can I set up several Wi-Fi networks in advance?",
-        "a": "Yes. Put one network and password pair per line in yoRadio/data/data/wifi.csv and separate them with tabs. Upload the data again after editing."
+        "a": "Yes. Put one tab-separated network and password per line in yoRadio/data/data/wifi.csv, then upload the data again."
       }
     ],
     "links": {
@@ -1550,67 +1550,67 @@
     }
   },
   "jgauchia--icenav-v3": {
-    "tagline": "IceNav v3 builds a handheld GNSS navigator around an ESP32, a display and OpenStreetMap data on an SD card. It supports both pre-rendered map tiles and compact vector maps for offline use.",
+    "tagline": "IceNav v3 is an offline handheld GNSS navigator: an ESP32, a display and OpenStreetMap data on SD. Use pre-rendered tiles or compact vector maps.",
     "overview": [
-      "Planning the map is as important as assembling the electronics. A narrow trail corridor and a whole region need very different amounts of storage, especially when several zoom levels are included. IceNav lets you choose between images prepared in advance and vector data drawn on the device.",
-      "The project combines a position display with waypoints, route and track data, plus diagnostic views for the satellite receiver. That makes it possible to test the two halves independently. A map can load indoors without a satellite fix, and the NMEA debug view can show receiver output even when the map card is organized incorrectly."
+      "Plan storage first: a trail corridor needs far less than a region, and each zoom level adds more. Choose pre-rendered images or vector data the device draws.",
+      "You get position, waypoints, routes, tracks and receiver diagnostics. A map loads indoors without a fix, and the NMEA debug view works with a bad card layout, so you can test each half alone."
     ],
     "features": [
       {
         "title": "Offline map selection",
-        "detail": "Rendered tiles trade a larger file collection for ready-made imagery. Vector maps use less card space and move more drawing work onto the processor."
+        "detail": "Tiles are ready-made images but take more files. Vector maps save card space but make the processor draw more."
       },
       {
         "title": "Waypoint and track views",
-        "detail": "The interface provides screens for adding a waypoint, reviewing saved locations and inspecting tracks. These are useful for marking trail junctions or returning to a survey location."
+        "detail": "Add waypoints, review saved places and inspect tracks, for example at trail junctions or survey points."
       },
       {
         "title": "Bulk tile transfer",
-        "detail": "The project includes a copy utility intended for very large collections of small files. Transfer overhead can become significant long before the card runs out of capacity."
+        "detail": "A copy utility moves huge sets of small files, where overhead bites long before the card fills."
       }
     ],
     "howItWorks": [
-      "LVGL handles the user interface and LovyanGFX provides the graphics path. The hardware abstraction file hal.hpp describes pin assignments, while PlatformIO environments and build flags select the board configuration. The maintainers recommend an ESP32-S3 or P4 with PSRAM and a parallel display bus for performance.",
-      "Maps, routes, tracks and waypoints live on the SD card in separate documented layouts. The GNSS receiver supplies position information independently. The display combines the current fix with the corresponding local map coverage, so no online tile request is necessary in the field."
+      "LVGL runs the interface and LovyanGFX draws. Pins live in hal.hpp; PlatformIO environments and build flags pick the board. The maintainers recommend an ESP32-S3 or P4 with PSRAM and a parallel display bus.",
+      "Maps, routes, tracks and waypoints use separate documented SD layouts. The screen matches the GNSS fix to local map data, with no online tile requests."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "ESP32-S3 or ESP32-P4 with PSRAM",
-        "Listed handheld targets including T-Deck",
-        "Supported GNSS receiver, SD storage and parallel or SPI display"
+        "Listed handhelds, including T-Deck",
+        "Supported GNSS receiver, SD storage, parallel or SPI display"
       ],
       "prerequisites": [
-        "PlatformIO and the project’s hardware configuration",
-        "Prepared map data for the intended area",
-        "A card reader for loading maps and routes"
+        "PlatformIO and the project’s hardware config",
+        "Map data for your area",
+        "A card reader"
       ],
-      "notes": "SPI displays are viable according to the project. For frequent panning, compare the actual redraw speed with a parallel panel before committing to an enclosure."
+      "notes": "The project says SPI displays work. If you pan a lot, compare redraw speed with a parallel panel before choosing an enclosure."
     },
     "setupAndUsage": [
-      "Choose a supported board environment in platformio.ini and check its flash, PSRAM and build flags.",
-      "Compare hal.hpp with the physical wiring for the receiver, display and card interface.",
-      "Build and upload the selected configuration and verify the interface appears.",
-      "Follow docs/sd-card-file-structure.md to prepare a small map region and one waypoint. Use the bulk transfer tool for large tile collections.",
-      "Inspect NMEA output outdoors, confirm the fix lands on the expected map and test offline operation along a familiar route."
+      "Pick a board environment in platformio.ini; check flash, PSRAM and build flags.",
+      "Check hal.hpp against your receiver, display and card wiring.",
+      "Build, upload and confirm the interface appears.",
+      "Load a small map region and one waypoint per docs/sd-card-file-structure.md. Use the bulk tool for big tile sets.",
+      "Outdoors, check NMEA output, confirm the fix lands on the map and test offline on a known route."
     ],
     "useCases": [
-      "Prepare a handheld map for a trail with unreliable cellular coverage.",
-      "Record reference points during a site survey.",
-      "Benchmark vector redraw against rendered tiles on the same board."
+      "Navigate a trail with poor cell coverage.",
+      "Mark reference points on a site survey.",
+      "Benchmark vector redraw against tiles on one board."
     ],
-    "alternatives": "A phone running OsmAnd is a convenient ready-made offline navigator. IceNav gives hardware builders control over screen choice, receiver integration, storage and interface behavior.",
+    "alternatives": "OsmAnd on a phone is a ready-made offline navigator. IceNav lets you choose the hardware and interface.",
     "limitations": [
-      "The project remains under development and identifies experimental work separately.",
-      "Missing zoom levels or incorrect folder layouts can leave blank regions even with a valid fix."
+      "Still in development; experimental work is marked separately.",
+      "Missing zoom levels or a wrong folder layout leave blank areas even with a fix."
     ],
     "faqs": [
       {
         "q": "Why do I see coordinates but no map?",
-        "a": "Receiver data and map storage follow separate paths. Check the SD directory layout, coverage and zoom level for the current location."
+        "a": "Position and maps are separate paths. Check the SD folder layout, coverage and zoom level for your location."
       },
       {
         "q": "Which format fits a long trip?",
-        "a": "Vector data usually covers more territory in the same space. Try representative sections first to check whether rendering speed meets your needs."
+        "a": "Vector data usually covers more ground in the same space. Test a few sections for rendering speed first."
       }
     ],
     "links": {
@@ -1686,28 +1686,28 @@
     }
   },
   "collin80--esp32ret": {
-    "tagline": "ESP32RET turns an EVTV ESP32 or Macchina A0 into a CAN interface for SavvyCAN. A USB text console provides a second way to check settings and view frames on a bench network.",
+    "tagline": "ESP32RET turns an EVTV ESP32 or Macchina A0 into a CAN interface for SavvyCAN, plus a USB console for settings and frames.",
     "overview": [
-      "A useful CAN bench starts with a known message source, a properly terminated cable and a way to see what the receiver actually gets. ESP32RET covers the receiver and host interface. Its console lets you check basic reception before introducing desktop software or trying to interpret signal values.",
-      "The two principal hardware targets have an important difference that is easy to overlook. The Macchina A0 contains a WROVER module with external RAM, while the EVTV board lacks it. The firmware explicitly asks builders to leave PSRAM disabled on both because enabling it on the A0 can cause a fatal crash."
+      "ESP32RET is the receiver and host link on a CAN bench. Its console confirms frames arrive before you add desktop software.",
+      "The Macchina A0 has a WROVER module with external RAM and the EVTV board does not. Leave PSRAM disabled on both: enabling it on the A0 can cause a fatal crash."
     ],
     "features": [
       {
         "title": "SavvyCAN connection",
-        "detail": "The firmware presents a GVRET-compatible device to the desktop application. That gives a builder a graphical way to compare identifiers and data from a controlled test fixture."
+        "detail": "Appears in SavvyCAN as a GVRET-compatible device for comparing IDs and data."
       },
       {
         "title": "Persistent preferences",
-        "detail": "Settings can be saved and loaded. Configure the bench once and verify the same settings return after cycling power before recording a long test."
+        "detail": "Save settings and confirm they survive a power cycle before a long test."
       },
       {
         "title": "Alternative clients",
-        "detail": "The project describes a Bluetooth ELM327-compatible interface tested with Torque. LAWICEL support is separately labeled experimental."
+        "detail": "A Bluetooth ELM327-compatible interface was tested with Torque. LAWICEL support is experimental."
       }
     ],
     "howItWorks": [
-      "CAN uses a differential pair named CAN_H and CAN_L. For a conventional bench bus with a 120-ohm resistor at each end, those two resistors appear in parallel when measured across the unpowered pair. A reading near 60 ohms is therefore expected. Adding a third terminator can upset a previously correct network.",
-      "The firmware handles CAN traffic and exposes a separate host connection. The USB console runs at one megabit per second. That number describes the serial link to the computer and should not be mistaken for the configured bit rate of the CAN network."
+      "CAN uses a differential pair, CAN_H and CAN_L. With a 120-ohm resistor at each end, the unpowered pair reads near 60 ohms. A third terminator can break a working bus.",
+      "The USB console runs at one megabit per second. That is the serial link to your computer, not the CAN bit rate."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1716,65 +1716,65 @@
         "A properly terminated CAN bench fixture"
       ],
       "prerequisites": [
-        "Arduino ESP32 development environment or the published binary",
-        "USB data cable and terminal supporting 1 Mbit/s",
-        "SavvyCAN for graphical inspection"
+        "Arduino ESP32 environment or the published binary",
+        "USB data cable and a 1 Mbit/s terminal",
+        "SavvyCAN"
       ],
-      "notes": "Use the documented generic board configuration for the A0 and leave PSRAM disabled. The firmware also needs a larger application partition than the default."
+      "notes": "Use the documented generic board settings for the A0, leave PSRAM off and use a larger app partition than the default."
     },
     "setupAndUsage": [
-      "Identify the target hardware and choose its build or supplied binary.",
-      "For a source build, install the listed libraries and select Minimal SPIFFS to provide enough application space.",
-      "Upload the firmware and open the USB console at one megabit per second. Replace default network settings before shared use.",
-      "With the isolated fixture powered down, verify the two end terminators and cable polarity.",
-      "Power the fixture, configure the known bus speed and compare received test frames in the console with SavvyCAN’s GVRET view."
+      "Pick the build or binary for your board.",
+      "For source builds, install the listed libraries and select Minimal SPIFFS.",
+      "Flash it and open the console at one megabit per second. Change default network settings before shared use.",
+      "With the fixture powered down, check both terminators and cable polarity.",
+      "Power up, set the bus speed and compare frames in the console and SavvyCAN’s GVRET view."
     ],
     "useCases": [
-      "Validate frames emitted by a custom bench sensor.",
-      "Compare two firmware revisions using a known periodic test message.",
-      "Teach why a CAN cable needs termination at both ends."
+      "Check frames from a custom bench sensor.",
+      "Compare two firmware versions with a known test message.",
+      "Show why CAN needs termination at both ends."
     ],
-    "alternatives": "A dedicated USB-to-CAN adapter may be easier for a fixed workstation. ESP32RET is useful when the lab already owns an A0 or EVTV board and needs both console and SavvyCAN access.",
+    "alternatives": "A USB-to-CAN adapter is simpler for a fixed workstation. ESP32RET suits an A0 or EVTV board you already own.",
     "limitations": [
-      "Digital and analog I/O are listed as unfinished.",
+      "Digital and analog I/O are unfinished.",
       "LAWICEL support has limited testing.",
-      "Use a controlled bench fixture away from safety-critical vehicle systems."
+      "Use a bench fixture, away from safety-critical vehicle systems."
     ],
     "faqs": [
       {
         "q": "Why does the A0 crash with WROVER selected?",
-        "a": "The maintainers identify enabling PSRAM as a crash trigger. Use their documented board settings even though the module physically includes that memory."
+        "a": "The maintainers say enabling PSRAM causes it. Use their board settings even though the module has that memory."
       },
       {
         "q": "Why does the console work while the CAN view is empty?",
-        "a": "The serial and CAN links use independent settings. Check the fixture’s bit rate, termination and known message source before changing desktop software."
+        "a": "Serial and CAN have separate settings. Check bit rate, termination and your message source first."
       }
     ],
     "links": {}
   },
   "swiftlang--swift-matter-examples": {
-    "tagline": "Swift Matter Examples runs a smart light written in Embedded Swift on an ESP32-C6. The project includes a simpler blinking LED example so you can validate the toolchain before pairing an accessory with Apple Home.",
+    "tagline": "Swift Matter Examples runs an Embedded Swift smart light on an ESP32-C6. A blinking LED example checks your toolchain before you pair with Apple Home.",
     "overview": [
-      "The most useful milestone in this project is a physical light responding to a change made in a home controller. Reaching it involves two distinct layers of work. The first is getting Swift code onto a small RISC-V microcontroller. The second is exposing a light through the Matter accessory model and connecting controller requests to the physical output.",
-      "The repository separates those concerns into an empty template, led-blink and smart-light. Newcomers can start with the smallest program, observe the board after reset and then compare it with the connected accessory. Experienced ESP-IDF developers can go directly to the light and examine where Swift interacts with the existing SDKs."
+      "You get Swift code onto a small RISC-V microcontroller, then expose a light through Matter so a home controller can switch it.",
+      "The repository has empty-template, led-blink and smart-light. New to this? Start with led-blink. Know ESP-IDF? Go straight to smart-light and see where Swift meets the SDKs."
     ],
     "features": [
       {
         "title": "Embedded Swift application",
-        "detail": "The example runs on the microcontroller itself. Its source shows where application behavior can be expressed in Swift while Espressif’s build system handles the target."
+        "detail": "Your app logic runs on the chip in Swift. Espressif’s build system handles the target."
       },
       {
         "title": "Matter light accessory",
-        "detail": "The connected example exposes a light that can be used from HomeKit. It provides a concrete way to compare controller state with a visible LED."
+        "detail": "The light works from HomeKit, so you can compare controller state with a real LED."
       },
       {
         "title": "Host setup guides",
-        "detail": "Separate tutorials cover macOS and a Linux Docker route. The repository also supplies a Dockerfile for reproducing the development environment."
+        "detail": "Tutorials cover macOS and Linux Docker. A Dockerfile reproduces the environment."
       }
     ],
     "howItWorks": [
-      "ESP-IDF provides the board build, flashing and monitoring workflow. ESP-Matter supplies the accessory stack. The Swift application sits above those layers, so the selected chip target and the SDK environment must agree before the Swift logic can run.",
-      "The standalone blink exercise narrows the debugging surface. If it fails, investigate the compiler, target, cable and board first. If it works but the accessory cannot be added, the remaining investigation can focus on the smart-light build and Matter commissioning."
+      "ESP-IDF builds, flashes and monitors. ESP-Matter supplies the accessory stack. Swift sits on top, so the chip target and SDK must match.",
+      "If led-blink fails, check the compiler, target, cable and board. If it works but pairing fails, look at the smart-light build and Matter commissioning."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1786,34 +1786,34 @@
         "ESP-IDF 5.4.1 and ESP-Matter SDK 1.2 in the documented setup",
         "A compatible Matter controller for pairing"
       ],
-      "notes": "The tutorials center on the C6 development kit with macOS or Linux hosts. Treat other hardware combinations as ports requiring verification."
+      "notes": "The tutorials use the C6 kit on macOS or Linux. Treat other hardware as an unverified port."
     },
     "setupAndUsage": [
-      "Follow the macOS or Linux Docker setup tutorial and verify the shell can locate Swift, CMake and Espressif’s tools.",
-      "Clone swiftlang/swift-matter-examples and inspect led-blink if this is the first build on the board.",
-      "Enter smart-light and run idf.py set-target esp32c6 for the reference kit.",
-      "Connect the board over USB and run idf.py build flash monitor. Keep the monitor open during startup.",
-      "Follow the smart-light tutorial’s commissioning steps with the home controller and compare on-screen commands with the physical LED.",
-      "Use empty-template when starting a separate experiment so the working light remains a reference."
+      "Follow the macOS or Linux Docker tutorial. Check your shell finds Swift, CMake and Espressif’s tools.",
+      "Clone swiftlang/swift-matter-examples. On a first build, try led-blink.",
+      "In smart-light, run idf.py set-target esp32c6.",
+      "Connect USB and run idf.py build flash monitor. Keep the monitor open.",
+      "Commission with your controller per the tutorial and check the LED follows.",
+      "Start new experiments from empty-template so the working light stays a reference."
     ],
     "useCases": [
-      "Learn how Embedded Swift fits into an ESP-IDF application.",
-      "Demonstrate Matter commissioning with visible hardware feedback.",
-      "Compare the dependencies of a local LED and a network accessory."
+      "Learn how Embedded Swift fits into ESP-IDF.",
+      "Demo Matter commissioning with a visible LED.",
+      "Compare a local LED’s dependencies with a network accessory’s."
     ],
-    "alternatives": "Espressif’s native ESP-Matter examples are useful for studying the SDK directly. This collection specifically demonstrates how to write the application layer in Swift.",
+    "alternatives": "Use Espressif’s native ESP-Matter examples to study the SDK itself. This collection shows the app layer in Swift.",
     "limitations": [
-      "Nightly toolchains can change, making the documented version combination important.",
-      "A demonstration accessory does not establish product certification."
+      "Nightly toolchains change, so use the documented versions.",
+      "A demo accessory is not product certification."
     ],
     "faqs": [
       {
         "q": "Do I need an iPhone to compile the firmware?",
-        "a": "No. The build guides cover macOS and Linux. A compatible controller is needed for the connected accessory demonstration."
+        "a": "No. Builds run on macOS or Linux. You need a controller only for the connected demo."
       },
       {
         "q": "Can I use an ESP32-C3 instead?",
-        "a": "The README identifies smart-light as a candidate for esp32c3. Set the appropriate target and check the board’s LED wiring because the guided setup uses a C6."
+        "a": "The README lists smart-light as a candidate for esp32c3. Set that target and check your LED wiring, since the guide uses a C6."
       }
     ],
     "links": {
@@ -2293,28 +2293,28 @@
     "links": {}
   },
   "smartevse--smartevse-3": {
-    "tagline": "SmartEVSE v3 coordinates electric vehicle charging with the rest of a building’s electrical demand. Up to eight controllers can share one supply, with metering used to adjust available charging current.",
+    "tagline": "SmartEVSE v3 balances EV charging against a building’s other loads. Up to eight controllers share one supply, with metering adjusting the available charging current.",
     "overview": [
-      "A car parked overnight may have hours available to charge, while an oven or heat pump places a short, heavy demand on the same service. SmartEVSE can reduce the charging allowance during that demand and increase it again afterward. The project documents a Sensorbox for measuring other loads and a powered RS485 bus for exchanging information.",
-      "The controller supports a permanently attached cable or a charging socket with a locking actuator. It recognizes documented cable capacities of 13, 16 and 32 amps. A local display and buttons provide access to module settings even when the building has no internet connection."
+      "SmartEVSE cuts charging current while an oven or heat pump loads the service, then raises it. A Sensorbox measures other loads, and a powered RS485 bus links the devices.",
+      "Use a fixed cable or a socket with a locking actuator. It detects cable ratings of 13, 16 and 32 amps. The display and buttons work without internet."
     ],
     "features": [
       {
         "title": "Shared supply management",
-        "detail": "Up to eight modules can coordinate charging from one connection. The installation still needs a professionally established current limit for the service and each circuit."
+        "detail": "Up to eight modules share one connection. A professional must still set the current limit for the service and each circuit."
       },
       {
         "title": "Access management",
-        "detail": "An optional RFID reader supports up to 100 cards. This is useful for a shared garage where only residents or staff should initiate sessions."
+        "detail": "An optional RFID reader holds up to 100 cards to limit who can charge."
       },
       {
         "title": "Local and network interfaces",
-        "detail": "A Wi-Fi status page, MQTT and REST interfaces expose operating information. The project also lists OCPP 1.6j support for charging management systems."
+        "detail": "Wi-Fi status page, MQTT and REST. The project also lists OCPP 1.6j support."
       }
     ],
     "howItWorks": [
-      "The controller manages the charging offer and commands external contactors. The vehicle’s onboard charger draws energy within the available limits. Two switched outputs support contactor arrangements for one- and three-phase operation, and a compatible meter can report energy and power on the LCD.",
-      "Modbus communication over RS485 links controllers and measurement devices. The distinction between whole-building current and energy delivered to one car matters when interpreting the screen. A charging-session meter alone does not necessarily show how much capacity remains elsewhere in the building."
+      "The controller sets the charging limit and switches external contactors. Two outputs drive contactors for one- or three-phase use. A compatible meter shows energy and power on the LCD.",
+      "Modbus over RS485 links controllers and meters. A charging-session meter shows one car’s energy, not building current or spare capacity."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2325,37 +2325,37 @@
       "prerequisites": [
         "Qualified EV charging installer and compliant electrical protection",
         "Verified site and cable current limits",
-        "Local Wi-Fi for web administration"
+        "Local Wi-Fi for web admin"
       ],
-      "notes": "The controller is one component of a mains-powered charging installation. Contactors, enclosure, wiring and protective devices require professional selection and commissioning."
+      "notes": "The controller is one part of a mains-powered installation. A professional must select and commission the contactors, enclosure, wiring and protective devices."
     },
     "setupAndUsage": [
       "Have the installer review the hardware installation guide, available phases, supply limits and required protections.",
-      "Choose the fixed cable or socket configuration and confirm the locking actuator type where applicable.",
-      "Use the local menu to enter the commissioned parameters and confirm meter readings against the installer’s reference.",
-      "Verify load sharing under supervised conditions before making the station available for routine use.",
-      "Join Wi-Fi through the display menu and open the displayed address to check status.",
-      "For a planned firmware update, open /update on the controller address and select the matching firmware.bin while the station is idle."
+      "Choose fixed cable or socket, and confirm the locking actuator type for a socket.",
+      "Enter the commissioned settings in the local menu. Check meter readings against the installer’s reference.",
+      "Test load sharing under supervision before routine use.",
+      "Join Wi-Fi from the display menu and open the shown address.",
+      "To update firmware, open /update on the controller address and select the matching firmware.bin while the station is idle."
     ],
     "useCases": [
-      "Share limited service capacity between residential parking bays.",
-      "Reduce charging current during peak household demand.",
-      "Publish charging status to a local Home Assistant dashboard."
+      "Share limited capacity between parking bays.",
+      "Cut charging current at peak household demand.",
+      "Show charging status in Home Assistant."
     ],
-    "alternatives": "A complete commercial wallbox bundles installation hardware and support. SmartEVSE suits a professionally integrated system that needs local configuration, accessible firmware and coordinated metering.",
+    "alternatives": "A commercial wallbox bundles hardware and support. SmartEVSE suits professional installs that want local settings, open firmware and shared metering.",
     "limitations": [
-      "Automatic household load adjustment requires suitable measurement hardware.",
-      "The project describes home battery support as rudimentary.",
+      "Automatic load adjustment needs suitable measurement hardware.",
+      "The project calls home battery support rudimentary.",
       "Network access cannot replace electrical safety checks."
     ],
     "faqs": [
       {
         "q": "Will the charger keep operating without internet?",
-        "a": "The controller is designed for local operation. Its display and buttons expose module settings even when external services are unavailable."
+        "a": "It is designed to run locally. The display and buttons reach all module settings."
       },
       {
         "q": "Can one controller charge eight cars?",
-        "a": "The documented arrangement uses up to eight coordinated modules sharing a supply. Each charging point still needs its own correctly engineered switching and protection."
+        "a": "The documented setup is up to eight coordinated modules on one supply. Each charging point needs its own correctly engineered switching and protection."
       }
     ],
     "links": {

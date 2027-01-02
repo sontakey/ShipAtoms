@@ -67,23 +67,23 @@
     }
   },
   "justcallmekoko--esp32marauder": {
-    "tagline": "ESP32 Marauder combines Wi-Fi and Bluetooth tools on dedicated handheld hardware. Its board history is particularly useful when identifying a secondhand unit or comparing radio modules.",
+    "tagline": "ESP32 Marauder puts Wi-Fi and Bluetooth tools on a dedicated handheld. Its board history helps you identify a used unit or compare radio modules.",
     "overview": [
-      "Several generations of Marauder look similar enough that a seller’s description of an “ESP32 Mini” can leave an important question unanswered. The original Mini and Mini v3 belong to different processor families. Establishing which one you have is the first step in deciding which maintenance documentation applies.",
-      "The repository brings together the firmware history, physical board designs and a wiki covering the product family. That combination is useful for a lab maintaining a mixed collection of handhelds. A technician can relate the name on a case to the actual module underneath and keep a record that survives a case replacement."
+      "A seller’s “ESP32 Mini” can be either of two chips: the original Mini and Mini v3 use different processor families. Find out which you have before you pick docs.",
+      "The repository holds firmware history, board designs and a wiki. Use them to match a case name to the module inside."
     ],
     "features": [
       {
         "title": "Module identification",
-        "detail": "Device Info reports the fitted radio module’s FCC identifier on supported JustCallMeKoko units. This gives an inventory manager a second reference alongside the carrier revision."
+        "detail": "On supported JustCallMeKoko units, Device Info shows the module’s FCC identifier, a second reference beside the carrier revision."
       },
       {
         "title": "Manufacturing references",
-        "detail": "The Flipper Zero WiFi Devboard Pro directory includes a component list and placement data. Together these help distinguish a component substitution from a different board layout."
+        "detail": "The Flipper Zero WiFi Devboard Pro directory has a component list and placement data, so you can tell a part swap from a new layout."
       }
     ],
     "howItWorks": [
-      "The radio module is one part of the complete instrument. It sits on a carrier that supplies the physical connections and user interface. The project groups v8, Mini v3, C5 Wardriver, C5 LowKey and BFFB v2 under ESP32-C5-WROOM-U. Earlier v4, v6, v6.1, v7, original Mini and Kit hardware share ESP32-WROOM-32U. Multiple carriers can therefore report exactly the same radio identifier while requiring different documentation."
+      "Each radio module sits on a carrier. v8, Mini v3, C5 Wardriver, C5 LowKey and BFFB v2 use ESP32-C5-WROOM-U. v4, v6, v6.1, v7, original Mini and Kit use ESP32-WROOM-32U. Several carriers report the same radio ID but need different docs."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -94,21 +94,21 @@
         "Access to the unit’s model markings and Device Info screen",
         "Project wiki and hardware-specific release records"
       ],
-      "notes": "Keep the complete carrier name in your records. The radio identifier alone cannot distinguish a Kit from an original Mini."
+      "notes": "Record the full carrier name. The radio ID alone can’t tell a Kit from an original Mini."
     },
     "setupAndUsage": [
-      "Start an equipment record with the product name, printed revision and any visible module markings.",
-      "On a supported working unit, read Device Info and transcribe the complete module identifier alongside the firmware version.",
-      "Compare the result with the project’s hardware table, taking particular care with Mini and BFFB generation suffixes.",
-      "Locate the corresponding hardware section in the wiki and retain its reference with the unit’s service history.",
-      "Check any replacement carrier against its own manufacturing files before ordering components or reusing an enclosure."
+      "Record the product name, printed revision and visible module markings.",
+      "On a working unit, copy the module ID and firmware version from Device Info.",
+      "Check them against the hardware table. Watch the Mini and BFFB suffixes.",
+      "Save the matching wiki section with the unit’s service history.",
+      "Check a replacement carrier’s own manufacturing files before ordering parts."
     ],
     "useCases": [
-      "Reconcile donated handhelds with a teaching lab’s equipment register.",
-      "Identify which generation of Mini a replacement case must accommodate.",
-      "Document the radio module used in a custom carrier evaluation."
+      "Match donated handhelds to a teaching lab’s register.",
+      "Find which Mini generation a replacement case must fit.",
+      "Document the radio module in a custom carrier."
     ],
-    "alternatives": "A Flipper Zero with a separate Wi-Fi board makes the radio an accessory to a multipurpose handheld. Dedicated Marauder units package the controls and radio together, which changes what needs to be inventoried and serviced.",
+    "alternatives": "A Flipper Zero with a Wi-Fi board treats the radio as an add-on. A Marauder unit combines both, so you service one device.",
     "limitations": [
       "The listed FCC identifier describes a module and does not establish approval of every finished assembly.",
       "The project includes dual-use capabilities. Keep radio activity within authorized environments and applicable local rules."
@@ -116,15 +116,15 @@
     "faqs": [
       {
         "q": "Does the same FCC ID mean two Marauders are interchangeable?",
-        "a": "No. Different carriers use the same module, including several products in the C5 group. Check the carrier revision, physical connectors and enclosure separately."
+        "a": "No. Several carriers, including the C5 group, share a module. Check revision, connectors and case separately."
       },
       {
         "q": "How can I distinguish an original Mini from a Mini v3?",
-        "a": "The project lists ESP32-WROOM-32U for the original and ESP32-C5-WROOM-U for v3. Compare that information with the model markings before choosing replacement parts."
+        "a": "The original uses ESP32-WROOM-32U and v3 uses ESP32-C5-WROOM-U. Check the model markings too."
       },
       {
         "q": "What does the module identifier tell me about a replacement enclosure?",
-        "a": "It identifies the radio module fitted to the assembly. Two carriers with that module can place their screen, buttons or connectors differently. Compare the actual mounting points and cutouts with the replacement shell before ordering."
+        "a": "Only which radio is fitted. Screen, buttons and connectors can sit elsewhere, so compare mounting points and cutouts first."
       }
     ],
     "links": {
@@ -132,23 +132,23 @@
     }
   },
   "crosspoint-reader--crosspoint-reader": {
-    "tagline": "CrossPoint Reader brings EPUB navigation, dictionary lookup and reading progress sync to pocket e-paper devices including the Xteink X3 and X4.",
+    "tagline": "CrossPoint Reader adds EPUB navigation, dictionary lookup and progress sync to pocket e-paper readers such as the Xteink X3 and X4.",
     "overview": [
-      "A small reader earns its place in a pocket when it handles the awkward parts of a book well. CrossPoint follows footnotes, adapts tables to narrow screens and understands ruby annotations, the small pronunciation guides printed alongside characters in Japanese and other East Asian texts.",
-      "The same reading engine spans three ESP32 families. On a device with buttons, readers can use the menu to collect excerpts. A touch model adds direct link selection and word lookup. That distinction matters if you are choosing hardware for language study, where looking up a dozen unfamiliar words on a page can dominate the experience."
+      "CrossPoint follows footnotes, fits tables to narrow screens and shows ruby annotations, the small pronunciation guides beside Japanese and other East Asian characters.",
+      "It runs on three ESP32 families. Button devices collect excerpts from the menu. Touch models add tap-to-follow links and word lookup, which matters if you study a language."
     ],
     "features": [
       {
         "title": "Book typography",
-        "detail": "Optional embedded styling, kerning and hyphenation let you balance the publisher’s formatting against the available line width."
+        "detail": "Toggle embedded styling, kerning and hyphenation to balance the publisher’s formatting against line width."
       },
       {
         "title": "Portable annotations",
-        "detail": "EPUB highlights can become saved clippings. Bookmarks give you a separate way to return to a passage without selecting its text."
+        "detail": "Save EPUB highlights as clippings, or bookmark a passage without selecting text."
       }
     ],
     "howItWorks": [
-      "CrossPoint interprets EPUB 2 and 3 content on the reader and lays it out for the selected orientation and screen. Changing type size can move a passage across several pages, so chapter navigation and percentage jumps are particularly helpful for long books. The firmware also accepts XTC, XTCH, plain text and BMP files. StarDict dictionaries supply lookup data, while the KOReader integration handles reading position across devices."
+      "CrossPoint lays out EPUB 2 and 3 on the device for your screen and orientation. Chapter and percentage jumps help in long books. It also opens XTC, XTCH, plain text and BMP. StarDict dictionaries supply lookups, and KOReader integration syncs your reading position."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -157,40 +157,40 @@
         "OnePage Reader using ESP32-C61"
       ],
       "prerequisites": [
-        "Firmware image for the exact device and its installation method",
-        "Readable book files and optional StarDict dictionary data"
+        "Firmware and install method for your exact device",
+        "Book files and optional StarDict data"
       ],
-      "notes": "The Waveshare ESP32-S3-ePaper-3.97 development board is also listed. Check the current device page for controls and model-specific installation instructions."
+      "notes": "The Waveshare ESP32-S3-ePaper-3.97 board is also listed. Check its device page for controls and install steps."
     },
     "setupAndUsage": [
-      "Identify the reader on CrossPoint’s device list, distinguishing an X4 from the X4Pro and X4Classic.",
-      "Back up existing books and reading data before installing the firmware offered for that model.",
-      "Transfer a familiar EPUB containing chapter links, images and a footnote so you can check several rendering paths.",
-      "Open the book, choose orientation and type settings, then compare a dense page with embedded styling enabled and disabled.",
-      "Install dictionary files following the StarDict guide and test a known word. Configure progress sync separately if you use KOReader elsewhere."
+      "Find your model on the device list. An X4 is not an X4Pro or X4Classic.",
+      "Back up your books and reading data, then install that model’s firmware.",
+      "Load an EPUB you know, with chapter links, images and a footnote.",
+      "Set orientation and type, then view a dense page with embedded styling on and off.",
+      "Add dictionaries per the StarDict guide and look up a known word. Set up KOReader sync separately."
     ],
     "useCases": [
-      "Read bilingual books with pronunciation guides on a compact screen.",
-      "Save passages from technical EPUBs for later review.",
-      "Resume a novel on a pocket reader after reading on a larger KOReader device."
+      "Read bilingual books with pronunciation guides.",
+      "Save passages from technical EPUBs.",
+      "Resume a novel you started on a larger KOReader device."
     ],
-    "alternatives": "Papyrix Reader is worth comparing for FB2, Markdown and Arabic script support. Witch(hunt) Reader emphasizes closer CSS reproduction. CrossPoint’s combination of device choice, clippings and dictionary support suits readers who regularly move between books and hardware.",
+    "alternatives": "Papyrix Reader adds FB2, Markdown and Arabic script. Witch(hunt) Reader copies CSS more closely.",
     "limitations": [
-      "Touch gestures require a touch-enabled reader.",
-      "PDF is absent from the listed native formats, which matters for fixed-layout manuals."
+      "Touch gestures need a touch reader.",
+      "No native PDF, so fixed-layout manuals are out."
     ],
     "faqs": [
       {
         "q": "Can CrossPoint Reader open PDF or Markdown files on an X4?",
-        "a": "CrossPoint Reader lists neither PDF nor Markdown as a native format. Export a structured document to EPUB to preserve chapter navigation, or use plain text if formatting is unimportant."
+        "a": "No. Export to EPUB to keep chapter navigation, or use plain text."
       },
       {
         "q": "Does syncing progress also transfer my books?",
-        "a": "The documented KOReader feature synchronizes reading position. Keep a matching copy of the book on each reader and check a chapter transition before relying on sync during travel."
+        "a": "No. KOReader sync moves your reading position only. Keep the same book file on each reader."
       },
       {
         "q": "How do I collect excerpts on a reader without touch?",
-        "a": "Open the reader menu on a button-equipped device and use the highlighting controls. Save the selected passage as a clipping. A bookmark is the better choice when you only want a quick way back to the page."
+        "a": "Open the reader menu, highlight the passage and save it as a clipping. Use a bookmark if you only need to get back to the page."
       }
     ],
     "links": {
@@ -1380,23 +1380,23 @@
     }
   },
   "keralots--bambuhelper": {
-    "tagline": "BambuHelper brings Bambu Lab print progress to a small dedicated ESP32 display, with animated gauges, live printer statistics and optional audible notifications.",
+    "tagline": "BambuHelper shows Bambu Lab print progress on a small ESP32 display, with animated gauges, live stats and optional sound alerts.",
     "overview": [
-      "A printer can be close enough to check occasionally yet far enough away that opening a laptop for every progress update becomes tedious. The original BambuHelper build puts a 240 by 240 pixel screen on a desk. Larger supported panels give the dashboard more room when it needs to be legible across a workshop.",
-      "The firmware can follow several printers. Smart rotation pays attention to active jobs, while a configured physical button lets you choose a particular machine. That difference explains why an idle fleet can appear to be stuck on one printer even though all the connection details are correct."
+      "BambuHelper puts print status on your desk. The original build uses a 240 by 240 pixel screen. Larger panels read across a workshop.",
+      "It can follow several printers. Smart rotation shows active jobs, and a configured button picks one. So an idle fleet can look stuck on one printer."
     ],
     "features": [
       {
         "title": "LAN Direct monitoring",
-        "detail": "The device connects using the printer’s local address and LAN access code. Supported families include P1, X1, A1 and listed H2 models."
+        "detail": "Connects with the printer’s local address and LAN access code. Supports P1, X1, A1 and listed H2 models."
       },
       {
         "title": "Display choices",
-        "detail": "The same project covers a square ST7789, a 240 by 320 Cheap Yellow Display and the 320 by 480 Guition JC3248W535, among other builds."
+        "detail": "Builds include a square ST7789, a 240 by 320 Cheap Yellow Display and the 320 by 480 Guition JC3248W535."
       }
     ],
     "howItWorks": [
-      "Printer status arrives through MQTT over TLS. The microcontroller interprets that state and redraws gauges and statistics on the chosen panel. The display build determines geometry, fonts and available flash space. The project includes partition layouts for 4, 8 and 16 MB devices, so a custom typeface or a larger glyph set should be checked against the final image size."
+      "The printer sends status over MQTT with TLS, and the ESP32 redraws the gauges. Partition layouts cover 4, 8 and 16 MB boards, so check custom fonts against the final image size."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1404,40 +1404,40 @@
         "Waveshare ESP32-S3-Zero, supported Waveshare panels, CYD or Guition JC3248W535"
       ],
       "prerequisites": [
-        "Supported Bambu Lab printer and network reachability for local monitoring",
-        "Printer IP address and LAN access code from its network settings"
+        "A supported Bambu Lab printer on your network",
+        "Its IP address and LAN access code"
       ],
-      "notes": "The documented H2C test retained cloud access while monitoring locally. Printer firmware and deliberate LAN-only settings can change Developer Mode requirements."
+      "notes": "The H2C test kept cloud access while monitoring locally. Firmware and LAN-only settings can change Developer Mode needs."
     },
     "setupAndUsage": [
-      "Identify the controller, panel resolution and flash capacity before choosing the installer target.",
-      "Connect over USB and use the BambuHelper web installer for that specific assembly.",
-      "Join the network and enter one printer’s address and access code under LAN Direct.",
-      "Start a small print and compare the dashboard with the printer’s own progress and temperature readings.",
-      "Add other machines, choose a rotation policy in Multi-Printer settings and check any configured button or buzzer."
+      "Note your controller, panel resolution and flash size.",
+      "Over USB, run the web installer for that build.",
+      "Join Wi-Fi and enter one printer’s address and code under LAN Direct.",
+      "Start a small print and check progress and temperatures against the printer.",
+      "Add printers, set rotation in Multi-Printer settings and test any button or buzzer."
     ],
     "useCases": [
-      "Follow a long print from a home office.",
-      "Keep a shared display focused on active machines in a small print farm.",
-      "Add an audible job indicator beside a finishing bench."
+      "Watch a long print from your office.",
+      "Show active machines in a small print farm.",
+      "Hear when a job ends at a finishing bench."
     ],
-    "alternatives": "Bambu Handy provides phone-based access and richer interaction. BambuHelper is useful when several people need a glanceable status display that stays visible without unlocking a phone.",
+    "alternatives": "Bambu Handy offers phone access and more controls. BambuHelper suits a shared screen you glance at.",
     "limitations": [
-      "Smart rotation depends on printing activity.",
-      "Large custom fonts can consume enough flash to affect smaller boards."
+      "Smart rotation only follows printing machines.",
+      "Large fonts can overflow flash on small boards."
     ],
     "faqs": [
       {
         "q": "Must I disable Bambu Handy for H2 monitoring?",
-        "a": "The documented H2C installation used LAN Direct while remaining cloud-connected. If the connection opens without data, check Developer Mode and the current printer firmware guidance."
+        "a": "No. The documented H2C install stayed cloud-connected. No data? Check Developer Mode and firmware guidance."
       },
       {
         "q": "Why is only one printer showing?",
-        "a": "Check the selected rotation mode and whether another printer is actually printing. A configured button can cycle manually, which helps separate a rotation setting from a failed connection."
+        "a": "Check the rotation mode and whether others are printing. Cycle with the button to rule out a failed connection."
       },
       {
         "q": "Can I fit a larger font on a 4 MB ESP32?",
-        "a": "Check the compiled flash report for your exact environment before committing to larger glyphs. The documented default Inter set already occupies roughly 150 KiB across three sizes. Adding symbols, increasing the pixel size or including additional sizes changes the image budget even when the display resolution stays the same."
+        "a": "Check your build’s flash report first. The default Inter set takes roughly 150 KiB across three sizes, and extra symbols or sizes add more."
       }
     ],
     "links": {
@@ -2756,23 +2756,23 @@
     }
   },
   "vorondesign--voron-tap": {
-    "tagline": "Voron Tap uses the printer nozzle itself as a Z probe, moving the entire toolhead a short distance to trigger an optical switch on compatible V2 and Trident machines.",
+    "tagline": "Voron Tap turns the nozzle into a Z probe: the toolhead lifts slightly on contact and trips an optical switch, on compatible V2 and Trident printers.",
     "overview": [
-      "The surface a printer needs to locate is the one the nozzle will touch. Tap measures there directly, removing the lateral separation between a conventional probe and the nozzle. A removable build sheet can change material without requiring the sensor to detect a particular metal underneath.",
-      "The mechanical cost is a moving interface between the carriage and toolhead. It must return consistently after contact and resist vibration during fast moves. The RC8 notes describe a choice between magnets and flat-head cap screws in Tap_front. Increasing retention can improve resistance to ringing while increasing the chance of marking the print surface."
+      "Tap measures the bed exactly where the nozzle touches, with no probe offset. Any build sheet works, because the sensor doesn't need to detect metal underneath.",
+      "The trade-off is a moving joint between carriage and toolhead that must reseat after each touch and hold still during fast moves. RC8 offers magnets or flat-head cap screws in Tap_front. More retention cuts ringing but is more likely to mark the print surface."
     ],
     "features": [
       {
         "title": "Optical trigger",
-        "detail": "Toolhead motion changes the state of an optical switch. Klipper can use that signal as a virtual Z endstop, removing the need for a separate Z switch in the documented setup."
+        "detail": "Toolhead movement trips an optical switch, which Klipper uses as a virtual Z endstop. The documented setup needs no separate Z switch."
       },
       {
         "title": "Fixed installation",
-        "detail": "The mechanism stays on the carriage throughout printing. A probe docking station and the associated pickup and release macros are unnecessary."
+        "detail": "It stays on the carriage, so you need no probe dock and no pickup or release macros."
       }
     ],
     "howItWorks": [
-      "During probing the nozzle contacts the bed and the toolhead lifts relative to the carriage until the switch changes state. The bed must withstand roughly 500 to 800 grams of probing force without appreciable movement. Any looseness in the carriage or deflection of the bed becomes part of the measured displacement. Repeated measurements on a heat-soaked machine reveal how consistently the complete mechanical system returns to its starting position."
+      "The nozzle presses the bed and the toolhead lifts until the switch trips. The bed must take roughly 500 to 800 grams without moving, since carriage play or bed flex shows up in the reading. Repeat readings on a heat-soaked printer show how consistently it returns."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2781,23 +2781,23 @@
       ],
       "prerequisites": [
         "5 V at the toolhead or the specific 24 V sensor PCB",
-        "Matching Tap printed parts, assembly manual and Klipper configuration instructions"
+        "Matching Tap parts, manual and Klipper instructions"
       ],
       "notes": "RC8 requires a full reprint from RC6. Confirm the optical board voltage before connecting power and keep parts from a single revision together."
     },
     "setupAndUsage": [
-      "Verify bed rigidity, rail carriage and extruder arrangement against the compatibility requirements.",
-      "Read the revision errata, print the matching parts and assemble the carriage using the illustrated manual.",
-      "Check sensor voltage and wiring, then apply the Tap instructions to printer.cfg.",
+      "Check bed rigidity, rail carriage and extruder against the compatibility list.",
+      "Read the revision errata, print matching parts and build the carriage from the manual.",
+      "Check sensor voltage and wiring, then add the Tap settings to printer.cfg.",
       "Verify trigger state by lifting the toolhead before allowing controlled Z homing. Stop if the switch fails to change.",
-      "Heat-soak the machine and follow the recommended probe_accuracy samples=100 break-in runs, followed by several normal ten-sample checks."
+      "Heat-soak, run the recommended probe_accuracy samples=100 break-in, then several ten-sample checks."
     ],
     "useCases": [
-      "Switch between build surfaces with different sensing properties.",
-      "Remove docking hardware from a crowded Voron build area.",
-      "Investigate Z repeatability at operating temperature."
+      "Swap build surfaces with different sensing properties.",
+      "Drop probe docks from a crowded Voron.",
+      "Check Z repeatability at operating temperature."
     ],
-    "alternatives": "Klicky uses a detachable probe with docking moves. Tap keeps the sensing mechanism on the toolhead and trades that docking sequence for stricter carriage and bed requirements.",
+    "alternatives": "Klicky uses a detachable probe and docking moves. Tap drops docking but needs a stiffer carriage and bed.",
     "limitations": [
       "The project excludes Switchwire, V1.8, Legacy and V0 beds for insufficient rigidity.",
       "Repeated contact can burnish smooth PEI. The project limits probing temperature to 150 °C."
@@ -2809,11 +2809,11 @@
       },
       {
         "q": "Will stronger magnets always improve results?",
-        "a": "No. Increased retention can resist ringing but raises contact force. Choose the RC8 arrangement with the build surface and motion settings in mind."
+        "a": "No. More retention cuts ringing but raises contact force. Choose the RC8 option for your build surface and motion settings."
       },
       {
         "q": "How many readings should I use to check repeatability?",
-        "a": "The project describes a couple of hundred-sample runs for initial mechanical break-in after heat soaking. It then recommends several normal checks using ten samples each. Compare results under the same thermal conditions before adjusting the carriage or changing retention."
+        "a": "After heat soak, the project suggests a couple of hundred-sample runs to break in the mechanism, then several ten-sample checks. Compare at the same temperature before changing the carriage or retention."
       }
     ],
     "links": {

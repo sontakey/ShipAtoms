@@ -1069,55 +1069,55 @@
     "links": {}
   },
   "magnusthome--rejsacan-esp32": {
-    "tagline": "RejsaCAN puts an ESP32, CAN interface and voltage-sensitive power supply on a 3 by 5 cm board for vehicle instrumentation.",
+    "tagline": "RejsaCAN packs an ESP32, a CAN interface and a voltage-sensing power supply onto a 3 by 5 cm board for in-car instruments.",
     "overview": [
-      "A CAN display plugged into a car can keep drawing power long after the driver leaves. Many diagnostic connectors retain battery voltage with the ignition off. RejsaCAN addresses that installation problem in hardware. Its converter can use the difference between resting battery voltage and charging voltage to switch power to the entire board.",
-      "The project supplies a general-purpose controller, schematics, printable parts and examples. The application is yours to choose. An oil pressure warning needs a reliable source for the measurement and a sensible response when it goes stale. A track-day display might instead prioritize readable updates and a clean shutdown. Both designs can share the same board while using different libraries and signal definitions."
+      "Many diagnostic ports stay live with the ignition off, so a plugged-in CAN display can drain a parked car. RejsaCAN fixes this in hardware: its converter can use the gap between resting and charging voltage to switch the whole board on and off.",
+      "You get the board, schematics, printable parts and examples; the application is yours. An oil pressure warning needs a trusted source and a plan for stale data. A track-day display cares more about readable updates and a clean shutdown."
     ],
     "features": [
       {
         "title": "Automatic power control",
-        "detail": "The default circuit shuts off below its running-voltage threshold and starts again when voltage rises. This reduces parked drain without relying entirely on application sleep code."
+        "detail": "The default circuit shuts off below its running-voltage threshold and restarts when voltage rises, so parked drain doesn't depend only on sleep code."
       },
       {
         "title": "Software hold",
-        "detail": "The documented FORCE_ON signal lets firmware keep the board active during a voltage dip or while finishing work. Check its assignment for the particular revision."
+        "detail": "The documented FORCE_ON signal lets firmware hold power through a voltage dip or until work finishes. Check its pin on your revision."
       },
       {
         "title": "Mechanical references",
-        "detail": "The 3dprint and auxiliary board directories complement the schematics when planning connectors and enclosure space."
+        "detail": "The 3dprint and auxiliary board directories help you plan connectors and enclosure space."
       }
     ],
     "howItWorks": [
-      "The onboard CAN interface connects the ESP32 application to the vehicle bus. A library handles frames, while application code interprets identifiers and byte fields for the chosen vehicle. Separately, the supply circuit decides whether the processor has power. Once the converter shuts down completely, a firmware timer cannot wake the processor. Designs needing timed wake must account for that difference.",
-      "The hardware also exposes a digital indication of the voltage threshold. In the documented mapping SENSE_V_DIG is GPIO08 and FORCE_ON is GPIO17. One tells the application what the supply detector sees, while the other can hold the supply on long enough to complete a controlled shutdown."
+      "The ESP32 reaches the vehicle bus through the onboard CAN interface. A library handles frames; your code decodes IDs and bytes for your car. Power is separate: once the converter shuts down, no firmware timer can wake the processor. Plan for that if you need timed wake.",
+      "In the documented mapping SENSE_V_DIG is GPIO08 and FORCE_ON is GPIO17. SENSE_V_DIG reports what the voltage detector sees. FORCE_ON holds power long enough for a controlled shutdown."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "RejsaCAN ESP32 or ESP32-S3 variant",
         "Documented 5–24 V supply input",
-        "Compatible CAN network and optional display or indicator"
+        "CAN network, plus optional display or indicator"
       ],
       "prerequisites": [
-        "Revision-specific schematic and pin definitions",
+        "Schematic and pin definitions for your revision",
         "Supported CAN library and IDE",
         "Verified signal definitions and a protected bench supply"
       ],
       "notes": "A vehicle with smart charging may cross the voltage threshold while driving. Measure actual voltage behavior before relying on automatic shutdown."
     },
     "setupAndUsage": [
-      "Identify the board version and use its schematic to locate power, CAN and shutdown signals.",
-      "Configure the IDE with the board’s pin definitions and select a matching CAN example.",
+      "Identify your board version and find power, CAN and shutdown signals on its schematic.",
+      "Load the board’s pin definitions and open a matching CAN example.",
       "Use a current-limited bench supply to check startup and shutdown behavior before installation.",
-      "Verify reception on an isolated test bus using known messages and the correct bit rate.",
-      "Test signal scaling and stale-data handling, then check parked current and restart behavior in the intended installation."
+      "Confirm reception on an isolated test bus with known messages at the correct bit rate.",
+      "Test signal scaling and stale-data handling, then check parked current and restart in the car."
     ],
     "useCases": [
-      "Build a supplementary track-day shift indicator.",
-      "Log measurements from a bench CAN network.",
-      "Prototype a low oil pressure annunciator alongside the original instruments."
+      "Build an extra track-day shift light.",
+      "Log readings from a bench CAN network.",
+      "Prototype a low oil pressure warning beside the stock gauges."
     ],
-    "alternatives": "A generic ESP32 and external CAN transceiver make a flexible bench setup. RejsaCAN adds vehicle supply conditioning and parked-power management on the same small board.",
+    "alternatives": "A generic ESP32 plus CAN transceiver is a flexible bench setup. RejsaCAN adds vehicle power conditioning and parked-power control on one small board.",
     "limitations": [
       "There is no universal vehicle decoding firmware.",
       "Charging voltage is an imperfect indication of engine state.",
@@ -1126,11 +1126,11 @@
     "faqs": [
       {
         "q": "Why does the board switch off on a bench supply?",
-        "a": "A steady supply may sit below the automatic running threshold. Review the power options for your revision before assuming the board has failed."
+        "a": "A steady supply may sit below the running threshold. Check your revision’s power options before assuming a fault."
       },
       {
         "q": "Does an OBD connector guarantee access to every gauge value?",
-        "a": "No. The available buses and signal formats vary by vehicle. Verify a known signal against a trusted instrument before displaying it."
+        "a": "No. Buses and signal formats vary by vehicle. Verify a known signal against a trusted instrument before displaying it."
       }
     ],
     "links": {}
@@ -2497,67 +2497,67 @@
     "links": {}
   },
   "esphome--esp-web-tools": {
-    "tagline": "ESP Web Tools embeds an ESP firmware installer in a web page and selects a compatible binary after the user connects a board over USB.",
+    "tagline": "ESP Web Tools puts an ESP firmware installer on a web page that picks the right binary when a board connects over USB.",
     "overview": [
-      "A project with several ESP variants can offer one installation page while keeping separate compiled images. The builder opens the page, chooses a serial port and lets the installer identify the chip. The publisher supplies the binaries and a JSON manifest describing which files belong to each family. This removes the need for every recipient to reproduce the development toolchain.",
-      "Chip detection solves only part of the selection problem. Two ESP32-S3 products can use different displays, pinouts or flash layouts. Newer manifest options also distinguish native USB CDC from an external USB-to-UART bridge. Design the page so users choose the actual product first when several incompatible boards share a processor family and connection type."
+      "One page can install several ESP variants. The installer detects the chip on the chosen serial port, and your JSON manifest maps each chip family to its binaries.",
+      "Detection alone can pick wrong: two ESP32-S3 products can differ in display, pinout or flash layout. Manifests can also split native USB CDC from a USB-to-UART bridge. If boards still match, have users pick their product first."
     ],
     "features": [
       {
         "title": "Manifest-driven flashing",
-        "detail": "Each build lists binary paths and numeric flash offsets. The supplied example illustrates different bootloader locations for ESP32 and ESP32-C3."
+        "detail": "Each build lists binary paths and numeric flash offsets, such as different bootloader offsets for ESP32 and ESP32-C3."
       },
       {
         "title": "Connection-aware variants",
-        "detail": "The optional serialType property accepts cdc or uart. A build without that property can act as a fallback for either connection."
+        "detail": "The optional serialType property takes cdc or uart. A build without it is a fallback for either."
       },
       {
         "title": "Release information",
-        "detail": "Summary and release URL fields can describe updates. The README explains how older ESPHome versions interpret notes nested inside the OTA block."
+        "detail": "Summary and release URL fields describe updates. The README covers how older ESPHome versions read notes in the OTA block."
       }
     ],
     "howItWorks": [
-      "The esp-web-install-button component loads the manifest referenced by the page. After the user grants browser serial access, the installer selects a supported build and writes its parts at the declared addresses. Those addresses come from the firmware build. The browser cannot infer a custom partition scheme from filenames, so publishing an image and its corresponding manifest together is essential.",
-      "In the sample manifest, the original ESP32 bootloader starts at decimal offset 4096 while the ESP32-C3 example starts at zero. Both examples place their application at 65536. That shared application address is no reason to copy an entire flash map between chips."
+      "The esp-web-install-button component loads the manifest. After the user allows serial access, it writes each part at its declared address. The browser can't guess a custom partition scheme, so publish each image with its manifest.",
+      "In the sample, the ESP32 bootloader sits at decimal offset 4096 and the ESP32-C3 one at zero. Both apps sit at 65536, but flash maps still differ by chip."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Supported Espressif targets such as ESP32, ESP32-C3 and ESP32-S2",
-        "Native USB CDC or external USB serial hardware as appropriate"
+        "Native USB CDC or external USB serial hardware"
       ],
       "prerequisites": [
-        "Browser with Web Serial support and a secure page context",
-        "USB data cable and accessible serial device",
-        "Precompiled firmware parts with verified offsets"
+        "A browser with Web Serial on a secure page",
+        "USB data cable and an accessible serial device",
+        "Precompiled firmware parts with checked offsets"
       ],
-      "notes": "The installer also supports firmware outside ESPHome. Features such as onboarding and update metadata depend on what the installed application implements."
+      "notes": "It also installs non-ESPHome firmware. Onboarding and update info depend on that app."
     },
     "setupAndUsage": [
-      "Build each product variant and record the flash arguments emitted by its toolchain.",
-      "Create a manifest with the project name, version, chipFamily and ordered file parts for each target.",
-      "Add serialType variants where the USB connection changes the firmware requirements, and check the manifest against manifest.schema.json.",
-      "Serve the binaries and manifest with the web component and point esp-web-install-button at the manifest URL.",
-      "Test a clean installation on each actual board, then verify serial output and the intended upgrade behavior with an already configured device."
+      "Build each variant and note its flash arguments.",
+      "Write a manifest with the project name, version, chipFamily and ordered file parts per target.",
+      "Add serialType variants where needed and validate against manifest.schema.json.",
+      "Serve the files and point esp-web-install-button at the manifest URL.",
+      "Test a clean install on each board, then check serial output and upgrades on a configured device."
     ],
     "useCases": [
       "Publish a one-click installer for a sensor kit.",
-      "Distribute native USB and UART builds from one support page.",
-      "Give workshop attendees a consistent firmware version without installing an IDE."
+      "Offer native USB and UART builds from one support page.",
+      "Give workshop attendees the same firmware without an IDE."
     ],
-    "alternatives": "PlatformIO and ESP-IDF are appropriate for compilation and debugging. ESP Web Tools covers distribution when recipients need to install a tested build from a browser.",
+    "alternatives": "Compile and debug with PlatformIO or ESP-IDF. Use ESP Web Tools to let people install a tested build from a browser.",
     "limitations": [
       "Browser serial support varies.",
-      "Incorrect offsets can overwrite stored data.",
-      "Identical chip families can conceal incompatible peripherals."
+      "Wrong offsets can overwrite stored data.",
+      "Matching chip families can hide incompatible peripherals."
     ],
     "faqs": [
       {
         "q": "Can the installer compile my YAML or sketch?",
-        "a": "It installs binaries supplied by the publisher. Compile first and publish the resulting parts alongside the manifest."
+        "a": "No. It installs binaries you supply. Compile first and publish the parts with the manifest."
       },
       {
         "q": "Why is a board detected but still running the wrong image?",
-        "a": "Detection establishes the chip and possibly connection type. Separate the product choices if two board designs require different pin maps despite matching both fields."
+        "a": "Detection finds the chip and sometimes the connection type. If two boards need different pin maps but match both, list them as separate products."
       }
     ],
     "links": {
@@ -3181,68 +3181,68 @@
     "links": {}
   },
   "draftshift--stealthchanger": {
-    "tagline": "StealthChanger adds interchangeable toolheads to Voron and other front-mount motion systems using a lightweight shuttle, locating pins and replaceable bushings.",
+    "tagline": "StealthChanger adds swappable toolheads to Voron and other front-mount printers using a shuttle, locating pins and replaceable bushings.",
     "overview": [
-      "A toolchanger has to repeat a mechanical connection closely enough that two nozzles agree on where a printed feature belongs. StealthChanger divides the assembly between a carriage-side shuttle and a backplate on each tool. The printer parks one tool in a dock, moves the shuttle to another and picks it up for the next part of the job.",
-      "The design grew out of difficulties aligning bearings, mounts and heat-set inserts on earlier approaches. Pins and bushings simplify the locating interface and let builders replace wear components without reprinting an entire assembly. Repeatability still depends on print quality, dock alignment and unobstructed travel. A backplate that seats correctly by hand can behave differently when an umbilical pulls sideways at the edge of the gantry."
+      "StealthChanger lets your printer park one toolhead in a dock and pick up another, reseating each one closely enough that the nozzles agree. A shuttle rides on the carriage and grabs a backplate on each tool.",
+      "Pins and bushings replace the hard-to-align bearings and heat-set inserts of earlier designs, and you can swap worn ones without reprinting. Seating still depends on print quality, dock alignment and clear travel. An umbilical pulling sideways at the gantry edge can upset a tool that seats fine by hand."
     ],
     "features": [
       {
         "title": "Several tool families",
-        "detail": "The project lists StealthBurner, Dragon Burner, Rapid Burner, XOL, A4T, AntHead and additional toolheads. Mini StealthBurner appears as a community modification."
+        "detail": "The project lists StealthBurner, Dragon Burner, Rapid Burner, XOL, A4T, AntHead and others. Mini StealthBurner is a community mod."
       },
       {
         "title": "Version markings",
-        "detail": "V1.1 shuttles and backplates carry visible identifiers. The revision changes rigidity and probing behavior and requires matching parts on both sides."
+        "detail": "V1.1 shuttles and backplates are marked. The revision changes rigidity and probing, so both sides must match."
       },
       {
         "title": "Mechanical and firmware resources",
-        "detail": "CAD, STLs, manuals and Klipper material sit together, making it possible to compare the physical dock positions with software coordinates."
+        "detail": "CAD, STLs, manuals and Klipper files live together, so you can check dock positions against software coordinates."
       }
     ],
     "howItWorks": [
-      "The motion system approaches each dock along a defined path. Locating hardware constrains the installed tool relative to the shuttle, while firmware accounts for the remaining nozzle offsets. Dock coordinates describe where to exchange a tool. Tool offsets describe where its nozzle ends up after pickup. Adjusting one to compensate for an error in the other can make the next exchange unreliable."
+      "The locating hardware holds the tool on the shuttle, and Klipper handles the remaining nozzle offset. Dock coordinates say where to swap; tool offsets say where the nozzle lands. Don't fix an error in one by tweaking the other, or the next swap can fail."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Compatible Voron or other front-mount motion system",
+        "Voron or other front-mount motion system",
         "Matching shuttle, backplates, pins, bushings and docks",
-        "Supported toolhead assemblies and appropriate Klipper electronics"
+        "Supported toolheads and Klipper electronics"
       ],
       "prerequisites": [
-        "Revision-specific printed parts and assembly documentation",
-        "Space for parked tools, wiring and filament paths",
-        "A functioning, calibrated base printer"
+        "Printed parts and docs for your revision",
+        "Room for parked tools, wiring and filament",
+        "A working, calibrated printer"
       ],
       "notes": "Check the full swept volume of each tool, including ducts, cables and probes. A dock can reduce usable travel even when the nozzle clears the bed."
     },
     "setupAndUsage": [
-      "Choose a supported tool family and verify the carriage and available docking space in CAD.",
-      "Print a matched shuttle and backplate set, checking the V1.1 markings where applicable.",
+      "Pick a tool family and check carriage and dock space in CAD.",
+      "Print a matched shuttle and backplate set and check the V1.1 markings.",
       "Inspect locating surfaces and fastener recesses and test seating manually with power isolated.",
-      "Mount one dock and measure its approach and pickup coordinates before adding more tools.",
+      "Mount one dock and measure its approach and pickup coordinates first.",
       "Configure the Klipper exchange path and test slow, cold movements with a clear bed and immediate stop access.",
-      "Repeat pickups and measure nozzle offsets before attempting a supervised multi-tool print."
+      "Repeat pickups and measure nozzle offsets before a supervised multi-tool print."
     ],
     "useCases": [
-      "Use separate nozzles for model and support materials.",
-      "Alternate fine detail and high-flow extrusion tools.",
-      "Evaluate repeatable tool seating after a carriage redesign."
+      "Print model and supports from separate nozzles.",
+      "Swap between fine-detail and high-flow tools.",
+      "Test seating after a carriage redesign."
     ],
-    "alternatives": "TapChanger is a closely related reference for Voron tool changing. StealthChanger emphasizes a pin-and-bushing interface and replaceable wear parts across several toolhead families.",
+    "alternatives": "TapChanger is the close Voron relative. StealthChanger uses pins and bushings, with replaceable wear parts, across several toolhead families.",
     "limitations": [
       "V1.1 parts are incompatible with previous versions.",
       "Long-term pin and bushing life was still being evaluated.",
-      "Custom docks require machine-specific calibration."
+      "Custom docks need per-machine calibration."
     ],
     "faqs": [
       {
         "q": "Does the name mean I must use StealthBurner?",
-        "a": "No. Several other toolheads have documented support. Check whether the required backplate belongs to the main release or a community modification."
+        "a": "No. Several other toolheads are supported. Check whether your backplate is in the main release or a community mod."
       },
       {
         "q": "Why does my nozzle offset change after every pickup?",
-        "a": "Inspect seating, debris, cable pull and dock alignment first. A fixed software offset can correct a repeatable displacement but cannot correct inconsistent seating."
+        "a": "Check seating, debris, cable pull and dock alignment. A software offset fixes a repeatable shift, not inconsistent seating."
       }
     ],
     "links": {

@@ -52,9 +52,9 @@ export function ShareKit({ slug }: { slug: string }) {
           tested before posting.
         </p>
         {Object.entries({
-          "X / Twitter": `I put together ${title}. Here’s the ShipAtoms page if you want to dig into the project: ${url}`,
+          "X / Twitter": `I put together ${title}. The ShipAtoms page has the details: ${url}`,
           "Reddit r/esp32": `I’m sharing ${title}. If you’ve worked on something similar with an ESP32, what would you test first?\n\n${url}`,
-          "Reddit r/embedded": `I’ve been working on ${title}. I’d like feedback on what another developer would need to reproduce it. What’s missing from the setup?\n\n${url}`,
+          "Reddit r/embedded": `I’ve been working on ${title}. What would another developer need to reproduce it? What’s missing from the setup?\n\n${url}`,
           "Show HN": `Show HN: ${p.name} – ${topic}\n\n${url}\n\nI made ${p.name}. I’d love to hear what you tried and where you got stuck.`,
         }).map(([label, value]) => (
           <div className="snippet" key={label}>

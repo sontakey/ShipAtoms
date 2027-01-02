@@ -688,27 +688,27 @@
     }
   },
   "ducalex--retro-go": {
-    "tagline": "Retro-Go brings several classic computer and console emulators together under one launcher on the ODROID-GO and other ESP32 handhelds.",
+    "tagline": "Retro-Go runs several classic console and computer emulators from one launcher on the ODROID-GO and other ESP32 handhelds.",
     "overview": [
-      "The useful part of a multi-system handheld is often the time between sessions. Retro-Go organizes a card of game images by system, displays cover art and provides an in-game menu for settings and saves. Start with a small collection of homebrew or personally authorized images so you can verify the controls, sound and persistence for each emulator separately.",
-      "The project documents how to port the launcher, change themes and localize the interface. A port has to account for the screen, controls, audio output and boot process of a particular device. Two handhelds with the same processor can require entirely different installation files and button combinations."
+      "Retro-Go sorts games by system, shows covers and has an in-game menu for settings and saves. Test controls, sound and saves per emulator with a few homebrew or authorized images.",
+      "The docs cover porting, themes and translation. Each port handles its own screen, controls, audio and boot. The same chip can still need different files and buttons."
     ],
     "features": [
       {
         "title": "Artwork lookup",
-        "detail": "The launcher accepts 160 by 168 pixel, 8-bit PNG covers named after a game or indexed by CRC32. A checksum can identify a file even after renaming."
+        "detail": "Covers are 160 by 168 pixel, 8-bit PNGs named after the game or its CRC32. The checksum survives a rename."
       },
       {
         "title": "Network settings",
-        "detail": "A configuration file stores up to four selectable Wi-Fi networks. The About menu displays the address for reaching the handheld from a computer."
+        "detail": "A config file stores up to four Wi-Fi networks. The About menu shows the handheld’s address."
       },
       {
         "title": "External audio",
-        "detail": "On appropriate hardware the audio menu can select an external DAC for headphones."
+        "detail": "On suitable hardware, the audio menu can use an external headphone DAC."
       }
     ],
     "howItWorks": [
-      "The device bootloader installs the firmware from a card or a target-specific serial image. Once running, the launcher matches media and artwork to the selected emulator. The emulated machine has its own idea of persistent cartridge memory. Check the automatic SRAM saving setting alongside emulator snapshots, since returning to a saved machine state and loading a game’s own save are different operations."
+      "The bootloader installs firmware from a card or a target-specific serial image. Check the auto SRAM save setting too: a snapshot restores the machine, not the game’s own save."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -716,40 +716,40 @@
         "Other ESP32 ports with matching display and input definitions"
       ],
       "prerequisites": [
-        "Compatible SD card and target-specific release image",
+        "SD card and the release image for your target",
         "Game images you have permission to use"
       ],
-      "notes": "Keep a backup of the card and record how to enter the original bootloader before replacing firmware."
+      "notes": "Back up the card and note how to enter the original bootloader before flashing."
     },
     "setupAndUsage": [
-      "Download the ODROID-GO .fw release and copy it to /odroid/firmware on the card.",
-      "Hold B while powering up the ODROID-GO and select the firmware in the installer.",
-      "Start the launcher and add a test image in the appropriate system directory.",
-      "Add a matching PNG under the system’s romart directory and verify the preview.",
-      "Save inside a game, exit cleanly and reload it to check persistence before expanding the library."
+      "Copy the ODROID-GO .fw release to /odroid/firmware on the card.",
+      "Hold B at power-up and select the firmware in the installer.",
+      "Add a test image to its system directory.",
+      "Add a matching PNG under that system’s romart directory and check the preview.",
+      "Save in a game, exit, reload and confirm the save before adding more."
     ],
     "useCases": [
-      "Build a portable homebrew test library.",
-      "Design a high-contrast launcher theme for a small LCD.",
-      "Evaluate an external audio board with familiar test material."
+      "A portable homebrew test library.",
+      "A high-contrast launcher theme for a small LCD.",
+      "Testing an external audio board."
     ],
-    "alternatives": "ESP_8_BIT uses composite video and an external controller for television play. Retro-Go focuses on an integrated handheld with removable media and a common launcher.",
+    "alternatives": "ESP_8_BIT outputs composite video for TV play with an external controller. Retro-Go is a handheld launcher with removable media.",
     "limitations": [
       "The MRGC-G32 uses /espgbc/firmware and the MENU control during startup.",
-      "Emulator components have different licenses, including a noncommercial condition for fMSX."
+      "Emulator licenses differ. fMSX is noncommercial only."
     ],
     "faqs": [
       {
         "q": "Why is my cover missing even though the game launches?",
-        "a": "For filename lookup remove the game extension before adding .png. Check system directory, dimensions and bit depth as well."
+        "a": "Drop the game’s extension before adding .png. Check the directory, size and bit depth."
       },
       {
         "q": "Will one firmware image work on any ESP32 handheld?",
-        "a": "Use the release for the specific target. Unsupported screens and button wiring require a port even when the CPU matches."
+        "a": "No. Use your target’s release. Different screens or buttons need a port, even with the same CPU."
       },
       {
         "q": "Can I move a Game Boy save between Retro-Go and a desktop emulator?",
-        "a": "The project documents compatibility with VisualBoyAdvance for cartridge SRAM. Back up both copies and try a single game before transferring a library. The automatic save interval also matters on the handheld. A longer interval can reduce interruptions during play, but it leaves more recent progress at risk if power disappears before the next write."
+        "a": "The project says cartridge SRAM is compatible with VisualBoyAdvance. Back up both copies and test one game first. A longer auto-save interval interrupts play less but loses more progress on power loss."
       }
     ],
     "links": {

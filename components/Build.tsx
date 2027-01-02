@@ -247,8 +247,8 @@ export function Build({
               )}
               {!s.language && !p.chips.length && !s.mentions.length && (
                 <p>
-                  No software stack identified. Check the upstream files for
-                  version and part requirements.
+                  We couldn’t identify the software stack. Check the upstream
+                  files for version and part requirements.
                 </p>
               )}
               {s.language && <p>Primary language · {s.language}</p>}
@@ -344,8 +344,8 @@ export function Build({
             {files.length
               ? "One path per file type from this revision. Check that the board and enclosure variants match before ordering."
               : profile
-                ? "Start with the README and source revision below. This review does not inventory fabrication files."
-                : "No matching design or build files were identified by the file scan."}
+                ? "Start with the README and source revision below. This review doesn’t list fabrication files."
+                : "The file scan found no design or build files."}
           </p>
           <div className="actions">
             {profile && s.readme && (
@@ -453,7 +453,7 @@ export function Build({
                 ? "The repository lists " +
                   s.license +
                   ". Check the terms for hardware and software separately."
-                : "No standard license identified by GitHub. Confirm permission before redistributing files."}
+                : "GitHub found no standard license. Ask for permission before you redistribute files."}
           </p>
           <div className="actions">
             {account && (

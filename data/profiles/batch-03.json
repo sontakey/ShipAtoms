@@ -1395,63 +1395,63 @@
     }
   },
   "schreibfaul1--esp32-miniwebradio": {
-    "tagline": "MiniWebRadio V4 combines an internet radio, SD audio player, alarm clock and touchscreen interface on ESP32-S3, S31 or P4 hardware.",
+    "tagline": "MiniWebRadio V4: internet radio, SD player, alarm clock and touchscreen UI on ESP32-S3, S31 or P4.",
     "overview": [
-      "A finished radio needs a way to manage stations after the enclosure is screwed together. MiniWebRadio keeps up to 999 presets in stations.csv on a FAT32 card and lets the owner edit them through a browser. Matching icons can live on the same card. A station changing its stream address becomes a small library edit instead of a firmware release.",
-      "The display and audio hardware need to be planned together. A large RGB panel can consume enough ESP32-S3 pins to complicate connections for the digital audio converter and optional infrared receiver. Pick a known board layout, mark the occupied pins and check the remaining buses before choosing an amplifier or ordering a front panel."
+      "Up to 999 presets live in stations.csv on a FAT32 card, with icons, and you edit them in a browser. A changed stream address is a list edit, not a new firmware.",
+      "Plan display and audio pins together. A large RGB panel can crowd out the DAC and optional IR receiver on an ESP32-S3. Mark the used pins before you pick an amplifier or front panel."
     ],
     "features": [
       {
         "title": "Several listening modes",
-        "detail": "The interface combines network stations and local music with an alarm, sleep timer, volume, equalization and brightness controls. Network time supplies the clock."
+        "detail": "Stations, local music, alarm, sleep timer, and volume, EQ and brightness controls. Network time sets the clock."
       },
       {
         "title": "Serviceable storage",
-        "detail": "FTP access allows artwork and audio files to be maintained inside a closed cabinet. The documentation gives a FileZilla setup and identifies where to change its default credentials."
+        "detail": "FTP updates artwork and audio in a closed case. The docs cover FileZilla setup and changing the default credentials."
       }
     ],
     "howItWorks": [
-      "The controller retrieves an audio stream or reads a file from the card, decodes it and feeds digital samples to an I2S audio device. PCM5102A is one supported converter. Devices such as PCM5122 and ES8388 also require an I2C control connection, which should be included in the wiring plan.",
-      "The touchscreen and web page offer parallel control paths. This makes a browser useful for entering a long station URL while the front panel handles everyday listening. Boards with Ethernet require attention to the distinction between RMII and RGMII."
+      "The ESP32 decodes a stream or card file and sends samples over I2S. PCM5102A works as is. PCM5122 and ES8388 also need an I2C control line.",
+      "Type long station URLs in the browser and use the touchscreen day to day. On Ethernet boards, check RMII versus RGMII."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "ESP32-S3, ESP32-S31 or ESP32-P4 with at least 8 MB each of flash and PSRAM",
+        "ESP32-S3, ESP32-S31 or ESP32-P4 with 8 MB or more each of flash and PSRAM",
         "Supported TFT touchscreen, FAT32 SD card and adapter",
-        "Compatible I2S DAC or amplifier"
+        "I2S DAC or amplifier"
       ],
       "prerequisites": [
-        "Board-specific build configuration and programming cable",
-        "Network access and a working stream URL",
-        "Suitable speaker amplifier for a line-level converter"
+        "Board build config and programming cable",
+        "Network and a working stream URL",
+        "Speaker amp if you use a line-level DAC"
       ],
-      "notes": "A line-level DAC and a speaker power amplifier perform different jobs. Select the output stage for the speaker or powered audio input you intend to use."
+      "notes": "A line-level DAC can't drive a speaker. Match the output stage to your speaker or powered input."
     },
     "setupAndUsage": [
-      "Check the board’s flash and external RAM and allocate display, card and audio pins.",
-      "Unpack Content_on_SD_Card.zip to the prepared card and inspect stations.csv.",
-      "Configure the board, touchscreen and audio device, then build and flash the matching firmware.",
-      "Test a local file first to establish that decoding and audio output work.",
-      "Connect to the network, confirm clock synchronization and edit a station through the browser. Change default file access credentials."
+      "Check flash and PSRAM, then assign display, card and audio pins.",
+      "Unzip Content_on_SD_Card.zip to the card and review stations.csv.",
+      "Configure board, screen and audio, then build and flash.",
+      "Play a local file first to prove the audio path.",
+      "Join the network, check the clock, edit a station in the browser and change the default file access credentials."
     ],
     "useCases": [
-      "Build a bedside radio with an alarm and dimmable screen.",
-      "Reuse powered desktop speakers with a standalone station selector.",
-      "Maintain a kitchen radio’s presets from a laptop without opening its case."
+      "A bedside radio with alarm and dimmable screen.",
+      "A station selector for powered desktop speakers.",
+      "Edit kitchen radio presets from a laptop."
     ],
-    "alternatives": "A Raspberry Pi running Volumio suits a larger network audio library. MiniWebRadio focuses on an appliance-style touchscreen, local presets and clock functions on a microcontroller.",
+    "alternatives": "Volumio on a Raspberry Pi suits a big network library. MiniWebRadio is a microcontroller appliance with presets and a clock.",
     "limitations": [
-      "The documented FLAC support limits block size to 16 KB.",
-      "Some RGB screen layouts leave very few free GPIOs for accessories."
+      "FLAC block size is limited to 16 KB.",
+      "Some RGB screen layouts leave few free GPIOs."
     ],
     "faqs": [
       {
         "q": "Why do local files play while a station stays silent?",
-        "a": "Local playback verifies much of the audio path. Check the stream address, network and supported codec before rewiring the DAC."
+        "a": "Then the audio path works. Check the stream address, network and codec before you rewire the DAC."
       },
       {
         "q": "Can I manage stations without removing the SD card?",
-        "a": "Yes. Edit presets in the web interface. FTP also provides access to files such as the station artwork."
+        "a": "Yes, in the web interface. FTP also reaches files such as station artwork."
       }
     ],
     "links": {
