@@ -89,8 +89,8 @@ export default async function Page({ params }: Props) {
 
       <div className={styles.ctaStrip}>
         <div>
-          <h2>Build and export your Gerbers in the browser</h2>
-          <p>Free client-side RS-274X Gerber ZIP generator with realistic ENIG gold and backlit FR-4 preview.</p>
+          <h2>Make your Gerbers in the browser</h2>
+          <p>Free, and your files stay on your device.</p>
         </div>
         <div className={styles.btnRow}>
           <a href={spec.toolCtaHref} className={styles.primaryBtn}>{spec.toolCtaLabel}</a>
@@ -129,13 +129,13 @@ export default async function Page({ params }: Props) {
 
       {gallery.length > 0 && (
         <section aria-labelledby="examples-heading">
-          <h2 id="examples-heading">Credited real-world examples</h2>
+          <h2 id="examples-heading">Credited builds</h2>
           <div className={styles.galleryGrid}>
             {gallery.map((item) => (
               <article key={item.id} className={styles.galleryCard}>
-                <div className={styles.galleryMeta}>{item.date} · {item.metrics}</div>
+                <div className={styles.galleryMeta}>{item.date}</div>
                 <h3>{item.title}</h3>
-                <p><strong>Creator:</strong> {item.creator} ({item.handle})</p>
+                <p>By {item.creator} ({item.handle})</p>
                 <p>{item.summary}</p>
                 <div className={styles.galleryLinks}>
                   <a href={item.xUrl} target="_blank" rel="noopener noreferrer">View post on X</a>
@@ -164,25 +164,25 @@ export default async function Page({ params }: Props) {
         <div className={styles.subpageGrid}>
           <a href="/guides/pcb-art" className={styles.subpageCard}>
             <h3>PCB Art Complete Guide</h3>
-            <p>The 5-layer paint palette, fab costs, common mistakes and full credited X gallery.</p>
+            <p>Layers, fab costs and the full gallery.</p>
           </a>
           {siblings.map((s) => (
             <a key={s.slug} href={s.href} className={styles.subpageCard}>
               <h3>{s.title}</h3>
-              <p>{s.description}</p>
+              <p>{s.blurb}</p>
             </a>
           ))}
         </div>
       </section>
 
       <p className={styles.disclosure}>
-        Affiliate disclosure: Outbound PCBWay links carry rel=&quot;sponsored nofollow&quot; and may earn ShipAtoms a referral credit at no extra cost to you.
+        Affiliate disclosure: PCBWay links are marked rel=&quot;sponsored nofollow&quot; and may earn ShipAtoms a referral credit at no cost to you.
       </p>
 
       <aside className={styles.sponsorBar}>
         <div>
           <h2>Sponsor this guide</h2>
-          <p>Reach makers designing PCB art and ordering small-batch boards. Founding placements start at $49/month.</p>
+          <p>Reach makers who design PCB art. Placements start at $49/month.</p>
         </div>
         <a href="/advertise" className={styles.secondaryBtn}>View sponsorship rates</a>
       </aside>

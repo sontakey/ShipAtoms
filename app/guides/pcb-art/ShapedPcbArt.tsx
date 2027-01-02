@@ -15,10 +15,9 @@ export function ShapedPcbArt({ artist }: { artist?: "sourcode" | "vee" }) {
         <section className={styles.example} aria-labelledby="sourcode-pcb-art">
           <div>
             <h3 id="sourcode-pcb-art">
-              How SourCode makes the board outline part of the art
+              SourCode: make the outline part of the art
             </h3>
             <p>
-              Start with the silhouette.{" "}
               <a
                 href={sour.creatorUrl}
                 target="_blank"
@@ -26,18 +25,12 @@ export function ShapedPcbArt({ artist }: { artist?: "sourcode" | "vee" }) {
               >
                 SourCode (@SourCode2026)
               </a>{" "}
-              photographed a butterfly-shaped PCB with a brushed silver panel on
-              one wing, plus two angular boards that fit together along a curve.
-              The pale blue and black pieces continue one circular diagram
-              across the gap between them.
+              made a butterfly-shaped board and two angular boards that share
+              one circular diagram.
             </p>
             <p>
-              To try this layout in KiCad, draw the outer silhouette on
-              Edge.Cuts and leave generous material around corners, mounting
-              holes and narrow tabs. Use copper for the large metallic areas and
-              silkscreen for small technical labels. Leave some of the solder
-              mask plain so the fine details stay readable. SourCode's pale blue
-              board reserves small peach and orange marks for accents.
+              Try this: draw the silhouette on Edge.Cuts first, and leave extra
+              board around corners and narrow tabs.
             </p>
             <p>
               <a href="/reels/2139031914250195386">
@@ -47,12 +40,11 @@ export function ShapedPcbArt({ artist }: { artist?: "sourcode" | "vee" }) {
               <a href="/tools/pcb-art-studio">
                 sketch a layered design in PCB Art Studio
               </a>
-              . SourCode's post does not include downloadable design files or
-              state a reuse license.
+              .
               {artist === "sourcode" ? (
                 <>
                   {" "}
-                  For wearable examples, read about{" "}
+                  For wearable examples, see{" "}
                   <a href="/guides/pcb-art/badges#vee-pcb-art">
                     Vee's PCB badges
                   </a>
@@ -70,7 +62,7 @@ export function ShapedPcbArt({ artist }: { artist?: "sourcode" | "vee" }) {
         <section className={styles.example} aria-labelledby="vee-pcb-art">
           <div>
             <h3 id="vee-pcb-art">
-              Use color and copper like a graphic designer, with Vee
+              Vee: color and copper as graphic design
             </h3>
             <p>
               <a
@@ -80,32 +72,16 @@ export function ShapedPcbArt({ artist }: { artist?: "sourcode" | "vee" }) {
               >
                 Vee (@bonecato)
               </a>{" "}
-              shared seven images showing how a circuit board can carry a
-              graphic identity. The muShenzhen badges reuse one ticket-shaped
-              layout in blue, green, red and black, with a small notch on each
-              side. Each badge has its own role and an NFC label near the
-              bottom.
+              shared seven PCB art images, including muShenzhen badges that
+              reuse one layout in four mask colors and the Eden Engine card by{" "}
+              <a href="https://x.com/greater_expanse/status/2139022885503037793" target="_blank" rel="noopener noreferrer">@greater_expanse</a>.
             </p>
             <p>
-              The other images show different ways to draw with PCB layers. A
-              cat is made from parallel gold-colored traces. The purple Eden Engine card, by{" "}
-              <a href="https://x.com/greater_expanse/status/2139022885503037793" target="_blank" rel="noopener noreferrer">@greater_expanse</a>,
-              pairs a dotted white eye with a gold starburst and looks brighter
-              where light shines through it. A green ornamental
-              board turns internal cutouts into part of the pattern.
-            </p>
-            <p>
-              For a badge series, keep the outline, lanyard slot and type sizes
-              the same, then change the solder mask color and label. Hold a thin
-              sample board against a light to see how much its copper-free areas
-              glow before committing to a design. Check cutouts and narrow
-              bridges against your fabricator's limits.
+              Try this: for a badge series, keep the outline and type sizes
+              fixed, and change only the mask color and label.
             </p>
             <p>
               <a href="/reels/2138239930627448840">See Vee's seven images</a>.
-              Vee quoted a post about Iterx AI's desktop PCB machine but wrote
-              in a reply that these pieces were not made with it. We found no
-              public design files or reuse license for this collection.
               {artist === "vee" ? (
                 <>
                   {" "}

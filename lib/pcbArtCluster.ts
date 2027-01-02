@@ -6,10 +6,8 @@ export interface GalleryItem {
   xUrl: string;
   reelsUrl?: string;
   category: "wall-art" | "backlit-lamps" | "business-cards" | "badges" | "gold-enig";
-  metrics: string;
   date: string;
   summary: string;
-  technique: string;
 }
 
 export interface SubpageSpec {
@@ -19,6 +17,7 @@ export interface SubpageSpec {
   title: string;
   seoTitle: string;
   description: string;
+  blurb: string;
   answer: string;
   checkedOn: string;
   keyFacts: [string, string][];
@@ -38,10 +37,8 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     handle: "@soumya_design",
     xUrl: "https://x.com/soumya_design/status/2138531475805049315",
     category: "wall-art",
-    metrics: "4,731 likes · 1,398 bookmarks · 146k views",
     date: "2026-12-31",
-    summary: "Three fabricated PCB wall-art panels proving that copper pours, soldermask and gold plating compete directly with framed prints.",
-    technique: "Multi-tone copper pours + soldermask contrast on rigid FR-4 panels.",
+    summary: "Three framed wall-art panels in copper, mask and gold.",
   },
   {
     id: "soumya-lamp",
@@ -51,10 +48,8 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     xUrl: "https://x.com/soumya_design/status/2137909545326502347",
     reelsUrl: "/reels?id=2137909545326502347",
     category: "backlit-lamps",
-    metrics: "148 likes · 54 bookmarks · 80k views (8s video)",
     date: "2026-12-29",
-    summary: "Illuminated circuitry lamp where rear LEDs glow warmly through exposed FR-4 fiberglass windows between dark copper traces.",
-    technique: "Copper-free translucent FR-4 windows with matching F.Mask and B.Mask openings.",
+    summary: "A lamp that glows through bare FR-4 between copper traces.",
   },
   {
     id: "modeotec-bitcoin",
@@ -63,10 +58,8 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     handle: "@ModeotecArt / @bleepsignal",
     xUrl: "https://x.com/ModeotecArt/status/2138918510541803543",
     category: "gold-enig",
-    metrics: "Credited collaboration (photo in parent post by @bleepsignal)",
     date: "2027-01-01",
-    summary: "High-contrast Bitcoin artwork on matte black soldermask with 24k gold ENIG exposed copper and crisp white silkscreen. Photo on parent post: https://x.com/bleepsignal/status/2138820149465755988.",
-    technique: "Matte black soldermask + ENIG gold copper pours + white silkscreen legend.",
+    summary: "Bitcoin art in gold ENIG on matte black. Photo in the parent post: https://x.com/bleepsignal/status/2138820149465755988.",
   },
   {
     id: "tixlegeek-badge",
@@ -76,10 +69,8 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     xUrl: "https://x.com/tixlegeek/status/2138621258971455976",
     reelsUrl: "/reels?id=2138621258971455976",
     category: "badges",
-    metrics: "40 likes · 11 bookmarks · 2k views (19s video)",
     date: "2026-12-31",
-    summary: "Hand-designed electronic conference badge for leHack 2026 featuring seven network and hardware hacking challenges and animated LED effects. Full write-up and source code marked coming soon at cyberpunk.company.",
-    technique: "Hand-drawn PCB art + animated LED matrix + interactive CTF hardware.",
+    summary: "A hand-drawn leHack 2026 badge with seven hacking challenges.",
   },
   {
     id: "tsugumasa-dj-card",
@@ -88,10 +79,8 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     handle: "@tsugumasa320",
     xUrl: "https://x.com/tsugumasa320/status/2138180574925946915",
     category: "business-cards",
-    metrics: "335 likes · 125 bookmarks · 17.8k views",
     date: "2026-12-30",
-    summary: "Custom-outline Japanese PCB business card shaped and detailed like a miniature DJ controller with jog wheels and faders.",
-    technique: "Custom Edge.Cuts outline + exposed metallic pads + high-density silkscreen.",
+    summary: "A business card shaped like a small DJ controller.",
   },
   {
     id: "bonecato-2027",
@@ -101,10 +90,8 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     handle: "@bonecato",
     xUrl: "https://x.com/bonecato/status/2138239930627448840",
     category: "wall-art",
-    metrics: "7,175 likes · 2,446 bookmarks · 146k views",
     date: "2026-12-30",
-    summary: "Viral showcase of graphic-design-first PCB artwork highlighting why designers are adopting EDA tools and prototype fabs as a new print medium.",
-    technique: "Vector illustration separated into copper, mask and silkscreen layers.",
+    summary: "PCB art by graphic designers, including muShenzhen badges in four mask colors.",
   },
   {
     id: "sourcode-shaped",
@@ -114,10 +101,8 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     xUrl: "https://x.com/SourCode2026/status/2139031914250195386",
     reelsUrl: "/reels/2139031914250195386",
     category: "wall-art",
-    metrics: "1,425 likes · 407 bookmarks · 35k views",
     date: "2027-01-01",
-    summary: "Photographs of a butterfly-shaped PCB and two angular pale blue and black boards that fit together around a circular diagram.",
-    technique: "Custom outlines, metallic graphics, fine silkscreen labels and small peach accents.",
+    summary: "A butterfly-shaped PCB and two angular boards that fit together around one circular diagram.",
   },
   {
     id: "cqcqcqdx-wave",
@@ -126,24 +111,23 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     handle: "@cqcqcqdx",
     xUrl: "https://x.com/cqcqcqdx/status/2137629762663420087",
     category: "wall-art",
-    metrics: "581 likes · 96 bookmarks · 12.2k views",
     date: "2026-12-28",
-    summary: "Blue soldermask and gold ENIG tribute to Hokusai's Great Wave mounted on a wooden desk stand — a clear example of commercial Etsy PCB art demand.",
-    technique: "Royal blue soldermask + ENIG gold copper + white silkscreen foam.",
+    summary: "Hokusai's Great Wave in blue and gold, sold on Etsy.",
   },
 ];
 
 export const PCB_ART_SUBPAGES: SubpageSpec[] = [
   {
     slug: "business-cards",
+    blurb: "Card size, QR codes that scan, and NFC.",
     href: "/guides/pcb-art/business-cards",
     keyword: "pcb business card",
-    title: "PCB business cards: design, QR codes, NFC and ordering guide",
+    title: "PCB business cards: QR codes, NFC and ordering",
     seoTitle: "PCB Business Cards: Design, Templates & Fab Pricing",
     description:
-      "Design and order custom PCB business cards (85 x 55 mm) with ENIG gold QR codes, custom outlines and optional NFC. Compare fab prices and export Gerbers free.",
+      "A PCB business card template guide: size, QR codes, NFC and fab prices for a circuit board business card, with free Gerber export in your browser.",
     answer:
-      "A standard PCB business card is 85 x 55 mm on 2-layer FR-4 (0.8 mm to 1.6 mm thick) with matte black soldermask, ENIG gold lettering and a scannable QR code. Ordering 10 to 30 bare cards directly from a prototype fab costs roughly $21 to $29 in ENIG gold (before shipping), compared to $18 to $50 per custom card from retail sellers.",
+      "A standard PCB business card is 85 x 55 mm, on two-layer FR-4 that is 0.8 to 1.6 mm thick. Ten to 30 bare ENIG cards cost about $21 to $29 from a prototype fab before shipping. Retail sellers charge $18 to $50 per card.",
     checkedOn: "2027-01-01",
     keyFacts: [
       ["Standard size", "85 x 55 mm (ISO/IEC 7810 ID-1)"],
@@ -153,42 +137,41 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
     ],
     sections: [
       {
-        heading: "Choosing thickness, outline and finish",
+        heading: "Circuit board business card size, thickness and finish",
         body: [
-          "Standard 1.6 mm FR-4 feels substantial on a desk and never bends, while 0.8 mm or 1.0 mm slips comfortably into a wallet alongside credit cards. Both thicknesses cost the same at JLCPCB and PCBWay on standard 2-layer runs.",
-          "Custom silhouettes — like @tsugumasa320's DJ controller business card or a mini synth outline — add zero extra tooling cost at most prototype fabs as long as the entire board fits inside 100 x 100 mm and avoids tight internal corners smaller than a 1.0 mm routing bit.",
+          "Use 1.6 mm for a rigid card, or 0.8 to 1.0 mm if it should fit in a wallet. Both cost the same on standard 2-layer runs at JLCPCB and PCBWay.",
+          "Custom outlines, like @tsugumasa320's DJ controller card, cost nothing extra at most fabs. Keep the board inside 100 x 100 mm and make inside corners wide enough for a 1.0 mm router bit.",
         ],
       },
       {
-        heading: "Making QR codes actually scan on a PCB",
+        heading: "Setting up a PCB business card template with a QR code",
         body: [
-          "Phone cameras rely on reflectance contrast. Exposed ENIG gold on matte black soldermask scans reliably when the QR code is at least 22 x 22 mm with a 1.5 mm quiet zone around it. Keep the URL short (under 40 characters) so the QR version stays at Version 2 or 3 with large, crisp modules.",
+          "Exposed ENIG gold on matte black mask scans well. Make the code at least 22 x 22 mm with a 1.5 mm quiet zone, and keep the URL under 40 characters so the modules stay large.",
         ],
         bullets: [
-          "Avoid placing silkscreen ink inside the QR modules; fabs clip ink near mask openings.",
-          "Keep bright overhead glare in mind — matte black soldermask outperforms glossy green for camera scanning.",
-          "Always test-scan your preview on a phone screen before submitting Gerbers.",
+          "Keep silkscreen out of the QR code. Fabs clip ink near mask openings.",
+          "Scan the preview with your phone before you order.",
         ],
       },
       {
         heading: "Passive cards vs NFC business cards",
         body: [
-          "Passive PCB cards require zero soldering and zero BOM parts — just upload your Gerber ZIP and hand them out. If you want tap-to-share vCards, you can route a 13.56 MHz spiral copper antenna on F.Cu and solder a single NTAG215 or ST25TV IC plus a tuning capacitor, or stick a thin NTAG215 sticker cleanly on the back.",
+          "A passive card has no parts. Upload the Gerbers and hand the cards out. For tap-to-share, route a 13.56 MHz copper antenna and solder an NTAG215 or ST25TV chip with a tuning capacitor. Or stick a thin NTAG215 sticker on the back.",
         ],
       },
     ],
     faqs: [
       {
         q: "How much does it cost to fabricate 10 or 30 PCB business cards?",
-        a: "At JLCPCB (verified 2026-10-01 quote engine), 2-layer boards under 100 x 100 mm cost $21.60 for 10 pcs or $28.90 for 30 pcs in ENIG 1u gold, or $6.10 for 10 pcs in lead-free HASL, plus shipping. PCBWay offers 10 pcs HASL from $5 promo pricing with ENIG quoted live.",
+        a: "At JLCPCB (quoted 2026-10-01), 2-layer boards under 100 x 100 mm cost $21.60 for 10 or $28.90 for 30 in ENIG gold, or $6.10 for 10 in lead-free HASL, plus shipping. PCBWay starts at $5 for 10 in HASL.",
       },
       {
         q: "What thickness is best for a PCB business card?",
-        a: "Choose 0.8 mm or 1.0 mm if recipients will keep the card in a wallet, or 1.6 mm if you want a rigid desk-piece feel or plan to mount tactile switches or a USB edge connector.",
+        a: "Use 0.8 or 1.0 mm for a wallet card. Use 1.6 mm for a rigid card, or one with switches or a USB edge connector.",
       },
       {
         q: "How do I stop the fab from printing an order number on my card?",
-        a: "Select 'Remove Order Number' (usually a $1 to $2 add-on) or place the fab's 'JLCJLCJLCJLC' marker text on the back silkscreen in an unobtrusive corner.",
+        a: "Select Remove Order Number, usually a $1 to $2 add-on. Or put the fab's marker text (JLCJLCJLCJLC at JLCPCB) in a corner on the back.",
       },
     ],
     featuredGalleryIds: ["tsugumasa-dj-card", "modeotec-bitcoin"],
@@ -197,14 +180,15 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
   },
   {
     slug: "wall-art",
+    blurb: "Panels, coasters and earrings in ENIG gold.",
     href: "/guides/pcb-art/wall-art",
     keyword: "pcb wall art",
-    title: "PCB wall art, coasters and jewelry: sizing, frames and ENIG gold",
+    title: "PCB wall art, coasters and jewelry",
     seoTitle: "PCB Wall Art, Coasters & Jewelry: Design & Fab Guide",
     description:
-      "Turn illustrations into framed PCB wall art, 90 mm hex coasters or gold ENIG earrings. Learn layer contrast, mounting holes, pricing and Gerber export.",
+      "Make PCB wall art, a 90 mm PCB coaster, PCB jewelry or PCB earrings in lead-free ENIG gold. Sizes, mounting holes, layer contrast and fab prices.",
     answer:
-      "PCB wall art, coasters and jewelry use the same 2-layer FR-4 process as functional electronics, substituting graphic copper pours and ENIG gold plating for printed ink. Standard 100 x 100 mm panels and 90 mm coasters stay inside prototype promo tiers ($18 to $29 for 5 to 30 ENIG boards), while retail Etsy pieces sell for $18 to $35+ per single board.",
+      "PCB wall art, coasters and jewelry use the same 2-layer FR-4 process as any circuit board, with copper and gold in place of ink. Five to 30 ENIG boards up to 100 x 100 mm cost $18 to $29. Etsy pieces sell for $18 to $35 or more each.",
     checkedOn: "2027-01-01",
     keyFacts: [
       ["Coaster size", "90 x 90 mm (hex or circle)"],
@@ -214,27 +198,32 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
     ],
     sections: [
       {
-        heading: "Why ENIG gold and matte black dominate wall art",
+        heading: "Why ENIG gold and matte black dominate PCB wall art",
         body: [
-          "The most shared PCB wall art pieces — from Soumya.design's framed circuitry panels to Fzero x Modeotec's 24k gold ENIG Bitcoin board and Hokusai Great Wave tributes — rely on three high-contrast layers: deep matte black or royal blue soldermask, gleaming ENIG gold exposed copper, and crisp white silkscreen highlights.",
-          "Adding a fourth subtle tone via copper-under-soldermask gives flat graphic illustrations physical relief that catches room light as you walk past the frame.",
+          "Most popular pieces, from Soumya.design's framed panels to the Fzero x Modeotec Bitcoin board, put gold ENIG and white silkscreen on matte black or blue mask. Copper under the mask adds a subtler fourth tone that catches the light.",
         ],
       },
       {
-        heading: "Designing coasters, stands and jewelry",
+        heading: "PCB coasters",
         body: [
-          "For coasters (90 x 90 mm), choose 1.6 mm thickness, round or hexagonal Edge.Cuts, and attach stick-on cork backing so hot mugs do not scratch tables. For earrings and pendants, drop thickness to 0.8 mm to keep weight low, always specify lead-free ENIG (never leaded HASL for skin contact), and place a 2.0 mm to 3.2 mm plated hole at the top edge for jump rings.",
+          "Make coasters 90 x 90 mm and 1.6 mm thick, round or hexagonal. Stick cork on the back so mugs don't scratch the table.",
+        ],
+      },
+      {
+        heading: "PCB jewelry and PCB earrings",
+        body: [
+          "Use 0.8 mm boards to keep them light. Order lead-free ENIG, never leaded HASL, for anything that touches skin. Put a 2.0 to 3.2 mm plated hole at the top for the jump ring.",
         ],
       },
     ],
     faqs: [
       {
         q: "Is PCB jewelry safe to wear against skin?",
-        a: "Order lead-free ENIG (RoHS compliant) rather than leaded HASL, and optionally seal the edges with a thin clear acrylic or epoxy coat so raw fiberglass edges stay smooth.",
+        a: "Order lead-free ENIG (RoHS compliant), not leaded HASL. You can also seal the edges with clear acrylic or epoxy so the fiberglass stays smooth.",
       },
       {
         q: "How do I mount PCB wall art?",
-        a: "Add four 3.2 mm M3 mounting holes inset 5 mm from the corners for brass standoffs, or omit holes and float-mount the board inside a shadow-box frame or slotted wooden desk stand.",
+        a: "Add four 3.2 mm (M3) holes 5 mm in from the corners for brass standoffs. Or skip the holes and use a shadow-box frame or a slotted wooden stand.",
       },
     ],
     featuredGalleryIds: ["soumya-wall-art", "modeotec-bitcoin", "bonecato-2027", "cqcqcqdx-wave"],
@@ -243,14 +232,15 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
   },
   {
     slug: "badges",
+    blurb: "Wearable boards with LEDs and SAO headers.",
     href: "/guides/pcb-art/badges",
     keyword: "pcb badge",
-    title: "Electronic conference badges and badge life: PCB art that runs code",
+    title: "Electronic conference badges and badge life",
     seoTitle: "PCB Conference Badges & Badge Life: Design Guide",
     description:
-      "Learn how DEF CON, leHack and SAO electronic conference badges combine hand-drawn PCB art, rear LEDs and microcontrollers. Includes real examples and fab specs.",
+      "Design a PCB badge or electronic conference badge with hand-drawn art, reverse-mount LEDs and SAO headers, with DEF CON and leHack examples.",
     answer:
-      "Electronic conference badges — known in the hardware community as badge life — turn a lanyard-worn PCB into both a piece of art and an interactive gadget with LEDs, Wi-Fi/BLE or hardware hacking challenges. Designers pair custom board outlines and exposed ENIG artwork with rear-mounted LEDs shining through translucent FR-4 windows and standard 6-pin SAO headers.",
+      "Electronic conference badges, known as badge life, are PCB art you wear on a lanyard, with LEDs, radios or hacking challenges built in. Makers put the parts on the back and shine LEDs through bare FR-4 windows.",
     checkedOn: "2027-01-01",
     keyFacts: [
       ["Typical size", "70 x 90 mm to 100 x 100 mm"],
@@ -260,27 +250,27 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
     ],
     sections: [
       {
-        heading: "What makes badge life different from static PCB art",
+        heading: "What makes a PCB badge different from static PCB art",
         body: [
-          "On a conference badge, the artwork is the enclosure. Components go on the back side whenever possible so the front face stays clean and uninterrupted. Reverse-mount 0603 or 0805 LEDs solder onto the rear copper layer and shine forward through copper-free, soldermask-free FR-4 windows directly behind eyes, logos or circuit lines.",
-          "A great recent example is Tixlegeek's Cool Kids Badge built for leHack 2026 in Paris: hand-designed PCB art (no AI) paired with seven network and hardware hacking challenges and animated LED effects. Watch the clip on ShipAtoms Reels or follow cyberpunk.company for the upcoming open-source release.",
+          "On a badge, the art is the enclosure, so put the parts on the back. Reverse-mount 0603 or 0805 LEDs on the rear shine forward through windows with no copper or mask.",
+          "Tixlegeek's Cool Kids Badge for leHack 2026 in Paris pairs hand-drawn art with seven network and hardware hacking challenges. Watch the clip on ShipAtoms Reels. Tixlegeek says the source is coming at cyberpunk.company.",
         ],
       },
       {
         heading: "SAO headers and badge compatibility",
         body: [
-          "Adding a 2x3 (6-pin) 2.54 mm SAO header with 3.3 V, GND, SDA, SCL and two GPIO pins lets attendees plug mini PCB art add-ons directly into your badge. Keep the SAO socket clear of tall batteries and silkscreen pin 1 clearly on the back.",
+          "A 2x3, 2.54 mm SAO header (3.3 V, GND, SDA, SCL and two GPIO) lets people plug small add-on boards into your badge. Keep it clear of tall batteries and mark pin 1 on the back.",
         ],
       },
     ],
     faqs: [
       {
         q: "How do conference badges get glowing LED effects without visible parts on the front?",
-        a: "Builders solder reverse-mount LEDs on the back of the board over small windows where both top and bottom copper and soldermask have been removed. Light diffuses smoothly through the translucent FR-4 fiberglass.",
+        a: "Solder reverse-mount LEDs on the back, under small windows with copper and mask removed on both sides. The FR-4 spreads the light.",
       },
       {
         q: "Should badge artwork polygons connect to GND?",
-        a: "If the badge uses Wi-Fi, BLE or NFC, keep copper art pours away from the RF antenna keepout zone. Elsewhere, tying large background pours to GND with 0.3 mm clearance reduces EMI and keeps copper density balanced.",
+        a: "If the badge uses Wi-Fi, BLE or NFC, keep art pours out of the antenna keepout. Elsewhere, tie large background pours to GND with 0.3 mm clearance.",
       },
     ],
     featuredGalleryIds: ["tixlegeek-badge", "soumya-lamp"],
@@ -289,14 +279,15 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
   },
   {
     slug: "backlit-lamps",
+    blurb: "Let LEDs glow through bare FR-4.",
     href: "/guides/pcb-art/backlit-lamps",
     keyword: "backlit pcb art",
-    title: "Backlit PCB art lamps: designing translucent FR-4 light panels",
+    title: "Backlit PCB art lamps",
     seoTitle: "Backlit PCB Art Lamps: Translucent FR-4 Design Guide",
     description:
-      "Design backlit PCB art lamps where rear LEDs shine through exposed FR-4 fiberglass. Learn exact mask openings, 0.8 mm thickness and LED diffuser spacing.",
+      "Make backlit PCB art lamps: LEDs glow through bare FR-4 where copper and mask are removed. Mask openings, 0.8 mm boards and LED spacing.",
     answer:
-      "A backlit PCB art lamp uses the natural translucency of bare FR-4 fiberglass as a built-in light diffuser. Wherever you remove both front and back copper and open both front and back soldermask, rear LEDs glow warm amber-white through the board while solid copper pours block the light to create razor-sharp silhouettes.",
+      "A backlit PCB art lamp uses bare FR-4 as a diffuser. Where you remove copper and open the mask on both sides, LEDs behind the board glow through. Solid copper blocks the light and draws sharp outlines.",
     checkedOn: "2027-01-01",
     keyFacts: [
       ["Best thickness", "0.8 mm or 1.0 mm FR-4"],
@@ -308,37 +299,37 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
       {
         heading: "How light travels through a two-layer PCB",
         body: [
-          "Copper is 100% opaque, even at standard 1 oz (35 um) thickness. Soldermask is semi-opaque (matte black blocks almost all light; white diffuses softly). Bare FR-4 fiberglass with both soldermask layers opened transmits warm, diffused light like frosted stained glass.",
-          "As seen in Soumya.design's 80k-view Circuitry Art Lamp video, combining opaque copper traces, matte dark soldermask and glowing FR-4 windows produces a dramatic illuminated wall or desk lamp from a single flat board.",
+          "Copper blocks all light. Black mask blocks almost all of it, and white mask diffuses it. Bare FR-4 with both masks open glows warm, like frosted glass.",
+          "Soumya.design's Circuitry Art Lamp video shows the effect: dark traces over glowing FR-4 windows.",
         ],
       },
       {
         heading: "Step-by-step backlit lamp design rules",
         body: [
-          "Follow four mechanical and layer rules so your first backlit panel lights evenly with no dark hotspots:",
+          "Four rules for an even glow:",
         ],
         bullets: [
-          "Order 0.8 mm or 1.0 mm FR-4 thickness — 1.6 mm absorbs noticeably more light and shifts the glow darker amber.",
-          "Open BOTH F.Mask and B.Mask over every glowing region, and remove copper from BOTH F.Cu and B.Cu in those exact coordinates.",
-          "Place a 5 V WS2812B LED strip or warm-white COB ring 12 to 20 mm behind the board inside a simple 3D-printed frame with white interior walls to bounce light evenly.",
-          "Test the glow before ordering by toggling Backlit FR-4 Windows and Simulate Rear LED Glow inside the ShipAtoms PCB Art Converter.",
+          "Order 0.8 or 1.0 mm FR-4. A 1.6 mm board absorbs more light and looks darker.",
+          "Over every glowing area, remove copper on F.Cu and B.Cu and open F.Mask and B.Mask.",
+          "Put a 5 V WS2812B strip or warm-white COB ring 12 to 20 mm behind the board, in a frame with white inner walls.",
+          "Preview the glow with Backlit FR-4 Windows and Simulate Rear LED Glow in the ShipAtoms PCB Art Converter.",
         ],
       },
     ],
     howToSteps: [
-      { name: "Separate glowing windows from opaque traces", text: "Map the brightest or designated lamp regions to bare FR-4 (no F.Cu, no B.Cu, open F.Mask and open B.Mask) while keeping foreground lines in copper." },
-      { name: "Set board thickness to 0.8 mm or 1.0 mm", text: "Choose thinner FR-4 in your fab quote so rear LEDs shine through brightly without needing high-power drivers." },
-      { name: "Export and verify both mask layers", text: "Inspect F_Mask.gts and B_Mask.gbs in a Gerber viewer to confirm every backlit window is open on both sides and free of bottom copper pour." },
-      { name: "Mount rear LEDs with 12-20 mm standoff", text: "Place warm-white or addressable 5 V LEDs behind the panel inside a shallow 3D-printed bezel so the FR-4 diffuses individual LED points into a smooth glow." },
+      { name: "Separate glowing windows from opaque traces", text: "Map glowing areas to bare FR-4 (no copper, both masks open) and keep foreground lines in copper." },
+      { name: "Set board thickness to 0.8 mm or 1.0 mm", text: "Pick thinner FR-4 in the quote so LEDs shine through without high-power drivers." },
+      { name: "Export and verify both mask layers", text: "Open F_Mask.gts and B_Mask.gbs in a Gerber viewer. Check that every window is open on both sides with no bottom copper." },
+      { name: "Mount rear LEDs with 12-20 mm standoff", text: "Put the LEDs in a shallow 3D-printed bezel behind the panel so the FR-4 blends them into a smooth glow." },
     ],
     faqs: [
       {
         q: "Does black soldermask let LED light through?",
-        a: "Matte black soldermask blocks almost all light. To let LEDs shine through cleanly, you must add soldermask openings on both F.Mask and B.Mask over copper-free FR-4 regions.",
+        a: "Barely. Matte black blocks almost all light, so open both F.Mask and B.Mask over copper-free areas.",
       },
       {
         q: "What color does bare FR-4 glow when backlit with white LEDs?",
-        a: "Standard FR-4 has a natural pale yellow-green fiberglass resin tint, so cool-white LEDs glow warm cream-amber and warm-white LEDs glow rich golden amber.",
+        a: "FR-4 has a pale yellow-green tint. Cool-white LEDs glow cream-amber, and warm-white LEDs glow golden amber.",
       },
     ],
     featuredGalleryIds: ["soumya-lamp", "soumya-wall-art"],
@@ -347,14 +338,15 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
   },
   {
     slug: "kicad",
+    blurb: "Polygons, GND nets and SVG tools.",
     href: "/guides/pcb-art/kicad",
     keyword: "pcb art kicad",
-    title: "How to make PCB art in KiCad: polygons, GND nets and SVG tools",
+    title: "How to make PCB art in KiCad",
     seoTitle: "How to Make PCB Art in KiCad: Polygons, GND & SVG Tools",
     description:
-      "Learn how to make PCB art in KiCad: copper polygons vs GND nets, Image Converter, svg2shenzhen, Gerbolyze, PCBmodE and browser image-to-Gerber export.",
+      "SVG to KiCad for PCB art: copper polygons, GND nets, Image Converter, svg2shenzhen, Gerbolyze and PCBmodE, or make Gerbers in your browser.",
     answer:
-      "To make PCB art in KiCad, convert your artwork into filled polygons on F.Cu, F.Mask and F.Silkscreen using KiCad's built-in Image Converter, svg2shenzhen (Inkscape) or Gerbolyze. For passive art boards, floating copper polygons work fine; on active circuits, tie large copper art zones to GND with 0.25-0.5 mm clearance around signal traces.",
+      "Turn your art into filled polygons on F.Cu, F.Mask and F.Silkscreen with KiCad's Image Converter, svg2shenzhen or Gerbolyze. Leave the polygons floating on art-only boards. On circuits, tie large art zones to GND with 0.25 to 0.5 mm clearance.",
     checkedOn: "2027-01-01",
     keyFacts: [
       ["Built-in tool", "KiCad Image Converter (GPL-3.0)"],
@@ -364,40 +356,40 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
     ],
     sections: [
       {
-        heading: "Polygons vs GND nets: answering the #1 KiCad PCB art question",
+        heading: "Polygons vs GND nets in KiCad PCB art",
         body: [
-          "Builders new to PCB art often ask (as @malexhc8o recently did on X): are PCB art graphics just polygons, and should they be tied to GND or another net? The short answer is yes — every metallic gold shape or raised trace is a copper polygon or zone on F.Cu.",
-          "If your board has no active electronics (wall art, coasters, passive business cards), leave art polygons unconnected (no net). Fabs etch them without issue. If your board has a microcontroller, USB port or RF antenna, connect large background art fills to GND so they behave as a predictable reference plane, keep a keepout around RF antennas, and run DRC before exporting.",
+          "@malexhc8o asked on X whether PCB art is just polygons, and whether to tie it to GND. It is: every gold shape is a copper polygon or zone on F.Cu.",
+          "On boards with no electronics, leave the polygons unconnected. On boards with a microcontroller, USB port or antenna, connect large art fills to GND, keep clear of the antenna and run DRC.",
         ],
       },
       {
-        heading: "Comparing verified PCB art tools (2027)",
+        heading: "SVG to KiCad: comparing PCB art tools (2027)",
         body: [
-          "Pick the workflow that matches how you prefer to draw:",
+          "Pick the one that fits how you draw:",
         ],
         bullets: [
-          "ShipAtoms Browser Converter (/tools/pcb-art): Zero install; upload PNG/JPG/SVG, tune 5 tone layers including backlit FR-4, and export fab-ready RS-274X Gerbers directly in your browser.",
-          "KiCad Image Converter (built into KiCad 8/9/10): Converts monochrome bitmaps into .kicad_mod footprints placed on F.Cu, F.Mask or F.Silkscreen. Best when adding a single logo or graphic to a real circuit board.",
-          "svg2shenzhen (github.com/badgeek/svg2shenzhen-next): Inkscape extension that maps named SVG layers directly into a full KiCad PCB project with Edge.Cuts, copper, mask and silkscreen.",
-          "Gerbolyze (github.com/jaseg/gerbolyze, MIT): Command-line tool that composites SVG overlays directly onto existing Gerber and Excellon files without bloating your KiCad layout.",
-          "PCBmodE (github.com/boldport/pcbmode, MIT): Python-based EDA tool built by Boldport specifically for organic, curved, artistic circuit boards.",
+          "ShipAtoms Browser Converter (/tools/pcb-art): nothing to install. Upload a PNG, JPG or SVG, set five tones and download Gerbers.",
+          "KiCad Image Converter (built into KiCad 8, 9 and 10): turns a bitmap into a footprint on F.Cu, F.Mask or F.Silkscreen. Good for one logo on a real circuit.",
+          "svg2shenzhen (github.com/badgeek/svg2shenzhen-next): an Inkscape extension that turns named SVG layers into a full KiCad board.",
+          "Gerbolyze (github.com/jaseg/gerbolyze, MIT): a command-line tool that adds SVG art to existing Gerber and drill files.",
+          "PCBmodE (github.com/boldport/pcbmode, MIT): Boldport's Python EDA tool for curved, organic boards.",
         ],
       },
     ],
     howToSteps: [
-      { name: "Prepare high-contrast layers", text: "Separate your artwork into 3 to 5 flat tones: silkscreen white, exposed ENIG gold, copper-under-mask, bare soldermask and optional backlit FR-4." },
-      { name: "Import into KiCad or convert directly to Gerbers", text: "Use KiCad Image Converter or svg2shenzhen for KiCad projects, or use /tools/pcb-art to generate RS-274X Gerbers directly from a PNG or SVG." },
-      { name: "Assign nets and check clearances", text: "Leave passive art polygons unconnected, or tie background pours to GND on active boards while maintaining at least 0.2 mm trace/space clearance." },
-      { name: "Preview Gerbers and remove order number", text: "Inspect F.Cu, F.Mask, B.Mask, F.Silkscreen and Edge.Cuts in a Gerber viewer, then upload the ZIP and select Remove Order Number." },
+      { name: "Prepare high-contrast layers", text: "Split the art into 3 to 5 flat tones, one for each PCB layer." },
+      { name: "Import into KiCad or convert directly to Gerbers", text: "Use KiCad Image Converter or svg2shenzhen, or make Gerbers from a PNG or SVG at /tools/pcb-art." },
+      { name: "Assign nets and check clearances", text: "Leave art polygons floating on passive boards. On active boards, tie pours to GND and keep at least 0.2 mm clearance." },
+      { name: "Preview Gerbers and remove order number", text: "Check every layer in a Gerber viewer, then upload the ZIP and select Remove Order Number." },
     ],
     faqs: [
       {
         q: "Can I make PCB art without installing KiCad?",
-        a: "Yes. You can upload any PNG, JPG or SVG to the free ShipAtoms Image to PCB Art Converter (/tools/pcb-art) and export a validated RS-274X Gerber ZIP right in your browser.",
+        a: "Yes. Upload a PNG, JPG or SVG to the free ShipAtoms converter (/tools/pcb-art) and download Gerbers in your browser.",
       },
       {
         q: "Why did my silkscreen disappear over my gold artwork?",
-        a: "PCB fabs automatically clip silkscreen ink wherever there is a soldermask opening so ink does not contaminate exposed metal pads. Keep silkscreen lines outside F.Mask openings.",
+        a: "Fabs remove silkscreen wherever the mask is open, so ink stays off exposed metal. Keep silkscreen outside F.Mask openings.",
       },
     ],
     featuredGalleryIds: ["bonecato-2027", "modeotec-bitcoin", "tixlegeek-badge"],
