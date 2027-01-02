@@ -537,27 +537,27 @@
     }
   },
   "stack-chan--stack-chan": {
-    "tagline": "The community Stack-chan firmware makes an M5StackChan CoreS3 programmable through JavaScript mini apps called MODs. A browser simulator lets you try a behavior before installing it on the robot.",
+    "tagline": "Community Stack-chan firmware lets you program an M5StackChan CoreS3 with JavaScript mini apps called MODs and try them in a browser simulator first.",
     "overview": [
-      "A small head movement can change the meaning of a facial expression. Stack-chan gives an application author a way to experiment with that timing without rebuilding the entire embedded runtime for every change. Published MODs provide working starting points, and block-based samples can open directly in an editor for a first experiment.",
-      "The project also covers the physical side of the robot with cases and schematics. Its standard configuration is the M5StackChan CoreS3, the device used for physical release validation. That distinction helps owners of earlier community builds decide how much hardware adaptation to expect. A familiar case shape alone cannot establish that a display or servo driver matches the standard target."
+      "A small head movement changes what a face means. Stack-chan lets you tune that timing without rebuilding the runtime. Published MODs and block samples give you working starting points.",
+      "The project also publishes cases and schematics. Its standard target and physical test device is the M5StackChan CoreS3. Older community builds may need adapting: a matching case doesn't mean a matching display or servo driver."
     ],
     "features": [
       {
         "title": "Browser firmware installer",
-        "detail": "Chrome or Edge can load the community runtime over a USB data connection. Installing a release this way avoids setting up ESP-IDF and the Moddable SDK locally."
+        "detail": "Chrome or Edge flashes the runtime over a USB data cable, with no ESP-IDF or Moddable SDK install."
       },
       {
         "title": "MOD Gallery",
-        "detail": "A published application can run in the simulator or be installed on a physical device. Block samples provide an editable route into the same collection."
+        "detail": "Run a published app in the simulator or on the robot. Block samples make the collection editable."
       },
       {
         "title": "Mechanical references",
-        "detail": "Case designs and circuit schematics help builders reconcile a custom body with the electrical assumptions of the firmware."
+        "detail": "Cases and schematics help you match a custom body to the firmware's electrical assumptions."
       }
     ],
     "howItWorks": [
-      "The firmware supplies the embedded JavaScript environment and the services that drive the robot. A MOD describes the behavior layered on top. The simulator is useful for visual state changes and application logic, while the actual body reveals inertia, travel limits and the apparent speed of a gesture. A short pause that looks natural on a screen can seem quite different when a motor is still settling."
+      "The firmware provides the JavaScript runtime and robot services, and a MOD adds behavior. The simulator shows states and logic. The real body shows inertia, travel limits and true speed, so a pause that looks right on screen can feel wrong while a motor settles."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -565,24 +565,24 @@
         "Optional joystick remote controller"
       ],
       "prerequisites": [
-        "Chrome or Edge with a USB data cable for browser installation",
-        "Moddable SDK and ESP-IDF for firmware development beyond the prebuilt installer"
+        "Chrome or Edge and a USB data cable",
+        "Moddable SDK and ESP-IDF for firmware development"
       ],
-      "notes": "Installing the community firmware replaces the M5Stack factory image. Keep the product recovery instructions and M5Burner available if the original experience matters."
+      "notes": "Installing the community firmware replaces the M5Stack factory image. Keep the recovery instructions and M5Burner if you want it back."
     },
     "setupAndUsage": [
-      "Open the MOD Gallery and run a sample in the simulator to see which behavior you want to change.",
-      "Connect the robot over USB and open the project's web firmware installer in Chrome or Edge.",
-      "Choose M5StackChan CoreS3 and flash the release after checking the factory recovery procedure.",
-      "Open an editable block sample, change a gesture or delay and replay the sequence.",
-      "Install the MOD on the robot and observe the physical movement with space around the head."
+      "Run a MOD Gallery sample in the simulator.",
+      "Connect the robot over USB and open the web installer in Chrome or Edge.",
+      "Check the factory recovery procedure, choose M5StackChan CoreS3 and flash.",
+      "Open a block sample, change a gesture or delay and replay it.",
+      "Install the MOD and watch the movement with space around the head."
     ],
     "useCases": [
-      "Teach event-driven programming using a visible facial reaction.",
-      "Prototype a desk timer whose character changes expression at the end.",
-      "Compare gesture timing on a simulated face and a moving enclosure."
+      "Teach event-driven programming with a visible reaction.",
+      "Prototype a desk timer whose face changes at the end.",
+      "Compare gesture timing in the simulator and on the robot."
     ],
-    "alternatives": "M5Stack's StackChan repository follows the manufacturer firmware, phone applications and server. Choose that codebase for factory app integration. The community project is especially useful for a workshop where people want to edit and exchange small behaviors from a browser.",
+    "alternatives": "M5Stack's StackChan repository tracks the manufacturer firmware, phone apps and server; use it for factory app integration. The community project suits workshops that edit and swap behaviors in a browser.",
     "limitations": [
       "The factory image is replaced during installation.",
       "Physical release testing centers on CoreS3.",
@@ -591,11 +591,11 @@
     "faqs": [
       {
         "q": "Do I need a joystick to get started?",
-        "a": "No. The remote is optional. A supported robot and USB data cable are enough for the browser installation route."
+        "a": "No. A supported robot and a USB data cable are enough."
       },
       {
         "q": "Can I go back to M5Stack's original software?",
-        "a": "Yes. Follow the manufacturer product documentation and restore the factory firmware using M5Burner. Removing a MOD alone leaves the community runtime installed."
+        "a": "Yes. Restore the factory firmware with M5Burner per the manufacturer's docs. Removing a MOD leaves the community runtime installed."
       }
     ],
     "links": {
@@ -603,27 +603,27 @@
     }
   },
   "m5stack--stackchan": {
-    "tagline": "M5Stack's StackChan repository brings the CoreS3 robot firmware, wireless remote, phone apps and server together. It is the place to trace how a factory robot responds to a handheld controller or phone.",
+    "tagline": "M5Stack's StackChan repository holds the CoreS3 robot firmware, wireless remote, phone apps and server, so you can trace how the robot answers each control.",
     "overview": [
-      "The CoreS3 forms the face and much of the sensing system. Its 2-inch capacitive display sits alongside a 0.3 megapixel camera, dual microphones, a 1 W speaker, proximity and ambient light sensing and a nine-axis inertial unit. The ESP32-S3 has 16 MB of flash and 8 MB of PSRAM, with microSD available for additional storage.",
-      "The body adds another set of inputs and outputs. Two feedback servos turn and tilt the face, twelve RGB LEDs sit in two rows and a three-zone touch surface can distinguish where the robot was touched. Infrared transmit and receive hardware and an NFC module offer interaction paths that a bare CoreS3 does not provide."
+      "The CoreS3 is the face: a 2-inch capacitive display, 0.3 megapixel camera, dual microphones, 1 W speaker, proximity and light sensing and a nine-axis IMU. Its ESP32-S3 has 16 MB of flash, 8 MB of PSRAM and microSD.",
+      "The body adds two feedback servos to turn and tilt the face, twelve RGB LEDs in two rows, a three-zone touch surface, infrared transmit and receive and an NFC module."
     ],
     "features": [
       {
         "title": "Two-axis movement",
-        "detail": "The horizontal mechanism supports continuous 360-degree rotation while the vertical axis covers 90 degrees. The different ranges matter when translating a directional command into a pose."
+        "detail": "Horizontal rotation is a continuous 360 degrees; vertical covers 90. Map directions to poses with both ranges in mind."
       },
       {
         "title": "Handheld remote",
-        "detail": "ESP-NOW provides a direct wireless control path. The remote has its own firmware directory, making it possible to follow both sides of a command."
+        "detail": "The remote uses ESP-NOW and has its own firmware directory, so you can read both sides of a command."
       },
       {
         "title": "Phone interaction",
-        "detail": "The iOS and Android applications support video viewing and remote avatar control. Server sources accompany the clients for investigating connected functions."
+        "detail": "The iOS and Android apps show video and drive the avatar. Server sources are included."
       }
     ],
     "howItWorks": [
-      "A useful way to read the code is to start at an input and follow it to the body. For joystick control, compare the command produced by the remote with its handler in the robot firmware. For video, begin with the phone client and trace the corresponding service and camera path. The linked StackChan board support package is the hardware reference when a behavior depends on a specific peripheral."
+      "Follow an input to the body. Match the remote's joystick command to its firmware handler, or trace video from the phone client through the service to the camera. The StackChan board support package covers peripherals."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -633,36 +633,36 @@
       ],
       "prerequisites": [
         "USB-C power and data connection",
-        "M5Stack product guide and StackChan board support package for custom device code"
+        "M5Stack product guide and StackChan board support package for custom code"
       ],
-      "notes": "A CoreS3 alone can exercise display and sensor code. Body-specific movement and touch tests require the additional electronics."
+      "notes": "A bare CoreS3 runs display and sensor code. Movement and touch tests need the body."
     },
     "setupAndUsage": [
-      "Identify the installed factory software version and compare it with the available repository revision.",
-      "Power the assembled robot over USB-C with free space around both axes and observe its startup expressions.",
-      "Follow the product guide to connect the mobile app and check video and avatar control separately.",
-      "Test a small movement from the remote and compare the remote and firmware handlers.",
-      "Use the matching app, server or firmware build instructions for the component being changed and repeat the same interaction."
+      "Compare the factory software version with the repository revision.",
+      "Power the robot over USB-C with room around both axes and watch it start.",
+      "Connect the app per the product guide; test video and avatar control separately.",
+      "Send a small move from the remote and compare the remote and firmware handlers.",
+      "Rebuild the app, server or firmware you changed and repeat the interaction."
     ],
     "useCases": [
-      "Trace a joystick gesture through an ESP-NOW controller pair.",
-      "Prototype a touch-sensitive character using separate body zones.",
-      "Investigate a phone video issue independently from local motor control."
+      "Trace a joystick gesture across the ESP-NOW pair.",
+      "Prototype a touch-sensitive character with separate body zones.",
+      "Debug phone video apart from motor control."
     ],
-    "alternatives": "The community Stack-chan project emphasizes JavaScript MODs and browser tools. M5Stack's code is a closer match for extending the shipping mobile experience. Arduino and UiFlow2 offer additional routes for device-only experiments with the M5Stack ecosystem.",
+    "alternatives": "The community Stack-chan project centers on JavaScript MODs and browser tools; M5Stack's code matches the shipping app. Arduino and UiFlow2 suit device-only work.",
     "limitations": [
-      "Published sources can lag released firmware and mobile apps.",
-      "Forcing a powered joint by hand can damage the mechanism.",
-      "Continuous horizontal rotation does not imply equivalent vertical travel."
+      "Published sources can lag released firmware and apps.",
+      "Forcing a powered joint by hand can damage it.",
+      "The vertical axis does not rotate continuously like the horizontal one."
     ],
     "faqs": [
       {
         "q": "Why does a feature on my robot seem absent from the code?",
-        "a": "M5Stack warns that public updates may trail product releases. Record the app and firmware versions before comparing handlers or attempting a rebuild."
+        "a": "M5Stack warns public updates may trail product releases. Note your app and firmware versions first."
       },
       {
         "q": "Does the joystick use the same connection as phone video?",
-        "a": "The factory remote uses ESP-NOW. Test that path separately from app video since a working joystick does not confirm the camera and app connection."
+        "a": "No. The remote uses ESP-NOW, so a working joystick proves nothing about the camera and app link. Test them separately."
       }
     ],
     "links": {
@@ -671,66 +671,66 @@
     }
   },
   "tinygs--tinygs": {
-    "tagline": "TinyGS turns an ESP32 and a compatible LoRa radio into a ground station for satellites, weather probes and other airborne transmitters. Received packets join a public network of observations.",
+    "tagline": "TinyGS turns an ESP32 and a compatible LoRa radio into a ground station for satellites, weather probes and other airborne transmitters, feeding a public network.",
     "overview": [
-      "A small receiver can contribute useful data during the few minutes a satellite is above its horizon. Stations elsewhere extend that coverage as the spacecraft travels. TinyGS exposes the station list, supported satellites and incoming packets, so a builder can compare a local reception with what other observers heard during the same pass.",
-      "Start with the frequency band rather than the display or enclosure. Heltec WiFi LoRa 32 boards have shipped in different radio variants, and a T-Beam marked for 433 MHz serves a different purpose from one sold for 868 or 915 MHz. The antenna and radio front end both need to suit the intended signal. A successful USB flash tests neither. For example, check the frequency variant printed on a Heltec V2 before reusing an antenna from another station."
+      "A satellite passes overhead in minutes; other stations cover the rest of its path. TinyGS lists stations, satellites and packets, so you can compare your reception on a pass.",
+      "Pick the band first. Heltec WiFi LoRa 32 boards ship in several radio variants, and a 433 MHz T-Beam differs from an 868 or 915 MHz one. Match antenna and radio to the signal; a USB flash tests neither. Check a Heltec V2's printed variant before reusing an antenna."
     ],
     "features": [
       {
         "title": "Integrated receiver boards",
-        "detail": "The supported list includes Heltec WiFi LoRa 32 V1 and V2, the ESP32-S3 Heltec V3 with SX1262 and several T-Beam configurations."
+        "detail": "Heltec WiFi LoRa 32 V1 and V2, the ESP32-S3 Heltec V3 with SX1262 and several T-Beam configurations."
       },
       {
         "title": "Custom radio assemblies",
-        "detail": "An ESP32 development board can pair with an SX127x or SX126x module. The project distinguishes crystal and temperature-compensated oscillator versions of the SX126x."
+        "detail": "Pair an ESP32 board with an SX127x or SX126x module. Crystal and temperature-compensated oscillator SX126x versions are listed separately."
       },
       {
         "title": "Station maintenance",
-        "detail": "After initial installation the project offers local web updates and an automatic update path, useful for a receiver mounted away from the workbench."
+        "detail": "After the first install, update over the local web page or automatically."
       }
     ],
     "howItWorks": [
-      "The LoRa transceiver handles the physical radio signal. The ESP32 configures the receiver, collects decoded packets and uses its network connection to report them. A local OLED is optional on documented custom builds. The station page and live packet feed give a second view of operation, helping distinguish a receiver that is online and quiet from one that has lost its network connection."
+      "The LoRa transceiver receives; the ESP32 configures it and reports decoded packets over the network. A local OLED is optional on documented custom builds. The station page and live feed show whether a quiet receiver is still online."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Supported Heltec LoRa 32 or T-Beam board",
         "ESP32 with SX126x or SX127x for custom builds",
-        "Antenna matched to the selected band"
+        "Antenna matched to the band"
       ],
       "prerequisites": [
-        "USB data cable and Chrome for initial web installation",
-        "Wi-Fi access and TinyGS station configuration details"
+        "USB data cable and Chrome for the web installer",
+        "Wi-Fi and TinyGS station details"
       ],
-      "notes": "On custom boards identify the oscillator as well as the radio family. A temperature-compensated oscillator can require different control settings from a plain crystal."
+      "notes": "On custom boards, identify the oscillator too. A temperature-compensated one can need different control settings."
     },
     "setupAndUsage": [
-      "Check the supported satellite list and select a transmitter within the receiver's intended band.",
-      "Connect the appropriate antenna and identify the exact board revision.",
-      "Use the TinyGS web installer in Chrome or build the corresponding PlatformIO environment.",
-      "Complete the ground-station configuration with network and station details.",
-      "Confirm the station appears online, then compare its packet history with nearby stations during a relevant pass."
+      "Pick a supported satellite in your receiver's band.",
+      "Fit the right antenna and note the exact board revision.",
+      "Flash with the TinyGS web installer in Chrome or the matching PlatformIO environment.",
+      "Enter your network and station details.",
+      "Check the station is online, then compare packets with nearby stations on a pass."
     ],
     "useCases": [
       "Collect telemetry from a supported low-orbit satellite.",
-      "Compare two antenna locations across repeated passes.",
-      "Run a headless receiving station for an amateur radio club."
+      "Compare two antenna spots over repeated passes.",
+      "Run a headless station for an amateur radio club."
     ],
-    "alternatives": "A general software-defined radio with SatNOGS covers a broader range of receiving experiments. TinyGS offers a compact dedicated path for supported LoRa signals. Meshtastic uses many similar boards for terrestrial messaging and serves a different network.",
+    "alternatives": "SatNOGS with a software-defined radio covers more experiments; TinyGS is a compact path for supported LoRa signals. Meshtastic uses similar boards for a separate ground messaging network.",
     "limitations": [
-      "Only compatible radio configurations and signal formats can be decoded.",
-      "A station can stay online throughout a period with no usable passes.",
-      "The Arduino IDE route requires manual dependency installation."
+      "Only compatible radio configurations and signal formats decode.",
+      "A station can be online with no usable passes.",
+      "The Arduino IDE route needs dependencies installed by hand."
     ],
     "faqs": [
       {
         "q": "Is an OLED required for a homemade station?",
-        "a": "No. The custom SX126x and SX127x configurations list the display as optional. Use the network station page to check operation."
+        "a": "No. The custom SX126x and SX127x builds list it as optional. Check the network station page instead."
       },
       {
         "q": "Why am I online but seeing no packets?",
-        "a": "Check the target frequency, antenna and expected visibility first. Compare observations from nearby receivers before assuming a firmware fault."
+        "a": "Check the frequency, antenna and whether a satellite is overhead. Compare with nearby receivers before blaming firmware."
       }
     ],
     "links": {
@@ -1077,27 +1077,27 @@
     }
   },
   "esphome--home-assistant-voice-pe": {
-    "tagline": "Home Assistant Voice Preview Edition's source repository contains the ESPHome configuration, custom components, sounds and KiCad hardware files for the dedicated Assist voice terminal.",
+    "tagline": "Source for Home Assistant Voice Preview Edition: ESPHome configuration, custom components, sounds and KiCad hardware files for the Assist voice terminal.",
     "overview": [
-      "An owner trying to restore a silent device and a developer changing the listening feedback need different parts of this project. The official browser installer restores published firmware. The main YAML explains how the terminal moves between waiting for a wake word, accepting a command and returning a response. The hardware directory supports deeper questions about the physical controls and expansion connector.",
-      "A useful first customization is to follow one interaction from idle back to idle. Watch the light ring as a command starts and listen for the response. Compare those observations with the named voice assistant phases in the configuration. If the terminal visibly begins listening, the next place to investigate is the selected Assist pipeline and its connection to Home Assistant."
+      "The official browser installer restores published firmware. The main YAML shows how the terminal moves from wake word to command to reply. The hardware directory covers controls and the expansion connector.",
+      "Follow one interaction from idle back to idle. Match the light ring and reply to the voice assistant phases in the configuration. If listening starts but stalls, check the Assist pipeline and its link to Home Assistant."
     ],
     "features": [
       {
         "title": "Explicit interaction states",
-        "detail": "The configuration assigns identifiers to phases including idle and waiting for a command. Feedback can change as the conversation progresses instead of treating the whole exchange as a single busy state."
+        "detail": "Named phases such as idle and waiting for a command let feedback change through the conversation, not show one busy state."
       },
       {
         "title": "Separate expansion modules",
-        "detail": "The modules directory contains Grove power and I2C configurations. These show how an external peripheral fits into the rest of the device definition."
+        "detail": "The modules directory holds Grove power and I2C configurations for adding an external peripheral."
       },
       {
         "title": "Hardware and release references",
-        "detail": "KiCad files accompany the software. Separate factory and 8 MB YAML files document packaging differences that matter when reproducing a release."
+        "detail": "KiCad files ship with the software. Separate factory and 8 MB YAML files record packaging differences for reproducing a release."
       }
     ],
     "howItWorks": [
-      "The terminal handles local interaction with the microphones, controls, speaker and light ring. ESPHome connects that hardware to Home Assistant, where the selected Assist pipeline determines how speech becomes an action and a spoken reply. The source also references pinned Sendspin components. Keeping those dependencies aligned with the configuration helps distinguish an audio build problem from an issue in the home automation server."
+      "The terminal runs the microphones, controls, speaker and light ring. ESPHome links them to Home Assistant, whose Assist pipeline turns speech into action and reply. Keep the pinned Sendspin components aligned with the configuration to separate audio build problems from server issues."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1108,36 +1108,36 @@
       "prerequisites": [
         "Home Assistant installation with an Assist pipeline",
         "Wi-Fi, suitable USB-C power and a data-capable cable for browser recovery",
-        "ESPHome build environment for source modifications"
+        "ESPHome build environment for source changes"
       ],
-      "notes": "Confirm the device variant before building a custom image. The published recovery installer is the simpler route for returning a stock terminal to service."
+      "notes": "Confirm the device variant before a custom build. The recovery installer is the simpler way back to stock."
     },
     "setupAndUsage": [
-      "Power the device and follow the official setup guide to connect it to Wi-Fi and Home Assistant.",
-      "Select the intended voice assistant and expose a test entity with an unambiguous name.",
-      "Ask for one simple action and check the light sequence, entity state and spoken response separately.",
-      "For a source change, start with the matching YAML and preserve its component version references.",
-      "If recovery is needed, use the linked firmware installer over USB and repeat the same command."
+      "Power the device and follow the official setup guide to join Wi-Fi and Home Assistant.",
+      "Pick the voice assistant and expose a clearly named test entity.",
+      "Ask for one simple action, then check lights, entity state and spoken reply separately.",
+      "For source changes, start from the matching YAML and keep its component version references.",
+      "To recover, use the linked firmware installer over USB and repeat the command."
     ],
     "useCases": [
-      "Restore a voice terminal after a failed customization.",
-      "Investigate where a spoken light command stalls.",
-      "Plan a Grove sensor addition using the board schematic and module configuration."
+      "Restore a terminal after a failed customization.",
+      "Find where a spoken light command stalls.",
+      "Plan a Grove sensor from the schematic and module configuration."
     ],
-    "alternatives": "An ESP32-S3-BOX running ESPHome offers another route to a voice satellite with a screen. Voice Preview Edition provides a purpose-built set of audio controls and a light ring, with the exact production configuration available for inspection.",
+    "alternatives": "An ESP32-S3-BOX running ESPHome is a voice satellite with a screen. Voice Preview Edition has purpose-built audio controls, a light ring and an inspectable production configuration.",
     "limitations": [
       "Firmware alone does not supply a configured Assist pipeline.",
       "Cloud and local speech processing have different connectivity requirements.",
-      "Factory packaging and developer configurations should be matched to the device variant."
+      "Match factory and developer configurations to the device variant."
     ],
     "faqs": [
       {
         "q": "Does a local wake word mean all speech stays in my home?",
-        "a": "No. Check the speech recognition, conversation and synthesis services selected in Home Assistant. Their configuration determines where the remaining processing runs."
+        "a": "No. The speech recognition, conversation and synthesis services you choose in Home Assistant decide where the rest runs."
       },
       {
         "q": "Do I need KiCad to reinstall the firmware?",
-        "a": "No. The hardware files are for examining or modifying the electronics. The official installer handles software recovery directly."
+        "a": "No. The hardware files are for the electronics. The official installer handles software recovery."
       }
     ],
     "links": {
@@ -1484,27 +1484,27 @@
     }
   },
   "bigbag--papyrix-reader": {
-    "tagline": "PapyriX replaces the reading firmware on several compact ESP32 e-paper devices. It handles EPUB layout, embedded illustrations and custom presentation while keeping book data on removable storage.",
+    "tagline": "PapyriX replaces the reading firmware on several small ESP32 e-paper devices, with EPUB layout, embedded images and custom styling. Books stay on removable storage.",
     "overview": [
-      "The Xteink names conceal an important hardware split. Original X3 and X4 units share one ESP32-C3 release. The X4 Pro and X4 v2 Classic use different ESP32-S3 images, and the reTerminal Sticky and Murphy M4 each have their own installation process. Matching the exact product name matters even when two readers share a processor.",
-      "The reading experience is a separate reason to investigate the firmware. EPUB 2 and EPUB 3 support includes CSS formatting, and EPUB and FB2 books can contain JPEG, PNG and BMP illustrations. A useful evaluation set includes an illustrated chapter, a title with long headings and a book using the intended language. These expose different questions about image sizing, font coverage and line breaks."
+      "Match your exact model. The original X3 and X4 share an ESP32-C3 release, the X4 Pro and X4 v2 Classic use different ESP32-S3 images, and the reTerminal Sticky and Murphy M4 each install differently.",
+      "It supports EPUB 2 and EPUB 3 with CSS, plus JPEG, PNG and BMP images in EPUB and FB2 books. Test an illustrated chapter, long headings and your own language to check images, fonts and line breaks."
     ],
     "features": [
       {
         "title": "Device-specific caching",
-        "detail": "Book data is cached in a model-specific directory on the SD card. This separates work performed for different readers and makes storage behavior easier to investigate."
+        "detail": "Each model caches book data in its own SD card folder, which makes storage easier to debug."
       },
       {
         "title": "Personalization",
-        "detail": "The documentation covers fonts, themes, localization and sleep screens. Example files provide starting points for changes that would otherwise require guessing the expected format."
+        "detail": "Docs and example files cover fonts, themes, localization and sleep screens."
       },
       {
         "title": "Library development",
-        "detail": "The Calibre integration includes desktop and device simulators for checking library behavior separately from a complete firmware installation."
+        "detail": "The Calibre integration has desktop and device simulators for testing without a full firmware install."
       }
     ],
     "howItWorks": [
-      "The firmware reads structured book content and resolves formatting and image resources for a small monochrome page. Cached data on the card reduces the need to repeat some book processing. The release packaging follows the hardware's flash layout, which explains why a normal application update can work on an existing installation yet fail to provide everything a stock device needs on its first boot."
+      "The firmware fits formatting and images to a small monochrome page and caches some work on the card. Releases follow the flash layout, so an app update can work on an existing install but lack what a stock device needs on first boot."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1513,37 +1513,37 @@
         "Seeed reTerminal Sticky and Murphy M4 with dedicated S3 images"
       ],
       "prerequisites": [
-        "SD card, stable power and the correct installation guide",
-        "Unlocked USB flashing only for procedures that require it"
+        "SD card, stable power and the right installation guide",
+        "Unlocked USB flashing, only where a procedure needs it"
       ],
-      "notes": "Some Xteink units lock USB flashing. Establish a usable SD recovery path before changing a working reader."
+      "notes": "Some Xteink units lock USB flashing. Set up SD recovery before you change a working reader."
     },
     "setupAndUsage": [
-      "Check the device support matrix and identify whether the task is first installation, update or recovery.",
-      "Back up the library and download the release image corresponding to the exact model.",
-      "Use the documented SD procedure for locked Xteink units or the dedicated first-install guide for Sticky or M4.",
-      "Keep power and storage connected until the update completes and check the version in system information.",
-      "Open a representative EPUB, verify illustrations and navigation, then add fonts or a custom sleep screen."
+      "Check the device support matrix and decide if this is an install, update or recovery.",
+      "Back up your library and download the image for your exact model.",
+      "Use the SD procedure on locked Xteink units, or the first-install guide for Sticky or M4.",
+      "Keep power and the card in until the update ends, then check the version in system information.",
+      "Open a typical EPUB and check images and navigation before adding fonts or a custom sleep screen."
     ],
     "useCases": [
       "Read illustrated technical books on a pocket X4.",
       "Customize typography for a multilingual library.",
       "Test Calibre library integration against a desktop simulator."
     ],
-    "alternatives": "Stock firmware offers the simplest recovery expectations for an unchanged reader. CrossPoint is another option in the Xteink ecosystem. PapyriX is particularly worth examining when the library spans several supported devices and custom fonts are important.",
+    "alternatives": "Stock firmware is easiest to recover, and CrossPoint is another Xteink option. PapyriX suits a library spread across several supported devices with custom fonts.",
     "limitations": [
       "A locked USB interface also blocks USB recovery.",
-      "Sticky and Murphy M4 application updates cannot replace stock firmware directly.",
-      "Removing power or the card during an update can interrupt installation."
+      "Sticky and Murphy M4 app updates can’t replace stock firmware directly.",
+      "Losing power or the card mid-update can interrupt installation."
     ],
     "faqs": [
       {
         "q": "Can I use the original X4 binary on an X4 Pro?",
-        "a": "No. The original uses the shared C3 image and the Pro requires its S3 release. The Classic has a separate image again."
+        "a": "No. The original uses the shared C3 image, the Pro its S3 release and the Classic its own image."
       },
       {
         "q": "Should I use install-sticky for every upgrade?",
-        "a": "No. The source build instructions reserve install-sticky for the first installation. The flash-sticky update path preserves LittleFS on an existing setup."
+        "a": "No. The build instructions reserve install-sticky for the first install. flash-sticky updates keep LittleFS on an existing setup."
       }
     ],
     "links": {
@@ -2432,27 +2432,27 @@
     }
   },
   "jrowny--p4kvm": {
-    "tagline": "p4kvm is an Ethernet-only remote console experiment that pairs an early ESP32-P4 with a Toshiba TC358743 HDMI-to-CSI bridge. It brings a test computer's display and input controls into a browser.",
+    "tagline": "p4kvm is an Ethernet-only experiment that shows a test computer's screen and controls in a browser, using an early ESP32-P4 and a Toshiba TC358743 HDMI-to-CSI bridge.",
     "overview": [
-      "The unusual part of the build is the video path. A target computer supplies HDMI, while the P4 development board exposes a camera-style CSI connector. The Toshiba adapter translates between them. A Raspberry Pi camera-compatible connector and Ethernet are both on the project's hardware checklist. The linked enclosure fits the particular boards used by the author.",
-      "Treat this as a bench prototype on an isolated trusted network. The author explicitly reports no security controls and multiple unresolved bugs. A remote console can expose the entire desktop and accept keyboard input, so even a temporary installation deserves careful network placement. The project points to espkvm for a more mature implementation."
+      "The Toshiba adapter converts the target's HDMI for the P4 dev board's camera-style CSI connector, which must be Raspberry Pi camera-compatible. The linked enclosure fits the author's boards.",
+      "Run it only on an isolated, trusted bench network. The author reports no security controls and several open bugs, and a remote console exposes the whole desktop and accepts keystrokes."
     ],
     "features": [
       {
         "title": "Fixed image path",
-        "detail": "The firmware uses RGB888 on the CSI side because the author encountered problems combining YUV with the JPEG encoder. H.264 support is outside this implementation."
+        "detail": "The CSI side uses RGB888 because YUV caused problems with the JPEG encoder. No H.264 support."
       },
       {
         "title": "HDMI diagnostics",
-        "detail": "The TC358743 status report exposes TMDS, HDMI, synchronization and DDC 5 V indicators. Checking all four helps separate missing source video from a browser problem."
+        "detail": "The TC358743 reports TMDS, HDMI, sync and DDC 5 V flags. Check all four to tell a missing source from a browser fault."
       },
       {
         "title": "Separate web build",
-        "detail": "The frontend has its own npm build. A developer changing browser controls rebuilds those resources before rebuilding and flashing the firmware."
+        "detail": "The frontend has its own npm build. Rebuild it before flashing whenever you change browser controls."
       }
     ],
     "howItWorks": [
-      "The HDMI source reads display capability information called EDID and selects an output mode. The repository includes a 1080p30 EDID definition. The bridge receives the signal, passes pixels over CSI and the P4 prepares JPEG video for the web interface. Browser input capture has its own behavior, including Escape releasing capture. A visible video feed therefore tests only part of the remote console."
+      "The source reads the EDID (display capability data) and picks a mode; the repo includes a 1080p30 EDID. The bridge sends pixels over CSI and the P4 encodes JPEG for the browser. Input capture is separate (Escape releases it), so test it too."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2463,36 +2463,36 @@
       "prerequisites": [
         "ESP-IDF 6.0.1 and USB programming connection",
         "Isolated wired test network and an owned test computer",
-        "Node.js and npm when changing the web application"
+        "Node.js and npm for web app changes"
       ],
-      "notes": "Confirm the actual silicon revision before ordering. A revision 3 or newer board does not gain H.264 capability from this firmware."
+      "notes": "Check the silicon revision before ordering. This firmware adds no H.264 on revision 3 or newer."
     },
     "setupAndUsage": [
-      "Confirm the P4 revision and connector orientation, then connect the bridge and test source with power removed.",
+      "Check the P4 revision and connector orientation, then wire the bridge and source with power off.",
       "For frontend changes, run npm install and npm run build inside web.",
-      "Use ESP-IDF menuconfig to select the supported chip revision and review the P4KVM reset and board options.",
-      "Run idf.py build flash monitor and boot with the HDMI source already connected.",
-      "Open p4kvm.local from the isolated network and check video and keyboard capture separately."
+      "In ESP-IDF menuconfig, pick the chip revision and review the P4KVM reset and board options.",
+      "Run idf.py build flash monitor with the HDMI source connected.",
+      "Open p4kvm.local on the isolated network and test video and keyboard separately."
     ],
     "useCases": [
       "Study HDMI negotiation with a known video source.",
-      "Evaluate CSI-to-JPEG performance on an early P4 board.",
+      "Measure CSI-to-JPEG performance on an early P4 board.",
       "Prototype a browser interface for a private hardware test bench."
     ],
-    "alternatives": "The author recommends espkvm as a more developed successor. PiKVM offers a Linux-based ecosystem for remote management. p4kvm is most useful when the engineering question concerns the P4 camera interface or the Toshiba bridge.",
+    "alternatives": "The author recommends espkvm as a more developed successor, and PiKVM is a Linux-based option. Use p4kvm to study the P4 camera interface or the Toshiba bridge.",
     "limitations": [
-      "The application lacks security controls and must stay off the public internet.",
+      "It has no security controls, so keep it off the public internet.",
       "Source sleep can interrupt video recovery.",
-      "Resolution and frame rate have no supported runtime adjustment."
+      "You can't change resolution or frame rate at runtime."
     ],
     "faqs": [
       {
         "q": "Why is there no Wi-Fi setup screen?",
-        "a": "The firmware implements Ethernet only. Connect the wired interface before looking for the local hostname."
+        "a": "It supports Ethernet only. Plug in the cable before you look for the hostname."
       },
       {
         "q": "What should I inspect if the page opens without video?",
-        "a": "Check the four TC358743 status flags and try booting with the source attached. The README also identifies HDMI cable and EDID compatibility as possible causes."
+        "a": "Check the four TC358743 flags and boot with the source attached. The README also names the HDMI cable and EDID compatibility as possible causes."
       }
     ],
     "links": {
@@ -2501,66 +2501,66 @@
     }
   },
   "adafruit--adafruit_webserial_esptool": {
-    "tagline": "Adafruit WebSerial ESPTool writes firmware binaries to Espressif devices through a browser serial connection. Its familiar flashing interface now uses Espressif's esptool-js backend.",
+    "tagline": "Adafruit WebSerial ESPTool flashes firmware to Espressif devices over a browser serial connection, now on Espressif's esptool-js backend.",
     "overview": [
-      "A board guide often supplies a finished binary and a flash address. With this tool the user can take those files directly to a supported browser, select the USB serial port and program the device. There is no need to recreate the developer's compiler environment just to install a published image.",
-      "The distinction between a merged image and a set of separate files matters. A merged release may have a single documented starting address. A development build may supply a bootloader, partition table and application at separate offsets. The interface provides the means to write those files, while the release instructions remain the authority on which addresses belong to that particular build."
+      "Got a binary and flash address from a board guide? Open this tool in a supported browser, pick the USB serial port and flash it, no compiler needed.",
+      "A merged release may have one start address. A development build may ship a bootloader, partition table and application at separate offsets. The tool writes files; the release instructions set the addresses."
     ],
     "features": [
       {
         "title": "Selectable transfer speeds",
-        "detail": "The frontend lists 115200, 230400, 460800 and 921600 baud. A slower selection provides a useful comparison when a fast transfer repeatedly stops on one adapter."
+        "detail": "Choose 115200, 230400, 460800 or 921600 baud. If fast transfers keep stopping on one adapter, try slower."
       },
       {
         "title": "Serial diagnostics",
-        "detail": "The interface provides a log, scrolling controls and connection handling. These help distinguish failure to open a port from failure to synchronize with the device bootloader."
+        "detail": "The log shows whether the port failed to open or the bootloader failed to sync."
       },
       {
         "title": "Separate erase and program actions",
-        "detail": "An erase can prepare a board for a different flash layout. Keeping it separate lets an ordinary update avoid unnecessary removal of stored settings."
+        "detail": "Erase before a new flash layout. Skip it on a normal update to keep stored settings."
       }
     ],
     "howItWorks": [
-      "The browser requests permission to open a serial port through Web Serial. The frontend constructs an esptool-js transport and loader, which communicate with the ESP bootloader and transfer bytes to flash. The inspected script imports version 0.7.1 from a hosted JavaScript bundle. That dependency is relevant when planning a classroom installation on a network that restricts external package hosts."
+      "The browser opens a serial port through Web Serial, and an esptool-js loader talks to the ESP bootloader to write flash. The script imports version 0.7.1 from a hosted bundle, so networks that block external hosts can break it."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Supported ESP devices with an accessible serial bootloader",
-        "Native USB serial or an appropriate USB-to-UART bridge"
+        "ESP devices with an accessible serial bootloader",
+        "Native USB serial or a USB-to-UART bridge"
       ],
       "prerequisites": [
-        "Browser with Web Serial support and a USB data cable",
-        "Trusted firmware files, target identification and exact offsets from the publisher",
-        "Local serial driver if required by the adapter"
+        "Web Serial browser and a USB data cable",
+        "Trusted firmware, target identification and exact offsets from the publisher",
+        "Serial driver if the adapter needs one"
       ],
-      "notes": "A USB cable can supply power without carrying data. Close any serial monitor that already owns the port before requesting access from the browser."
+      "notes": "Some USB cables carry only power. Close any serial monitor holding the port first."
     },
     "setupAndUsage": [
-      "Identify the device and gather the complete release instructions, including whether existing flash must be preserved.",
-      "Open the hosted tool and connect the device using a data cable.",
-      "Choose Connect and select the correct serial device in the browser permission dialog.",
-      "Follow the board's bootloader procedure if needed and confirm the detected target before loading files.",
-      "Assign each binary its published address, program the device and check the log before resetting into the application."
+      "Identify the device and read the release instructions, including whether to keep flash.",
+      "Open the hosted tool and connect with a data cable.",
+      "Choose Connect and pick the serial device in the browser dialog.",
+      "Enter the bootloader if needed and confirm the detected target.",
+      "Give each binary its published address, program, and check the log before resetting."
     ],
     "useCases": [
-      "Restore CircuitPython using a board-specific guide.",
-      "Run a workshop where participants install the same prepared ESP image.",
-      "Compare serial adapters when a flash transfer is unreliable."
+      "Restore CircuitPython from a board guide.",
+      "Flash the same ESP image across a workshop.",
+      "Compare serial adapters when flashing is unreliable."
     ],
-    "alternatives": "Python esptool is convenient for scripted production work. ESP Web Tools can package an installation behind a project-specific manifest. Adafruit's interface is useful when a guide supplies the files and expects the operator to choose their addresses directly.",
+    "alternatives": "Python esptool suits scripted production. ESP Web Tools wraps an install in a manifest. Adafruit's tool fits when you have files and addresses from a guide.",
     "limitations": [
       "Web Serial support varies by browser.",
       "Erasing flash can remove credentials and calibration data.",
-      "A locally served frontend may still need access to the hosted backend bundle."
+      "A locally served frontend may still need the hosted backend bundle."
     ],
     "faqs": [
       {
         "q": "Does every binary start at address zero?",
-        "a": "No. Use the offset published for that exact file. An application-only binary and a merged distribution often have different placement requirements."
+        "a": "No. Use the offset published for that file. Application-only and merged images often go at different addresses."
       },
       {
         "q": "Can I modify the flashing page locally?",
-        "a": "Yes. Clone the repository and run script/develop. The frontend lives in the HTML, CSS and JavaScript files and delegates the device protocol to esptool-js."
+        "a": "Yes. Clone the repository and run script/develop. The frontend is HTML, CSS and JavaScript; esptool-js handles the device protocol."
       }
     ],
     "links": {

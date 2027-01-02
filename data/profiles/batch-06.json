@@ -621,28 +621,28 @@
     }
   },
   "maxgramser--homeassistant_espscreen": {
-    "tagline": "Tessera turns supported ESP32 touchscreens into Home Assistant room controls with a visual layout editor and centrally managed firmware.",
+    "tagline": "Tessera turns supported ESP32 touchscreens into Home Assistant room controls, with a visual layout editor and centrally managed firmware.",
     "overview": [
-      "A wall panel beside a door needs a different set of controls from one on a bedside table. Tessera Screen Manager runs inside Home Assistant and lets you arrange tiles for each screen. A layout change can reach the installed panel without compiling a new firmware image, making it practical to adjust controls after living with them for a few days.",
-      "The interface adapts to the kind of entity behind a tile. A lock asks for confirmation before unlocking, while an alarm can present its keypad when a code is needed. Brightness, dark mode and night hours let the same physical hardware serve rooms with very different lighting conditions."
+      "Tessera Screen Manager runs in Home Assistant and lays out tiles for each screen. Layout changes reach the panel without a firmware rebuild, so you can adjust controls after a few days.",
+      "Tiles adapt to their entity: a lock asks before unlocking, an alarm shows its keypad for a code. Brightness, dark mode and night hours suit each room."
     ],
     "features": [
       {
         "title": "Managed installation",
-        "detail": "Screen Manager handles the first USB flash and subsequent software updates from Home Assistant."
+        "detail": "Screen Manager handles the first USB flash and later updates from Home Assistant."
       },
       {
         "title": "Alarm interaction",
-        "detail": "An incoming alarm entry sequence can wake screens with a keypad so a person entering can disarm the system."
+        "detail": "An alarm entry sequence can wake screens with a keypad so the person coming in can disarm it."
       },
       {
         "title": "Board-specific layouts",
-        "detail": "The supported panel list gives tile grids, display controllers, touch hardware and picture restrictions for each model."
+        "detail": "The supported panel list gives each model’s tile grid, display controller, touch hardware and picture limits."
       }
     ],
     "howItWorks": [
-      "Firmware on the display handles touch and drawing. The manager associates each networked panel with Home Assistant entities and the layout chosen in the editor. Entity changes update their visual controls and touch actions travel back to Home Assistant. The integration handles registration so the installer can skip a separate MQTT broker, manually issued access token and hand-written dashboard YAML.",
-      "The bedside clock illustrates how screen area changes the interaction. It can take a whole page and put up to three round controls under the time. A bedside panel might reserve those positions for a reading lamp, an all-off scene and a fan. Less frequent controls can stay on another page, leaving larger touch targets available in the dark."
+      "Display firmware handles touch and drawing. The manager links each panel to entities and its layout, and touches flow back. You need no separate MQTT broker, hand-issued access token or dashboard YAML.",
+      "The bedside clock fits up to three round controls under the time, say a reading lamp, an all-off scene and a fan. Rarer controls go on another page, keeping touch targets large."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -650,37 +650,37 @@
         "Waveshare ESP32-S3-Touch-LCD-3.5 with ST7796 and FT6336"
       ],
       "prerequisites": [
-        "Home Assistant installation capable of running Screen Manager",
-        "USB data connection for initial flashing and Wi-Fi at the mounting point"
+        "Home Assistant installation that can run Screen Manager",
+        "USB data connection for the first flash, and Wi-Fi at the mount"
       ],
-      "notes": "Match the exact board revision and touch controller. Equal screen dimensions can conceal different drivers or backlight wiring."
+      "notes": "Match the exact board revision and touch controller. Same-size screens can use different drivers or backlight wiring."
     },
     "setupAndUsage": [
-      "Add the project repository to the Home Assistant app store using the installation link.",
+      "Add the project repository to the Home Assistant app store via the installation link.",
       "Install and start Tessera Screen Manager, then open its panel.",
-      "Connect the screen over USB and choose the precise board for the first build and flash.",
-      "Provision Wi-Fi and wait for the screen to appear in the manager.",
-      "Drag in a light and a scene, verify live changes in both directions and adjust night brightness before mounting."
+      "Connect the screen over USB and pick the exact board for the first flash.",
+      "Set up Wi-Fi and wait for the screen to appear in the manager.",
+      "Add a light and a scene, test both directions and set night brightness before mounting."
     ],
     "useCases": [
-      "Place a scene selector next to a bedroom door.",
-      "Give a hallway panel alarm and lock controls.",
-      "Manage several room-specific dashboards from one Home Assistant installation."
+      "A scene selector by a bedroom door.",
+      "Alarm and lock controls in a hallway.",
+      "Several room dashboards managed from one Home Assistant."
     ],
-    "alternatives": "ESPHome with LVGL offers fine control over custom widgets and local behavior. Tessera is especially useful when household members need to reorganize supported controls through a visual editor.",
+    "alternatives": "ESPHome with LVGL gives finer control of custom widgets and local behavior. Tessera suits households that rearrange controls in a visual editor.",
     "limitations": [
-      "The manager comes from an additional app repository.",
-      "Some SPI panels, including the Waveshare 3.5-inch example, cannot show camera pictures.",
-      "Experimental board support warrants a bench test before permanent installation."
+      "The manager comes from an extra app repository.",
+      "Some SPI panels, including the Waveshare 3.5-inch example, can’t show camera pictures.",
+      "Bench test experimental boards before a permanent install."
     ],
     "faqs": [
       {
         "q": "Can I rearrange buttons after the panel is installed?",
-        "a": "Edit the screen layout in the manager. Ordinary tile changes do not require reconnecting USB or reflashing firmware."
+        "a": "Yes, in the manager. Ordinary tile changes need no USB or reflash."
       },
       {
         "q": "Will a 480 by 320 panel show a camera feed?",
-        "a": "Resolution alone cannot answer that. The supported hardware table lists picture capability separately for each board."
+        "a": "Resolution doesn’t decide it. The supported hardware table lists picture support per board."
       }
     ],
     "links": {
@@ -2069,28 +2069,28 @@
     }
   },
   "hamspiced--piglet": {
-    "tagline": "Piglet combines a Seeed XIAO controller, GPS, removable storage and a printed enclosure in a portable wireless survey logger.",
+    "tagline": "Piglet is a portable wireless survey logger: a Seeed XIAO controller, GPS, removable storage and a printed case.",
     "overview": [
-      "The physical build is a stack of parts that must fit together while leaving the card, charging connection and controls accessible. The project includes PCB materials alongside printable case components, including an internal standoff layer and a separate accessory plate. These are useful references for anyone designing a compact, battery-powered field instrument around a XIAO footprint.",
-      "Location-tagged records deserve more care than ordinary diagnostic logs. A CSV that combines timestamps, wireless identifiers and positions can reveal sensitive details about a site. For a lab evaluation, use an isolated environment with equipment you own and synthetic records when testing downstream software. Keep the removable card under the same controls as other site survey material."
+      "The repo has PCB files and printable case parts, including an internal standoff layer and an accessory plate. Use it as a reference for a compact battery-powered XIAO instrument with a reachable card, charging port and controls.",
+      "A CSV of timestamps, wireless identifiers and positions can reveal a site’s details. Test on an isolated network with equipment you own and synthetic records, and guard the card like other site survey material."
     ],
     "features": [
       {
         "title": "Removable storage",
-        "detail": "A FAT32 card holds configuration and CSV records. The removable format makes it possible to validate file handling separately from a network service."
+        "detail": "A FAT32 card holds configuration and CSV records, so you can test file handling without a network service."
       },
       {
         "title": "Mechanical variants",
-        "detail": "The T-Dongle C5 build has a dedicated GPS antenna mount. The original Piglet housing is designed for its own PCB and module stack."
+        "detail": "The T-Dongle C5 build has its own GPS antenna mount; the original housing fits the Piglet PCB and module stack."
       },
       {
         "title": "Local status",
-        "detail": "A browser interface displays device condition. Battery reporting depends on which board and power circuitry are installed."
+        "detail": "A browser page shows device status. Battery reporting depends on your board and power circuit."
       }
     ],
     "howItWorks": [
-      "The controller combines observations with position information supplied by a separate receiver. The resulting records use a WiGLE-compatible CSV structure. Position quality and file integrity are separate properties. A perfectly readable file can contain stale or absent location data, particularly indoors. The enclosure’s antenna clearance, card access and strain relief are therefore worthwhile checks before evaluating the instrument as a data logger.",
-      "For a reusable housing, print a small section around the card opening before committing to both shell halves. Check finger access with a real card and the intended removal direction. A flush-looking slot in CAD may leave too little room to operate the latch once the midboard, lid and accessory plate are tightened together."
+      "The controller tags observations with positions from a separate GPS receiver and writes WiGLE-compatible CSV. A readable file can still hold stale or missing positions, especially indoors.",
+      "Print a test section around the card slot first and try a real card. A slot that looks fine in CAD may block the latch once the midboard, lid and accessory plate are tightened."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2101,34 +2101,34 @@
         "Matching PCB and case revision, FAT32 card and appropriate power source",
         "FDM printer with PLA or PETG for the enclosure"
       ],
-      "notes": "Check connector heights and battery clearance against the chosen stack. The separately documented dongle geometry changes the antenna mounting arrangement."
+      "notes": "Check connector heights and battery clearance. The dongle version mounts the antenna differently."
     },
     "setupAndUsage": [
-      "Compare the PCB outline with the corresponding parts in Case Files and identify the correct midboard.",
-      "Slice the enclosure in PLA or PETG using the suggested 0.2 mm layers and three perimeters.",
-      "Dry-fit the unpowered stack and verify clearance around the card, connectors and antenna mount.",
-      "Check battery polarity and strain relief before closing the shell, leaving room for safe removal.",
-      "Validate CSV handling with a synthetic fixture and confirm that the storage and retention plan protects location records."
+      "Match the PCB outline to its Case Files parts and pick the right midboard.",
+      "Slice the enclosure in PLA or PETG at 0.2 mm layers and three perimeters.",
+      "Dry-fit the unpowered stack and check clearance at the card, connectors and antenna mount.",
+      "Check battery polarity and strain relief before closing, with room to remove the battery safely.",
+      "Test CSV handling with a synthetic file and plan how you store and retain location records."
     ],
     "useCases": [
       "Prototype a serviceable enclosure for a field logger.",
-      "Check GPS reception through different printed lid materials.",
-      "Test a mapping application’s CSV importer with fabricated coordinates."
+      "Compare GPS reception through different printed lid materials.",
+      "Test a mapping app’s CSV importer with made-up coordinates."
     ],
-    "alternatives": "A phone-based survey app avoids a custom electronics build. Piglet is more useful for studying the packaging, power management and removable storage of a dedicated instrument.",
+    "alternatives": "A phone survey app needs no custom electronics. Piglet is for studying the packaging, power and removable storage of a dedicated instrument.",
     "limitations": [
       "The CC BY-NC 4.0 license excludes commercial use.",
       "Battery reporting varies by target.",
-      "Location records can contain sensitive information even without message contents."
+      "Location records can be sensitive even without message contents."
     ],
     "faqs": [
       {
         "q": "Can one case fit every supported board?",
-        "a": "The main case assumes the Piglet PCB stack. Compare the alternative mount files before printing for a T-Dongle assembly."
+        "a": "The main case fits the Piglet PCB stack. Check the alternative mount files before printing for a T-Dongle."
       },
       {
         "q": "What is the purpose of the middle printed part?",
-        "a": "It supports and spaces the internal assembly. Check that the lid closes without pressing on the electronics or pouch cell."
+        "a": "It supports and spaces the internals. Make sure the lid closes without pressing on the electronics or pouch cell."
       }
     ],
     "links": {
@@ -3099,27 +3099,27 @@
     }
   },
   "cartographer3d--cartographer-klipper": {
-    "tagline": "Cartographer’s Klipper integration turns an eddy-current probe into a continuous bed scanner and provides routines for calibration, repeatability checks and nozzle touch.",
+    "tagline": "Cartographer’s Klipper integration turns an eddy-current probe into a continuous bed scanner, with calibration, repeatability and nozzle-touch routines.",
     "overview": [
-      "A scanning probe samples distance while the toolhead moves across the build surface. Several related quantities must be kept distinct during setup. The sensor measures its relationship to the conductive bed, the mount places that sensor away from the nozzle and the printer needs a reference for the actual nozzle tip. A repeatable sensor can still give a poor first layer if those references are wrong.",
-      "The repository includes Klipper host modules, probe firmware and maintenance utilities. Updating one side without checking compatibility can make a previously working sensor stop communicating. The v2 and v3 firmware notes even distinguish older Klipper versions around v0.12.0-85, a reason to record the complete working configuration before changing a printer."
+      "A scanning probe samples distance as the toolhead moves. Keep three references apart: sensor to bed, mount offset to nozzle, and the nozzle tip. If they’re wrong, a repeatable sensor still gives a poor first layer.",
+      "The repository holds Klipper host modules, probe firmware and maintenance tools. Update one side without checking compatibility and a working sensor can stop talking. Firmware notes single out Klipper around v0.12.0-85 for v2 and v3, so record your working configuration first."
     ],
     "features": [
       {
         "title": "Temperature compensation",
-        "detail": "The host code incorporates temperature information into probe handling. Comparing repeated readings at a consistent bed temperature helps distinguish drift from mechanical variation."
+        "detail": "The host code uses temperature in probe handling. Repeat readings at a steady bed temperature to separate drift from mechanical variation."
       },
       {
         "title": "Accuracy checks",
-        "detail": "The included test configuration exercises PROBE and PROBE_ACCURACY separately from BED_MESH_CALIBRATE. This separates repeatability at a point from variation across the bed."
+        "detail": "The test configuration runs PROBE and PROBE_ACCURACY apart from BED_MESH_CALIBRATE: point repeatability versus variation across the bed."
       },
       {
         "title": "Firmware selection",
-        "detail": "The Python flashing helper documents USB, CAN and DFU paths, plus Katapult integration and high-temperature firmware choices."
+        "detail": "The Python flashing helper documents USB, CAN and DFU paths, Katapult integration and high-temperature firmware."
       }
     ],
     "howItWorks": [
-      "The probe streams readings to Klipper, where the host module manages timing, buffers and a calibrated relationship between sensor response and distance. The mesh routine associates those measurements with toolhead positions. Touch-capable configurations also need an appropriate detection threshold and reference procedure. A mesh describes spatial variation, so recalculating it cannot by itself correct a constant error in the nozzle reference."
+      "Klipper’s host module handles timing, buffers and the response-to-distance calibration, and the mesh routine ties readings to toolhead positions. Touch adds a detection threshold and reference procedure. A mesh only maps variation, so remeshing can’t fix a constant nozzle reference error."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3128,23 +3128,23 @@
       ],
       "prerequisites": [
         "Correct probe mount, measured offsets and matching firmware",
-        "Python 3.8 or later and the documented tools for the flasher"
+        "Python 3.8 or later and the documented flasher tools"
       ],
-      "notes": "The installer expects an existing Klipper checkout and Python environment. It handles standard home-directory paths and has separate logic for certain Buildroot systems."
+      "notes": "The installer expects an existing Klipper checkout and Python environment, handles standard home-directory paths and treats some Buildroot systems separately."
     },
     "setupAndUsage": [
-      "Identify the sensor revision, transport, bootloader and Klipper version before selecting firmware.",
-      "Follow the official installation guide and verify that install.sh targets the active Klipper environment.",
-      "Configure the device identifier, mount offsets and reachable scanning area for the printer.",
+      "Note the sensor revision, transport, bootloader and Klipper version before choosing firmware.",
+      "Follow the official installation guide and check install.sh targets the active Klipper environment.",
+      "Set the device identifier, mount offsets and reachable scanning area.",
       "Follow the model-specific manual calibration procedure with adequate nozzle clearance.",
-      "Compare repeated PROBE_ACCURACY results before creating a mesh and validating a small supervised first layer."
+      "Compare repeated PROBE_ACCURACY results before meshing, then validate a small supervised first layer."
     ],
     "useCases": [
-      "Map a large spring-steel bed efficiently.",
-      "Separate sensor drift from movement in a toolhead mount.",
-      "Compare first-layer consistency before and after changing a build plate."
+      "Map a large spring-steel bed quickly.",
+      "Tell sensor drift from toolhead mount movement.",
+      "Compare first layers before and after a build plate change."
     ],
-    "alternatives": "A BLTouch samples discrete locations through a moving pin. Cartographer and Beacon use eddy-current measurements that can be collected during a sweep, with additional calibration requirements.",
+    "alternatives": "A BLTouch probes single points with a pin. Cartographer and Beacon read eddy currents during a sweep, with extra calibration.",
     "limitations": [
       "The sensing surface and mounting distance affect calibration.",
       "Touch and threshold commands depend on the chosen hardware and firmware.",
@@ -3153,15 +3153,15 @@
     "faqs": [
       {
         "q": "Why can an accurate mesh still leave every line too high?",
-        "a": "A consistent height error often points to the nozzle reference. Check calibration and tool offsets before collecting a denser mesh."
+        "a": "A constant height error points to the nozzle reference. Check calibration and tool offsets before a denser mesh."
       },
       {
         "q": "Should I flash the newest file I find?",
-        "a": "Match the firmware directory to the device generation, transport and Klipper compatibility notes. Preserve a known working image and configuration before upgrading."
+        "a": "No. Match the firmware directory to device generation, transport and Klipper notes, and keep a known working image and configuration."
       },
       {
         "q": "What is the difference between a threshold scan and a bed mesh?",
-        "a": "The repository’s interactive checks list CARTOGRAPHER_THRESHOLD_SCAN separately from BED_MESH_CALIBRATE. The former belongs to establishing the probe’s detection behavior for touch operation. The latter records relative surface heights over a region. Follow the relevant hardware guide instead of treating the complete test macro as an unattended installation procedure."
+        "a": "CARTOGRAPHER_THRESHOLD_SCAN sets touch detection. BED_MESH_CALIBRATE records relative surface heights. Follow the relevant hardware guide; don’t treat the full test macro as an unattended installation procedure."
       }
     ],
     "links": {

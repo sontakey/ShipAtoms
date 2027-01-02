@@ -1,22 +1,22 @@
 {
   "78--xiaozhi-esp32": {
-    "tagline": "XiaoZhi turns an ESP32 voice terminal into a conversational device that can hear a wake word, show expressions and operate local peripherals.",
+    "tagline": "XiaoZhi turns an ESP32 voice terminal into a talking device that hears a wake word, shows expressions and controls local peripherals.",
     "overview": [
-      "A talking desk companion has two very different jobs. It needs to notice someone speaking even while its own loudspeaker is playing, and it needs enough computing power to understand a question about a photograph. XiaoZhi gives the first job to the hardware on the desk and sends the second to a server.",
-      "The firmware doubles as a working specification for people building their own service. You can start with an existing board and the hosted agent, then change the server independently of the microphone, display and button drivers. A successful conversation on the original service makes a useful reference when testing that change."
+      "XiaoZhi listens for you on the device, even while its speaker plays, and sends the hard part, like a question about a photo, to a server.",
+      "The firmware also works as a spec for your own server. Start with an existing board and the hosted agent, then swap the server without touching the device drivers."
     ],
     "features": [
       {
         "title": "Local listening",
-        "detail": "Wake detection runs on the terminal. Device-side acoustic echo cancellation helps separate the speaker output from the microphone signal on suitable hardware."
+        "detail": "Wake detection runs on the terminal. On suitable hardware, echo cancellation removes speaker output from the microphone signal."
       },
       {
         "title": "Camera tools",
-        "detail": "A camera-equipped terminal can take a picture on demand, so a question about an object can include visual context without a continuous video feed."
+        "detail": "A camera terminal takes a picture on demand, giving a question visual context without a video stream."
       }
     ],
     "howItWorks": [
-      "Production devices normally use MQTT for control and encrypted UDP for streamed audio. The WebSocket option puts development traffic on a connection that is convenient to inspect during integration. Opus compresses speech before transmission. Through the Model Context Protocol, or MCP, the terminal can describe operations the server may request, such as changing a peripheral setting. The server interprets the request while board-specific code carries out the physical operation."
+      "Production devices usually use MQTT for control and encrypted UDP for Opus audio; WebSocket is easier to inspect while developing. Over the Model Context Protocol (MCP), the terminal lists operations the server may request, such as a peripheral setting, and board code performs them."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -27,37 +27,37 @@
         "ESP-IDF 6.0.1 or newer for source builds",
         "Internet access for xiaozhi.me or a reachable compatible backend"
       ],
-      "notes": "Check the audio codec and display wiring even when two kits share the same processor. A matching chip alone says little about peripheral compatibility."
+      "notes": "Check the audio codec and display wiring even when two kits share a processor. The same chip says little about peripherals."
     },
     "setupAndUsage": [
-      "Find the board definition that matches your kit and check its audio and display components against the actual assembly.",
-      "Initialize the required ESP-IDF environment, select the chip target and choose the corresponding board configuration.",
-      "Build and flash the firmware with its matching partition layout. Include the assets required by the chosen interface.",
-      "Connect the terminal to the network and complete device activation with the hosted service. Set the agent in the console.",
-      "Test wake, spoken response and interruption separately before trying a camera request or exposing a local control."
+      "Find your kit's board definition and check its audio and display parts against your hardware.",
+      "Set up ESP-IDF, select the chip target and choose the board configuration.",
+      "Build and flash with the matching partition layout and the assets your interface needs.",
+      "Connect to the network, activate the device on the hosted service and set the agent in the console.",
+      "Test wake, reply and interruption separately before trying a camera request or a local control."
     ],
     "useCases": [
       "Build a talking desktop character with synchronized expressions.",
-      "Give a camera-equipped workbench assistant a view of a component label.",
+      "Let a camera workbench assistant read a component label.",
       "Test a custom speech backend against a known device implementation."
     ],
-    "alternatives": "Espressif’s ESP-SR is a closer fit for a fixed offline command vocabulary. XiaoZhi supplies the conversation protocol, device presentation and server integration needed for open-ended exchanges.",
+    "alternatives": "Espressif’s ESP-SR fits a fixed offline command set better. XiaoZhi adds the conversation protocol, device presentation and server integration for open-ended talk.",
     "limitations": [
       "Open-ended speech and vision depend on the backend remaining reachable.",
-      "Community servers are maintained separately and may implement different subsets of the protocol."
+      "Community servers are maintained separately and may support different parts of the protocol."
     ],
     "faqs": [
       {
         "q": "Will XiaoZhi answer questions without Wi-Fi?",
-        "a": "The local wake detector can recognize its trigger without sending audio to a server. Understanding an unrestricted question and composing the reply normally require a connection. Plan separate local behavior for functions that must survive an outage."
+        "a": "The local wake detector hears its trigger without a server. Open questions and replies normally need a connection, so plan local behavior for anything that must work offline."
       },
       {
         "q": "Can I change the character graphics without changing the speech service?",
-        "a": "Yes. The custom assets guide describes the SPIFFS assets partition and its flashing behavior. Check the available space and screen format before preparing replacement artwork."
+        "a": "Yes. The custom assets guide covers the SPIFFS assets partition and how it flashes. Check free space and screen format before making new artwork."
       },
       {
         "q": "Can I run a private server for XiaoZhi?",
-        "a": "Yes. Start with the documented WebSocket exchange and compare the server’s responses with a working terminal. For a production-style deployment, review the MQTT control messages and UDP audio transport together, including how each session is established."
+        "a": "Yes. Start with the documented WebSocket exchange and compare against a working terminal. For production, review MQTT control and UDP audio together, including session setup."
       }
     ],
     "links": {
@@ -1182,23 +1182,23 @@
     }
   },
   "h-rat--willy_firmware_v2_esp32_flipper_zero_alternative": {
-    "tagline": "Willy Firmware V2 uses a touch-equipped LILYGO T-Display-S3 and an expansion shield to put infrared appliance controls and an SD-backed interface into a handheld device.",
+    "tagline": "Willy Firmware V2 turns a touch LILYGO T-Display-S3 and a shield into a handheld infrared appliance remote with an SD-backed interface.",
     "overview": [
-      "For a home electronics bench, the infrared section is a particularly approachable part of Willy. A receiver can learn a button from a remote you own, and an infrared LED can operate a compatible appliance. The interface also supports a file-based collection of remote definitions for televisions, audio equipment, fans and projectors.",
-      "The parts list is unusually specific about the base board. It calls for the touch version with soldered connections and lists regional product identifiers. That detail matters when ordering a shield, because a familiar display photograph does not tell you whether the controls or mating headers are present."
+      "A receiver learns a button from a remote you own, and an infrared LED operates a compatible appliance. A file-based library covers TVs, audio gear, fans and projectors.",
+      "The parts list names the touch version with soldered connections and its regional IDs. Check it before ordering a shield: a display photo won't show the controls or headers."
     ],
     "features": [
       {
         "title": "Learned infrared controls",
-        "detail": "The documented learning function can hold thirty signals in memory. That is enough to group the everyday controls of several appliances without collecting every key on each remote."
+        "detail": "Learning holds thirty signals, enough for the everyday buttons of several appliances."
       },
       {
         "title": "Card-backed remote library",
-        "detail": "The universal remote feature reads a database file from removable storage. The repository’s SD directory is therefore part of the user experience even after the unit starts."
+        "detail": "The universal remote reads a database file from the SD card, so the repository’s SD directory matters."
       }
     ],
     "howItWorks": [
-      "The T-Display-S3 supplies the screen and controller. In the DIY assembly a TF shield provides the microSD connection, while a TSOP4838 receiver and TSAL6400 emitter serve opposite sides of the infrared path. The receiver detects light from the original remote and the emitter produces light for the appliance. A successful learning indication checks only the receiving half, which helps explain why a saved button can still fail to operate a television."
+      "The T-Display-S3 provides screen and controller. In the DIY build a TF shield adds microSD, a TSOP4838 receiver reads the remote and a TSAL6400 emitter drives the appliance. A successful learn only proves the receiver, so a saved button can still fail on a TV."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1206,40 +1206,40 @@
         "H610 female-pin TF shield, TSOP4838 receiver and TSAL6400 infrared LED for the DIY arrangement"
       ],
       "prerequisites": [
-        "Compatible assembled shield or parts matching the DIY guide",
+        "Compatible assembled shield or DIY parts",
         "MicroSD card with the project’s remote database and an appliance you control"
       ],
-      "notes": "Verify receiver pin order and LED polarity against the chosen components. Parts sold as equivalents can have different lead arrangements."
+      "notes": "Check receiver pin order and LED polarity. Parts sold as equivalents can have different lead arrangements."
     },
     "setupAndUsage": [
-      "Match the display variant and header layout to the shield photographs before ordering parts.",
-      "Compare the DIY and assembled shield options and check that the infrared components have a clear view through the case.",
-      "Prepare the SD content for the universal remote feature and verify the card appears in the file browser.",
-      "On a working Willy unit, open the infrared learning function and use a harmless volume button from your own remote.",
-      "Test the learned control on that appliance and compare it with a matching database entry before organizing additional buttons."
+      "Match the display variant and headers to the shield photos.",
+      "Choose a DIY or assembled shield with a clear infrared view out of the case.",
+      "Copy the SD content and confirm the card shows in the file browser.",
+      "Open infrared learning and use a harmless volume button from your own remote.",
+      "Test it on that appliance and compare with the matching database entry."
     ],
     "useCases": [
-      "Consolidate a projector and amplifier remote for a home theater.",
-      "Diagnose a faulty infrared receiver in a handheld assembly.",
-      "Keep a small set of frequently used fan controls available at a workbench."
+      "Combine projector and amplifier remotes.",
+      "Find a faulty infrared receiver in a build.",
+      "Keep fan controls at the workbench."
     ],
-    "alternatives": "A Flipper Zero packages its hardware in a finished unit. Willy appeals to builders who want to choose the display, assemble an expansion shield and maintain their own appliance definitions.",
+    "alternatives": "A Flipper Zero is a finished unit. Willy suits builders who pick the display, assemble a shield and keep their own definitions.",
     "limitations": [
       "The universal remote database requires an SD card.",
-      "The repository prominently contains images and SD resources. Check source availability before planning extensive firmware modifications."
+      "The repository mainly holds images and SD resources. Check source availability before planning firmware changes."
     ],
     "faqs": [
       {
         "q": "Does any T-Display-S3 work with Willy’s touch interface?",
-        "a": "The documented builds specify a touch-equipped soldered version. Confirm that exact variant and connector arrangement before buying the TF shield."
+        "a": "The documented builds use the touch soldered version. Confirm the variant and connectors before buying the TF shield."
       },
       {
         "q": "Why can I learn a button but get no response from the appliance?",
-        "a": "Learning exercises the receiver. Check emitter orientation, line of sight and compatibility with the appliance separately, starting with a short distance."
+        "a": "Learning only tests the receiver. Check emitter orientation, line of sight and compatibility, starting up close."
       },
       {
         "q": "Can I use a replacement infrared receiver with the same package shape?",
-        "a": "Compare its electrical specifications and lead order with the TSOP4838 in the parts list. The plastic body alone does not tell you which lead carries power or signal. Check those assignments against the shield before fitting a substitute."
+        "a": "Compare its specs and lead order with the TSOP4838; the same body can carry power and signal on different leads. Check against the shield before fitting."
       }
     ],
     "links": {
@@ -1577,23 +1577,23 @@
     }
   },
   "xinyuan-lilygo--t-dongle-s3": {
-    "tagline": "LILYGO’s T-Dongle-S3 repository shows how to turn a USB-sized ESP32-S3 board into a miniature display, removable storage device or wireless file interface.",
+    "tagline": "LILYGO’s T-Dongle-S3 repository turns a USB-sized ESP32-S3 board into a tiny display, removable storage or wireless file interface.",
     "overview": [
-      "The original T-Dongle-S3, Dual and Plus share a project but take different routes through its examples. Opening the project and pressing Build selects the Plus configuration and the screen-equipped factory application in the supplied PlatformIO file. A Dual owner needs to change both choices to reproduce the intended factory behavior.",
-      "The repository also contains case material, footprints, schematics and datasheets. Those files are helpful when a dongle has to fit beside another USB plug or sit inside a larger enclosure. The physical shape of the host computer can constrain the design as much as the screen or SD connector."
+      "The T-Dongle-S3, Dual and Plus share one project. The supplied PlatformIO file builds the Plus with the screen factory app, so on a Dual you change both settings.",
+      "The repository also holds case files, footprints, schematics and datasheets. Use them to fit the dongle beside another USB plug or inside an enclosure."
     ],
     "features": [
       {
         "title": "Factory checks",
-        "detail": "The standard and Plus boards use factory_screen, while the Dual has factory_no_screen. These examples establish a baseline before trying a specialized USB role."
+        "detail": "The standard and Plus boards use factory_screen; the Dual uses factory_no_screen. Run these first as a baseline."
       },
       {
         "title": "Storage experiments",
-        "detail": "Separate SD card, wireless storage, filesystem web server and USB mass-storage examples let you isolate card access from the way files reach another computer."
+        "detail": "Separate SD card, wireless storage, filesystem web server and USB mass-storage examples let you test the card apart from file transfer."
       }
     ],
     "howItWorks": [
-      "PlatformIO’s default_envs chooses the board environment, while src_dir chooses the actual application compiled into it. The Arduino framework settings include USB mode and serial behavior at startup. Some examples deliberately use a different toolchain route. The project asks microphone and USB example users to switch to Arduino IDE with ESP32 core 3.3.0 or newer, an important distinction when a factory example builds but a USB example fails."
+      "In PlatformIO, default_envs picks the board and src_dir picks the app. For the microphone and USB examples, the project says to use Arduino IDE with ESP32 core 3.3.0 or newer, so a factory build can pass while a USB example fails."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1604,37 +1604,37 @@
         "PlatformIO with the repository’s custom board definitions",
         "Arduino IDE with Espressif core 3.3.0 or later for the designated USB and microphone sketches"
       ],
-      "notes": "Check the comments beside each example before selecting it. A shared processor cannot supply a missing screen, microphone or infrared component."
+      "notes": "Read each example's comments first. Code can't add a missing screen, microphone or infrared part."
     },
     "setupAndUsage": [
-      "Identify the variant and open its linked quick-start guide alongside platformio.ini.",
-      "Enable only the matching default_envs entry and select the corresponding factory example in src_dir.",
-      "Build and upload the factory project, then confirm basic startup and serial behavior on the intended host.",
-      "For a storage build, run the SD example and verify a disposable test card before introducing network or USB access.",
-      "Move to the documented Arduino environment for usb_mass_storage and check that the host recognizes the device before testing file transfers."
+      "Open your variant's quick-start guide next to platformio.ini.",
+      "Enable only its default_envs entry and set src_dir to its factory example.",
+      "Build, upload and check startup and serial output on your host.",
+      "Run the SD example on a disposable card before adding network or USB access.",
+      "Switch to the documented Arduino setup for usb_mass_storage and confirm the host sees the device."
     ],
     "useCases": [
       "Make a tiny USB-powered status display.",
-      "Compare wireless file access with a directly attached storage volume.",
-      "Check physical clearance for a dongle integrated into a portable instrument."
+      "Compare wireless file access with a directly attached drive.",
+      "Check clearance for a dongle built into a portable instrument."
     ],
-    "alternatives": "A general ESP32-S3 development board exposes more pins for bench wiring. T-Dongle-S3 is attractive when the host USB port is also the physical mounting point and enclosure space is limited.",
+    "alternatives": "A general ESP32-S3 dev board has more pins for bench wiring. T-Dongle-S3 suits builds where the USB port is the mount and space is tight.",
     "limitations": [
       "The supplied PlatformIO default targets the Plus.",
-      "The factory build environment is insufficient for some newer USB examples."
+      "The factory build setup can't build some newer USB examples."
     ],
     "faqs": [
       {
         "q": "Why does a Dual build try to initialize a screen?",
-        "a": "Check src_dir as well as default_envs. The Dual factory example is factory_no_screen, and changing the board alone leaves the previous application selected."
+        "a": "Check src_dir as well as default_envs. The Dual needs factory_no_screen; changing only the board keeps the old app."
       },
       {
         "q": "Can I test storage without configuring Wi-Fi?",
-        "a": "Yes. Begin with the local SD example, then try USB mass storage using the specified Arduino core. The filesystem web server is a separate experiment."
+        "a": "Yes. Start with the local SD example, then USB mass storage on the specified Arduino core."
       },
       {
         "q": "What should I check if the filesystem server starts but no files appear?",
-        "a": "Use the local card example with known test data to check that the board can actually read the medium. Then compare the filesystem selected by the web example with the location of those files. A reachable web interface only establishes that the network application started."
+        "a": "Run the local card example with known files to confirm the board reads the card. Then check the web example uses the filesystem holding them. A reachable web page only shows the network app started."
       }
     ],
     "links": {

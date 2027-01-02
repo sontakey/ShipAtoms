@@ -948,24 +948,24 @@
     }
   },
   "atomic14--diy-esp32-epub-reader": {
-    "tagline": "Atomic14’s ESP32 reader opens EPUB archives directly on e-paper hardware. It is a practical study of how to turn compressed chapters into readable pages with limited RAM.",
+    "tagline": "Atomic14’s ESP32 reader opens EPUB files directly on e-paper. It shows how to paginate compressed chapters with little RAM.",
     "overview": [
-      "An EPUB is more complicated than a folder of ready-made page images. The reader has to find the publication files inside an archive, follow their reading order and place text on a screen whose dimensions differ from the author’s original layout. This project performs that work on the board, making it possible to try a plain public-domain novel without first converting every page on a computer.",
-      "The design favors straightforward books. It recognizes basic HTML formatting and provides four font styles, while the book’s CSS is ignored. A chapter made from headings, paragraphs and emphasis is a much better first test than a textbook that relies on precise columns, custom fonts or elaborate typography to explain a diagram."
+      "The board unpacks the EPUB, follows its reading order and lays text out for your screen, so you can read a public-domain novel without converting it first.",
+      "Stick to simple books: it reads basic HTML, has four font styles and ignores the book’s CSS. Test with headings and paragraphs, not a textbook with exact columns or custom fonts."
     ],
     "features": [
       {
         "title": "Archive handling",
-        "detail": "A ZipFile wrapper uses a version of Miniz adapted for ESP32 external RAM. The built-in ROM implementation lacks the multifile archive support needed here."
+        "detail": "A ZipFile wrapper uses Miniz adapted for ESP32 external RAM, since the ROM version lacks multifile archive support."
       },
       {
         "title": "Two storage paths",
-        "detail": "An SD card holds a larger library. A USE_SPIFFS build can use internal flash for a smaller experiment when a card reader is unavailable."
+        "detail": "Use an SD card for a larger library, or a USE_SPIFFS build to test from internal flash without a card reader."
       }
     ],
     "howItWorks": [
-      "The parser retrieves the EPUB contents and reading order, then processes the chapter markup and lays out glyphs for the selected display. A font generation script adapted from EPDiy produces two-color glyph data, reducing the screen update work associated with more elaborate grayscale rendering.",
-      "Board-specific behavior lives behind the Board.h interface. The three supplied environments cover different display and input arrangements. Porting to another panel requires deciding how the device will initialize the screen, receive a page command and return from sleep."
+      "The parser reads the EPUB contents and reading order and lays out glyphs for your display. A font script adapted from EPDiy makes two-color glyphs, which need less screen update work than grayscale.",
+      "Board code sits behind Board.h, with three supplied environments. To port a panel, decide how it starts the screen, takes page commands and wakes from sleep."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -975,36 +975,36 @@
       ],
       "prerequisites": [
         "PlatformIO with the selected board environment",
-        "Plain, unprotected EPUB files such as suitable Project Gutenberg editions",
+        "Plain, unprotected EPUB files such as Project Gutenberg editions",
         "Storage for books and reading state"
       ],
-      "notes": "Prefer SD storage for a reader intended for regular use. The author reports problems retaining display state through deep sleep with SPIFFS."
+      "notes": "Use SD storage for daily reading. The author reports trouble keeping display state through deep sleep with SPIFFS."
     },
     "setupAndUsage": [
-      "Choose a supported board and inspect its PlatformIO environment and storage wiring.",
-      "Prepare an SD card with a simple EPUB or enable the documented USE_SPIFFS build flag for a small flash library.",
-      "Compile and upload the matching environment and check that the device can list the book.",
-      "Open a chapter with headings and emphasis, turn several pages and inspect line wrapping.",
-      "Put the reader to sleep and wake it again before changing fonts or adding a larger collection."
+      "Pick a supported board and check its PlatformIO environment and storage wiring.",
+      "Copy a simple EPUB to an SD card, or set the USE_SPIFFS build flag for a small flash library.",
+      "Build and upload the matching environment and check that the book appears.",
+      "Open a chapter with headings and emphasis, turn a few pages and check line wrapping.",
+      "Test sleep and wake before changing fonts or adding books."
     ],
     "useCases": [
       "Build a dedicated reader for public-domain short stories.",
-      "Evaluate a custom two-color font on a large e-paper panel.",
-      "Study archive access and pagination on a memory-constrained processor."
+      "Try a custom two-color font on a large e-paper panel.",
+      "Study archive access and pagination on a low-memory processor."
     ],
-    "alternatives": "Calibre can prepare and inspect EPUB files on a desktop, while a commercial reader handles a wider range of publishing conventions. This project exposes the parser and rendering decisions for experimentation.",
+    "alternatives": "Calibre prepares EPUB files on a desktop, and commercial readers handle more formatting. This project lets you change the parser and renderer.",
     "limitations": [
-      "Ignoring CSS changes the appearance of layout-dependent publications.",
-      "Internal flash limits library size and has documented sleep-state issues."
+      "Ignoring CSS changes how layout-heavy books look.",
+      "Internal flash limits library size and has known sleep-state issues."
     ],
     "faqs": [
       {
         "q": "Why does the book look different from my desktop reader?",
-        "a": "The firmware uses basic HTML tags and its own font styles. Publisher stylesheets are ignored, so spacing and typography can differ considerably."
+        "a": "It uses basic HTML tags and its own font styles and ignores publisher stylesheets, so spacing and type can differ a lot."
       },
       {
         "q": "Can I add a different e-paper board?",
-        "a": "Start with the Board.h methods and existing board implementations. Some EPDiy targets can reuse conditional support, while a different controller may need a new board class."
+        "a": "Start from Board.h and the existing boards. Some EPDiy targets reuse conditional support; a different controller may need a new board class."
       }
     ],
     "links": {
@@ -1780,24 +1780,24 @@
     }
   },
   "n-ia-hane--esphome-intercom": {
-    "tagline": "VoIP Stack runs a SIP phone exchange inside Home Assistant. It links dashboard phones, ordinary SIP handsets and ESPHome room stations through numbered extensions.",
+    "tagline": "VoIP Stack runs a SIP phone exchange inside Home Assistant, linking dashboard phones, SIP handsets and ESPHome room stations by extension.",
     "overview": [
-      "A front-door call is a good illustration of the design. The visitor can ring a group, someone in the kitchen can answer on a speakerphone and another person can pick up a parked call elsewhere. The endpoints can use different hardware because the exchange handles the account and call routing while each station supplies its own controls and audio.",
-      "There is a useful low-cost way to start. Create two accounts and establish a call between a dashboard and a software phone before wiring a microphone. That proves the extensions and basic routing work. When the ESP32 joins later, an echo or a silent speaker can be investigated as a device problem with a known working endpoint at the other end."
+      "A door call can ring a group, be answered on a kitchen speakerphone and be parked for pickup elsewhere. The exchange handles accounts and routing, so stations can differ.",
+      "Test two accounts between a dashboard and a softphone before wiring a microphone. Then an echo or silent ESP32 speaker is a device problem, with a known good endpoint to compare."
     ],
     "features": [
       {
         "title": "Shared directory and presence",
-        "detail": "The project supports contact synchronization and live line status through LDAP and busy lamp field features. Compatible phones can show which extension is already in use."
+        "detail": "Contacts and live line status sync over LDAP and busy lamp field, so compatible phones show busy extensions."
       },
       {
         "title": "Voicemail controls",
-        "detail": "Accounts can have greetings, mailboxes and no-answer behavior. A compatible handset can navigate messages using touch tones and show a waiting-message indicator."
+        "detail": "Each account gets a greeting, mailbox and no-answer rule. Compatible handsets browse messages by touch tone and show a message light."
       }
     ],
     "howItWorks": [
-      "Home Assistant hosts the private branch exchange, or PBX. SIP accounts give endpoints registration identities and extensions. Call rules determine which registered devices ring, while dashboard cards expose actions such as answering, transferring, holding or parking a call.",
-      "ESPHome hardware profiles account for audio bus arrangements and echo processing. Acoustic echo cancellation needs a useful reference for the sound sent to the speaker. Try a documented microphone and speaker combination before changing enclosure geometry or building a custom audio board."
+      "Home Assistant hosts the private branch exchange (PBX). Each SIP account gives an endpoint an extension. Call rules pick which devices ring; dashboard cards answer, transfer, hold or park.",
+      "ESPHome hardware profiles set the audio bus and echo processing. Echo cancellation needs a clean speaker reference, so start from a documented microphone and speaker pair."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1806,37 +1806,37 @@
         "Compatible SIP phones, Zoiper and dashboard clients"
       ],
       "prerequisites": [
-        "Home Assistant and the VoIP Stack integration from the community marketplace",
+        "Home Assistant with the VoIP Stack integration from the community marketplace",
         "Separate SIP accounts for test endpoints",
-        "ESPHome toolchain and matching board YAML for a physical station"
+        "ESPHome toolchain and the board's YAML for a physical station"
       ],
-      "notes": "The P4 portrait layout is labeled experimental. Choose the field-tested landscape path for an initial video installation."
+      "notes": "The P4 portrait layout is experimental. Start video with the field-tested landscape path."
     },
     "setupAndUsage": [
-      "Install the integration through the documented marketplace route and restart Home Assistant.",
-      "Create two SIP accounts with distinct extensions and register a dashboard phone and compatible softphone.",
-      "Make a call in each direction and verify microphone access, playback and hangup.",
-      "Select a tested ESPHome profile, enter the station account and install it on the matching board.",
-      "Test a room call, then configure a ring group, no-answer timeout and voicemail. Verify actual behavior with one station offline."
+      "Install the integration from the marketplace and restart Home Assistant.",
+      "Create two SIP accounts with different extensions; register a dashboard phone and a softphone.",
+      "Call both ways and check microphone, playback and hangup.",
+      "Install a tested ESPHome profile with the station account on its board.",
+      "Test a room call, then set a ring group, no-answer timeout and voicemail, and check it with one station offline."
     ],
     "useCases": [
-      "Answer a compatible door station on a kitchen display.",
-      "Park a workshop call and continue it from an office handset.",
-      "Provide an internal family phone directory and voicemail without a public telephone number."
+      "Answer a door station on a kitchen display.",
+      "Park a workshop call and resume it on an office handset.",
+      "Run a family phone directory and voicemail with no public number."
     ],
-    "alternatives": "Asterisk offers a separate general-purpose PBX. VoIP Stack puts household extensions and call controls into Home Assistant, which is convenient for a home already using its dashboards and automations.",
+    "alternatives": "Asterisk is a general-purpose PBX. VoIP Stack puts calls inside Home Assistant, handy if you already run its dashboards and automations.",
     "limitations": [
       "Video and echo processing depend on the exact board profile.",
-      "Hosting the exchange inside Home Assistant ties internal calling availability to that host."
+      "Internal calls only work while the Home Assistant host is up."
     ],
     "faqs": [
       {
         "q": "Do I need an ESP32 to try it?",
-        "a": "No. Register compatible software or desk phones and use dashboard cards first. Add a dedicated room station once ordinary calls work."
+        "a": "No. Start with software or desk phones and the dashboard cards, then add a room station."
       },
       {
         "q": "Why does a call ring but have poor audio?",
-        "a": "Registration and ringing verify signaling. Check microphone permissions, speaker routing and the board’s echo reference separately. Compare with a known working endpoint to isolate the problem."
+        "a": "Ringing only proves signaling. Check microphone permissions, speaker routing and the board’s echo reference against a known good endpoint."
       }
     ],
     "links": {
