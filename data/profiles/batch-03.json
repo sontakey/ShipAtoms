@@ -1911,22 +1911,22 @@
   "amcchord--m5tab-macintosh": {
     "tagline": "M5Tab Macintosh runs classic Macintosh software through Basilisk II on an ESP32-P4 touchscreen. The emulator lives in board firmware while a removable microSD card carries the guest system.",
     "overview": [
-      "A portable Macintosh experiment has two distinct installation stages. The board needs a firmware image that matches its display hardware and processor revision. The emulated computer then needs its own ROM, startup disk and settings. Separating those stages makes it possible to preserve a working desktop while updating the ESP32 side of the project.",
-      "The distinction between board and silicon revisions is easy to miss when ordering a tablet. Release 5.5 provides different images for the M5Stack Tab5 and the Waveshare 10.1-inch board, with separate choices for earlier P4 chips and v3.1 or later. A label on the LCD or circuit board cannot settle the chip question. Read the silicon identity over USB before choosing a binary."
+      "The board needs firmware matching its display and processor revision. The emulated Mac needs its own ROM, startup disk and settings. Keeping them apart lets you update the ESP32 and keep your desktop.",
+      "Release 5.5 has images for the M5Stack Tab5 and the Waveshare 10.1-inch board, each split between earlier P4 chips and v3.1 or later. Labels can't tell you the revision, so read the silicon ID over USB first."
     ],
     "features": [
       {
         "title": "Card setup and recovery",
-        "detail": "The startup interface shows card identity, capacity and detected format. A retry option gives a poorly seated card another chance to mount before considering a destructive format."
+        "detail": "The startup screen shows card identity, capacity and format. Retry before any destructive format."
       },
       {
         "title": "Guest diagnostics",
-        "detail": "The companion browser tool shows the emulated screen, memory use and firmware version. A fifteen-second measurement provides a repeatable way to compare the same guest operation across builds."
+        "detail": "A browser tool shows the emulated screen, memory use and firmware version. A fifteen-second measurement compares one guest task across builds."
       }
     ],
     "howItWorks": [
-      "The ESP32-P4 executes Basilisk II, which provides the Macintosh environment for System 7 through Mac OS 8.1. Guest disk activity reaches an image on the microSD card. A problem mounting that card can stop startup before any Macintosh software has a chance to run.",
-      "The setup interface offers System 7.5.3 and Mac OS 8.1 installation paths. It can resume interrupted transfers and reads the resulting files back for verification. Use system software and ROM material you are authorized to run and back up a working image before experimenting."
+      "The ESP32-P4 runs Basilisk II for System 7 through Mac OS 8.1, with the guest disk as an image on microSD. If the card fails to mount, startup stops before any Mac software runs.",
+      "Setup installs System 7.5.3 or Mac OS 8.1, resumes interrupted transfers and verifies files. Use system software and ROM files you are authorized to run, and back up a working image before experimenting."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1941,18 +1941,18 @@
       "notes": "Use a spare card for setup. The onboard format action erases every partition and file on the selected card."
     },
     "setupAndUsage": [
-      "Connect USB and run the documented esptool chip-id check for the ESP32-P4.",
-      "Match the device and chip revision to the release table and verify the downloaded binary against the supplied checksum.",
-      "Write the complete matching image at offset 0x0 using the release instructions.",
-      "Insert a prepared FAT32 card and check its identity and free space in Startup Settings.",
-      "Complete the authorized guest setup, wait for verification and choose Start Up. Confirm Finder appears before adding applications."
+      "Connect USB and run the documented esptool chip-id check.",
+      "Match device and chip revision to the release table and verify the binary's checksum.",
+      "Write the full image at offset 0x0 per the release instructions.",
+      "Insert a FAT32 card and check its identity and free space in Startup Settings.",
+      "Complete the authorized guest setup, wait for verification and choose Start Up. Confirm Finder appears before adding apps."
     ],
     "useCases": [
-      "Demonstrate a classic desktop interface on a self-contained tablet.",
-      "Compare redraw performance in the same guest application across P4 firmware revisions.",
-      "Maintain separate backed-up system images for historical software demonstrations."
+      "Demo a classic Mac desktop on a standalone tablet.",
+      "Compare one app's redraw speed across P4 firmware revisions.",
+      "Keep backed-up system images for historical software demos."
     ],
-    "alternatives": "Desktop Basilisk II is easier for managing large image collections. M5Tab Macintosh integrates the emulator, touchscreen and card setup in a portable unit that can boot independently of a desktop host.",
+    "alternatives": "Desktop Basilisk II is easier for large image collections. M5Tab Macintosh is a portable unit that boots without a host.",
     "limitations": [
       "Firmware images are specific to both hardware family and P4 revision.",
       "A damaged or missing guest card prevents normal startup even with a successful flash."
@@ -1960,11 +1960,11 @@
     "faqs": [
       {
         "q": "Do I need to flash the ESP32 again to change startup disks?",
-        "a": "The Macintosh disks and settings reside on the card. Use Startup Settings to inspect the selected disk before changing board firmware."
+        "a": "No. Disks and settings live on the card. Check the selected disk in Startup Settings first."
       },
       {
         "q": "What if installation stops after losing Wi-Fi?",
-        "a": "Leave the card seated and reconnect. The installer supports resuming from saved progress and provides Retry after automatic attempts are exhausted."
+        "a": "Leave the card in and reconnect. The installer resumes, and offers Retry once automatic attempts run out."
       }
     ],
     "links": {

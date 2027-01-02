@@ -1,26 +1,26 @@
 {
   "wled--wled": {
-    "tagline": "WLED turns an ESP32 into a networked lighting controller that can run independent animations along a strip, across a tiled matrix or on a HUB75 panel.",
+    "tagline": "WLED turns an ESP32 into a networked lighting controller that runs separate animations along a strip, across a tiled matrix or on a HUB75 panel.",
     "overview": [
-      "A shelf with warm white task lighting and a moving accent around its edge can share a controller. WLED calls each independently styled region a segment. Set its boundaries, choose a palette and effect, then save the arrangement as a preset. A change from working light to an evening scene can recall the entire layout in one action.",
-      "The same controls extend to signs and pixel art. With a matrix, the important first job is describing how the physical panels fit together. Once WLED knows where the next row begins and which way it runs, two-dimensional effects can move across seams without requiring a new animation for every wiring pattern."
+      "One controller can run warm white shelf lighting and a moving accent around its edge. Each region is a segment with its own boundaries, palette and effect; save the layout as a preset to switch scenes in one tap.",
+      "For a matrix sign, first tell WLED where each row starts and which way it runs. Then 2D effects cross panel seams without a new animation per wiring pattern."
     ],
     "features": [
       {
         "title": "Scene storage",
-        "detail": "Up to 250 presets can recall combinations of effects, colors and segment settings. Playlists let a controller cycle through saved looks."
+        "detail": "Up to 250 presets store effects, colors and segment settings. Playlists cycle through them."
       },
       {
         "title": "Multiple data lines",
-        "detail": "Parallel I2S and RMT output on ESP32 can drive up to 17 LED outputs in supported configurations. This lets strips start at different points in an installation."
+        "detail": "Parallel I2S and RMT output on ESP32 can drive up to 17 LED outputs in supported setups, so strips can start at different points."
       },
       {
         "title": "Home Assistant discovery",
-        "detail": "MQTT discovery gives a home automation system access to lighting controls while the controller renders the effects."
+        "detail": "MQTT discovery exposes the lighting controls to home automation; the controller still renders effects."
       }
     ],
     "howItWorks": [
-      "The browser sends settings to the ESP32 over Wi-Fi. For a built-in effect the board computes the pixel values and handles the precise timing needed by the strip. For a show arranged elsewhere, real-time protocols such as E1.31 and Art-Net let a lighting console or player supply the changing values. That distinction matters when sizing a wireless network for several controllers."
+      "The browser sends settings over Wi-Fi. For built-in effects the ESP32 computes pixels and handles strip timing. For external shows, a console or player streams values over E1.31 or Art-Net, which matters when sizing Wi-Fi for several controllers."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -32,33 +32,33 @@
         "USB data connection for initial installation",
         "Supply matched to LED voltage and load, with a shared signal ground"
       ],
-      "notes": "Check the output pins and panel support for the exact board. An available data output says nothing about how much current the board can carry."
+      "notes": "Check output pins and panel support for your exact board. A free data output says nothing about current capacity."
     },
     "setupAndUsage": [
-      "Install the appropriate WLED image over USB and join the controller's setup access point.",
-      "Enter the local Wi-Fi details and reopen the web interface on the home network.",
-      "In LED preferences select the chipset, data pin, pixel count and color order for each run.",
-      "Test solid red, green and blue at low brightness before adjusting matrix orientation or segment boundaries.",
-      "Save a preset and recall it from the interface before adding MQTT or a show player."
+      "Install the right WLED image over USB and join the controller's setup access point.",
+      "Enter your Wi-Fi details and reopen the interface on your network.",
+      "In LED preferences, set chipset, data pin, pixel count and color order for each run.",
+      "Test solid red, green and blue at low brightness before setting matrix orientation or segments.",
+      "Save and recall a preset before adding MQTT or a show player."
     ],
     "useCases": [
-      "Light separate stair treads with coordinated effects.",
+      "Light stair treads with coordinated effects.",
       "Map a tiled pixel sign whose alternate rows run backwards.",
       "Recall a low-brightness night scene from Home Assistant."
     ],
-    "alternatives": "FastLED offers direct control over the animation loop in a custom sketch. WLED supplies a working editor, network interfaces and scene storage. A show sequencer such as xLights can also feed WLED when timing needs to follow a larger production.",
+    "alternatives": "FastLED gives direct control of the animation loop in your own sketch; WLED ships an editor, network interfaces and scene storage. xLights and similar sequencers can feed WLED for larger shows.",
     "limitations": [
-      "HUB75 panels need a compatible build and wiring arrangement.",
-      "Software brightness limiting cannot compensate for undersized wiring or excessive voltage drop."
+      "HUB75 panels need a compatible build and wiring.",
+      "Software brightness limits can’t make up for undersized wiring or excessive voltage drop."
     ],
     "faqs": [
       {
         "q": "Can I run different effects on one continuous strip?",
-        "a": "Yes. Define segments at the physical breakpoints and apply an effect to each selection. Save the segment definitions with the preset so the next recall restores the boundaries too."
+        "a": "Yes. Define segments at the physical breakpoints, give each an effect and save them with the preset so recalls restore them."
       },
       {
         "q": "Why does a matrix look right in solid colors but scramble text?",
-        "a": "A uniform fill hides errors in pixel order. Check the starting corner, row direction and serpentine setting with an asymmetric pattern before changing the effect."
+        "a": "Solid fills hide pixel-order errors. Check the starting corner, row direction and serpentine setting with an asymmetric pattern."
       }
     ],
     "links": {
@@ -470,66 +470,66 @@
     }
   },
   "akdeb--elatoai": {
-    "tagline": "ElatoAI turns an ESP32 audio device into a conversational toy with a configurable voice and personality. Its browser client can test a character before the microphone and speaker are installed.",
+    "tagline": "ElatoAI turns an ESP32 audio device into a talking toy with a configurable voice and personality that you can test in the browser first.",
     "overview": [
-      "The project divides a voice interaction across a physical device, a server and a Next.js application. That division is useful when designing a toy. A parent or developer can change the character through a screen while the object itself needs only a way to listen, speak and indicate when an interaction is underway.",
-      "Several speech architectures are available. OpenAI Realtime and Gemini Live represent integrated conversational services. Other examples combine speech recognition, a language model and speech synthesis. The Cloudflare Voice Agents path uses Durable Objects and offers Deepgram speech services through Workers AI. The repository also describes a local deployment option, so choose a complete example before collecting provider credentials."
+      "The device, a server and a Next.js app share each conversation. You edit the character on screen; the toy only listens, speaks and shows when it’s talking.",
+      "OpenAI Realtime and Gemini Live are all-in-one options; other examples chain speech recognition, a language model and speech synthesis. The Cloudflare Voice Agents path uses Durable Objects with Deepgram through Workers AI, and there’s a local option. Pick one complete example before gathering keys."
     ],
     "features": [
       {
         "title": "Compressed device audio",
-        "detail": "Opus reduces the amount of audio sent over the wireless link. The ESP32 exchanges it with the server over secure WebSockets."
+        "detail": "Opus shrinks audio streamed between ESP32 and server over secure WebSockets."
       },
       {
         "title": "Two interaction surfaces",
-        "detail": "The Next.js application uses WebRTC for browser conversations. This provides a way to evaluate a prompt and voice separately from enclosure acoustics."
+        "detail": "The Next.js app’s WebRTC browser chat lets you judge a prompt and voice apart from enclosure acoustics."
       },
       {
         "title": "Physical controls",
-        "detail": "Button and touch input are supported, and a captive portal lets the device join a different Wi-Fi network without editing the sketch."
+        "detail": "Button and touch input work; a captive portal joins new Wi-Fi without editing the sketch."
       }
     ],
     "howItWorks": [
-      "The firmware captures sound, sends audio frames to an edge service and plays the returning stream. The service mediates access to the chosen voice pipeline. An interruption can therefore originate in capture, network delivery, model response or playback. Trying the same short question from the browser and the device helps separate a slow provider response from a microphone or speaker problem."
+      "The firmware sends audio frames to an edge service linked to your voice pipeline and plays the reply. Dropouts can start in capture, network, model or playback; ask the same question from browser and device to tell a slow provider from a microphone or speaker fault."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "ESP32-S3 development kit or compatible documented device",
-        "Microphone, speaker output and button or touch input from the chosen wiring guide"
+        "Microphone, speaker and button or touch input per the chosen wiring guide"
       ],
       "prerequisites": [
         "PlatformIO or Arduino IDE for the device",
-        "Matching server environment and credentials for the voice provider",
+        "Matching server environment and voice provider credentials",
         "Next.js and Supabase configuration for the full application"
       ],
-      "notes": "The firmware advertises operation without PSRAM. Check the selected audio hardware and pin mapping before buying a board on memory specifications alone."
+      "notes": "The firmware says it runs without PSRAM. Pick a board by your audio hardware and pin mapping, not memory specs alone."
     },
     "setupAndUsage": [
-      "Choose one documented Deno Edge, Cloudflare or local voice path and configure its dependencies.",
-      "Set up the application environment and database according to that path, then create a character.",
-      "Try a short conversation in the web client and verify that the expected voice responds.",
-      "Wire the audio peripherals and control input, select the corresponding firmware settings and flash the ESP32.",
-      "Join Wi-Fi through the captive portal and repeat the conversation from the device before fitting the enclosure."
+      "Pick one documented Deno Edge, Cloudflare or local voice path and set up its dependencies.",
+      "Set up that path’s app environment and database, then create a character.",
+      "Check the right voice answers in a short web-client conversation.",
+      "Wire the audio parts and control input, set matching firmware options and flash the ESP32.",
+      "Join Wi-Fi via the captive portal and repeat the test on the device before closing the enclosure."
     ],
     "useCases": [
-      "Prototype a talking plush toy with a concealed touch control.",
-      "Compare two conversational voices using the same physical speaker.",
+      "Prototype a talking plush toy with a hidden touch control.",
+      "Compare two voices through one speaker.",
       "Evaluate a local voice deployment for a household device."
     ],
-    "alternatives": "ESPHome Voice Assistant integrates naturally with Home Assistant commands. ElatoAI focuses on ongoing character conversations and provider choice. EchoKit is another useful comparison for developers interested primarily in running the server behind a dedicated audio terminal.",
+    "alternatives": "ESPHome Voice Assistant fits Home Assistant commands; ElatoAI focuses on ongoing character conversations and provider choice. Compare EchoKit if you mainly want the server behind a dedicated audio terminal.",
     "limitations": [
-      "Hosted providers can incur usage charges and receive spoken content.",
-      "Browser success leaves the ESP32 WebSocket and hardware audio paths untested.",
+      "Hosted providers can charge for usage and receive what is said.",
+      "A browser test leaves the ESP32 WebSocket and hardware audio paths untested.",
       "An enclosure can feed speaker output back into the microphone."
     ],
     "faqs": [
       {
         "q": "Do I need accounts with every listed AI provider?",
-        "a": "No. Choose one complete pipeline and supply the credentials it uses. A modular speech pipeline may involve more services than an integrated realtime API."
+        "a": "No. Pick one complete pipeline and supply its credentials; modular pipelines may use more services than an integrated realtime API."
       },
       {
         "q": "Can I try the character before soldering?",
-        "a": "Yes. The web client supports a WebRTC conversation. Use that to refine the character and then test the physical device for latency and acoustic feedback."
+        "a": "Yes. Refine it over WebRTC in the web client, then test the device for latency and feedback."
       }
     ],
     "links": {
@@ -1214,67 +1214,67 @@
     }
   },
   "owlaiproject--owl": {
-    "tagline": "Owl connects wearable audio and location capture to a processing server and mobile or web clients. It turns a stream of timestamped speech into separate conversations that can be reviewed and summarized.",
+    "tagline": "Owl connects wearable audio and location capture to a processing server and mobile or web clients, splitting timestamped speech into conversations you can review and summarize.",
     "overview": [
-      "A useful conversation archive needs boundaries. A recorder can easily produce one long file containing several unrelated exchanges, pauses and background sounds. Owl uses speech activity and timestamped utterances to decide when one conversation has ended. That decision determines which remarks the later summarizer sees together and deserves as much testing as the language model itself.",
-      "The capture hardware is interchangeable within the project's supported clients. Options include ESP-based devices, Sony Spresense and Apple Watch. The Bee reference wearable illustrates the compact custom hardware route. A developer interested in transcription quality can begin with an existing client and a short consented recording before investing in a wearable board or enclosure."
+      "Owl uses speech activity and timestamped utterances to split a long recording into separate conversations. That boundary sets what the summarizer sees together, so test it as carefully as the language model.",
+      "Supported capture clients include ESP-based devices, Sony Spresense and Apple Watch. The Bee reference wearable shows the compact custom route. To judge transcription, start with an existing client and a short consented recording."
     ],
     "features": [
       {
         "title": "Two processing passes",
-        "detail": "Streaming recognition provides utterances for boundary detection. Once a conversation closes, a background job processes the complete segment more thoroughly and prepares its summary."
+        "detail": "Streaming recognition finds boundaries; when a conversation closes, a background job reprocesses it and writes the summary."
       },
       {
         "title": "Connected and offline capture",
-        "detail": "The design accommodates live streaming and capture under limited connectivity. The actual route depends on the device and available BLE, LTE or Wi-Fi link."
+        "detail": "Supports live streaming and low-connectivity capture, depending on the device’s BLE, LTE or Wi-Fi link."
       },
       {
         "title": "Review clients",
-        "detail": "The iOS and web interfaces expose transcripts and summaries. Comparing both with a known recording makes errors in segmentation easier to distinguish from summarization mistakes."
+        "detail": "The iOS and web apps show transcripts and summaries. Check them against a known recording to separate segmentation errors from summary mistakes."
       }
     ],
     "howItWorks": [
-      "The streaming capture handler passes utterances with timestamps to the endpointing service. When that service declares the exchange complete, the endpoint callback queues work for the asynchronous processor in main.py. A delayed summary can therefore have several causes. The conversation may still be open, the job may be waiting in the queue or the downstream model may be slow. Check the last completed stage before changing model settings."
+      "The capture handler streams timestamped utterances to the endpointing service; when an exchange ends, the endpoint callback queues work for the async processor in main.py. A late summary may mean the conversation is still open, the job is queued or the model is slow, so check the last completed stage first."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Seeed Studio XIAO ESP32S3 target and other documented ESP capture devices",
         "Sony Spresense or supported Apple Watch client",
-        "Server host and iOS or web presentation client"
+        "Server host and iOS or web client"
       ],
       "prerequisites": [
         "Docker setup or the documented native server environment",
         "Configured transcription and language model services",
         "Explicit participant consent and a retention plan for recordings"
       ],
-      "notes": "The architecture describes local model options through Ollama, while its streaming walkthrough uses Deepgram. Verify each service's destination before treating a deployment as private."
+      "notes": "The architecture lists local Ollama models, but the streaming walkthrough uses Deepgram. Check where each service sends data before calling a deployment private."
     },
     "setupAndUsage": [
-      "Choose a supported capture client and follow the Docker setup guide for the backend.",
-      "Configure the recognition and summarization services and check where audio will be processed.",
-      "Connect the client and record a short scripted exchange with a deliberate pause and participant permission.",
-      "Observe the utterance timestamps, conversation boundary and completion of the queued job.",
-      "Compare the resulting transcript and summary with the script and remove test recordings when finished."
+      "Pick a supported capture client and follow the Docker setup guide for the backend.",
+      "Configure recognition and summarization, and check where audio is processed.",
+      "Record a short scripted exchange with a deliberate pause and participants’ permission.",
+      "Watch the utterance timestamps, conversation boundary and queued job.",
+      "Compare transcript and summary with the script, then delete the test recordings."
     ],
     "useCases": [
       "Evaluate how pauses split a dictated field journal.",
-      "Compare wearable microphones using the same consented script.",
-      "Study summary accuracy when two topics occur close together."
+      "Compare wearable microphones using one consented script.",
+      "Study summary accuracy when two topics come close together."
     ],
-    "alternatives": "A conventional voice memo app gives the speaker direct control over recording boundaries. Owl automates that decision and connects multiple device types to one processing service. A wake-word assistant is a better fit for isolated commands without a continuous archive.",
+    "alternatives": "A voice memo app lets the speaker set boundaries by hand; Owl automates that across several device types and one service. A wake-word assistant suits isolated commands without a continuous archive.",
     "limitations": [
       "Audio and location can expose sensitive information about bystanders.",
       "The documented streaming example depends on an external service.",
-      "The README describes image and video capture as upcoming."
+      "The README lists image and video capture as upcoming."
     ],
     "faqs": [
       {
         "q": "Why is a transcript visible before a summary appears?",
-        "a": "Streaming recognition and final processing run at different times. The server waits for an endpoint and then dispatches a background job."
+        "a": "Recognition streams live; the server waits for an endpoint before a background job does final processing."
       },
       {
         "q": "Does choosing Ollama keep all audio local?",
-        "a": "Only the configured model stage is covered by that choice. Check transcription, transport and storage separately, including the streaming recognizer."
+        "a": "Only the model stage. Check transcription, transport and storage separately, including the streaming recognizer."
       }
     ],
     "links": {
@@ -1551,27 +1551,27 @@
     }
   },
   "qewer33--qpaperos": {
-    "tagline": "qpaperOS turns a LILYGO T-Wrist E-Paper board into a wristwatch that wakes once a minute. The project pairs the PlatformIO firmware with a FreeCAD enclosure and printable buttons.",
+    "tagline": "qpaperOS turns a LILYGO T-Wrist E-Paper board into a wristwatch that wakes once a minute. It pairs PlatformIO firmware with a FreeCAD enclosure and printable buttons.",
     "overview": [
-      "A blank screen defeats the purpose of a watch that should tell time at a glance. The e-paper panel holds its last image while the ESP32 sleeps. Once a minute the processor wakes to redraw the time, then returns to deep sleep. Occasional Wi-Fi synchronization corrects the clock without requiring a live connection every time the wearer looks down.",
-      "The mechanical design makes this a complete wearable build. The shell, bottom plate and buttons print separately and fasten with four short M2 screws. A 250 mAh single-cell lithium polymer battery occupies much of the available space. The optional GPS board adds another packaging decision because its half-size u.FL antenna must fit without pressing on the display or blocking the buttons."
+      "The e-paper panel keeps its image while the ESP32 sleeps. Each minute the processor wakes, redraws and returns to deep sleep; occasional Wi-Fi sync corrects the clock.",
+      "The shell, bottom plate and buttons print separately and fasten with four short M2 screws. A 250 mAh single-cell LiPo fills much of the space. The optional GPS board’s half-size u.FL antenna must fit without pressing on the display or blocking buttons."
     ],
     "features": [
       {
         "title": "Phone-assisted provisioning",
-        "detail": "The Connect to WiFi application uses ESPTouch SmartConfig. The watch remembers the network details and periodically reconnects for NTP time updates."
+        "detail": "The Connect to WiFi app uses ESPTouch SmartConfig; the watch saves the network and reconnects for NTP time."
       },
       {
         "title": "Button-driven applications",
-        "detail": "The application interface distinguishes single and double clicks. A long press from the watch face opens the application menu without requiring a touchscreen."
+        "detail": "Apps tell single and double clicks apart; a long press on the watch face opens the app menu."
       },
       {
         "title": "Editable shell",
-        "detail": "The assets directory includes the FreeCAD source alongside print models and photos of the finished watch. Builders can check button alignment against the reference assembly."
+        "detail": "The assets directory has the FreeCAD source, print models and photos of the finished watch for checking button alignment."
       }
     ],
     "howItWorks": [
-      "The source separates the home display, wake-up handling and individual applications. The Arduino ESP32 framework supplies the underlying device environment, with ESP32Time and Adafruit GFX present in the library tree. A change to the watch face can stay in the drawing path. A change that leaves Wi-Fi running or prolongs an application's active period can affect the entire energy budget."
+      "The source keeps the home display, wake-up handling and each app separate, on the Arduino ESP32 framework with ESP32Time and Adafruit GFX. Face changes stay in drawing code, but leaving Wi-Fi on or keeping an app awake longer hits the whole energy budget."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1582,36 +1582,36 @@
       "prerequisites": [
         "VS Code with PlatformIO and a USB-C data cable",
         "Printer for the three case parts and four short M2 screws",
-        "ESPTouch phone application for Wi-Fi setup"
+        "ESPTouch phone app for Wi-Fi setup"
       ],
-      "notes": "The T-U2T is required for programming according to the build guide. Check whether the board bundle includes it before ordering separately."
+      "notes": "The build guide requires the T-U2T for programming. Check whether your bundle includes it."
     },
     "setupAndUsage": [
       "Print the shell, bottom plate and buttons and dry-fit them around the board.",
-      "Clone qpaperOS into VS Code and open the PlatformIO project.",
-      "Connect the T-U2T to the watch and computer, upload the firmware and check a minute change.",
-      "Install the battery and optional antenna, verify button travel and close the case with the short screws.",
-      "Long-press the top-right button, open Connect to WiFi and start ESPTouch from the phone."
+      "Clone qpaperOS and open the PlatformIO project in VS Code.",
+      "Connect the T-U2T, upload the firmware and watch for a minute change.",
+      "Fit the battery and optional antenna, check button travel, then close the case with the short screws.",
+      "Long-press the top-right button, open Connect to WiFi and start ESPTouch on your phone."
     ],
     "useCases": [
       "Make a minimal daylight-readable wristwatch.",
-      "Experiment with button-only navigation on a sleeping ESP32.",
-      "Modify the case in FreeCAD for a different strap arrangement."
+      "Try button-only navigation on a sleeping ESP32.",
+      "Modify the case in FreeCAD for a different strap."
     ],
-    "alternatives": "SQFMI Watchy provides a dedicated watch platform and a substantial collection of faces. qpaperOS is a closer match for someone who already owns a T-Wrist board or wants to print and revise the complete enclosure.",
+    "alternatives": "SQFMI Watchy is a dedicated watch platform with many faces. qpaperOS suits T-Wrist owners who want to print and revise the whole enclosure.",
     "limitations": [
       "The author reports roughly three to four days on 250 mAh and occasional runs near two days.",
-      "The reason for the shorter-than-expected runtime remains unresolved.",
-      "GPS hardware requires additional antenna space."
+      "The cause of the shorter-than-expected runtime is unknown.",
+      "GPS hardware needs extra antenna space."
     ],
     "faqs": [
       {
         "q": "Does the screen switch off during deep sleep?",
-        "a": "The e-paper image remains visible. The ESP32 wakes each minute to put the next time on the panel."
+        "a": "No, the e-paper image stays. The ESP32 wakes each minute to draw the next time."
       },
       {
         "q": "Can I omit the GPS hardware?",
-        "a": "Yes. The project supports a non-GPS T-Wrist and that version needs no GPS antenna. Network time synchronization remains available."
+        "a": "Yes. The non-GPS T-Wrist needs no GPS antenna, and network time sync still works."
       }
     ],
     "links": {
@@ -1959,27 +1959,27 @@
     }
   },
   "bitleproject--bitle": {
-    "tagline": "Bitle builds autonomous BitChat relay stations from small ESP32 boards. Bluetooth Low Energy connects nearby phones, while suitably equipped ESP32-S3 nodes can bridge a gap over LoRa without a phone between them.",
+    "tagline": "Bitle builds standalone BitChat relays from small ESP32 boards. Bluetooth Low Energy links nearby phones; ESP32-S3 nodes with the right radio bridge gaps over LoRa with no phone in between.",
     "overview": [
-      "Consider two campsites separated by terrain that puts each outside the other's Bluetooth range. A local relay at either end can serve nearby BitChat users. Equipping both ends with the supported SX1262 hardware adds a separate long-range path for traffic between the sites. The phones continue using Bluetooth and need no LoRa accessory of their own.",
-      "The design also accounts for people arriving at different times. Courier storage can carry encrypted items for an offline recipient, while gossip synchronization exchanges recent public traffic when peers meet. These functions solve different problems. One helps a particular message survive a gap in availability. The other helps a returning node catch up with recent shared activity."
+      "Picture two campsites out of each other's Bluetooth range. A relay at each end serves nearby BitChat users, and the supported SX1262 hardware at both ends adds a long-range link. Phones keep using Bluetooth with no LoRa accessory.",
+      "For people arriving at different times, courier storage holds encrypted items for an offline recipient, and gossip sync swaps recent public traffic when peers meet."
     ],
     "features": [
       {
         "title": "Dual-role Bluetooth",
-        "detail": "NimBLE lets a node advertise its presence and participate in other links concurrently. A powered relay can remain in the mesh after its installer leaves."
+        "detail": "NimBLE lets a node advertise and join other links at once. A powered relay stays in the mesh after you leave."
       },
       {
         "title": "Optional radio trunk",
-        "detail": "An S3 checks for the SX1262 at startup. When present the long-range radio appears as another link to the mesh, while a board without the radio continues in BLE-only mode."
+        "detail": "An S3 checks for the SX1262 at startup and adds it as a mesh link; without it the board runs BLE-only."
       },
       {
         "title": "Remote maintenance",
-        "detail": "The firmware supports signed updates passed between nodes. That matters for solar-powered installations whose enclosures are inconvenient to reopen."
+        "detail": "Signed updates pass between nodes, handy for hard-to-open solar enclosures."
       }
     ],
     "howItWorks": [
-      "The mesh core keeps a registry of available transports. It checks packet lifetime and suppresses duplicates before forwarding eligible traffic, preventing messages from circulating indefinitely. A bounded store keeps recent public packets for synchronization. The reference build combines a small board, flexible 2.4 GHz antenna, charger, battery, solar input and weatherproof housing. Power testing should include nighttime operation and periods of active relay traffic."
+      "The mesh core tracks transports, checks packet lifetime and drops duplicates so messages don’t circulate forever. A bounded store keeps recent public packets for sync. The reference build has a small board, flexible 2.4 GHz antenna, charger, battery, solar input and weatherproof case; test power overnight and under relay traffic."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1989,36 +1989,36 @@
       "prerequisites": [
         "ESP-IDF 6.0 toolchain and USB data connection",
         "Compatible BitChat clients and a second trunk node for long-range testing",
-        "Suitable antenna, battery and charging system for outdoor operation"
+        "Suitable antenna, battery and charging for outdoor use"
       ],
       "notes": "The documented trunk uses 915 MHz. Check local spectrum rules and hardware suitability before enabling that radio outdoors."
     },
     "setupAndUsage": [
-      "Decide which locations need BLE coverage and which require a pair of long-range endpoints.",
+      "Decide which spots need BLE coverage and which need paired long-range endpoints.",
       "Install the tested ESP-IDF version and select esp32c3 or esp32s3 with idf.py set-target.",
-      "Back up any existing installation and follow the erase guidance for kits shipped with Meshtastic.",
-      "Run idf.py build, flash the selected serial device and inspect the startup monitor for radio detection.",
-      "Verify local exchange first, then test the trunk and an offline delivery before sealing the enclosure."
+      "Back up any existing install and follow the erase guidance for kits shipped with Meshtastic.",
+      "Run idf.py build, flash the serial device and check the startup monitor for radio detection.",
+      "Test local exchange, the trunk and offline delivery before sealing the enclosure."
     ],
     "useCases": [
       "Extend a BitChat meeting area beyond one room.",
       "Connect two authorized outdoor gathering sites.",
-      "Evaluate delayed delivery through an intermittently occupied location."
+      "Test delayed delivery through an intermittently occupied location."
     ],
-    "alternatives": "Meshtastic uses LoRa as a central part of its messaging ecosystem. Bitle keeps BitChat and BLE at the phone edge and uses LoRa selectively between relays. A BLE-only C3 is enough when the goal is local coverage.",
+    "alternatives": "Meshtastic centers on LoRa. Bitle keeps BitChat and BLE on the phone side and uses LoRa only between relays. A BLE-only C3 covers local needs.",
     "limitations": [
-      "Physical range depends on antenna placement and terrain.",
+      "Real range depends on antenna placement and terrain.",
       "Recent traffic storage is bounded.",
       "Solar autonomy depends on actual load and seasonal light."
     ],
     "faqs": [
       {
         "q": "Does every user need an SX1262?",
-        "a": "No. The long-range link is between relay nodes. Phones use their normal BitChat Bluetooth interface."
+        "a": "No. The long-range link runs between relays. Phones use normal BitChat Bluetooth."
       },
       {
         "q": "Will an S3 work without the LoRa add-on?",
-        "a": "Yes. The firmware checks for the radio during startup. Without it the node operates as a Bluetooth relay."
+        "a": "Yes. Without the radio at startup, the node runs as a Bluetooth relay."
       }
     ],
     "links": {
@@ -2026,27 +2026,27 @@
     }
   },
   "rompass--openc6-bios": {
-    "tagline": "OpenC6 BIOS gives an ESP32-C6 a resident system that can load separately compiled RISC-V programs. A serial shell, browser setup utility and payload SDK make repeated experiments possible without reflashing the host each time.",
+    "tagline": "OpenC6 BIOS gives an ESP32-C6 a resident system that loads separately compiled RISC-V programs. A serial shell, browser setup utility and payload SDK let you experiment without reflashing the host.",
     "overview": [
-      "The project borrows the division between platform startup and application loading familiar from larger computers. The resident firmware initializes hardware and provides services. A small user program, called a payload in the documentation, targets the OpenC6 application binary interface. That interface describes how compiled code requests services from the host and is the key reference when porting a C example.",
-      "This distinction changes the development cycle. An initial installation sets up flash partitions and the resident host. Subsequent programs can arrive over native USB or be fetched from a workstation through the network boot command. A student can compare several small programs on one board while leaving the same setup and filesystem in place."
+      "Like a PC, OpenC6 splits startup from application loading: resident firmware sets up hardware and provides services. User programs (payloads in the docs) target the OpenC6 application binary interface (ABI), which defines how code requests host services; use it when porting a C example.",
+      "One install sets up flash partitions and the host. Then programs arrive over native USB or via the network boot command while setup and filesystem stay put."
     ],
     "features": [
       {
         "title": "Host and target tools",
-        "detail": "The tools submodule builds a computer-side openc6_loader alongside flat RISC-V example binaries. Keeping the two outputs separate avoids confusing a desktop executable with a board program."
+        "detail": "The tools submodule builds the computer-side openc6_loader and flat RISC-V example binaries as separate outputs."
       },
       {
         "title": "Compressed suspended tasks",
-        "detail": "The ZC6 mechanism compresses memory belonging to suspended programs so physical pages can return to the allocation pool. Savings vary with the data stored in those pages."
+        "detail": "ZC6 compresses suspended programs’ memory so physical pages return to the pool. Savings depend on the data."
       },
       {
         "title": "Boot management",
-        "detail": "The host provides a browser-based setup screen and an A/B firmware update design. Updating the host is a separate operation from loading an application."
+        "detail": "The host has a browser setup screen and A/B firmware updates. Updating the host is separate from loading an application."
       }
     ],
     "howItWorks": [
-      "FreeRTOS provides underlying scheduling services while OpenC6 implements its own program-loading and management conventions. The C6's RISC-V memory protection facilities are part of the project's separation between host and user code. The shell receives a program into the filesystem, and the loader prepares its executable image in RAM. Compressed archives trade decompression work at launch for reduced space occupied on flash."
+      "FreeRTOS handles scheduling; OpenC6 adds its own program loading and management, and the C6’s RISC-V memory protection separates host and user code. The shell receives a program into the filesystem and the loader prepares its image in RAM. Compressed archives save flash but decompress at launch."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2056,36 +2056,36 @@
       "prerequisites": [
         "ESP-IDF 6.1 RISC-V environment or the supplied setup wizard",
         "Git clone including the openc6-tools submodule",
-        "Host build tools for the loader and sample programs"
+        "Host build tools for the loader and samples"
       ],
-      "notes": "Use a development board whose existing flash contents can be replaced. The initial setup wizard clears stale partitions as part of deployment."
+      "notes": "Use a development board whose flash you can wipe. The setup wizard clears stale partitions."
     },
     "setupAndUsage": [
       "Clone openc6-bios recursively and confirm the tools directory contains the SDK.",
-      "Back up any existing board application and run make setup for the documented guided installation.",
-      "Build the tools submodule with make and locate the loader and example programs under tools/build/bin.",
-      "At the OpenC6 shell enter serial to prepare for transfer, then use openc6_loader with the native USB device and one example binary.",
+      "Back up any existing board application and run make setup for the guided install.",
+      "Build the tools submodule with make; the loader and examples land in tools/build/bin.",
+      "At the OpenC6 shell, enter serial, then run openc6_loader with the native USB device and one example binary.",
       "Run the example and compare its service calls with the payload development and ABI reference."
     ],
     "useCases": [
       "Teach the boundary between an operating system and a compiled application.",
       "Measure memory recovered when suspending a compressible workload.",
-      "Compare USB deployment with local network boot for a series of board experiments."
+      "Compare USB deployment with local network boot."
     ],
-    "alternatives": "A conventional ESP-IDF application links its tasks into a single firmware build. MicroPython supports rapid script changes through an interpreter. OpenC6 is particularly interesting for experimenting with separately compiled native programs and an explicit host interface.",
+    "alternatives": "A normal ESP-IDF application links all tasks into one firmware build. MicroPython gives fast script changes through an interpreter. OpenC6 suits separately compiled native programs with an explicit host interface.",
     "limitations": [
       "The binaries target the ESP32-C6 architecture and OpenC6 ABI.",
       "Initial setup replaces existing flash contents.",
-      "The project's reported compression example cannot predict savings for arbitrary data."
+      "The project’s compression example can’t predict savings for arbitrary data."
     ],
     "faqs": [
       {
         "q": "Can I load an ordinary ESP-IDF application binary?",
-        "a": "Use a program built against the OpenC6 SDK. The host expects its own flat program format and service conventions."
+        "a": "No. Build with the OpenC6 SDK; the host expects its own flat program format and services."
       },
       {
         "q": "Why is the loader missing after cloning?",
-        "a": "It lives in a separate Git submodule. Initialize submodules recursively and build inside tools before looking for the executable."
+        "a": "It lives in a Git submodule. Initialize submodules recursively and build inside tools."
       }
     ],
     "links": {
@@ -2093,27 +2093,27 @@
     }
   },
   "circuitsetup--split-single-phase-energy-meter": {
-    "tagline": "CircuitSetup's split single-phase meter uses an ATM90E32 and two current transformers to measure household electricity use. An ESP8266 or ESP32 can forward the readings to EmonCMS or Home Assistant.",
+    "tagline": "CircuitSetup’s split single-phase meter measures household electricity with an ATM90E32 and two current transformers, and an ESP8266 or ESP32 sends readings to EmonCMS or Home Assistant.",
     "overview": [
-      "In a split-phase installation each incoming leg can carry a different load. A single clamp can miss much of the activity on the other side. The two sensing channels let the installation follow each leg and produce a household total. A separate production measurement can then help explain why electricity drawn from the grid changes when the sun comes out.",
-      "The metering board and the network controller perform different jobs. The ATM90E32 handles electrical measurement and exposes the results over SPI. The controller reads those values and sends them to the chosen monitoring system. This separation lets an owner keep a working sensing installation while changing the software used for dashboards, alerts or historical analysis."
+      "Each leg of a split-phase service can carry a different load, so one clamp misses the other side. Two channels cover both legs for a household total; a separate production meter shows why grid draw drops in sunshine.",
+      "The ATM90E32 measures and reports over SPI; the controller forwards values to your monitoring system, so you can swap software without touching the sensors."
     ],
     "features": [
       {
         "title": "Adjustable measurement gains",
-        "detail": "The calibration procedure sets voltage gain and separate current gains for CT1 and CT2. A known reference can correct a scale error on one clamp without changing the other."
+        "detail": "Calibration sets voltage gain and separate CT1 and CT2 current gains, so you can fix one clamp’s scale error alone."
       },
       {
         "title": "Voltage reference options",
-        "detail": "The board supports one voltage channel with expansion to two. The guide distinguishes sharing one AC reference from measuring two separate sources with two transformers."
+        "detail": "One voltage channel, expandable to two: share one AC reference or measure two sources with two transformers."
       },
       {
         "title": "EmonCMS integration",
-        "detail": "The repository includes EmonESP software and a CircuitSetup device definition for EmonCMS. ESPHome provides another path into Home Assistant."
+        "detail": "EmonESP and a CircuitSetup device definition for EmonCMS are included; ESPHome reaches Home Assistant."
       }
     ],
     "howItWorks": [
-      "For calibration the guide multiplies the existing gain by the trusted reading divided by the meter reading. If a reference shows 10 A while a channel reports 9.5 A, that channel's gain needs to increase by roughly five percent. Repeat the measurement after updating the configuration. A reversed sign or a reading near zero calls for checking the installation before applying a ratio."
+      "To calibrate, multiply the gain by the trusted reading over the meter reading: if a reference shows 10 A and a channel 9.5 A, raise that gain about five percent and remeasure. Check the installation first if a sign is reversed or a reading is near zero."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2123,37 +2123,37 @@
       ],
       "prerequisites": [
         "Qualified installer for electrical panel work",
-        "Known reference instrument and steady test load for calibration",
+        "Reference instrument and steady test load for calibration",
         "EmonESP and EmonCMS or an ESPHome installation"
       ],
-      "notes": "The meter offers up to 500 mA at 3.3 V. Some ESP32 boards exceed that during Wi-Fi startup, and the guide warns against powering the controller simultaneously from USB and the meter's 3.3 V output."
+      "notes": "The meter supplies up to 500 mA at 3.3 V, which some ESP32 boards exceed during Wi-Fi startup. The guide warns against powering the controller from USB and the meter’s 3.3 V output at the same time."
     },
     "setupAndUsage": [
-      "Plan separate measurement points for household consumption and any independent solar production reading.",
-      "Choose a controller and review its SPI and power connections against the board diagram.",
+      "Plan separate measurement points for household use and any solar production.",
+      "Check the controller’s SPI and power connections against the board diagram.",
       "Prepare ESPHome or upload the EmonESP sketch and its SPIFFS web files on the bench.",
-      "Have a qualified installer mount the sensors and voltage reference, allowing for radio reception outside a metal panel.",
-      "Compare voltage and each current channel against a trusted reference before enabling energy alerts."
+      "Have a qualified installer mount the sensors and voltage reference, allowing for Wi-Fi reception outside a metal panel.",
+      "Check voltage and each current channel against a trusted reference before enabling alerts."
     ],
     "useCases": [
-      "Track the overnight household base load.",
+      "Track the overnight base load.",
       "Compare solar production and consumption using two meters.",
-      "Send an alert when a sustained power draw exceeds its usual range."
+      "Alert when sustained power draw exceeds its usual range."
     ],
-    "alternatives": "The expandable six-channel CircuitSetup design suits a detailed branch-circuit survey. The split-phase board keeps a service-level installation compact. Plug-in monitors complement it when a particular appliance needs closer attention.",
+    "alternatives": "CircuitSetup’s expandable six-channel design suits a branch-circuit survey; this board keeps a service-level install compact. Plug-in monitors cover single appliances.",
     "limitations": [
-      "Separate solar tracking calls for two units in the documented arrangement.",
-      "A metal panel can impair Wi-Fi.",
+      "Separate solar tracking needs two units as documented.",
+      "A metal panel can weaken Wi-Fi.",
       "Electrical panel work presents serious shock hazards."
     ],
     "faqs": [
       {
         "q": "Why does Wi-Fi fail only when powered from the meter?",
-        "a": "The controller may exceed the available startup current. Follow the separate supply guidance and avoid connecting both power sources together."
+        "a": "The controller may need more startup current than the meter supplies. Follow the separate supply guidance and never connect both power sources together."
       },
       {
         "q": "Should both CT gains be identical?",
-        "a": "Calibrate each channel from its own reference reading. Nominally identical sensors can have different scale errors."
+        "a": "Calibrate each channel from its own reference; nominally identical sensors can differ in scale error."
       }
     ],
     "links": {
@@ -2364,27 +2364,27 @@
     }
   },
   "jasoncoon--esp32-fastled-webserver": {
-    "tagline": "ESP32 FastLED Web Server puts a browser control panel around FastLED animations. An ESP32 serves the interface from flash and exposes brightness, patterns, colors and timing through HTTP.",
+    "tagline": "ESP32 FastLED Web Server wraps FastLED animations in a browser control panel. The ESP32 serves the page from flash and exposes brightness, patterns, colors and timing over HTTP.",
     "overview": [
-      "The project is a useful bridge between a fixed animation sketch and a configurable lighting appliance. DemoReel100 patterns supply movement immediately, while a REST interface lets another program select a look or change a parameter. The rendering loop stays on the ESP32, so a browser can send a brightness change without calculating or transmitting every pixel.",
-      "The supplied sketch makes several assumptions worth changing before the first upload. It defines one strip of 128 WS2812B pixels, GRB channel ordering, the MOSI pin for data and an 800 mA software current budget. A small NeoPixel ring will have a different pixel count. A long installation may need a different supply and a wiring plan that can deliver power along the strip."
+      "This makes a fixed animation sketch configurable. DemoReel100 patterns run right away, and a REST interface lets other programs change settings. Rendering stays on the ESP32, so a browser sends settings, not pixels.",
+      "Edit the defaults before uploading: one strip of 128 WS2812B pixels, GRB order, data on MOSI and an 800 mA software current budget. A ring has fewer pixels, and a long run may need a bigger supply fed along the strip."
     ],
     "features": [
       {
         "title": "Independent cycling",
-        "detail": "Pattern autoplay and automatic palette changes have separate timing controls. A single animation can take on several color schemes before the next pattern starts."
+        "detail": "Pattern autoplay and palette changes have separate timers, so one animation can show several palettes."
       },
       {
         "title": "Effect-specific controls",
-        "detail": "Twinkle speed and density affect how sparks appear. Fire cooling and sparking controls change the life and frequency of simulated flames."
+        "detail": "Twinkle speed and density shape sparks. Fire cooling and sparking set flame life and frequency."
       },
       {
         "title": "Persistent settings",
-        "detail": "The project stores settings in EEPROM and serves static web files from SPIFFS. The interface can live on the controller alongside the animation code."
+        "detail": "Settings live in EEPROM and web files in SPIFFS, so the interface sits on the controller."
       }
     ],
     "howItWorks": [
-      "The sketch updates an array of LED colors and FastLED sends the resulting values to the strip. The web code exposes adjustable fields while separate headers organize patterns, gradients and palettes. A custom effect can therefore begin as a change to the drawing routine. Adding a new browser control also involves the field description and the static client files, which have a separate upload path."
+      "The sketch fills an LED color array and FastLED sends it out. Web code exposes adjustable fields, and headers hold patterns, gradients and palettes. A custom effect starts in the drawing routine. A new browser control also needs a field description and client file changes, which upload separately."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2397,21 +2397,21 @@
         "ESP32 filesystem uploader for SPIFFS",
         "Appropriately sized supply, common ground and recommended signal protection"
       ],
-      "notes": "The hardware notes suggest a 1000 microfarad supply capacitor and a 300 to 500 ohm data resistor. Check the actual LED supply and input requirements before wiring."
+      "notes": "The hardware notes suggest a 1000 microfarad supply capacitor and a 300 to 500 ohm data resistor. Check your LED supply and input needs before wiring."
     },
     "setupAndUsage": [
-      "Open the main sketch and edit data pin, chipset, color order, pixel count and current budget.",
-      "Install the Arduino dependencies and configure the network settings expected by the sketch.",
-      "Connect the LEDs and supply using the recommended protection components and a shared ground.",
-      "Upload the firmware and transfer the data directory to SPIFFS with the filesystem uploader.",
-      "Open the controller page, verify solid primary colors, then adjust autoplay and palette intervals."
+      "In the main sketch, set data pin, chipset, color order, pixel count and current budget.",
+      "Install the Arduino dependencies and set the network settings.",
+      "Wire the LEDs and supply with the recommended protection parts and a shared ground.",
+      "Upload the firmware, then the data directory to SPIFFS with the filesystem uploader.",
+      "Open the page, check solid primary colors, then set autoplay and palette intervals."
     ],
     "useCases": [
-      "Build a web-adjustable desk lamp around a pixel ring.",
-      "Experiment with fire parameters without recompiling each change.",
-      "Connect a custom automation to a small set of HTTP controls."
+      "Build a web-adjustable desk lamp from a pixel ring.",
+      "Tune fire parameters without recompiling.",
+      "Drive a few HTTP controls from a custom automation."
     ],
-    "alternatives": "WLED offers a larger scene and integration ecosystem. This project exposes a smaller FastLED sketch whose pattern functions and HTTP fields are easy to follow together. It suits developers who expect to write their own rendering routines.",
+    "alternatives": "WLED has a bigger ecosystem. This smaller FastLED sketch is easy to follow, so it suits developers writing their own effects.",
     "limitations": [
       "The author calls the port a work in progress.",
       "Automatic WebSocket synchronization between clients is unfinished.",
@@ -2420,11 +2420,11 @@
     "faqs": [
       {
         "q": "Why do the lights run while the web page is missing?",
-        "a": "The program and static files occupy different storage areas. Confirm the data directory was uploaded to SPIFFS."
+        "a": "Program and web files use different storage. Check the data directory was uploaded to SPIFFS."
       },
       {
         "q": "Why does a second browser show the old brightness?",
-        "a": "Automatic synchronization is listed as missing. Refresh the client or request the current settings after another controller changes them."
+        "a": "Automatic sync is listed as missing. Refresh or request current settings after another controller changes them."
       }
     ],
     "links": {

@@ -72,26 +72,26 @@
   "francescopace--espectre": {
     "tagline": "ESPectre turns changes in an existing Wi-Fi link into a local motion signal and a numerical movement score on an ESP32.",
     "overview": [
-      "A person crossing a room changes how radio waves reflect off furniture, walls and the person themselves. ESPectre measures those changes using channel state information, usually abbreviated CSI. An ordinary access point supplies the other end of the link. The board does the analysis, which makes it practical to monitor movement without collecting pictures or sending room measurements to a remote service.",
-      "There are several ways to put the result to work. An ESPHome installation can consume motion events alongside existing sensors. Matter users can commission a compatible build with their controller. The native frontend and C++ SDK suit experiments where you want to see more than an on or off decision."
+      "A person crossing a room changes how radio waves bounce around it. ESPectre measures this with channel state information (CSI) from an ordinary access point. The board does the analysis, so you detect movement without cameras or sending room data away.",
+      "ESPHome can use the motion events, and Matter users can commission a compatible build. The native frontend and C++ SDK suit experiments needing more than on or off."
     ],
     "features": [
       {
         "title": "Movement score",
-        "detail": "A continuous measurement lets you compare background variation with a deliberate walk through the room before deciding when to trigger an automation."
+        "detail": "Compare background noise with a deliberate walk before you set a trigger."
       },
       {
         "title": "Access point selection",
-        "detail": "Pinning a preferred access point helps keep the radio path consistent in homes with multiple nodes."
+        "detail": "Pin one access point to keep the radio path steady with several mesh nodes."
       },
       {
         "title": "Recorded examples",
-        "detail": "The dataset separates empty rooms, stationary occupants and motion. Training and feature notes include experiments that did poorly."
+        "detail": "The dataset covers empty rooms, still occupants and motion. The notes include failed experiments."
       }
     ],
     "howItWorks": [
-      "CSI describes the channel across the components of a Wi-Fi transmission. Motion changes the pattern over time even when the overall signal strength barely changes. ESPectre processes these observations on the microcontroller and exposes the result through the chosen frontend. The project publishes corresponding model weights in C++ and Python so an algorithm change can be studied with recordings before deploying it on a board.",
-      "A useful placement trial includes a negative control. Leave the target room empty while someone moves through the adjacent hallway, then repeat the test with movement inside the room. A high score in both cases suggests that the radio path includes the hallway. Moving the receiver may give better separation than simply raising the detection threshold."
+      "CSI describes the Wi-Fi channel in detail, and motion changes it even when signal strength barely moves. ESPectre processes it on the chip and reports through your frontend. Weights are published in C++ and Python, so you can test changes on recordings first.",
+      "Test placement with a negative control: empty room while someone walks the hallway, then movement inside. A high score both times means the path includes the hallway. Moving the receiver usually beats raising the threshold."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -102,21 +102,21 @@
         "USB data cable and desktop Chrome or Edge for browser installation",
         "Wi-Fi coverage and a compatible controller for Matter installations"
       ],
-      "notes": "Check frontend availability for the selected chip. A supported radio alone does not guarantee every firmware option."
+      "notes": "Check which frontends your chip supports. A supported radio doesn't mean every firmware option."
     },
     "setupAndUsage": [
-      "Open the flash tool linked from espectre.dev and connect the board by USB.",
-      "Choose the hardware, frontend and release channel before writing the image.",
-      "Provision the network in the installer or complete Matter commissioning.",
-      "Place the board where ordinary movement crosses the radio path and record an empty-room baseline.",
-      "Walk several routes, sit still and compare scores before connecting the motion event to lighting."
+      "Open the flash tool from espectre.dev and connect the board by USB.",
+      "Pick hardware, frontend and release channel, then write the image.",
+      "Set up the network in the installer, or commission with Matter.",
+      "Place the board where movement crosses the radio path and record an empty-room baseline.",
+      "Walk several routes, sit still and compare scores before linking to lighting."
     ],
     "useCases": [
-      "Trigger corridor lighting without mounting a camera.",
-      "Compare two access point locations in a room with uneven coverage.",
-      "Replay recorded CSI while evaluating a new movement classifier."
+      "Trigger corridor lights without a camera.",
+      "Compare two access point spots in a room with uneven coverage.",
+      "Replay recorded CSI to test a new classifier."
     ],
-    "alternatives": "A passive infrared detector is easy to aim at a door. ESPectre instead measures changes along radio paths, which can include areas outside a direct line of sight. A dedicated presence radar is worth considering when stationary occupants matter most.",
+    "alternatives": "A passive infrared detector is easy to aim at a door. ESPectre senses along radio paths, which can reach out of line of sight. For people sitting still, consider a presence radar.",
     "limitations": [
       "Plan on one sensing board per monitored area.",
       "Movement alone cannot establish identity, occupant count or whether a seated person has left."
@@ -124,11 +124,11 @@
     "faqs": [
       {
         "q": "Does ESPectre need an internet connection to detect motion?",
-        "a": "The board measures the local Wi-Fi channel and calculates motion itself. Your chosen home automation service may have separate connectivity requirements."
+        "a": "No. The board measures the local Wi-Fi channel and calculates motion itself. Your automation service may need its own connection."
       },
       {
         "q": "Why did sensitivity change after moving a mesh node?",
-        "a": "Changing the access point changes which reflections reach the board. Select a consistent node and repeat the empty-room and walk tests before adjusting thresholds."
+        "a": "Another access point changes which reflections reach the board. Pick one node and redo the empty-room and walk tests first."
       }
     ],
     "links": {
@@ -1655,28 +1655,28 @@
     }
   },
   "michaelkubina--spotmicroesp32": {
-    "tagline": "SpotMicroESP32 is a printable quadruped with twelve servo joints, an ESP32-DevKitC and a mechanical design optimized for support-free fabrication.",
+    "tagline": "SpotMicroESP32 is a printable quadruped with twelve servo joints, an ESP32-DevKitC and a mechanical design built to print without supports.",
     "overview": [
-      "Four legs multiply small mechanical errors. A servo horn fitted one tooth off center or a printed shoulder that binds can produce a lopsided stance even when the software requests symmetric angles. This remix provides part lists, assembly material, electronics notes and kinematics so a builder can validate one leg before repeating it three more times.",
-      "The author tested inexpensive MG996R servos and stronger DS3218MG units. The budget parts were capable of walking in the reported build but showed play and jitter. The lower legs experience substantial loading, making them a logical place to evaluate stronger servos before replacing all twelve."
+      "Four legs multiply small errors. A horn one tooth off center or a binding shoulder gives a lopsided stance despite symmetric angles. This remix has part lists, assembly material, electronics notes and kinematics, so you can prove one leg before building three more.",
+      "The author tested cheap MG996R and stronger DS3218MG servos. The budget ones walked but showed play and jitter. The lower legs carry the most load, so upgrade those first."
     ],
     "features": [
       {
         "title": "Distributed PWM",
-        "detail": "A PCA9685 board provides sixteen 12-bit pulse-width outputs for servos and LEDs. The external supply connection keeps high servo current away from the controller’s logic regulator."
+        "detail": "A PCA9685 gives sixteen 12-bit PWM outputs. Its external supply keeps servo current off the controller’s logic regulator."
       },
       {
         "title": "Power isolation",
-        "detail": "The parts list includes a relay module intended to disconnect servo power, useful while the controller remains available for debugging."
+        "detail": "A relay module cuts servo power while the controller stays up for debugging."
       },
       {
         "title": "Mixed materials",
-        "detail": "Rigid PLA forms the chassis and leg pieces while flexible TPU provides compliant foot tips."
+        "detail": "PLA forms the chassis and legs. TPU makes compliant foot tips."
       }
     ],
     "howItWorks": [
-      "The ESP32 handles low-level electronics and communicates desired joint positions to the PWM driver. The design leaves heavier computation to an external device that can command the robot. Kinematics connect a desired foot position to the three angles of a leg. Servo centers, mounting orientation and mechanical stops must be reflected in the conversion from those angles to real pulse lengths.",
-      "The sensor plate deserves its own fit check. The parts list includes two HC-SR04 ultrasonic modules and a separate printed piece in the head. Verify the transducer openings and cable route with the covers temporarily installed. A cable that moves freely with the head open can still be pinched by the shell or pull on a connector during a change of pose."
+      "The ESP32 sends joint positions to the PWM driver; an external device does heavy computation. Kinematics turn a foot position into three angles, and pulse lengths must account for servo centers, mounting and stops.",
+      "Fit-check the head, which holds two HC-SR04 ultrasonic modules on a separate printed piece. Check openings and cable route with covers on, since a cable free with the head open can get pinched or pull a connector as the pose changes."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1687,34 +1687,34 @@
         "FDM printer, approximately a kilogram of PLA and a small quantity of TPU",
         "Adequate separate servo supply, wiring and mechanical fasteners"
       ],
-      "notes": "Check replacement servo dimensions and spline compatibility against the printed parts. Similar torque ratings do not imply interchangeable mounts."
+      "notes": "Check replacement servo dimensions and spline against the prints. Similar torque doesn't mean matching mounts."
     },
     "setupAndUsage": [
-      "Use the printed part list to identify one complete leg and its mounting hardware.",
-      "Print a test joint and check bearing, screw and servo clearance before producing mirrored sets.",
-      "Center each unloaded servo and mark its neutral position before fitting the horn.",
-      "Connect the PCA9685 and external supply, then test small joint movements with the body supported.",
-      "Compare a commanded standing pose with the kinematics model and correct offsets before attempting a gait."
+      "Use the part list to find one leg and its hardware.",
+      "Print a test joint and check bearing, screw and servo clearance before mirrored sets.",
+      "Center each servo unloaded and mark neutral before fitting the horn.",
+      "Connect the PCA9685 and external supply, then test small moves with the body supported.",
+      "Compare a standing pose with the kinematics model and fix offsets before any gait."
     ],
     "useCases": [
-      "Study three-joint leg kinematics using a physical linkage.",
-      "Compare foot slip with different TPU tips.",
-      "Test an external walking controller while retaining a dedicated servo interface."
+      "Study three-joint leg kinematics on real hardware.",
+      "Compare foot slip across TPU tips.",
+      "Test an external walking controller over a dedicated servo interface."
     ],
-    "alternatives": "A wheeled balancing robot concentrates on fast attitude feedback. SpotMicro emphasizes placement of four independent feet, printed joint tolerances and coordination of many hobby servos.",
+    "alternatives": "A wheeled balancing robot is about fast attitude feedback. SpotMicro is about foot placement, printed tolerances and coordinating many servos.",
     "limitations": [
       "The author describes the build as work in progress.",
-      "Lower-cost servos exhibit backlash and jitter.",
-      "Changing electronics may require remaking printed mounting templates."
+      "Lower-cost servos show backlash and jitter.",
+      "Changing electronics may mean remaking printed mounting templates."
     ],
     "faqs": [
       {
         "q": "Do all twelve servos need to be premium models?",
-        "a": "The author suggests evaluating stronger units first at the most heavily loaded joints. Actual performance depends on body mass, stance and gait."
+        "a": "Try stronger units first at the most loaded joints, the author suggests. Results depend on body mass, stance and gait."
       },
       {
         "q": "Why does the robot sag even with the right commanded angles?",
-        "a": "Check mechanical play, horn alignment and supply voltage under load. An unloaded bench test cannot reveal how much a joint deflects while supporting the body."
+        "a": "Check play, horn alignment and supply voltage under load. An unloaded bench test can't show how a joint bends under the body."
       }
     ],
     "links": {
@@ -2348,28 +2348,28 @@
     }
   },
   "savjee--home-energy-monitor": {
-    "tagline": "Savjee’s home energy monitor follows a current measurement from an ESP32 and clamp sensor through AWS IoT Core to a GraphQL dashboard.",
+    "tagline": "Savjee’s home energy monitor sends current readings from an ESP32 and clamp sensor through AWS IoT Core to a GraphQL dashboard.",
     "overview": [
-      "The sensing circuit uses a YHDC SCT-013-030 current transformer rated at 30 A with a 1 V output. The clamp measures alternating current through a conductor without a direct electrical connection to it. The ESP32 samples a conditioned voltage and can show information locally on an OLED while the network side collects a longer history.",
-      "The repository divides the system into embedded code, an AWS backend and a web application. This is a useful arrangement for testing each stage independently. A known test load can establish whether the current estimate is plausible before cloud permissions, database records or dashboard queries complicate the diagnosis."
+      "A YHDC SCT-013-030 current transformer (30 A, 1 V output) clamps around a conductor and measures its current without an electrical connection. The ESP32 samples it and can show readings on an OLED; the cloud keeps history.",
+      "Firmware, AWS backend and web app are separate, so test each alone. Check the current estimate against a known load before cloud permissions, database records or dashboard queries muddy things."
     ],
     "features": [
       {
         "title": "Batched readings",
-        "detail": "The firmware sends thirty measurements every thirty seconds. One network transfer can therefore carry more detail than a single half-minute average."
+        "detail": "The firmware sends thirty measurements every thirty seconds instead of one half-minute average."
       },
       {
         "title": "Managed ingestion",
-        "detail": "An AWS IoT rule stores received measurements in DynamoDB. The device needs an MQTT connection to IoT Core rather than database client credentials."
+        "detail": "An AWS IoT rule stores measurements in DynamoDB, so the device needs only MQTT to IoT Core, not database credentials."
       },
       {
         "title": "Dashboard API",
-        "detail": "A GraphQL endpoint hosted on Lambda exposes stored measurements to the web application."
+        "detail": "A GraphQL endpoint on Lambda serves stored measurements to the web app."
       }
     ],
     "howItWorks": [
-      "A resistor divider provides a bias so the alternating signal can be sampled within the ESP32 input range. The listed capacitor stabilizes that reference. The current transformer’s output rating determines the conversion between measured voltage and conductor current. Converting that current into an estimate of household power requires assumptions about supply voltage and power factor. A current-only measurement cannot resolve every load’s real power accurately.",
-      "A useful backend check is to count the measurements returned for a known minute around a load change. A chart updated twice in that minute can still represent sixty readings because the device batches them. Check timestamps as well as item counts so a delayed upload does not appear to move the load change to the next reporting interval."
+      "A resistor divider biases the AC signal into the ESP32 input range, steadied by the listed capacitor. The transformer’s output rating sets the voltage-to-current conversion. Power estimates assume supply voltage and power factor, so current alone can’t give every load’s real power.",
+      "To check the backend, count stored measurements for a minute around a known load change; batching means a chart updated twice can still hold sixty readings. Check timestamps so a late upload doesn’t shift the change."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2377,24 +2377,24 @@
         "YHDC SCT-013-030 voltage-output clamp, 10 µF capacitor and two bias resistors"
       ],
       "prerequisites": [
-        "PlatformIO, USB drivers and AWS account for the hosted workflow",
+        "PlatformIO, USB drivers and an AWS account",
         "Safe access to an appropriate measurement point through a qualified installer"
       ],
-      "notes": "Check the transformer suffix carefully. A current-output CT needs different conditioning from the specified voltage-output part."
+      "notes": "Check the transformer suffix: a current-output CT needs different conditioning from the specified voltage-output part."
     },
     "setupAndUsage": [
-      "Review the linked circuit article and assemble the low-voltage bias network with the specified sensor.",
-      "Build src-esp32 in PlatformIO and validate measurements on a safe isolated test fixture.",
-      "Prepare the IoT Core connection and review the IoT rule and DynamoDB resources in src-aws.",
-      "Confirm that a complete batch reaches storage before querying it through the Lambda GraphQL API.",
+      "Build the low-voltage bias network from the linked circuit article with the specified sensor.",
+      "Build src-esp32 in PlatformIO and check readings on a safe isolated test fixture.",
+      "Set up IoT Core and review the IoT rule and DynamoDB resources in src-aws.",
+      "Confirm a full batch reaches storage before querying the Lambda GraphQL API.",
       "Connect src-app and compare the chart with local readings during a known load change."
     ],
     "useCases": [
-      "Study the effect of batching on telemetry traffic.",
-      "Compare household current patterns over a working day.",
+      "Study how batching affects telemetry traffic.",
+      "Compare household current over a working day.",
       "Build a serverless dashboard around a measured physical signal."
     ],
-    "alternatives": "Home Assistant Glow counts an existing meter’s energy pulses. A clamp-based instrument can measure a selected conductor directly, making it useful when the meter lacks an accessible optical indicator.",
+    "alternatives": "Home Assistant Glow counts your meter’s energy pulses. A clamp measures a chosen conductor directly, for meters without a reachable optical indicator.",
     "limitations": [
       "The author calls version two unfinished and deployment instructions incomplete.",
       "A single clamp cannot independently measure multiple phases.",
@@ -2403,11 +2403,11 @@
     "faqs": [
       {
         "q": "Why does a clamp around an entire appliance cable read nearly zero?",
-        "a": "Outgoing and returning currents create opposing fields. Use an approved measurement adapter or a professionally installed measurement point that isolates one conductor safely."
+        "a": "Outgoing and return currents cancel. Use an approved measurement adapter or a professionally installed point that isolates one conductor safely."
       },
       {
         "q": "Is this a replacement for the billing meter?",
-        "a": "Current alone does not establish real energy for every load. Use the utility meter as the accounting reference."
+        "a": "No. Current alone doesn’t give real energy for every load; the utility meter stays the accounting reference."
       }
     ],
     "links": {
@@ -2692,26 +2692,26 @@
   "sgenoud--replicad-hsw-generator": {
     "tagline": "The Replicad Honeycomb Storage Wall generator sizes a printable wall panel by rows and columns and exports both a slicing mesh and a CAD solid.",
     "overview": [
-      "Fitting a honeycomb panel into a narrow cabinet is easier when you can change the number of cells without resizing the sockets themselves. This browser tool builds the plate from repeated geometry. The default configuration starts at eight rows and seven columns, with separate profile settings for the left, right, top and bottom boundaries.",
-      "The export includes two representations of the same model. The STL is useful for a first print, while the STEP solid is a better starting point for adding a custom border or adapting the plate to an existing mounting frame. Keeping both together helps avoid accidentally machining one revision and printing another."
+      "To fit a narrow cabinet, change the cell count, not the socket size. This browser tool builds the plate from repeated geometry, starting at eight rows and seven columns, with separate profiles for the left, right, top and bottom edges.",
+      "Each export holds an STL to print and a STEP solid for adding a custom border or fitting an existing frame. Keeping both together stops you machining one revision and printing another."
     ],
     "features": [
       {
         "title": "Defined cell geometry",
-        "detail": "The CAD constants specify a 20 mm inner width, 1.8 mm wall thickness and 8 mm height. The corresponding outer width is derived from the two walls."
+        "detail": "The CAD constants set a 20 mm inner width, 1.8 mm wall thickness and 8 mm height. Outer width follows from the two walls."
       },
       {
         "title": "Independent boundaries",
-        "detail": "Four edge flags let the model treat each side separately, useful when comparing a free edge with a panel intended to meet another section."
+        "detail": "Four edge flags treat each side separately, such as a free edge versus one meeting another panel."
       },
       {
         "title": "Paired download",
-        "detail": "The export routine packages model.stl and model.step into hsw.zip through JSZip."
+        "detail": "JSZip packages model.stl and model.step into hsw.zip."
       }
     ],
     "howItWorks": [
-      "The application records editable dimensions in a MobX state tree. A worker loads OpenCascade through WebAssembly and supplies its geometry engine to Replicad. The worker creates face and edge meshes for the interactive view while retaining a shape for export. The distinction matters because a faceted preview is a display representation and does not establish the quality of the STEP geometry.",
-      "The source calculates the inner hexagon radius from the distance across parallel faces using the cosine of 30 degrees. That distinction matters when checking an insert drawing. Measuring corner to corner gives a larger figure than measuring across the flats, even on a perfectly printed socket. Use the same reference faces for both the CAD measurement and the physical test."
+      "Dimensions live in a MobX state tree. A worker loads OpenCascade through WebAssembly as Replicad’s geometry engine, meshes faces and edges for the preview and keeps a shape for export. The faceted preview says nothing about STEP quality.",
+      "The code derives the inner hexagon radius from the across-flats distance using the cosine of 30 degrees. Corner to corner always measures larger, so measure the same faces in CAD and on the print."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2722,34 +2722,34 @@
         "Measured wall space and printer build area",
         "Node and the Vite project dependencies only for local development"
       ],
-      "notes": "Preserve the designed cell size when fitting a panel. Scaling the entire STL also changes the fit of every accessory."
+      "notes": "Keep the designed cell size. Scaling the whole STL changes the fit of every accessory."
     },
     "setupAndUsage": [
-      "Measure the usable rectangle and allow clearance for surrounding trim and fasteners.",
-      "Open hsw.sgenoud.com and adjust rows and columns from the initial layout.",
-      "Inspect the outside profile on each side and compare it with any adjacent panel.",
-      "Download hsw.zip and open model.stl in the slicer at its original scale.",
-      "Print a small section and test a known insert before building the complete wall. Use model.step for additional CAD work."
+      "Measure the usable rectangle, leaving clearance for trim and fasteners.",
+      "Open hsw.sgenoud.com and adjust rows and columns.",
+      "Check each side’s outside profile against neighboring panels.",
+      "Download hsw.zip and open model.stl in the slicer at original scale.",
+      "Print a small section and test a known insert before the whole wall; use model.step for further CAD."
     ],
     "useCases": [
       "Fill a narrow side panel inside a workshop cabinet.",
-      "Divide a large storage wall into printer-sized sections.",
-      "Design a mounting surround in CAD without rebuilding the honeycomb pattern."
+      "Split a large storage wall into printer-sized sections.",
+      "Design a mounting surround in CAD around the existing honeycomb."
     ],
-    "alternatives": "A fixed downloadable HSW plate is convenient for a standard footprint. This generator gives more control over the perimeter, while a full CAD system remains useful for nonrectangular mounting features.",
+    "alternatives": "A fixed HSW plate suits a standard footprint. This generator controls the perimeter; full CAD still helps with nonrectangular mounting features.",
     "limitations": [
-      "The project generates a base plate rather than a collection of tool holders.",
+      "It generates a base plate, not tool holders.",
       "Printer dimensional error can change insertion force.",
-      "Large patterns require more browser geometry processing."
+      "Large patterns need more browser geometry processing."
     ],
     "faqs": [
       {
         "q": "Can I edit the model in FreeCAD or another solid modeler?",
-        "a": "Extract model.step from the download and import it as a solid. Keep the row and column settings separately for later regeneration."
+        "a": "Yes. Import model.step as a solid, and note your row and column settings for regenerating later."
       },
       {
         "q": "Why is the panel wider than the number of cells times 20 mm?",
-        "a": "Twenty millimeters describes the inner opening. Walls, staggered hexagons and the selected edge profiles contribute to the outside dimensions."
+        "a": "Twenty millimeters is the inner opening. Walls, staggered hexagons and edge profiles add to the outside size."
       }
     ],
     "links": {

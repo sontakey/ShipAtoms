@@ -404,25 +404,25 @@
   "espressif--esp-claw": {
     "tagline": "ESP-Claw lets you describe an IoT behavior in conversation and run the resulting Lua workflow on an Espressif board.",
     "overview": [
-      "Changing the threshold on a sensor alarm is a small request that can involve a surprising amount of firmware work. ESP-Claw separates the native services that talk to hardware from the scripts that decide what to do with an event. Once the board has the right services, you can change the policy through conversation and load a new workflow while keeping the underlying firmware in place.",
-      "Consider a desk indicator that reacts to a button. First establish that the board can read the button and drive the indicator. Then describe how long the light should stay on and what a second press should do. Those timing and state decisions belong in the workflow. Keeping them close to the hardware makes the response independent of the time needed to generate another conversational answer."
+      "ESP-Claw keeps hardware services apart from the scripts that handle events. Once the board has the services it needs, you change behavior in conversation and load a new workflow without rebuilding firmware.",
+      "For a button-driven desk light, first confirm the board reads the button and drives the light. Then describe how long it stays on and what a second press does. That timing runs on the board, not in the chat."
     ],
     "features": [
       {
         "title": "Dynamic Lua loading",
-        "detail": "The Lua 5.5 runtime executes device workflows. A revised script can change the response to an event without a fresh native build for every iteration."
+        "detail": "A Lua 5.5 runtime runs device workflows. A revised script changes event handling without a new native build."
       },
       {
         "title": "Board definitions",
-        "detail": "The edge_agent application groups board support in its boards directory. Those definitions provide a better starting point than selecting a firmware image by chip family alone."
+        "detail": "The edge_agent application keeps board support in its boards directory. Start there, not from a chip family alone."
       },
       {
         "title": "Online installation",
-        "detail": "Espressif provides a browser flow for configuring and flashing supported hardware, alongside a source build for developers changing the firmware."
+        "detail": "Espressif offers a browser flow to configure and flash supported hardware, plus a source build for firmware changes."
       }
     ],
     "howItWorks": [
-      "A Rust agent core coordinates the agent behavior. Native services written in C use ESP-IDF to reach device capabilities, and Lua connects those services into repeatable actions. This division is useful when debugging. A missing sensor reading points toward wiring or a service, while a reading followed by the wrong action suggests a workflow condition."
+      "A Rust core runs the agent, native C services reach hardware through ESP-IDF, and Lua links them into actions. No sensor reading points to wiring or a service. A reading followed by the wrong action points to the workflow."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -430,38 +430,38 @@
         "M5Stack CoreS3 or documented breadboard setup"
       ],
       "prerequisites": [
-        "USB data connection and supported browser for online flashing",
-        "Provider and messaging settings appropriate to the chosen agent",
+        "USB data cable and supported browser for online flashing",
+        "Provider and messaging settings for the chosen agent",
         "Source toolchain for native changes"
       ],
-      "notes": "Select an example that uses peripherals physically present on the board. The same chip can appear in a display product and a bare module with very different capabilities."
+      "notes": "Pick an example that uses peripherals your board has. One chip can sit in a display product or a bare module."
     },
     "setupAndUsage": [
-      "Find the board in application/edge_agent/boards and compare its connections with your hardware.",
-      "Use the online flasher to configure and install the matching image, or follow the source guide for board selection and menuconfig.",
-      "Complete the network and conversation setup in the getting-started guide.",
-      "Ask for a small observable behavior using an onboard input and indicator. Inspect the resulting workflow before running it.",
-      "Change one condition and test repeated events, including what happens when a second event arrives early."
+      "Find your board in application/edge_agent/boards and check its connections.",
+      "Install the matching image with the online flasher, or follow the source guide for board selection and menuconfig.",
+      "Finish network and conversation setup in the getting-started guide.",
+      "Ask for a small behavior using an onboard input and light. Read the workflow before running it.",
+      "Change one condition and test repeated events, including an early second event."
     ],
     "useCases": [
-      "Prototype a timed status light during a workshop.",
-      "Turn a breadboard sensor threshold into a repeatable local alert.",
-      "Evaluate which parts of an interactive appliance need a native driver."
+      "Prototype a timed status light in a workshop.",
+      "Turn a breadboard sensor threshold into a local alert.",
+      "Find which parts of an appliance need a native driver."
     ],
-    "alternatives": "ESPHome is a natural choice for declarative home automation. ESP-Claw suits experiments where conversation creates executable Lua behavior and the board handles subsequent events itself.",
+    "alternatives": "ESPHome suits declarative home automation. ESP-Claw suits experiments where conversation writes Lua that the board then runs alone.",
     "limitations": [
-      "New hardware can still require native integration.",
+      "New hardware can still need native integration.",
       "Conversational services may need network access.",
-      "Generated actions deserve review before they control moving or heated equipment."
+      "Review generated actions before they control moving or heated equipment."
     ],
     "faqs": [
       {
         "q": "Does ESP-Claw run the whole language model on my ESP32?",
-        "a": "Local execution refers to the device workflow. Check the configured model provider separately when considering connectivity and privacy."
+        "a": "No. Local execution means the device workflow. Check the model provider separately for connectivity and privacy."
       },
       {
         "q": "When do I need to rebuild the firmware?",
-        "a": "Try a Lua change when the existing services already expose the necessary inputs and outputs. A new peripheral driver or unsupported board layout may require the source build."
+        "a": "When existing services expose the inputs and outputs you need, a Lua change is enough. A new peripheral driver or unsupported board may need the source build."
       }
     ],
     "links": {
@@ -935,28 +935,28 @@
     "links": {}
   },
   "haswitchplate--openhasp": {
-    "tagline": "openHASP makes a dedicated home control panel from a microcontroller and touchscreen, using LVGL for the interface and MQTT to exchange events and state.",
+    "tagline": "openHASP turns a microcontroller and touchscreen into a dedicated home control panel, with LVGL for the interface and MQTT for events and state.",
     "overview": [
-      "A wall switch has a demanding job for such a small interface. It should show what the room is doing even when someone changed the lights from a phone or a physical switch. openHASP gives the panel a local graphical interface and a message connection to the automation system. A button can request a scene while the controller reports which lights actually changed.",
-      "The original HASPone design paired a Wemos D1 mini with a Nextion or TJC intelligent display. In openHASP the microcontroller draws the controls itself. This widens the choice of screen modules and puts more responsibility on the selected firmware build. The display controller, touch interface, orientation and backlight wiring all need to agree with the physical panel."
+      "A wall panel should show the room's real state, even after a phone or switch changed it. openHASP draws a local interface and messages your automation system: a button requests a scene, and the controller reports what changed.",
+      "The original HASPone paired a Wemos D1 mini with a Nextion or TJC display. openHASP draws on the microcontroller, so more screens work, but the build must match the display controller, touch chip, orientation and backlight wiring."
     ],
     "features": [
       {
         "title": "Local widgets",
-        "detail": "LVGL renders controls and labels directly on the device. Arrange a few large scene buttons on the first page and leave less frequent adjustments for another page."
+        "detail": "LVGL draws controls and labels on the device. Put big scene buttons on page one and rarer settings elsewhere."
       },
       {
         "title": "MQTT feedback",
-        "detail": "Touch events can drive automation rules, while messages from the controller update displayed values. Separate commands and feedback help keep multiple panels consistent."
+        "detail": "Touches drive automations and controller messages update values. Separate commands and feedback keep panels in step."
       },
       {
         "title": "Board customization",
-        "detail": "The repository includes hardware abstraction code, board definitions and user setups for adapting supported display combinations."
+        "detail": "The repository includes hardware abstraction code, board definitions and user setups for supported display combinations."
       }
     ],
     "howItWorks": [
-      "A page definition describes the objects to draw. The panel identifies which object received a touch and publishes the event through the broker. An automation maps that event to an action, then publishes current state back to the relevant object. To troubleshoot a button, observe each direction independently. An outgoing press proves the touch path, while an incoming label change proves the display update path.",
-      "For a dimmer, track the requested brightness and the reported brightness separately during commissioning. Move the slider locally, then change brightness from another controller. If the display always snaps back to the previous value, inspect the timing and source of the returned state messages."
+      "A page definition lists objects to draw. The panel publishes each touch, an automation acts, and state comes back. Debug each way separately: an outgoing press proves touch, and an incoming label change proves display.",
+      "For a dimmer, track requested and reported brightness separately. Move the slider, then change it from another controller. If the display snaps back, check when and where returned state comes from."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -968,34 +968,34 @@
         "MQTT broker, network access and an automation controller",
         "Suitable low-voltage power supply"
       ],
-      "notes": "Check both controller chips before purchasing a bare panel. Two displays with identical resolution and connectors may use different touch drivers."
+      "notes": "Check both controller chips before buying a bare panel. Same resolution and connectors can still mean different touch drivers."
     },
     "setupAndUsage": [
-      "Find the complete board and display combination in the openHASP documentation.",
-      "Install the corresponding firmware and configure networking and MQTT with a unique panel name.",
-      "Load a small page with one button and one status label.",
-      "Subscribe to panel events and confirm a single press identifies the expected object.",
-      "Connect the event to an automation and send confirmed device state back to the label. Change the light elsewhere to test synchronization."
+      "Find your exact board and display combination in the openHASP docs.",
+      "Install the matching firmware and set up networking and MQTT with a unique panel name.",
+      "Load a page with one button and one status label.",
+      "Subscribe to panel events and confirm one press names the right object.",
+      "Link the event to an automation and return confirmed state to the label. Change the light elsewhere to test sync."
     ],
     "useCases": [
       "Put bedside scenes and a temperature reading on one screen.",
       "Show garage door status near an exit.",
-      "Provide a guest-friendly lighting panel without requiring a phone account."
+      "Give guests a lighting panel that needs no phone account."
     ],
-    "alternatives": "HASPone suits an existing Nextion installation. A tablet can run a complete Home Assistant dashboard. openHASP fits a small dedicated interface that renders its own controls and exchanges compact messages.",
+    "alternatives": "HASPone suits an existing Nextion, and a tablet runs a full Home Assistant dashboard. openHASP fits a small panel that draws its own controls.",
     "limitations": [
       "The panel needs a working broker for remote actions.",
-      "Unsupported displays can require driver and pin configuration.",
-      "A displayed request can become misleading if no automation returns actual state."
+      "Unsupported displays can need driver and pin setup.",
+      "A displayed request can mislead if no automation returns actual state."
     ],
     "faqs": [
       {
         "q": "Does openHASP require a Nextion display?",
-        "a": "No. The MCU runs LVGL and drives a compatible screen directly. Select a documented display and touch combination."
+        "a": "No. The MCU runs LVGL and drives a compatible screen directly. Pick a documented display and touch combination."
       },
       {
         "q": "Can two panels control the same lamp?",
-        "a": "Yes, if the automation maps both sets of events to that lamp. Publish the confirmed lamp state to both panels so each reflects changes from the other."
+        "a": "Yes, if the automation maps both panels to it. Publish confirmed lamp state to both."
       }
     ],
     "links": {
@@ -1549,26 +1549,26 @@
   "mediacutlet--pocket-tank": {
     "tagline": "Pocket Tank runs a 14-million-parameter language model on an ESP32-S3 to choose what virtual fish do next, entirely offline.",
     "overview": [
-      "A hungry fish sees food, a nearby companion and a bubble. Pocket Tank turns that situation into a compact text description that includes hunger, energy, personality and distance to nearby objects. The model completes the description with a goal and an urgency. The fish might eat, explore, rest or socialize, and uncertainty can show up as visible hesitation.",
-      "The model makes occasional decisions while a faster simulation handles movement. That separation is what makes a small transformer practical in an animated aquarium. A fish can keep swimming smoothly toward food while another fish waits for a decision. The device never has to produce a fresh language-model response for every pixel update or every frame."
+      "Pocket Tank describes each fish's situation as short text: hunger, energy, personality and distances to nearby things. The model completes it with a goal (eat, explore, rest or socialize) and an urgency. Uncertainty shows as hesitation.",
+      "The model decides only now and then, while a faster simulation handles movement. So fish swim smoothly while waiting for decisions, and the model never runs per frame."
     ],
     "features": [
       {
         "title": "Four-bit model",
-        "detail": "A 7.56 MB binary holds the distilled model in flash. Memory mapping keeps the firmware from copying the entire set of weights into scarce working memory."
+        "detail": "A 7.56 MB binary holds the distilled model in flash, memory-mapped so the weights never fill scarce RAM."
       },
       {
         "title": "Different tank shapes",
-        "detail": "The default 1.8-inch board displays a landscape aquarium. Round, portrait and square targets have their own configurations for different viewing areas."
+        "detail": "The default 1.8-inch board is landscape. Round, portrait and square targets have their own configs."
       },
       {
         "title": "Reproducible training pipeline",
-        "detail": "The project includes tokenizer training, student training, quantized export and evaluation against a larger teacher on fresh situations."
+        "detail": "It covers tokenizer and student training, quantized export and evaluation against a larger teacher on fresh situations."
       }
     ],
     "howItWorks": [
-      "A shared encoder turns simulation state into a constrained vocabulary. The student model, distilled from a 26-billion-parameter teacher, predicts a small decision rather than a paragraph of dialogue. A reflex layer converts that decision into frame-by-frame steering. This gives developers two distinct places to investigate behavior. An odd choice of destination concerns the policy, while an awkward turn concerns the motion layer.",
-      "Screen geometry changes more than orientation. The default panel presents a 448 by 368 landscape view, while the round model has a 466-pixel circular face. When adapting the interface, check touch targets near the corners of the rectangular layout because that space disappears on the pendant."
+      "An encoder turns simulation state into a fixed vocabulary. The student model, distilled from a 26-billion-parameter teacher, predicts a small decision, and a reflex layer turns it into steering. An odd destination is a policy issue; an awkward turn is a motion issue.",
+      "The default panel is 448 by 368 landscape; the round model is a 466-pixel circle. When adapting the UI, check touch targets near the corners, which the pendant lacks."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1583,18 +1583,18 @@
       "notes": "The 1.8-inch revisions are auto-detected. The plain 1.75 and 1.75-B share the round image with beta status."
     },
     "setupAndUsage": [
-      "Match the full Waveshare product name to the installation table.",
-      "Use the browser installer for the chosen display or select the corresponding round, watch, square or default source configuration.",
-      "For a source build, flash the firmware and follow the device guide for the separate model partition. The documented layout places model_q4.bin at 0x290000.",
-      "Check startup for model loading before testing touch interaction and orientation.",
-      "Observe how individual fish respond to the same stimulus under different hunger or energy conditions."
+      "Match the full Waveshare product name to the install table.",
+      "Use the browser installer for your display, or the matching round, watch, square or default source config.",
+      "For a source build, flash the firmware and follow the device guide for the model partition. The documented layout puts model_q4.bin at 0x290000.",
+      "Check the model loads at startup before testing touch and orientation.",
+      "Watch fish respond to one stimulus at different hunger or energy levels."
     ],
     "useCases": [
-      "Build a battery-powered aquarium that needs no account.",
-      "Demonstrate quantization and flash mapping in an embedded AI class.",
-      "Compare a learned goal selector with deterministic movement rules."
+      "Build a battery aquarium that needs no account.",
+      "Teach quantization and flash mapping in an embedded AI class.",
+      "Compare a learned goal picker with fixed movement rules."
     ],
-    "alternatives": "A finite-state aquarium can run on smaller hardware and gives exact control over transitions. Pocket Tank is especially useful for studying how a learned policy behaves inside a conventional simulation.",
+    "alternatives": "A finite-state aquarium runs on smaller hardware with exact control. Pocket Tank shows a learned policy inside a conventional simulation.",
     "limitations": [
       "A generic S3 display needs board-specific work.",
       "Firmware and model placement must agree.",
@@ -1603,11 +1603,11 @@
     "faqs": [
       {
         "q": "Does the aquarium need a GPU or network at runtime?",
-        "a": "No. Training happened separately and the exported model runs from onboard flash. The simulation can continue offline."
+        "a": "No. Training happened separately; the model runs from onboard flash, offline."
       },
       {
         "q": "Why can the fish move faster than the model makes decisions?",
-        "a": "The model supplies a goal occasionally. Local movement code updates steering between those decisions."
+        "a": "The model sets a goal now and then. Movement code steers in between."
       }
     ],
     "links": {
@@ -1893,26 +1893,26 @@
   "eua--esp32_logicanalyzer": {
     "tagline": "ESP32_LogicAnalyzer captures up to 16 digital channels into memory and sends the trace to PulseView through the SUMP-compatible Openbench Logic Sniffer interface.",
     "overview": [
-      "A logic analyzer is useful when the question concerns timing between signals. Did chip select go active before the first clock edge? Did a UART start bit arrive before a reset finished? This project repurposes an ESP32 as a short-window digital recorder, with the computer handling display and protocol decoding after capture.",
-      "The headline figures are a maximum sample rate of 20 MHz and a buffer of up to 128k samples. Taken together, they mean roughly 6.5 milliseconds at the fastest setting. For a slow exchange that occurs only once during startup, lowering the sample rate can be more productive than maximizing it. The documented eight-bit mode retains the same sample-count ceiling."
+      "Use a logic analyzer for timing between signals. Did chip select go low before the first clock edge? Did a UART start bit beat reset? This turns an ESP32 into a short-window recorder, and your computer displays and decodes.",
+      "It samples at up to 20 MHz into up to 128k samples, roughly 6.5 milliseconds at full speed. For a slow one-time startup exchange, lower the rate. Eight-bit mode has the same sample limit."
     ],
     "features": [
       {
         "title": "Parallel capture",
-        "detail": "The ESP32 I2S peripheral and direct memory access move digital samples into memory. The firmware supports both eight- and sixteen-bit operation."
+        "detail": "I2S and DMA move samples into memory, in eight- or sixteen-bit mode."
       },
       {
         "title": "SUMP integration",
-        "detail": "PulseView can connect through its Openbench Logic Sniffer driver. This supplies a familiar host interface for inspecting edges and applying decoders."
+        "detail": "PulseView connects through its Openbench Logic Sniffer driver for edges and decoders."
       },
       {
         "title": "Run-length encoding",
-        "detail": "Repeated states can be represented compactly. The benefit depends on how frequently the observed lines change."
+        "detail": "Repeated states are stored compactly; the gain depends on how often lines change."
       }
     ],
     "howItWorks": [
-      "A generated LEDC clock leaves one GPIO and returns through the I2S clock input. That physical jumper is part of the sampling circuit. DMA fills the buffer on the ESP32, and a UART transfers results to the host. Sampling frequency and serial baud rate describe different stages. A faster serial connection can shorten the wait for a capture without improving the time resolution of a recorded edge.",
-      "As an example, a 1 MHz clock sampled at 20 MHz gives about twenty observations per cycle. That is enough to inspect the relative order of many ordinary digital transitions. It still cannot show whether a slowly rising edge crossed the receiver’s threshold cleanly or rang above the supply rail."
+      "An LEDC clock leaves one GPIO and returns through the I2S clock input, so that jumper is part of sampling. DMA fills the buffer and a UART sends it out. A faster baud rate shortens the wait but doesn't sharpen edge timing.",
+      "A 1 MHz clock sampled at 20 MHz gives about twenty samples per cycle: enough for the order of most transitions, but not whether a slow edge crossed the receiver’s threshold cleanly or rang above the supply rail."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1925,21 +1925,21 @@
         "PulseView with the OLS driver",
         "Common ground and appropriate level conversion where needed"
       ],
-      "notes": "The README gives conflicting serial rates of 912600 and 921600. Inspect ESP32_LogicAnalyzer.h and use the compiled value at both ends."
+      "notes": "The README gives conflicting serial rates of 912600 and 921600. Check ESP32_LogicAnalyzer.h and use the compiled value at both ends."
     },
     "setupAndUsage": [
-      "Review the channel mapping in setup() and the UART definitions in the header.",
-      "Reserve the clock pins and connect GPIO22 to GPIO23 for the default configuration.",
-      "Disable Arduino core debug output when sharing UART0, then build and flash the firmware.",
-      "Connect PulseView using Openbench Logic Sniffer and the matching serial port and baud rate.",
-      "Capture a known slow square wave first. Verify its period and channel assignment before attaching an SPI or UART decoder."
+      "Review channel mapping in setup() and UART definitions in the header.",
+      "Reserve the clock pins and jumper GPIO22 to GPIO23 for the default setup.",
+      "Turn off Arduino core debug output when sharing UART0, then build and flash.",
+      "Connect PulseView with Openbench Logic Sniffer at the matching port and baud rate.",
+      "Capture a known slow square wave and check its period and channel before adding an SPI or UART decoder."
     ],
     "useCases": [
-      "Check chip-select timing on a small display.",
-      "Inspect a serial boot message without modifying the sender.",
-      "Compare several GPIO transitions during a state-machine change."
+      "Check a small display's chip-select timing.",
+      "Read a serial boot message without changing the sender.",
+      "Compare GPIO transitions during a state change."
     ],
-    "alternatives": "A dedicated USB analyzer may provide longer continuous recordings. This ESP32 implementation is useful for short captures with an existing board and a standard PulseView workflow.",
+    "alternatives": "A dedicated USB analyzer records longer. This suits short captures with a board you own and PulseView.",
     "limitations": [
       "Analog measurements are unavailable.",
       "The proposed deeper WROVER capture is marked under development.",
@@ -1948,11 +1948,11 @@
     "faqs": [
       {
         "q": "Why does PulseView connect but show no useful samples?",
-        "a": "Verify the physical input-to-output clock jumper and confirm the selected channel maps to your probe. UART communication can work while sampling is stalled."
+        "a": "Check the clock jumper and that the channel maps to your probe. UART can work while sampling stalls."
       },
       {
         "q": "Can I measure signal voltage with this setup?",
-        "a": "It records logic states only. Use an oscilloscope to inspect amplitude, ringing or slow edges."
+        "a": "No, only logic states. Use an oscilloscope for amplitude, ringing or slow edges."
       }
     ],
     "links": {}
@@ -2024,67 +2024,67 @@
     "links": {}
   },
   "melihkoray--phosphor": {
-    "tagline": "Phosphor turns Waveshare’s long 640 by 172 touch LCD into a desktop clock, internet radio and focus timer with four distinct retro display styles.",
+    "tagline": "Phosphor turns Waveshare’s long 640 by 172 touch LCD into a desk clock, internet radio and focus timer with four retro display styles.",
     "overview": [
-      "The unusual shape of the ESP32-S3-Touch-LCD-3.49 gives Phosphor room for large digits beside smaller details. It also suits panoramic scenes such as a snowy cabin, an ocean liner or a fish tank. A device that normally shows the time can become a quiet animated desk ornament between work sessions without changing firmware.",
-      "The project draws each page in four visual treatments, including a vacuum-fluorescent look and styles inspired by the C64, Amiga and 2600. The difference extends to the presentation of information. On the radio page, for example, one treatment uses an animated tracker pattern. The underlying station can stay the same while you decide which layout is easiest to read at desk distance."
+      "The wide ESP32-S3-Touch-LCD-3.49 fits big digits beside small details, or panoramic scenes like a snowy cabin, an ocean liner or a fish tank, so the clock doubles as an animated desk ornament.",
+      "Every page has four styles: a vacuum-fluorescent look and themes inspired by the C64, Amiga and 2600. Layouts differ too (one radio style shows an animated tracker pattern), so pick what reads best at desk distance."
     ],
     "features": [
       {
         "title": "Station groups",
-        "detail": "Configure up to seven genre buttons and tap a group again to advance within it. The settings page can search Radio Browser or accept a stream address directly."
+        "detail": "Set up to seven genre buttons; tap a group again to step through it. Settings search Radio Browser or take a stream address."
       },
       {
         "title": "Glanceable timers",
-        "detail": "The focus timer and hourglass give elapsed time a dedicated display, leaving the computer screen free for work."
+        "detail": "The focus timer and hourglass show elapsed time, leaving your computer screen free."
       },
       {
         "title": "Board detection",
-        "detail": "Startup logic distinguishes the panel revisions. The author identifies the tested unit by a V2 case sticker and Rev1.1 marking on the PCB."
+        "detail": "Startup code tells panel revisions apart. The author’s tested unit has a V2 case sticker and Rev1.1 PCB marking."
       }
     ],
     "howItWorks": [
-      "The ESP32-S3 runs the interface and draws to the bar display locally. Weather and internet radio add network dependencies, while touch and the motion sensor provide local input. This distinction helps isolate failures. If a scene runs normally but one radio station remains silent, try a known playable stream before investigating the LCD or reinstalling firmware.",
-      "Phosphor also separates first installation from ongoing use. Before erasing an existing unit, record any custom station URLs and location settings. The project publishes SHA256SUMS.txt and build provenance for newer releases, useful when comparing a manually downloaded image with the version distributed through the installer."
+      "The ESP32-S3 draws the interface. Touch and the motion sensor are local; weather and radio need the network. If one station stays silent while scenes run, try a known working stream before suspecting the LCD or reflashing.",
+      "Before erasing, note custom station URLs and location settings. Newer releases publish SHA256SUMS.txt and build provenance for checking a downloaded image against the installer’s."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Waveshare ESP32-S3-Touch-LCD-3.49 V2, PCB Rev1.1",
-        "V1 detection included with unconfirmed real-device behavior"
+        "V1 detection included, real-device behavior unconfirmed"
       ],
       "prerequisites": [
-        "Chrome or Edge and USB data cable",
-        "Wi-Fi for internet radio and weather",
-        "Separate factory recovery files if the original demo is important"
+        "Chrome or Edge and a USB data cable",
+        "Wi-Fi for radio and weather",
+        "Factory recovery files if you want the original demo back"
       ],
-      "notes": "The installer replaces the current program. It does not save the Waveshare demonstration or provide a way to restore it."
+      "notes": "The installer replaces the current program and can’t save or restore the Waveshare demo."
     },
     "setupAndUsage": [
-      "Read the case and PCB markings and obtain any desired recovery image before proceeding.",
+      "Check the case and PCB markings and get any recovery image first.",
       "Open the Phosphor installer in a supported browser and connect the board over USB.",
-      "For a first installation select Erase device as directed, then install and let the board restart.",
-      "Configure connectivity, clock and weather location, then check touch response across the full width.",
-      "Search for a station or enter a direct stream URL, assign a genre and compare the available visual styles."
+      "On a first install, select Erase device as directed, install and let the board restart.",
+      "Set Wi-Fi, clock and weather location, then test touch across the full width.",
+      "Search for a station or enter a stream URL, assign a genre and try the styles."
     ],
     "useCases": [
       "Keep a focus countdown below a monitor.",
       "Build a compact radio with one-touch station groups.",
-      "Display a panoramic pixel scene between meetings."
+      "Show a panoramic pixel scene between meetings."
     ],
-    "alternatives": "A custom LVGL project gives full control over a bar display. Phosphor provides a finished collection of pages and station controls designed around this exact Waveshare aspect ratio.",
+    "alternatives": "A custom LVGL project gives full control of a bar display. Phosphor is a finished set of pages and station controls for this exact Waveshare aspect ratio.",
     "limitations": [
-      "V1 operation remains unconfirmed by the author.",
+      "The author hasn’t confirmed V1 operation.",
       "Weather requests use plain HTTP.",
-      "A station can change its stream address independently of the firmware."
+      "A station can change its stream address without a firmware update."
     ],
     "faqs": [
       {
         "q": "Is this an actual vacuum-fluorescent display?",
-        "a": "No. The LCD renders a style inspired by glowing VFD segments. The same physical panel also displays the other themes."
+        "a": "No. The LCD imitates glowing VFD segments and shows the other themes too."
       },
       {
         "q": "Can I paste a radio station’s home page?",
-        "a": "Use the audio stream address or search through Radio Browser. A web page containing a player may not itself be a playable stream."
+        "a": "Use the stream address or search Radio Browser. A page with a player often isn’t a playable stream."
       }
     ],
     "links": {
@@ -2229,27 +2229,27 @@
     }
   },
   "geo-tp--ultimate-remote": {
-    "tagline": "Ultimate Remote puts a searchable infrared command library on Cardputer ADV and ZERO, with different installation and profile workflows for embedded and Linux devices.",
+    "tagline": "Ultimate Remote puts a searchable infrared command library on Cardputer ADV and ZERO, with separate install and profile workflows for the embedded and Linux devices.",
     "overview": [
-      "A missing remote is often easier to replace when you know the appliance brand but have lost the exact handset model. Ultimate Remote lets you narrow the library by manufacturer and try candidate profiles on your own equipment. Once a profile produces a response, check several everyday commands before saving it. Related products can share a power code while assigning different meanings to navigation keys.",
-      "The README describes thousands of profiles across 636 manufacturers and roughly 30,000 commands. The important unit is the profile, which groups commands into a usable handset. A protocol describes how the infrared signal is encoded. Two appliances can understand the same protocol while expecting different addresses and command values, so protocol support alone does not guarantee a complete match."
+      "Lost a remote but know the brand? Filter by manufacturer and try profiles on your own equipment. Test several commands before saving, since related products can share a power code but differ on navigation keys.",
+      "The README lists thousands of profiles across 636 manufacturers and roughly 30,000 commands. A profile is one usable handset. A protocol only describes signal encoding, so two appliances on one protocol can expect different addresses and commands."
     ],
     "features": [
       {
         "title": "Manufacturer search",
-        "detail": "Type a name and navigate the results with the keyboard. The scan feature helps find a compatible profile when the original remote’s model label is unavailable."
+        "detail": "Type a name and browse results by keyboard. Scan helps when the original remote’s model label is gone."
       },
       {
         "title": "Additional infrared files",
-        "detail": "The Arduino version can browse Flipper-format .ir files on an SD card. Cardputer ZERO instead offers an Online IR browser organized by category, brand and model."
+        "detail": "The Arduino version browses Flipper-format .ir files on SD. Cardputer ZERO has an Online IR browser by category, brand and model."
       },
       {
         "title": "Persistent favorites",
-        "detail": "The embedded workflow saves chosen remotes in nonvolatile storage. Frequently used profiles remain convenient without keeping an SD card inserted."
+        "detail": "The embedded version keeps favorites in nonvolatile storage, no SD card needed."
       }
     ],
     "howItWorks": [
-      "The selected profile maps a command name to an encoded infrared transmission. The emitter sends the timing pattern toward the appliance receiver. There is usually no return channel confirming the command, so visible feedback from the appliance is the practical test. Keep the distance, aiming angle and room lighting consistent when comparing profiles or a marginal optical path can look like a wrong code."
+      "A profile maps each command name to an encoded infrared transmission. Nothing confirms receipt, so watch the appliance. Keep distance, aim and lighting constant when comparing profiles, or a weak optical path looks like a wrong code."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2261,21 +2261,21 @@
         "Matching release artifact or ZERO app store access",
         "Infrared-controlled appliance and line of sight"
       ],
-      "notes": "The Linux package and microcontroller firmware are different deliverables. Check the device generation before downloading a release."
+      "notes": "The Linux package and microcontroller firmware are separate downloads. Check your device generation first."
     },
     "setupAndUsage": [
-      "Identify whether the device runs the embedded firmware or Cardputer ZERO Linux.",
-      "Install the matching firmware.bin on the embedded device or use the ZERO store or release Debian package.",
-      "Search the manufacturer and narrow the candidates using the appliance type or model.",
-      "Test a harmless visible command on your own equipment, then verify several navigation and adjustment keys.",
-      "Save a working favorite. If the library lacks a match, browse Online IR on ZERO or add compatible .ir files to the Arduino SD card."
+      "Check whether your device runs the embedded firmware or Cardputer ZERO Linux.",
+      "Install firmware.bin on the embedded device, or use the ZERO store or release Debian package.",
+      "Search the manufacturer and narrow by appliance type or model.",
+      "Test a harmless visible command on your own equipment, then check navigation and adjustment keys.",
+      "Save a working favorite. With no match, browse Online IR on ZERO or add .ir files to the Arduino SD card."
     ],
     "useCases": [
-      "Replace a missing monitor remote in a workshop.",
-      "Consolidate several infrared-controlled audio components.",
-      "Identify a compatible command profile for a secondhand projector."
+      "Replace a lost workshop monitor remote.",
+      "Control several infrared audio components from one device.",
+      "Match a profile for a secondhand projector."
     ],
-    "alternatives": "A fixed universal remote can be simpler for a single television. Ultimate Remote is useful when keyboard search, a large profile library and additional community files matter more than dedicated physical buttons.",
+    "alternatives": "A fixed universal remote is simpler for one TV. Ultimate Remote wins when keyboard search, a big library and community files matter more than physical buttons.",
     "limitations": [
       "Bluetooth-only and RF-only products need another interface.",
       "Some profiles cover only part of a handset.",
@@ -2284,11 +2284,11 @@
     "faqs": [
       {
         "q": "Do I need an SD card to keep favorites?",
-        "a": "The embedded version stores favorites in NVS. An SD card is useful for browsing additional files outside the built-in library."
+        "a": "No. The embedded version stores favorites in NVS. An SD card adds files beyond the built-in library."
       },
       {
         "q": "Why does power work while volume does not?",
-        "a": "Related models may share only some commands. Try another profile under the same brand and check the full set you need before saving it."
+        "a": "Related models may share only some commands. Try another profile from the same brand and check every command you need."
       }
     ],
     "links": {
@@ -2430,28 +2430,28 @@
     "links": {}
   },
   "szybet--yatchy": {
-    "tagline": "Yatchy is a modular ESP32-C6 e-paper watch designed around low-power screen updates, serviceable controls and a dedicated area for expansion hardware.",
+    "tagline": "Yatchy is a modular ESP32-C6 e-paper watch built for low-power screen updates, serviceable controls and expansion hardware.",
     "overview": [
-      "The watch borrows the idea of a programmable paper-like wrist display from Watchy, then changes the electronics and packaging. A through-hole-mounted USB-C connector, revised buttons and a smaller board outline address everyday mechanical concerns. Those choices matter on a wearable where the same connector and switches may see hundreds of cycles in a tightly packed case.",
-      "The power architecture is the more unusual change. Updating a clock face once a minute sounds inexpensive until the main processor wakes repeatedly to do it. Yatchy connects the display to the ESP32-C6 low-power RISC-V core so routine updates can avoid a full wake. An external crystal provides a time reference without a separate real-time clock chip."
+      "Yatchy reworks Watchy’s programmable e-paper wrist display. A through-hole USB-C connector, revised buttons and a smaller board suit a wearable whose connector and switches see hundreds of cycles.",
+      "The bigger change is power: the display is wired to the ESP32-C6 low-power RISC-V core, so once-a-minute updates skip a full wake of the main processor. An external crystal keeps time without a separate real-time clock chip."
     ],
     "features": [
       {
         "title": "Expansion area",
-        "detail": "The board exposes power, microcontroller signals and additional I/O through an expander. A default module gives small additions somewhere to connect without redesigning the entire watch."
+        "detail": "An expander exposes power, microcontroller signals and extra I/O; a default module takes small additions."
       },
       {
         "title": "Mechanical references",
-        "detail": "The 3D directory contains case work, including experiments with alternative orientations and translucent materials. These are useful starting points for checking button travel and display visibility."
+        "detail": "The 3D directory has case work, including alternative orientations and translucent materials, for checking button travel and display visibility."
       },
       {
         "title": "Assembly guidance",
-        "detail": "The hardware guide covers ordering, soldering and testing. Component references make it possible to assess sourcing before committing to a PCB order."
+        "detail": "The hardware guide covers ordering, soldering and testing, with component references for checking sourcing before ordering PCBs."
       }
     ],
     "howItWorks": [
-      "The low-power processor handles suitable recurring display work while the main application can remain asleep. That benefit depends on the rest of the design also drawing little current. A permanently powered sensor, a resistor network or a frequently polled accessory can dominate the watch’s standby consumption. Measure the assembled base watch first and then compare it with the expansion module attached.",
-      "The author points to InkWatchy for firmware support. Check that project’s device selection before trying a watch face written for a different ESP32 generation. A face that redraws the entire screen frequently can change the power profile even when the watch hardware stays identical."
+      "The main application sleeps while the low-power core redraws. That only pays off if everything else draws little: an always-on sensor, resistor network or polled accessory can dominate standby. Measure the base watch, then again with the expansion module.",
+      "The author points to InkWatchy for firmware; check its device selection before trying a face for another ESP32 generation. Faces that often redraw the whole screen change the power profile."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2464,34 +2464,34 @@
         "Fine soldering and inspection equipment",
         "Compatible firmware and a way to measure sleep current"
       ],
-      "notes": "Available GPIO is only one constraint on a wearable extension. Check module height, battery clearance, antenna placement and standby current together."
+      "notes": "Free GPIO is only one limit on an extension. Check module height, battery clearance, antenna placement and standby current together."
     },
     "setupAndUsage": [
-      "Read the hardware/create-your-own instructions and select a consistent board, display and case revision.",
-      "Review component substitutions against package dimensions and the assembly sequence before ordering.",
-      "Follow the soldering guide and inspect the USB-C joints and display flex connection under magnification.",
-      "Run the documented electrical checks and confirm timekeeping, buttons and display refresh before final closure.",
-      "Measure the base watch over several refresh cycles, then repeat after adding any module."
+      "Read the hardware/create-your-own instructions and pick matching board, display and case revisions.",
+      "Check substitutions against package sizes and assembly order before ordering.",
+      "Follow the soldering guide; inspect the USB-C joints and display flex under magnification.",
+      "Run the electrical checks and confirm timekeeping, buttons and refresh before closing the case.",
+      "Measure the base watch over several refreshes, then again after adding a module."
     ],
     "useCases": [
-      "Experiment with minute-by-minute updates on a low-power core.",
+      "Try minute-by-minute updates on a low-power core.",
       "Design an environmental sensor extension for a wrist display.",
-      "Prototype a different case or button arrangement without replacing the main board."
+      "Prototype a new case or button layout on the same main board."
     ],
-    "alternatives": "Watchy has an established ecosystem of faces and accessories. Yatchy is appealing when the experiment concerns power architecture, repairable controls or a custom expansion module.",
+    "alternatives": "Watchy has an established ecosystem of faces and accessories. Yatchy suits experiments with power design, repairable controls or a custom expansion module.",
     "limitations": [
-      "Watchy inspiration does not guarantee firmware or accessory compatibility.",
-      "Proposed extensions are ideas rather than a supplied set of working peripherals.",
+      "Watchy inspiration doesn’t guarantee firmware or accessory compatibility.",
+      "Proposed extensions are ideas, not supplied working peripherals.",
       "Battery life depends on software and attached loads."
     ],
     "faqs": [
       {
         "q": "Does Yatchy include a conventional backlight?",
-        "a": "The project shows experimental case lighting ideas and discusses frontlight extensions. Verify the actual display assembly before expecting illuminated night reading."
+        "a": "The project shows experimental case lighting and discusses frontlight extensions. Check the actual display assembly before counting on night reading."
       },
       {
         "q": "Can I add a sensor without designing another main PCB?",
-        "a": "The module area exposes power and I/O for that purpose. Start with the default module and check the sensor’s idle consumption before designing a fitted accessory."
+        "a": "Yes, the module area exposes power and I/O. Start with the default module and check the sensor’s idle draw first."
       }
     ],
     "links": {}
@@ -2565,27 +2565,27 @@
     }
   },
   "tracefinity--tracefinity": {
-    "tagline": "Tracefinity converts an overhead tool photograph into editable outlines and custom Gridfinity bins ready to export as STL or 3MF.",
+    "tagline": "Tracefinity turns an overhead tool photo into editable outlines and custom Gridfinity bins for STL or 3MF export.",
     "overview": [
-      "Lay a pair of pliers and a wrench on a sheet of known paper size and photograph them from above. The paper gives Tracefinity a physical scale. Its tracing process separates the tools from the background and turns their silhouettes into polygons you can correct before designing a drawer. A saved tool can then appear in several layouts without another photograph.",
-      "The distinction between a silhouette and a usable pocket matters. A snug outline can trap a flat wrench against the bin floor. Leave enough clearance for the printer and add a finger opening where the tool is easiest to lift. For pliers or other articulated tools, photograph the position you intend to store and account for any movement when the tool is set down."
+      "Photograph pliers and a wrench from above on paper of known size, which sets the scale. Tracefinity separates tools from background and turns silhouettes into polygons you can correct and reuse across layouts.",
+      "An outline isn’t a pocket yet. A snug fit can trap a flat wrench, so leave printer clearance and add a finger hole. Shoot hinged tools like pliers in their storage position, allowing for movement."
     ],
     "features": [
       {
         "title": "Paper calibration",
-        "detail": "A4, Letter, A3 and Tabloid are supported references. Adjust the corners manually when automatic detection misses an edge or a tool extends beyond the sheet."
+        "detail": "A4, Letter, A3 and Tabloid work as references; move corners by hand if detection misses an edge or a tool overhangs."
       },
       {
         "title": "Reusable tool library",
-        "detail": "Save individual traces and group them into projects before arranging bins. The bin editor supports grid snapping and sizing around the selected tools."
+        "detail": "Save traces and group them into projects. The bin editor snaps to the grid and sizes bins around the chosen tools."
       },
       {
         "title": "Selectable tracing",
-        "detail": "Local models work without an API key after weights are available. Gemini and remote saliency options provide other processing routes when configured."
+        "detail": "Local models need no API key once weights are downloaded; Gemini and remote saliency are optional."
       }
     ],
     "howItWorks": [
-      "A paper detector establishes the reference surface and a foreground model estimates which pixels belong to the object. OpenCV contour extraction converts that mask into editable geometry. The bin builder uses the scaled outlines and clearance settings to form printable recesses. Since the image describes a projection, a tall tool photographed obliquely can have a misleading outline even when the paper corners are correct."
+      "A paper detector finds the sheet, a foreground model marks the tool’s pixels, and OpenCV contour extraction turns that mask into editable geometry. The bin builder cuts recesses from the scaled outlines plus clearance. A tall tool shot at an angle can trace wrong."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2595,37 +2595,37 @@
       ],
       "prerequisites": [
         "Docker with persistent storage mounted at /app/storage",
-        "Initial model download for local tracing or selected provider credentials",
+        "Initial model download for local tracing, or provider credentials",
         "Calipers for checking at least one known dimension"
       ],
-      "notes": "The local tracer loads on first use and remains in memory. Trying several models can increase memory requirements on a small server."
+      "notes": "The local tracer loads on first use and stays in memory; several models raise memory needs on a small server."
     },
     "setupAndUsage": [
-      "Start the official container with port 3000 exposed and a persistent data directory.",
-      "Photograph separated tools from above in diffuse light and select the actual paper format.",
-      "Adjust all four reference corners, run tracing and inspect each polygon for shadows or missing tips.",
-      "Save the tools, create a drawer project and arrange the outlines on the bin grid.",
-      "Set clearance and add finger holes, then export STL or 3MF and slice a small fit test before printing the complete drawer."
+      "Start the official container with port 3000 exposed and persistent data storage.",
+      "Photograph spaced-out tools from above in soft light and select the paper format.",
+      "Adjust all four corners, trace and check each polygon for shadows or missing tips.",
+      "Save the tools, create a drawer project and arrange outlines on the bin grid.",
+      "Set clearance and finger holes, export STL or 3MF and print a fit test before the full drawer."
     ],
     "useCases": [
       "Organize irregular pliers and cutters in a shallow drawer.",
-      "Reuse a calibrated wrench outline across multiple kits.",
-      "Build a visual inventory tray where a missing instrument leaves an obvious gap."
+      "Reuse a calibrated wrench outline across kits.",
+      "Build a tray where a missing tool leaves an obvious gap."
     ],
-    "alternatives": "Manual CAD tracing gives precise control over complex sections. Tracefinity speeds up repeated top-view outlines and lets the same library drive several Gridfinity arrangements.",
+    "alternatives": "Manual CAD tracing gives precise control over complex shapes; Tracefinity speeds up repeated top-view outlines feeding several Gridfinity layouts.",
     "limitations": [
-      "A single photograph cannot measure underside geometry.",
+      "A single photo can’t capture underside geometry.",
       "Reflective edges and shadows can distort masks.",
-      "Generated exports are normally swept after 24 hours and can be regenerated."
+      "Exports are normally deleted after 24 hours and can be regenerated."
     ],
     "faqs": [
       {
         "q": "Can I keep workshop photos off cloud services?",
-        "a": "Use the local model without remote provider keys. Download the required weights first and keep the container storage on your own machine."
+        "a": "Yes. Use the local model without remote keys, download the weights first and keep container storage on your machine."
       },
       {
         "q": "Why is every cutout slightly too large?",
-        "a": "Verify paper size and corner calibration against a measured tool before changing clearance. A scale error affects the entire outline, while clearance adds a margin around it."
+        "a": "Check paper size and corner calibration against a measured tool first. Scale errors grow the whole outline; clearance adds a margin."
       }
     ],
     "links": {}

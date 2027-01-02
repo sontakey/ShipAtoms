@@ -330,23 +330,23 @@
     }
   },
   "heywillow--willow": {
-    "tagline": "Willow turns an Espressif audio terminal into the microphone and display for a self-hosted voice assistant, with a separate inference service for speech and language processing.",
+    "tagline": "Willow turns an Espressif audio terminal into the microphone and display for a self-hosted voice assistant, with speech and language processing on a separate inference server.",
     "overview": [
-      "A failed voice command can originate in the microphone, the network or the recognizer. Willow’s development notes describe a useful way to tell these apart. Send a test utterance to a simple upload receiver, play the resulting raw file locally and listen for the words you expected before changing any language model settings.",
-      "That separation also makes the project interesting for multiroom installations. The small device in each room handles physical interaction while a machine elsewhere can provide speech recognition, text-to-speech and language inference. The Willow Inference Server can serve other applications too, including clients using WebRTC."
+      "A failed voice command can start in the mic, the network or the recognizer. Willow’s notes show how to tell them apart: send a test phrase to an upload receiver and play the raw file before touching model settings.",
+      "That split suits multiroom setups: a device per room and one machine for speech recognition, text-to-speech and language inference. The Willow Inference Server also serves other apps, including WebRTC clients."
     ],
     "features": [
       {
         "title": "Raw audio test",
-        "detail": "The documented intray experiment saves successive uploads as separate files. This makes it possible to compare microphone placement or room acoustics with the same spoken phrase."
+        "detail": "The intray experiment saves each upload separately, so you can compare mic placement or acoustics with one phrase."
       },
       {
         "title": "Embedded diagnostics",
-        "detail": "The development notes explain how to relate a crash address to source using addr2line. Retaining the matching build makes a field report much more useful."
+        "detail": "The notes show how to map a crash address to source with addr2line. Keep the matching build."
       }
     ],
     "howItWorks": [
-      "The firmware separates audio, display, input and configuration into their own C modules. Network code includes an Ethernet implementation and HTTP handling, while the OTA module covers updates. In the diagnostic configuration, CONFIG_SERVER_URI points to an upload destination on the local network. Raw audio carries no header describing its encoding, so the playback program needs the sample rate, channel count and representation used by the device."
+      "The firmware has C modules for audio, display, input and configuration, plus Ethernet, HTTP and OTA code. For diagnosis, CONFIG_SERVER_URI points to a LAN upload target. Raw audio has no header, so the player needs the sample rate, channel count and format."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -357,37 +357,37 @@
         "Matching Willow firmware build and board configuration",
         "intray and ffplay for the optional capture test"
       ],
-      "notes": "Verify the selected board’s microphone and display support before changing targets. An Ethernet source module alone does not guarantee that a particular enclosure exposes a network jack."
+      "notes": "Check the board’s mic and display support before changing targets. An Ethernet module in the source doesn't mean your enclosure has a jack."
     },
     "setupAndUsage": [
-      "Check the Willow hardware documentation and choose the firmware configuration for your audio terminal.",
-      "For a bench test, start intray on a trusted computer with a dedicated directory for disposable recordings.",
-      "Set CONFIG_SERVER_URI to that host’s upload path ending in willow.raw, then build and install the test configuration.",
-      "Speak a short phrase and play the saved file using the firmware’s actual audio parameters.",
-      "Restore the intended service endpoint and compare a recognized command with the clean recording. Remove test audio when finished."
+      "Pick the firmware configuration for your terminal from the Willow hardware docs.",
+      "For a bench test, run intray on a trusted computer with a folder for throwaway recordings.",
+      "Set CONFIG_SERVER_URI to that host’s upload path ending in willow.raw, then build and flash.",
+      "Speak a phrase and play the file with the firmware’s audio settings.",
+      "Restore the real endpoint and compare a recognized command with the recording. Delete test audio after."
     ],
     "useCases": [
-      "Locate clipping in a kitchen voice terminal.",
-      "Compare recognition from two rooms using one inference host.",
-      "Test a locally operated speech service before adding home controls."
+      "Find clipping in a kitchen terminal.",
+      "Compare two rooms on one inference host.",
+      "Test local speech before adding home controls."
     ],
-    "alternatives": "ESPHome voice assistant configurations fit installations already organized around Home Assistant pipelines. Willow is useful when you want to investigate the embedded audio client and run Willow’s separate inference service yourself.",
+    "alternatives": "ESPHome voice configs fit Home Assistant pipelines. Willow suits digging into the embedded audio client and running Willow’s own inference service.",
     "limitations": [
-      "The upload receiver only records bytes and cannot answer a command.",
-      "Server availability and network quality affect inference even when the microphone is working."
+      "The upload receiver only records bytes; it can't answer commands.",
+      "Server uptime and network quality affect inference even with a working mic."
     ],
     "faqs": [
       {
         "q": "Why does my Willow recording sound slow or distorted?",
-        "a": "The example uses signed little-endian 16-bit mono audio at 16,000 samples per second. Match ffplay to the configured firmware, since an incorrect rate changes speed and a channel mismatch can scramble playback."
+        "a": "The example is signed little-endian 16-bit mono at 16,000 samples per second. Match ffplay to the firmware: a wrong rate changes speed, and wrong channels scramble it."
       },
       {
         "q": "Can I verify the microphone before setting up speech recognition?",
-        "a": "Yes. Use the temporary upload receiver and listen to a recording. Clear speech there gives you a reason to investigate the service connection or recognition settings next."
+        "a": "Yes. Record through the temporary upload receiver. If speech is clear, check the service connection or recognition settings next."
       },
       {
         "q": "What should I keep from a build if Willow occasionally crashes?",
-        "a": "Retain the exact executable with debugging information alongside the console trace. The addr2line example in the notes uses the program address to locate source. Rebuilding after changing dependencies can move those addresses and give a misleading result."
+        "a": "Keep the exact executable with debug info and the console trace; addr2line maps the address to source. A rebuild after dependency changes can move addresses."
       }
     ],
     "links": {
@@ -921,21 +921,21 @@
   "edzelf--esp32-radio": {
     "tagline": "Edzelf’s original ESP32-Radio combines an ESP32, a VS1053 audio decoder and a small display to play internet stations and local MP3 collections.",
     "overview": [
-      "This is the earlier generation of a radio design whose author now directs new builders to V2. It remains especially useful for repairing an existing receiver, identifying the wiring behind a homemade front panel or understanding how station selection reaches a dedicated audio chip.",
-      "The design accommodates several listening habits. A rotary encoder makes sense on a bedside radio, a tablet can operate a receiver across the room, and MQTT gives an automation system access to playback controls. Local tracks provide a valuable diagnostic source when an internet station changes its address or stops transmitting."
+      "This is the first generation, and the author points new builds to V2. It still helps you repair a receiver, trace a homemade panel's wiring or see how station selection reaches the audio chip.",
+      "Control it with a rotary encoder, a tablet or MQTT. Local tracks help diagnose a station that moved or went off air."
     ],
     "features": [
       {
         "title": "Playlist handling",
-        "detail": "The receiver accepts M3U playlists as well as direct MP3 and Ogg streams and individual MP3 files on a server. The documented bitrate ceiling is 320 kbps."
+        "detail": "It plays M3U playlists, direct MP3 and Ogg streams, and server MP3 files, up to a documented 320 kbps."
       },
       {
         "title": "Removable media",
-        "detail": "An SD card can carry local tracks. A USB stick requires the CH376 interface, which adds hardware beyond the basic streaming receiver."
+        "detail": "An SD card holds local tracks. A USB stick needs extra CH376 hardware."
       }
     ],
     "howItWorks": [
-      "The ESP32 handles network access, user controls and the stream of compressed bytes. The VS1053 decodes the audio, leaving the controller free to update the display and service the built-in web interface. Preferences edited through that interface determine how the radio behaves. A local MP3 exercises the decoder and output path without depending on the station server, making it a useful way to divide a fault into smaller questions."
+      "The ESP32 handles network, controls and the compressed stream. The VS1053 decodes, freeing the controller for the display and the web interface where you edit preferences. A local MP3 tests decoder and output without the station server, which narrows a fault."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -946,37 +946,37 @@
         "Arduino IDE or the supplied PlatformIO project and matching libraries",
         "Wi-Fi connection and a compatible audio stream for internet playback"
       ],
-      "notes": "The history also documents 128 by 64 OLED and I2C 1602 display support. Match the display configuration to the actual front panel."
+      "notes": "The history also documents 128 by 64 OLED and I2C 1602 displays. Match the setting to your panel."
     },
     "setupAndUsage": [
-      "For an existing receiver, compare the wiring with the PDF and print design in doc before changing firmware.",
-      "Identify the decoder, display and optional controls and check their configured pins against the board.",
-      "Open the sketch or PlatformIO project, install its dependencies and compile for the ESP32.",
-      "Load the firmware and use the web preferences to configure a known direct station stream.",
-      "Check playback locally, then test a preset and the encoder or MQTT controls independently."
+      "For an existing receiver, compare wiring with the PDF and print design in doc before changing firmware.",
+      "Identify the decoder, display and controls and check their pins against the board.",
+      "Open the sketch or PlatformIO project, install dependencies and compile for the ESP32.",
+      "Flash the firmware and set a known direct stream in the web preferences.",
+      "Check local playback, then test a preset, the encoder and MQTT one at a time."
     ],
     "useCases": [
-      "Restore a workshop radio with a custom TFT front panel.",
-      "Build a station selector accessible from a tablet.",
-      "Diagnose an intermittent internet feed using the same decoder with local music."
+      "Restore a workshop radio with a custom TFT panel.",
+      "Pick stations from a tablet.",
+      "Diagnose a flaky feed by playing local music through the same decoder."
     ],
-    "alternatives": "ESP32-Radio V2 is the author’s preferred starting point for a new build. The original repository is the better reference when an installed board or enclosure follows its older schematic.",
+    "alternatives": "ESP32-Radio V2 is the author’s pick for new builds. Use this repository when a board or enclosure follows the older schematic.",
     "limitations": [
       "A USB flash drive needs the additional CH376 hardware.",
-      "A station’s normal web page may contain a player without exposing a compatible direct audio URL."
+      "A station’s web player may hide its direct audio URL."
     ],
     "faqs": [
       {
         "q": "Why does a station work in my browser but stay silent on the radio?",
-        "a": "Check whether the preset points to an actual supported stream or M3U playlist. Try a known MP3 first to separate a URL or codec problem from an audio wiring fault."
+        "a": "Check the preset points to a real supported stream or M3U playlist. Play a known MP3 to separate a URL or codec problem from a wiring fault."
       },
       {
         "q": "Does the radio need a second Arduino board?",
-        "a": "No. The ESP32 runs the control software and the VS1053 handles decoding. Arduino IDE is one way to compile that software."
+        "a": "No. The ESP32 runs the software and the VS1053 decodes. Arduino IDE is just one way to compile it."
       },
       {
         "q": "Can I control the radio without a front-panel encoder?",
-        "a": "Yes. The built-in web server accepts control from a networked tablet or other browser, and MQTT provides another route. A local encoder is still convenient for changing stations when the usual control device is in another room."
+        "a": "Yes. Any browser on the network can use the built-in web server, and MQTT is another route. An encoder still helps when your usual device is elsewhere."
       }
     ],
     "links": {
@@ -1644,21 +1644,21 @@
   "akuehlewind--esphome-touch-display-mount": {
     "tagline": "This ESPHome project pairs editable Home Assistant touch panels with printable mounts, including a tilting stand and an EU wall-box option for the Cheap Yellow Display.",
     "overview": [
-      "A useful room controller needs the right controls within reach and a screen that can be read from the normal approach angle. This collection addresses both decisions. The YAML defines what appears on the display and which Home Assistant entities respond, while the printable parts determine how the panel sits on a desk or wall.",
-      "There are three electronics routes. The ESP32-2432S028 integrates the controller, display and backlight circuitry. A separate ESP32 and ILI9341 gives more freedom over component placement. Guition’s four-inch capacitive panel provides a square 480 by 480 canvas, although its physical mounting is left to the builder."
+      "The YAML sets what the panel shows and which Home Assistant entities respond. The printed parts set how it sits on a desk or wall, readable from where you stand.",
+      "Three electronics routes: the ESP32-2432S028 combines controller, display and backlight. A separate ESP32 and ILI9341 lets you place parts freely. Guition’s four-inch capacitive panel gives a square 480 by 480 canvas, but you design its mount."
     ],
     "features": [
       {
         "title": "Editable controls",
-        "detail": "The substitutions at the top of each YAML bring entity identifiers, labels and icons together. A builder can rename a control and point it at a different room without rewriting the LVGL layout."
+        "detail": "Substitutions atop each YAML hold entity IDs, labels and icons, so you can retarget a control without touching the LVGL layout."
       },
       {
         "title": "CYD orientation presets",
-        "detail": "The home-like configuration includes coordinated presets for ILI9341 and ILI9342 variants. These account for differences that can otherwise leave touch and drawing misaligned."
+        "detail": "The home-like config has presets for ILI9341 and ILI9342 variants that keep touch and drawing aligned."
       }
     ],
     "howItWorks": [
-      "ESPHome compiles the chosen YAML into firmware for the panel. LVGL draws the controls and handles interaction. A press can invoke a Home Assistant action such as light.toggle, so the entity name and the action must describe the same kind of device. The associated secrets file supplies installation credentials separately from the layout, allowing the interface to be shared without publishing household access details."
+      "ESPHome compiles your YAML into firmware, and LVGL draws controls and handles touch. A press can call a Home Assistant action such as light.toggle, so entity and action must fit the same device type. Credentials live in a secrets file, so you can share the layout safely."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1672,34 +1672,34 @@
       "notes": "The Guition option currently supplies firmware only. The documented EU electrical-box installation applies to the CYD, and any mains work needs suitable qualified installation."
     },
     "setupAndUsage": [
-      "Read the board marking and identify the display controller before choosing one YAML for the desired interface.",
-      "Edit substitutions to match actual Home Assistant entities, labels and icons. Check the action associated with each control.",
-      "Copy esphome/secrets.yaml.example to secrets.yaml beside the selected configuration and fill in private values.",
-      "Compile and flash the panel, following the encrypted OTA migration instructions for an older password-based installation.",
-      "Check touch alignment and real device state changes, then print the matching mount and confirm cable clearance before installation."
+      "Read the board marking, identify the display controller, then pick one YAML.",
+      "Edit substitutions to match your entities, labels and icons. Check each control's action.",
+      "Copy esphome/secrets.yaml.example to secrets.yaml beside the configuration and fill in private values.",
+      "Compile and flash. An older password-based install needs the encrypted OTA migration steps.",
+      "Check touch alignment and real state changes, then print the mount and confirm cable clearance."
     ],
     "useCases": [
-      "Make a tilting bedside light controller.",
-      "Install a dedicated CYD room panel using the documented wall mount.",
-      "Prototype a square control layout on the four-inch Guition display."
+      "Build a tilting bedside light controller.",
+      "Install a CYD room panel on the documented wall mount.",
+      "Prototype a square layout on the four-inch Guition."
     ],
-    "alternatives": "Tessera grew from this project and adds a visual editor, multiple pages and centralized management. The original YAML approach suits a small number of screens whose layout is maintained alongside other ESPHome files.",
+    "alternatives": "Tessera grew from this project and adds a visual editor, multiple pages and central management. This YAML approach suits a few screens kept with your other ESPHome files.",
     "limitations": [
       "Hardware verification varies across the supplied configurations.",
-      "A wall mount for one board may obstruct another board’s USB port or touch area."
+      "One board’s wall mount may block another’s USB port or touch area."
     ],
     "faqs": [
       {
         "q": "Why does the image look correct but taps land on the wrong control?",
-        "a": "Check the CYD controller variant and apply its complete orientation preset. Adjusting only the picture rotation can leave the touch transform unchanged."
+        "a": "Check the CYD variant and apply its full orientation preset. Rotating only the picture leaves touch unchanged."
       },
       {
         "q": "Can I use the supplied buttons for something besides lights?",
-        "a": "Yes, provided you update the action as well as the entity and label. Test one control in Home Assistant before duplicating it across the panel."
+        "a": "Yes, if you update the action along with entity and label. Test one control before copying it."
       },
       {
         "q": "Where should I put secrets.yaml if I keep multiple layouts?",
-        "a": "The selected configuration expects its secrets file in the same directory. Start from the supplied example and keep actual credentials out of any publicly shared copy of the panel layout. Check relative paths again when moving a working configuration between machines."
+        "a": "Beside the configuration you build. Start from the example, keep real credentials out of shared copies, and recheck relative paths when moving machines."
       }
     ],
     "links": {
@@ -1906,21 +1906,21 @@
   "s-marley--esp32_fft_vu": {
     "tagline": "ESP32_FFT_VU turns audio into a 16 by 16 LED spectrum display, with separate input circuits for a stereo line source and an amplified microphone.",
     "overview": [
-      "A conventional level meter tells you how loud a signal is. This project also shows how its energy is distributed across frequency bands. A bass note and a cymbal hit can therefore light different columns even if they register similar overall levels.",
-      "The choice of input affects what the display represents. A line connection follows the electrical signal supplied by the player, independent of room acoustics. A microphone hears the loudspeaker, reflections and conversation in the room. That makes microphone placement part of the design when the finished matrix is mounted near a speaker."
+      "A level meter shows loudness. This one also splits energy across frequency bands, so a bass note and a cymbal light different columns.",
+      "A line input follows the player's signal, unaffected by the room. A microphone also hears reflections and talk, so placement matters if the matrix sits near a speaker."
     ],
     "features": [
       {
         "title": "Single-button controls",
-        "detail": "One press changes the pattern and a long press adjusts brightness. Three presses within two seconds enable automatic pattern changes, while five turn the display off."
+        "detail": "Press to change pattern, hold for brightness. Three presses within two seconds start auto patterns; five turn the display off."
       },
       {
         "title": "Matrix remapping",
-        "detail": "FastLED NeoMatrix supplies the layout abstraction. Changing the physical starting corner or serpentine wiring can be handled in the mapping instead of rewriting the spectrum calculations."
+        "detail": "FastLED NeoMatrix handles layout, so a new start corner or serpentine wiring is a mapping change only."
       }
     ],
     "howItWorks": [
-      "The line circuit combines stereo channels through two 10 kΩ resistors, blocks DC with a 100 nF capacitor and biases the input near 1.65 V using two 100 kΩ resistors. That midpoint lets the ESP32 analog input represent both halves of a waveform. The sketch samples at 40 kHz and uses a fast Fourier transform to separate frequency content. Display code turns the resulting band levels into colored columns."
+      "The line circuit mixes stereo through two 10 kΩ resistors, blocks DC with a 100 nF capacitor and biases near 1.65 V with two 100 kΩ resistors, so the ESP32 ADC sees the whole waveform. The sketch samples at 40 kHz, and an FFT splits bands into colored columns."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1932,37 +1932,37 @@
         "Arduino IDE with FastLED NeoMatrix, EasyButton and compatible arduinoFFT",
         "Adequate LED power supply and common signal ground"
       ],
-      "notes": "The author found D4 worked for the button where D2 did not. Check pull-up availability and the actual pin selected in the sketch before soldering."
+      "notes": "The author found D4 worked for the button where D2 did not. Check pull-up availability and the pin set in the sketch before soldering."
     },
     "setupAndUsage": [
-      "Choose Linein_bb.png or Microphone_bb.png and assemble only the input circuit appropriate to the signal source.",
-      "Verify the bias voltage and keep the analog signal within the controller’s input range.",
-      "Open ESP32_FFT_VU.ino and install the required libraries, checking that the arduinoFFT version implements DCRemoval() correctly.",
-      "Set the matrix layout and button assignment, upload the sketch and begin at modest brightness.",
-      "Play a steady tone and then change its pitch. Check that activity moves between bands before trying automatic patterns."
+      "Pick Linein_bb.png or Microphone_bb.png and build only that input circuit.",
+      "Check the bias voltage and keep the signal within the controller’s input range.",
+      "Open ESP32_FFT_VU.ino and install the libraries, checking your arduinoFFT version implements DCRemoval() correctly.",
+      "Set the matrix layout and button pin, upload the sketch and start at modest brightness.",
+      "Play a steady tone and change its pitch. Check activity moves between bands before trying auto patterns."
     ],
     "useCases": [
       "Build a music-responsive panel for a listening room.",
-      "Demonstrate frequency analysis with a tone generator.",
-      "Compare the same audio through a direct cable and a room microphone."
+      "Demo frequency analysis with a tone generator.",
+      "Compare a direct cable with a room microphone."
     ],
-    "alternatives": "A simple analog VU circuit is enough for overall level. This ESP32 design is a better fit for showing several frequency regions simultaneously and changing the presentation in software.",
+    "alternatives": "An analog VU circuit covers overall level. This design shows several frequency ranges at once, styled in software.",
     "limitations": [
-      "The analog microphone’s response limits the frequencies it represents accurately.",
+      "The analog microphone’s response limits which frequencies it shows accurately.",
       "The author withdrew the original MIT licensing claim. Review the current terms before redistributing code."
     ],
     "faqs": [
       {
         "q": "Can I connect an I2S microphone to this sketch unchanged?",
-        "a": "No. The documented microphone circuit expects amplified analog output. An I2S device needs a different sample acquisition path."
+        "a": "No. The documented microphone circuit expects amplified analog output. An I2S device needs a different sampling path."
       },
       {
         "q": "Why do the bars zigzag across the panel?",
-        "a": "Check the NeoMatrix wiring description against the physical LED order. A mismatch between progressive and serpentine rows changes pixel placement even when the FFT results are correct."
+        "a": "Check the NeoMatrix wiring setting against the LED order. Mixing up progressive and serpentine rows moves pixels even with a correct FFT."
       },
       {
         "q": "Why does the button fail even though the spectrum is moving?",
-        "a": "The display and button run through different pins. The sketch expects a button input with suitable pull-up behavior. Check the pin assignment in the actual sketch against your wiring, especially if following an older diagram that labels D2."
+        "a": "The button uses its own pin and needs a suitable pull-up. Check the pin in the sketch against your wiring, especially if an older diagram labels D2."
       }
     ],
     "links": {
