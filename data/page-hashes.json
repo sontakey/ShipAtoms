@@ -283,7 +283,7 @@
   "/products/m5stack-cardputer": "93e42670f2d15b6db95d000198137fcbf8c7b1c652671399c6d519e8820a6e92",
   "/products/m5stack-cardputer-adv": "ea2800e9f4854e7e4e34edda05bfb893af297ed0391a66d4fb075d54916babdb",
   "/products/m5stack-core2": "4b7a7eef00ccd5614c1236b62f813c9878e9735f06774f05dc847e17399480f2",
-  "/products/m5stack-cores3": "7d138c2aa4dd7b170a29dc02aaac18932c4f56ce557caf41e0967cb652acd1e9",
+  "/products/m5stack-cores3": "6ffd5095775333b736baffd90fa430ed4f8add6a685ce903be43a16aacfa1484",
   "/products/m5stack-m5dial": "065f1862e81259b62e9f93a88575412cee0870053175c8a3903b0637342a8530",
   "/products/m5stack-m5paper": "a2409143700a63212399369e7f517a3b5121c2182619036b6e96eb7e33d0c308",
   "/products/m5stack-m5stamp-s3": "1ece5181573678958e443c1bba8ddb0cf71f7fd0cee4fd57b15114c032c98910",
@@ -361,7 +361,7 @@
   "/projects/4strium--cristal-home-assistant": "f464a6a98da31164c2e741d1145545d6ff1f14307356c05d80f6fed82c0d29fd",
   "/projects/5ch4um1--xiaozhi-server-nodejs": "00bb47beb90dc2078ba3c96867934116ac0b989b5dba8d5cedf4d89e4d2be999",
   "/projects/7757--fanduck": "6a5e86a95c1f3e34e373b4f375fddbd0bd988635dd79f0453f0946e93bbd5762",
-  "/projects/78--xiaozhi-esp32": "bfc335ee57bd43de888d53e02f65795ed42a58591b7f2622a45a9932bd5c261d",
+  "/projects/78--xiaozhi-esp32": "e5e8e7af2f51c0ecfc817dae28fb79f10ba73697a195f7b18fc22fb512dd43d1",
   "/projects/78--xiaozhi-sf32": "415e8036c2f112b8361e34c8e36a769d9dd1726d0150c1657ebfac36c941d4ee",
   "/projects/7h3-ch053n--stackchan-customfw": "709832e5d4e58779123cb625349e3c7fb9ae057a98eea4577e5a2254e2f7f4b8",
   "/projects/7h30th3r0n3--evil-m5project": "98281a0cda3fd8951d29aea66ff86a1e3df6bdd30b87953fbde20201387b1fdf",
@@ -1269,6 +1269,7 @@
   "/trends/daily/2026-12-29": "9805a7cac59ea85f822dcfc7c212cba792517f28d8a5ff33b69cce07e98fd351",
   "/trends/daily/2026-12-30": "ba92ba6e46e6cc6119b4de54b351066d562a9aeb1ad8b8dedd25aa5a4884f596",
   "/trends/daily/2026-12-31": "77a13812dc1987bc609735356489d913c3d05e33922765f9247bbb4ffa19c978",
-  "/trends/daily/2027-01-01": "dd7bae15532b3939c06da33d0796ae65452ba2b0d7e649c409d56e9762202ddc",
+  "/trends/daily/2027-01-01": "4f3a05738427c98bde4403c97329aaf456841e49a35720d14a4c4a3ec798e7ae",
+  "/trends/daily/2027-01-02": "a28f3855c542af87a05bcc38ddef4b78d59d67ef9ff87827dec21a41fee71ff2",
   "/vibe-manufacturing": "14abc87d90e4ee9642f962245ca9a6245af972fed74d32c1546a62ddad19658f"
 }

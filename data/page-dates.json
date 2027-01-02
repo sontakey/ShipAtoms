@@ -115,7 +115,7 @@
   "/products/arduino-zero": ["2026-12-26", "2026-12-31"],
   "/products/arduino-mkr-zero": ["2026-12-26", "2026-12-31"],
   "/products/m5stack-core2": ["2026-12-26", "2026-12-31"],
-  "/products/m5stack-cores3": ["2026-12-26", "2026-12-31"],
+  "/products/m5stack-cores3": ["2026-12-26", "2027-01-02"],
   "/products/m5stack-cardputer": ["2026-12-26", "2026-12-31"],
   "/products/m5stack-atoms3": ["2026-12-26", "2026-12-31"],
   "/products/m5stack-atoms3r": ["2026-12-26", "2026-12-31"],
@@ -1267,7 +1267,7 @@
   "/build-logs/stackchan-firmware-2026-12-31": ["2026-12-31", "2027-01-01"],
   "/guides/vibe-hardware": ["2026-12-31", "2027-01-02"],
   "/guides/esp32-iphone-agent": ["2026-12-31", "2027-01-01"],
-  "/trends/daily/2027-01-01": ["2027-01-01", "2027-01-01"],
+  "/trends/daily/2027-01-01": ["2027-01-01", "2027-01-02"],
   "/guides/pcb-art": ["2026-12-26", "2027-01-01"],
   "/guides/pcb-art/backlit-lamps": ["2026-12-26", "2027-01-01"],
   "/guides/pcb-art/badges": ["2026-12-26", "2027-01-01"],
@@ -1281,5 +1281,6 @@
   "/guides/vibe-hardware-lessons": ["2027-01-01", "2027-01-02"],
   "/tools/pcb-art-studio": ["2027-01-01", "2027-01-02"],
   "/charts/wire-gauge-amp-chart": ["2027-01-01", "2027-01-01"],
-  "/tools/3d-print-cost-calculator": ["2027-01-02", "2027-01-02"]
+  "/tools/3d-print-cost-calculator": ["2027-01-02", "2027-01-02"],
+  "/trends/daily/2027-01-02": ["2027-01-02", "2027-01-02"]
 }
