@@ -1,0 +1,150 @@
+import type { Metadata } from "next";
+import { Breadcrumb, PageHero } from "@/components/PageKit";
+import { Specs } from "@/components/LibraryKit";
+import {
+  RECOVERY_CODE,
+  companions,
+  designFor,
+  editionLabel,
+  leadTime,
+  money,
+} from "@/lib/checkout/catalog";
+import { checkoutStore } from "@/lib/checkout/store";
+import { marketPath } from "@/lib/pcb-art-studio/originals";
+import CrossSell from "./CrossSell";
+import Purchase from "./Purchase";
+import "../checkout.css";
+import "./success.css";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Your PCB art order · ShipAtoms",
+  robots: { index: false, follow: false },
+};
+type Props = { searchParams: Promise<{ session_id?: string }> };
+
+export default async function Success({ searchParams }: Props) {
+  const sessionId = (await searchParams).session_id ?? "";
+  const valid = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sessionId);
+  const store = checkoutStore();
+  const order = valid ? await store.getOrderBySession(sessionId) : undefined;
+  const pending = valid && !order && !!(await store.getCheckout(sessionId));
+  return (
+    <div className="wrap orderPage">
+      {pending && <meta httpEquiv="refresh" content="4" />}
+      <Breadcrumb parent={[marketPath, "PCB Art Marketplace"]}>Order</Breadcrumb>
+      <PageHero
+        art="manufacturing"
+        summary={
+          order
+            ? "Order " + order.id + ". We sent a receipt to " + order.email + "."
+            : pending
+              ? "Stripe is confirming your payment. This page refreshes on its own."
+              : "We could not find this order. Check the link in your receipt email."
+        }
+      >
+        {order ? "Thanks, your boards are ordered" : pending ? "Confirming payment" : "Order not found"}
+      </PageHero>
+      {order && (
+        <>
+          <Purchase
+            order={{
+              id: order.id,
+              total: order.amountTotal,
+              shipping: order.amountShipping,
+              coupon: order.coupon,
+              items: order.items.map((i) => ({
+                sku: i.sku,
+                name: i.name,
+                quantity: i.quantity,
+                unitCents: i.unitCents,
+              })),
+            }}
+          />
+          <div className="orderGrid">
+            <section aria-labelledby="order-items">
+              <h2 id="order-items">Your boards</h2>
+              <ul className="orderItems">
+                {order.items.map((item) => (
+                  <li key={item.sku + item.personalization}>
+                    <div>
+                      <strong>{item.name}</strong> × {item.quantity}
+                      {item.editions.length > 0 && (
+                        <ul className="orderEditions">
+                          {item.editions.map((e) => (
+                            <li key={e.slug + e.number}>
+                              {designFor(e.slug)?.item.name ?? e.slug}{" "}
+                              <span>{editionLabel(e.number)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    <span className="orderPrice">{money(item.totalCents)}</span>
+                  </li>
+                ))}
+              </ul>
+              <Specs
+                rows={[
+                  ["Subtotal", money(order.amountSubtotal)],
+                  ...(order.amountDiscount
+                    ? [["Discount" + (order.coupon ? " · " + order.coupon : ""), "-" + money(order.amountDiscount)] as [string, string]]
+                    : []),
+                  ["Shipping · " + order.shippingChoice, money(order.amountShipping)],
+                  ["Total", money(order.amountTotal)],
+                ]}
+              />
+            </section>
+            <section aria-labelledby="order-ship">
+              <h2 id="order-ship">Shipping</h2>
+              {order.shipping && (
+                <address className="orderAddress">
+                  {[
+                    order.shipping.name,
+                    order.shipping.line1,
+                    order.shipping.line2,
+                    [order.shipping.city, order.shipping.state, order.shipping.postal_code]
+                      .filter(Boolean)
+                      .join(" "),
+                    order.shipping.country,
+                  ]
+                    .filter(Boolean)
+                    .map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                </address>
+              )}
+              <p>
+                The fab makes your boards in {leadTime.fabDays}. US delivery
+                takes {leadTime.usTransit} after that. We email tracking when
+                they ship.
+              </p>
+              {order.gift.enabled && (
+                <p className="orderGift">
+                  Gift order{order.gift.hidePrices ? ", no prices on the slip" : ""}.
+                  {order.gift.note && <> Note: &ldquo;{order.gift.note}&rdquo;</>}
+                </p>
+              )}
+              {order.status === "shipped" && order.shipment && (
+                <p>
+                  Shipped with {order.shipment.carrier}. Tracking{" "}
+                  <code>{order.shipment.tracking}</code>
+                </p>
+              )}
+            </section>
+          </div>
+          <CrossSell
+            code={RECOVERY_CODE}
+            picks={companions(order.items.flatMap((i) => i.boards)).map((d) => d.slug)}
+          />
+          <nav className="cartPolicies orderPolicies" aria-label="Store policies">
+            <a href="/pcb-art/shipping">Shipping</a>
+            <a href="/pcb-art/returns">Returns</a>
+            <a href="/pcb-art/terms">Terms</a>
+            <a href="/privacy#orders">Privacy</a>
+          </nav>
+        </>
+      )}
+    </div>
+  );
+}

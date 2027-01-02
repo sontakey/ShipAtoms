@@ -1,0 +1,443 @@
+/* PCB art direct checkout: cart drawer, buy panel and bundles. Colors come
+   from app/tokens.css so both themes work. */
+.cartButton .cartCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--green);
+  color: var(--accent-text);
+  font: 600 12px/1 var(--mono);
+}
+.cartDrawer {
+  margin: 0 0 0 auto;
+  width: min(420px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-left: var(--hairline);
+  background: var(--panel);
+  color: var(--text);
+}
+.cartDrawer::backdrop {
+  background: #0b1a1466;
+}
+.cartPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 100%;
+  padding: var(--space-4);
+}
+.cartHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cartHead h2 {
+  margin: 0;
+  font-size: var(--type-subhead);
+}
+.cartHead h2 span {
+  font: 500 13px var(--mono);
+  color: var(--dim);
+}
+.cartClose {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--hairline);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.cartShip p {
+  margin: 0 0 6px;
+  font-size: var(--type-small);
+}
+.cartBar {
+  height: 8px;
+  background: var(--mist);
+  border: 1px solid var(--rim);
+}
+.cartBar span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transition: width 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartBar span {
+    transition: none;
+  }
+}
+.cartEmpty {
+  color: var(--dim);
+  font-size: var(--type-small);
+}
+.cartLines,
+.cartUpsell ul,
+.buyAddons ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cartLines li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) 0;
+  border-top: var(--hairline);
+}
+.cartLines img,
+.cartAddonMark {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: #101614;
+  border-radius: 4px;
+}
+.cartAddonMark {
+  display: block;
+  background: var(--mist);
+  border: 1px dashed var(--rim);
+}
+.cartLines strong {
+  display: block;
+  font-size: var(--type-small);
+  line-height: 1.35;
+}
+.cartLines small {
+  display: block;
+  color: var(--dim);
+  font: 12px var(--mono);
+}
+.cartQty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font: 13px var(--mono);
+}
+.cartQty button {
+  min-width: 32px;
+  height: 32px;
+  border: var(--hairline);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.cartQty .cartRemove {
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  text-decoration: underline;
+}
+.cartPrice {
+  font: 500 14px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.cartUpsell h3,
+.buyAddons h3 {
+  margin: 0 0 6px;
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--green);
+}
+.cartUpsell li,
+.buyAddons li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px 0;
+  font-size: var(--type-small);
+}
+.cartUpsell button,
+.buyAddons button,
+.buyBundle button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--green);
+  font: 500 13px var(--mono);
+  cursor: pointer;
+}
+.cartOptions {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--hairline);
+}
+.cartCheck {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: var(--type-small);
+  min-height: 32px;
+}
+.cartCheck input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+.cartGift,
+.cartEmail {
+  display: grid;
+  gap: 6px;
+  font-size: var(--type-small);
+}
+.cartGift > label:not(.cartCheck) {
+  display: grid;
+  gap: 6px;
+}
+.cartGift textarea,
+.cartEmail input,
+.buyName input {
+  width: 100%;
+  padding: 10px;
+  border: var(--hairline);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.cartGift small,
+.cartEmail small {
+  color: var(--dim);
+  font: 12px var(--mono);
+}
+.cartFoot {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--space-3) 0 var(--space-2);
+  background: var(--panel);
+  border-top: var(--hairline);
+}
+.cartMeta {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+.cartMeta p {
+  margin: 0;
+  font-size: var(--type-caption);
+}
+.cartFoot p {
+  margin: 6px 0;
+  font-size: var(--type-caption);
+  color: var(--dim);
+}
+.cartTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--type-body);
+}
+.cartTotal strong {
+  font-family: var(--mono);
+}
+.cartFoot .cartCheckout {
+  width: 100%;
+  justify-content: center;
+  margin: var(--space-2) 0 0;
+}
+@media (max-width: 600px) {
+  .cartPanel {
+    gap: var(--space-3);
+  }
+  .cartLines li {
+    padding: var(--space-2) 0;
+  }
+}
+.cartError {
+  color: #b2412a !important;
+}
+.cartLead a,
+.artLead a {
+  color: var(--green);
+  font-weight: 500;
+}
+.cartPolicies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--type-caption);
+}
+.cartPolicies a {
+  color: var(--dim);
+}
+
+/* Buy panel on a design page */
+.buyPanel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+}
+.buyPanel h2 {
+  margin: 0;
+  font-size: var(--type-subhead);
+}
+.buyHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.buyPrice {
+  margin: 0;
+}
+.buyPrice strong {
+  font: 600 28px var(--mono);
+  margin-right: 6px;
+}
+.buyCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin: 0;
+}
+.buyCompare div {
+  padding: var(--space-3);
+  background: var(--mist);
+  border-left: 3px solid var(--green);
+}
+.buyCompare div + div {
+  border-left-color: var(--apricot);
+}
+.buyCompare dt {
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--dim);
+}
+.buyCompare dd {
+  margin: 4px 0 0;
+  font-size: var(--type-caption);
+}
+.buyName {
+  display: grid;
+  gap: 6px;
+  font-size: var(--type-small);
+}
+.buyName small {
+  color: #b2412a;
+}
+.buyBundle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px dashed var(--rim);
+  border-radius: 4px;
+  font-size: var(--type-small);
+}
+.buyBundle span {
+  display: block;
+  font: 13px var(--mono);
+  color: var(--green);
+}
+.buyNote {
+  margin: 0;
+  font-size: var(--type-caption);
+  color: var(--dim);
+}
+
+/* Marketplace bundles */
+.artBundles {
+  margin-block: var(--space-10);
+}
+.artBundlesHead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.artBundlesHead h2 {
+  margin: 0;
+}
+.artPrices {
+  color: var(--dim);
+  font-size: var(--type-small);
+}
+.artBundleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+.artBundle {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+}
+.artBundle h3 {
+  margin: 0;
+  font-size: var(--type-body);
+}
+.artBundle p {
+  margin: 0;
+  font-size: var(--type-small);
+}
+.artBundleArt {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  height: 150px;
+  padding: var(--space-3);
+  background: #101614;
+  border-radius: var(--radius-small);
+}
+.artBundleArt img {
+  height: 100%;
+  width: auto;
+  max-width: 32%;
+  object-fit: contain;
+}
+.artBundlePrice strong {
+  font: 600 20px var(--mono);
+}
+.artBundlePrice s {
+  color: var(--dim);
+  font-family: var(--mono);
+}
+.artSave {
+  margin-left: 4px;
+  padding: 2px 8px;
+  background: var(--apricot);
+  color: #2a1408;
+  font: 600 12px var(--mono);
+}
+@media (max-width: 600px) {
+  .buyCompare {
+    grid-template-columns: 1fr;
+  }
+  .buyPanel {
+    padding: var(--space-4);
+  }
+  .artBundleArt {
+    height: 120px;
+  }
+}

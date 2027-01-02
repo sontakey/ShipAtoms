@@ -18,6 +18,13 @@ const save = [
 ] as const;
 const file = ["Download", "file", "file_name", "link_url"] as const;
 const item = ["Project discovery", "items"] as const;
+// GA4 ecommerce for PCB art direct checkout. Values are US dollars.
+const cart = [
+  "PCB art cart change",
+  "currency",
+  "value",
+  "items",
+] as const;
 export const events = {
   studio_template_select: ["Select PCB template", "template"],
   studio_export: [
@@ -30,8 +37,43 @@ export const events = {
   studio_order_click: ["Open fab quote", "fab", "template"],
   studio_share: ["Share board", "method", "template"],
   page_view: ["One document view including missing pages"],
-  view_item: item,
+  view_item: [
+    "Project or PCB art discovery",
+    "items",
+    "currency",
+    "value",
+  ],
   select_item: item,
+  view_item_list: [
+    "PCB art list shown",
+    "item_list_id",
+    "item_list_name",
+    "items",
+  ],
+  add_to_cart: cart,
+  remove_from_cart: cart,
+  begin_checkout: [
+    "Stripe Checkout opened",
+    "currency",
+    "value",
+    "items",
+    "coupon",
+  ],
+  purchase: [
+    "Paid PCB art order",
+    "transaction_id",
+    "value",
+    "currency",
+    "shipping",
+    "coupon",
+    "items",
+  ],
+  generate_lead: [
+    "Event badge quote sent",
+    "lead_source",
+    "currency",
+    "value",
+  ],
   affiliate_click: [
     "Store visit including direct sourcing",
     "network",
@@ -119,7 +161,7 @@ type Fields<N extends EventName> = Partial<
     (typeof events)[N] extends readonly [string, ...infer P extends string[]]
       ? P[number]
       : never,
-    string | number | boolean | { item_id: string }[]
+    string | number | boolean | Record<string, string | number>[]
   >
 >;
 declare global {
@@ -247,6 +289,8 @@ export function track<N extends EventName>(name: N, fields: Fields<N> = {}) {
           "newsletter_signup",
           "newsletter_confirmed",
           "advertise_inquiry",
+          "purchase",
+          "generate_lead",
         ].includes(name)
           ? attribution
           : {}),

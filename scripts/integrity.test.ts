@@ -6,7 +6,7 @@ import { hardwareModel, showPhotoCaption } from "../lib/hardwareModels";
 import test from "node:test";
 import assert from "node:assert/strict";
 import registry from "../data/3d-models-registry.json";
-import { verify, shoppingErrors } from "./verify-integrity.mjs";
+import { verify, shoppingErrors, checkoutException } from "./verify-integrity.mjs";
 
 test("live tree passes both integrity gates", () =>
   assert.deepEqual(verify(), []));
@@ -71,6 +71,19 @@ test("rejects shopping language, navigation and nested prices", () => {
   ])
     assert.ok(shoppingErrors(input).length, input);
   assert.deepEqual(shoppingErrors("<a>Read guide</a><p>Budget $130</p>"), []);
+});
+
+test("only the flag-gated PCB art checkout may use cart language", () => {
+  assert.equal(checkoutException("app/pcb-art/checkout/CartDrawer.tsx"), true);
+  assert.equal(checkoutException("app/pcb-art/checkout/success/CrossSell.tsx"), true);
+  for (const path of [
+    "app/pcb-art/marketplace/page.tsx",
+    "app/products/page.tsx",
+    "components/Cards.tsx",
+    "app/pcb-art/checkout-evil/Store.tsx",
+    "app/pcb-art/checkout/../../products/Buy.tsx",
+  ])
+    assert.equal(checkoutException(path), false, path);
 });
 
 test("photo captions stay on static products and off all five model pages", () => {

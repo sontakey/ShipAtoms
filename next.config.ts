@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   async headers() {
     return [
-      ...["/api/context/:path*", "/tools/pcb-art-studio/s/:code", "/models/microduck/ATTRIBUTION.txt", "/models/showcase/ATTRIBUTION.txt"].map(source => ({
+      ...["/api/context/:path*", "/tools/pcb-art-studio/s/:code", "/pcb-art/checkout/:path*", "/api/checkout/:path*", "/models/microduck/ATTRIBUTION.txt", "/models/showcase/ATTRIBUTION.txt"].map(source => ({
         source, headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       })),
       {

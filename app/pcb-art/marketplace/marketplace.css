@@ -1123,3 +1123,17 @@ main .artEvents a.btn:any-link {
     letter-spacing: -0.015em;
   }
 }
+.artOrderStack {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.artOrderStack > #buy {
+  scroll-margin-top: calc(22px + var(--mobile-header-height, 0px));
+}
+.soonNote {
+  margin: 0 0 var(--space-3);
+  font: 500 12px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}

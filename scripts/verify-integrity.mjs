@@ -129,6 +129,13 @@ export function motionErrors(
   return errors;
 }
 
+// The one exception: direct checkout for ShipAtoms' own PCB art. These files
+// render only when NEXT_PUBLIC_CHECKOUT_ENABLED is "true", after a design's
+// educational content. See AGENTS.md. No other path may sell.
+export const checkoutPaths = /^app\/pcb-art\/checkout\/(?:[\w-]+\/)*[\w-]+\.tsx?$/;
+export function checkoutException(path) {
+  return checkoutPaths.test(path);
+}
 export function shoppingErrors(source) {
   const errors = [];
   const text = source
@@ -230,6 +237,20 @@ export function pcbArtErrors(registry) {
         "marketplace/gerbers/" + id + "-gerbers.zip",
       ]),
     "og/trading-card.png",
+    // Approved releases: a front render, a card image and the checked ZIP.
+    ...[
+      "fire-goat-card",
+      "fire-goat-ornament",
+      "crescent-moon-pagoda",
+      "ginkgo-leaf-veins",
+      "hill-country-ridges",
+      "koi-lotus-pendant",
+      "texas-bluebonnet-badge",
+    ].flatMap((slug) => [
+      "marketplace/" + slug + "-front.webp",
+      "marketplace/" + slug + "-card.webp",
+      "marketplace/gerbers/" + slug + "-gerbers.zip",
+    ]),
     ...[
       "texas-capitol-first-frost",
       "mount-fuji-torii-reflection",
@@ -458,7 +479,7 @@ export function verify(
   }
   for (const [path, source] of Object.entries(sources)) {
     for (const msg of browseErrors(path, source)) errors.push(path + ": " + msg);
-    if (/^(app|components)\//.test(path))
+    if (/^(app|components)\//.test(path) && !checkoutException(path))
       for (const msg of shoppingErrors(source)) errors.push(path + ": " + msg);
     if (
       /(?:["'`](?:three(?:\/|["'`])|@react-three\/)|\b(?:THREE|T)\.|\bnew\s+\w*Geometry\s*\()/.test(

@@ -2,6 +2,8 @@
 
 ShipAtoms teaches hardware hacking. Lead with guides, resources, specifications, firmware and community builds. Keep the catalog linked and filterable. Never add Store navigation, shopping-first heroes, prominent purchase links or price CTAs. Put optional sourcing information after educational content in a collapsed section.
 
+One exception: direct checkout for ShipAtoms' own PCB art. Only files in `app/pcb-art/checkout/` may show a cart, prices or "Add to cart", and they render only when `NEXT_PUBLIC_CHECKOUT_ENABLED` is `"true"`. Place them after a design's specs, never in a hero or the navigation. `scripts/verify-integrity.mjs` enforces the path and `scripts/integrity.test.ts` tests it. See docs/pcb-art-checkout.md.
+
 ## Copy style
 
 Every current and future page uses short, scannable, plain copy in a human voice. Follow docs/copy-style.md. The key rules:

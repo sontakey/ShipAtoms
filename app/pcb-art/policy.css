@@ -1,0 +1,12 @@
+.policyPage .policyUpdated {
+  font: 500 12px var(--mono);
+  color: var(--dim);
+}
+.policyPage .policyBody {
+  max-width: var(--measure);
+  margin-bottom: var(--space-10);
+}
+.policyPage .policyBody h2 {
+  font-size: var(--type-subhead);
+  margin: var(--space-8) 0 var(--space-2);
+}

@@ -30,6 +30,17 @@ export type Original = {
   photoAngle?: boolean;
   zodiac?: string;
   code?: string;
+  // Approved originals supplied as a front render and a KiCad Gerber ZIP.
+  // They have no studio plate, so there is no 3D view or remix.
+  render?: {
+    w: number;
+    h: number;
+    mask: string;
+    shape: string;
+    slots: string[];
+    front: [number, number];
+    card: [number, number];
+  };
 };
 export const originals: Original[] = [
   {
@@ -153,8 +164,102 @@ export const originals: Original[] = [
       : [],
   ),
 ];
+// Added 2027-01-02 from the approved Fire Goat and shaped-board folders.
+// Each passed KiCad DRC and scripts/pcb-art-gerber-audit.mjs.
+const render = (
+  w: number,
+  h: number,
+  mask: string,
+  shape: string,
+  slots: string[],
+  front: [number, number],
+  card: [number, number],
+): Original["render"] => ({ w, h, mask, shape, slots, front, card });
+export const releases: Original[] = [
+  {
+    slug: "fire-goat-card",
+    name: "Fire Goat Card",
+    edition: "2027",
+    summary:
+      "The Fire Goat redrawn for Lunar New Year 2027. Gold lines on red mask, with a title banner and an edition plaque.",
+    categories: ["Trading cards"],
+    starter: -1,
+    tone: "peach",
+    render: render(63, 88, "Red", "Rounded card", ["Title", "Edition", "Flavor line"], [859, 1200], [458, 640]),
+  },
+  {
+    slug: "fire-goat-ornament",
+    name: "Fire Goat Ornament",
+    edition: "2027",
+    summary:
+      "A 110 × 155 mm plaque with a hanging tab. The goat leaps past lanterns and a gold moon on red mask.",
+    categories: ["Ornaments", "Wall art"],
+    starter: -1,
+    tone: "peach",
+    render: render(110, 155.15, "Red", "Plaque with hanging tab", ["Banner"], [851, 1200], [454, 640]),
+  },
+  {
+    slug: "crescent-moon-pagoda",
+    name: "Crescent Moon",
+    edition: "Pagoda",
+    summary:
+      "A die-cut crescent with horns up. A pagoda, pine and blossoms fill the curve in gold on blue.",
+    categories: ["Ornaments"],
+    starter: -1,
+    tone: "sky",
+    render: render(88, 69.21, "Blue", "Die-cut crescent", ["Name plate"], [1164, 916], [640, 504]),
+  },
+  {
+    slug: "ginkgo-leaf-veins",
+    name: "Ginkgo Leaf",
+    edition: "Veins",
+    summary:
+      "A ginkgo leaf cut to shape, with routed slots between the veins. Gold on white mask.",
+    categories: ["Ornaments", "Wall art"],
+    starter: -1,
+    tone: "linen",
+    render: render(74.42, 86.58, "White", "Die-cut leaf with vein slots", ["Name plate"], [1026, 1194], [550, 640]),
+  },
+  {
+    slug: "hill-country-ridges",
+    name: "Hill Country",
+    edition: "Ridges",
+    summary:
+      "A Texas Hill Country skyline cut along the ridges. A windmill and a rising moon in gold on black.",
+    categories: ["Wall art"],
+    starter: -1,
+    tone: "sage",
+    render: render(96, 56.06, "Black", "Die-cut skyline", ["Name plate"], [1200, 688], [640, 367]),
+  },
+  {
+    slug: "koi-lotus-pendant",
+    name: "Koi Pendant",
+    edition: "Lotus",
+    summary:
+      "Two koi circle a lotus on green mask. A bail hole takes a clasp or a cord.",
+    categories: ["Ornaments"],
+    starter: -1,
+    tone: "sage",
+    render: render(53, 72.2, "Green", "Pendant with bail hole", ["Name plate"], [881, 1200], [470, 640]),
+  },
+  {
+    slug: "texas-bluebonnet-badge",
+    name: "Texas Bluebonnet",
+    edition: "Badge",
+    summary:
+      "The Texas outline with a star window cut through and a hang hole. Bluebonnets and a windmill in gold on black.",
+    categories: ["Badges", "Wall art"],
+    starter: -1,
+    tone: "sky",
+    render: render(87.52, 91.12, "Black", "Texas outline with star window", ["Name plate"], [1060, 1099], [617, 640]),
+  },
+];
+// Everything the marketplace lists: studio-backed originals, then releases.
+export const listed: Original[] = [...originals, ...releases];
+export const findListed = (slug: string) =>
+  listed.find((item) => item.slug === slug);
 export const categories = categoryOrder.filter(
-  (c) => c === "All" || originals.some((item) => item.categories.includes(c)),
+  (c) => c === "All" || listed.some((item) => item.categories.includes(c)),
 );
 export const features = artTemplates
   .filter((t) => t.feature != null)
@@ -209,6 +314,27 @@ export const findOriginal = (slug: string) =>
   originals.find((item) => item.slug === slug);
 export const marketplacePages = [
   {
+    href: "/pcb-art/shipping",
+    name: "PCB art shipping and lead times",
+    summary:
+      "ShipAtoms PCB art is made to order in 5 to 10 business days. Free US shipping from $75, $6.95 under that and $16.95 international.",
+    section: "static",
+  },
+  {
+    href: "/pcb-art/returns",
+    name: "PCB art returns and refunds",
+    summary:
+      "Damaged or wrong PCB art boards are replaced or refunded within 30 days. Unused boards can be returned within 30 days.",
+    section: "static",
+  },
+  {
+    href: "/pcb-art/terms",
+    name: "PCB art terms of sale",
+    summary:
+      "What you buy from ShipAtoms: bare ENIG gold PCB art on 1.6 mm FR-4, in numbered editions of 250, paid securely through Stripe.",
+    section: "static",
+  },
+  {
     href: badgePath,
     name: "PCB badges for your event",
     summary:
@@ -222,14 +348,16 @@ export const marketplacePages = [
       "Explore ShipAtoms Originals in gold, ink and fiberglass. Personalize a zodiac card or landmark and get the files for your fab.",
     section: "static",
   },
-  ...originals.map((item) => ({
+  ...listed.map((item) => ({
     href: originalPath(item),
     name: originalTitle(item) + " PCB art",
     summary:
       item.summary +
-      (item.archive
-        ? " Remix the board or download the KiCad Gerbers."
-        : " Remix the board and export its Gerbers."),
+      (item.render
+        ? " Download the KiCad Gerbers for your fab."
+        : item.archive
+          ? " Remix the board or download the KiCad Gerbers."
+          : " Remix the board and export its Gerbers."),
     section: "static",
   })),
 ];

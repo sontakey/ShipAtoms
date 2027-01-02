@@ -13,13 +13,10 @@ const LiveBoard = dynamic(() => import("../LiveBoard"), {
 
 export default function Viewer({ work }: { work: Print }) {
   const { item } = work;
-  const items = [
-    "Face",
-    "Back",
-    "3D",
-    ...(item.sweep ? ["Light sweep"] : []),
-    "Angle",
-  ];
+  // Render-only releases have a single verified front render.
+  const items = item.render
+    ? ["Face"]
+    : ["Face", "Back", "3D", ...(item.sweep ? ["Light sweep"] : []), "Angle"];
   const [index, select] = useState(0);
   const view = items[index];
   const video = useRef<HTMLVideoElement>(null);
@@ -50,7 +47,7 @@ export default function Viewer({ work }: { work: Print }) {
       >
         {view === "3D" ? (
           <LiveBoard work={work} />
-        ) : view === "Back" || (view === "Face" && !item.archive) ? (
+        ) : view === "Back" || (view === "Face" && !item.archive && !item.render) ? (
           <img
             className="artPrint"
             data-landmark={view === "Back" && !!item.zodiac}
@@ -94,6 +91,7 @@ export default function Viewer({ work }: { work: Print }) {
         <span aria-live="polite">
           Fig. {String(index + 1).padStart(2, "0")} {view}
         </span>
+        {items.length > 1 && (
         <ChoiceStrip
           label="Board view"
           items={items}
@@ -103,6 +101,7 @@ export default function Viewer({ work }: { work: Print }) {
             select(i);
           }}
         />
+        )}
       </figcaption>
     </figure>
   );

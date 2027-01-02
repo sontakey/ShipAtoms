@@ -35,6 +35,7 @@ import {
   setEstimate,
   badgePath,
   marketplacePages,
+  listed,
   findOriginal,
   marketPath,
   originals,
@@ -1167,14 +1168,20 @@ test("a receipt verifies the downloaded ZIP, detects substitutions and remains l
 });
 
 test("estimates use published batches, rounding OSH Park up to multiples of three", () => {
+  // ENIG boards start at the ENIG floor; OSH Park's rate already includes it.
   const b = board(presets[0]);
   assert.deepEqual(
     fabs.map((fab) => priceGuide(b, fab, 5).amount),
-    [5, 1, 2, 72.46],
+    [17.55, 17.55, 17.55, 72.46],
   );
   assert.deepEqual(
     fabs.map((fab) => priceGuide(b, fab, 10).amount),
-    [5, 2, 4, 144.93],
+    [undefined, undefined, undefined, 144.93],
+  );
+  const hasl = board(presets[3]);
+  assert.deepEqual(
+    fabs.map((fab) => priceGuide(hasl, fab, 10).amount),
+    [11.25, 4.5, 9, 697.5],
   );
   assert.deepEqual(
     fabs.map((fab) => priceGuide(b, fab, 10).copies),
@@ -1373,7 +1380,7 @@ test("the marketplace contains only original designs and each has a remix", asyn
   assert.ok(
     categories.every(
       (c) =>
-        c === "All" || originals.some((item) => item.categories.includes(c)),
+        c === "All" || listed.some((item) => item.categories.includes(c)),
     ),
   );
   assert.equal(

@@ -1,0 +1,531 @@
+{
+  "checked": "2027-01-02",
+  "method": "F_Cu rasterized at 0.0254 mm/px; opening and closing with a 0.127 mm disk; pieces >= 0.01 mm2 fail; KiCad DRC report required",
+  "boards": {
+    "crescent-moon-pagoda": {
+      "sha256": "73ade1b5b7f612057a5bb464118ea0d682daf01288dd7fc0fc86f65cae8a0dd8",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 39529,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0097
+      },
+      "narrow_gaps": {
+        "pieces": 39536,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0019
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T03:18:53-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "fire-goat-card": {
+      "sha256": "6ac46f8f0e77becab1dfcc17bd6529c432f6a0fef3b37f51a5084272b39cca37",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 4413,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0018
+      },
+      "narrow_gaps": {
+        "pieces": 3858,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0066
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:22:02-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "fire-goat-ornament": {
+      "sha256": "e219a689a0068fe19ff9a3b6061385332dba53c2c01f5f8304d26955b76ca4bc",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 6920,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0019
+      },
+      "narrow_gaps": {
+        "pieces": 8590,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0058
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:36:01-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "ginkgo-leaf-veins": {
+      "sha256": "bd0ece45b75a095dc5b3d63ed60178890c8c7f402458b3a7bd9c4b0766dcbdf5",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 66409,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0094
+      },
+      "narrow_gaps": {
+        "pieces": 67075,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0019
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T03:25:46-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "hill-country-ridges": {
+      "sha256": "49509201e3f8f530dd026e80c9772c6e9c756d89cc79bff531499a1ac6c545aa",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 47397,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0087
+      },
+      "narrow_gaps": {
+        "pieces": 47623,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0019
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T03:30:36-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "koi-lotus-pendant": {
+      "sha256": "44758de4f819b1653c950d8d46e863990f71978394c3a625bfc6bb8873a3d9e3",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 43148,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.009
+      },
+      "narrow_gaps": {
+        "pieces": 43649,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0026
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T03:49:27-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "lake-travis-night-skyline": {
+      "sha256": "6f9af63f76150ffe928661726f2cf8bb4370d85b063d3e7c8c871414f092ce96",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 3509,
+        "significant_pieces": 47,
+        "significant_area_mm2": 2.0137,
+        "largest_mm2": 0.286
+      },
+      "narrow_gaps": {
+        "pieces": 741,
+        "significant_pieces": 82,
+        "significant_area_mm2": 9.3764,
+        "largest_mm2": 1.2474
+      },
+      "drc": null,
+      "sellable": false,
+      "reasons": [
+        "No KiCad DRC report",
+        "47 copper slivers under 0.127 mm",
+        "82 gaps under 0.127 mm"
+      ]
+    },
+    "mount-fuji-torii-reflection": {
+      "sha256": "23ebd2e8bfd813dd362d09079058c56c92603608ca632d7da4cca52f85ae16cc",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 1556,
+        "significant_pieces": 14,
+        "significant_area_mm2": 0.5035,
+        "largest_mm2": 0.0829
+      },
+      "narrow_gaps": {
+        "pieces": 1086,
+        "significant_pieces": 22,
+        "significant_area_mm2": 0.4552,
+        "largest_mm2": 0.1198
+      },
+      "drc": null,
+      "sellable": false,
+      "reasons": [
+        "No KiCad DRC report",
+        "14 copper slivers under 0.127 mm",
+        "22 gaps under 0.127 mm"
+      ]
+    },
+    "sa-z01-rat": {
+      "sha256": "6e1c7df98eaa4cc149f8059c459603b9633688f8dc5863aa69e425eaf0599bbc",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 1641,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0047
+      },
+      "narrow_gaps": {
+        "pieces": 1285,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0013
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:17:38-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z02-ox": {
+      "sha256": "ff692b7dcb13dc821a958efd7b0b73cc7d8b1cb24652b09d367dcaeaf92dbd6a",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 3067,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0047
+      },
+      "narrow_gaps": {
+        "pieces": 1985,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0016
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:17:43-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z03-tiger": {
+      "sha256": "af39ec05dfbb017f9a55adc73f099e994a1b137d4850eecc5b57e4bfe03aa0ad",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 1868,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0044
+      },
+      "narrow_gaps": {
+        "pieces": 2038,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0023
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:17:48-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z04-rabbit": {
+      "sha256": "1743fcadb9cf2bc3cd4598cab082c95e8712088e594fb2a539bd70e2304c06ea",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 2031,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0044
+      },
+      "narrow_gaps": {
+        "pieces": 1350,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0019
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:17:51-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z05-dragon": {
+      "sha256": "edc561da3050ae16b5f589cc9f03596046c755340c1b37567c512c21698d7a34",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 1981,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0047
+      },
+      "narrow_gaps": {
+        "pieces": 1877,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0018
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:17:57-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z06-snake": {
+      "sha256": "e3494e271f90f4eec0decc9489cf928e2170b91fcd490a4f3ac43b9fcef72f8b",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 2277,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0045
+      },
+      "narrow_gaps": {
+        "pieces": 1865,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0026
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:18:01-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z07-horse": {
+      "sha256": "0defd3d683193cbf7eb9d1d609c5fdf9bb2305faf61f7f1d77da8eb38f76488a",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 1789,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0048
+      },
+      "narrow_gaps": {
+        "pieces": 1711,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0015
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:18:06-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z08-goat": {
+      "sha256": "943dd649266991d855ab40060d68ba85ed38a762f37bdf810aad28ac2414fde6",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 3033,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0048
+      },
+      "narrow_gaps": {
+        "pieces": 2735,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0021
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:18:11-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z09-monkey": {
+      "sha256": "8ab63696d32d98f9c9b1a92608adf4119a1de828f8a57ebc86648e90e2f42bf1",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 2049,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0047
+      },
+      "narrow_gaps": {
+        "pieces": 1481,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0018
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:18:16-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z10-rooster": {
+      "sha256": "74080e314473088a633eb00e770349a85a4b3001910447fb70e9640668af23fb",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 2178,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0042
+      },
+      "narrow_gaps": {
+        "pieces": 1867,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0015
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:18:21-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z11-dog": {
+      "sha256": "c6d409bb537b10fbacfe04a8994c85269e73a85fc075bd1377bc4853bbb6bae1",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 1346,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0048
+      },
+      "narrow_gaps": {
+        "pieces": 978,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0018
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:18:26-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "sa-z12-pig": {
+      "sha256": "227170684e34b37ca79d63efd32f06f5666dd3469bd012368a26983c5766f349",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 1754,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0037
+      },
+      "narrow_gaps": {
+        "pieces": 1105,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0029
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T00:18:31-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "texas-bluebonnet-badge": {
+      "sha256": "38a8d2682f4d6834aef9e0bfcf9ebd04266837ebc25223f84ea57315e67f7e0c",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 56738,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0087
+      },
+      "narrow_gaps": {
+        "pieces": 58525,
+        "significant_pieces": 0,
+        "significant_area_mm2": 0,
+        "largest_mm2": 0.0019
+      },
+      "drc": {
+        "violations": 0,
+        "unconnected": 0,
+        "kicad": "9.0.2",
+        "date": "2027-01-02T03:38:48-0600"
+      },
+      "sellable": true,
+      "reasons": []
+    },
+    "texas-capitol-first-frost": {
+      "sha256": "98e90b192b9500a63077e035949b6368d733467f9d54c9bf6d2f4b4b224fb3f4",
+      "layers": 10,
+      "thin_copper": {
+        "pieces": 6727,
+        "significant_pieces": 125,
+        "significant_area_mm2": 7.6143,
+        "largest_mm2": 0.4127
+      },
+      "narrow_gaps": {
+        "pieces": 5722,
+        "significant_pieces": 1289,
+        "significant_area_mm2": 156.529,
+        "largest_mm2": 9.148
+      },
+      "drc": null,
+      "sellable": false,
+      "reasons": [
+        "No KiCad DRC report",
+        "125 copper slivers under 0.127 mm",
+        "1289 gaps under 0.127 mm"
+      ]
+    }
+  }
+}

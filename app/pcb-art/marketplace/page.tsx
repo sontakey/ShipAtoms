@@ -8,7 +8,7 @@ import {
   badgePath,
   originalImage,
   features,
-  originals,
+  listed,
   originator,
   originalPath,
   originalTitle,
@@ -16,6 +16,8 @@ import {
 import { printFor, printSchema } from "@/lib/pcb-art-studio/prints";
 import { studioPath } from "@/lib/pcb-art-studio/share";
 import Gallery from "./Gallery";
+import { checkoutEnabled } from "@/lib/checkout/flags";
+import Bundles from "@/app/pcb-art/checkout/Bundles";
 import "./marketplace.css";
 
 export const metadata = pageInfo(marketPath);
@@ -67,7 +69,7 @@ function SeasonalDrop() {
 export default function MarketplacePage() {
   const collection = {
     "@type": "ItemList",
-    itemListElement: originals.map((item) => ({
+    itemListElement: listed.map((item) => ({
       name: originalTitle(item),
       url: base + originalPath(item),
     })),
@@ -78,7 +80,7 @@ export default function MarketplacePage() {
         path={marketPath}
         objects={[
           collection,
-          ...originals.map((item) => printSchema(item, base)),
+          ...listed.map((item) => printSchema(item, base)),
         ]}
       />
       <Breadcrumb parent={[studioPath, "PCB Art Studio"]}>
@@ -94,7 +96,15 @@ export default function MarketplacePage() {
         }
       />
       <SeasonalDrop />
-      <Gallery works={originals.map(printFor)} />
+      <Gallery works={listed.map(printFor)} />
+      {checkoutEnabled ? (
+        <Bundles />
+      ) : (
+        <p className="soonNote">
+          Direct checkout opening soon. For now, download the Gerbers and order
+          from a fab.
+        </p>
+      )}
       <section className="artEvents">
         <img
           src="/pcb-art/cards/conference-badge-medium.webp"
@@ -106,6 +116,7 @@ export default function MarketplacePage() {
         <div>
           <div className="artByline">Custom boards</div>
           <h2>Badges for your event</h2>
+          <p>Need 25+ boards for an event or team? We quote custom runs.</p>
           <ActionLink href={badgePath}>
             Request a quote <PcbIcon name="arrow" size={17} />
           </ActionLink>

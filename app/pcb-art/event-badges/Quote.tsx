@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ActionButton } from "@/components/ShellKit";
 import { PcbIcon } from "@/components/PcbIcon";
+import { track } from "@/lib/analytics";
 import styles from "./badges.module.css";
 
 export default function Quote() {
@@ -27,6 +28,11 @@ export default function Quote() {
       const result = await response.json();
       say(result.message);
       fail(!response.ok);
+      if (response.ok)
+        track("generate_lead", {
+          lead_source: "pcb_art_event_badges",
+          currency: "USD",
+        });
       if (response.ok && !result.mock) form.reset();
     } catch {
       fail(true);

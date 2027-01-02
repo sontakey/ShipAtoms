@@ -209,6 +209,9 @@ export default function Footer() {
       <div className={styles.meta}>
         <span>© ShipAtoms</span>
         <a href="/privacy">Privacy</a>
+        <a href="/pcb-art/terms">Terms of sale</a>
+        <a href="/pcb-art/shipping">Shipping</a>
+        <a href="/pcb-art/returns">Returns</a>
         <Consent />
         <a href="/sitemap-html">Site map</a>
         <a href="/sitemap.xml">Sitemap XML</a>

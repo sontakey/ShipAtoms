@@ -142,8 +142,20 @@ export function processFor(fab: Fab, mask: string, d?: Selection): Process {
   return rules;
 }
 
-// Orders always finish at a fabricator. No payment UI, SDK or keys are loaded.
+// The studio never loads payment UI, an SDK or keys. DIY orders always finish
+// at a fabricator. Direct checkout for finished boards lives in lib/checkout.
 export const stripeCheckoutEnabled = false;
+
+// ENIG gold is the largest cost on an art board and the base rates above
+// leave it out. Reference: JLCPCB via the tscircuit estimator, checked
+// 2027-01-02, five boards, shipping and taxes excluded. OSH Park already
+// includes ENIG in its square-inch rate.
+export const enigFive = { standard: 17.55, large: 33 } as const;
+export function enigEstimate(w: number, h: number) {
+  return Math.max(w, h) <= 100 && Math.min(w, h) <= 100
+    ? enigFive.standard
+    : enigFive.large;
+}
 export type Batch = 5 | 10;
 export function copiesFor(fab: Fab, batch?: Batch) {
   return batch === undefined
@@ -236,6 +248,20 @@ export function priceGuide(
           : service === "unavailable"
             ? ""
             : upload,
+    };
+  }
+  if (d.finish === "ENIG Gold" && !osh) {
+    const floor = enigEstimate(w, h);
+    const amount = batch === 5 ? Math.max(total, floor) : undefined;
+    return {
+      service,
+      amount,
+      display: amount == null ? "Quote" : "$" + amount.toFixed(2) + "+",
+      time: "ENIG est. · " + time,
+      upload,
+      copies,
+      oversized,
+      lead: process.lead,
     };
   }
   return {

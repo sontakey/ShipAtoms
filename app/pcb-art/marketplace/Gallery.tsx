@@ -68,6 +68,7 @@ function ArtCard({
         if (
           e.pointerType === "mouse" &&
           !error &&
+          !item.render &&
           !matchMedia("(prefers-reduced-motion: reduce)").matches &&
           !(navigator as Navigator & { connection?: { saveData?: boolean } })
             .connection?.saveData
@@ -126,7 +127,7 @@ function ArtCard({
           )}
         </p>
       </a>
-      {!error && (
+      {!error && !item.render && (
         <button
           type="button"
           className="artPlay"

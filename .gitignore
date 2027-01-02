@@ -16,3 +16,6 @@ verification/
 __pycache__/
 *.pyc
 /artifacts/pcb-art-studio/
+
+# Local checkout store (orders, test data)
+.data/

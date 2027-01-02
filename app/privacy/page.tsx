@@ -18,7 +18,7 @@ export default function Privacy() {
       >
         Privacy policy
       </PageHero>
-      <p className={styles.updated}>Last updated January 1, 2027</p>
+      <p className={styles.updated}>Last updated January 2, 2027</p>
       <SectionNav label="Privacy policy">
         <a href="#analytics">Analytics</a>
         <a href="#hosting">Hosting</a>
@@ -26,6 +26,7 @@ export default function Privacy() {
         <a href="#submissions">Build submissions</a>
         <a href="#mcp">MCP server</a>
         <a href="#affiliates">Affiliate links</a>
+        <a href="#orders">PCB art orders</a>
         <a href="#storage">Browser storage</a>
         <a href="#contact">Contact</a>
       </SectionNav>
@@ -147,6 +148,10 @@ export default function Privacy() {
         payment details.
       </p>
 
+      <SectionHeading id="orders">PCB art orders</SectionHeading>
+      <p>When you buy PCB art, Stripe collects your card, email and shipping address. We never see your card number. We keep your email, address, items, edition numbers and any gift note to make and ship the order.</p>
+      <p>If you tick &ldquo;Email me a link if I leave my cart&rdquo;, we store that email with your cart and send one reminder if checkout expires. Each reminder has an unsubscribe link. Without the tick we send nothing.</p>
+      <p>We keep order records for seven years for tax reasons. Email hello@shipatoms.com to see or correct yours.</p>
       <SectionHeading id="storage">What stays in your browser</SectionHeading>
       <ul>
         <li>
@@ -155,6 +160,11 @@ export default function Privacy() {
           text and QR content. Choosing a short link saves these settings on the
           server. A link for an upload also saves a grayscale copy of your
           artwork. Anyone with the link can view and remix the design.
+        </li>
+        <li>
+          <code>sa_cart_v1</code> in local storage keeps your PCB art cart and
+          gift settings. <code>sa_purchase_sent</code> in session storage stops
+          one order from being counted twice in analytics.
         </li>
         <li>
           <code>shipatoms-theme-v2</code> in local storage remembers whether

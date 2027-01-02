@@ -51,6 +51,15 @@ for (const [key, path] of Object.entries(appRoutes)) {
     ), "Shared PCB designs require noindex");
     continue;
   }
+  // Order pages hold one customer's order. They stay dynamic and noindex.
+  if (path === "/pcb-art/checkout/success") {
+    assert.ok((routes.headers ?? []).some(rule =>
+      rule.source === "/pcb-art/checkout/:path*" &&
+      rule.headers.some(h => /^x-robots-tag$/i.test(h.key) && h.value === "noindex")
+    ), "Order pages require noindex");
+    assert.ok(!indexed.has(path), "Order pages stay out of the sitemap");
+    continue;
+  }
   assert.ok(templates.has(path), path + " needs prerenders or an explicit exclusion");
 }
 for (const [path, route] of Object.entries(manifest.routes)) {

@@ -9,10 +9,11 @@ export default function PrintImage({
   hero?: boolean;
   eager?: boolean;
 }) {
+  const original = !!(work.item.archive || work.item.render);
   return (
     <img
       className="artPrint"
-      data-landmark={!!work.item.archive}
+      data-landmark={original}
       src={hero ? work.front : work.small}
       srcSet={work.srcSet}
       sizes={
@@ -20,8 +21,8 @@ export default function PrintImage({
           ? "(max-width: 800px) 90vw, 54vw"
           : "(max-width: 600px) 85vw, (max-width: 960px) 42vw, 30vw"
       }
-      width={work.item.archive ? work.w : 1344}
-      height={work.item.archive ? work.h : 1050}
+      width={original ? work.w : 1344}
+      height={original ? work.h : 1050}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={hero && eager ? "high" : "auto"}
       decoding="async"

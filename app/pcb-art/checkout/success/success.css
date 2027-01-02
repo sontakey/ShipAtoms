@@ -1,0 +1,96 @@
+.orderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  margin-block: var(--space-8);
+}
+.orderGrid h2,
+.orderCross h2 {
+  font-size: var(--type-subhead);
+  margin: 0 0 var(--space-3);
+}
+.orderItems {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+.orderItems > li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: var(--hairline);
+}
+.orderEditions {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: var(--type-caption);
+  color: var(--dim);
+}
+.orderEditions span,
+.orderPrice {
+  font-family: var(--mono);
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.orderAddress {
+  display: grid;
+  font-style: normal;
+  padding: var(--space-3);
+  background: var(--mist);
+  border-left: 3px solid var(--green);
+  margin-bottom: var(--space-3);
+}
+.orderGift {
+  padding: var(--space-3);
+  border: 1px dashed var(--apricot);
+}
+.orderCross {
+  margin-block: var(--space-8);
+}
+.orderCross ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+.orderCross li {
+  display: grid;
+  gap: var(--space-2);
+}
+.orderCross a {
+  display: grid;
+  gap: 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+.orderCross img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #101614;
+  border-radius: var(--radius-small);
+}
+.orderCross a span {
+  font-family: var(--mono);
+  color: var(--green);
+}
+.orderCode {
+  padding: 2px 8px;
+  border: 1px dashed var(--green);
+  background: var(--mist);
+  color: var(--green);
+  font-weight: 600;
+}
+.orderPolicies {
+  margin-bottom: var(--space-10);
+}
+@media (max-width: 800px) {
+  .orderGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
