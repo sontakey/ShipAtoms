@@ -23,6 +23,13 @@ export const GIFT_NOTE_MAX = 200;
 export const MAX_QUANTITY = 10;
 export const MAX_LINES = 30;
 export const RECOVERY_CODE = "LAUNCH15";
+// Stands, sleeves and clasps have no supplier yet. Keep them off until they do.
+export const addonsEnabled = process.env.NEXT_PUBLIC_CHECKOUT_ADDONS === "true";
+// No pipeline yet builds and checks Gerbers with a customer's text, so
+// direct checkout sells the design as drawn. DIY remixes are unaffected.
+export const personalizationEnabled = false;
+export const customerLabel = "Gold-finished collector board";
+export const editionNote = "Numbered edition certificate included";
 export const shippingCountries = [
   "US",
   "CA",
@@ -100,6 +107,8 @@ export type Design = {
   sellable: boolean;
   blocked: string[];
   image: string;
+  // JPEG for Stripe Checkout and email, which may not render WebP.
+  photo: string;
   href: string;
   zip: string;
 };
@@ -134,6 +143,7 @@ export function designFor(slug: string): Design | undefined {
     sellable: blocked.length === 0,
     blocked,
     image: originalImage(item, "card"),
+    photo: "/pcb-art/checkout/" + slug + ".jpg",
     href: originalPath(item),
     zip: originalZip(item),
   };
@@ -157,7 +167,7 @@ export const bundles: Bundle[] = [
     id: "zodiac-set",
     name: "Complete 12-Card Zodiac Collector Set",
     summary:
-      "All 12 zodiac cards. Each card carries its own edition number.",
+      "All 12 zodiac cards, each with its own numbered certificate.",
     cents: 24900,
     components: zodiacSlugs,
   },
@@ -194,7 +204,7 @@ export const bundleSellable = (bundle: Bundle) =>
   bundle.components.every((slug) => designFor(slug)?.sellable);
 
 export type Addon = { sku: string; id: string; name: string; cents: number };
-export const addons: Addon[] = [
+const allAddons: Addon[] = [
   {
     sku: "addon:stand",
     id: "stand",
@@ -215,6 +225,8 @@ export const addons: Addon[] = [
   },
 ];
 
+export const addons: Addon[] = addonsEnabled ? allAddons : [];
+
 export type Product =
   | { type: "design"; sku: string; name: string; cents: number; design: Design }
   | { type: "bundle"; sku: string; name: string; cents: number; bundle: Bundle }
@@ -228,14 +240,14 @@ export function productFor(sku: string): Product | undefined {
   const bundle = bundles.find((b) => b.sku === sku);
   if (bundle)
     return { type: "bundle", sku, name: bundle.name, cents: bundle.cents, bundle };
-  const addon = addons.find((a) => a.sku === sku);
+  const addon = allAddons.find((a) => a.sku === sku);
   if (addon)
     return { type: "addon", sku, name: addon.name, cents: addon.cents, addon };
 }
 export function sellable(product: Product) {
   if (product.type === "design") return product.design.sellable;
   if (product.type === "bundle") return bundleSellable(product.bundle);
-  return true;
+  return addonsEnabled;
 }
 
 export type CartLine = { sku: string; quantity: number; name?: string };
@@ -280,6 +292,8 @@ export function priceCart(input: unknown): PricedCart {
       throw new CartError("Choose 1 to " + MAX_QUANTITY + " of each item.");
     let personalization = "";
     if (name != null && name !== "") {
+      if (!personalizationEnabled)
+        throw new CartError("Custom names are not available for direct orders yet.");
       if (product.type !== "design")
         throw new CartError("Only single boards can be personalized.");
       const clean = cleanName(product.design.slug, name);

@@ -14,7 +14,7 @@ export async function POST(req: Request) {
     return reply(404, "Direct checkout is not open yet.");
   const problem = stripeKeyProblem();
   if (problem) return reply(503, problem);
-  const store = checkoutStore();
+  const store = await checkoutStore();
   // Serverless instances do not share /tmp, so production needs Supabase.
   if (process.env.VERCEL_ENV === "production" && store.kind === "file")
     return reply(503, "Order storage is not configured.");

@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     return Response.json({ message: "Bad signature" }, { status: 400 });
   }
   try {
-    const result = await handleEvent(event, checkoutStore(), requestOrigin(req), stripe);
+    const result = await handleEvent(event, await checkoutStore(), requestOrigin(req), stripe);
     return Response.json({ received: true, ...result });
   } catch (error) {
     console.error("webhook failed", event.type, event.id, error);

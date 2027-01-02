@@ -5,13 +5,13 @@ import type { CheckoutRecord, Order } from "./store";
 export function sampleOrder(): Order {
   const cart = priceCart([
     { sku: "bundle:fire-goat-duo", quantity: 1 },
-    { sku: "design:koi-lotus-pendant", quantity: 1, name: "MEI" },
-    { sku: "addon:stand", quantity: 1 },
+    { sku: "design:koi-lotus-pendant", quantity: 1 },
   ]);
   const number = { "fire-goat-ornament": 1, "fire-goat-card": 1, "koi-lotus-pendant": 7 } as Record<string, number>;
   return {
     id: "SA-270102-PREV01",
     sessionId: "cs_test_preview",
+    livemode: false,
     createdAt: "2027-01-02T12:00:00.000Z",
     status: "paid",
     email: "hello@shipatoms.com",
@@ -50,11 +50,12 @@ export function sampleCheckout(): CheckoutRecord {
   ]);
   return {
     sessionId: "cs_test_preview_cart",
+    orderId: "SA-270102-PREV02",
     createdAt: "2027-01-02T12:00:00.000Z",
     lines: cart.lines,
     subtotalCents: cart.subtotalCents,
     gift: { enabled: false, note: "", hidePrices: false },
-    recovery: { optIn: true, email: "hello@shipatoms.com", token: "preview-token-0000000" },
+    recovery: { optIn: true, email: "hello@shipatoms.com", token: "cs_test_preview_cart.preview" },
     status: "expired",
   };
 }

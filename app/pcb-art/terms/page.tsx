@@ -14,14 +14,14 @@ export default function Terms() {
     >
       <h2 id="what">What you buy</h2>
       <p>
-        Each board is bare PCB art: 1.6 mm FR-4, two copper layers and ENIG
-        gold. It has no electronics. Stands, sleeves and clasps are sold as
-        separate add-ons.
+        Each board is a gold-finished collector board made on a circuit board
+        line. It has no electronics and does not power on.
       </p>
-      <h2 id="editions">Edition numbers</h2>
+      <h2 id="editions">Edition certificates</h2>
       <p>
-        Each design is a numbered edition of 250. We assign the next number when
-        your payment clears, in order of payment.
+        Each design is an edition of 250. Your order includes a numbered
+        certificate card for each board. The number is on the card, not on the
+        board, and we assign it in order of payment.
       </p>
       <h2 id="prices">Prices and payment</h2>
       <p>

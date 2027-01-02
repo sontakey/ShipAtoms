@@ -25,7 +25,7 @@ export async function POST(
   }
   if (!parsed?.success)
     return Response.json({ message: "Send carrier and tracking." }, { status: 400 });
-  const store = checkoutStore();
+  const store = await checkoutStore();
   const order = await store.getOrder(orderId);
   if (!order) return Response.json({ message: "No such order" }, { status: 404 });
   if (order.status !== "paid" && order.status !== "shipped")

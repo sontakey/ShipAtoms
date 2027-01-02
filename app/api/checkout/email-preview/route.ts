@@ -26,7 +26,7 @@ export async function GET(req: Request) {
         : template === "abandoned"
           ? abandonedEmail(sampleCheckout(), origin)
           : template === "confirmation"
-            ? confirmationEmail(sampleOrder(), origin)
+            ? confirmationEmail(sampleOrder(), origin, origin)
             : undefined;
   if (!email) return new Response("Unknown template", { status: 400 });
   const text = url.searchParams.get("format") === "text";

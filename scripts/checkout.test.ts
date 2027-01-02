@@ -27,7 +27,11 @@ import {
 import { serverCheckoutEnabled, stripeKeyProblem, testMode } from "../lib/checkout/flags";
 import { safeRecipients, confirmationEmail, adminEmail, abandonedEmail, shippedEmail } from "../lib/checkout/emails";
 import { firstPurchase } from "../lib/checkout/ga";
-import { createCheckoutSession, handleEvent } from "../lib/checkout/server";
+import { branding, createCheckoutSession, handleEvent } from "../lib/checkout/server";
+import { assignEditions, recordFromSession } from "../lib/checkout/stripe-store";
+import { decodeLines, encodeLines, getChunks, putChunks, recoveryToken, sessionFromToken } from "../lib/checkout/metadata";
+import { ecommerceAllowed, trackPurchase } from "../lib/checkout/ga";
+import { idempotencyKey } from "../lib/checkout/emails";
 import { FileStore, resetStoreForTests } from "../lib/checkout/store";
 import { sampleCheckout, sampleOrder } from "../lib/checkout/samples";
 import { priceGuide } from "../lib/pcb-art-studio/fabricators";
@@ -35,6 +39,7 @@ import { board, starterPresets } from "../lib/pcb-art-studio/design";
 import { listed, originalZip, releases } from "../lib/pcb-art-studio/originals";
 
 const WEBHOOK_SECRET = "whsec_test_checkout_suite";
+process.env.CHECKOUT_SIGNING_SECRET ||= "test-signing-secret-for-recovery-links";
 const stripe = new Stripe("sk_test_offline_checkout_suite", { apiVersion: "2026-12-16.endive" });
 const tempStore = () => new FileStore(join(mkdtempSync(join(tmpdir(), "sa-checkout-")), "store.json"));
 
@@ -123,7 +128,10 @@ test("bundles save what the price list promises", () => {
   assert.deepEqual([bundleValue(by["fire-goat-duo"]), bundleSavings(by["fire-goat-duo"])], [7800, 1000]);
   assert.deepEqual([bundleValue(by["shaped-trio"]), bundleSavings(by["shaped-trio"])], [10200, 1300]);
   assert.ok(bundles.every(bundleSellable));
-  assert.deepEqual(addons.map((a) => a.cents), [600, 500, 400]);
+  // Add-ons have no supplier yet: hidden and refused until the flag is on.
+  assert.deepEqual(addons, []);
+  for (const sku of ["addon:stand", "addon:sleeve", "addon:clasp"])
+    assert.throws(() => priceCart([{ sku: "design:sa-z01-rat", quantity: 1 }, { sku, quantity: 1 }]), /not available/);
 });
 
 test("free US shipping starts at $75", () => {
@@ -166,33 +174,30 @@ test("the server prices carts from the catalog and ignores client prices", () =>
   const cart = priceCart([
     { sku: "design:sa-z08-goat", quantity: 2, price: 1, cents: 1, unitCents: 1 },
     { sku: "bundle:fire-goat-duo", quantity: 1 },
-    { sku: "addon:sleeve", quantity: 1 },
   ]);
-  assert.equal(cart.subtotalCents, 2 * 2900 + 6800 + 500);
+  assert.equal(cart.subtotalCents, 2 * 2900 + 6800);
   assert.deepEqual(cart.lines[1].boards, ["fire-goat-ornament", "fire-goat-card"]);
   assert.deepEqual(cart.lines[0].boards, ["sa-z08-goat", "sa-z08-goat"]);
   assert.throws(() => priceCart([]), /empty/);
-  assert.throws(() => priceCart([{ sku: "addon:stand", quantity: 1 }]), /Add a board/);
+  assert.throws(() => priceCart([{ sku: "addon:stand", quantity: 1 }]), /not available/);
   assert.throws(() => priceCart([{ sku: "design:sa-z08-goat", quantity: 11 }]), /1 to 10/);
   assert.throws(() => priceCart([{ sku: "design:sa-z08-goat", quantity: 1.5 }]), /1 to 10/);
   assert.throws(() => priceCart([{ sku: "design:nope", quantity: 1 }]), /Unknown/);
 });
 
-test("personalized variants are validated against the slot limit", () => {
-  const ok = priceCart([{ sku: "design:koi-lotus-pendant", quantity: 1, name: "mei li" }]);
-  assert.equal(ok.lines[0].personalization, "MEI LI");
-  assert.throws(() => priceCart([{ sku: "design:koi-lotus-pendant", quantity: 1, name: "TOO LONG" }]), /up to 6/);
-  assert.throws(() => priceCart([{ sku: "design:sa-z08-goat", quantity: 1, name: "<script>" }]), CartError);
-  assert.throws(() => priceCart([{ sku: "bundle:shaped-trio", quantity: 1, name: "ANN" }]), /Only single/);
+test("direct checkout refuses custom names until a checked Gerber pipeline exists", () => {
+  for (const name of ["MEI", "mei li", "<script>"])
+    assert.throws(() => priceCart([{ sku: "design:koi-lotus-pendant", quantity: 1, name }]), /Custom names are not available/);
+  assert.equal(priceCart([{ sku: "design:koi-lotus-pendant", quantity: 1, name: "" }]).lines[0].personalization, "");
 });
 
 test("recovery links round-trip the cart", () => {
   const cart = priceCart([
-    { sku: "design:koi-lotus-pendant", quantity: 2, name: "MEI" },
+    { sku: "design:koi-lotus-pendant", quantity: 2 },
     { sku: "bundle:shaped-trio", quantity: 1 },
   ]);
   assert.deepEqual(decodeCart(encodeCart(cart.lines)), [
-    { sku: "design:koi-lotus-pendant", quantity: 2, name: "MEI" },
+    { sku: "design:koi-lotus-pendant", quantity: 2 },
     { sku: "bundle:shaped-trio", quantity: 1 },
   ]);
   assert.deepEqual(decodeCart("design:fake~1,design:sa-z01-rat~99"), []);
@@ -219,6 +224,14 @@ test("checkout sessions use dynamic payment methods, promo codes and server pric
   assert.deepEqual(params.shipping_options?.map((o) => o.shipping_rate_data?.fixed_amount?.amount), [0, 1695]);
   assert.equal(params.line_items?.[0].price_data?.unit_amount, 24900);
   assert.equal(params.metadata?.gift_note, "For you");
+  assert.equal(params.metadata?.source, "shipatoms-pcb-art");
+  assert.match(params.metadata!.order_id as string, /^SA-\d{6}-[0-9A-F]{6}$/);
+  assert.equal(params.metadata?.cart_0, "bundle:zodiac-set~1~24900");
+  assert.equal(params.payment_intent_data?.metadata?.order_id, params.metadata?.order_id);
+  assert.deepEqual(params.branding_settings, branding);
+  assert.equal(params.branding_settings?.button_color, "#2d5a43");
+  assert.equal(params.line_items?.[0].price_data?.product_data?.images?.[0], "https://shipatoms.com/pcb-art/checkout/sa-z08-goat.jpg");
+  assert.doesNotMatch(JSON.stringify(params.line_items), /ENIG|FR-4/);
   assert.match(params.success_url!, /\/pcb-art\/checkout\/success\?session_id=\{CHECKOUT_SESSION_ID\}$/);
   const record = await store.getCheckout(result.sessionId);
   assert.equal(record?.recovery.optIn, true);
@@ -377,6 +390,7 @@ test("abandoned checkout emails need consent and go out once", async () => {
     recovery: { optIn: true, email: "buyer@example.com" },
   });
   const token = (await store.getCheckout(unsub.sessionId))!.recovery.token;
+  assert.equal(sessionFromToken(token), unsub.sessionId);
   assert.equal(await store.unsubscribe(token), true);
   assert.deepEqual((await handleEvent(sessionEvent("checkout.session.expired", unsub.sessionId), store, "http://localhost")).emails, []);
 });
@@ -403,19 +417,23 @@ test("emails carry editions, gift notes, Gerbers and unsubscribe links without e
   const order = sampleOrder();
   const origin = "https://shipatoms.com";
   const confirmation = confirmationEmail(order, origin);
-  assert.match(confirmation.html, /#001 \/ 250/);
+  assert.match(confirmation.html, /certificate #001 \/ 250/);
+  assert.match(confirmation.html, /<img src="https:\/\/shipatoms\.com\/pcb-art\/checkout\/[a-z0-9-]+\.jpg"/);
+  assert.doesNotMatch(confirmation.html + confirmation.text, /ENIG|FR-4|from the fab today/);
+  assert.match(confirmation.text, /made to order/);
   assert.match(confirmation.html, /LAUNCH15/);
   assert.match(confirmation.text, /Hang this one by the door/);
   const admin = adminEmail(order, origin);
   assert.deepEqual(admin.to, ["hello@shipatoms.com"]);
   assert.match(admin.html, /\/pcb-art\/marketplace\/gerbers\/fire-goat-ornament-gerbers\.zip/);
-  assert.match(admin.html, /MEI/);
   assert.match(admin.text, /hide prices/);
   const abandoned = abandonedEmail(sampleCheckout(), origin);
   assert.match(abandoned.html, /api\/checkout\/unsubscribe\?token=/);
   assert.equal(abandoned.headers?.["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
   const shipped = shippedEmail(order, origin);
   assert.match(shipped.text, /USPS/);
+  assert.doesNotMatch(shipped.html + shipped.text, /ENIG|FR-4/);
+  assert.match(admin.html, /Stripe test mode order/);
   for (const e of [confirmation, admin, abandoned, shipped]) {
     assert.doesNotMatch(e.html + e.text, /\u2014|&mdash;/);
     assert.doesNotMatch(e.html + e.text, /\p{Extended_Pictographic}/u);
@@ -430,4 +448,79 @@ test("DIY fab estimates include ENIG gold", () => {
   assert.equal(priceGuide(board(starterPresets[5]), "PCBWay", 5).amount, 33);
   // HASL boards keep the base rate.
   assert.equal(priceGuide(board(starterPresets[3]), "Elecrow", 5).amount, 2.25);
+});
+
+// Minimal Checkout Session shape for the pure Stripe-store helpers.
+function paidSession(id: string, created: number, cart: string, editions = "", payment_status = "paid") {
+  return {
+    id,
+    created,
+    livemode: false,
+    status: "complete",
+    payment_status,
+    metadata: { source: "shipatoms-pcb-art", order_id: "SA-270102-" + id.slice(-6).toUpperCase(), cart_0: cart, ...(editions ? { editions_0: editions } : {}) },
+  } as unknown as Stripe.Checkout.Session;
+}
+
+test("Stripe-store edition numbers are deterministic, keep frozen numbers and stop at the cap", () => {
+  const a = paidSession("cs_a00001", 100, "design:sa-z08-goat~2~2900");
+  const b = paidSession("cs_b00002", 200, "bundle:fire-goat-duo~1~6800,design:sa-z08-goat~1~2900");
+  const c = paidSession("cs_c00003", 200, "design:sa-z08-goat~1~2900");
+  const unpaid = paidSession("cs_d00004", 50, "design:sa-z08-goat~1~2900", "", "unpaid");
+  const one = assignEditions([c, b, a, unpaid]);
+  // Two webhooks that list the same sessions in any order agree.
+  assert.deepEqual([...assignEditions([a, b, c, unpaid])].sort(), [...one].sort());
+  assert.deepEqual(one.get("cs_a00001"), [1, 2]);
+  assert.deepEqual(one.get("cs_b00002"), [1, 1, 3]);
+  assert.deepEqual(one.get("cs_c00003"), [4]);
+  assert.equal(one.has("cs_d00004"), false);
+  // A session created earlier but paid later never renumbers frozen orders.
+  const late = paidSession("cs_e00005", 10, "design:sa-z08-goat~1~2900");
+  const frozen = [
+    paidSession("cs_a00001", 100, "design:sa-z08-goat~2~2900", "1,2"),
+    paidSession("cs_b00002", 200, "bundle:fire-goat-duo~1~6800,design:sa-z08-goat~1~2900", "1,1,3"),
+    late,
+  ];
+  assert.deepEqual(assignEditions(frozen).get("cs_e00005"), [4]);
+  // Past the cap the board gets 0, which the admin email flags for a refund.
+  const full = paidSession("cs_f00006", 1, "design:sa-z01-rat~1~2900", "250");
+  const over = paidSession("cs_g00007", 2, "design:sa-z01-rat~2~2900");
+  assert.deepEqual(assignEditions([full, over]).get("cs_g00007"), [0, 0]);
+});
+
+test("session metadata holds the order within Stripe's limits", () => {
+  const cart = priceCart(Array.from({ length: 30 }, (_, i) => ({ sku: "design:" + designs[i % designs.length].slug, quantity: 10 })));
+  const meta = putChunks({ source: "shipatoms-pcb-art" }, "cart", encodeLines(cart.lines));
+  assert.ok(Object.keys(meta).length <= 50);
+  assert.ok(Object.values(meta).every((v) => v.length <= 500));
+  assert.deepEqual(decodeLines(getChunks(meta, "cart")).map((l) => [l.sku, l.quantity]), cart.lines.map((l) => [l.sku, l.quantity]));
+  const s = paidSession("cs_h00008", 1, "bundle:fire-goat-duo~1~6800");
+  (s.metadata as Record<string, string>).gift = "yes";
+  (s.metadata as Record<string, string>).gift_note = "Hi";
+  const record = recordFromSession(s);
+  assert.equal(record.orderId, "SA-270102-H00008");
+  assert.deepEqual(record.lines[0].boards, ["fire-goat-ornament", "fire-goat-card"]);
+  assert.equal(record.gift.note, "Hi");
+  const token = recoveryToken("cs_test_123");
+  assert.equal(sessionFromToken(token), "cs_test_123");
+  assert.equal(sessionFromToken(token.slice(0, -1) + "x"), undefined);
+});
+
+test("checkout analytics stay off test orders and non-production hosts", () => {
+  const map = new Map<string, string>();
+  const storage = { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => void map.set(k, v) };
+  const p = { transaction_id: "SA-9", value: 29, currency: "USD" as const, shipping: 0, coupon: "", items: [] };
+  assert.equal(ecommerceAllowed("shipatoms.com"), true);
+  assert.equal(ecommerceAllowed("www.shipatoms.com"), true);
+  assert.equal(ecommerceAllowed("localhost"), false);
+  assert.equal(ecommerceAllowed("shipatoms-git-main.vercel.app"), false);
+  assert.equal(trackPurchase(p, false, storage, "shipatoms.com"), false);
+  assert.equal(trackPurchase(p, true, storage, "localhost"), false);
+  assert.equal(map.size, 0);
+});
+
+test("email retries reuse one Resend idempotency key per order and template", () => {
+  assert.equal(idempotencyKey({ template: "confirmation" }, { orderId: "SA-1" }), "pcb-art/SA-1/confirmation");
+  assert.notEqual(idempotencyKey({ template: "admin" }, { orderId: "SA-1" }), idempotencyKey({ template: "confirmation" }, { orderId: "SA-1" }));
+  assert.equal(idempotencyKey({ template: "abandoned" }, { sessionId: "cs_1" }), "pcb-art/cs_1/abandoned");
 });

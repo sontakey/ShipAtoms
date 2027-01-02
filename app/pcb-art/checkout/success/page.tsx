@@ -6,6 +6,7 @@ import {
   companions,
   designFor,
   editionLabel,
+  editionNote,
   leadTime,
   money,
 } from "@/lib/checkout/catalog";
@@ -26,7 +27,7 @@ type Props = { searchParams: Promise<{ session_id?: string }> };
 export default async function Success({ searchParams }: Props) {
   const sessionId = (await searchParams).session_id ?? "";
   const valid = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sessionId);
-  const store = checkoutStore();
+  const store = await checkoutStore();
   const order = valid ? await store.getOrderBySession(sessionId) : undefined;
   const pending = valid && !order && !!(await store.getCheckout(sessionId));
   return (
@@ -43,13 +44,14 @@ export default async function Success({ searchParams }: Props) {
               : "We could not find this order. Check the link in your receipt email."
         }
       >
-        {order ? "Thanks, your boards are ordered" : pending ? "Confirming payment" : "Order not found"}
+        {order ? "Thanks, your order is in" : pending ? "Confirming payment" : "Order not found"}
       </PageHero>
       {order && (
         <>
           <Purchase
             order={{
               id: order.id,
+              livemode: order.livemode,
               total: order.amountTotal,
               shipping: order.amountShipping,
               coupon: order.coupon,
@@ -74,7 +76,9 @@ export default async function Success({ searchParams }: Props) {
                           {item.editions.map((e) => (
                             <li key={e.slug + e.number}>
                               {designFor(e.slug)?.item.name ?? e.slug}{" "}
-                              <span>{editionLabel(e.number)}</span>
+                              <span>
+                                {e.number ? "certificate " + editionLabel(e.number) : "edition cap reached, we will refund this board"}
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -115,10 +119,11 @@ export default async function Success({ searchParams }: Props) {
                 </address>
               )}
               <p>
-                The fab makes your boards in {leadTime.fabDays}. US delivery
-                takes {leadTime.usTransit} after that. We email tracking when
-                they ship.
+                Each board is made to order. Allow {leadTime.fabDays} to make
+                it, then {leadTime.usTransit} for US delivery. We email tracking
+                when it ships.
               </p>
+              <p>{editionNote}. The number is on the card, not on the board.</p>
               {order.gift.enabled && (
                 <p className="orderGift">
                   Gift order{order.gift.hidePrices ? ", no prices on the slip" : ""}.

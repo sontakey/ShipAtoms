@@ -15,6 +15,7 @@ import {
 } from "@/lib/pcb-art-studio/originals";
 import { printFor, printSchema } from "@/lib/pcb-art-studio/prints";
 import { studioPath } from "@/lib/pcb-art-studio/share";
+import { artTemplates } from "@/lib/pcb-art-studio/templates";
 import Gallery from "./Gallery";
 import { checkoutEnabled } from "@/lib/checkout/flags";
 import Bundles from "@/app/pcb-art/checkout/Bundles";
@@ -31,7 +32,8 @@ function SeasonalDrop() {
         </div>
         <h2 id="new-year">
           Year of the
-          <br /> {lead.name.replace(/ 20\d\d$/, "")}
+          <br />{" "}
+          {(artTemplates.find((t) => t.id === lead.slug)?.name ?? lead.name).replace(/ 20\d\d$/, "")}
         </h2>
         <p>Add a name in gold or white ink and a note on the back.</p>
         <div className="artDropLinks">

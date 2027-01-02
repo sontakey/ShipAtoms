@@ -14,7 +14,7 @@ import {
   statSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import type { PricedLine } from "./catalog";
+import { EDITION_SIZE, type PricedLine } from "./catalog";
 
 export type Gift = { enabled: boolean; note: string; hidePrices: boolean };
 export type Recovery = {
@@ -26,6 +26,7 @@ export type Recovery = {
 };
 export type CheckoutRecord = {
   sessionId: string;
+  orderId: string;
   createdAt: string;
   lines: PricedLine[];
   subtotalCents: number;
@@ -48,6 +49,7 @@ export type Address = {
 export type Order = {
   id: string;
   sessionId: string;
+  livemode: boolean;
   createdAt: string;
   status: "awaiting_payment" | "paid" | "payment_failed" | "shipped";
   email: string;
@@ -70,7 +72,7 @@ export type Order = {
 export type OrderDraft = Omit<
   Order,
   "id" | "createdAt" | "editionsClaimed" | "emailsSent" | "status"
-> & { paid: boolean };
+> & { paid: boolean; orderId: string };
 export type OutboxEntry = {
   id: string;
   at: string;
@@ -83,7 +85,7 @@ export type OutboxEntry = {
 };
 
 export interface CheckoutStore {
-  kind: "file" | "supabase";
+  kind: "file" | "supabase" | "stripe";
   saveCheckout(record: CheckoutRecord): Promise<void>;
   getCheckout(sessionId: string): Promise<CheckoutRecord | undefined>;
   updateCheckout(
@@ -229,22 +231,25 @@ export class FileStore implements CheckoutStore {
       return true;
     });
   }
+  // Numbers past the cap come back as 0 so the order is flagged, not lost.
   private claim(d: FileData, slug: string, count: number) {
     const start = d.counters[slug] ?? 0;
-    if (start + count > 250) throw Error("Edition sold out: " + slug);
-    d.counters[slug] = start + count;
-    return Array.from({ length: count }, (_, i) => start + i + 1);
+    const numbers = Array.from({ length: count }, (_, i) =>
+      start + i + 1 <= EDITION_SIZE ? start + i + 1 : 0,
+    );
+    d.counters[slug] = Math.min(EDITION_SIZE, start + count);
+    return numbers;
   }
   async claimEditions(slug: string, count: number) {
     return this.locked((d) => this.claim(d, slug, count));
   }
   async completeOrder(draft: OrderDraft) {
     return this.locked((d) => {
-      const { paid, ...fields } = draft;
+      const { paid, orderId, ...fields } = draft;
       let id = d.sessions[draft.sessionId];
       let created = false;
       if (!id) {
-        id = newOrderId();
+        id = orderId || newOrderId();
         created = true;
         d.sessions[draft.sessionId] = id;
         d.orders[id] = {
@@ -401,7 +406,7 @@ export class SupabaseStore implements CheckoutStore {
   }
   async completeOrder(draft: OrderDraft) {
     const result = await this.rpc("pcb_art_complete_order", {
-      p_order: { ...draft, id: newOrderId() },
+      p_order: { ...draft, id: draft.orderId || newOrderId() },
     });
     return {
       order: result.order as Order,
@@ -491,12 +496,23 @@ const checkoutFromRow = (row: {
   },
 });
 
+// Stripe is the default store: it needs no database and costs nothing
+// extra. Supabase is used when configured. CHECKOUT_STORE=file (or
+// CHECKOUT_STORE_PATH) picks the JSON file, for local work and tests.
 let instance: CheckoutStore | undefined;
-export function checkoutStore(env = process.env): CheckoutStore {
+export async function checkoutStore(env = process.env): Promise<CheckoutStore> {
   if (instance) return instance;
   const url = env.SUPABASE_URL;
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
-  instance = url && key ? new SupabaseStore(url, key) : new FileStore();
+  if (url && key) instance = new SupabaseStore(url, key);
+  else if (env.CHECKOUT_STORE === "file" || env.CHECKOUT_STORE_PATH) instance = new FileStore();
+  else {
+    const [{ StripeStore }, { stripeClient }] = await Promise.all([
+      import("./stripe-store"),
+      import("./stripe"),
+    ]);
+    instance = new StripeStore(stripeClient(env));
+  }
   return instance;
 }
 export function resetStoreForTests(store?: CheckoutStore) {

@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { track } from "@/lib/analytics";
 import { ActionButton } from "@/components/ShellKit";
 import {
   EDITION_SIZE,
@@ -8,24 +7,25 @@ import {
   bundleSavings,
   bundleSellable,
   bundles,
+  customerLabel,
   designFor,
+  editionNote,
+  leadTime,
   money,
-  nameLimit,
-  cleanName,
 } from "@/lib/checkout/catalog";
-import { gaItem } from "@/lib/checkout/ga";
+import { gaItem, trackEcommerce } from "@/lib/checkout/ga";
 import { cart } from "./cart";
 import CartDrawer, { CartButton } from "./CartDrawer";
 
 // Direct checkout for one design. Rendered only when checkout is enabled.
+// Boards are sold as drawn: custom text is a DIY remix in the studio.
 export default function BuyPanel({ slug }: { slug: string }) {
   const design = designFor(slug);
-  const [name, setName] = useState("");
   const [added, setAdded] = useState(false);
   useEffect(() => {
     if (!design?.sellable) return;
     const items = [gaItem(design.sku)];
-    track("view_item", { currency: "USD", value: items[0].price, items });
+    trackEcommerce("view_item", { currency: "USD", value: items[0].price, items });
   }, [design]);
   if (!design) return null;
   if (!design.sellable)
@@ -38,8 +38,6 @@ export default function BuyPanel({ slug }: { slug: string }) {
         </p>
       </section>
     );
-  const limit = nameLimit(slug);
-  const valid = cleanName(slug, name).ok;
   const related = bundles.filter(
     (b) => b.components.includes(slug) && bundleSellable(b),
   );
@@ -50,61 +48,48 @@ export default function BuyPanel({ slug }: { slug: string }) {
         <CartButton />
       </div>
       <p className="buyPrice">
-        <strong>{money(design.cents)}</strong> bare ENIG gold board, numbered
-        out of {EDITION_SIZE}
+        <strong>{money(design.cents)}</strong> {customerLabel.toLowerCase()}
+      </p>
+      <p className="buyEdition">
+        {editionNote}, numbered out of {EDITION_SIZE}.
       </p>
       <dl className="buyCompare">
         <div>
-          <dt>ShipAtoms direct</dt>
-          <dd>
-            {money(design.cents)} for one board, checked and shipped to you
-          </dd>
+          <dt>From ShipAtoms</dt>
+          <dd>{money(design.cents)} for one finished board, shipped to you</dd>
         </div>
         <div>
-          <dt>DIY fab estimate</dt>
+          <dt>Make it yourself</dt>
           <dd>
-            {money(design.fabFiveCents)} for 5 with ENIG at JLCPCB, before
-            shipping and taxes
+            About {money(design.fabFiveCents)} for 5 from JLCPCB with gold
+            finish, before shipping and taxes
           </dd>
         </div>
       </dl>
-      {limit ? (
-        <label className="buyName">
-          Name in gold (optional, up to {limit} characters)
-          <input
-            type="text"
-            value={name}
-            maxLength={limit}
-            autoComplete="off"
-            onChange={(e) => setName(e.target.value.toUpperCase())}
-            aria-invalid={!valid}
-          />
-          {!valid && <small role="alert">Use letters, numbers, spaces or &amp; . &apos; -</small>}
-        </label>
-      ) : null}
       <ActionButton
         primary
-        disabled={!valid}
         onClick={() => {
-          cart.add(design.sku, 1, name);
+          cart.add(design.sku, 1);
           setAdded(true);
         }}
       >
         {added ? "Added. Add another" : "Add to cart"}
       </ActionButton>
-      <div className="buyAddons">
-        <h3>Add-ons</h3>
-        <ul>
-          {addons.map((a) => (
-            <li key={a.sku}>
-              <span>{a.name}</span>
-              <button type="button" onClick={() => cart.add(a.sku)}>
-                +{money(a.cents)}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {addons.length > 0 && (
+        <div className="buyAddons">
+          <h3>Add-ons</h3>
+          <ul>
+            {addons.map((a) => (
+              <li key={a.sku}>
+                <span>{a.name}</span>
+                <button type="button" onClick={() => cart.add(a.sku)}>
+                  +{money(a.cents)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {related.map((b) => (
         <div className="buyBundle" key={b.sku}>
           <div>
@@ -119,8 +104,8 @@ export default function BuyPanel({ slug }: { slug: string }) {
         </div>
       ))}
       <p className="buyNote">
-        Made to order: 5 to 10 business days at the fab, then 3 to 5 days to US
-        addresses. Free US shipping from $75.
+        Made to order: {leadTime.fabDays} to make, then {leadTime.usTransit}{" "}
+        to US addresses. Free US shipping from $75.
       </p>
       <CartDrawer />
     </section>

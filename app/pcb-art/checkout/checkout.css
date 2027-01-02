@@ -441,3 +441,8 @@
     height: 120px;
   }
 }
+.buyEdition {
+  margin: 0;
+  font: 500 13px var(--mono);
+  color: var(--green);
+}

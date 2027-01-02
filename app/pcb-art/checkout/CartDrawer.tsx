@@ -93,7 +93,8 @@ export default function CartDrawer() {
         </div>
         {s.lines.length === 0 ? (
           <p className="cartEmpty">
-            Your cart is empty. Every board is bare ENIG gold on 1.6 mm FR-4.
+            Your cart is empty. Every board is a gold-finished collector board
+            with a numbered edition certificate.
           </p>
         ) : (
           <ul className="cartLines">
@@ -143,7 +144,7 @@ export default function CartDrawer() {
             })}
           </ul>
         )}
-        {hasBoards && (
+        {hasBoards && addons.length > 0 && (
           <section className="cartUpsell" aria-labelledby="cart-addons">
             <h3 id="cart-addons">Finish the gift</h3>
             <ul>

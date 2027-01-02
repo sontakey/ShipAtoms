@@ -133,6 +133,15 @@ export function motionErrors(
 // render only when NEXT_PUBLIC_CHECKOUT_ENABLED is "true", after a design's
 // educational content. See AGENTS.md. No other path may sell.
 export const checkoutPaths = /^app\/pcb-art\/checkout\/(?:[\w-]+\/)*[\w-]+\.tsx?$/;
+const releases = [
+  "fire-goat-card",
+  "fire-goat-ornament",
+  "crescent-moon-pagoda",
+  "ginkgo-leaf-veins",
+  "hill-country-ridges",
+  "koi-lotus-pendant",
+  "texas-bluebonnet-badge",
+];
 export function checkoutException(path) {
   return checkoutPaths.test(path);
 }
@@ -237,16 +246,12 @@ export function pcbArtErrors(registry) {
         "marketplace/gerbers/" + id + "-gerbers.zip",
       ]),
     "og/trading-card.png",
+    // Direct checkout JPEGs for Stripe and email, one per sellable design.
+    ...[...templates.filter((t) => t.sha256).map((t) => t.id), ...releases].map(
+      (slug) => "checkout/" + slug + ".jpg",
+    ),
     // Approved releases: a front render, a card image and the checked ZIP.
-    ...[
-      "fire-goat-card",
-      "fire-goat-ornament",
-      "crescent-moon-pagoda",
-      "ginkgo-leaf-veins",
-      "hill-country-ridges",
-      "koi-lotus-pendant",
-      "texas-bluebonnet-badge",
-    ].flatMap((slug) => [
+    ...releases.flatMap((slug) => [
       "marketplace/" + slug + "-front.webp",
       "marketplace/" + slug + "-card.webp",
       "marketplace/gerbers/" + slug + "-gerbers.zip",

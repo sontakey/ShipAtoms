@@ -1,6 +1,5 @@
 "use client";
 import { useEffect } from "react";
-import { track } from "@/lib/analytics";
 import { ActionButton } from "@/components/ShellKit";
 import {
   bundleSavings,
@@ -12,7 +11,7 @@ import {
   retail,
   sellableDesigns,
 } from "@/lib/checkout/catalog";
-import { gaItem } from "@/lib/checkout/ga";
+import { gaItem, trackEcommerce } from "@/lib/checkout/ga";
 import { badgePath } from "@/lib/pcb-art-studio/originals";
 import { cart } from "./cart";
 import CartDrawer, { CartButton } from "./CartDrawer";
@@ -20,7 +19,7 @@ import CartDrawer, { CartButton } from "./CartDrawer";
 // Bundles and prices on the marketplace. Rendered only with checkout on.
 export default function Bundles() {
   useEffect(() => {
-    track("view_item_list", {
+    trackEcommerce("view_item_list", {
       item_list_id: "pcb_art_marketplace",
       item_list_name: "PCB Art Marketplace",
       items: [
@@ -40,9 +39,10 @@ export default function Bundles() {
         <CartButton />
       </div>
       <p className="artPrices">
-        Bare ENIG gold boards: cards {money(retail.card.cents)}, shaped boards{" "}
-        {money(retail.shaped.cents)}, the ornament{" "}
-        {money(retail.ornament.cents)}. Free US shipping from $75.
+        Gold-finished collector boards: cards {money(retail.card.cents)},
+        shaped boards {money(retail.shaped.cents)}, the ornament{" "}
+        {money(retail.ornament.cents)}. Each comes with a numbered edition
+        certificate. Free US shipping from $75.
       </p>
       <div className="artBundleGrid">
         {live.map((b) => (

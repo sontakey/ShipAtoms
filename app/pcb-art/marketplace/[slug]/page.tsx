@@ -86,9 +86,8 @@ export default async function OriginalPage({ params }: Props) {
         <p className="artSpec">{work.label}</p>
         {direct ? (
           <div className="artEdition">
-            <span className="artEditionBadge">Numbered edition</span>
-            <span>of {EDITION_SIZE}</span>
-            <small>Your number is assigned when you pay.</small>
+            <span className="artEditionBadge">Edition of {EDITION_SIZE}</span>
+            <small>Numbered edition certificate included.</small>
           </div>
         ) : (
           <div className="artEdition">

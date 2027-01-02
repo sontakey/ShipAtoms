@@ -6,6 +6,7 @@ import { cart } from "../cart";
 type Props = {
   order: {
     id: string;
+    livemode: boolean;
     total: number;
     shipping: number;
     coupon: string;
@@ -25,7 +26,7 @@ export default function Purchase({ order }: Props) {
         ...gaItem(i.sku, i.quantity, i.name),
         price: i.unitCents / 100,
       })),
-    });
+    }, order.livemode);
     cart.clear();
   }, [order]);
   return null;

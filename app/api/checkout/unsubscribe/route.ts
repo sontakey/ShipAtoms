@@ -13,7 +13,7 @@ const page = (text: string) =>
 async function unsubscribe(req: Request) {
   const token = new URL(req.url).searchParams.get("token") || "";
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) return false;
-  return checkoutStore().unsubscribe(token);
+  return (await checkoutStore()).unsubscribe(token);
 }
 // GET from the email link. POST is RFC 8058 one-click from the mail client.
 export async function GET(req: Request) {

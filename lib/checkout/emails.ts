@@ -17,6 +17,8 @@ import { testMode } from "./flags";
 import type { CheckoutRecord, CheckoutStore, Order } from "./store";
 
 export const ADMIN_EMAIL = "hello@shipatoms.com";
+// Email images must load from the public site, even in previews.
+const PUBLIC_IMAGES = "https://shipatoms.com";
 const FROM = "ShipAtoms <hello@shipatoms.com>";
 const c = {
   mint: "#eef6f1",
@@ -96,7 +98,7 @@ function itemsTable(order: Order, prices = true) {
   const rows = order.items
     .map((item) => {
       const editions = item.editions
-        .map((e) => (designFor(e.slug)?.item.name ?? e.slug) + " " + editionLabel(e.number))
+        .map((e) => (designFor(e.slug)?.item.name ?? e.slug) + " " + certificate(e.number))
         .join("<br>");
       return (
         '<tr><td style="padding:10px 0;border-top:1px solid ' + c.line + ';font-size:14px;line-height:1.5">' +
@@ -135,7 +137,7 @@ function itemsText(order: Order, prices = true) {
         "- " + item.name + " x " + item.quantity +
         (prices ? "  " + money(item.totalCents) : "") +
         item.editions
-          .map((e) => "\n    " + (designFor(e.slug)?.item.name ?? e.slug) + " " + editionLabel(e.number))
+          .map((e) => "\n    " + (designFor(e.slug)?.item.name ?? e.slug) + " " + certificate(e.number))
           .join(""),
     )
     .join("\n");
@@ -147,16 +149,22 @@ function address(order: Order) {
     .filter(Boolean)
     .join("\n");
 }
+// The number is on a certificate card in the box, not on the board.
+const certificate = (n: number) =>
+  n ? "certificate " + editionLabel(n) : "edition cap reached";
 const br = (s: string) => esc(s).replace(/\n/g, "<br>");
 
-function crossSell(origin: string, picks: Design[]) {
+function crossSell(origin: string, picks: Design[], images = PUBLIC_IMAGES) {
   if (!picks.length) return { html: "", text: "" };
   const cells = picks
     .map(
       (d) =>
         '<td width="33%" style="padding:6px;vertical-align:top"><a href="' + esc(origin + d.href) +
         '" style="text-decoration:none;color:' + c.ink + '"><div style="background:' + c.mint +
-        ";border:1px solid " + c.line + ';padding:10px;font-size:13px;line-height:1.4"><strong>' +
+        ";border:1px solid " + c.line + ';padding:10px;font-size:13px;line-height:1.4">' +
+        '<img src="' + esc(images + d.photo) + '" alt="' + esc(d.name) +
+        '" width="140" style="display:block;width:100%;max-width:140px;height:auto;margin:0 auto 8px;border-radius:3px">' +
+        "<strong>" +
         esc(d.name) + '</strong><div style="font-family:' + mono + ";font-size:12px;color:" + c.sage + '">' +
         money(d.cents) + "</div></div></a></td>",
     )
@@ -173,29 +181,32 @@ function crossSell(origin: string, picks: Design[]) {
   };
 }
 
-export function confirmationEmail(order: Order, origin: string): Email {
+// images overrides the public image host, for previews before a deploy.
+export function confirmationEmail(order: Order, origin: string, images = PUBLIC_IMAGES): Email {
   const link = origin + "/pcb-art/checkout/success?session_id=" + encodeURIComponent(order.sessionId);
-  const sell = crossSell(origin, companions(order.items.flatMap((i) => i.boards)));
+  const sell = crossSell(origin, companions(order.items.flatMap((i) => i.boards)), images);
   const gift = order.gift.enabled
     ? p("Gift order. " + (order.gift.hidePrices ? "The packing slip has no prices. " : "") +
         (order.gift.note ? "Your note: &ldquo;" + esc(order.gift.note) + "&rdquo;" : ""))
     : "";
   const html = layout(
     "Order " + order.id,
-    "Order " + order.id + " is in. Your edition numbers are inside.",
-    h1("Your boards are on the way to the fab") +
-      p("Order <strong>" + esc(order.id) + "</strong>. We order your bare ENIG gold boards from the fab today. They take " +
-        leadTime.fabDays + " to make, then " + leadTime.usTransit + " to reach a US address.") +
+    "Order " + order.id + " is in. Your certificate numbers are inside.",
+    h1("Thanks, your order is in") +
+      p("Order <strong>" + esc(order.id) + "</strong>. Each board is made to order. Allow " +
+        leadTime.fabDays + " to make it, then " + leadTime.usTransit + " to reach a US address. " +
+        "A numbered edition certificate comes in the box.") +
       label("Your boards") + itemsTable(order) + gift +
       label("Ship to") + p(br(address(order))) +
       '<div style="margin:20px 0">' + button(link, "View your order") + "</div>" + sell.html,
     "Questions? Reply to this email. ",
   );
   const text = [
-    "Your boards are on the way to the fab",
+    "Thanks, your order is in",
     "",
-    "Order " + order.id + ". We order your bare ENIG gold boards today. They take " +
-      leadTime.fabDays + " to make, then " + leadTime.usTransit + " to reach a US address.",
+    "Order " + order.id + ". Each board is made to order. Allow " + leadTime.fabDays +
+      " to make it, then " + leadTime.usTransit + " to reach a US address. " +
+      "A numbered edition certificate comes in the box.",
     "",
     itemsText(order),
     "",
@@ -213,7 +224,7 @@ export function confirmationEmail(order: Order, origin: string): Email {
   return {
     template: "confirmation",
     to: [order.email],
-    subject: "Order " + order.id + ": your edition numbers",
+    subject: "Order " + order.id + " is in",
     html,
     text,
   };
@@ -234,7 +245,7 @@ export function shippedEmail(order: Order, origin: string): Email {
       label("Tracking") +
       p(esc(s.carrier) + " " + code(s.tracking)) +
       label("In the box") + itemsTable(order, false) +
-      label("Caring for ENIG gold") +
+      label("Caring for the gold finish") +
       '<ul style="margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.6">' +
       care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" +
       '<div style="margin:20px 0">' + button(origin + "/pcb-art/marketplace", "See new designs") + "</div>",
@@ -248,7 +259,7 @@ export function shippedEmail(order: Order, origin: string): Email {
     "",
     itemsText(order, false),
     "",
-    "Caring for ENIG gold:",
+    "Caring for the gold finish:",
     ...care.map((x) => "- " + x),
   ].join("\n");
   return { template: "shipped", to: [order.email], subject: "Order " + order.id + " shipped", html, text };
@@ -272,7 +283,7 @@ export function adminEmail(order: Order, origin: string): Email {
         ? p('<strong style="color:#a4441e">Check: ' + esc(order.flags.join("; ")) + "</strong>")
         : "") +
       label("Ship to") + p(br(address(order))) +
-      label("SKUs and edition numbers") + itemsTable(order) +
+      label("SKUs and certificate numbers") + itemsTable(order) +
       '<p style="margin:6px 0 14px;font-family:' + mono + ';font-size:12px">' +
       order.items.map((i) => esc(i.sku) + " × " + i.quantity).join("<br>") + "</p>" +
       label("Gift") +
@@ -288,7 +299,8 @@ export function adminEmail(order: Order, origin: string): Email {
       label("Gerber files for the fab") +
       p(files.map((f) => esc(f.name) + '<br><a href="' + esc(f.url) + '" style="font-family:' + mono +
         ";font-size:12px;color:" + c.sage + '">' + esc(f.url) + "</a>").join("<br>")) +
-      p("Bare boards, 1.6 mm FR-4, ENIG gold, 1 oz copper. Order 5 per design unless the count is higher."),
+      p("Bare boards, 1.6 mm FR-4, ENIG gold, 1 oz copper. Order 5 per design unless the count is higher. Print one numbered certificate card per board.") +
+      (order.livemode ? "" : p("<strong>Stripe test mode order. Do not fulfill.</strong>")),
   );
   const text = [
     "Fulfill order " + order.id,
@@ -358,6 +370,13 @@ export function safeRecipients(to: string[], env: Env = process.env) {
   return kept.length === to.length ? kept : [...new Set([...kept, ADMIN_EMAIL])];
 }
 
+export function idempotencyKey(
+  email: Pick<Email, "template">,
+  meta: { orderId?: string; sessionId?: string },
+) {
+  return "pcb-art/" + (meta.orderId || meta.sessionId || "none") + "/" + email.template;
+}
+
 export async function sendEmail(
   email: Email,
   store: CheckoutStore,
@@ -368,9 +387,11 @@ export async function sendEmail(
   const key = env.RESEND_API_KEY;
   let delivered: "resend" | "outbox" = "outbox";
   if (key) {
+    // Resend drops a repeat of the same key, so a webhook retry never
+    // sends the same email twice.
     await request(
       "https://api.resend.com/emails",
-      { Authorization: "Bearer " + key },
+      { Authorization: "Bearer " + key, "Idempotency-Key": idempotencyKey(email, meta) },
       "POST",
       {
         from: env.NEWSLETTER_FROM || FROM,

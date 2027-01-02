@@ -3,14 +3,13 @@
 // localStorage. Prices shown here come from the shared catalog; the server
 // prices the cart again before Stripe sees it.
 import { useSyncExternalStore } from "react";
-import { track } from "@/lib/analytics";
 import {
   MAX_QUANTITY,
   decodeCart,
   priceCart,
   productFor,
 } from "@/lib/checkout/catalog";
-import { gaItem, gaValue } from "@/lib/checkout/ga";
+import { gaItem, gaValue, trackEcommerce as track } from "@/lib/checkout/ga";
 
 export type Line = { sku: string; quantity: number; name?: string };
 export type CartState = {

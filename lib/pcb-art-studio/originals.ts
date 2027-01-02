@@ -15,6 +15,11 @@ const categoryOrder = [
   "Coasters",
   "Lamps",
 ] as const;
+// The zodiac goat and the redrawn Fire Goat Card read alike. Keep the zodiac
+// card's printed name in the template and show a distinct name on pages.
+const displayNames: Record<string, string> = {
+  "sa-z08-goat": "Zodiac Fire Goat Card",
+};
 export type Original = {
   slug: string;
   name: string;
@@ -144,7 +149,7 @@ export const originals: Original[] = [
       ? [
           {
             slug: t.id,
-            name: t.name,
+            name: displayNames[t.id] ?? t.name,
             summary: t.summary!,
             starter: 5 + i,
             tone: t.tone ?? "linen",
@@ -181,7 +186,7 @@ export const releases: Original[] = [
     name: "Fire Goat Card",
     edition: "2027",
     summary:
-      "The Fire Goat redrawn for Lunar New Year 2027. Gold lines on red mask, with a title banner and an edition plaque.",
+      "The Fire Goat redrawn for Lunar New Year 2027. Gold lines on red mask under a title banner.",
     categories: ["Trading cards"],
     starter: -1,
     tone: "peach",
@@ -331,7 +336,7 @@ export const marketplacePages = [
     href: "/pcb-art/terms",
     name: "PCB art terms of sale",
     summary:
-      "What you buy from ShipAtoms: bare ENIG gold PCB art on 1.6 mm FR-4, in numbered editions of 250, paid securely through Stripe.",
+      "What you buy from ShipAtoms: gold-finished collector boards in editions of 250, each with a numbered certificate card, paid through Stripe.",
     section: "static",
   },
   {
