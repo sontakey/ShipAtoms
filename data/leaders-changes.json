@@ -1,7 +1,68 @@
 {
- "day": "2027-01-01",
- "previousDay": null,
- "changes": [],
+ "day": "2027-01-02",
+ "previousDay": "2027-01-01",
+ "changes": [
+  {
+   "type": "up",
+   "category": "ai-pcb-design",
+   "categoryName": "AI PCB design and routing",
+   "name": "Backplane",
+   "href": "/guides/vibe-manufacturing-platforms#backplane",
+   "rank": 3,
+   "from": 5,
+   "move": 2
+  },
+  {
+   "type": "up",
+   "category": "fab-mcps",
+   "categoryName": "Fab and EDA MCP servers",
+   "name": "OpenSCAD MCP Server",
+   "href": "/guides/vibe-manufacturing-platforms#openscad-mcp-server",
+   "rank": 5,
+   "from": 7,
+   "move": 2
+  },
+  {
+   "type": "down",
+   "category": "fab-mcps",
+   "categoryName": "Fab and EDA MCP servers",
+   "name": "pcbparts-mcp",
+   "href": "/guides/vibe-manufacturing-platforms#jlcpcb-lcsc",
+   "rank": 6,
+   "from": 4,
+   "move": -2
+  },
+  {
+   "type": "down",
+   "category": "fab-mcps",
+   "categoryName": "Fab and EDA MCP servers",
+   "name": "Copper KiCad MCP",
+   "href": "/projects/claynicholson--copper-kicad-mcp",
+   "rank": 8,
+   "from": 6,
+   "move": -2
+  },
+  {
+   "type": "up",
+   "category": "physical-ai",
+   "categoryName": "Physical AI and robots",
+   "name": "StackChan",
+   "href": "/projects/m5stack--stackchan",
+   "rank": 6,
+   "from": 8,
+   "move": 2
+  },
+  {
+   "type": "up",
+   "category": "3d-printing",
+   "categoryName": "3D printing tools",
+   "name": "Mainsail",
+   "href": "/projects/mainsail-crew--mainsail",
+   "rank": 7,
+   "from": 9,
+   "move": 2
+  }
+ ],
  "movers": [],
  "fastestGrowing": [
   {
@@ -10,11 +71,11 @@
    "name": "Hardwire",
    "href": "/discoveries/keven-crick--hardwire",
    "image": "/card-media/keven-crick--hardwire.webp",
-   "rank": 4,
+   "rank": 5,
    "weekChange": null,
-   "growth": 89,
-   "growthDays": 2,
-   "stars": 293
+   "growth": 102,
+   "growthDays": 3,
+   "stars": 306
   },
   {
    "category": "ai-pcb-design",
@@ -24,9 +85,21 @@
    "image": "/card-media/hridaya423--kelvin.webp",
    "rank": 2,
    "weekChange": null,
-   "growth": 517,
-   "growthDays": 4,
-   "stars": 1771
+   "growth": 590,
+   "growthDays": 5,
+   "stars": 1844
+  },
+  {
+   "category": "ai-pcb-design",
+   "categoryName": "AI PCB design and routing",
+   "name": "kicad-agent",
+   "href": "/software/cfscewed--kicad-agent",
+   "image": null,
+   "rank": 9,
+   "weekChange": null,
+   "growth": 2,
+   "growthDays": 5,
+   "stars": 12
   },
   {
    "category": "open-wearables",
@@ -36,20 +109,32 @@
    "image": "/projects/het-bhavsar--loop0.webp",
    "rank": 2,
    "weekChange": null,
-   "growth": 112,
-   "growthDays": 4,
-   "stars": 813
+   "growth": 125,
+   "growthDays": 5,
+   "stars": 826
   },
   {
-   "category": "ai-pcb-design",
-   "categoryName": "AI PCB design and routing",
-   "name": "kicad-agent",
-   "href": "/software/cfscewed--kicad-agent",
-   "image": null,
+   "category": "text-to-cad",
+   "categoryName": "Text-to-CAD and AI CAD",
+   "name": "open3dbuilds",
+   "href": "/software/open3dbuilds--open3dbuilds",
+   "image": "/card-media/open3dbuilds--open3dbuilds.webp",
+   "rank": 8,
+   "weekChange": null,
+   "growth": 14,
+   "growthDays": 1,
+   "stars": 132
+  },
+  {
+   "category": "fab-mcps",
+   "categoryName": "Fab and EDA MCP servers",
+   "name": "Fusion Electronics MCP",
+   "href": "/projects/groundplane-studio--fusion-electronics-mcp",
+   "image": "/projects/groundplane-studio--fusion-electronics-mcp.webp",
    "rank": 10,
    "weekChange": null,
    "growth": 1,
-   "growthDays": 4,
+   "growthDays": 5,
    "stars": 11
   },
   {
@@ -61,20 +146,8 @@
    "rank": 7,
    "weekChange": null,
    "growth": 8,
-   "growthDays": 4,
+   "growthDays": 5,
    "stars": 97
-  },
-  {
-   "category": "fab-mcps",
-   "categoryName": "Fab and EDA MCP servers",
-   "name": "jlcpcb-account-mcp",
-   "href": "/projects/sctg-development--jlcpcb-account-mcp",
-   "image": "/projects/sctg-development--jlcpcb-account-mcp.webp",
-   "rank": 9,
-   "weekChange": null,
-   "growth": 1,
-   "growthDays": 4,
-   "stars": 15
   },
   {
    "category": "text-to-cad",
@@ -84,21 +157,9 @@
    "image": "/card-media/wrong-nebula--sculta.webp",
    "rank": 1,
    "weekChange": null,
-   "growth": 2462,
-   "growthDays": 4,
-   "stars": 43472
-  },
-  {
-   "category": "ai-pcb-design",
-   "categoryName": "AI PCB design and routing",
-   "name": "HeyPCB",
-   "href": "/projects/heypcb--heypcb-mcp",
-   "image": "/projects/heypcb--heypcb-mcp.webp",
-   "rank": 8,
-   "weekChange": null,
-   "growth": 6,
-   "growthDays": 4,
-   "stars": 133
+   "growth": 3090,
+   "growthDays": 5,
+   "stars": 44100
   }
  ]
 }
