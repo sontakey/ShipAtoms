@@ -7184,7 +7184,7 @@
   "homepage": "https://fabplane.com/",
   "archived": false,
   "verifiedDate": "2026-12-31",
-  "usage": "Install fabPlane 0.4.87 on an Apple Silicon Mac, Windows x64 or Linux x64. Open a copy of a KiCad project (.kicad_pro), or describe a small board such as a USB-C powered LED. Ask the agent for a list of parts and connections first. Review each proposed change, then run the autorouter and KiCad’s electrical and design rule checks.",
+  "usage": "Install fabPlane 0.4.88 on an Apple Silicon Mac, Windows x64 or Linux x64. Open a copy of a KiCad project (.kicad_pro), or describe a small board such as a USB-C powered LED. Ask the agent for a list of parts and connections first. Review each proposed change, then run the autorouter and KiCad’s electrical and design rule checks.",
   "compatibleHardware": [],
   "guideSections": [
    "Install fabPlane",

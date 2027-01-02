@@ -3915,7 +3915,7 @@
       "FreeCAD",
       "Gerber"
     ],
-    "maintenance": "v0.4.87 released 2027-01-01 UTC",
+    "maintenance": "v0.4.88 released 2027-01-02 UTC",
     "summary": "fabPlane is an AI PCB design agent that drafts, reviews, routes and checks boards in a bundled KiCad, with FreeCAD for enclosures.",
     "limitations": "Check which approval mode the session uses. Supervised mode pauses writes, while full mode does not ask before each write.",
     "verificationSources": [
@@ -3923,7 +3923,7 @@
       "https://github.com/fabPlane/fabdesk",
       "https://fabplane.com/docs/cli/",
       "https://github.com/fabPlane/fabplane-cli",
-      "https://github.com/fabPlane/fabdesk/releases/tag/v0.4.87"
+      "https://github.com/fabPlane/fabdesk/releases/tag/v0.4.88"
     ],
     "start": "Open a copy of a KiCad project or create a small board, and ask the agent to explain the schematic before making one reviewed change.",
     "privacyNote": "Design files stay in a local project. A connected AI agent can send project details to its model provider. The optional fabplane.com account stores team parts lists and inventory.",
