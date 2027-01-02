@@ -344,27 +344,27 @@
     }
   },
   "espressif--esp32-camera": {
-    "tagline": "Espressif’s camera driver captures frames from parallel image sensors on ESP32 boards and supplies conversion routines for JPEG and BMP output.",
+    "tagline": "Espressif’s camera driver captures frames from parallel image sensors on ESP32 boards, with conversion routines for JPEG and BMP.",
     "overview": [
-      "An ESP32 camera module needs both a control channel to configure the sensor and a fast path to move pixels into memory. This component supplies those pieces behind a small C interface. The examples take the next step with HTTP handlers for single pictures and a multipart stream that a browser can display.",
-      "The first design decision is where to compress the image. A sensor capable of producing JPEG can save considerable memory traffic. That matters when Wi-Fi is transmitting at the same time. If an algorithm needs individual color values, the project recommends decoding a captured JPEG into RGB after acquisition."
+      "A camera needs a control channel to set up the sensor and a fast path for pixels into memory. This component gives you both behind a small C API. Examples add HTTP handlers for single photos and a browser stream.",
+      "Decide first where to compress. A JPEG sensor cuts memory traffic, which matters while Wi-Fi is busy. If your algorithm needs per-pixel color, the project recommends decoding the JPEG to RGB after capture."
     ],
     "features": [
       {
         "title": "Buffer ownership",
-        "detail": "The application borrows a frame with esp_camera_fb_get and returns it with esp_camera_fb_return. This lets the driver reuse scarce capture memory."
+        "detail": "Borrow a frame with esp_camera_fb_get and return it with esp_camera_fb_return, so the driver can reuse scarce memory."
       },
       {
         "title": "Continuous capture",
-        "detail": "Multiple buffers keep acquisition running while the application handles an earlier JPEG."
+        "detail": "Multiple buffers keep capturing while your code handles an earlier JPEG."
       },
       {
         "title": "OV5640 autofocus",
-        "detail": "An optional interface initializes focus firmware, triggers a focus cycle and reports its status on supported modules."
+        "detail": "An optional API loads focus firmware, runs a focus cycle and reports status on supported modules."
       }
     ],
     "howItWorks": [
-      "The configuration supplies the external clock, SCCB control pins, pixel data bus and synchronization signals. The driver initializes the sensor and allocates storage for the requested frame size and format. With a single buffer it waits for frame synchronization and stops capture after completing the image. A queued configuration overlaps capture and consumption at the cost of additional memory and processor load."
+      "Your config sets the clock, SCCB control pins, pixel bus and sync signals. The driver starts the sensor and allocates memory for the frame size and format. One buffer captures one image per request; a queue overlaps capture and processing but uses more memory and CPU."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -374,40 +374,40 @@
       ],
       "prerequisites": [
         "ESP-IDF or Arduino ESP32 environment",
-        "Board pin map and enabled PSRAM for most capture settings"
+        "Board pin map and PSRAM enabled for most capture settings"
       ],
-      "notes": "Check the sensor format table before selecting JPEG. Some devices deliver only raw or grayscale data."
+      "notes": "Check the sensor format table before choosing JPEG. Some sensors output only raw or grayscale."
     },
     "setupAndUsage": [
       "Create the camera_example project using idf.py create-project-from-example \"espressif/esp32-camera:camera_example\".",
-      "Select the target and verify the camera pin assignment against the module schematic.",
-      "Enable external RAM where required and start with one modest JPEG buffer.",
-      "Build, flash and inspect the reported frame dimensions and byte count.",
-      "Return each frame after use and test the HTTP stream before increasing resolution or buffer count."
+      "Select the target and check pins against the module schematic.",
+      "Enable external RAM if needed; start with one modest JPEG buffer.",
+      "Build, flash and check the reported frame size and byte count.",
+      "Return every frame. Test the stream before raising resolution or buffers."
     ],
     "useCases": [
-      "Serve periodic photographs of a printer bed.",
-      "Convert snapshots to RGB for a local inspection algorithm.",
-      "Evaluate autofocus on an OV5640 close-up camera."
+      "Serve periodic photos of a printer bed.",
+      "Convert snapshots to RGB for local inspection.",
+      "Test autofocus on an OV5640 close-up camera."
     ],
-    "alternatives": "A USB webcam and Linux host provide a convenient video stack. This component gives an embedded application direct control over sensor setup, memory allocation and the timing of each exposure request.",
+    "alternatives": "A USB webcam on Linux gives you a ready video stack. This driver gives embedded code direct control of the sensor, memory and capture timing.",
     "limitations": [
       "The documented PSRAM exception is JPEG at CIF resolution or below.",
       "Raw RGB or YUV capture can lose data under Wi-Fi load.",
-      "Continuous multibuffer operation is recommended for JPEG only."
+      "Continuous multibuffer mode is recommended for JPEG only."
     ],
     "faqs": [
       {
         "q": "Why does capture stop after a few images?",
-        "a": "Check every success and error path for a matching frame return. Retaining all available buffers leaves the driver nowhere to put the next picture."
+        "a": "Some code path isn't returning its frame. Once you hold every buffer, the driver has nowhere to put the next picture."
       },
       {
         "q": "Can I add autofocus to an OV2640 by enabling the configuration option?",
-        "a": "The documented autofocus API targets OV5640. An unsupported sensor or disabled feature returns ESP_ERR_NOT_SUPPORTED."
+        "a": "No. The autofocus API targets OV5640. Other sensors, or a disabled feature, return ESP_ERR_NOT_SUPPORTED."
       },
       {
         "q": "Why does increasing jpeg_quality sometimes make a picture look worse?",
-        "a": "For the OV sensors in the example, the setting runs from 0 to 63 and a smaller number requests higher quality. Compare frame sizes and capture times at a constant resolution before choosing a setting. A sharper JPEG usually needs more bytes, so a camera that captures well on the bench can still struggle to deliver the desired stream rate over Wi-Fi."
+        "a": "On the example's OV sensors it runs from 0 to 63, and lower means better. Sharper JPEGs are bigger and can miss your Wi-Fi stream rate. Compare frame sizes and capture times at one resolution."
       }
     ],
     "links": {
@@ -1314,28 +1314,28 @@
     }
   },
   "iandchasse--silkscreen-pcb": {
-    "tagline": "Silkscreen is a two-layer ESP32-S3 e-reader mainboard designed around Good Display 4.26-inch panels, with assembly options for touch and frontlighting.",
+    "tagline": "Silkscreen is a two-layer ESP32-S3 e-reader mainboard for Good Display 4.26-inch panels, with assembly options for touch and frontlighting.",
     "overview": [
-      "The panel choice determines more than the appearance of the finished reader. A plain GDEY0426T82 needs a different set of populated components from a touch or illuminated variant. Choose the display first, then use the corresponding assembly instructions when reviewing the bill of materials and placement data for a factory order.",
-      "The repository covers the mainboard and its manufacturing workflow. The builder supplies the display, protected battery, microSD card and enclosure. Native USB makes it possible to develop firmware after assembly without adding a serial bridge. The KiCad 9 project is also useful for adapting the outline or controls to a different reader body."
+      "Pick the panel first. A plain GDEY0426T82 needs different parts from a touch or lit variant, so follow the matching assembly notes when reviewing the BOM and placement data.",
+      "The repo covers the mainboard and its manufacturing files. You add the display, protected battery, microSD card and case. Native USB means no serial bridge for firmware work. The KiCad 9 project can be adapted to a new outline or controls."
     ],
     "features": [
       {
         "title": "Memory headroom",
-        "detail": "The ESP32-S3-WROOM-1 N16R8 includes 16 MB of flash and 8 MB of octal PSRAM for application code, page buffers and rendering work."
+        "detail": "The ESP32-S3-WROOM-1 N16R8 has 16 MB of flash and 8 MB of octal PSRAM for code, page buffers and rendering."
       },
       {
         "title": "Compact controls",
-        "detail": "Eight buttons share two analog resistor ladders, leaving digital pins for other functions."
+        "detail": "Eight buttons share two analog resistor ladders, freeing digital pins."
       },
       {
         "title": "Panel options",
-        "detail": "The 24-pin SPI interface targets plain, touch, frontlight and combined variants of the specified Good Display family."
+        "detail": "The 24-pin SPI interface supports plain, touch, frontlight and combined variants of the Good Display family."
       }
     ],
     "howItWorks": [
-      "The processor reads stored content, prepares a page in memory and transfers it to the e-paper controller over SPI. A key press changes the voltage on one of the resistor ladders, allowing firmware to identify a button from an ADC reading. SW10 is a wake input. Because the 3.3 V rail stays live, firmware sleep behavior influences battery life even when the screen appears inactive.",
-      "For an assembly quote, separate the mandatory components from the option groups before comparing prices. A plain panel can leave accessory components unpopulated, while a frontlit panel needs its matching support circuitry. Review the supplier’s proposed substitutions alongside the placement preview. A replacement with the same electrical description can still put a connector opening or switch actuator on the wrong side of the reader."
+      "The processor builds each page in memory and sends it to the e-paper controller over SPI. Each key shifts a ladder voltage that firmware reads on an ADC. SW10 is a wake input. The 3.3 V rail stays live, so firmware sleep sets battery life even when the screen looks idle.",
+      "For a quote, split required parts from option groups: a plain panel skips accessory parts, a frontlit one needs its support circuit. Check substitutions against the placement preview, since an equivalent part can still put a connector or switch on the wrong side."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1346,34 +1346,34 @@
         "KiCad 9 for design changes and verified manufacturing files",
         "Protected single-cell pack with compatible JST-PH 2 mm plug and 4.2 V charge rating"
       ],
-      "notes": "Confirm polarity and the battery manufacturer’s acceptance of approximately 115 mA charging. Connector fit alone is insufficient."
+      "notes": "Confirm polarity and that the battery maker accepts about 115 mA charging. A plug that fits is not enough."
     },
     "setupAndUsage": [
-      "Select the panel suffix and identify which optional components must be populated.",
-      "Review the fabrication checklist, Gerbers, BOM and component placement CSV for one board revision.",
-      "Check supplier substitutions and the assembly preview before ordering the two-layer board.",
-      "Inspect the assembled connectors and verify supply polarity before fitting the panel and battery.",
-      "Flash compatible firmware through USB-C and test keys, page refresh and wake behavior before closing the case."
+      "Pick the panel suffix and note which optional parts to populate.",
+      "Review the fab checklist, Gerbers, BOM and placement CSV for one revision.",
+      "Check substitutions and the assembly preview before ordering the two-layer board.",
+      "Check connectors and supply polarity before fitting panel and battery.",
+      "Flash firmware over USB-C; test keys, refresh and wake before closing the case."
     ],
     "useCases": [
-      "Build a pocket reader with physical page controls.",
-      "Compare power use with and without frontlighting.",
-      "Modify a KiCad layout for an experimental reader enclosure."
+      "Build a pocket reader with physical page buttons.",
+      "Compare power use with and without frontlight.",
+      "Modify the KiCad layout for an experimental case."
     ],
-    "alternatives": "An integrated commercial reader saves sourcing and assembly work. An ESP32 e-paper evaluation board simplifies initial graphics experiments. Silkscreen adds handheld controls, storage and charging to an editable mainboard design.",
+    "alternatives": "A commercial reader saves sourcing and assembly. An ESP32 e-paper eval board is simpler for graphics tests. Silkscreen adds buttons, storage and charging on an editable board.",
     "limitations": [
-      "The display sets a documented operating range of 0 to 50 degrees Celsius.",
-      "Earlier revisions omit the BOOT button fitted from Rev 1.04.",
+      "The display's documented operating range is 0 to 50 degrees Celsius.",
+      "Revisions before Rev 1.04 lack the BOOT button.",
       "The smaller X3-sized fabrication set is experimental."
     ],
     "faqs": [
       {
         "q": "Will any 24-pin e-paper panel work?",
-        "a": "Compare pin assignments, controller and accessory connections with the supported family. Matching contact count cannot guarantee electrical compatibility."
+        "a": "Not necessarily. Compare pinout, controller and accessory connections with the supported family; pin count alone proves nothing."
       },
       {
         "q": "Can I order the full-size PCB and trim it for the smaller case?",
-        "a": "Use the separate preview Gerbers for the smaller outline. The factory produces that shape directly, avoiding damage to routed copper."
+        "a": "Use the separate preview Gerbers for the smaller outline, so the factory cuts it without damaging copper."
       }
     ],
     "links": {
@@ -3032,28 +3032,28 @@
     }
   },
   "kalicocrew--kalico": {
-    "tagline": "Kalico is a community Klipper fork that adds programmable macros, mesh validation and motion-related changes for builders maintaining their own printer configurations.",
+    "tagline": "Kalico is a community Klipper fork that adds programmable macros, mesh validation and motion changes for builders who maintain their own printer configs.",
     "overview": [
-      "A printer with custom tool changes, probing routines or unusual kinematics can accumulate a large collection of startup macros. Kalico extends the available math and template options and provides a command to reload macros during development. That shortens the edit cycle when testing a calculation or changing a conditional response.",
-      "Migration deserves a careful inventory of the host. Existing configuration and macros normally live in printer_data, while third-party extensions often install files inside the Klipper checkout. Replacing the latter can leave the configuration intact but remove the module it references. The project explicitly calls out add-ons such as Beacon and LED effects."
+      "Custom tool changes, probing or odd kinematics pile up startup macros. Kalico adds math and template options and a command to reload macros as you develop them.",
+      "Before migrating, take stock. Config and macros live in printer_data, but extensions often install inside the Klipper checkout. Replace it and your config survives without the module it needs. The project names add-ons such as Beacon and LED effects."
     ],
     "features": [
       {
         "title": "Macro development",
-        "detail": "RELOAD_GCODE_MACROS supports iteration, and the fork documents Python templates and external Python macro includes for more complex logic."
+        "detail": "RELOAD_GCODE_MACROS speeds iteration. The fork documents Python templates and external Python macro includes for complex logic."
       },
       {
         "title": "Mesh inspection",
-        "detail": "BED_MESH_CHECK provides a validation step for measured bed data before relying on compensation."
+        "detail": "BED_MESH_CHECK validates measured bed data before you rely on compensation."
       },
       {
         "title": "Calibration feedback",
-        "detail": "The resonance tester can warn about active fans during an input-shaper measurement, helping identify a potential source of vibration."
+        "detail": "The resonance tester warns when fans run during an input-shaper measurement, a possible vibration source."
       }
     ],
     "howItWorks": [
-      "Like Klipper, Kalico combines a general-purpose host with one or more microcontrollers. Host software interprets configuration and plans work while the controllers handle precise hardware timing. That split means a successful host startup is only the first test after migration. Validate the connection to every MCU, then check inputs and the behavior of custom commands before asking the machine to move.",
-      "A useful migration test is to capture the behavior of a familiar startup routine before switching. Record which mesh profile is selected, which messages appear and whether object exclusion is already available. Kalico’s additions include changed defaults for several modules. Comparing the sequence on a cold, stationary machine can expose unexpected assumptions in a macro before any heaters or motors become involved."
+      "Like Klipper, Kalico pairs a Linux host that plans moves with microcontrollers that handle timing. A clean host start is only the first check. Confirm every MCU connects, then check inputs and custom commands before anything moves.",
+      "Before switching, note how a startup routine behaves: which mesh profile loads, which messages appear, whether object exclusion works. Kalico changes several module defaults. Rerun it on a cold, stationary machine to catch macro assumptions before heaters or motors run."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3061,37 +3061,37 @@
         "Compatible probes, motor drivers and separately installed extensions"
       ],
       "prerequisites": [
-        "Existing Klipper service and Python environment for the documented migration route",
-        "Backups of printer configuration, macros and installed module information"
+        "Existing Klipper service and Python environment for the documented migration",
+        "Backups of printer config, macros and installed modules"
       ],
-      "notes": "A fresh host needs the installation procedure or a supported installer such as KIAUH. The migration commands assume an existing service layout."
+      "notes": "A fresh host needs the install procedure or an installer such as KIAUH. The migration commands assume an existing service layout."
     },
     "setupAndUsage": [
-      "Save the current configuration and record the working host and MCU revisions.",
-      "Follow the migration instructions to preserve the old checkout and install Kalico at the expected service path.",
-      "Update the Python environment if required and reinstall external modules for the new checkout.",
-      "Start the service and resolve unknown configuration sections before checking endstops and temperature readings.",
-      "Test a harmless macro reload and inspect an existing mesh before attempting a supervised first print."
+      "Back up the config and note the working host and MCU revisions.",
+      "Follow the migration steps: keep the old checkout and install Kalico at the service path.",
+      "Update the Python environment if needed and reinstall external modules.",
+      "Start the service and fix unknown config sections, then check endstops and temperatures.",
+      "Try a harmless macro reload and inspect a mesh before a supervised first print."
     ],
     "useCases": [
-      "Develop a configurable tool-preparation routine.",
+      "Develop a configurable tool-prep routine.",
       "Check bed data before a long print.",
-      "Investigate fan-related vibration during resonance calibration."
+      "Track down fan vibration during resonance calibration."
     ],
-    "alternatives": "Upstream Klipper has a wider baseline of installation guides and commonly tested extensions. Kalico is worth evaluating when its added commands solve a specific limitation in an existing configuration.",
+    "alternatives": "Upstream Klipper has more install guides and more tested extensions. Try Kalico when one of its commands fixes a specific limit in your config.",
     "limitations": [
-      "Some defaults and command behaviors differ from upstream.",
-      "External plugins can require reinstallation or adaptation.",
-      "Executable macros should receive the same review as other code running on the host."
+      "Some defaults and commands behave differently from upstream.",
+      "External plugins may need reinstalling or adapting.",
+      "Review executable macros like any other code running on the host."
     ],
     "faqs": [
       {
         "q": "Will switching erase my printer.cfg?",
-        "a": "The documented migration leaves printer_data in place. Preserve a backup anyway and check that every module referenced by the configuration is available."
+        "a": "No. The migration leaves printer_data in place. Back it up anyway and check every module your config references is installed."
       },
       {
         "q": "Why did a probe disappear after migration?",
-        "a": "Some probe installers place code inside the previous Klipper directory. Reinstall the matching extension against Kalico and review its startup messages."
+        "a": "Some probe installers put code in the old Klipper directory. Reinstall the extension against Kalico and read its startup messages."
       }
     ],
     "links": {

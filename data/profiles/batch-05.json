@@ -3589,67 +3589,67 @@
     }
   },
   "tangency-labs--pcbcraft-gpl": {
-    "tagline": "PCBcraft is an early Rust electronics design application with schematic, board, library and check views in one window. Its current workflow takes a small flat circuit through footprint assignment, manual routing and KiCad board export.",
+    "tagline": "PCBcraft is an early Rust PCB design app with schematic, board, library and check views in one window. It takes a small flat circuit through footprints, manual routing and KiCad export.",
     "overview": [
-      "The supplied LED example is a good measure of the project's present scope. It covers a connector, passive components, a polarized device and a few connections that can be checked visually. The editor distinguishes the logical net from the orthogonal lines that present it on the schematic. Moving a symbol should preserve its electrical identity even when the drawing changes.",
-      "The same design engine is accessible through Model Context Protocol tools. A client can inspect the project, run checks, request a preview or submit a group of edits. Stable object identifiers and revision guards help a client refer to the intended components when a person also has the desktop window open. This is particularly useful for studying collaboration between an editor and an automation tool."
+      "The bundled LED example shows the current scope: a connector, passives, a polarized part and a few connections. The editor keeps each logical net separate from the schematic lines that draw it, so moving a symbol keeps its connections.",
+      "Model Context Protocol tools expose the same engine. A client can inspect the project, run checks, preview or submit edit batches. Stable object IDs and revision guards keep it on the right parts while you edit in the window."
     ],
     "features": [
       {
         "title": "Library editing",
-        "detail": "Symbol and footprint tools expose pins, unit membership, pad dimensions, drills and drawing primitives. Definitions can live in a project or a reusable .pcbcraft-lib collection."
+        "detail": "Edit pins, units, pad sizes, drills and drawing primitives. Store definitions in the project or a reusable .pcbcraft-lib collection."
       },
       {
         "title": "Board synchronization",
-        "detail": "Sync to PCB preserves existing placements while reconciling pad nets. Airwires reflect actual same-layer copper connectivity so remaining work is visible after routing."
+        "detail": "Sync to PCB keeps placements and updates pad nets. Airwires follow real same-layer copper, so you see what is left to route."
       },
       {
         "title": "Manufacturing geometry",
-        "detail": "The editor handles a rectangular board outline and dimensioned circular cutouts exported on Edge.Cuts. Checks identify shorts, clearance problems and copper too close to edges or cutouts."
+        "detail": "Rectangular outlines and dimensioned circular cutouts export on Edge.Cuts. Checks catch shorts, clearance errors and copper too close to edges or cutouts."
       }
     ],
     "howItWorks": [
-      "The document model, geometry, rule checks and user interface live in separate Rust crates. A schematic edit creates or changes a net, and board synchronization translates the logical connection into pad assignments. The router then joins compatible pads with copper. A Checks finding carries affected object IDs so a user or connected tool can return to the specific geometry that needs attention."
+      "Model, geometry, rule checks and UI are separate Rust crates. A schematic edit changes a net, board sync turns it into pad assignments, and the router joins same-net pads with copper. Each Checks finding lists the affected object IDs, so you or a tool can jump straight to it."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Native Rust desktop application on Linux, WSLg or Windows",
-        "Installed KiCad symbol and footprint libraries for supported imports",
-        "Front-side SMD and supported plated through-hole components"
+        "Native Rust desktop app on Linux, WSLg or Windows",
+        "Installed KiCad symbol and footprint libraries for imports",
+        "Front-side SMD and supported plated through-hole parts"
       ],
       "prerequisites": [
-        "Rust 1.95 or newer and platform window-system development packages",
+        "Rust 1.95 or newer and platform window-system dev packages",
         "KiCad for inspecting exported boards",
         "Optional MCP client for automation"
       ],
-      "notes": "Use the desktop application for a file-based workflow. The shared engine and interface compile to WebAssembly, but browser host-file operations remain unfinished."
+      "notes": "Use the desktop app for files. The engine and UI compile to WebAssembly, but browser file operations are unfinished."
     },
     "setupAndUsage": [
-      "Install the documented Rust and platform dependencies and launch cargo run -p pcbcraft -- --sample.",
-      "Open the LED example or press A to place a supported symbol.",
-      "Press W and select two pin circles to create a connection, then assign matching footprints.",
-      "Choose Sync to PCB, position the parts and use X to route between same-net pads.",
-      "Inspect Checks, resolve remaining findings and reopen the exported board in KiCad for independent review."
+      "Install the Rust and platform dependencies and run cargo run -p pcbcraft -- --sample.",
+      "Open the LED example or press A to place a symbol.",
+      "Press W and pick two pins to connect them, then assign footprints.",
+      "Choose Sync to PCB, place parts and press X to route same-net pads.",
+      "Fix the Checks findings and review the exported board in KiCad."
     ],
     "useCases": [
-      "Teach how a schematic net becomes a copper connection.",
-      "Evaluate automated edits against a running desktop design.",
-      "Create a small reusable library of custom connector footprints."
+      "Teach how a schematic net becomes copper.",
+      "Test automated edits against a running desktop design.",
+      "Build a small library of custom connector footprints."
     ],
-    "alternatives": "KiCad is the more complete choice for complex production boards. PCBcraft provides a smaller environment for experimenting with typed edit commands, atomic batches and a shared interactive and automated design model.",
+    "alternatives": "Use KiCad for complex production boards. PCBcraft is a small testbed for typed edit commands, atomic batches and one model shared by people and automation.",
     "limitations": [
-      "The demonstrated workflow is a flat schematic with basic routing.",
+      "Demonstrated only for flat schematics with basic routing.",
       "Constrained outline sketches are planned.",
-      "Browser open, save and export support is incomplete."
+      "Browser open, save and export are incomplete."
     ],
     "faqs": [
       {
         "q": "Will syncing erase my component placement?",
-        "a": "The documented synchronization retains existing positions and updates pad nets. Inspect changed footprints after a library edit because their pad geometry may differ."
+        "a": "No. Sync keeps positions and updates pad nets. After a library edit, check changed footprints, since their pads may differ."
       },
       {
         "q": "Why does a wire connection get rejected?",
-        "a": "The editor refuses to silently combine conflicting existing nets. Check the net assigned to each pin before retrying the connection."
+        "a": "The editor won't silently merge two conflicting nets. Check each pin's net before retrying."
       }
     ],
     "links": {
@@ -3793,66 +3793,66 @@
     }
   },
   "openscad--openscad": {
-    "tagline": "OpenSCAD creates solid models from text descriptions. A bracket, enclosure or adapter can become a small program whose dimensions change together when a builder adjusts a parameter.",
+    "tagline": "OpenSCAD builds solid models from code. A bracket, enclosure or adapter becomes a short program whose dimensions update together when you change a parameter.",
     "overview": [
-      "Imagine a plate with four mounting holes. The plate width may change between projects, but every hole should remain the same distance from its nearest edge. Expressing the hole centers in terms of width, length and edge distance keeps that relationship intact. The resulting script records why the holes move when the dimensions change, which is valuable when returning to a design months later.",
-      "Two main modeling techniques cover much of this work. Constructive solid geometry combines volumes through operations such as union, difference and intersection. Extrusion gives a two-dimensional outline depth or revolves a profile around an axis. A part can mix those techniques, for example by extruding a panel outline and subtracting cylinders for fasteners."
+      "Take a plate with four mounting holes. The width changes between projects, but each hole stays the same distance from its edge. Write the hole centers from width, length and edge distance, and the script keeps that rule for you.",
+      "Two techniques cover most work. Constructive solid geometry combines volumes with union, difference and intersection. Extrusion gives a 2D outline depth or revolves a profile around an axis. Mix them: extrude a panel outline, then subtract cylinders for screws."
     ],
     "features": [
       {
         "title": "Reusable modules",
-        "detail": "A named module can describe one mounting boss, hinge segment or ventilation slot. Repeating it with different positions keeps the geometry consistent when a diameter changes."
+        "detail": "A module can describe one mounting boss, hinge segment or vent slot. Repeated copies stay consistent when a diameter changes."
       },
       {
         "title": "Drawing exchange",
-        "detail": "DXF paths provide a way to reuse a two-dimensional mechanical drawing. The project also documents reading design parameters from DXF data."
+        "detail": "Reuse 2D mechanical drawings as DXF paths. The project also documents reading design parameters from DXF data."
       },
       {
         "title": "Mesh exchange",
-        "detail": "OpenSCAD reads and creates STL and OFF models. A supplied mesh can participate in a larger construction, while the script remains the editable record of newly added features."
+        "detail": "OpenSCAD reads and writes STL and OFF. An imported mesh can join a larger build while the script records the new features."
       }
     ],
     "howItWorks": [
-      "The editor and three-dimensional view show two representations of the same design. The program evaluates dimensions and transformations to construct a tree of geometry operations. Preview is useful for quick edits to spacing and orientation. A full render evaluates the solid intended for export. Keeping those stages separate makes it practical to iterate on a pattern of holes before waiting for the complete model to finish."
+      "The editor and 3D view show the same design. The program evaluates dimensions and transforms into a tree of geometry operations. Use the fast preview to tune spacing and orientation, then run the full render to build the solid you export."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Linux and other supported Unix systems, Windows and macOS",
         "DXF outlines and STL or OFF mesh files",
-        "Common 3D printing slicers accepting exported STL geometry"
+        "Common 3D printing slicers that accept STL"
       ],
       "prerequisites": [
-        "OpenSCAD desktop release or a source build with the documented platform dependencies",
-        "Measured dimensions, a consistent unit convention and any referenced external libraries"
+        "OpenSCAD desktop release or a source build with the documented dependencies",
+        "Measured dimensions, one unit convention and any external libraries you use"
       ],
-      "notes": "Store the SCAD file with its includes and imported assets. An exported triangle mesh preserves the resulting shape but loses the design relationships expressed in the program."
+      "notes": "Keep the SCAD file with its includes and assets. An exported mesh keeps the shape but loses the design rules."
     },
     "setupAndUsage": [
-      "Install a platform binary and open a new script beside the model preview.",
-      "Declare the principal dimensions and construct the basic solid from primitives or an extruded outline.",
-      "Place a repeated feature using a module and calculate its coordinates from the main dimensions.",
-      "Subtract openings and inspect the preview from several angles, then change one parameter to test the intended relationship.",
-      "Render the finished solid and inspect the exported STL at the correct scale in a slicer."
+      "Install a binary and open a new script.",
+      "Declare the main dimensions and build the base solid from primitives or an outline.",
+      "Place a repeated feature with a module, with coordinates calculated from the main dimensions.",
+      "Subtract openings, check the preview from several angles, then change a parameter to test the rule.",
+      "Render and check the exported STL at the right scale in a slicer."
     ],
     "useCases": [
       "Generate mounting plates for several controller widths.",
-      "Create a configurable grid of ventilation openings.",
-      "Extrude an existing DXF panel drawing into a printable spacer."
+      "Make a configurable grid of vent openings.",
+      "Extrude a DXF panel drawing into a printable spacer."
     ],
-    "alternatives": "FreeCAD offers sketches and interactive feature editing. Blender excels at sculpted and artistic forms. OpenSCAD is especially effective when the dimensions follow repeatable rules and the designer wants to review geometry changes as text.",
+    "alternatives": "FreeCAD offers sketches and interactive feature editing. Blender suits sculpted, artistic forms. OpenSCAD fits when dimensions follow rules and you want to review changes as text.",
     "limitations": [
-      "Direct face dragging is outside the primary modeling workflow.",
-      "Detailed boolean operations can take time to render.",
-      "Imported meshes do not automatically recover their original CAD constraints."
+      "Direct face dragging is outside the main workflow.",
+      "Detailed boolean operations can be slow to render.",
+      "Imported meshes don't recover their original CAD constraints."
     ],
     "faqs": [
       {
         "q": "Can one script generate several enclosure sizes?",
-        "a": "Yes. Define shared dimensions once and derive the lid, body and fastener positions from them. Test both the smallest and largest versions for interference."
+        "a": "Yes. Define shared dimensions once and derive lid, body and screw positions from them. Test the smallest and largest for interference."
       },
       {
         "q": "Why does my exported STL lack adjustable dimensions?",
-        "a": "STL stores a surface mesh. Keep the SCAD source and change the parameters there before rendering another export."
+        "a": "STL stores only a surface mesh. Change parameters in the SCAD source and export again."
       }
     ],
     "links": {
@@ -3860,66 +3860,66 @@
     }
   },
   "rishigundakaram--cadquery-mcp-server": {
-    "tagline": "CadQuery MCP Server connects a conversational client to Python-based solid modeling experiments. Its source includes a code generator and a proposed visual review pipeline that renders a model from several directions.",
+    "tagline": "CadQuery MCP Server connects a chat client to Python solid modeling. It includes a code generator and a proposed review step that renders a model from several sides.",
     "overview": [
-      "The most concrete input is a CadQuery Python file and a description of what the finished object should look like. The repository uses a mug with a handle as an example. A reviewer could ask whether a handle appears on the side and whether the top is open. Exact wall thickness, hole spacing and tolerances require measurements of the underlying geometry beyond what those images establish.",
-      "The README and implementation describe different stages of development. The README labels generate_cad_query a stub, while the inspected server contains a lazy loader for ricemonster/codegpt-small-sft and a text generation path. That discrepancy matters when estimating installation size and deciding whether to run model code locally. Treat the checkout as an experimental integration and verify the behavior of the chosen revision."
+      "You give it a CadQuery file and a description of the object. In the repo's mug example, a reviewer asks whether the handle is on the side and the top is open. Wall thickness, hole spacing and tolerances need real measurements, not images.",
+      "The README calls generate_cad_query a stub, but the server has a lazy loader for ricemonster/codegpt-small-sft and a text generation path. That affects install size and whether model code runs locally. Treat it as experimental."
     ],
     "features": [
       {
         "title": "Model handoff",
-        "detail": "The documented script convention ends with show_object(result). This gives the rendering path a specific object to capture instead of guessing which of several intermediate solids represents the finished part."
+        "detail": "Scripts end with show_object(result), which tells the renderer which solid is the finished part."
       },
       {
         "title": "Multiple viewpoints",
-        "detail": "The verification tool describes right, top, bottom and isometric views. The helper prepares an STL and uses Blender to generate PNG views for visual analysis."
+        "detail": "The verification tool describes right, top, bottom and isometric views. The helper writes an STL and renders PNG views with Blender."
       },
       {
         "title": "Evaluation material",
-        "detail": "A server test, verifier tests and a separate evaluation script accompany packaged cases and recorded results. These provide a starting point for comparing an implementation change with previous behavior."
+        "detail": "A server test, verifier tests and an evaluation script come with packaged cases and recorded results, for comparing a change with earlier behavior."
       }
     ],
     "howItWorks": [
-      "The intended sequence is to render a trusted Python model, generate images and pass the views and criteria to an OpenAI-based verifier. There is a visible integration issue in the inspected source. The synchronous tool calls the asynchronous verify_model helper and immediately reads result.status without awaiting it. That can leave a coroutine where a completed result is expected. Confirm this boundary in a test before relying on a returned verdict."
+      "The plan: render a trusted Python model, make images, and send views and criteria to an OpenAI-based verifier. The inspected source has a bug: the synchronous tool calls the async verify_model helper and reads result.status without awaiting it, so it can get a coroutine instead of a result. Test this before trusting a verdict."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Python and CadQuery environment managed with uv",
-        "Blender for the implemented PNG rendering path",
-        "MCP-compatible client or the interactive MCP Inspector"
+        "Blender for the PNG rendering path",
+        "MCP-compatible client or the MCP Inspector"
       ],
       "prerequisites": [
         "Trusted CAD scripts and the optional CAD dependency group",
-        "Appropriate model access and permission to submit rendered views for external analysis"
+        "Model access and permission to send rendered views for external analysis"
       ],
-      "notes": "The generator loads model code with remote-code trust enabled. Review the model and restrict the execution environment before running generated Python or opening confidential designs."
+      "notes": "The generator loads model code with remote-code trust enabled. Review the model and lock down the environment before running generated Python or opening confidential designs."
     },
     "setupAndUsage": [
-      "Clone the repository and install the CAD environment with uv sync --extra cad.",
-      "Run uv run python tests/test_server.py and inspect tool registration with uv run mcp dev server.py.",
-      "Prepare a small known solid ending in show_object(result) and define one visually checkable criterion.",
-      "Exercise verify_cad_query on that fixture and confirm the asynchronous helper actually completes before evaluating the response.",
-      "Compare the rendered views with the source dimensions and run the evaluation harness after any integration fix."
+      "Clone the repo and run uv sync --extra cad.",
+      "Run uv run python tests/test_server.py and check tool registration with uv run mcp dev server.py.",
+      "Write a small solid ending in show_object(result) and one criterion you can check by eye.",
+      "Run verify_cad_query on it and confirm the async helper finishes before reading the response.",
+      "Compare the views with the source dimensions, and rerun the evaluation harness after any fix."
     ],
     "useCases": [
-      "Study how an MCP client hands a parametric model to a renderer.",
-      "Compare the visibility of a missing feature across several camera views.",
-      "Build regression cases for a conversational CAD review tool."
+      "See how an MCP client hands a model to a renderer.",
+      "Check which camera views reveal a missing feature.",
+      "Build regression cases for a chat-based CAD review tool."
     ],
-    "alternatives": "Direct CadQuery scripts with geometric assertions are a better fit for dimensional acceptance tests. This server explores conversational requests and image-based review. OpenSCAD offers a separate text-driven route for designers who prefer constructive geometry without Python.",
+    "alternatives": "Plain CadQuery scripts with geometric assertions suit dimensional tests better. This server explores chat requests and image review. OpenSCAD is a text-driven option without Python.",
     "limitations": [
-      "The documented generator status conflicts with the implementation.",
-      "The verification wrapper appears to mishandle an asynchronous result.",
+      "The documented generator status conflicts with the code.",
+      "The verification wrapper appears to mishandle an async result.",
       "Images alone cannot certify manufacturing tolerances."
     ],
     "faqs": [
       {
         "q": "Can I use a PASS result as proof that a bore is 8 mm?",
-        "a": "No. Measure the modeled feature or use a geometric assertion. A rendered view can show the opening without establishing its precise diameter."
+        "a": "No. Measure the feature or use a geometric assertion. A render shows the hole, not its diameter."
       },
       {
         "q": "Does all verification happen locally?",
-        "a": "The helper creates local geometry and images, then calls an OpenAI verifier. Check data-sharing requirements before using proprietary models."
+        "a": "No. Geometry and images are made locally, then sent to an OpenAI verifier. Check data-sharing rules before using proprietary models."
       }
     ],
     "links": {
@@ -3927,27 +3927,27 @@
     }
   },
   "sctg-development--jlcpcb-account-mcp": {
-    "tagline": "jlcpcb-account-mcp compares a parts list with inventory in your own JLCPCB account. It can identify shortages, check LCSC catalogue pricing and prepare a cart proposal for a board run.",
+    "tagline": "jlcpcb-account-mcp checks a parts list against the inventory in your own JLCPCB account. It finds shortages, checks LCSC catalogue prices and drafts a cart for a board run.",
     "overview": [
-      "A purchasing decision starts with the number of boards, the quantity of each part per board and the stock already held. A reel in My Inventory may cover a prototype run while falling short for a small production batch. The BOM checker brings those figures together so the buyer can focus on missing quantities and minimum-order constraints.",
-      "Part selection also benefits from precise package names. A search for a 1 kilohm resistor can include package, power rating and stock requirements. The project specifically warns that 0603x2 describes a resistor array. Treating that as an ordinary 0603 chip resistor would produce an incompatible choice even though the resistance value looks correct. The datasheet tool can gather PDFs for a final footprint check."
+      "You need the board count, each part's quantity per board and your stock. A reel in My Inventory may cover a prototype but not a small batch. The BOM checker combines these to show shortages and minimum orders.",
+      "Search with exact packages. A 1 kilohm resistor search can include package, power rating and stock. The project warns that 0603x2 is a resistor array, not a plain 0603 resistor, even with the right value. The datasheet tool fetches PDFs for a final footprint check."
     ],
     "features": [
       {
         "title": "Inventory-aware search",
-        "detail": "my_inventory lists held parts and search_catalogue flags existing ownership alongside stock, quantity breaks and minimum orders. get_part provides a focused lookup by code."
+        "detail": "my_inventory lists your parts. search_catalogue flags owned parts beside stock, quantity breaks and minimum orders. get_part looks up one code."
       },
       {
         "title": "Dated local results",
-        "detail": "Live answers can enter a SQLite cache. The server reports the source and update time for fallback results and offers explicit refresh, status and offline-only operations."
+        "detail": "Live answers go into a SQLite cache. Fallback results show source and update time. Refresh, status and offline-only modes are explicit."
       },
       {
         "title": "Reviewable cart proposals",
-        "detail": "cart_from_bom can subtract owned stock and account for spares. The implementation requests confirmation before adding lines, and a cart addition does not place or pay for an order."
+        "detail": "cart_from_bom can subtract owned stock and add spares. It asks before adding lines, and a cart addition never places or pays for an order."
       }
     ],
     "howItWorks": [
-      "The server works through a dedicated Chromium-based browser profile signed into JLCPCB by the account owner. It sends requests through the logged-in site and filters some attributes locally. Broad searches can be truncated before that filtering happens. A narrower component description therefore improves the chance that the relevant candidate reaches the local comparison. The browser session and the separate local cache deserve the same care as other purchasing records."
+      "The server drives a dedicated Chromium-based browser profile signed in to your JLCPCB account, querying the site and filtering some attributes locally. Broad searches can be cut off before filtering, so describe parts narrowly. Protect the browser session and cache like other purchasing records."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3956,37 +3956,37 @@
         "MCP client such as Claude Code"
       ],
       "prerequisites": [
-        "Personal JLCPCB account and an isolated local browser profile",
-        "BOM CSV with identifiable component codes and a known board count"
+        "Personal JLCPCB account and an isolated browser profile",
+        "BOM CSV with identifiable part codes and a known board count"
       ],
-      "notes": "The opening README calls the server read-only, but its later cart section and implemented tools include confirmed writes. Review the installed tool set before granting a client access."
+      "notes": "The README opens by calling the server read-only, but its cart section and tools include confirmed writes. Review the installed tools before giving a client access."
     },
     "setupAndUsage": [
-      "Install the release wheel with uv or run uv sync in a development checkout.",
-      "Register jlcpcb-account-mcp with the client and review the browser choice before approving a dedicated window.",
-      "Sign in to your own account and compare one known inventory entry with the site's display.",
-      "Run check_bom with the intended board count and inspect missing quantities, exact packages and price tiers.",
-      "Refresh stale entries and review the current cart before deciding whether to approve any proposed additions."
+      "Install the release wheel with uv, or run uv sync in a dev checkout.",
+      "Register jlcpcb-account-mcp with the client and check the browser before approving its window.",
+      "Sign in and compare one inventory entry with the site.",
+      "Run check_bom with the board count; check shortages, packages and price tiers.",
+      "Refresh stale entries and review the cart before approving any additions."
     ],
     "useCases": [
-      "Estimate missing components for ten prototype boards.",
-      "Compare the replacement value of retained assembly stock.",
-      "Gather datasheets for candidate substitutes before finalizing a footprint."
+      "Estimate missing parts for ten prototype boards.",
+      "Price the replacement value of leftover stock.",
+      "Collect datasheets for substitutes before fixing a footprint."
     ],
-    "alternatives": "A distributor catalogue search is sufficient for a public stock check. This connector adds account-specific inventory reconciliation. A standalone BOM spreadsheet provides a more stable offline record when a purchasing decision must be reproduced later.",
+    "alternatives": "A distributor search covers public stock. This connector adds your account's inventory. A BOM spreadsheet is a steadier record if you must reproduce a purchase.",
     "limitations": [
-      "The integration relies on unofficial site endpoints that can change.",
-      "Cached prices may be stale and represent replacement cost.",
+      "It relies on unofficial site endpoints that can change.",
+      "Cached prices may be stale and show replacement cost.",
       "Cart additions accumulate when repeated."
     ],
     "faqs": [
       {
         "q": "Does the BOM check automatically order parts?",
-        "a": "No. Checking shortages and adding a proposed cart are separate operations. Even a confirmed cart addition leaves checkout and payment outstanding."
+        "a": "No. Checking shortages and adding a cart are separate steps. After a confirmed cart addition, you still check out and pay."
       },
       {
         "q": "Why did a filtered search miss a known component?",
-        "a": "Check the truncated flag and narrow the initial keyword. Some parameters are applied locally after the site has already limited the returned results."
+        "a": "Check the truncated flag and narrow the keyword. Some filters run locally after the site has capped the results."
       }
     ],
     "links": {

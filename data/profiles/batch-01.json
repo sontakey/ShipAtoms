@@ -3764,32 +3764,32 @@
     "links": {}
   },
   "yaqwsx--kikit": {
-    "tagline": "KiKit automates KiCad panelization, fabrication exports and stencil preparation. A saved command or Python script can rebuild an entire panel after a change to the original PCB.",
+    "tagline": "KiKit automates KiCad panelization, fabrication exports and stencil prep. A saved command or Python script rebuilds the panel after any change to the source PCB.",
     "overview": [
-      "When a small sensor board needs to be manufactured in a group, copying it repeatedly in the PCB editor works until the connector moves or the outline changes. KiKit keeps the individual board as the design source and describes how the production panel should be assembled. Repeating the process then becomes a build step instead of another round of manual placement.",
-      "A regular grid is only one possible arrangement. The Python library can place differently shaped boards, add substrate between them and define where they separate. This flexibility matters for curved outlines and mixed assemblies where a simple rectangular grid would waste material or leave fragile connections."
+      "Copying a board around the PCB editor works until a connector moves. KiKit keeps the single board as the source and describes how to build the panel, so each new panel is a build step, not manual placement.",
+      "Beyond grids, the Python library can place boards of different shapes, add substrate between them and set break points. That suits curved outlines and mixed panels, where a grid wastes material or leaves weak joints."
     ],
     "features": [
       {
         "title": "Panel separation",
-        "detail": "The project supports perforated mouse bites and V-cuts. Choose the method with the fabricator because the available separation paths and the finish left on a board edge differ."
+        "detail": "Mouse bites or V-cuts. Pick one with your fabricator, since allowed paths and edge finish differ."
       },
       {
         "title": "Independent electrical nets",
-        "detail": "Copies receive distinct nets in the generated panel. This helps KiCad’s design rule checker distinguish separate instances that would otherwise share identical signal names."
+        "detail": "Each copy gets its own nets, so KiCad’s design rule checker can tell instances apart that share signal names."
       },
       {
         "title": "Manufacturing exports",
-        "detail": "Manufacturer presets automate Gerber and assembly output. A build process can regenerate presentation pages alongside the files sent for review."
+        "detail": "Manufacturer presets automate Gerber and assembly output. A build can regenerate presentation pages with the review files."
       },
       {
         "title": "Stencil fixtures",
-        "detail": "The documentation covers printable self-registering solder paste stencils as well as alignment jigs for steel stencils. Both approaches address repeatable positioning of the paste openings over pads."
+        "detail": "The docs cover printable self-registering solder paste stencils and alignment jigs for steel stencils, both for placing paste openings repeatably over pads."
       }
     ],
     "howItWorks": [
-      "KiKit uses KiCad’s board data through its Python integration. A panel recipe combines the source PCB with placement rules, bridges and separation features. The resulting layout can be opened in the PCB editor for inspection before producing manufacturing layers.",
-      "The command line is convenient for a regular panel with predictable spacing. Python gives direct control over individual placements and substrate pieces. A Makefile can tie these operations to fabrication export so all deliverables are rebuilt from the same revision when the board changes."
+      "KiKit reads KiCad board data through its Python integration. A panel recipe combines the source PCB with placement rules, bridges and separation features. Inspect the result in the PCB editor before making manufacturing layers.",
+      "The command line suits regular panels. Python controls each placement and substrate piece. A Makefile can chain both to fabrication export, so every deliverable rebuilds from one revision."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3798,26 +3798,26 @@
         "Optional 3D printer for stencil alignment parts"
       ],
       "prerequisites": [
-        "Platform-specific KiKit installation compatible with the installed KiCad package",
+        "KiKit install for your platform that matches the installed KiCad package",
         "A source board with a valid outline",
-        "Fabricator limits for spacing, tabs, scoring and panel dimensions"
+        "Fabricator limits for spacing, tabs, scoring and panel size"
       ],
-      "notes": "The installation procedure depends on how KiCad packages its Python bindings on the operating system. Follow the matching guide before diagnosing an import error."
+      "notes": "Installation depends on how KiCad packages its Python bindings on your OS. Follow the matching guide before debugging an import error."
     },
     "setupAndUsage": [
-      "Run design rule checks on the individual board and save a clean source revision.",
-      "Install KiKit using the operating-system-specific instructions and confirm it can open the source board.",
-      "Choose a grid recipe for repeated rectangles or a Python layout for irregular placements and custom bridges.",
-      "Set separation features and inspect their distance from copper, connectors and sensitive components.",
-      "Generate the panel, reopen it in KiCad and inspect the outline, individual nets and separation points.",
-      "Export manufacturing data with the appropriate preset and verify the Gerber and drill views against the panel before submission."
+      "Run design rule checks on the single board and save a clean revision.",
+      "Install KiKit for your OS and confirm it opens the source board.",
+      "Use a grid recipe for rectangles, or Python for irregular placement and custom bridges.",
+      "Set separation features away from copper, connectors and sensitive parts.",
+      "Generate the panel and check outline, per-copy nets and break points in KiCad.",
+      "Export with the right preset and check Gerber and drill views before you submit."
     ],
     "useCases": [
-      "Produce a breakaway array of sensor boards.",
-      "Combine irregular controller and adapter boards in a shared panel.",
-      "Regenerate a stencil alignment jig after a board-outline change."
+      "Make a breakaway array of sensor boards.",
+      "Combine irregular controller and adapter boards in one panel.",
+      "Regenerate a stencil jig after an outline change."
     ],
-    "alternatives": "Manual placement in KiCad can be sufficient for a one-off layout. KiKit becomes especially useful when production panels need frequent revisions or repeated exports for different manufacturers.",
+    "alternatives": "Manual placement in KiCad is fine for a one-off. KiKit pays off when panels change often or go to several manufacturers.",
     "limitations": [
       "Manufacturer scoring and tab requirements vary.",
       "A panel that passes electrical checks can still be mechanically weak.",
@@ -3826,11 +3826,11 @@
     "faqs": [
       {
         "q": "Can I panelize a PCB with a curved outline?",
-        "a": "Yes. The library supports arbitrary board shapes and custom substrate bridges. Check that the chosen separation method follows a manufacturable path."
+        "a": "Yes. It handles any board shape and custom bridges. Check that your separation method follows a path the fab can cut."
       },
       {
         "q": "Will a source board edit update my old panel automatically?",
-        "a": "Regenerate the panel from the saved recipe. A build script can combine that operation with export so old manufacturing files are less likely to survive a revision."
+        "a": "No. Regenerate it from the saved recipe. A build script that also exports keeps stale manufacturing files out."
       }
     ],
     "links": {

@@ -1,9 +1,6 @@
 {
- "data/profiles/batch-01.json": {
-  "long-paragraph": 1
- },
  "data/profiles/batch-02.json": {
-  "long-paragraph": 23
+  "long-paragraph": 6
  },
  "data/profiles/batch-03.json": {
   "long-paragraph": 14
@@ -12,9 +9,9 @@
   "long-paragraph": 7
  },
  "data/profiles/batch-05.json": {
-  "long-paragraph": 16
+  "long-paragraph": 8
  },
  "data/profiles/batch-06.json": {
-  "long-paragraph": 24
+  "long-paragraph": 18
  }
 }

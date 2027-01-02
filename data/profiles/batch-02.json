@@ -395,23 +395,23 @@
     }
   },
   "espressif--esp-drone": {
-    "tagline": "ESP-Drone brings Crazyflie-derived flight control to Espressif hardware, with Wi-Fi control from a mobile app or gamepad and optional sensors for assisted flight.",
+    "tagline": "ESP-Drone runs Crazyflie-derived flight control on Espressif hardware. You fly it over Wi-Fi from a phone app or gamepad, with optional sensors for assisted flight.",
     "overview": [
-      "A quadcopter that stays level can still drift across a room or lose altitude. ESP-Drone makes those distinctions tangible by separating stabilization, height hold and position hold into different modes. A student can examine what each control loop needs to measure before expecting the aircraft to correct a particular kind of motion.",
-      "Choosing the board is as important as choosing the mode. The repository covers targets at different stages of development, including configurations intended for diagnostics. For a first airframe, use the documented flight hardware and its wiring reference so that motor outputs and sensor connections have a known starting point."
+      "A quadcopter can stay level and still drift or sink. ESP-Drone splits stabilization, height hold and position hold into separate modes, so students see what each control loop must measure before it can correct that motion.",
+      "Pick the board with care: some targets are only for diagnostics. For a first airframe, use the documented flight hardware and wiring reference so motors and sensors start from a known setup."
     ],
     "features": [
       {
         "title": "Wi-Fi piloting",
-        "detail": "A phone or gamepad supplies pilot commands over the wireless link. The onboard controller handles the rapid corrections needed between commands."
+        "detail": "A phone or gamepad sends commands over Wi-Fi. The onboard controller makes the fast corrections in between."
       },
       {
         "title": "Expandable sensing",
-        "detail": "Extension boards add the measurements required for height and position hold. This lets a class introduce assisted flight after studying basic attitude stabilization."
+        "detail": "Extension boards add the measurements for height and position hold, so a class can move to assisted flight after attitude control."
       }
     ],
     "howItWorks": [
-      "The flight-control core comes from Crazyflie. It combines requested motion with onboard measurements and adjusts motor outputs to reduce the difference. A pilot asking for a level attitude has supplied a different target from one asking to remain over a particular spot. Holding position requires feedback about translation as well as orientation, explaining why additional hardware enters the build even though the processor can run the control code."
+      "The Crazyflie-derived core compares requested motion with onboard measurements and adjusts the motors to close the gap. Staying level needs only orientation. Staying over a spot also needs sideways-motion feedback, so extra sensor hardware is required even though the processor can run the code."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -420,23 +420,23 @@
       ],
       "prerequisites": [
         "ESP-IDF release/v5.5 or release/v6.1 as supported by the target",
-        "Compatible mobile controller or gamepad and a clear test area"
+        "Compatible phone controller or gamepad and a clear test area"
       ],
-      "notes": "The ESP32-S31 requires the 6.1 preview target. Both S31 and P4 still need board-specific pin mapping and flight validation."
+      "notes": "The ESP32-S31 needs the 6.1 preview target. S31 and P4 both still need board-specific pin mapping and flight validation."
     },
     "setupAndUsage": [
-      "Choose a documented airframe and compare its board revision with the hardware reference and extension requirements.",
-      "Prepare the supported ESP-IDF branch, select the correct chip and review the board configuration before building.",
-      "Flash the controller and inspect startup diagnostics with the propellers removed. Check that the expected sensors initialize.",
-      "Connect the mobile controller and verify command response and motor assignment safely on the bench.",
-      "Follow the flight guide for a supervised stabilization test before adding the required extensions and evaluating hold modes."
+      "Choose a documented airframe and check its board revision against the hardware reference.",
+      "Set up the supported ESP-IDF branch, select the chip and review the board config.",
+      "Flash with the propellers removed and read the startup diagnostics. Check that the expected sensors start.",
+      "Connect the controller and safely check command response and motor order on the bench.",
+      "Run a supervised stabilization test from the flight guide, then add extensions for hold modes."
     ],
     "useCases": [
-      "Demonstrate the difference between attitude and altitude control.",
+      "Show attitude versus altitude control.",
       "Study how a Wi-Fi pilot link interacts with onboard stabilization.",
-      "Evaluate a sensor extension on a known educational airframe."
+      "Test a sensor extension on a known educational airframe."
     ],
-    "alternatives": "Crazyflie offers its own established aircraft and expansion ecosystem. ESP-Drone is particularly relevant to courses already using ESP-IDF where students want to follow familiar Espressif build tools into a flight application.",
+    "alternatives": "Crazyflie has its own aircraft and expansion boards. ESP-Drone suits courses already using ESP-IDF.",
     "limitations": [
       "The current P4 profile is a radio-free diagnostic configuration.",
       "The maintainers describe project support as limited since December 2022.",
@@ -445,15 +445,15 @@
     "faqs": [
       {
         "q": "Can I enable altitude hold just by changing a setting?",
-        "a": "The documented height-hold mode needs an extension board. Check the hardware reference and confirm the sensor is detected before selecting the mode."
+        "a": "No. Height hold needs an extension board. Confirm the sensor is detected before selecting the mode."
       },
       {
         "q": "Does a successful firmware build mean a new ESP32 target can fly?",
-        "a": "No. Compilation verifies a software configuration. Motor mapping, sensor orientation and actual flight behavior still need validation on that board."
+        "a": "No. It only proves the config compiles. Motor mapping, sensor orientation and flight still need testing on that board."
       },
       {
         "q": "What is the difference between height hold and position hold?",
-        "a": "Height hold concerns vertical movement, so the aircraft can still drift sideways. Position hold also needs information about movement across the ground. Check which extension boards provide the measurements for the intended flight mode before assembling the airframe."
+        "a": "Height hold controls vertical movement, so the aircraft can still drift sideways. Position hold also senses movement over the ground. Check which extension boards your mode needs before building."
       }
     ],
     "links": {
@@ -461,23 +461,23 @@
     }
   },
   "tnm--zclaw": {
-    "tagline": "zclaw runs a C-based assistant on an ESP32 with scheduling, persistent memory and GPIO tools inside a default firmware budget of 888 KiB.",
+    "tagline": "zclaw runs a C assistant on an ESP32 with scheduling, persistent memory and GPIO tools, inside a default firmware budget of 888 KiB.",
     "overview": [
-      "The most revealing number in this project includes the cost of getting online. Wi-Fi, encrypted connections, certificates, FreeRTOS and the ESP-IDF runtime all count toward the same limit as the assistant code. That makes the published size breakdown useful when deciding whether a new device function will fit.",
-      "The language model runs elsewhere. A small controller can stay beside a desk lamp or test fixture while a hosted model or an Ollama server interprets requests. You can change providers, replace a Wi-Fi password or adjust the permitted Telegram chats without rebuilding the device application."
+      "That budget includes getting online. Wi-Fi, encryption, certificates, FreeRTOS and the ESP-IDF runtime count against the same limit as the assistant, so the published size breakdown shows whether a new function will fit.",
+      "The language model runs elsewhere, on a hosted service or an Ollama server. You can switch providers, change the Wi-Fi password or edit allowed Telegram chats without rebuilding the firmware."
     ],
     "features": [
       {
         "title": "Scheduled tools",
-        "detail": "The assistant can retain tasks and combine tools through natural-language requests. A recurring indicator change is a useful first experiment because its effect is visible and reversible."
+        "detail": "The assistant stores tasks and chains tools from plain requests. Start with a recurring indicator change: visible and easy to undo."
       },
       {
         "title": "Reusable provisioning",
-        "detail": "A development wrapper accepts a local profile for repeated configuration. This saves retyping credentials when cycling through several test boards."
+        "detail": "A development wrapper reads a local profile, so you don't retype credentials across test boards."
       }
     ],
     "howItWorks": [
-      "The firmware keeps device operations close to the pins and uses a network endpoint for language inference. Telegram or a hosted web relay provides a conversation surface. Runtime settings live separately from the executable image, which is why provisioning can change the backend without another flash. The project’s example padded binary measures 853,184 bytes, leaving 56,128 bytes under the cap for that particular build."
+      "The firmware runs device actions at the pins and calls a network endpoint for inference. Telegram or a hosted web relay carries the chat. Settings are stored apart from the image, so provisioning changes the backend without reflashing. The example padded binary is 853,184 bytes, 56,128 bytes under the cap."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -488,21 +488,21 @@
         "ESP-IDF build environment and a working serial connection",
         "Wi-Fi and an Anthropic, OpenAI, OpenRouter or reachable Ollama endpoint"
       ],
-      "notes": "Measure the image for your selected target. The published size example uses the default esp32 configuration and includes padding."
+      "notes": "Measure the image for your target. The published example uses the default esp32 config and includes padding."
     },
     "setupAndUsage": [
-      "Clone zclaw and prepare the build environment described in the installation guide.",
-      "Run ./scripts/build.sh and inspect the resulting size report before adding custom functions.",
-      "Use ./scripts/flash.sh with the board’s serial port, closing an existing monitor if it holds the connection.",
-      "Run ./scripts/provision.sh to enter Wi-Fi settings, model details and any Telegram allowlist. Keep development profiles private.",
-      "Try a local command, then a conversational request and finally a scheduled change to the test indicator."
+      "Clone zclaw and follow the install guide.",
+      "Run ./scripts/build.sh and read the size report before adding functions.",
+      "Run ./scripts/flash.sh with the board’s serial port (close any monitor holding it).",
+      "Run ./scripts/provision.sh to enter Wi-Fi, model details and any Telegram allowlist. Keep development profiles private.",
+      "Try a local command, then a chat request, then a scheduled change to the test indicator."
     ],
     "useCases": [
-      "Build a desk reminder that changes a light at a chosen time.",
-      "Compare cloud and local inference against the same physical fixture.",
-      "Measure how much firmware space a custom tool consumes."
+      "Build a desk reminder that changes a light at a set time.",
+      "Compare cloud and local inference on one fixture.",
+      "Measure how much firmware a custom tool uses."
     ],
-    "alternatives": "XiaoZhi is a better starting point for microphone capture and spoken replies. zclaw concentrates on text interaction, memory and small device operations where firmware size is an explicit design constraint.",
+    "alternatives": "XiaoZhi is a better start for microphone input and spoken replies. zclaw focuses on text chat, memory and small device actions under a hard size limit.",
     "limitations": [
       "The 888 KiB figure excludes the remote language model.",
       "A board must be able to reach its configured inference endpoint for new language requests."
@@ -510,15 +510,15 @@
     "faqs": [
       {
         "q": "Can I use Ollama without a commercial API key?",
-        "a": "Yes. Supply a custom Ollama URL during provisioning. Make sure the address is reachable from the board itself, since localhost on a laptop refers to a different machine."
+        "a": "Yes. Enter a custom Ollama URL when provisioning. The board must reach it; localhost on your laptop is a different machine."
       },
       {
         "q": "Do I have to erase flash when my Wi-Fi changes?",
-        "a": "No. Rerun the provisioning script with the new network details. The separate erase utility is intended for cases where you actually want to clear stored state."
+        "a": "No. Rerun the provisioning script. The erase tool is only for clearing stored state."
       },
       {
         "q": "How much space can I reserve for a new zclaw tool?",
-        "a": "The example build leaves about 54.8 KiB below the project’s budget. Measure your own padded image before and after adding the tool, especially when it brings in a new library. A short source file can pull considerably more compiled code into the final image."
+        "a": "The example build leaves about 54.8 KiB under budget. Measure your padded image before and after adding the tool. A short file that pulls in a new library can add a lot of compiled code."
       }
     ],
     "links": {
@@ -526,23 +526,23 @@
     }
   },
   "vroland--epdiy": {
-    "tagline": "EPDiy drives bare e-reader replacement screens from an ESP32 controller, giving large grayscale displays a second life as wireless signs, dashboards and reading panels.",
+    "tagline": "EPDiy drives bare e-reader replacement screens from an ESP32 controller, turning large grayscale panels into wireless signs, dashboards and reading displays.",
     "overview": [
-      "A replacement e-paper panel often arrives as glass with a delicate ribbon cable. The missing piece is the electronics that power and refresh it. EPDiy supplies a family of controller designs and driver software, along with a compatibility table that is worth consulting before spending money on a salvaged screen.",
-      "Consider two six-inch panels. The ED060SC4 has 800 by 600 pixels and a 39-pin connection. The ED060XC3 has 758 by 1024 pixels and a 34-pin connection. A listing that gives only the diagonal leaves out the information that determines whether the ribbon will fit and which display definition to select."
+      "A replacement e-paper panel is glass and a fragile ribbon, with nothing to drive it. EPDiy supplies controller boards, drivers and a compatibility table. Check the table before buying a salvaged screen.",
+      "Two six-inch panels show why. The ED060SC4 has 800 by 600 pixels and a 39-pin connection. The ED060XC3 has 758 by 1024 pixels and a 34-pin connection. The diagonal alone won't tell you if the ribbon fits or which display definition to pick."
     ],
     "features": [
       {
         "title": "Sixteen gray levels",
-        "detail": "Four bits per pixel allow photographs, shaded diagrams and antialiased lettering to retain intermediate tones. A grayscale ramp makes a useful test pattern for a new panel."
+        "detail": "Four bits per pixel keep midtones in photos and antialiased text. Test a new panel with a grayscale ramp."
       },
       {
         "title": "Controller generations",
-        "detail": "V7 uses an ESP32-S3, while V2 through V6 use the original ESP32. The hardware documentation ties panel support to particular board generations."
+        "detail": "V7 uses an ESP32-S3; V2 through V6 use the original ESP32. Panel support depends on the board generation."
       }
     ],
     "howItWorks": [
-      "The application selects a board definition describing the electrical interface and a panel definition describing the screen. The initialization example pairs epd_board_v7 with ED047TC1 and supplies an I2C configuration and lookup table. During a refresh, the controller drives the display through the required transitions. The resulting image remains visible when updates stop, allowing a wireless application to spend long intervals asleep."
+      "Your app picks a board definition and a panel definition. The init example pairs epd_board_v7 with ED047TC1, plus an I2C config and lookup table. The image stays after a refresh, so a wireless app can sleep for long stretches."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -553,21 +553,21 @@
         "Exact panel identifier and compatible flex connector",
         "Matching driver examples and an ESP-IDF development environment"
       ],
-      "notes": "The compatibility table distinguishes tested panels from models expected to behave like another screen. Give that distinction weight when buying several units."
+      "notes": "The table separates tested panels from ones only expected to behave like another screen. Weigh that before buying several."
     },
     "setupAndUsage": [
-      "Read the complete model code from the panel ribbon and locate its row in the supported display table.",
-      "Match pin count, connector part and minimum controller revision before connecting the unpowered assembly.",
-      "Select an example and set its board, panel and initialization options for the actual hardware.",
-      "Build and flash the example, then display a border, text and grayscale ramp to check geometry and contrast.",
-      "Measure current between updates before estimating battery life for the finished enclosure."
+      "Read the model code on the ribbon and find it in the display table.",
+      "Match pin count, connector and minimum controller revision before connecting anything, unpowered.",
+      "Pick an example and set its board, panel and init options for your hardware.",
+      "Flash it and show a border, text and grayscale ramp to check geometry and contrast.",
+      "Measure current between updates before estimating battery life."
     ],
     "useCases": [
       "Turn an old reader panel into a daylight-readable calendar.",
-      "Show grayscale photographs on a periodically refreshed frame.",
-      "Build a large workshop schedule that retains the last update during a power interruption."
+      "Show grayscale photos on a periodically refreshed frame.",
+      "Build a workshop schedule that keeps its last update through a power cut."
     ],
-    "alternatives": "Inkplate integrates a panel and controller into a ready-made development board. EPDiy gives builders more freedom to reuse a particular bare panel, with the extra work of matching the connector and driver.",
+    "alternatives": "Inkplate puts panel and controller on one ready-made board. EPDiy lets you reuse a specific bare panel if you match the connector and driver yourself.",
     "limitations": [
       "A static panel can retain an image while the controller still draws power.",
       "Visually similar flex cables can have incompatible electrical connections."
@@ -575,15 +575,15 @@
     "faqs": [
       {
         "q": "Can I drive any six-inch Kindle replacement screen?",
-        "a": "No. Search for the printed panel code and compare its connector with the controller. Resolution and diagonal alone cannot establish compatibility."
+        "a": "No. Look up the printed panel code and compare its connector with the controller. Resolution and diagonal don't prove compatibility."
       },
       {
         "q": "Why is sleep current higher than expected?",
-        "a": "Check the board-specific troubleshooting notes. The project identifies GPIO12 isolation as a remedy for a documented deep-sleep issue. Confirm that advice applies to your controller before changing pin handling."
+        "a": "The project lists GPIO12 isolation as a fix for a known deep-sleep issue. Check your board's troubleshooting notes to confirm it applies first."
       },
       {
         "q": "Can I reuse the panel profile when changing controller generations?",
-        "a": "The panel identity and controller definition are selected separately. If the compatibility table supports the same glass on the new hardware, retain the matching panel definition and update the controller configuration. Recheck the connector and initialization settings before applying power."
+        "a": "Yes, if the table supports that glass on the new board, since panel and controller are set separately. Update the controller config and recheck connector and init settings before power-up."
       }
     ],
     "links": {
@@ -985,23 +985,23 @@
     }
   },
   "lumapu--ahoy": {
-    "tagline": "Ahoy turns an ESP32 and a compatible radio into a local gateway for Hoymiles solar microinverters, exposing power, current and daily energy through a browser, MQTT and JSON.",
+    "tagline": "Ahoy turns an ESP32 and a compatible radio into a local gateway for Hoymiles solar microinverters, serving power, current and daily energy over a web page, MQTT and JSON.",
     "overview": [
-      "A rooftop inverter and a home dashboard rarely speak the same language. Ahoy handles the radio conversation near the array and presents the results in forms that a computer on the local network can consume. The web interface is useful for checking a new installation before adding a broker or a database.",
-      "Read the inverter label before buying parts. The project distinguishes MI, HM and HMS/HMT families, and specifically excludes certain Wi-Fi models with a W in the name. Two products advertised with the same wattage can therefore require entirely different monitoring arrangements."
+      "Ahoy talks to the inverter by radio and serves the readings to computers on your network. Check a new install in the web interface before adding a broker or database.",
+      "Read the inverter label before buying parts. The project separates MI, HM and HMS/HMT families and excludes certain Wi-Fi models with a W in the name, so two inverters of the same wattage can need different setups."
     ],
     "features": [
       {
         "title": "Live and cumulative readings",
-        "detail": "Instantaneous power describes what the panels are producing now. Daily energy gives a running total that remains useful when comparing mornings with very different cloud cover."
+        "detail": "Instant power shows current output. Daily energy is a running total for comparing mornings with different cloud cover."
       },
       {
         "title": "Power limit interface",
-        "detail": "Supported configurations expose an inverter power limit. A separate measurement of site consumption is needed to decide what limit would prevent export."
+        "detail": "Supported setups expose an inverter power limit. Choosing one that prevents export needs a separate site consumption meter."
       }
     ],
     "howItWorks": [
-      "The data transfer unit, often called a DTU, sits between the inverter radio and the household network. Its C++ firmware exchanges data with the configured inverter and makes readings available locally. A dashboard can request JSON periodically, while an automation service can subscribe to MQTT updates. Comparing both with the web view helps locate a stale value in the radio link, gateway or downstream software."
+      "The data transfer unit (DTU) is C++ firmware that sits between the inverter radio and your network. Dashboards poll JSON; automation subscribes to MQTT. Comparing both with the web view shows whether a stale value comes from the radio link, the gateway or downstream software."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1012,21 +1012,21 @@
         "Complete inverter model and identification information",
         "Edge or Chrome for the ESP web installer and an optional MQTT broker"
       ],
-      "notes": "The maintainers recommend ESP32 for new gateways. ESP8266 lacks the HMS/HMT support shown in the ESP32 compatibility row."
+      "notes": "The maintainers recommend ESP32 for new gateways. ESP8266 lacks HMS/HMT support."
     },
     "setupAndUsage": [
-      "Read the complete inverter sticker and rule out the unsupported HMS-XXXXW-2T variants.",
-      "Use the getting-started guide to match the radio and wiring to the inverter family and ESP board.",
-      "Connect the controller over USB and install the corresponding firmware using the project’s web installer.",
-      "Follow the Ahoy configuration guide to join the local network and register the inverter.",
-      "Check live values during daylight before configuring MQTT or polling the JSON interface. Compare units and timestamps at both ends."
+      "Read the full inverter sticker and rule out the unsupported HMS-XXXXW-2T variants.",
+      "Match radio and wiring to your inverter and ESP board using the getting-started guide.",
+      "Connect the controller over USB and install firmware with the project’s web installer.",
+      "Join your network and register the inverter per the Ahoy configuration guide.",
+      "Check live values in daylight before adding MQTT or JSON, then compare units and timestamps at both ends."
     ],
     "useCases": [
-      "Graph daily production from a balcony solar installation.",
-      "Display current generation beside household demand in a local dashboard.",
-      "Check whether an apparent reporting gap originates at the gateway or the automation broker."
+      "Graph daily output from balcony solar.",
+      "Show generation beside household demand on a local dashboard.",
+      "Find whether a reporting gap starts at the gateway or the broker."
     ],
-    "alternatives": "OpenDTU is the sister project identified for ESP32 installations with HM and HMS/HMT hardware. Ahoy’s compatibility table is particularly relevant to older MI owners and existing ESP8266 gateways.",
+    "alternatives": "OpenDTU is the sister project for ESP32 with HM and HMS/HMT hardware. Ahoy’s table matters most to older MI owners and existing ESP8266 gateways.",
     "limitations": [
       "HMS-XXXXW-2T units with an integrated DTU are explicitly excluded.",
       "A configured production ceiling alone cannot guarantee zero export as household loads change."
@@ -1034,15 +1034,15 @@
     "faqs": [
       {
         "q": "Can I use Ahoy without MQTT?",
-        "a": "Yes. The local web interface shows measurements directly and JSON provides another integration route. Add a broker when multiple consumers need published updates."
+        "a": "Yes. The web page shows readings and JSON is another route. Add a broker when several consumers need updates."
       },
       {
         "q": "Why is inverter power positive when my house is importing electricity?",
-        "a": "The inverter reports generation. A household drawing more than the panels supply still imports the difference, so use a site meter to determine net flow."
+        "a": "The inverter reports generation. If the house draws more than the panels supply, it imports the difference. Use a site meter for net flow."
       },
       {
         "q": "Can I keep using an ESP8266 for a newer HMS inverter?",
-        "a": "The project’s support table limits the ESP8266 implementation to MI and HM. For a supported HMS or HMT unit, plan around ESP32 and the radio specified for that inverter. Check for the Wi-Fi model exclusion before selecting either controller."
+        "a": "No. ESP8266 supports only MI and HM. For a supported HMS or HMT unit, use an ESP32 with the radio specified for it, and check the Wi-Fi model exclusion first."
       }
     ],
     "links": {
@@ -1050,23 +1050,23 @@
     }
   },
   "21cncstudio--project_aura": {
-    "tagline": "Project Aura AQ pairs a Waveshare ESP32-S3 touchscreen with a Sensirion SEN66 to make a room air-quality monitor that works even without internet access.",
+    "tagline": "Project Aura AQ pairs a Waveshare ESP32-S3 touchscreen with a Sensirion SEN66 to make a room air-quality monitor that works without internet.",
     "overview": [
-      "The smallest useful Aura consists of a display board, one sensor and a stable USB supply. That is a useful stopping point for a first build. You can already inspect readings on the screen and local dashboard before deciding whether the room needs extra sensing, Home Assistant integration or an actuator for ventilation.",
-      "The physical build branches in two directions. A custom Aura PCB keeps the internal assembly compact, while the module approach uses familiar Adafruit, STEMMA QT or Qwiic parts. The seven-inch Aura XL has its own Sensor Hub arrangement. Compare cable routing and mounting space before committing to a particular printed enclosure."
+      "The smallest working Aura is a display board, one sensor and a stable USB supply. Start there, and read values on screen and dashboard before adding sensors, Home Assistant or a ventilation actuator.",
+      "A custom Aura PCB keeps the inside compact; the module route uses Adafruit, STEMMA QT or Qwiic parts. The seven-inch Aura XL has its own Sensor Hub layout. Compare cable routing and space before picking a printed case."
     ],
     "features": [
       {
         "title": "Offline commissioning",
-        "detail": "Access-point setup and the local dashboard work without an internet connection. This makes it possible to check the station in the room where it will live before connecting it to household automation."
+        "detail": "Access-point setup and the local dashboard work offline, so you can test the station in its room before linking home automation."
       },
       {
         "title": "Ventilation interface",
-        "detail": "An optional 0–10 V control path can link measured air quality to compatible ventilation equipment. The basic monitoring build can operate independently of that circuitry."
+        "detail": "An optional 0–10 V control output can tie air quality to compatible ventilation equipment. The basic monitor works without it."
       }
     ],
     "howItWorks": [
-      "The display board runs the user interface and reads connected sensors over the configured bus. The same measurements can appear on the touchscreen, on the local web dashboard and through MQTT in Home Assistant. This provides three places to compare a reading during commissioning. If a value changes locally but stays fixed in the automation system, investigate message delivery before disturbing the sensor cable."
+      "The display board runs the UI and reads the sensors. Readings appear on the touchscreen, local dashboard and MQTT in Home Assistant, so you can compare all three during setup. If a value changes locally but not in automation, check message delivery before the sensor cable."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1077,21 +1077,21 @@
         "Supported browser and USB data cable for first installation",
         "ESP-IDF 6.1 for source development and the correct assembly guide for your wiring path"
       ],
-      "notes": "Check the cable pin order against the build guide. Similar I2C plugs can require swaps, particularly when mixing module systems."
+      "notes": "Check cable pin order against the build guide. Similar I2C plugs can need swaps, especially across module systems."
     },
     "setupAndUsage": [
-      "Verify the display’s flash capacity and choose the classic module assembly or matching custom PCB.",
-      "With power disconnected, check the SEN66 cable pinout and install it with a clear path for room air.",
-      "Use the web installer for the correct display and review the release-specific USB-C and update instructions.",
-      "Start the station in access-point mode and compare the touchscreen readings with the local dashboard.",
-      "Connect MQTT and Home Assistant after local readings are reliable. Commission any ventilation interface separately against its equipment manual."
+      "Check the display’s flash size; pick the module build or custom PCB.",
+      "With power off, check the SEN66 cable pinout and mount it in open room air.",
+      "Flash with the web installer for your display; read the release's USB-C and update notes.",
+      "Start in access-point mode; compare the screen with the dashboard.",
+      "Connect MQTT and Home Assistant once local readings are reliable. Commission any ventilation interface separately against its equipment manual."
     ],
     "useCases": [
       "Monitor a meeting room without a cloud account.",
-      "Compare air conditions before and after opening a workshop window.",
-      "Feed room measurements into a Home Assistant ventilation routine."
+      "Compare air before and after opening a workshop window.",
+      "Feed readings into a Home Assistant ventilation routine."
     ],
-    "alternatives": "An ESPHome sensor node is a flexible choice for an existing automation dashboard. Aura adds a dedicated touchscreen experience and local web controls that remain useful in a standalone installation.",
+    "alternatives": "An ESPHome sensor node fits an existing automation dashboard. Aura adds a dedicated touchscreen and local web controls that work standalone.",
     "limitations": [
       "The printed enclosure models and PDF assembly guide are distributed separately to MakerWorld backers.",
       "A smaller flash variant of the listed LCD board does not meet the firmware requirement."
@@ -1099,15 +1099,15 @@
     "faqs": [
       {
         "q": "Do I need the custom Aura PCB?",
-        "a": "No. The classic module route is documented alongside it. Begin with the display, SEN66 and suitable power supply, then add expansion modules only as needed."
+        "a": "No. The classic module route is documented too. Start with the display, SEN66 and power supply, and add modules as needed."
       },
       {
         "q": "Can I install Aura in a building without internet?",
-        "a": "Yes. Setup mode and the local dashboard operate offline. Arrange access to the installer beforehand and plan how future firmware updates will reach the device."
+        "a": "Yes, setup and the dashboard work offline. Arrange installer access beforehand and plan how firmware updates will reach it."
       },
       {
         "q": "Can I wire the 0–10 V output directly to a fan motor?",
-        "a": "The optional interface is a control signal for compatible equipment. Check the ventilation controller’s input requirements and wiring instructions. A motor needs its own appropriate power and drive circuitry, and the basic SEN66 build can be tested without connecting any of it."
+        "a": "No. It is a control signal for compatible equipment; check the ventilation controller’s input specs and wiring instructions. A motor needs its own power and drive circuit. The basic SEN66 build works without any of it."
       }
     ],
     "links": {
@@ -1314,23 +1314,23 @@
     }
   },
   "atomic14--diy-alexa": {
-    "tagline": "Atomic14’s DIY Alexa teaches an ESP32 to recognize a wake word locally, send a spoken request to Wit.ai and play a response through an I2S amplifier.",
+    "tagline": "Atomic14’s DIY Alexa teaches an ESP32 to spot a wake word locally, send your request to Wit.ai and play a reply through an I2S amplifier.",
     "overview": [
-      "A homebuilt voice assistant has to make two different decisions. First it needs to decide whether anyone is talking to it. Then it needs to work out what that person wants. This tutorial lets you inspect both decisions, from the examples used to train the trigger detector to the intents returned by the language service.",
-      "The repository includes notebooks alongside the device firmware. That makes it possible to change the trigger model without redesigning the audio electronics, or to teach the service a new intent while leaving the model alone. A request for a joke is a useful starting point because its response can come from a local recording."
+      "A voice assistant decides two things: is anyone talking, and what do they want? This tutorial shows both, from the wake detector’s training examples to the intents Wit.ai returns.",
+      "Notebooks ship beside the firmware, so you can retrain the wake model without touching the audio circuit, or add an intent without retraining. Start with a joke request, since its reply can be a local recording."
     ],
     "features": [
       {
         "title": "Digital microphone input",
-        "detail": "The INMP441 and ICS-43434 connect over I2S. A short rolling audio buffer gives the detector just over a second of recent sound to examine."
+        "detail": "The INMP441 and ICS-43434 connect over I2S. A rolling buffer gives the detector just over a second of sound."
       },
       {
         "title": "Local spoken feedback",
-        "detail": "The audio_output library plays WAV files from SPIFFS through an I2S amplifier. A fixed acknowledgement can therefore be tested before any cloud request succeeds."
+        "detail": "The audio_output library plays WAV files from SPIFFS through an I2S amplifier, so you can test a reply before any cloud request works."
       }
     ],
     "howItWorks": [
-      "The conversion notebook passes a trained model and representative inputs through TFLiteConverter. The resulting TensorFlow Lite file becomes a C array using xxd, allowing the compiler to include the detector in the firmware. After a wake event, the assistant sends the request to Wit.ai. An intent describes the requested operation, while extracted details can tell the application which response or connected device to choose."
+      "The conversion notebook runs a trained model and sample inputs through TFLiteConverter, and xxd turns the TensorFlow Lite file into a C array for the firmware. After a wake event, the request goes to Wit.ai. The intent names the action, and extracted details tell your code which reply or device to use."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1341,37 +1341,37 @@
         "PlatformIO development environment and a Wit.ai application",
         "Python notebook environment with TensorFlow for retraining"
       ],
-      "notes": "Check the microphone channel selection and clock connections before collecting training examples. Poor capture quality affects both the detector and the remote interpretation."
+      "notes": "Check the microphone channel and clock wiring before recording training examples. Bad audio hurts both the detector and Wit.ai."
     },
     "setupAndUsage": [
-      "Build the microphone circuit from the tutorial and verify intelligible audio from the selected I2S channel.",
-      "Prepare labelled training examples and follow the model notebook to evaluate the chosen wake word.",
+      "Build the microphone circuit and check for clear audio on the selected I2S channel.",
+      "Record labelled examples and follow the model notebook to evaluate your wake word.",
       "Run Convert Trained Model To TFLite.ipynb and use xxd -i on converted_model.tflite to produce model_data.cc.",
-      "Define a small set of intents in Wit.ai and configure the firmware with the application credentials and network settings.",
-      "Prepare the response WAV files in SPIFFS, flash the project and test wake detection separately from intent handling."
+      "Define a few intents in Wit.ai and add the app credentials and network settings to the firmware.",
+      "Put reply WAV files in SPIFFS, flash, and test wake detection apart from intent handling."
     ],
     "useCases": [
-      "Teach a workshop how recorded examples become embedded model data.",
+      "Teach how recorded examples become embedded model data.",
       "Build a voice-controlled joke player with prerecorded replies.",
-      "Prototype spoken weather requests using a separate forecast service."
+      "Prototype spoken weather requests with a separate forecast service."
     ],
-    "alternatives": "ESP-SR offers ready-made wake and command models. This tutorial is particularly useful when learning to train a detector and connect it to a separate natural-language service is the main objective.",
+    "alternatives": "ESP-SR has ready-made wake and command models. Use this tutorial to learn to train a detector and link it to a separate language service.",
     "limitations": [
       "Spoken requests leave the device for interpretation.",
-      "The tutorial’s notebook and service dependencies may need version adjustments on a newer development machine."
+      "The notebook and service dependencies may need version changes on a newer machine."
     ],
     "faqs": [
       {
         "q": "Does this connect to Amazon Alexa?",
-        "a": "The name describes the interaction pattern. The tutorial uses a custom detector and Wit.ai, with application code providing the actual actions."
+        "a": "No. It uses a custom detector and Wit.ai, and your code performs the actions."
       },
       {
         "q": "Do I need to retrain the wake word to add a command?",
-        "a": "Usually no. Add the intent and examples in Wit.ai and implement the response in firmware. Retrain the detector when changing how the assistant wakes."
+        "a": "Usually no. Add the intent and examples in Wit.ai and code the response. Retrain only to change the wake word."
       },
       {
         "q": "Why can I hear a response file but get no recognized request?",
-        "a": "A successful WAV playback checks the output side of the device. Verify the microphone recording and wake event next. If both look good, inspect the Wit.ai application’s test responses for the intended command and its expected intent."
+        "a": "Playback only proves the output works. Check the microphone recording and wake event, then use Wit.ai’s test tool to see which intent your command returns."
       }
     ],
     "links": {
@@ -1707,23 +1707,23 @@
     }
   },
   "erriez--esphomepcpowercontrolhomeassistant": {
-    "tagline": "Erriez’s ESPHome PC power controller lets Home Assistant press an ATX computer’s power button electronically and read back a hardware indication of the machine’s state.",
+    "tagline": "Erriez’s ESPHome PC power controller lets Home Assistant press an ATX computer’s power button and read a hardware signal showing whether it is on.",
     "overview": [
-      "A PC used as a home NAS may be several rooms away when the electricity returns after an outage. Some network adapters ignore Wake-on-LAN packets until the operating system has initialized them again. A controller wired to the front-panel connection can request startup in the same way as the physical case button.",
-      "The circuit also preserves an important distinction between requesting shutdown and removing power. A short press reaches the operating system’s configured power-button behavior, which could mean shutdown, suspend or hibernation. A long press forces power off and can lose unwritten data. The dashboard should make that difference obvious."
+      "Some network adapters ignore Wake-on-LAN after a power outage until the OS sets them up again. A controller on the front-panel header starts a distant NAS PC just like the case button.",
+      "A short press runs the OS power-button setting: shutdown, suspend or hibernation. A long press forces power off and can lose unwritten data. Make the difference obvious on your dashboard."
     ],
     "features": [
       {
         "title": "Independent state indication",
-        "detail": "The reference circuit reads the reset line through D1. On the documented board a high signal indicates power on and a low signal indicates power off."
+        "detail": "The circuit reads the reset line through D1. On the documented board, high means on and low means off."
       },
       {
         "title": "Front-panel breakout",
-        "detail": "The schematic accommodates the case power and reset switches alongside the electronic control, keeping a physical way to operate the machine."
+        "detail": "The case power and reset switches stay wired, so you can still use the machine by hand."
       }
     ],
     "howItWorks": [
-      "An internal USB header provides standby 5 V to the NodeMCU board, whose regulator supplies the controller’s 3.3 V electronics. D2 controls transistor Q1 to pull the power-button signal low for the requested interval. R1 limits current if the sensing pin is accidentally configured as an output. The reference uses J2 pins 6, 7 and 5 for power, reset and ground respectively. Verify those assignments independently on the actual motherboard."
+      "An internal USB header feeds standby 5 V to the NodeMCU, whose regulator powers the 3.3 V side. D2 drives transistor Q1 to pull the power-button line low. R1 protects the sensing pin if it is set as an output by mistake. The reference uses J2 pins 6, 7 and 5 for power, reset and ground; check yours."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1734,37 +1734,37 @@
         "Motherboard header documentation, KiCad schematic and a meter",
         "ESPHome, Home Assistant and Wi-Fi coverage at the computer"
       ],
-      "notes": "The standby supply and the logic pins operate at different voltages. Never put the USB header’s 5 V directly onto a 3.3 V GPIO."
+      "notes": "Standby supply and logic pins run at different voltages. Never put the USB header’s 5 V directly onto a 3.3 V GPIO."
     },
     "setupAndUsage": [
-      "Check the motherboard manual and confirm standby supply availability, signal levels and header orientation before connecting the controller.",
-      "Disconnect mains power and assemble the transistor and sensing circuit using the supplied schematic and verified pin assignments.",
-      "Configure pc-power.yaml and the matching secrets file, then flash the ESP board and add the ESPHome integration.",
-      "Compare the reported state with the physical machine through startup and a normal operating-system shutdown.",
-      "Test a short press with no unsaved work and confirm the operating system follows the intended policy."
+      "Check the motherboard manual for standby supply, signal levels and header orientation first.",
+      "Disconnect mains power and build the transistor and sensing circuit from the schematic and verified pinout.",
+      "Configure pc-power.yaml and its secrets file, flash the ESP board and add the ESPHome integration.",
+      "Compare the reported state with the real machine through startup and a normal OS shutdown.",
+      "Test a short press with no unsaved work and confirm the OS does what you expect."
     ],
     "useCases": [
       "Start a home NAS after an electrical outage.",
       "Wake a suspended desktop from a household dashboard.",
       "Check whether a headless workstation is powered before attempting a remote session."
     ],
-    "alternatives": "Wake-on-LAN needs no added circuit when the network adapter reliably supports it. This project adds hardware to reproduce a front-panel action independently of network adapter readiness.",
+    "alternatives": "Wake-on-LAN needs no circuit when the adapter supports it reliably. This project presses the front-panel button whether or not the adapter is ready.",
     "limitations": [
-      "A metal enclosure can substantially reduce Wi-Fi range.",
+      "A metal case can cut Wi-Fi range a lot.",
       "Reset-line state sensing and standby USB behavior must be checked on each motherboard."
     ],
     "faqs": [
       {
         "q": "Can this start a PC with its rear power switch off?",
-        "a": "No. The controller needs standby power and the motherboard needs an energized supply to respond. Restoring mains power is a separate operation."
+        "a": "No. The controller needs standby power and the supply must be live. Restoring mains power is a separate job."
       },
       {
         "q": "Why does a short press put my PC to sleep?",
-        "a": "The operating system decides what a normal button press means. Change its power policy if you want a graceful shutdown instead."
+        "a": "The OS decides what a short press means. Change its power policy for a clean shutdown."
       },
       {
         "q": "Why did an older configuration stop compiling after an ESPHome update?",
-        "a": "The project records a change to the OTA configuration format in ESPHome 2024.6.0. If the error says the platform key is missing, compare your local OTA section with the updated YAML before investigating the transistor circuit or motherboard connection."
+        "a": "ESPHome 2024.6.0 changed the OTA config format. If the error says the platform key is missing, compare your OTA section with the updated YAML before checking the wiring."
       }
     ],
     "links": {
@@ -1838,23 +1838,23 @@
     }
   },
   "sams0n1te--lakeshark": {
-    "tagline": "LakeShark brings an application environment to ESP32-P4 handhelds and desktop-connected boards, with a simulator for developing interfaces before buying hardware.",
+    "tagline": "LakeShark is an app environment for ESP32-P4 handhelds and desktop-connected boards, with a simulator for building interfaces before you buy hardware.",
     "overview": [
-      "The project offers three useful places to try an application. Studio can simulate it on a development computer. A Waveshare P4 board can run it while borrowing the computer’s screen, mouse and keyboard. A supported handheld can then put the same kind of interaction into a portable enclosure with physical controls.",
-      "That distinction matters when evaluating a peripheral. A polished simulated screen demonstrates how an application presents information. A desktop window connected to the NANO board can look similar even though the board is now responsible for execution and storage. Keeping track of that boundary makes test results considerably easier to interpret."
+      "You can run an app in three places: Studio simulates it on your computer, a Waveshare P4 board runs it using the computer’s screen, mouse and keyboard, and a supported handheld runs it with physical controls.",
+      "Know where the app runs when you test. The NANO board’s desktop window looks like the simulator, but the board does the execution and storage."
     ],
     "features": [
       {
         "title": "USB desktop operation",
-        "detail": "The Waveshare ESP32-P4-NANO-DB arrangement uses one USB cable for the computer-facing interface. The board retains its own SD card and attached hardware."
+        "detail": "The Waveshare ESP32-P4-NANO-DB uses one USB cable to the computer and keeps its own SD card and hardware."
       },
       {
         "title": "Board-specific installation",
-        "detail": "The project offers a browser installer organized by product. Compatible network-equipped devices can subsequently use the UPDATE application over Wi-Fi."
+        "detail": "A browser installer is organized by product. Networked devices can then update over Wi-Fi with the UPDATE app."
       }
     ],
     "howItWorks": [
-      "The application SDK provides a starting point for software that runs in the LakeShark environment. Studio supplies a simulator for the early interface work. In the desktop hardware arrangement the PC supplies presentation and input while the P4 runs the application. Moving to a handheld introduces additional questions about screen geometry, physical key placement and which accessories are actually connected. The porting guide is the relevant reference when those assumptions change."
+      "Start apps from the app SDK and try the interface in Studio’s simulator. In the desktop setup the PC handles display and input while the P4 runs the app. On a handheld, screen shape, key placement and connected accessories change, so use the porting guide."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1866,21 +1866,21 @@
         "Chrome or Edge and a suitable USB data cable for installation",
         "LakeShark Studio and the app-sdk guide for development"
       ],
-      "notes": "Choose a board by its available controls, storage and connectivity. The CoreP4 Wi-Fi requirement is particularly important if you intend to update without reconnecting USB."
+      "notes": "Pick a board by its controls, storage and connectivity. The CoreP4 needs its Wi-Fi add-on to update without USB."
     },
     "setupAndUsage": [
-      "Start with the first-application guide in app-sdk and open a simple display project in Studio.",
-      "Exercise layout and input in the simulator using sample data before connecting external hardware.",
-      "Identify the exact supported board and choose its matching image in the browser installer.",
-      "For desktop use, connect the NANO-DB and confirm that keyboard and mouse input reach the application running on the board.",
-      "Check SD-backed state after a restart, then repeat the interaction on the intended handheld and verify its physical controls."
+      "Follow the first-application guide in app-sdk and open a simple display project in Studio.",
+      "Test layout and input in the simulator with sample data.",
+      "Find your exact board and pick its image in the browser installer.",
+      "For desktop use, connect the NANO-DB and confirm keyboard and mouse reach the app on the board.",
+      "Check SD-backed state after a restart, then repeat on your handheld and test its controls."
     ],
     "useCases": [
       "Prototype a portable instrument’s menu before hardware arrives.",
       "Build a USB-connected bench display around the P4-NANO-DB.",
-      "Compare the readability of a status page across handheld and desktop screens."
+      "Compare a status page’s readability on handheld and desktop screens."
     ],
-    "alternatives": "TentacleOS provides a Linux host simulator focused on the High Boy interface. LakeShark offers a broader board selection and an intermediate desktop mode where the embedded processor is already doing the work.",
+    "alternatives": "TentacleOS has a Linux host simulator for the High Boy interface. LakeShark supports more boards and adds a desktop mode where the embedded chip does the work.",
     "limitations": [
       "Simulated interfaces cannot establish actual accessory behavior.",
       "Network updates require working Wi-Fi hardware and a compatible installed build."
@@ -1888,15 +1888,15 @@
     "faqs": [
       {
         "q": "Is the desktop version always running on my PC?",
-        "a": "No. Studio includes a simulator, but the documented NANO-DB setup runs applications on the board. The computer acts as the display and input surface."
+        "a": "No. Studio simulates, but the documented NANO-DB setup runs apps on the board. The computer is only display and input."
       },
       {
         "q": "Can I start without owning a supported device?",
-        "a": "Yes. Develop a first application in Studio and check navigation there. Reserve storage, real controls and peripheral validation for the physical target."
+        "a": "Yes. Build and navigate a first app in Studio. Test storage, controls and peripherals on real hardware."
       },
       {
         "q": "Do I need a dedicated touchscreen for the NANO desktop arrangement?",
-        "a": "The documented NANO-DB configuration borrows the PC’s display, keyboard and mouse over USB. That makes it possible to evaluate software on real embedded hardware before choosing a separate display. Repeat touch-specific tests on a board that actually has the intended panel."
+        "a": "No. The NANO-DB borrows the PC’s display, keyboard and mouse over USB. Repeat touch tests on a board with your intended panel."
       }
     ],
     "links": {
@@ -2036,23 +2036,23 @@
     }
   },
   "bitluni--magnetmatrix6x6": {
-    "tagline": "Bitluni’s magnetMatrix6x6 is a 36-pixel LED tile that notices neighboring magnetic edges and changes its light pattern when tiles meet.",
+    "tagline": "Bitluni’s magnetMatrix6x6 is a 36-pixel LED tile that senses magnetic edges on its neighbors and changes pattern when tiles meet.",
     "overview": [
-      "A single tile shows a moving field of color. Bring another tile alongside and the software switches to a pattern that responds to which sides are connected. The project achieves this with an ATtiny1604, addressable LEDs and a handful of contact signals, making the link between the printed mechanics and the code unusually easy to follow.",
-      "The repository includes the KiCad design, a compact Arduino sketch and printable parts for both the tile and battery housing. Alignment is important because the magnetic connectors serve an electrical purpose as well as holding the assembly together. A cover that looks fine in isolation can still prevent two edges from making reliable contact."
+      "One tile shows moving color. Join another and the pattern shows which sides connect. An ATtiny1604, addressable LEDs and a few contact signals do the work, so the code is easy to follow.",
+      "The repository has the KiCad design, a short Arduino sketch and printable tile and battery parts. The magnets carry signals as well as holding tiles together, so alignment matters: a loose cover can stop edges making contact."
     ],
     "features": [
       {
         "title": "Neighbor detection",
-        "detail": "Four pin pairs represent the four sides. The sketch combines their readings into a four-bit value, so a corner connection can be distinguished from two opposing neighbors."
+        "detail": "Four pin pairs stand for the four sides. The sketch packs them into a four-bit value, so it can tell a corner join from two opposite neighbors."
       },
       {
         "title": "Brightness control",
-        "detail": "Two pull-up button inputs feed one release detector. Releasing the buttons advances a six-position dimming setting implemented by shifting color values."
+        "detail": "Two pull-up buttons feed one release detector. Each release steps a six-position dimmer that shifts color values."
       }
     ],
     "howItWorks": [
-      "The sketch reserves three bytes for each of 36 pixels, a 108-byte color buffer used by tinyNeoPixel_Static. PIN_PA1 carries the LED data. Every other row runs in reverse, so the coordinate calculation mirrors the horizontal position on odd rows. The loop reads the edge contacts and buttons, chooses fill or showSides, sends the buffer and waits 50 milliseconds. In the edge pattern, connected sides suppress their corresponding moving white marks."
+      "The sketch keeps three bytes for each of 36 pixels, a 108-byte buffer for tinyNeoPixel_Static, with LED data on PIN_PA1. Odd rows run in reverse, so their x position is mirrored. Each loop reads edges and buttons, picks fill or showSides, sends the buffer and waits 50 milliseconds. Connected sides hide their moving white marks."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2063,37 +2063,37 @@
         "Arduino IDE with megaTinyCore and a UPDI programmer such as jtag2updi",
         "KiCad for board changes and a slicer for the supplied STL or 3MF parts"
       ],
-      "notes": "Match the LED package to the mechanical openings before printing a full set. The model directory contains multiple generations of parts."
+      "notes": "Match the LED package to the printed openings before printing a set. The model folder holds several part generations."
     },
     "setupAndUsage": [
-      "Open the miniwall1b6x6 schematic and compare the LED chain direction and edge contacts with the board layout.",
-      "Slice top6x6.stl and bottom6x6.stl and test the connector seating before making several copies.",
-      "Assemble one board, checking LED orientation and magnetic contact polarity with power disconnected.",
+      "Compare the LED chain direction and edge contacts in the miniwall1b6x6 schematic with the board layout.",
+      "Slice top6x6.stl and bottom6x6.stl and test connector seating before printing more.",
+      "Assemble one board, checking LED orientation and magnet polarity with power disconnected.",
       "Select the ATtiny1604 in megaTinyCore and program Code/Matrix6x6/Matrix6x6.ino through UPDI.",
-      "Check the free-running pattern and brightness button, then join two tiles and inspect all four edge responses."
+      "Check the pattern and brightness button, then join two tiles and test all four edges."
     ],
     "useCases": [
       "Build a rearrangeable light sculpture.",
-      "Teach bit masks through visible changes at the tile edges.",
+      "Teach bit masks through visible changes at tile edges.",
       "Test magnetic connector tolerances on a small printed assembly."
     ],
-    "alternatives": "A conventional NeoPixel matrix driven by an ESP32 offers more room for networking and graphics. The ATtiny design makes each small tile responsible for its own contact sensing and display.",
+    "alternatives": "An ESP32 driving a NeoPixel matrix has more room for networking and graphics. Here each ATtiny tile senses its own contacts and drives its own LEDs.",
     "limitations": [
       "The sketch detects connected sides without identifying the neighboring tile.",
-      "Changing the matrix dimensions also affects hard-coded edge calculations."
+      "Changing the matrix size breaks the hard-coded edge math."
     ],
     "faqs": [
       {
         "q": "Do the tiles need a central controller?",
-        "a": "The supplied sketch generates patterns and reads contacts locally. There is no central image distributor in that loop, so a coordinated wall-sized framebuffer would require additional design."
+        "a": "No. Each tile makes its own pattern and reads its own contacts. A shared wall-sized framebuffer would need extra design."
       },
       {
         "q": "Why is every other row reversed?",
-        "a": "The PCB follows a serpentine chain. Use the sketch’s coordinate mapping when adding graphics so alternate rows appear in the intended direction."
+        "a": "The LEDs are wired in a serpentine chain. Use the sketch’s coordinate mapping when you add graphics."
       },
       {
         "q": "How many brightness levels does the example actually provide?",
-        "a": "The value named dimm advances modulo six when the buttons return to their released state. Each increment shifts the color values farther to the right, reducing the output. The steps therefore behave differently from six equally spaced percentage settings."
+        "a": "Six. The dimm value steps modulo six on each button release, shifting color values further right. The steps are not evenly spaced."
       }
     ],
     "links": {
@@ -2363,23 +2363,23 @@
     }
   },
   "solderedelectronics--inkplate-6-hardware": {
-    "tagline": "Inkplate 6 combines a recycled six-inch Kindle e-paper panel with an ESP32. Its hardware archive includes fabrication files, dimensioned drawings and two distinct printable case designs.",
+    "tagline": "Inkplate 6 pairs a recycled six-inch Kindle e-paper panel with an ESP32. Its hardware archive has fabrication files, dimensioned drawings and two printable cases.",
     "overview": [
-      "The display is already integrated with its controller, so an owner can start with USB and an Arduino sketch. The hardware files become especially valuable when the project moves from a loose board on the bench to a finished object. A wall calendar needs mounting clearance, while a reader might need controls that can be found by touch.",
-      "The original enclosure and Guy’s extended enclosure solve different problems. The original was produced in PLA on Prusa MK3S-family machines. The extended version retains the original main section and grows one side to make room for a separate pushbutton board. That addition brings its own mechanical and electrical manufacturing files."
+      "The display comes wired to its controller, so you can start with USB and an Arduino sketch. The hardware files help when you turn it into a finished object, such as a wall calendar or a reader with buttons.",
+      "The original case was printed in PLA on Prusa MK3S-family machines. Guy’s extended case keeps its main section and grows one side for a separate pushbutton board with its own files."
     ],
     "features": [
       {
         "title": "Versioned electronics",
-        "detail": "The v1.0 folder contains a schematic PDF, an Excel bill of materials and a Gerber archive. The project dates this original backer version to 2020 through January 2021."
+        "detail": "The v1.0 folder has a schematic PDF, an Excel bill of materials and a Gerber archive for the original backer version, dated 2020 through January 2021."
       },
       {
         "title": "Editable button enclosure",
-        "detail": "The extended case includes a complete STEP assembly and printable STL parts, along with KiCad electronics and fabrication data for the additional board."
+        "detail": "The extended case has a full STEP assembly, STL parts, and KiCad and fabrication files for the extra board."
       }
     ],
     "howItWorks": [
-      "The ESP32 updates the e-paper image and supplies Wi-Fi connectivity. Once a page is drawn, the panel can retain it between updates. The mechanical design needs to support the electronics without placing pressure on the recycled glass. In the extended version, printed button pieces transfer finger movement to switches on the added PCB. Their travel depends on the relationship between the cover, switch height and board placement."
+      "The ESP32 draws the e-paper image and provides Wi-Fi, and the panel holds a page between updates. The case must not press on the recycled glass. In the extended case, printed buttons press switches on the added PCB, and their travel depends on cover, switch height and board position."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2390,21 +2390,21 @@
         "Technical drawings and the hardware revision of the actual display",
         "Four M3 by 10 mm countersunk screws for the original case"
       ],
-      "notes": "The original case fastener list belongs to that enclosure. Consult the extended case notes separately before ordering switches or hardware."
+      "notes": "That screw list is for the original case. Read the extended case notes before ordering switches or hardware."
     },
     "setupAndUsage": [
-      "Identify the board revision and compare its outline and features with the two technical drawing PDFs.",
-      "Connect the board over USB and display a simple test image before adding an enclosure.",
-      "Choose the compact original shell or inspect the extended STEP assembly if physical controls are required.",
-      "Slice the matching case files in millimeters. Include all six button pieces for the extended arrangement.",
-      "Dry-fit the board, check USB access and button travel, and close the shell without loading the display glass."
+      "Find the board revision and compare it with the two technical drawing PDFs.",
+      "Connect over USB and show a test image before adding a case.",
+      "Pick the compact original shell, or the extended STEP assembly if you need buttons.",
+      "Slice the case files in millimeters, with all six button pieces for the extended case.",
+      "Dry-fit the board, check USB access and button travel, and close the shell without pressing the glass."
     ],
     "useCases": [
       "Build a Wi-Fi calendar in the compact PLA enclosure.",
       "Add tactile page controls to a custom reading display.",
       "Check mounting clearances in CAD before recessing the panel into furniture."
     ],
-    "alternatives": "EPDiy offers controller options for a range of bare replacement panels. Inkplate 6 provides an integrated display assembly with drawings and case designs specific to its physical outline.",
+    "alternatives": "EPDiy drives a range of bare replacement panels. Inkplate 6 is a ready display with drawings and cases made for it.",
     "limitations": [
       "The published v1.0 fabrication package may differ from later production units.",
       "The extended shell needs its own button electronics to provide working controls."
@@ -2412,15 +2412,15 @@
     "faqs": [
       {
         "q": "Which files should I edit to move the buttons?",
-        "a": "Start with the extended case STEP assembly and the companion PCB design. Moving the printed openings alone can leave the plungers missing their switches."
+        "a": "Edit the extended case STEP assembly and the companion PCB together. Moving only the openings can leave plungers missing their switches."
       },
       {
         "q": "Can I send the Gerber ZIP to a printer for the case?",
-        "a": "Gerbers describe circuit board manufacturing layers. Use the STL files for plastic printing and the technical drawings to check dimensions before assembly."
+        "a": "No. Gerbers are circuit board layers. Print the case from the STL files."
       },
       {
         "q": "How many controls does the extended Inkplate case accommodate?",
-        "a": "The extended case instructions call for six printed buttons as well as the top and bottom pieces. Check that each moves freely in its opening before fastening the PCB, because a tight plunger can hold a switch down continuously."
+        "a": "Six printed buttons, plus top and bottom pieces. Check each moves freely before fastening the PCB, or a tight plunger can hold a switch down."
       }
     ],
     "links": {
@@ -2428,23 +2428,23 @@
     }
   },
   "atomic14--esp32-zxspectrum-hardware": {
-    "tagline": "Atomic14’s ESP32-S3 ZX Spectrum hardware repository packages a compact computer design as editable KiCad files, with display footprints, component lists and mechanical models for checking the assembly.",
+    "tagline": "Atomic14’s ESP32-S3 ZX Spectrum hardware repository has editable KiCad files for a compact computer, with display footprints, part lists and 3D models for fit checks.",
     "overview": [
-      "A handheld computer is a stack of physical constraints. The screen ribbon has to reach its socket, the speaker needs room behind the board and a removable card needs an unobstructed path out of the enclosure. This project includes models for those parts alongside the electrical design, so a builder can investigate fit before ordering boards.",
-      "There are several ways to navigate the electronics. The rendered schematic is convenient for tracing a circuit on a tablet. The KiCad project connects symbols to footprints and board placement. An interactive bill of materials helps locate components during assembly, while separate spreadsheets preserve purchasing information for revisions v0_2, v0_3 and v0_4."
+      "In a handheld, the screen ribbon must reach its socket, the speaker needs room behind the board and the card must slide out. Models of those parts ship with the design, so you can check fit before ordering boards.",
+      "Trace circuits in the rendered schematic, edit in the KiCad project and assemble from the interactive BOM. Spreadsheets keep purchasing data for revisions v0_2, v0_3 and v0_4."
     ],
     "features": [
       {
         "title": "Project-local libraries",
-        "detail": "The repository includes FPC connector footprints, screen and speaker libraries, touch-pad assets and library tables. Keeping them beside the project helps preserve custom geometry when moving between computers."
+        "detail": "FPC connector footprints, screen and speaker libraries, touch-pad assets and library tables live with the project, so custom shapes survive a move to another computer."
       },
       {
         "title": "Mechanical references",
-        "detail": "STEP files represent the screen, speaker and microSD card. The screen also has a FreeCAD source document for builders changing its mechanical representation."
+        "detail": "STEP files model the screen, speaker and microSD card. The screen also has a FreeCAD source file."
       }
     ],
     "howItWorks": [
-      "The schematic includes an ESP32-S3-WROOM-1 module, an NCP167BMX330TBG regulator and a TPS2117 power multiplexer. It also contains a TP4057 charging device and USBLC6 protection near the USB design. Reading those blocks together is more informative than following only the processor supply pin. The board has to accommodate incoming power, charging and the regulated rail while leaving room for display connections, keys and audio hardware."
+      "The schematic has an ESP32-S3-WROOM-1 module, an NCP167BMX330TBG regulator, a TPS2117 power multiplexer, a TP4057 charger and USBLC6 protection near USB. Read these blocks together to follow incoming power, charging and the regulated rail, which share the board with the display connections, keys and audio."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2455,37 +2455,37 @@
         "KiCad installation capable of opening the supplied project",
         "STEP-capable mechanical viewer or FreeCAD for fit checks and a Gerber viewer for fabrication review"
       ],
-      "notes": "Choose the PCB and bill of materials together. A later spreadsheet can contain substitutions or placement assumptions that differ from an older board."
+      "notes": "Pick the PCB and bill of materials as a pair. A later spreadsheet may have substitutions that don’t match an older board."
     },
     "setupAndUsage": [
-      "Download the complete hardware tree so the project-local libraries remain alongside esp32-s3-spectrum.kicad_pro.",
-      "Review the schematic PDF and identify the power, processor, display and user input sections before editing.",
-      "Open the board in KiCad and resolve any library warnings using the supplied tables and custom footprints.",
-      "Compare the interactive BOM with the spreadsheet for the intended revision and check connector orientation in the 3D view.",
-      "Review generated manufacturing layers and drill locations against the board outline before placing a prototype order."
+      "Download the full hardware tree so the local libraries stay beside esp32-s3-spectrum.kicad_pro.",
+      "Find the power, processor, display and input sections in the schematic PDF.",
+      "Open the board in KiCad and fix library warnings with the supplied tables and footprints.",
+      "Compare the interactive BOM with your revision’s spreadsheet and check connector orientation in 3D.",
+      "Check layers and drill locations against the board outline before ordering a prototype."
     ],
     "useCases": [
       "Study power selection in a portable ESP32 computer.",
       "Adapt a screen opening around the supplied mechanical model.",
       "Prepare a revision-specific assembly checklist for a small PCB run."
     ],
-    "alternatives": "RetroESP32 supplies a software launcher with support for ZX Spectrum 48K titles on compatible handhelds. Atomic14’s repository is the more relevant resource for designing and assembling the electronics themselves.",
+    "alternatives": "RetroESP32 is a launcher that runs ZX Spectrum 48K titles on compatible handhelds. Use Atomic14’s repository to design and build the electronics.",
     "limitations": [
-      "The hardware files alone do not provide a complete installed emulator environment.",
-      "Imported mechanical references can differ from the components actually purchased."
+      "The hardware files alone do not give you an installed emulator.",
+      "Imported mechanical references can differ from the parts you buy."
     ],
     "faqs": [
       {
         "q": "Which file should I open to change a connector?",
-        "a": "Open the KiCad project and inspect both the schematic symbol and its assigned footprint. Check pad numbering and ribbon orientation before rerouting the board."
+        "a": "Open the KiCad project and check the symbol and its footprint. Confirm pad numbering and ribbon orientation before rerouting."
       },
       {
         "q": "Do I need to recreate the screen in CAD?",
-        "a": "A STEP model and FreeCAD document are included. Compare their dimensions with your actual panel before using them to cut an enclosure opening."
+        "a": "No. A STEP model and FreeCAD file are included. Check them against your panel before cutting an opening."
       },
       {
         "q": "Why are there multiple footprint libraries beside the main board file?",
-        "a": "The design uses project-specific shapes for parts such as ribbon connectors, the display and speaker. Keep the matching library tables when copying the board so that later footprint updates can resolve the original definitions instead of substituting similarly named parts."
+        "a": "The ribbon connectors, display and speaker use custom shapes. Copy the library tables with the board so KiCad finds the originals instead of similarly named parts."
       }
     ],
     "links": {
@@ -2494,23 +2494,23 @@
     }
   },
   "le0michine--fusiongridfinitygenerator": {
-    "tagline": "FusionGridfinityGenerator creates editable Gridfinity bins and baseplates in Autodesk Fusion, including drawer-sized layouts split into pieces that fit a specific printer.",
+    "tagline": "FusionGridfinityGenerator makes editable Gridfinity bins and baseplates in Autodesk Fusion, including drawer layouts split into pieces that fit your printer.",
     "overview": [
-      "A drawer rarely measures an exact multiple of the standard 42 mm grid. The add-in lets you decide where the leftover space belongs. Center the usable grid, push it against one side, fill a narrow strip with half cells or turn the remainder into solid padding. Those choices affect whether tools stay aligned when the drawer opens.",
-      "The output stays editable in Fusion. That is especially useful for a specialized holder where the standard bin is only the starting shape. Generate a solid body with the right foot geometry, then cut pockets around models of your calipers, drivers or other tools using ordinary CAD operations."
+      "Drawers are rarely an exact multiple of the 42 mm grid. You choose where leftover space goes: center the grid, push it to one side, fill a strip with half cells or add solid padding.",
+      "The output stays editable in Fusion. Generate a solid bin with the right feet, then cut pockets for your calipers, drivers or other tools with normal CAD operations."
     ],
     "features": [
       {
         "title": "Printer-aware subdivision",
-        "detail": "Enter a printer bed size or choose a preset to preview how a large baseplate will be divided. Skeletonized plates can include adjustable connecting holes for screws or glued pins."
+        "detail": "Enter a bed size or pick a preset to preview how a large baseplate splits. Skeletonized plates can have adjustable holes for screws or glued pins."
       },
       {
         "title": "Configurable stacking",
-        "detail": "Bin options include light or full lips, flat or sharp tops, optional anti-slide notches and straight walls. Choose the upper edge according to how the next bin will sit."
+        "detail": "Bins can have light or full lips, flat or sharp tops, optional anti-slide notches and straight walls. Pick the top edge to suit the bin stacked on it."
       }
     ],
     "howItWorks": [
-      "The add-in uses Fusion commands to build parametric geometry from the chosen cell count or measured area. The standard pitch is adjustable. A thin plate saves material, a full plate leaves depth for magnet sockets and countersunk screws, and a skeletonized version removes material underneath while retaining connection features. Settings can become dialog defaults or travel between designs in JSON, independently of the saved Fusion bodies."
+      "The add-in builds parametric Fusion geometry from a cell count or measured area, with an adjustable pitch. Thin plates save material, full plates leave depth for magnet sockets and countersunk screws, and skeletonized plates hollow the underside but keep connectors. Save settings as dialog defaults or move them between designs as JSON."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2521,38 +2521,38 @@
         "Installed release from the Autodesk store or the project’s source package",
         "Measured drawer interior and actual screw and magnet dimensions"
       ],
-      "notes": "Changing grid pitch is possible but affects interchangeability with existing bins. Preserve the standard 42 mm spacing when mixing collections."
+      "notes": "A different pitch breaks compatibility with existing bins. Keep the standard 42 mm spacing when mixing collections."
     },
     "setupAndUsage": [
-      "Install the release as a Fusion add-in and enable it through Scripts and Add-Ins.",
-      "Measure the narrowest usable drawer area, accounting for rounded corners and obstructions near the runners.",
-      "Choose the baseplate command, enter an area or cell count and review padding and split locations against the print bed.",
-      "Select the plate construction and size any sockets or connection holes to the hardware on hand.",
-      "Generate a matching bin, use a solid body for custom cutouts and save the settings before exporting printable geometry.",
-      "Print a small mating pair and check the foot, lip and magnet fit before committing the full drawer."
+      "Install the release and enable it in Scripts and Add-Ins.",
+      "Measure the narrowest usable drawer area, allowing for rounded corners and runner obstructions.",
+      "Run the baseplate command, enter an area or cell count and check padding and splits against your bed.",
+      "Choose the plate type and size sockets or connection holes to your hardware.",
+      "Generate a matching bin, use a solid body for custom cutouts and save the settings before exporting.",
+      "Print a small mating pair and check foot, lip and magnet fit before printing the whole drawer."
     ],
     "useCases": [
       "Fit a shallow drawer with a centered modular grid.",
       "Cut tool-shaped cavities into a standard stackable blank.",
       "Split a workbench baseplate across several small printer beds."
     ],
-    "alternatives": "OpenSCAD Gridfinity generators suit scripted variations and automated exports. The Fusion add-in is especially useful when the next operation involves sketches, assemblies or cutting pockets from existing CAD models.",
+    "alternatives": "OpenSCAD Gridfinity generators suit scripted variations and automated exports. Use the Fusion add-in when your next step is sketches, assemblies or pockets cut from CAD models.",
     "limitations": [
-      "A generated split still needs physical clearance on the actual print bed.",
-      "The project specifies a CC BY-NC-SA 4.0 license, relevant to commercial production."
+      "A generated split still needs real clearance on your print bed.",
+      "The project uses a CC BY-NC-SA 4.0 license, which matters for commercial production."
     ],
     "faqs": [
       {
         "q": "Can I make a holder for an irregular tool?",
-        "a": "Yes. Generate a solid bin and subtract the required pocket in Fusion. Leave enough material around the base and stacking lip for the part to remain usable."
+        "a": "Yes. Generate a solid bin and subtract the pocket in Fusion, leaving enough material around the base and lip."
       },
       {
         "q": "How do I move settings to another design?",
-        "a": "Save the dialog configuration to JSON and load it in the next project. This preserves the options while allowing the new body to be edited independently."
+        "a": "Save the dialog settings to JSON and load them in the next project."
       },
       {
         "q": "Can I join the baseplate sections after printing?",
-        "a": "The skeletonized option can include holes for a screw or glued pin between plates. Set their diameter for the hardware and test a pair of edges before printing the complete drawer layout."
+        "a": "Yes. Skeletonized plates can have holes for a screw or glued pin. Size them to your hardware and test two edges first."
       }
     ],
     "links": {
@@ -2626,23 +2626,23 @@
     }
   },
   "cadquery--cadquery": {
-    "tagline": "CadQuery builds parametric solid models from Python, so a bracket, enclosure or fixture can be regenerated from measurements and delivered as STEP, DXF or printable geometry.",
+    "tagline": "CadQuery builds parametric solid models in Python, so you can regenerate a bracket, enclosure or fixture from measurements and export STEP, DXF or printable geometry.",
     "overview": [
-      "A family of mounting brackets may have the same shape but different hole patterns, clearances and thicknesses. With CadQuery those dimensions can come from a function call or a parts table. The script records how each feature relates to the others, making it possible to regenerate every size when a connector moves.",
-      "The same model can serve an interactive design session and an unattended export job. CQ-Editor or JupyterLab can show intermediate shapes while you work. A server can later run the geometry code without opening a graphical application. That separation is especially helpful when customers select dimensions through a form or when a build pipeline produces release artifacts."
+      "Brackets in one family may differ only in hole pattern, clearance and thickness. In CadQuery those come from a function call or parts table, and the script records how features relate, so every size regenerates when a connector moves.",
+      "CQ-Editor or JupyterLab shows shapes while you design, and a server can run the same code with no GUI. That suits customer forms and build pipelines that make release files."
     ],
     "features": [
       {
         "title": "Solid CAD exchange",
-        "detail": "STEP output preserves solid geometry for downstream CAD work. DXF is useful for planar profiles, while STL and 3MF support workflows that expect a tessellated model."
+        "detail": "STEP keeps solids for other CAD tools. DXF suits flat profiles, and STL and 3MF suit mesh workflows."
       },
       {
         "title": "Python composition",
-        "detail": "Ordinary functions, loops and data structures can describe repeated features and product variants. A shared hole pattern can be reused across a bracket and its mating plate."
+        "detail": "Functions, loops and data structures describe repeated features and variants. Reuse one hole pattern on a bracket and its mating plate."
       }
     ],
     "howItWorks": [
-      "CadQuery uses OCP bindings to the Open CASCADE geometry kernel. A typical model begins on a workplane with a profile that becomes a solid through extrusion. Selecting a face provides a new reference for sketches, holes or pockets. Selection rules matter when dimensions change, since adding a cut can split one face into several. Testing the smallest and largest variants helps reveal a selection that depended on an accidental detail."
+      "CadQuery uses OCP bindings to the Open CASCADE kernel. You sketch a profile on a workplane and extrude it. Selecting a face gives a reference for holes or pockets. A cut can split one face into several and break a selector when dimensions change, so test your smallest and largest variants."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2653,37 +2653,37 @@
         "Isolated Python environment and pip or a compatible conda installation",
         "Dimensions, intended units and the output format required by the next manufacturing step"
       ],
-      "notes": "Check wheel availability for the selected Python and operating system combination. The repository documents limitations on older Linux distributions and points to conda as another installation route."
+      "notes": "Check that wheels exist for your Python and OS. The repository notes limits on older Linux distributions and offers conda as another route."
     },
     "setupAndUsage": [
-      "Create a clean environment using a supported Python version and update pip before installing cadquery.",
-      "Import CadQuery and construct a simple rectangular workplane profile with named width, length and thickness values.",
-      "Extrude the profile, select its mounting face and add a hole pattern referenced to the part dimensions.",
-      "Inspect the result in a viewer and regenerate it at two extreme sizes to check wall thickness and feature placement.",
-      "Export STEP for the mechanical designer or 3MF for slicing, then reopen the exported artifact to verify scale."
+      "Create a clean environment with a supported Python and update pip before installing cadquery.",
+      "Build a rectangular workplane profile with named width, length and thickness values.",
+      "Extrude it, select the mounting face and add a hole pattern tied to the part dimensions.",
+      "Regenerate at two extreme sizes and check wall thickness and feature placement.",
+      "Export STEP for the mechanical designer or 3MF for slicing, then reopen the file to check scale."
     ],
     "useCases": [
       "Generate a catalog of sensor mounting brackets from a measurement table.",
       "Produce matching enclosure halves with shared fastener coordinates.",
       "Add repeatable CAD exports to an engineering release process."
     ],
-    "alternatives": "OpenSCAD also describes geometry in text and is widely used for printable models. CadQuery is particularly attractive when Python integration and editable solid exchange through STEP are central requirements.",
+    "alternatives": "OpenSCAD also describes geometry in text and is popular for printable models. Pick CadQuery for Python integration and editable STEP solids.",
     "limitations": [
       "Native geometry dependencies can limit installation choices.",
-      "A STEP export preserves the resulting shape without carrying the original Python feature logic."
+      "A STEP export keeps the shape but not the Python feature logic."
     ],
     "faqs": [
       {
         "q": "Can CadQuery run on a server without a display?",
-        "a": "Yes. The modeling library can run independently of a GUI. Keep interactive viewer calls separate from the script responsible for generating production files."
+        "a": "Yes. Keep viewer calls out of the script that generates production files."
       },
       {
         "q": "Why does a model fail only at certain sizes?",
-        "a": "A cut may consume a wall or change the faces available to a later selector. Inspect the intermediate solid at the failing dimensions and constrain invalid parameter combinations."
+        "a": "A cut may eat a wall or change the faces a later selector finds. Inspect the solid at the failing size and block invalid combinations."
       },
       {
         "q": "Can I send a CadQuery design to someone who does not use Python?",
-        "a": "Export STEP when the recipient needs a solid in another CAD tool. Include the script separately if they may need to regenerate the design with different parameters later."
+        "a": "Yes. Export STEP for their CAD tool, and send the script if they may need new parameters later."
       }
     ],
     "links": {
@@ -2691,23 +2691,23 @@
     }
   },
   "szymswiat--cq-enclosure": {
-    "tagline": "cq-enclosure generates a fitted box, lid and gasket from internal dimensions, with screw placement and mounting options that can be changed before exporting separate STEP parts.",
+    "tagline": "cq-enclosure generates a fitted box, lid and gasket from interior dimensions, with screw and mounting options you set before exporting separate STEP parts.",
     "overview": [
-      "An electronics enclosure usually begins with the usable space required by the assembly. A PCB may fit between the walls yet collide with a corner screw boss, or a tall connector may sit directly under a lid feature. This generator starts with interior width, length and height and lets you move the fastening arrangement as those conflicts appear.",
-      "The gasket is a modeled component. That gives you a way to examine the sealing path alongside the lid and box before deciding how to manufacture each piece. The project describes an IP66-oriented design, but the performance of a printed assembly also depends on surface finish, materials, compression and any openings added later."
+      "A PCB can fit between the walls yet hit a screw boss. This generator starts from interior width, length and height and lets you move fasteners as conflicts show up.",
+      "The gasket is a modeled part, so you can check the seal path before choosing how to make each piece. The design is IP66-oriented, but a print also depends on finish, materials, compression and added openings."
     ],
     "features": [
       {
         "title": "Fastener placement",
-        "detail": "ScrewLocation allows bosses inside or outside the box. Corner screws and middle positions along the length or width can be selected separately to suit the available space."
+        "detail": "ScrewLocation puts bosses inside or outside the box. Corner screws and middle positions along length or width are set separately."
       },
       {
         "title": "Hardware alternatives",
-        "detail": "The examples cover wood-style screws and machine fasteners with square nuts. Countersunk heads and optional mounting holders help adapt the enclosure to its support."
+        "detail": "Examples cover wood-style screws and machine screws with square nuts. Countersunk heads and optional mounting holders fit the box to its support."
       }
     ],
     "howItWorks": [
-      "The Python Enclosure object gathers cavity dimensions, gasket parameters and screw choices. Calling build() returns three CadQuery objects in box, lid and gasket order. The documented gasket defaults are 1.6 mm high and 1.2 mm wide. Exporting each body separately lets a designer inspect a cross-section, add board-specific cutouts in another CAD system and choose an appropriate process for the compliant seal."
+      "The Python Enclosure object takes cavity dimensions, gasket parameters and screw choices. build() returns three CadQuery objects: box, lid and gasket. Gasket defaults are 1.6 mm high and 1.2 mm wide. Export each body to check cross-sections and add board cutouts elsewhere."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2718,21 +2718,21 @@
         "Measured electronics envelope including connectors and wire bends",
         "Chosen fasteners, nut dimensions and a plan for producing and testing the seal"
       ],
-      "notes": "Outside bosses preserve interior room while increasing the external footprint. Check mounting clearance against the final assembly, including the tool needed to tighten each screw."
+      "notes": "Outside bosses save interior room but enlarge the footprint. Leave room for the tool that tightens each screw."
     },
     "setupAndUsage": [
       "Install cq-enclosure in a compatible Python environment and start with a supplied example.",
-      "Reproduce the 31 by 71 by 31 mm example cavity, then substitute dimensions measured from the actual assembly.",
-      "Choose inside or outside screws, set corner and middle locations and select a fastening method.",
-      "Build all three bodies and inspect the assembled STEP geometry for screw conflicts and a continuous gasket path.",
-      "Produce a prototype and check lid seating and gasket compression before testing an empty enclosure under intended conditions."
+      "Reproduce the 31 by 71 by 31 mm example cavity, then use your measured dimensions.",
+      "Choose inside or outside screws, corner and middle locations and a fastening method.",
+      "Build all three bodies and check the STEP assembly for screw conflicts and an unbroken gasket path.",
+      "Prototype it, check lid seating and gasket compression, then test an empty enclosure in its intended conditions."
     ],
     "useCases": [
       "Size a housing around a narrow sensor PCB.",
       "Move fasteners outside a crowded controller compartment.",
-      "Generate a family of matching boxes for several battery and connector arrangements."
+      "Generate matching boxes for several battery and connector arrangements."
     ],
-    "alternatives": "Starting directly in CadQuery offers freedom over every profile. cq-enclosure saves the repeated work of coordinating the lid, gasket and fastening features when a rectangular enclosure fits the application.",
+    "alternatives": "Plain CadQuery gives control over every profile. cq-enclosure lines up the lid, gasket and fasteners for you when a rectangular box fits.",
     "limitations": [
       "A generated model cannot establish an ingress-protection certification for a finished print.",
       "Cable entries and other added penetrations need their own sealing strategy."
@@ -2740,15 +2740,15 @@
     "faqs": [
       {
         "q": "Will a printed box automatically meet IP66?",
-        "a": "No. The design provides a gasketed starting point. Test the actual materials, print settings, assembly and penetrations before relying on protection against dust or water."
+        "a": "No. It is a gasketed starting point. Test the real materials, print settings, assembly and penetrations before relying on it against dust or water."
       },
       {
         "q": "Can I keep screw posts away from a full-width board?",
-        "a": "Use ScrewLocation.OUTSIDE_BOX and inspect the resulting outer dimensions. The examples also show how to disable corner screws and place fasteners along selected sides."
+        "a": "Yes. Use ScrewLocation.OUTSIDE_BOX, or turn off corner screws and place fasteners on chosen sides, as the examples show."
       },
       {
         "q": "How do I compare two gasket sizes fairly?",
-        "a": "Keep the cavity and fastener layout fixed and generate two sets of gasket parameters. Examine the assembled cross-sections and test compression with the actual gasket material before evaluating either enclosure for water resistance."
+        "a": "Fix the cavity and fasteners, generate two gasket parameter sets and compare cross-sections. Test compression with the real gasket material before judging water resistance."
       }
     ],
     "links": {
@@ -2822,23 +2822,23 @@
     }
   },
   "prusa3d--original-prusa-i3": {
-    "tagline": "Prusa’s Original i3 MK3S hardware branch supplies printable replacement parts, editable OpenSCAD designs and frame drawings for maintaining or modifying an existing printer.",
+    "tagline": "Prusa’s Original i3 MK3S hardware branch has printable replacement parts, editable OpenSCAD designs and frame drawings for maintaining or modifying your printer.",
     "overview": [
-      "A cracked cable clip can interrupt a print just as effectively as a failed electronic component. The useful detail in this collection is the range of small machine-specific parts, from heatbed cable restraints to the hinges and doors around the Einsy controller. You can identify a single component and produce a replacement without reconstructing the complete machine.",
-      "For modifications, the repository separates printable geometry from editable source. A stock STL is the quickest path when the fit is already known. A SCAD model lets you change a local feature while leaving the mounting surfaces in place. The frame folder provides another reference when a modification extends beyond the printed part."
+      "A cracked cable clip can stop a print as surely as a dead board. Reprint one small part, from heatbed cable restraints to the Einsy controller’s hinges and doors, without rebuilding the machine.",
+      "Print a stock STL when the fit is known, or edit the SCAD source to change one feature and keep the mounting faces. The frame folder helps beyond printed parts."
     ],
     "features": [
       {
         "title": "Cable variants",
-        "detail": "The STL collection distinguishes the standard heatbed cable clip from a version for an 8 mm sleeve. Measuring the installed bundle avoids forcing an oversized sleeve into a narrow restraint."
+        "detail": "There is a standard heatbed cable clip and a version for an 8 mm sleeve. Measure your bundle before choosing."
       },
       {
         "title": "Frame profiles",
-        "detail": "Separate front and rear plate DXFs sit alongside MK3v8b.dxf and the extrusion PDF. These are useful references when checking how a new accessory relates to the chassis."
+        "detail": "Front and rear plate DXFs sit beside MK3v8b.dxf and the extrusion PDF. Use them to check how an accessory meets the chassis."
       }
     ],
     "howItWorks": [
-      "OpenSCAD constructs parts from geometric operations and reusable modules. The Einsy base source, for example, defines a CubicPattern helper that repeats square features on a 12 mm interval and uses subtraction in the base geometry. Editing a repeated pattern in the source keeps its spacing consistent across the part. Rendering and exporting produces the mesh a slicer needs, while the original SCAD file retains the construction logic."
+      "OpenSCAD builds parts from geometric operations and reusable modules. The Einsy base source, for example, has a CubicPattern helper that repeats square features every 12 mm and subtracts them from the base. Edit it once and spacing stays consistent. Export a mesh for the slicer; the SCAD file keeps the logic."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2849,13 +2849,13 @@
         "Slicer and compatible filament printer for replacement parts",
         "Access to the existing assembly and its revision-specific installation instructions"
       ],
-      "notes": "Confirm the actual installed assembly before choosing a file. A machine upgraded in stages may contain parts from more than one generation."
+      "notes": "Check the installed assembly before picking a file. A printer upgraded in stages may mix parts from several generations."
     },
     "setupAndUsage": [
-      "Select the MK3S branch and compare the damaged component with the matching assembly in the printer manual.",
-      "Inspect the Printed-Parts/STL directory for an exact match, including any sleeve or accessory suffix.",
-      "For modifications, locate the corresponding SCAD source and preserve mounting holes and mating faces while editing.",
-      "Render the model, export the mesh and inspect it at original scale in the slicer with suitable material and orientation.",
+      "Select the MK3S branch and match the damaged part to its assembly in the printer manual.",
+      "Look in Printed-Parts/STL for an exact match, including any sleeve or accessory suffix.",
+      "To modify a part, open its SCAD source and keep mounting holes and mating faces unchanged.",
+      "Render, export the mesh and check it at original scale in the slicer with suitable material and orientation.",
       "After printing, power down the machine and check fit, cable strain relief and movement clearance before returning it to service."
     ],
     "useCases": [
@@ -2863,7 +2863,7 @@
       "Print a heatbed cable clip suited to a replacement sleeve.",
       "Design a frame-mounted accessory using the original plate profiles."
     ],
-    "alternatives": "A community remix may already include a specific fan or cable modification. Prusa’s branch provides the original reference geometry for checking how that change affects surrounding parts.",
+    "alternatives": "A community remix may already have your fan or cable change. Prusa’s branch is the original geometry for checking how it affects nearby parts.",
     "limitations": [
       "This branch documents MK3S geometry and should not be assumed interchangeable with later i3 generations.",
       "Frame DXFs describe profiles without specifying an entire assembled printer."
@@ -2871,15 +2871,15 @@
     "faqs": [
       {
         "q": "Should I scale a clip to fit a thicker cable?",
-        "a": "Check for the dedicated 8 mm sleeve version first. Scaling the entire part also changes mounting-hole spacing and screw clearance."
+        "a": "Use the 8 mm sleeve version first. Scaling the whole part also changes hole spacing and screw clearance."
       },
       {
         "q": "Can I change the controller enclosure without redrawing it?",
-        "a": "Yes. Start with Einsy-base.scad and inspect the related doors and hinges. Keep their shared interfaces fixed unless you plan to replace those parts too."
+        "a": "Yes. Start with Einsy-base.scad and check the related doors and hinges. Keep shared interfaces fixed unless you replace those parts too."
       },
       {
         "q": "Which files describe the metal frame rather than printed accessories?",
-        "a": "Open the Frame folder for the plate DXFs and extrusion drawing. The Printed-Parts directory covers the plastic assemblies. Use both sets when an accessory needs to clear a printed cover while fastening to the chassis."
+        "a": "The Frame folder has the plate DXFs and extrusion drawing; Printed-Parts covers the plastic. Use both when an accessory must clear a printed cover and bolt to the chassis."
       }
     ],
     "links": {
@@ -2887,23 +2887,23 @@
     }
   },
   "mvanhorn--panda-panda-panda": {
-    "tagline": "Panda Panda Panda brings printer limits, filament inventory and measured hardware into a design conversation before a part reaches Bambu Studio.",
+    "tagline": "Panda Panda Panda brings printer limits, filament inventory and measured hardware into a design chat before a part reaches Bambu Studio.",
     "overview": [
-      "A hinged organizer might fit the nominal print bed and still fail for a much smaller reason. The pin could be wider than the available hardware, the magnet recess could be too shallow or a corner could enter the printer’s reserved area. Panda gives those physical constraints a place in the design process while changes are still inexpensive.",
-      "The browser workflow starts with a workshop brief. You choose which measurements, colors and machine details to share with ChatGPT, Claude or Gemini. A selected feature such as a hinge pin can become the subject of a specific change request, and the resulting revision can be brought back into the editor for comparison."
+      "A hinged organizer can fit the bed and still fail: the pin is too wide, the magnet recess too shallow or a corner in the printer’s reserved area. Panda catches these while changes are cheap.",
+      "Start with a workshop brief and choose which measurements, colors and machine details to share with ChatGPT, Claude or Gemini. Select a feature such as a hinge pin, ask for a change, and compare the revision in the editor."
     ],
     "features": [
       {
         "title": "Export checks",
-        "detail": "The project accepts STL and 3MF files for comparison with printer limits and the parts list. This gives designs created in a separate application a route into the same review process."
+        "detail": "Panda checks STL and 3MF files against printer limits and the parts list, so designs from other apps get the same review."
       },
       {
         "title": "Local workshop integration",
-        "detail": "The optional local workflow can consider filament loaded in an AMS as well as material on the shelf. It also checks mesh closure, thin walls, overhangs and warp risk."
+        "detail": "The optional local workflow knows filament in an AMS and on the shelf, and checks mesh closure, thin walls, overhangs and warp risk."
       }
     ],
     "howItWorks": [
-      "Panda separates the information supplied to a chat from the geometry and printer settings that ultimately determine the print. The browser editor helps identify a feature and exchange a proposed revision. Local tools can inspect the resulting mesh and account for machine-specific keepouts. Bambu Studio remains the place to inspect the sliced paths, material assignments and plate arrangement before committing a real printer."
+      "Panda keeps what you tell a chat separate from the geometry and printer settings that decide the print. Local tools inspect the mesh and machine keepouts. Check sliced paths, material assignments and plate layout in Bambu Studio before you print."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2914,21 +2914,21 @@
         "Browser and selected workshop measurements for the brief workflow",
         "Bambu Studio for final slicing and the optional local package for deeper integration"
       ],
-      "notes": "A profile should describe the installed nozzle and usable plate, especially on machines with several tool or spool choices. Recheck these after changing hardware."
+      "notes": "Set the profile to your installed nozzle and usable plate, and recheck it after hardware changes."
     },
     "setupAndUsage": [
-      "Collect the printer model, nozzle, available colors and actual dimensions of the hardware the part must accept.",
-      "Create a workshop brief and share only the constraints relevant to the design with the chosen assistant.",
-      "Open the hinged organizer example, select the pin and request a diameter change tied to the measured hardware.",
-      "Bring the response back into the editor and check related clearances, including the mating hinge bore.",
-      "Inspect the exported STL or 3MF in Panda and Bambu Studio. Print a small fit sample before making the complete assembly."
+      "Note the printer model, nozzle, colors on hand and real dimensions of the hardware the part must take.",
+      "Create a workshop brief and share only the relevant constraints with your chosen assistant.",
+      "Open the hinged organizer example, select the pin and ask for a diameter matched to your measured hardware.",
+      "Bring the reply back into the editor and check related clearances, including the mating hinge bore.",
+      "Check the exported STL or 3MF in Panda and Bambu Studio, and print a small fit sample before the full assembly."
     ],
     "useCases": [
       "Fit a drawer organizer within an A1 mini build area.",
       "Revise a hinge around stock rod already in the workshop.",
       "Check a multicolor model against loaded AMS spools before slicing."
     ],
-    "alternatives": "Bambu Studio handles slicing and machine preparation directly. Panda adds a way to carry workshop constraints through design discussions and file checks across several assistants.",
+    "alternatives": "Bambu Studio handles slicing and machine prep. Panda carries workshop limits through design chats and file checks across several assistants.",
     "limitations": [
       "Claude 3D Builds integration reads exported files and cannot synchronize private project history.",
       "A successful software check cannot establish physical hinge or magnet fit."
@@ -2936,15 +2936,15 @@
     "faqs": [
       {
         "q": "Do I have to install a connector to use Panda?",
-        "a": "No. The workshop brief can be copied into a chat without installation. Local integrations are optional when you need deeper access to inventory or files."
+        "a": "No. Copy the workshop brief into a chat. Local integrations are optional, for deeper access to inventory or files."
       },
       {
         "q": "Will a passing mesh check guarantee a working assembly?",
-        "a": "No. A closed mesh can still have inadequate clearance after printing. Test a small section using the intended material and orientation before making every part."
+        "a": "No. A closed mesh can still lack clearance once printed. Test a small section in your material and orientation first."
       },
       {
         "q": "Can I switch assistants partway through an organizer design?",
-        "a": "Yes. Use the current project and workshop brief to carry the measurements forward. Recheck any selected feature against the latest geometry so an older chat response does not restore a superseded dimension."
+        "a": "Yes. The current project and workshop brief carry the measurements over. Recheck selected features against the latest geometry so an old reply doesn’t bring back a replaced dimension."
       }
     ],
     "links": {
@@ -3149,23 +3149,23 @@
     }
   },
   "orcaslicer--orcaslicer": {
-    "tagline": "OrcaSlicer combines filament calibration, detailed wall and seam controls and printer profiles in a desktop workflow for turning 3D models into printable toolpaths.",
+    "tagline": "OrcaSlicer turns 3D models into toolpaths on your desktop, with filament calibration, fine wall and seam controls and printer profiles.",
     "overview": [
-      "A hole that prints undersize and a corner that bulges can look like the same dimensional problem. They may need different changes. OrcaSlicer offers calibration patterns for extrusion behavior alongside geometry-specific controls such as polyholes, so a builder can investigate material behavior before editing the model.",
-      "The software also gives considerable control over where surface artifacts appear. A visible outer wall can benefit from a different wall order or a scarf seam, while a functional mating surface may need careful control of line spacing. Previewing the paths provides a way to see which part of the print a change actually affects."
+      "An undersize hole and a bulging corner look like the same dimensional problem but may need different fixes. OrcaSlicer pairs extrusion calibration patterns with geometry controls such as polyholes, so you can test the material before editing the model.",
+      "You also control where surface marks land: wall order or a scarf seam for a visible wall, line spacing for a mating surface. The preview shows what each change affects."
     ],
     "features": [
       {
         "title": "Material calibration",
-        "detail": "Temperature towers, flow-rate tests, retraction checks and a pressure-advance pattern target different aspects of extrusion. Running one change at a time makes the result easier to interpret."
+        "detail": "Temperature towers, flow-rate tests, retraction checks and a pressure-advance pattern each test one part of extrusion. Change one thing at a time."
       },
       {
         "title": "Wall planning",
-        "detail": "Precise Wall adjusts outer-wall spacing, and the inner-outer-inner sequence changes which neighboring lines support the visible perimeter as it is laid down."
+        "detail": "Precise Wall adjusts outer-wall spacing. The inner-outer-inner order changes which lines support the visible perimeter as it prints."
       }
     ],
     "howItWorks": [
-      "The slicer combines a model with machine, filament and process settings, divides the geometry into layers and plans perimeters, infill, supports and travel. Scarf seams spread the transition at the start and end of a perimeter over a distance. Polyholes change how suitable holes are represented in the sliced path. Neither setting can correct a mechanically loose axis, so verify repeatability on a small reference print before tuning detailed compensation."
+      "The slicer combines the model with machine, filament and process settings, cuts it into layers and plans perimeters, infill, supports and travel. Scarf seams spread a perimeter’s start and end over a distance. Polyholes change how suitable holes are drawn. Neither fixes a loose axis, so check repeatability on a small reference print before fine compensation."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3176,37 +3176,37 @@
         "Official OrcaSlicer release and the correct printer and nozzle selection",
         "Representative filament and measuring tools for calibration prints"
       ],
-      "notes": "The project identifies www.orcaslicer.com as its official site and warns about lookalike domains. Windows and macOS release and nightly builds are signed."
+      "notes": "The project names www.orcaslicer.com as its official site and warns about lookalike domains. Windows and macOS release and nightly builds are signed."
     },
     "setupAndUsage": [
-      "Obtain a release from the official site or linked GitHub repository and choose the correct operating system architecture.",
-      "Select the printer, installed nozzle and filament, then verify usable bed size and machine limits.",
-      "Run the calibration guide’s relevant material tests and save a separate preset for the measured combination.",
-      "Import the part and examine its orientation, support needs and first-layer contact before slicing.",
-      "Inspect the layer preview for hole paths, seams and travel. Print a small representative feature and measure it before producing a batch."
+      "Download a release from the official site or linked GitHub repository for your OS and architecture.",
+      "Select the printer, installed nozzle and filament, then check bed size and machine limits.",
+      "Run the relevant material tests from the calibration guide and save a preset for that combination.",
+      "Import the part and check orientation, supports and first-layer contact before slicing.",
+      "Check hole paths, seams and travel in the layer preview. Print and measure a small sample feature before a batch."
     ],
     "useCases": [
       "Tune a new spool for a production bracket.",
       "Reduce visible seams on a curved enclosure.",
       "Compare printed bore dimensions with and without polyhole treatment."
     ],
-    "alternatives": "Bambu Studio and PrusaSlicer share much of the surrounding workflow. OrcaSlicer is particularly useful when calibration patterns and fine control over wall order are important to the same project.",
+    "alternatives": "Bambu Studio and PrusaSlicer work much the same way. OrcaSlicer adds calibration patterns and fine wall-order control.",
     "limitations": [
-      "A material preset can behave differently after changing nozzle diameter or hotend hardware.",
+      "A material preset can behave differently after a nozzle diameter or hotend change.",
       "Adaptive mesh behavior depends on the target printer’s firmware and configuration."
     ],
     "faqs": [
       {
         "q": "Should I change flow rate to fix a tight screw hole?",
-        "a": "First determine whether other features are oversized as well. If general extrusion is correct, compare a hole-specific test before changing flow across the entire part."
+        "a": "Not first. If other features measure right, run a hole-specific test instead of changing flow for the whole part."
       },
       {
         "q": "Which Linux package fits an ARM workstation?",
-        "a": "Choose the aarch64 AppImage for a compatible 64-bit ARM system. The x86_64 image targets the other common desktop processor family."
+        "a": "The aarch64 AppImage, for 64-bit ARM. The x86_64 image is for Intel and AMD desktops."
       },
       {
         "q": "What does inner-outer-inner change on a printed enclosure?",
-        "a": "It changes the order in which neighboring perimeter lines are placed. The outer wall follows an inner line, with another inner pass afterward. Compare a small section containing the actual corners and overhangs before applying the sequence to an entire case."
+        "a": "It prints an inner line, then the outer wall, then another inner line. Test a small section with your real corners and overhangs before using it on a whole case."
       }
     ],
     "links": {
