@@ -52,6 +52,9 @@ export default function Page() {
         />
         <Studio />
         <section id="layers" className="pcbLearn">
+          <a className="pcbGuideJump" href="#studio">
+            Back to the studio
+          </a>
           <h2>How PCB Art Works</h2>
           <p>
             A circuit board uses materials as colors. Read your image from

@@ -354,17 +354,28 @@ function contactShadow(s: PcbBoardSpec) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 384;
   const ctx = canvas.getContext("2d")!;
+  const filters = typeof ctx.filter === "string";
+  ctx.fillStyle = "#0b291d";
+  if (!filters) {
+    // WebKit lacks canvas filters. Paint the outline outside the texture
+    // so only its soft shadow lands on the board's contact plane.
+    ctx.translate(-canvas.width, 0);
+    ctx.shadowOffsetX = canvas.width;
+    ctx.shadowColor = ctx.fillStyle;
+  }
   ctx.beginPath();
   for (const [x, y] of s.outline)
     ctx.lineTo(58 + (x * 268) / s.w, 58 + (y * 268) / s.h);
   ctx.closePath();
-  ctx.fillStyle = "#0b291d";
-  ctx.filter = "blur(16px)";
-  ctx.globalAlpha = 0.23;
-  ctx.fill();
-  ctx.filter = "blur(4px)";
-  ctx.globalAlpha = 0.28;
-  ctx.fill();
+  for (const [blur, opacity] of [
+    [16, 0.23],
+    [4, 0.28],
+  ]) {
+    if (filters) ctx.filter = "blur(" + blur + "px)";
+    else ctx.shadowBlur = 2 * blur;
+    ctx.globalAlpha = opacity;
+    ctx.fill();
+  }
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.MeshBasicMaterial({
@@ -479,7 +490,8 @@ export async function createPcbViewer(
   reduced = motionPreference.matches;
   if (reduced) clock.command("exit");
   const controls = new OrbitControls(camera, card ? null : canvas);
-  controls.enablePan = false;
+  // OrbitControls already maps one finger to orbit and two to dolly + pan.
+  controls.enablePan = mobile && !card;
   controls.enableDamping = !reduced;
   controls.dampingFactor = 0.14;
   controls.rotateSpeed = 0.66;
@@ -668,25 +680,29 @@ export async function createPcbViewer(
       void startTrace(ticket);
     }, 850);
   }
-  let homeZoom = 1;
+  let homeZoom = 1,
+    fitAspect = 1;
   function polarize(amount: number) {
     for (const face of model.faces) face.polarizer.value = amount;
   }
   const corner = new THREE.Vector3();
   // Project the real contour. Bounding-box corners would make a coaster
   // breathe as it rolls. The close passes intentionally leave the frame.
-  function projectedExtent() {
+  function projectedExtent(remember = false) {
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
-    let size = 0;
+    let xMax = 0,
+      yMax = 0;
     for (const [x, y] of spec.outline) {
       corner
         .set(x - spec.w / 2, spec.h / 2 - y, spec.thickness / 2)
         .applyQuaternion(mount.quaternion)
         .project(camera);
-      size = Math.max(size, Math.abs(corner.x), Math.abs(corner.y));
+      xMax = Math.max(xMax, Math.abs(corner.x));
+      yMax = Math.max(yMax, Math.abs(corner.y));
     }
-    return size;
+    if (remember) fitAspect = (camera.aspect * xMax) / yMax;
+    return Math.max(xMax, yMax);
   }
   function pose(view: "studio" | "front" | "back" = "studio") {
     const dim = Math.max(spec.w, spec.h);
@@ -695,10 +711,11 @@ export async function createPcbViewer(
     scene.environmentIntensity = 0.92;
     polarize(0);
     mount.rotation.set(0, 0, studio ? studioPose.roll : 0);
-    controls.target.set(0, 0, 0);
-    // Clear angular damping before positioning the camera.
+    // Discharge both pan and angular damping before resetting the target.
     controls.enableDamping = false;
     controls.update();
+    controls.target.set(0, 0, 0);
+    if (controls.enablePan) controls.maxTargetRadius = dim * 0.48;
     controls.minDistance = dim * 0.55;
     controls.maxDistance = dim * 8;
     camera.position
@@ -713,7 +730,8 @@ export async function createPcbViewer(
     controls.enableDamping = !reduced;
     camera.zoom = 1;
     camera.zoom =
-      (card ? 0.86 : studio ? (mobile ? 0.86 : 0.87) : 0.9) / projectedExtent();
+      (card ? 0.86 : studio ? (mobile ? 0.86 : 0.87) : 0.9) /
+      projectedExtent(true);
     if (studio) homeZoom = camera.zoom;
     camera.updateProjectionMatrix();
     sceneDirty = true;
@@ -799,11 +817,28 @@ export async function createPcbViewer(
       height = canvas.clientHeight || 1;
     if (width === w && height === h) return;
     cancelTrace();
+    const previousAspect = w && h ? w / h : 0;
     w = width;
     h = height;
     camera.aspect = w / h;
+    if (mobile) controls.rotateSpeed = 0.66 * Math.min(1, h / 300);
     renderer.setSize(w, h, false);
-    pose();
+    if (previousAspect && mobile && !card) {
+      // A drawer snap or rotation changes only the available framing. Retain
+      // the user's orbit, zoom and two-finger pan, including a flipped board.
+      const ratio =
+        Math.min(camera.aspect, fitAspect) /
+        Math.min(previousAspect, fitAspect);
+      homeZoom *= ratio;
+      camera.zoom *= ratio;
+      camera.updateProjectionMatrix();
+      // ResizeObserver runs after animation callbacks. setSize clears the
+      // drawing buffer, so repaint it before this frame reaches the screen.
+      if (visible && !paused && !document.hidden) {
+        if (clock.mode !== "still") animateCamera();
+        render();
+      }
+    } else pose();
     wake();
   }
   function render() {
@@ -890,6 +925,8 @@ export async function createPcbViewer(
     if (clock.mode !== "still") animateCamera();
     else if (wasRunning) pose();
     notifyMotion();
+    // Perspective panning in OrbitControls uses the unzoomed field of view.
+    if (controls.enablePan) controls.panSpeed = 1 / camera.zoom;
     const moving = clock.mode === "still" && controls.update();
     if (moving) cancelTrace();
     if (clock.running || dragging || moving) governor(now);
@@ -1066,7 +1103,8 @@ export async function createPcbViewer(
       const environment = scene.environmentRotation.clone();
       const oldIntensity = scene.environmentIntensity;
       const oldPolarizer = model.faces[0].polarizer.value;
-      const oldHome = homeZoom;
+      const oldHome = homeZoom,
+        oldFit = fitAspect;
       const minDistance = controls.minDistance,
         maxDistance = controls.maxDistance;
       try {
@@ -1119,6 +1157,7 @@ export async function createPcbViewer(
         scene.environmentIntensity = oldIntensity;
         polarize(oldPolarizer);
         homeZoom = oldHome;
+        fitAspect = oldFit;
         controls.enableDamping = oldDamping;
         renderer.setPixelRatio(dpr);
         renderer.setSize(w, h, false);

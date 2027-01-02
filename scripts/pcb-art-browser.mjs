@@ -81,9 +81,10 @@ async function setup(
   );
   return page;
 }
+const prepared = '.pcbStage[aria-busy="false"]';
 const ready = '.pcbLive [data-ready="1"]';
 const waitForBoard = async (page) => {
-  await page.waitForSelector(".pcbActions .primary:enabled");
+  await page.waitForSelector(prepared);
   if (
     page.viewportSize().width <= 850 &&
     !(await page.locator(ready).count())
@@ -126,7 +127,12 @@ const byName = (page, name) => page.getByRole("button", { name, exact: true });
 const step = (page, index) =>
   page.locator(".pcbSteps button").nth(index).click();
 const share = async (page) => {
-  await page.locator(".pcbActions .primary").click();
+  const button = page.locator(".pcbActions .primary");
+  if (await button.isVisible()) await button.click();
+  else {
+    await step(page, 4);
+    await byName(page, "Share a remix link or PNG").tap();
+  }
   await page.locator(".pcbSheet .pcbSnapshot img").waitFor();
   await page
     .locator(".pcbSheet .pcbSnapshot img")
@@ -244,12 +250,13 @@ function instrumentDraws(page, motion = false) {
 // probe never replaces requestAnimationFrame or advances the camera clock.
 async function motionFrameRate() {
   const results = [];
-  for (const [width, height, cpuSlowdown] of [
-    [1440, 1152, 1],
-    [390, 844, 4],
+  for (const [width, height, scale, cpuSlowdown] of [
+    [1440, 900, 1, 1],
+    [390, 844, 3, 4],
+    [360, 780, 2, 4],
   ]) {
-    const mobile = width === 390;
-    const page = await setup(width, height, { scale: mobile ? 3 : 1 });
+    const mobile = width <= 850;
+    const page = await setup(width, height, { scale });
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpuSlowdown });
     await instrumentDraws(page, true);
@@ -283,7 +290,7 @@ async function motionFrameRate() {
         browser: browser.version(),
         viewport: page.viewportSize(),
         gpu,
-        deviceDpr: mobile ? 3 : 1,
+        deviceDpr: scale,
         phase: name === "intro" ? name : "cinematic",
         frames: frames.length,
         elapsedMs: +duration.toFixed(1),
@@ -306,14 +313,14 @@ async function motionFrameRate() {
 // issued actual draw calls. An idle requestAnimationFrame loop cannot pass.
 async function frameRate() {
   const rows = [];
-  for (const [mobile, cpuSlowdown] of [
-    [false, 1],
-    [false, 4],
-    [true, 4],
+  for (const [width, height, scale, cpuSlowdown] of [
+    [1440, 900, 1, 1],
+    [1440, 900, 1, 4],
+    [390, 844, 3, 4],
+    [360, 780, 2, 4],
   ]) {
-    const page = mobile
-      ? await setup(390, 844, { scale: 3 })
-      : await setup(1440, 1000);
+    const mobile = width <= 850;
+    const page = await setup(width, height, { scale });
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpuSlowdown });
     await instrumentDraws(page);
@@ -411,7 +418,7 @@ async function frameRate() {
       gpu: before.gpu,
       viewport: page.viewportSize(),
       browser: browser.version(),
-      deviceDpr: mobile ? 3 : 1,
+      deviceDpr: scale,
       renderDpr: (await ui(page)).stats.dpr,
       ...measurement,
     });
@@ -917,6 +924,20 @@ async function uploadAndRecover() {
   });
   await page.getByText(/Could not read this image/).waitFor();
   await byName(page, "Dismiss message").tap();
+  const chooser = page.waitForEvent("filechooser");
+  await page.locator(".pcbUpload").tap();
+  await (
+    await chooser
+  ).setFiles({
+    name: "photo.jpg",
+    mimeType: "image/jpeg",
+    buffer: await sharp("public/pcb-art/cards/business-card-small.webp")
+      .jpeg()
+      .toBuffer(),
+  });
+  await page.getByText(/Replace your image/).waitFor();
+  await page.locator(prepared).waitFor();
+  assert.equal(writes.length, 0);
   const source =
     '<svg xmlns="http://www.w3.org/2000/svg" width="550" height="370"><rect width="100%" height="100%" fill="#000"/><circle cx="275" cy="185" r="148" fill="#b8b8b8"/><circle cx="330" cy="145" r="124" fill="#454545"/><path d="M292 152l25 49 57 8-41 40 10 56-50-27-50 27 10-56-41-40 57-8Z" fill="white"/></svg>';
   await input.setInputFiles({
@@ -976,7 +997,10 @@ async function uploadAndRecover() {
   await fresh.context().setOffline(true);
   await step(fresh, 3);
   await byName(fresh, "Purple").click();
-  await fresh.getByText("Offline", { exact: true }).waitFor();
+  await fresh
+    .locator(".pcbNext")
+    .getByText("Offline", { exact: true })
+    .waitFor();
   await fresh.waitForTimeout(450);
   const offline = JSON.parse(
     await fresh.evaluate(() => localStorage.getItem("pcb-studio-v2")),
@@ -1003,7 +1027,7 @@ async function uploadAndRecover() {
   await fresh.close();
   const fallback = await setup(320, 680, { fallback: true });
   await fallback.goto(studioPath);
-  await fallback.locator(".pcbActions .primary:enabled").waitFor();
+  await fallback.locator(prepared).waitFor();
   await fallback.locator(".pcbLive .pcb3dRoot").tap();
   await fallback.locator(".pcbFallback").waitFor();
   await fallback.locator(".pcbFlat canvas").waitFor();
@@ -1191,16 +1215,11 @@ async function responsive() {
         await step(page, 2);
         await page.getByLabel("Title", { exact: true }).fill("A".repeat(79));
         await page.locator(".pcbProblem").waitFor();
-        await page.locator(".pcbActions .primary:enabled").waitFor();
+        await page.locator(prepared).waitFor();
         item.longTitle = (await ui(page)).overflow;
         await page.evaluate(() => {
-          const bottom = document
-            .querySelector(".pcbPanel")
-            .getBoundingClientRect().bottom;
-          window.scrollBy({
-            top: bottom - innerHeight + 8,
-            behavior: "instant",
-          });
+          const panel = document.querySelector(".pcbScroll");
+          panel.scrollTop = panel.scrollHeight;
         });
         await page.waitForTimeout(150);
         item.deep = await page.evaluate(() => {
@@ -1208,13 +1227,16 @@ async function responsive() {
           const header = box("body>header"),
             stage = box(".pcbStage"),
             steps = box(".pcbSteps"),
-            last = box(".pcbNext");
+            body = box(".pcbScroll"),
+            last = box(".pcbGuideJump");
           return {
             above: Math.round(stage.top - header.bottom),
-            below: Math.round(steps.top - stage.bottom),
-            usableHeight: Math.round(innerHeight - steps.bottom),
+            below: Math.round(steps.top - body.bottom),
+            usableHeight: Math.round(body.height),
             lastVisible:
-              last.top >= steps.bottom && last.bottom <= innerHeight + 1,
+              last.top >= body.top &&
+              last.bottom <= steps.top + 1 &&
+              window.scrollY === 0,
           };
         });
         await page.screenshot({
@@ -1267,7 +1289,7 @@ async function materials() {
   }
   const phone = await setup(390, 844, { scale: 3 });
   await phone.goto(studioPath);
-  await phone.locator(".pcbActions .primary:enabled").waitFor();
+  await phone.locator(prepared).waitFor();
   await phone.locator(".pcbLive .pcbPoster").evaluate((img) => img.decode());
   await phone.evaluate(() => document.fonts.ready);
   assert.equal(await phone.locator(".pcbLive canvas").count(), 0);
@@ -1304,7 +1326,7 @@ async function materials() {
       "Purple",
     ]) {
       await byName(page, name).click();
-      await page.locator(".pcbActions .primary:enabled").waitFor();
+      await page.locator(prepared).waitFor();
       await page.waitForTimeout(380);
       assert.equal(
         await byName(page, name).getAttribute("aria-pressed"),
@@ -1382,19 +1404,13 @@ async function storageFailure() {
     };
   });
   await live(page);
-  await page
-    .locator(".pcbNext")
-    .getByText("Unsaved", { exact: true })
-    .waitFor();
+  await page.locator('.pcbSaved[title="Unsaved"]').waitFor();
   await page.getByText(/Autosave is unavailable/).waitFor();
   await capture(page, "mobile-storage-denied");
   await byName(page, "Dismiss message").tap();
   await step(page, 3);
   await byName(page, "Red").tap();
-  await page
-    .locator(".pcbNext")
-    .getByText("Unsaved", { exact: true })
-    .waitFor();
+  await page.locator('.pcbSaved[title="Unsaved"]').waitFor();
   assert.equal(await page.locator(".pcbMessage").count(), 0);
   await share(page);
   const png = await getDownload(page, byName(page, "Download high-res PNG"));
@@ -1403,8 +1419,9 @@ async function storageFailure() {
   await page.evaluate(() => {
     window.canSave = true;
   });
+  await step(page, 3);
   await byName(page, "White").tap();
-  await page.getByText("Saved on device", { exact: true }).waitFor();
+  await page.locator('.pcbSaved[title="Saved on device"]').waitFor();
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("pcb-studio-v2")),
   );
@@ -1702,7 +1719,7 @@ async function denseExport() {
   await step(page, 2);
   for (const name of ["Width", "Height"])
     await page.getByRole("slider", { name }).press("End");
-  await page.locator(".pcbActions .primary:enabled").waitFor();
+  await page.locator(prepared).waitFor();
   assert.match(await page.locator(".pcbDetails").innerText(), /200 × 200/);
   const start = Date.now();
   await step(page, 4);
@@ -1960,9 +1977,10 @@ async function checkMotion() {
       document.activeElement?.classList.contains("pcbCinema"),
     );
     await invoke("Cinematic preview");
+    if (mobile) await step(page, 0);
     await page.locator(".pcbPreset").nth(1).click();
     await mode("still");
-    await page.locator(".pcbActions .primary:enabled").waitFor();
+    await page.locator(prepared).waitFor();
     assert.equal((await ui(page)).overflow, 0);
     rows.push({
       width: w,
@@ -1979,7 +1997,7 @@ async function checkMotion() {
   for (const motion of ["reduce", "no-preference"]) {
     const page = await setup(320, 568, { motion });
     await page.goto(studioPath, { waitUntil: "domcontentloaded" });
-    await page.locator(".pcbActions .primary:enabled").waitFor();
+    await page.locator(prepared).waitFor();
     if (motion === "reduce") await page.waitForTimeout(2700);
     assert.equal(await page.locator(".pcbLive canvas").count(), 0);
     await page.locator(".pcbLive .pcb3dRoot").tap();

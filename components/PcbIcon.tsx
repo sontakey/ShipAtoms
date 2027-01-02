@@ -9,6 +9,8 @@ const paths = {
   share: "M12 15V2m-5 5 5-5 5 5M5 11H3v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-2",
   undo: "M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v1",
   redo: "M15 5l6 6-6 6m5-6H10a6 6 0 0 0-6 6v1",
+  down: "m6 9 6 6 6-6",
+  up: "m6 15 6-6 6 6",
   zoomIn: "M5 12h14M12 5v14",
   zoomOut: "M5 12h14",
   reset: "M3 9V3m0 6h6M3.5 9a9 9 0 1 1 1 8",

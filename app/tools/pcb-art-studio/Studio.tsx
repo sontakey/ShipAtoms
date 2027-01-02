@@ -54,6 +54,7 @@ import {
   FinishPanel,
   type Change,
 } from "./Inspector";
+import Controls, { type Snap } from "./Controls";
 import OrderPanel from "./OrderPanel";
 import { defaultFab, type Fab } from "@/lib/pcb-art-studio/fabricators";
 
@@ -221,6 +222,7 @@ export default function Studio({
   const d = draft.design,
     t = d.template;
   const [step, stepTo] = useState(0),
+    [snap, setSnap] = useState<Snap>("half"),
     [share, setShare] = useState(false),
     [flat, setFlat] = useState(false);
   const [film, selectFilm] = useState<Film>("All"),
@@ -388,8 +390,12 @@ export default function Studio({
   function go(index: number) {
     options.commit();
     stepTo(index);
+    if (snap === "peek") setSnap("half");
     const grid = stage.current?.querySelector(".pcbGrid");
-    if (grid && grid.getBoundingClientRect().top < 0)
+    if (!grid) return;
+    const panel = grid.querySelector(".pcbScroll");
+    if (panel?.clientHeight || snap === "peek") panel?.scrollTo(0, 0);
+    else if (grid.getBoundingClientRect().top < 0)
       grid.scrollIntoView({ block: "start", behavior: "instant" });
   }
   async function upload(file: File) {
@@ -486,8 +492,19 @@ export default function Studio({
     if (viewer.current) op(viewer.current);
   };
 
+  const status = loading
+    ? "Loading..."
+    : shared
+      ? "Shared design"
+      : saveStatus === "failed"
+        ? "Unsaved"
+        : offline
+          ? "Offline"
+          : saveStatus === "saved"
+            ? "Saved on device"
+            : "Saving...";
   return (
-    <div className="pcbApp" ref={stage}>
+    <div id="studio" className="pcbApp" ref={stage}>
       {shared && (
         <div className="pcbRemix">
           <div>
@@ -510,11 +527,12 @@ export default function Studio({
           </ActionButton>
         </div>
       )}
-      <div className="pcbGrid">
+      <div className="pcbGrid" data-snap={snap}>
         <div
           className="pcbStage"
           data-cinema={cinema && !unavailable}
           aria-label="Board preview"
+          aria-busy={stale}
         >
           <div className="pcbRow pcbActions">
             <div className="pcbPill">
@@ -813,60 +831,55 @@ export default function Studio({
               </button>
             ))}
           </div>
-          <fieldset disabled={loading || reading} className="pcbPanel">
-            {step === 0 && (
-              <ArtPanel
-                draft={draft}
-                replace={replace}
-                upload={upload}
-                loading={reading}
-              />
-            )}
-            {step === 1 && <StylePanel {...options} b={b} />}
-            {step === 2 && <BoardPanel {...options} />}
-            {step === 3 && <FinishPanel {...options} />}
-            {step === 4 && (
-              <OrderPanel
-                b={b}
-                fab={fab}
-                select={setFab}
-                change={change}
-                notify={say}
-                share={showShare}
-                stale={stale}
-              />
-            )}
-            {b && b.errors.length > 0 && step !== 4 && (
-              <button
-                type="button"
-                onClick={() => go(4)}
-                className="pcbProblem"
-              >
-                {b.errors[0]} Review checks
-              </button>
-            )}
-            <div className="pcbRow pcbNext">
-              <span>
-                {loading
-                  ? "Loading..."
-                  : shared
-                    ? "Shared design"
-                    : saveStatus === "failed"
-                      ? "Unsaved"
-                      : offline
-                        ? "Offline"
-                        : saveStatus === "saved"
-                          ? "Saved on device"
-                          : "Saving..."}
-              </span>
-              {step < 4 && (
-                <ActionButton primary onClick={() => go(step + 1)}>
-                  {steps[step + 1]}
-                  <Icon name="arrow" size={18} />
-                </ActionButton>
+          <Controls snap={snap} setSnap={setSnap} title={title} status={status}>
+            <fieldset disabled={loading || reading} className="pcbPanel">
+              {step === 0 && (
+                <ArtPanel
+                  draft={draft}
+                  replace={replace}
+                  upload={upload}
+                  loading={reading}
+                />
               )}
-            </div>
-          </fieldset>
+              {step === 1 && <StylePanel {...options} b={b} />}
+              {step === 2 && <BoardPanel {...options} />}
+              {step === 3 && <FinishPanel {...options} />}
+              {step === 4 && (
+                <OrderPanel
+                  b={b}
+                  fab={fab}
+                  select={setFab}
+                  change={change}
+                  notify={say}
+                  share={showShare}
+                  stale={stale}
+                />
+              )}
+              {b && b.errors.length > 0 && step !== 4 && (
+                <button
+                  type="button"
+                  onClick={() => go(4)}
+                  className="pcbProblem"
+                >
+                  {b.errors[0]} Review checks
+                </button>
+              )}
+              <div className="pcbRow pcbNext">
+                <span>{status}</span>
+                {step < 4 && (
+                  <ActionButton primary onClick={() => go(step + 1)}>
+                    {steps[step + 1]}
+                    <Icon name="arrow" size={18} />
+                  </ActionButton>
+                )}
+              </div>
+              {!initialCode && (
+                <a className="pcbGuideJump" href="#layers">
+                  How PCB art works <Icon name="down" size={16} />
+                </a>
+              )}
+            </fieldset>
+          </Controls>
         </aside>
       </div>
       {share && (

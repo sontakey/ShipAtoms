@@ -125,7 +125,7 @@ export function ArtPanel({
       <h2>Start with art</h2>
       <input
         type="file"
-        accept="image/png,image/jpeg,image/webp,image/svg+xml"
+        accept="image/*"
         ref={file}
         hidden
         onChange={(e) => {
@@ -160,7 +160,10 @@ export function ArtPanel({
             : draft.art
               ? "Replace your image"
               : "Upload your artwork"}
-          <small>SVG, PNG, JPG or WebP · up to 12 MB</small>
+          <small>
+            <span className="pcbDesktopHint">SVG, PNG, JPG or WebP</span>
+            <span className="pcbPhoneHint">Photos or SVG</span> · up to 12 MB
+          </small>
         </span>
       </button>
       {draft.art && (

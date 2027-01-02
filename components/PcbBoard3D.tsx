@@ -301,7 +301,7 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
             aria-label={
               card
                 ? undefined
-                : "Interactive circuit board. Drag to orbit, scroll or pinch to zoom."
+                : "Interactive circuit board. Drag to orbit, pinch or scroll to zoom, and use two fingers to pan."
             }
           />
           {!card && (

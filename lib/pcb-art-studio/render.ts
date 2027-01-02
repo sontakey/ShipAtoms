@@ -21,8 +21,8 @@ export function studioFont() {
 
 export async function importImage(file: File): Promise<Artwork> {
   if (file.size > 12_000_000) throw Error("Choose a file smaller than 12 MB.");
-  if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type))
-    throw Error("Choose a PNG, JPG, WebP or SVG.");
+  // Let the browser decode camera formats it supports, including HEIC on iOS.
+  if (!file.type.startsWith("image/")) throw Error("Choose a photo or SVG.");
   const image = new Image(),
     url = URL.createObjectURL(file);
   try {
@@ -47,7 +47,7 @@ export async function importImage(file: File): Promise<Artwork> {
     );
     return { width, height, pixels };
   } catch {
-    throw Error("Could not read this image. Try a PNG export.");
+    throw Error("Could not read this image. Try a JPG or PNG.");
   } finally {
     URL.revokeObjectURL(url);
   }

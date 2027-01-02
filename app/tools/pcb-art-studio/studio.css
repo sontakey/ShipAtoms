@@ -1274,50 +1274,111 @@ main .pcbApp .pcbRevision .btn {
     padding: 0 10px;
   }
 }
-@media (max-width: 850px) {
+.pcbDrawerArea,
+.pcbDock,
+.pcbScroll {
+  display: contents;
+}
+.pcbGripRow,
+.pcbPhoneHint,
+.pcbGuideJump {
+  display: none;
+}
+@media (max-width: 850px),
+  (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  body:has(.pcbStudio) > header .skip-content:not(:focus) {
+    transform: translateY(calc(-160% - env(safe-area-inset-top, 0px)));
+  }
   .pcbStudio {
-    --pcb-h: clamp(268px, 46svh, 530px);
+    --pcb-safe: env(safe-area-inset-bottom, 0px);
+    --pcb-tabs: calc(68px + var(--pcb-safe));
+    --pcb-drawer: 1;
     width: 100%;
   }
   main .pcbStudio .trail,
-  main .pcbStudio .page-hero,
-  .pcbLearn,
-  .pcbRemix {
-    width: calc(100% - 2 * var(--page-inset));
-    margin-inline: auto;
+  .pcbDesktopHint,
+  .pcbApp .pcbActions .btn.primary,
+  .pcbNext {
+    display: none;
   }
-  main .pcbStudio .trail {
-    padding-top: 5px;
-    padding-bottom: 0;
-    margin-bottom: 4px;
+  /* The shared page heading and the inspector headings stay in the
+     accessibility tree. On phones the board and step bar set the context. */
+  main .pcbStudio .page-hero,
+  .pcbHidden,
+  .pcbPanel > h2,
+  .pcbGrid:not([data-snap="peek"]) .pcbDetails,
+  .pcbGrid:not([data-snap="peek"]) .pcbBottom .pcbBalance {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: -1px;
+    padding: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pcbApp {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--mobile-header-height));
     min-height: 0;
   }
-  main .pcbStudio .page-hero {
-    margin-block: 4px 12px;
-  }
-  main .pcbStudio .page-hero > div {
-    display: block;
-  }
-  main .pcbStudio .page-hero > div > p {
-    margin-top: 4px;
-  }
   .pcbGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    --pcb-body: calc(100% - var(--pcb-tabs));
+    --pcb-min: max(min(166px, var(--pcb-body) * 0.4), var(--pcb-body) * 0.29);
+    --pcb-max: calc(var(--pcb-body) - 44px);
+    --pcb-preview: calc(var(--pcb-body) * 0.49);
+    flex: 1;
+    min-height: 0;
+    display: block;
+    position: relative;
+    background: #dcece3;
+    overflow: clip;
+  }
+  .pcbGrid[data-snap="peek"] {
+    --pcb-preview: var(--pcb-max);
+  }
+  .pcbGrid[data-snap="full"] {
+    --pcb-preview: var(--pcb-min);
   }
   .pcbStage {
-    top: var(--mobile-header-height, 0px);
-    z-index: 4;
+    position: relative;
+    height: clamp(
+      var(--pcb-min),
+      var(--pcb-travel, var(--pcb-preview)),
+      var(--pcb-max)
+    );
+    top: 0;
+    border: 0;
     border-radius: 0;
-    border-inline: 0;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    container: preview / size;
+    touch-action: none;
   }
   .pcbStage::before {
     background-size: 16px 16px;
   }
-  .pcbViewport {
-    width: 100%;
-    height: calc(100% + 12px);
-    margin-block: -6px;
+  .pcbActions {
+    gap: 8px;
+    padding: 10px 14px 0;
+  }
+  .pcbActions .pcbPill,
+  .pcbHistory {
+    gap: 4px;
+  }
+  .pcbHistory {
+    background: #ffffffb3;
+    border-radius: 15px;
+    padding: 3px;
+    box-shadow: inset 0 0 0 1px #55796224;
+  }
+  .pcbActions .pcbPill button {
+    padding-inline: 12px;
+  }
+  .pcbStage :is(button, .seg button) {
+    min-width: 44px;
+    min-height: 44px;
   }
   .pcbBottom,
   .pcbActions {
@@ -1326,85 +1387,300 @@ main .pcbApp .pcbRevision .btn {
   :is(.pcbActions, .pcbBottom) > * {
     pointer-events: auto;
   }
-  .pcbBottom {
-    position: relative;
+  .pcbViewport {
+    height: calc(100% + 20px);
+    margin-block: -17px -3px;
   }
-  .pcbLive .pcb3dRoot[data-detail] {
-    clip-path: inset(13px 9px round 12px);
-  }
+  .pcbStage[data-cinema="true"] .pcbViewport,
   .pcbViewport:has(.pcbFlat) {
     height: 100%;
-    margin: 0;
-    top: 0;
+    margin-block: 0;
   }
-  .pcbInspector {
-    border-radius: 0 0 20px 20px;
-    border-inline: none;
-    border-top: 0;
-  }
-  .pcbSteps {
-    top: calc(var(--mobile-header-height, 0px) + var(--pcb-h));
-    border-radius: 0;
-    padding: 6px 10px;
-  }
-  .pcbSteps button {
-    min-height: 53px;
-    gap: 3px;
-  }
-  .pcbPanel {
-    padding: 20px var(--page-inset) 24px;
-  }
-  .pcbApp h2 {
-    font-size: 23px;
-  }
-  .pcbActions {
-    padding: 8px 12px 0;
-    gap: 0;
-  }
-  .pcbActions .pcbPill button {
-    padding-inline: 10px;
-  }
-  .pcbPill button {
-    font-size: 13px;
-  }
-  main .pcbApp .pcbActions .btn.primary {
-    margin-left: 4px;
-    padding-inline: 12px;
-    font-size: 14px;
+  .pcbLive .pcb3dRoot[data-detail] {
+    clip-path: inset(10px 10px round 12px);
   }
   .pcbBottom {
-    padding: 0 14px 10px;
-    gap: 6px;
+    position: relative;
+    padding: 0 12px 12px;
+    gap: 10px;
+  }
+  .pcbPill button {
+    font-size: 14px;
+  }
+  .pcbCamera {
+    width: min(100%, 356px);
+    justify-content: space-between;
+    padding: 4px;
+    gap: 3px;
+  }
+  .pcbPill .pcbCinema {
+    margin: 0;
+    padding-inline: 11px;
+    gap: 5px;
+    flex: 1;
+  }
+  .pcbCamera > span {
+    margin: 0;
+  }
+  .pcbFilms .seg {
+    flex: 1;
+    gap: 3px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .pcbFilms .seg button {
+    flex: 1 0 auto;
+    padding: 0 5px;
+    font-size: 13px;
+  }
+  .pcbLegend {
+    min-height: 0;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .pcbLegend span {
+    display: inline;
+    margin-left: 8px;
+    font-size: 11px;
+  }
+  .pcbDetails {
+    padding: 4px;
   }
   .pcbDetails > div {
     gap: 0;
   }
-  .pcbDetails strong {
-    font-size: 17px;
+  .pcbGrid[data-snap="peek"] .pcbDetails strong {
+    display: none;
+  }
+  .pcbDetails > div:first-child span {
+    font: 550 16px var(--sans);
   }
   .pcbDetails span {
-    font-size: 10.5px;
+    font-size: 11px;
   }
-  .pcbTileArt {
-    height: clamp(105px, 29vw, 145px);
+  .pcbBalance ul {
+    gap: 4px 10px;
   }
-  .pcbPreset:first-child .pcbTileArt {
-    height: clamp(105px, 29vw, 145px);
+  .pcbBalance li,
+  .pcbBalance li span {
+    font-size: 12px;
   }
-  .pcbPreset:first-child .pcbTileLabel {
+  /* Anchor the navigation outside the scroller and the drawer's transform.
+     Its entire safe-area footprint is reserved before computing a snap. */
+  .pcbInspector {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    border: none;
+    background: none;
+    pointer-events: none;
+    box-shadow: none;
+  }
+  .pcbSteps {
+    position: absolute;
+    inset: auto 0 0;
+    pointer-events: auto;
+    height: var(--pcb-tabs);
+    border-radius: 0;
+    padding: 6px max(8px, env(safe-area-inset-right))
+      calc(6px + var(--pcb-safe)) max(8px, env(safe-area-inset-left));
+    border: 0;
+    border-top: 1px solid var(--line);
+    touch-action: manipulation;
+  }
+  .pcbSteps button {
+    min-height: 50px;
+    font-size: 14px;
+    gap: 4px;
+    padding: 0;
+  }
+  .pcbSteps button[aria-current] {
+    background: var(--green);
+    color: var(--accent-text);
+  }
+  .pcbDrawerArea {
+    display: block;
+    position: absolute;
+    inset: 0 0 var(--pcb-tabs);
+    overflow: clip;
+  }
+  .pcbDock {
+    --pcb-offset: 49%;
+    display: grid;
+    grid-template-rows: 44px minmax(0, 1fr) var(--pcb-offset);
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+    border-radius: 22px 22px 0 0;
+    background: var(--panel);
+    box-shadow:
+      0 -4px 24px #143a2a10,
+      inset 0 1px #163c2517;
+    transform: translateY(var(--pcb-offset));
+  }
+  .pcbGrid[data-snap="peek"] .pcbDrawerArea > .pcbDock {
+    --pcb-offset: calc(100% - 44px);
+  }
+  .pcbGrid[data-snap="full"] .pcbDrawerArea > .pcbDock {
+    --pcb-offset: max(min(166px, 40%), 29%);
+  }
+  .pcbDockViewport {
+    position: absolute;
+    inset: 0;
+  }
+  .pcbDockViewport .pcbDock {
+    /* Reserve the visible preview above the drawer, even during a swipe. */
+    --pcb-offset: clamp(
+      max(min(166px, 40%), 29%),
+      var(--drawer-snap-point-offset) + var(--drawer-swipe-movement-y),
+      100% - 44px
+    );
+  }
+  .pcbGripRow {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 23% minmax(0, 1fr) 44px;
+    align-items: center;
+    height: 44px;
+    padding: 0 4px;
+    touch-action: none;
+    user-select: none;
+  }
+  .pcbGripRow strong {
     font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pcbGripRow button {
+    color: var(--green);
+  }
+  .pcbGripRow button:disabled {
+    opacity: 0.24;
+  }
+  .pcbGripRow .pcbGrip {
+    width: 100%;
+    height: 44px;
+    background: none;
+    touch-action: none;
+    cursor: ns-resize;
+    display: grid;
+    place-items: center;
+    opacity: 1;
+  }
+  .pcbGrip::before {
+    content: "";
+    height: 5px;
+    width: 46px;
+    background: color-mix(in srgb, var(--ui) 57%, var(--panel));
+    border-radius: 6px;
+  }
+  .pcbSaved {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    color: var(--dim);
+    font: 500 12px/1.2 var(--mono);
+    text-align: right;
+  }
+  .pcbSaved svg {
+    color: var(--green);
+    stroke-width: 2.4;
+  }
+  .pcbScroll {
+    display: block;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 10px 16px;
+    overflow-anchor: none;
+  }
+  .pcbPanel {
+    padding: 4px var(--page-inset) 18px;
+    margin: 0;
+    min-width: 0;
+  }
+  .pcbPanel > h2 + :is(h3, p, .pcbField, .pcbWide),
+  .pcbApp .pcbUpload {
+    margin-top: 0;
   }
   .pcbApp .pcbUpload {
-    min-height: 76px;
+    min-height: 68px;
+    padding-block: 10px;
   }
-  .pcbRange input {
+  .pcbPhoneHint {
+    display: inline;
+  }
+  .pcbPanel h3 {
+    margin: 16px 0 9px;
+  }
+  .pcbPanel :is(input, select, textarea) {
     min-height: 44px;
+    font-size: 16px;
   }
-  .pcbPanel :is(input, select, textarea, button, summary) {
-    scroll-margin-top: calc(var(--pcb-h) + 94px);
+  /* WebKit's native picker overrides min-height with a 26px control. */
+  .pcbPanel select {
+    height: max(44px, 2.75em);
+  }
+  .pcbPanel input[type="range"] {
+    touch-action: pan-y;
+  }
+  .pcbGallery {
+    gap: 10px;
+  }
+  .pcbPreset:first-child {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 4px 4px 10px;
+  }
+  .pcbPreset .pcbTileArt,
+  .pcbPreset:first-child .pcbTileArt {
+    width: 100%;
+    height: clamp(98px, 27vw, 156px);
+  }
+  .pcbPreset:first-child .pcbTileLabel {
+    font-size: 15px;
+    padding-inline: 7px;
+  }
+  .pcbPreset:first-child .pcbSelected {
+    top: 9px;
+    right: 9px;
+    transform: none;
+  }
+  .pcbGuideJump {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .pcbPanel .pcbGuideJump {
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .pcbLearn {
+    width: calc(100% - 2 * var(--page-inset));
+    margin: 0 auto 32px;
+    padding-top: 10px;
+  }
+  .pcbLearn .pcbGuideJump {
+    justify-content: flex-start;
+    margin-bottom: 8px;
   }
   .pcbRemix {
-    gap: 10px;
+    flex: none;
+    gap: 8px;
+    padding: 5px max(12px, env(safe-area-inset-right)) 5px
+      max(12px, env(safe-area-inset-left));
+    margin: 0;
+    border-radius: 0;
+    border-inline: 0;
   }
   .pcbRemix span {
     display: none;
@@ -1413,46 +1689,112 @@ main .pcbApp .pcbRevision .btn {
     font-size: 16px;
     margin-right: 0;
   }
-  .pcbBalance {
-    margin-top: 4px;
+  main .pcbApp .pcbRemix button {
+    padding: 8px 12px;
+    font-size: 14px;
   }
-  .pcbBalance ul {
-    gap: 2px 8px;
+  .pcbApp h2 {
+    font-size: 23px;
   }
-  .pcbBalance li,
-  .pcbBalance li span {
-    font-size: 11px;
+  .pcbSheet {
+    max-height: calc(
+      100dvh - 28px - env(safe-area-inset-top) - var(--pcb-safe)
+    );
+    overscroll-behavior: contain;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pcbGrid {
+      --pcb-snap: 220ms cubic-bezier(0.24, 0.8, 0.25, 1);
+    }
+    .pcbDockViewport .pcbDock:not([data-swiping], [data-starting-style]) {
+      transition: transform var(--pcb-snap);
+    }
+    .pcbGrid:has(.pcbDockViewport .pcbDock:not([data-swiping])) .pcbStage {
+      transition: height var(--pcb-snap);
+    }
   }
 }
-@media (max-width: 450px) {
-  .pcbFilms .seg button {
-    padding-inline: 5px;
-    font-size: 12px;
+/* When the sheet is high, flank the board with the view and history
+   controls. This leaves the middle of the preview free for touch gestures. */
+@container preview (height < 270px) {
+  .pcbStage .pcbActions {
+    position: absolute;
+    inset: 0 0 58px;
+    padding: 0 6px;
   }
-  .pcbFilms .seg {
+  .pcbStage .pcbActions :is(.pcbPill, .pcbHistory) {
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px;
+  }
+  .pcbStage .pcbActions .pcbPill button {
+    flex-direction: column;
+    gap: 1px;
+    padding: 0;
+    font-size: 11px;
+  }
+  .pcbStage .pcbViewport {
+    grid-row: 1 / 3;
+    height: 100%;
+    margin-block: 0;
+    width: calc(100% - 108px);
+    margin-inline: auto;
+  }
+  .pcbStage .pcbBottom {
+    padding-block: 0 6px;
     gap: 0;
   }
-  .pcbBottom .pcbBalance ul {
-    gap: 1px 8px;
+  .pcbStage .pcbLegend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
-  .pcbBottom .pcbBalance li {
-    font-size: 10.5px;
+  .pcbStage .pcbLive .pcb3dRoot[data-detail] {
+    clip-path: inset(8px 4px round 10px);
+  }
+}
+@container preview (width < 350px) {
+  .pcbStage .pcbBottom {
+    padding-inline: 6px;
+  }
+  .pcbCamera .pcbCinema {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .pcbTransport button:last-child {
+    padding-inline: 10px;
+    margin-left: 7px;
+  }
+  .pcbFilms .seg button {
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+  .pcbFilms .seg,
+  .pcbFilms {
+    gap: 2px;
+  }
+  .pcbDetails span {
+    font-size: 10px;
+  }
+}
+@container preview (width < 310px) {
+  .pcbStage .pcbBottom {
+    padding-inline: 2px;
+  }
+  .pcbCamera .pcbCinema svg {
+    display: none;
+  }
+  .pcbFilms .seg,
+  .pcbFilms {
+    gap: 1px;
+  }
+  .pcbFilms .seg button {
+    padding: 0;
   }
 }
 @media (max-width: 390px) {
-  .pcbActions {
-    padding-inline: 8px;
-  }
-  .pcbActions .pcbPill button {
-    padding-inline: 8px;
-    gap: 4px;
-  }
-  .pcbHistory {
-    gap: 0;
-  }
-  .pcbHistory .btn svg {
-    display: none;
-  }
   .pcbSheetInner {
     padding: 14px;
   }
@@ -1460,11 +1802,6 @@ main .pcbApp .pcbRevision .btn {
     padding-inline: 10px;
     gap: 6px;
     font-size: 14px;
-  }
-  .pcbPreset:first-child .pcbSelected {
-    top: 9px;
-    right: 9px;
-    transform: none;
   }
   .pcbMask {
     font-size: 13px;
@@ -1475,29 +1812,8 @@ main .pcbApp .pcbRevision .btn {
     width: 24px;
     height: 24px;
   }
-  .pcbRemix {
-    padding: 8px 10px;
-  }
-  main .pcbApp .pcbRemix button {
-    padding: 9px;
-    font-size: 14px;
-  }
 }
 @media (max-width: 349px) {
-  .pcbCamera .pcbCinema {
-    padding-inline: 6px;
-    margin-inline: 0;
-    gap: 3px;
-  }
-  .pcbTransport button:last-child {
-    padding-inline: 10px;
-    margin-left: 7px;
-  }
-  .pcbActions .pcbPill button {
-    padding: 0 9px;
-    min-width: 44px;
-  }
-  .pcbActions .pcbPill button svg,
   .pcbMask svg,
   .pcbSocial svg {
     display: none;
@@ -1509,12 +1825,10 @@ main .pcbApp .pcbRevision .btn {
   .pcbUpload > span + span small {
     font-size: 12px;
   }
-  .pcbTileLabel {
+  .pcbPreset .pcbTileLabel,
+  .pcbPreset:first-child .pcbTileLabel {
     font-size: 14px;
     padding-inline: 4px;
-  }
-  .pcbDetails span {
-    font-size: 9px;
   }
   .pcbRemix > div {
     display: none;
@@ -1523,16 +1837,99 @@ main .pcbApp .pcbRevision .btn {
     width: 100%;
   }
 }
-@media (max-width: 850px) and (max-height: 540px) {
+/* A short, wide screen has room for both the board and a scrolling rail. */
+@media (min-width: 560px) and (max-width: 850px) and (orientation: landscape),
+  (min-width: 560px) and (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
   .pcbStudio {
-    --pcb-h: 260px;
+    --pcb-drawer: 0;
+    --pcb-tabs: calc(62px + var(--pcb-safe));
   }
-  .pcbStage,
-  .pcbSteps {
+  .pcbGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 44%, 420px);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  .pcbGrid .pcbStage {
+    padding: 0 0 var(--pcb-safe);
+    height: 100%;
+  }
+  .pcbStage .pcbActions {
+    padding-top: 5px;
+  }
+  .pcbStage .pcbBottom {
+    padding-bottom: 6px;
+  }
+  .pcbGrid .pcbInspector {
     position: relative;
-    top: 0;
+    height: 100%;
+    min-height: 0;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
   }
-  .pcbPanel :is(input, select, textarea, button, summary) {
-    scroll-margin-top: 12px;
+  .pcbGrid .pcbDock {
+    display: block;
+    border-radius: 0;
+    transform: none;
+    box-shadow: none;
+  }
+  .pcbGrid .pcbGripRow {
+    padding-inline: 16px;
+    display: flex;
+    justify-content: space-between;
+    height: 36px;
+    gap: 10px;
+  }
+  .pcbGripRow :is(.pcbTool, .pcbGrip) {
+    display: none;
+  }
+  .pcbSaved {
+    flex: none;
+  }
+  .pcbScroll {
+    height: calc(100% - 36px);
+  }
+  .pcbGrid .pcbPanel {
+    padding-inline: 14px;
+  }
+  .pcbGrid .pcbSteps {
+    padding-inline: 6px;
+  }
+  .pcbPreset .pcbTileArt,
+  .pcbPreset:first-child .pcbTileArt {
+    height: 100px;
+  }
+  .pcbMask {
+    padding: 6px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .pcbMask span {
+    width: 23px;
+    height: 23px;
+  }
+  .pcbGrid .pcbDetails,
+  .pcbGrid .pcbBottom .pcbBalance {
+    display: none;
+  }
+  .pcbGrid .pcbUpload {
+    padding-inline: 10px;
+  }
+  @media (max-width: 700px) {
+    .pcbGrid .pcbPanel {
+      padding-inline: 10px;
+    }
+    .pcbMask svg {
+      display: none;
+    }
+    .pcbSteps button {
+      font-size: 13px;
+    }
+    .pcbPreset .pcbTileLabel,
+    .pcbPreset:first-child .pcbTileLabel {
+      font-size: 14px;
+      padding-inline: 4px;
+    }
   }
 }
