@@ -42,6 +42,8 @@ export const initial = {
   hole: false,
   sao: true,
   chamfer: true,
+  // Older links used chamfer only on badges. Their landmarks were rectangular.
+  clipCorners: false,
   ring: true,
   stand: true,
   low: 55,
@@ -50,6 +52,10 @@ export const initial = {
   bands: 4,
   invert: false,
   scale: 100,
+  cropX: 0,
+  cropY: 0,
+  contrast: 100,
+  engraving: "Solid",
   fit: "Contain",
   title: "",
   subtitle: "",
@@ -86,11 +92,16 @@ export const presets: Design[] = templates.map((_, template) => ({
   light: template === 4,
 }));
 // Landmark starters sit on the wall-art template at the board's real size.
-export const landmarkPresets: Design[] = [
-  { ...initial, template: 3, sample: 9, thin: 1.6, width: 99, height: 140, mask: "Blue", finish: "ENIG Gold" },
-  { ...initial, template: 3, sample: 10, thin: 1.6, width: 99, height: 99, mask: "Black", finish: "ENIG Gold" },
-  { ...initial, template: 3, sample: 11, thin: 1.6, width: 99, height: 99, mask: "Black", finish: "ENIG Gold" },
-];
+export const landmarkPresets: Design[] = [9, 10, 11].map((sample) => ({
+  ...initial,
+  template: 3,
+  sample,
+  thin: 1.6,
+  width: 99,
+  height: sample === 9 ? 140 : 99,
+  clipCorners: true,
+  mask: "Matte Black",
+}));
 export const starterPresets: Design[] = [...presets, ...landmarkPresets];
 export const starterPosters = [...slugs, ...landmarkPosters];
 
@@ -163,7 +174,14 @@ export function geometry(d: Design) {
     for (const y of [0.7, h - 0.7])
       for (let i = -3; i <= 3; i++) drill(w / 2 + i * 0.9, y, 0.25);
   const circle = d.template === 2,
-    cut = d.template === 1 && d.chamfer ? 8 : 0;
+    landmark = d.template === 3 && d.sample >= 9 && d.clipCorners,
+    cut = landmark
+      ? d.sample === 9
+        ? 4
+        : 5
+      : d.template === 1 && d.chamfer
+        ? 8
+        : 0;
   const outline: Point[] = [];
   if (circle || !d.template) {
     const r = circle ? w / 2 : 3;
@@ -181,8 +199,17 @@ export function geometry(d: Design) {
       [cut, 0],
       [w - cut, 0],
       ...(cut ? ([[w, cut]] as Point[]) : []),
-      [w, h],
-      [0, h],
+      ...(landmark
+        ? ([
+            [w, h - cut],
+            [w - cut, h],
+            [cut, h],
+            [0, h - cut],
+          ] as Point[])
+        : ([
+            [w, h],
+            [0, h],
+          ] as Point[])),
       ...(cut ? ([[0, cut]] as Point[]) : []),
     );
   if (!circle) outline.push(outline[0]);
@@ -199,7 +226,11 @@ export function geometry(d: Design) {
       ? w / 2 - Math.hypot(x - w / 2, y - h / 2)
       : !d.template && a < 3 && b < 3
         ? 3 - Math.hypot(a - 3, b - 3)
-        : Math.min(a, b, cut ? (a + y - cut) / Math.SQRT2 : Infinity);
+        : Math.min(
+            a,
+            b,
+            cut ? (a + (landmark ? b : y) - cut) / Math.SQRT2 : Infinity,
+          );
     return d.bites
       ? Math.min(
           distance,
@@ -407,6 +438,8 @@ export function board(
                     ? 255
                     : 75;
       }
+      if (d.contrast !== 100)
+        n = Math.max(0, Math.min(255, 128 + ((n - 128) * d.contrast) / 100));
       if (d.invert) n = 255 - n;
       let c =
         n < d.low
@@ -418,6 +451,16 @@ export function board(
                 ? GLASS
                 : INK
               : METAL;
+      // Carve 0.4 mm bands in the plate before adding labels and hardware.
+      // Highlights stay solid and lettering never inherits this texture.
+      if (d.engraving !== "Solid" && (c === METAL || c === COVERED)) {
+        const pitchCells = 7;
+        const hatch = (i + j) % pitchCells < 2;
+        const cross =
+          d.engraving === "Crosshatch" &&
+          (i - j + H * pitchCells) % pitchCells < 2;
+        if (hatch || cross) c = MASK;
+      }
       if (
         (d.template === 2 && d.ring && e > 1 && e < 1.6) ||
         (d.shape === "Frame" && e < 1.6 && e > 1) ||

@@ -18,7 +18,9 @@ const sizes = {
   "iphone-landscape": [844, 390],
   "android-landscape": [780, 360],
 };
-const steps = ["art", "style", "board", "finish", "share"];
+const steps = before
+  ? ["art", "style", "board", "finish", "share"]
+  : ["start", "art", "style", "board-finish", "preview", "order"];
 mkdirSync(output, { recursive: true });
 const browser = safari
   ? await webkit.launch()
@@ -179,7 +181,7 @@ async function layouts(page, name) {
   if (mobile && !before) {
     assert.equal(await button(page, "Share").count(), 0);
     assert.equal(await button(page, "Layers").count(), 1);
-    assert.equal(await page.locator(".pcbSteps button:visible").count(), 5);
+    assert.equal(await page.locator(".pcbSteps button:visible").count(), 6);
     assert.equal(
       await page.locator('input[type="file"]').getAttribute("accept"),
       "image/*",
@@ -188,7 +190,7 @@ async function layouts(page, name) {
   for (const [i, step] of steps.entries()) {
     if (i) await select(page, i);
     const key = name + "-" + step;
-    if (i === 4 && !before)
+    if (i === 5 && !before)
       await page.waitForSelector('.pcbProof[data-ready="yes"]');
     await page.waitForTimeout(220);
     if (before || !mobile) {
@@ -240,6 +242,7 @@ async function layouts(page, name) {
   await page.waitForSelector('.pcbLive [data-motion="paused"]');
   await capture(page, name + "-cinematic");
   await button(page, "Done").tap();
+  await select(page, 4);
   await button(page, "Share a remix link or PNG").tap();
   await page.waitForSelector(".pcbSheet .pcbSnapshot img");
   await capture(page, name + "-share-dialog");
@@ -419,7 +422,7 @@ async function rotate(page) {
   await select(page, 0);
   await resize(390, 844, 47, 0, 34, 0, "safe-area-portrait");
   await button(page, "Expand controls").tap();
-  await select(page, 2);
+  await select(page, 1);
   await page.getByLabel("Title", { exact: true }).fill("SUNDOWN");
   await page.keyboard.press("Tab");
   await page.waitForSelector('.pcbStage[aria-busy="false"]');

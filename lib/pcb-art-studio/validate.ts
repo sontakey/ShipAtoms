@@ -5,7 +5,13 @@ import { pitch, COVERED, METAL, GLASS, INK } from "./design";
 import { settings, type JobBoard } from "./gerber";
 import { Checks } from "./checks";
 import { checkFilms, checkProcess, type Films } from "./dfm";
-import { defaultFab, etchAllowance, processFor, type Fab } from "./fabricators";
+import {
+  defaultFab,
+  etchAllowance,
+  processFor,
+  type Batch,
+  type Fab,
+} from "./fabricators";
 
 const layers = {
   "F_Cu.gtl": [COVERED, METAL],
@@ -342,6 +348,7 @@ export function inspectArchive(
   bytes: Uint8Array,
   b: JobBoard,
   fab: Fab = defaultFab,
+  batch?: Batch,
 ) {
   const checks = new Checks();
   checkProcess(checks, b, fab);
@@ -371,7 +378,7 @@ export function inspectArchive(
     !missing.length &&
       !extras.length &&
       !!files["README.txt"] &&
-      strFromU8(files["README.txt"]).startsWith(settings(b, fab) + "\n"),
+      strFromU8(files["README.txt"]).startsWith(settings(b, fab, batch) + "\n"),
     "All nine files and the selected order settings are present.",
     missing.length
       ? "Missing " + missing.join(", ")

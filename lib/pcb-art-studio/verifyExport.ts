@@ -1,13 +1,17 @@
 import { Checks } from "./checks";
 import { checkProcess } from "./dfm";
-import type { Fab } from "./fabricators";
+import type { Batch, Fab } from "./fabricators";
 import { archive, type JobBoard } from "./gerber";
 import { fingerprint, type Review } from "./receipts";
 import { inspectArchive } from "./validate";
 
 // A failed design never reaches the CAM writer. A failed readback or an
 // unavailable digest never reaches the download button.
-export async function verifyExport(board: JobBoard, fab: Fab): Promise<Review> {
+export async function verifyExport(
+  board: JobBoard,
+  fab: Fab,
+  batch?: Batch,
+): Promise<Review> {
   const preflight = new Checks();
   checkProcess(preflight, board, fab);
   if (preflight.failed)
@@ -18,8 +22,8 @@ export async function verifyExport(board: JobBoard, fab: Fab): Promise<Review> {
     };
   let bytes: Uint8Array<ArrayBuffer>, checks: Checks;
   try {
-    bytes = new Uint8Array(archive(board, fab));
-    checks = inspectArchive(bytes, board, fab);
+    bytes = new Uint8Array(archive(board, fab, batch));
+    checks = inspectArchive(bytes, board, fab, batch);
   } catch {
     preflight.record(
       "package",

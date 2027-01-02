@@ -31,6 +31,18 @@ header nav button[aria-expanded="true"],
 main .copy-action[data-done="true"] svg {
   color: var(--green);
 }
+body:has(.pcbStudio, .artMarket, #pcb-art) #main-navigation button[aria-expanded="true"] {
+  position: relative;
+  border-radius: 0;
+  font-weight: 700;
+}
+body:has(.pcbStudio, .artMarket, #pcb-art) #main-navigation button[aria-expanded="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px -9px;
+  width: 3px;
+  background: currentColor;
+}
 .command .matches a[aria-current="true"] {
   box-shadow: inset 3px 0 var(--green);
 }

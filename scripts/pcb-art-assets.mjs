@@ -4,7 +4,9 @@ import { build } from "esbuild";
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
-import { slugs, presets } from "../lib/pcb-art-studio/design.ts";
+import { slugs, presets, starterPosters } from "../lib/pcb-art-studio/design.ts";
+
+const landmarksOnly = process.argv.includes("--landmarks-only");
 
 const dir = "public/pcb-art";
 mkdirSync(dir + "/cards", { recursive: true });
@@ -19,11 +21,11 @@ const bundle = await build({
     import {createRoot} from "react-dom/client";
     import {createRef} from "react";
     import Board from "./components/PcbBoard3D";
-    import {board,presets} from "./lib/pcb-art-studio/design";
+    import {board,starterPresets} from "./lib/pcb-art-studio/design";
     import {boardToSpec} from "./lib/pcb-art-studio/surface";
     const root=createRoot(document.querySelector("#root")), ref=createRef();
     window.show=(i,override={})=>{
-      const d={...presets[i],...override};
+      const d={...starterPresets[i],...override};
       root.render(<Board active spec={boardToSpec(board(d))} ref={ref} enableRayTracing={false} posterAlt="PCB art" />);
     };
     window.photo=async()=> {
@@ -57,7 +59,8 @@ try {
     '<style>*{box-sizing:border-box;margin:0} .pcb3dRoot{width:100vw;height:100vh} canvas{width:100vw;height:100vh;position:absolute;inset:0}body{background:#eff8ee}</style><div id="root"></div>',
   );
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
-  for (const [i, name] of slugs.entries()) {
+  for (const [i, name] of starterPosters.entries()) {
+    if (landmarksOnly && i < slugs.length) continue;
     await page.evaluate((i) => window.show(i), i);
     await page.waitForSelector('[data-ready="1"]', {
       state: "attached",
@@ -89,7 +92,7 @@ try {
 } finally {
   await browser.close();
 }
-if (!process.argv.includes("--cards-only")) {
+if (!landmarksOnly && !process.argv.includes("--cards-only")) {
   const { artworkCard } = await import("../lib/pcb-art-studio/social.ts");
   for (const name of [...slugs, "studio", "converter", "guide-pillar"]) {
     const i = slugs.indexOf(name);

@@ -1,0 +1,211 @@
+.showcase {
+  padding-block: 20px;
+}
+.lead {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  align-items: center;
+  border-radius: var(--radius-media);
+  background: linear-gradient(124deg, #eff8ee 18%, #dcece3 68%, #f3e3d7);
+  color: #14372d;
+}
+.lead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#28514135 0.8px, transparent 1px) 0 0/18px 18px;
+  mask-image: linear-gradient(30deg, transparent 22%, black 88%);
+}
+.copy {
+  padding: clamp(24px, 4vw, 64px);
+  padding-right: 0;
+  z-index: 1;
+}
+.byline {
+  font: 500 12px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  color: #165d47;
+}
+.byline::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #156046;
+  box-shadow:
+    7px -4px #80baa2,
+    7px 4px #efa67e;
+  margin-right: 18px;
+}
+.showcase h2 {
+  font: 550 clamp(38px, 4.7vw, 68px)/1.02 var(--sans);
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+  color: inherit;
+}
+.showcase .lead p {
+  color: #33544a;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.45;
+  max-width: 38ch;
+  margin-block: 0 24px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.actions a:any-link {
+  margin: 0;
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 8px;
+  color: #154532;
+  background: #ffffffce;
+  border: 1px solid #b2c9bb;
+  font: 550 15px/1.2 var(--sans);
+  text-decoration: none;
+}
+.actions a:first-child:any-link {
+  color: #fff;
+  background: #115c43;
+  border-color: #115c43;
+}
+.showcase .hero {
+  min-height: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: #15372c;
+}
+.hero img {
+  position: absolute;
+  height: 77%;
+  width: 82%;
+  top: 6%;
+  object-fit: contain;
+  transform: perspective(900px) rotateX(16deg) rotateZ(-10deg);
+  filter: drop-shadow(0 3px #9e7b48) drop-shadow(3px 7px 4px #14241936)
+    drop-shadow(10px 24px 20px #18211938);
+}
+.hero span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  font: 500 12px var(--mono);
+}
+.rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: var(--gutter);
+}
+.showcase .rail a {
+  color: var(--text);
+  text-decoration: none;
+}
+.rail strong {
+  font: 600 19px/1.2 var(--sans);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 2px;
+  letter-spacing: -0.02em;
+}
+.rail small {
+  color: var(--dim);
+  font: 400 13px var(--mono);
+}
+.print {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.43;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  background: linear-gradient(125deg, #eff8ee, #d4e5d9);
+  border-radius: var(--radius-card);
+}
+.print[data-tone="sky"] {
+  background: linear-gradient(125deg, #eaf4f6, #cfdee7);
+}
+.print[data-tone="peach"] {
+  background: linear-gradient(125deg, #fff1e2, #ecd7cf);
+}
+.print img {
+  width: 100%;
+  height: 96%;
+  object-fit: contain;
+}
+.print img[data-landmark="true"] {
+  height: 77%;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 2px #a88e66) drop-shadow(3px 9px 9px #1624214a);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .showcase img {
+    transition: scale 0.35s ease;
+  }
+  .showcase a:hover img {
+    scale: 1.045;
+  }
+}
+@media (max-width: 800px) {
+  .lead {
+    grid-template-columns: 1fr;
+  }
+  .copy {
+    padding: 24px;
+  }
+  .showcase .hero {
+    grid-row: 1;
+    min-height: 0;
+    aspect-ratio: 1.35;
+    max-height: 320px;
+    width: 100%;
+  }
+  .hero img {
+    height: 78%;
+    top: 7%;
+  }
+  .hero span {
+    font-size: 11px;
+    right: 16px;
+    bottom: 4px;
+  }
+  .rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rail strong {
+    font-size: 17px;
+  }
+  .rail small {
+    font-size: 12px;
+  }
+  .print {
+    aspect-ratio: 1.14;
+  }
+}
+@media (max-width: 520px) {
+  .actions a:any-link {
+    justify-content: center;
+    width: 100%;
+  }
+  .showcase h2 {
+    font-size: clamp(30px, 8.8vw, 42px);
+    margin-block: 12px;
+  }
+  .copy {
+    padding: 24px 18px;
+  }
+}

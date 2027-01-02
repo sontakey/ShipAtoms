@@ -593,7 +593,7 @@ async function workflow() {
   assert.match(await details(), /Afterglow/);
   await page.keyboard.press("Meta+Shift+z");
   assert.match(await details(), /Luna/);
-  await step(page, 1);
+  await step(page, 2);
   await page.getByLabel("Invert brightness").check();
   await page.getByLabel("Invert brightness").uncheck();
   await page.getByRole("slider", { name: "Mask cutoff" }).press("ArrowRight");
@@ -641,12 +641,13 @@ async function workflow() {
   await byName(page, "All").click();
   await byName(page, "3D").click();
   reportData.films = 8;
-  await step(page, 2);
+  await step(page, 3);
   await page.getByLabel("Board shape").selectOption("0");
   await byName(page, "1.0 mm").click();
   await page.getByLabel("3.2 mm lanyard hole").check();
   await page.getByLabel("Mouse-bite perforations").check();
   await page.getByLabel("Made at ShipAtoms", { exact: false }).check();
+  await step(page, 1);
   await page.getByLabel("Title", { exact: true }).fill("NIGHT SKY");
   await page.getByLabel("URL or text").fill("shipatoms.com");
   await page
@@ -664,7 +665,7 @@ async function workflow() {
       el.dispatchEvent(new Event("input", { bubbles: true }));
     });
   await page.locator(".pcbProblem").waitFor({ state: "detached" });
-  await step(page, 3);
+  await step(page, 2);
   for (const name of [
     "White",
     "Matte Black",
@@ -678,6 +679,7 @@ async function workflow() {
     assert.ok((await details()).includes(name));
     await page.waitForTimeout(320);
   }
+  await step(page, 3);
   await page.locator(".pcbMetal").nth(1).click();
   await page.waitForTimeout(480);
   assert.match(await details(), /HASL Silver/);
@@ -687,20 +689,20 @@ async function workflow() {
   await page.waitForTimeout(190);
   await capture(page, "desktop-rear");
   await byName(page, "Reset view").click();
-  await step(page, 4);
+  await step(page, 5);
   await page.waitForSelector('.pcbProof[data-ready="yes"]');
   assert.match(
     await page.locator(".pcbProof").innerText(),
     /Files match the preview/,
   );
-  await page.locator("#order summary").click();
+
   assert.equal(
     await page.locator(".pcbFab a").getAttribute("href"),
     "https://pcbway.com/g/UEB5kp",
   );
   assert.match(
-    await page.locator("#order").innerText(),
-    /upload your Gerber ZIP on the quote page/,
+    await page.locator(".pcbHandoff").innerText(),
+    /upload the ZIP on the quote page/,
   );
   const zip = await getDownload(page, byName(page, "Download Gerber ZIP"));
   const files = unzipSync(zip);
@@ -834,7 +836,7 @@ async function workflow() {
   await page.reload();
   await waitForBoard(page);
   assert.match(await details(), /NIGHT SKY/);
-  await step(page, 4);
+  await step(page, 5);
   await page.locator(".pcbExports summary").click();
   assert.deepEqual(await getDownload(page, byName(page, "Saved ZIP")), zip);
   assert.equal(
@@ -845,8 +847,9 @@ async function workflow() {
   const fresh = await setup(390, 844, { scale: 2 });
   await live(fresh, shortened.pathname + shortened.search);
   assert.match(await fresh.locator(".pcbDetails").innerText(), /NIGHT SKY/);
-  await step(fresh, 2);
+  await step(fresh, 1);
   assert.equal(await fresh.getByLabel("URL or text").inputValue(), d.qr);
+  await step(fresh, 3);
   assert.equal(
     await fresh.getByLabel("Mouse-bite perforations").isChecked(),
     true,
@@ -870,7 +873,7 @@ async function workflow() {
     await fresh.evaluate(() => localStorage.getItem("pcb-studio-v2")),
     null,
   );
-  await step(fresh, 3);
+  await step(fresh, 2);
   await byName(fresh, "Blue").tap();
   await fresh.waitForURL(base + studioPath);
   await byName(fresh, "Undo").tap();
@@ -995,7 +998,7 @@ async function uploadAndRecover() {
     saved,
   );
   await fresh.context().setOffline(true);
-  await step(fresh, 3);
+  await step(fresh, 2);
   await byName(fresh, "Purple").click();
   await fresh
     .locator(".pcbNext")
@@ -1095,12 +1098,12 @@ async function responsive() {
         }, selector);
         if (checks.length) issues.push({ width, theme, panel, checks });
       }
-      for (const i of [0, 1, 2, 3, 4]) {
+      for (const i of [0, 1, 2, 3, 4, 5]) {
         await step(page, i);
-        if (i === 2) await page.getByLabel("Board shape").selectOption("1");
-        if (i === 4) {
+        if (i === 3) await page.getByLabel("Board shape").selectOption("1");
+        if (i === 5) {
           await page.waitForSelector('.pcbProof[data-ready="yes"]');
-          await page.locator("#order summary").click();
+
           await page.locator(".pcbWarnings summary").click();
           await page.locator(".pcbResults summary").click();
         }
@@ -1129,7 +1132,7 @@ async function responsive() {
             short,
           };
         });
-        if (i === 2) {
+        if (i === 3) {
           const switches = await page
             .locator(".pcbSwitch input")
             .evaluateAll((inputs) =>
@@ -1212,7 +1215,7 @@ async function responsive() {
       await page.keyboard.press("Escape");
       await page.locator(".pcbSheet").waitFor({ state: "detached" });
       if (width <= 390) {
-        await step(page, 2);
+        await step(page, 1);
         await page.getByLabel("Title", { exact: true }).fill("A".repeat(79));
         await page.locator(".pcbProblem").waitFor();
         await page.locator(prepared).waitFor();
@@ -1315,7 +1318,9 @@ async function materials() {
   const stage = page.locator(".pcbViewport");
   const samples = [];
   for (const [i, metal] of ["gold", "silver"].entries()) {
+    await step(page, 3);
     await page.locator(".pcbMetal").nth(i).click();
+    await step(page, 2);
     for (const name of [
       "Black",
       "Matte Black",
@@ -1408,7 +1413,7 @@ async function storageFailure() {
   await page.getByText(/Autosave is unavailable/).waitFor();
   await capture(page, "mobile-storage-denied");
   await byName(page, "Dismiss message").tap();
-  await step(page, 3);
+  await step(page, 2);
   await byName(page, "Red").tap();
   await page.locator('.pcbSaved[title="Unsaved"]').waitFor();
   assert.equal(await page.locator(".pcbMessage").count(), 0);
@@ -1419,7 +1424,7 @@ async function storageFailure() {
   await page.evaluate(() => {
     window.canSave = true;
   });
-  await step(page, 3);
+  await step(page, 2);
   await byName(page, "White").tap();
   await page.locator('.pcbSaved[title="Saved on device"]').waitFor();
   const saved = await page.evaluate(() =>
@@ -1444,9 +1449,9 @@ async function fabrication() {
     });
   });
   await live(page);
-  await step(page, 4);
+  await step(page, 5);
   const choose = (name) =>
-    page.getByLabel("Fabrication profile").selectOption(name);
+    page.locator(".pcbRates button").filter({ hasText: name }).click();
   const wait = (state) =>
     page.waitForSelector('.pcbProof[data-ready="' + state + '"]');
   const review = async (state) => {
@@ -1458,7 +1463,7 @@ async function fabrication() {
       state === "yes",
     );
     assert.equal(
-      await page.locator("#order .btn").isEnabled(),
+      !!(await byName(page, "Copy fab settings").count()),
       state === "yes",
     );
   };
@@ -1467,7 +1472,7 @@ async function fabrication() {
   assert.match(await page.locator(".pcbWarnings").innerText(), /slivers/);
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await capture(page, "desktop-checked");
-  await page.locator("#order summary").click();
+
   await choose("Elecrow");
   await review("no");
   assert.ok(
@@ -1495,31 +1500,34 @@ async function fabrication() {
   assert.match(await page.locator(".pcbDetails").innerText(), /Purple/);
   await step(page, 0);
   await page.locator(".pcbPreset").nth(1).click();
-  await step(page, 4);
+  await step(page, 5);
   await review("yes");
-  await page.locator("#order summary").click();
+
   for (const fab of ["PCBWay", "Elecrow", "JLCPCB", "OSH Park"]) {
     await choose(fab);
     await review("yes");
-    const order = await page.locator("#order").innerText();
-    assert.match(order, /shipping, taxes/);
-    assert.match(order, /holidays/);
-    assert.match(order, /\$55\.22 to \$110\.44/);
+    const order = await page.locator(".pcbHandoff").innerText();
+    const assumptions = await page.locator(".pcbAssumptions").textContent();
+    assert.match(assumptions, /per square inch/);
+    assert.match(assumptions, /shipping/);
+    assert.match(await page.locator(".pcbRates").innerText(), /\$110\.44/);
     await byName(page, "Copy fab settings").click();
     const settings = await page.evaluate(() => window.settings);
     assert.ok(settings.endsWith(" / " + fab));
     const anchors = page.locator(".pcbFab a");
     const partner = fab === "PCBWay" || fab === "Elecrow";
-    assert.equal(await anchors.count(), Number(partner));
-    if (partner) {
+    assert.equal(await anchors.count(), Number(fab !== "OSH Park"));
+    if (fab !== "OSH Park") {
       const url = new URL(await anchors.getAttribute("href"));
       assert.equal(
         await anchors.getAttribute("rel"),
-        "sponsored nofollow noopener",
+        partner ? "sponsored nofollow noopener" : "noopener noreferrer",
       );
       if (fab === "PCBWay") {
         assert.equal(url.href, "https://pcbway.com/g/UEB5kp");
-        assert.match(order, /upload your Gerber ZIP on the quote page/);
+        assert.match(order, /upload the ZIP on the quote page/);
+      } else if (fab === "JLCPCB") {
+        assert.equal(url.href, "https://cart.jlcpcb.com/quote");
       } else {
         assert.equal(url.hostname, "www.awin1.com");
         assert.equal(url.searchParams.get("awinmid"), "82721");
@@ -1532,7 +1540,12 @@ async function fabrication() {
       await anchors.evaluate((a) =>
         a.addEventListener("click", (e) => e.preventDefault(), { once: true }),
       );
-      await anchors.click();
+    }
+    const zip = await getDownload(
+      page,
+      fab === "OSH Park" ? byName(page, "Download Gerber ZIP") : anchors,
+    );
+    if (fab !== "OSH Park") {
       assert.ok(
         await page.evaluate(
           (fab) =>
@@ -1543,7 +1556,6 @@ async function fabrication() {
         ),
       );
     }
-    const zip = await getDownload(page, byName(page, "Download Gerber ZIP"));
     const files = unzipSync(zip);
     assert.ok(strFromU8(files["README.txt"]).startsWith(settings + "\n"));
     const routed = fab === "JLCPCB" || fab === "Elecrow";
@@ -1606,10 +1618,10 @@ async function fabrication() {
   await choose("PCBWay");
   await review("yes");
   assert.equal(
-    await page.getByLabel("Fabrication profile").inputValue(),
+    await page.locator(`.pcbRates button[aria-pressed=true] span`).innerText(),
     "PCBWay",
   );
-  assert.match(await page.locator("#order").innerText(), /PCBWay referral/);
+  assert.match(await page.locator(".pcbHandoff").innerText(), /Instant Quote/);
   const latest = await getDownload(page, byName(page, "Download Gerber ZIP"));
   assert.equal(
     createHash("sha256").update(latest).digest("hex"),
@@ -1627,7 +1639,7 @@ async function fabrication() {
     };
   });
   await live(denied);
-  await step(denied, 4);
+  await step(denied, 5);
   await denied.waitForSelector('.pcbProof[data-ready="yes"]');
   const zip = await getDownload(denied, byName(denied, "Download Gerber ZIP"));
   await denied.locator(".pcbUnsaved").waitFor();
@@ -1662,7 +1674,7 @@ async function fabrication() {
       }
     };
   });
-  await step(interrupted, 4);
+  await step(interrupted, 5);
   await interrupted.waitForSelector('.pcbProof[data-ready="no"]');
   assert.equal(
     await interrupted.locator('[data-status="skipped"]').count(),
@@ -1716,13 +1728,13 @@ async function denseExport() {
     .locator('input[type="file"]')
     .setInputFiles({ name: "grain.png", mimeType: "image/png", buffer: image });
   await page.getByText(/Replace your image/).waitFor();
-  await step(page, 2);
+  await step(page, 3);
   for (const name of ["Width", "Height"])
     await page.getByRole("slider", { name }).press("End");
   await page.locator(prepared).waitFor();
   assert.match(await page.locator(".pcbDetails").innerText(), /200 × 200/);
   const start = Date.now();
-  await step(page, 4);
+  await step(page, 5);
   await page.waitForSelector('.pcbProof:not([data-ready="pending"])');
   assert.equal(
     await page.locator(".pcbProof").getAttribute("data-ready"),
@@ -1779,9 +1791,10 @@ async function deliveryShots() {
     } else if (design) {
       await page.locator(".pcbPreset").nth(design).tap();
       await page
-        .locator(".pcbDetails strong")
-        .getByText(samples[presets[design].sample])
+        .locator('.pcbPreset[aria-pressed="true"]')
+        .filter({ hasText: samples[presets[design].sample] })
         .waitFor();
+      await page.locator(prepared).waitFor();
       await page.waitForTimeout(580);
     }
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));

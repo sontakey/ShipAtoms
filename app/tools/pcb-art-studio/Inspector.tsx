@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/Filters";
-import { ChoiceStrip } from "@/components/ShellKit";
+import { ActionLink, ChoiceStrip } from "@/components/ShellKit";
 import PcbBoard3D from "@/components/PcbBoard3D";
 import { PcbIcon as Icon } from "@/components/PcbIcon";
 import {
@@ -11,7 +11,7 @@ import {
   starterPresets,
   starterPosters,
   samples,
-  slugs,
+  geometry,
   templates,
   type Design,
 } from "@/lib/pcb-art-studio/design";
@@ -23,6 +23,8 @@ import {
   textLimits,
 } from "@/lib/pcb-art-studio/share";
 import { boardToSpec } from "@/lib/pcb-art-studio/surface";
+import { marketPath } from "@/lib/pcb-art-studio/originals";
+import { fabs, type Fab } from "@/lib/pcb-art-studio/fabricators";
 import { track } from "@/lib/analytics";
 
 type Preview = ReturnType<typeof compose>;
@@ -109,22 +111,16 @@ function Preset({
   );
 }
 
-export function ArtPanel({
-  draft,
-  replace,
-  upload,
-  loading,
-}: {
+type UploadProps = {
   draft: Draft;
-  replace: (draft: Draft) => void;
   upload: (file: File) => void;
   loading: boolean;
-}) {
+};
+function Upload({ draft, upload, loading }: UploadProps) {
   const file = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   return (
     <>
-      <h2>Start with art</h2>
       <input
         type="file"
         accept="image/*"
@@ -173,7 +169,24 @@ export function ArtPanel({
           New uploads stay on this device until you create a remix link.
         </p>
       )}
-      <h3>Remix a starter</h3>
+    </>
+  );
+}
+
+export function StartPanel(
+  props: UploadProps & { replace: (draft: Draft) => void },
+) {
+  const { draft, replace } = props;
+  return (
+    <>
+      <h2>Choose your artwork</h2>
+      <Upload {...props} />
+      <div className="pcbRow pcbOriginals">
+        <h3>Studio starters</h3>
+        <ActionLink href={marketPath}>
+          Marketplace <Icon name="arrow" size={16} />
+        </ActionLink>
+      </div>
       <div className="pcbGallery">
         {starterPresets.map((d, i) => (
           <Preset
@@ -186,7 +199,9 @@ export function ArtPanel({
             }
             select={() => {
               replace({ design: d });
-              track("studio_template_select", { template: templates[i] });
+              track("studio_template_select", {
+                template: templates[d.template],
+              });
             }}
           />
         ))}
@@ -290,30 +305,13 @@ function controls({ d, change, commit }: Options) {
   }
   return { range, check, choice, field };
 }
-export function StylePanel(props: Options & { b?: Preview }) {
-  const { d, change, b } = props,
-    { range, check } = controls(props);
+export function ArtPanel(props: Options & UploadProps) {
+  const { d, change, draft } = props;
+  const { range, field, choice } = controls(props);
   return (
     <>
-      <h2>Shape the light</h2>
-      <p className="pcbNote">
-        Dark tones stay under the mask. Brighter tones reveal metal, then ink or
-        translucent fiberglass.
-      </p>
-      {b && <LayerBalance b={b} />}
-      <h3>Tonal layers</h3>
-      <ChoiceStrip
-        label="Tonal layers"
-        items={["2 tones", "3 tones", "4 tones"]}
-        value={d.bands - 2}
-        onChange={(i) => change({ bands: i + 2 })}
-      />
-      {range("low", "Mask cutoff")}
-      {d.bands === 4 && range("mid", "Covered copper cutoff")}
-      {d.bands >= 3 && range("high", "Highlight cutoff")}
-      {check("invert", "Invert brightness")}
-      {d.bands >= 3 && check("windows", "Turn highlights into FR-4 windows")}
-      {d.bands >= 3 && d.windows && check("light", "Simulate a warm backlight")}
+      <h2>Edit your art</h2>
+      <Upload {...props} />
       <h3>Image fit</h3>
       <ChoiceStrip
         label="Image fit"
@@ -322,83 +320,20 @@ export function StylePanel(props: Options & { b?: Preview }) {
         onChange={(i) => change({ fit: choices.fit[i] })}
       />
       {range("scale", "Scale", "%")}
-    </>
-  );
-}
-
-export function BoardPanel(props: Options) {
-  const { d, change } = props,
-    { range, check, choice, field } = controls(props);
-  const t = d.template,
-    thicknesses = [0.8, 1, 1.6];
-  return (
-    <>
-      <h2>Build your board</h2>
-      <label className="pcbField">
-        Board shape
-        <FilterSelect
-          label="Board shape"
-          options={Object.fromEntries(templates.map((n, i) => [i, n]))}
-          value={String(t)}
-          onSelect={(v) => {
-            const template = +v;
-            change({
-              template,
-              thin: presets[template].thin,
-              ...(template === 4 ? { windows: true, light: true } : {}),
-            });
-            track("studio_template_select", { template: templates[template] });
-          }}
-        />
-      </label>
-      <h3>FR-4 thickness</h3>
+      {draft.art && (
+        <>
+          {range("cropX", "Pan across", "%")}
+          {range("cropY", "Pan down", "%")}
+        </>
+      )}
+      {range("contrast", "Contrast", "%")}
+      <h3>Engraving</h3>
       <ChoiceStrip
-        label="FR-4 thickness"
-        items={thicknesses.map((n) => n.toFixed(1) + " mm")}
-        value={thicknesses.indexOf(d.thin)}
-        onChange={(i) => change({ thin: thicknesses[i] })}
+        label="Engraving"
+        items={choices.engraving}
+        value={choices.engraving.indexOf(d.engraving)}
+        onChange={(index) => change({ engraving: choices.engraving[index] })}
       />
-      {t === 0 && check("hole", "3.2 mm lanyard hole")}
-      {t === 1 && (
-        <>
-          {check("chamfer", "Chamfer top corners")}
-          {check("sao", "Add six plated SAO pads")}
-          <p className="pcbNote">
-            14 × 3.2 mm lanyard slot. The optional 2 × 3 header has 1 mm drills
-            on a 2.54 mm pitch. Pin 1 is marked. No power or data routing.
-          </p>
-        </>
-      )}
-      {t === 2 && (
-        <>
-          {range("diameter", "Diameter", " mm")}
-          {check("ring", "Metal border ring")}
-        </>
-      )}
-      {t === 3 && (
-        <>
-          {range("width", "Width", " mm")}
-          {range("height", "Height", " mm")}
-          <p className="pcbNote">
-            Four 3.2 mm mounting holes, 6.5 mm from each edge.
-          </p>
-        </>
-      )}
-      {t === 4 && check("stand", "Leave 10 mm clear for a stand")}
-      {check("wideMargin", "Wide margins")}
-      <p className="pcbNote">
-        Trim art around edges and holes to leave at least 0.7 mm for routing.
-        Useful for Elecrow.
-      </p>
-      {check("bites", "Mouse-bite perforations")}
-      {d.bites && (
-        <p className="pcbNote">
-          Routed notches flank two rows of 0.5 mm non-plated holes. Confirm tab
-          placement with your fabricator.
-        </p>
-      )}
-      {check("mark", "Made at ShipAtoms · back silk")}
-      {choice("shape", "Metal accent")}
       <h3>Silkscreen text</h3>
       {field("title", "Title")}
       {field("subtitle", "Subtitle")}
@@ -428,10 +363,45 @@ export function BoardPanel(props: Options) {
   );
 }
 
-export function FinishPanel({ d, change }: Options) {
+const looks = [
+  { name: "Midnight", mask: "Matte Black", bands: 4, windows: false },
+  { name: "Forest", mask: "Green", bands: 3, windows: false },
+  { name: "Lantern", mask: "Blue", bands: 4, windows: true },
+];
+export function StylePanel(props: Options & { b?: Preview }) {
+  const { d, change, b } = props,
+    { range, check } = controls(props);
   return (
     <>
-      <h2>Choose the finish</h2>
+      <h2>Choose a palette</h2>
+      <h3>Style presets</h3>
+      <ChoiceStrip
+        label="Style presets"
+        items={looks.map((look) => look.name)}
+        value={looks.findIndex(
+          (look) =>
+            look.mask === d.mask &&
+            look.bands === d.bands &&
+            look.windows === d.windows &&
+            d.low === 55 &&
+            d.mid === 130 &&
+            d.high === 215 &&
+            !d.invert,
+        )}
+        onChange={(index) => {
+          const { mask, bands, windows } = looks[index];
+          change({
+            mask,
+            bands,
+            windows,
+            light: windows,
+            invert: false,
+            low: 55,
+            mid: 130,
+            high: 215,
+          });
+        }}
+      />
       <h3>Soldermask</h3>
       <div className="pcbMasks" role="group" aria-label="Soldermask">
         {Object.entries(masks).map(([name, hex]) => (
@@ -471,6 +441,138 @@ export function FinishPanel({ d, change }: Options) {
           )[d.mask]
         }
       </p>
+      <h3>Highlights</h3>
+      <ChoiceStrip
+        label="Highlight material"
+        items={["Metal", "Silkscreen", "Windows"]}
+        value={d.bands === 2 ? 0 : d.windows ? 2 : 1}
+        onChange={(i) =>
+          change({
+            bands: i === 0 ? 2 : Math.max(3, d.bands),
+            windows: i === 2,
+            light: i === 2,
+          })
+        }
+      />
+      <p className="pcbNote">
+        {d.mask === "White" ? "Black" : "White"} ink sits above the mask. Thin
+        strips of mask can wash away between metal details.
+      </p>
+      {check("invert", "Invert brightness")}
+      {d.bands >= 3 && d.windows && check("light", "Simulate a warm backlight")}
+      {b && <LayerBalance b={b} />}
+      <h3>Tonal layers</h3>
+      <ChoiceStrip
+        label="Tonal layers"
+        items={["2 tones", "3 tones", "4 tones"]}
+        value={d.bands - 2}
+        onChange={(i) => change({ bands: i + 2 })}
+      />
+      {range("low", "Mask cutoff")}
+      {d.bands === 4 && range("mid", "Covered copper cutoff")}
+      {d.bands >= 3 && range("high", "Highlight cutoff")}
+    </>
+  );
+}
+
+export function BoardPanel(
+  props: Options & { fab: Fab; select: (fab: Fab) => void },
+) {
+  const { d, change, fab, select } = props,
+    { range, check, choice } = controls(props);
+  const { w, h } = geometry(d);
+  const t = d.template,
+    thicknesses = [0.8, 1, 1.6];
+  return (
+    <>
+      <h2>Board &amp; finish</h2>
+      <label className="pcbField">
+        Board shape
+        <FilterSelect
+          label="Board shape"
+          options={Object.fromEntries(templates.map((n, i) => [i, n]))}
+          value={String(t)}
+          onSelect={(v) => {
+            const template = +v;
+            change({
+              template,
+              thin: presets[template].thin,
+              ...(template === 4 ? { windows: true, light: true } : {}),
+            });
+            track("studio_template_select", { template: templates[template] });
+          }}
+        />
+      </label>
+      <p className="pcbNote">
+        {w} × {h} mm · Two copper layers
+      </p>
+      {t === 2 && range("diameter", "Diameter", " mm")}
+      {t === 3 && (
+        <>
+          {range("width", "Width", " mm")}
+          {range("height", "Height", " mm")}
+        </>
+      )}
+      <h3>FR-4 thickness</h3>
+      <ChoiceStrip
+        label="FR-4 thickness"
+        items={thicknesses.map((n) => n.toFixed(1) + " mm")}
+        value={thicknesses.indexOf(d.thin)}
+        onChange={(i) => change({ thin: thicknesses[i] })}
+      />
+      <FinishPanel {...props} />
+      <label className="pcbField">
+        Fabrication profile
+        <FilterSelect
+          label="Fabrication profile"
+          options={[...fabs]}
+          value={fab}
+          onSelect={(v) => select(v as Fab)}
+        />
+      </label>
+      <h3>Board details</h3>
+      {t === 0 && check("hole", "3.2 mm lanyard hole")}
+      {t === 1 && (
+        <>
+          {check("chamfer", "Chamfer top corners")}
+          {check("sao", "Add six plated SAO pads")}
+          <p className="pcbNote">
+            14 × 3.2 mm lanyard slot. The optional 2 × 3 header has 1 mm drills
+            on a 2.54 mm pitch. Pin 1 is marked. No power or data routing.
+          </p>
+        </>
+      )}
+      {t === 2 && check("ring", "Metal border ring")}
+      {t === 3 &&
+        (d.sample >= 9 ? (
+          check("clipCorners", "Clip all four corners")
+        ) : (
+          <p className="pcbNote">
+            Four 3.2 mm mounting holes, 6.5 mm from each edge.
+          </p>
+        ))}
+      {t === 4 && check("stand", "Leave 10 mm clear for a stand")}
+      {check("wideMargin", "Wide margins")}
+      <p className="pcbNote">
+        Trim art around edges and holes to leave at least 0.7 mm for routing.
+        Useful for Elecrow.
+      </p>
+      {check("bites", "Mouse-bite perforations")}
+      {d.bites && (
+        <p className="pcbNote">
+          Routed notches flank two rows of 0.5 mm non-plated holes. Confirm tab
+          placement with your fabricator.
+        </p>
+      )}
+      {check("mark", "Made at ShipAtoms · back silk")}
+      {choice("shape", "Metal accent")}
+    </>
+  );
+}
+
+function FinishPanel({ d, change }: Options) {
+  return (
+    <>
       <h3>Exposed metal</h3>
       <div role="group" aria-label="Metal finish" className="pcbFinishes">
         {choices.finish.map((name, i) => (
@@ -494,11 +596,6 @@ export function FinishPanel({ d, change }: Options) {
           </button>
         ))}
       </div>
-      <p className="pcbNote">
-        {d.mask === "White" ? "Black" : "White"} silkscreen adds raised, opaque
-        ink. Shops may trim ink near exposed metal. Thin strips of mask between
-        openings can wash away.
-      </p>
     </>
   );
 }

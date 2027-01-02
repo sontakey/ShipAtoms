@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { strFromU8, unzipSync } from "fflate";
 // The footer, font license and bundled polyfill contain plain copyright notices. A variation selector still fails.
 const forbidden =
   /[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u20E3]/gu;
 const report = { source: 0, html: 0, exports: 0, chunks: 0, hits: [] };
-function scan(file, kind) {
-  const raw = fs.readFileSync(file, "utf8");
+function scan(file, kind, raw = fs.readFileSync(file, "utf8")) {
   const decoded = raw.replace(/&#(x[\da-f]+|\d+);/gi, (_, n) =>
     String.fromCodePoint(
       Math.min(
@@ -44,6 +44,12 @@ function walk(dir, built = false) {
         scan(file, "chunks");
       if (file.endsWith(".html")) scan(file, "html");
       if (file.endsWith(".body")) scan(file, "exports");
+    } else if (file.endsWith("-gerbers.zip")) {
+      // Inspect the actual KiCad text and member names, not compressed bytes.
+      const files = unzipSync(fs.readFileSync(file));
+      assert.ok(Object.keys(files).length, file);
+      for (const [name, bytes] of Object.entries(files))
+        scan(file + "/" + name, "source", name + "\n" + strFromU8(bytes));
     } else if (
       !/\.(glb|png|webp|avif|jpe?g|woff2?|ttf|tsbuildinfo|ico|pyc|webm|mp4)$/.test(file) &&
       // Packed CAD triangles contain arbitrary bytes, not UTF-8 text.

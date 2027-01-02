@@ -423,12 +423,8 @@ export async function createPcbViewer(
 ): Promise<PcbViewerHandle> {
   const { canvas, ptCanvas, card = false } = options;
   const motionPreference = matchMedia("(prefers-reduced-motion:reduce)");
-  let reduced = motionPreference.matches;
   const mobile = matchMedia("(pointer:coarse), (max-width:767px)").matches;
   let spec = options.spec;
-  const clock = new MotionClock(
-    reduced ? "still" : card ? "card" : options.intro ? "intro" : "still",
-  );
   // Let the poster-aligned first draw reach the compositor before starting
   // the camera. The first callback can carry a timestamp from before shader
   // compilation and texture upload, especially on a throttled phone.
@@ -487,8 +483,17 @@ export async function createPcbViewer(
   mount.add(model.group);
   scene.add(mount, shadow.mesh, key, rim);
   await renderer.compileAsync(scene, camera);
-  reduced = motionPreference.matches;
-  if (reduced) clock.command("exit");
+  let reduced = motionPreference.matches;
+  const clock = new MotionClock(
+    // Only an explicit gallery play action opts into a sweep with reduced motion.
+    reduced && !(card && options.intro)
+      ? "still"
+      : card
+        ? "card"
+        : options.intro
+          ? "intro"
+          : "still",
+  );
   const controls = new OrbitControls(camera, card ? null : canvas);
   // OrbitControls already maps one finger to orbit and two to dolly + pan.
   controls.enablePan = mobile && !card;
@@ -1057,7 +1062,7 @@ export async function createPcbViewer(
       cancelTrace();
       if (command === "exit") stopMotion(true);
       else {
-        if (!clock.cinematic) pose();
+        if (!clock.cinematic || command === "intro") pose();
         clock.command(command);
         notifyMotion(true);
       }

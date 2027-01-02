@@ -17,6 +17,9 @@ export const ranges = {
   width: [50, 200],
   height: [50, 200],
   scale: [25, 200],
+  cropX: [-50, 50],
+  cropY: [-50, 50],
+  contrast: [40, 180],
   x: [0, 100],
   y: [0, 100],
   size: [1, 16],
@@ -31,6 +34,7 @@ export const choices = {
   finish: ["ENIG Gold", "Lead-free HASL Silver"],
   corner: ["Bottom right", "Bottom left", "Top right", "Top left"],
   fit: ["Contain", "Cover"],
+  engraving: ["Solid", "Hatch", "Crosshatch"],
   shape: ["None", "Frame", "Corners", "Circle", "Line"],
 };
 const fields = [
@@ -68,6 +72,12 @@ const fields = [
   "bites",
   "mark",
   "wideMargin",
+  // Append only. Existing v2 URLs encode these fields by position.
+  "contrast",
+  "cropX",
+  "cropY",
+  "engraving",
+  "clipCorners",
 ] as const satisfies readonly (keyof Design)[];
 export const textLimits = { title: 80, subtitle: 100, lines: 240, qr: 300 };
 export function cleanText(s: string) {

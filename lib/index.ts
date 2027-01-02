@@ -7,6 +7,7 @@ import { programPages } from "./programmatic";
 import { byPath } from "./sharing";
 import { searchTitle, searchDescription } from "./seo";
 import { discoveryPages } from "./discoveries";
+import { marketplacePages } from "./pcb-art-studio/originals";
 import { pcbPages } from "./pcb";
 import shareImages from "@/data/share-images.json";
 import xDemosRaw from "@/data/x-demos.json";
@@ -485,6 +486,7 @@ const contentPages = [
       "Check parts and manufacturing files from public GitHub projects and download a free build package.",
     section: "static",
   },
+  ...marketplacePages,
   {
     href: "/tools/pcb-art-studio",
     name: "PCB Art Studio",

@@ -9,6 +9,7 @@ const path = "/tools/pcb-art-studio",
 export const metadata = pageInfo(path);
 const guide = "/guides/pcb-art";
 const links = [
+  ["/pcb-art/marketplace", "PCB Art Marketplace"],
   [guide, "PCB art guide"],
   ...[
     ["business-cards", "Business cards"],
@@ -41,10 +42,11 @@ export default function Page() {
                 name: "Make PCB art from an image",
                 step: [
                   "Remix a starter or upload your artwork.",
-                  "Map brightness to the physical layers.",
+                  "Crop the image, adjust contrast and add lettering.",
+                  "Choose the solder mask and map highlights to ink or metal.",
                   "Choose a board shape, thickness and finish.",
-                  "Resolve fabrication errors and download the Gerber ZIP.",
-                  "Upload the ZIP to a fabricator and confirm the settings.",
+                  "Preview the board in 3D and inspect the layers.",
+                  "Check the Gerber ZIP, then upload it to a fabricator.",
                 ].map((text) => ({ "@type": "HowToStep", text })),
               },
             ]),

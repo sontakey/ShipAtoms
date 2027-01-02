@@ -1,6 +1,16 @@
 # PCB Art Studio
 
-The studio and shared boards use the same editor. Five original illustrations live in `lib/pcb-art-studio/engravings.ts`. They describe artwork, not commercial hardware. The artwork and board outline feed the layer viewer, 3D scene, social cards and fabrication export.
+The studio, marketplace and shared boards use the same designs and 3D renderer. The six steps are Start, Art, Style, Board & finish, Preview in 3D and Get it made. The mobile editor keeps the canvas above a Base UI drawer. Pick any step directly. Preview includes the light sweep, film and sharing controls.
+
+## Marketplace
+
+`lib/pcb-art-studio/originals.ts` lists eight ShipAtoms Originals. The five illustrations come from `engravings.ts` and the three landmarks from `landmarks.ts`. The guide and its guest artists have no role in this inventory. `prints.ts` reads the physical specs from the editor presets. Each detail page links to `/tools/pcb-art-studio?starter=<slug>`. Opening a remix puts the previous local draft one Undo away.
+
+The landmark stills, videos and Gerbers come from the supplied ShipAtoms KiCad exports. Run `node --import tsx scripts/pcb-art-media.mjs <approved-source-directory>` with one folder named for each landmark. The script requires Sharp and ffmpeg, strips the black surround from the front view and prepares the WebP, social preview and silent fast-start MP4. It refuses to copy a ZIP with an unreviewed fingerprint. Keep the reviewed hashes in the model registry and each archive hash in the inventory.
+
+The original Texas Capitol render and job file specify blue. The order panel calls out the matte black override. The other two jobs specify black. Confirm the matte finish on the shop proof. A landmark detail page downloads the original KiCad ZIP. Its design-rule result is supplied with the artwork. The browser checks the file hash, selected design and shop limits. It marks studio-only checks skipped. A studio remix exports new Gerbers on the 0.20 mm grid, so the finest lines can differ.
+
+The gallery and details use CreativeWork and ImageObject structured data. A fab quote is separate from ShipAtoms. No Stripe integration is active.
 
 ## Rendering
 
@@ -46,13 +56,17 @@ Limits were reviewed on 2027-01-01 for two-layer, 1 oz FR-4. The values in `lib/
 | [JLCPCB rigid board capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) | 0.10 mm trace and space, 1 mm lettering, 0.50 mm non-plated holes and 1 mm non-plated slots. Black or white needs a wider mask bridge. Use an outline cutout. Matte black needs confirmation. |
 | [OSH Park two-layer service](https://docs.oshpark.com/services/two-layer/) and [drill slots](https://docs.oshpark.com/submitting-orders/slots/) | Purple, 1.6 mm, ENIG, three copies. 6 mil trace and space, 15 mil to the edge, 10 mil drill and 20 mil G85 slot. The thinner service uses a different copper weight. |
 
-The shop selector changes the quantity, slot callout and check limits. Request a live quote before paying. The published entry offers at [JLCPCB](https://jlcpcb.com/) and [PCBWay](https://www.pcbway.com/) cover different batch sizes. The dimension-based reference uses OSH Park’s [standard](https://docs.oshpark.com/services/two-layer/) and [Super Swift](https://docs.oshpark.com/services/super-swift/) prices of $5 and $10 per square inch, respectively, for three copies. The estimate uses the enclosing rectangle, including for a coaster. Allow for shipping, tax, customs, holidays and CAM approval. Assembly costs from field reports do not estimate a bare art board.
+### Price estimates and upload
 
-The studio only emits partner order links that resolve through `lib/merchant.ts`. PCBWay starts at its referral landing page and requires a separate quote upload. Elecrow goes through Awin. JLCPCB and OSH Park retain copyable settings without unregistered purchase links. Nothing is sent to a shop automatically.
+The panel compares five or ten boards. Its USD estimates use published starting prices reviewed January 1, 2027. [PCBWay](https://www.pcbway.com/) starts at $5 per ten. [Elecrow](https://www.elecrow.com/) starts at $1 per five. [JLCPCB](https://jlcpcb.com/) starts at $2 per five. We count full batches and multiply the starting rate by the enclosing area divided by 100 cm² if that area exceeds 100 cm². This is a budgeting assumption. A board longer than 100 mm needs a size-specific quote even if it covers less than 100 cm².
+
+[OSH Park](https://oshpark.com/) uses $5 per square inch for three copies. The estimate uses the enclosing rectangle even for a coaster and rounds orders up to six or twelve. The published production times exclude delivery. Confirm the exact board, mask, finish, shipping, tax and delivery date with the shop before paying.
+
+The order link starts a local download and opens the shop in a separate tab from the same click. Upload the ZIP yourself and match the settings in the quote. PCBWay opens its referral landing page. Elecrow goes through Awin. Both use `lib/merchant.ts`. JLCPCB opens its direct quote page without attribution. OSH Park has copyable settings only. No artwork or payment data goes to a shop automatically.
 
 ### Export history
 
-The worker fingerprints the final nine-file ZIP with SHA-256. ZIP timestamps are fixed so equivalent jobs reproduce the same bytes. Each download records the real export time, selected profile, rule version, measurements, warnings, skipped checks, full hash and order settings in a separate JSON receipt. IndexedDB stores the receipt and ZIP in one transaction. The history view rechecks the hash before downloading a saved file. The downloadable receipt survives browser storage failures if the user saves it when prompted. Clearing site data removes local history. Keep a separate copy of the receipt and the actual ordered ZIP. The fingerprint identifies the file and supplies no evidence of physical production or factory approval.
+The worker fingerprints the final nine-file ZIP with SHA-256. ZIP timestamps are fixed so equivalent jobs reproduce the same bytes. Each download records the real export time, selected profile, rule version, measurements, warnings, skipped checks, full hash and order settings in a separate JSON receipt. IndexedDB stores the receipt and ZIP bytes in one transaction. The reader still accepts older Blob entries. The history view rechecks the hash before downloading a saved file. The downloadable receipt survives browser storage failures if the user saves it when prompted. Clearing site data removes local history. Keep a separate copy of the receipt and the actual ordered ZIP. The fingerprint identifies the file and supplies no evidence of physical production or factory approval.
 
 ## Reproducing the evidence
 
@@ -67,6 +81,9 @@ npm run start -- --hostname 127.0.0.1 --port 3598
 In a second shell, run the checks below. The browser checks write evidence under `verification/pcb-art-v2/` or, for the motion checks, `verification/pcb-art-motion/`. The FPS probes count distinct frames with real WebGL draws on the main canvas. Use `--fps` for a five-second manual orbit after warmup, `--motion` for input, suspension and PNG checks, and `--motion-fps` for the automatic intro and at least one complete loop. Mobile uses Chromium touch emulation and fourfold CPU throttling.
 
 ```sh
+node --import tsx scripts/pcb-art-marketplace.mjs
+node --import tsx scripts/pcb-art-marketplace.mjs --webkit-handoffs
+node scripts/pcb-art-mobile.mjs
 node --import tsx scripts/pcb-art-browser.mjs --gallery
 node --import tsx scripts/pcb-art-browser.mjs --materials
 node --import tsx scripts/pcb-art-browser.mjs --responsive
@@ -84,4 +101,4 @@ node scripts/pcb-art-lighthouse.mjs
 BASE=http://127.0.0.1:3598 node scripts/scenes.test.mjs
 ```
 
-To rebuild the posters and social cards, use `node --import tsx scripts/pcb-art-assets.mjs`. Inspect all five plates, the responsive variants and each 1200 by 630 social card. Record the reviewed SHA-256 values and date in the PCB Art Studio entry of `data/3d-models-registry.json` before running `npm run verify:integrity`.
+To rebuild the posters and social cards, use `node --import tsx scripts/pcb-art-assets.mjs`. Use `--landmarks-only` for the three matte black WebGL poster sets. Inspect all eight plates, their responsive variants and each 1200 by 630 social card. Record the reviewed SHA-256 values and date in the PCB Art Studio entry of `data/3d-models-registry.json` before running `npm run verify:integrity`.

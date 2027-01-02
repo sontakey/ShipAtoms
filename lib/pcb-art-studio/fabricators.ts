@@ -117,37 +117,71 @@ export function processFor(fab: Fab, mask: string): Process {
   return rules;
 }
 
+// Orders always finish at a fabricator. No payment UI, SDK or keys are loaded.
+export const stripeCheckoutEnabled = false;
+export type Batch = 5 | 10;
+export function copiesFor(fab: Fab, batch?: Batch) {
+  return batch === undefined
+    ? profiles[fab].quantity
+    : fab === "OSH Park"
+      ? Math.ceil(batch / 3) * 3
+      : batch;
+}
+
+// Public starting rates checked 2027-01-01. See docs/pcb-art-studio.md.
+// Count the advertised batch even when it exceeds the requested quantity.
+// Larger boards use the enclosing area as a budget reference only.
+const rates = {
+  PCBWay: {
+    price: 5,
+    count: 10,
+    time: "From 24 h",
+    upload: "Choose Instant Quote and upload the ZIP on the quote page.",
+  },
+  Elecrow: {
+    price: 1,
+    count: 5,
+    time: "4–7 workdays",
+    upload: "Choose Regular PCB and upload the ZIP under Gerber files.",
+  },
+  JLCPCB: {
+    price: 2,
+    count: 5,
+    time: "From 24 h",
+    upload: "Choose Add Gerber file and upload the ZIP.",
+  },
+  "OSH Park": {
+    price: 5,
+    count: 3,
+    time: "9–12 days",
+    upload:
+      "Copy these settings. Upload the ZIP and check the purple two-layer preview.",
+  },
+} as const;
+
 export function priceGuide(
   { w, h, d }: Pick<Board, "w" | "h" | "d">,
   fab: Fab,
+  batch: Batch = 5,
 ) {
-  // Use the enclosing rectangle for a conservative comparison across shapes.
-  const area = (w * h) / 25.4 ** 2;
-  const range = "$" + (area * 5).toFixed(2) + " to $" + (area * 10).toFixed(2);
-  const reference =
-    range +
-    " for three " +
-    w +
-    " × " +
-    h +
-    " mm boards at OSH Park’s standard and Super Swift rates. This uses the outer dimensions at $5 or $10 per square inch for purple, 1.6 mm ENIG.";
-  const basic =
-    Math.max(w, h) <= 100
-      ? "Basic prototype offers start around $2 to $5 per batch (JLCPCB, five boards or PCBWay, ten)."
-      : "This board is larger than 100 × 100 mm. Get a size-specific quote before budgeting.";
-  const finish =
-    d.finish === "ENIG Gold"
-      ? "Large gold areas can raise the ENIG price."
-      : "Lead-free HASL prices vary with panel size.";
+  const { price, count, time, upload } = rates[fab];
+  const copies = copiesFor(fab, batch);
+  const multiples = Math.ceil(copies / count);
+  const osh = fab === "OSH Park";
+  const oversized = !osh && Math.max(w, h) > 100;
+  const factor = osh ? (w * h) / 25.4 ** 2 : Math.max(1, (w * h) / 10000);
+  const total = Math.round(price * multiples * factor * 100) / 100;
   return {
-    reference,
-    guidance: fab === "OSH Park" ? "" : basic + " " + finish,
+    amount: total,
+    display: "$" + (Number.isInteger(total) ? total : total.toFixed(2)),
+    time,
+    upload,
+    copies,
+    oversized,
     lead: processFor(fab, d.mask).lead,
   };
 }
 
-// MerchantLink tags the returned original URL. Keep profiles usable
-// without exposing an untagged purchase link for an unconfigured shop.
 const quotes: Record<Fab, string> = {
   PCBWay: "https://www.pcbway.com/orderonline.aspx",
   Elecrow: "https://www.elecrow.com/pcb-manufacturing.html",
@@ -155,5 +189,7 @@ const quotes: Record<Fab, string> = {
   "OSH Park": "https://oshpark.com/",
 };
 export function orderDestination(fab: Fab) {
-  return merchant(quotes[fab]) ? quotes[fab] : undefined;
+  const href = quotes[fab];
+  // JLCPCB is an approved direct handoff. OSH Park is settings-only.
+  return fab === "JLCPCB" || merchant(href) ? href : undefined;
 }

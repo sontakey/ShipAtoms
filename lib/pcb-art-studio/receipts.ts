@@ -4,6 +4,7 @@ import {
   processFor,
   rulesVersion,
   type Fab,
+  type Batch,
 } from "./fabricators";
 import { slugs, templates } from "./design";
 import { settings, type JobBoard } from "./gerber";
@@ -25,6 +26,8 @@ export function receiptFor(
   fab: Fab,
   zip: CheckedZip,
   checks: Check[],
+  batch?: Batch,
+  original?: string,
 ) {
   const exportedAt = new Date().toISOString();
   const { lead: _lead, stock: _stock, ...limits } = processFor(fab, b.d.mask);
@@ -34,15 +37,17 @@ export function receiptFor(
     rulesVersion,
     fab,
     template: templates[b.d.template],
-    filename:
-      "shipatoms-" +
-      slugs[b.d.template] +
-      "-" +
-      zip.sha256.slice(0, 12) +
-      ".zip",
+    source: original ? "KiCad original" : "PCB Art Studio",
+    filename: original
+      ? original + "-gerbers.zip"
+      : "shipatoms-" +
+        slugs[b.d.template] +
+        "-" +
+        zip.sha256.slice(0, 12) +
+        ".zip",
     sha256: zip.sha256,
     byteLength: zip.bytes.byteLength,
-    order: settings(b, fab),
+    order: settings(b, fab, batch),
     limits,
     etchAllowance,
     checks,
@@ -93,7 +98,8 @@ function transaction<T>(
         );
         let result: T;
         tx.oncomplete = () => resolve(result);
-        tx.onabort = () =>
+        // WebKit may emit a write error without delivering a later abort.
+        tx.onerror = tx.onabort = () =>
           reject(tx?.error ?? Error("Local storage unavailable."));
         run(tx, (value) => {
           result = value;
@@ -110,10 +116,13 @@ function transaction<T>(
 
 // Both records commit together. Repeat exports of the same bytes keep
 // distinct receipts but can safely reuse the same content-addressed ZIP.
-export function saveExport(receipt: Receipt, blob: Blob) {
+export async function saveExport(receipt: Receipt, blob: Blob) {
+  // Private WebKit sessions can reject Blob writes to IndexedDB. Read the
+  // exact download before opening the transaction so it stays active.
+  const bytes = await blob.arrayBuffer();
   return transaction<void>(true, (tx) => {
     tx.objectStore("receipts").add(receipt);
-    tx.objectStore("archives").put(blob, receipt.sha256);
+    tx.objectStore("archives").put(bytes, receipt.sha256);
   });
 }
 export function recentExports(limit = 5) {
@@ -129,9 +138,17 @@ export function recentExports(limit = 5) {
   });
 }
 export async function savedZip(receipt: Receipt) {
-  const blob = await transaction<Blob | undefined>(false, (tx, done) => {
-    const request = tx.objectStore("archives").get(receipt.sha256);
-    request.onsuccess = () => done(request.result);
-  });
+  const stored = await transaction<ArrayBuffer | Blob | undefined>(
+    false,
+    (tx, done) => {
+      const request = tx.objectStore("archives").get(receipt.sha256);
+      request.onsuccess = () => done(request.result);
+    },
+  );
+  // Receipts saved before the marketplace release reference a Blob.
+  const blob =
+    stored instanceof ArrayBuffer
+      ? new Blob([stored], { type: "application/zip" })
+      : stored;
   return verifiedBlob(receipt, blob);
 }

@@ -1,7 +1,7 @@
 import { compose, type Draft } from "./artwork";
 import { geometry } from "./design";
 import { studioFont } from "./render";
-import type { PreparedPreview } from "./preview.worker";
+import type { PreparedPreview, PreviewJob } from "./preview.worker";
 import type { PlateMaps } from "./surface";
 
 export type PreviewFrame = {
@@ -9,8 +9,7 @@ export type PreviewFrame = {
   b: ReturnType<typeof compose>;
   maps?: PlateMaps;
 };
-type Request = {
-  draft: Draft;
+type Request = PreviewJob & {
   ready: (p: PreviewFrame) => void;
   failed: () => void;
   cancelled: boolean;
@@ -75,7 +74,10 @@ export function previewQueue() {
         };
         worker.onmessageerror = fallback;
       }
-      worker.postMessage(request.draft);
+      worker.postMessage({
+        draft: request.draft,
+        mode: request.mode,
+      } satisfies PreviewJob);
     } catch {
       fallback();
     }
@@ -84,13 +86,19 @@ export function previewQueue() {
   return {
     request(
       draft: Draft,
-      interactive: boolean,
+      mode: PreviewJob["mode"] | "poster",
       ready: Request["ready"],
       failed: Request["failed"],
     ) {
-      const request = { draft, ready, failed, cancelled: false };
+      const request: Request = {
+        draft,
+        mode: mode === "poster" ? "files" : mode,
+        ready,
+        failed,
+        cancelled: false,
+      };
       // Posters and the layer-only fallback don't require the 3D texture maps.
-      if (!interactive) void local(request);
+      if (mode === "poster") void local(request);
       else {
         pending = request;
         pump();

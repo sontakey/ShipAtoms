@@ -19,9 +19,10 @@ import { track } from "@/lib/analytics";
 import {
   geometry,
   presets,
+  starterPresets,
   templates,
   samples,
-  slugs,
+  starterPosters,
   type Design,
 } from "@/lib/pcb-art-studio/design";
 import { compose, type Draft } from "@/lib/pcb-art-studio/artwork";
@@ -51,14 +52,20 @@ import {
   ArtPanel,
   StylePanel,
   BoardPanel,
-  FinishPanel,
+  StartPanel,
   type Change,
 } from "./Inspector";
 import Controls, { type Snap } from "./Controls";
 import OrderPanel from "./OrderPanel";
-import { defaultFab, type Fab } from "@/lib/pcb-art-studio/fabricators";
+import { findOriginal } from "@/lib/pcb-art-studio/originals";
+import {
+  defaultFab,
+  type Fab,
+  type Batch,
+} from "@/lib/pcb-art-studio/fabricators";
 
-const posterFrames = presets.map((d) => {
+const posterCodes = starterPresets.map(encodeDesign);
+const posterFrames = starterPresets.map((d) => {
   const { halfWidth, halfHeight } = studioProjection(geometry(d));
   const aspect = halfWidth / halfHeight;
   // Fit the board, allowing transparent margins of the 1.28:1 WebP to crop.
@@ -68,8 +75,16 @@ const posterFrames = presets.map((d) => {
   } as CSSProperties;
 });
 const storageKey = "pcb-studio-v2";
-const steps = ["Art", "Style", "Board", "Finish", "Share & order"];
-const icons: IconName[] = ["art", "style", "board", "finish", "share"];
+const steps = [
+  "Start",
+  "Art",
+  "Style",
+  "Board & finish",
+  "Preview in 3D",
+  "Get it made",
+];
+const shortSteps = ["Start", "Art", "Style", "Board", "Preview", "Order"];
+const icons: IconName[] = ["grid", "art", "finish", "board", "cube", "box"];
 type Preview = ReturnType<typeof compose>;
 
 function Flat({
@@ -240,7 +255,8 @@ export default function Studio({
     [saveStatus, setSaveStatus] = useState<"pending" | "saved" | "failed">(
       "pending",
     ),
-    [fab, setFab] = useState<Fab>(defaultFab);
+    [fab, setFab] = useState<Fab>(defaultFab),
+    [batch, setBatch] = useState<Batch>(5);
   const [active, activate] = useState(!!initialCode),
     [offline, setOffline] = useState(false),
     [reading, setReading] = useState(false);
@@ -259,7 +275,12 @@ export default function Studio({
   );
   const { w, h, thickness } = geometry(d);
   const uploadLink = !!initialCode?.startsWith("u-");
-  const preset = !draft.art && !uploadLink && encodeDesign(d) === "v2" + t;
+  const posterIndex =
+    draft.art || uploadLink ? -1 : posterCodes.indexOf(encodeDesign(d));
+  const preset = posterIndex >= 0;
+  const poster = preset
+    ? "/pcb-art/cards/" + starterPosters[posterIndex]
+    : undefined;
   const title =
     d.title.trim() ||
     (draft.art || (uploadLink && shared) ? "Your artwork" : samples[d.sample]);
@@ -282,7 +303,36 @@ export default function Studio({
           );
           if (!response.ok) throw Error();
           next = readDraft(await response.text());
-        } else if (!initialCode) next = localDraft();
+        } else if (!initialCode) {
+          const url = new URL(location.href);
+          const starter = findOriginal(url.searchParams.get("starter") || "");
+          if (starter) {
+            // Keep the previous draft one Undo away, even on a deep link.
+            try {
+              const previous = localStorage.getItem(storageKey);
+              if (previous)
+                dispatch({
+                  type: "restore",
+                  draft: readDraft(previous),
+                  shared: false,
+                });
+            } catch {
+              // A blocked storage area must not block a marketplace remix.
+            }
+            dispatch({
+              type: "replace",
+              draft: { design: starterPresets[starter.starter] },
+            });
+            url.searchParams.delete("starter");
+            history.replaceState(
+              history.state,
+              "",
+              url.pathname + url.search + url.hash,
+            );
+            stepTo(1);
+            track("studio_template_select", { template: starter.name });
+          } else next = localDraft();
+        }
         if (cancelled) return;
         if (next)
           dispatch({ type: "restore", draft: next, shared: !!initialCode });
@@ -344,8 +394,14 @@ export default function Studio({
       const prepare =
         interactive.current ||
         (autoPreviewDelay(preset, true) !== undefined && !unavailable);
-      cancel = queue.request(draft, prepare, setPreview, () =>
-        say("Could not prepare this preview. Check your connection and retry."),
+      cancel = queue.request(
+        draft,
+        prepare ? "board" : "poster",
+        setPreview,
+        () =>
+          say(
+            "Could not prepare this preview. Check your connection and retry.",
+          ),
       );
     });
     return () => {
@@ -377,7 +433,7 @@ export default function Studio({
   }, [share, loading]);
   useEffect(() => {
     flip(false);
-  }, [t, w, h, d.chamfer, d.bites]);
+  }, [t, w, h, d.chamfer, d.clipCorners, d.bites]);
 
   function replace(next: Draft, group?: string) {
     dispatch({ type: "replace", draft: next, group });
@@ -390,6 +446,11 @@ export default function Studio({
   function go(index: number) {
     options.commit();
     stepTo(index);
+    if (index === 4) {
+      activate(true);
+      setFlat(false);
+      if (snap === "full") setSnap("half");
+    }
     if (snap === "peek") setSnap("half");
     const grid = stage.current?.querySelector(".pcbGrid");
     if (!grid) return;
@@ -402,7 +463,11 @@ export default function Studio({
     setReading(true);
     try {
       const art = await importImage(file);
-      replace({ design: { ...d, fit: "Contain", scale: 100 }, art });
+      replace({
+        design: { ...d, fit: "Contain", scale: 100, cropX: 0, cropY: 0 },
+        art,
+      });
+      go(1);
     } catch (error) {
       say((error as Error).message);
     } finally {
@@ -448,7 +513,7 @@ export default function Studio({
   // Keep playback off the React editing path. Only a change of transport
   // state needs a render. The native range is also a keyboard scrubber.
   function playback(mode: Motion, seconds: number) {
-    if (mode === "intro" || mode === "card") return;
+    if (mode === "card") return;
     if (mode !== latestMotion.current) {
       latestMotion.current = mode;
       setMotion(mode);
@@ -491,6 +556,16 @@ export default function Studio({
     activate(true);
     if (viewer.current) op(viewer.current);
   };
+
+  function playCinema() {
+    setFlat(false);
+    stageTool((v) => {
+      flip(false);
+      v.cinematic(
+        matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : "play",
+      );
+    });
+  }
 
   const status = loading
     ? "Loading..."
@@ -589,7 +664,7 @@ export default function Studio({
           <div className="pcbViewport">
             <div
               className="pcbLive"
-              style={posterFrames[t]}
+              style={posterFrames[posterIndex]}
               data-hide={flat}
               aria-hidden={flat}
               inert={flat}
@@ -604,12 +679,10 @@ export default function Studio({
                 onReady={ready3D}
                 onFailure={setUnavailable}
                 onMotion={playback}
-                posterSrc={
-                  preset ? "/pcb-art/cards/" + slugs[t] + ".webp" : undefined
-                }
+                posterSrc={poster && poster + ".webp"}
                 posterSrcSet={
-                  preset
-                    ? `/pcb-art/cards/${slugs[t]}-small.webp 384w, /pcb-art/cards/${slugs[t]}-medium.webp 640w, /pcb-art/cards/${slugs[t]}.webp 1344w`
+                  poster
+                    ? `${poster}-small.webp 384w, ${poster}-medium.webp 640w, ${poster}.webp 1344w`
                     : undefined
                 }
                 posterAlt={
@@ -738,16 +811,7 @@ export default function Studio({
                   title="Preview the board in four shots over 12 seconds"
                   aria-label="Cinematic preview"
                   disabled={stale}
-                  onClick={() =>
-                    stageTool((v) => {
-                      flip(false);
-                      v.cinematic(
-                        matchMedia("(prefers-reduced-motion: reduce)").matches
-                          ? 0
-                          : "play",
-                      );
-                    })
-                  }
+                  onClick={playCinema}
                 >
                   <Icon name="tilt" size={16} />
                   Cinematic
@@ -814,65 +878,131 @@ export default function Studio({
               <button
                 type="button"
                 key={name}
-                aria-label={name}
+                title={name}
                 aria-current={step === i ? "step" : undefined}
                 onClick={() => go(i)}
               >
+                <span
+                  className="pcbStepNumber"
+                  aria-hidden="true"
+                  data-number={"0" + (i + 1)}
+                />
                 <Icon name={icons[i]} />
-                <span>
-                  {i === 4 ? (
-                    <>
-                      Share<span className="pcbOrderLabel"> &amp; order</span>
-                    </>
-                  ) : (
-                    name
-                  )}
-                </span>
+                <span className="pcbStepLong">{name}</span>
+                <span className="pcbStepShort">{shortSteps[i]}</span>
               </button>
             ))}
           </div>
-          <Controls snap={snap} setSnap={setSnap} title={title} status={status}>
+          <Controls
+            snap={snap}
+            setSnap={setSnap}
+            title={snap === "peek" ? title : steps[step]}
+            status={status}
+          >
             <fieldset disabled={loading || reading} className="pcbPanel">
               {step === 0 && (
-                <ArtPanel
+                <StartPanel
                   draft={draft}
                   replace={replace}
                   upload={upload}
                   loading={reading}
                 />
               )}
-              {step === 1 && <StylePanel {...options} b={b} />}
-              {step === 2 && <BoardPanel {...options} />}
-              {step === 3 && <FinishPanel {...options} />}
+              {step === 1 && (
+                <ArtPanel
+                  {...options}
+                  draft={draft}
+                  upload={upload}
+                  loading={reading}
+                />
+              )}
+              {step === 2 && <StylePanel {...options} b={b} />}
+              {step === 3 && (
+                <BoardPanel {...options} fab={fab} select={setFab} />
+              )}
               {step === 4 && (
+                <>
+                  <h2>Preview in 3D</h2>
+                  <p className="pcbNote">
+                    Drag to turn the board. Pinch or scroll to zoom.
+                  </p>
+                  <div className="pcbPreviewActions">
+                    <ActionButton
+                      disabled={stale || unavailable}
+                      onClick={cinema ? exitCinema : playCinema}
+                    >
+                      <Icon name={cinema ? "close" : "tilt"} />{" "}
+                      {cinema ? "Exit film" : "Play film"}
+                    </ActionButton>
+                    <ActionButton
+                      disabled={stale || unavailable}
+                      onClick={() => {
+                        setFlat(false);
+                        flip(false);
+                        stageTool((v) => v.cinematic("intro"));
+                      }}
+                    >
+                      <Icon name="reset" /> Light sweep
+                    </ActionButton>
+                  </div>
+                  <h3>{title}</h3>
+                  <p className="pcbNote">
+                    {templates[t]} · {w} × {h} × {thickness} mm
+                  </p>
+                  <p className="pcbNote">
+                    {d.mask} · {d.finish} ·{" "}
+                    {d.mask === "White" ? "Black" : "White"} silk
+                  </p>
+                  {b && <LayerBalance b={b} />}
+                  <ActionButton
+                    className="pcbWide"
+                    onClick={() => {
+                      setFlat(!flat);
+                      viewer.current?.interrupt();
+                    }}
+                  >
+                    <Icon name={flat ? "cube" : "layers"} />{" "}
+                    {flat ? "Return to 3D" : "Inspect layers"}
+                  </ActionButton>
+                  <ActionButton
+                    className="pcbWide pcbShareMobile"
+                    onClick={showShare}
+                    disabled={stale}
+                  >
+                    <Icon name="share" /> Share a remix link or PNG
+                  </ActionButton>
+                </>
+              )}
+              {step === 5 && (
                 <OrderPanel
                   b={b}
                   fab={fab}
                   select={setFab}
+                  batch={batch}
+                  setBatch={setBatch}
                   change={change}
                   notify={say}
-                  share={showShare}
                   stale={stale}
                 />
               )}
-              {b && b.errors.length > 0 && step !== 4 && (
+              {b && b.errors.length > 0 && step !== 5 && (
                 <button
                   type="button"
-                  onClick={() => go(4)}
+                  onClick={() => go(5)}
                   className="pcbProblem"
                 >
                   {b.errors[0]} Review checks
                 </button>
               )}
-              <div className="pcbRow pcbNext">
-                <span>{status}</span>
-                {step < 4 && (
-                  <ActionButton primary onClick={() => go(step + 1)}>
-                    {steps[step + 1]}
-                    <Icon name="arrow" size={18} />
-                  </ActionButton>
-                )}
-              </div>
+              {step < 5 && (
+                <ActionButton
+                  className="pcbWide pcbForward"
+                  primary
+                  onClick={() => go(step + 1)}
+                >
+                  {steps[step + 1]} <Icon name="arrow" size={18} />
+                </ActionButton>
+              )}
               {!initialCode && (
                 <a className="pcbGuideJump" href="#layers">
                   How PCB art works <Icon name="down" size={16} />
@@ -880,6 +1010,21 @@ export default function Studio({
               )}
             </fieldset>
           </Controls>
+          <div className="pcbRow pcbNext">
+            <span>{status}</span>
+            {step < 5 ? (
+              <ActionButton
+                primary
+                disabled={loading || reading}
+                onClick={() => go(step + 1)}
+              >
+                {steps[step + 1]}
+                <Icon name="arrow" size={18} />
+              </ActionButton>
+            ) : (
+              <ActionButton onClick={() => go(4)}>Back to preview</ActionButton>
+            )}
+          </div>
         </aside>
       </div>
       {share && (

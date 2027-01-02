@@ -107,6 +107,7 @@ const nav: Record<string, Menu> = {
     groups: {
       Fabrication: [
         pcb,
+        ["PCB Art Marketplace", "Remix original boards in 3D", "pcb-art/marketplace", "model"],
         ["Fab directory", "Factory APIs and assembly", "directory/fab", "fab"],
         ["Fab MCPs", "Connect parts catalogs", "fab-mcps", "map"],
       ],

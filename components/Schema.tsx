@@ -43,7 +43,7 @@ export function Schema({
     "@type": "BreadcrumbList",
     itemListElement: ["", ...parts]
       .map((_, i) => "/" + parts.slice(0, i).join("/"))
-      .filter((href) => href !== "/flash/apps" && href !== "/flash/collections")
+      .filter((href) => href !== "/flash/apps" && href !== "/flash/collections" && href !== "/pcb-art")
       .map((prefix, i) => {
         const href =
           prefix === "/discoveries"

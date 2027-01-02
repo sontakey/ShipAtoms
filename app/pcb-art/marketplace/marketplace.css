@@ -1,0 +1,584 @@
+/* The print is the primary image. Keep color local to the photography mat. */
+main .artMarket .detail-lead {
+  padding-block: clamp(16px, 2vw, 28px) var(--space-6);
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+main .artMarket .trail a {
+  min-width: 44px;
+}
+main .artMarket .detail-lead h1 {
+  max-width: none;
+  font-weight: 550;
+}
+main .artMarket .detail-intro > p {
+  margin-top: 12px;
+}
+.artByline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 12px;
+  color: var(--green);
+}
+.artByline::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0 0;
+  background: var(--green);
+  box-shadow:
+    6px -3px 0 #84bca3,
+    6px 3px 0 #efad82;
+}
+main .artMarket .filter-chips,
+main .artViewer .seg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 24px;
+  padding-block: 12px;
+  border-block: var(--hairline);
+  background: none;
+  border-radius: 0;
+}
+main .artMarket :is(.filter-chips, .artViewer .seg) > button {
+  border-radius: 0;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  font: 500 15px/1.25 var(--sans);
+  padding: 10px 15px 10px 12px;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--dim);
+  box-shadow: none;
+  cursor: pointer;
+}
+main
+  .artMarket
+  :is(.filter-chips, .artViewer .seg)
+  > button[aria-pressed="true"] {
+  color: var(--green);
+  font-weight: 700;
+  background: var(--selected);
+  border-left-color: currentColor;
+}
+main .artMarket .filter-chips > span {
+  color: var(--dim);
+}
+.artGrid {
+  display: grid;
+  gap: clamp(28px, 3.5vw, 52px) var(--gutter);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.artCard {
+  position: relative;
+  min-width: 0;
+}
+main .artCard a {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+}
+main .artCard a:focus-visible,
+.artMarket button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+.artMat {
+  --art-top: #eff8ee;
+  --art-bottom: #cee3d7;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 1.08;
+  background:
+    radial-gradient(ellipse at 90% 5%, #fff6, transparent 65%),
+    linear-gradient(132deg, var(--art-top), var(--art-bottom));
+  box-shadow: inset 0 0 0 1px #18352609;
+  border-radius: var(--radius-card);
+}
+.artMat[data-tone="peach"] {
+  --art-top: #fff1e4;
+  --art-bottom: #ecd4c2;
+}
+.artMat[data-tone="linen"] {
+  --art-top: #fcf8ec;
+  --art-bottom: #e2dfd1;
+}
+.artMat[data-tone="sky"] {
+  --art-top: #ecf5f5;
+  --art-bottom: #c9dce5;
+}
+.artMat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(#20393333 0.65px, transparent 0.95px) 0 0 / 14px
+    14px;
+  mask-image: linear-gradient(
+    135deg,
+    #0005,
+    transparent 40%,
+    transparent 75%,
+    #0003
+  );
+}
+.artMat > *,
+.artLive > * {
+  grid-area: 1/1;
+}
+.artMat .artPrint,
+.artLive .artPrint {
+  position: relative;
+  width: 99%;
+  height: 93%;
+  object-fit: contain;
+}
+.artMat .artPrint[data-landmark="true"] {
+  width: 81%;
+  height: 76%;
+  filter: drop-shadow(0 2px 0 #917957) drop-shadow(1px 4px 2px #101f1a26)
+    drop-shadow(5px 19px 14px #192a2440);
+}
+.artCard .artPrint[data-landmark="true"] {
+  transform: perspective(900px) rotateX(12deg) rotateZ(-7deg);
+}
+.artCard:nth-child(2n) .artPrint[data-landmark="true"] {
+  transform: perspective(900px) rotateX(12deg) rotateZ(6deg);
+}
+.artCard .artMat .artLive,
+.artMat video,
+.artMacro {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  object-fit: contain;
+  background: #151915;
+}
+.artCard video {
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.artCard video[data-playing="true"] {
+  opacity: 1;
+}
+.artCard .artMat .artLive {
+  background: linear-gradient(132deg, var(--art-top), var(--art-bottom));
+  pointer-events: none;
+}
+.artLive {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  position: relative;
+}
+.artLive .pcb3dRoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.artLive .pcbView,
+.artLive .pcbView canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.artCard .pcb3dRoot {
+  display: grid;
+  place-items: center;
+}
+.artPlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #14392d;
+  background: #ffffffd9;
+  border: 1px solid #192a2415;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px #12261f08;
+  cursor: pointer;
+}
+.artCaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+main .artCaption h2,
+main .artCaption h2 span {
+  font: 600 clamp(19px, 1.55vw, 23px)/1.23 var(--sans);
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--text);
+}
+main .artCaption h2 span {
+  font-weight: 450;
+  color: var(--dim);
+}
+.artCaption svg {
+  flex: none;
+  color: var(--green);
+  align-self: center;
+}
+main .artMarket .artSpec,
+main .artMarket .detail-intro > p.artSpec {
+  color: var(--dim);
+  font: 500 clamp(12px, 0.9vw, 13px)/1.6 var(--mono);
+  letter-spacing: -0.025em;
+  margin: 6px 0 0;
+}
+.artCard .artSpec span {
+  white-space: nowrap;
+}
+.artCreators {
+  margin-block: clamp(48px, 7vw, 108px) 36px;
+  padding: clamp(24px, 4vw, 64px);
+  background: linear-gradient(125deg, var(--mist), var(--panel));
+  border: var(--hairline);
+  border-radius: var(--radius-media);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--gutter);
+  align-items: center;
+}
+main :is(.artCreators, .artFacts) h2 {
+  margin: 0;
+  font: 550 var(--type-section)/1.1 var(--sans);
+  letter-spacing: -0.035em;
+}
+main :is(.artCreators, .artFacts) p {
+  font-size: 16px;
+  color: var(--dim);
+  margin: 12px 0 20px;
+}
+.artCreators dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 0;
+}
+.artCreators dt {
+  font-size: 18px;
+  font-weight: 600;
+}
+.artCreators dd {
+  margin: 8px 0 0;
+  color: var(--dim);
+  line-height: 1.55;
+}
+main .artMarket .section-nav {
+  margin-bottom: 48px;
+}
+main .artDetail .detail-lead {
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  padding-top: 18px;
+}
+.artViewer {
+  grid-column: 1;
+  grid-row: 1;
+}
+.artDetail .detail-intro {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  justify-self: stretch;
+}
+.artViewer .artMat {
+  aspect-ratio: 1.15;
+}
+.artViewer .artMat[data-view="Front"] .artPrint {
+  height: 85%;
+  width: 90%;
+}
+.artViewer .artMat[data-view="Angle"] {
+  background: #000;
+}
+.artViewer .artMat .artMacro {
+  object-fit: cover;
+}
+.artViewer .artMat[data-view="3D"] .pcb3dRoot {
+  width: 100%;
+  height: calc(100% - 68px);
+  align-self: start;
+}
+.artLive > span,
+.artStarting {
+  font-size: 14px;
+  color: #113b30;
+  align-self: end;
+  margin-bottom: 12px;
+}
+.artViewTools {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  position: absolute;
+  inset: auto 10px 14px;
+}
+main .artViewTools .btn {
+  font: 550 14px/1 var(--sans);
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 12px;
+  cursor: pointer;
+}
+main .artViewer .seg {
+  justify-content: center;
+  flex-wrap: wrap;
+  border: 0;
+  margin: 12px 0 0;
+  padding: 0;
+}
+main .artDetail .detail-title h1 span {
+  display: block;
+  font: 450 0.7em/1.14 var(--sans);
+  letter-spacing: -0.04em;
+  margin-top: 0.12em;
+  color: var(--dim);
+}
+main .artDetail .detail-intro > p.artSpec {
+  border-top: var(--hairline);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  font-size: 14px;
+}
+main .artDetail .detail-intro > p.artColor {
+  font-size: 14px;
+}
+.artDetail .artBuild {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(32px, 7vw, 100px);
+  margin-block: 36px 56px;
+  padding-top: 40px;
+  border-top: var(--hairline);
+  align-items: start;
+}
+.artFacts {
+  position: sticky;
+  top: 96px;
+}
+main .artFacts > a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+main .artFacts .spec-list {
+  margin-top: 20px;
+}
+.artDetail .pcbOrder {
+  background: var(--panel);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+  padding: clamp(18px, 2.5vw, 32px);
+  min-width: 0;
+  min-height: 420px;
+  scroll-margin-top: calc(22px + var(--mobile-header-height, 0px));
+}
+.artDetail .pcbOrder .pcbPanel {
+  padding: 0;
+}
+.artDetail .pcbPanel > h2 {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  margin: 0 0 20px;
+}
+.artDetail .pcbOrder .pcbRates button {
+  min-height: 80px;
+}
+@media (hover: hover) {
+  .artMarket .filter-chips button:hover,
+  .artViewer .seg button:hover {
+    color: var(--green);
+  }
+  main .artCard a:hover h2 {
+    color: var(--green);
+  }
+  .artPlay:hover {
+    background: white;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .artCard video {
+    transition: opacity 0.24s ease-out;
+  }
+  .artCaption svg {
+    transition: transform 0.22s;
+  }
+  .artCard:hover .artCaption svg {
+    transform: translate(2px, -2px);
+  }
+}
+@media (max-width: 1023px) {
+  .artGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .artCreators {
+    grid-template-columns: 1fr;
+  }
+  main .artMarket :is(.filter-chips, .artViewer .seg) > button {
+    padding-inline: 9px 12px;
+  }
+}
+@media (max-width: 800px) {
+  main .artMarket .detail-lead,
+  .artDetail .artBuild {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .artMarket .detail-lead {
+    justify-items: start;
+    padding-block: 12px 20px;
+    gap: 16px;
+  }
+  .artViewer {
+    width: 100%;
+  }
+  .artDetail .detail-intro {
+    grid-area: 2 / 1;
+  }
+  .artDetail .artBuild {
+    margin-block: 14px 32px;
+    padding-top: 28px;
+  }
+  .artFacts {
+    position: static;
+  }
+  .artViewer .artMat {
+    aspect-ratio: 1.07;
+    max-height: 61svh;
+    width: 100%;
+  }
+  .artDetail .artViewer .seg {
+    margin-top: 6px;
+  }
+  main .artMarket .filter-chips {
+    gap: 3px;
+  }
+  main .artMarket .filter-chips > span {
+    display: none;
+  }
+  main .artMarket .detail-lead h1 {
+    font-size: clamp(34px, 7vw, 50px);
+  }
+}
+@media (max-width: 600px) {
+  .artGrid,
+  .artCreators dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .artMarket :is(.filter-chips, .artViewer .seg) > button {
+    font-size: 14px;
+    padding-inline: 8px 11px;
+  }
+  main .artMarket .filter-chips {
+    margin-bottom: 16px;
+  }
+  .artMat {
+    aspect-ratio: 1.18;
+  }
+  .artCreators dl {
+    gap: 20px;
+  }
+  .artCaption {
+    margin-top: 12px;
+  }
+  .artDetail .lead-actions:has(> .btn:nth-child(2)) {
+    width: 100%;
+    grid-template-columns: 2fr 3fr;
+  }
+  main .artDetail .lead-actions > .btn:any-link {
+    padding-inline: 6px;
+    gap: 5px;
+  }
+  main .artMarket:not(.artDetail) .detail-lead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 4px 18px;
+    gap: 10px 4px;
+  }
+  .artMarket:not(.artDetail) .detail-intro {
+    display: contents;
+  }
+  .artMarket:not(.artDetail) .detail-intro > p {
+    display: none;
+  }
+  .artMarket:not(.artDetail) .detail-title {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .artMarket:not(.artDetail) .artByline {
+    margin: 0;
+    letter-spacing: 0;
+  }
+  main .artMarket:not(.artDetail) .detail-lead > .btn:any-link {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  main .artMarket .filter-chips {
+    padding-block: 6px;
+  }
+  main .artDetail .lead-actions .btn {
+    justify-content: center;
+  }
+  main .artDetail .detail-intro > p.artSpec {
+    font-size: 13px;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .artDetail .lead-actions {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 389px) {
+  main .artMarket .artGallery .filter-chips > button {
+    padding-inline: 5px 8px;
+  }
+  main .artMarket .artCard .artSpec {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 359px) {
+  main .artMarket .filter-chips {
+    gap: 2px;
+  }
+  main .artMarket .artGallery .filter-chips > button {
+    font-size: 13px;
+    letter-spacing: -0.015em;
+    padding-inline: 2px 5px;
+  }
+  .artDetail .lead-actions:has(> .btn:nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .artMarket .artViewer .seg > button {
+    font-size: 13px;
+    padding-inline: 4px 7px;
+  }
+  main .artMarket:not(.artDetail) .detail-lead h1 {
+    font-size: 30px;
+  }
+  main .artMarket:not(.artDetail) .detail-lead > .btn svg {
+    display: none;
+  }
+}

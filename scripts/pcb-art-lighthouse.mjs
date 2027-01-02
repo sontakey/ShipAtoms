@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 
-const dir = "verification/pcb-art-v2";
+const dir = process.env.PCB_EVIDENCE || "verification/pcb-art-v2";
 const url =
   (process.env.BASE || "http://127.0.0.1:3598") + "/tools/pcb-art-studio";
 mkdirSync(dir, { recursive: true });

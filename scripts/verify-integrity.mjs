@@ -162,8 +162,13 @@ export function pcbArtErrors(registry) {
       !valid(entry.description) || !Number.isFinite(Date.parse(entry.reviewedAt)))
     errors.push("pcb-art-studio: missing registered original artwork");
   const plates = ["business-card", "conference-badge", "coaster", "wall-art", "backlit-lamp"];
+  const landmarkPlates = ["texas-capitol", "mount-fuji", "lake-travis"];
   const expected = [
-    ...plates.flatMap(slug => ["", "-medium", "-small"].map(s => "cards/" + slug + s + ".webp")),
+    ...["texas-capitol-first-frost", "mount-fuji-torii-reflection", "lake-travis-night-skyline"].flatMap(slug => [
+      ...["front.webp", "angled.webp", "card.webp", "light-sweep.mp4", "og.jpg"].map(s => "marketplace/" + slug + "-" + s),
+      "marketplace/gerbers/" + slug + "-gerbers.zip",
+    ]),
+    ...[...plates, ...landmarkPlates].flatMap(slug => ["", "-medium", "-small"].map(s => "cards/" + slug + s + ".webp")),
     ...[...plates, "studio", "converter", "guide-pillar"].map(slug => "og/" + slug + ".png"),
   ];
   for (const name of expected) {

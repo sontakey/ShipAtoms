@@ -174,7 +174,6 @@ const PcbBoard3D = forwardRef<PcbBoard3DHandle, Props>(function PcbBoard3D(
           spec: current.current.spec,
           card,
           intro:
-            !card &&
             current.current.intro &&
             !touched.current &&
             !pending.current,

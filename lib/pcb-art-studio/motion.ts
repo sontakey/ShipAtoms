@@ -12,7 +12,7 @@ export const cuts = [0, 3, 5.75, 8.5, filmSeconds] as const;
 export const isDetail = (seconds: number) =>
   seconds >= cuts[1] && seconds < cuts[3];
 export type Motion = "still" | "intro" | "card" | "playing" | "paused";
-export type FilmCommand = "play" | "pause" | "exit" | number;
+export type FilmCommand = "intro" | "play" | "pause" | "exit" | number;
 
 // The camera runs on visible time. Abandon the previous timestamp when the
 // viewport, tab or player is suspended so resuming never skips a shot.
@@ -40,6 +40,9 @@ export class MotionClock {
       if (!Number.isFinite(command)) return;
       this.seconds = clamp(command, 0, filmSeconds);
       this.mode = "paused";
+    } else if (command === "intro") {
+      this.mode = "intro";
+      this.seconds = 0;
     } else if (command === "play") {
       if (!this.cinematic || this.seconds === filmSeconds) this.seconds = 0;
       this.mode = "playing";

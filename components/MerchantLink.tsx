@@ -1,5 +1,5 @@
 import { merchant } from "@/lib/merchant";
-import type { ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 
 export function MerchantLink({
   href,
@@ -7,6 +7,8 @@ export function MerchantLink({
   children,
   price,
   button,
+  newTab,
+  onClick,
   placement: _placement = "inline",
 }: {
   href?: string;
@@ -14,13 +16,22 @@ export function MerchantLink({
   children: ReactNode;
   price?: number;
   button?: boolean;
+  newTab?: boolean;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
   placement?: "inline" | "card" | "comparison_table";
 }) {
   const link = href && merchant(href);
   const className = button ? "btn" : undefined;
+  const target = newTab ? "_blank" : undefined;
   if (!link)
     return (
-      <a className={className} href={href}>
+      <a
+        className={className}
+        href={href}
+        onClick={onClick}
+        target={target}
+        rel={newTab ? "noopener noreferrer" : undefined}
+      >
         {children}
       </a>
     );
@@ -30,6 +41,8 @@ export function MerchantLink({
         className={className}
         data-price={price}
         href={link.href}
+        target={target}
+        onClick={onClick}
         rel={link.rel}
         data-purchase="manufacturer"
         data-merchant={new URL(href).hostname}

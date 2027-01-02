@@ -65,6 +65,7 @@ function afterNote(heading: string) {
     return (
       <section aria-labelledby="cluster-guides">
         <h3 id="cluster-guides">Explore PCB art by format</h3>
+        <p>Remix a ShipAtoms original in the <a href="/pcb-art/marketplace">PCB Art Marketplace</a>.</p>
         <div className={styles.subpageGrid}>
           {PCB_ART_SUBPAGES.map((sp) => (
             <a key={sp.slug} href={sp.href} className={styles.subpageCard}>

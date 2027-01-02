@@ -11,6 +11,8 @@ import {
   geometry,
   templates,
   presets,
+  starterPresets,
+  starterPosters,
   slugs,
   GLASS,
   METAL,
@@ -26,7 +28,21 @@ import {
   introSeconds,
 } from "../lib/pcb-art-studio/motion";
 import { filmCell } from "../lib/pcb-art-studio/render";
-import { archive } from "../lib/pcb-art-studio/gerber";
+import { archive, settings } from "../lib/pcb-art-studio/gerber";
+import {
+  categories,
+  findOriginal,
+  marketPath,
+  originals,
+  originalImage,
+  originalMovie,
+  originalPath,
+  originalTitle,
+  originalZip,
+  remixPath,
+} from "../lib/pcb-art-studio/originals";
+import { reviewOriginal } from "../lib/pcb-art-studio/originalReview";
+import { printFor, printSchema } from "../lib/pcb-art-studio/prints";
 import { createHash } from "node:crypto";
 import { brokenBoards } from "./fixtures/pcb-art";
 import { merchant, sponsoredRel } from "../lib/merchant";
@@ -37,6 +53,7 @@ import {
   priceGuide,
   processFor,
   orderDestination,
+  stripeCheckoutEnabled,
   type Fab,
 } from "../lib/pcb-art-studio/fabricators";
 import { verifyExport } from "../lib/pcb-art-studio/verifyExport";
@@ -320,6 +337,10 @@ test("versioned share links preserve every setting and open legacy designs", () 
       bands: 3,
       invert: true,
       scale: 86,
+      contrast: 155,
+      cropX: -12,
+      cropY: 32,
+      engraving: "Crosshatch",
       fit: "Cover",
       title: "Art #7 & <light>",
       subtitle: "Café",
@@ -385,6 +406,10 @@ test("malformed and out-of-range inputs fail before geometry or memory allocatio
     { title: 5 },
     { bands: 5 },
     { fit: "Stretch" },
+    { contrast: 181 },
+    { cropX: -51 },
+    { cropY: 51 },
+    { engraving: "Laser" },
     { size: NaN },
   ]) {
     if (
@@ -880,7 +905,7 @@ test("registered originals include all WebGL posters, variants and social images
   assert.deepEqual(pcbArtErrors(registry), []);
   const removed = registry.filter((m) => m.slug !== "pcb-art-studio");
   assert.match(pcbArtErrors(removed).join(" "), /missing registered original/);
-  for (const name of slugs) {
+  for (const name of starterPosters) {
     for (const [suffix, w] of [
       ["", 1344],
       ["-medium", 640],
@@ -1116,18 +1141,26 @@ test("a receipt verifies the downloaded ZIP, detects substitutions and remains l
   await assert.rejects(recentExports(), /indexedDB/);
 });
 
-test("quotes disclose batch sizes and handoffs only use registered referrals", () => {
-  const sized = priceGuide(board(presets[0]), "PCBWay");
-  assert.match(sized.guidance, /\$2 to \$5/);
-  assert.match(sized.reference, /\$36\.23 to \$72\.46/);
-  assert.match(
-    priceGuide(board(presets[3]), "Elecrow").guidance,
-    /larger than 100/,
+test("estimates use published batches, rounding OSH Park up to multiples of three", () => {
+  const b = board(presets[0]);
+  assert.deepEqual(
+    fabs.map((fab) => priceGuide(b, fab, 5).amount),
+    [5, 1, 2, 72.46],
   );
-  assert.match(
-    priceGuide(board(presets[1]), "OSH Park").lead,
-    /9 to 12 calendar/,
+  assert.deepEqual(
+    fabs.map((fab) => priceGuide(b, fab, 10).amount),
+    [5, 2, 4, 144.93],
   );
+  assert.deepEqual(
+    fabs.map((fab) => priceGuide(b, fab, 10).copies),
+    [10, 10, 10, 12],
+  );
+  assert.equal(priceGuide(board(presets[3]), "Elecrow").oversized, true);
+  assert.equal(priceGuide(board(presets[3]), "Elecrow").amount, 2.25);
+  assert.match(priceGuide(b, "OSH Park").lead, /9 to 12 calendar/);
+});
+
+test("fabricator handoffs retain two referrals and a clean JLCPCB quote link", () => {
   const way = merchant(orderDestination("PCBWay")!);
   assert.equal(way?.href, "https://pcbway.com/g/UEB5kp");
   assert.equal(way?.rel, sponsoredRel);
@@ -1142,8 +1175,9 @@ test("quotes disclose batch sizes and handoffs only use registered referrals", (
     url.searchParams.get("ued"),
     "https://www.elecrow.com/pcb-manufacturing.html",
   );
-  for (const fab of ["JLCPCB", "OSH Park"] as const)
-    assert.equal(orderDestination(fab), undefined);
+  assert.equal(orderDestination("JLCPCB"), "https://cart.jlcpcb.com/quote");
+  assert.equal(merchant(orderDestination("JLCPCB")!), null);
+  assert.equal(orderDestination("OSH Park"), undefined);
 });
 
 test("a dense layer is checked through the last flash and never overflows the parser stack", () => {
@@ -1288,4 +1322,295 @@ test("Intro returns once to the poster, and interruption never restarts it", () 
     assert.equal(interrupted.mode, "still");
     assert.equal(interrupted.seconds, 0);
   }
+});
+
+test("the marketplace contains exactly eight first-party designs, all remixable", async () => {
+  assert.equal(stripeCheckoutEnabled, false);
+  assert.deepEqual(
+    originals.map((item) => item.slug),
+    [
+      "texas-capitol-first-frost",
+      "mount-fuji-torii-reflection",
+      "lake-travis-night-skyline",
+      "afterglow",
+      "luna",
+      "helios",
+      "undercurrent",
+      "nocturne",
+    ],
+  );
+  assert.equal(
+    new Set(originals.map((item) => item.starter)).size,
+    starterPresets.length,
+  );
+  assert.equal(findOriginal("missing-design"), undefined);
+  assert.deepEqual(
+    categories.map(
+      (c) =>
+        originals.filter((item) => c === "All" || item.categories.includes(c))
+          .length,
+    ),
+    [8, 3, 4, 1, 1, 3, 1],
+  );
+  const artwork: Record<string, string> = shareImages;
+  const base = "https://shipatoms.com";
+  assert.ok(artwork[marketPath]);
+  for (const item of originals) {
+    const d = starterPresets[item.starter];
+    const work = printFor(item);
+    const spec = geometry(d);
+    assert.deepEqual(
+      [work.w, work.h, work.thickness, work.mask, work.finish],
+      [spec.w, spec.h, spec.thickness, d.mask, d.finish],
+    );
+    const url = new URL(remixPath(item), base);
+    assert.equal(url.pathname, "/tools/pcb-art-studio");
+    assert.equal(findOriginal(url.searchParams.get("starter")!), item);
+    assert.deepEqual(parseDesign(encodeDesign(d)), d);
+    const schema = printSchema(item, base);
+    assert.equal(schema["@type"], "CreativeWork");
+    assert.equal(schema.name, originalTitle(item));
+    assert.equal(schema.image["@type"], "ImageObject");
+    assert.equal(schema.image.contentUrl, base + work.front);
+    assert.equal(schema.creator.name, "ShipAtoms Originals");
+    assert.doesNotMatch(
+      JSON.stringify(schema),
+      /"(?:price|offers|Product|Offer)"/,
+    );
+    const og = await sharp("public" + artwork[originalPath(item)]).metadata();
+    assert.deepEqual([og.width, og.height], [1200, 630]);
+    for (const path of [
+      work.small,
+      work.front,
+      ...(item.archive ? [originalImage(item, "angled")] : []),
+    ]) {
+      const media = await sharp("public" + path).metadata();
+      assert.equal(media.format, "webp");
+      assert.ok(media.width >= 640);
+    }
+    if (item.archive) {
+      const movie = readFileSync("public" + originalMovie(item));
+      assert.equal(movie.toString("ascii", 4, 8), "ftyp");
+      assert.ok(
+        movie.indexOf("moov") > 0 &&
+          movie.indexOf("moov") < movie.indexOf("mdat"),
+      );
+    }
+  }
+});
+
+test("each original KiCad archive fits its physical landmark and its unmodified studio outline", async () => {
+  for (const item of originals) {
+    if (!item.archive) continue;
+    const d = starterPresets[item.starter];
+    const b = board(d);
+    const bytes = new Uint8Array(readFileSync("public" + originalZip(item)));
+    assert.equal(
+      createHash("sha256").update(bytes).digest("hex"),
+      item.archive.sha256,
+    );
+    const files = unzipSync(bytes);
+    assert.equal(Object.keys(files).length, 10);
+    const read = (suffix: string) => strFromU8(files[item.slug + suffix]);
+    const job = JSON.parse(read("-job.gbrjob"));
+    const spec = job.GeneralSpecs;
+    assert.deepEqual(
+      [spec.ProjectId.Name, spec.LayerNumber, spec.BoardThickness, spec.Finish],
+      [item.slug, 2, 1.6, "ENIG"],
+    );
+    assert.deepEqual(
+      [d.mask, d.finish, b.thickness],
+      ["Matte Black", "ENIG Gold", 1.6],
+    );
+    assert.deepEqual([spec.Size.X, spec.Size.Y], [b.w + 0.05, b.h + 0.05]);
+    assert.deepEqual(
+      job.MaterialStackup.filter(
+        (x: { Type: string }) => x.Type === "SolderMask",
+      ).map((x: { Color: string }) => x.Color),
+      [item.archive.mask, item.archive.mask],
+    );
+    assert.equal(job.FilesAttributes.length, 7);
+    for (const { Path } of job.FilesAttributes) assert.ok(files[Path], Path);
+    const plotted = (suffix: string) => {
+      const p = createParser();
+      p.feed(read(suffix));
+      const image = plot(p.result());
+      assert.equal(image.units, "mm");
+      return image.children;
+    };
+    assert.equal(plotted(".drl").length, 0);
+    assert.deepEqual(b.holes, []);
+    const paths = plotted("-Edge_Cuts.gm1");
+    assert.equal(paths.length, 1);
+    const path = paths[0];
+    assert.ok(path.type === "imagePath");
+    assert.equal(path.segments.length, 8);
+    const originX = Math.min(...path.segments.map((v) => v.start[0]));
+    const originY = Math.max(...path.segments.map((v) => v.start[1]));
+    for (const [i, v] of path.segments.entries()) {
+      assert.deepEqual(
+        [v.start[0] - originX, originY - v.start[1]],
+        b.outline[i],
+      );
+      assert.deepEqual(
+        [v.end[0] - originX, originY - v.end[1]],
+        b.outline[i + 1],
+      );
+    }
+    for (const fab of fabs) {
+      const review = await reviewOriginal(item, b, fab, bytes);
+      const status = (id: string) =>
+        review.checks.find((c) => c.id === id)?.status;
+      assert.equal(status("hash"), "passed");
+      assert.equal(status("F_Cu.gtl"), "skipped");
+      assert.equal(
+        status("package"),
+        item.archive.mask === "Blue" ? "warning" : "passed",
+      );
+      if (fab === "OSH Park") {
+        assert.equal(status("finish"), "failed");
+        assert.equal(review.zip, undefined);
+      } else {
+        assert.ok(review.zip);
+        assert.equal(review.zip.bytes, bytes);
+        const receipt = receiptFor(
+          b,
+          fab,
+          review.zip,
+          review.checks,
+          10,
+          item.slug,
+        );
+        assert.equal(receipt.filename, item.slug + "-gerbers.zip");
+        assert.equal(receipt.source, "KiCad original");
+        assert.equal(receipt.order, settings(b, fab, 10));
+      }
+    }
+    const modified = bytes.slice();
+    modified[modified.length - 1] ^= 1;
+    const failed = await reviewOriginal(item, b, "PCBWay", modified);
+    assert.equal(failed.zip, undefined);
+    assert.equal(failed.checks.find((c) => c.id === "hash")?.status, "failed");
+    assert.equal(
+      (await reviewOriginal(item, board({ ...d, mark: true }), "PCBWay", bytes))
+        .zip,
+      undefined,
+    );
+  }
+});
+
+test("a generated order binds the quantity to readback, receipt and file hash", async () => {
+  const b = board(presets[0]);
+  const five = await verifyExport(b, "JLCPCB", 5);
+  const ten = await verifyExport(b, "JLCPCB", 10);
+  assert.ok(five.zip && ten.zip);
+  assert.notEqual(five.zip.sha256, ten.zip.sha256);
+  const wrong = inspectArchive(ten.zip.bytes, b, "JLCPCB", 5);
+  assert.equal(wrong.readyToHash, false);
+  assert.equal(wrong.list().find((c) => c.id === "package")?.status, "failed");
+  const receipt = receiptFor(b, "JLCPCB", ten.zip, ten.checks, 10);
+  assert.ok(
+    strFromU8(unzipSync(ten.zip.bytes)["README.txt"]).startsWith(
+      receipt.order + "\n",
+    ),
+  );
+  assert.match(receipt.order, /10 copies \/ JLCPCB/);
+  assert.match(settings(b, "OSH Park", 10), /12 copies/);
+});
+
+test("a studio remix of each landmark has a checked, editable CAM export", async () => {
+  for (const item of originals) {
+    if (!item.archive) continue;
+    const b = board(starterPresets[item.starter]);
+    for (const fab of ["PCBWay", "Elecrow", "JLCPCB"] as const) {
+      const review = await verifyExport(b, fab, 5);
+      assert.ok(review.zip, item.slug + " / " + fab);
+      assert.notEqual(review.zip.sha256, item.archive.sha256);
+      assert.equal(
+        review.checks.find((c) => c.id === "outline")?.status,
+        "passed",
+      );
+    }
+  }
+});
+
+test("old landmark links keep their square outline when new originals clip corners", () => {
+  // The original Texas starter had a blue mask and no wall mounting holes.
+  const code =
+    "v23_" +
+    Buffer.from(JSON.stringify([0, 9, 2, "ENIG Gold", 5, 99, 6, 140])).toString(
+      "base64url",
+    );
+  const previous = parseDesign(code);
+  assert.equal(encodeDesign(previous), code);
+  assert.equal(previous.mask, "Blue");
+  assert.equal(previous.chamfer, true);
+  assert.equal(previous.clipCorners, false);
+  const { outline, holes } = geometry(previous);
+  assert.deepEqual(holes, []);
+  assert.deepEqual(outline, [
+    [0, 0],
+    [99, 0],
+    [99, 140],
+    [0, 140],
+    [0, 0],
+  ]);
+  const next = { ...previous, clipCorners: true };
+  const edited = parseDesign(encodeDesign(next));
+  assert.deepEqual(edited, next);
+  assert.deepEqual(geometry(edited).outline, geometry(starterPresets[5]).outline);
+  assert.equal(geometry(edited).outline.length, 9);
+});
+
+test("crop, contrast and hatch change the actual layer data without changing legacy links", () => {
+  const v2 =
+    "v20_" +
+    Buffer.from(JSON.stringify([1, "Red", 19, "Ink", 33, true])).toString(
+      "base64url",
+    );
+  assert.deepEqual(parseDesign(v2), {
+    ...presets[0],
+    mask: "Red",
+    title: "Ink",
+    wideMargin: true,
+  });
+  const art = { width: 2, height: 2, pixels: Uint8Array.of(0, 100, 155, 255) };
+  assert.deepEqual(
+    [...fitImage({ ...initial, cropX: 50 }, art, 2, 2)],
+    [0, 0, 0, 155],
+  );
+  assert.deepEqual(
+    [...fitImage({ ...initial, cropY: -50 }, art, 2, 2)],
+    [155, 255, 0, 0],
+  );
+  const source = compose({ design: presets[0], art });
+  const shifted = compose({
+    design: { ...presets[0], cropX: -20, cropY: 11, contrast: 180 },
+    art,
+  });
+  assert.notDeepEqual(source.counts, shifted.counts);
+  const hashes = ["Solid", "Hatch", "Crosshatch"].map((engraving) =>
+    createHash("sha256")
+      .update(board({ ...presets[0], engraving }).cells)
+      .digest("hex"),
+  );
+  assert.equal(new Set(hashes).size, 3);
+  assert.notDeepEqual(
+    board({ ...presets[0], contrast: 40 }).counts,
+    board(presets[0]).counts,
+  );
+});
+
+test("replaying the light sweep resets a paused film and can be interrupted", () => {
+  const clock = new MotionClock();
+  clock.command(6.5);
+  clock.command("intro");
+  assert.equal(clock.mode, "intro");
+  assert.equal(clock.seconds, 0);
+  clock.advance(1000);
+  clock.advance(1750);
+  assert.equal(clock.seconds, 0.75);
+  clock.command("exit");
+  clock.advance(8500);
+  assert.equal(clock.mode, "still");
 });

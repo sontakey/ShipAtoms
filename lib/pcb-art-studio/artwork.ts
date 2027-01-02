@@ -10,10 +10,10 @@ export function fitImage(d: Design, source: Artwork, W: number, H: number) {
   const out = new Uint8Array(W * H);
   // Fixed pixel centres keep the luma map identical in the browser and OG.
   for (let j = 0; j < H; j++) {
-    const y = (j + 0.5 - H / 2) / scale + h / 2;
+    const y = (j + 0.5 - H / 2 - (H * d.cropY) / 100) / scale + h / 2;
     if (y < 0 || y >= h) continue;
     for (let i = 0; i < W; i++) {
-      const x = (i + 0.5 - W / 2) / scale + w / 2;
+      const x = (i + 0.5 - W / 2 - (W * d.cropX) / 100) / scale + w / 2;
       if (x >= 0 && x < w)
         out[j * W + i] = pixels[Math.floor(y) * w + Math.floor(x)];
     }

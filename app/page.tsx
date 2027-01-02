@@ -1,3 +1,4 @@
+import { PcbArtShowcase } from "@/components/PcbArtShowcase";
 import { Workbench } from "@/components/Workbench";
 import { DemoStrip } from "@/components/DemoStrip";
 import { FeaturedBuild } from "@/components/FeaturedBuild";
@@ -40,6 +41,7 @@ export default function Home() {
         </SectionNav>
         <Workbench />
         <FeaturedBuild />
+        <PcbArtShowcase />
         <DemoStrip home />
         <LearningCTA href="/physical-ai" title="Build your first physical AI device" art="featured-robots">
           Describe a robot in chat, design its circuit board and printed body, then teach it to move.

@@ -20,6 +20,7 @@ export default function Page() {
       </PageHero>
       <SectionNav label="PCB art resources">
         <a href="/tools/pcb-art-studio">PCB Art Studio</a>
+        <a href="/pcb-art/marketplace">PCB Art Marketplace</a>
         <a href="/guides/pcb-art">PCB art guide</a>
         <a href="/guides/pcb-art/business-cards">Business cards</a>
         <a href="/guides/pcb-art/backlit-lamps">Backlit lamps</a>

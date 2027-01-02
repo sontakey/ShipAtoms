@@ -9,12 +9,20 @@ import {
   INK,
   pitch,
 } from "./design";
-import { defaultFab, processFor, rulesVersion, type Fab } from "./fabricators";
+import {
+  copiesFor,
+  defaultFab,
+  processFor,
+  rulesVersion,
+  type Fab,
+  type Batch,
+} from "./fabricators";
 export type JobBoard = Omit<Board, "edge">;
 
 export function settings(
   { w, h, thickness, d }: Pick<Board, "w" | "h" | "thickness" | "d">,
   fab: Fab = defaultFab,
+  batch?: Batch,
 ) {
   return (
     templates[d.template] +
@@ -31,7 +39,7 @@ export function settings(
     " / " +
     (d.mask === "White" ? "black" : "white") +
     " silk / " +
-    processFor(fab, d.mask).quantity +
+    copiesFor(fab, batch) +
     " copies / " +
     fab
   );
@@ -50,7 +58,7 @@ function slotOutline({ x, y, slot, r }: Board["holes"][number]): Point[] {
     }
   return [...path, path[0]];
 }
-export function archive(b: JobBoard, fab: Fab = defaultFab) {
+export function archive(b: JobBoard, fab: Fab = defaultFab, batch?: Batch) {
   if (b.errors.length) throw Error(b.errors.join(" "));
   const { cells, W, H, h, holes, outline } = b;
   const routed = processFor(fab, b.d.mask).slotFile === "outline";
@@ -153,7 +161,7 @@ export function archive(b: JobBoard, fab: Fab = defaultFab) {
   save(
     "README.txt",
     [
-      settings(b, fab),
+      settings(b, fab, batch),
       "ShipAtoms PCB Art Studio / rule set " + rulesVersion,
       "Bare board only. No electrical routing or assembly.",
       ...(holes.some((p) => p.pad)

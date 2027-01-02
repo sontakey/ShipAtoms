@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
-import { FilterSelect } from "@/components/Filters";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { originalZip, type Original } from "@/lib/pcb-art-studio/originals";
+import { reviewOriginal } from "@/lib/pcb-art-studio/originalReview";
 import { MerchantLink } from "@/components/MerchantLink";
 import { PcbIcon as Icon } from "@/components/PcbIcon";
 import { downloadFile } from "@/components/PcbShareSheet";
-import { ActionButton } from "@/components/ShellKit";
+import { ActionButton, ChoiceStrip } from "@/components/ShellKit";
 import { track } from "@/lib/analytics";
 import { templates, type Board } from "@/lib/pcb-art-studio/design";
 import { Checks, summarize, type Check } from "@/lib/pcb-art-studio/checks";
@@ -14,6 +15,7 @@ import {
   priceGuide,
   processFor,
   type Fab,
+  type Batch,
 } from "@/lib/pcb-art-studio/fabricators";
 import { settings } from "@/lib/pcb-art-studio/gerber";
 import {
@@ -30,23 +32,35 @@ type Props = {
   b?: Board;
   fab: Fab;
   select: (fab: Fab) => void;
-  share: () => void;
+  original?: Original;
   stale: boolean;
-  change: Change;
+  change?: Change;
+  batch: Batch;
+  setBatch: (batch: Batch) => void;
   notify: (message: string) => void;
 };
 
-function useReview(b: Board | undefined, fab: Fab) {
+function useReview(
+  b: Board | undefined,
+  fab: Fab,
+  batch: Batch,
+  original?: Original,
+) {
   const [attempt, retry] = useState(0);
+  // Quantities and shop selections never change a verified KiCad archive.
+  const cached = useRef<Review["zip"]>(undefined);
   const [result, setResult] = useState<{
     board: Board;
     fab: Fab;
     attempt: number;
+    batch: Batch;
+    original?: Original;
     review: Review;
     error: boolean;
   }>();
   useEffect(() => {
     if (!b) return;
+    const abort = new AbortController();
     let worker: Worker | undefined,
       disposed = false;
     function finish(data: Review | null) {
@@ -54,48 +68,76 @@ function useReview(b: Board | undefined, fab: Fab) {
       disposed = true;
       worker?.terminate();
       clearTimeout(timeout);
+      abort.abort();
       setResult({
+        batch,
+        original,
         board: b,
         fab,
         attempt,
         review: data ?? {
-          checks: new Checks().list("The verification worker was unavailable."),
+          checks: new Checks().list("File checks could not finish."),
         },
         error: !data,
       });
     }
     const timeout = setTimeout(() => finish(null), 60000);
-    try {
-      worker = new Worker(
-        new URL(
-          "../../../lib/pcb-art-studio/export.worker.ts",
-          import.meta.url,
-        ),
-        { type: "module" },
-      );
-      worker.onmessage = ({ data }: MessageEvent<Review | null>) =>
-        finish(data);
-      worker.onerror = (event) => {
-        event.preventDefault();
+    if (original?.archive) {
+      const saved = cached.current;
+      const bytes =
+        saved?.sha256 === original.archive.sha256
+          ? Promise.resolve(saved.bytes)
+          : fetch(originalZip(original), {
+              signal: abort.signal,
+              cache: attempt ? "reload" : "default",
+            }).then(async (response) => {
+              if (!response.ok) throw Error("Missing original");
+              return new Uint8Array(await response.arrayBuffer());
+            });
+      bytes
+        .then((data) => reviewOriginal(original, b, fab, data))
+        .then(
+          (review) => {
+            if (review.zip && !disposed) cached.current = review.zip;
+            finish(review);
+          },
+          () => finish(null),
+        );
+    } else
+      try {
+        worker = new Worker(
+          new URL(
+            "../../../lib/pcb-art-studio/export.worker.ts",
+            import.meta.url,
+          ),
+          { type: "module" },
+        );
+        worker.onmessage = ({ data }: MessageEvent<Review | null>) =>
+          finish(data);
+        worker.onerror = (event) => {
+          event.preventDefault();
+          finish(null);
+        };
+        worker.onmessageerror = () => finish(null);
+        const { edge: _, ...board } = b;
+        worker.postMessage({ board, fab, batch });
+      } catch {
         finish(null);
-      };
-      worker.onmessageerror = () => finish(null);
-      const { edge: _, ...board } = b;
-      worker.postMessage({ board, fab });
-    } catch {
-      finish(null);
-    }
+      }
     return () => {
       disposed = true;
       clearTimeout(timeout);
+      abort.abort();
       worker?.terminate();
     };
-  }, [b, fab, attempt]);
+  }, [b, fab, batch, original, attempt]);
   // Never enable a previous design's download during a change or retry.
   const current =
     result &&
     result.board === b &&
     result.fab === fab &&
+    result.batch === batch &&
+    result.original === original &&
     result.attempt === attempt
       ? result
       : undefined;
@@ -216,67 +258,146 @@ function ExportHistory({ last }: { last?: Receipt }) {
   );
 }
 
-function Handoff({ b, fab, ready }: { b: Board; fab: Fab; ready: boolean }) {
+function Estimates({
+  b,
+  fab,
+  select,
+  batch,
+  setBatch,
+}: Pick<Props, "fab" | "select" | "batch" | "setBatch"> & { b: Board }) {
+  return (
+    <>
+      <ChoiceStrip
+        label="Order quantity"
+        items={["5 boards", "10 boards"]}
+        value={batch === 5 ? 0 : 1}
+        onChange={(i) => setBatch(i ? 10 : 5)}
+      />
+      <div className="pcbRates" role="group" aria-label="Fabrication profile">
+        {fabs.map((name) => {
+          const price = priceGuide(b, name, batch);
+          return (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === fab}
+              onClick={() => select(name)}
+            >
+              <span>{name}</span>
+              <strong>{price.display}</strong>
+              <small>
+                {price.time}
+                {price.copies !== batch ? " · " + price.copies + " boards" : ""}
+              </small>
+            </button>
+          );
+        })}
+      </div>
+      <p className="pcbNote">
+        USD estimates from published prototype pricing.{" "}
+        {b.d.finish === "ENIG Gold"
+          ? "Gold and custom masks can cost more."
+          : "Custom masks can cost more."}{" "}
+        The fab confirms pricing and shipping.
+      </p>
+      <details className="pcbAssumptions">
+        <summary>How we estimate</summary>
+        <p>
+          Jan 2027 rates for standard two-layer boards. PCBWay starts at $5 for
+          ten, even when you need five. Elecrow starts at $1 for five, JLCPCB at
+          $2. We double five-board rates for ten.
+        </p>
+        <p>
+          OSH Park charges $5 per square inch for three purple ENIG boards. We
+          round up to full sets of three and use the outer dimensions.
+        </p>
+        <p>
+          Matte mask, ENIG and large gold areas can cost more. Lead times
+          exclude shipping. Confirm the final price and date with the shop.
+        </p>
+      </details>
+      {Math.max(b.w, b.h) > 100 && (
+        <p className="pcbNote">
+          Over 100 mm. We scale the base by area above 100 cm². Ask for a
+          size-specific quote.
+        </p>
+      )}
+    </>
+  );
+}
+
+function Handoff({
+  b,
+  fab,
+  batch,
+  onOrder,
+  original,
+}: {
+  b: Board;
+  fab: Fab;
+  batch: Batch;
+  onOrder: (event: MouseEvent<HTMLAnchorElement>) => void;
+  original?: Original;
+}) {
   const [copied, setCopied] = useState("");
-  const price = priceGuide(b, fab),
-    profile = processFor(fab, b.d.mask);
+  const price = priceGuide(b, fab, batch);
+  const profile = processFor(fab, b.d.mask);
   const href = orderDestination(fab);
-  const job = settings(b, fab);
+  const job = settings(b, fab, batch);
   useEffect(() => setCopied(""), [job]);
   return (
-    <details id="order">
-      <summary>Cost, timing &amp; ordering</summary>
+    <div className="pcbHandoff">
       <h3>
-        {fab} · {profile.quantity} bare boards
+        {fab} · {price.copies} boards
       </h3>
-      <p>{profile.stock}</p>
-      {price.guidance && <p>{price.guidance}</p>}
-      <p>
-        <strong>
-          {fab === "OSH Park" ? "Estimated batch cost" : "Size reference"}
-        </strong>{" "}
-        · {price.reference}
-      </p>
-      <p>
-        These are published examples. Get a current quote for your design.
-        Budget separately for shipping, taxes and any customs fees.
-      </p>
-      <p>
-        {price.lead} Transit comes after production. File review, holidays and
-        factory delays can add days.
-      </p>
-      <h3>Before you pay</h3>
-      <p>
-        {fab === "PCBWay"
-          ? "Follow the PCBWay referral to its home page. Open Instant Quote, then upload your Gerber ZIP on the quote page."
-          : "Upload the checked Gerber ZIP on the " + fab + " quote page."}{" "}
-        Match these settings and inspect the shop’s preview.
+      {original?.archive?.mask === "Blue" && (
+        <p className="pcbColorNote">
+          The render and KiCad file use blue. Ask the fab to change the mask to
+          matte black.
+        </p>
+      )}
+      {fab === "OSH Park" && <p className="pcbNote">{profile.stock}</p>}
+      {fab === "JLCPCB" && b.d.mask === "Matte Black" && (
+        <p className="pcbNote">
+          JLCPCB lists black. Confirm a matte surface before ordering.
+        </p>
+      )}
+      {href && (
+        <div className="pcbFab">
+          <MerchantLink name={fab} href={href} newTab button onClick={onOrder}>
+            Order at {fab} <Icon name="external" size={17} />
+          </MerchantLink>
+        </div>
+      )}
+      <p className="pcbNote">
+        {href && "Downloads the ZIP and opens " + fab + ". "}
+        {price.upload} Confirm these settings before paying.
       </p>
       <p className="pcbJob">{job}</p>
       {b.holes.some((h) => h.slot > 0) && (
-        <p>
-          Look for one 14 × 3.2 mm non-plated slot in{" "}
+        <p className="pcbNote">
+          Check the 14 × 3.2 mm slot in{" "}
           {profile.slotFile === "outline" ? "Edge_Cuts.gm1" : "drill.drl (G85)"}
           .
         </p>
       )}
       {b.holes.some((h) => h.pad) && (
-        <p>
-          Confirm six plated header holes. The pads have no power or signal
-          routing.
+        <p className="pcbNote">
+          Confirm six plated header holes. The pads have no routing.
         </p>
       )}
       {b.d.bites && (
-        <p>Confirm the perforations and notches with the panel supplier.</p>
+        <p className="pcbNote">
+          Confirm the perforations and notches with the panel supplier.
+        </p>
       )}
       {b.counts[4] > 0 && (
-        <p>
-          Request translucent FR-4. Check a sample with your own light source.
+        <p className="pcbNote">
+          Request translucent FR-4. Test a sample with your light source.
         </p>
       )}
       <ActionButton
         className="pcbWide"
-        disabled={!ready}
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(job);
@@ -286,29 +407,14 @@ function Handoff({ b, fab, ready }: { b: Board; fab: Fab; ready: boolean }) {
           }
         }}
       >
-        <Icon name="copy" />
-        Copy fab settings
+        <Icon name="copy" /> Copy fab settings
       </ActionButton>
-      {copied && <p role="status">{copied}</p>}
-      {!ready && <p>Complete the file checks before handing off this board.</p>}
-      {href && ready && (
-        <div
-          className="pcbFab"
-          onClick={(e) => {
-            if ((e.target as Element).closest("a"))
-              track("studio_order_click", {
-                fab,
-                template: templates[b.d.template],
-              });
-          }}
-        >
-          <MerchantLink name={fab} href={href}>
-            {fab}
-            <Icon name="external" size={16} />
-          </MerchantLink>
-        </div>
+      {copied && (
+        <p className="pcbNote" role="status">
+          {copied}
+        </p>
       )}
-    </details>
+    </div>
   );
 }
 
@@ -316,24 +422,45 @@ export default function OrderPanel({
   b,
   fab,
   select,
-  share,
   stale,
   change,
+  original,
+  batch,
+  setBatch,
   notify,
 }: Props) {
-  const { current, retry } = useReview(stale ? undefined : b, fab);
+  const { current, retry } = useReview(
+    stale ? undefined : b,
+    fab,
+    batch,
+    original,
+  );
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<Receipt>();
   const [unsaved, setUnsaved] = useState<Receipt>();
   const { checks = [], zip } = current?.review ?? {};
   const counts = summarize(checks);
-  async function download() {
-    if (!b || !zip || stale || saving) return;
+  async function download(event?: MouseEvent<HTMLAnchorElement>) {
+    if (!b || !zip || stale || saving) {
+      event?.preventDefault();
+      return;
+    }
     setSaving(true);
     try {
       const blob = new Blob([zip.bytes], { type: "application/zip" });
-      const receipt = receiptFor(b, fab, zip, checks);
+      const receipt = receiptFor(
+        b,
+        fab,
+        zip,
+        checks,
+        batch,
+        original?.archive ? original.slug : undefined,
+      );
+      // Both the download and the anchor's native new tab use this click.
+      // Do not await storage or perform a fetch before starting either.
       downloadFile(blob, receipt.filename);
+      if (event)
+        track("studio_order_click", { fab, template: templates[b.d.template] });
       track("studio_export", {
         template: templates[b.d.template],
         mask_color: b.d.mask,
@@ -352,6 +479,7 @@ export default function OrderPanel({
         );
       }
     } catch {
+      event?.preventDefault();
       notify(
         "The download did not start. Check your browser settings and try again.",
       );
@@ -364,23 +492,26 @@ export default function OrderPanel({
   const warnings = checks.filter((c) => c.status === "warning");
   return (
     <>
-      <h2>Share &amp; order</h2>
-      <ActionButton className="pcbWide" onClick={share}>
-        <Icon name="share" />
-        Share a remix link or PNG
-      </ActionButton>
-      <label className="pcbField">
-        Fabrication profile
-        <FilterSelect
-          label="Fabrication profile"
-          options={[...fabs]}
-          value={fab}
-          onSelect={(v) => {
-            select(v as Fab);
-            notify("");
-          }}
+      <h2>Get it made</h2>
+      <Estimates
+        b={b}
+        fab={fab}
+        batch={batch}
+        setBatch={setBatch}
+        select={(value) => {
+          select(value);
+          notify("");
+        }}
+      />
+      {zip && (
+        <Handoff
+          b={b}
+          fab={fab}
+          batch={batch}
+          original={original}
+          onOrder={download}
         />
-      </label>
+      )}
       <div
         className="pcbProof"
         data-ready={zip ? "yes" : current ? "no" : "pending"}
@@ -390,7 +521,9 @@ export default function OrderPanel({
             {!current
               ? "Checking the ZIP..."
               : zip
-                ? "Files match the preview"
+                ? original?.archive
+                  ? "Verified KiCad original"
+                  : "Files match the preview"
                 : counts.failed
                   ? "Fix before export"
                   : "Verification incomplete"}
@@ -402,29 +535,39 @@ export default function OrderPanel({
               skipped
             </p>
           ) : (
-            <p>Reading both faces, the outline and the drill file.</p>
+            <p>
+              {original?.archive
+                ? "Checking the original file fingerprint."
+                : "Reading both faces, the outline and the drill file."}
+            </p>
           )}
         </div>
-        {failures.map((c) => (
-          <p key={c.id} className="pcbError">
-            {c.detail}
-          </p>
-        ))}
-        {current && !zip && !failures.length && (
-          <>
-            <p>
-              {current.error
-                ? "Checks could not start. Reconnect and try again."
-                : checks.find((c) => c.id === "hash")?.detail}
+        {failures
+          .filter((c) => c.id !== "hash")
+          .map((c) => (
+            <p key={c.id} className="pcbError">
+              {c.detail}
             </p>
-            <ActionButton className="pcbWide" onClick={retry}>
-              Retry checks
-            </ActionButton>
-          </>
-        )}
-        {failures.some((c) =>
-          ["edge", "holes", "slotClearance"].includes(c.id),
-        ) &&
+          ))}
+        {current &&
+          !zip &&
+          (!failures.length ||
+            failures.some((check) => check.id === "hash")) && (
+            <>
+              <p>
+                {current.error
+                  ? "Checks could not start. Reconnect and try again."
+                  : checks.find((c) => c.id === "hash")?.detail}
+              </p>
+              <ActionButton className="pcbWide" onClick={retry}>
+                Retry checks
+              </ActionButton>
+            </>
+          )}
+        {change &&
+          failures.some((c) =>
+            ["edge", "holes", "slotClearance"].includes(c.id),
+          ) &&
           !b.d.wideMargin && (
             <ActionButton
               className="pcbWide"
@@ -433,7 +576,8 @@ export default function OrderPanel({
               Apply wide margins
             </ActionButton>
           )}
-        {fab === "OSH Park" &&
+        {change &&
+          fab === "OSH Park" &&
           failures.some((c) => ["stock", "finish"].includes(c.id)) && (
             <ActionButton
               className="pcbWide"
@@ -461,7 +605,6 @@ export default function OrderPanel({
         {!!checks.length && <Report checks={checks} />}
       </div>
       <ActionButton
-        primary
         className="pcbWide"
         disabled={!zip || saving}
         onClick={() => void download()}
@@ -483,7 +626,6 @@ export default function OrderPanel({
         colors, fine details and any QR code on a proof.
       </p>
       <ExportHistory last={saved} />
-      <Handoff b={b} fab={fab} ready={!!zip} />
     </>
   );
 }
