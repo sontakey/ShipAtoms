@@ -63,28 +63,28 @@
     }
   },
   "esphome--esphome": {
-    "tagline": "ESPHome turns a YAML description of a microcontroller, its wiring and its behavior into firmware that can expose devices directly to Home Assistant.",
+    "tagline": "ESPHome turns a YAML description of a microcontroller, its wiring and behavior into firmware that exposes devices to Home Assistant.",
     "overview": [
-      "Consider a utility room humidity monitor with a fan and a manual override. A sensor component describes how to read humidity, an output controls the fan driver and a binary sensor represents the button. The interesting design decision is where the fan logic should live. Putting a threshold action on the board allows the room to respond while a home server is restarting.",
-      "That division also makes the configuration useful as a wiring record. Someone replacing the controller can see which pins carry the sensor bus and which operate the output. Names shown in Home Assistant can describe the room and function while internal identifiers link components together. Keep the configuration alongside the enclosure drawings so a replacement board can be built from the same description."
+      "Take a utility room humidity monitor with a fan and a manual override. A sensor component reads humidity, an output drives the fan and a binary sensor is the button. With the fan threshold on the board, the room keeps working while the server restarts.",
+      "The file doubles as a wiring record of which pins carry the sensor bus and which drive the output. Friendly names describe the room in Home Assistant; internal IDs link components. Keep it with the enclosure drawings."
     ],
     "features": [
       {
         "title": "Component catalog",
-        "detail": "The documentation covers devices ranging from GPIO buttons and pulse inputs to Modbus instruments and Bluetooth Low Energy trackers. Each component lists the options needed for its particular bus or sensor."
+        "detail": "The docs run from GPIO buttons and pulse inputs to Modbus instruments and Bluetooth Low Energy trackers, with the options each bus or sensor needs."
       },
       {
         "title": "Local actions",
-        "detail": "Triggers can call actions elsewhere in the same configuration. A button can switch a light locally and still report its state to Home Assistant."
+        "detail": "Triggers call actions in the same configuration. A button can switch a light locally and still report to Home Assistant."
       }
     ],
     "howItWorks": [
-      "The configuration tools check the YAML, generate C++ and build a firmware image for the selected platform. An initial wired upload gives the board its network settings. With network access and over-the-air updates configured, subsequent builds can reach the installed board without opening its enclosure.",
-      "The native API connects a running node to Home Assistant. Firmware compilation happens on the build host, so ordinary sensor updates do not require the computer that built the image to stay powered."
+      "The tools check the YAML, generate C++ and build firmware. The first upload is wired and sets network details. With over-the-air updates on, later builds reach the board without opening it.",
+      "The native API links a running node to Home Assistant. Sensor updates don’t need the build computer on."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "ESP32 and ESP8266 boards with suitable pin assignments",
+        "ESP32 and ESP8266 boards with suitable pins",
         "Supported GPIO, I2C, UART and other component hardware"
       ],
       "prerequisites": [
@@ -95,18 +95,18 @@
       "notes": "Check each component’s supported platforms and electrical requirements. A relay coil or motor needs an appropriate driver between it and a logic pin."
     },
     "setupAndUsage": [
-      "Choose the board and look up the component page for one known peripheral.",
+      "Choose the board and read the component page for one known peripheral.",
       "Create a node configuration with a unique name, board target and network settings. Keep credentials in secrets.",
-      "Declare the bus and sensor, checking physical pin labels against GPIO numbers.",
-      "Validate and install the configuration over USB. Watch the logs for a successful sensor reading and network address.",
-      "Enable the desired API and update mechanism, add the device in Home Assistant and test local actions with the server unavailable."
+      "Declare the bus and sensor, matching physical pin labels to GPIO numbers.",
+      "Validate and install over USB. Watch the logs for a sensor reading and network address.",
+      "Enable the API and updates, add the device in Home Assistant and test local actions with the server off."
     ],
     "useCases": [
-      "Read a utility meter through a supported pulse input.",
-      "Give a cabinet light a local door switch and a remote status indicator.",
-      "Bridge readings from compatible Bluetooth sensors into a home dashboard."
+      "Read a utility meter through a pulse input.",
+      "Give a cabinet light a local door switch and remote status.",
+      "Bring compatible Bluetooth sensor readings into a home dashboard."
     ],
-    "alternatives": "Tasmota offers extensive configuration after flashing a general firmware image. ESPHome fits installations where a saved description of wiring and behavior should reproduce the firmware for each room.",
+    "alternatives": "Tasmota is configured after you flash a general image. ESPHome fits when a saved file of wiring and behavior should rebuild each room’s firmware.",
     "limitations": [
       "Changing the compiled component set requires another build and upload.",
       "Automations that call Home Assistant services still depend on that connection."
@@ -114,11 +114,11 @@
     "faqs": [
       {
         "q": "Can ESPHome run without Home Assistant?",
-        "a": "Yes. On-device triggers and actions can operate independently. Decide which behavior must survive a network outage and implement that part locally."
+        "a": "Yes. On-device triggers and actions work alone. Put whatever must survive a network outage on the board."
       },
       {
         "q": "Can I update a sealed sensor over Wi-Fi?",
-        "a": "Yes, if the installed firmware has working network access and OTA configured. Test an update before sealing the enclosure and keep a way to reach the programming pins for recovery."
+        "a": "Yes, with network access and OTA configured. Test an update before sealing the enclosure, and keep the programming pins reachable for recovery."
       }
     ],
     "links": {
@@ -1269,24 +1269,24 @@
     }
   },
   "stevenmhernandez--esp32-csi-tool": {
-    "tagline": "ESP32 CSI Tool records how a Wi-Fi signal changes across individual subcarriers. Its paired firmware examples and Python utilities support controlled experiments in wireless sensing.",
+    "tagline": "ESP32 CSI Tool records how a Wi-Fi signal changes across individual subcarriers, with paired firmware examples and Python utilities for wireless sensing experiments.",
     "overview": [
-      "A Wi-Fi strength indicator compresses a complicated radio path into a single number. Channel state information, usually shortened to CSI, gives a more detailed view of how different parts of the signal arrived. A reflection from a moving object can change some parts more than others. Recording those differences is a starting point for studying how motion affects a radio link.",
-      "The project separates data collection from interpretation. A file of measurements can support a comparison between an empty bench and one with a moving reflector. Turning that observation into a reliable estimate of position is a separate research problem. Keep board placement, orientation and room layout fixed while changing one experimental condition at a time."
+      "A Wi-Fi strength reading squeezes a radio path into one number. Channel state information (CSI) shows how each part of the signal arrived, and a moving reflector changes some parts more than others. Recording that is a first step in studying motion.",
+      "A file can compare an empty bench with a moving reflector; a reliable position estimate is a separate research problem. Fix board placement, orientation and room layout, and change one condition at a time."
     ],
     "features": [
       {
         "title": "Paired active examples",
-        "detail": "The active_sta project initiates packet requests and active_ap supplies a controlled access point. A pair of ESP32 boards lets a laboratory establish its own repeatable source of traffic."
+        "detail": "active_sta sends packet requests and active_ap runs a controlled access point, giving your lab a repeatable traffic source on two ESP32 boards."
       },
       {
         "title": "Offline analysis",
-        "detail": "The repository includes Python utilities and discusses MATLAB analysis. Retaining the original records lets several processing methods work from the same measurements."
+        "detail": "The repo has Python utilities and discusses MATLAB analysis. Keep raw records so several methods use the same data."
       }
     ],
     "howItWorks": [
-      "A received packet provides an opportunity for the ESP32 radio to estimate the channel. Firmware exports the measurements over the serial connection to a host. The number of usable records therefore depends on both packet timing and the speed at which the computer can drain the serial stream.",
-      "The setup guide uses 921600 baud for the monitor and UART console. If those settings disagree, output may be unreadable. Even with readable lines, buffering can introduce delay. A host reception timestamp includes that delay and should be distinguished from timing information produced on the device."
+      "Each received packet lets the ESP32 estimate the channel. Firmware streams the measurements over serial, so record count depends on packet timing and how fast the host drains the stream.",
+      "The setup guide uses 921600 baud for monitor and UART console; mismatches give garbled output. Buffering adds delay, so a host timestamp differs from device timing."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1298,33 +1298,33 @@
         "Python utilities or MATLAB for analysis",
         "An isolated test link and a repeatable physical setup"
       ],
-      "notes": "Start with two known boards on a controlled bench. Differences in serial adapters can look like differences in radio sampling performance."
+      "notes": "Start with two known boards on a controlled bench. Different serial adapters can pass for differences in radio sampling."
     },
     "setupAndUsage": [
-      "Build and flash the ESP-IDF introductory example on both boards to verify the development environment.",
-      "Select the active access point and station projects for the two ends of the laboratory link.",
-      "Configure compatible UART and monitor speeds and enable the CSI options described in the setup guide.",
-      "Collect a stationary baseline and inspect complete records and time intervals before moving anything.",
-      "Repeat with a reflector moving on a marked path. Compare recorded subcarrier changes with the known motion times."
+      "Flash the ESP-IDF introductory example on both boards to check your environment.",
+      "Use the active access point and station projects for the two ends of the link.",
+      "Set matching UART and monitor speeds and enable the CSI options from the setup guide.",
+      "Record a stationary baseline; check for complete records and steady intervals.",
+      "Repeat with a reflector on a marked path and compare subcarrier changes with the known motion times."
     ],
     "useCases": [
       "Measure the effect of moving a metal plate across a fixed radio path.",
       "Compare serial capture reliability at two supported baud rates.",
       "Create a labeled teaching dataset for studying indoor reflections."
     ],
-    "alternatives": "An ordinary received signal strength logger is simpler for measuring coverage. CSI Tool provides richer measurements when a research question concerns frequency-selective fading or changes that a single strength value conceals.",
+    "alternatives": "A signal strength logger is simpler for coverage. CSI Tool gives richer data for frequency-selective fading or changes a single strength value hides.",
     "limitations": [
       "Serial throughput can limit the observed sample rate.",
-      "A recorded channel response does not provide a calibrated distance or location by itself."
+      "A recorded channel response doesn’t give a calibrated distance or location by itself."
     ],
     "faqs": [
       {
         "q": "Why do measurements arrive in bursts?",
-        "a": "Compare packet timing with the rate of serial output. The project emphasizes high baud rates because a slow console can build a queue of otherwise valid records."
+        "a": "Compare packet timing with serial output rate. A slow console queues valid records, which is why the project stresses high baud rates."
       },
       {
         "q": "Do I need two ESP32 boards?",
-        "a": "The station can connect to an existing authorized access point. A second ESP32 running the example gives more control over the experiment and makes it easier to reproduce."
+        "a": "No. The station can join an existing authorized access point. A second ESP32 running the example gives more control and easier reproduction."
       }
     ],
     "links": {
@@ -1972,24 +1972,24 @@
     }
   },
   "cgro00--desk-robot": {
-    "tagline": "Desk-robot V2 combines a printed pan-and-tilt head, OLED face and speaker with a Python voice assistant running on a nearby computer.",
+    "tagline": "Desk-robot V2 pairs a printed pan-and-tilt head, OLED face and speaker with a Python voice assistant on a nearby computer.",
     "overview": [
-      "The mechanical change in V2 is substantial. The head now carries a larger display and its own speaker, with a printed neck, turntable and geared pan mechanism below it. That puts sound near the moving face and makes the cable route part of the mechanism. Leave enough slack for both axes without allowing wires to reach the gears.",
-      "The small Seeed board handles the physical interaction while the computer performs speech recognition, language processing and speech output preparation. This split lets a builder tune the voice and conversation without taking the head apart. It also makes a stationary audio test useful before installing the servo horns. A noisy power rail or a blocked speaker opening can otherwise be mistaken for a speech software problem."
+      "V2 puts a larger display and its own speaker in the head, on a printed neck, turntable and geared pan mechanism. Route cables with slack for both axes, clear of the gears.",
+      "The Seeed board runs the hardware; the computer does speech recognition, language processing and speech output, so voice tuning needs no disassembly. Test audio before fitting servo horns, since a noisy rail or blocked speaker mimics a software fault."
     ],
     "features": [
       {
         "title": "Two display sizes",
-        "detail": "The V2 face uses a 2.42-inch SSD1309 OLED at 128 by 64 pixels. A firmware option retains support for the earlier 1.3-inch SH1106 screen."
+        "detail": "The V2 face is a 2.42-inch SSD1309 OLED at 128 by 64 pixels. A firmware option still supports the older 1.3-inch SH1106."
       },
       {
         "title": "Printed motion assembly",
-        "detail": "The hardware bundle includes a turntable with a 30-tooth pan gear, a 38-tooth pinion, head plate and separate lids. The back lid supports the speaker."
+        "detail": "The bundle has a turntable with a 30-tooth pan gear, a 38-tooth pinion, head plate and lids. The back lid holds the speaker."
       }
     ],
     "howItWorks": [
-      "A WebSocket over Wi-Fi joins firmware and Python server. The XIAO ESP32S3 Sense supplies the camera and microphone, draws the face and operates the servos. The server interprets a request and sends back the material needed for speech and expression.",
-      "The control software favors resting positions near level and can center the head and show a clock at night. These are useful mechanical checks. A buzzing servo at rest may indicate a tight linkage or a poorly centered horn even when commanded motion appears correct."
+      "Firmware and Python server talk over a Wi-Fi WebSocket. The XIAO ESP32S3 Sense handles camera, microphone, face and servos; the server replies with speech and expression.",
+      "The head rests near level, and can center itself and show a clock at night. A servo buzzing at rest may mean a tight linkage or off-center horn."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2002,33 +2002,33 @@
         "Computer running the Python server and configured speech services",
         "Suitable power supply and the documented head wiring"
       ],
-      "notes": "The voice was tuned around the specified speaker. Another small 4 to 8 ohm unit may require adjustment for intelligibility."
+      "notes": "The voice was tuned for this speaker. Another small 4 to 8 ohm unit may need adjusting to stay clear."
     },
     "setupAndUsage": [
-      "Inventory the V2 head and neck parts and confirm the screen setting matches the actual OLED.",
-      "Prepare the firmware and Python server, connect the antenna and establish the local network link.",
-      "Test the microphone, speaker and display with the mechanism stationary.",
-      "Center the servos before fitting the linkage. Route wiring through the head and check clearance throughout a small movement.",
-      "Try a short spoken exchange and check whether the servos settle quietly at rest. Keep optional computer control disabled unless needed."
+      "Check the V2 head and neck parts and set the screen option for your OLED.",
+      "Set up firmware and server, attach the antenna and connect the network.",
+      "Test microphone, speaker and display with the mechanism still.",
+      "Center the servos before fitting the linkage, then route wiring and check clearance through a small move.",
+      "Try a short exchange and check the servos settle quietly. Leave optional computer control off."
     ],
     "useCases": [
-      "Teach how a voice response can coordinate with physical head motion.",
-      "Compare two speaker enclosures using identical spoken prompts.",
-      "Prototype an expressive desk clock that switches to conversation when addressed."
+      "Teach how a voice reply can coordinate with head motion.",
+      "Compare two speaker enclosures with the same prompts.",
+      "Prototype an expressive desk clock that talks when addressed."
     ],
-    "alternatives": "Hermes Gadget offers a button-driven agent terminal with a simulator. Desk-robot adds a camera and physical motion, making it particularly useful for exploring mechanical expression and hands-free interaction.",
+    "alternatives": "Hermes Gadget is a button-driven agent terminal with a simulator. Desk-robot adds a camera and motion for hands-free, expressive experiments.",
     "limitations": [
-      "The robot depends on its computer-side server for conversation.",
+      "Conversation depends on the computer-side server.",
       "The project reports a plain WebSocket connection. Keep it on a trusted network and review camera and microphone access."
     ],
     "faqs": [
       {
         "q": "Will the XIAO run the entire assistant by itself?",
-        "a": "No. The board controls the physical hardware. Speech recognition and the language model interaction belong to the Python side."
+        "a": "No. The board controls the hardware; speech recognition and the language model run on the Python side."
       },
       {
         "q": "Can I reuse the V1 screen?",
-        "a": "Yes. The README describes setting OLED_SSD1309_242 to zero for the SH1106. Check mounting dimensions before printing the V2 face opening."
+        "a": "Yes. Set OLED_SSD1309_242 to zero for the SH1106, per the README. Check mounting dimensions before printing the V2 face opening."
       }
     ],
     "links": {

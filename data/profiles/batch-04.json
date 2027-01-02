@@ -534,28 +534,28 @@
     "links": {}
   },
   "bdring--grbl_esp32": {
-    "tagline": "Grbl_Esp32 runs coordinated CNC motion on an ESP32, including dual-motor gantry squaring, local SD jobs and Wi-Fi control.",
+    "tagline": "Grbl_Esp32 runs coordinated CNC motion on an ESP32, with dual-motor gantry squaring, local SD jobs and Wi-Fi control.",
     "overview": [
-      "A wide router often has a drive on each side of the gantry. Both motors should move together during a cut, yet each side must find its own reference during homing. Grbl_Esp32 can assign two motors to one logical axis and use independent home switches to square the machine. That distinction between motors and axes is central to planning a controller.",
-      "The firmware extends the familiar Grbl command model with ESP32 resources. A four-driver board originally laid out for X, Y, Z and A can instead serve X, two Y motors and Z. The configuration determines how those outputs are grouped. Before committing to a conversion, count independent switch inputs, probe connections and spindle control signals as well as motor drivers."
+      "A wide router often has a motor on each side of the gantry. They move together when cutting but home to separate switches. Grbl_Esp32 puts two motors on one logical axis and squares the gantry with independent home switches.",
+      "It extends Grbl with ESP32 resources. A four-driver board laid out for X, Y, Z and A can run X, two Y motors and Z. Before converting, count switch inputs, probe connections and spindle signals too."
     ],
     "features": [
       {
         "title": "Coordinated motion",
-        "detail": "Up to six logical axes, XYZABC, can each have two motors. Actual capacity depends on the controller and available outputs."
+        "detail": "Up to six logical axes, XYZABC, can each have two motors, limited by the controller’s free outputs."
       },
       {
         "title": "Trinamic support",
-        "detail": "Compatible SPI-controlled drivers expose features such as StealthChop, CoolStep and StallGuard. Driver wiring and configuration determine which functions are available."
+        "detail": "Compatible SPI drivers expose StealthChop, CoolStep and StallGuard, depending on wiring and configuration."
       },
       {
         "title": "Local jobs",
-        "detail": "Upload G-code over Wi-Fi and run it from an SD card. Feed hold, resume and overrides remain useful during a long job."
+        "detail": "Upload G-code over Wi-Fi and run it from an SD card, with feed hold, resume and overrides."
       }
     ],
     "howItWorks": [
-      "A G-code program describes moves in machine coordinates. The motion planner coordinates acceleration and step timing across the participating axes, then the configured outputs drive the motors. Homing temporarily changes how paired motors respond so each can stop at its own switch. The resulting alignment depends on the physical reference points being set square in the first place.",
-      "Step rate also needs translation into physical travel. Multiply the configured steps per millimeter by the requested millimeters per second to estimate the pulse demand for an axis. Increasing microstepping raises that demand even when the intended mechanical speed stays exactly the same."
+      "The planner turns G-code into acceleration and step timing across axes, and the configured outputs drive the motors. During homing, paired motors stop separately at their own switches, so the switches must be set square.",
+      "Pulse demand for an axis is steps per millimeter times millimeters per second. More microstepping raises it at the same speed."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -571,31 +571,31 @@
       "notes": "Check the board schematic against the machine definition before connecting loads. A free motor output may share resources with another planned function."
     },
     "setupAndUsage": [
-      "Identify the controller and choose the matching machine definition in the checkout.",
-      "Map axes, motor outputs, switches and probe connections against the actual wiring.",
-      "Build and flash using the project’s documented environment, keeping cutting power isolated.",
-      "Verify input states and jog direction at low speed with ample travel available.",
-      "Test homing and measure gantry squareness. Run a short air cut before introducing stock or spindle power."
+      "Identify the controller and pick its machine definition.",
+      "Map axes, motor outputs, switches and probe to the actual wiring.",
+      "Build and flash with the documented environment, keeping cutting power isolated.",
+      "Check inputs and jog direction at low speed with plenty of travel.",
+      "Test homing and measure squareness. Run a short air cut before adding stock or spindle power."
     ],
     "useCases": [
       "Maintain an existing Wi-Fi router controller.",
       "Convert a four-driver machine to dual-Y gantry operation.",
       "Run repeat engraving jobs from local storage."
     ],
-    "alternatives": "FluidNC is the successor recommended by the maintainers and targets the same hardware. Grbl_Esp32 remains relevant when maintaining a known machine definition or reproducing an established setup.",
+    "alternatives": "The maintainers recommend FluidNC, its successor on the same hardware. Use Grbl_Esp32 to maintain a known machine definition or reproduce an existing setup.",
     "limitations": [
-      "New features are directed to FluidNC.",
-      "The quoted maximum step rate is shared with real motion constraints.",
-      "Sensorless homing requires suitable drivers and tuning."
+      "New features go to FluidNC.",
+      "Real motion limits cut into the quoted maximum step rate.",
+      "Sensorless homing needs suitable drivers and tuning."
     ],
     "faqs": [
       {
         "q": "Can two motors square a gantry if they share one driver?",
-        "a": "Independent squaring needs independent control of the motors and their references. A shared step signal cannot stop one side while the other continues."
+        "a": "No. Each motor needs its own control and switch. A shared step signal can’t stop one side while the other moves."
       },
       {
         "q": "Can I reuse my board with FluidNC?",
-        "a": "The maintainers describe hardware compatibility across the two projects. Preserve the existing settings and translate the machine configuration before testing motion again."
+        "a": "The maintainers say the hardware is compatible. Save your settings and translate the machine configuration before testing motion."
       }
     ],
     "links": {}
@@ -802,28 +802,28 @@
     }
   },
   "usetrmnl--trmnl-firmware": {
-    "tagline": "TRMNL firmware wakes an e-paper display, retrieves its next screen over Wi-Fi and returns to deep sleep while the image stays visible.",
+    "tagline": "TRMNL firmware wakes an e-paper display, fetches its next screen over Wi-Fi and returns to deep sleep while the image stays visible.",
     "overview": [
-      "An e-paper dashboard can show a meeting schedule for an hour without keeping a radio connection open. TRMNL takes advantage of that behavior by treating each refresh as a short transaction. The device wakes on power-up, a timer or user input, restores its settings, contacts the server and updates the panel. The visible page usually outlives the processor activity that produced it.",
-      "This design changes how you diagnose a stale dashboard. The previous image can remain perfectly legible even when a new request has failed. Check when the device last woke, whether it connected to Wi-Fi and what the display endpoint returned before blaming the panel. Conversely, a successful server response still leaves image handling and the physical refresh to verify."
+      "E-paper can show a schedule for an hour with the radio off. TRMNL treats each refresh as a short job: wake on power-up, timer or button, restore settings, contact the server, update the panel, sleep.",
+      "So a stale screen can look fine. Before blaming the panel, check when the device last woke, whether it joined Wi-Fi and what the display endpoint returned. A good response still leaves image handling and the refresh to check."
     ],
     "features": [
       {
         "title": "Display endpoint",
-        "detail": "The firmware requests /api/display during a normal wake. That gives a self-hosted implementation a concrete interface to investigate when integrating a screen service."
+        "detail": "A normal wake requests /api/display, the interface to study if you self-host a screen service."
       },
       {
         "title": "Input-aware wake",
-        "detail": "Button presses can alter the normal cycle. The TRMNL X uses its touch bar, so input behavior depends on the product revision."
+        "detail": "Button presses can change the cycle. TRMNL X uses its touch bar, so input depends on revision."
       },
       {
         "title": "Boot debugging",
-        "detail": "The simulator tooling can hold a target at reset and attach GDB, making it possible to inspect early initialization that normally finishes before a debugger connects."
+        "detail": "The simulator tooling can hold a target at reset and attach GDB to inspect startup that normally ends before a debugger connects."
       }
     ],
     "howItWorks": [
-      "The firmware initializes board pins and stored preferences before deciding which wake path to take. A normal refresh brings up networking, obtains the screen and drives the panel. Reset and firmware-update checks also belong to the cycle. Once the required work is complete, the next refresh interval and input wake sources determine when processing resumes.",
-      "Startup appearance also depends on the wake source. The documented flow suppresses the usual wake logo for a timer refresh, so an unattended display need not show the same sequence as a power cycle. Compare scheduled wakes with other scheduled wakes when investigating visible flashing or delays."
+      "The firmware sets up pins and stored preferences, then picks a wake path. A normal refresh starts networking, gets the screen and drives the panel, with reset and update checks along the way. The refresh interval and input wake sources set the next wake.",
+      "Timer refreshes skip the wake logo, so compare scheduled wakes with each other when chasing flashing or delays."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -835,34 +835,34 @@
         "Flash Assistant or a tagged firmware release",
         "PlatformIO for source development"
       ],
-      "notes": "Use the release associated with the actual panel and controller. Similar screen dimensions do not establish that the display initialization or input hardware matches."
+      "notes": "Use the release for your exact panel and controller. The same screen size doesn’t mean the same display or input hardware."
     },
     "setupAndUsage": [
-      "Identify the device generation and choose a release tag or the official Flash Assistant.",
-      "Connect the device over USB and install the matching firmware.",
-      "Complete provisioning and verify the first successful display request against your configured service.",
-      "Change the source screen and observe both a manual wake and a scheduled refresh.",
-      "For a development build, select the board environment and use scripts/debug_sim.sh with that environment to inspect startup when supported."
+      "Identify the device generation and pick a release tag or the official Flash Assistant.",
+      "Connect over USB and install the matching firmware.",
+      "Finish provisioning and confirm the first display request reaches your service.",
+      "Change the source screen and watch a manual wake and a scheduled refresh.",
+      "For development, pick the board environment and run scripts/debug_sim.sh with it to inspect startup where supported."
     ],
     "useCases": [
-      "Keep a low-update meeting schedule visible outside a room.",
-      "Test a private screen generator against the device refresh cycle.",
+      "Keep a slow-changing meeting schedule outside a room.",
+      "Test a private screen generator against the refresh cycle.",
       "Investigate battery drain by comparing scheduled and repeated manual wakes."
     ],
-    "alternatives": "A continuously powered browser dashboard suits rapidly changing charts. TRMNL works well when a snapshot stays useful between updates and the screen should remain readable during sleep.",
+    "alternatives": "An always-on browser dashboard suits fast-changing charts. TRMNL fits when a snapshot stays useful between updates and must stay readable asleep.",
     "limitations": [
       "The main branch may contain breaking changes.",
-      "Information can age between refreshes.",
-      "Simulation cannot establish actual panel quality or battery life."
+      "Information can go stale between refreshes.",
+      "Simulation can’t show real panel quality or battery life."
     ],
     "faqs": [
       {
         "q": "Why is the old picture still visible if the device is offline?",
-        "a": "E-paper retains the last image without continuous refresh. Check the last successful server contact to establish freshness."
+        "a": "E-paper keeps its last image unpowered. Check the last successful server contact to judge freshness."
       },
       {
         "q": "Should I flash main to fix a production display?",
-        "a": "The maintainers recommend tagged releases or Flash Assistant for production. Test development changes on a separate device before relying on them."
+        "a": "No. The maintainers recommend tagged releases or Flash Assistant for production. Test development builds on a spare device."
       }
     ],
     "links": {
@@ -1273,28 +1273,28 @@
     }
   },
   "espressif--esp32-nesemu": {
-    "tagline": "Espressif’s early Nofrendo port demonstrates how an original ESP32 can emulate an NES while driving an SPI screen and reading a PlayStation controller.",
+    "tagline": "Espressif’s early Nofrendo port runs an NES emulator on an original ESP32, driving an SPI screen and reading a PlayStation controller.",
     "overview": [
-      "This proof of concept is a useful study in how a small processor divides work between emulation and display output. The author reports close to full-speed emulation with occasional dropped frames. The visual result depends on how quickly the display receives pixels, even when the emulated machine is making progress at the intended speed.",
-      "The design is unusually specific about the bench hardware. It calls for a 320 by 240 ILI9341 display and a wired PlayStation 1 or 2 controller. The LCD and gamepad have separate pin tables, and the program image and user-supplied test ROM occupy different flash locations. Preserve those distinctions when adapting the wiring or revisiting the historical build system."
+      "This proof of concept shows how a small chip splits work between emulation and display. The author reports near full speed with occasional dropped frames, limited by how fast the display gets pixels.",
+      "You need a 320 by 240 ILI9341 display and a wired PlayStation 1 or 2 controller. The LCD and gamepad have separate pin tables, and the program and test ROM sit at different flash addresses."
     ],
     "features": [
       {
         "title": "Dual-core display work",
-        "detail": "The second ESP32 CPU feeds the SPI peripheral for the LCD. This gives a concrete example of using another processor core to sustain a peripheral transfer."
+        "detail": "The second ESP32 CPU feeds the SPI peripheral for the LCD, using one core to keep a peripheral busy."
       },
       {
         "title": "Direct controller input",
-        "detail": "The sketch expects clock, data, attention and command lines from a compatible wired gamepad. A USB adapter exposes a different interface."
+        "detail": "The sketch expects clock, data, attention and command lines from a wired gamepad. A USB adapter exposes a different interface."
       },
       {
         "title": "Separate test image",
-        "detail": "The flashrom.sh example places a user-supplied ROM at 0x00100000, allowing the application and test data to be considered independently."
+        "detail": "The flashrom.sh example puts your ROM at 0x00100000, separate from the application."
       }
     ],
     "howItWorks": [
-      "Nofrendo implements the emulated machine in software. Its video output must then reach a physical LCD over a serial bus. Feeding that bus consumes CPU time, and the author identifies direct memory access as a potential improvement left out of the demonstration. DMA would let a peripheral move prepared data with less continuous CPU involvement. It would still leave the display bus with a finite transfer rate.",
-      "The repository also separates the licensing of the port from the emulator component. Espressif’s surrounding code carries Apache 2.0 terms, while the Nofrendo component is identified as GPLv2. Review both sets of terms before redistributing a modified firmware image, independently of any test ROM permissions."
+      "Nofrendo emulates the machine in software, and its video reaches the LCD over a serial bus that costs CPU time. The author names DMA as an improvement left out: it moves data with less CPU work, but the bus still has a fixed transfer rate.",
+      "Espressif’s code is Apache 2.0 and Nofrendo is GPLv2. Review both before you redistribute a modified image, apart from any test ROM permissions."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1307,21 +1307,21 @@
         "A permitted homebrew or self-authored test ROM",
         "USB programming interface"
       ],
-      "notes": "The documented ESP-IDF commit begins 12caaed28063. Reproducing that environment is likely easier than assuming a current toolchain can compile the old component layout."
+      "notes": "The documented ESP-IDF commit begins 12caaed28063. Rebuilding that environment is easier than forcing a current toolchain to compile the old layout."
     },
     "setupAndUsage": [
-      "Check out the project and prepare the ESP-IDF revision named in the README.",
+      "Check out the project and the ESP-IDF revision named in the README.",
       "With power removed, map LCD MISO, MOSI, clock, CS, DC, reset and backlight to GPIO 25, 23, 19, 22, 21, 18 and 5 respectively.",
       "Map gamepad clock, data, attention and command to GPIO 14, 27, 16 and 2. Verify supply and logic levels.",
-      "Build and flash the application using the historical project instructions.",
-      "Review the partition table and flashrom.sh before loading a permitted test image at the documented address. Check video and input separately."
+      "Build and flash with the historical project instructions.",
+      "Review the partition table and flashrom.sh before loading a permitted test image at the documented address. Test video and input separately."
     ],
     "useCases": [
-      "Study display throughput on a dual-core microcontroller.",
-      "Evaluate an ILI9341 breakout with a known test image.",
+      "Study display throughput on a dual-core chip.",
+      "Test an ILI9341 breakout with a known image.",
       "Compare CPU-fed SPI with a separate DMA experiment."
     ],
-    "alternatives": "Desktop Nofrendo ports avoid the board wiring exercise. This ESP32 version is especially instructive for studying the cost of moving emulated graphics onto a small physical panel.",
+    "alternatives": "Desktop Nofrendo ports skip the wiring. This version shows the cost of moving emulated graphics onto a small panel.",
     "limitations": [
       "Audio is absent.",
       "No ROM is bundled.",
@@ -1330,38 +1330,38 @@
     "faqs": [
       {
         "q": "Why are frames missing when the emulation seems fast?",
-        "a": "The second CPU still has to feed the LCD over SPI. Display transfer can fall behind the emulated machine."
+        "a": "The second CPU must feed the LCD over SPI, and that transfer can fall behind the emulator."
       },
       {
         "q": "Can I plug in a USB gamepad?",
-        "a": "The documented interface expects the original controller’s synchronous signals. A USB controller would need different hardware and input handling."
+        "a": "No. The code expects the original controller’s synchronous signals. USB needs different hardware and input code."
       }
     ],
     "links": {}
   },
   "petoicamp--opencatesp32-quadruped-robot": {
-    "tagline": "OpenCatESP32 coordinates up to twelve servos on Petoi’s BiBoard, giving quadruped builders a working library of postures and gaits to study and change.",
+    "tagline": "OpenCatESP32 drives up to twelve servos on Petoi’s BiBoard, with postures and gaits you can study and change.",
     "overview": [
-      "A robot dog takes a step by shifting its weight before lifting a foot. Driving every joint to a plausible angle independently rarely produces a stable walk. OpenCat gives the joints a shared sequence of targets, so a builder can start with a known stance and examine how the shoulders and legs cooperate through a stride.",
-      "Check the controller inside the robot before following an upload tutorial. Petoi has shipped related animals across different hardware generations. The older NyBoard uses an ATmega328P and belongs with the earlier OpenCat repository. This code targets the ESP32 BiBoard generation, including Bittle X and Nybble Q builds. Body shape alone is an unreliable guide to the programming environment."
+      "A robot dog shifts its weight before lifting a foot, so setting joints one by one rarely gives a stable walk. OpenCat gives the joints a shared sequence of targets: you start from a known stance and watch the legs through a stride.",
+      "Check the controller first. The older NyBoard uses an ATmega328P and belongs with the earlier OpenCat repository. This code targets the ESP32 BiBoard, including Bittle X and Nybble Q."
     ],
     "features": [
       {
         "title": "Skill library",
-        "detail": "Stored movements provide repeatable starting points for comparing poses and transitions. Changing one frame at a time makes the mechanical effect of a joint adjustment easier to see."
+        "detail": "Stored movements give repeatable starting points. Change one frame at a time to see each joint’s effect."
       },
       {
         "title": "Module tests",
-        "detail": "The separate ModuleTests area helps isolate a board or peripheral problem before the full movement program is involved."
+        "detail": "ModuleTests isolates a board or peripheral fault before the full movement program runs."
       },
       {
         "title": "Multiple programming levels",
-        "detail": "The Arduino sketch exposes the underlying control code, while PetoiWebCodingBlocks offers another entry point for experimenting with commands."
+        "detail": "The Arduino sketch exposes the control code, and PetoiWebCodingBlocks is another way to try commands."
       }
     ],
     "howItWorks": [
-      "The BiBoard maps the selected body’s joint order to physical servo outputs. A movement skill supplies related positions over time. Calibration accounts for differences in how the servo horns were installed, so a nominally symmetrical command can produce a symmetrical stance. If one leg consistently sits high across different skills, first examine its mechanical zero and connector assignment before editing the gait itself.",
-      "For a first gait experiment, record the robot from the side and mark one foot’s contact and lift points. Compare those moments with the stored sequence. This makes it easier to see whether a problem comes from a joint angle or from transferring weight too late."
+      "The BiBoard maps joint order to servo outputs, and a skill supplies positions over time. Calibration corrects for how the servo horns were fitted. If one leg sits high in every skill, check its mechanical zero and connector before editing the gait.",
+      "Film a first gait from the side and mark one foot’s contact and lift points. Compare them with the stored sequence to tell a bad joint angle from late weight shift."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1376,19 +1376,19 @@
       "notes": "Support the body with the legs clear during initial checks. A reversed joint or misplaced servo horn can drive a linkage into its stop."
     },
     "setupAndUsage": [
-      "Identify the BiBoard revision and robot model, then open OpenCatEsp32.ino with its surrounding folders intact.",
+      "Identify the BiBoard revision and robot model, then open OpenCatEsp32.ino with its folders.",
       "Select ESP32 Dev Module and the documented 240 MHz CPU, 80 MHz QIO flash and default 4 MB SPIFFS layout.",
-      "Follow the BiBoard upload guide for the model configuration and port, then load the sketch.",
-      "Check modules individually and calibrate joint positions using the appropriate body reference.",
-      "Try a stationary pose on a support before testing a slow gait on a clear level surface.",
-      "Save the calibrated baseline before modifying a skill."
+      "Follow the BiBoard upload guide for model configuration and port, then load the sketch.",
+      "Test modules one at a time and calibrate joints against the right body reference.",
+      "Try a stationary pose on a support before a slow gait on a clear level surface.",
+      "Save the calibrated baseline before editing a skill."
     ],
     "useCases": [
       "Compare foot placement on different floor surfaces.",
-      "Teach coordinated motion through a repeatable sit-to-stand sequence.",
-      "Pair a BiBoard robot with a Raspberry Pi for higher-level ROS experiments."
+      "Teach coordinated motion with a sit-to-stand sequence.",
+      "Pair a BiBoard robot with a Raspberry Pi for ROS experiments."
     ],
-    "alternatives": "The original OpenCat repository remains appropriate for NyBoard hardware. A generic servo library can generate pulses but leaves body-specific coordination and movement sequences to the builder.",
+    "alternatives": "Use the original OpenCat repository for NyBoard. A generic servo library makes pulses but leaves coordination and gaits to you.",
     "limitations": [
       "Servo count is bounded by the controller.",
       "A skill assumes the intended body geometry.",
@@ -1397,11 +1397,11 @@
     "faqs": [
       {
         "q": "Can I use a gait from another Petoi animal?",
-        "a": "Compare joint order, range and linkage geometry first. Start with the target model’s own neutral pose and adapt the movement gradually."
+        "a": "Compare joint order, range and linkage geometry, then adapt slowly from the target model’s neutral pose."
       },
       {
         "q": "Do I need a Raspberry Pi for walking?",
-        "a": "BiBoard runs the movement framework itself. A companion computer becomes useful for tasks such as mapping or more demanding vision processing."
+        "a": "No. BiBoard runs the movement framework. A companion computer helps with mapping or heavy vision work."
       }
     ],
     "links": {
@@ -1617,27 +1617,27 @@
     }
   },
   "moonmodules--wled-mm": {
-    "tagline": "WLED MoonModules adds sound-reactive and two-dimensional lighting options to the WLED ecosystem for builders working with addressable strips and matrices.",
+    "tagline": "WLED MoonModules adds sound-reactive and 2D effects to WLED for addressable LED strips and matrices.",
     "overview": [
-      "A strip around a shelf and a matrix behind a diffuser can contain the same number of LEDs yet need very different effect settings. A strip has a natural order along its length. A matrix needs a map from the physical wiring path to rows and columns. MoonModules brings that mapping work together with sound-responsive effects, presets and the familiar WLED browser controls.",
-      "The fork grew out of the Atuline sound-reactive team’s work on the WLED 0.14 generation while the earlier 0.13 sound-reactive line remained available. That history matters when looking up settings. A tutorial for another WLED branch may show an effect, microphone option or usermod that the installed binary lacks. Check the branch and compiled features before changing wiring."
+      "A shelf strip and a matrix can have the same LED count but need different settings. A strip runs in order; a matrix needs a map from wiring path to rows and columns. MoonModules adds that mapping, sound-reactive effects and presets to the usual WLED browser controls.",
+      "The fork came from the Atuline sound-reactive team’s work on WLED 0.14, while the older 0.13 sound-reactive line stayed available. Other branches’ tutorials may show features your binary lacks, so check before rewiring."
     ],
     "features": [
       {
         "title": "Audio response",
-        "detail": "Compatible builds can use sound information to vary visual effects. Test the input level separately from animation speed so a quiet room and an insensitive microphone are easy to distinguish."
+        "detail": "Compatible builds vary effects with sound. Test input level apart from animation speed to tell a quiet room from a weak mic."
       },
       {
         "title": "Mixed layouts",
-        "detail": "The documentation covers two-dimensional mapping and mixed 1D and 2D installations. This makes it practical to plan a matrix with a separate perimeter strip."
+        "detail": "The docs cover 2D mapping and mixed 1D and 2D setups, such as a matrix with a perimeter strip."
       },
       {
         "title": "Automation interfaces",
-        "detail": "Presets and segments can be controlled through the web interface and interfaces such as JSON or MQTT. A saved scene can recall several coordinated settings."
+        "detail": "Control presets and segments from the web UI, JSON or MQTT. A scene recalls several settings."
       }
     ],
     "howItWorks": [
-      "The controller calculates colors for logical pixels, then maps those pixels to positions on the physical output. Segments divide a larger installation into independently configured areas. Audio data can influence the effect calculation while network commands choose a preset or change brightness. A reversed row usually indicates a mapping issue, whereas flickering across several unrelated effects warrants a power and signal check."
+      "The controller computes colors for logical pixels, then maps them to physical positions. Segments split an installation into separately configured areas. Audio shapes effects, and network commands pick a preset or brightness. A reversed row means a mapping problem; flicker across unrelated effects calls for a power and signal check."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1650,21 +1650,21 @@
         "Matching firmware binary or PlatformIO environment",
         "Local Wi-Fi for configuration"
       ],
-      "notes": "Prefer a documented ESP32 audio configuration when sound response is central. Verify the microphone interface and available pins before choosing a controller."
+      "notes": "For sound response, use a documented ESP32 audio setup and check the microphone interface and free pins first."
     },
     "setupAndUsage": [
-      "Count pixels and sketch the actual wiring order, including row reversals and separate outputs.",
+      "Count pixels and sketch the wiring order, including row reversals and separate outputs.",
       "Size the supply and protection for the installation and check common signal reference before applying power.",
-      "Install a matching MoonModules image and configure Wi-Fi, LED type, output and pixel count.",
-      "Test a dim solid color and a moving point before defining matrix orientation and segments.",
-      "Configure the audio source, adjust response with a repeatable sound and save a preset after checking quiet behavior."
+      "Install a matching MoonModules image and set Wi-Fi, LED type, output and pixel count.",
+      "Test a dim solid color and a moving point before setting matrix orientation and segments.",
+      "Set the audio source, tune response with a repeatable sound, check quiet behavior and save a preset."
     ],
     "useCases": [
-      "Animate a serpentine wall matrix in response to room sound.",
+      "Animate a serpentine wall matrix to sound.",
       "Coordinate a shelf strip with a square display.",
-      "Recall lighting scenes from a local automation controller."
+      "Recall scenes from a local automation controller."
     ],
-    "alternatives": "Upstream WLED is a good reference for core LED controls. MoonModules is particularly relevant when reproducing a sound-reactive installation or using its branch-specific matrix effects.",
+    "alternatives": "Upstream WLED is the reference for core LED controls. MoonModules suits sound-reactive builds and its own matrix effects.",
     "limitations": [
       "Feature availability varies by binary.",
       "A larger matrix increases memory and power requirements.",
@@ -1673,11 +1673,11 @@
     "faqs": [
       {
         "q": "Why is every other row backwards?",
-        "a": "A serpentine panel reverses the physical direction on alternating rows. Match the matrix settings to that wiring before editing the effect."
+        "a": "A serpentine panel reverses direction on alternate rows. Match the matrix settings to that wiring before editing effects."
       },
       {
         "q": "Can I test the lights without a microphone?",
-        "a": "Yes. Use a static color and a spatial effect first. Once orientation and power are correct, add the audio input as a separate test."
+        "a": "Yes. Start with a static color and a spatial effect, then add audio once orientation and power are right."
       }
     ],
     "links": {
@@ -3455,33 +3455,33 @@
     }
   },
   "unlayered3d--unlayered-slicer": {
-    "tagline": "Unlayered Slicer lets different regions of one print use different build directions, with rotary-machine output and a constrained virtual mode for ordinary three-axis printers.",
+    "tagline": "Unlayered Slicer gives regions of one print different build directions, for rotary machines or, in a limited virtual mode, three-axis printers.",
     "overview": [
-      "A model with an upright base and an angled arm presents a compromise when every layer must stay parallel to the bed. Unlayered lets you place a plane near the joint and assign the arm its own printing direction. The model stays together in the project while a colored preview reveals which region each cut controls. The goal is to place material in a useful direction without manually splitting and gluing separate printed parts.",
-      "The project builds on OrcaSlicer 2.5.0-dev and retains familiar calibration, seam, wall, adaptive layer and support tools. The documented 0.1.7 release adds machine-specific decisions that a conventional slicer rarely asks about. The most important is whether the physical machine can rotate an axis or must approximate tilted deposition while keeping its nozzle upright."
+      "If every layer must be parallel to the bed, an upright base with an angled arm is a compromise. In Unlayered you place a plane at the joint and give the arm its own direction. The model stays whole, and a colored preview shows each cut’s region.",
+      "It builds on OrcaSlicer 2.5.0-dev with its calibration, seam, wall, adaptive layer and support tools. Release 0.1.7 asks whether your printer rotates an axis or fakes tilted deposition with an upright nozzle."
     ],
     "features": [
       {
         "title": "Cut planes",
-        "detail": "The Prepare toolbar creates segment boundaries without separating the object into independent meshes. Review the colored regions before changing the build direction."
+        "detail": "The Prepare toolbar sets segment boundaries without splitting the mesh. Check the colored regions first."
       },
       {
         "title": "Segment-aware support",
-        "detail": "Support generation follows the selected segments. Inspect where the next region begins because previously printed material becomes part of the clearance problem."
+        "detail": "Supports follow the segments. Check where the next region starts: printed material becomes part of the clearance problem."
       },
       {
         "title": "Hotend collision warnings",
-        "detail": "After slicing, a sidebar warning identifies potential contact with earlier material. The nozzle tip can follow a valid path while a wider part of the hotend strikes the model."
+        "detail": "After slicing, a sidebar warning flags likely contact with earlier material. The tip can clear while a wider part of the hotend hits."
       }
     ],
     "howItWorks": [
-      "On a rotary machine the selected orientation can become A/B, B/C or A/C moves. The A/C implementation accounts for a turntable on a cradle and converts the output to machine coordinates. The experimental A/B arrangement describes a bed tilted by three independent Z screws, leaving firmware to translate tilt into screw heights. Virtual mode writes tilted paths without adding rotary commands. Its safe operating envelope depends heavily on hotend shape and surrounding clearance."
+      "On a rotary machine the chosen orientation becomes A/B, B/C or A/C moves. A/C handles a turntable on a cradle and outputs machine coordinates. Experimental A/B tilts the bed with three independent Z screws, and firmware sets screw heights. Virtual mode writes tilted paths without rotary commands; its safe range depends on hotend shape and clearance."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Unlayered printers and suitably configured rotary machines",
-        "Conventional three-axis printer for limited Virtual experiments",
-        "Firmware that understands the selected coordinate convention"
+        "Unlayered printers and configured rotary machines",
+        "Three-axis printer for limited Virtual experiments",
+        "Firmware that understands the chosen coordinate convention"
       ],
       "prerequisites": [
         "Matching Unlayered Slicer release and machine profile",
@@ -3491,19 +3491,19 @@
       "notes": "A printer with multiple Z motors does not automatically implement the experimental A/B protocol. Confirm firmware behavior before generating tilted-bed commands."
     },
     "setupAndUsage": [
-      "Install a tagged release and select a profile that matches the actual machine.",
-      "In Advanced mode open Printer settings, Motion ability and Non-planar printing. Choose the appropriate machine type.",
-      "For Virtual mode enter conservative maximum tilt and height limits based on the actual assembly.",
-      "Use Cut Planes in Prepare to define a simple two-region specimen and assign the second direction.",
-      "Slice and inspect transitions, supports and hotend collision warnings from several angles.",
+      "Install a tagged release and pick a profile that matches the actual machine.",
+      "In Advanced mode open Printer settings, Motion ability and Non-planar printing, then choose the machine type.",
+      "For Virtual mode, enter conservative maximum tilt and height limits from the actual assembly.",
+      "Use Cut Planes in Prepare to make a simple two-region test piece and assign the second direction.",
+      "Slice and inspect transitions, supports and collision warnings from several angles.",
       "Review the exported axis commands before attempting a small supervised test within verified clearances."
     ],
     "useCases": [
       "Reduce support under an angled feature.",
-      "Compare surface finish across differently oriented regions.",
-      "Evaluate coordinated rotary motion on a purpose-built machine."
+      "Compare surface finish across regions.",
+      "Test coordinated rotary motion on a purpose-built machine."
     ],
-    "alternatives": "OrcaSlicer provides the familiar planar workflow. FullControl offers explicit path programming. Unlayered occupies the middle ground for builders who want region-specific orientations while retaining mesh-based slicing.",
+    "alternatives": "OrcaSlicer is the planar workflow, and FullControl programs paths directly. Unlayered adds region-specific orientation to mesh-based slicing.",
     "limitations": [
       "The A/B tri-Z implementation is experimental.",
       "Virtual mode cannot tilt the physical nozzle.",
@@ -3512,11 +3512,11 @@
     "faqs": [
       {
         "q": "Will Virtual mode add rotary commands to a normal printer?",
-        "a": "No. It keeps the nozzle upright and expresses the path through ordinary motion axes. Limit tilt and height to prevent contact with earlier material."
+        "a": "No. It keeps the nozzle upright and uses ordinary axes. Limit tilt and height to prevent contact with earlier material."
       },
       {
         "q": "Does every segment become a separate printed part?",
-        "a": "The cut planes define slicing regions inside one object. Inspect the transition layers to confirm that the intended regions connect properly."
+        "a": "No. Cut planes define slicing regions in one object. Check the transition layers to confirm they connect."
       }
     ],
     "links": {

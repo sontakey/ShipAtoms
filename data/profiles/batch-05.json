@@ -200,27 +200,27 @@
     }
   },
   "dorianborian--sesame-robot": {
-    "tagline": "Sesame is a printable ESP32 quadruped with eight servo joints and a 128 by 64 pixel OLED face. Its animation tools let a builder choreograph expressions alongside footsteps.",
+    "tagline": "Sesame is a printable ESP32 quadruped with eight servo joints and a 128 by 64 pixel OLED face, plus tools to choreograph expressions with footsteps.",
     "overview": [
-      "A convincing reaction can start with the eyes, continue with a shift of weight and end with a short step. Sesame gives the animator control over those ingredients separately. Each leg has two powered joints, enough to experiment with foot lift and reach while keeping the wiring and number of printed joints manageable.",
-      "There are two substantially different electrical builds. A hand-wired version uses a Lolin S2 Mini and a regulated servo supply. The V3.2 distribution board tidies the connections and accommodates the specified Bambu Lab battery. Decide between them before purchasing power components. The published estimate of roughly $50 to $60 in hardware is a starting point for a parts list, particularly if a printer is already available."
+      "Animate eyes, weight shift and steps separately. Two joints per leg give foot lift and reach with manageable wiring.",
+      "Pick a build before buying power parts: a hand-wired Lolin S2 Mini with a regulated servo supply, or the tidier V3.2 distribution board with the specified Bambu Lab battery. The published estimate of about $50 to $60 in hardware is a starting point, especially if you already own a printer."
     ],
     "features": [
       {
         "title": "Printable articulated body",
-        "detail": "The PLA parts are designed to minimize support material. Editable CAD accompanies the printable meshes for changes to servo pockets or body panels."
+        "detail": "PLA parts need little support. Editable CAD comes with the meshes for changing servo pockets or panels."
       },
       {
         "title": "Sesame Studio",
-        "detail": "The separate desktop editor sequences poses and OLED expressions and can generate C++ servo values and bitmap data for the firmware."
+        "detail": "This separate desktop editor sequences poses and OLED expressions and generates C++ servo values and bitmap data."
       },
       {
         "title": "Wireless interaction",
-        "detail": "Wi-Fi control and API access let a computer trigger movements while the robot handles the actuators."
+        "detail": "Wi-Fi control and API access let a computer trigger moves while the robot drives the actuators."
       }
     ],
     "howItWorks": [
-      "The ESP32 coordinates eight angular commands with a small monochrome image. A pose specifies where the joints should be at one instant. Playing poses in sequence creates a gait or gesture. Horn alignment matters because two joints receiving the same numerical command can start at different physical angles. A useful first test is a symmetric standing pose with the feet just clear of the table."
+      "The ESP32 drives eight joint angles and a monochrome image. A pose sets every joint; a sequence makes a gait or gesture. Align horns carefully, since the same angle can sit differently on two joints. Test with a symmetric standing pose, feet just off the table."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -232,34 +232,34 @@
         "FDM printer, basic soldering tools and assembly hardware",
         "5 V, 3 A supply for the hand-wired design or specified 7.4 V 800 mAh pack for V3.2"
       ],
-      "notes": "Follow the power diagram for the selected controller. The battery voltage listed for the distribution board is unsuitable as a direct substitute for a regulated 5 V rail."
+      "notes": "Follow your controller’s power diagram. The distribution board’s battery voltage can’t stand in directly for a regulated 5 V rail."
     },
     "setupAndUsage": [
       "Choose the controller and check its wiring guide against the bill of materials.",
-      "Print the leg and body meshes, checking one servo fit before printing the remaining copies.",
-      "Assemble the joints and route each lead to its assigned channel with slack for movement.",
-      "Upload the matching firmware and test the neutral pose with the body supported.",
-      "Create a short expression and pose sequence in Sesame Studio and incorporate the generated code."
+      "Print the meshes, test-fitting one servo before printing the rest.",
+      "Assemble the joints and route each lead to its channel with slack.",
+      "Upload the firmware and test the neutral pose with the body supported.",
+      "Build a short expression and pose sequence in Sesame Studio and add the generated code."
     ],
     "useCases": [
       "Teach gait sequencing with a slow four-foot walk.",
       "Animate a desk companion that crouches and blinks on command.",
-      "Evaluate a redesigned printed leg against the original standing pose."
+      "Test a redesigned leg against the original standing pose."
     ],
-    "alternatives": "Otto-style bipeds use fewer motors and make a smaller first wiring exercise. Sesame offers four separate ground contacts and a dedicated expression editor for studying the relationship between posture and character.",
+    "alternatives": "Otto-style bipeds use fewer motors and easier wiring. Sesame adds four feet and an expression editor for pairing posture with character.",
     "limitations": [
-      "Eight moving servos can exceed the power available from a computer USB port.",
+      "Eight moving servos can draw more than a computer USB port supplies.",
       "Sesame Studio has its own repository and release cycle.",
-      "A horn installed off center can restrict travel even when the code compiles correctly."
+      "An off-center horn can limit travel even when the code compiles."
     ],
     "faqs": [
       {
         "q": "Why does Sesame reset when it stands up?",
-        "a": "Check the servo supply under load. The hand-wired guide calls for 5 V at 3 A, and a stationary display test draws far less current than lifting the body."
+        "a": "Check the servo supply under load. The hand-wired guide calls for 5 V at 3 A; a display test draws far less than lifting the body."
       },
       {
         "q": "Can I change the face without redesigning the legs?",
-        "a": "Yes. The editor produces bitmap data alongside the joint commands. Keep a known pose and change the artwork first to isolate the display work."
+        "a": "Yes. The editor outputs bitmaps next to joint commands. Keep a known pose and change only the artwork first."
       }
     ],
     "links": {
@@ -873,15 +873,15 @@
     }
   },
   "koosoli--esphomedesigner": {
-    "tagline": "ESPHome Designer is a visual layout editor for ESP32 displays, OpenEPaperLink tags and OpenDisplay panels. Drag widgets into place and export the code or message that the selected display system understands.",
+    "tagline": "ESPHome Designer is a drag-and-drop layout editor for ESP32 displays, OpenEPaperLink tags and OpenDisplay panels that exports what each system understands.",
     "overview": [
-      "A wall-mounted touch panel and a battery-powered shelf label can show the same room temperature while relying on very different update mechanisms. The editor lets a designer work with text, shapes, icons and live values on a canvas before choosing how those elements reach the panel. A Home Assistant installation can supply entities directly, and MQTT topics provide another source of values.",
-      "The editor runs as a Home Assistant integration or a standalone web application. Existing configurations can also serve as starting points. That makes a measured migration possible. Import one working page, compare its output against the original and keep the existing hardware setup intact while adjusting the visual hierarchy."
+      "A wall touch panel and a battery shelf label update very differently. Lay out text, shapes, icons and live values from Home Assistant entities or MQTT topics, then pick the delivery.",
+      "Run it as a Home Assistant integration or a standalone web app. To migrate, import one working page and compare its output with the original."
     ],
     "features": [
       {
         "title": "ESPHome generation",
-        "detail": "The editor produces C++ display lambdas or LVGL YAML. LVGL is particularly useful when a dashboard needs interactive controls and several pages."
+        "detail": "Outputs C++ display lambdas or LVGL YAML. Use LVGL for interactive controls and several pages."
       },
       {
         "title": "Wireless label output",
@@ -889,11 +889,11 @@
       },
       {
         "title": "Page automation",
-        "detail": "A morning weather view can give way to daytime sensor readings or a temporary doorbell alert under Home Assistant control."
+        "detail": "Home Assistant can switch a morning weather view to daytime sensor readings or a doorbell alert."
       }
     ],
     "howItWorks": [
-      "The canvas stores the location and appearance of widgets alongside their data bindings. An exporter translates those choices for the target. On an ESP32 a drawing routine or LVGL configuration becomes part of the device software. For a wireless tag the automation sends drawing instructions through a separate delivery system. Consequently a correct preview verifies layout while a real update also tests entity names, transport and panel settings."
+      "An exporter translates each widget’s position, look and data binding: a drawing routine or LVGL config for ESP32 firmware, or drawing instructions an automation sends to a tag. The preview checks layout; only a real update tests entity names, transport and panel settings."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -906,34 +906,34 @@
         "Configured display hardware or an operational tag access point",
         "Entity IDs or MQTT topics for live data"
       ],
-      "notes": "Pick a target before designing touch controls. A static tag can present the result of an automation but has different input and refresh capabilities from an LVGL touchscreen."
+      "notes": "Pick a target before designing touch controls. A static tag can show an automation’s result but lacks an LVGL touchscreen’s input and refresh."
     },
     "setupAndUsage": [
-      "Add the project as a custom HACS repository and install the integration, or launch the standalone frontend.",
-      "Select a display profile and confirm the canvas resolution and orientation.",
-      "Import a supported layout or place a text widget, icon and sensor reading on a blank page.",
-      "Bind the reading to an entity or topic and check how negative values and long labels fit.",
-      "Export the matching lambda, YAML or JSON and verify one real update before adding page automations."
+      "Add the project as a custom HACS repository and install it, or launch the standalone frontend.",
+      "Select a display profile and confirm canvas resolution and orientation.",
+      "Import a supported layout, or place a text widget, icon and sensor reading on a blank page.",
+      "Bind the reading to an entity or topic; check how negative values and long labels fit.",
+      "Export the lambda, YAML or JSON and check one real update before adding page automations."
     ],
     "useCases": [
       "Build a bedside touchscreen for heating and lights.",
       "Repurpose a wireless shelf label as a room status sign.",
-      "Display a temporary visitor alert on a normally quiet information panel."
+      "Show a temporary visitor alert on a quiet panel."
     ],
-    "alternatives": "Handwritten ESPHome lambdas give direct access to drawing logic. An LVGL-only editor concentrates on interactive embedded interfaces. ESPHome Designer is useful when the same household also maintains wireless tags and wants visual editing across delivery systems.",
+    "alternatives": "Handwritten lambdas give direct drawing control; LVGL-only editors focus on interactive UIs. ESPHome Designer suits homes that also run wireless tags.",
     "limitations": [
       "An exported layout still needs a working device configuration.",
       "Widget behavior varies with the target format.",
-      "E-paper refresh limits affect the usefulness of frequent page changes."
+      "E-paper refresh limits make frequent page changes less useful."
     ],
     "faqs": [
       {
         "q": "Can I use the editor without Home Assistant?",
-        "a": "Yes. The standalone frontend supports layout work outside the integration. Delivering an OpenEPaperLink service call still requires the corresponding automation infrastructure."
+        "a": "Yes, for layout work. Sending an OpenEPaperLink service call still needs the matching automation setup."
       },
       {
         "q": "Does the preview prove that my sensor is connected?",
-        "a": "No. Send a real update and change the source value. That checks the binding and delivery path as well as the drawing."
+        "a": "No. Send a real update and change the source value to test binding and delivery."
       }
     ],
     "links": {
@@ -943,27 +943,27 @@
     }
   },
   "0ct0sec--m5porkchop": {
-    "tagline": "M5PORKCHOP combines a Cardputer wireless research application with a persistent virtual pet. The pig's mood changes its expression and even the weather drawn across the handheld screen.",
+    "tagline": "M5PORKCHOP pairs a Cardputer wireless research app with a persistent virtual pet whose mood changes its face and the on-screen weather.",
     "overview": [
-      "The remarkable design constraint is memory. The documented ESP32-S3FN8 has 8 MB of flash and 512 KB of SRAM, with roughly 300 KB of usable heap described by the author. There is no external PSRAM to absorb a growing pile of images. A small keyboard display, animated character and layered weather all have to coexist within that space.",
-      "The character is more than a static mascot. The project describes a mood model, an avatar, ranks, trophies and a ledger for its fictional cheese economy. Weather provides a second way to read the character from a distance. A crowded sky can signal a low mood before the owner looks closely enough to see the eyes or text."
+      "Memory is the hard limit. The ESP32-S3FN8 has 8 MB of flash, 512 KB of SRAM, about 300 KB of usable heap by the author’s count, and no PSRAM. Display, animated pig and layered weather share that space.",
+      "The pig has a mood model, avatar, ranks, trophies and a ledger for its fictional cheese economy. Weather shows mood from across the room: a crowded sky can mean low mood before you can read the face."
     ],
     "features": [
       {
         "title": "Layered weather",
-        "detail": "Four independent weather state machines can overlap. Cloud cover scales from a clear sky to eight clouds, with each puff drawn from a handful of circles."
+        "detail": "Four independent weather state machines can overlap. Cloud cover runs from clear to eight clouds, each drawn from a few circles."
       },
       {
         "title": "Expressive timing",
-        "detail": "Blink animation varies with mood intensity and a thunder flash inverts the avatar colors. These inexpensive changes give the face movement without storing long sequences of full-screen frames."
+        "detail": "Blink speed follows mood intensity and thunder inverts the avatar colors, so the face moves without stored full-screen frames."
       },
       {
         "title": "Short-lived reactions",
-        "detail": "A temporary mood modifier decays over a 30-second window. This lets an immediate reaction subside while longer-term character progression remains visible."
+        "detail": "A temporary mood modifier decays over a 30-second window; long-term progress stays visible."
       }
     ],
     "howItWorks": [
-      "The display and mood systems update separately. The weather reads a mood tier with hysteresis, meaning the value has to move far enough across a boundary before the visual state changes back. That avoids a flickering sky when the score hovers near a threshold. The documented clouds also drift at a different pace from the grass, creating an impression of depth on a small flat screen."
+      "Display and mood update separately. Weather reads a mood tier with hysteresis: the score must move well past a boundary before the sky changes back, so it doesn’t flicker. Clouds drift slower than the grass to suggest depth."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -975,21 +975,21 @@
         "The matching handheld revision for display comparison",
         "A spare card for personal settings and non-sensitive test data"
       ],
-      "notes": "The card slot shares an SPI bus with the optional CapLoRa hardware. Account for shared resources when evaluating storage and display responsiveness."
+      "notes": "The card slot shares an SPI bus with the optional CapLoRa hardware, which can affect storage and display responsiveness."
     },
     "setupAndUsage": [
-      "Identify the Cardputer revision and compare its memory and peripheral inventory with the hardware notes.",
-      "Read the Piglet section alongside the mood and display implementation to identify the state responsible for a visible reaction.",
-      "On a device already running the interface, observe the idle character and note how blink timing changes.",
-      "Compare the cloud layer with the foreground movement and watch a temporary reaction settle.",
-      "Review the rank and trophy screens separately from short-lived mood feedback."
+      "Compare your Cardputer revision’s memory and peripherals with the hardware notes.",
+      "Read the Piglet section beside the mood and display code to find the state behind each reaction.",
+      "On a device already running it, watch the idle pig and note blink timing.",
+      "Compare cloud and foreground movement, and watch a reaction settle.",
+      "Check rank and trophy screens separately from short-lived mood feedback."
     ],
     "useCases": [
       "Study procedural animation on a handheld without PSRAM.",
-      "Teach hysteresis through a visible change in simulated weather.",
-      "Compare a numerical battery indicator with a character-based warning."
+      "Teach hysteresis through visible changes in simulated weather.",
+      "Compare a numeric battery indicator with a character-based warning."
     ],
-    "alternatives": "A standalone virtual pet sketch offers a smaller codebase for learning sprite animation. GhostESP's Ghostchi is another embedded companion with progression. M5PORKCHOP is especially interesting for its detailed account of mood-dependent procedural scenery and the constraints of the Cardputer.",
+    "alternatives": "A standalone virtual pet sketch is a smaller codebase for learning sprites. GhostESP’s Ghostchi is another embedded companion with progression. M5PORKCHOP stands out for its detailed write-up of mood-driven scenery within the Cardputer’s limits.",
     "limitations": [
       "The firmware includes security functions restricted to owned or explicitly authorized environments.",
       "Limited heap leaves little room for large uncompressed artwork.",
@@ -998,11 +998,11 @@
     "faqs": [
       {
         "q": "Is the on-screen weather a local forecast?",
-        "a": "No. The atmospheric layers reflect the virtual pet's mood. Cloud density is calculated from internal character state."
+        "a": "No. It shows the pet’s mood; cloud density comes from internal state."
       },
       {
         "q": "Why does the background stay the same after a small mood change?",
-        "a": "The weather follows tiers with hysteresis. A small change can affect facial animation while leaving the current weather tier intact."
+        "a": "Weather uses tiers with hysteresis. A small change can alter the face without changing the tier."
       }
     ],
     "links": {
@@ -2773,27 +2773,27 @@
     }
   },
   "vorondesign--voron-trident": {
-    "tagline": "Voron Trident is a CoreXY printer with a fixed-height gantry and a bed supported by three independently driven Z mechanisms. The official release includes assembly instructions, printable parts, CAD and controller-specific Klipper examples.",
+    "tagline": "Voron Trident is a CoreXY printer with a fixed gantry and a bed on three independent Z drives. The release has assembly instructions, printable parts, CAD and Klipper examples.",
     "overview": [
-      "The first choice is the build envelope. Voron recommends 250 by 250 by 250, 300 by 300 by 250 and 350 by 350 by 250 mm. Increasing the footprint gives a larger plate while the recommended vertical travel stays at 250 mm. Use the configurator for the chosen size so the frame, panels and purchased motion components agree.",
-      "The release contains different representations of the same machine for different jobs. The assembly PDF gives the sequence. STL folders supply printed gantry, skirt, panel and tool parts. DXF files describe flat items such as the build plate and enclosure panels. A complete Fusion assembly and compressed STEP assembly show how those pieces occupy space together."
+      "Voron recommends 250 by 250 by 250, 300 by 300 by 250 and 350 by 350 by 250 mm; only the plate grows. Run the configurator for your size so frame, panels and motion parts match.",
+      "The assembly PDF gives the build order. STL folders hold gantry, skirt, panel and tool parts; DXF files cover flat parts like the build plate and panels. Fusion and compressed STEP assemblies show how it fits."
     ],
     "features": [
       {
         "title": "Three-point bed adjustment",
-        "detail": "The Z motors can correct the plane of the bed relative to the gantry. Their physical positions and corresponding driver assignments must agree for adjustment to work correctly."
+        "detail": "The Z motors level the bed to the gantry. Each motor’s position must match its driver assignment."
       },
       {
         "title": "Controller examples",
-        "detail": "The firmware directory covers configurations including Octopus, M8P, Kraken and SKR variants. The SKR 1.4 example includes an expansion board and identifies individual motor slots."
+        "detail": "Configs cover Octopus, M8P, Kraken and SKR variants; the SKR 1.4 example adds an expansion board and names motor slots."
       },
       {
         "title": "Separate toolhead release",
-        "detail": "The official combined download includes Stealthburner files. The shared toolhead has its own repository so updates can serve several Voron printers."
+        "detail": "The combined download includes Stealthburner. The shared toolhead has its own repository so updates reach several Voron printers."
       }
     ],
     "howItWorks": [
-      "Two coordinated belt drives move the toolhead in X and Y. The bed travels vertically as layers accumulate. Klipper's configuration connects those mechanical axes to driver pins, current settings, endstops and probe geometry. The supplied configuration comments flag the controller path, thermistor types and Z switch location as machine-specific checks. A correct mechanical assembly can still move incorrectly if two Z channels are exchanged."
+      "Belts move the toolhead in X and Y; the bed drops per layer. Klipper’s config maps axes to driver pins, currents, endstops and probe geometry, and flags controller path, thermistor types and Z switch location as machine-specific. Swapped Z channels make a perfect build move wrong."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2806,34 +2806,34 @@
         "Printed structural parts, matching motion hardware, heaters and electronics",
         "Appropriate tools and qualified assistance for mains wiring"
       ],
-      "notes": "Use a controller configuration that matches the exact board and expansion arrangement. A similar connector layout does not establish matching pin assignments."
+      "notes": "Use the config for your exact board and expansion setup. A similar connector layout doesn’t mean matching pins."
     },
     "setupAndUsage": [
-      "Generate the bill of materials for the intended size and download the assembly manual and complete release.",
-      "Inventory printed parts including Stealthburner and check flat-panel drawings against the selected frame.",
+      "Generate the bill of materials for your size; download the manual and full release.",
+      "Check printed parts, including Stealthburner, and panel drawings against your frame.",
       "Assemble and square the frame, gantry and three bed supports in manual order.",
-      "With power isolated, verify wiring and adapt the matching Klipper example to the actual sensors and motor locations.",
-      "Check cold temperature readings, endstops and individual motion before heating, tramming and testing a first layer."
+      "With power isolated, check wiring and adapt the matching Klipper example to your sensors and motors.",
+      "Check cold temperatures, endstops and each motor before heating, tramming and a first layer."
     ],
     "useCases": [
       "Build an enclosed printer for functional polymer parts.",
-      "Adapt a side panel using the official DXF outline.",
-      "Check a toolhead modification against the complete STEP assembly."
+      "Adapt a side panel from the official DXF outline.",
+      "Check a toolhead mod against the full STEP assembly."
     ],
-    "alternatives": "Voron 2.4 moves its gantry vertically above a fixed bed. Trident moves the bed on three Z drives. The choice affects how the machine is assembled, aligned and serviced even though both use CoreXY motion for printing.",
+    "alternatives": "Voron 2.4 moves its gantry over a fixed bed; Trident moves the bed on three Z drives. Both are CoreXY but build and service differently.",
     "limitations": [
-      "The three recommended sizes share the same nominal Z height.",
+      "All three recommended sizes share the same nominal Z height.",
       "A repository-only download may omit the separately maintained toolhead.",
-      "Sample Klipper files require hardware-specific edits."
+      "Sample Klipper files need hardware-specific edits."
     ],
     "faqs": [
       {
         "q": "Does the 350 version print 350 mm tall?",
-        "a": "The official recommendation is 350 by 350 by 250 mm. The first two numbers describe the square build plate."
+        "a": "No. It is 350 by 350 by 250 mm; the first two numbers are the square plate."
       },
       {
         "q": "Where are the missing Stealthburner parts?",
-        "a": "Use the combined Trident download or the separate Voron Stealthburner repository. Check the selected hotend variant before printing the toolhead parts."
+        "a": "In the combined Trident download or the separate Voron Stealthburner repository. Check your hotend variant before printing them."
       }
     ],
     "links": {

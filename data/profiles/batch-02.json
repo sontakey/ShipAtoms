@@ -592,48 +592,48 @@
     }
   },
   "s60sc--esp32-cam_mjpeg2sd": {
-    "tagline": "ESP32-CAM_MJPEG2SD records camera frames to timed AVI files on an SD card and plays them back in a browser, with optional sound, motion triggers and telemetry.",
+    "tagline": "ESP32-CAM_MJPEG2SD records camera frames to timed AVI files on SD and plays them in a browser, with optional sound, motion triggers and telemetry.",
     "overview": [
-      "A folder of still images leaves you guessing how quickly an event happened. This recorder packages JPEG frames with playback timing so a conventional media player can reproduce the sequence at the intended rate. A browser can also show the recording as an MJPEG stream without requiring you to remove the card.",
-      "Recording can follow a schedule, run continuously or begin when something moves. The camera itself can detect change, while a PIR sensor, radar module or accelerometer offers a trigger independent of image content. A moving vehicle and a stationary wildlife camera present very different scenes, so that choice matters as much as resolution."
+      "Stills can’t show how fast an event happened. This recorder stores JPEG frames with timing, so any media player shows them at the right rate. A browser can also stream a recording as MJPEG with the card in place.",
+      "Record on a schedule, continuously or on motion. The camera can detect change, or a PIR sensor, radar module or accelerometer can trigger it independent of the image. A moving vehicle and a fixed wildlife camera need different triggers."
     ],
     "features": [
       {
         "title": "Optional soundtrack",
-        "detail": "An I2S or PDM microphone supplies audio that the application records as WAV data and incorporates into the AVI. Check sound and picture together at the intended frame rate."
+        "detail": "An I2S or PDM microphone records WAV audio into the AVI. Check sound and picture together at your frame rate."
       },
       {
         "title": "Photogrammetry controls",
-        "detail": "Enabling photogrammetry under Peripherals and rebooting reveals a dedicated configuration panel for controlled image collection."
+        "detail": "Enable photogrammetry under Peripherals and reboot to get its capture panel."
       }
     ],
     "howItWorks": [
-      "The camera supplies compressed frames, and the ESP32 buffers them while writing the recording to removable storage. External PSRAM affects how much work can overlap. The maintainer reports substantially better performance on a Freenove ESP32-S3 N8R8 board, especially with audio enabled. Browser resources also live on the card in /data, so missing web controls can indicate an incomplete file download even when camera capture works."
+      "The ESP32 buffers compressed frames while writing to the card, and external PSRAM sets how much work overlaps. The maintainer reports much better performance on a Freenove ESP32-S3 N8R8 board, especially with audio. Web files live on the card in /data, so missing controls can mean an incomplete download."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "ESP32 or ESP32-S3 camera boards with suitable PSRAM and SD storage",
+        "ESP32 or ESP32-S3 camera boards with PSRAM and SD storage",
         "OV2640, OV3660, OV5640 or PY260 camera"
       ],
       "prerequisites": [
-        "Arduino ESP32 core compatible with the project and the correct partition scheme",
-        "Writable SD card and network access for initial web resources or a manual copy"
+        "Compatible Arduino ESP32 core and the correct partition scheme",
+        "Writable SD card, plus network access for the first web file download or a manual copy"
       ],
-      "notes": "Check the actual memory fitted to clone boards. A familiar board shape can hide a smaller PSRAM configuration."
+      "notes": "Check the memory actually fitted to clone boards. A familiar board can hide a smaller PSRAM."
     },
     "setupAndUsage": [
-      "Select the corresponding ESP32 or ESP32S3 Dev Module, enable PSRAM and apply the documented partition layout.",
-      "Set the camera model for your board, compile the sketch and upload it with the card installed.",
-      "Join the initial ESP-CAM_MJPEG_ access point and visit 192.168.4.1 to configure the router connection.",
-      "Confirm that the web files arrived in /data. Copy them manually if the automatic download ran out of memory.",
-      "Record a short clip and verify browser playback and AVI timing before raising resolution or enabling audio."
+      "Select the matching ESP32 or ESP32S3 Dev Module, enable PSRAM and apply the documented partitions.",
+      "Set your camera model, then compile and upload with the card in.",
+      "Join the ESP-CAM_MJPEG_ access point and visit 192.168.4.1 to set the router connection.",
+      "Confirm the web files are in /data. Copy them by hand if the download ran out of memory.",
+      "Record a short clip and check playback and AVI timing before raising resolution or adding audio."
     ],
     "useCases": [
       "Record a time-lapse of a printer build.",
       "Trigger a wildlife camera with an external motion sensor.",
-      "Capture a rotating object for a photogrammetry workflow."
+      "Capture a rotating object for photogrammetry."
     ],
-    "alternatives": "Espressif’s CameraWebServer example is convenient for checking a live image. MJPEG2SD adds persistent recordings, playback timing and event triggers for deployments where a browser may connect hours later.",
+    "alternatives": "Espressif’s CameraWebServer example checks a live image. MJPEG2SD adds saved recordings, timing and triggers for when you check in hours later.",
     "limitations": [
       "High resolutions and simultaneous sound can reduce achievable frame rate.",
       "An intermediary such as go2rtc may be needed for synchronized RTSP playback, with subtitle support varying by client."
@@ -641,15 +641,15 @@
     "faqs": [
       {
         "q": "Why does my camera connect but show an incomplete web page?",
-        "a": "Inspect the SD card’s /data folder. The initial download requires internet access and sufficient memory, and the project provides files for manual installation."
+        "a": "Check the card’s /data folder. The first download needs internet and enough memory; the project also provides the files for manual install."
       },
       {
         "q": "Can I watch recordings on a computer without the board?",
-        "a": "Yes. Copy the AVI file from the card to a compatible player. The container preserves frame timing and can include the optional microphone track."
+        "a": "Yes. Copy the AVI to a player. It keeps frame timing and can include the microphone track."
       },
       {
         "q": "Should I choose an image trigger or a separate motion sensor?",
-        "a": "An image trigger is convenient when the camera has a stable view and visible motion is what matters. A PIR or radar sensor provides another source of evidence when changes in lighting or background movement complicate an image-only trigger."
+        "a": "An image trigger suits a stable view where visible motion matters. A PIR or radar sensor helps when lighting or background movement fools the image."
       }
     ],
     "links": {
@@ -723,48 +723,48 @@
     }
   },
   "espressif--esp-box": {
-    "tagline": "Espressif’s ESP-BOX framework gives the ESP32-S3-BOX family working examples for voice interaction, graphics, USB audio and connected controls in a finished enclosure.",
+    "tagline": "Espressif’s ESP-BOX framework gives the ESP32-S3-BOX family working examples for voice, graphics, USB audio and connected controls in a finished case.",
     "overview": [
-      "An enclosed development kit removes a surprising number of variables from an audio experiment. The microphone and speaker stay in the same relationship each time the device moves. With the factory demonstration as a reference, you can tell whether a change in behavior followed a firmware edit or was already present on arrival.",
-      "The example collection also makes the BOX useful outside voice projects. A USB camera display, a headset, a Matter switch and a watering demonstration each exercise a different combination of interfaces. Choosing the closest small example first makes it easier to see what a more elaborate application adds."
+      "In an enclosed kit the microphone and speaker never move relative to each other, which removes variables from audio tests. With the factory demo as a baseline, you can tell whether a change came from your edit.",
+      "The examples go beyond voice: a USB camera display, a headset, a Matter switch and a watering demo each use different interfaces. Start from the closest small one."
     ],
     "features": [
       {
         "title": "Factory recovery reference",
-        "detail": "The BOX-3 instructions point to ESP Launchpad and the About Us screen for checking the installed demonstration. The documented release is ESP-BOX-3_Demo_V1.2.4."
+        "detail": "The BOX-3 instructions use ESP Launchpad and the About Us screen to check the installed demo. The documented release is ESP-BOX-3_Demo_V1.2.4."
       },
       {
         "title": "Graphics experiments",
-        "detail": "The image_display and lv_demos projects separate basic picture output from interactive LVGL work. They provide convenient checkpoints before adding microphone or network activity."
+        "detail": "The image_display and lv_demos projects separate basic picture output from interactive LVGL work, good checkpoints before adding microphone or network code."
       }
     ],
     "howItWorks": [
-      "An ESP32-S3 supplies Wi-Fi and Bluetooth LE alongside the processing used by the local application. Shared components support the individual example projects. The USB camera example brings incoming image data to the LCD, whereas the USB headset example exercises audio transport. Comparing their initialization with the factory application helps identify which resources an accessory needs and which parts of the demonstration can be left out of a smaller build."
+      "An ESP32-S3 provides Wi-Fi, Bluetooth LE and the app’s processing, with shared components behind each example. The USB camera example sends images to the LCD; the USB headset example handles audio. Compare their setup with the factory app to see what an accessory needs and what a smaller build can drop."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "ESP32-S3-BOX, ESP32-S3-BOX-Lite and ESP32-S3-BOX-3",
-        "Compatible USB camera or audio equipment for the corresponding examples"
+        "USB camera or audio gear for the matching examples"
       ],
       "prerequisites": [
         "Data-capable USB connection and ESP Launchpad for factory installation",
-        "Example-specific ESP-IDF environment and repository dependencies for custom builds"
+        "Example-specific ESP-IDF environment and dependencies for custom builds"
       ],
-      "notes": "Check the example’s board list before choosing a Lite or BOX-3. Enclosure similarity can obscure differences in available inputs and accessories."
+      "notes": "Check the example’s board list before choosing a Lite or BOX-3. Similar cases can hide different inputs."
     },
     "setupAndUsage": [
-      "On a new BOX-3, open About Us and record the installed factory version and board identity.",
-      "Use the project’s ESP Launchpad route to install the recommended factory demonstration and confirm its basic behavior.",
-      "Fetch the framework with its submodules and open the example directory closest to your intended application.",
-      "Follow that example’s target and dependency instructions, build it and flash the connected kit.",
-      "Compare display and input behavior with the factory baseline before connecting optional equipment or merging examples."
+      "On a new BOX-3, open About Us and note the factory version and board identity.",
+      "Use the project’s ESP Launchpad route to install the recommended factory demo and confirm it works.",
+      "Fetch the framework with submodules and open the example closest to your app.",
+      "Follow that example’s target and dependency steps, build and flash.",
+      "Compare display and input with the factory baseline before adding equipment or merging examples."
     ],
     "useCases": [
-      "Prototype an interactive room controller using the Matter switch example.",
-      "Evaluate a compact USB audio interface.",
-      "Compare an LVGL status screen with a camera preview on the same physical LCD."
+      "Prototype a room controller with the Matter switch example.",
+      "Test a compact USB audio interface.",
+      "Compare an LVGL status screen with a camera preview on one LCD."
     ],
-    "alternatives": "ESP-SR supplies speech processing components for a custom board. ESP-BOX adds the physical reference platform and complete application examples, making it easier to evaluate display, sound and connectivity together.",
+    "alternatives": "ESP-SR supplies speech components for a custom board. ESP-BOX adds hardware and full example apps to test display, sound and connectivity together.",
     "limitations": [
       "Some demonstrated integrations have separate commercial access requirements.",
       "A USB example assumes a compatible peripheral and the correct host or device role."
@@ -772,15 +772,15 @@
     "faqs": [
       {
         "q": "Can I restore the original BOX-3 experience after flashing an example?",
-        "a": "Espressif provides a factory demonstration through ESP Launchpad. Choose the correct product and verify the installed version in About Us afterward."
+        "a": "Yes. Install the factory demo through ESP Launchpad, picking the right product, and check the version in About Us."
       },
       {
         "q": "Do I need a cloud AI account to try the screen?",
-        "a": "No. Start with image_display or lv_demos. These examples let you check the graphics path independently of credentials required by a conversational service."
+        "a": "No. image_display or lv_demos check the graphics path without service credentials."
       },
       {
         "q": "Which example should I start with for a USB camera accessory?",
-        "a": "Use usb_camera_lcd_display to check the incoming video and LCD path together. If the screen is blank, run image_display with a known image first. That gives you an independent check of the panel before investigating camera compatibility and USB operation."
+        "a": "Use usb_camera_lcd_display to check video and LCD together. If the screen stays blank, test the panel with image_display and a known image before looking at camera compatibility and USB."
       }
     ],
     "links": {
@@ -1116,23 +1116,23 @@
     }
   },
   "retro-esp32--retroesp32": {
-    "tagline": "RetroESP32 gives the Hardkernel ODROID-GO a themed launcher, game manager and bundled emulators that can be installed from a prepared SD card.",
+    "tagline": "RetroESP32 gives the Hardkernel ODROID-GO a themed launcher, game manager and bundled emulators, installed from an SD card.",
     "overview": [
-      "The practical attraction is switching between several older systems without treating every game change as a firmware project. The launcher provides a common place to browse titles and choose a system. Color schemes and themes let you adapt that interface to the small handheld screen.",
-      "There are two hardware stories in the documentation. One concerns an existing Hardkernel ODROID-GO that needs the appropriate firmware preparation. The other concerns the project’s own Retro ESP32 hardware, including a board intended for a Game Boy Pocket enclosure. Following the instructions for the wrong starting point can add an unnecessary update before the launcher even appears."
+      "Switch between older systems without reflashing for each game. The launcher is one place to browse titles and pick a system, with color schemes and themes for the small screen.",
+      "The docs cover two starting points: a Hardkernel ODROID-GO that needs firmware preparation, and the project’s own Retro ESP32 hardware, including a board for a Game Boy Pocket shell. Pick the right one to skip needless updates."
     ],
     "features": [
       {
         "title": "Bundled emulators",
-        "detail": "The project describes eleven bundled emulators, including support for NES, Game Boy, Game Boy Color, Sega Master System, Game Gear and Sinclair ZX Spectrum 48K software."
+        "detail": "Eleven bundled emulators cover NES, Game Boy, Game Boy Color, Sega Master System, Game Gear and Sinclair ZX Spectrum 48K software."
       },
       {
         "title": "Card-based installation",
-        "detail": "The ODROID-GO firmware selector reads RetroESP32.fw from a specific directory. Keeping the release package separate from the prepared card layout makes future reinstalls easier."
+        "detail": "The ODROID-GO firmware selector reads RetroESP32.fw from a set directory. Keep the release package apart from the card layout for easy reinstalls."
       }
     ],
     "howItWorks": [
-      "The handheld first needs a boot environment that can recognize a firmware package on removable storage. Holding B during restart opens that selection path on the ODROID-GO. Once installed, the launcher organizes the available software and passes a chosen title to the relevant emulator. The emulator supplies the behavior of the original system, while the handheld’s own controls and screen provide the physical interface."
+      "The ODROID-GO opens a firmware loader when you hold B while restarting. Once installed, the launcher lists your software and hands a title to its emulator, while the handheld’s controls and screen stand in for the original system’s."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1140,25 +1140,25 @@
         "Retro ESP32 handheld hardware including the MGB-001 form factor"
       ],
       "prerequisites": [
-        "Prepared SD card, card reader and extracted release archive",
+        "Prepared SD card, card reader and extracted release",
         "Compatible homebrew or other software you have permission to use"
       ],
-      "notes": "A board intended to fit a particular shell still needs its own hardware instructions. Check the DIY material before assuming the ODROID-GO preparation applies."
+      "notes": "A board made for a given shell still needs its own instructions. Check the DIY material before assuming the ODROID-GO steps apply."
     },
     "setupAndUsage": [
-      "Identify the handheld. Complete the linked Retro ODROID-GO firmware preparation only where the Hardkernel instructions call for it.",
-      "Back up personal files and prepare the SD directory structure using the supplied card layout.",
+      "Identify the handheld. Do the linked Retro ODROID-GO firmware preparation only if the Hardkernel instructions call for it.",
+      "Back up personal files and set up the SD folders from the supplied card layout.",
       "Extract the release and copy RetroESP32.fw into odroid/firmware on the card.",
       "Reinsert the card in the ODROID-GO and restart while holding B.",
-      "Choose Retro ESP32 from the firmware list and allow flashing to finish on stable power.",
-      "Open the launcher and try a small compatible homebrew title before organizing a larger collection."
+      "Choose Retro ESP32 from the firmware list and let flashing finish on stable power.",
+      "Open the launcher and try a small homebrew title before organizing a larger collection."
     ],
     "useCases": [
-      "Revive an ODROID-GO with a single library interface.",
-      "Compare a homebrew program on several supported systems.",
-      "Build a pocket handheld around the project’s replacement board and an appropriate shell."
+      "Revive an ODROID-GO with one library interface.",
+      "Compare a homebrew program across supported systems.",
+      "Build a pocket handheld around the project’s replacement board and a shell."
     ],
-    "alternatives": "RetroArch inspired the interface and offers a much wider platform ecosystem on larger computers. RetroESP32 packages a narrower collection around the ODROID-GO controls, display and card-based loader.",
+    "alternatives": "RetroArch inspired the interface and covers far more platforms on bigger computers. RetroESP32 fits a smaller set to the ODROID-GO controls, display and card loader.",
     "limitations": [
       "Support for a system cannot guarantee every title runs at the intended speed.",
       "The Hardkernel preparation step explicitly excludes purchased Retro ESP32 units."
@@ -1166,15 +1166,15 @@
     "faqs": [
       {
         "q": "Why is Retro ESP32 missing from the boot menu?",
-        "a": "Check that the extracted .fw file is directly inside odroid/firmware. A ZIP archive or an extra enclosing release folder can leave the loader looking in the wrong place."
+        "a": "Make sure the extracted .fw file sits directly in odroid/firmware. A ZIP or an extra release folder hides it from the loader."
       },
       {
         "q": "Does installing the launcher supply my games?",
-        "a": "The package supplies emulators and management software. Prepare compatible software separately, using the card layout expected by the selected system."
+        "a": "No. It has emulators and a manager. Add compatible software in the layout each system expects."
       },
       {
         "q": "What should I save before preparing a new card?",
-        "a": "Keep a copy of your existing card layout and personal game data on another drive. The firmware package and the launcher’s content directories serve different purposes. After installation, restore a small known-good selection first so you can check each system’s folder arrangement."
+        "a": "Copy your card layout and game data to another drive. After installing, restore a few known-good files to check each system’s folders."
       }
     ],
     "links": {
@@ -1773,23 +1773,23 @@
     }
   },
   "m5stack--m5cardputer-userdemo": {
-    "tagline": "M5Stack’s Cardputer UserDemo puts keyboard input, text editing, recording, infrared controls and ESP-NOW chat behind a launcher for checking a new handheld.",
+    "tagline": "M5Stack’s Cardputer UserDemo is a launcher for testing a new handheld: keyboard, text editor, recorder, infrared controls and ESP-NOW chat.",
     "overview": [
-      "A tiny keyboard computer has several subsystems that can appear healthy during startup and still fail under actual use. The launcher gives each a small job. Type a line into the editor, make a short recording or open the timer and watch how input, drawing and sound behave together.",
-      "The project is also a useful reference for adding an application to the original Cardputer. Its source separates launcher code, application directories and common utilities. Comparing a simple Hello application with the chat implementation shows which parts belong to the shared environment and which belong to an individual tool."
+      "A tiny keyboard computer can boot fine and still fail in use. The launcher gives each subsystem a small job: type in the editor, record a clip or open the timer, and watch input, drawing and sound together.",
+      "It is also a template for your own Cardputer app. Launcher, app directories and shared utilities are separate; compare Hello with chat to see what is shared."
     ],
     "features": [
       {
         "title": "Persistent quiet mode",
-        "detail": "Holding Q while powering on suppresses the first startup sound. Pressing Q in the launcher toggles the setting, updates a muted speaker icon and preserves the choice across restarts."
+        "detail": "Hold Q at power-on to skip the startup sound. Press Q in the launcher to toggle it; a muted speaker icon shows and the setting survives restarts."
       },
       {
         "title": "Peer messaging",
-        "detail": "The chat application collects keyboard input and hands the completed message to an ESP-NOW wrapper. Its drawing code marks sent text and handles lines wider than the screen."
+        "detail": "Chat hands your finished message to an ESP-NOW wrapper, then marks sent text and wraps long lines."
       }
     ],
     "howItWorks": [
-      "The chat source accesses a keyboard and drawing canvas through the hardware abstraction layer. It watches for changes in the key list, builds an input buffer and passes the message bytes and length to the transport helper. The application then updates its own canvas. A visible outgoing line consequently confirms local processing, while a second device is needed to establish that the message arrived."
+      "Chat reads the keyboard and draws through the hardware abstraction layer, builds a buffer from key changes, and passes bytes and length to the transport helper. A sent line on your screen only proves local processing; confirm delivery on a second device."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1800,37 +1800,37 @@
         "ESP-IDF v4.4.6 as linked by the project and a USB data connection",
         "Second compatible device for a two-way chat check"
       ],
-      "notes": "Match the source branch to the product marking before investigating a peripheral problem. The original and ADV instructions intentionally diverge."
+      "notes": "Match the branch to your device marking before chasing a peripheral fault. Original and ADV instructions differ on purpose."
     },
     "setupAndUsage": [
-      "Identify the Cardputer revision and select the main or CardputerADV source branch accordingly.",
-      "Clone M5Cardputer-UserDemo and prepare the referenced ESP-IDF environment with the project dependencies available.",
-      "Enter the repository and run idf.py build, checking that the build completes for the intended hardware.",
-      "Flash the application through the board’s normal ESP-IDF connection and hold Q at startup if the room should stay quiet.",
-      "Use the keyboard and text editor to check input, then record and replay a short sample. Test chat with a second unit separately."
+      "Check your Cardputer revision and pick the main or CardputerADV branch.",
+      "Clone M5Cardputer-UserDemo and set up the referenced ESP-IDF environment.",
+      "Run idf.py build in the repository and confirm it completes.",
+      "Flash over the normal ESP-IDF connection. Hold Q at startup for silence.",
+      "Type in the text editor, record and replay a clip, then test chat with a second unit."
     ],
     "useCases": [
-      "Check a newly received Cardputer for missed keystrokes.",
-      "Prepare quiet handhelds for a classroom demonstration.",
-      "Study how an ESP-NOW message becomes a wrapped line of text on a small screen."
+      "Check a new Cardputer for missed keystrokes.",
+      "Prepare quiet handhelds for a classroom demo.",
+      "Study how an ESP-NOW message becomes a wrapped line on a small screen."
     ],
-    "alternatives": "LILYGO’s T-Deck repository provides separate examples for its keyboard controller and main processor. Cardputer UserDemo brings multiple tests into a single launcher, convenient when evaluating a finished handheld.",
+    "alternatives": "LILYGO’s T-Deck repository has separate examples for its keyboard controller and main processor. Cardputer UserDemo puts several tests in one launcher for checking a finished handheld.",
     "limitations": [
-      "The documented development environment uses an older ESP-IDF release.",
-      "Quiet mode deliberately leaves recorded audio playback audible."
+      "The documented toolchain is an older ESP-IDF release.",
+      "Quiet mode still plays recorded audio."
     ],
     "faqs": [
       {
         "q": "How can I silence the very first boot sound?",
-        "a": "Hold Q as you switch the device on. Pressing Q after the launcher appears changes future behavior but cannot undo a sound already played."
+        "a": "Hold Q as you switch it on. Pressing Q in the launcher only affects later boots."
       },
       {
         "q": "Does the chat application need a cloud messaging account?",
-        "a": "The application source sends through ESP-NOW. Test delivery with another compatible device and verify the receiving screen, since local rendering alone cannot establish delivery."
+        "a": "No. It sends over ESP-NOW. Check the receiving screen, since your own can’t prove delivery."
       },
       {
         "q": "Which application is the simplest starting point for a new Cardputer utility?",
-        "a": "Look at app_hello for the basic application structure and compare it with app_texteditor when you need sustained keyboard input. The launcher and shared utilities show how those individual applications fit into the rest of the demo without duplicating the complete device initialization."
+        "a": "Start with app_hello, and compare app_texteditor if you need sustained typing. The launcher and shared utilities show how apps plug in without repeating device setup."
       }
     ],
     "links": {
@@ -1971,23 +1971,23 @@
     }
   },
   "hardcoreerik--orcsdr": {
-    "tagline": "OrcSDR turns an M5Stack Tab5 and a supported USB RTL-SDR receiver into a portable touchscreen radio with local audio, tuning controls and a spectrum waterfall.",
+    "tagline": "OrcSDR turns an M5Stack Tab5 and a supported USB RTL-SDR into a portable touchscreen radio with local audio, tuning controls and a spectrum waterfall.",
     "overview": [
-      "A typical software-defined radio bench has a receiver hanging off a laptop, with the computer doing the signal processing and drawing the controls. OrcSDR moves that work onto the Tab5. Once installed, the tablet, receiver and appropriate antenna can travel together without a separate computer or Raspberry Pi.",
-      "A dashboard changes more than the appearance of the controls. Broadcast FM can show station information and play stereo audio, AM needs channel spacing appropriate to the region, and the weather page gives direct access to standard NOAA channels. Each puts the controls needed for that kind of listening close to hand."
+      "A typical SDR hangs off a laptop that processes the signal and draws the controls. OrcSDR does that on the Tab5, so tablet, receiver and antenna travel together with no laptop or Raspberry Pi.",
+      "Each dashboard has its own controls. Broadcast FM shows station information and plays stereo, AM uses your region’s channel spacing, and the weather page tunes standard NOAA channels."
     ],
     "features": [
       {
         "title": "Broadcast presets",
-        "detail": "FM supports RDS station information and station seeking. AM provides region-aware tuning and a full-band station search, useful when traveling between areas with different channel plans."
+        "detail": "FM supports RDS station information and seeking. AM has region-aware tuning and a full-band search for areas with different channel plans."
       },
       {
         "title": "Shortwave listening",
-        "detail": "The shortwave dashboard includes AM and upper and lower sideband reception. Station memories make it possible to revisit a broadcast at another time of day."
+        "detail": "The shortwave dashboard receives AM and upper and lower sideband, with station memories to revisit a broadcast later."
       }
     ],
     "howItWorks": [
-      "The RTL-SDR hardware receives the signal and supplies samples through the Tab5 USB host port. OrcSDR handles processing, visualization and audio on the tablet. Receiver design matters particularly at high-frequency shortwave bands below the normal tuner range. The RTL-SDR Blog V4 uses its integrated upconverter, while the V3c uses direct sampling there. Controls and expected reception can differ even when both receivers work on local FM."
+      "The RTL-SDR sends samples through the Tab5 USB host port, and OrcSDR does processing, display and audio. On shortwave below the normal tuner range, the RTL-SDR Blog V4 uses its built-in upconverter while the V3c uses direct sampling. Both may work on FM yet differ on shortwave."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1998,21 +1998,21 @@
         "Supported release image or browser installer and USB data cable",
         "An antenna suited to the desired broadcast band"
       ],
-      "notes": "Check the complete receiver suffix against the compatibility guide. A related tuner sold under a similar name may use a different input path."
+      "notes": "Check the full receiver suffix against the compatibility guide. A similar name may mean a different input path."
     },
     "setupAndUsage": [
-      "Select a supported receiver and look up its shortwave handling if that is the intended use.",
-      "Install the current OrcSDR release on the Tab5 using the linked installation guide or browser flasher.",
+      "Pick a supported receiver and check its shortwave handling if you need it.",
+      "Install the current OrcSDR release on the Tab5 with the linked guide or browser flasher.",
       "Restart the tablet and attach the receiver to its USB host port.",
-      "Connect a suitable antenna and start with a known local FM broadcaster to confirm reception and audio.",
-      "Set regional AM spacing or open the weather dashboard and save useful stations for later comparison."
+      "Connect an antenna and tune a known local FM station to confirm reception and audio.",
+      "Set regional AM spacing or open the weather dashboard, and save useful stations."
     ],
     "useCases": [
       "Carry a compact broadcast receiver on a camping trip.",
       "Compare shortwave reception at different antenna locations.",
-      "Demonstrate how a station appears on a moving waterfall beside its audio."
+      "Show a station on a moving waterfall beside its audio."
     ],
-    "alternatives": "SDR++ on a laptop offers a conventional desktop workspace. OrcSDR favors an integrated touchscreen setup where the receiver plugs straight into the device doing the processing.",
+    "alternatives": "SDR++ on a laptop is a desktop workspace. OrcSDR is a touchscreen setup with the receiver plugged into the device doing the processing.",
     "limitations": [
       "Reception depends on the antenna, local noise and receiver coverage.",
       "Some protocol interpretations and RF measurements still need further characterization."
@@ -2020,15 +2020,15 @@
     "faqs": [
       {
         "q": "Does the Tab5 receive radio stations by itself?",
-        "a": "The documented setup needs a compatible RTL-SDR receiver. The Tab5 provides processing and controls, while the USB device provides the radio front end."
+        "a": "No. It needs a compatible RTL-SDR as the radio front end. The Tab5 does processing and controls."
       },
       {
         "q": "Why can I hear FM but almost no shortwave?",
-        "a": "Check the receiver’s specific HF path and use an antenna appropriate to longer wavelengths. A working local FM station confirms basic operation but says little about shortwave sensitivity."
+        "a": "Check your receiver’s HF path and use an antenna for longer wavelengths. Good FM confirms basic operation, not shortwave sensitivity."
       },
       {
         "q": "Can OrcSDR display the name of an FM broadcaster?",
-        "a": "The FM dashboard supports RDS information when the station transmits it and reception is adequate. A clear audio signal can sometimes be available before the data is decoded reliably. Check another known RDS station before assuming a display fault."
+        "a": "Yes, via RDS, when the station sends it and reception is good. Audio can arrive before the data decodes, so try another known RDS station before suspecting the display."
       }
     ],
     "links": {
@@ -2167,23 +2167,23 @@
     }
   },
   "witnessmenow--spotify-diy-thing": {
-    "tagline": "Spotify DIY Thing puts the artwork and title of the currently playing Spotify track on a dedicated ESP32 screen or a large HUB75 LED panel.",
+    "tagline": "Spotify DIY Thing shows your current Spotify track’s artwork and title on an ESP32 screen or a large HUB75 LED panel.",
     "overview": [
-      "A desk display and a wall display reward different hardware choices. The Cheap Yellow Display integrates a 320 by 240 touchscreen into a compact board. The ESP32 Trinity route drives a separate matrix, giving album artwork a much larger physical presence at the expense of fine detail and a more involved power arrangement.",
-      "The device follows the listening session associated with a Spotify account. The important setup work happens in two stages. First the ESP32 joins Wi-Fi. Then a browser on the same network completes Spotify authorization and returns access to the device. Seeing a network address on the screen is progress even if no artwork has appeared yet."
+      "For a desk, the Cheap Yellow Display is one compact board with a 320 by 240 touchscreen. For a wall, the ESP32 Trinity drives a separate matrix: bigger artwork, less detail, more power work.",
+      "It follows your account’s listening session. Setup has two stages: the ESP32 joins Wi-Fi, then a browser on that network finishes Spotify authorization. A network address on screen is progress, even before artwork shows."
     ],
     "features": [
       {
         "title": "Guided account linking",
-        "detail": "Refresh Token Mode presents the local address needed to finish authorization. Its page supplies the callback address for the Spotify application, reducing the need to guess network settings."
+        "detail": "Refresh Token Mode shows the local address for authorization. That page gives your Spotify app’s callback address, so you don’t guess network settings."
       },
       {
         "title": "Dedicated display configuration",
-        "detail": "The CYD build includes a TFT_eSPI User_Setup.h in DisplayConfig. It supplies the panel configuration needed by the manually installed graphics library."
+        "detail": "The CYD build ships a TFT_eSPI User_Setup.h in DisplayConfig with the panel settings the manually installed library needs."
       }
     ],
     "howItWorks": [
-      "The ESP32 obtains permission to request playback information from Spotify and uses the returned metadata and artwork to update its display. A refresh token supports continued access after an initial authorization expires. WiFiManager handles network setup separately. That separation gives a useful diagnostic sequence when moving the device to another room or router, since a missing network connection prevents the local authorization page from being reachable."
+      "The ESP32 reads playback info from Spotify and draws the metadata and artwork. A refresh token keeps access after the first authorization expires. WiFiManager handles the network separately, so after moving routers fix Wi-Fi first; without it the authorization page is unreachable."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2194,37 +2194,37 @@
         "Spotify account and developer application with an accepted callback URI",
         "PlatformIO or Arduino IDE with the display-specific libraries"
       ],
-      "notes": "Check current Spotify developer requirements before buying hardware. The repository identifies the software as a work in progress, and authorization rules can change independently of the firmware."
+      "notes": "Check Spotify’s current developer requirements before buying hardware. The repository calls the software a work in progress, and Spotify can change authorization rules at any time."
     },
     "setupAndUsage": [
-      "Choose the CYD or matrix build and select the corresponding PlatformIO environment. For a manual CYD build apply the supplied TFT_eSPI setup.",
-      "Create the Spotify application and prepare its credentials according to the project’s account setup instructions.",
-      "Flash the board and configure Wi-Fi. Leave the refresh token blank for the initial guided flow.",
-      "From a phone or computer on the same network, open the address displayed in Refresh Token Mode.",
-      "Register the callback shown on that page, choose Spotify Auth and approve access. Start playback elsewhere and check the screen."
+      "Pick the CYD or matrix PlatformIO environment; manual CYD builds need the supplied TFT_eSPI setup.",
+      "Create the Spotify app and credentials per the project’s account setup instructions.",
+      "Flash the board and set up Wi-Fi, leaving the refresh token blank for the guided run.",
+      "On a device on the same network, open the address shown in Refresh Token Mode.",
+      "Register the callback shown, choose Spotify Auth and approve. Start playback elsewhere and check the screen."
     ],
     "useCases": [
-      "Show album artwork beside a desktop audio system.",
+      "Show album artwork beside a desk audio system.",
       "Build a large pixel-art now-playing display for a listening room.",
-      "Follow a household listening session without keeping a phone screen awake."
+      "Follow household listening without keeping a phone screen awake."
     ],
-    "alternatives": "Spotify’s own app combines playback and browsing. DIY Thing focuses on a persistent physical display and lets builders choose between a small LCD and a large LED matrix.",
+    "alternatives": "Spotify’s app combines playback and browsing. DIY Thing is a permanent display, on a small LCD or a large LED matrix.",
     "limitations": [
-      "The project depends on continued Spotify API access.",
-      "A global TFT_eSPI setup replacement may affect other Arduino projects using that library."
+      "It depends on continued Spotify API access.",
+      "Replacing the global TFT_eSPI setup may affect other Arduino projects using that library."
     ],
     "faqs": [
       {
         "q": "Is the ESP32 streaming the song to speakers?",
-        "a": "The documented function is displaying the current track and artwork. Keep a separate Spotify playback device available for the listening session."
+        "a": "No. It shows the track and artwork. You still need a separate Spotify playback device."
       },
       {
         "q": "Why does authorization stop at the callback page?",
-        "a": "Compare the registered URI with the exact address shown by the device and check Spotify’s current redirect rules. The browser must also be able to reach the ESP32 on the local network."
+        "a": "Compare the registered URI with the exact address the device shows, and check Spotify’s current redirect rules. Your browser must also reach the ESP32 locally."
       },
       {
         "q": "Which screen is the simplest option for a first build?",
-        "a": "The CYD integrates the ESP32, display and touch hardware on one board. It avoids choosing a separate HUB75 panel and matching its power supply. Verify the ESP32-2432S028R variant before selecting the display configuration."
+        "a": "The CYD, with ESP32, display and touch on one board and no HUB75 panel or power supply to match. Confirm it is the ESP32-2432S028R first."
       }
     ],
     "links": {
@@ -2561,48 +2561,48 @@
     }
   },
   "opengrid-3d--opengrid-docs": {
-    "tagline": "openGrid organizes walls and desks around printable 28 mm cells, with front-access attachments and guides for combining tiles, cable routing and existing storage systems.",
+    "tagline": "openGrid builds wall and desk storage from printable 28 mm cells, with front-access attachments and guides for tiles, cable routing and other storage systems.",
     "overview": [
-      "Once a panel is screwed under a desk, reaching behind it to change an accessory can mean taking the entire installation apart. The openGrid board guide makes front access a central design choice. A shelf, cable holder or tool mount can change while the board remains attached to its supporting surface.",
-      "The framework has two principal board thicknesses. The 6.8 mm full board is intended for more substantial attachments, while the 4 mm light board saves depth and includes holes for direct wall mounting. Both use the same spacing. The choice affects available clearance behind a monitor or inside a cabinet as well as the amount of material printed."
+      "Swapping an accessory behind a panel under a desk can mean taking it all down. openGrid uses front access, so you change a shelf, cable holder or tool mount while the board stays put.",
+      "Both board thicknesses share one spacing. The 6.8 mm full board takes heavier attachments; the 4 mm light board saves depth and material and has holes for direct wall mounting."
     ],
     "features": [
       {
         "title": "Modular coverage",
-        "detail": "Individual printed squares combine into larger surfaces. A damaged section or a new strip beside a workbench can be handled without printing the entire layout again."
+        "detail": "Printed squares join into larger surfaces, so you can replace or add a section without reprinting the layout."
       },
       {
         "title": "Accessory integrations",
-        "detail": "The documentation includes dedicated routes for Underware 2.0 cable management, Multiconnect and Gridfinity, plus references to other mounting ecosystems."
+        "detail": "The docs have routes for Underware 2.0 cable management, Multiconnect and Gridfinity, plus pointers to other mounting systems."
       }
     ],
     "howItWorks": [
-      "A regular 28 by 28 mm pattern establishes attachment positions across adjoining panels. Gridfinity’s usual 42 mm pitch aligns with that pattern every 84 mm, where three openGrid intervals equal two Gridfinity intervals. The actual holder or adapter still determines how parts engage. Parametric OpenSCAD models and linked tile generators let builders make board sizes suited to the available wall and printer bed."
+      "A 28 by 28 mm pattern sets attachment points across panels. Gridfinity’s 42 mm pitch lines up every 84 mm, where three openGrid intervals equal two Gridfinity ones, though the holder still decides how parts engage. Parametric OpenSCAD models and linked tile generators size boards to your wall and printer bed."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Desktop filament printer and the full or light openGrid board models",
-        "Compatible front-mounted accessories and appropriate metric fasteners"
+        "Filament printer and the full or light openGrid board models",
+        "Front-mounted accessories and metric fasteners"
       ],
       "prerequisites": [
-        "Measurements of the mounting surface, available depth and usable printer area",
-        "Slicer and optional OpenSCAD or linked tile generator for custom dimensions"
+        "Measurements of the surface, available depth and printer bed",
+        "Slicer, plus OpenSCAD or a linked tile generator for custom sizes"
       ],
       "notes": "Select anchors for the supporting material and expected load. Board thickness alone cannot establish a safe weight capacity for a wall installation."
     },
     "setupAndUsage": [
-      "Measure the intended surface and mark areas that must stay clear for plugs, hinges and moving desk hardware.",
-      "Choose full or light panels and plan the layout in 28 mm intervals, keeping tile seams accessible.",
-      "Download a board model from the linked collection or generate a tile that fits the printer.",
-      "Print a small section and one matching attachment, then check front insertion, removal and cable clearance.",
-      "Mount the tested panels with suitable hardware and add accessories progressively, checking for movement under the actual load."
+      "Measure the surface and mark areas to keep clear for plugs, hinges and moving desk parts.",
+      "Choose full or light panels and plan in 28 mm intervals, keeping tile seams reachable.",
+      "Download a board model or generate a tile that fits your printer.",
+      "Print a small section and one attachment, then test front insertion, removal and cable clearance.",
+      "Mount the tested panels with suitable hardware, then add accessories one at a time, checking for movement under the actual load."
     ],
     "useCases": [
-      "Route charger cables under a desk with Underware accessories.",
-      "Arrange frequently used hand tools on a modular wall.",
-      "Add a Gridfinity-compatible shelf beside an existing drawer organizer."
+      "Route charger cables under a desk with Underware.",
+      "Hang frequently used hand tools on a modular wall.",
+      "Add a Gridfinity-compatible shelf beside a drawer organizer."
     ],
-    "alternatives": "Multiboard and Honeycomb Storage Wall have their own attachment geometries. openGrid is worth considering when a regular square pattern, front access and integration with Underware are priorities.",
+    "alternatives": "Multiboard and Honeycomb Storage Wall use their own geometry. openGrid fits if you want a square pattern, front access and Underware support.",
     "limitations": [
       "System compatibility can require a dedicated connector or adapter.",
       "A printed part’s strength depends on material, orientation, print quality and mounting conditions."
@@ -2610,15 +2610,15 @@
     "faqs": [
       {
         "q": "Which board should I use behind a shallow cabinet door?",
-        "a": "The 4 mm light board saves 2.8 mm compared with the full board. Include the attachment depth and the door’s swing clearance in the measurement."
+        "a": "The 4 mm light board saves 2.8 mm over the full board. Add attachment depth and door swing clearance."
       },
       {
         "q": "Can I resize a panel by scaling the STL?",
-        "a": "Uniform scaling changes the connector geometry and grid pitch. Generate a different cell count instead so existing accessories continue to fit."
+        "a": "No. Scaling changes connector geometry and pitch. Generate a different cell count instead."
       },
       {
         "q": "How can I combine a 42 mm bin grid with a 28 mm wall grid?",
-        "a": "Plan the repeating layout around 84 mm intervals, then choose a compatible holder from the Gridfinity integration. The shared interval helps with spacing, but the holder still needs the correct attachment geometry for both systems."
+        "a": "Plan around 84 mm intervals and use a holder from the Gridfinity integration, which has the geometry both systems need."
       }
     ],
     "links": {
@@ -3083,65 +3083,65 @@
     }
   },
   "armoredturtle--boxturtle": {
-    "tagline": "BoxTurtle automates filament changes on Klipper printers using modular spool lanes, driven feeders and a configurable path to the toolhead.",
+    "tagline": "BoxTurtle automates filament changes on Klipper printers using modular spool lanes, driven feeders and a configurable toolhead path.",
     "overview": [
-      "The standard BoxTurtle V1.1 build has four lanes, but Armored Turtle’s bill-of-materials configurator covers two through six. Lane count determines more than how many colors are available. It changes the number of repeated mechanisms to print, assemble, wire and verify before a long multicolor job.",
-      "The next decision is how those lanes meet. A combination buffer integrates buffering into the hub. A load-only hub needs a separate buffer downstream. Passthrough keeps the PTFE lines separate for arrangements such as a remote hub or tool changer. Choosing this path first prevents ordering parts for two incompatible layouts."
+      "BoxTurtle V1.1 has four lanes as standard; Armored Turtle’s bill-of-materials configurator covers two through six. Each lane is one more mechanism to print, wire and test.",
+      "Then choose how lanes meet: a combination buffer (hub with buffering), a load-only hub (separate buffer downstream) or passthrough (separate PTFE lines for a remote hub or tool changer). Decide first so you order parts for one layout."
     ],
     "features": [
       {
         "title": "Extruder options",
-        "detail": "V1.1 defaults to APEX, combining LDO Orbiter gears with a BMG geartrain. The configurator also lists the original SMOL and the quieter SMOL V2 using HGX Lite V2.0 gears."
+        "detail": "V1.1 defaults to APEX: LDO Orbiter gears with a BMG geartrain. The configurator also offers the original SMOL and the quieter SMOL V2 with HGX Lite V2.0 gears."
       },
       {
         "title": "Assembly aids",
-        "detail": "The STL collection includes a motor mount helper, a 12-tooth pinion tool and a trigger jig. These are useful when repeating the same setup across several lanes."
+        "detail": "The STLs include a motor mount helper, a 12-tooth pinion tool and a trigger jig for repeating setup on every lane."
       }
     ],
     "howItWorks": [
-      "Each lane manages a spool and feeds filament toward the selected routing hardware. During a change the system has to withdraw one filament, manage the returning length and advance another toward the printer. A buffer accommodates differences between feeder delivery and toolhead consumption. The required AFC-Klipper Add-On coordinates this behavior with the printer, so mechanical assembly and software commissioning belong to the same build plan."
+      "On a change, one lane retracts its filament and another advances, while a buffer absorbs the speed gap between feeder and toolhead. The required AFC-Klipper Add-On coordinates this, so plan software with the build."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Klipper-based printer with compatible filament path and AFC-Lite controller",
+        "Klipper printer with a compatible filament path and AFC-Lite controller",
         "APEX, SMOL or SMOL V2 lane hardware selected for the build",
         "Optional Voron hard mounts for 250, 300 and 350 configurations"
       ],
       "prerequisites": [
         "AFC-Klipper Add-On and current Armored Turtle startup documentation",
-        "Printed chassis and module parts, PTFE routing and the configured hardware list"
+        "Printed chassis and modules, PTFE routing and the configured hardware list"
       ],
-      "notes": "The project recommends checking that a purchased kit contains AFC-Lite. Verify the controller marking directly because similarly advertised kits may substitute another board."
+      "notes": "The project advises checking that a bought kit includes AFC-Lite. Read the controller marking yourself; similar kits may ship another board."
     },
     "setupAndUsage": [
-      "Use the official V1.1 configurator to choose lane count, extruder type, hub arrangement and indicators, then export the parts list.",
-      "Match the list to the CAD and STL revision and print a single set of lane parts and assembly tools first.",
-      "Assemble and check the spooler, feeder and filament route before repeating the assembly for remaining lanes.",
-      "Install the selected hub and buffer, check sensor connections and configure the AFC-Klipper Add-On using the current guide.",
-      "Verify loading and unloading on each lane individually before scheduling a supervised two-material test."
+      "In the V1.1 configurator, pick lane count, extruder, hub and indicators, then export the parts list.",
+      "Match the list to the CAD and STL revision and print one lane’s parts and tools first.",
+      "Build and check that lane’s spooler, feeder and filament route before the rest.",
+      "Install hub and buffer, check sensors and configure the AFC-Klipper Add-On per the current guide.",
+      "Test loading and unloading on each lane before a supervised two-material print."
     ],
     "useCases": [
       "Add automatic color swaps to a Voron.",
       "Route separate filament lines to a remote combining hub.",
       "Build a compact two-lane machine for contrasting labels."
     ],
-    "alternatives": "Bambu Lab’s AMS is integrated with its printer ecosystem. BoxTurtle gives Klipper owners control over lane count, feed mechanisms and mounting at the cost of a more involved build.",
+    "alternatives": "Bambu Lab’s AMS is tied to its printers. BoxTurtle gives Klipper owners a choice of lanes, feeders and mounts, with a harder build.",
     "limitations": [
       "A load-only hub leaves buffering to separate hardware.",
-      "Older repository BOM and startup documents redirect to the current official documentation."
+      "Older repository BOM and startup docs redirect to the current official docs."
     ],
     "faqs": [
       {
         "q": "Do I have to build four lanes?",
-        "a": "No. Four is the standard V1.1 arrangement, while the configurator offers two to six. Generate the parts list for the actual count before ordering motors and printed pieces."
+        "a": "No. Four is standard for V1.1; the configurator offers two to six. Generate the parts list for your count before ordering."
       },
       {
         "q": "Can I use the printed parts without AFC software?",
-        "a": "The project requires the AFC-Klipper Add-On for automated changes. The mechanical parts alone cannot coordinate lane selection and filament movement with a print."
+        "a": "Not for automated changes. The AFC-Klipper Add-On is required to coordinate lanes and filament with the print."
       },
       {
         "q": "Which configuration keeps each spool on an independent tube?",
-        "a": "Select passthrough in the bill-of-materials configurator. Each lane retains its own PTFE line, useful when the combining point is located elsewhere. Plan the downstream buffer and routing before deciding where the changer will sit relative to the printer."
+        "a": "Passthrough. Each lane keeps its own PTFE line to a combining point elsewhere. Plan the downstream buffer and routing before placing the changer."
       }
     ],
     "links": {
@@ -3214,23 +3214,23 @@
     }
   },
   "ultimaker--curaengine": {
-    "tagline": "CuraEngine is the C++ slicing program behind UltiMaker Cura. It can also generate printer G-code inside another application or an automated build workflow.",
+    "tagline": "CuraEngine is the C++ slicer behind UltiMaker Cura. Run it inside another app or an automated build to generate printer G-code.",
     "overview": [
-      "The desktop Cura application gives a person a model view, profiles and controls. CuraEngine performs the geometry and path calculations underneath. That separation is useful for a print service that already has an upload interface or an engineering team comparing how a set of models slices after a software change.",
-      "A repeatable integration needs more than a mesh. Machine dimensions, extruder settings, material assumptions and the exact engine version all influence the result. Saving those inputs together makes it possible to investigate why a new build changed support volume or print time without relying on somebody’s recollection of desktop settings."
+      "Cura gives you the model view, profiles and controls; CuraEngine does the geometry and path math underneath. That suits a print service with its own upload page, or a team checking how models slice after a software change.",
+      "For repeatable results, save machine dimensions, extruder settings, material assumptions and the exact engine version with the mesh. Then you can explain why support volume or print time changed."
     ],
     "features": [
       {
         "title": "Layer planning",
-        "detail": "Separate source modules cover slicing, skin and infill areas, path ordering and extruder plans. This division helps developers trace a change from cross-section geometry to the final movement sequence."
+        "detail": "Separate modules handle slicing, skin and infill, path ordering and extruder plans, so you can trace a change from cross-section to final moves."
       },
       {
         "title": "Optional integrations",
-        "detail": "The CMake configuration exposes Arcus support and optional tests and benchmarks. A standalone integration can review those choices against the communication and verification features it actually needs."
+        "detail": "CMake exposes Arcus support and optional tests and benchmarks. Enable only what you need."
       }
     ],
     "howItWorks": [
-      "The slicer intersects the mesh with successive layer planes and organizes the resulting outlines. Polygon processing determines regions for walls, surface skin, infill and support. LayerPlan and related classes organize movement and extrusion, while the G-code writer translates the plan into printer instructions. A defect visible in the layer outlines calls for a different investigation from an unnecessary travel move between otherwise correct islands."
+      "The slicer cuts the mesh into layers. Polygon processing finds walls, skin, infill and support; LayerPlan orders movement and extrusion; the G-code writer emits instructions. A bad outline and a wasted travel move between correct islands are different bugs in different code."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3241,37 +3241,37 @@
         "CuraEngine source and the dependencies declared in conanfile.py",
         "Known test mesh, compatible settings definitions and a G-code viewer"
       ],
-      "notes": "The build imports UltiMaker’s standardprojectsettings module and requires an out-of-source build. A bare compiler and CMake installation may lack the necessary package configuration."
+      "notes": "The build imports UltiMaker’s standardprojectsettings module and needs an out-of-source build. A bare compiler and CMake may lack the package setup."
     },
     "setupAndUsage": [
-      "Choose an engine revision that matches the intended Cura definitions and review the linked installation instructions.",
-      "Prepare the Conan dependencies and project settings specified by the recipe, including optional communication components where required.",
-      "Configure an external build directory, enable unit tests if desired and use the recipe’s CMake build sequence.",
-      "Run the resulting console application’s help and use its slice mode with a small reference model and explicit machine definitions.",
-      "Open the resulting G-code in a viewer and check dimensions, start commands and tool selection before considering a supervised print."
+      "Pick an engine revision matching your Cura definitions and read the linked install instructions.",
+      "Set up the recipe’s Conan dependencies and project settings, plus communication components if needed.",
+      "Configure an external build directory, optionally enable unit tests, and follow the recipe’s CMake steps.",
+      "Run the console app’s help, then slice a small reference model with explicit machine definitions.",
+      "Check the G-code’s dimensions, start commands and tool selection in a viewer before a supervised print."
     ],
     "useCases": [
       "Add slicing to a custom print submission service.",
       "Compare toolpaths across two engine revisions.",
-      "Investigate support generation on a repeatable collection of test meshes."
+      "Investigate support generation on a fixed set of test meshes."
     ],
-    "alternatives": "UltiMaker Cura is the easier choice for interactive preparation. CuraEngine is the component to integrate when another application already owns model selection, settings and job management.",
+    "alternatives": "UltiMaker Cura is easier for interactive prep. Use CuraEngine when another app already handles models, settings and jobs.",
     "limitations": [
-      "The console engine does not supply the complete desktop profile-selection experience.",
-      "The project uses AGPL licensing, which deserves review when embedding it in a distributed or networked service."
+      "The console engine lacks the desktop app’s profile selection.",
+      "It is AGPL licensed; review the terms before embedding it in a distributed or networked service."
     ],
     "faqs": [
       {
         "q": "Can I use CuraEngine without opening Cura?",
-        "a": "Yes. The engine is a separate console application. Your integration must provide the model and appropriate settings that the desktop interface would ordinarily assemble."
+        "a": "Yes. It is a separate console app, but you supply the model and the settings Cura would normally assemble."
       },
       {
         "q": "Why does my automated slice differ from the desktop result?",
-        "a": "Compare the engine revision, inherited machine definitions, extruder values and material overrides. Matching the layer height alone leaves many path-planning inputs unspecified."
+        "a": "Compare engine revision, inherited machine definitions, extruder values and material overrides. Layer height alone leaves most path-planning inputs open."
       },
       {
         "q": "Where should I look when infill is correct but the print order seems inefficient?",
-        "a": "Inspect the path ordering and layer planning modules after confirming the underlying infill regions. Comparing one layer’s geometry with the emitted movement sequence helps separate a polygon-generation issue from a decision about which segment to visit next."
+        "a": "Confirm the infill regions, then read the path ordering and layer planning modules. Comparing one layer’s geometry with its moves separates a polygon bug from a visit-order choice."
       }
     ],
     "links": {

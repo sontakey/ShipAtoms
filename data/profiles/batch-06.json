@@ -830,28 +830,28 @@
     }
   },
   "rossumur--esp_8_bit": {
-    "tagline": "ESP_8_BIT generates color composite television output directly on an ESP32 while emulating an Atari 8-bit computer, NES or Sega Master System.",
+    "tagline": "ESP_8_BIT makes color composite TV output on an ESP32 while emulating an Atari 8-bit computer, NES or Sega Master System.",
     "overview": [
-      "The circuit is deliberately small. The original ESP32 supplies a video signal on pin 25 and audio on pin 18 by default. A television with a composite input becomes the display, and a compatible wireless keyboard or controller provides input. That makes the project particularly interesting for a workbench with an older monitor and no dedicated graphics board.",
-      "The Atari configuration supports a different kind of session from a console emulator. With a keyboard you can type a BASIC program and work with disk images. The repository includes a browser-based ATR image explorer, useful when checking the contents of a disk before rebuilding the data image for the board."
+      "The circuit is tiny. The original ESP32 outputs video on pin 25 and audio on pin 18 by default. A TV with composite input is the display, and a wireless keyboard or controller is the input.",
+      "The Atari build works like a computer: type BASIC on a keyboard and use disk images. A browser-based ATR image explorer checks a disk before you rebuild the board’s data image."
     ],
     "features": [
       {
         "title": "Television standards",
-        "detail": "A compile-time selection chooses NTSC or PAL color timing to match the display."
+        "detail": "A compile-time setting picks NTSC or PAL color timing."
       },
       {
         "title": "Wireless controls",
-        "detail": "Bluetooth Classic keyboards and Wii Remotes are supported alongside several infrared keyboards and joysticks."
+        "detail": "Bluetooth Classic keyboards and Wii Remotes work, plus several infrared keyboards and joysticks."
       },
       {
         "title": "Separate data upload",
-        "detail": "The Arduino sketch and the prepared media directory are transferred independently, allowing changes to the contents without rewriting emulator code."
+        "detail": "The sketch and media directory upload separately, so you can change contents without touching emulator code."
       }
     ],
     "howItWorks": [
-      "Composite video carries brightness, color and synchronization over a single analog connection. The firmware schedules samples through the ESP32 I2S0 hardware so the television receives a correctly timed waveform. That peripheral would ordinarily be a candidate for audio, so sound takes a separate path. The design notes explain pulse modulation and the value of filtering a high-speed digital audio output before amplification.",
-      "The infrared route is especially interesting for a television setup where a spare keyboard is already available. The project lists several WebTV keyboard variants sold under names including MSN TV and UltimateTV, along with Retron controllers. Check the receiver wiring before trying them. Infrared requires an optical path to the receiver and is independent of the brief Bluetooth discovery period."
+      "Composite video carries brightness, color and sync on one analog wire. The firmware times samples through the ESP32 I2S0 hardware, which would normally handle audio, so sound takes a separate path. The design notes cover pulse modulation and filtering the digital audio before amplifying it.",
+      "Infrared suits a spare keyboard. The project lists WebTV keyboard variants, sold as MSN TV and UltimateTV, plus Retron controllers. Check the receiver wiring first. Infrared needs line of sight and ignores the short Bluetooth discovery window."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -862,21 +862,21 @@
         "Arduino IDE with ESP32 support and sketch data upload tool",
         "Composite cable and audio connection following the schematic"
       ],
-      "notes": "A newer ESP32 family member may lack the original DAC or Bluetooth Classic. Verify those peripherals before planning a substitution."
+      "notes": "A newer ESP32 family chip may lack the original DAC or Bluetooth Classic. Check before you substitute."
     },
     "setupAndUsage": [
-      "Wire the video output and common ground as shown in the schematic and prepare the audio connection.",
+      "Wire the video output and common ground per the schematic and prepare the audio connection.",
       "Open esp_8_bit.ino and set VIDEO_STANDARD for the television.",
       "Select the desired EMULATOR definition, compile and upload the sketch.",
       "Prepare the matching data folder and run ESP32 Sketch Data Upload.",
-      "Put the controller into discovery mode before rebooting so it is visible during the initial search."
+      "Put the controller in discovery mode before rebooting so the board finds it."
     ],
     "useCases": [
       "Type Atari BASIC programs on a television.",
-      "Inspect a personal ATR collection and test selected disk images.",
-      "Study how digital sample timing produces analog color video."
+      "Inspect your ATR collection and test selected disk images.",
+      "See how digital sample timing makes analog color video."
     ],
-    "alternatives": "Retro-Go targets LCD handhelds with integrated controls. ESP_8_BIT is the more direct study of television waveforms and wireless input. A Raspberry Pi emulator is easier to connect to an HDMI-only screen.",
+    "alternatives": "Retro-Go targets LCD handhelds. ESP_8_BIT is a direct study of TV waveforms and wireless input. For an HDMI-only screen, a Raspberry Pi emulator is easier.",
     "limitations": [
       "The Bluetooth search window at startup lasts about five seconds.",
       "The television needs composite input or a suitable converter.",
@@ -885,11 +885,11 @@
     "faqs": [
       {
         "q": "Why is there a picture but no color?",
-        "a": "Check the selected NTSC or PAL standard against the monitor. A display can lock to synchronization while failing to decode the color signal."
+        "a": "Check the NTSC or PAL setting. A display can lock to sync but fail to decode color."
       },
       {
         "q": "Why is my media missing after uploading the program?",
-        "a": "The sketch upload transfers executable code. Upload the prepared data directory separately using the Arduino filesystem tool."
+        "a": "The sketch upload sends only code. Upload the data folder with the Arduino filesystem tool."
       }
     ],
     "links": {
@@ -1588,53 +1588,53 @@
     }
   },
   "laxilef--otgateway": {
-    "tagline": "OTGateway connects an OpenTherm boiler to an ESP controller, combining heating and hot-water settings with sensor feedback and Home Assistant integration.",
+    "tagline": "OTGateway links an OpenTherm boiler to an ESP controller for heating and hot-water control, sensor feedback and Home Assistant.",
     "overview": [
-      "A boiler can often do more than switch between full heat and idle. OpenTherm lets a controller request a water temperature and read operating information supported by the appliance. OTGateway makes those values available through a dashboard and automation interfaces, which helps explain why a room is warming slowly or a boiler is cycling frequently.",
-      "The heating logic can use feedback from indoor temperature or a weather-dependent curve. These approaches answer different questions. A curve estimates the water temperature needed for current outdoor conditions. A PID controller considers how far the measured room temperature is from the target and how that error changes over time."
+      "OpenTherm lets a controller request a boiler water temperature, not just on or off, and read supported operating data. OTGateway shows it in a dashboard and automations, which helps explain a slow-warming room or frequent cycling.",
+      "Heating follows room temperature or a weather curve. A curve estimates the water temperature outdoor conditions need. A PID controller tracks the room’s gap from target and how it changes."
     ],
     "features": [
       {
         "title": "Separate water settings",
-        "detail": "Space heating and domestic hot water have separate controls where the appliance supports them. The dashboard can also expose the calculated heating-water setpoint."
+        "detail": "Space heating and domestic hot water get separate controls where supported, and the dashboard can show the calculated heating-water setpoint."
       },
       {
         "title": "External measurements",
-        "detail": "Dallas 1-Wire, 10 kOhm NTC and supported Bluetooth sensors can report room, outdoor or pipe temperatures."
+        "detail": "Dallas 1-Wire, 10 kOhm NTC and supported Bluetooth sensors report room, outdoor or pipe temperatures."
       },
       {
         "title": "Local fallback",
-        "detail": "Emergency behavior is designed for loss of services such as Wi-Fi, MQTT or temperature input."
+        "detail": "Emergency behavior covers loss of Wi-Fi, MQTT or temperature input."
       }
     ],
     "howItWorks": [
-      "An OpenTherm adapter handles the electrical interface between the boiler bus and the microcontroller. Firmware combines sensor readings with the configured control mode and sends requests to the boiler. MQTT carries state and settings to Home Assistant, while a REST interface supplies another integration path. The boiler retains its own internal limits and safety controls, which determine how it responds to a request.",
-      "For a useful heating test, log the room target, measured room temperature, calculated water request and actual boiler temperature together. A rising request with flat water temperature points to a different issue from a flat request during a cold spell. The dashboard’s OpenTherm connection indicator helps establish whether a missing value reflects a communication problem before you change the heating curve."
+      "An OpenTherm adapter links the boiler bus to the microcontroller. Firmware combines sensor readings with the control mode and sends requests. MQTT carries state to Home Assistant, with REST as another route. The boiler retains its own internal limits and safety controls, which determine how it responds to a request.",
+      "To test, log room target, room temperature, water request and boiler temperature together. A rising request with flat water temperature differs from a flat request in a cold spell. Check the OpenTherm connection indicator before changing the curve."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "OpenTherm-compatible boiler and suitable bus adapter",
-        "Supported ESP boards including LOLIN S2 Mini and S3 Mini targets"
+        "Supported ESP boards including LOLIN S2 Mini and S3 Mini"
       ],
       "prerequisites": [
         "Confirmed appliance wiring documentation and qualified installation where required",
-        "MQTT broker for Home Assistant integration and relevant temperature sensors"
+        "MQTT broker for Home Assistant and the temperature sensors you need"
       ],
       "notes": "Verify that the appliance exposes OpenTherm terminals. A thermostat connector intended for switched mains or a proprietary bus is incompatible."
     },
     "setupAndUsage": [
-      "Check the boiler manual and choose a documented adapter and supported ESP board.",
-      "Install firmware with the web flasher and complete network setup on the bench.",
+      "Check the boiler manual and pick a documented adapter and supported ESP board.",
+      "Install firmware with the web flasher and set up the network on the bench.",
       "Have the adapter connected to the designated OpenTherm terminals with the appliance safely isolated.",
-      "Confirm reported temperatures and boiler status before enabling an automatic heating strategy.",
-      "Configure the sensor sources and MQTT integration, then observe a heating cycle before tuning the curve."
+      "Confirm reported temperatures and boiler status before enabling automatic heating.",
+      "Set up sensors and MQTT, then watch a heating cycle before tuning."
     ],
     "useCases": [
-      "Use outdoor temperature to adjust radiator water temperature.",
-      "Record boiler requests and actual temperatures during short cycling.",
-      "Keep domestic hot-water settings visible alongside room heating in Home Assistant."
+      "Adjust radiator water temperature from outdoor temperature.",
+      "Log boiler requests and actual temperatures during short cycling.",
+      "Show hot-water settings next to room heating in Home Assistant."
     ],
-    "alternatives": "A relay thermostat is suitable for appliances with a simple demand input. OTGateway suits a compatible modulating boiler where requested water temperature and returned operating data are useful.",
+    "alternatives": "A relay thermostat suits a simple demand input. OTGateway suits a compatible modulating boiler.",
     "limitations": [
       "Available values depend on the boiler’s OpenTherm implementation.",
       "An incorrectly located room sensor can distort automatic control.",
@@ -1643,11 +1643,11 @@
     "faqs": [
       {
         "q": "Can Home Assistant supply the outdoor temperature?",
-        "a": "The integration guide includes reporting an outdoor value through Home Assistant. Check update frequency and fallback behavior before using it for weather compensation."
+        "a": "Yes, per the integration guide. Check update frequency and fallback before using it for weather compensation."
       },
       {
         "q": "Why does the water setpoint change while the room target stays fixed?",
-        "a": "The controller varies the requested water temperature to maintain the room target. Compare measured indoor and outdoor values with the selected control curve."
+        "a": "The controller varies the water request to hold the room target. Compare indoor and outdoor readings with the curve."
       }
     ],
     "links": {
@@ -2486,28 +2486,28 @@
     }
   },
   "povle--spark-synth": {
-    "tagline": "Spark is a portable ESP32-S3 synthesizer with a low-profile mechanical keybed, sixteen physical knobs and a joystick for pitch bends.",
+    "tagline": "Spark is a portable ESP32-S3 synthesizer with a low-profile mechanical keybed, sixteen knobs and a pitch-bend joystick.",
     "overview": [
-      "The design borrows its key feel from a computer keyboard. The prototype uses Keychron Low Profile Silent switches and a separate bank of potentiometers. That layout gives the player access to many continuous parameters without having to navigate a small menu for each adjustment. The firmware and hardware drawings live in separate repositories.",
-      "AMY handles sound generation, with instrument implementations for analog-style synthesis, DX7 and Juno modes, piano and sampling. Looking through those files shows where an instrument interprets a physical movement. The lower-level controls code is responsible for making a noisy analog reading stable enough to use in the first place."
+      "The keys use Keychron Low Profile Silent switches, and a bank of potentiometers lets you turn many parameters without menu diving. Firmware and hardware drawings live in separate repositories.",
+      "AMY makes the sound: analog-style synthesis, DX7 and Juno modes, piano and sampling. Each instrument file maps movement to sound; the controls code turns noisy analog readings into stable values."
     ],
     "features": [
       {
         "title": "Multiplexed knobs",
-        "detail": "Four select lines address the potentiometer channels. Firmware allows the signal to settle before normalizing the ADC reading and preparing the smoothing filter."
+        "detail": "Four select lines address the potentiometers. The firmware lets each signal settle, then normalizes the ADC reading and primes the smoothing filter."
       },
       {
         "title": "Control locking",
-        "detail": "The program records current knob positions when controls are locked. A deliberate movement is needed to take over a parameter, reducing jumps when switching context."
+        "detail": "Locking records knob positions. You must move a knob deliberately to take over its parameter, so values don’t jump when you switch context."
       },
       {
         "title": "Digital sound output",
-        "detail": "AMY is configured for I2S with reverb and echo enabled and an audible startup check."
+        "detail": "AMY runs over I2S with reverb, echo and an audible startup check."
       }
     ],
     "howItWorks": [
-      "The sketch creates an input task on core zero. In normal synth operation it scans frequently and yields for about two milliseconds between passes. Bluetooth mode suspends this background scan and transfers keyboard handling to the main loop after allowing an I2C read to finish. Separating the two paths helps keep the Bluetooth radio and keyboard access from competing for the same execution time.",
-      "The control initialization code reads each knob before playback and loads both the smoothed value and last transmitted value from that reading. Without this initialization, a filter starting at zero could appear to sweep every parameter toward its physical setting during startup. A useful test is to power up twice with deliberately different knob positions and listen for unintended parameter movement."
+      "An input task on core zero scans often, yielding about two milliseconds between passes. Bluetooth mode suspends it and moves keyboard handling to the main loop once any I2C read ends, so radio and keyboard don’t compete.",
+      "At startup each knob’s smoothed and last-sent values come from a real reading, so a filter starting at zero doesn’t sweep every parameter. Test by powering up twice with different knob positions and listening for drift."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2518,34 +2518,34 @@
         "Arduino-compatible build environment and AMY library matching the firmware",
         "Separate spark-synth-hardware drawings and prototype wiring tools"
       ],
-      "notes": "Review the audio and control pin definitions before making a harness. The current prototype uses a PCB for the knobs and extensive hand wiring elsewhere."
+      "notes": "Check the audio and control pin definitions before building a harness. The prototype has a PCB for the knobs and lots of hand wiring elsewhere."
     },
     "setupAndUsage": [
-      "Open the companion hardware files and map the physical connectors to the source definitions.",
-      "Prepare synth.ino with its src directory and install the required AMY dependencies.",
-      "Build for the intended ESP32-S3 and monitor serial initialization with the audio output at low volume.",
-      "Listen for the startup check and verify one key before connecting the entire switch assembly.",
-      "Test the multiplexer channels in sequence, then switch instruments and verify that untouched knobs leave parameters stable."
+      "Map each connector in the hardware files to the source definitions.",
+      "Prepare synth.ino with its src directory and install the AMY dependencies.",
+      "Build for your ESP32-S3; watch serial startup with audio low.",
+      "Listen for the startup check and test one key before wiring all switches.",
+      "Test multiplexer channels in order, then switch instruments and confirm untouched knobs leave parameters alone."
     ],
     "useCases": [
-      "Prototype a compact performance keyboard with mechanical switches.",
+      "Prototype a compact mechanical-switch performance keyboard.",
       "Experiment with parameter pickup when changing patches.",
       "Study how BLE activity affects input timing on a dual-core microcontroller."
     ],
-    "alternatives": "Alles also uses AMY but distributes sound generation across network speakers. Spark brings local synthesis and tactile control together in one portable instrument.",
+    "alternatives": "Alles also uses AMY but spreads sound across network speakers. Spark keeps synthesis and hands-on control in one portable instrument.",
     "limitations": [
-      "The author describes this revision as a difficult prototype build.",
+      "The author calls this revision a difficult prototype build.",
       "The proposed all-PCB revision is future work.",
-      "Configured oscillator and voice limits do not guarantee identical performance for every patch."
+      "Configured oscillator and voice limits don’t guarantee equal performance for every patch."
     ],
     "faqs": [
       {
         "q": "Why does a knob initially seem unresponsive after changing modes?",
-        "a": "The firmware can lock a control at its current position. Moving it deliberately beyond the pickup threshold lets it resume sending changes."
+        "a": "The firmware can lock a control at its position. Move it past the pickup threshold and it sends changes again."
       },
       {
         "q": "Is the full instrument PCB in this repository?",
-        "a": "This checkout contains the sketch and instrument code. The separate hardware project documents the prototype, which still needs substantial hand assembly."
+        "a": "No. This repo has the sketch and instrument code. The separate hardware project documents the prototype, which still needs a lot of hand assembly."
       }
     ],
     "links": {
