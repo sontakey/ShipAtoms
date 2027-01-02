@@ -15,8 +15,9 @@
   padding: 0;
 }
 .orderItems > li {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: start;
   gap: var(--space-3);
   padding: var(--space-3) 0;
   border-top: var(--hairline);
@@ -97,4 +98,36 @@
 }
 .orderGrid section > p {
   margin: 0 0 var(--space-3);
+}
+.orderThumb {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #101614;
+  border-radius: var(--radius-small);
+}
+main .orderPage .detail-lead {
+  align-items: center;
+}
+.orderArt {
+  display: block;
+  width: min(100%, 380px);
+  height: auto;
+  border-radius: var(--radius-card);
+  border: var(--hairline);
+}
+/* The footer signup box is not open yet; keep it off the thank-you page. */
+body:has(.orderPage) aside.subscribe {
+  display: none;
+}
+@media (max-width: 800px) {
+  .orderArt {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    object-position: 60% 35%;
+  }
+}
+.orderEditions span {
+  white-space: nowrap;
 }

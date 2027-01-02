@@ -34,6 +34,8 @@ const c = {
   apricot: "#e79c72",
 };
 const sans = "Switzer,Arial,Helvetica,sans-serif";
+// A short 3:1 crop of the Field Notes mailbox robot, so the order shows sooner.
+const BANNER = "email-order-banner-v1.jpg";
 const mono = "'IBM Plex Mono',Menlo,Consolas,monospace";
 // Image host for this render. Templates set it; previews point it at the
 // local server before a deploy.
@@ -67,7 +69,7 @@ function layout(
 ) {
   const illustration = art
     ? '<tr><td class="pad" style="padding:0 36px 6px"><img src="' + host + "/images/newsletter/" + art +
-      '" width="528" alt="A little robot checking the mail" style="display:block;width:100%;height:auto;border-radius:16px;font:14px/24px ' +
+      '" width="528" height="176" alt="A little robot checking the mail" style="display:block;width:100%;height:auto;border-radius:16px;font:14px/24px ' +
       sans + ";color:" + c.dim + '"></td></tr>'
     : "";
   return (
@@ -172,7 +174,7 @@ function itemsText(order: Order, prices = true) {
         "- " + item.name + " x " + item.quantity +
         (prices ? "  " + money(item.totalCents) : "") +
         item.editions
-          .map((e) => "\n    " + (designFor(e.slug)?.item.name ?? e.slug) + " " + certificate(e.number))
+          .map((e) => "\n    " + (designFor(e.slug)?.item.name ?? e.slug) + " " + certificateText(e.number))
           .join(""),
     )
     .join("\n");
@@ -186,6 +188,8 @@ function address(order: Order) {
 }
 // The number is on a certificate card in the box, not on the board.
 const certificate = (n: number) =>
+  n ? 'certificate <span style="white-space:nowrap">' + editionLabel(n) + "</span>" : "edition cap reached";
+const certificateText = (n: number) =>
   n ? "certificate " + editionLabel(n) : "edition cap reached";
 const br = (s: string) => esc(s).replace(/\n/g, "<br>");
 
@@ -234,7 +238,7 @@ export function confirmationEmail(order: Order, origin: string, images = PUBLIC_
       label("Your boards") + itemsTable(order) + gift +
       label("Ship to") + p(br(address(order))) +
       button(link, "View your order") + sell.html,
-    { footer: "Questions? Reply to this email.<br>", art: "email-mailbox.jpg" },
+    { footer: "Questions? Reply to this email.<br>", art: BANNER },
   );
   const text = [
     "Thanks, your order is in",
@@ -285,7 +289,7 @@ export function shippedEmail(order: Order, origin: string, images = PUBLIC_IMAGE
       '<ul style="margin:0 0 14px;padding-left:18px;font:15px/1.6 ' + sans + '">' +
       care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" +
       button(origin + "/pcb-art/marketplace", "See new designs"),
-    { footer: "Questions? Reply to this email.<br>" },
+    { footer: "Questions? Reply to this email.<br>", art: BANNER },
   );
   const text = [
     "Your boards shipped",
@@ -319,9 +323,7 @@ export function adminEmail(order: Order, origin: string, images = PUBLIC_IMAGES)
         " · " + esc(order.shippingChoice)) +
       (order.flags.length ? note("<strong>Check:</strong> " + esc(order.flags.join("; "))) : "") +
       label("Ship to") + p(br(address(order))) +
-      label("SKUs and certificate numbers") + itemsTable(order) +
-      '<p style="margin:10px 0 14px;font:12px/1.7 ' + mono + ";color:" + c.dim + '">' +
-      order.items.map((i) => esc(i.sku) + " × " + i.quantity).join("<br>") + "</p>" +
+      label("Boards and certificate numbers") + itemsTable(order) +
       label("Gift") +
       p(order.gift.enabled
         ? "Yes. " + (order.gift.hidePrices ? "Hide prices on the slip. " : "") +
@@ -333,9 +335,14 @@ export function adminEmail(order: Order, origin: string, images = PUBLIC_IMAGES)
           "<br>Build each personalized plate in the studio and pass DRC before ordering."
         : "None") +
       label("Gerber files for the fab") +
-      p(files.map((f) => esc(f.name) + '<br><a href="' + esc(f.url) + '" style="font:12px ' + mono +
-        ";color:" + c.green + ';word-break:break-all">' + esc(f.url) + "</a>").join("<br>")) +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+      files.map((f) =>
+        '<tr><td style="padding:8px 0;border-top:1px solid ' + c.line + ";font:15px " + sans + '">' + esc(f.name) +
+        '</td><td align="right" style="padding:8px 0;border-top:1px solid ' + c.line + '"><a href="' + esc(f.url) +
+        '" style="font:600 14px ' + sans + ";color:" + c.green + ';white-space:nowrap">Download Gerbers</a></td></tr>').join("") +
+      "</table>" +
       note("Fab spec: bare boards, 1.6 mm FR-4, ENIG gold, 1 oz copper. Order 5 per design unless the count is higher. Print one numbered certificate card per board."),
+    { art: BANNER },
   );
   const text = [
     "Fulfill order " + order.id,
@@ -367,14 +374,21 @@ export function abandonedEmail(record: CheckoutRecord, origin: string, images = 
     "You asked us to save your cart. Here it is.",
     h1("Your cart is saved") +
       p("You asked us to send a link if you left checkout. Here is what you picked:") +
-      '<ul style="margin:0 0 14px;padding-left:18px;font:15px/1.6 ' + sans + '">' +
-      names.map((n) => "<li>" + esc(n) + "</li>").join("") + "</ul>" +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px">' +
+      record.lines.map((l) => {
+        const thumb = thumbFor(l.sku);
+        return '<tr><td width="64" style="padding:10px 12px 10px 0;border-top:1px solid ' + c.line + '">' +
+          (thumb ? '<img src="' + esc(thumb) + '" width="56" height="56" alt="" style="display:block;border-radius:8px;background:#101614">' : "") +
+          '</td><td style="padding:10px 0;border-top:1px solid ' + c.line + ";font:15px " + sans + '"><strong>' + esc(l.name) +
+          "</strong> × " + l.quantity + '</td><td align="right" style="padding:10px 0;border-top:1px solid ' + c.line +
+          ";font:14px " + mono + '">' + money(l.totalCents) + "</td></tr>";
+      }).join("") + "</table>" +
       p("Subtotal " + money(record.subtotalCents) + ". Use " + code(RECOVERY_CODE) + " for 15% off.") +
       '<div style="margin:20px 0">' + button(back, "Return to your cart") + "</div>" +
       p('<span style="font-size:13px;color:' + c.dim + '">This is the only reminder we send for this cart.</span>'),
     {
       footer: 'You opted in at checkout. <a href="' + esc(unsubscribe) + '" style="color:' + c.green + '">Unsubscribe</a>.<br>',
-      art: "email-mailbox.jpg",
+      art: BANNER,
     },
   );
   const text = [

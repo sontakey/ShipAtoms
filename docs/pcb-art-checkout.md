@@ -42,7 +42,7 @@ New render-only releases are imported with `node scripts/pcb-art-import-original
 
 1. Point a webhook at `/api/checkout/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` and `checkout.session.expired`.
 2. Create promotion codes in Stripe. Checkout accepts them.
-3. Leave payment methods on dynamic. The code never sends `payment_method_types`.
+3. Each session allows card and Link only (`allowed_payment_method_types`). Card brings Apple Pay and Google Pay. Link can still show its own bank and Klarna options; only the account setting removes those.
 
 Webhooks are idempotent. Each event id is processed once, each session makes one order, and edition numbers are claimed once, when payment clears.
 
@@ -91,7 +91,7 @@ curl -X POST https://shipatoms.com/api/checkout/orders/SA-270102-ABC123/ship \
   -d '{"carrier":"USPS","tracking":"9400100000000000000000"}'
 ```
 
-Checkout uses per-session `branding_settings` (name ShipAtoms, the app icon, sage #2d5a43 buttons). Account branding is untouched. Line item and email images use the JPEGs in `public/pcb-art/checkout/`, made by `node --import tsx scripts/pcb-art-checkout-images.mjs`.
+Checkout uses per-session `branding_settings` (name ShipAtoms, the header voxel mark as icon, site green #116447 buttons, no wordmark logo). Account branding is untouched. Line item and email images use the JPEGs in `public/pcb-art/checkout/`, made by `node --import tsx scripts/pcb-art-checkout-images.mjs`.
 
 Checkout analytics events fire only on shipatoms.com, and `purchase` only for a live-mode order.
 

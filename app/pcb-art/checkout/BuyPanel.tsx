@@ -2,14 +2,12 @@
 import { useEffect, useState } from "react";
 import { ActionButton } from "@/components/ShellKit";
 import {
-  EDITION_SIZE,
   addons,
   bundleSavings,
   bundleSellable,
   bundles,
   customerLabel,
   designFor,
-  editionNote,
   leadTime,
   money,
 } from "@/lib/checkout/catalog";
@@ -49,9 +47,6 @@ export default function BuyPanel({ slug }: { slug: string }) {
       </div>
       <p className="buyPrice">
         <strong>{money(design.cents)}</strong> {customerLabel.toLowerCase()}
-      </p>
-      <p className="buyEdition">
-        {editionNote}. Edition of {EDITION_SIZE}.
       </p>
       <ActionButton
         primary

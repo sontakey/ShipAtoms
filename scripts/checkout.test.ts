@@ -204,7 +204,7 @@ test("recovery links round-trip the cart", () => {
   assert.deepEqual(decodeCart("design:fake~1,design:sa-z01-rat~99"), []);
 });
 
-test("checkout sessions use dynamic payment methods, promo codes and server prices", async () => {
+test("checkout sessions limit payment methods, allow promo codes and use server prices", async () => {
   const store = tempStore();
   const { client, calls } = fakeStripe();
   const result = await createCheckoutSession(
@@ -219,6 +219,7 @@ test("checkout sessions use dynamic payment methods, promo codes and server pric
   );
   const params = calls[0];
   assert.equal("payment_method_types" in params, false);
+  assert.deepEqual(params.allowed_payment_method_types, ["card", "link"]);
   assert.equal(params.allow_promotion_codes, true);
   assert.equal(params.mode, "payment");
   assert.deepEqual(params.shipping_address_collection?.allowed_countries, ["US", "CA", "GB", "AU", "DE", "FR", "JP", "SG", "NL", "SE"]);
@@ -418,9 +419,10 @@ test("emails carry editions, gift notes, Gerbers and unsubscribe links without e
   const order = sampleOrder();
   const origin = "https://shipatoms.com";
   const confirmation = confirmationEmail(order, origin);
-  assert.match(confirmation.html, /certificate #001 \/ 250/);
+  assert.match(confirmation.html, /certificate <span style="white-space:nowrap">#001 \/ 250<\/span>/);
+  assert.match(confirmation.text, /certificate #001 \/ 250/);
   assert.match(confirmation.html, /<img src="https:\/\/shipatoms\.com\/pcb-art\/checkout\/[a-z0-9-]+\.jpg"/);
-  assert.match(confirmation.html, /email-mailbox\.jpg/);
+  assert.match(confirmation.html, /email-order-banner-v1\.jpg" width="528" height="176"/);
   assert.doesNotMatch(confirmation.html + confirmation.text, /ENIG|FR-4|from the fab today/);
   assert.match(confirmation.text, /made to order/);
   assert.match(confirmation.html, /LAUNCH15/);
@@ -429,8 +431,13 @@ test("emails carry editions, gift notes, Gerbers and unsubscribe links without e
   assert.deepEqual(admin.to, ["hello@shipatoms.com"]);
   assert.match(admin.html, /\/pcb-art\/marketplace\/gerbers\/fire-goat-ornament-gerbers\.zip/);
   assert.match(admin.text, /hide prices/);
+  // Readable names and short links, no raw SKU list or bare URLs.
+  assert.doesNotMatch(admin.html, />bundle:fire-goat-duo/);
+  assert.match(admin.html, />Download Gerbers<\/a>/);
+  assert.doesNotMatch(admin.html, />https?:\/\/[^<]+gerbers\.zip</);
   const abandoned = abandonedEmail(sampleCheckout(), origin);
   assert.match(abandoned.html, /api\/checkout\/unsubscribe\?token=/);
+  assert.match(abandoned.html, /<img src="https:\/\/shipatoms\.com\/pcb-art\/checkout\/fire-goat-ornament\.jpg" width="56"/);
   assert.equal(abandoned.headers?.["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
   const shipped = shippedEmail(order, origin);
   assert.match(shipped.text, /USPS/);
@@ -445,6 +452,7 @@ test("emails carry editions, gift notes, Gerbers and unsubscribe links without e
     assert.match(e.html, /Switzer,Arial,Helvetica,sans-serif/);
     assert.match(e.html, /Menlo,Consolas,monospace/);
     assert.doesNotMatch(e.html, /<svg/);
+    assert.match(e.html, /email-order-banner-v1\.jpg/);
   }
 });
 
@@ -547,6 +555,6 @@ test("Stripe branding uses site tokens and the header lockup", () => {
   assert.equal(branding.button_color, "#116447");
   assert.equal(branding.font_family, "inter");
   assert.equal(branding.border_style, "rounded");
-  assert.equal(branding.logo.url, "https://shipatoms.com/brand/stripe-logo.png");
-  assert.equal(branding.icon.url, "https://shipatoms.com/brand/stripe-icon.png");
+  assert.equal("logo" in branding, false);
+  assert.equal(branding.icon.url, "https://shipatoms.com/brand/shipatoms-mark-512.png");
 });

@@ -32,16 +32,16 @@ import {
 export const PUBLIC_ORIGIN = "https://shipatoms.com";
 // Site tokens (app/tokens.css): --void #f8faf8, --green #116447. Stripe
 // has no Switzer; Inter is the closest neo-grotesk it offers. "rounded"
-// matches the site's 8 to 12 px controls. Logo and icon come from the
-// header lockup, public/brand/shipatoms-ink.svg (scripts/brand-lockup-png.mjs).
+// matches the site's 8 to 12 px controls. The icon is the voxel mark from
+// the header logo (public/brand/shipatoms-mark.svg); Stripe prints the name
+// beside it, so there is no wordmark logo.
 export const branding = {
   display_name: "ShipAtoms",
   background_color: "#f8faf8",
   button_color: "#116447",
   border_style: "rounded" as const,
   font_family: "inter" as const,
-  logo: { type: "url" as const, url: PUBLIC_ORIGIN + "/brand/stripe-logo.png" },
-  icon: { type: "url" as const, url: PUBLIC_ORIGIN + "/brand/stripe-icon.png" },
+  icon: { type: "url" as const, url: PUBLIC_ORIGIN + "/brand/shipatoms-mark-512.png" },
 };
 export function lineImage(sku: string) {
   const product = productFor(sku);
@@ -137,6 +137,9 @@ export async function createCheckoutSession(
       },
     })),
     allow_promotion_codes: true,
+    // Card covers Apple Pay and Google Pay; Link is Stripe's saved checkout.
+    // This keeps Klarna, Affirm, Cash App and Amazon Pay off this page only.
+    allowed_payment_method_types: ["card", "link"],
     branding_settings: branding,
     ...(recovery.email ? { customer_email: recovery.email } : {}),
     success_url: origin + "/pcb-art/checkout/success?session_id={CHECKOUT_SESSION_ID}",

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Breadcrumb, PageHero } from "@/components/PageKit";
+import { Breadcrumb, DetailIntro } from "@/components/PageKit";
 import { Specs } from "@/components/LibraryKit";
 import {
   RECOVERY_CODE,
   companions,
   designFor,
+  productFor,
   editionLabel,
   editionNote,
   leadTime,
@@ -18,6 +19,13 @@ import "../checkout.css";
 import "./success.css";
 
 export const dynamic = "force-dynamic";
+// Bundles show their first board.
+function thumbFor(sku: string) {
+  const product = productFor(sku);
+  const slug =
+    product?.type === "design" ? product.design.slug : product?.type === "bundle" ? product.bundle.components[0] : undefined;
+  return slug ? designFor(slug)?.image : undefined;
+}
 export const metadata: Metadata = {
   title: "Your PCB art order · ShipAtoms",
   robots: { index: false, follow: false },
@@ -34,8 +42,8 @@ export default async function Success({ searchParams }: Props) {
     <div className="wrap orderPage">
       {pending && <meta httpEquiv="refresh" content="4" />}
       <Breadcrumb parent={[marketPath, "PCB Art Marketplace"]}>Order</Breadcrumb>
-      <PageHero
-        art="manufacturing"
+      <DetailIntro
+        title={order ? "Thanks, your order is in" : pending ? "Confirming payment" : "Order not found"}
         summary={
           order
             ? "Order " + order.id + ". We sent a receipt to " + order.email + "."
@@ -43,9 +51,17 @@ export default async function Success({ searchParams }: Props) {
               ? "Stripe is confirming your payment. This page refreshes on its own."
               : "We could not find this order. Check the link in your receipt email."
         }
-      >
-        {order ? "Thanks, your order is in" : pending ? "Confirming payment" : "Order not found"}
-      </PageHero>
+        media={
+          <img
+            className="orderArt"
+            src="/images/newsletter/email-mailbox.jpg"
+            width="967"
+            height="818"
+            alt="A little voxel robot checking the mail"
+            fetchPriority="high"
+          />
+        }
+      />
       {order && (
         <>
           <Purchase
@@ -69,6 +85,9 @@ export default async function Success({ searchParams }: Props) {
               <ul className="orderItems">
                 {order.items.map((item) => (
                   <li key={item.sku + item.personalization}>
+                    {thumbFor(item.sku) && (
+                      <img className="orderThumb" src={thumbFor(item.sku)} width="64" height="64" alt="" loading="lazy" />
+                    )}
                     <div>
                       <strong>{item.name}</strong> × {item.quantity}
                       {item.editions.length > 0 && (

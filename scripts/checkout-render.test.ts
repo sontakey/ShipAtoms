@@ -30,7 +30,8 @@ test("the flag-on buy panel shows no add-ons, no name field and no fab jargon", 
     const copy = text(html);
     assert.match(copy, /Buy the finished board/, slug);
     assert.match(copy, /Add to cart/, slug);
-    assert.match(copy, /Numbered edition certificate included/, slug);
+    // The edition note lives once in the page intro, not again in the panel.
+    assert.doesNotMatch(copy, /Numbered edition certificate included/, slug);
     for (const banned of [
       /Add-ons/i,
       /acrylic/i,
