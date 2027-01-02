@@ -898,27 +898,27 @@
     }
   },
   "open-smartwatch--open-smartwatch-os": {
-    "tagline": "Open-Smartwatch OS combines ESP32 watch firmware with a desktop emulator that lets developers test screens and interactions away from the hardware.",
+    "tagline": "Open-Smartwatch OS pairs ESP32 watch firmware with a desktop emulator, so you can test screens and interactions without the hardware.",
     "overview": [
-      "Small watch faces make layout mistakes expensive in terms of usable space. A clipped digit or a menu item hidden at the edge can be easier to diagnose on a desktop. This project supplies a native emulator, UI tests and a way to fetch the framebuffer from a running watch for direct comparison.",
-      "A physical watch also has configuration that survives a rebuild. The firmware supports initial values from a header and later changes through its serial console. Understanding when defaults are applied saves repeated uploads when a hostname or another saved setting appears stuck."
+      "A clipped digit or a menu item hidden at the edge of a tiny watch face is easier to debug on a desktop. The project has a native emulator, UI tests and a way to pull a running watch’s framebuffer.",
+      "Settings survive a rebuild. First values come from a header; later changes go through the serial console. Knowing when defaults apply saves repeat uploads when a setting seems stuck."
     ],
     "features": [
       {
         "title": "Interactive console",
-        "detail": "The PlatformIO serial monitor exposes a help menu and configuration mode on the device. This gives a recovery route when the display is difficult to navigate."
+        "detail": "The PlatformIO serial monitor gives a help menu and configuration mode, a way in when the display is hard to navigate."
       },
       {
         "title": "Screen capture",
-        "detail": "RAW_SCREEN_SERVER enables framebuffer access. The supplied scripts convert a capture to PNG and can add a Light Edition watch surround."
+        "detail": "RAW_SCREEN_SERVER enables framebuffer access. Scripts convert captures to PNG and can add a Light Edition watch surround."
       },
       {
         "title": "Lua development",
-        "detail": "The LIGHT_EDITION_DEV_LUA environment adds scripting support and requires SWIG to prepare the bindings."
+        "detail": "The LIGHT_EDITION_DEV_LUA environment adds scripting and needs SWIG to build the bindings."
       }
     ],
     "howItWorks": [
-      "PlatformIO selects the target and compiles the embedded application against its hardware libraries. The desktop build reimplements parts of the Arduino environment so the application can draw and process simulated interactions on the host. Unit tests cover logic and a separate UI runner exercises visible behavior. A hardware capture closes the loop by showing what reached the device’s actual screen buffer."
+      "PlatformIO compiles the firmware for your target. The desktop build reimplements parts of Arduino so the app runs with simulated input. Unit tests cover logic, a UI runner checks what you see, and a hardware capture shows the real screen buffer."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -929,21 +929,21 @@
         "PlatformIO Core or IDE and Python packages from scripts/requirements.txt",
         "SWIG for Lua-enabled development"
       ],
-      "notes": "Select an environment for the assembled watch. Matching the processor alone does not establish the correct display or input wiring."
+      "notes": "Pick the environment for your assembled watch. A matching processor doesn’t guarantee matching display and input wiring."
     },
     "setupAndUsage": [
       "Clone open-smartwatch-os with --recurse-submodules and install the scripts requirements.",
-      "Choose the appropriate PlatformIO environment and prepare include/config.h from the example for first boot.",
+      "Pick the PlatformIO environment and create include/config.h from the example.",
       "Build and upload with pio run -t upload, then open pio device monitor.",
-      "Enter help at the OSW prompt and use configure to inspect saved settings.",
-      "Run ./emulator.run --ui_tests on the desktop and compare the changed screen with a capture from the watch."
+      "Enter help at the OSW prompt and use configure to check saved settings.",
+      "Run ./emulator.run --ui_tests and compare the screen with a capture from the watch."
     ],
     "useCases": [
-      "Check whether long translated labels fit a watch menu.",
-      "Develop a scripted face on a Lua-enabled Light Edition.",
-      "Capture repeatable screen images for a watch firmware release."
+      "Check whether long translated labels fit a menu.",
+      "Build a scripted face on a Lua-enabled Light Edition.",
+      "Capture repeatable screen images for a release."
     ],
-    "alternatives": "A general LVGL simulator can isolate individual widgets. This emulator is useful when a test needs the surrounding watch application, its navigation and its existing test cases.",
+    "alternatives": "A general LVGL simulator tests single widgets. This emulator runs the whole watch app, with navigation and existing test cases.",
     "limitations": [
       "The desktop compatibility layer only implements part of Arduino behavior.",
       "Initial configuration values apply after a flash wipe or a configuration version change."
@@ -951,15 +951,15 @@
     "faqs": [
       {
         "q": "Why did editing config.h leave the old settings in place?",
-        "a": "The watch retains its existing configuration between ordinary uploads. Use the serial configuration mode for a routine change and preserve existing values before any reset."
+        "a": "Saved configuration survives normal uploads. Use serial configuration mode for changes, and save existing values before a reset."
       },
       {
         "q": "Can I verify a screen without photographing the watch?",
-        "a": "Enable RAW_SCREEN_SERVER and rebuild the device. Run fetchScreen.sh to collect the raw buffer and convert it into an image."
+        "a": "Yes. Enable RAW_SCREEN_SERVER, rebuild, and run fetchScreen.sh to pull the raw buffer as an image."
       },
       {
         "q": "Why does a fresh checkout compile differently from an older working copy?",
-        "a": "The watch project has nested dependencies tracked as Git submodules. After updating the main checkout, the guide recommends git submodule sync followed by git submodule update --init --recursive. This brings the dependency URLs and recorded revisions back into agreement. Recheck the selected PlatformIO environment before changing library versions to suppress a build error."
+        "a": "Dependencies are Git submodules. After updating, run git submodule sync, then git submodule update --init --recursive, as the guide says. Check the PlatformIO environment before touching library versions."
       }
     ],
     "links": {
@@ -1451,28 +1451,28 @@
     }
   },
   "richonguzman--lora_aprs_igate": {
-    "tagline": "CA2RXU’s LoRa APRS firmware turns a supported radio board into an internet gateway, a local packet repeater or a combination of both.",
+    "tagline": "CA2RXU’s LoRa APRS firmware turns a supported radio board into an internet gateway, a local packet repeater or both.",
     "overview": [
-      "An APRS tracker can broadcast position and short messages over LoRa even when it has no internet connection. An iGate within radio range can receive those packets and forward them to APRS-IS, the internet service used to exchange APRS traffic. A digipeater solves a different coverage problem by retransmitting eligible packets over radio.",
-      "The project supports many board generations, from LilyGO T-Beam models to Heltec Wireless Paper and Wireless Tracker hardware. The range of choices makes it especially important to identify the radio chip, frequency variant and hardware revision before flashing. A board with a familiar display may still need a different image because the radio control pins have changed."
+      "An APRS tracker sends position and short messages over LoRa without internet. An iGate in range forwards them to APRS-IS, the internet service for APRS traffic. A digipeater retransmits them over radio instead.",
+      "Supported boards range from LilyGO T-Beam to Heltec Wireless Paper and Wireless Tracker. Identify the radio chip, frequency variant and revision before flashing, since radio pins change between revisions."
     ],
     "features": [
       {
         "title": "Selective forwarding",
-        "detail": "Web configuration controls whether messages and objects can travel back toward radio stations, helping manage limited channel airtime."
+        "detail": "Web configuration sets whether messages and objects go back out to radio stations, saving airtime."
       },
       {
         "title": "Connectivity fallback",
-        "detail": "The experimental backup digipeater mode considers APRS-IS connectivity when deciding whether a gateway should provide local repeating."
+        "detail": "The experimental backup digipeater mode repeats locally based on APRS-IS connectivity."
       },
       {
         "title": "Station startup",
-        "detail": "A configurable delay gives a router or modem time to restart after a shared power interruption."
+        "detail": "A configurable delay lets a router or modem restart after a shared power cut."
       }
     ],
     "howItWorks": [
-      "The radio receives LoRa packets using the settings shared by nearby APRS trackers. Firmware interprets the APRS content and applies the configured gateway or repeater policy. Internet forwarding requires an active connection to APRS-IS. In the reverse direction, the station must decide which traffic belongs on the local channel. A separate beacon configuration determines how the station announces its own position.",
-      "A gateway intended for a remote site should be tested through a complete power interruption. The microcontroller may boot well before the modem has a route to the internet. Compare the time to local network association with the time to a live APRS-IS connection. The configurable startup delay and the separate connection check address different stages of that recovery."
+      "The radio receives LoRa packets on local tracker settings, and the firmware applies your gateway or repeater policy. Forwarding needs a live APRS-IS connection. A separate beacon setting announces the station's own position.",
+      "Test a remote gateway through a full power cut. The board may boot long before the modem reaches the internet. The startup delay and the connection check cover different stages of that recovery."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1488,29 +1488,29 @@
     "setupAndUsage": [
       "Identify the board revision and transceiver and select its image in the CA2RXU web installer.",
       "Connect by USB and follow the firmware manual to reach WebConfig.",
-      "Enter the station identity, location source, network details and local receive parameters.",
+      "Enter station identity, location source, network details and receive settings.",
       "Verify reception from an authorized tracker and confirm the packet reaches APRS-IS.",
-      "Enable permitted beacon or repeater functions selectively and test recovery after the network returns."
+      "Enable permitted beacon or repeater functions one at a time and test recovery after a network outage."
     ],
     "useCases": [
       "Provide an internet gateway for a club tracker network.",
       "Extend local packet coverage for an organized amateur radio event.",
       "Monitor a battery-powered remote station after a router restart."
     ],
-    "alternatives": "A conventional VHF APRS station uses a different physical radio link. Meshtastic also runs on many LoRa boards, but its mesh traffic and application protocol differ from LoRa APRS.",
+    "alternatives": "A VHF APRS station uses a different radio link. Meshtastic runs on many LoRa boards, but its mesh protocol is not LoRa APRS.",
     "limitations": [
-      "A working Wi-Fi link cannot guarantee a live APRS-IS session.",
+      "A working Wi-Fi link does not guarantee a live APRS-IS session.",
       "Backup repeating is described as experimental.",
       "Radio transmit capabilities and thermal limits vary by board."
     ],
     "faqs": [
       {
         "q": "Can this receive an ordinary analog APRS transmission?",
-        "a": "The receiver expects compatible LoRa modulation and packet settings. Conventional analog APRS requires a suitable receiver and modem."
+        "a": "No. The receiver expects compatible LoRa modulation and packet settings. Analog APRS needs a suitable receiver and modem."
       },
       {
         "q": "Does every gateway have to retransmit messages?",
-        "a": "Internet forwarding and radio transmission are separate choices. Start with reception and enable only the forwarding directions your station needs."
+        "a": "No. Internet forwarding and radio transmission are separate. Start with reception and enable only the directions you need."
       }
     ],
     "links": {
@@ -2001,28 +2001,28 @@
     }
   },
   "puritysb--agentdeck": {
-    "tagline": "AgentDeck puts live coding-agent sessions, pending decisions and usage information on a local dashboard with optional physical controls and companion displays.",
+    "tagline": "AgentDeck shows live coding-agent sessions, pending decisions and usage on a local dashboard, with optional physical controls and companion displays.",
     "overview": [
-      "When several projects are running, the useful question is often which terminal needs attention. AgentDeck presents session activity as a timeline, a compact terminal view or an animated aquarium. A desk display can show that one task is waiting while others are still working, leaving the main monitor available for editing.",
-      "You can start with the Mac application or a command-line installation. The Mac application includes its own daemon. The Node-based route supports additional integrations such as Claude subscription gauges and Android device connectivity. A hardware purchase can wait until you know whether a status indicator or an interactive control surface is more useful."
+      "With several projects running, you mainly need to know which terminal wants you. AgentDeck shows activity as a timeline, compact terminal view or animated aquarium, and a desk display can flag a waiting task.",
+      "Start with the Mac app, which bundles its daemon, or the command-line install, whose Node route adds Claude subscription gauges and Android devices. Decide between a status indicator and a control surface before buying hardware."
     ],
     "features": [
       {
         "title": "Session observation",
-        "detail": "Supported tools include Claude Code, Codex, OpenCode and Kiro CLI. The dashboard associates activity with the corresponding project and session."
+        "detail": "Supports Claude Code, Codex, OpenCode and Kiro CLI, tying activity to its project and session."
       },
       {
         "title": "Physical decisions",
-        "detail": "Supported Stream Deck and Ulanzi layouts expose session keys and context-dependent actions, with results visible in the timeline."
+        "detail": "Supported Stream Deck and Ulanzi layouts give session keys and context actions, logged in the timeline."
       },
       {
         "title": "Companion displays",
-        "detail": "Android tablets, e-paper readers and ESP32 displays can present selected status information away from the terminal."
+        "detail": "Android tablets, e-paper readers and ESP32 displays show chosen status away from the terminal."
       }
     ],
     "howItWorks": [
-      "A local background process gathers session events through supported integrations and makes them available to dashboard clients. Clients differ in what they can do with that state. A small display may show only usage and activity, while a supported controller can present an actionable choice. Checking the session identity and full prompt before responding matters when several agents are waiting at once.",
-      "A session display can be useful even where recording or remote input would be inappropriate. The project distinguishes status-only integrations from clients that send messages. For observed Claude Code sessions, the documented peer voice flow warns when speech may arrive as a teammate message. Check the destination shown on screen before recording, especially at a shared desk where multiple projects are active."
+      "A local background process collects session events and serves them to dashboard clients. A small display may show only usage and activity; a supported controller can offer choices. With several agents waiting, check the session and full prompt first.",
+      "Some clients only show status; others send messages. For observed Claude Code sessions, the peer voice flow warns when speech may arrive as a teammate message. Check the destination on screen before recording at a shared desk."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2033,21 +2033,21 @@
         "Node.js 22, 24 or 26 for the CLI installation",
         "A trusted local network for networked companion devices"
       ],
-      "notes": "Check the device-specific guide for minimum operating system versions and control support. Components sharing a major release are intended to interoperate."
+      "notes": "Device guides list minimum OS versions and control support. Components on the same major release are meant to interoperate."
     },
     "setupAndUsage": [
-      "Choose the bundled Mac route or run npx @agentdeck/setup in a supported terminal environment.",
-      "For CLI installation, run agentdeck daemon install to refresh hooks and start observation.",
-      "Launch a supported agent and open agentdeck dashboard in another terminal.",
-      "Compare a known session transition with the timeline and run agentdeck diag agents if it is absent.",
-      "Connect one companion display and verify project labels before enabling any supported physical decisions."
+      "Use the bundled Mac app, or run npx @agentdeck/setup in a supported terminal.",
+      "For the CLI, run agentdeck daemon install to refresh hooks and start observing.",
+      "Launch a supported agent and run agentdeck dashboard in another terminal.",
+      "Check that a known session change shows in the timeline, or run agentdeck diag agents.",
+      "Connect one companion display and check its project labels before enabling decisions."
     ],
     "useCases": [
-      "Keep a quiet e-paper indicator beside a development laptop.",
+      "Keep a quiet e-paper indicator by your laptop.",
       "Find a stalled coding session among several repositories.",
-      "Review usage gauges and task history from a dedicated tablet."
+      "Review usage gauges and task history on a tablet."
     ],
-    "alternatives": "A terminal multiplexer gives direct access to every shell. AgentDeck adds a cross-tool view of session state and can move selected information or controls onto separate hardware.",
+    "alternatives": "A terminal multiplexer gives direct access to every shell. AgentDeck adds a cross-tool view of session state, with status or controls on separate hardware.",
     "limitations": [
       "Some integrations expose status only.",
       "Usage visibility varies with the daemon and provider.",
@@ -2056,11 +2056,11 @@
     "faqs": [
       {
         "q": "Do I need a Stream Deck to use AgentDeck?",
-        "a": "The terminal dashboard and Mac application work independently. Physical keys are an optional extension for supported workflows."
+        "a": "No. The terminal dashboard and Mac app work on their own. Physical keys are optional."
       },
       {
         "q": "Why does a session appear without an approval button?",
-        "a": "Observation and control are separate capabilities. Check the agent and client support matrix before assuming the session is disconnected."
+        "a": "Observing and controlling are separate. Check the support matrix before assuming the session dropped."
       }
     ],
     "links": {
@@ -3237,27 +3237,27 @@
     }
   },
   "viesturz--klipper-toolchanger": {
-    "tagline": "Klipper Toolchanger supplies the software sequence for switching tools while leaving the actual pickup and parking motions to printer-specific G-code macros.",
+    "tagline": "Klipper Toolchanger runs the tool-change sequence and leaves the actual pickup and parking moves to your printer’s own G-code macros.",
     "overview": [
-      "A docked toolhead needs more than a T0 or T1 command. The printer has to know which tool is mounted, how to release it, where the next dock sits and what coordinate offset to apply after pickup. These extensions provide the common management layer and examples for several physical arrangements developed around Tapchanger.",
-      "Probe location is an early design decision. A scanner permanently attached to the shuttle remains available regardless of which tool is parked. A probe mounted only on T0 reduces shuttle wiring but can create a startup dependency if the printer needs Z homing before it can retrieve T0. Review the startup sequence before fixing dock positions."
+      "A docked toolhead needs more than T0 or T1. The printer must know which tool is mounted, how to release it, where the next dock is and what offset to apply. These extensions handle that, with Tapchanger-based examples.",
+      "Choose probe location early. A shuttle-mounted scanner works whichever tool is parked. A T0-only probe saves wiring, but the printer may need Z homing before fetching T0. Check startup before fixing docks."
     ],
     "features": [
       {
         "title": "Per-tool probes",
-        "detail": "The tool probe extension supports separate Z sensors and active probe selection. Each tool can carry its own measurement hardware."
+        "detail": "Each tool can carry its own Z sensor; the tool probe extension selects the active one."
       },
       {
         "title": "Offset calibration",
-        "detail": "The tools calibration component supports contact-based XYZ measurements for aligning nozzles to a common position."
+        "detail": "Contact-based XYZ measurements align all nozzles to one position."
       },
       {
         "title": "Rounded travel",
-        "detail": "A separate path module rounds corners during nonprinting moves, useful after establishing mechanically safe dock approaches."
+        "detail": "A path module rounds corners on nonprinting moves, once your dock approaches are mechanically safe."
       }
     ],
     "howItWorks": [
-      "The toolchanger section defines shared defaults and individual tools supply their overrides. Initialization can happen in PRINT_START, during homing or at the first change. The extension invokes configured macros as the active tool changes. Those macros must encode real clearance moves, engagement and release. Detection inputs provide evidence that the expected tool is attached before another part of the sequence runs."
+      "The toolchanger section holds shared defaults; each tool adds overrides. Initialization runs in PRINT_START, during homing or at the first change. Each change calls your macros for the real clearance, engagement and release moves. Detection inputs confirm the right tool."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3268,21 +3268,21 @@
         "SSH access to the Klipper host and a backed-up printer configuration",
         "Measured dock coordinates, safe travel envelope and tool offsets"
       ],
-      "notes": "Examples cover fixed docks and liftbar arrangements. Copying coordinates between machines can send the carriage into the dock structure."
+      "notes": "Examples cover fixed docks and liftbar setups. Another machine’s coordinates can drive the carriage into the dock."
     },
     "setupAndUsage": [
-      "Inspect the lifecycle and sequence diagrams and choose an example matching the probe and dock arrangement.",
-      "Run the repository installer on the host to link the extension files into Klipper extras.",
-      "Include macros.cfg and define the common changer and each tool in the printer configuration.",
-      "Verify detection states by hand and check switch polarity with the carriage clear of all docks.",
+      "Read the lifecycle and sequence diagrams and pick the example that fits your probe and docks.",
+      "Run the repository installer on the host to link the extensions into Klipper extras.",
+      "Include macros.cfg and define the changer and each tool in the printer configuration.",
+      "Check detection states and switch polarity by hand, carriage clear of all docks.",
       "Prove each pickup and release slowly under supervision, then calibrate nozzle offsets before a two-tool print."
     ],
     "useCases": [
-      "Coordinate multiple direct-drive hotends on one carriage.",
-      "Align two nozzle tips using a contact calibration fixture.",
+      "Run several direct-drive hotends on one carriage.",
+      "Align two nozzle tips with a contact fixture.",
       "Adapt a tool sequence to docks that move with the gantry."
     ],
-    "alternatives": "Happy Hare coordinates filament selection through a shared extruder. Klipper Toolchanger provides more general tool management for machines whose physical exchange sequence is defined by their own macros.",
+    "alternatives": "Happy Hare selects filament through a shared extruder. Klipper Toolchanger manages whole tools whose exchange moves live in your macros.",
     "limitations": [
       "The February 2026 change inverted detection_pin interpretation.",
       "New extension files may require rerunning install.sh after updates.",
@@ -3291,15 +3291,15 @@
     "faqs": [
       {
         "q": "Why does Klipper report the opposite tool state after updating?",
-        "a": "Review the detection pin polarity change and compare the switch reading in both physical states. Adjust the inversion marker only after confirming the wiring."
+        "a": "Check the detection pin polarity change and read the switch in both states. Confirm the wiring before flipping the inversion marker."
       },
       {
         "q": "Does installation generate my docking moves?",
-        "a": "The extensions establish the sequence and invoke G-code. You must supply paths that match the coupling and measured geometry of your machine."
+        "a": "No. The extensions run the sequence and call your G-code. You write paths for your coupling and geometry."
       },
       {
         "q": "What happens if T0 is parked when the printer starts?",
-        "a": "A machine that relies on T0 for probing needs a safe way to retrieve it before the first Z measurement. The examples describe a shuttle-mounted eddy-current probe as another arrangement. It requires additional wiring, but the reference sensor travels with the shuttle even when every removable tool is parked."
+        "a": "If T0 does the probing, the printer must fetch it safely before the first Z measurement. The examples also show a shuttle-mounted eddy-current probe, which needs extra wiring but stays put when tools are parked."
       }
     ],
     "links": {

@@ -334,27 +334,27 @@
     }
   },
   "sqfmi--watchy": {
-    "tagline": "Watchy is a programmable e-paper wristwatch with an Arduino library and complete watch-face sketches. Start with a working clock and change the typography, artwork or information it displays.",
+    "tagline": "Watchy is a programmable e-paper wristwatch with an Arduino library and ready watch faces. Start from a working clock and change what it shows.",
     "overview": [
-      "A wristwatch has an unusually strict design brief. The time must be obvious at a glance, the screen has to work in daylight and the electronics spend most of their time waiting. Watchy's black-and-white e-paper panel keeps the last picture visible between updates. A carefully drawn minute display takes advantage of that property even when the processor sleeps.",
-      "The supplied faces show several ways to use the same canvas. Basic gives a small starting sketch, 7_SEG demonstrates large digital numerals and DOS and MacPaint borrow familiar interface conventions. Comparing two examples is a useful way to distinguish artwork that belongs to the face from button handling, clock access and settings that belong to the watch."
+      "Watchy's black-and-white e-paper panel keeps the last image visible while the processor sleeps, so the time stays on screen and readable in daylight.",
+      "The sample faces show the range: Basic is a small starter, 7_SEG uses large digital numerals, and DOS and MacPaint copy old interfaces. Compare two to see which code is artwork and which handles buttons, clock and settings."
     ],
     "features": [
       {
         "title": "Reusable monochrome assets",
-        "detail": "The extras directory includes bitmaps for battery state, weather, steps, wireless status and temperature units. These provide recognizable symbols at watch scale."
+        "detail": "The extras directory has watch-sized bitmaps for battery, weather, steps, wireless status and temperature units."
       },
       {
         "title": "Network time support",
-        "detail": "The library brings together WiFiManager, UDP and an NTP client. A face can continue showing the local clock between network synchronizations."
+        "detail": "The library combines WiFiManager, UDP and an NTP client. A face keeps showing the local clock between network syncs."
       },
       {
         "title": "Display typography",
-        "detail": "The header includes GxEPD2 black-and-white display support, FreeMono and a large DSEG font. Different numeral widths change how much space remains for secondary readings."
+        "detail": "The header includes GxEPD2 display support, FreeMono and a large DSEG font. Wider numerals leave less room for other readings."
       }
     ],
     "howItWorks": [
-      "A face builds on the Watchy class and draws into the display using the current time and any additional data it needs. The watch handles wake events and access to peripherals. The drawing code should account for the full range of values. For example, a layout that looks generous at 1:11 can run into a battery icon when the hour and minute both fill their allotted width."
+      "A face builds on the Watchy class and draws the time and any extra data. The watch handles wake events and peripherals. Plan for the widest values: a layout that fits at 1:11 can hit the battery icon at wider times."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -366,34 +366,34 @@
         "Watchy library and dependencies listed for the installed version",
         "USB data cable"
       ],
-      "notes": "Check the hardware revision before selecting upload settings. A generic ESP32 display board lacks the watch's particular clock, button and power connections."
+      "notes": "Check the hardware revision before choosing upload settings. A generic ESP32 display board lacks the watch's clock, button and power wiring."
     },
     "setupAndUsage": [
-      "Follow SQFMI's getting-started guide for the watch revision and install the Arduino dependencies.",
+      "Follow SQFMI's getting-started guide for your revision and install the Arduino dependencies.",
       "Open the Basic sketch under examples/WatchFaces and select the watch and serial port.",
-      "Upload the unchanged example, set the time and verify the next minute change.",
+      "Upload it unchanged, set the time and check the next minute change.",
       "Copy the example under a new name and replace one text block or bitmap.",
-      "Check the face on the wrist in daylight, then try long dates, wide digits and an unavailable Wi-Fi connection."
+      "Check it on your wrist in daylight, then try long dates, wide digits and no Wi-Fi."
     ],
     "useCases": [
       "Make a large-print watch with a single line of time.",
-      "Design a weather face that remains readable between network updates.",
-      "Teach monochrome bitmap design using a real wearable display."
+      "Design a weather face that stays readable between network updates.",
+      "Teach monochrome bitmap design on a real wearable display."
     ],
-    "alternatives": "InkWatchy provides a more extensive firmware environment for Watchy owners who want many integrated settings. The SQFMI library is a smaller starting point for learning how a face draws its own pixels. A color LCD watch is better suited to continuous animation.",
+    "alternatives": "InkWatchy is a bigger firmware with many built-in settings. The SQFMI library is a smaller start for learning how a face draws. A color LCD watch suits animation better.",
     "limitations": [
-      "Frequent wireless requests consume battery capacity.",
-      "E-paper refresh behavior makes smooth second-by-second animation a poor fit.",
-      "A face using online weather has additional configuration beyond the basic clock."
+      "Frequent wireless requests drain the battery.",
+      "E-paper refresh makes smooth second-by-second animation a poor fit.",
+      "A face using online weather needs extra setup beyond the basic clock."
     ],
     "faqs": [
       {
         "q": "Will the time disappear when Wi-Fi drops?",
-        "a": "No. The watch has a local clock and the display holds its image. Network time synchronization can wait until connectivity returns."
+        "a": "No. The watch has a local clock and the display holds its image. Time sync can wait until the network returns."
       },
       {
         "q": "Where should I start if I only want different numbers?",
-        "a": "Open 7_SEG alongside Basic and compare how they select fonts and position the time. Test the widest hour and minute combination before fitting additional icons."
+        "a": "Open 7_SEG next to Basic and compare how they set fonts and place the time. Test the widest time before adding icons."
       }
     ],
     "links": {
@@ -1282,27 +1282,27 @@
     }
   },
   "karawin--ka-radio32": {
-    "tagline": "Ka-Radio32 builds a standalone internet radio around a classic ESP32. The choice between WROOM, WROVER and a VS1053 decoder determines which stations the finished radio can play.",
+    "tagline": "Ka-Radio32 turns a classic ESP32 into a standalone internet radio. WROOM, WROVER or a VS1053 decoder decides which stations it can play.",
     "overview": [
-      "A station's stream format matters more than its name on the dial. An ESP32-WROOM feeding an I2S converter can handle MP3 in the documented release. A WROVER with external PSRAM adds software AAC decoding. For a collection that includes Ogg, the project's compatibility table points toward a VS1053 decoder board.",
-      "The rest of the build resembles a traditional tabletop radio. A rotary encoder and buttons handle tuning, volume and playback, while a display can show station information and time. The project lists 28 LCD and OLED types, support for Latin, Greek and Cyrillic characters and optional touch input. A browser interface gives the builder a way to verify reception before the front panel is finished."
+      "The stream format decides what plays. An ESP32-WROOM with an I2S converter plays MP3. A WROVER with external PSRAM adds software AAC. For Ogg, the compatibility table points to a VS1053 board.",
+      "An encoder and buttons handle tuning and volume. The project lists 28 LCD and OLED types, Latin, Greek and Cyrillic text and optional touch. A browser interface tests reception before the panel is built."
     ],
     "features": [
       {
         "title": "Configurable audio hardware",
-        "detail": "Output choices include the ESP32 internal DAC, an external I2S DAC, a Merus amplifier path and VS1053 hardware. Select the path that matches both the decoder and amplifier circuit."
+        "detail": "Outputs: the ESP32 internal DAC, an external I2S DAC, a Merus amplifier path or VS1053 hardware. Match it to your decoder and amplifier."
       },
       {
         "title": "Hardware configuration partition",
-        "detail": "Board CSV files describe the connected peripherals independently of the main application image. A WROVER build needs the PSRAM-specific configuration."
+        "detail": "Board CSV files describe peripherals separately from the application image. WROVER needs the PSRAM configuration."
       },
       {
         "title": "Physical and remote controls",
-        "detail": "An encoder, button set and NEC infrared remote provide alternatives to browser control. A supported touch display can combine feedback and input."
+        "detail": "An encoder, buttons and an NEC infrared remote replace browser control. A supported touch display adds input."
       }
     ],
     "howItWorks": [
-      "The ESP32 receives a station stream over Wi-Fi and buffers compressed audio to absorb brief interruptions. Depending on the configuration, software decodes that data into samples for the DAC or the external VS1053 handles decoding. More buffer space can help with irregular network delivery. It cannot add support for a codec the selected decoding path does not understand."
+      "The ESP32 buffers the Wi-Fi stream to ride out dropouts, then decodes it in software for the DAC or hands it to the VS1053. A bigger buffer helps with uneven networks but cannot add a missing codec."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1314,34 +1314,34 @@
         "Release binaries and matching board CSV, or the documented ESP-IDF build environment",
         "USB serial connection, Wi-Fi and a direct audio stream URL"
       ],
-      "notes": "The stable 3.0 R0 tree identifies ESP-IDF 3.3.6 and points to a separate 4.4 version. Keep build instructions aligned with the chosen tree."
+      "notes": "The stable 3.0 R0 tree uses ESP-IDF 3.3.6 and points to a separate 4.4 version. Use the build steps for your tree."
     },
     "setupAndUsage": [
-      "Check the actual audio formats served by several favorite stations.",
-      "Choose the decoder path and find a matching board configuration, including PSRAM in the WROVER filename.",
+      "Check the audio formats your stations serve.",
+      "Choose the decoder path and matching board configuration, with PSRAM in the filename for WROVER.",
       "Wire the audio output and flash the release images and hardware configuration at the documented offsets.",
-      "Join the setup network and open 192.168.4.1 to enter Wi-Fi settings and choose DHCP or a fixed address.",
-      "Test a known MP3 station before adding AAC, the display and panel controls."
+      "Join the setup network, open 192.168.4.1, enter Wi-Fi and choose DHCP or a fixed address.",
+      "Test an MP3 station before adding AAC, the display and controls."
     ],
     "useCases": [
-      "Restore a vintage radio cabinet with a Wi-Fi receiver.",
-      "Build an encoder-operated kitchen radio for AAC stations.",
+      "Put a Wi-Fi receiver in a vintage radio cabinet.",
+      "Build an encoder-tuned kitchen radio for AAC stations.",
       "Add an NEC remote to a workshop audio receiver."
     ],
-    "alternatives": "Arduino Audio Tools is a better starting point for a custom processing chain. Ka-Radio32 supplies station handling, controls and display options together. A Linux audio player offers a wider software environment at the cost of a different boot and storage arrangement.",
+    "alternatives": "Arduino Audio Tools suits a custom processing chain. Ka-Radio32 bundles stations, controls and displays. A Linux player offers more software but boots and stores data differently.",
     "limitations": [
       "WROOM software playback is limited to MP3 in the documented I2S configuration.",
-      "The default hardware configuration fails on WROVER without the appropriate CSV.",
+      "The default hardware configuration fails on WROVER without the right CSV.",
       "Infrared support is limited to NEC."
     ],
     "faqs": [
       {
         "q": "Will a better I2S DAC enable AAC on WROOM?",
-        "a": "No. The DAC converts decoded samples into an analog signal. AAC support requires a suitable decoder path such as WROVER with PSRAM or a VS1053."
+        "a": "No. The DAC only converts decoded samples to analog. AAC needs a decoder path such as WROVER with PSRAM or a VS1053."
       },
       {
         "q": "Why does only one station fail?",
-        "a": "Compare its direct URL and codec with a working stream. A playlist page and the underlying audio endpoint can behave differently."
+        "a": "Compare its direct URL and codec with a working stream. A playlist page can behave differently from its audio endpoint."
       }
     ],
     "links": {
@@ -1891,27 +1891,27 @@
     }
   },
   "bdring--6-pack_cnc_controller": {
-    "tagline": "The 6-Pack CNC Controller combines six stepper outputs with five interchangeable machine-interface modules. It lets an ESP32 drive a dual-motor gantry, spindle and limit switches without committing every machine to the same electronics.",
+    "tagline": "The 6-Pack CNC Controller gives an ESP32 six stepper outputs and five swappable I/O modules for a dual-motor gantry, spindle and limit switches on very different machines.",
     "overview": [
-      "Six driver channels can represent six independent axes named X through C, or two channels can move opposite sides of one gantry. The latter arrangement is especially valuable on a wide router. During ordinary travel the two motors move together. During squaring the controller can treat each side independently so a slightly skewed bridge can return to alignment.",
-      "The plug-in I/O design addresses a different kind of variation. A spindle drive might expect an analog 0 to 10 V speed command, an RS485 Modbus connection or separate logic signals for direction and enable. Choosing an appropriate module keeps those electrical details separate from the motion controller. The repository also includes mechanical support models and example FluidNC configurations."
+      "Six driver channels can run six axes, X through C, or pair up on opposite sides of one gantry, as on a wide router. Paired motors move together in travel but separately during squaring, bringing a skewed bridge back into line.",
+      "Plug-in I/O modules cover spindle differences: an analog 0 to 10 V command, RS485 Modbus, or separate direction and enable signals. The repository also has mechanical support models and example FluidNC configurations."
     ],
     "features": [
       {
         "title": "Driver options",
-        "detail": "Standard Pololu or StepStick modules, SPI Trinamic drivers and adapters for external drivers with 5 V optoisolators cover several motor sizes. Each driver has its own enable signal."
+        "detail": "Use Pololu or StepStick modules, SPI Trinamic drivers, or external drivers through 5 V optoisolated adapters. Each driver has its own enable signal."
       },
       {
         "title": "Conditioned switch inputs",
-        "detail": "The four-input module combines optocouplers, filtering and Schmitt triggers. Those stages help turn switch wiring into clean controller-level transitions."
+        "detail": "The four-input module uses optocouplers, filtering and Schmitt triggers for clean switch transitions."
       },
       {
         "title": "Mechanical integration",
-        "detail": "STEP and STL support parts accompany a zipped board model and case files. The assembly model helps check driver height and cable access before drilling a cabinet."
+        "detail": "STEP and STL support parts come with a zipped board model and case files. Check driver height and cable access before drilling."
       }
     ],
     "howItWorks": [
-      "The ESP32 runs the motion firmware and distributes coordinated commands to the driver channels. Each driver handles motor winding current, while the selected I/O modules translate switch and spindle signals. A ganged axis consumes two physical outputs even though the machine program addresses a single coordinate. That distinction belongs in the channel plan before a fourth axis or accessory is added."
+      "The ESP32 runs the motion firmware and commands the drivers, which set motor winding current. The I/O modules translate switch and spindle signals. A ganged axis uses two outputs for one coordinate, so count it before adding a fourth axis."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1924,21 +1924,21 @@
         "Matching Grbl_ESP32 or applicable FluidNC configuration",
         "EasyEDA for the current linked electronics sources"
       ],
-      "notes": "The author directs builders to the newer hosted EasyEDA sources. Check board revision against the archived mechanical models before ordering a machined enclosure."
+      "notes": "The author points builders to the newer hosted EasyEDA sources. Match the board revision to the archived mechanical models before ordering a machined enclosure."
     },
     "setupAndUsage": [
-      "List motor channels including both sides of every ganged axis and choose suitable drivers.",
-      "Identify the spindle command type and switch voltages before allocating the five module positions.",
-      "Check connector access and mounting supports in the STEP assembly.",
-      "Select a matching firmware configuration and map each physical driver and input to the intended function.",
-      "With cutting power isolated, verify switch states, motor direction and independent homing before commissioning spindle control."
+      "List every motor channel, counting both sides of each ganged axis, and choose drivers.",
+      "Identify the spindle command type and switch voltages, then assign the five module slots.",
+      "Check connector access and mounting in the STEP assembly.",
+      "Pick a matching firmware configuration and map each driver and input.",
+      "With cutting power isolated, verify switch states, motor direction and independent homing before commissioning the spindle."
     ],
     "useCases": [
       "Square the two sides of a wide CNC router.",
-      "Integrate a variable-frequency spindle drive with an analog speed input.",
+      "Connect a variable-frequency spindle drive with an analog speed input.",
       "Reuse external motor drives in a controller retrofit."
     ],
-    "alternatives": "A fixed three-axis GRBL shield is simpler for a small desktop mill. The 6-Pack becomes useful when a machine needs independent gantry squaring, mixed driver types or a specific spindle interface that the basic shield lacks.",
+    "alternatives": "A fixed three-axis GRBL shield is simpler for a small desktop mill. The 6-Pack adds gantry squaring, mixed driver types and spindle interfaces the shield lacks.",
     "limitations": [
       "Ganged motors consume available driver outputs.",
       "Spindle interfaces are electrically distinct.",
@@ -1947,11 +1947,11 @@
     "faqs": [
       {
         "q": "Can two motors on one axis home independently?",
-        "a": "Yes. The controller supports ganged channels with independent control for squaring. The machine also needs the appropriate switches and firmware configuration."
+        "a": "Yes, with ganged channels for squaring, given the right switches and firmware configuration."
       },
       {
         "q": "Does a PWM output directly replace a 0 to 10 V input?",
-        "a": "No. Check the drive manual and choose the matching interface module. The project provides separate buffered and analog output options."
+        "a": "No. Check the drive manual and pick the matching module. The project offers separate buffered and analog outputs."
       }
     ],
     "links": {
@@ -2229,27 +2229,27 @@
     }
   },
   "raullenchai--esp32-thinks": {
-    "tagline": "On the SenseCAP Watcher, only the wake word runs on the ESP32-S3. Transcription, chat and speech synthesis each use a configurable OpenAI-compatible endpoint, hosted locally or in the cloud.",
+    "tagline": "On the SenseCAP Watcher, only the wake word runs on the ESP32-S3. Transcription, chat and speech synthesis each use their own OpenAI-compatible endpoint, local or cloud.",
     "overview": [
-      "A spoken question starts with the phrase Hi, ESP or a press of the knob. The device records the request and begins speaking completed sentences while the model is still composing the rest. That makes the time to the first audible reply a more useful measure of responsiveness than the time needed to finish the entire answer.",
-      "The implementation is distributed as a patch against a pinned version of Meta's muse-gadget-sdk. This gives developers a specific baseline for reviewing changes to the existing hardware support. The optional openmuse agent can run on the owner's machine and supply context such as weather, location, time and memory. A direct provider configuration is sufficient for an initial conversation."
+      "Say Hi, ESP or press the knob to ask. The device records the question and speaks finished sentences while the model is still writing, so time to the first spoken word is the speed that matters.",
+      "It ships as a patch against a pinned version of Meta's muse-gadget-sdk, a fixed baseline for review. The optional openmuse agent runs on your machine and adds weather, location, time and memory. A direct provider works at first."
     ],
     "features": [
       {
         "title": "Independent model selection",
-        "detail": "Each of transcription, reasoning and speech synthesis has its own endpoint. A local chat service can be paired with a hosted voice or the same provider can handle all three."
+        "detail": "Transcription, reasoning and speech synthesis each get an endpoint. Pair local chat with a hosted voice, or use one provider throughout."
       },
       {
         "title": "Connection preparation",
-        "detail": "The implementation prepares the chat TLS connection ahead of a request and checks it at 180-second intervals while idle. This aims to reduce connection delay after a quiet period."
+        "detail": "The chat TLS connection opens before a request and is checked every 180 seconds while idle, cutting delay after quiet spells."
       },
       {
         "title": "Configuration presets",
-        "detail": "The patch script offers quicksilver, openai, openmuse and custom starting points. Headless Wi-Fi settings can provision the gadget during startup."
+        "detail": "The patch script offers quicksilver, openai, openmuse and custom presets. Headless Wi-Fi settings provision the gadget at startup."
       }
     ],
     "howItWorks": [
-      "The device sends captured speech to the recognition endpoint, supplies the resulting text to the chat backend and collects streamed text into speakable units. Each completed sentence can enter synthesis while later text is still arriving. This creates an opportunity to measure the stages individually. A long transcription delay affects the first word, while a slow voice service may cause gaps between otherwise complete sentences."
+      "The device sends speech to the recognition endpoint, passes the text to the chat backend and splits the streamed reply into sentences, each synthesized as more text arrives. Slow transcription delays the first word; a slow voice leaves gaps between sentences."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2261,21 +2261,21 @@
         "Provider credentials or reachable compatible local endpoints",
         "Secure storage for the original nonvolatile settings backup"
       ],
-      "notes": "The scripts target the Muse hardware and its original partition arrangement. A generic S3 board would need its own peripheral integration."
+      "notes": "The scripts target Muse hardware and its original partition layout. A generic S3 board needs its own peripheral integration."
     },
     "setupAndUsage": [
-      "Obtain the documented SDK revision alongside the esp32-thinks checkout and identify the correct serial port.",
-      "Run scripts/backup-nvs.sh against the SDK and device before applying the patch.",
-      "Use apply.sh with the selected preset and configure endpoint credentials and Wi-Fi.",
-      "Run build-and-flash.sh with the SDK path and port, allowing several minutes for the paced transfer.",
-      "Reconnect power and test a short question with the knob before comparing wake-word behavior and longer answers."
+      "Get the documented SDK revision and the esp32-thinks checkout, and find the serial port.",
+      "Run scripts/backup-nvs.sh against the SDK and device before patching.",
+      "Run apply.sh with your preset, then set endpoint credentials and Wi-Fi.",
+      "Run build-and-flash.sh with the SDK path and port. The paced transfer takes several minutes.",
+      "Reconnect power and try a short question with the knob before testing the wake word."
     ],
     "useCases": [
       "Compare Korean, Chinese and English speech output.",
       "Keep a personal context service on a home computer.",
-      "Measure how sentence streaming affects perceived response delay."
+      "Measure how sentence streaming changes perceived delay."
     ],
-    "alternatives": "ElatoAI provides a broader toy-management application. EchoKit emphasizes a separate Rust coordinator. esp32-thinks is especially relevant when the starting hardware is a Muse and the developer wants to inspect a focused patch against its original SDK.",
+    "alternatives": "ElatoAI offers a broader toy-management app; EchoKit uses a separate Rust coordinator. esp32-thinks suits a Muse owner wanting a focused SDK patch.",
     "limitations": [
       "Endpoint changes in the documented workflow require rebuilding.",
       "A local agent can still call external speech services.",
@@ -2284,11 +2284,11 @@
     "faqs": [
       {
         "q": "Can I use one provider for all three stages?",
-        "a": "Yes. Point each configuration at the appropriate service from that provider. Separate endpoints also let you replace only the voice later."
+        "a": "Yes. Point each setting at that provider's matching service. Separate endpoints let you swap just the voice later."
       },
       {
         "q": "Is openmuse required for a first conversation?",
-        "a": "No. A direct preset can handle ordinary questions. Add the agent when local context or tools become useful."
+        "a": "No. A direct preset handles ordinary questions. Add the agent when you need local context or tools."
       }
     ],
     "links": {
@@ -3045,27 +3045,27 @@
     }
   },
   "beacon3d--beacon_klipper": {
-    "tagline": "Beacon Klipper connects the Beacon eddy-current bed scanner to Klipper. The host module converts sensor readings into calibrated distances and supports nozzle-contact functions on compatible firmware.",
+    "tagline": "Beacon Klipper connects the Beacon eddy-current bed scanner to Klipper, turning readings into calibrated distances and supporting nozzle contact on compatible firmware.",
     "overview": [
-      "A conventional touch probe visits individual points and moves down until it triggers. An eddy-current scanner can collect measurements while the toolhead travels across a conductive build surface. The distinction matters on a large bed where a dense set of measurements would otherwise require many separate vertical moves. The scanner still needs a trustworthy relationship between its electrical response and physical distance.",
-      "Beacon Contact adds a second measurement concept. A nozzle touching the surface establishes a physical reference, while proximity scanning follows changes in the conductive target below the sensor. Those measurements can differ when the surface coating or plate changes. Treating the contact reference and distance model separately makes it much easier to diagnose an apparently consistent mesh with a poor first layer."
+      "A touch probe stops at each point and moves down until it triggers. An eddy-current scanner measures while the toolhead moves over a conductive bed, so a dense mesh needs far fewer vertical moves. It still needs a reliable signal-to-distance model.",
+      "Beacon Contact adds a nozzle-touch reference, while scanning follows the conductive layer. They can disagree when the plate or coating changes, so check both when a good mesh gives a bad first layer."
     ],
     "features": [
       {
         "title": "Response calibration",
-        "detail": "BEACON_CALIBRATE fits a response curve using samples taken at known positions. The module records the covered distance range and a representative temperature with the model."
+        "detail": "BEACON_CALIBRATE fits a response curve from samples at known positions and stores its distance range and a representative temperature."
       },
       {
         "title": "Diagnostic commands",
-        "detail": "BEACON_QUERY requests a reading and BEACON_STREAM exposes a sequence of samples. The module also includes an estimate of mechanical backlash and an offset comparison command."
+        "detail": "BEACON_QUERY takes one reading and BEACON_STREAM streams samples. There is also a backlash estimate and an offset comparison command."
       },
       {
         "title": "Device health",
-        "detail": "The 2.0 firmware notes describe reporting MCU temperature and supply voltage alongside watchdog and recovery improvements. Version 2.1 adds contact noise tolerance parameters."
+        "detail": "The 2.0 firmware adds MCU temperature and supply voltage reports plus watchdog and recovery fixes. Version 2.1 adds contact noise tolerance settings."
       }
     ],
     "howItWorks": [
-      "The sensor reports a frequency that changes with its distance from a conductive target. The inspected Python implementation fits a polynomial to inverse frequency and measured Z position. Klipper uses that model to turn later samples into distances. The installation script adds Python dependencies to the Klipper environment and links beacon.py into the host installation. Device firmware and host integration are consequently separate pieces to maintain."
+      "The sensor's frequency changes with distance to a conductive target. The Python code fits a polynomial of inverse frequency against measured Z, which Klipper uses to convert samples to distances. install.sh adds Python dependencies and links beacon.py into the host, so firmware and host module update separately."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3077,34 +3077,34 @@
         "Existing Klipper checkout and Python environment",
         "Rigid probe mount, known nozzle offsets and the official setup guide"
       ],
-      "notes": "The installer expects klipper and klippy-env under the user's home directory. Check those assumptions on a customized host before running it."
+      "notes": "The installer expects klipper and klippy-env in your home directory. Check those paths on a custom host first."
     },
     "setupAndUsage": [
-      "Identify the scanner revision and review the current Beacon mounting and clearance instructions.",
-      "Clone beacon_klipper on the printer host and check the installer paths against the running Klipper instance.",
-      "Run install.sh and add the documented Beacon configuration with the correct device path and physical offsets.",
-      "Verify communication with BEACON_QUERY before beginning the guided calibration sequence.",
-      "Check a small mesh and a supervised first layer before relying on automated routines."
+      "Identify the scanner revision and read Beacon's current mounting and clearance instructions.",
+      "Clone beacon_klipper on the host and check the installer paths against your Klipper install.",
+      "Run install.sh and add the documented config with the right device path and offsets.",
+      "Confirm communication with BEACON_QUERY, then run the guided calibration.",
+      "Check a small mesh and watch a first layer before trusting automation."
     ],
     "useCases": [
       "Map a large spring-steel build plate.",
-      "Investigate differences between a contact reference and a proximity measurement.",
-      "Compare scanner response after changing a toolhead mount."
+      "Compare contact and proximity measurements.",
+      "Check scanner response after changing a toolhead mount."
     ],
-    "alternatives": "A BLTouch-style probe uses discrete mechanical triggers. Voron Tap uses the nozzle as a mechanical reference. Beacon offers continuous proximity measurements and, with suitable firmware, a separate contact workflow.",
+    "alternatives": "A BLTouch-style probe uses mechanical triggers and Voron Tap uses the nozzle. Beacon scans continuously and, with suitable firmware, adds a contact workflow.",
     "limitations": [
       "The conductive target and surface stack affect the response.",
       "Contact features depend on device firmware.",
-      "A stock installer may need adaptation for nonstandard Klipper paths."
+      "The stock installer may need changes for nonstandard Klipper paths."
     ],
     "faqs": [
       {
         "q": "Why does the device appear over USB but Klipper reject its configuration?",
-        "a": "USB enumeration only establishes the hardware connection. Check that the host module is linked into the correct Klipper checkout and its dependencies are installed."
+        "a": "USB enumeration only proves the hardware link. Check that the module is linked into the right Klipper checkout with its dependencies installed."
       },
       {
         "q": "Should I reuse a calibration after changing plates?",
-        "a": "Verify it against the new surface first. A different conductive layer or coating can change the relationship between measured distance and nozzle contact."
+        "a": "Verify it on the new surface first. A different conductive layer or coating shifts measured distance relative to nozzle contact."
       }
     ],
     "links": {
@@ -3246,27 +3246,27 @@
     }
   },
   "bambulab--bambustudio": {
-    "tagline": "Bambu Studio turns CAD models into printer toolpaths and organizes multi-plate, multi-material jobs in a single project. It includes STEP import, object-level settings, support painting and a G-code viewer.",
+    "tagline": "Bambu Studio slices CAD models into toolpaths and keeps multi-plate, multi-material jobs in one project, with STEP import, per-object settings, support painting and a G-code viewer.",
     "overview": [
-      "A mechanical assembly rarely needs the same treatment on every part. A bracket may need additional walls around fasteners, while a decorative cover benefits from a finer surface and a different orientation. Bambu Studio lets the user apply settings globally and override them at object or part level. Keeping the components on separate plates within one project makes it easier to revise the assembly without losing those choices.",
-      "Material changes introduce a second planning problem. Each transition can consume filament as the previous color is pushed out of the nozzle. The slicer offers ways to flush transition material into infill or another object. That can recover useful volume, although the receiving geometry and the visibility of darker material through thin walls deserve a close look in preview."
+      "Parts in one assembly often need different settings, like extra walls at a bracket’s fasteners or a finer surface on a cover. Set a global profile and override it per object or part. Separate plates in one project keep those choices through revisions.",
+      "Each color change purges filament. The slicer can flush it into infill or another object. Check that part in preview, since darker flush can show through thin walls."
     ],
     "features": [
       {
         "title": "Assembly handling",
-        "detail": "Assembly and exploded views help identify mating components. Automatic orientation and arrangement provide a starting layout before the operator chooses which surfaces should face the plate."
+        "detail": "Assembly and exploded views show mating parts. Auto orientation and arrangement give a starting layout; you pick which faces go down."
       },
       {
         "title": "Support strategies",
-        "detail": "Normal, tree and hybrid supports address different overhangs. Custom support placement lets the user protect a mating face or keep a difficult cavity accessible."
+        "detail": "Normal, tree and hybrid supports suit different overhangs. Paint custom supports to protect a mating face or keep a cavity reachable."
       },
       {
         "title": "Cooling and adhesion",
-        "detail": "The slicing engine coordinates fan speed and dynamic print speed. An automatic brim option uses mechanical analysis to decide where extra bed contact may help."
+        "detail": "The engine coordinates fan speed and dynamic print speed. An automatic brim uses mechanical analysis to add bed contact where needed."
       }
     ],
     "howItWorks": [
-      "Bambu Studio descends from PrusaSlicer and Slic3r. It processes the selected geometry and profiles into layer paths, including supported G2 and G3 arc moves. The G-code viewer then shows the extrusion and travel decisions the printer will receive. Network transfer is a separate stage handled by an optional plugin. A completed slice can also be taken to the printer on an SD card."
+      "Bambu Studio descends from PrusaSlicer and Slic3r. It turns geometry and profiles into layer paths, including G2 and G3 arcs, and the G-code viewer shows every extrusion and travel move. Send jobs through the optional network plugin or an SD card."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3279,21 +3279,21 @@
         "Appropriate build plate and machine configuration",
         "Optional networking plugin for extended remote features"
       ],
-      "notes": "The networking plugin uses non-free libraries. The project also documents Ubuntu and Fedora AppImages and a Flathub distribution for Linux users."
+      "notes": "The networking plugin uses non-free libraries. Linux users also get Ubuntu and Fedora AppImages and a Flathub build."
     },
     "setupAndUsage": [
-      "Install a release for the desktop platform and select the correct printer and nozzle.",
-      "Import the assembly, inspect its parts and distribute related components across plates.",
-      "Set a global process profile and override individual objects where wall count or surface quality differs.",
-      "Paint material regions and support areas, then inspect the sliced transitions and first layer.",
-      "Review estimated material use and export through the SD workflow or a configured network connection."
+      "Install the release for your platform and select the correct printer and nozzle.",
+      "Import the assembly, check its parts and spread them across plates.",
+      "Set a global process profile and override objects needing different walls or surface quality.",
+      "Paint material regions and supports, then check the sliced transitions and first layer.",
+      "Review estimated material use and export by SD card or network."
     ],
     "useCases": [
-      "Prepare a multi-plate enclosure with different settings for lid and base.",
+      "Prepare a multi-plate enclosure with different lid and base settings.",
       "Compare tree and conventional supports beneath a curved duct.",
       "Reduce discarded transition filament in a multi-color prototype."
     ],
-    "alternatives": "PrusaSlicer shares much of the project's ancestry. OrcaSlicer extends the same broader ecosystem with additional calibration workflows. Bambu Studio is a natural starting point for Bambu printer owners who want project preparation and optional machine monitoring together.",
+    "alternatives": "PrusaSlicer shares its ancestry, and OrcaSlicer adds calibration workflows. Bambu Studio suits Bambu owners who want project prep and optional monitoring together.",
     "limitations": [
       "Remote functions depend on the optional networking plugin.",
       "Automatic orientation can place a critical surface against supports.",
@@ -3302,11 +3302,11 @@
     "faqs": [
       {
         "q": "Can I print without installing the network plugin?",
-        "a": "Yes. Slice the plate and transfer the appropriate output on an SD card. Remote monitoring is a separate capability."
+        "a": "Yes. Slice the plate and copy the output to an SD card. Remote monitoring is a separate feature."
       },
       {
         "q": "Does changing one part alter the entire plate?",
-        "a": "It depends on the level selected. Use an object or part override for a local change and inspect the resulting paths before exporting."
+        "a": "It depends on the level. Use an object or part override for a local change and check the paths before exporting."
       }
     ],
     "links": {

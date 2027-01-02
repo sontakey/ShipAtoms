@@ -198,49 +198,49 @@
     }
   },
   "onehumanbeing--esp32-iphone-agent": {
-    "tagline": "ESP32 iPhone Agent pairs a Seeed XIAO ESP32S3 with Manina AI so an agent can see a mirrored iPhone screen and interact through ordinary input devices.",
+    "tagline": "ESP32 iPhone Agent pairs a Seeed XIAO ESP32S3 with Manina AI so an agent can see a mirrored iPhone screen and act through standard input devices.",
     "overview": [
-      "The interesting hardware problem here is closing the loop between seeing a control and knowing whether a press worked. A phone might show a permission dialog, a keyboard or a loading spinner after the same tap. Screen feedback gives the agent a way to react to the result instead of following a fixed sequence of coordinates.",
-      "The standard XIAO is small enough to travel with the phone. Once provisioned, the board-based route can operate without a computer attached. The repository also covers Android, but the screen acquisition path changes substantially between platforms. That matters when diagnosing a working Bluetooth connection paired with a blank screen."
+      "The hard part is knowing whether a press worked: one tap can open a permission dialog, a keyboard or a spinner. Screen feedback lets the agent react instead of replaying coordinates.",
+      "The standard XIAO is small enough to carry with the phone and, once provisioned, runs without a computer. Android works too, but screen capture differs there, which matters if Bluetooth connects and the screen stays blank."
     ],
     "features": [
       {
         "title": "Two input paths",
-        "detail": "Supported app and firmware combinations can switch between wired USB and Bluetooth human interface device input. Bluetooth leaves the phone connector available for charging."
+        "detail": "Supported app and firmware versions switch between wired USB and Bluetooth HID input. Bluetooth keeps the phone’s port free for charging."
       },
       {
         "title": "Browser installation",
-        "detail": "Chrome or Edge can program the standard board over USB. The Plus variant has a separate local build route."
+        "detail": "Chrome or Edge can flash the standard board over USB. The Plus has its own local build route."
       }
     ],
     "howItWorks": [
-      "On iPhone, AirPlay supplies the visual side of the interaction. The ESP32-S3 also presents an input interface of the kind a phone expects from an external accessory. These are separate channels. Seeing a screen establishes that mirroring works, while moving through a harmless menu tests whether input reaches the intended destination. Android uses native app screen capture alongside a Bluetooth connection to the board."
+      "On iPhone, AirPlay carries the screen and the ESP32-S3 acts as an external input accessory. A visible screen proves mirroring; stepping through a harmless menu proves input arrives. Android uses in-app screen capture plus Bluetooth to the board."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Standard Seeed Studio XIAO ESP32S3 with external antenna",
         "iPhone 8 or newer running iOS 16.4 or later",
-        "Android 6.0 or later subject to app distribution requirements"
+        "Android 6.0 or later, subject to app distribution requirements"
       ],
       "prerequisites": [
-        "USB data cable and Chrome or Edge for initial programming",
+        "USB data cable and Chrome or Edge for first programming",
         "Manina AI app and permission to share the test screen"
       ],
-      "notes": "The recommended board is the standard XIAO ESP32S3. The Sense camera accessory is unnecessary because the image comes from the phone itself."
+      "notes": "Use the standard XIAO ESP32S3. The Sense camera isn’t needed since the image comes from the phone."
     },
     "setupAndUsage": [
-      "Attach the external antenna and connect the standard XIAO to a computer with a data-capable cable.",
-      "Open the linked Manina installer in a supported browser, select the board and finish flashing.",
-      "Install Manina AI on the phone and follow its guided connection procedure for the appropriate platform.",
-      "Set up screen sharing and the selected input transport. Start with an unlocked test phone containing no private data.",
-      "Ask the agent to open Settings and observe the result before trying a longer navigation task."
+      "Attach the external antenna and plug the standard XIAO into a computer with a data cable.",
+      "Open the linked Manina installer in a supported browser, pick the board and flash.",
+      "Install Manina AI on the phone and follow its guided connection steps.",
+      "Set up screen sharing and the input transport, starting with an unlocked test phone holding no private data.",
+      "Ask the agent to open Settings and watch the result before a longer task."
     ],
     "useCases": [
-      "Evaluate an app’s onboarding flow on a physical test phone.",
-      "Compare wired and wireless input during an accessibility prototype.",
-      "Demonstrate visual feedback by repeating a simple task with the keyboard already open."
+      "Test an app’s onboarding on a physical phone.",
+      "Compare wired and wireless input in an accessibility prototype.",
+      "Show visual feedback by repeating a task with the keyboard already open."
     ],
-    "alternatives": "Manina CLI offers a computer-based route using AirPlay and Bluetooth on Mac or adb for Android. The XIAO arrangement is useful when the demonstration needs to travel without a laptop.",
+    "alternatives": "Manina CLI runs from a computer, with AirPlay and Bluetooth on a Mac or adb for Android. The XIAO suits demos without a laptop.",
     "limitations": [
       "The Play Store build requires Android 7.0 or later.",
       "Screen sharing can expose notifications and private content. Use a dedicated test profile and supervise consequential actions."
@@ -248,15 +248,15 @@
     "faqs": [
       {
         "q": "Do I need to jailbreak the iPhone?",
-        "a": "No. The project uses screen mirroring and external input interfaces available on stock devices. You still need to grant the relevant permissions."
+        "a": "No. It uses screen mirroring and external input that stock devices support. You still grant permissions."
       },
       {
         "q": "Why is the USB or Bluetooth selector missing?",
-        "a": "Check both software versions. The project lists app 1.0.8 and firmware v0.2.7 as minimums for switching transports, so updating just one side may leave the option unavailable."
+        "a": "Switching transports needs at least app 1.0.8 and firmware v0.2.7. Update both, not just one side."
       },
       {
         "q": "Will the standard XIAO installer also program the Plus?",
-        "a": "The project gives the Plus a separate local build procedure. Check the marking before choosing a firmware image, especially when buying a board from a listing that groups several XIAO ESP32S3 variants under the same photograph."
+        "a": "The Plus has its own local build procedure. Check the board marking before choosing firmware, since some listings group XIAO ESP32S3 variants under one photo."
       }
     ],
     "links": {
@@ -854,23 +854,23 @@
     }
   },
   "g6ejd--esp32-e-paper-weather-display": {
-    "tagline": "G6EJD’s ESP32 weather display draws OpenWeatherMap observations and forecasts on Waveshare e-paper, with separate layouts for screens from pocket size to a large wall panel.",
+    "tagline": "G6EJD’s ESP32 weather display draws OpenWeatherMap conditions and forecasts on Waveshare e-paper, with layouts from pocket-size panels to a large wall screen.",
     "overview": [
-      "A weather dashboard needs to answer two questions at a glance. What is happening now, and how is it likely to change? The project adapts that information to different panel sizes through separate Arduino examples, allowing larger screens to use their extra pixels for more than enlarged text.",
-      "Two details explain many frustrating first builds. OpenWeatherMap has changed how locations and subscriptions work, while Waveshare has sold different resolutions and driver boards under similar product names. Treating data retrieval and screen initialization as separate tests saves time when a completed assembly shows yesterday’s weather or a blank page."
+      "A weather panel should show what’s happening now and what’s coming. Separate Arduino examples suit each panel size, so larger screens show more, not just bigger text.",
+      "Two things trip up first builds: OpenWeatherMap changed how locations and subscriptions work, and Waveshare sells different resolutions and driver boards under similar names. If a unit shows stale weather or a blank page, test data and screen separately."
     ],
     "features": [
       {
         "title": "Coordinate-based location",
-        "detail": "The credentials file accepts LAT and LON values. Common.h uses them in the weather request, avoiding ambiguity between towns with the same name."
+        "detail": "The credentials file takes LAT and LON values for the request in Common.h, so same-named towns don’t get mixed up."
       },
       {
         "title": "Panel-specific drawing",
-        "detail": "The newer 7.5-inch T7 example targets 800 by 480 pixels. The older panel uses 640 by 384, which changes the usable drawing area considerably."
+        "detail": "The newer 7.5-inch T7 example targets 800 by 480 pixels. The older panel is 640 by 384, a much smaller area."
       }
     ],
     "howItWorks": [
-      "The ESP32 joins Wi-Fi and requests weather data using the configured credentials and coordinates. The selected sketch arranges the returned values for its display, with GxEPD2 handling the panel and U8g2_for_Adafruit_GFX supplying font support where specified. The e-paper image persists between refreshes. That makes the time of the last successful update an important clue when investigating a plausible but stale forecast."
+      "The ESP32 joins Wi-Fi and requests weather for your coordinates. GxEPD2 drives the panel and U8g2_for_Adafruit_GFX adds fonts where used. E-paper holds its image between refreshes, so check the last-update time on a stale-looking forecast."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -878,40 +878,40 @@
         "Waveshare panels including 1.54, 2.13, 2.7 and 7.5-inch variants"
       ],
       "prerequisites": [
-        "Arduino IDE with the libraries specified for the selected sketch",
+        "Arduino IDE with the libraries the chosen sketch lists",
         "Wi-Fi credentials and an OpenWeatherMap account with access to the requested endpoint"
       ],
-      "notes": "Confirm the panel revision and the generation of its HAT separately. They affect different parts of initialization."
+      "notes": "Check the panel revision and the HAT generation separately. Each affects a different part of initialization."
     },
     "setupAndUsage": [
-      "Install the project as an Arduino library and open the weather display example matching your screen.",
-      "Install the listed graphics libraries and remove duplicate versions that could change which headers the compiler finds.",
-      "Wire the display using the schematic for your ESP32 and select the correct panel variant in InitialiseDisplay().",
-      "Enter the location coordinates and API credentials, then verify the account’s endpoint access and call allowance.",
-      "Upload the sketch and compare a fresh observation with the expected location. If the screen stays blank, check the HAT reset settings."
+      "Install the project as an Arduino library and open your screen’s example.",
+      "Install the listed graphics libraries and remove duplicate versions that could change which headers compile.",
+      "Wire the display from your ESP32’s schematic and select the panel variant in InitialiseDisplay().",
+      "Enter your coordinates and API credentials, and confirm the account’s endpoint access and call allowance.",
+      "Upload and check that a fresh reading matches your location. A blank screen points to the HAT reset settings."
     ],
     "useCases": [
-      "Make a hallway forecast panel readable in sunlight.",
-      "Fit a small local weather summary beside a desk.",
+      "Build a hallway forecast panel readable in sunlight.",
+      "Fit a small weather summary by a desk.",
       "Reuse an older 640 by 384 Waveshare panel with its matching layout."
     ],
-    "alternatives": "EPDiy suits bare replacement reader panels that need their own controller. This project is a shorter route to a weather appliance when you already own a supported Waveshare module.",
+    "alternatives": "EPDiy suits bare replacement reader panels that need their own controller. This project is quicker with a supported Waveshare module.",
     "limitations": [
       "OpenWeatherMap billing and endpoint terms can change. Check them before scheduling frequent updates.",
-      "The displayed forecast depends on remote data availability."
+      "The forecast depends on remote data availability."
     ],
     "faqs": [
       {
         "q": "Why does a newer Waveshare HAT stay blank with an older sketch?",
-        "a": "The project distinguishes the older display.init() call from display.init(115200, true, 2) for newer hardware. Check that reset timing against the actual HAT generation."
+        "a": "Older hardware uses display.init() and newer hardware uses display.init(115200, true, 2). Match that reset timing to your HAT."
       },
       {
         "q": "Will entering my city name still work?",
-        "a": "The updated examples use latitude and longitude. Supply both values in the credentials file and check the API response before troubleshooting the graphics code."
+        "a": "The updated examples use latitude and longitude. Put both in the credentials file and check the API response first."
       },
       {
         "q": "Can several displays share one weather account?",
-        "a": "Count requests across every device using the key, including retries and separate forecast calls. Compare that total with the account’s current allowance. The README’s warning about 1,000 calls per day is a reason to verify billing terms before setting a short refresh interval."
+        "a": "Count requests from every device on the key, including retries and forecast calls. The README warns about 1,000 calls per day, so check billing before a short refresh interval."
       }
     ],
     "links": {
@@ -2232,23 +2232,23 @@
     }
   },
   "esphome--wake-word-voice-assistants": {
-    "tagline": "ESPHome’s wake-word firmware collection turns devices such as the ESP32-S3-BOX-3 and M5Stack Atom Echo into voice endpoints for Home Assistant.",
+    "tagline": "ESPHome’s wake-word firmware turns devices such as the ESP32-S3-BOX-3 and M5Stack Atom Echo into voice endpoints for Home Assistant.",
     "overview": [
-      "A voice endpoint needs to communicate what it is doing even when nobody is looking at a log. The BOX-3 configuration includes distinct 320 by 240 illustrations for loading, idle, listening, thinking, replying and errors. A screen that reaches listening but never reaches replying gives a useful clue about where a request stopped.",
-      "The configurations also expose an important deployment choice. On supported devices the wake word can be handled locally by microWakeWord or in Home Assistant. Moving that decision changes what runs continuously on the terminal and how audio reaches the household system. It does not move every stage of the conversation onto the ESP32."
+      "The BOX-3 config has 320 by 240 images for loading, idle, listening, thinking, replying and errors. A screen that reaches listening but never replying shows where a request stopped.",
+      "On supported devices, microWakeWord detects the wake word locally, or Home Assistant does. That changes what runs on the device, but the rest of the conversation stays off the ESP32."
     ],
     "features": [
       {
         "title": "Hardware-specific packages",
-        "detail": "Separate directories cover ESP32-S3-BOX, BOX-Lite, BOX-3 and Atom Echo. Factory YAML files support initial installation while the main configurations reveal the device behavior."
+        "detail": "Separate directories cover ESP32-S3-BOX, BOX-Lite, BOX-3 and Atom Echo. Factory YAML handles first install; the main configs define behavior."
       },
       {
         "title": "Visible assistant phases",
-        "detail": "The BOX-3 substitutions associate each assistant state with an image asset, making it possible to customize feedback without changing the speech processing service."
+        "detail": "BOX-3 substitutions map each assistant state to an image, so you can change feedback without touching the speech service."
       }
     ],
     "howItWorks": [
-      "In the BOX-3 YAML the wake_word_engine_location selection controls branches that start or stop micro_wake_word and switch to Home Assistant detection. Audio configuration distinguishes 16 kHz and 48 kHz paths for capture and playback processing. The voice assistant coordinates listening and replies with the display state. Timer-finished behavior has its own presentation, so testing a timer checks more than ordinary question answering."
+      "In the BOX-3 YAML, wake_word_engine_location switches between micro_wake_word and Home Assistant detection. Audio uses separate 16 kHz and 48 kHz paths for capture and playback. A finished timer has its own screen, so test timers as well as questions."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2259,37 +2259,37 @@
         "Home Assistant with a configured voice pipeline and local connectivity",
         "ESP Web Tools-compatible installation setup or an ESPHome build environment"
       ],
-      "notes": "A screenless Atom Echo cannot reproduce the BOX-3 illustration workflow. Choose feedback and configuration options based on the exact device."
+      "notes": "The screenless Atom Echo cannot show the BOX-3 images. Pick feedback and config options for your exact device."
     },
     "setupAndUsage": [
-      "Locate the product in the ESPHome voice device collection and choose the matching factory installation.",
-      "Use a supported browser and USB connection to install the firmware, then provision the device on the household network.",
-      "Add the endpoint to Home Assistant and check that its selected voice pipeline can recognize and answer a simple request.",
-      "On a BOX-3, choose the wake engine location and observe the transition from idle to listening and replying.",
-      "Set a short timer and confirm the completion indication. Test at typical room distance before choosing a permanent location."
+      "Find your product in the ESPHome voice device collection and pick its factory install.",
+      "Install over USB from a supported browser and join the device to your network.",
+      "Add it to Home Assistant and check its voice pipeline answers a simple request.",
+      "On a BOX-3, choose the wake engine location and watch idle, listening and replying.",
+      "Set a short timer and confirm the alert. Test at room distance before choosing a spot."
     ],
     "useCases": [
       "Add hands-free light control to a kitchen.",
       "Compare local and server wake detection in a noisy room.",
       "Create custom visual feedback for a bedside voice terminal."
     ],
-    "alternatives": "Willow provides its own embedded client and separate inference server. These configurations are especially convenient when Home Assistant already owns the speech pipeline and household entities.",
+    "alternatives": "Willow has its own embedded client and inference server. These configs fit when Home Assistant already runs your speech pipeline.",
     "limitations": [
-      "Local wake detection still relies on the rest of the configured assistant pipeline for answers.",
-      "The BOX-3 YAML references external image assets, which must be available when preparing a custom build."
+      "Local wake detection still relies on the rest of the assistant pipeline for answers.",
+      "The BOX-3 YAML references external image assets, which must be available for a custom build."
     ],
     "faqs": [
       {
         "q": "Does choosing On device make the entire assistant offline?",
-        "a": "It changes where the wake phrase is detected. Check the speech recognition, conversation and synthesis providers separately to determine whether any stage requires internet access."
+        "a": "No. It only moves wake phrase detection. Check the speech recognition, conversation and synthesis providers separately for internet use."
       },
       {
         "q": "Can I replace the BOX-3 artwork?",
-        "a": "Yes. The YAML names the illustration files in its substitutions. Keep the expected dimensions and test error and timer states as well as the normal listening screen."
+        "a": "Yes. The YAML names the image files in its substitutions. Keep the same dimensions and test the error and timer screens too."
       },
       {
         "q": "How can I tell whether the wake detector or the reply pipeline is failing?",
-        "a": "Watch the BOX-3 state illustrations during a short request. A transition into listening suggests activation occurred. If the display then stays in thinking, check the configured Home Assistant services and their logs before changing the local wake model."
+        "a": "Watch the BOX-3 screens. Reaching listening means the wake word worked. If it then sticks on thinking, check the Home Assistant services and logs before changing the wake model."
       }
     ],
     "links": {
@@ -2297,23 +2297,23 @@
     }
   },
   "copych--acidbox": {
-    "tagline": "AcidBox runs two bass synthesizers, a drum section and effects on an ESP32, with MIDI control and stereo digital audio output for a compact hardware instrument.",
+    "tagline": "AcidBox runs two bass synths, drums and effects on an ESP32, with MIDI control and stereo digital audio out.",
     "overview": [
-      "The board has no built-in performance display. Instead, a sequencer or controller supplies notes and continuous control messages. That makes the MIDI mapping one of the most important parts of the build. The same handful of knobs can shape filter cutoff, resonance, envelope modulation and accent once their message numbers match the firmware.",
-      "Audio hardware and memory determine how much of the instrument is available. An external PCM5102 converter gives the intended 16-bit stereo output. A compatible original ESP32 can also use its internal converters for a rougher eight-bit result. A WROOM board without external RAM has a reduced drum and effects configuration."
+      "The board has no display, so a sequencer or controller drives it over MIDI. Once the message numbers match the firmware, a few knobs shape cutoff, resonance, envelope modulation and accent.",
+      "An external PCM5102 converter gives the intended 16-bit stereo output. An original ESP32 can use its internal converters for rougher eight-bit sound. A WROOM board without external RAM gets fewer drums and effects."
     ],
     "features": [
       {
         "title": "Separate voice controls",
-        "detail": "Each bass voice includes wavefolding and overdrive alongside its filter controls. Drum processing includes tuning, high-pass and low-pass filtering and bit reduction."
+        "detail": "Each bass voice has wavefolding, overdrive and filter controls. Drums get tuning, high-pass and low-pass filters and bit reduction."
       },
       {
         "title": "Standalone operation",
-        "detail": "The JUKEBOX build option enables algorithmic pattern generation. It provides a way to check the audio chain when a MIDI sequencer is unavailable."
+        "detail": "The JUKEBOX build option generates patterns itself, so you can test audio without a sequencer."
       }
     ],
     "howItWorks": [
-      "The synthesis and processing code uses both ESP32 cores. The external output path sends 44,100 samples per second in 16-bit stereo over I2S to a digital-to-analog converter. Drum data can come from a LittleFS image, with an embedded default kit in samples.h. Effects include delay and reverb sends plus master compression. Available memory places practical limits on sample storage and the buffers needed for reverb."
+      "The synth runs on both ESP32 cores and sends 44,100 samples per second of 16-bit stereo over I2S to a DAC. Drums load from LittleFS, with a default kit in samples.h. Effects are delay and reverb sends plus master compression. Memory limits samples and reverb buffers."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2324,37 +2324,37 @@
         "Arduino ESP32 environment and FortySevenEffects MIDI Library",
         "LittleFS upload tool appropriate to the Arduino IDE generation for custom drums"
       ],
-      "notes": "The project flags ESP Arduino cores 3.1.2, 3.1.3 and 3.2.0-RC1 for an I2S installation problem when PSRAM is enabled."
+      "notes": "The project flags ESP Arduino cores 3.1.2, 3.1.3 and 3.2.0-RC1 for an I2S install problem when PSRAM is enabled."
     },
     "setupAndUsage": [
-      "Identify the module’s memory and audio hardware, then select NO_PSRAM or USE_INTERNAL_DAC in config.h only where appropriate.",
-      "Install the MIDI library and choose a core version outside the documented I2S regression.",
-      "Connect the converter according to the project wiring and review midi_config.h against the intended controller assignments.",
-      "For custom samples, select the documented No OTA 1 MB application and 3 MB filesystem layout consistently and upload the data as LittleFS.",
-      "Flash the sketch, test at low listening volume and check each voice before adjusting effect sends."
+      "Check the module’s memory and audio hardware, then set NO_PSRAM or USE_INTERNAL_DAC in config.h only if needed.",
+      "Install the MIDI library and avoid the core versions with the documented I2S regression.",
+      "Wire the converter as documented and check midi_config.h against your controller.",
+      "For custom samples, use the documented No OTA 1 MB application and 3 MB filesystem layout for both uploads and upload the data as LittleFS.",
+      "Flash, test at low volume and check each voice before adjusting effect sends."
     ],
     "useCases": [
-      "Build a compact MIDI-controlled bass and percussion module.",
-      "Compare internal and external converter quality on a bench.",
-      "Study how PSRAM changes the available effects on an embedded instrument."
+      "Build a compact MIDI bass and percussion module.",
+      "Compare internal and external converter quality.",
+      "Study how PSRAM changes the available effects."
     ],
-    "alternatives": "A desktop software synthesizer provides a graphical editor and extensive routing. AcidBox favors a small physical module that can sit beside an existing hardware sequencer.",
+    "alternatives": "A desktop synth offers a graphical editor and flexible routing. AcidBox is a small module beside a hardware sequencer.",
     "limitations": [
       "NO_PSRAM removes reverb and limits drums to one small kit.",
-      "The internal DAC option is eight-bit and depends on a processor that actually has those converters."
+      "The internal DAC option is eight-bit and needs a processor that actually has those converters."
     ],
     "faqs": [
       {
         "q": "Why are my custom drums missing after uploading the sketch?",
-        "a": "The application and LittleFS data are separate uploads. Check that both used the same partition layout and that the filesystem tool selected LittleFS."
+        "a": "The sketch and LittleFS data are separate uploads. Check both used the same partition layout and the tool selected LittleFS."
       },
       {
         "q": "Can I try AcidBox without a MIDI keyboard?",
-        "a": "Yes. Compile with JUKEBOX enabled to exercise the sound engine independently. Return to the MIDI build when testing external control assignments."
+        "a": "Yes. Compile with JUKEBOX to test the sound engine alone, then return to the MIDI build."
       },
       {
         "q": "Can I change a filter knob assignment without editing the synthesis engine?",
-        "a": "The project collects MIDI continuous-controller mappings in midi_config.h. Compare those numbers with the messages sent by the hardware controller. Change one mapping and verify the expected voice responds before creating a full set of performance controls."
+        "a": "Yes. The mappings live in midi_config.h. Match them to what your controller sends and change one at a time."
       }
     ],
     "links": {
@@ -3279,23 +3279,23 @@
     }
   },
   "codeofaxel--kiln": {
-    "tagline": "Kiln connects a design conversation to printable models, fit checks and a local 3D printer, keeping earlier revisions available when a promising change fails on the bench.",
+    "tagline": "Kiln links a design chat to printable models, fit checks and your own 3D printer, and keeps earlier revisions for when a change fails.",
     "overview": [
-      "A threaded jar is a good example of why version history matters in physical design. A lid may start smoothly but bind after a turn. Changing clearance, thread geometry and wall thickness all at once makes it hard to know what helped. Kiln keeps the earlier designs available so a builder can compare a small revision with the last one that fit.",
-      "The initial design and pricing conversation can happen without installing software beside a printer. Making the part on a machine you own introduces a local component that understands the printer connection. That distinction also gives someone without a printer a route to evaluate a design and consider having it manufactured."
+      "Say a threaded jar lid binds after a turn. Change clearance, thread shape and wall thickness at once and you won’t know what helped. Kiln keeps earlier designs to compare against the last one that fit.",
+      "Design and pricing chats need no software beside a printer. Printing on your own machine adds a local component that talks to it. Without a printer, you can check a design and have it made elsewhere."
     ],
     "features": [
       {
         "title": "Printability checks",
-        "detail": "Kiln examines issues such as unsupported overhangs, thin walls, build area and material temperature compatibility. These checks can catch a mismatch before slicing consumes time or printing consumes filament."
+        "detail": "Kiln flags unsupported overhangs, thin walls, build area and material temperature mismatches before you slice or print."
       },
       {
         "title": "Color handling",
-        "detail": "Colored GLB, glTF and OBJ models can carry their appearance into the workflow. Kiln can plan material changes for a machine with a single spool."
+        "detail": "Colored GLB, glTF and OBJ models keep their appearance. Kiln can plan material changes for a single-spool machine."
       }
     ],
     "howItWorks": [
-      "The local installation provides a Model Context Protocol server that an existing assistant can call. The installation guide includes OpenSCAD for geometry work and a registration step for compatible clients. Printer-specific adapters connect the resulting job to supported equipment. Approval can be kept on a per-print basis, allowing the operator to inspect a revision, confirm the loaded material and clear the plate before anything moves."
+      "The local install runs a Model Context Protocol server your assistant can call, adds OpenSCAD for geometry and registers compatible clients. Printer adapters send jobs to supported machines. Per-print approval lets you check the revision, confirm the loaded material and clear the plate before anything moves."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3306,37 +3306,37 @@
         "Computer with access to the printer for local jobs",
         "Compatible assistant client and the Kiln package with its modeling dependencies"
       ],
-      "notes": "Check the exact machine profile and connection method. Broad protocol compatibility alone cannot establish which printer-specific functions will be available."
+      "notes": "Check the exact machine profile and connection method. Protocol support alone doesn’t tell you which printer-specific functions work."
     },
     "setupAndUsage": [
-      "Start with measured dimensions and describe the mating part, expected loads and material in the design request.",
+      "Start with measured dimensions and describe the mating part, loads and material.",
       "For local printing, install kiln3d on the connected computer, review the terms and complete the documented acceptance step.",
       "Use kiln install-openscad and kiln install-mcp, or inspect the client configuration with kiln install-mcp --print.",
-      "Connect the intended printer, verify its build limits and keep individual job approval enabled while commissioning.",
-      "Run the geometry checks, review the proposed toolpath and print a small fit sample. Compare the next revision with the saved original."
+      "Connect the printer, check its build limits and keep per-job approval on during commissioning.",
+      "Run the geometry checks, review the toolpath and print a small fit sample. Compare each revision with the saved original."
     ],
     "useCases": [
       "Iterate a threaded lid against an existing jar.",
-      "Check whether a colored model can be made on a single-spool machine.",
-      "Compare local production with an external manufacturing quote."
+      "Check whether a colored model works on a single-spool machine.",
+      "Compare local printing with an outside quote."
     ],
-    "alternatives": "Panda Panda Panda emphasizes Bambu-specific workshop context and file checks. Kiln covers a wider range of printer connections and includes an alternative route to outside manufacturing.",
+    "alternatives": "Panda Panda Panda focuses on Bambu workshop context and file checks. Kiln supports more printer connections and adds outside manufacturing.",
     "limitations": [
       "Software checks cannot predict every tolerance or adhesion issue.",
-      "Local job execution depends on an available computer and working printer connection."
+      "Local jobs need an available computer and a working printer connection."
     ],
     "faqs": [
       {
         "q": "Can I use Kiln before buying a printer?",
-        "a": "Yes. The project supports design, checking and pricing in chat. The computer beside a printer becomes relevant when you want to produce the part yourself."
+        "a": "Yes. Design, checks and pricing work in chat. You only need a computer beside a printer to print it yourself."
       },
       {
         "q": "Can I keep control over every print?",
-        "a": "Yes. Use per-job approval and review the machine, material and plate state before accepting. The optional timed autonomy setting is unnecessary for that workflow."
+        "a": "Yes. Use per-job approval and check the machine, material and plate before accepting. You don’t need the optional timed autonomy setting."
       },
       {
         "q": "Can a single-spool printer use a colored model?",
-        "a": "Kiln can plan filament swaps from supported colored inputs. Inspect the number and location of changes first, since a design with many colors can require frequent operator intervention on a single-spool machine."
+        "a": "Kiln can plan filament swaps from supported colored inputs. Count the changes first, since a many-color design can need frequent operator help on one spool."
       }
     ],
     "links": {
@@ -3669,23 +3669,23 @@
     }
   },
   "heypcb--senswear-kicad": {
-    "tagline": "HeyPCB’s SensWear conversion opens a modular smart-ring design in KiCad 10, including a four-layer flexible hub, interchangeable sensor boards and two generations of debugging hardware.",
+    "tagline": "HeyPCB converted Sens Wear’s modular smart ring to KiCad 10: a four-layer flex hub, swappable sensor boards and two debug probe generations.",
     "overview": [
-      "The main board bends around the ring and carries the nRF54L15 Bluetooth LE processor, BHI360 motion sensor, power management, memory and antenna. Separating the optical, temperature, touch and haptic functions onto smaller boards makes it possible to study the mechanical and electrical cost of each sensing option.",
-      "Sens Wear created the original hardware in Altium Designer. HeyPCB converted the layouts from upstream commit 5f3aa87 and retained the original documentation. The distinction is important for fabrication because the converted boards have unresolved design-rule findings and the maintainers report that none has been manufactured from these KiCad files."
+      "The hub bends around the ring and carries the nRF54L15 Bluetooth LE processor, BHI360 motion sensor, power, memory and antenna. Optical, temperature, touch and haptic parts sit on small boards.",
+      "Sens Wear designed it in Altium. HeyPCB converted the layouts from upstream commit 5f3aa87 and kept the docs. Design-rule findings remain open, and none has been built from these files."
     ],
     "features": [
       {
         "title": "Modular sensor link",
-        "detail": "A 10-pin flat-flex cable carries I2C, four GPIO signals and power to a sensor board. A separate 11-pin connection serves the debug probe."
+        "detail": "A 10-pin flat-flex cable carries I2C, four GPIO signals and power to a sensor board. A separate 11-pin link serves the debug probe."
       },
       {
         "title": "Embedded mechanical models",
-        "detail": "The KiCad boards retain the 3D models embedded in the Altium files. Each folder also provides top and bottom renders for comparing orientation and component placement."
+        "detail": "The boards keep the Altium 3D models, and each folder has top and bottom renders."
       }
     ],
     "howItWorks": [
-      "The 52.5 by 8.5 mm hub includes a BQ25180 charger, BQ27427 fuel gauge, TPS62840 buck converter and 32 Mb SPI memory. The optical daughterboard uses a MAX30101, while a smaller MAX30208 board handles skin temperature. An MTCH6102 connects to a chevron touch strip and a DRV2605L drives the haptic motor. The V1R2 debug probe uses an RP2354A for SWD and UART over USB-C."
+      "The 52.5 by 8.5 mm hub has a BQ25180 charger, BQ27427 fuel gauge, TPS62840 buck converter and 32 Mb SPI memory. A MAX30101 board senses optically and a MAX30208 board reads skin temperature. An MTCH6102 reads a chevron touch strip and a DRV2605L drives the haptic motor. The V1R2 debug probe uses an RP2354A for SWD and UART over USB-C."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3696,37 +3696,37 @@
         "PCB viewer with layer-stack and design-rule inspection",
         "Original schematic PDFs and mechanical constraints for the intended ring assembly"
       ],
-      "notes": "The drawing gives a 50.5 mm hub length while the board outline measures 52.5 mm. Resolve that discrepancy before sizing a housing or ordering flex circuits."
+      "notes": "The drawing gives a 50.5 mm hub but the outline measures 52.5 mm. Resolve that before sizing a housing or ordering flex."
     },
     "setupAndUsage": [
-      "Open boards/hub in KiCad 10 and compare its outline and stack with the upstream files.",
-      "Follow the 10-pin interface from the hub to one selected sensor using the original schematic PDFs.",
-      "Inspect the embedded models and compare connector orientation with the top and bottom renders.",
-      "Run DRC and classify each finding against the published conversion report. Examine the hub’s thermal reliefs and debug board mask bridges carefully.",
-      "For manufacturing, use authoritative upstream outputs or compare newly generated Gerbers layer by layer before requesting fabrication review."
+      "Open boards/hub in KiCad 10 and compare outline and stack with upstream.",
+      "Trace the 10-pin interface to one sensor in the schematic PDFs.",
+      "Check connector orientation in the 3D models against the renders.",
+      "Run DRC and match findings to the conversion report, especially hub thermal reliefs and debug board mask bridges.",
+      "To manufacture, use upstream outputs or compare new Gerbers layer by layer."
     ],
     "useCases": [
       "Study how a wearable separates optical and motion electronics.",
-      "Evaluate flex-board clearances around a ring enclosure.",
-      "Investigate Altium-to-KiCad conversion differences using the published DRC counts."
+      "Check flex clearances around a ring enclosure.",
+      "Compare Altium and KiCad conversions using the published DRC counts."
     ],
-    "alternatives": "The upstream Sens-Wear hardware repository is the design authority. This conversion is useful for KiCad users examining routing and mechanical packaging without maintaining an Altium installation.",
+    "alternatives": "The upstream Sens-Wear repository is the design authority. This conversion lets KiCad users study it without Altium.",
     "limitations": [
-      "Editable schematics, the sensor panel and multi-board assembly were excluded from conversion.",
-      "The reported hub has 13 DRC errors and the V1R2 debug probe has 94, despite zero unconnected nets."
+      "Editable schematics, the sensor panel and multi-board assembly weren't converted.",
+      "The hub reports 13 DRC errors and the V1R2 debug probe 94, with zero unconnected nets."
     ],
     "faqs": [
       {
         "q": "Does zero unconnected mean the board is ready to order?",
-        "a": "No. It means KiCad sees routed connections for the nets. Clearance, mask, courtyard and thermal issues still require review."
+        "a": "No. KiCad sees every net routed. Clearance, mask, courtyard and thermal issues still need review."
       },
       {
         "q": "Can I edit the original circuit diagram here?",
-        "a": "The supplied schematics are PDFs. Use the upstream design or separately import and verify schematic data before attempting synchronized circuit changes."
+        "a": "No, the schematics are PDFs. Use the upstream design or import and verify schematic data yourself."
       },
       {
         "q": "Which SensWear sensor boards had no reported KiCad DRC errors?",
-        "a": "The conversion table lists zero errors for the MAX30101 optical board and MAX30208 temperature board. That result describes the imported layouts. It does not demonstrate sensor performance, flex reliability or a successfully manufactured assembly."
+        "a": "The MAX30101 optical and MAX30208 temperature boards list zero errors. That covers the layouts only, not sensor performance, flex reliability or a built assembly."
       }
     ],
     "links": {

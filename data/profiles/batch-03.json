@@ -2,22 +2,22 @@
   "arendst--tasmota": {
     "tagline": "Tasmota gives ESP8266 and ESP32 switches, lights and sensors a local web interface, programmable rules and a choice of control protocols.",
     "overview": [
-      "A wall switch has two jobs that can easily get tangled together. It needs to respond when someone presses the button, and it needs to report what happened to the rest of the house. Tasmota lets you describe the first relationship on the device and choose separately how to handle the second. A broker or home automation server can come later.",
-      "The crucial piece of information before buying a switch is the hardware revision. Two units with identical plastic cases can have different processors or wire the indicator and relay to different pins. Look for a matching module definition or template, then check that the firmware build includes the drivers for the parts inside. The repository maintains separate references for modules, builds and I2C devices."
+      "A wall switch must respond to its button and tell the rest of the house. Tasmota handles the first on the device and lets you pick how to do the second, now or later.",
+      "Check the hardware revision before buying. Identical-looking switches can use different chips or pins. Find a matching module or template, then confirm the build has drivers for the parts inside. The repository lists modules, builds and I2C devices separately."
     ],
     "features": [
       {
         "title": "Local automation",
-        "detail": "Timers handle scheduled changes while rules connect events to commands. A physical input can trigger a local action even when a central automation service is down."
+        "detail": "Timers handle schedules and rules link events to commands. A button still works locally when the automation server is down."
       },
       {
         "title": "Multiple control paths",
-        "detail": "Use the browser for commissioning, HTTP for a simple integration or MQTT for commands and state reports. Serial and KNX offer further options on appropriate builds."
+        "detail": "Use the browser for setup, HTTP for simple integrations or MQTT for commands and state. Some builds add Serial and KNX."
       }
     ],
     "howItWorks": [
-      "A module definition assigns roles to the chip’s general purpose pins. Once the correct inputs and outputs exist, commands address logical devices such as a relay. This separation lets a home automation system use similar commands across switches with different circuit layouts.",
-      "Prebuilt images package different combinations of drivers. PlatformIO provides a route to a custom image when a particular sensor and protocol need to coexist within a constrained flash budget."
+      "A module definition assigns roles to the chip’s GPIO pins. Commands then address logical devices such as a relay, whatever the circuit.",
+      "Prebuilt images bundle different drivers. Use PlatformIO for a custom image when a sensor and protocol must fit in limited flash."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -29,21 +29,21 @@
         "An isolated low-voltage programming setup for serial installation",
         "An MQTT broker for messaging over MQTT"
       ],
-      "notes": "Identify the processor before choosing an image. A familiar device name alone cannot establish compatibility."
+      "notes": "Identify the processor before choosing an image. A familiar device name does not prove compatibility."
     },
     "setupAndUsage": [
-      "Check the module list and build descriptions against the actual board and required peripherals.",
+      "Check the module list and build descriptions against your board and peripherals.",
       "For serial programming disconnect mains completely. Leave mains hardware to a qualified person and start with a low-voltage development board if unsure.",
-      "Install the matching image and complete the initial Wi-Fi setup. Open the device web page on the local network.",
+      "Install the matching image, finish Wi-Fi setup and open the device web page.",
       "Apply the module or template and test each button, indicator and output with a safe load.",
-      "Add timers or rules, configure the chosen integration and save a configuration backup before an over-the-air update."
+      "Add timers or rules, set up your integration and back up the configuration before an OTA update."
     ],
     "useCases": [
-      "Keep a workbench light operable from its button during a home server restart.",
-      "Publish readings from a supported environmental sensor to a local MQTT dashboard.",
-      "Schedule a low-voltage lighting circuit without maintaining a separate scheduling service."
+      "Keep a workbench light working from its button while a home server restarts.",
+      "Publish sensor readings to a local MQTT dashboard.",
+      "Schedule a low-voltage lighting circuit without a separate scheduler."
     ],
-    "alternatives": "ESPHome suits a fleet managed through versioned YAML and firmware builds. Tasmota makes a strong case when an installer wants to adjust rules and hardware assignments directly in a running device’s browser interface.",
+    "alternatives": "ESPHome suits fleets managed with versioned YAML. Tasmota fits when you want to edit rules and pins in the device's browser interface.",
     "limitations": [
       "Never attach a serial programmer to a mains-powered circuit.",
       "Smaller firmware builds can omit a driver present in a larger image."
@@ -51,11 +51,11 @@
     "faqs": [
       {
         "q": "Does Tasmota need an MQTT broker?",
-        "a": "No. Start with the web interface and try a local rule or HTTP command. A broker becomes necessary when you choose MQTT for communication with other systems."
+        "a": "No. Start with the web interface, a local rule or an HTTP command. You need a broker only if you choose MQTT."
       },
       {
         "q": "Why does the LED change while the relay stays off?",
-        "a": "Check the selected template against the board revision. The indicator and relay can occupy separate pins, and seeing the indicator respond only confirms that one output changed."
+        "a": "Check the template against the board revision. The LED and relay can sit on separate pins, so a working LED only proves one output changed."
       }
     ],
     "links": {
@@ -632,24 +632,24 @@
     }
   },
   "hybridgroup--go-haystack": {
-    "tagline": "Go Haystack turns a supported Bluetooth board into a personal item beacon and provides Go tools for retrieving location reports through Apple’s Find My network.",
+    "tagline": "Go Haystack turns a supported Bluetooth board into a beacon for your own items, with Go tools that fetch its reports through Apple’s Find My network.",
     "overview": [
-      "The little board attached to a tool case has a much simpler job than a conventional GPS tracker. It advertises over Bluetooth Low Energy. A participating device passing nearby can supply the location observation. With that division of work the case needs neither a cellular subscription nor its own satellite receiver, but its reported position may lag well behind its actual movement.",
-      "The project brings together OpenHaystack, Macless-Haystack and a Go command line. It also supports a Linux beacon, a useful way to separate a server configuration problem from a microcontroller port. Try the software path first, then move to the smaller board once a report for your own clearly labeled test object arrives."
+      "The board only advertises over Bluetooth Low Energy, and a participating device passing nearby reports its location. You need no cellular plan or GPS, but the position can lag well behind the item.",
+      "It combines OpenHaystack, Macless-Haystack and a Go command line. A Linux beacon separates server problems from board problems. Start there, then move to the small board once a report arrives for your own clearly labeled test object."
     ],
     "features": [
       {
         "title": "TinyGo firmware",
-        "detail": "The supported targets include the Seeed XIAO nRF52840 and selected ESP32-C3 and S3 boards. The Espressif targets use their integrated radio and require TinyGo 0.42 or newer."
+        "detail": "Targets include the Seeed XIAO nRF52840 and selected ESP32-C3 and S3 boards. The Espressif targets need TinyGo 0.42 or newer."
       },
       {
         "title": "Host-side testing",
-        "detail": "The Go unit tests run on a computer without a physical tag. TESTING.md separates those tests from firmware builds and checks requiring a board."
+        "detail": "Go unit tests run on a computer without a tag. TESTING.md separates them from firmware and board checks."
       }
     ],
     "howItWorks": [
-      "The beacon broadcasts an identifier associated with the owner’s local device record. Retrieval takes place through the Macless-Haystack service. The documented Docker arrangement puts it and an Anisette service on a common network with persistent volumes for their state.",
-      "A working transmitter and a working report service are separate milestones. Keep the device records and private key material protected, and allow time for an observation to appear before replacing hardware. A fresh report depends on other devices encountering the beacon."
+      "The beacon broadcasts an identifier tied to the owner’s local device record. Reports come back through Macless-Haystack, which the documented Docker setup runs beside an Anisette service with persistent volumes.",
+      "Protect the device records and private keys. A fresh report needs other devices to pass the beacon, so give it time before swapping hardware."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -662,21 +662,21 @@
         "TinyGo for a microcontroller build",
         "Docker services and an authorized Apple account for report retrieval"
       ],
-      "notes": "Choose a board with a documented Bluetooth implementation. A generic processor match leaves questions about radio support and programming connections."
+      "notes": "Pick a board with a documented Bluetooth implementation. A matching processor alone doesn't settle radio support or programming."
     },
     "setupAndUsage": [
-      "Read KEYS.md and prepare private storage for the device records belonging to your own equipment.",
-      "Start the documented Anisette and Macless-Haystack services and finish account setup. Restart the report service as directed.",
-      "Install the Go tool and run go test ./... from the checkout to check the host software.",
+      "Read KEYS.md and set up private storage for your equipment's device records.",
+      "Start the documented Anisette and Macless-Haystack services, finish account setup and restart the report service as directed.",
+      "Install the Go tool and run go test ./... in the checkout.",
       "Create a record for a clearly identified personal item and use the matching TinyGo target for the attached board.",
       "Compare the returned observation time with a known test location. Keep the test confined to your own property and consenting participants."
     ],
     "useCases": [
       "Locate a personally owned camera case left at a workshop.",
-      "Compare a Linux beacon prototype with a battery-powered XIAO implementation.",
-      "Teach the distinction between an observed location and a continuously sampled GPS track."
+      "Compare a Linux beacon with a battery-powered XIAO build.",
+      "Teach how an observed location differs from a GPS track."
     ],
-    "alternatives": "An AirTag offers a consumer setup and integrated owner experience. Go Haystack is useful for studying a programmable beacon and maintaining the report service yourself. A cellular GPS tracker better suits regular position updates.",
+    "alternatives": "An AirTag is the consumer option. Go Haystack lets you program the beacon and run the report service. A cellular GPS tracker suits regular updates.",
     "limitations": [
       "No nearby participating device means no fresh observation.",
       "Account services and network behavior can change independently of the firmware."
@@ -684,11 +684,11 @@
     "faqs": [
       {
         "q": "Do I need a Mac?",
-        "a": "The documented Macless-Haystack arrangement runs on a host with Docker. You still need to complete the account and service configuration."
+        "a": "No. The Macless-Haystack setup runs on any Docker host. You still need the account and service setup."
       },
       {
         "q": "Why does the location show an old timestamp?",
-        "a": "The timestamp describes the available observation. A powered beacon may have traveled since then without another report. Check the retrieval service separately before assuming the battery failed."
+        "a": "It shows the last observation. The beacon may have moved since without a report. Check the retrieval service before blaming the battery."
       }
     ],
     "links": {
@@ -1525,24 +1525,24 @@
     }
   },
   "attermann--microreticulum": {
-    "tagline": "microReticulum brings the Reticulum networking stack to C++ applications on ESP32, Nordic microcontrollers and desktop hosts. It exposes memory and persistence choices that matter on small radios.",
+    "tagline": "microReticulum brings the Reticulum networking stack to C++ on ESP32, Nordic microcontrollers and desktop hosts, with control over memory and storage on small radios.",
     "overview": [
-      "A network prototype that behaves well on a laptop can run into a very different limit after a few hours on a microcontroller. Peers appear, paths accumulate and information that should survive a restart needs a place in flash. This port gives developers explicit control over where containers allocate memory and how much space the persistent store can use.",
-      "The nRF52840 example shows why the headline flash capacity can be misleading. The chip has 1 MB of flash, yet the Adafruit board package’s InternalFileSystem allocation is only 28 KB according to the project. A growing path table can reach that boundary well before the firmware image fills the chip. Measure retained data as well as heap use when sizing a node."
+      "A network prototype that runs fine on a laptop can hit limits after hours on a microcontroller: peers appear, paths pile up and restart-safe data needs flash. This port lets you choose where containers allocate memory and how big the persistent store is.",
+      "The nRF52840 has 1 MB of flash, but the project says the Adafruit package’s InternalFileSystem gets only 28 KB. A growing path table can fill it first. Measure retained data as well as heap."
     ],
     "features": [
       {
         "title": "Native test builds",
-        "detail": "CMake builds on Linux, macOS and Raspberry Pi allow application logic to be exercised on a host. PlatformIO handles the embedded ESP32 and nRF52 targets."
+        "detail": "CMake builds on Linux, macOS and Raspberry Pi test app logic on a host. PlatformIO builds the ESP32 and nRF52 targets."
       },
       {
         "title": "Staged configuration",
-        "detail": "The provisioning manager supports draft changes, commit and discard. Fields marked for reboot can be persisted while the application continues using the current value until restart."
+        "detail": "The provisioning manager supports draft, commit and discard. Reboot-only fields save now and apply after restart."
       }
     ],
     "howItWorks": [
-      "The library exposes Reticulum behavior through a common C++ interface. Applications register handlers for announcements and configure their transport interfaces. Memory-intensive containers can use regular memory, available PSRAM or managed pools, depending on build flags and board support.",
-      "Provisioning operations can travel as MsgPack data or be handled through local calls. An application can check needs_reboot() after a commit and show a pending restart indicator. This prevents an operator from mistaking a saved configuration for a live connection change."
+      "The library exposes Reticulum through a C++ interface. Apps register announcement handlers and set up transports. Memory-heavy containers can use regular memory, PSRAM or managed pools, depending on build flags and board.",
+      "Provisioning works over MsgPack or local calls. After a commit, check needs_reboot() and show a pending restart so nobody mistakes a saved setting for a live one."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1554,21 +1554,21 @@
         "CMake 3.15 or later, Git and a C++17 compiler for native builds",
         "Dependency download access at first CMake configuration"
       ],
-      "notes": "Enable BOARD_HAS_PSRAM on compatible ESP32 boards before selecting a PSRAM allocator. A compiler flag cannot add memory to a board that lacks it."
+      "notes": "Enable BOARD_HAS_PSRAM on compatible ESP32 boards before picking a PSRAM allocator. A compiler flag cannot add memory the board lacks."
     },
     "setupAndUsage": [
-      "Build a native example and allow CMake to fetch dependencies on the first run.",
-      "Include microReticulum.h and update individual header paths if migrating from a version before 0.4.0.",
-      "Select a PlatformIO environment and inspect allocator and microStore options against the actual board.",
-      "Run an announcement example with a known test peer and observe memory use as paths accumulate.",
-      "Save a provisioning change, check for the reboot flag and verify the persisted value after a controlled restart."
+      "Build a native example; CMake fetches dependencies on the first run.",
+      "Include microReticulum.h, and fix individual header paths if migrating from before 0.4.0.",
+      "Pick a PlatformIO environment and check allocator and microStore options for your board.",
+      "Run an announcement example with a test peer and watch memory as paths grow.",
+      "Save a provisioning change, check the reboot flag and verify the value after a restart."
     ],
     "useCases": [
-      "Prototype a Reticulum endpoint on a laptop before moving to an embedded board.",
+      "Prototype a Reticulum endpoint on a laptop before moving to a board.",
       "Measure path storage on a constrained Nordic node.",
-      "Add a settings interface that explains which radio updates require a restart."
+      "Show which radio settings need a restart."
     ],
-    "alternatives": "The Python Reticulum implementation is a useful reference on general-purpose computers. microReticulum targets C++ integration and explicit resource control. MeshCore is a different packet network and requires compatible peers of its own.",
+    "alternatives": "Python Reticulum is the reference on general computers. microReticulum targets C++ and tight resource control. MeshCore is a separate network needing its own peers.",
     "limitations": [
       "The Adafruit nRF52 filesystem allocation can sharply limit retained paths.",
       "The 0.4.0 header reorganization affects older source includes."
@@ -1576,11 +1576,11 @@
     "faqs": [
       {
         "q": "Will PSRAM solve a full path store?",
-        "a": "External RAM can relieve runtime memory pressure. It does not change the persistent flash filesystem allocation, so check which resource is exhausted."
+        "a": "No. External RAM eases runtime memory but does not change the flash filesystem allocation. Check which resource ran out."
       },
       {
         "q": "Why is a saved setting still inactive?",
-        "a": "Some fields require a reboot. Check the manager’s pending restart state and apply a planned restart before investigating the transport."
+        "a": "Some fields need a reboot. Check the pending restart state and restart before debugging the transport."
       }
     ],
     "links": {
@@ -1844,24 +1844,24 @@
     }
   },
   "marcel-licence--esp32_basic_synth": {
-    "tagline": "This Arduino synthesizer turns incoming MIDI events into polyphonic audio on an ESP32. The original project documents two board configurations and an optional bank of analog controls.",
+    "tagline": "This Arduino synth turns incoming MIDI into polyphonic audio on an ESP32, with two documented board setups and optional analog knobs.",
     "overview": [
-      "A MIDI keyboard sends instructions about notes and controls. The sound itself has to be generated somewhere. This project puts that work on the ESP32 and provides a practical example of how a small processor can handle several active voices while also responding to physical controls. A useful first bench test is to hold several keys and release them one by one, listening for the corresponding voices to stop.",
-      "The choice between an Audio Kit and a general development board changes the build substantially. The ESP32 Audio Kit V2.2 includes audio hardware around an ESP32-A1S module. The DOIT route leaves the output circuit to the builder. The author recommends an external digital-to-analog converter for that configuration and describes a separate option for a preliminary sound test."
+      "A MIDI keyboard only sends note and control messages. This project generates polyphonic sound on the ESP32 while reading physical controls. First test: hold several keys, release them one by one and listen for each voice to stop.",
+      "The ESP32 Audio Kit V2.2 has audio hardware around an ESP32-A1S module. The DOIT route leaves the output circuit to you; the author recommends an external DAC and describes a separate option for a first sound test."
     ],
     "features": [
       {
         "title": "Board-specific configuration",
-        "detail": "The ESP32_AUDIO_KIT definition selects the Audio Kit path. Its documented MIDI input is IO22. The DOIT configuration removes that definition and uses the DOIT ESP32 DEVKIT V1 board selection."
+        "detail": "The ESP32_AUDIO_KIT definition selects the Audio Kit, with MIDI in on IO22. For DOIT, remove it and select DOIT ESP32 DEVKIT V1."
       },
       {
         "title": "Analog control mapping",
-        "detail": "An optional multiplexer lets several knobs share a measurement input. The ADC module translates changes into internal MIDI messages according to assignments in z_config.ino."
+        "detail": "An optional multiplexer lets knobs share one input. The ADC module turns them into internal MIDI messages per z_config.ino."
       }
     ],
     "howItWorks": [
-      "Incoming note and control events update the synthesizer state while the audio code generates the output samples. A digital audio converter turns that stream into an electrical signal for an appropriate listening circuit. The I2S_NODAC configuration offers a distinct output experiment when a separate converter is unavailable.",
-      "On the tested Audio Kit multiplexer circuit, IO33, IO32 and IO13 select channels and IO12 receives the signal. Enable and S3 are grounded in the documented arrangement. Mapping one knob at a time makes it easier to identify a reversed channel order."
+      "MIDI events update the synth state while the audio code generates samples, and a DAC turns them into a signal. I2S_NODAC is a separate output experiment when you have no converter.",
+      "On the tested Audio Kit multiplexer, IO33, IO32 and IO13 select channels and IO12 reads the signal, with Enable and S3 grounded. Map one knob at a time to catch reversed channels."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1874,21 +1874,21 @@
         "MIDI source and electrically appropriate MIDI input interface",
         "DAC and suitable amplifier or powered monitor for the external output path"
       ],
-      "notes": "The author associates the DOIT build with ESP32 core 1.0.4. Preserve a working environment if reproducing this older example."
+      "notes": "The author ties the DOIT build to ESP32 core 1.0.4. Keep a working environment if you reproduce this older example."
     },
     "setupAndUsage": [
-      "Choose the board and set the corresponding Arduino target and ESP32_AUDIO_KIT definition.",
-      "Disable ADC_TO_MIDI_ENABLED when the external controls are absent.",
+      "Choose the board and set the matching Arduino target and ESP32_AUDIO_KIT definition.",
+      "Disable ADC_TO_MIDI_ENABLED if you have no external controls.",
       "Connect the documented MIDI interface and audio output with power removed. Begin with monitoring volume low.",
-      "Compile and upload the sketch, then test isolated note-on and note-off events followed by simultaneous keys.",
-      "Add the multiplexer on the tested board and check individual mappings in z_config.ino."
+      "Compile and upload, then test single note-on and note-off before chords.",
+      "Add the multiplexer on the tested board and check each mapping in z_config.ino."
     ],
     "useCases": [
-      "Build a compact sound module for an existing MIDI controller.",
-      "Study how note releases behave during polyphonic playback.",
-      "Prototype a panel of assignable knobs with a shared analog input."
+      "Build a compact sound module for a MIDI controller.",
+      "Study note releases during polyphonic playback.",
+      "Prototype assignable knobs sharing one analog input."
     ],
-    "alternatives": "The author directs new development to ml_synth_basic_example, which covers additional boards. This earlier repository is useful for reproducing the specific Audio Kit wiring and studying the original Arduino sketch.",
+    "alternatives": "The author points new work to ml_synth_basic_example, which covers more boards. This repository is for reproducing the Audio Kit wiring and original sketch.",
     "limitations": [
       "Active development has moved to the successor repository.",
       "The ADC module was only tested on the Audio Kit V2.2."
@@ -1896,11 +1896,11 @@
     "faqs": [
       {
         "q": "Can I hear anything without buying an external DAC?",
-        "a": "The DOIT instructions describe the I2S_NODAC option. Follow its output circuit and use the recommended external DAC for a more conventional audio path."
+        "a": "Yes. The DOIT instructions describe I2S_NODAC and its output circuit. Use the recommended external DAC for normal audio."
       },
       {
         "q": "Why do parameters change when no knobs are attached?",
-        "a": "Check whether ADC_TO_MIDI_ENABLED remains defined. The project directs builders to remove that option when the multiplexer is absent."
+        "a": "Check whether ADC_TO_MIDI_ENABLED is still defined. The project says to remove it when there is no multiplexer."
       }
     ],
     "links": {
@@ -2036,24 +2036,24 @@
     }
   },
   "adlerre--obd2-mqtt": {
-    "tagline": "OBD2-MQTT bridges an ELM327 vehicle adapter to Home Assistant through an ESP32 cellular board. It exposes engine readings and derived trip values beyond the driveway Wi-Fi network.",
+    "tagline": "OBD2-MQTT sends ELM327 adapter readings to Home Assistant through an ESP32 cellular board, so engine and trip values reach you away from home Wi-Fi.",
     "overview": [
-      "A Bluetooth diagnostic adapter is useful while a phone is beside the vehicle. This design adds a dedicated computer that stays with the adapter and forwards selected values to an MQTT broker. The household dashboard can then show the last coolant reading, engine state or trip distance without keeping a diagnostic app open on the driver’s phone.",
-      "Compatibility has three separate parts. The vehicle has to answer the chosen diagnostic requests, the adapter has to speak the Bluetooth variant supported by the board and the modem has to reach the broker on a locally available network. A failure in any one of those links can leave a dashboard looking empty. Test them separately with the vehicle safely parked."
+      "A Bluetooth OBD2 adapter only helps while a phone is nearby. Here an ESP32 stays with the adapter and forwards chosen values to MQTT, so your dashboard shows coolant temperature, engine state or trip distance.",
+      "Three links must work: the vehicle answers the requests, the adapter uses a Bluetooth type the board supports, and the modem reaches the broker over a local network. If one fails, the dashboard stays empty, so test each with the vehicle safely parked."
     ],
     "features": [
       {
         "title": "Raw and calculated values",
-        "detail": "The documented measurements include intake temperature, fuel rate, battery voltage and engine load alongside calculated distance and consumption. Keep derived values labeled so they are distinguishable from direct vehicle responses."
+        "detail": "Readings include intake temperature, fuel rate, battery voltage and engine load, plus calculated distance and consumption. Label derived values separately."
       },
       {
         "title": "Unit conversion and formatting",
-        "detail": "Built-in functions include miles, gallons, MPG and bit-string conversion. A raw payload view is useful when checking a custom sensor against a known diagnostic reading."
+        "detail": "Built-in functions convert to miles, gallons, MPG and bit strings. A raw payload view helps verify a custom sensor."
       }
     ],
     "howItWorks": [
-      "The ESP32 exchanges diagnostic requests with an ELM327-compatible adapter over Bluetooth. The firmware interprets replies, performs configured calculations and publishes results over the modem connection to Mosquitto. Home Assistant consumes those messages as vehicle entities.",
-      "Board variants also affect the physical build. The 3d-files directory distinguishes cases with internal antennas from those using external GPS and cellular leads. Select the housing after deciding where the antenna, battery and connectors must fit."
+      "The ESP32 queries an ELM327-compatible adapter over Bluetooth, decodes the replies, runs configured calculations and publishes results over the modem to Mosquitto. Home Assistant shows them as vehicle entities.",
+      "Cases in the 3d-files directory suit internal antennas or external GPS and cellular leads. Plan where the antenna, battery and connectors go first."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2066,33 +2066,33 @@
         "SIM and compatible cellular service",
         "For custom builds, PlatformIO Core 6.2 or newer and Python 3.10 or newer"
       ],
-      "notes": "The SIM800L and SIM800C paths are marked deprecated. Check regional coverage and modem security support before reusing an older board."
+      "notes": "The SIM800L and SIM800C paths are deprecated. Check regional coverage and modem security before reusing an older board."
     },
     "setupAndUsage": [
-      "Identify the diagnostic adapter’s Bluetooth type and compare it with the target table.",
-      "Choose a matching firmware build and prepare the modem with the correct antenna and SIM.",
-      "Configure the cellular connection and authenticated MQTT destination, then confirm connectivity without exposing an unsecured broker.",
-      "Pair the adapter while parked and compare a direct reading such as coolant temperature with a known diagnostic display.",
-      "Enable selected calculated values and check units and timestamps over a short trip before finalizing the enclosure."
+      "Check the adapter’s Bluetooth type against the target table.",
+      "Pick a matching firmware build and fit the modem’s antenna and SIM.",
+      "Set up the cellular link and an authenticated MQTT destination. Confirm it connects without exposing an unsecured broker.",
+      "Pair the adapter while parked and compare a direct reading, such as coolant temperature, with a known diagnostic tool.",
+      "Enable calculated values and check units and timestamps on a short trip before closing the enclosure."
     ],
     "useCases": [
       "Review coolant warm-up after a cold start.",
-      "Compare reported fuel rate with a calculated trip consumption estimate.",
-      "Track the last reported battery voltage alongside engine running status."
+      "Compare reported fuel rate with calculated trip consumption.",
+      "Track the last battery voltage with engine running status."
     ],
-    "alternatives": "A phone application such as Torque is convenient for an immediate diagnostic session. OBD2-MQTT suits a persistent Home Assistant installation where cellular connectivity and a dedicated gateway justify the extra hardware.",
+    "alternatives": "A phone app such as Torque suits a quick diagnostic session. OBD2-MQTT suits a permanent Home Assistant setup worth a cellular gateway.",
     "limitations": [
       "Vehicles support different diagnostic parameters and may omit fuel-rate data.",
-      "A permanently powered adapter and modem can draw from the parked vehicle’s battery."
+      "An always-powered adapter and modem can drain the parked vehicle’s battery."
     ],
     "faqs": [
       {
         "q": "Will a classic Bluetooth adapter work with the Waveshare S3 target?",
-        "a": "The listed WS-A7670E_BLE build is BLE only. Confirm the adapter actually supports Bluetooth Low Energy before buying it."
+        "a": "The WS-A7670E_BLE build is BLE only. Confirm the adapter supports Bluetooth Low Energy before buying."
       },
       {
         "q": "Why does engine speed appear while consumption stays blank?",
-        "a": "A calculated value can depend on several inputs. Check whether the vehicle supplies those inputs and whether their units match the calculation."
+        "a": "Calculated values need several inputs. Check the vehicle supplies them in matching units."
       }
     ],
     "links": {

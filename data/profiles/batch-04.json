@@ -667,28 +667,28 @@
     "links": {}
   },
   "easytarget--esp32-cam-webserver": {
-    "tagline": "This expanded ESP32-CAM sketch serves live MJPEG video and camera controls from an AI-Thinker module, with a particularly useful record of the old Arduino setup.",
+    "tagline": "This expanded ESP32-CAM sketch serves live MJPEG video and camera controls from an AI-Thinker module, and records the old Arduino setup that made it work.",
     "overview": [
-      "Many ESP32 camera tutorials lead back to this fork of Espressif’s webcam example. It adds browser controls for the onboard lamp and image orientation, keeps camera settings close to the stream and lets a builder put local network defaults in a separate header. For an existing installation, the most valuable detail is the precise combination of board menu, memory settings and software version that made updates work.",
-      "There is a sharp distinction between the physical module and the board preset in the IDE. The author tested an AI-Thinker module with an OV2640 sensor but selected ESP32 Dev Module in Arduino to get the necessary update behavior. That seemingly odd choice is worth preserving when reproducing a working camera, particularly if it is mounted somewhere awkward to reach with a serial cable."
+      "Many ESP32 camera tutorials point to this fork of Espressif’s webcam example. It adds browser controls for the lamp and orientation and keeps your network defaults in a separate header. It also records the exact board menu, memory settings and software version that made updates work.",
+      "The author tested an AI-Thinker module with an OV2640 sensor but selected ESP32 Dev Module in Arduino to get working updates. Keep that choice when rebuilding, especially for a camera out of reach of a serial cable."
     ],
     "features": [
       {
         "title": "Local configuration",
-        "detail": "Copying the sample header to myconfig.h separates personal Wi-Fi and camera defaults from files replaced when updating the sketch."
+        "detail": "Copy the sample header to myconfig.h so sketch updates don't overwrite your Wi-Fi and camera defaults."
       },
       {
         "title": "Browser rotation",
-        "detail": "Rotate the displayed view to accommodate a sideways mount. Check the raw stream separately if another program consumes it."
+        "detail": "Rotate the displayed view for a sideways mount. Check the raw stream separately if another program uses it."
       },
       {
         "title": "Lamp adjustment",
-        "detail": "The web controls let the viewer change illumination at the camera, useful when close subjects wash out under full brightness."
+        "detail": "The web controls dim the camera's lamp when close subjects wash out."
       }
     ],
     "howItWorks": [
-      "The board captures successive JPEG images and serves them over a long-lived connection. Browser code manages the viewing session, and a stalled page can leave the device occupied. A second viewer may simply time out. This explains why a camera can still be powered and associated with Wi-Fi yet appear unavailable after switching between a laptop and phone.",
-      "For a permanently mounted camera, test recovery from a disconnected viewer before putting away the programming adapter. Start a stream, close it normally and reopen it from another device. Repeat after losing the first client’s Wi-Fi connection to see how the single-stream limit affects the intended viewing pattern."
+      "The board serves JPEG frames over one long-lived connection. A stalled browser page can hold it, so a second viewer times out and a working camera seems offline.",
+      "On a fixed camera, test recovery before packing away the adapter. Start a stream, close it, reopen it from another device, then repeat after cutting the first client’s Wi-Fi."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -699,21 +699,21 @@
         "Arduino ESP32 core 2.0.2",
         "Arduino IDE and a stable camera power supply"
       ],
-      "notes": "The author retained OV3660 and other board code but could personally test only the AI-Thinker and OV2640 combination."
+      "notes": "The author kept OV3660 and other board code but could test only the AI-Thinker and OV2640 combination."
     },
     "setupAndUsage": [
       "Install the legacy core in an isolated Arduino environment and open esp32-cam-webserver.ino.",
       "Copy myconfig.sample.h to myconfig.h and set network and board defaults.",
       "Select ESP32 Dev Module, enable PSRAM and choose Minimal SPIFFS with a 1.9 MB application and OTA space.",
       "For serial programming, hold GPIO0 low during reset, upload, then release the boot strap and restart normally.",
-      "Open the reported local address in one browser and test still images, streaming and lamp settings before mounting the camera."
+      "Open the reported address in one browser and test stills, streaming and the lamp before mounting."
     ],
     "useCases": [
       "Restore a workshop viewer built from an older tutorial.",
-      "Inspect a printer from one local browser.",
-      "Experiment with lamp intensity for close-up electronics inspection."
+      "Watch a printer from one local browser.",
+      "Tune lamp brightness for close-up electronics inspection."
     ],
-    "alternatives": "Espressif’s current CameraWebServer example is the better starting point for a new Arduino installation. This fork is most valuable for its particular web controls and compatibility with existing builds.",
+    "alternatives": "Espressif’s current CameraWebServer example is the better start for a new Arduino install. This fork is worth it for its web controls and compatibility with existing builds.",
     "limitations": [
       "The maintainer calls the sketch obsolete.",
       "Only one stream can be active.",
@@ -722,11 +722,11 @@
     "faqs": [
       {
         "q": "Why does the second viewer time out?",
-        "a": "Close the first stream and any background tabs that may still own the connection. A stuck browser session can occupy the only available stream."
+        "a": "Close the first stream and any background tabs still holding it. A stuck session can occupy the only stream."
       },
       {
         "q": "Why does wireless updating reboot my AI-Thinker board?",
-        "a": "Check the Arduino board preset and partition layout. The author specifically calls for ESP32 Dev Module with OTA-capable Minimal SPIFFS even on the AI-Thinker hardware."
+        "a": "Check the Arduino board preset and partition layout. The author calls for ESP32 Dev Module with OTA-capable Minimal SPIFFS, even on AI-Thinker hardware."
       }
     ],
     "links": {}
@@ -2631,27 +2631,27 @@
     "links": {}
   },
   "opengrid-3d--opengrid-openscad": {
-    "tagline": "openGrid-openSCAD contains five beta Monokini cable-channel generators for routing cords along an openGrid installation.",
+    "tagline": "openGrid-openSCAD holds five beta Monokini cable-channel generators for routing cords along openGrid.",
     "overview": [
-      "The short repository introduction hides the useful material under beta/monokini. Separate OpenSCAD files describe I, L, S, T and X channel shapes. Start by sketching the cable route on the actual grid. A straight run, a turn and a branch have different space requirements, and the file choice determines the basic geometry before any dimensions are adjusted.",
-      "The straight channel is a useful first print because its parameters expose how the system measures space. Width and length use grid units, with a default pitch of 28 mm. Total height is entered in millimeters and includes the connector. A nominal five-unit run therefore spans 140 mm of grid pitch, while the default 22 mm height cannot all be treated as empty cable space."
+      "The files sit under beta/monokini: one OpenSCAD file each for I, L, S, T and X channels. Sketch your route on the real grid first. Runs, turns and branches need different space, and the file sets the shape.",
+      "Start with the straight channel. Width and length use grid units at a default 28 mm pitch; total height is in millimeters including the connector. A five-unit run spans 140 mm, and the default 22 mm height isn’t all cable space."
     ],
     "features": [
       {
         "title": "Side exits",
-        "detail": "The I-channel source provides cutout count, side selection, width, spacing and a forward or backward offset. These settings let a cable leave the run near a device instead of at the end."
+        "detail": "The I-channel source sets cutout count, side, width, spacing and offset, so a cable can exit near a device."
       },
       {
         "title": "Parameterized connectors",
-        "detail": "The source history records changes to snap threading, flare and fit allowance. A short sample can reveal whether the printer needs a different tolerance before a long run is made."
+        "detail": "The source history records changes to snap threading, flare and fit allowance. A short test print shows whether your printer needs another tolerance."
       },
       {
         "title": "Shape-specific files",
-        "detail": "Individual generators keep straight sections, turns and junctions separately editable. Inspect each file’s controls when combining pieces."
+        "detail": "Runs, turns and junctions each have a generator. Check each file’s controls when combining pieces."
       }
     ],
     "howItWorks": [
-      "OpenSCAD evaluates dimensional variables and constructs a solid using BOSL2 geometry, rounding and threading helpers. The connector occupies part of the section below the cable path. After changing width or height, inspect the rendered cross-section and the remaining wall around every opening. A plug may be considerably larger than the cable it terminates, so plan how the cable enters during assembly."
+      "OpenSCAD builds the solid with BOSL2 geometry, rounding and threading helpers. The connector fills part of the section below the cable path, so after resizing, check the cross-section and walls around openings. Plugs can dwarf their cables, so plan how they go in."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2664,35 +2664,35 @@
         "Measured cable bundle, connector envelope and mounting pitch",
         "Installed font for local text experiments"
       ],
-      "notes": "The straight-channel file carries a CC BY-NC-SA attribution notice. Review the terms on the selected source before distributing derived parts."
+      "notes": "The straight-channel file carries a CC BY-NC-SA attribution notice. Check your source file’s terms before sharing derived parts."
     },
     "setupAndUsage": [
-      "Install BOSL2 where OpenSCAD can resolve the included library paths.",
-      "Open monokini_I_channel.scad and preview the default geometry before editing dimensions.",
-      "Enter integer width and length in grid units and choose the total height in millimeters.",
-      "Position the cord cutouts and inspect the preview for thin walls and interference with attachment features.",
-      "Render and export a short unlabelled sample, slice it and check retention and cable clearance on the actual grid.",
-      "Select the necessary junction files and verify their mating sections before printing the complete route."
+      "Install BOSL2 where OpenSCAD can find the included library paths.",
+      "Open monokini_I_channel.scad and preview the defaults before editing.",
+      "Enter integer width and length in grid units, and total height in millimeters.",
+      "Place the cord cutouts and check the preview for thin walls and clashes.",
+      "Render, slice and print a short unlabelled sample, then check retention and clearance on the grid.",
+      "Pick the junction files you need and check their mating sections before printing the route."
     ],
     "useCases": [
       "Route monitor leads under a desk.",
-      "Add a side exit for a charging cable midway along a run.",
-      "Branch low-voltage wiring toward two workbench instruments."
+      "Add a side exit for a charger cable midway along a run.",
+      "Branch low-voltage wiring to two bench instruments."
     ],
-    "alternatives": "Fixed STL cable trays are convenient when stock dimensions fit. These scripts are useful when exit spacing or channel height needs to follow a particular desk layout.",
+    "alternatives": "Fixed STL cable trays are easier when stock sizes fit. These scripts fit exit spacing or channel height to your desk.",
     "limitations": [
       "The designs live in a beta directory.",
       "BOSL2 must be installed separately.",
-      "The source describes labels as a MakerWorld 3MF project workflow with specific import requirements."
+      "The source describes labels as a MakerWorld 3MF workflow with specific import requirements."
     ],
     "faqs": [
       {
         "q": "Does five units mean five millimeters?",
-        "a": "No. The default unit is 28 mm, so five pitches span 140 mm. Check the rendered overall envelope separately for connector details."
+        "a": "No. The default unit is 28 mm, so five pitches span 140 mm. Check connector details in the rendered size."
       },
       {
         "q": "Why is my cable bundle too tall for a 22 mm channel?",
-        "a": "Total height includes the connector and printed material. Measure usable internal space in the rendered section before increasing the setting."
+        "a": "Total height includes the connector and walls. Measure the usable inner space in the rendered section first."
       }
     ],
     "links": {
@@ -2700,53 +2700,53 @@
     }
   },
   "belfryscad--bosl2": {
-    "tagline": "BOSL2 extends OpenSCAD with attachable solids, selective rounding, threads and geometry tools for models that need to survive repeated dimension changes.",
+    "tagline": "BOSL2 adds attachable solids, selective rounding, threads and geometry tools to OpenSCAD, so models keep working when you change their dimensions.",
     "overview": [
-      "Consider a box with a cable opening on its right wall and a boss attached to the lid. In a coordinate-heavy script, changing the enclosure width can mean recalculating the positions of several unrelated features. BOSL2 lets you describe a relationship directly. An object attached to the right face follows that face when the parent grows, and an alignment can keep it near a particular edge.",
-      "The library also addresses a common obstacle in constructive solid geometry. A box with two rounded edges, a swept lip and a threaded cap can take many helper solids to express using only the basic OpenSCAD primitives. BOSL2 supplies specialized operations for those shapes, leaving the script’s parameters closer to dimensions a builder can measure with calipers."
+      "Picture a box with a cable opening on its right wall and a boss on the lid. With plain coordinates, widening the box means recalculating both. In BOSL2 each is attached to a face and follows it as the box grows, with alignment holding it near a chosen edge.",
+      "Two rounded edges, a swept lip and a threaded cap take many helper solids in basic OpenSCAD. BOSL2 has an operation for each, so parameters stay close to dimensions you measure with calipers."
     ],
     "features": [
       {
         "title": "Anchors and attachments",
-        "detail": "Position child geometry relative to a named location on a parent. Orientation and alignment options help control which way the attached feature faces."
+        "detail": "Place child geometry at a named spot on a parent. Orientation and alignment options set which way it faces."
       },
       {
         "title": "Selective rounding",
-        "detail": "The cuboid module can round particular edges. The offset_sweep helper addresses rounded ends on extruded outlines, and prism_connector handles transitions between profiles."
+        "detail": "cuboid rounds chosen edges, offset_sweep rounds the ends of extruded outlines, and prism_connector joins profiles."
       },
       {
         "title": "Specialized libraries",
-        "detail": "Threading, masks, paths and numerical helpers support details such as a mating cap or a repeatable recess around a connector."
+        "detail": "Threading, masks, paths and math helpers cover details like a mating cap or a recess around a connector."
       }
     ],
     "howItWorks": [
-      "BOSL2 is source code evaluated by OpenSCAD. An attachable shape describes reference positions and orientations as well as the visible solid. Child transforms use those references when the model is evaluated. Boolean operations still determine which volumes remain in the final part, so a cutting shape needs to cross the intended wall even when its anchor is correctly placed.",
-      "A small parameter sweep is a good check on an attachment-heavy design. Render the narrowest and widest planned enclosure and inspect the same boss in both. Its anchor may follow the correct face while a fixed rounding radius consumes the space needed for a screw head."
+      "BOSL2 is OpenSCAD source code. An attachable shape defines reference positions and orientations for child transforms. Booleans still decide what remains, so a cutter must cross the wall even with a correct anchor.",
+      "Test attachment-heavy designs at their extremes. Render the narrowest and widest enclosure and check the same boss: its anchor may follow the face while a fixed rounding radius eats the screw-head room."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "OpenSCAD 2021.01 or later according to the project",
-        "BOSL2 library directory and additional modules used by the model"
+        "OpenSCAD 2021.01 or later, per the project",
+        "BOSL2 library directory and any extra modules the model uses"
       ],
       "prerequisites": [
         "Access to the OpenSCAD user library directory or OPENSCADPATH",
-        "A slicer and calibrated printer for physical fit work"
+        "A slicer and calibrated printer for fit tests"
       ],
-      "notes": "The project labels the library beta and warns that BOSL version 1 scripts are incompatible. Record the library revision alongside any design you expect to reproduce."
+      "notes": "The library is labeled beta, and BOSL version 1 scripts are incompatible. Record the library revision with designs you want to reproduce."
     },
     "setupAndUsage": [
-      "Find the User Library Path in OpenSCAD’s library information or configure OPENSCADPATH.",
-      "Place the checkout in a directory named BOSL2 with std.scad directly inside it.",
+      "Find the User Library Path in OpenSCAD’s library information, or set OPENSCADPATH.",
+      "Put the checkout in a directory named BOSL2 with std.scad directly inside.",
       "Include BOSL2/std.scad and preview a small cuboid before adding specialized includes.",
-      "Attach a simple feature to a named face and vary the parent dimensions to verify alignment.",
-      "Render the complete model and inspect cross-sections where threads, masks or fillets meet. Print a small mating pair to establish clearance."
+      "Attach a simple feature to a named face and vary the parent size to test alignment.",
+      "Render the full model and check cross-sections where threads, masks or fillets meet. Print a small mating pair for clearance."
     ],
     "useCases": [
-      "Keep mounting bosses aligned across several enclosure widths.",
+      "Keep mounting bosses aligned across widths.",
       "Model a threaded container with interchangeable lids.",
       "Generate rounded transitions for a parametric duct."
     ],
-    "alternatives": "Native OpenSCAD primitives are sufficient for a handful of simple solids. BOSL2 pays off when a family of related parts needs reusable attachment rules or complex edge treatments.",
+    "alternatives": "Plain OpenSCAD handles a few simple solids. BOSL2 pays off when a family of parts needs reusable attachment rules or complex edges.",
     "limitations": [
       "Some APIs can change during beta development.",
       "A version 1 include path cannot simply be renamed.",
@@ -2755,11 +2755,11 @@
     "faqs": [
       {
         "q": "Why can OpenSCAD find std.scad but not a threading helper?",
-        "a": "Check the documentation for the specific module’s include requirements. Specialized files may need to be included explicitly alongside the standard library."
+        "a": "Specialized files may need their own include alongside the standard library. Check that module’s documentation."
       },
       {
         "q": "Will attached parts always form one printable solid?",
-        "a": "Attachment sets position and orientation. Inspect the final boolean result and ensure adjacent pieces share enough material to form a continuous part."
+        "a": "No. Attachment only sets position and orientation. Check the final boolean result and make sure neighboring pieces overlap."
       }
     ],
     "links": {
@@ -2767,27 +2767,27 @@
     }
   },
   "vorondesign--voron-2": {
-    "tagline": "Voron 2.4 is an enclosed CoreXY printer with a stationary bed and a flying gantry that four independent Z drives can align to the build surface.",
+    "tagline": "Voron 2.4 is an enclosed CoreXY printer with a fixed bed and a flying gantry that four independent Z drives align to the build surface.",
     "overview": [
-      "The build plate stays in place while the entire XY motion assembly rises through the print. That arrangement lets a heavy plate and heater remain fixed, but it makes the gantry a mechanical system that needs to move freely and consistently at all four corners. Frame squareness, belt routing and Z drive alignment are fundamental parts of commissioning.",
-      "The release is a coordinated set of printable parts, fabrication drawings, CAD and firmware examples. Choose a 250, 300 or 350 mm build before sourcing panels and plate stock. A drawing for another size may have the same overall appearance yet put a mounting hole or panel edge in the wrong place. Generate the bill of materials through the official configurator and keep the selected size with the order records."
+      "The bed stays put while the whole XY gantry rises through the print. The heavy plate and heater stay fixed, but the gantry must move freely at all four corners, so squareness, belt routing and Z alignment matter.",
+      "Pick a 250, 300 or 350 mm build before buying panels and plate stock, since drawings differ by size. Generate the BOM in the official configurator and file the size with your order."
     ],
     "features": [
       {
         "title": "Editable assembly",
-        "detail": "The 2.4r2 assembly is available as Fusion F3D and a zipped STEP export. Use the assembly to understand hidden interfaces and check proposed modifications."
+        "detail": "The 2.4r2 assembly comes as Fusion F3D and a zipped STEP export, for seeing hidden interfaces and checking modifications."
       },
       {
         "title": "Fabrication drawings",
-        "detail": "Size-specific MIC6 plate files include STEP, PDF and DXF references. Panel drawings cover parts such as doors, deck and side panels."
+        "detail": "Size-specific MIC6 plate files come as STEP, PDF and DXF. Panel drawings cover doors, deck and sides."
       },
       {
         "title": "Controller examples",
-        "detail": "The Klipper directory distinguishes Octopus, Kraken and multiple M8P revisions. Each example needs the installed machine’s own electrical and geometric settings."
+        "detail": "The Klipper directory has files for Octopus, Kraken and several M8P revisions. Each needs your machine’s own electrical and geometry settings."
       }
     ],
     "howItWorks": [
-      "Two coordinated belt drives position the toolhead in XY. Four independent vertical drives let Klipper correct gantry tilt using probe measurements at several locations. Quad gantry leveling changes the physical orientation of the moving assembly. A bed mesh addresses residual surface variation, and nozzle offset establishes the final relationship between the tool and print surface. Each adjustment solves a different problem."
+      "Two belt drives move the toolhead in XY. Four Z drives let Klipper correct gantry tilt from probe points. Quad gantry leveling tilts the gantry, a bed mesh handles leftover surface variation and nozzle offset sets the final distance."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2800,35 +2800,35 @@
         "Printed structural parts, motion components and appropriate tools",
         "Qualified mains wiring and heater protection"
       ],
-      "notes": "The complete download includes StealthBurner files maintained in a separate repository. Check that a source-only checkout contains everything needed for your chosen toolhead."
+      "notes": "The full download includes StealthBurner files from a separate repository. A source-only checkout may lack what your toolhead needs."
     },
     "setupAndUsage": [
-      "Choose the build size and options in the Voron configurator and save the BOM.",
-      "Obtain the complete release and match the plate and panel drawings to the selected size.",
+      "Choose size and options in the Voron configurator and save the BOM.",
+      "Get the full release and match plate and panel drawings to your size.",
       "Follow the assembly manual and check frame diagonals and free gantry travel before tensioning belts.",
-      "Select the correct Klipper controller example and verify MCU identity, thermistors, heater outputs, probe and travel limits against the actual wiring.",
+      "Pick the matching Klipper example and check MCU identity, thermistors, heater outputs, probe and travel limits against your wiring.",
       "Follow the startup guide for temperature, endstop and individual motor checks before homing.",
-      "Validate probe points and gantry limits before leveling, offset calibration and a supervised first layer."
+      "Check probe points and gantry limits before leveling, offset calibration and a supervised first layer."
     ],
     "useCases": [
       "Build an enclosed machine for functional polymer parts.",
-      "Study independent gantry leveling on a CoreXY platform.",
-      "Design a toolhead accessory against the released STEP assembly."
+      "Study independent gantry leveling on CoreXY.",
+      "Design a toolhead accessory against the STEP assembly."
     ],
-    "alternatives": "Voron Trident uses a bed that moves in Z. The 2.4 keeps the bed fixed and places the additional leveling mechanics on the gantry.",
+    "alternatives": "Voron Trident moves the bed in Z. The 2.4 keeps the bed fixed and puts the leveling mechanics on the gantry.",
     "limitations": [
-      "Controller examples contain machine-specific values to change.",
+      "Controller examples hold machine-specific values to change.",
       "Larger formats need their own cut parts and reachable probe points.",
       "A moving gantry adds alignment and belt maintenance work."
     ],
     "faqs": [
       {
         "q": "Can I copy the Octopus configuration unchanged?",
-        "a": "The file calls out thermistors, pins, homing positions and gantry points for review. Even the MCU build instructions target a particular Octopus revision."
+        "a": "No. The file flags thermistors, pins, homing positions and gantry points for review, and its MCU build steps target one Octopus revision."
       },
       {
         "q": "Does quad gantry leveling replace a bed mesh?",
-        "a": "It aligns the gantry to the bed plane. A mesh can still compensate for local surface deviations."
+        "a": "No. It aligns the gantry to the bed plane. A mesh still corrects local surface deviations."
       }
     ],
     "links": {
