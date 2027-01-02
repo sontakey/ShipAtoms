@@ -4,7 +4,7 @@ export const guide: Resource = {
   section: "guides",
   slug: "prototype-to-manufacturing",
   title: "PCBA prototype guide: from your first board to manufacturing",
-  answer: "A PCBA prototype is an early printed circuit board assembly with components installed so you can test the circuit in its intended shape. Bare PCB fabrication makes the board and its copper connections. Turnkey PCB assembly adds parts procurement and assembly. A contract manufacturer (CM) can also manage recurring builds, programming, product assembly, testing and packing. Your quote determines where each supplier’s responsibility ends.",
+  answer: "A PCBA prototype is a circuit board with its parts installed, so you can test the real circuit. From prototype to manufacturing, a fab makes the bare board, turnkey PCB assembly buys and places the parts, and a contract manufacturer (CM) runs repeat low volume builds with programming, testing and packing. Your quote sets where each job ends.",
   headers: [
     "Build",
     "Example quantity",
@@ -15,14 +15,14 @@ export const guide: Resource = {
     [
       "Bench proof",
       "1",
-      "Your team with a development board and breadboard",
+      "Your team, on a development board and breadboard",
       "Wiring photo, firmware and expected readings"
     ],
     [
       "First PCBA prototype",
       "2 to 5",
       "JLCPCB, PCBWay or Seeed Fusion",
-      "First article photos, measurements and unresolved faults"
+      "First article photos, measurements and open faults"
     ],
     [
       "Small turnkey batch",
@@ -38,149 +38,149 @@ export const guide: Resource = {
     ]
   ],
   steps: [
-    "Freeze the Rev A schematic and record the bench measurements the new board must reproduce.",
-    "Check every fitted part against stock, price, package and pin assignments before locking the layout.",
-    "Run electrical, layout and factory checks. Inspect the exported layers and placement preview independently.",
-    "Obtain a written quote against the same revision and agree when the factory must pause for approval.",
-    "Inspect the first article, bring it up under current-limited power and record the readings before releasing the balance.",
-    "Complete engineering and design validation, then qualify the production line with the intended fixtures and operators.",
-    "Transfer the approved files, reference units, test limits and change process to the team responsible for repeat orders."
+    "Freeze the Rev A schematic and record the bench readings to match.",
+    "Check each fitted part's stock, price, package and pinout before you lock the layout.",
+    "Run electrical, layout and factory checks, then inspect the exported layers and placement yourself.",
+    "Get a written quote for that revision and agree when the factory pauses for approval.",
+    "Inspect the first article and power it up current-limited before releasing the rest.",
+    "Finish engineering and design validation, then qualify the line with the real fixtures and operators.",
+    "Hand approved files, reference units, test limits and the change process to the repeat-order team."
   ],
   notes: [
     [
       "When a PCBA prototype is worth ordering",
-      "Imagine a USB room logger that works on a desk but reports a warmer room once you put the lid on. Buying a hundred copies would give you a hundred versions of the same puzzle. A first assembly can tell you whether moving the temperature sensor away from the regulator helps, whether the plug seats through the wall and whether a technician can reach the programming pads. If you still need to establish whether the sensor talks to the processor, use the [bench prototype guide](/guides/prompt-to-hardware-prototype) first. Write down which question each sample will answer. Keep one untouched for comparison when you start cutting traces or moving components."
+      "Say a USB room logger reads right on your desk but runs warm with the lid on. One assembled board shows whether moving the temperature sensor off the regulator helps, whether the plug fits the wall and whether the programming pads are reachable.\n\nStill proving the sensor talks to the processor? Use the [bench prototype guide](/guides/prompt-to-hardware-prototype) first. Keep one sample untouched for comparison."
     ],
     [
       "Turnkey PCB assembly versus consigned parts",
-      "With a turnkey order the factory buys the agreed components. With consignment you send components to the factory. A mixed order makes sense if you already hold a scarce processor and the assembler stocks everything else. Ask how much extra tape the feeder needs, how many spare parts to send, what labels the receiving team expects and who owns unused reels. Five loose chips may be enough to populate five boards by hand yet impossible to load on the quoted machine. Confirm minimums, inspection coverage and responsibility for damaged material before shipping anything. The quantities above illustrate choices available at different stages. Each shop sets its own limits."
+      "Turnkey means the factory buys the parts. Consigned means you ship them in. Mix the two if you hold a scarce processor and the assembler stocks the rest.\n\nAsk about extra feeder tape, spares, labels and unused reels. Five loose chips can fill five boards by hand but may not load on the quoted machine. Confirm minimums and who covers damaged parts. Each shop sets its own limits."
     ],
     [
       "How to freeze a Rev A schematic for assembly",
-      "Give the design a revision, a variant name and an owner. For a logger with an optional display, spell out whether this order includes the display connector and its supporting resistors. Save the schematic PDF alongside the editable design, library versions and approved changes. Trace the path from USB input through protection and regulation to every supply pin. Check reset, programming access and startup settings against the chip documentation. If you used [AI PCB design tools](/blog/ai-pcb-design-tools), ask for a list of changed connections and verify it against the actual netlist. A netlist identifies which pins should share an electrical connection."
+      "Give the design a revision, a variant and an owner, and list which optional parts this order fits. Save the schematic PDF with the source and library versions.\n\nTrace USB input through protection and regulation to every supply pin. Check reset, programming and startup settings against the datasheet. Used [AI PCB design tools](/blog/ai-pcb-design-tools)? Check their changed connections against the netlist (which pins connect)."
     ],
     [
       "How to prepare Gerbers and NC drill files",
-      "Export [Gerber files](/glossary/gerbers) for each copper layer, solder mask, printed legend and the board profile. Include paste layers for stencil production as requested. RS-274X describes layer images with embedded aperture definitions. X2 adds attributes that can identify layer functions and features for compatible software. Supply numerical control (NC) drill data in the format the factory requests, commonly Excellon. Distinguish plated holes that carry a connection from unplated mechanical holes. Identify slots and internal cutouts explicitly. Open the exported set in a separate viewer and measure a known distance between mounting holes. A unit or origin mistake becomes obvious when holes land outside their pads."
+      "Export [Gerber files](/glossary/gerbers) for copper, solder mask, legend and outline, plus paste layers for a stencil. RS-274X embeds apertures in each layer. X2 adds attributes that name each layer's function. Send numerical control (NC) drill files, usually Excellon, and mark plated and unplated holes, slots and cutouts.\n\nOpen the set in a separate viewer and measure between mounting holes. Holes off their pads mean a unit or origin error."
     ],
     [
       "### What belongs on the PCB fabrication drawing",
-      "The layer images alone leave the factory with choices. Specify finished thickness, copper weights, surface finish, material requirements and the stackup, which describes the order and spacing of copper and insulating layers. Dimension critical edges and connector locations from a common reference. For controlled impedance, identify the affected traces, target values and allowed variation. Obtain the factory’s proposed stackup before calculating widths. A trace copied from another four-layer design can behave differently when the distance to the ground plane changes. If the shop accepts ODB++, agree whether that package replaces individual plot files. Sending two competing versions gives the operator an unnecessary decision."
+      "Layer images leave the factory choices. State thickness, copper weights, finish, material and the stackup (the order and spacing of copper and insulating layers). Dimension critical edges from one reference.\n\nFor controlled impedance, list the traces, targets and tolerance, and get the factory's stackup before you calculate widths. If the shop takes ODB++, agree whether it replaces the plot files. Never send two competing versions."
     ],
     [
       "How to scrub a BOM before requesting a quote",
-      "The bill of materials (BOM) connects every fitted location to a part someone can buy. Give each row a manufacturer, complete [manufacturer part number](/glossary/mpn), value, package, quantity per board and reference designators such as R3 and R7. Include approved alternates with any restrictions. Mark empty locations DNP, meaning do not populate, on the master list and both relevant assembly views. Follow the shop’s convention for excluding them from purchasing and placement files. Expand grouped references and count them. If R3 and R7 share a row with quantity one, resolve that discrepancy before multiplying by the order quantity."
+      "The bill of materials (BOM) maps every fitted location to a part you can buy: manufacturer, full [manufacturer part number](/glossary/mpn), value, package, quantity per board, designators such as R3 and R7, and approved alternates with any restrictions.\n\nMark empty spots DNP (do not populate) on the list and both assembly views. Expand grouped designators and count them. R3 and R7 on one row with quantity one is an error."
     ],
     [
       "### Using the JLCPCB parts library to reduce setup fees",
-      "Search by exact manufacturer number and record the matched library code, available quantity and Basic or Extended classification for the selected service. Basic parts can avoid individual loading charges that apply to many Extended selections. Check the current quote because eligibility and inventory change. Check the assembly service before optimizing passives. In this [ESP32 custom PCB design](/blog/from-esp32-breadboard-to-custom-pcb#bom), the radio module alone moves the entire order to Standard assembly. Sort the quote by loading cost and look for nearly identical passives. If three pull-up resistors can share one approved value and package, you might remove a feeder setup. Check the resulting current and signal timing first. Keep a precision feedback resistor when its tolerance sets the output voltage. Saving a setup fee has little value if every board needs repair."
+      "Search by exact manufacturer number and note the library code, stock and Basic or Extended class. Basic parts can skip the loading fee many Extended parts carry. Check the live quote. In this [ESP32 custom PCB design](/blog/from-esp32-breadboard-to-custom-pcb#bom), the radio module alone forces Standard assembly.\n\nSort by loading cost. Merging three pull-ups onto one value may save a feeder setup, once current and timing check out. Keep a precision feedback resistor that sets an output voltage. A saved setup fee is worth little if every board then needs repair."
     ],
     [
       "### Where to check LCSC, DigiKey, Mouser and Octopart stock",
-      "Use Octopart to locate candidate distributors, then check the actual orderable suffix, minimum quantity and ship date at the distributor. Compare LCSC listings with the assembler’s available inventory. A distributor showing stock does not establish that a factory has reserved it. DigiKey and Mouser are useful for checking small quantities, packaging options and manufacturer documents. Save a dated snapshot and ask when the supplier commits inventory. For a hundred units using two sensors each, confirm availability for two hundred placements plus agreed losses. The [component sourcing guide](/guides/electronics-bom-and-component-sourcing) explains how to document the decision for a repeat order."
+      "Find distributors on Octopart, then confirm the suffix, minimum quantity and ship date with each. DigiKey and Mouser suit small quantities and datasheets. Distributor stock isn't reserved for you, so compare LCSC listings with the assembler's stock.\n\nSave a dated snapshot. A hundred units with two sensors each need two hundred placements plus losses. The [component sourcing guide](/guides/electronics-bom-and-component-sourcing) covers reorders."
     ],
     [
       "### How to qualify a substitute component",
-      "Start with the manufacturer’s package drawing and pin table. Two regulators in the same outline can exchange their input and output pins. Even if those match, compare operating range, required capacitors, enable behavior, thermal limits and dropout at the intended load. For a sensor, check bus address, register map and accuracy across the required range. Give the buyer explicit authority to select only qualified alternatives. If a new footprint or wiring change is necessary, return to the [PCB design process](/guides/prompt-to-pcb), issue a new revision and repeat the affected tests. Keep the actual installed part in the lot record so later failures can be traced."
+      "Start with the package drawing and pin table. Two regulators in the same outline can swap input and output. Then compare operating range, capacitors, enable behavior, thermal limits and dropout. For a sensor, check bus address, registers and accuracy.\n\nA new footprint or wiring change needs a new revision through the [PCB design process](/guides/prompt-to-pcb) and repeated tests. Log the installed part in each lot record."
     ],
     [
       "How to check CPL coordinates and rotation",
-      "A [component placement list](/glossary/cpl-pick-and-place), also called a pick-and-place or XY file, tells the machine where each component belongs. Include its designator, center coordinates, side and rotation. Document the coordinate origin, units, positive angle direction and how the bottom side is viewed. The zero angle in your design library can differ from the factory’s definition. Overlay the supplier’s interpreted positions on the top and bottom assembly drawings. Pick an asymmetric part near one corner first. If it appears at the opposite corner, investigate mirroring or origin settings before adjusting any individual angles."
+      "The [component placement list](/glossary/cpl-pick-and-place) (pick-and-place or XY file) gives each part's designator, center, side and rotation. Document origin, units, angle direction and bottom-side view, since library zero angles vary.\n\nOverlay the supplier's preview on your drawings and check an asymmetric corner part first. If it lands in the opposite corner, fix mirroring or origin before touching single angles."
     ],
     [
       "### First article orientation checks for diodes and QFNs",
-      "Mark the diode cathode on the drawing and locate the corresponding package marking in the datasheet. For a quad flat no-lead package (QFN), compare the pin-one dot or chamfer with pad one using the specified top view. A drawing showing the underside can lead you to reverse the pin sequence. Check that connector openings face the accessible edge and that latches have room to move. When the preview is wrong, correct the library or documented export mapping and regenerate the files. Save the approved preview. A rotation corrected only in a supplier’s web interface can come back on the next order."
+      "Match the diode cathode on the drawing to the datasheet marking. On a quad flat no-lead (QFN) package, match the pin-one dot to pad one in the top view, since an underside drawing flips the order. Check that connectors face the reachable edge and latches have room to move.\n\nFix a wrong preview in your library or export mapping, then regenerate. A fix made only in the supplier's web tool can come back next order."
     ],
     [
       "Automated DFM and DFA checks before fabrication",
-      "Design for manufacturing examines whether the factory can make the board. Design for assembly examines whether it can place and solder the components reliably. Begin with electrical rule checks on the schematic and design rule checks on the layout. Load the chosen process limits for trace spacing, hole size, copper around drilled holes and distance from the routed edge. Run the supplier’s [automated DFM checks](/blog/automated-dfm-checks) on the exported files too. Investigate every warning and save the rationale for exceptions. The [DFM and DFA glossary](/glossary/dfm-dfa) helps separate a copper clearance problem from a placement problem."
+      "Design for manufacturing (DFM) asks whether the factory can make the board. Design for assembly (DFA) asks whether it can place and solder the parts. Run electrical and design rule checks with the process limits for spacing, hole size, copper around holes and edge distance.\n\nThen run the supplier's [automated DFM checks](/blog/automated-dfm-checks) and record why you accept any warning. The [DFM and DFA glossary](/glossary/dfm-dfa) defines the terms."
     ],
     [
       "### Where to put fiducials and test points",
-      "Fiducials are exposed reference marks that a placement camera uses to align a board. Ask whether the assembler needs marks on individual boards, panel rails or both, and get its clearance requirements. Agree who creates the panel and where the breakaway tabs belong. A tab beside a flush connector can leave a rough edge that prevents the board from sliding into its case. Reserve accessible ground, input, regulated supply, reset and programming pads. Put them on one side where practical. Print the layout at full size and try reaching each location with a probe while the board rests on a flat surface."
+      "Fiducials are bare marks the placement camera aligns to. Ask whether the assembler wants them per board, on panel rails or both. Agree who builds the panel. A breakaway tab by a flush connector can leave an edge that won't slide into the case.\n\nPut ground, input, regulated supply, reset and programming pads on one side. Print the layout full size and try reaching each with a probe."
     ],
     [
       "Choosing JLCPCB, PCBWay, Seeed Fusion or MacroFab",
-      "Start with the [PCB fab capabilities matrix](/charts/pcb-fab-capabilities-matrix) to filter out processes that cannot meet your design rules. JLCPCB is convenient when its library matches most placements and you want to inspect feeder charges. Request a PCBWay assembly review if you need a mix of supplied parts and hand installation. Ask Seeed Fusion for a comparable PCB assembly quote including any specified functional test. With MacroFab, examine the uploaded design and component matches and request pricing for repeat quantities. Use the [JLCPCB versus PCBWay comparison](/compare/jlcpcb-vs-pcbway) to prepare identical requests. Require each response to identify omitted parts, testing, shipping origin and delivery assumptions."
+      "Filter shops with the [PCB fab capabilities matrix](/charts/pcb-fab-capabilities-matrix). JLCPCB fits when its library covers most placements. Ask PCBWay to review mixed supplied and hand-fitted parts, Seeed Fusion for a quote with your functional test, and MacroFab for repeat pricing.\n\nSend identical requests (see [JLCPCB versus PCBWay](/compare/jlcpcb-vs-pcbway)). Make each reply list omitted parts, testing, shipping origin and delivery assumptions."
     ],
     [
       "### Quoting brackets and cases with SendCutSend and Xometry",
-      "For a flat mounting plate, export a correctly scaled cutting profile and request material, thickness and finish from SendCutSend. For a bent bracket, check bend radius and minimum flange length before locating holes. Use Xometry to compare a machined enclosure with a sheet metal option when pockets, threads or tight dimensions drive the decision. Supply a drawing for dimensions that affect fit. Check the combined variation in board edge, mounting hole and enclosure opening. If a plug barely clears a perfectly centered board, shift the board to both extremes allowed by the screws and try again before ordering a full batch."
+      "For a flat plate, send SendCutSend a scaled profile with material, thickness and finish. For a bent bracket, check bend radius and minimum flange length before placing holes. Xometry helps when pockets, threads or tight dimensions make machining worth comparing.\n\nAdd up the board edge, hole and opening tolerances. If a plug barely clears a centered board, test at both limits the screws allow before ordering a batch."
     ],
     [
       "### How fab MCPs handle automated quoting",
-      "A Model Context Protocol server can let an assistant call specific supplier or design tools. Check the [fab MCP directory](/fab-mcps) for supported operations, and use [Tool or Die /fab](/projects/toolordie--fab) to see which instant-quote shops run an official MCP server and distinguish a local file checker from a service that transmits design data. Ask for a comparison at five and one hundred units with the same finish, lead time and test coverage. Save the request, returned line items, currency and quote expiration. Verify that quantities mean assembled units rather than panels. Follow the [factory API permissions guide](/guides/fab-mcps-and-apis) and require separate approval for design uploads, substitutions and purchases. An estimated price cannot reserve stock or authorize a build."
+      "A Model Context Protocol (MCP) server lets an assistant call supplier or design tools. The [fab MCP directory](/fab-mcps) lists supported operations. [Tool or Die /fab](/projects/toolordie--fab) shows which instant-quote shops run an official server and which tools send out your design.\n\nCompare five and one hundred units on equal terms, and save the line items, currency and expiry. Per the [factory API permissions guide](/guides/fab-mcps-and-apis), approve design uploads, substitutions and purchases separately. An estimate reserves no stock."
     ],
     [
       "PCBA prototype costs and lead times for three builds",
-      "For budgeting in US dollars, assume a small rectangular board around 50 by 50 mm, stocked parts, standard processing and one assembled side. Allow $50 to $200 total and one to three weeks for five simple two-layer boards using mostly Basic parts. For five four-layer boards with several Extended parts and a more expensive processor, model $150 to $500 and two to four weeks. For a hundred simple boards with $8 of parts each, try $1,200 to $2,500 and three to six weeks. These illustrative factory budgets start after approval and exclude transit, taxes, custom fixtures, engineering, enclosures and compliance. Replace them with dated quotes before committing funds."
+      "Example budgets in US dollars, for a board about 50 by 50 mm with stocked parts and one assembled side:\n\nFive simple two-layer boards, mostly Basic parts: $50 to $200 total, one to three weeks. Five four-layer boards with several Extended parts and a pricier processor: $150 to $500, two to four weeks. A hundred simple boards with $8 of parts each: $1,200 to $2,500, three to six weeks.\n\nTimes start after approval. Prices exclude transit, taxes, custom fixtures, engineering, enclosures and compliance. Use dated quotes."
     ],
     [
       "### How to read PCB assembly setup and stencil fees",
-      "Consider an Economic assembly quote with $8.18 setup and a $1.53 stencil, using JLCPCB’s fee categories. Together those example charges add $4.86 per board at two units or $1.94 at five. You still pay for bare boards, parts, feeder loading and solder joints. Standard double-sided work has its own setup and stencil rates. Through-hole connectors may incur manual labor and per-joint charges. Compare the [fab estimator](/tools/fab-estimator) with the live order breakdown. For the hundred-board example, subtract $800 in components to see whether the remaining $400 to $1,700 covers fabrication, assembly, inspection and the test time you requested."
+      "In a JLCPCB Economic assembly quote, $8.18 setup plus a $1.53 stencil adds $4.86 per board at two units or $1.94 at five. Bare boards, parts, feeder loading and joints are extra, and through-hole parts can add manual charges.\n\nCheck the [fab estimator](/tools/fab-estimator) against the live breakdown. In the hundred-board example, $800 of parts leaves $400 to $1,700 for fabrication, assembly and testing."
     ],
     [
       "How to release one manufacturing package per revision",
-      "Create a manifest listing the revision, fitted variant, filenames, quantities and approval date. Include the fabrication and assembly drawings, plots, drills, BOM, placement data and agreed test instructions. Archive the exact upload with the supplier’s responses. Use the [JLCPCB ordering walkthrough](/blog/how-to-order-pcb-from-jlcpcb) to check layer interpretation and part matches before payment. Ask whether the supplier can hold the balance while you inspect one assembled board. Some small orders run together, so a first article hold may require a separate order. Resolve every factory question in writing and replace the entire release if a correction changes several files."
+      "Each revision gets one manifest: revision, variant, filenames, quantities and approval date. Bundle the drawings, plots, drills, BOM, placement data and test steps, and archive the exact upload.\n\nCheck layers and part matches with the [JLCPCB ordering walkthrough](/blog/how-to-order-pcb-from-jlcpcb) before you pay. Ask whether the supplier can hold the rest while you inspect one board. Settle every question in writing."
     ],
     [
       "### First article inspection and current-limited power-up",
-      "Photograph both faces under good light. Compare markings, polarity and solder bridges against the drawings. With all power disconnected, measure resistance from each supply rail to ground. Capacitors can make the reading change, so investigate a persistent unexpected low value before connecting power. Use a current-limited bench supply at the intended input with other power sources disconnected. Set the limit from the predicted startup load and safe component ratings. Watch current and measure each rail before flashing. If the supply immediately limits or a rail is out of bounds, switch off and investigate. The [electronics calculators](/guides/electronics-fundamentals-and-calculators) can help estimate expected loads."
+      "Photograph both sides and check markings, polarity and solder bridges. With all power off, measure each rail's resistance to ground. Capacitors make it drift, so chase a low reading that stays low before you power up.\n\nUse a current-limited supply at the intended input, with other sources disconnected and the limit set from the predicted startup load. Watch the current and check each rail before flashing.\n\nIf it current-limits at once or a rail is out of range, switch off and investigate. The [electronics calculators](/guides/electronics-fundamentals-and-calculators) help predict loads."
     ],
     [
       "### Writing a functional test that catches bad assemblies",
-      "Give every measurement a probe location, operating condition, expected range and action on failure. For example, a 3.3 V rail with a specified five percent allowance spans 3.135 to 3.465 V. Check that all attached devices tolerate the chosen window and account for meter uncertainty near its boundaries. Record the unit serial number, firmware checksum, measured values and result for each interface. For the logger, disconnect USB, reconnect it and verify that a fresh temperature record reaches the host. A power light alone would miss a broken data connection. Quarantine failures and keep the original results alongside any repair and retest."
+      "Each measurement needs a probe point, condition, expected range and failure action. A 3.3 V rail at five percent spans 3.135 to 3.465 V, so allow for meter error near the edges.\n\nLog the serial number, firmware checksum and readings. For the logger, replug USB and confirm a fresh temperature record reaches the host. A power light won't catch a broken data line. Quarantine failures and keep the original results with any repair and retest."
     ],
     [
       "EVT and DVT for a finished electronic product",
-      "Engineering validation testing (EVT) asks whether the architecture meets key electrical and mechanical requirements. Measure the regulator during startup and compare the logger with a reference at several room conditions. Design validation testing (DVT) repeats the relevant work on the intended product with production materials, firmware and cables. Include connector wear, heat buildup and handling conditions from your requirements. For each test identify the sample, procedure, limit and evidence needed to pass. Size the build around variants, destructive tests and retained samples. The [EVT, DVT and PVT guide](/guides/evt-dvt-pvt) shows why the number of boards alone cannot establish readiness."
+      "Engineering validation testing (EVT) checks the design against key requirements, such as regulator startup and readings against a reference. Design validation testing (DVT) repeats relevant tests on the real product with production materials, firmware and cables.\n\nGive each test a sample, procedure, limit and pass evidence. The [EVT, DVT and PVT guide](/guides/evt-dvt-pvt) explains why board count alone doesn't prove readiness. Include connector wear, heat and handling from your requirements."
     ],
     [
       "### FCC and CE costs before production tooling",
-      "Ask a qualified lab to identify the applicable US equipment authorization procedure and European requirements for the markets and configurations you intend to sell. For early budgeting, reserve $1,000 to $3,000 for a pre-compliance session and several thousand dollars more for formal lab work. A radio product covering multiple markets can require a five-figure budget. These are contingency examples. Obtain a scoped estimate including scheduling, reports and retests. Run emissions scans with the final cable and busiest operating modes while the enclosure can still change. A pre-scan grants no FCC authorization. For CE marking, complete applicable assessments, technical documentation and the EU declaration of conformity."
+      "Ask a qualified lab which US and European requirements apply to your markets. As a contingency, budget $1,000 to $3,000 for pre-compliance and several thousand more for formal lab work. A radio product for several markets can reach five figures. Get a scoped estimate that includes scheduling, reports and retests.\n\nScan emissions with the final cable and busiest modes while the enclosure can still change. A pre-scan is not FCC authorization. CE marking needs the applicable assessments, technical documentation and an EU declaration of conformity."
     ],
     [
       "### Designing a production test fixture for a small batch",
-      "A simple fixture holds the board against spring contacts while a script loads firmware and measures the rails. Support the board near the contacts so pressure cannot bend it. Add a locating feature that prevents backward insertion. Check a known-good unit at the beginning of a shift and use a safe known fault, such as a disconnected test signal, to prove the station rejects failures. Time loading, programming, testing and unloading separately. If flashing takes most of the cycle, faster clamps will barely change throughput. Specify when to clean or replace worn contacts and how to distinguish a fixture fault from a board fault."
+      "A simple fixture presses the board onto spring contacts while a script loads firmware and measures the rails. Support the board near the contacts and key it so it can't go in backwards. Say when to clean or replace worn contacts, and how to tell a fixture fault from a board fault.\n\nEach shift, run a known-good unit and a safe known fault, such as a disconnected test signal, to prove the station rejects failures. Time each step. If flashing dominates, faster clamps won't help."
     ],
     [
       "PVT and contract manufacturing transfer",
-      "Production validation testing (PVT) puts the intended operators, tools, fixtures and packing instructions through a build at the planned rate. Give the CM a known-good unit, fixture drawings, programming image, test script and limits. Have a new operator demonstrate the fault check without coaching. If 94 of 100 units pass immediately, first-pass yield is 94 percent even if every other board passes after repair. Report retests separately. Trace a packed serial number back to its parts lot. Agree who can stop the line, approve substitutions and sign engineering changes. Repeat affected validation tests whenever a part or process changes."
+      "Production validation testing (PVT) builds at the planned rate with the real operators, fixtures and packing instructions. Give the CM a known-good unit, fixture drawings, programming image, test script and limits.\n\nIf 94 of 100 pass first time, first-pass yield is 94 percent, whatever passes after repair. Report retests separately. Trace packed serials to parts lots. Agree who stops the line and approves changes, and revalidate when a part or process changes."
     ],
     [
       "PCBA glossary for reading a factory quote",
-      "A lot is a group of units built together under recorded conditions. A panel holds several boards together for processing before they are separated. A stencil controls where solder paste lands, while a feeder presents components to the placement machine. Reflow heats the paste to form solder joints. Automated optical inspection (AOI) checks visible features against a reference. Ask which defects the inspection covers, especially when a package hides its joints underneath. A nonrecurring engineering charge (NRE) pays for work such as developing a fixture. Ask whether it applies again when the board revision changes."
+      "A lot is units built under recorded conditions. A panel holds boards until they are separated. A stencil sets where solder paste lands, a feeder presents parts to the placement machine and reflow melts the paste into joints.\n\nAutomated optical inspection (AOI) compares visible features to a reference, so ask what it covers for hidden joints. A nonrecurring engineering (NRE) charge pays for one-time work like a fixture."
     ],
-    ["Mill a carrier or send it out?", "If the question is whether two headers line up, a desktop mill such as the [Iterx A1](/products/iterx-a1) can cut isolation gaps around copper traces. Budget for blanks, cutters and setup. If the test depends on plated holes, solder mask or repeatable assembly across a batch, send the design to a board house and inspect its fabrication preview."],
+    ["Mill a carrier or send it out?", "To check whether two headers line up, a desktop mill such as the [Iterx A1](/products/iterx-a1) can cut isolation gaps around copper traces. Budget for blanks, cutters and setup. For plated holes, solder mask or repeatable batch assembly, use a board house and check its fabrication preview."],
   ],
   faq: [
     [
       "Can I order bare PCBs and assemble them myself?",
-      "Yes. Hand assembly is practical for accessible parts and small quantities. Include the cost of tools, paste, inspection and the time needed to diagnose soldering faults when comparing quotes."
+      "Yes, for easy-to-reach parts and small quantities. Count tools, paste, inspection and fault-finding time when you compare quotes."
     ],
     [
       "Does turnkey PCB assembly include firmware?",
-      "Only when the quote specifies programming. Supply an approved image, version check and recovery procedure. Ask for a sample test record before assuming the factory verifies operation."
+      "Only if the quote includes programming. Supply an approved image, a version check and recovery steps, and ask for a sample test record."
     ],
     [
       "Must the BOM and CPL have identical rows?",
-      "One BOM row can cover many locations. Compare expanded fitted designators with machine placements and account separately for parts installed by hand, mechanical items and empty positions."
+      "No. One BOM row can cover many locations. Match expanded designators to placements, and count hand-fitted, mechanical and empty positions separately."
     ],
     [
       "What should stop a pilot run?",
-      "Pause for incorrect orientation, unexplained current draw, repeated programming failures or an unauthorized part. Identify affected serial numbers and repeat first article inspection after correcting the cause."
+      "Wrong orientation, unexplained current draw, repeated programming failures or an unauthorized part. Find the affected serial numbers, fix the cause and repeat first article inspection."
     ],
     [
       "When does a test fixture pay for itself?",
-      "Compare its cost with labor saved per unit and the consequences of missed faults. A $300 fixture saving $3 per test recovers its construction cost after 100 tests, before maintenance."
+      "Weigh its cost against labor saved and missed faults. A $300 fixture that saves $3 per test pays back after 100 tests, before maintenance."
     ],
     [
       "Can I combine EVT, DVT and PVT on a short run?",
-      "You can share samples where the tests allow it. Keep separate decisions about engineering performance, the finished product and factory repeatability. Avoid using a modified engineering sample as evidence for an unchanged production design."
+      "Share samples where the tests allow, but keep the engineering, product and factory decisions separate. A modified engineering sample is no evidence for an unchanged production design."
     ],
     [
       "How do I reorder the same PCBA months later?",
-      "Retrieve the approved package and compare stock, assembly mappings and process options with the prior lot. Ask for a written list of changes and inspect a new first article when any material difference appears."
+      "Pull the approved package and compare stock, mappings and process options with the last lot. Get changes in writing, and inspect a new first article if anything changed."
     ]
   ],
   related: ["/guides/pcb-art", "/tools/pcb-art"],

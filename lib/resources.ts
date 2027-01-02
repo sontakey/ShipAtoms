@@ -626,7 +626,7 @@ compare(
     ["API route", "Developer platform", "Partner application"],
   ],
   [fabRefs[0], fabRefs[1], ...fabRefs.slice(4), ref.api, ref.partner],
-  "JLCPCB connects parts selection to its assembly catalog. PCBWay also handles machined parts. Neither headline time covers a missing component or time in transit.",
+  "JLCPCB ties parts selection to its assembly catalog. PCBWay also makes machined parts. Neither headline time covers a missing part or shipping.",
   "For an assembled board, choose the service that can source your exact parts and show correct rotations.",
   [
     "Is this a delivered price comparison?",
@@ -639,7 +639,7 @@ resources
   .faq.push(
     [
       "Is JLCPCB cheaper than PCBWay?",
-      "Compare complete delivered totals for the same revision, finish, quantity and destination. For assembly, expand each parts list first. A missing connector or excluded setup fee can reverse the ranking.",
+      "Compare delivered totals for the same revision, finish, quantity and destination. For assembly, expand each parts list first, because a missing connector or setup fee can flip the ranking.",
     ],
     [
       "How do I compare delivery estimates?",
@@ -695,7 +695,7 @@ compare(
     ["RGB LED", "GPIO38", "GPIO8"],
   ],
   [espRefs[1], espRefs[2], espRefs[4], espRefs[5]],
-  "Extra positions give the S3 more routing options, but octal memory can reserve GPIO35 through GPIO37. The C3 has fewer positions and shares its LED pin with a boot strap.",
+  "The S3's extra positions give more routing options, but octal memory can reserve GPIO35 to GPIO37. The C3 has fewer positions and shares its LED pin with a boot strap.",
   "Write out a pin budget first. Leave USB pins free if the project needs native USB.",
   [
     "Does this apply to every S3 board?",
@@ -707,14 +707,14 @@ compare(
   "zoo-kittycad-vs-build123d",
   "Zoo (KittyCAD) vs build123d",
   ["zoo", "build123d"],
-  "Pick Zoo to switch between a visual model and KCL. Pick build123d when enclosure dimensions already come from Python code and you want a script to generate each variant.",
+  "Pick Zoo to switch between a visual model and KCL. Pick build123d when your enclosure dimensions already live in Python and a script should generate each variant.",
   [
     ["Language", "KCL", "Python"],
     ["Workflow", "Design Studio", "Local Python package"],
     ["Model", "Parametric solid", "Open Cascade solid"],
   ],
   [ref.zoo, ref.build],
-  "A visual editor makes a face selection easier to inspect. A Python loop makes a family of parts easy to reproduce but needs a viewer to check the result. A third option for printable parts is [open3dbuilds](/software/open3dbuilds--open3dbuilds), an open-source browser workbench where you can adjust sliders or write Replicad JavaScript and connect your own AI model.",
+  "A visual editor makes a face selection easy to inspect. A Python loop reproduces a family of parts but needs a viewer to check each one. For printable parts, [open3dbuilds](/software/open3dbuilds--open3dbuilds) is an open-source browser workbench: adjust sliders or write Replicad JavaScript, and connect your own AI model.",
   "Regenerate the lid after changing the board width. Check the screw bosses before deciding which model to keep.",
   [
     "What should I keep with the export?",
@@ -759,7 +759,7 @@ guide(
   [
     [
       "What belongs in the prompt?",
-      "Name the exact module and its supply. Describe where the cable enters the box. Provide a dimensioned outline and call out any area where copper or components must stay clear.",
+      "Name the exact module and its supply, and say where the cable enters the box. Give a dimensioned outline and mark any area that must stay clear of copper or parts.",
     ],
     [
       "What should I check before release?",
@@ -797,7 +797,7 @@ guide(
   [
     [
       "Where does code help?",
-      "A repeated sensor channel is a useful test. Change one input resistor and see whether the schematic, footprint and parts list stay in agreement across every instance.",
+      "Try a repeated sensor channel. Change one input resistor and check that the schematic, footprint and parts list still agree for every instance.",
     ],
     [
       "When is an editor simpler?",
@@ -824,7 +824,7 @@ guide(
   [
     [
       "Where do the permissions live?",
-      "A community integration can search cached parts without having access to a factory account. Check the upstream endpoint and the permissions attached to the key before sharing any design. Try a [local KiCad MCP netlist review](/blog/kicad-mcp) before enabling supplier tools.",
+      "A community integration can search cached parts with no factory account. Before you share a design, check the upstream endpoint and the key's permissions. Try a [local KiCad MCP netlist review](/blog/kicad-mcp) before you enable supplier tools.",
     ],
     [
       "Where can I find shops that run their own MCP?",
@@ -832,13 +832,13 @@ guide(
     ],
     [
       "What stays with the buyer?",
-      "Freeze the files and quantities. Have a person inspect substitutes and shipping charges. Approve a single order against that revision only.",
+      "Freeze the files and quantities. Have a person check substitutes and shipping, then approve one order for that revision.",
     ],
     ["Where does this fit in a build?", "Use the [prototype playbook](/guides/prompt-to-hardware-prototype) to decide when to request a quote. Compare the returned part matches with your [approved BOM](/guides/electronics-bom-and-component-sourcing)."],
   ],
   [
     "Does MacroFab publish a customer ordering endpoint?",
-    "The public platform page reviewed here describes a web workflow. We could not verify a public ordering endpoint.",
+    "Its public platform page describes a web workflow. We could not verify a public ordering endpoint.",
   ],
   "/fab-mcps",
 );

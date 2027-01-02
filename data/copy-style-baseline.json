@@ -105,33 +105,6 @@
  "lib/newsletter/mail.mjs": {
   "em-dash": 1
  },
- "lib/pillars/content/electronics-fundamentals.ts": {
-  "long-paragraph": 26
- },
- "lib/pillars/content/esp32-iphone-agent.ts": {
-  "long-paragraph": 11
- },
- "lib/pillars/content/open-source-wearable-hardware.ts": {
-  "long-paragraph": 27
- },
- "lib/pillars/content/physical-ai-and-open-robotics.ts": {
-  "long-paragraph": 27
- },
- "lib/pillars/content/prompt-to-hardware-prototype.ts": {
-  "long-paragraph": 26
- },
- "lib/pillars/content/prototype-to-manufacturing.ts": {
-  "long-paragraph": 27
- },
- "lib/pillars/content/vibe-hardware.ts": {
-  "long-paragraph": 35
- },
- "lib/pillars/content/vibe-manufacturing-platforms.ts": {
-  "long-paragraph": 14
- },
- "lib/prototypeGuides.ts": {
-  "long-paragraph": 10
- },
  "lib/resources.ts": {
   "long-paragraph": 2
  },

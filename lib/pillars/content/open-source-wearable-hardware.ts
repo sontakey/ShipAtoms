@@ -4,7 +4,7 @@ export const guide: Resource = {
   "section": "guides",
   "slug": "open-source-wearable-hardware",
   "title": "How to build an open source smartwatch and other wearable hardware",
-  "answer": "An open source smartwatch gives you design files and permission to study, change and share the hardware under its license. Some watches instead offer programmable firmware on a fixed board. Both can be useful, depending on what you want to change. The four practical starting points for open source wearable hardware are a watch with a screen, a ring with a curved circuit, glasses with electronics along the temples and an earable with a fitted shell. Start by finding space for the battery, the antenna and the person wearing it.",
+  "answer": "An open source smartwatch gives you the design files and the right to study, change and share the hardware. Some watches only open the firmware. Open source wearable hardware has four starting points: a watch, a smart ring on a flex PCB, smart glasses and an earable. Plan the battery, antenna and fit first.",
   "art": "layers",
   "link": "/collections/open-wearables",
   "headers": [
@@ -47,129 +47,129 @@ export const guide: Resource = {
   "notes": [
     [
       "What you can learn from a watch before shrinking it",
-      "A watch gives you a flat surface for the board, a back you can take off and room to reach a reset pad. Those conveniences disappear quickly as you move to a ring. For a first project, try a watch that shows the next appointment when you press a button. It needs a clock, a display, a way to receive updates and a battery. You can debug each function with the case open. Later, the same button and wireless link can become a remote control on a glasses frame."
+      "A watch has a flat board, a removable back and room for a reset pad. A ring has none of these. Start with a watch that shows your next appointment at a button press. It needs a clock, a display, a wireless link and a battery, and you can debug each with the case open."
     ],
     [
       "### Read the project files before choosing a platform",
-      "Open the [wearable hardware collection](/collections/open-wearables) and pick the part you want to redesign. For a new strap mount, look for editable case geometry and a drawing of the spring bar. For a different charging circuit, find the schematic, board layout, bill of materials and exact board revision. Check the license beside each download. A firmware license may say nothing about manufacturing the board. A public archive can be useful for study even when permission to distribute a modified design remains unclear."
+      "Open the [wearable hardware collection](/collections/open-wearables) and pick the part to change. A strap mount needs editable case geometry and a spring bar drawing. A charging circuit needs the schematic, layout, bill of materials and board revision. Check each download's license. Firmware terms may not cover making or sharing a modified board."
     ],
     [
       "Watchy and ZSWatch offer different starting points",
-      "Watchy makes a good study project for an electronic paper display. The image can remain visible between updates, so you can investigate what happens to the rest of the board while the screen holds a page. Match the Watchy hardware repository to your revision before copying a pin map. For ZSWatch, open Watch-HW beside the firmware repository. Pick one button and follow its schematic label to the processor pin and then to the board configuration. This small exercise reveals mismatched revisions before you order a board."
+      "Watchy is a good way to study electronic paper, which holds its image between updates. Match the Watchy hardware repository to your revision before copying a pin map. For ZSWatch, open Watch-HW beside the firmware and trace one button from schematic label to processor pin to board configuration. That catches mismatched revisions before you order."
     ],
     [
       "### When PineTime or Bangle.js is the faster route",
-      "PineTime is the device and InfiniTime is firmware you can study and build for it. Read the update and recovery instructions for your particular bootloader before experimenting. Bangle.js lets you explore an interaction in JavaScript. Try drawing a large symbol when a button is pressed, then check whether you can read it while moving your arm. If the symbol needs the whole display, that changes your screen choice. You can answer that question without designing a charging circuit or paying for a custom enclosure."
+      "PineTime is the device and InfiniTime is firmware you can build for it. Read the recovery steps for your bootloader first. Bangle.js lets you try an interaction in JavaScript. Draw a large symbol on a button press and check you can read it with your arm moving, before designing any charger or case."
     ],
     [
       "How to study an open source smart ring",
-      "Taiting Lu’s Penn State projects include downloadable mechanical and PCB archives for VisRing, OmniRing and FuSenseRing. Start with VisRing because the curved display makes the packaging problem easy to see. Open the mechanical archive and the PCB files side by side. Locate where the circuit wraps, where components need a flat surface and where a cable or pad must stay accessible during assembly. Check the included rights and fabrication notes before reusing any geometry. The drawing can teach you how parts fit even if your ring needs a different diameter."
+      "Taiting Lu’s Penn State projects publish mechanical and PCB archives for VisRing, OmniRing and FuSenseRing. Start with VisRing, where the curved display shows the packaging problem. Open both archives side by side. Find where the circuit wraps, which parts need flat ground and which pads stay reachable. Check the rights and fabrication notes before reusing geometry."
     ],
     [
       "### A paper ring can reveal an expensive error",
-      "Cut a paper strip to the width of the proposed circuit and wrap it around a cylinder the size of the inner shell. Mark the overlap. Now add a millimeter of radial spacing to represent the shell wall and repeat. Circumference equals pi times diameter, so moving the circuit outward by 1 mm adds about 6.28 mm around a full turn. That is a significant length on a tiny board. Measure along the actual circuit path, including any flat sections, before fixing the connector position."
+      "Wrap a paper strip of the circuit width around a cylinder the size of the inner shell and mark the overlap. Repeat with 1 mm of radial space for the wall. Circumference is pi times diameter, so 1 mm outward adds about 6.28 mm per turn. Measure the real path before fixing the connector."
     ],
     [
       "Where electronics belong on DIY smart glasses",
-      "For DIY smart glasses, begin with one job such as taking a picture when a button is pressed. An ESP32-S3 camera board lets you explore capture and storage on the bench. Audio needs space for a microphone opening and an acoustic path. A microdisplay adds an optical problem because the eye cannot focus comfortably on a bare panel a few centimeters away. Use a documented optical module and check alignment on a stand. The [smart glasses collection](/collections/ai-smart-glasses) helps separate camera frames from designs with a display."
+      "For DIY smart glasses, start with one job, such as a photo on a button press. An ESP32-S3 camera board lets you test capture and storage on the bench. Audio needs a microphone opening. A microdisplay needs a documented optical module, since your eye can't focus on a bare panel that close. See the [smart glasses collection](/collections/ai-smart-glasses)."
     ],
     [
       "### Balance the temples before routing a cable",
-      "Tape inert weights to a spare frame and put it on a head form. Compare a battery near the hinge with the same mass farther back along the temple. Check how the frame tips when you fold one arm. If you split electronics across the frame, draw the cable route through every hinge position. A hinge can pinch a perfectly good cable the first time it closes. Keep the field of view clear and provide a visible recording indicator if the frame includes a camera."
+      "Tape inert weights to a spare frame on a head form. Compare a battery near the hinge with one farther back, and check the tip with one arm folded. Draw any cable through every hinge position, because a hinge can pinch it on first close. Keep the view clear and add a visible recording indicator to camera frames."
     ],
     [
       "What OpenEarable teaches about small enclosures",
-      "OpenEarable provides a hardware platform for experimenting with electronics around the ear. Choose one revision and follow its assembly files, firmware and connector information together. For a first enclosure experiment, mount the board on a stand and fit a removable lid. Check that the lid leaves the intended openings clear and that wires cannot move against a microphone. A tiny change in the opening or cavity can change the sound. Keep experimental prints out of the ear and use parts designed for the intended contact."
+      "OpenEarable is a hardware platform for electronics around the ear. Use one revision's assembly files, firmware and connector details together. Mount the board on a stand with a removable lid and check that wires can't rub a microphone. Small cavity changes alter the sound. Keep experimental prints out of the ear and use parts designed for the intended contact."
     ],
     [
       "Step 1. Draw a cross section through the thickest point",
-      "For the appointment watch, draw the lens, adhesive, display, connector, circuit board, tallest component, battery and back cover at their actual thicknesses. Add space for assembly and battery expansion according to the supplier’s drawing. A nominal 2 mm connector beside the cell may cost no extra height. The same connector above the cell adds its full height. Draw a second section through the charging contacts. They need support when pressed, and the springs behind them may occupy the space you expected to use for wiring."
+      "Draw the lens, adhesive, display, connector, board, tallest part, battery and back at real thickness. Add assembly and swell space from the supplier’s drawing. A 2 mm connector beside the cell may add no height; above it, it adds 2 mm. Draw a second section through the charging contacts, whose springs take space too."
     ],
     [
       "### Make a battery model that includes the awkward end",
-      "The capacity ranges in the table are design exercises for single cell lithium polymer packs. They are independent of the named projects. Find a cell with a mechanical drawing, maximum dimensions, charge limits and a stated discharge rating. Model the folded tabs, protection board, insulation and wire exit. Cut a dummy from foam or plastic and add a real cable. Try closing the case without pushing on the dummy. Never bend a flat pouch around a ring or clamp it between the lid and a screw boss."
+      "The table's capacities are design exercises for single cell lithium polymer packs, not project figures. Pick a cell with a drawing, maximum dimensions, charge limits and discharge rating. Model its tabs and wire exit in a foam dummy. Never bend a flat pouch around a ring or clamp it between the lid and a screw boss."
     ],
     [
       "### Step 2. Choose a processor by what stays on",
-      "A microcontroller, often called an MCU, runs your firmware and controls the peripherals. Nordic’s nRF52840 is a useful reference for a Bluetooth Low Energy watch with buttons and a modest display. The nRF5340 separates application and network processing across two cores and supports more demanding designs such as Bluetooth LE Audio. Check software support for your intended audio configuration. Extra processing capacity also means more firmware states to manage. For a simple remote, compare the smallest complete module that supports your code with the board area needed by a bare chip."
+      "A microcontroller (MCU) runs your firmware. The nRF52840 suits a Bluetooth Low Energy watch with buttons and a modest display. The nRF5340 splits application and network work across two cores and supports Bluetooth LE Audio, so check software support for your audio setup. For a simple remote, compare a complete module with a bare chip's board area."
     ],
     [
       "### When an ESP32 makes sense",
-      "Choose the ESP32-S3 when a supported camera interface, external memory options or image processing matter. An ESP32-C3 can handle simpler wireless controls with Wi-Fi and Bluetooth Low Energy. List every required pin, including display reset, charging status, flash access and buttons, before choosing the package. Check whether a pin changes startup behavior when held low. Estimate energy per successful transfer in your actual use case. A fast transfer followed by a long quiet interval can be preferable to holding a connection open while waiting for a reply."
+      "Choose the ESP32-S3 for its camera interface, external memory or image processing. The ESP32-C3 handles simpler Wi-Fi and Bluetooth Low Energy controls. List every pin, including display reset, charge status, flash access and buttons, and check which change startup when held low. A fast transfer then a long sleep usually beats holding a connection open."
     ],
     [
       "### Choose the power management circuit alongside the cell",
-      "A power management integrated circuit, or PMIC, may combine charging, voltage regulation and a switch that disconnects the load for storage. Nordic’s nPM1300 documentation is one place to study these functions. Check its programmable ranges against your cell. If a 40 mAh cell permits charging at 0.5 C, you need a setting of 20 mA or less. Verify the default at first power on, before firmware runs. A small cell can be connected to a charger long before your program gets a chance to change a register."
+      "A power management IC (PMIC) can combine charging, regulation and a storage disconnect switch. Study Nordic’s nPM1300 documentation and check its ranges against your cell. If a 40 mAh cell allows 0.5 C charging, set 20 mA or less. Verify the default at first power on, because the cell may charge before firmware changes a register."
     ],
     [
       "### How a 40 mAh cell can go flat overnight",
-      "Suppose a converter and peripherals left enabled take 5 mA with the screen blank. The ideal runtime is only 40 / 5 = 8 hours. Measure each branch before blaming the battery. Even a regulator with 100 microamps of quiescent current consumes 2.4 mAh per day. That is 6% of this cell’s nominal capacity every day before the screen does anything. Use the [electronics calculations guide](/guides/electronics-fundamentals-and-calculators) to include conversion losses and check the peak current during radio and display activity."
+      "Say a converter and forgotten peripherals draw 5 mA with the screen blank. Runtime is 40 / 5 = 8 hours. Even a regulator with 100 microamps of quiescent current uses 2.4 mAh a day, or 6% of the cell. Measure each branch, and use the [electronics calculations guide](/guides/electronics-fundamentals-and-calculators) for conversion losses and peak radio current."
     ],
     [
       "### Step 3. Decide which parts of the board really need to bend",
-      "FR-4 is the glass reinforced material used for many rigid boards. A thin sheet saves height in a watch, but repeated bending can crack joints. Polyimide flex uses a flexible film to carry copper between sections. Rigid-flex combines rigid component areas with flexible sections in a single fabricated assembly. For two flat boards joined across a short gap, compare a replaceable flex cable and two connectors with the integrated option. Count connector height, access for the latch and the cost of replacing a damaged cable."
+      "FR-4 is the glass reinforced material in rigid boards. A thin sheet saves height, but repeated bending cracks joints. A polyimide flex PCB carries copper on a flexible film. Rigid-flex builds rigid and flex sections into one part. For two boards across a short gap, compare it with a replaceable flex cable, counting connector height and latch access."
     ],
     [
       "### Give the fabricator a drawing of the bend",
-      "Tell the factory whether the flex bends once during assembly or moves every time a hinge opens. Ask for a minimum bend radius for the actual layer construction, copper type and expected use. Draw that radius inside the case model. Keep pads, vias and stiffener edges out of the active bend and route conductors smoothly across it. Ask where the flexible cover layer ends. A sharp change in stiffness can concentrate strain in one spot. Check a sample around a smooth mandrel before installing expensive parts."
+      "Tell the factory whether the flex bends once at assembly or at every hinge opening. Get the minimum bend radius for your stack, copper and use, and draw it in the case model. Keep pads, vias and stiffener edges out of the bend. Ask where the coverlay ends. Bend a sample around a mandrel before fitting expensive parts."
     ],
     [
       "### Reserve antenna space before placing the battery",
-      "A Bluetooth antenna interacts with nearby conductors and the material around it. A metal bezel, battery foil or even the wearer’s hand can shift its tuning. Copy the antenna maker’s reference placement, including the prescribed ground plane and copper free region on each layer. A chip antenna may need a specific length of ground plane to work well. Put these restrictions into the design rules before trying [AI PCB layout tools](/blog/ai-pcb-design-tools). Keep room for the matching components specified by the reference design."
+      "A metal bezel, battery foil or the wearer’s hand can detune a Bluetooth antenna. Copy the maker's reference placement, including the ground plane, the copper free area on each layer and the matching parts. A chip antenna may need a set ground length. Add these limits to your design rules before trying [AI PCB layout tools](/blog/ai-pcb-design-tools)."
     ],
     [
       "### Compare radio performance with the lid on",
-      "Place the receiver in a fixed position and send numbered packets at a fixed interval. Count missing numbers with the board exposed, then repeat with the battery and lid in their final locations. Rotate the enclosure through the same positions for each run. Keep transmit power and distance constant. If the link changes sharply when the back goes on, investigate the metal and battery placement before increasing radio power. This comparison can identify a packaging problem. Formal antenna tuning and radio compliance still require appropriate measurements."
+      "Send numbered packets at a fixed interval to a fixed receiver. Count missing numbers with the board bare, then with the battery and lid fitted, at the same positions, power and distance. If the link drops with the back on, move metal or the battery before raising power. Formal antenna tuning and radio compliance still need proper measurements."
     ],
     [
       "### Step 4. Plan for contact, cleaning and repair",
-      "Stereolithography, or SLA, makes detailed resin models for checking small features. Selective laser sintering, or SLS, can produce nylon shells with useful clips and complex shapes. Neither process alone establishes suitability for prolonged skin contact. Ask for documentation covering the finished material, intended contact duration and required washing, curing or finishing process. Include dyes, adhesives and exposed metal in that review. Use a known suitable strap and a separate back plate to isolate experimental internals. The [printing guide](/blog/3d-printing-for-beginners) explains how to start with a small fit sample."
+      "SLA makes detailed resin fit models. SLS makes nylon shells with clips. Neither process alone establishes suitability for prolonged skin contact. Ask for documentation on the finished material, contact duration and required washing, curing or finishing, including dyes, adhesives and exposed metal. Use a known suitable strap and a separate back plate. Start with the [printing guide](/blog/3d-printing-for-beginners)."
     ],
     [
       "### Design a seal you can inspect",
-      "Draw a continuous gasket path and follow it around the buttons and charging contacts. Use the gasket supplier’s compression guidance and mechanical stops to control how far the lid closes. Test an empty shell with a dry paper insert before putting electronics inside. A dry insert after a splash does not establish a waterproof rating. Potting fills space with a curing compound and can make repair difficult. Check cure heat, shrinkage and compatibility on a separate sample. Keep the cell removable and free to expand as specified."
+      "Draw one continuous gasket path around the buttons and charging contacts. Set lid travel with the supplier’s compression guidance and stops. Test an empty shell with a dry paper insert; a dry insert after a splash does not establish a waterproof rating. Test potting on a sample. Keep the cell removable and free to expand as specified."
     ],
     [
       "### Step 5. Give firmware a way to recover",
-      "Leave accessible pads for ground, reset and the processor’s debug interface. Make a simple cradle with spring contacts so you can reach them without soldering wires to each prototype. First load firmware that reports a version and responds to a button. Then add a timer wake, display update and wireless transfer separately. For each state, list which devices should be powered and which event wakes the processor. A disconnected peripheral can still receive current through a signal pin driven high, so check pin states when switching off a rail."
+      "Leave reachable pads for ground, reset and debug, and use a spring contact cradle instead of soldered wires. First load firmware that reports a version and answers a button, then add timer wake, display and radio one at a time. A peripheral on a switched-off rail can still draw current through a pin driven high."
     ],
     [
       "### Try the update with the back still open",
-      "An over the air update, often called OTA, sends new firmware wirelessly. Reserve enough flash for the bootloader and the update strategy before finalizing the board. Use signed images and a recovery path supported by your platform. On a recoverable bench unit, verify that an interrupted transfer leaves a working image and that an invalid image is rejected. Check the minimum battery level required to begin. Finally, practice reaching the recovery pads with the strap attached. A strap pin can block the only angle that worked on the bench."
+      "An over the air (OTA) update sends firmware wirelessly. Reserve flash for the bootloader and update scheme. Use signed images and a supported recovery path. On a bench unit, confirm an interrupted transfer leaves a working image and a bad image is rejected. Set a minimum battery level, and check you can reach the recovery pads with the strap on."
     ],
     [
       "What to budget for the first prototypes",
-      "For planning in US dollars, allow $20 to $60 for a small outsourced resin fit print or $40 to $100 for a nylon enclosure order, with roughly one to two weeks including shipping. Set aside $50 to $150 for a small batch of simple bare flex circuits and two to three weeks for fabrication and delivery. These are example allowances, not supplier quotes. Stiffeners, unusual copper, rigid-flex construction, assembly and expedited freight can change the total substantially. Ask for a quote from the actual files before freezing the design."
+      "In US dollars, allow $20 to $60 for a small resin fit print or $40 to $100 for a nylon enclosure, about one to two weeks with shipping. Allow $50 to $150 for simple bare flex circuits and two to three weeks. These are example allowances, not supplier quotes. Stiffeners, rigid-flex, assembly and rush freight add more."
     ],
     [
       "### Put battery sourcing on the calendar first",
-      "As a starting allowance, budget $10 to $30 per stocked miniature protected pack plus shipping and a week or two for domestic delivery. A custom curved cell may require a minimum order and a much longer schedule. Confirm transport restrictions and stock before designing around it. For a sample budget, two $15 cells, a $40 fit print and a $90 flex order total $160 before electronics, assembly, tax or a second revision. The [prototype manufacturing guide](/guides/prototype-to-manufacturing) covers the files to send for an assembly quote."
+      "Budget $10 to $30 per stocked miniature protected pack plus shipping, and a week or two for domestic delivery. A custom curved cell may need a minimum order and a long lead time, so confirm stock and transport limits first. Two $15 cells, a $40 fit print and a $90 flex order total $160. See the [prototype manufacturing guide](/guides/prototype-to-manufacturing)."
     ],
     [
       "A glossary for miniature hardware drawings",
-      "A keepout marks an area where specified objects must stay out. A stiffener supports a flexible circuit locally, often beneath a connector. Coverlay is the insulating film over flex traces. A datum is a reference surface or point used to locate other features. A tolerance stack describes how variation in several parts affects the finished fit. When a watch back rocks on the bench, check the tallest possible stack of parts against the shallowest permitted case before sanding the lid."
+      "A keepout is an area objects must stay out of. A stiffener supports flex locally, often under a connector. Coverlay is the insulating film over flex traces. A datum is a reference surface for locating features. A tolerance stack is how part variation adds up. If a watch back rocks, check the tallest stack against the shallowest case."
     ]
   ],
   "faq": [
     [
       "Which watch should I start with if I only know JavaScript?",
-      "Bangle.js lets you prototype the screen and button behavior directly. If the next goal is a custom board, check the hardware files and reuse terms separately before choosing a reference layout."
+      "Bangle.js lets you prototype screen and button behavior directly. Before a custom board, check the hardware files and reuse terms."
     ],
     [
       "Can I make a ring from a watch board?",
-      "You can reuse the interaction and some firmware. A ring normally needs a new layout because the flat area, antenna surroundings, battery geometry and access for assembly all change."
+      "You can reuse the interaction and some firmware. A ring usually needs a new layout, because the flat area, antenna, battery shape and assembly access all change."
     ],
     [
       "Do smart glasses need a display?",
-      "No. A button operated camera or audio interface can work without optics. Removing the display also removes alignment hardware and gives you more room near the hinge."
+      "No. A button operated camera or audio interface works without optics, and dropping the display frees room near the hinge."
     ],
     [
       "Is a flexible circuit required for a curved case?",
-      "Only if the circuit itself must follow the curve. Try placing a flat board along a chord inside the shell and measure the remaining wall thickness at its corners."
+      "Only if the circuit itself must follow the curve. Try a flat board along a chord inside the shell and measure the wall left at its corners."
     ],
     [
       "How can I check a watch without wearing it?",
-      "Use a wrist sized cylinder, dummy cell and adjustable strap to check balance and clearance. Exercise the buttons and charging cradle before considering a contact trial with suitable finished materials."
+      "Use a wrist sized cylinder, a dummy cell and an adjustable strap to check balance and clearance. Exercise the buttons and charging cradle before considering a contact trial with suitable finished materials."
     ],
     [
       "Can I charge a tiny cell from a development board?",
@@ -177,7 +177,7 @@ export const guide: Resource = {
     ],
     [
       "What should I save for the next revision?",
-      "Keep the case drawing, board revision, firmware build, battery part number and current readings together. Add photographs showing wire placement before the lid closes so another assembly can reproduce the fit."
+      "Keep the case drawing, board revision, firmware build, battery part number and current readings together, plus photos of wire placement before the lid closes."
     ]
   ],
   "sources": [
