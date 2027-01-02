@@ -38,7 +38,7 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     xUrl: "https://x.com/soumya_design/status/2138531475805049315",
     category: "wall-art",
     date: "2026-12-31",
-    summary: "Three framed wall-art panels in copper, mask and gold.",
+    summary: "Three framed panels in copper, mask and gold.",
   },
   {
     id: "soumya-lamp",
@@ -49,7 +49,7 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     reelsUrl: "/reels?id=2137909545326502347",
     category: "backlit-lamps",
     date: "2026-12-29",
-    summary: "A lamp that glows through bare FR-4 between copper traces.",
+    summary: "A lamp lit through bare FR-4.",
   },
   {
     id: "modeotec-bitcoin",
@@ -59,7 +59,7 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     xUrl: "https://x.com/ModeotecArt/status/2138918510541803543",
     category: "gold-enig",
     date: "2027-01-01",
-    summary: "Bitcoin art in gold ENIG on matte black. Photo in the parent post: https://x.com/bleepsignal/status/2138820149465755988.",
+    summary: "Gold ENIG on matte black. Photo in the parent post: https://x.com/bleepsignal/status/2138820149465755988.",
   },
   {
     id: "tixlegeek-badge",
@@ -70,7 +70,7 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     reelsUrl: "/reels?id=2138621258971455976",
     category: "badges",
     date: "2026-12-31",
-    summary: "A hand-drawn leHack 2026 badge with seven hacking challenges.",
+    summary: "A hand-drawn badge with seven hacking challenges.",
   },
   {
     id: "tsugumasa-dj-card",
@@ -80,7 +80,7 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     xUrl: "https://x.com/tsugumasa320/status/2138180574925946915",
     category: "business-cards",
     date: "2026-12-30",
-    summary: "A business card shaped like a small DJ controller.",
+    summary: "A card shaped like a DJ controller.",
   },
   {
     id: "bonecato-2027",
@@ -358,7 +358,7 @@ export const PCB_ART_SUBPAGES: SubpageSpec[] = [
       {
         heading: "Polygons vs GND nets in KiCad PCB art",
         body: [
-          "@malexhc8o asked on X whether PCB art is just polygons, and whether to tie it to GND. It is: every gold shape is a copper polygon or zone on F.Cu.",
+          "@malexhc8o asked on X whether PCB art is just polygons, and whether to tie it to GND. Every gold shape is a copper polygon or zone on F.Cu.",
           "On boards with no electronics, leave the polygons unconnected. On boards with a microcontroller, USB port or antenna, connect large art fills to GND, keep clear of the antenna and run DRC.",
         ],
       },

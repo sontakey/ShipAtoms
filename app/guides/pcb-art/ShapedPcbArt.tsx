@@ -15,7 +15,7 @@ export function ShapedPcbArt({ artist }: { artist?: "sourcode" | "vee" }) {
         <section className={styles.example} aria-labelledby="sourcode-pcb-art">
           <div>
             <h3 id="sourcode-pcb-art">
-              SourCode: make the outline part of the art
+              SourCode: the outline is the art
             </h3>
             <p>
               <a
@@ -29,8 +29,8 @@ export function ShapedPcbArt({ artist }: { artist?: "sourcode" | "vee" }) {
               one circular diagram.
             </p>
             <p>
-              Try this: draw the silhouette on Edge.Cuts first, and leave extra
-              board around corners and narrow tabs.
+              Try this: draw the silhouette on Edge.Cuts first and leave extra
+              board at narrow tabs.
             </p>
             <p>
               <a href="/reels/2139031914250195386">
@@ -72,13 +72,13 @@ export function ShapedPcbArt({ artist }: { artist?: "sourcode" | "vee" }) {
               >
                 Vee (@bonecato)
               </a>{" "}
-              shared seven PCB art images, including muShenzhen badges that
-              reuse one layout in four mask colors and the Eden Engine card by{" "}
+              shared seven PCB art images, including muShenzhen badges in four
+              mask colors and the Eden Engine card by{" "}
               <a href="https://x.com/greater_expanse/status/2139022885503037793" target="_blank" rel="noopener noreferrer">@greater_expanse</a>.
             </p>
             <p>
-              Try this: for a badge series, keep the outline and type sizes
-              fixed, and change only the mask color and label.
+              Try this: for a badge series, change only the mask color and
+              label.
             </p>
             <p>
               <a href="/reels/2138239930627448840">See Vee's seven images</a>.

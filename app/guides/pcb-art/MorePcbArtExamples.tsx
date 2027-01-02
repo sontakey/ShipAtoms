@@ -10,15 +10,15 @@ export function MorePcbArtExamples({ only }: { only?: "eden" | "china" }) {
       {only !== "china" && eden && (
         <section className={styles.example} aria-labelledby="eden-engine-pcb-art">
           <div>
-            <h3 id="eden-engine-pcb-art">Eden Engine: design both sides of a card</h3>
+            <h3 id="eden-engine-pcb-art">Eden Engine: a two-sided card</h3>
             <p>
               <a href={eden.creatorUrl} target="_blank" rel="noopener noreferrer">@greater_expanse</a>{" "}
               made e.d.e.n engine, a purple PCB card from 2021 with art on the
               front and components on the back.
             </p>
             <p>
-              Try this: plan both sides together, and move bulky parts to the
-              back so the front has room for art.
+              Try this: move bulky parts to the back to leave the front free
+              for art.
             </p>
             <p>
               <a href="/reels/2139022885503037793">See both sides of Eden Engine</a>.
@@ -34,8 +34,8 @@ export function MorePcbArtExamples({ only }: { only?: "eden" | "china" }) {
             <h3 id="vee-china-pcb-art">Vee's roundup: PCB illustration and jewelry</h3>
             <p>
               <a href={china.creatorUrl} target="_blank" rel="noopener noreferrer">Vee (@bonecato)</a>{" "}
-              collected PCB art by designers on Xiaohongshu, such as a heart
-              keychain and cards shaped like memory modules.{" "}
+              collected PCB art from Xiaohongshu designers, such as a heart
+              keychain.{" "}
               <a href="https://x.com/bonecato/status/2139004540460687737" target="_blank" rel="noopener noreferrer">Vee's credit list</a>{" "}
               names SPARKLEZ闪点, hed zens, 显生宙便乘鼠,{" "}
               <a href="https://x.com/SourCode2026" target="_blank" rel="noopener noreferrer">SourCode (@SourCode2026)</a>,

@@ -13,13 +13,13 @@ export function ForbiddenCity() {
       <div>
         <h3 id="forbidden-city">How JL draws snow on the Forbidden City</h3>
         <p>
-          JL's two KiCad designs show the Forbidden City in snow, drawn in
-          white silkscreen, with the palace reflected in copper lines. The clips
-          appear to be renders.
+          JL's two KiCad designs draw the Forbidden City's snow in white
+          silkscreen and its reflection in copper lines. JL says
+          the first clip is a Blender render.
         </p>
         <p>
-          Try this: mirror a building across the waterline, then slice the
-          reflection into horizontal copper lines with uneven gaps.
+          Try this: mirror a building across the waterline and slice the
+          reflection into copper lines.
         </p>
         <p>
           <a href="/tools/pcb-art-studio">Preview your layers in PCB Art Studio</a>.

@@ -159,7 +159,7 @@ const topics: Topic[] = [
     summary: "Design PCB wall art, backlit FR-4 lamps, conference badges and business cards using copper, soldermask, ENIG gold and silkscreen.",
     source: ["JLCPCB Surface Finishes Guide", "https://jlcpcb.com/help/article/jlcpcb-surface-finish"],
     keyFacts: [["Visual layers", "5 tones"], ["Recommended finish", "ENIG 1u gold"], ["Backlit thickness", "0.8 - 1.0 mm"], ["Standard card", "85 x 55 mm"]],
-    diagram: { steps: ["Artwork", "Layers", "Gerbers", "Fab"], caption: "Split the art into the five tones, assign each to a PCB layer, then export RS-274X Gerbers and order from a fab." },
+    diagram: { steps: ["Artwork", "Layers", "Gerbers", "Fab"], caption: "Split the art into five tones, one per layer, then export Gerbers." },
     heroProjects: [knob, board],
   },
 ];

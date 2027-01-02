@@ -19,7 +19,7 @@ function afterNote(heading: string) {
         <div className={styles.ctaStrip}>
           <div>
             <h3>Turn an image or SVG into Gerbers</h3>
-            <p>Free, and it runs in your browser.</p>
+            <p>Free, in your browser.</p>
           </div>
           <div className={styles.btnRow}>
             <a href="/tools/pcb-art" className={styles.primaryBtn}>Open PCB Art Converter</a>
@@ -52,7 +52,7 @@ function afterNote(heading: string) {
             <text x="633" y="118" fontSize="11" fontFamily="monospace" fill="#2b1b00">5. Backlit FR-4</text>
             <text x="20" y="34" fontSize="15" fontWeight="700" fontFamily="sans-serif" fill="#12291d">Five PCB art tones</text>
                       </svg>
-          <figcaption>Five finishes from a standard two-layer board.</figcaption>
+          <figcaption>Five finishes, one standard board.</figcaption>
         </figure>
         <ForbiddenCity />
         <ShapedPcbArt />
