@@ -94,8 +94,15 @@ const isParagraph = (s) => isProse(s) && /[\p{L}\d)][.!?](\s|$)/u.test(s);
 /** Split a file into copy units: { text, line, paragraph }. */
 export function units(file, source) {
   const out = [];
+  // Markdown-style copy: each FAQ, table, list, callout, quote or heading line is its own unit.
+  const LINE_BLOCK = /^\s*(\? |\||[-*] |> |! |#{1,6} )/;
   const push = (text, line, paragraph = true) => {
-    for (const part of String(text).split(/\n\s*\n/)) if (part.trim()) out.push({ text: part.replace(/\s+/g, " ").trim(), line, paragraph });
+    for (const part of String(text).split(/\n\s*\n/)) {
+      const lines = part.split("\n");
+      const pieces = lines.some((l) => LINE_BLOCK.test(l)) ? lines : [part];
+      // A "> " line is an example prompt readers copy, like code, so it skips the length rule only.
+      for (const piece of pieces) if (piece.trim()) out.push({ text: piece.replace(/\s+/g, " ").trim(), line, paragraph: paragraph && !/^\s*> /.test(piece) });
+    }
   };
   if (file.endsWith(".json")) {
     const lines = source.split("\n");

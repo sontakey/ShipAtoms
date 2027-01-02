@@ -55,6 +55,8 @@ After:
 
 Emojis are checked separately by `npm run unicode`.
 
+Example prompts in blog posts (lines that start with `> `) are text readers copy into a tool, like code. They skip the 60-word rule but are still checked for em dashes and AI tells. Fenced code in Markdown is not checked.
+
 Existing violations are capped per file and per rule in `data/copy-style-baseline.json`. The check fails when:
 
 - a file goes over its cap, or a new file has any violation; or

@@ -113,3 +113,17 @@ test("only listed verbatim fields in listed files skip the rules", () => {
     assert.ok(Object.keys(keys).length === 1 && ["title", "summary", "bio"].includes(Object.keys(keys)[0]), file);
   }
 });
+
+test("each FAQ, table and list line in Markdown copy is scored on its own", () => {
+  const faq = Array.from({ length: 4 }, (_, i) => `? Question ${i} about the board? | A short answer with about twenty plain words that explains one thing about soldering the header.`).join("\n");
+  assert.equal(check("a.ts", "export default `## faq | Questions\n\n" + faq + "`;").counts["long-paragraph"], 0);
+  assert.equal(check("a.ts", "export default `? One long answer | " + long + "`;").counts["long-paragraph"], 1);
+  const prose = "Plain sentence about the board.\n" + long;
+  assert.equal(check("a.ts", "export default `" + prose + "`;").counts["long-paragraph"], 1);
+});
+
+test("example prompt lines skip only the length rule", () => {
+  assert.deepEqual(check("a.ts", "export default `Intro sentence here.\n\n> " + long + "`;").counts, { "ai-tell": 0, "long-paragraph": 0, "em-dash": 0 });
+  assert.equal(check("a.ts", "export default `> Draft a seamless board — with two headers.`;").counts["em-dash"], 1);
+  assert.equal(check("a.ts", "export default `> Draft a seamless board with two headers.`;").counts["ai-tell"], 1);
+});
