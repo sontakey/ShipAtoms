@@ -3344,23 +3344,23 @@
     }
   },
   "fich-l--orcaslicer-nonplanar": {
-    "tagline": "OrcaSlicer Nonplanar v0.2 follows gentle slopes with the final top shells, reducing visible stair steps on surfaces that would otherwise be sliced into flat terraces.",
+    "tagline": "OrcaSlicer Nonplanar v0.2 bends the final top shells to follow gentle slopes, so shallow surfaces print without stair steps.",
     "overview": [
-      "A shallow wedge is particularly unforgiving in ordinary layer printing. A small height change stretches one layer across a wide horizontal distance and makes each step easy to see. This experimental fork of OrcaSlicer 2.5.3 lets the nozzle move in Z while tracing eligible top surfaces, preserving the familiar planar workflow underneath.",
-      "Clearance is the central physical constraint. As the nozzle moves down a slope, another part of the hotend can pass close to material already deposited. The software checks proposed moves against a hotend model and plans their order. The real printer may have a different sock, duct or probe, so community results and a supervised test both matter."
+      "On a shallow wedge, one layer spreads across a wide area and each step shows. This experimental fork of OrcaSlicer 2.5.3 moves the nozzle in Z on eligible top surfaces and slices the rest as usual.",
+      "Clearance is the main risk: going down a slope, other parts of the hotend can hit the print. The software checks moves against a hotend model, but your sock, duct or probe may differ, so check community results and run a supervised test."
     ],
     "features": [
       {
         "title": "Bounded slopes",
-        "detail": "The release limits nonplanar geometry to a maximum angle of 12 degrees and a height span of 5 mm. The height limit concerns the sloped region, an important distinction when evaluating a taller part."
+        "detail": "Slopes are limited to 12 degrees and a 5 mm height span. The height limit applies to the sloped region, not the whole part."
       },
       {
         "title": "Object comparison",
-        "detail": "A per-object Quality override can disable nonplanar layers on one copy. That allows a direct comparison with conventional slicing on the same plate."
+        "detail": "A per-object Quality override turns nonplanar layers off on one copy, for a side-by-side comparison on the same plate."
       }
     ],
     "howItWorks": [
-      "The planner identifies suitable final shells and varies their height along the toolpath. The advanced settings expose a fixed line direction and a flow ratio for those top surfaces. For objects with nonplanar layers, top surface speed is automatically capped at 50 mm/s. A lower selected speed is retained. Inspecting the preview from the side helps reveal where a path starts following the slope and where ordinary planar layers remain."
+      "The planner picks suitable top shells and varies their height along the toolpath. Advanced settings add a fixed line direction and a flow ratio. Top surface speed is capped at 50 mm/s on nonplanar objects; a lower setting is kept. View the preview from the side to see which paths follow the slope."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3368,40 +3368,40 @@
         "Community-tested printers including the Bambu Lab A1 mini, P1S, Prusa MK4S and CORE One"
       ],
       "prerequisites": [
-        "Matching printer profile and accurate knowledge of the installed hotend envelope",
-        "Project comparison model and access to the G-code preview"
+        "Matching printer profile and the exact shape of your installed hotend",
+        "Comparison model and the G-code preview"
       ],
-      "notes": "The A1 mini was the development machine. The project lists unsuccessful tests on several other printers, including the Prusa MINI+, so a related brand name is insufficient evidence."
+      "notes": "The A1 mini was the development machine. Tests failed on several other printers, including the Prusa MINI+, so a related brand proves nothing."
     },
     "setupAndUsage": [
-      "Download the v0.2 build for the host architecture and check the printer compatibility table.",
-      "Open the advanced settings and locate Use nonplanar layers, maximum angle and maximum height.",
-      "Slice the supplied test model and inspect the top paths, adjacent features and potential clearance problems before printing.",
-      "For an unlisted printer, follow the supervised lengthwise and 90-degree crosswise checks, stopping at any scraping or marking.",
-      "Disable nonplanar layers on a comparison copy and evaluate surface finish before using the technique on a larger part."
+      "Download the v0.2 build for your platform and check the printer compatibility table.",
+      "In advanced settings, find Use nonplanar layers, maximum angle and maximum height.",
+      "Slice the test model and check top paths and clearance before printing.",
+      "On an unlisted printer, run the supervised lengthwise and 90-degree crosswise checks. Stop at any scraping or marking.",
+      "Compare the finish against a copy with nonplanar layers off before printing a larger part."
     ],
     "useCases": [
       "Smooth a shallow instrument cover.",
       "Compare finish on two orientations of a curved badge.",
-      "Study how changing top-line direction affects a gentle ramp."
+      "See how top-line direction changes a gentle ramp."
     ],
-    "alternatives": "Standard OrcaSlicer remains the reference for planar toolpaths. This fork is appropriate for testing a narrow surface-finishing technique with explicit slope and clearance constraints.",
+    "alternatives": "Standard OrcaSlicer is the reference for planar toolpaths. This fork tests one finishing technique within clear slope and clearance limits.",
     "limitations": [
-      "Windows and Linux builds had only automated testing at the documented release.",
-      "A modeled collision check cannot account for an unmodeled toolhead modification."
+      "Windows and Linux builds had only automated testing at release.",
+      "The collision check can’t see toolhead changes it doesn’t model."
     ],
     "faqs": [
       {
         "q": "Will this smooth a steep dome?",
-        "a": "Only eligible shallow regions fall within the current limits. Expect steep sections to retain conventional layer behavior and inspect the actual preview."
+        "a": "Only shallow regions within the limits. Steep sections keep normal layers, so check the preview."
       },
       {
         "q": "Why test the same part in two directions?",
-        "a": "A cooling duct or probe can extend farther on one side of the nozzle. Rotating the test changes which part of the toolhead passes nearest the slope."
+        "a": "A duct or probe may stick out farther on one side of the nozzle. Rotating the test changes which part passes nearest the slope."
       },
       {
         "q": "Can I keep a lower top surface speed for delicate material?",
-        "a": "Yes. The fork applies a ceiling of 50 mm/s to top surfaces on affected objects and preserves slower values. Check the preview alongside the selected material profile."
+        "a": "Yes. The 50 mm/s cap only limits faster values. Check the preview with your material profile."
       }
     ],
     "links": {
@@ -3474,64 +3474,64 @@
     }
   },
   "mixelpixx--kicad-mcp-server": {
-    "tagline": "KiCAD MCP Server exposes KiCad project state, schematic editing, board layout and manufacturing checks to compatible assistants through a Python and TypeScript service.",
+    "tagline": "KiCAD MCP Server gives assistants access to KiCad project state, schematic editing, board layout and manufacturing checks through a Python and TypeScript service.",
     "overview": [
-      "An assistant can describe a wiring change convincingly while overlooking which footprint is actually assigned on the board. This project gives the client tools to inspect the active design and request specific operations. A useful first exercise is to identify a component, confirm its footprint and compare the connected nets with the schematic before making an edit.",
-      "The repository also describes a related product called Konnect-EDA. The distinction matters during installation. This open-source server targets KiCad 9 and 10 through the Python API, with experimental IPC support. Konnect-EDA is a separate native Rust plugin using the official IPC interface and kicad-cli. Its tool inventory and installation instructions belong to that product."
+      "An assistant can describe a wiring change and still miss which footprint is on the board. This server lets it inspect the open design and run specific operations. Start by confirming one component’s footprint and nets against the schematic before editing.",
+      "Don’t confuse it with Konnect-EDA, a separate native Rust plugin using the official IPC interface and kicad-cli, with its own tools and install steps. This open-source server targets KiCad 9 and 10 through the Python API, with experimental IPC support."
     ],
     "features": [
       {
         "title": "Library creation",
-        "detail": "Custom symbols and footprints can be generated for modules missing from the standard libraries. A personal library provides a reusable home for reviewed parts across projects."
+        "detail": "Generate symbols and footprints for modules missing from the standard libraries, and keep reviewed parts in a personal library."
       },
       {
         "title": "Visual review",
-        "detail": "Snapshots and session logs help relate requested changes to the resulting placement and routing. Electrical and design rule checks add evidence beyond the rendered image."
+        "detail": "Snapshots and session logs tie each request to the result, and ERC and DRC add evidence beyond the image."
       }
     ],
     "howItWorks": [
-      "The MCP client exchanges structured tool requests with the built server. Python-side integration provides access to KiCad design operations, while the client receives the resulting state or feedback. Optional Freerouting integration uses Java or Docker for automatic routing. JLCPCB catalog information can inform component selection, but a stock listing still needs to be reconciled with the symbol, land pattern and actual package drawing."
+      "The client sends structured tool requests; the server runs KiCad operations through Python and returns the result. Optional Freerouting autorouting uses Java or Docker. JLCPCB catalog data can guide part choice, but check each listing against the symbol, land pattern and package drawing."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "KiCad 9 or 10 on Windows, Linux or macOS",
-        "MCP-capable clients such as Claude Desktop or VS Code with GitHub Copilot"
+        "MCP clients such as Claude Desktop or VS Code with GitHub Copilot"
       ],
       "prerequisites": [
         "Node.js 18 or newer, Python 3.11 or newer and Git",
-        "Java or Docker when using the optional Freerouting integration"
+        "Java or Docker for the optional Freerouting integration"
       ],
-      "notes": "Use the stable branch for the latest released server. The main branch can contain unreleased changes that differ from the configuration examples."
+      "notes": "Use the stable branch. Main can hold unreleased changes that don’t match the configuration examples."
     },
     "setupAndUsage": [
-      "Install KiCad and the required Node.js and Python versions, then clone the stable branch of KiCAD-MCP-Server.",
-      "Run npm install and npm run build from the project directory and verify the generated server location.",
-      "Adapt the platform-specific client configuration or copy the VS Code example into .vscode/mcp.json for the intended workspace.",
-      "Open a disposable copy of a board and request its current project state and a component inventory.",
-      "Make one small placement change, compare snapshots and inspect ERC and DRC results in KiCad before accepting further edits."
+      "Install KiCad, Node.js and Python, then clone the stable branch of KiCAD-MCP-Server.",
+      "Run npm install and npm run build, and note where the server was built.",
+      "Adapt the client config for your platform, or copy the VS Code example into .vscode/mcp.json.",
+      "Open a throwaway copy of a board and ask for its project state and component inventory.",
+      "Make one small placement change, compare snapshots and check ERC and DRC in KiCad before continuing."
     ],
     "useCases": [
       "Audit connector assignments against a schematic.",
       "Create a reusable footprint for a custom sensor module.",
-      "Compare placement revisions with saved board snapshots."
+      "Compare placement revisions with saved snapshots."
     ],
-    "alternatives": "tamga-pcb emphasizes generating a board from a compact circuit description. KiCAD MCP Server offers individual design operations that also suit an existing project undergoing incremental changes.",
+    "alternatives": "tamga-pcb generates a whole board from a compact circuit description. KiCAD MCP Server offers individual operations that also suit step-by-step edits to an existing project.",
     "limitations": [
-      "The IPC backend is described as experimental.",
-      "AI-generated routing and component choices require independent engineering review, especially for safety-critical equipment."
+      "The IPC backend is experimental.",
+      "AI routing and part choices need independent engineering review, especially for safety-critical equipment."
     ],
     "faqs": [
       {
         "q": "Do I need Konnect-EDA to run this repository?",
-        "a": "No. The Python and TypeScript server has its own build and configuration process. Use the native plugin instructions only if you choose that separate product."
+        "a": "No. This server has its own build and configuration. Konnect-EDA is a separate product."
       },
       {
         "q": "Does passing DRC prove that an imported part will fit?",
-        "a": "DRC checks the configured board rules. Compare pad numbering, pitch, body outline and connector orientation with the manufacturer drawing before ordering."
+        "a": "No. DRC checks your board rules. Compare pad numbering, pitch, body outline and connector orientation with the manufacturer drawing before ordering."
       },
       {
         "q": "What should I verify after automatic routing?",
-        "a": "Inspect return paths, high-current connections and clearance around mechanical keepouts in the PCB editor. Run the configured rule checks and compare the new snapshot with the previous one. An electrically connected route can still be unsuitable for a sensitive signal."
+        "a": "Check return paths, high-current connections and keepout clearance in the PCB editor, then rerun the rule checks and compare snapshots. A connected route can still be wrong for a sensitive signal."
       }
     ],
     "links": {
@@ -3539,23 +3539,23 @@
     }
   },
   "atillaertas1--tamga-pcb": {
-    "tagline": "tamga-pcb turns a compact circuit description into KiCad schematics, placed and routed boards, design-rule reports and a JLCPCB manufacturing package.",
+    "tagline": "tamga-pcb turns a compact circuit description into KiCad schematics, routed boards, design-rule reports and a JLCPCB manufacturing package.",
     "overview": [
-      "The reference ESP32-C3 board makes the scope concrete. It includes USB-C, a 3.3 V regulator, reset and boot buttons and a GPIO header. A builder can reproduce that board, examine the chosen parts and then change one requirement to see how the result propagates from the schematic to copper.",
-      "The assistant works with a short specification and concise tool responses. Keeping the KiCad files outside the conversation leaves more room to discuss actual design decisions, such as which side a connector faces or whether a regulator has enough headroom. A local live view shows the evolving schematic and layout after each step."
+      "The reference ESP32-C3 board has USB-C, a 3.3 V regulator, reset and boot buttons and a GPIO header. Rebuild it, study the parts, then change one requirement and watch it carry from schematic to copper.",
+      "The assistant works from a short spec, with KiCad files kept out of the chat, leaving room for real decisions like connector direction or regulator headroom. A local live view shows progress after each step."
     ],
     "features": [
       {
         "title": "Pinout checks",
-        "detail": "The project checks LCSC component pin information during the workflow. Compare the result with the exact package drawing, especially when a family has several pin-compatible-looking variants."
+        "detail": "The workflow checks LCSC pin data. Compare it with the exact package drawing, especially for look-alike variants."
       },
       {
         "title": "Fabrication outputs",
-        "detail": "The export stage provides Gerbers, a bill of materials and pick-and-place information. Together they describe the board layers, purchased components and intended assembly locations."
+        "detail": "Export gives Gerbers, a bill of materials and pick-and-place data: layers, parts to buy and where each goes."
       }
     ],
     "howItWorks": [
-      "The toolchain converts the circuit specification into KiCad objects and places components before handing routing to Freerouting. Ground pours and design-rule checks follow. The assistant can use the reported violations to revise the board and repeat the checks. This loop addresses rules encoded in the design, while electrical behavior, thermal performance and mechanical clearances still need review against the intended use."
+      "The toolchain turns the spec into KiCad objects, places parts and hands routing to Freerouting. Ground pours and design-rule checks follow, and the assistant fixes violations and reruns them. That covers only rules in the design; review electrical, thermal and mechanical fit yourself."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3563,40 +3563,40 @@
         "Claude Code plugin or another MCP client using the stdio server"
       ],
       "prerequisites": [
-        "uv for the Python environment and Java 25 or newer for autorouting",
-        "Network access for first-time dependencies and component catalog lookups"
+        "uv for Python and Java 25 or newer for autorouting",
+        "Network access for first-time dependencies and catalog lookups"
       ],
-      "notes": "Freerouting downloads on first use. Prepare the routing environment ahead of an offline workshop and check the optional LCSC dependency licensing if redistributing tools."
+      "notes": "Freerouting downloads on first use, so set it up before an offline workshop. Check the optional LCSC dependency license if you redistribute the tools."
     },
     "setupAndUsage": [
-      "Install KiCad 10, uv and the supported Java runtime, then register the tamga-pcb plugin or the documented local server.",
-      "Rebuild the example with uv run python examples/esp32c3-devboard/build.py to establish a known design for inspection.",
-      "Review the specification and compare USB-C, power, button and header connections with the selected parts’ datasheets.",
-      "Use live_view to inspect placement and routing progress. Check ground return paths and connector accessibility alongside the DRC report.",
-      "Open the exported fabrication layers in a viewer and reconcile the BOM and placement rotations with the actual KiCad board before ordering."
+      "Install KiCad 10, uv and Java, then register the tamga-pcb plugin or the documented local server.",
+      "Rebuild the example with uv run python examples/esp32c3-devboard/build.py.",
+      "Check the spec’s USB-C, power, button and header connections against the datasheets.",
+      "Watch placement and routing in live_view, checking ground returns and connector access against the DRC report.",
+      "Open the fabrication layers in a viewer and match BOM and placement rotations to the board before ordering."
     ],
     "useCases": [
       "Prototype a small microcontroller breakout.",
-      "Compare component placement after moving a USB connector.",
-      "Prepare a reproducible example for teaching automated PCB layout."
+      "Compare placement after moving a USB connector.",
+      "Build a reproducible example for teaching automated PCB layout."
     ],
-    "alternatives": "KiCAD MCP Server provides a broader set of individual editing operations. tamga-pcb packages a more directed route from a circuit specification through routing and manufacturing exports.",
+    "alternatives": "KiCAD MCP Server offers more individual editing operations. tamga-pcb gives a direct path from spec to routing and manufacturing files.",
     "limitations": [
-      "A clean design-rule report cannot validate regulator stability or USB signal quality.",
-      "Optional third-party tools have separate licensing and runtime requirements."
+      "A clean DRC can’t validate regulator stability or USB signal quality.",
+      "Optional third-party tools have their own licenses and runtimes."
     ],
     "faqs": [
       {
         "q": "Can I use tamga-pcb outside Claude Code?",
-        "a": "Yes. The repository documents a uv-based stdio command for other MCP clients. Include the project’s design workflow instructions so the client understands the intended sequence."
+        "a": "Yes. A documented uv stdio command works with other MCP clients. Include the project’s workflow instructions so the client follows the right order."
       },
       {
         "q": "Can I watch routing without keeping KiCad open?",
-        "a": "The local live_view page redraws the board and schematic as tools finish. Use the native editor afterward to inspect detailed geometry and manufacturing settings."
+        "a": "Yes. The live_view page redraws the board and schematic as tools finish. Use KiCad afterward to check geometry and settings."
       },
       {
         "q": "Which manufacturing files tell an assembler where to place components?",
-        "a": "The pick-and-place file gives positions and rotations, while the bill of materials identifies what belongs at each reference. Inspect both against the board preview, particularly for polarized parts and connectors mounted on the underside."
+        "a": "Pick-and-place gives positions and rotations; the BOM names each part. Check both against the board preview, especially polarized parts and underside connectors."
       }
     ],
     "links": {
@@ -3734,64 +3734,64 @@
     }
   },
   "emirmrkaljevic--mesh2cad": {
-    "tagline": "mesh2cad fits simple mechanical meshes locally and produces a STEP solid plus editable scripts with named dimensions for CadQuery, OpenSCAD or FreeCAD.",
+    "tagline": "mesh2cad fits simple mechanical meshes locally and outputs a STEP solid plus editable CadQuery, OpenSCAD or FreeCAD scripts with named dimensions.",
     "overview": [
-      "A downloaded STL may describe exactly the plate you need except for four mounting holes. Editing triangles directly makes it difficult to keep those holes identical and preserve their centers. mesh2cad looks for recognizable features and exposes dimensions such as the diameter of a repeated hole grid as parameters.",
-      "The quality of the result depends on the kind of geometry in the file. A bracket with flat faces, cylindrical holes and constant-radius rounds gives the fitter useful evidence. A sculpted handle or noisy scan presents a different problem. The project reports when it has to preserve a faceted solid instead of recovering clean surfaces."
+      "A downloaded STL may be the plate you need except for four mounting holes, and editing triangles won’t keep them identical and centered. mesh2cad finds features and exposes dimensions, like a hole grid’s diameter, as parameters.",
+      "A bracket with flat faces, round holes and constant-radius fillets fits well. A sculpted handle or noisy scan doesn’t. The project tells you when it falls back to a faceted solid."
     ],
     "features": [
       {
         "title": "Feature recognition",
-        "detail": "Supported examples include bolt circles, slots, bosses, countersinks and counterbores on suitable extruded outlines. Certain Z extrusions can also carry a shared radius on vertical corners."
+        "detail": "It finds bolt circles, slots, bosses, countersinks and counterbores on extruded outlines. Some Z extrusions can share one radius on vertical corners."
       },
       {
         "title": "Local operation",
-        "detail": "Fitting runs on the user’s machine. An optional MCP server exposes the conversion workflow to compatible clients without requiring the core converter to upload the mesh."
+        "detail": "Fitting runs on your machine, and the core converter doesn’t upload the mesh. An optional MCP server offers the workflow to compatible clients."
       }
     ],
     "howItWorks": [
-      "The fitter identifies surfaces including planes, cylinders, cones and spheres and uses them to describe selectable CAD faces. Generated scripts face a separate acceptance check. The documented maximum deviation is the larger of four times the tolerance and 0.1 mm, with volume error limited to one percent. A STEP file can consequently be available even when the program refuses to promise that a reconstructed script represents the same shape closely enough."
+      "The fitter finds planes, cylinders, cones and spheres and turns them into selectable CAD faces. Scripts must pass a stricter check: deviation no more than the larger of four times the tolerance and 0.1 mm, and volume error within one percent. So you may get a STEP file but no script."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "STL, OBJ or PLY meshes of simple mechanical parts",
-        "STEP-capable viewer and optional CadQuery, OpenSCAD or FreeCAD environment"
+        "STEP viewer and optional CadQuery, OpenSCAD or FreeCAD"
       ],
       "prerequisites": [
-        "Python installation with mesh2cad in a virtual environment or pipx",
-        "The cadquery extra for running and checking generated CadQuery scripts"
+        "Python with mesh2cad in a virtual environment or pipx",
+        "The cadquery extra to run and check CadQuery scripts"
       ],
-      "notes": "Keep the original mesh and establish its intended units from a known dimension. A mathematically close fit can still be the wrong physical size for an assembly."
+      "notes": "Keep the original mesh and confirm its units from a known dimension. A close fit can still be the wrong size."
     },
     "setupAndUsage": [
-      "Install mesh2cad and the optional backend required for the desired script format.",
-      "Choose a simple reference plate and run mesh2cad convert plate.stl --cadquery plate.py.",
-      "Inspect the conversion report and check which dimensions and hole groups were recognized before changing anything.",
-      "On a working copy, follow the example edit using --set hole_grid_1_d=8 and request plate.step as output.",
-      "Open the result in a CAD viewer and compare hole centers, thickness and untouched features with the original mesh."
+      "Install mesh2cad and the backend for your script format.",
+      "Run mesh2cad convert plate.stl --cadquery plate.py on a simple plate.",
+      "Read the report to see which dimensions and hole groups were recognized.",
+      "On a copy, follow the example edit with --set hole_grid_1_d=8 and output plate.step.",
+      "Compare hole centers, thickness and untouched features with the original mesh in a CAD viewer."
     ],
     "useCases": [
-      "Resize a bolt pattern’s hole diameter without moving its centers.",
+      "Resize a bolt pattern’s holes without moving their centers.",
       "Recover a bracket as selectable CAD faces for an assembly.",
-      "Generate a parameterized starting point from an older printable spacer."
+      "Make a parametric starting point from an old printable spacer."
     ],
-    "alternatives": "A conventional mesh-to-solid import can preserve every triangle as a face. mesh2cad is most useful when recognized surfaces and named dimensions will simplify repeated mechanical edits.",
+    "alternatives": "A normal mesh-to-solid import keeps every triangle as a face. mesh2cad helps when named dimensions make repeated edits easier.",
     "limitations": [
-      "Organic models, scans and free-form surfaces are outside the intended scope.",
-      "A faceted STEP fallback does not supply the same editing experience as recovered analytic faces."
+      "Organic models, scans and free-form surfaces are out of scope.",
+      "A faceted STEP fallback is harder to edit than recovered analytic faces."
     ],
     "faqs": [
       {
         "q": "Why did I get STEP output but no usable script?",
-        "a": "The script has stricter geometric acceptance criteria. Read the report for a fallback or refusal and compare the original part with the supported feature list."
+        "a": "Scripts have stricter accuracy checks. Read the report for a fallback or refusal and compare the part with the supported features."
       },
       {
         "q": "Does the original mesh need to leave my computer?",
-        "a": "The core fit runs locally. If you connect an external assistant through MCP, separately assess what that client sends to its provider."
+        "a": "No. The core fit runs locally. If you connect an external assistant through MCP, check what that client sends to its provider."
       },
       {
         "q": "How do I change all four holes together?",
-        "a": "Inspect the generated parameter names for a recognized hole grid. In the documented plate example, hole_grid_1_d controls the entire group. Check the resulting STEP model to confirm that only the intended holes changed and their centers stayed fixed."
+        "a": "Use the recognized hole grid’s parameter. In the plate example, hole_grid_1_d controls the whole group. Check the STEP model to confirm only those holes changed and stayed centered."
       }
     ],
     "links": {
@@ -3799,64 +3799,64 @@
     }
   },
   "gtnoble--ngspice-mcp": {
-    "tagline": "ngspice-mcp gives an assistant structured access to circuit simulation, from loading a SPICE netlist to retrieving complex voltage and current vectors for analysis.",
+    "tagline": "ngspice-mcp gives an assistant structured access to circuit simulation, from loading a SPICE netlist to pulling complex voltage and current vectors.",
     "overview": [
-      "A circuit question often needs numbers from a specific interval rather than a screenshot of a waveform. For example, you may want the output voltage just after a step or the phase near a filter’s corner frequency. This server exposes the simulation plots and individual vectors so a client can request the relevant data directly.",
-      "The project uses the ngspice shared library and is written in D. It can be built as an MCP server for an external client or as a library for another application. Captured simulator output and error streams are particularly helpful when an apparently empty result comes from a missing model or an invalid circuit description."
+      "Circuit questions often need numbers from one interval, like the output voltage just after a step or the phase near a filter’s corner frequency. This server exposes plots and individual vectors so a client can ask for exactly that.",
+      "Written in D on the ngspice shared library, it builds as an MCP server or a library. It captures simulator output and errors, which explain empty results from a missing model or bad circuit."
     ],
     "features": [
       {
         "title": "Multiple analysis modes",
-        "detail": "The documented simulation commands include operating point, DC sweep, AC frequency sweep and transient analysis. Each creates data suited to a different electrical question."
+        "detail": "Run operating point, DC sweep, AC frequency sweep or transient analysis, each for a different electrical question."
       },
       {
         "title": "Complex vector formats",
-        "detail": "A client can request magnitude and phase, real and imaginary components or both. Interval selection can reduce the amount of data returned for a focused measurement."
+        "detail": "Request magnitude and phase, real and imaginary parts, or both. Pick an interval to return less data."
       }
     ],
     "howItWorks": [
-      "The client loads circuit text with loadCircuit or selects a file through loadNetlistFromFile. runSimulation passes an analysis command into ngspice synchronously. After completion, getPlotNames identifies available results and getVectorNames enumerates the quantities in a chosen plot. getVectorData retrieves the selected values. This sequence avoids guessing which plot a simulator assigned to a new run or whether a requested node was saved."
+      "Load circuit text with loadCircuit or a file with loadNetlistFromFile. runSimulation runs an analysis in ngspice synchronously. getPlotNames lists results, getVectorNames lists a plot’s quantities and getVectorData returns values, so you never guess which plot a run made or whether a node was saved."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Host with a DMD or LDC compiler and a compatible ngspice shared library",
-        "MCP-capable client or a D application embedding the library build"
+        "MCP client or a D application embedding the library"
       ],
       "prerequisites": [
         "DUB build system and the d-mcp-server dependency",
-        "Valid SPICE netlist with appropriate sources, reference node and any device models"
+        "Valid SPICE netlist with sources, reference node and device models"
       ],
-      "notes": "An installed ngspice command-line executable does not necessarily supply the shared library required by the bindings. Verify library availability before troubleshooting the client."
+      "notes": "The ngspice command-line program doesn’t always include the shared library. Check for it before troubleshooting the client."
     },
     "setupAndUsage": [
-      "Install the D compiler, DUB and ngspice shared library, then clone the project.",
-      "Run dub build --config=server and use dub test --config=unittest to exercise the supplied tests.",
-      "Start ngspice-mcp with --working-dir pointing to the directory containing the test circuit and its model files.",
-      "Prepare a driven RC example with a 1 kΩ resistor and 1 µF capacitor. Load it and request a transient analysis with a suitable step source.",
-      "List the resulting plots and vectors, retrieve the output voltage and compare its rise with the expected one-millisecond time constant."
+      "Install the D compiler, DUB and the ngspice shared library, then clone the project.",
+      "Run dub build --config=server, and dub test --config=unittest for the tests.",
+      "Start ngspice-mcp with --working-dir set to the folder with your circuit and models.",
+      "Load a driven RC circuit (1 kΩ, 1 µF) and run a transient analysis with a step source.",
+      "List plots and vectors, pull the output voltage and check its rise against the one-millisecond time constant."
     ],
     "useCases": [
       "Check the settling time of a sensor input filter.",
       "Compare AC magnitude and phase near a crossover.",
-      "Collect selected waveform intervals for a circuit design report."
+      "Collect waveform intervals for a design report."
     ],
-    "alternatives": "A graphical SPICE frontend is convenient for drawing and interactive probing. ngspice-mcp fits repeatable analyses where another program needs structured numerical results and simulator diagnostics.",
+    "alternatives": "A graphical SPICE frontend suits drawing and interactive probing. ngspice-mcp suits repeatable analyses where a program needs numbers and diagnostics.",
     "limitations": [
-      "Synchronous simulations occupy the request until completion.",
-      "Simulation accuracy depends on source definitions, component models and the selected analysis resolution."
+      "A synchronous simulation holds the request until it finishes.",
+      "Accuracy depends on sources, component models and analysis resolution."
     ],
     "faqs": [
       {
         "q": "Why does a passive RC netlist produce no step response?",
-        "a": "A resistor and capacitor alone supply no changing input. Include a defined source and reference node, then request a transient interval long enough to see the capacitor charge."
+        "a": "A resistor and capacitor alone have no changing input. Add a source and reference node, and run a transient long enough to see the capacitor charge."
       },
       {
         "q": "Which representation should I request for AC results?",
-        "a": "Magnitude and phase are convenient for frequency-response plots. Real and imaginary components are more useful when calculating complex ratios or combining signals numerically."
+        "a": "Magnitude and phase for frequency-response plots. Real and imaginary parts for computing complex ratios or combining signals."
       },
       {
         "q": "Where can I find a simulator warning if the returned plot is empty?",
-        "a": "The server exposes the simulator’s standard output and error streams as resources. Read both after loading the circuit and again after requesting analysis. A missing device model or rejected command can explain why a new plot never appeared."
+        "a": "The simulator’s standard output and error streams are exposed as resources. Read both after loading the circuit and after the analysis. A missing model or rejected command often explains it."
       }
     ],
     "links": {
@@ -3864,65 +3864,65 @@
     }
   },
   "cmaurer--mouser-search-mcp": {
-    "tagline": "mouser-search-mcp connects an assistant to Mouser’s component catalog for keyword searches, exact part-number checks and manufacturer-specific sourcing questions.",
+    "tagline": "mouser-search-mcp connects an assistant to Mouser’s catalog for keyword searches, exact part-number checks and manufacturer-specific sourcing.",
     "overview": [
-      "A handwritten bill of materials often mixes precise manufacturer codes with descriptions such as “right-angle USB-C connector.” Those entries need different search strategies. A known ordering code should be checked as an exact match, while an incomplete description needs a keyword search followed by careful review of package drawings and specifications.",
-      "This small Python server exposes those choices as separate tools. A client can look up several known identifiers together or restrict a search to one manufacturer using the catalog’s own spelling. The distinction is useful when a supplier uses a longer corporate name than the one printed on a component or listed in an internal spreadsheet."
+      "A handwritten BOM mixes exact manufacturer codes with descriptions like “right-angle USB-C connector.” Check a known code as an exact match. Search a loose description by keyword, then review drawings and specs.",
+      "This small Python server offers those as separate tools. Look up several codes at once, or limit a search to one manufacturer by the catalog’s own spelling, which helps when the supplier’s company name is longer than the one on the part or in your spreadsheet."
     ],
     "features": [
       {
         "title": "Batched identifiers",
-        "detail": "search_by_part_number accepts one to ten pipe-separated part numbers and offers exact matching. Small batches make it easier to reconcile returned records with the original BOM rows."
+        "detail": "search_by_part_number takes one to ten pipe-separated part numbers, with exact matching. Small batches are easier to match to BOM rows."
       },
       {
         "title": "Filtered discovery",
-        "detail": "Keyword searches support paging, in-stock filtering and RoHS criteria. A response contains up to fifty parts, so broad searches may require several pages."
+        "detail": "Keyword searches support paging, in-stock and RoHS filters. Each response holds up to fifty parts."
       }
     ],
     "howItWorks": [
-      "The MCP client launches mouser-search-mcp as a local process and exchanges messages over standard input and output. The server reads MOUSER_API_KEY from its environment and calls Mouser’s Search API. General keyword and part-number operations use the v1 search routes. The manufacturer-filtered v2 routes take a manufacturer_name obtained through list_manufacturers, which queries the catalog’s manufacturer list. The catalog request therefore leaves the computer even though the MCP process runs locally."
+      "The client runs mouser-search-mcp locally over standard input and output. It reads MOUSER_API_KEY and calls Mouser’s Search API: v1 routes for keyword and part-number searches, v2 routes filtered by a manufacturer_name from list_manufacturers. Catalog requests still leave your computer."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Python 3.10 or newer with a compatible virtual environment",
-        "Claude Code, Claude Desktop or another client supporting MCP over stdio"
+        "Python 3.10 or newer in a virtual environment",
+        "Claude Code, Claude Desktop or another MCP client over stdio"
       ],
       "prerequisites": [
-        "Mouser Search API key and network access to the catalog",
-        "uv or pip for installation and a protected environment for the key"
+        "Mouser Search API key and network access",
+        "uv or pip, and a protected place for the key"
       ],
-      "notes": "Keep manufacturer part numbers and distributor ordering codes in separate BOM fields. A matching description is insufficient evidence that two packaging or tolerance suffixes are interchangeable."
+      "notes": "Keep manufacturer part numbers and distributor ordering codes in separate BOM fields. A matching description doesn’t make two packaging or tolerance suffixes interchangeable."
     },
     "setupAndUsage": [
-      "Obtain a Mouser Search API key and prepare a Python environment for the project.",
-      "Clone the repository and install the editable package using uv pip install -e . or pip install -e . from its root.",
-      "Populate MOUSER_API_KEY through the client environment or a private .env file based on the supplied example.",
-      "Register mouser-search-mcp as the stdio command. Use its absolute virtual-environment path if the desktop client cannot locate it.",
-      "Run list_manufacturers, select a returned name and compare an exact part lookup with a scoped keyword search.",
-      "Check the shortlisted manufacturer drawings and live catalog entries before changing the production BOM."
+      "Get a Mouser Search API key and set up a Python environment.",
+      "Clone the repository and run uv pip install -e . or pip install -e . from its root.",
+      "Set MOUSER_API_KEY in the client environment or a private .env file based on the example.",
+      "Register mouser-search-mcp as the stdio command, with its absolute virtual-environment path if the client can’t find it.",
+      "Run list_manufacturers, pick a name and compare an exact part lookup with a scoped keyword search.",
+      "Check manufacturer drawings and live listings before changing the production BOM."
     ],
     "useCases": [
-      "Reconcile ten known component codes during a BOM review.",
+      "Reconcile ten known component codes in a BOM review.",
       "Find in-stock candidates for a discontinued connector.",
       "Narrow a RoHS-filtered search to an approved manufacturer."
     ],
-    "alternatives": "Mouser’s web catalog is convenient for browsing detailed filters visually. The MCP server makes repeated lookups available inside a design conversation, particularly when several BOM rows share a manufacturer.",
+    "alternatives": "Mouser’s website is better for browsing filters visually. This server brings repeated lookups into a design conversation.",
     "limitations": [
-      "The exposed tools cover catalog searches and manufacturer enumeration, without ordering or checkout.",
-      "Stock and pricing can change between lookup and purchase."
+      "Search and manufacturer listing only, with no ordering or checkout.",
+      "Stock and pricing can change before you buy."
     ],
     "faqs": [
       {
         "q": "Why is a manufacturer-filtered search empty?",
-        "a": "Use list_manufacturers and copy the exact returned name. Then check whether the unrestricted keyword search finds the part before adding availability filters."
+        "a": "Copy the exact name from list_manufacturers. Then confirm an unfiltered keyword search finds the part before adding availability filters."
       },
       {
         "q": "Can I query a whole BOM at once?",
-        "a": "The part-number tool accepts up to ten identifiers per call. Split longer lists into traceable batches and preserve unmatched rows for manual review."
+        "a": "Up to ten codes per call. Split longer lists into traceable batches and keep unmatched rows for manual review."
       },
       {
         "q": "How do I get more than fifty keyword results?",
-        "a": "Use the paging support in search_by_keyword and retain the same filters across pages. For a very broad component category, narrowing by manufacturer or availability first usually produces a more manageable set of parts to inspect."
+        "a": "Page through search_by_keyword with the same filters. For a broad category, filter by manufacturer or availability first."
       }
     ],
     "links": {

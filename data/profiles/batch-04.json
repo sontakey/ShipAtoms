@@ -601,28 +601,28 @@
     "links": {}
   },
   "fdivitto--fabgl": {
-    "tagline": "FabGL gives a classic ESP32 video output, PS/2 input, sound and an ANSI/VT terminal, enough to build a small standalone computer.",
+    "tagline": "FabGL gives a classic ESP32 video output, PS/2 input, sound and an ANSI/VT terminal: enough for a small standalone computer.",
     "overview": [
-      "An ESP32 board, an older monitor and a keyboard can make a useful serial terminal without a desktop operating system. FabGL handles the timing-sensitive display work and keyboard input, then offers higher-level drawing, terminal and graphical interface facilities. The same library can drive a text console one day and a sprite-based demonstration the next.",
-      "Video mode selection has consequences throughout the application. A higher resolution leaves less working memory for graphics, audio and application state. A modest mode such as 320 by 200 may leave enough space to hold two complete images. For moving graphics that can be a better use of memory than adding pixels, because the next frame can be prepared while the previous one remains visible."
+      "An ESP32, an old monitor and a keyboard make a serial terminal with no desktop OS. FabGL handles the timing-critical display and keyboard work and adds drawing, terminal and GUI layers.",
+      "The video mode shapes the whole app: higher resolutions leave less memory for graphics, audio and state. A modest 320 by 200 mode may fit two full images, so you draw the next frame while the last stays on screen."
     ],
     "features": [
       {
         "title": "Resistor VGA output",
-        "detail": "The documented eight-color circuit uses three 270-ohm resistors. A six-resistor network provides additional intensity levels for a 64-color design."
+        "detail": "The documented eight-color circuit uses three 270-ohm resistors. A six-resistor network adds levels for 64 colors."
       },
       {
         "title": "Composite video",
-        "detail": "Color PAL and NTSC output offers a route to a television or composite monitor, with optional low-pass filtering."
+        "detail": "Color PAL and NTSC output drives a TV or composite monitor, with optional low-pass filter."
       },
       {
         "title": "Terminal and input",
-        "detail": "PS/2 keyboard and mouse handling sit alongside an ANSI/VT terminal and graphical controls, reducing the amount of input translation an application needs."
+        "detail": "PS/2 keyboard and mouse handling sit beside an ANSI/VT terminal and graphical controls, so your app translates less input."
       }
     ],
     "howItWorks": [
-      "The controller continuously produces a video signal while application code requests drawing operations. In ordinary single-buffer operation FabGL schedules drawing around vertical retrace to reduce visible changes during scanning. With double buffering, the program prepares a separate image and swaps buffers. Large sprites and numerous updates can still exhaust the time available for each frame.",
-      "For a concrete memory estimate, 320 by 200 contains 64,000 pixels. At one byte of storage per pixel a single image would occupy 64,000 bytes, with twice that for two images. Actual allocation depends on the controller and pixel representation, and the terminal and application need memory too."
+      "The controller generates video continuously while your code draws. With one buffer, FabGL draws during vertical retrace to hide changes; with two, you draw offscreen and swap. Large sprites and many updates can still overrun the frame.",
+      "320 by 200 is 64,000 pixels, so at one byte per pixel one image takes 64,000 bytes and two take twice that. Real allocation depends on the controller and pixel format, and the terminal and app need memory too."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -634,21 +634,21 @@
         "FabGL library and compatible Espressif Arduino core",
         "Board-specific GPIO assignment and the appropriate video circuit"
       ],
-      "notes": "The archived project identifies 2.0.17 as the upper end of usable ESP32 core versions and notes some builds may need an earlier release."
+      "notes": "The archived project names 2.0.17 as the newest usable ESP32 core and notes some builds may need an earlier one."
     },
     "setupAndUsage": [
-      "Record the board revision and compare the connector wiring with the GPIO assignment file.",
-      "Install a compatible ESP32 core and FabGL, retaining the versions for later rebuilds.",
-      "Open a simple example for the intended display controller and select a conservative video mode.",
-      "Upload and check sync, geometry and color before adding keyboard or audio handling.",
-      "For animation, compare the double-buffer example with single-buffer drawing using the same scene."
+      "Note the board revision and check its wiring against the GPIO assignment file.",
+      "Install a compatible ESP32 core and FabGL, and record both versions.",
+      "Open a simple example for your display controller with a conservative video mode.",
+      "Upload and check sync, geometry and color before adding keyboard or audio.",
+      "For animation, compare the double-buffer example with single-buffer drawing."
     ],
     "useCases": [
       "Build a serial console for a headless computer.",
-      "Reuse a composite television for a retro computing demonstration.",
+      "Reuse a composite TV for a retro computing demo.",
       "Teach framebuffer memory costs with a moving sprite test."
     ],
-    "alternatives": "FabGL2 is the active successor. A dedicated SPI graphics library is a smaller dependency for a simple LCD instrument, while classic FabGL remains useful for reproducing VGA and PS/2 designs.",
+    "alternatives": "FabGL2 is the active successor, and an SPI graphics library is lighter for a simple LCD instrument. Classic FabGL still suits reproducing VGA and PS/2 designs.",
     "limitations": [
       "The repository is archived.",
       "Newer ESP32 core releases can leave insufficient free memory.",
@@ -657,11 +657,11 @@
     "faqs": [
       {
         "q": "Why does a sketch fail after an Arduino core update?",
-        "a": "The maintainers identify reduced available memory in newer releases. Restore the previously working core and video mode before changing the circuit."
+        "a": "The maintainers say newer releases leave less free memory. Go back to the core and video mode that worked."
       },
       {
         "q": "Can I get more colors by changing software alone?",
-        "a": "The VGA resistor network determines the available analog levels. An eight-color circuit needs the corresponding hardware changes to reproduce the wider palette."
+        "a": "No. The VGA resistor network sets the analog levels, so more colors means changing the eight-color circuit."
       }
     ],
     "links": {}
@@ -1410,28 +1410,28 @@
     }
   },
   "starmoonai--starmoon": {
-    "tagline": "Starmoon pairs an ESP32-S3 audio device with a hosted conversation service, configurable characters and a web dashboard. Its maintainers have moved development to ElatoAI.",
+    "tagline": "Starmoon pairs an ESP32-S3 audio device with a hosted conversation service, configurable characters and a web dashboard. Development has moved to ElatoAI.",
     "overview": [
-      "The physical build is a small voice terminal. A digital microphone captures speech and an amplifier drives the speaker with returned audio. The experience also depends on software outside the enclosure. A Python backend, Next.js frontend and Supabase resources sit alongside the embedded firmware, illustrating how much infrastructure can sit behind a device with very few controls.",
-      "Starmoon explored conversations with different characters and a dashboard for reviewing trends. For a reproduction, start by checking the service dependencies. The original instructions require an account email and Starmoon API key. Since the project is deprecated, the existence of a login link in the guide provides no assurance that a new account can still complete provisioning. That is worth establishing before ordering a case or battery."
+      "The device is a small voice terminal: a digital microphone captures speech and an amplifier plays the reply. Behind it sit a Python backend, a Next.js frontend and Supabase resources, a lot of infrastructure for a device with few controls.",
+      "Starmoon offered character conversations and a trends dashboard. Its setup needs an account email and Starmoon API key, and the project is deprecated, so a login link in the guide doesn’t prove new accounts still work. Confirm provisioning before ordering a case or battery."
     ],
     "features": [
       {
         "title": "Separate audio paths",
-        "detail": "The INMP441 microphone and MAX98357A amplifier provide digital capture and playback interfaces. Each can be tested independently before starting a conversation."
+        "detail": "The INMP441 microphone and MAX98357A amplifier give digital capture and playback. Test each on its own before starting a conversation."
       },
       {
         "title": "Board selection",
-        "detail": "Config.h distinguishes the XIAO layout from a general ESP32-S3 setup. Matching this switch to the pin diagram is essential when using a larger development board."
+        "detail": "Config.h separates the XIAO layout from a general ESP32-S3 setup. On a larger board, match it to the pin diagram."
       },
       {
         "title": "Printable enclosure",
-        "detail": "The included case_model.stl lets builders check speaker clearance and microphone placement against the reference assembly."
+        "detail": "The included case_model.stl shows speaker clearance and microphone placement for the reference build."
       }
     ],
     "howItWorks": [
-      "The firmware moves audio between the attached peripherals and an online service over Wi-Fi. The remote conversation layer determines the response, and the device plays the returned stream. Character selection and account management live outside that immediate playback path. When diagnosing a silent unit, separate local amplifier operation, network connectivity and service authorization before changing microphone wiring.",
-      "The supplied STL also makes a useful acoustic experiment possible. Compare the same short recording with the microphone outside the shell and then mounted in its intended position. A blocked opening or vibration transmitted from the speaker can change the captured signal without any change in software."
+      "The firmware streams audio between the peripherals and an online service over Wi-Fi, then plays the response. Characters and accounts live outside that path. For a silent unit, check amplifier, network and service authorization separately before touching microphone wiring.",
+      "The STL allows an acoustic test: record one clip with the microphone outside the shell, then mounted. A blocked opening or speaker vibration can change the signal with no software change."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1441,23 +1441,23 @@
       "prerequisites": [
         "PlatformIO and a USB connection",
         "Wi-Fi and access to a compatible service",
-        "Original provisioning flow requires a Starmoon key and email"
+        "Original provisioning needs a Starmoon key and email"
       ],
-      "notes": "A different S3 board may need revised wiring and enclosure dimensions. Check whether the original hosted workflow is available before treating this as a ready-to-build kit."
+      "notes": "Another S3 board may need new wiring and enclosure dimensions. This isn’t a ready kit until you confirm the hosted workflow works."
     },
     "setupAndUsage": [
-      "Review the deprecation notice and confirm which backend you can use.",
-      "Clone Starmoon and compare the firmware pin diagram with the microphone and amplifier modules.",
-      "Select the XIAO or normal ESP32-S3 definitions in Config.h, enabling only the appropriate option.",
-      "Build and upload the firmware in PlatformIO and check startup output.",
-      "If the service is available, provision the device with the documented credentials and test a short exchange before enclosing it."
+      "Read the deprecation notice and confirm which backend you can use.",
+      "Clone Starmoon and check the pin diagram against your microphone and amplifier.",
+      "In Config.h, enable only the XIAO or the normal ESP32-S3 definitions.",
+      "Build and upload in PlatformIO and check startup output.",
+      "If the service works, provision with the documented credentials and test a short exchange before closing the case."
     ],
     "useCases": [
-      "Study the division between embedded audio and a web-managed character.",
-      "Reuse the enclosure as a reference for an ESP32-S3 speaker prototype.",
-      "Trace an older voice product’s provisioning flow during migration."
+      "Study how embedded audio splits from a web-managed character.",
+      "Reuse the enclosure for an ESP32-S3 speaker prototype.",
+      "Trace an older voice product’s provisioning during migration."
     ],
-    "alternatives": "ElatoAI is the continuation recommended by the authors for new real-time voice projects. Starmoon preserves the earlier hardware, account model and dashboard implementation for comparison.",
+    "alternatives": "The authors recommend ElatoAI for new real-time voice projects. Starmoon keeps the earlier hardware, account model and dashboard.",
     "limitations": [
       "The project is deprecated.",
       "Original cloud credentials may be unavailable.",
@@ -1466,11 +1466,11 @@
     "faqs": [
       {
         "q": "Will Starmoon work offline after flashing?",
-        "a": "The documented experience depends on a connected backend. A successful firmware upload only establishes that the local program runs."
+        "a": "No. The documented experience needs a connected backend. A successful upload only shows the local program runs."
       },
       {
         "q": "Can I substitute a standard ESP32-S3 board?",
-        "a": "The firmware provides a normal S3 configuration. Change the definitions and verify every audio pin against the selected layout before testing."
+        "a": "Yes, the firmware has a normal S3 configuration. Change the definitions and check every audio pin first."
       }
     ],
     "links": {
@@ -1480,26 +1480,26 @@
   "richonguzman--lora_aprs_tracker": {
     "tagline": "CA2RXU’s LoRa APRS Tracker combines GPS position reports, radio messaging and a handheld menu on supported ESP32 LoRa boards.",
     "overview": [
-      "The Automatic Packet Reporting System lets amateur radio stations exchange short reports such as position and status. This project carries those reports over a LoRa radio link. A tracker can obtain a perfectly good GPS fix while remaining invisible to an online map, because location acquisition and delivery to an internet gateway are separate operations.",
-      "Before buying a board, check which LoRa APRS settings and gateways are actually used nearby. A conventional packet repeater or a commercial LoRaWAN gateway will not automatically forward these reports. The project specifically points to a compatible transmit-and-receive iGate for bidirectional service. That return path matters when you expect a message from the network to appear on the handheld."
+      "The Automatic Packet Reporting System lets amateur radio stations swap short position and status reports; this project sends them over LoRa. A good GPS fix doesn’t put you on online maps, because reaching an internet gateway is a separate step.",
+      "Before buying, check which LoRa APRS settings and gateways are used nearby; packet repeaters and LoRaWAN gateways won’t forward these reports. For replies on the handheld, the project points to a compatible transmit-and-receive iGate."
     ],
     "features": [
       {
         "title": "SmartBeacon behavior",
-        "detail": "Movement-aware reporting can vary when the tracker announces its location. A changing route and a stationary operating position need different reporting intervals."
+        "detail": "Movement-aware reporting changes how often the tracker beacons, since moving and parked stations need different intervals."
       },
       {
         "title": "On-device messages",
-        "detail": "The menu supports reading and composing messages. The change history also records internal message storage and optional buzzer or LED notifications."
+        "detail": "The menu reads and writes messages. The changelog also lists message storage and optional buzzer or LED alerts."
       },
       {
         "title": "Phone integration",
-        "detail": "Supported LoRa32 configurations can serve as a Bluetooth terminal node controller, allowing a compatible phone application to work with the radio."
+        "detail": "Supported LoRa32 setups can act as a Bluetooth TNC (terminal node controller) for a compatible phone app."
       }
     ],
     "howItWorks": [
-      "The GPS receiver supplies coordinates and movement information. Firmware combines those values with the station identity and beacon settings, then sends an APRS packet using the configured LoRa modem. A receiving iGate can pass a decoded packet onward. In the reverse direction, the gateway must have transmit capability and reach the tracker over radio. A successful outbound beacon establishes only half of that path.",
-      "For a moving station, compare reports at a stop, on a straight section and after a turn. Those three cases make the effect of movement-aware beaconing easier to understand. Confirm the local receive log before using an internet map to judge how often the tracker transmitted."
+      "Firmware combines GPS position and movement with the station identity and beacon settings, then sends an APRS packet through the LoRa modem for an iGate to pass on. Replies need a gateway that transmits back by radio, so a working beacon proves only half the path.",
+      "On the move, compare reports at a stop, on a straight and after a turn to see movement-aware beaconing. Judge transmit rate from the local receive log, not a map."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1512,21 +1512,21 @@
         "Appropriate amateur authorization and station identifier",
         "Web installer or PlatformIO and a USB cable"
       ],
-      "notes": "Check the radio chip, frequency variant, GPS and power-management revision together. Several products share a T-Beam name."
+      "notes": "Check radio chip, frequency variant, GPS and power-management revision together; several products share the T-Beam name."
     },
     "setupAndUsage": [
       "Confirm local operating permissions, frequency plan and nearby LoRa APRS coverage.",
-      "Identify the exact board variant and fit the correct antenna before enabling radio operation.",
-      "Use the project web installer or build the corresponding PlatformIO target.",
-      "Open the configuration interface promptly and enter the station identity, local radio settings and beacon preferences.",
-      "Obtain a GPS fix outdoors and verify a report at a known receiving station. Check a reply separately if messaging is required."
+      "Identify the exact board variant and fit the right antenna before enabling the radio.",
+      "Use the web installer or build the matching PlatformIO target.",
+      "Open the configuration interface promptly and enter station identity, radio settings and beacon preferences.",
+      "Get a GPS fix outdoors and confirm a report at a known receiving station. Test replies separately."
     ],
     "useCases": [
-      "Report a licensed station’s position during a club outing.",
-      "Exchange short messages through a local bidirectional iGate.",
-      "Use a phone as the interface to a supported Bluetooth TNC."
+      "Report a licensed station’s position on a club outing.",
+      "Message through a local two-way iGate.",
+      "Use a phone with a supported Bluetooth TNC."
     ],
-    "alternatives": "A conventional VHF APRS tracker uses a different radio path. Choose according to local receiving infrastructure and whether the intended group already operates LoRa APRS equipment.",
+    "alternatives": "A conventional VHF APRS tracker uses a different radio path. Pick by local coverage and whether your group already runs LoRa APRS.",
     "limitations": [
       "GPS reception alone does not guarantee delivery.",
       "The setup access point can close after one minute without a client.",
@@ -1535,11 +1535,11 @@
     "faqs": [
       {
         "q": "Why does my call sign appear online but replies never arrive?",
-        "a": "An outbound report can pass through a receive-only gateway. Verify that a compatible transmitting iGate covers your location."
+        "a": "Outbound reports can pass through a receive-only gateway. Check a compatible transmitting iGate covers your area."
       },
       {
         "q": "Does a LoRa32 need another GPS?",
-        "a": "The documented v2.1 tracker setup uses an external GPS. The same board can serve as a Bluetooth TNC without providing its own position fix."
+        "a": "Yes, the documented v2.1 tracker uses an external GPS. As a Bluetooth TNC it needs no fix of its own."
       }
     ],
     "links": {
@@ -1685,28 +1685,28 @@
     }
   },
   "olimex--esp32-poe": {
-    "tagline": "Olimex ESP32-POE brings power and 100 Mb Ethernet to an ESP32 over one cable, with Wi-Fi and Bluetooth available for nearby devices.",
+    "tagline": "Olimex ESP32-POE gives an ESP32 power and 100 Mb Ethernet over one cable, plus Wi-Fi and Bluetooth for nearby devices.",
     "overview": [
-      "A ceiling sensor or Bluetooth gateway often needs a power outlet in exactly the place where only a network cable is available. ESP32-POE accepts power from compatible Ethernet equipment and provides a wired data path on the same connector. The ESP32 can then use its radio for local devices while measurements travel back to the network over copper.",
-      "Identify the PCB revision before using the design as a reference. The repository README describes a Si3402-B powered-device controller, while Olimex’s current product listing names a TPS2375PW. The hardware directory preserves multiple generations of layouts, bills of materials and manufacturing exports. For repair work, the markings on the actual board should determine which schematic you open."
+      "Sensors and Bluetooth gateways often sit where there’s network cable but no outlet. ESP32-POE takes power and data from compatible Ethernet equipment on one connector; the ESP32 radio serves local devices.",
+      "Check the PCB revision first. The README describes a Si3402-B powered-device controller; Olimex’s current listing names a TPS2375PW. The repository keeps several generations of layouts, BOMs and manufacturing files, so match the schematic to your board’s markings."
     ],
     "features": [
       {
         "title": "Revision-specific design files",
-        "detail": "KiCad layouts, schematic PDFs, BOMs and Gerbers document the electronics. Dimension drawings distinguish older boards from revision J and newer for enclosure work."
+        "detail": "KiCad layouts, schematic PDFs, BOMs and Gerbers cover the electronics. Dimension drawings separate older boards from revision J and newer."
       },
       {
         "title": "Antenna options",
-        "detail": "The EA version uses an ESP32-WROOM-32UE and an external antenna connection. This can help place the antenna outside a shielding enclosure."
+        "detail": "The EA version uses an ESP32-WROOM-32UE with an external antenna connector, for placing the antenna outside a shielding enclosure."
       },
       {
         "title": "Environmental sensing examples",
-        "detail": "The Arduino directory includes simple and advanced BME280 web examples and a Bluetooth/Ethernet test, useful for separating sensor and network checks."
+        "detail": "Arduino examples include simple and advanced BME280 web servers and a Bluetooth/Ethernet test, so you can check sensor and network separately."
       }
     ],
     "howItWorks": [
-      "The Ethernet power circuit negotiates with the supply equipment and feeds the board’s low-voltage electronics. The data interface gives the firmware an Ethernet connection independent of Wi-Fi association. The standard board lacks galvanic isolation from the Ethernet power supply. A second connection through a computer can introduce an unintended electrical path, which is why the manufacturer gives explicit USB programming precautions.",
-      "The repository quotes less than 100 microamps in deep sleep. Treat that as a mode-specific board figure when sizing a deployment. An active Ethernet link, attached sensors and the upstream power equipment can produce a very different reading at the switch. Measure at the point relevant to your power budget."
+      "The power circuit negotiates with the Ethernet supply and feeds the low-voltage electronics; firmware gets Ethernet without Wi-Fi. The standard board has no galvanic isolation from the Ethernet supply. A second connection through a computer can create an unintended electrical path, so follow the manufacturer’s USB programming precautions.",
+      "The repository quotes less than 100 microamps in deep sleep for the board alone. A live link, sensors and upstream power gear can read very differently at the switch, so measure where your budget applies."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1718,34 +1718,34 @@
         "USB data cable for programming with powered Ethernet disconnected",
         "Revision-specific pinout and Arduino environment for the examples"
       ],
-      "notes": "Olimex specifies at least 37 V DC for PoE operation. Use compliant supply equipment and choose ESP32-POE-ISO where electrical isolation is required."
+      "notes": "Olimex specifies at least 37 V DC for PoE. Use compliant supply equipment, and choose ESP32-POE-ISO where you need isolation."
     },
     "setupAndUsage": [
-      "Read the PCB revision and module marking and obtain the corresponding pinout and mechanical drawing.",
-      "Disconnect powered Ethernet before connecting the micro-USB programming cable, following the manufacturer’s warning.",
+      "Read the PCB revision and module marking, then get the matching pinout and drawing.",
+      "Disconnect powered Ethernet before connecting the micro-USB programming cable, as the manufacturer warns.",
       "Build a matching Ethernet example and upload it over USB.",
-      "Remove the computer connection before powering through a compatible PoE port. Verify network link and address assignment.",
-      "Check available I2C pins for the exact module before adding a BME280 and testing the web example."
+      "Remove the computer connection before powering from a compatible PoE port. Check link and address assignment.",
+      "Check free I2C pins for your module before adding a BME280 and running the web example."
     ],
     "useCases": [
-      "Place a BLE receiver in a corridor served by structured cabling.",
+      "Put a BLE receiver in a cabled corridor.",
       "Log environmental readings from a remote equipment closet.",
-      "Design a fitted enclosure using the correct mounting and connector dimensions."
+      "Design an enclosure with correct mounting and connector dimensions."
     ],
-    "alternatives": "A separate PoE splitter can power a conventional ESP32 development board. The integrated Olimex design reduces cabling, while the ESP32-POE-ISO sibling addresses isolation requirements.",
+    "alternatives": "A PoE splitter can power an ordinary ESP32 dev board. The Olimex board cuts cabling, and its ESP32-POE-ISO sibling adds isolation.",
     "limitations": [
       "Standard ESP32-POE lacks galvanic isolation.",
-      "WROVER PSRAM takes two additional pins and may require Ethernet or I2C changes.",
+      "WROVER PSRAM takes two more pins and may force Ethernet or I2C changes.",
       "Mechanical dimensions vary across revisions."
     ],
     "faqs": [
       {
         "q": "Can I use a passive 12 V injector?",
-        "a": "The current product page specifies at least 37 V on the PoE input. Choose compliant PoE equipment instead of assuming any powered cable will work."
+        "a": "No. The product page specifies at least 37 V on the PoE input, so use compliant PoE equipment."
       },
       {
         "q": "Why does an older schematic show a different power chip?",
-        "a": "Olimex has published multiple board revisions. Match the silkscreen and component markings before selecting replacement parts."
+        "a": "Olimex has published several revisions. Match the silkscreen and component markings before ordering replacement parts."
       }
     ],
     "links": {
@@ -3319,27 +3319,27 @@
     }
   },
   "maxellis--orcaslicer-mcp": {
-    "tagline": "OrcaSlicer MCP connects a desktop assistant to OrcaSlicer 2.5 so it can explain settings, propose changes and compare sliced results before a print.",
+    "tagline": "OrcaSlicer MCP lets a desktop assistant explain OrcaSlicer 2.5 settings, propose changes and compare slices before you print.",
     "overview": [
-      "Suppose a printed clip keeps splitting at the base of an arm. More infill is only one possible response. Turning the clip may change the direction of the layer interfaces, and additional walls may fill the narrow section completely. This integration lets you describe the failure, inspect what the assistant changed and compare filament and time estimates against a baseline.",
-      "The project offers two materially different installations. The plugin works with stock OrcaSlicer 2.5 and lets the assistant read and change settings, switch presets and inspect a slice you produced. The dedicated build can also arrange models, manage plates and initiate comparison slices. Choose based on whether you want advice while operating the slicer yourself or need the assistant to manipulate the plate."
+      "Say a clip keeps splitting at the base of an arm. More infill is one fix; rotating it changes layer direction, and extra walls may fill the narrow section. Describe the failure, review the assistant’s changes and compare filament and time with a baseline.",
+      "The plugin works with stock OrcaSlicer 2.5: it reads and changes settings, switches presets and inspects a slice you made. The dedicated build also arranges models, manages plates and runs comparison slices. Choose the build if the assistant should handle the plate."
     ],
     "features": [
       {
         "title": "Review panel",
-        "detail": "Individual edits can be reverted from the OrcaSlicer MCP panel. This lets you keep a useful wall change while reversing an unwanted temperature adjustment."
+        "detail": "Revert single edits in the OrcaSlicer MCP panel: keep a good wall change, undo an unwanted temperature change."
       },
       {
         "title": "Slice comparison",
-        "detail": "The dedicated build can compare alternative slices side by side. The plugin reads time, filament and G-code information after you press Slice."
+        "detail": "The dedicated build compares slices side by side. The plugin reads time, filament and G-code data after you press Slice."
       },
       {
         "title": "Protected settings",
-        "detail": "Scripts, custom G-code and printer connections are locked by default. The stock plugin cannot edit those categories at all."
+        "detail": "Scripts, custom G-code and printer connections are locked by default; the stock plugin can’t edit them at all."
       }
     ],
     "howItWorks": [
-      "The local connector exposes OrcaSlicer operations to an MCP-capable desktop client. The assistant requests settings or changes through that connector, while OrcaSlicer computes the actual toolpaths and estimates. Compare results with the same model, nozzle and material unless one of those is the variable under test. A lower time estimate says little about strength until a physical sample is tested."
+      "A local connector exposes OrcaSlicer operations to an MCP desktop client; OrcaSlicer still computes toolpaths and estimates. Change only the model, nozzle or material you’re testing. A lower time estimate says little about strength until you test a sample."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3348,38 +3348,38 @@
         "Desktop client such as Claude Desktop, Cursor, VS Code or LM Studio"
       ],
       "prerequisites": [
-        "Local connector installation and compatible AI client",
-        "Saved project and known printer, process and filament presets"
+        "Local connector and compatible AI client",
+        "Saved project with known printer, process and filament presets"
       ],
-      "notes": "The maintainer has moved this connector into maintenance mode and points users toward built-in MCP functionality planned for OrcaSlicer 2.6. Check the installed release before choosing an integration."
+      "notes": "The connector is in maintenance mode; the maintainer points to built-in MCP support planned for OrcaSlicer 2.6. Check your release before choosing."
     },
     "setupAndUsage": [
-      "Confirm the OrcaSlicer version and select the plugin or dedicated build from the capability table.",
-      "Install the corresponding connector and register it in a supported desktop client.",
-      "Open a copy of the project and slice the original plate to establish time and filament use.",
-      "Describe the part’s actual load and ask for a small set of explained changes.",
-      "Inspect each edit in the panel and reslice manually with the plugin or request a comparison in the dedicated build.",
-      "Review layer preview and test a sample before saving a revised preset."
+      "Check your OrcaSlicer version and pick plugin or dedicated build from the capability table.",
+      "Install the connector and register it in a supported desktop client.",
+      "Open a project copy and slice the original plate for a time and filament baseline.",
+      "Describe the part’s real load and ask for a few explained changes.",
+      "Check each edit in the panel, then reslice by hand (plugin) or request a comparison (dedicated build).",
+      "Review the layer preview and test a sample before saving a new preset."
     ],
     "useCases": [
-      "Compare orientation options for a load-bearing clip.",
-      "Explain why a process profile consumes more material.",
-      "Teach wall-count tradeoffs using reversible changes."
+      "Compare orientations for a load-bearing clip.",
+      "Explain why a profile uses more material.",
+      "Teach wall-count tradeoffs with reversible changes."
     ],
-    "alternatives": "Manual OrcaSlicer preview remains the reference for toolpaths. This connector adds conversational inspection for 2.5 users, while newer installations should check the native integration first.",
+    "alternatives": "OrcaSlicer’s preview stays the toolpath reference. This connector adds conversational inspection for 2.5; on newer installs, check the native integration first.",
     "limitations": [
       "Browser-only chat cannot launch the local connector.",
       "The plugin lacks model arrangement and automatic slicing.",
-      "The project is receiving maintenance fixes rather than new features."
+      "The project gets maintenance fixes, not new features."
     ],
     "faqs": [
       {
         "q": "Why can my assistant read a slice but never start one?",
-        "a": "The stock plugin requires you to press Slice. Starting and comparing slices automatically belongs to the separate build."
+        "a": "The stock plugin needs you to press Slice. Automatic slicing and comparison need the separate build."
       },
       {
         "q": "Can I undo just one suggested setting?",
-        "a": "Yes. Open the MCP panel from the View menu and revert the individual change. Recheck the preview because other accepted edits may still affect the same feature."
+        "a": "Yes. Open the MCP panel from the View menu and revert it. Recheck the preview, since other edits may affect the same feature."
       }
     ],
     "links": {}

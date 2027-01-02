@@ -126,24 +126,24 @@
     }
   },
   "meshtastic--firmware": {
-    "tagline": "Meshtastic firmware gives small LoRa radios text messaging, position sharing and telemetry across a mesh that can work beyond cellular coverage.",
+    "tagline": "Meshtastic firmware gives small LoRa radios text messaging, position sharing and telemetry over a mesh that works beyond cellular coverage.",
     "overview": [
-      "A phone running the client can be a convenient keyboard and map, but the radio beside it is what gets a message over the ridge. A compatible node in a better position may hear both ends and forward traffic between them. That makes radio placement a practical part of building the network. Test the intended route before spending money on extra handhelds.",
-      "Start a group deployment with two identical units. This removes differences in frequency hardware, flashing procedure and available connections while establishing a baseline. Once messages travel reliably between them, introduce the mixed hardware or an elevated node. The project distinguishes officially supported devices from community targets, a useful distinction when buying enough boards for a group."
+      "The phone is your keyboard and map; the radio next to it gets the message over the ridge. A node in a better spot can hear both ends and forward traffic, so placement matters. Test your route before buying more handhelds.",
+      "Start a group with two identical units, then add mixed hardware or a high node once messages pass reliably. The project separates officially supported devices from community targets, which matters when buying boards for a group."
     ],
     "features": [
       {
         "title": "Several client connections",
-        "detail": "Bluetooth, USB and Wi-Fi provide ways to connect a nearby computer or phone, depending on the device. That short connection serves a different purpose from the long-distance LoRa link."
+        "detail": "Bluetooth, USB or Wi-Fi, depending on the device, links a nearby phone or computer. That short link is separate from the LoRa link."
       },
       {
         "title": "Location and measurements",
-        "detail": "Position reports and telemetry can travel on the same mesh as short messages. Choose what to share and how often before distributing devices."
+        "detail": "Position reports and telemetry share the mesh with messages. Decide what to share and how often before handing out devices."
       }
     ],
     "howItWorks": [
-      "The device runs the mesh protocol and controls the LoRa transceiver. A client hands the local radio a message, which travels over the selected radio settings to nearby nodes. Forwarding can extend coverage beyond a direct link, although every retransmission occupies shared airtime.",
-      "A channel provides a way for a group to exchange messages. Radios also need compatible frequency and modem settings. A working Bluetooth pairing establishes only that the client can talk to its own node."
+      "The device runs the mesh protocol and controls the LoRa transceiver. Your client hands a message to the local radio, which sends it to nearby nodes. Forwarding extends coverage, but every retransmission uses shared airtime.",
+      "A group needs a shared channel plus matching frequency and modem settings. Bluetooth pairing only proves the client can reach its own node."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -151,37 +151,37 @@
         "RP2040 or RP2350 targets and supported Linux configurations"
       ],
       "prerequisites": [
-        "Antenna and radio appropriate for the local frequency band",
+        "Antenna and radio for your local frequency band",
         "Matching firmware target and a supported client",
-        "A second compatible node for an end-to-end test"
+        "A second node for an end-to-end test"
       ],
-      "notes": "Check for a position source if standalone tracking matters. A board with a LoRa transceiver does not automatically include a GPS receiver."
+      "notes": "Need standalone tracking? Check for a position source. A LoRa board doesn’t always include GPS."
     },
     "setupAndUsage": [
-      "Identify the board revision and regional radio variant. Attach the appropriate antenna before powering the unit.",
-      "Follow the device guide for USB drivers and select the corresponding firmware in the official flasher.",
-      "Connect a client, set the operating region and name the node so others can recognize it.",
-      "Configure a common channel and compatible LoRa settings on both units. Exchange short messages in both directions.",
-      "Walk the planned route, record gaps and repeat the test with a node in a higher position before enabling frequent telemetry."
+      "Identify the board revision and regional radio variant. Attach the antenna before powering on.",
+      "Install USB drivers per the device guide and pick the matching firmware in the official flasher.",
+      "Connect a client, set the region and name the node.",
+      "Set a common channel and matching LoRa settings on both units, then send messages both ways.",
+      "Walk the route, note gaps and retest with a higher node before turning on frequent telemetry."
     ],
     "useCases": [
-      "Coordinate volunteers along a trail with patchy cellular service.",
-      "Share a field team’s positions with their consent during a survey.",
-      "Relay occasional environmental readings from a remote outbuilding."
+      "Coordinate trail volunteers where cell service is patchy.",
+      "Share a field team’s positions, with consent, during a survey.",
+      "Relay occasional readings from a remote outbuilding."
     ],
-    "alternatives": "MeshCore offers distinct companion and repeater roles and examples for custom packet applications. Choose Meshtastic when the intended group already uses its clients, channel settings and mapping workflow. Sharing LoRa hardware alone does not connect the two networks.",
+    "alternatives": "MeshCore has separate companion and repeater roles and examples for custom packet apps. Choose Meshtastic when your group already uses its clients, channels and maps. The two networks don’t interconnect, even on the same hardware.",
     "limitations": [
-      "Terrain, antenna placement and nearby participating nodes determine practical coverage.",
-      "Frequent position reports compete with messages for limited radio capacity."
+      "Terrain, antenna placement and nearby nodes set real coverage.",
+      "Frequent position reports compete with messages for limited capacity."
     ],
     "faqs": [
       {
         "q": "Why can my phone see the radio but nobody gets my texts?",
-        "a": "Check the region, radio preset and channel settings at both ends. Try a nearby peer before investigating terrain or forwarding. Pairing tests only the local connection."
+        "a": "Pairing only tests the local link. Check region, preset and channel at both ends, and try a nearby peer before blaming terrain."
       },
       {
         "q": "Will it work without internet access?",
-        "a": "Yes, local radio messages can cross a functioning mesh without internet. Download any maps needed offline and test the complete route before relying on coverage."
+        "a": "Yes. Download maps for offline use and test the whole route before relying on it."
       }
     ],
     "links": {
@@ -253,24 +253,24 @@
     }
   },
   "meshcore-dev--meshcore": {
-    "tagline": "MeshCore supplies a C++ packet-routing library and ready-to-flash LoRa applications for personal radios, fixed repeaters, shared message boards and remote sensors.",
+    "tagline": "MeshCore provides a C++ packet-routing library and ready-to-flash LoRa apps for personal radios, repeaters, shared message boards and remote sensors.",
     "overview": [
-      "A useful way to plan a MeshCore network is to give each location a job. A companion radio travels with someone using a phone. A repeater belongs where it can hear distant stations. A room server gives people a shared place to post messages. These roles have different power and placement needs, even when several use the same board.",
-      "The examples are especially useful when a project needs only a small piece of that system. A developer can run Simple Secure Chat from a terminal to see an exchange between two radios, then study Simple Sensor for a node that reports measurements and alerts. This avoids designing a phone interface just to establish whether a packet can reach the next valley."
+      "Give each location a job. A companion radio travels with a phone user, a repeater sits where it hears distant stations and a room server holds shared posts. Each role has its own power and placement needs, even on the same board.",
+      "Run Simple Secure Chat from a terminal to see two radios talk, then study Simple Sensor for a node that reports readings and alerts. You can test whether a packet reaches the next valley without building a phone app."
     ],
     "features": [
       {
         "title": "Bounded forwarding",
-        "detail": "A configurable hop limit controls how far messages can be relayed. More hops can extend reach but also increase the work performed by the radios sharing a channel."
+        "detail": "A configurable hop limit sets how far messages travel. More hops add reach but load the shared channel."
       },
       {
         "title": "Shared posts",
-        "detail": "Simple Room Server implements a bulletin board. It gives a field group a common destination for updates alongside direct conversations."
+        "detail": "Simple Room Server is a bulletin board for group updates alongside direct chats."
       }
     ],
     "howItWorks": [
-      "The routing code sits between an application and the packet radio. The application decides what a message means, while MeshCore handles moving packets between devices. A relay can extend the route without requiring an internet gateway or a permanent connection to a phone.",
-      "Prebuilt images bundle an application with support for a particular board. A source build selects the corresponding PlatformIO environment. Some targets have distinct flashing procedures, including the LilyGO T3 STM32, so identify both the hardware variant and the intended role."
+      "The routing code sits between an app and the packet radio. The app decides what a message means; MeshCore moves the packets. Relays extend the route with no internet gateway or permanent phone link.",
+      "Prebuilt images pair an app with one board; source builds pick a PlatformIO environment. Some targets, including the LilyGO T3 STM32, flash differently, so know your hardware variant and role."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -282,33 +282,33 @@
         "USB data connection and role-specific image",
         "PlatformIO in Visual Studio Code for custom examples"
       ],
-      "notes": "Plan the base station around coverage and reliable power. A board that works well in a pocket may need a different enclosure and antenna arrangement outdoors."
+      "notes": "Plan the base station around coverage and reliable power. Outdoors it may need a different enclosure and antenna."
     },
     "setupAndUsage": [
       "Choose two supported devices and agree on legal regional radio settings.",
-      "Use the MeshCore flasher to install companion firmware for a client test or build Simple Secure Chat on both boards.",
-      "Connect the client or open the example’s serial terminal. Exchange a short message over a direct link.",
+      "Flash companion firmware with the MeshCore flasher, or build Simple Secure Chat on both boards.",
+      "Connect the client or the example’s serial terminal and send a message over a direct link.",
       "For a fixed relay, flash the repeater image and configure it over USB with the web configuration tool.",
-      "Test the obstructed route with and without the relay. Adjust hop limits only after checking antenna placement."
+      "Test the blocked route with and without the relay. Check antenna placement before changing hop limits."
     ],
     "useCases": [
-      "Connect a campsite to a trail junction through an elevated repeater.",
-      "Host shared notices for a group working without mobile data.",
-      "Adapt Simple Sensor to report an occasional threshold crossing from a remote shed."
+      "Link a campsite to a trail junction through a high repeater.",
+      "Host shared notices for a group without mobile data.",
+      "Adapt Simple Sensor to report a threshold crossing from a remote shed."
     ],
-    "alternatives": "Meshtastic is another LoRa messaging ecosystem. MeshCore’s separate room server, repeater and sensor examples make it particularly useful for experimenting with dedicated infrastructure. Coordinate firmware choices with the people who will share the network.",
+    "alternatives": "Meshtastic is another LoRa messaging ecosystem. MeshCore’s room server, repeater and sensor examples suit experiments with dedicated infrastructure. Agree on firmware with everyone sharing the network.",
     "limitations": [
-      "A LoRa radio running another mesh protocol cannot join simply by matching frequency.",
-      "Additional forwarding consumes airtime and cannot compensate for a relay that hears neither endpoint."
+      "A radio running another mesh protocol can’t join just by matching frequency.",
+      "More forwarding uses airtime and can’t fix a relay that hears neither end."
     ],
     "faqs": [
       {
         "q": "Do I need to compile MeshCore?",
-        "a": "Prebuilt firmware covers many supported devices and roles. Use PlatformIO when changing an example or adding hardware support."
+        "a": "No. Prebuilt firmware covers many devices and roles. Use PlatformIO to change an example or add hardware."
       },
       {
         "q": "Can I use a radio without a phone?",
-        "a": "Yes. Simple Secure Chat accepts terminal interaction over USB, and dedicated repeaters and room servers can operate independently after configuration."
+        "a": "Yes. Simple Secure Chat runs from a USB terminal, and configured repeaters and room servers run on their own."
       }
     ],
     "links": {
@@ -570,24 +570,24 @@
     }
   },
   "lds133--weather_landscape": {
-    "tagline": "Weather as Landscape paints an OpenWeather forecast as a 296 by 128 pixel scene. A house marks the present while clouds, flowers and other details describe the hours around it.",
+    "tagline": "Weather as Landscape paints an OpenWeather forecast as a 296 by 128 pixel scene. A house marks now; clouds, flowers and other details show the hours around it.",
     "overview": [
-      "A conventional forecast puts the burden of comparing hourly columns on the reader. Here the eye can follow a change in weather across a single picture. Locate the house, find sunset and look for rain or snow in the stretch between them. That answers a practical question about the walk home without opening a phone or stepping through a sequence of screens.",
-      "The scenery has a vocabulary worth learning. Different flowers mark midday and midnight. Directional sprites represent the wind, while changes in the sky indicate cloud cover. The repository includes annotated examples that combine those signals, including a night when a southerly wind shifts to the northwest. A birthday can appear in the same scene through the holiday configuration."
+      "Instead of comparing hourly columns, you follow the weather across one picture. Find the house, find sunset and look for rain or snow between them to plan the walk home.",
+      "Flowers mark midday and midnight, sprites show wind and the sky shows cloud cover. The repository’s annotated examples include a night when a southerly wind shifts northwest. The holiday configuration can add a birthday."
     ],
     "features": [
       {
         "title": "Server-rendered images",
-        "detail": "Python and Pillow produce the finished picture. A browser can display the result before the ESP32 or e-paper module has even been connected."
+        "detail": "Python and Pillow draw the picture, so you can view it in a browser before wiring the ESP32 or e-paper module."
       },
       {
         "title": "Multiple viewing options",
-        "detail": "An Android web image widget can point at a generated image. This makes it possible to evaluate legibility and the household’s understanding of the symbols before assembling a dedicated frame."
+        "detail": "An Android web image widget can show the image, so you can check the household reads the symbols before building a frame."
       }
     ],
     "howItWorks": [
-      "The Python process obtains forecast data, translates it into visual elements and composes the bitmap at the target resolution. The display client retrieves a finished image over the network. Changes to the artwork or forecast interpretation therefore belong on the server and can reach several displays at the next fetch.",
-      "The hardware example uses an ESP32 and a Waveshare 2.9-inch panel with a fifteen-minute refresh interval. A successful refresh only proves the client could obtain an image. Check that the server is still generating new forecasts if the landscape looks unchanged."
+      "The Python process fetches the forecast, turns it into visual elements and draws the bitmap. The display just downloads the image, so art and forecast changes happen on the server and reach every display at the next fetch.",
+      "The hardware example uses an ESP32 and a Waveshare 2.9-inch panel refreshing every fifteen minutes. A refresh only proves the client got an image; if the scene never changes, check the server."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -595,36 +595,36 @@
         "Browser or Android device with an image widget"
       ],
       "prerequisites": [
-        "Python environment with the packages in requirements.txt, tested on Python 3.9",
-        "OpenWeather access and a reachable server for automatic image updates"
+        "Python with the packages in requirements.txt, tested on Python 3.9",
+        "OpenWeather access and a reachable server for updates"
       ],
-      "notes": "The artwork is composed for a small, wide screen. Rescaling it can obscure the tiny symbols distinguishing one wind direction from another."
+      "notes": "The art is drawn for a small, wide screen. Rescaling can blur the tiny wind symbols."
     },
     "setupAndUsage": [
-      "Download the project and prepare a virtual environment using the supplied host scripts or requirements file.",
-      "Set the forecast location and service credentials in the configuration and review holiday.json for personal events.",
+      "Download the project and set up a virtual environment with the host scripts or requirements file.",
+      "Set location and credentials in the configuration, and add personal events to holiday.json.",
       "Run the test renderer and compare the bitmap with the annotated examples in pic.",
-      "Start python run_server.py and open the server page to locate a generated image.",
-      "Point a widget or the ESP32 client at that image and confirm that a later update reaches the screen."
+      "Start python run_server.py and find a generated image on the server page.",
+      "Point a widget or the ESP32 client at it and confirm a later update arrives."
     ],
     "useCases": [
-      "Show the likely timing of rain by the coat rack.",
-      "Create a quiet bedside forecast with a birthday reminder.",
-      "Try a new set of wind symbols on a phone before updating a physical display."
+      "Show when rain is likely, by the coat rack.",
+      "Make a quiet bedside forecast with a birthday reminder.",
+      "Try new wind symbols on a phone before updating a display."
     ],
-    "alternatives": "Lmarzen’s ESP32 weather station emphasizes numerical conditions, indoor sensing and a large panel. Weather as Landscape fits a narrow frame and lets a separate computer handle the illustration.",
+    "alternatives": "Lmarzen’s ESP32 weather station shows numbers and indoor sensing on a large panel. Weather as Landscape fits a narrow frame and leaves drawing to a separate computer.",
     "limitations": [
-      "The display needs access to the image server for fresh forecasts.",
-      "Reading exact values is harder than recognizing a trend in the illustration."
+      "The display needs the image server for fresh forecasts.",
+      "Exact values are harder to read than trends."
     ],
     "faqs": [
       {
         "q": "Can I use it without an ESP32?",
-        "a": "Yes. Start the Python server and open an image in a browser. An Android image widget can keep it on a home screen."
+        "a": "Yes. Run the Python server and open an image in a browser, or keep it on an Android home screen with an image widget."
       },
       {
         "q": "How do I tell when the rain is expected?",
-        "a": "Use the house as the current time marker. Locate sunrise, sunset or the midday and midnight flowers, then compare the rain symbols with those landmarks."
+        "a": "The house marks now. Find sunrise, sunset or the midday and midnight flowers, then compare the rain symbols with them."
       }
     ],
     "links": {
@@ -1651,24 +1651,24 @@
     }
   },
   "witnessmenow--esp32-trinity": {
-    "tagline": "ESP32 Trinity is an open hardware controller for HUB75 RGB LED matrices. Its board files and examples help turn a bare sign panel into a programmable display.",
+    "tagline": "ESP32 Trinity is an open hardware controller for HUB75 RGB LED matrices. Its board files and examples turn a bare sign panel into a programmable display.",
     "overview": [
-      "A HUB75 panel is an array of LEDs with a row and color interface, which leaves timing and content generation to the controller. Trinity packages the ESP32 side of that connection into a board intended for the panel. This removes much of the loose signal wiring from a first build and leaves two important decisions to the maker, namely panel compatibility and power delivery.",
-      "The README points to tested 64 by 32 and 64 by 64 P3 panels. P3 means a three-millimeter pixel pitch, so a 64-pixel row spans roughly 192 millimeters of nominal pitch. That estimate is useful when planning a desk sign. Measure the actual frame, connector depth and cable bend before fixing the mounting holes."
+      "A HUB75 panel is a grid of LEDs; the controller handles timing and content. Trinity puts the ESP32 on a board that plugs into the panel, so you skip most loose wiring. You still choose a compatible panel and plan power.",
+      "The README points to tested 64 by 32 and 64 by 64 P3 panels. P3 means a 3 mm pixel pitch, so a 64-pixel row is about 192 mm. Measure the real frame, connector and cable bend before drilling."
     ],
     "features": [
       {
         "title": "Ready-made display paths",
-        "detail": "The project separates web flashing, example sketches and finished user projects. A known display pattern is a useful first check before adding a network feed or custom fonts."
+        "detail": "Start with web flashing or an example sketch and a known pattern before adding a network feed or fonts."
       },
       {
         "title": "Open hardware material",
-        "detail": "The hardware directory provides a reference for the controller layout. Review it when planning a case or investigating how power reaches the matrix."
+        "detail": "The hardware directory documents the board layout, for planning a case or tracing how power reaches the matrix."
       }
     ],
     "howItWorks": [
-      "A HUB75 driver repeatedly selects rows and shifts color data into the panel. A correct panel configuration needs to match the physical row arrangement as well as the overall width and height. A repeated or scrambled section can point to an addressing mismatch even when some text looks correct.",
-      "LED current depends on brightness and the number of illuminated channels. A sparse red clock and a bright white test image represent very different loads. The project lists a 5 V, 8 A supply option and warns that the USB-C path is limited by a resettable fuse."
+      "The HUB75 driver selects rows and shifts color data into the panel. The configuration must match the physical row layout, not just size. A repeated or scrambled section means an addressing mismatch.",
+      "LED current depends on brightness and lit channels: a sparse red clock draws far less than a white screen. The project lists a 5 V, 8 A supply option and warns that a resettable fuse limits the USB-C path."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1676,37 +1676,37 @@
         "Compatible HUB75 RGB panels including referenced 64 by 32 and 64 by 64 P3 models"
       ],
       "prerequisites": [
-        "Correctly polarized 5 V supply with adequate current capacity",
-        "Panel power leads and a USB data connection for programming",
-        "Matching example or supported web-flasher image"
+        "Correctly polarized 5 V supply with enough current",
+        "Panel power leads and a USB data cable for programming",
+        "Matching example or web-flasher image"
       ],
-      "notes": "Check panel input orientation and the power connector before applying voltage. The current rating of a supply does not override the limits of a connector or fuse."
+      "notes": "Check panel input orientation and the power connector before applying voltage. A supply’s current rating doesn’t override the limits of a connector or fuse."
     },
     "setupAndUsage": [
-      "Choose a tested panel size and inspect the setup guide for its connector and cable arrangement.",
+      "Pick a tested panel and check the setup guide for its cabling.",
       "With power disconnected, fit the controller to the panel input and connect the correct power leads.",
-      "Install a matching example using the documented flashing route and begin at modest brightness.",
-      "Display a border, separate color fields and row numbers to check addressing and color order.",
-      "Increase the illuminated area gradually while checking supply stability, then fit the assembly in its enclosure."
+      "Flash a matching example and start at low brightness.",
+      "Show a border, color fields and row numbers to check addressing and color order.",
+      "Light more of the panel step by step while watching the supply, then fit the enclosure."
     ],
     "useCases": [
-      "Make a large workshop clock legible across a room.",
-      "Display a changing queue number at a community repair event.",
-      "Build a colorful pixel-art frame from a square P3 panel."
+      "Make a workshop clock readable across the room.",
+      "Show a queue number at a community repair event.",
+      "Build a pixel-art frame from a square P3 panel."
     ],
-    "alternatives": "A loose ESP32 and a HUB75 adapter offer more wiring freedom. Trinity is attractive for a compact installation where a known controller layout and working panel examples reduce assembly work.",
+    "alternatives": "A loose ESP32 and HUB75 adapter give more wiring freedom. Trinity suits compact builds where a known layout and working examples save time.",
     "limitations": [
-      "USB-C current is constrained by the onboard polyfuse.",
-      "A matching connector does not establish compatibility with every panel scan arrangement."
+      "The onboard polyfuse limits USB-C current.",
+      "A matching connector doesn’t guarantee every panel scan layout works."
     ],
     "faqs": [
       {
         "q": "Can I power the whole sign from USB-C?",
-        "a": "The project lists USB-C as an option but explicitly identifies its fuse limit. Size the supply and power path for the brightest intended content and consult the barrel supply guidance for higher loads."
+        "a": "USB-C works, but its fuse limits current. Size the supply for your brightest content and follow the barrel supply guidance for higher loads."
       },
       {
         "q": "Why does a clock work but a white screen reset the board?",
-        "a": "White lights many more channels at once. Check the voltage at the panel under load, cable resistance and current limits before blaming the graphics sketch."
+        "a": "White lights far more channels. Check panel voltage under load, cable resistance and current limits before blaming the sketch."
       }
     ],
     "links": {
@@ -2100,63 +2100,63 @@
     }
   },
   "garagetinkering--video_game_mini_maps": {
-    "tagline": "Garage Tinkering’s minimap uses an ESP32-P4 display, offline map tiles and an external position feed to create a game-style moving map without a live tile service.",
+    "tagline": "Garage Tinkering’s minimap uses an ESP32-P4 display, offline map tiles and an external position feed to make a game-style moving map with no live tile service.",
     "overview": [
-      "The map and the location arrive by completely different routes. A prepared SD card supplies images for the area of interest. The demonstration receives a GPS position from another device over CAN bus. Planning a build therefore starts with two questions, which geographic area needs to be present on the card and what equipment will supply coordinates in the expected format?",
-      "The display is designed around a 3.4-inch Waveshare board. A small fixed area and a known sequence of coordinates make a better first demonstration than a road test. Move the test position across the edge of a tile and watch for gaps. That checks the directory structure and nearby tile coverage in a way that a single centered picture cannot."
+      "An SD card holds the map images; the demo gets a GPS position from another device over CAN bus. Decide which area the card covers and what sends coordinates in the expected format.",
+      "It is built for a 3.4-inch Waveshare board. Test on the bench with a small area and known coordinates, moving across a tile edge to check for gaps."
     ],
     "features": [
       {
         "title": "Offline tile hierarchy",
-        "detail": "The default layout is tiles1/z/x/y.bin, where the folder levels encode zoom and horizontal position and the filename selects the vertical tile. The author recommends zoom level 16."
+        "detail": "The default layout is tiles1/z/x/y.bin: folders set zoom and horizontal position, the filename the vertical tile. The author recommends zoom level 16."
       },
       {
         "title": "Dedicated map graphics",
-        "detail": "The main application includes assets for the vehicle marker, north pointer, map background and missing-satellite indication. These give the display a visual vocabulary independent of the underlying map imagery."
+        "detail": "The app has its own art for the vehicle marker, north pointer, map background and a missing-satellite indicator."
       }
     ],
     "howItWorks": [
-      "The ESP-IDF application combines LVGL with the board support package. Separate CANBus_Driver and gps_locator components handle the position side, while the display code works with stored image tiles. The demonstration listens for an external GPS message with identifier 0x430.",
-      "An identifier alone does not specify how coordinates are packed. Check the source’s field layout and units before connecting a different sender. A serial GPS receiver would need an input implementation that supplies equivalent position data to the application."
+      "The ESP-IDF app uses LVGL and the board support package, with CANBus_Driver and gps_locator handling position. The demo listens for a GPS message with identifier 0x430.",
+      "The identifier doesn’t define how coordinates are packed, so check the field layout and units before connecting another sender. A serial GPS receiver would need new input code supplying the same data."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Waveshare ESP32-P4 3.4-inch display board",
-        "SD card containing compatible binary image tiles",
-        "External GPS source and suitable CAN interface"
+        "SD card with compatible binary image tiles",
+        "External GPS source and a CAN interface"
       ],
       "prerequisites": [
-        "ESP-IDF build environment and project board configuration",
-        "Authorized offline imagery converted into the expected tile format",
-        "A known coordinate and surrounding tiles for bench verification"
+        "ESP-IDF build environment and board configuration",
+        "Authorized offline imagery converted to the tile format",
+        "A known coordinate and surrounding tiles for bench testing"
       ],
-      "notes": "The author expects a 4-inch variant to work with a configuration change. The documented demonstration uses the 3.4-inch model."
+      "notes": "The author expects a 4-inch variant to work with a configuration change. The documented demo uses the 3.4-inch model."
     },
     "setupAndUsage": [
-      "Inspect the selected board configuration and build the ESP-IDF project for the 3.4-inch reference hardware.",
-      "Prepare a small map area at zoom 16 and preserve the tiles1 directory hierarchy on the card.",
-      "Install the firmware and verify display orientation and card access before introducing a position feed.",
-      "Use a controlled bench sender matching the demonstration’s CAN message layout and check a known coordinate.",
-      "Move through neighboring tiles and test missing coverage and loss of position before planning a physical installation."
+      "Check the board configuration and build the ESP-IDF project for the 3.4-inch hardware.",
+      "Prepare a small area at zoom 16 and keep the tiles1 folder structure on the card.",
+      "Flash the firmware and confirm orientation and card access before adding a position feed.",
+      "Use a bench sender matching the demo’s CAN message layout and check a known coordinate.",
+      "Test tile edges, missing coverage and lost position before installing."
     ],
     "useCases": [
       "Build a moving map for a stationary driving simulator.",
-      "Display a private test course using preloaded imagery.",
+      "Show a private test course from preloaded imagery.",
       "Study tile boundary handling on a small circular dashboard."
     ],
-    "alternatives": "A phone navigation application supplies routing and downloadable maps in one package. This project exposes the position interface and rendering code for a custom display where the builder controls the map assets.",
+    "alternatives": "A phone navigation app gives routing and maps in one package. This project gives you the position interface and rendering code for a custom display with your own maps.",
     "limitations": [
-      "The README specifies attribution and noncommercial use.",
-      "A serial GPS input is suggested as an extension. The demonstration expects CAN data."
+      "The README requires attribution and noncommercial use.",
+      "Serial GPS input is a suggested extension. The demo expects CAN data."
     ],
     "faqs": [
       {
         "q": "Can I copy ordinary PNG map tiles onto the card?",
-        "a": "The application expects binary images at specific paths. Verify the encoded pixel format against the loader before converting a full region. Renaming a PNG does not convert it."
+        "a": "No. The app expects binary images at specific paths, and renaming a PNG doesn’t convert it. Check the pixel format against the loader before converting a region."
       },
       {
         "q": "Does the display include turn-by-turn routing?",
-        "a": "The documented build presents a position on offline tiles. It does not establish a route calculation or spoken navigation service."
+        "a": "No. It shows a position on offline tiles, with no route calculation or spoken navigation."
       }
     ],
     "links": {
@@ -2485,62 +2485,62 @@
     }
   },
   "shaggyone--multiboard-parametric": {
-    "tagline": "Multiboard Parametric generates wall organizer tiles by cell count in a single OpenSCAD file. It exposes the edge geometry and thread dimensions needed to fit custom-width sections into a larger board.",
+    "tagline": "Multiboard Parametric generates wall organizer tiles by cell count from one OpenSCAD file, exposing the edge geometry and threads you need to fit custom-width sections into a larger board.",
     "overview": [
-      "A narrow strip beside a cabinet may have room for three columns of storage even when a standard square tile would overhang. This model lets the builder specify width and height separately. A three-by-two test section is small enough to check a connector, inspect a boundary and try an accessory before committing to a wall of printed parts.",
-      "The distinction between the nominal grid and the outer contour matters. The source uses a 25 mm cell size and a 6.4 mm height. Multiplying eight columns by six rows gives a nominal grid span of 200 by 150 mm. Edge teeth can extend beyond those reference lines, so measure the actual rendered bounds when planning a tight fit or positioning the part on a build plate."
+      "A narrow strip beside a cabinet may fit three columns of storage where a standard tile would overhang. This model sets width and height separately. Print a three-by-two test piece to check a connector, an edge and an accessory before printing a wall.",
+      "The source uses a 25 mm cell and 6.4 mm height, so eight by six cells is a nominal 200 by 150 mm grid. Edge teeth stick out past that, so measure the rendered bounds for tight fits or bed placement."
     ],
     "features": [
       {
         "title": "Boundary selection",
-        "detail": "The file exposes core, side and corner choices. The README describes a side example with teeth on the right, which helps when laying out neighboring tiles."
+        "detail": "Choose core, side or corner tiles. The README’s side example has teeth on the right, useful when laying out neighbors."
       },
       {
         "title": "Separate thread geometry",
-        "detail": "The source specifies a 2.5 mm pitch for the large thread and 3 mm for the small one. Changing overall scale in a slicer would alter both pitches along with the footprint."
+        "detail": "The large thread has a 2.5 mm pitch, the small one 3 mm. Scaling in a slicer changes both, along with the footprint."
       }
     ],
     "howItWorks": [
-      "OpenSCAD derives the angled cell outlines from the pitch using trigonometric relationships. The core base builds lists of points along each boundary, repeating the edge pattern once per cell. This is why changing x_cells or y_cells preserves the spacing of the repeated holes.",
-      "The larger and smaller openings have distinct diameters and profile parameters. Print a small sample in the intended orientation and try the actual accessory. If only one opening binds, investigate that profile or extrusion accuracy before changing a shared dimension."
+      "OpenSCAD derives the angled cell outlines from the pitch. The core base repeats the edge pattern once per cell, so changing x_cells or y_cells keeps hole spacing.",
+      "The large and small openings have separate diameters and profiles. Print a sample in the real orientation and try the accessory. If only one opening binds, check that profile or extrusion accuracy before changing a shared dimension."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "OpenSCAD and multiboard_base.scad",
-        "Multiboard-style accessories for physical fit testing",
-        "3D printer capable of resolving the thread profiles"
+        "Multiboard-style accessories for fit testing",
+        "3D printer that can resolve the thread profiles"
       ],
       "prerequisites": [
         "Measured wall area and chosen edge orientation",
-        "Slicer with an accurate preview and a known filament profile"
+        "Slicer with accurate preview and a known filament profile"
       ],
-      "notes": "The README repeats the side call in its corner example. Use the source’s type selection and inspect the rendered boundary instead of copying that line literally."
+      "notes": "The README’s corner example repeats the side call. Use the source’s type selection and check the rendered edge."
     },
     "setupAndUsage": [
-      "Open multiboard_base.scad and preview the supplied eight-by-six core configuration.",
-      "Set x_cells and y_cells to a small test size and select the required tile type.",
-      "Compare the toothed boundaries with the orientation of adjacent tiles and inspect the full bounding box.",
-      "Render and export the test piece without changing scale. Check sliced thread detail and perimeter continuity.",
-      "Print a mating pair and test the intended accessories before expanding to the final wall dimensions."
+      "Open multiboard_base.scad and preview the default eight-by-six core.",
+      "Set x_cells and y_cells to a small test size and pick the tile type.",
+      "Match the toothed edges to neighboring tiles and check the bounding box.",
+      "Export the test piece unscaled and check thread detail and perimeters in the slicer.",
+      "Print a mating pair and test your accessories before making the full wall."
     ],
     "useCases": [
-      "Fill a narrow gap beside an existing tool panel.",
-      "Generate a short edge piece for a printer with limited bed area.",
-      "Compare fit of small and large threaded accessories using a compact sample."
+      "Fill a narrow gap beside a tool panel.",
+      "Make a short edge piece for a small printer bed.",
+      "Test small and large threaded accessories on a compact sample."
     ],
-    "alternatives": "The reference Multiboard tile on Thangs gives a ready-made starting shape. This script is useful when the number of cells or edge arrangement needs to change while preserving the underlying pitch.",
+    "alternatives": "The reference Multiboard tile on Thangs is a ready-made shape. Use this script for a different cell count or edge layout on the same pitch.",
     "limitations": [
-      "The README contains an ambiguous corner example.",
-      "The model supplies geometry without a rated wall load or validation for a particular anchor."
+      "The README’s corner example is ambiguous.",
+      "Geometry only: no rated wall load or tested anchor."
     ],
     "faqs": [
       {
         "q": "Can I shrink an eight-cell tile to fit a smaller printer?",
-        "a": "Reduce the number of cells and join sections. Uniform scaling changes hole spacing and thread dimensions, making standard accessories harder to fit."
+        "a": "Use fewer cells and join sections. Scaling changes hole spacing and threads, so standard accessories won’t fit."
       },
       {
         "q": "Is a three-by-two tile exactly 75 by 50 mm?",
-        "a": "Those are the nominal grid dimensions. Inspect the rendered edge projections before designing a surrounding frame."
+        "a": "That’s the nominal grid. Check the rendered edge teeth before designing a frame."
       }
     ],
     "links": {
@@ -2612,24 +2612,24 @@
     }
   },
   "3mfconsortium--lib3mf": {
-    "tagline": "lib3mf gives applications a way to read, write and validate 3MF manufacturing files. The C++ implementation and language bindings let a converter inspect objects and their placement without a desktop slicer.",
+    "tagline": "lib3mf lets applications read, write and validate 3MF manufacturing files. Its C++ core and language bindings let a converter inspect objects and placement without a desktop slicer.",
     "overview": [
-      "A 3MF file can describe more than an unordered collection of triangles. A model may contain reusable objects and a build that places several instances of them. A viewer that displays only the first mesh can therefore show a completely different arrangement from the intended print. The library provides access to the package structure so an application can distinguish stored resources from the objects actually placed for production.",
-      "That distinction is valuable in a print intake service. Before a part ever reaches a slicer, the service can check the unit convention, list build items and identify files that need closer inspection. A small command-line report is also an effective regression test when replacing an exporter or updating a CAD application."
+      "A 3MF file can hold reusable objects plus a build that places several copies. A viewer showing only the first mesh can show the wrong layout. The library exposes the package structure, so your app can tell stored resources from objects placed for printing.",
+      "A print intake service can check units, list build items and flag files before slicing. A small command-line report also makes a good regression test when you swap an exporter."
     ],
     "features": [
       {
         "title": "SDK examples",
-        "detail": "The dynamic C++ ExtractInfo.cpp example gives a compact starting point for opening a model and inspecting its content. The release SDK provides language-specific material alongside the native implementation."
+        "detail": "The dynamic C++ ExtractInfo.cpp example opens a model and inspects it. The release SDK adds per-language material next to the native library."
       },
       {
         "title": "Conversion and validation",
-        "detail": "Readers and writers can be combined in a round-trip test. Comparing object counts, transforms and reported warnings provides more evidence than simply checking that an output file exists."
+        "detail": "Round-trip through a reader and writer, then compare object counts, transforms and warnings, not just that a file exists."
       }
     ],
     "howItWorks": [
-      "The application creates a model and uses the appropriate reader to populate it from the 3MF package. Resource objects hold reusable geometry and properties. Build items refer to the objects and describe how they appear in the build. An exporter needs to retain those relationships when the destination supports them.",
-      "Different language bindings expose the underlying library through a platform-specific runtime. When distributing a command-line utility, verify that the native library can be found on a clean installation and that the binding belongs to the same release."
+      "Your app creates a model and fills it from the package with a reader. Resource objects hold reusable geometry and properties; build items point to them and set how they appear in the build. An exporter should keep those links when the target supports them.",
+      "When shipping a tool, confirm a clean install finds the native library and the binding matches its release."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2638,37 +2638,37 @@
         "CMake build files for source builds"
       ],
       "prerequisites": [
-        "Matching release SDK and native library for the host architecture",
+        "Matching release SDK and native library for your architecture",
         "A small test package with known dimensions and placements",
-        "Compiler or runtime for the selected binding"
+        "Compiler or runtime for your binding"
       ],
-      "notes": "Check the required 3MF extensions and receiving application together. A vendor’s slicer project may include private settings beyond the interoperable model."
+      "notes": "Check which 3MF extensions the receiving app needs. A vendor’s slicer project may hold private settings outside the shared model."
     },
     "setupAndUsage": [
-      "Download the release SDK for the target system and locate its example programs.",
-      "Run ExtractInfo or the equivalent binding example on a simple known file.",
-      "Inspect units, resources and build items separately. Include a repeated instance with a nonzero translation in the test.",
-      "Write a new 3MF package and reopen it through the reader, collecting validation messages.",
-      "Compare dimensions and placements in the receiving slicer before accepting a batch conversion."
+      "Download the release SDK for your system and find its examples.",
+      "Run ExtractInfo or the matching binding example on a simple known file.",
+      "Check units, resources and build items separately, including a repeated instance with a nonzero translation.",
+      "Write a new 3MF package, reopen it and collect validation messages.",
+      "Compare dimensions and placements in the receiving slicer before a batch conversion."
     ],
     "useCases": [
-      "Generate a parts inventory for a print service upload queue.",
-      "Test that a CAD exporter preserves repeated components and their positions.",
-      "Convert legacy mesh assets into a package with explicit units."
+      "List parts in a print service upload queue.",
+      "Test that a CAD exporter keeps repeated components and positions.",
+      "Convert old mesh assets into a package with explicit units."
     ],
-    "alternatives": "An STL parser is sufficient for a single bare triangle mesh. lib3mf becomes valuable when an application needs structured manufacturing data. PrusaSlicer handles the later task of translating geometry into machine instructions.",
+    "alternatives": "An STL parser is enough for one bare mesh. lib3mf matters when you need structured manufacturing data. PrusaSlicer handles the later step of turning geometry into machine instructions.",
     "limitations": [
-      "Format validation cannot establish that a part will print successfully on a particular machine.",
-      "Converting to a simpler format can discard properties and instance relationships."
+      "Passing validation doesn’t mean a part will print well on a given machine.",
+      "Converting to a simpler format can drop properties and instance links."
     ],
     "faqs": [
       {
         "q": "Why do I see fewer meshes than printed parts?",
-        "a": "The same mesh resource can be used by several build items. Inspect the references and transforms before treating the mesh count as the number of physical copies."
+        "a": "Several build items can share one mesh. Check references and transforms before counting copies."
       },
       {
         "q": "Does lib3mf generate G-code?",
-        "a": "Its purpose is manufacturing file interchange and validation. Feed the resulting geometry to a slicer with the correct printer and material settings to generate toolpaths."
+        "a": "No. It handles file exchange and validation. Send the geometry to a slicer with the right printer and material settings for toolpaths."
       }
     ],
     "links": {
@@ -2804,62 +2804,62 @@
     }
   },
   "jbatonnet--rinkhals": {
-    "tagline": "Rinkhals extends selected Anycubic Kobra OS printers with local tools including Moonraker, Mainsail and Fluidd. The original repository now directs users to the community-maintained project.",
+    "tagline": "Rinkhals adds local tools such as Moonraker, Mainsail and Fluidd to selected Anycubic Kobra OS printers. The original repository now points to the community project.",
     "overview": [
-      "The first part of a Rinkhals installation is identifying the printer precisely. The original compatibility table distinguishes the Kobra 3, Kobra 3 V2 and Kobra 3 Max, each with its own software versions. On the Kobra 2 Pro it goes further and identifies a particular mainboard revision. A matching product family name is a poor basis for choosing an installation package.",
-      "The original maintainer announced a move to rinkhals-community/Rinkhals and listed 1 July 2026 as the deprecation date for the old repository. Its README remains useful for understanding the design and known historical limitations. Use the community project for current releases, installation instructions, support requests and confirmation that a recent vendor update is compatible."
+      "Identify your printer exactly first. The original table separates the Kobra 3, Kobra 3 V2 and Kobra 3 Max, each with its own software versions, and names a mainboard revision for the Kobra 2 Pro.",
+      "The maintainer moved the project to rinkhals-community/Rinkhals, with 1 July 2026 as the old repository’s deprecation date. Its README still explains the design and past limits. Use the community project for releases, install steps, support and vendor-update compatibility."
     ],
     "features": [
       {
         "title": "Local printer interfaces",
-        "detail": "Moonraker makes supported printer functions available to Mainsail or Fluidd. An operator familiar with those dashboards can inspect the machine through a browser on the local network."
+        "detail": "Moonraker exposes supported printer functions to Mainsail or Fluidd, so you can check the machine from a browser on your local network."
       },
       {
         "title": "Model-specific guidance",
-        "detail": "The original documentation separates printer configuration from the quick start. That distinction is valuable when a working machine only needs a different interface and no motion or heater changes."
+        "detail": "The docs keep printer configuration apart from the quick start, useful when a machine only needs a new interface, not motion or heater changes."
       }
     ],
     "howItWorks": [
-      "Rinkhals targets printers that already run Anycubic’s Kobra OS environment. The added services run alongside parts of that existing system. Their ability to communicate with the printer depends on the software base supplied by Anycubic, which is why a vendor firmware change can matter even when the screen and mechanics look identical.",
-      "The historical table lists Kobra 3 versions 2.4.5 and 2.4.6.7 and Kobra S1 versions 2.6.0.0 and 2.7.0.9. Those examples illustrate how narrowly releases were qualified. Confirm the current combination before making changes."
+      "Rinkhals runs its services alongside parts of Anycubic’s Kobra OS and depends on that software base. A vendor firmware change can break it even when the screen and mechanics look the same.",
+      "The historical table lists Kobra 3 versions 2.4.5 and 2.4.6.7 and Kobra S1 versions 2.6.0.0 and 2.7.0.9. Releases were qualified that narrowly, so confirm your combination first."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Historically listed Kobra 3, 3 V2, 3 Max, S1 and S1 Max variants",
-        "Kobra 2 Pro with the specified Trigorilla Spe B v1.0.x board in the original matrix"
+        "Kobra 2 Pro with the Trigorilla Spe B v1.0.x board in the original matrix"
       ],
       "prerequisites": [
-        "Exact printer model, mainboard revision and installed Kobra OS version",
+        "Exact printer model, mainboard revision and Kobra OS version",
         "Current community compatibility guide and matching release",
-        "Backup of personal settings and a documented recovery route"
+        "Settings backup and a documented recovery route"
       ],
-      "notes": "The old Kobra 2 Pro entry flags problems reported on 3.1.4. Treat the historical list as context when checking current support."
+      "notes": "The old Kobra 2 Pro entry flags problems reported on 3.1.4. Treat the historical list as context only."
     },
     "setupAndUsage": [
-      "Record the complete machine identity and vendor software version before downloading anything.",
-      "Open the community repository and check the current model page, release notes and recovery procedure.",
-      "Save existing settings and follow only the quick start for the confirmed model and release.",
-      "After startup, open the selected local dashboard and compare temperatures and machine state with the printer display.",
-      "Verify ordinary operation with a supervised test job before considering optional configuration changes."
+      "Record the machine identity and vendor software version before downloading anything.",
+      "Check the community model page, release notes and recovery procedure.",
+      "Save your settings and follow only the quick start for your model and release.",
+      "Open the local dashboard and compare temperatures and machine state with the printer display.",
+      "Run a supervised test job before optional configuration changes."
     ],
     "useCases": [
-      "Use a familiar Fluidd display beside a supported Kobra printer.",
-      "Inspect a job through a local Mainsail session.",
-      "Evaluate a proposed vendor update against the community compatibility list before a maintenance window."
+      "Use Fluidd with a supported Kobra printer.",
+      "Watch a job in a local Mainsail session.",
+      "Check a vendor update against the community compatibility list before installing it."
     ],
-    "alternatives": "Stock Kobra OS keeps the manufacturer’s normal support path. Rinkhals offers additional local interfaces on qualified machines. A separate Raspberry Pi Klipper installation involves a different level of controller and firmware work.",
+    "alternatives": "Stock Kobra OS keeps the manufacturer’s support. Rinkhals adds local interfaces on qualified machines. A Raspberry Pi Klipper install means more controller and firmware work.",
     "limitations": [
       "The original project lists Kobra X as unsupported because its software base differs.",
-      "The maintainer warns that direct configuration changes can prevent the printer from operating or booting."
+      "The maintainer warns that direct configuration changes can stop the printer from operating or booting."
     ],
     "faqs": [
       {
         "q": "Which repository should receive a new issue?",
-        "a": "Use rinkhals-community/Rinkhals. The original README explicitly redirects requests and contributions there."
+        "a": "rinkhals-community/Rinkhals. The original README redirects requests and contributions there."
       },
       {
         "q": "Does Kobra 3 support imply support for every Combo or V2 release?",
-        "a": "No. Check the precise variant and installed firmware against the current table. Similar names can conceal different software requirements."
+        "a": "No. Check the exact variant and firmware against the current table. Similar names can hide different requirements."
       }
     ],
     "links": {
@@ -2931,24 +2931,24 @@
     }
   },
   "bpuhnk--mcp-klipper-docs": {
-    "tagline": "MCP Klipper Docs indexes the Klipper manuals for use inside an AI client. It can retrieve configuration sections and examples while a builder works through a printer setup.",
+    "tagline": "MCP Klipper Docs indexes the Klipper manuals for an AI client, so you can pull config sections and examples while setting up a printer.",
     "overview": [
-      "A question about a probe often spans more than one manual page. The configuration reference defines a setting, the probe guide explains its physical purpose and the troubleshooting notes may describe a symptom. This server gives a Model Context Protocol client several ways to reach those documents without relying on a model to recall the exact option name.",
-      "That is especially helpful when maintaining a heavily commented printer.cfg. An operator can ask for the reference section behind an unfamiliar option, read the surrounding example and decide whether it applies to the installed hardware. The documentation service has no direct knowledge of a printer’s wiring. A plausible answer still needs to be checked against the board schematic and installed Klipper version."
+      "A probe question can span the config reference, the probe guide and troubleshooting notes. This server lets a Model Context Protocol client fetch those documents instead of trusting a model to recall option names.",
+      "With a heavily commented printer.cfg, ask for the reference section behind an option and decide if its example fits. The server knows nothing about your wiring, so check answers against the board schematic and your Klipper version."
     ],
     "features": [
       {
         "title": "Targeted option lookup",
-        "detail": "get_config_option can include examples for a section such as stepper_x. This narrows the review when a broad search returns several unrelated mentions of an axis."
+        "detail": "get_config_option can include examples for a section such as stepper_x, cutting through unrelated axis mentions."
       },
       {
         "title": "Browsable resources",
-        "detail": "The klipper://docs/ resource scheme provides direct paths to documents such as Config_Reference, BLTouch, Installation and Troubleshooting. Index statistics help diagnose an empty result."
+        "detail": "The klipper://docs/ scheme links straight to documents such as Config_Reference, BLTouch, Installation and Troubleshooting. Index statistics help diagnose empty results."
       }
     ],
     "howItWorks": [
-      "A Git synchronization layer supplies Markdown from the Klipper repository. The parser organizes the documents and Lunr.js builds a text index. The TypeScript server exposes search, configuration lookup, browsing and statistics to the MCP client. After indexing, a query can return relevant passages without reading every manual in full.",
-      "The client launches the server using the configured command and arguments. An installed Node entry point and an npx package invocation are both documented. A container option is also available for users who prefer an isolated runtime."
+      "A Git sync layer pulls Markdown from the Klipper repository, a parser organizes it and Lunr.js indexes it. The TypeScript server exposes search, config lookup, browsing and statistics, returning passages without reading every manual.",
+      "The client launches the server with the configured command and arguments. The docs cover an installed Node entry point, an npx package call and a container option for an isolated runtime."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2958,23 +2958,23 @@
       "prerequisites": [
         "Git and initial access to the Klipper documentation source",
         "npm or a prepared server installation",
-        "The actual printer’s configuration and hardware references for comparison"
+        "Your printer’s configuration and hardware references for comparison"
       ],
-      "notes": "A documentation index can describe a newer release than the machine runs. Check the relevant change history before adopting a newly documented option."
+      "notes": "The index may describe a newer release than your machine runs. Check the change history before using a newly documented option."
     },
     "setupAndUsage": [
-      "Choose the npm package or container setup and verify the required runtime on the client host.",
-      "Register the klipper-docs server in the MCP client using the actual executable path or a reviewed package version.",
-      "Restart the client and request get_index_stats to check that documents have been indexed.",
-      "Search for a known topic such as BLTouch and open the source document alongside the configuration reference.",
-      "Request examples for one section and compare the retrieved text with the installed machine configuration before editing."
+      "Pick the npm package or container setup and check the runtime on the client host.",
+      "Register the klipper-docs server in the client with the real executable path or a reviewed package version.",
+      "Restart the client and call get_index_stats to confirm documents are indexed.",
+      "Search a known topic such as BLTouch and open it beside the configuration reference.",
+      "Request examples for one section and compare them with your configuration before editing."
     ],
     "useCases": [
-      "Trace an unfamiliar stepper setting during a printer rebuild.",
+      "Trace an unfamiliar stepper setting during a rebuild.",
       "Compare the probe installation guide with its configuration options.",
-      "Prepare source-linked answers for a makerspace’s Klipper support notes."
+      "Write source-linked answers for a makerspace’s Klipper support notes."
     ],
-    "alternatives": "A browser search of the official Klipper site is sufficient for an occasional lookup. This server is useful for repeated, structured retrieval inside an MCP workspace. Moonraker serves the separate role of interacting with a running printer.",
+    "alternatives": "For an occasional lookup, search the official Klipper site. This server suits repeated retrieval in an MCP workspace. Moonraker does a different job: talking to a running printer.",
     "limitations": [
       "Initial synchronization depends on access to the documentation source.",
       "Search results cannot validate physical pins, wiring or safe travel limits."
@@ -2982,11 +2982,11 @@
     "faqs": [
       {
         "q": "Does the server need access to my printer?",
-        "a": "The documented index is built from Klipper manuals. Search and configuration lookup can operate without a live printer connection."
+        "a": "No. The index is built from the Klipper manuals, so search and lookup work without a live printer."
       },
       {
         "q": "Why does a familiar setting return no results?",
-        "a": "Check index statistics and synchronization first. Try the exact section name or browse Config_Reference directly. Then confirm the option exists in the documentation revision being indexed."
+        "a": "Check index statistics and sync first. Try the exact section name or browse Config_Reference. Then confirm the option exists in the indexed revision."
       }
     ],
     "links": {
@@ -2994,29 +2994,29 @@
     }
   },
   "moggieuk--happy-hare": {
-    "tagline": "Happy Hare coordinates automatic filament changes in Klipper. Version 4 supports several feeder architectures and can manage multiple material units on the same printer.",
+    "tagline": "Happy Hare runs automatic filament changes in Klipper. Version 4 supports several feeder designs and multiple material units on one printer.",
     "overview": [
-      "A successful color change depends on a sequence of physical events. The old filament must leave the shared path, the requested spool must be selected and the replacement must arrive at the extruder in a usable state. A failure halfway through can leave the slicer’s idea of the active tool different from what is actually in the nozzle. Happy Hare brings those operations into Klipper where the operator can inspect them.",
-      "The project supports both mechanisms that move a selector between inputs and designs that dedicate a drive to each gate. That flexibility is useful when changing feeder designs or combining units. It also makes the hardware inventory important. Count the gates, identify which motors are shared and record every sensor location before starting the installer."
+      "A color change is a chain of steps: unload the old filament, select the new spool and feed it to the extruder. A failure midway can leave the slicer’s active tool out of step with the nozzle. Happy Hare runs these steps in Klipper, where you can inspect them.",
+      "It supports selectors that move between inputs and designs with a drive per gate. Before installing, count the gates, note shared motors and record every sensor location."
     ],
     "features": [
       {
         "title": "Guided hardware selection",
-        "detail": "Version 4 uses a Kconfig menuconfig installer to select the material unit, control board and toolhead arrangement. The resulting configuration reflects the chosen mechanism."
+        "detail": "Version 4’s Kconfig menuconfig installer picks the material unit, control board and toolhead arrangement, and writes a matching configuration."
       },
       {
         "title": "Operator interfaces",
-        "detail": "Native material changer panels in Mainsail and Fluidd expose status and controls. Console and KlipperScreen workflows provide additional ways to inspect the unit during commissioning."
+        "detail": "Native changer panels in Mainsail and Fluidd show status and controls. Console and KlipperScreen workflows also help during commissioning."
       }
     ],
     "howItWorks": [
-      "Happy Hare runs as a Klipper extension that drives the material changer hardware. The slicer requests a tool, and the configured mechanism translates that request into gate selection and filament movement. Sensor positions and calibrated distances provide the context for interpreting whether a load or unload has completed.",
-      "Version 4 reorganizes configuration around modular units. Its file layout differs from version 3 in both directions. Keep a working copy of the old installation for reference and transfer measured values deliberately through the new setup instead of replacing generated files wholesale."
+      "Happy Hare is a Klipper extension that drives the changer. A slicer tool request becomes gate selection and filament movement. Sensor positions and calibrated distances tell it whether a load or unload finished.",
+      "Version 4 organizes configuration around modular units, and its files are incompatible with version 3. Keep the old install as a reference and carry measured values over by hand."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Supported Box Turtle, ERCF, Tradrack, EMU and other listed changers",
-        "Selector or gear-per-gate mechanisms with suitable controller hardware",
+        "Selector or gear-per-gate mechanisms with suitable controllers",
         "Klipper printer with compatible toolhead and filament path"
       ],
       "prerequisites": [
@@ -3024,33 +3024,33 @@
         "Motor, sensor and gate inventory",
         "Slicer configured for the intended logical tools"
       ],
-      "notes": "Check the specific unit’s documentation for optional sensors and supported arrangements. Two feeders with the same number of inputs can need very different driver configurations."
+      "notes": "Check your unit’s docs for optional sensors and supported arrangements. Two feeders with the same input count can need very different driver configurations."
     },
     "setupAndUsage": [
-      "Back up Klipper and any existing material changer settings. Identify whether the installation is v3 or v4.",
-      "Follow the v4 installation guide and select the exact unit, controller and toolhead in menuconfig.",
-      "Check sensor transitions and motor direction for one gate at a time before feeding a full path.",
-      "Calibrate travel and run supervised load and unload cycles for each intended input.",
-      "Verify slicer tool assignments with a small two-material test and inspect the panel during each change."
+      "Back up Klipper and any changer settings, and check whether the install is v3 or v4.",
+      "Follow the v4 installation guide and select your exact unit, controller and toolhead in menuconfig.",
+      "Check sensor transitions and motor direction one gate at a time first.",
+      "Calibrate travel and run supervised load and unload cycles on each input.",
+      "Test tool assignments with a small two-material print and watch the panel at each change."
     ],
     "useCases": [
       "Commission an ERCF build from the printer dashboard.",
-      "Map physical spool positions to logical slicer tools on a Box Turtle.",
-      "Operate more than one compatible changer on a custom Klipper printer."
+      "Map spool positions to slicer tools on a Box Turtle.",
+      "Run several compatible changers on a custom Klipper printer."
     ],
-    "alternatives": "Mechanism-specific macros can handle a fixed feeder. Happy Hare provides shared controls and a common installation approach for several mechanical designs, especially useful when a printer evolves over time.",
+    "alternatives": "Mechanism-specific macros can run a fixed feeder. Happy Hare gives shared controls and one install approach across several designs, which helps as a printer changes.",
     "limitations": [
       "Version 3 and version 4 configuration files are mutually incompatible.",
-      "Mechanical drag and poor filament tips can still cause a failed load despite correct software settings."
+      "Mechanical drag and poor filament tips can still cause a failed load with correct software settings."
     ],
     "faqs": [
       {
         "q": "Can I keep my v3 configuration during an upgrade?",
-        "a": "Keep it as a reference and backup. Version 4 requires its own layout and guided setup. Verify each transferred calibration against the actual mechanism."
+        "a": "Keep it as a backup and reference. Version 4 needs its own layout and guided setup. Check each transferred calibration on the real mechanism."
       },
       {
         "q": "Why does the wrong color load after a successful change?",
-        "a": "Check the slicer tool number against the physical gate mapping and spool assignment. A completed feed only confirms movement, not the identity of the installed material."
+        "a": "Check the slicer tool number against the gate mapping and spool assignment. A completed feed confirms movement, not which material is loaded."
       }
     ],
     "links": {
@@ -3185,24 +3185,24 @@
     }
   },
   "thinkartwork--print3d": {
-    "tagline": "ThinkArtWork’s Print3D connects an AI client to local modeling engines, slicers and printer services. It keeps editable design revisions and geometric checks between a written request and a physical job.",
+    "tagline": "Print3D by ThinkArtWork connects an AI client to local modeling engines, slicers and printers, keeping editable design revisions and geometry checks along the way.",
     "overview": [
-      "A three-compartment tray sounds simple until the first fit check. Does the requested width describe the outside or the usable pocket? How thick are the dividers, and how much clearance does the drawer need? Print3D can turn those constraints into a build123d script and render the result. Keeping that script means a revised measurement can produce another version without reconstructing a mesh by hand.",
-      "The service also accepts existing STL, GLB, OBJ and STEP material. A routing tool recommends an available engine for the task. FreeCAD is useful for STEP input, while a Blender script offers more freedom for sculptural surfaces. A dimensional bracket and a decorative relief have different acceptance criteria, even when both eventually go through the same slicer."
+      "For a three-compartment tray, is the width outside or pocket size? How thick are the dividers, and how much drawer clearance? Print3D turns those constraints into a build123d script and renders it. Change a measurement and the kept script makes a new version.",
+      "It also imports STL, GLB, OBJ and STEP files, and a routing tool suggests an engine: FreeCAD for STEP input, a Blender script for sculptural surfaces. A dimensional bracket and a decorative relief need different checks."
     ],
     "features": [
       {
         "title": "Splitting and assembly checks",
-        "detail": "The build123d split tool supports one to three cutting planes and optional dowel holes. Assembly checks compare pairs of parts and can report missing measurement evidence instead of treating an unsuccessful check as zero interference."
+        "detail": "The build123d split tool takes one to three cutting planes and optional dowel holes. Assembly checks compare part pairs and report missing measurements instead of calling a failed check zero interference."
       },
       {
         "title": "Print preparation",
-        "detail": "The service estimates thin walls, open edges, overhangs and bed contact. It can rank orientations and prepare a dry run before invoking a configured slicer."
+        "detail": "It estimates thin walls, open edges, overhangs and bed contact, ranks orientations and dry-runs before calling a slicer."
       }
     ],
     "howItWorks": [
-      "The self-hosted Model Context Protocol service communicates over standard input and output or streamable HTTP. A client requests a route, creates or imports an asset and obtains previews and measurements. Installed engines perform the geometry work. An engine recommendation does not install its dependencies automatically.",
-      "The slicing adapters cover OrcaSlicer, PrusaSlicer and Bambu Studio. The service rechecks source mesh identity and printer readiness before sending through a supported connection. Review the actual toolpaths and target machine even when automated checks pass."
+      "The self-hosted Model Context Protocol service runs over standard input and output or streamable HTTP. A client picks a route, creates or imports an asset and gets previews and measurements. Installed engines do the geometry; recommending one doesn’t install its dependencies.",
+      "Adapters cover OrcaSlicer, PrusaSlicer and Bambu Studio. Before sending a job, the service rechecks the source mesh and printer readiness. Still review the toolpaths and machine yourself."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3212,24 +3212,24 @@
       ],
       "prerequisites": [
         "Compatible MCP client and a persistent Print3D environment",
-        "Selected modeling engine and supported slicer installation",
+        "Chosen modeling engine and supported slicer",
         "Correct printer and material profiles"
       ],
-      "notes": "The similarly named mfranzon project is a separate Hermes plugin. This repository provides an independent MCP service."
+      "notes": "The similarly named mfranzon project is a separate Hermes plugin, not this MCP service."
     },
     "setupAndUsage": [
-      "Initialize Print3D and run its doctor and engine checks in the environment the client will use.",
+      "Initialize Print3D and run its doctor and engine checks in the client’s environment.",
       "Register the server and request a read-only route for a small measured part.",
-      "Create the first asset, render a preview and verify overall and internal dimensions against the intended fit.",
-      "Run printability checks and a slicing dry run. Resolve unknown fit measurements before accepting the design.",
-      "Inspect the sliced layers, confirm the destination and authorize a supervised test print only after reviewing the job."
+      "Create the asset, render a preview and check outer and inner dimensions.",
+      "Run printability checks and a slicing dry run. Resolve unknown fit measurements first.",
+      "Inspect the sliced layers, confirm the destination, then approve a supervised test print."
     ],
     "useCases": [
-      "Regenerate a drawer tray after measuring the actual internal width.",
+      "Regenerate a drawer tray after measuring its real width.",
       "Split a long fixture into printable sections with locating pins.",
-      "Check a housing and lid for interference before committing filament."
+      "Check a housing and lid for interference before printing."
     ],
-    "alternatives": "Direct build123d scripting gives precise control over geometry. Print3D adds engine selection, asset revisions and printer handoff when the same conversational workflow needs to cover several stages.",
+    "alternatives": "Direct build123d scripting gives precise control. Print3D adds engine selection, asset revisions and printer handoff across several stages.",
     "limitations": [
       "A heuristic printability score cannot prove that a part will slice or fit.",
       "Temporary uvx environments may lose separately installed modeling engines."
@@ -3237,11 +3237,11 @@
     "faqs": [
       {
         "q": "Can I start from STEP instead of a prompt?",
-        "a": "Yes. The documented FreeCAD path supports STEP input. Install the local application and verify that the service detects it before requesting geometry changes."
+        "a": "Yes, through the documented FreeCAD path. Install FreeCAD locally and confirm the service detects it."
       },
       {
         "q": "Does an unknown fit result mean the parts touch?",
-        "a": "No. An unsuccessful measurement can return missing evidence. Confirm the interfaces with a successful distance and interference check before deciding whether contact is intentional."
+        "a": "No. A failed measurement can return missing evidence. Run a successful distance and interference check before judging contact."
       }
     ],
     "links": {
@@ -3249,24 +3249,24 @@
     }
   },
   "tengertechnologies--nonplanarinfill": {
-    "tagline": "NonPlanarInfill rewrites PrusaSlicer G-code so internal infill follows a sinusoidal Z path. The Python script offers a small, inspectable experiment in moving the nozzle vertically during extrusion.",
+    "tagline": "NonPlanarInfill rewrites PrusaSlicer G-code so internal infill follows a sinusoidal Z path. It is a small Python script for testing vertical nozzle motion while extruding.",
     "overview": [
-      "Most filament printers finish a line of infill at the same height where it began. This postprocessor divides a long move into shorter moves and assigns a height to each point. The printer must then coordinate vertical motion with horizontal travel and extrusion. A change that looks small on a graph can demand a lot from a Z mechanism designed mainly for occasional layer changes.",
-      "The source reveals a practical detail that the short README leaves implicit. The sine calculation uses the segment’s X coordinate. A line following Y at constant X samples the same phase throughout, while a line crossing the bed in X passes through several phases. Compare the two directions on a simple rectangular coupon before evaluating a complicated pattern."
+      "Most printers finish an infill line at its starting height. This postprocessor splits long moves into short ones with their own heights, so Z moves while the printer travels and extrudes, a big ask for a Z axis built for layer changes.",
+      "The source shows what the README skips: the sine uses each segment’s X coordinate. A Y line at constant X stays at one phase; an X line passes through several. Test both directions on a rectangular coupon first."
     ],
     "features": [
       {
         "title": "Adjustable waveform",
-        "detail": "Command-line arguments set amplitude and frequency. The source defaults are 0.6 and 1.1 respectively, while the README shows a different example. Neither set of numbers establishes a safe value for a particular machine."
+        "detail": "Arguments set amplitude and frequency. Source defaults are 0.6 and 1.1; the README shows other values. Neither is proven safe for your machine."
       },
       {
         "title": "Feature-aware processing",
-        "detail": "The parser looks for PrusaSlicer type comments including Internal infill and Solid infill. Keeping those markers in the exported text is important to identifying the intended moves."
+        "detail": "The parser looks for PrusaSlicer type comments such as Internal infill and Solid infill, so keep those markers in the export."
       }
     ],
     "howItWorks": [
-      "The segmentation routine measures XY distance and uses a nominal 1 mm segment length to choose the number of divisions. The script interpolates coordinates along the line and emits G1 moves with new Z and extrusion fields. The resulting file can contain many more commands than the slicer originally generated.",
-      "The modulation includes a scaling factor and the sine of frequency times X. Frequency therefore governs spatial variation in the file. The speed of the Z motion also depends on how quickly the printer traverses those coordinates. Examine both the height range and the required rate of change."
+      "The script measures XY distance and uses a nominal 1 mm segment length to set the divisions, then writes interpolated G1 moves with new Z and extrusion values. Expect many more commands than the original slice.",
+      "The Z offset is a scaling factor times the sine of frequency times X. Frequency sets the spatial pattern; Z speed depends on how fast the printer crosses it. Check height range and rate of change."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3275,25 +3275,25 @@
         "FDM machine with appropriate coordinated XYZ motion for any physical test"
       ],
       "prerequisites": [
-        "Backup of the original slice and a G-code viewer that displays Z changes",
+        "Original slice backup and a G-code viewer that shows Z changes",
         "Known machine travel, extrusion mode and nozzle clearance",
-        "A small test model with straightforward internal infill"
+        "A small test model with simple internal infill"
       ],
-      "notes": "Treat this as experimental toolpath modification. A successful script run gives no assurance that the nozzle clears previously deposited material."
+      "notes": "This is experimental toolpath editing. A clean script run doesn’t mean the nozzle will clear printed material."
     },
     "setupAndUsage": [
-      "Slice a small rectangular test with simple straight infill and preserve an untouched copy.",
-      "Check the exported type comments and extrusion conventions against the parser in nonPlanarInfill.py.",
-      "Configure PrusaSlicer’s postprocessing field with the Python interpreter, script path and explicit amplitude and frequency arguments.",
-      "Export a separate test file and compare coordinates, extrusion totals and transitions back to ordinary layers.",
-      "Review the complete modified path against machine limits and collision clearance before considering a slow supervised trial."
+      "Slice a small rectangular test with straight infill and keep an untouched copy.",
+      "Check the export’s type comments and extrusion conventions against the parser in nonPlanarInfill.py.",
+      "Set PrusaSlicer’s postprocessing field to the Python interpreter, script path and explicit amplitude and frequency.",
+      "Export a separate file and compare coordinates, extrusion totals and transitions to ordinary layers.",
+      "Check the full path against machine limits and collision clearance before a slow, supervised trial."
     ],
     "useCases": [
-      "Compare height variation along X and Y infill strokes.",
+      "Compare height variation on X and Y infill strokes.",
       "Measure how segmentation changes command count and file size.",
-      "Study how a slicer’s feature annotations can drive selective toolpath editing."
+      "Study how slicer feature comments can drive selective toolpath edits."
     ],
-    "alternatives": "Ordinary PrusaSlicer infill keeps a planar motion pattern. A dedicated nonplanar slicer can address more of the part geometry. This script isolates a narrower experiment on existing internal paths.",
+    "alternatives": "Standard PrusaSlicer infill stays planar, and a dedicated nonplanar slicer handles more of the part. This script is a narrow experiment on existing internal paths.",
     "limitations": [
       "The author warns that Gyroid and Archimedean Chords can take a very long time to process.",
       "Large or rapid Z excursions can introduce collisions or exceed machine capabilities."
@@ -3301,11 +3301,11 @@
     "faqs": [
       {
         "q": "Why does one direction look almost flat?",
-        "a": "The waveform uses X in its sine calculation. A constant-X stroke sees little variation along its length. Rotate a simple pattern and compare the resulting coordinates."
+        "a": "The sine uses X, so a constant-X stroke barely changes along its length. Rotate a simple pattern and compare coordinates."
       },
       {
         "q": "Will this make parts stronger?",
-        "a": "The repository demonstrates a toolpath change. It supplies no general strength guarantee. Compare controlled samples with the same material and loading direction before drawing conclusions."
+        "a": "The repository shows a toolpath change, not a strength guarantee. Compare controlled samples of the same material and load direction."
       }
     ],
     "links": {
@@ -3314,24 +3314,24 @@
     }
   },
   "quinndamerell--octoprint-octoeverywhere": {
-    "tagline": "OctoEverywhere connects an existing printer interface to remote access, webcam streaming and automated failure monitoring. The project supports direct plugins and companion services for several printer ecosystems.",
+    "tagline": "OctoEverywhere adds remote access, webcam streaming and automatic failure detection to your printer interface, with plugins or companion services for several printer ecosystems.",
     "overview": [
-      "A printer can already have an excellent interface on the workshop network. The remaining problem is getting a useful view of a long job while away from that network. OctoEverywhere lets an operator reach familiar OctoPrint, Mainsail or Fluidd controls and receive notifications when a job changes state. A camera adds visual context when a status percentage alone cannot show that a part has detached.",
-      "The correct installation depends on where software can run. OctoPrint has a plugin manager and a Klipper host can run an integration directly. For a printer appliance that should stay unchanged, a companion application on another computer can communicate over the local network. That second computer becomes part of the monitoring system and needs to stay awake."
+      "OctoEverywhere lets you reach your OctoPrint, Mainsail or Fluidd controls away from the workshop network and notifies you when a job changes state. A camera shows what a progress percentage can’t, such as a part that came loose.",
+      "The install depends on where software can run. OctoPrint has a plugin manager and a Klipper host runs the integration directly. To leave a printer appliance unchanged, run a companion app on another local computer that stays awake."
     ],
     "features": [
       {
         "title": "Camera-based failure detection",
-        "detail": "The service evaluates webcam imagery for failed prints and offers automatic intervention. Camera position and lighting are worth checking with a real object occupying the intended build area."
+        "detail": "It checks webcam images for failed prints and offers automatic intervention. Test camera position and lighting with a real object on the bed."
       },
       {
         "title": "Notifications and sharing",
-        "detail": "The project lists email, SMS, Discord, Telegram and Slack among its delivery options. Live Links provide a way to share a print view without distributing the operator’s normal account credentials."
+        "detail": "Delivery options include email, SMS, Discord, Telegram and Slack. Live Links share a print view without handing out your account credentials."
       }
     ],
     "howItWorks": [
-      "The integration connects a local printer service to OctoEverywhere’s remote service. In companion mode, the path includes a separate computer that must reach the printer and remain connected to the internet. A browser or supported mobile application then accesses the linked printer through the service.",
-      "A working control connection and a useful camera feed are separate checks. A lens aimed too high may miss the first layers, while reflections from an enclosure can hide the part overnight. Evaluate the actual image at the times the printer normally runs before enabling automatic responses."
+      "The integration links a local printer service to OctoEverywhere’s remote service. In companion mode, a separate computer must reach the printer and stay online. You connect from a browser or supported mobile app.",
+      "Control working doesn’t mean the camera is useful. A lens aimed too high misses the first layers, and enclosure reflections can hide the part at night. Check the image at your usual print hours before enabling automatic responses."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3344,33 +3344,33 @@
         "OctoEverywhere account and matching installation route",
         "Working camera for visual monitoring"
       ],
-      "notes": "Choose a companion host that remains powered during the entire job. A sleeping laptop can silently interrupt remote access."
+      "notes": "Pick a companion host that stays powered all job. A sleeping laptop quietly cuts remote access."
     },
     "setupAndUsage": [
-      "Open the getting-started guide and identify whether the printer supports direct installation or needs a network companion.",
-      "Install through OctoPrint’s plugin manager, the Klipper host instructions or the documented companion package.",
-      "Link the printer to the intended account and verify its name and live status.",
-      "Check remote access from a separate network and confirm that the camera shows the nozzle and build surface.",
-      "Configure a notification destination and test a short supervised print before selecting automated failure actions."
+      "Check the getting-started guide: direct install or network companion?",
+      "Install through OctoPrint’s plugin manager, the Klipper host instructions or the companion package.",
+      "Link the printer to your account and check its name and live status.",
+      "Test remote access from another network and confirm the camera shows the nozzle and bed.",
+      "Set a notification destination and run a short supervised print before enabling automatic failure actions."
     ],
     "useCases": [
-      "Check the progress of a long enclosure print from outside the workshop.",
-      "Receive a completion alert when a shared printer becomes available.",
-      "Share a project’s live build view with a collaborator."
+      "Check a long enclosure print from outside the workshop.",
+      "Get a completion alert when a shared printer is free.",
+      "Share a live build view with a collaborator."
     ],
-    "alternatives": "A private VPN can provide access to an existing local dashboard. OctoEverywhere adds a hosted connection, notification routing and camera-based failure detection in the same installation.",
+    "alternatives": "A private VPN can reach your local dashboard. OctoEverywhere adds a hosted connection, notification routing and camera failure detection in one install.",
     "limitations": [
-      "Remote access depends on internet availability and the integration remaining online.",
-      "Detection can miss failures or misinterpret an image and cannot replace thermal protection or safe supervision."
+      "Remote access depends on the internet and the integration staying online.",
+      "Detection can miss failures or misread an image and cannot replace thermal protection or safe supervision."
     ],
     "faqs": [
       {
         "q": "Do I need to install software on the printer itself?",
-        "a": "Many configurations can use a separate network companion. Check the model-specific guide for supported Windows, Linux and Docker options."
+        "a": "Often not. Many setups use a separate network companion. Check the model guide for Windows, Linux and Docker options."
       },
       {
         "q": "Why can I see temperatures but no video?",
-        "a": "Status data and webcam images travel through different local services. Check the camera locally and confirm that the computer running the integration can reach its stream."
+        "a": "Status and video come from different local services. Check the camera locally and confirm the integration’s computer can reach its stream."
       }
     ],
     "links": {
@@ -3700,24 +3700,24 @@
     }
   },
   "bengineer19--digikey_mcp": {
-    "tagline": "DigiKey MCP Server gives an AI client structured access to DigiKey Product Search. It supports part lookup, substitution searches and quantity-specific pricing including Digi-Reel quotes.",
+    "tagline": "DigiKey MCP Server gives an AI client structured access to DigiKey Product Search: part lookup, substitution searches and quantity pricing, including Digi-Reel quotes.",
     "overview": [
-      "A component search often starts with an incomplete description and ends with a very specific orderable number. A manufacturer may offer several packaging variants of the same device, and the distributor may list each one separately. The server lets a user begin with keywords and category filters, inspect a candidate and request pricing for the quantity that will actually be assembled.",
-      "For a prototype, the most economical choice may be a small cut-tape quantity. A later production run may need a reel suitable for automated placement. Comparing those two purchasing scenarios is more useful than sorting a list by the lowest displayed unit price. Record the requested quantity and packaging with every result so a purchasing colleague can reproduce the comparison."
+      "A part search often starts vague and ends at one orderable number, with each packaging variant listed separately. Start with keywords and category filters, inspect a candidate and price the quantity you will assemble.",
+      "A prototype may be cheapest on cut tape; production may need a reel for automated placement. Compare both rather than sorting by unit price, and record quantity and packaging so a colleague can repeat it."
     ],
     "features": [
       {
         "title": "Filtered catalog queries",
-        "detail": "keyword_search accepts manufacturer and category identifiers, result limits and ordering options. Available quantity, minimum quantity and manufacturer part number are among the documented sorting choices."
+        "detail": "keyword_search takes manufacturer and category identifiers, result limits and ordering. Sort options include available quantity, minimum quantity and manufacturer part number."
       },
       {
         "title": "Substitutions and documents",
-        "detail": "A dedicated substitution search can exclude marketplace results. Product media and details provide routes to the documents needed to assess a proposed replacement."
+        "detail": "A substitution search can exclude marketplace results. Product media and details lead to the documents you need to judge a replacement."
       }
     ],
     "howItWorks": [
-      "The Python service uses FastMCP to expose DigiKey API operations to compatible clients. The documented Claude Desktop entry launches uv in the project directory and runs digikey_mcp_server.py. That working directory matters because the environment file and locked dependencies belong to the project.",
-      "The credentials identify a registered DigiKey application. USE_SANDBOX switches between the testing environment and production. Start in the sandbox to check that the client can call the tools. Recheck real availability and pricing against production before making a purchasing decision."
+      "The Python service uses FastMCP to expose DigiKey API operations. The documented Claude Desktop entry runs uv in the project directory to start digikey_mcp_server.py, where the environment file and locked dependencies live.",
+      "Credentials identify a registered DigiKey application, and USE_SANDBOX switches between test and production. Prove the tools work in the sandbox, then recheck stock and pricing in production before buying."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3727,24 +3727,24 @@
       ],
       "prerequisites": [
         "DigiKey client ID and secret stored privately in the project environment",
-        "Network access and the correct sandbox or production selection",
-        "Required quantity and electrical constraints for the candidate part"
+        "Network access and the right sandbox or production setting",
+        "Required quantity and electrical limits for the part"
       ],
-      "notes": "Keep credentials out of source control and conversation transcripts. A successful sandbox response is a connectivity test and should not be used as a live quotation."
+      "notes": "Keep credentials out of source control and transcripts. A sandbox response only proves connectivity, not a live quote."
     },
     "setupAndUsage": [
-      "Obtain Product Search credentials for the intended environment and run uv sync in the checkout.",
+      "Get Product Search credentials for the target environment and run uv sync in the checkout.",
       "Create the local environment file with CLIENT_ID, CLIENT_SECRET and USE_SANDBOX set for testing.",
-      "Run the server through uv and register the same command and project working directory in the MCP client.",
-      "Search for a known manufacturer number, inspect the product details and verify the returned package.",
-      "Switch to authorized production access and compare ordinary and Digi-Reel pricing at the required quantity. Confirm stock before ordering."
+      "Run the server through uv and register the same command and working directory in the MCP client.",
+      "Search a known manufacturer number and check the returned details and package.",
+      "Switch to authorized production access and compare ordinary and Digi-Reel pricing at your quantity. Confirm stock before ordering."
     ],
     "useCases": [
-      "Shortlist in-stock connectors from a specific manufacturer.",
-      "Compare cut-tape and reeling costs for a pilot assembly run.",
-      "Collect datasheets for possible replacements when a BOM item becomes unavailable."
+      "Shortlist in-stock connectors from one manufacturer.",
+      "Compare cut-tape and reel costs for a pilot run.",
+      "Collect datasheets for replacements when a BOM item goes out of stock."
     ],
-    "alternatives": "JLCParts focuses on components available through a particular assembly service. DigiKey MCP is useful for broader distributor searches and packaging decisions inside an existing MCP-based engineering workflow.",
+    "alternatives": "JLCParts focuses on parts stocked by one assembly service. DigiKey MCP suits broader distributor searches and packaging choices in an MCP-based workflow.",
     "limitations": [
       "Product Search credentials are required even for an automated client.",
       "A suggested substitute can differ in pinout, thermal limits or qualification."
@@ -3752,11 +3752,11 @@
     "faqs": [
       {
         "q": "Does a substitute result guarantee a drop-in replacement?",
-        "a": "No. Compare the manufacturer drawings, electrical limits and package suffixes. Check the actual footprint and intended circuit before revising a BOM."
+        "a": "No. Compare manufacturer drawings, electrical limits and package suffixes, and check the footprint and circuit before changing the BOM."
       },
       {
         "q": "Why does the quoted price differ from a keyword result?",
-        "a": "Pricing can depend on requested quantity, packaging and customer context. Query the exact distributor number at the intended quantity and distinguish a Digi-Reel quote from standard pricing."
+        "a": "Pricing depends on quantity, packaging and customer context. Query the exact distributor number at your quantity and keep Digi-Reel quotes apart from standard pricing."
       }
     ],
     "links": {
