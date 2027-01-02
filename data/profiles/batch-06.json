@@ -485,26 +485,26 @@
   "talismandesign--pocketmage_pda": {
     "tagline": "PocketMage is a clamshell ESP32-S3 writing computer that pairs an E-Ink page with a narrow OLED for faster feedback.",
     "overview": [
-      "Typing exposes the main weakness of electronic paper. A full page remains pleasant to read between edits, yet refreshing it for every keystroke can make a keyboard feel sluggish. PocketMage divides the interface between two panels so rapidly changing information can appear on the OLED while the larger display holds longer passages.",
-      "The custom C++ operating system includes an application launcher, plain-text editor and basic file manager. Removable microSD storage gives those applications a straightforward way to exchange documents with another computer. The project also publishes a separate development path for standalone applications, useful when a new writing tool needs to share the existing keyboard and storage services."
+      "E-paper is pleasant to read but slow to refresh on every keystroke. PocketMage shows fast-changing input on the OLED while the larger E-Ink panel holds the page.",
+      "Its custom C++ OS has an app launcher, plain-text editor and basic file manager. A microSD card moves documents to another computer, and an SDK lets new apps share the keyboard and storage."
     ],
     "features": [
       {
         "title": "Keyboard scanning",
-        "detail": "A TCA8418 handles the key matrix over I2C, reducing the number of direct processor connections needed by the keyboard."
+        "detail": "A TCA8418 scans the key matrix over I2C, saving processor pins."
       },
       {
         "title": "Timekeeping",
-        "detail": "The PCF8563T real-time clock provides a separate time source for applications."
+        "detail": "A PCF8563T real-time clock keeps time for apps."
       },
       {
         "title": "Portable power",
-        "detail": "The documented assembly uses a 1200 mAh pouch cell with a 2 mm JST PH connector and USB Type-C."
+        "detail": "The build uses a 1200 mAh pouch cell with a 2 mm JST PH connector and USB Type-C."
       }
     ],
     "howItWorks": [
-      "The ESP32-S3 runs the launcher and applications under PocketMageOS. Keyboard events arrive through the matrix controller. Applications can reserve the 256 by 32 pixel SPI OLED for short, changing information and treat the electronic paper as a persistent page. A piezo buzzer adds simple audible cues without requiring a full audio playback system.",
-      "The hardware list specifies a 3.1-inch, 320 by 240 monochrome reading panel and an ESP32-S3 WROOM1 with 16 MB of flash and 8 MB of RAM. A practical interface test is to fill a page with text, then continue typing across a line break. Watch the OLED during entry and check that the E-Ink page catches up with the same characters after its refresh."
+      "The ESP32-S3 runs PocketMageOS and its apps, and key events arrive from the matrix controller. Apps use the 256 by 32 pixel SPI OLED for short, changing text and the E-Ink as a lasting page. A piezo buzzer gives simple sound cues.",
+      "The reading panel is a 3.1-inch, 320 by 240 monochrome display on an ESP32-S3 WROOM1 with 16 MB of flash and 8 MB of RAM. To test, fill a page, type past a line break and check the E-Ink catches up."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -513,35 +513,35 @@
       ],
       "prerequisites": [
         "PlatformIO and the documented PocketMageOS build environment",
-        "Compatible device and storage card for testing document workflows"
+        "The device and a storage card for testing documents"
       ],
-      "notes": "A generic S3 development board lacks the paired displays and keyboard wiring expected by the device firmware."
+      "notes": "A generic S3 dev board lacks the paired displays and keyboard wiring the firmware expects."
     },
     "setupAndUsage": [
-      "Consult the PocketMageOS architecture guide and identify the device revision.",
-      "Fetch the project with its submodules and prepare PlatformIO using the build environment guide.",
-      "Build and upload the matching OS configuration from the Code directory.",
-      "Open the editor, type a short document and save it as a text file.",
-      "Reopen the document with the file manager before starting a standalone application with the SDK."
+      "Read the PocketMageOS architecture guide and identify your device revision.",
+      "Clone the project with submodules and set up PlatformIO per the build guide.",
+      "Build and upload the matching OS config from the Code directory.",
+      "Type a short document in the editor and save it as text.",
+      "Reopen it in the file manager before building a standalone app with the SDK."
     ],
     "useCases": [
-      "Write field notes without carrying a laptop.",
-      "Draft a chapter in plain text and transfer it by card.",
-      "Prototype a compact agenda that uses the clock and both displays."
+      "Write field notes without a laptop.",
+      "Draft a chapter in plain text and move it by card.",
+      "Prototype a compact agenda using the clock and both displays."
     ],
-    "alternatives": "A single-screen e-paper writer such as a Pi-based distraction-free typewriter can use familiar Linux editors. PocketMage explores the same task with a microcontroller, integrated keyboard and a dedicated fast feedback strip.",
+    "alternatives": "A single-screen Pi-based e-paper typewriter can run familiar Linux editors. PocketMage does the same job on a microcontroller with a built-in keyboard and a fast feedback strip.",
     "limitations": [
-      "The documented editor works with plain text.",
-      "Cloud synchronization, Bluetooth keyboard support and expansion modules appear in planning notes and should be checked against the installed release."
+      "The documented editor handles plain text only.",
+      "Cloud sync, Bluetooth keyboard support and expansion modules are in planning notes. Check whether your release has them."
     ],
     "faqs": [
       {
         "q": "Why fit an OLED when the device already has E-Ink?",
-        "a": "The small screen can respond quickly to changing input. The larger screen can retain a readable page between slower updates."
+        "a": "The small screen responds fast to typing, while the large one keeps a readable page between slower updates."
       },
       {
         "q": "Do I have to modify the entire operating system to make an app?",
-        "a": "The project provides SDK documentation for standalone applications. Start there when the application can use existing hardware services."
+        "a": "No. Use the SDK docs for standalone apps that rely on the existing hardware services."
       }
     ],
     "links": {
@@ -1173,67 +1173,67 @@
   "jnthas--clockwise": {
     "tagline": "Clockwise drives a 64 by 64 RGB wall clock from an ESP32 and lets you switch faces, set time zones and adjust brightness from a browser.",
     "overview": [
-      "An LED matrix clock has two separate jobs. It must keep accurate local time, and it must redraw thousands of LEDs quickly enough to look steady. Clockwise packages the panel control and network timekeeping together so a new face can concentrate on what the viewer should see from across the room.",
-      "The simplest assembly uses jumper wires between an ESP32 development board and a compatible HUB75 or HUB75E matrix. The WiseShield-32 kit replaces much of that wiring with a PCB and includes sensors. A temporary jumper build is useful for checking the panel before deciding how to mount the power supply and light sensor behind a frame."
+      "An LED matrix clock must keep accurate local time and redraw thousands of LEDs fast enough to look steady. Clockwise handles both, so a new face only decides what you see.",
+      "The simplest build jumper-wires an ESP32 dev board to a HUB75 or HUB75E matrix. The WiseShield-32 kit replaces the wiring with a PCB and adds sensors. Test the panel on jumpers before planning the supply and sensor mounting."
     ],
     "features": [
       {
         "title": "Canvas themes",
-        "detail": "The Canvas clockface interprets JSON descriptions, allowing changes to the composition without writing a complete clockface implementation."
+        "detail": "The Canvas face reads JSON layouts, so you can change the design without writing a full clockface."
       },
       {
         "title": "Ambient brightness",
-        "detail": "An optional light-dependent resistor supports smoothed automatic adjustments so a passing shadow causes less abrupt change."
+        "detail": "An optional light-dependent resistor drives smoothed auto-brightness, so passing shadows cause less abrupt change."
       },
       {
         "title": "Time configuration",
-        "detail": "The settings page accepts a time zone and NTP server and caches the POSIX time-zone information in nonvolatile storage."
+        "detail": "Set a time zone and NTP server in settings. POSIX time-zone data is cached in nonvolatile storage."
       }
     ],
     "howItWorks": [
-      "The ESP32 obtains a network time reference and applies local time-zone rules before the selected clockface renders the digits and graphics. The matrix interface refreshes the panel independently of how often the displayed minute changes. Settings are available through a local web page, which makes moving the clock to a new network or changing its appearance possible without reconnecting the programming cable."
+      "The ESP32 gets network time, applies local time-zone rules, and the chosen face draws the display. The matrix refreshes independently of the minute. Settings live on a local web page, so you can change networks or looks without the programming cable."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "64 by 64 RGB matrix with HUB75 or HUB75E input",
-        "ESP32 development board or WiseShield-32 kit"
+        "ESP32 dev board or WiseShield-32 kit"
       ],
       "prerequisites": [
-        "Documented 5 V, 3 A supply and suitable matrix power leads",
-        "USB data cable and Wi-Fi for installation and time synchronization"
+        "The documented 5 V, 3 A supply and suitable matrix power leads",
+        "USB data cable and Wi-Fi for install and time sync"
       ],
       "notes": "Use the matrix power connector and a shared ground. Check brightness under load before sealing the enclosure."
     },
     "setupAndUsage": [
-      "Match the matrix connector to the project wiring guide or assemble the WiseShield kit.",
-      "Check the power polarity and connect the controller over USB.",
-      "Visit clockwise.page to flash the firmware and configure Wi-Fi.",
-      "Open Settings, select the local time zone and verify the displayed time against a known clock.",
-      "Try a built-in face before loading a Canvas theme and tuning brightness in the intended room."
+      "Match the matrix connector to the wiring guide, or assemble the WiseShield kit.",
+      "Check power polarity and connect the controller over USB.",
+      "Flash the firmware and set up Wi-Fi at clockwise.page.",
+      "Pick your time zone in Settings and check the time against a known clock.",
+      "Try a built-in face, then a Canvas theme, and tune brightness in the room."
     ],
     "useCases": [
-      "Make a large digital clock for a workshop.",
-      "Create a custom JSON layout for a classroom schedule display.",
+      "Make a large workshop clock.",
+      "Design a JSON layout for a classroom schedule display.",
       "Build a bedside clock that dims with the room."
     ],
-    "alternatives": "A general WLED matrix installation emphasizes lighting effects and patterns. Clockwise centers the interface on readable time, selectable faces and time-zone configuration.",
+    "alternatives": "WLED on a matrix focuses on lighting effects. Clockwise focuses on readable time, selectable faces and time-zone setup.",
     "limitations": [
-      "Automatic light adjustment requires the optional sensor.",
-      "The documented layout assumes a square 64-pixel matrix.",
-      "Network time updates depend on reaching the configured server."
+      "Auto-brightness needs the optional sensor.",
+      "The layout assumes a square 64-pixel matrix.",
+      "Time updates need access to the configured server."
     ],
     "faqs": [
       {
         "q": "Can I change the appearance without compiling C++?",
-        "a": "Select an installed face from Settings or use Canvas with a JSON theme. More specialized behavior can be developed as a separate clockface."
+        "a": "Yes. Pick an installed face in Settings or use Canvas with a JSON theme."
       },
       {
         "q": "Why is the minute correct but the hour wrong?",
-        "a": "Check the time-zone setting and its daylight-saving rules. NTP supplies the time reference while local conversion determines the displayed hour."
+        "a": "Check the time zone and its daylight-saving rules. NTP gives the time; local conversion sets the hour."
       },
       {
         "q": "Where should the automatic brightness sensor sit in a homemade frame?",
-        "a": "Give the light-dependent resistor a view of the room and shield it from direct light from the matrix. Otherwise the panel can influence its own reading. Compare the response with a mostly dark face and a bright face under unchanged room lighting. The smoothed setting should follow the environment without obvious shifts as the graphics change."
+        "a": "Let the light-dependent resistor see the room but shield it from the matrix, or the panel skews its own reading. Then compare a dark and a bright face under the same room light."
       }
     ],
     "links": {
@@ -1244,68 +1244,68 @@
   "atomic14--esp32-walkie-talkie": {
     "tagline": "Atomic14’s ESP32 walkie-talkie sends microphone audio directly between boards with ESP-NOW or broadcasts it over an existing Wi-Fi network.",
     "overview": [
-      "A pair of stations forms a useful introduction to digital audio because every stage is accessible. A microphone supplies samples, the ESP32 moves them into packets and the receiving board plays them through an amplifier. The original build uses digital I2S parts, which can be connected with jumper wires before committing to the custom PCB and printed case.",
-      "The two radio options solve different problems. ESP-NOW lets a pair communicate at a site with no router. UDP broadcast uses a local wireless network and can reach multiple listening boards on the same broadcast domain. Testing both on unchanged audio hardware helps separate packet delivery problems from microphone or speaker wiring faults."
+      "Two stations make a good intro to digital audio because every stage is reachable: a microphone makes samples, the ESP32 packs them and the receiver plays them through an amplifier. The I2S parts can be jumper-wired before you build the PCB and case.",
+      "ESP-NOW links a pair with no router. UDP broadcast uses your Wi-Fi and can reach several boards on the same broadcast domain. Trying both on the same audio hardware separates packet problems from wiring faults."
     ],
     "features": [
       {
         "title": "Digital microphone",
-        "detail": "An INMP441 or similar I2S microphone supplies digital samples without an external analog preamp stage in the reference wiring."
+        "detail": "An INMP441 or similar I2S microphone sends digital samples with no external analog preamp."
       },
       {
         "title": "Speaker output",
-        "detail": "The demonstration pairs an I2S amplifier breakout with a 4-ohm speaker. A separate DAC output implementation provides a route to analog amplification."
+        "detail": "The demo pairs an I2S amplifier breakout with a 4-ohm speaker. A DAC output path supports analog amplification."
       },
       {
         "title": "Board indicators",
-        "detail": "The source separates TinyPICO and generic board indicator handling from the transport and sound code."
+        "detail": "TinyPICO and generic indicator code is separate from transport and sound code."
       }
     ],
     "howItWorks": [
-      "An input sampler fills audio buffers using either the digital microphone or an adapted ADC input. The transport sends the samples to listening receivers. Each receiver passes arriving data to its output implementation for playback. This division makes it practical to change the physical audio stage while keeping the same radio link. Packet arrival timing still matters because a speaker needs a continuous stream of samples."
+      "A sampler fills audio buffers from the digital microphone or an adapted ADC input. The transport sends them to receivers, which play them. You can swap the audio stage and keep the radio link, but packet timing still matters."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Two compatible ESP32 boards such as TinyPICO or LOLIN32",
+        "Two ESP32 boards such as TinyPICO or LOLIN32",
         "I2S microphones, amplifier breakouts, speakers and transmit controls"
       ],
       "prerequisites": [
         "PlatformIO and USB programming connections",
-        "Local Wi-Fi credentials only for UDP broadcast operation"
+        "Local Wi-Fi credentials, only for UDP broadcast"
       ],
-      "notes": "Check available analog peripherals on substitute chips. The built-in DAC alternative assumes a processor with that hardware."
+      "notes": "Check analog peripherals on substitute chips. The built-in DAC option needs a processor with that hardware."
     },
     "setupAndUsage": [
-      "Open the project in PlatformIO and select the matching board environment.",
-      "Wire one microphone and amplifier per station using the pin definitions in src/config.h.",
-      "For an INMP441, enable USE_I2S_MIC_INPUT explicitly and match I2S_MIC_CHANNEL to the microphone’s left or right selection. The supplied configuration sets a 16 kHz sample rate.",
-      "Keep USE_ESP_NOW defined for direct communication or comment it out and set WIFI_SSID and WIFI_PSWD on both boards.",
-      "Build and upload the same transport configuration to each station.",
-      "Test speech in both directions with the units separated before fitting them into the printed cases."
+      "Open the project in PlatformIO and pick your board.",
+      "Wire one microphone and amplifier per station using the pins in src/config.h.",
+      "For an INMP441, enable USE_I2S_MIC_INPUT and set I2S_MIC_CHANNEL to the microphone’s left or right selection. The supplied config uses a 16 kHz sample rate.",
+      "Keep USE_ESP_NOW defined for direct links, or comment it out and set WIFI_SSID and WIFI_PSWD on both boards.",
+      "Upload the same transport config to each station.",
+      "Test speech both ways with the units apart before casing them."
     ],
     "useCases": [
       "Build paired intercoms for a detached workshop.",
-      "Compare broadcast audio with direct ESP-NOW delivery.",
-      "Evaluate a replacement microphone against the same amplifier and speaker."
+      "Compare broadcast audio with direct ESP-NOW.",
+      "Test a new microphone with the same amplifier and speaker."
     ],
-    "alternatives": "An analog handheld radio uses dedicated radio hardware and a different spectrum allocation. This design is particularly useful for experimenting with packet audio using inexpensive ESP32 peripherals.",
+    "alternatives": "An analog handheld radio uses dedicated radio hardware and a different spectrum allocation. This design is for experimenting with packet audio on cheap ESP32 parts.",
     "limitations": [
-      "UDP broadcast may be blocked by client isolation.",
-      "Analog microphones require configuration and code changes.",
-      "The two stations must agree on transport."
+      "Client isolation can block UDP broadcast.",
+      "Analog microphones need config and code changes.",
+      "Both stations must use the same transport."
     ],
     "faqs": [
       {
         "q": "Can I use these away from a router?",
-        "a": "Choose ESP-NOW on both boards. The radios communicate directly without joining an infrastructure network."
+        "a": "Yes. Choose ESP-NOW on both boards and they talk directly."
       },
       {
         "q": "Can I drive a speaker from the DAC pin?",
-        "a": "The DAC provides an analog signal for an appropriate output stage. Use an amplifier capable of driving the speaker load."
+        "a": "Not directly. The DAC outputs an analog signal, so add an amplifier that can drive the speaker load."
       },
       {
         "q": "How can I tell which half of a silent intercom is at fault?",
-        "a": "Start with one known transmitter and keep the other station fixed as the receiver. Check the microphone clock and data assignments separately from the amplifier pins in config.h, then reverse the direction of the call. If silence follows one transmitter, focus on its input path before changing radio transport or rebuilding both audio stages."
+        "a": "Keep one station as receiver and test one known transmitter. Check the microphone clock and data pins separately from the amplifier pins in config.h, then reverse the call. If silence follows one transmitter, fix its input path first."
       }
     ],
     "links": {
@@ -1722,19 +1722,19 @@
     }
   },
   "infinition--waveshare-watch-rs": {
-    "tagline": "Waveshare Watch RS runs a touch-driven AMOLED watch in embedded Rust, with a PSRAM framebuffer, SD audio playback and battery-aware sleep on the ESP32-S3.",
+    "tagline": "Waveshare Watch RS is embedded Rust firmware for an ESP32-S3 touch AMOLED watch, with a PSRAM framebuffer, SD audio and battery-aware sleep.",
     "overview": [
-      "The target is the Waveshare ESP32-S3-Touch-AMOLED-2.06, a particular combination of display, touch controller, power circuitry and sensors. Its 410 by 502 screen takes just over 400 KiB for one RGB565 image. The firmware keeps that image in external memory and sends only changed areas when possible, leaving more time for touch handling and other work.",
-      "A pull-down control center exposes brightness, volume and silent mode. The launcher uses kinetic scrolling, while a T9 keyboard makes entering wireless settings possible without a new firmware build. The application also includes an HTTP smart-home controller, five small games and playback from a FAT32 card."
+      "It targets the Waveshare ESP32-S3-Touch-AMOLED-2.06. A 410 by 502 RGB565 frame is just over 400 KiB, so it lives in external memory and only changed areas are sent.",
+      "A pull-down panel sets brightness, volume and silent mode, and a T9 keyboard takes Wi-Fi settings. It also has a kinetic launcher, an HTTP smart-home controller, five small games and MP3 playback from a FAT32 card."
     ],
     "features": [
       {
         "title": "Synchronized display",
-        "detail": "The CO5300 panel runs over 80 MHz QSPI with DMA. An asynchronous tearing-effect signal helps coordinate transfers with panel refresh."
+        "detail": "The CO5300 panel runs over 80 MHz QSPI with DMA, timed to refresh by a tearing-effect signal."
       },
       {
         "title": "Adaptive processor speed",
-        "detail": "Firmware switches among 80, 160 and 240 MHz and manages Wi-Fi and BLE activation according to demand."
+        "detail": "The clock switches among 80, 160 and 240 MHz, and Wi-Fi and BLE run only when needed."
       },
       {
         "title": "Audio path",
@@ -1742,7 +1742,7 @@
       }
     ],
     "howItWorks": [
-      "The application uses esp-hal and asynchronous Rust in a no_std target. Its framebuffer stores pixels in the byte order expected by the panel, avoiding a full conversion on each flush. FT3168 touch events update the interface, while the AXP2101 reports battery information. Screen state, radio activity and battery presence influence whether the controller reaches hardware Light Sleep. The standard ESP-IDF second-stage bootloader remains part of startup."
+      "It uses esp-hal and async Rust on a no_std target. Pixels are stored in the panel’s byte order, so flushes skip conversion. FT3168 handles touch and the AXP2101 reports the battery. Screen, radio and battery state gate hardware Light Sleep. Boot uses the standard ESP-IDF second-stage bootloader."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1753,38 +1753,38 @@
         "Xtensa Rust toolchain installed using espup and the espflash utility",
         "FAT32 microSD card for local MP3 tests"
       ],
-      "notes": "Check the exact display suffix. A different Waveshare S3 watch can change both the peripheral drivers and wake pin assignments."
+      "notes": "Check the exact display suffix. Other Waveshare S3 watches use different drivers and wake pins."
     },
     "setupAndUsage": [
-      "Install espup, run espup install and load the generated toolchain environment.",
-      "Install espflash and build the checkout with cargo build --release.",
-      "Flash the release executable under target/xtensa-esp32s3-none-elf with espflash and select the watch serial port.",
-      "Use Settings to enter Wi-Fi details and adjust the time-zone offset.",
-      "Test touch scrolling, then disconnect USB and observe screen-off and wake behavior on battery."
+      "Install espup, run espup install and load the toolchain environment it creates.",
+      "Install espflash and build with cargo build --release.",
+      "Flash the release executable under target/xtensa-esp32s3-none-elf with espflash on the watch’s serial port.",
+      "Enter Wi-Fi details and the time-zone offset in Settings.",
+      "Test touch scrolling, then unplug USB and check screen-off and wake on battery."
     ],
     "useCases": [
-      "Measure how partial redraws affect animation on an AMOLED panel.",
-      "Develop an embedded Rust watch application with touch and audio.",
-      "Compare battery behavior with always-on display enabled and disabled."
+      "Measure how partial redraws affect AMOLED animation.",
+      "Build a Rust watch app with touch and audio.",
+      "Compare battery life with always-on display on and off."
     ],
-    "alternatives": "Open-Smartwatch OS offers a desktop emulator and a broader watch development workflow. This project concentrates on a single Waveshare assembly and direct control of its peripherals from Rust.",
+    "alternatives": "Open-Smartwatch OS has a desktop emulator and a broader workflow. This project targets one Waveshare board and drives its hardware directly from Rust.",
     "limitations": [
-      "An ordinary desktop Rust target cannot generate the required Xtensa image.",
-      "USB-powered tests do not exercise every battery sleep condition.",
-      "Manual time-zone offsets may need seasonal adjustment."
+      "A desktop Rust target can’t build the Xtensa image.",
+      "USB-powered tests miss some battery sleep conditions.",
+      "Manual time-zone offsets may need seasonal changes."
     ],
     "faqs": [
       {
         "q": "Why does my watch stay awake while connected to a computer?",
-        "a": "Hardware Light Sleep depends on battery operation, a dark screen and idle radios. Repeat the test unplugged after network activity settles."
+        "a": "Light Sleep needs battery power, a dark screen and idle radios. Test unplugged once network activity settles."
       },
       {
         "q": "Do I have to put Wi-Fi credentials in the binary?",
-        "a": "Build-time variables are optional. The watch includes a keyboard and settings screen for entering credentials later."
+        "a": "No. Build-time variables are optional. You can enter credentials later on the watch’s keyboard."
       },
       {
         "q": "How much data moves during a full screen update?",
-        "a": "At two bytes per RGB565 pixel, a 410 by 502 frame contains 411640 bytes. A small change to the seconds display may touch only a fraction of that area. The dirty-rectangle implementation can transfer those changed regions while a scrolling launcher may require much more of the image, making the two interactions useful performance tests."
+        "a": "At two bytes per RGB565 pixel, a 410 by 502 frame is 411640 bytes. A seconds tick sends a small dirty rectangle; the scrolling launcher sends far more. Both make good performance tests."
       }
     ],
     "links": {
@@ -1930,69 +1930,69 @@
     }
   },
   "shorepine--alles": {
-    "tagline": "Alles distributes a synthesizer across Wi-Fi speakers, letting one computer schedule sound events on individual ESP32 nodes or groups around a room.",
+    "tagline": "Alles spreads a synthesizer across Wi-Fi speakers, so one computer schedules sounds on single ESP32 nodes or groups around a room.",
     "overview": [
-      "Each speaker generates its own sound with the AMY synthesis library. The network carries instructions about what to play and when. This arrangement makes it possible to spread the components of a sound across physical positions without running a separate analog cable from a central audio interface to every speaker.",
-      "The project includes computer-based clients as well as embedded hardware. A developer can start with several software instances to understand addressing and timing, then add amplified ESP32 speakers. Python helpers and Max patches provide two routes into the same control protocol, with other environments able to send compatible UDP messages."
+      "Each speaker makes its own sound with the AMY synthesis library, and the network only says what to play and when. You can spread a sound across a room without cabling every speaker to one audio interface.",
+      "Start with desktop clients to learn addressing and timing, then add amplified ESP32 speakers. Python helpers, Max patches or any tool sending compatible UDP messages can drive it."
     ],
     "features": [
       {
         "title": "Group addressing",
-        "detail": "A client value of 257 selects every other client by index and 259 selects every fourth. The same event can therefore reach a pattern of speakers in one transmission."
+        "detail": "Client value 257 selects every other client by index and 259 every fourth, so one message reaches a pattern of speakers."
       },
       {
         "title": "Clock diagnostics",
-        "detail": "A sync query returns client identity, timing and a request index. Supported versions also report battery information."
+        "detail": "A sync query returns client identity, timing and a request index. Supported versions add battery information."
       },
       {
         "title": "Distributed synthesis",
-        "detail": "Each AMY client supports up to 120 additive oscillators with filtering, modulation and envelopes. The original spatial synthesis concept assigned up to 64 partials to each speaker."
+        "detail": "Each AMY client runs up to 120 additive oscillators with filters, modulation and envelopes. The original spatial idea gave each speaker up to 64 partials."
       }
     ],
     "howItWorks": [
-      "The host sends timestamped commands over UDP multicast. Each client waits for the scheduled time before producing sound locally. The default one-second lead time absorbs much of the variation in wireless delivery. Repeated indexed synchronization requests help estimate network round-trip time and identify missing responses. Synchronizing the electronics still leaves acoustic travel time, which becomes audible when listeners stand much closer to some speakers than others."
+      "The host multicasts timestamped UDP commands, and each client plays them on schedule. The default one-second lead absorbs most Wi-Fi delay. Indexed sync requests estimate round-trip time and spot missing replies. Sound still takes time through air, audible when listeners stand much closer to some speakers."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "ESP32 boards with accessible pins and compatible audio output hardware",
+        "ESP32 boards with free pins and compatible audio output hardware",
         "Computer clients and optional A60 or A70 speaker enclosures"
       ],
       "prerequisites": [
-        "Wi-Fi network that carries multicast between clients",
+        "A Wi-Fi network that passes multicast between clients",
         "Python controller, Max or another UDP-capable host"
       ],
       "notes": "The project recommends 8 MB flash for ESP32 over-the-air updates. Check speaker and battery connections before ordering a bare assembly."
     },
     "setupAndUsage": [
       "Fetch the project and its AMY dependency, then enter alles/main on a supported desktop.",
-      "Run make and launch ./alles, using its help option to select the sound device and source address.",
-      "Start a second client on the same network and issue a synchronization query from alles.py.",
-      "Verify that each client reports a distinct identity and consistent timing.",
-      "Add hardware nodes using the flashing guide and test one speaker at a time before addressing groups."
+      "Run make and launch ./alles, using its help option to pick the sound device and source address.",
+      "Start a second client on the network and send a sync query from alles.py.",
+      "Check each client reports its own identity and consistent timing.",
+      "Add hardware nodes with the flashing guide, testing one speaker before addressing groups."
     ],
     "useCases": [
-      "Distribute synthesized textures around a gallery.",
-      "Teach additive synthesis with separate sound sources for groups of partials.",
-      "Measure how multicast reliability changes across a large room."
+      "Spread synthesized textures around a gallery.",
+      "Teach additive synthesis with a speaker per group of partials.",
+      "Measure multicast reliability across a large room."
     ],
-    "alternatives": "A multichannel audio interface centralizes playback and offers immediate wired response. Alles moves synthesis to the speaker and accepts scheduling delay in exchange for easier distribution across many positions.",
+    "alternatives": "A multichannel audio interface keeps playback central with instant wired response. Alles puts synthesis in each speaker, trading scheduling delay for easy placement.",
     "limitations": [
-      "The default delay is unsuitable for immediate keyboard feedback.",
-      "Multicast filtering or client isolation can prevent discovery and delivery.",
-      "UDP does not guarantee reception of every message."
+      "The default delay is too long for live keyboard playing.",
+      "Multicast filtering or client isolation can block discovery and delivery.",
+      "UDP does not guarantee every message arrives."
     ],
     "faqs": [
       {
         "q": "Why is there a delay even with excellent Wi-Fi?",
-        "a": "The host intentionally schedules events ahead of playback. The default 1000 milliseconds gives clients with different network delays time to prepare."
+        "a": "The host schedules events ahead on purpose. The default 1000 milliseconds gives clients with different network delays time to prepare."
       },
       {
         "q": "Can I test a layout without building speaker boards?",
-        "a": "Run desktop clients with suitable audio outputs. Their responses to sync requests let you check addressing before assembling embedded units."
+        "a": "Yes. Run desktop clients with audio outputs and check addressing with their sync replies."
       },
       {
         "q": "Can I queue an entire installation schedule on every speaker?",
-        "a": "The protocol’s time field is intended for coordinated near-term playback. The project warns against using it for distant events and describes handling differences outside a 20000 millisecond window. Keep the longer schedule on the host and issue events within the intended timing horizon so the individual client clocks remain aligned."
+        "a": "No. The time field is for near-term playback, and the project warns against distant events, describing handling outside a 20000 millisecond window. Keep the long schedule on the host."
       }
     ],
     "links": {
@@ -2207,69 +2207,69 @@
     }
   },
   "atomic14--esp32-tv": {
-    "tagline": "ESP32 TV plays synchronized pictures and sound on a small TFT by using the audio sample count as its video clock.",
+    "tagline": "ESP32 TV plays synced pictures and sound on a small TFT, using the audio sample count as its video clock.",
     "overview": [
-      "The project splits playback between an ESP32 player and a Python server. The computer prepares short video clips and returns individual JPEG frames plus sections of uncompressed audio. This keeps the embedded decoder relatively simple and lets the player request the picture that corresponds to the sound currently reaching the speaker.",
-      "A second route uses a prepared MJPEG AVI file on a memory card. This is attractive for a miniature display that has to work outside the home network. Card playback changes the firmware configuration and media format, so verify one route end to end before trying to compare their performance."
+      "An ESP32 player talks to a Python server that cuts short clips into JPEG frames and chunks of raw audio. The player requests the frame that matches the sound now playing.",
+      "A second route plays a prepared MJPEG AVI from a memory card, away from Wi-Fi. It needs its own firmware config and media format, so get one route working before comparing."
     ],
     "features": [
       {
         "title": "Channel metadata",
-        "detail": "The channel_info endpoint expresses clip duration in audio samples. The player can use the same units for buffering and end-of-channel decisions."
+        "detail": "The channel_info endpoint gives clip length in audio samples, the same units the player uses for buffering and ending a channel."
       },
       {
         "title": "Indexed media requests",
-        "detail": "Frame requests use milliseconds while audio requests specify a starting sample and length. Each response handles one type of media."
+        "detail": "Frame requests use milliseconds; audio requests give a starting sample and length. Each response carries one media type."
       },
       {
         "title": "Configurable outputs",
-        "detail": "The player includes several audio implementations and uses TFT_eSPI for compatible screens."
+        "detail": "The player has several audio outputs and drives compatible screens with TFT_eSPI."
       }
     ],
     "howItWorks": [
-      "The server supplies 8-bit PCM audio at 16 kHz. Once 16000 samples have played, the video clock has advanced one second. The ESP32 tracks playback through I2S and requests a JPEG for the corresponding time. If a frame takes longer to decode, the following request can use the current audio position instead of accumulating a growing delay. The author reports about 15 frames per second at 280 by 240."
+      "The server sends 8-bit PCM audio at 16 kHz, so 16000 played samples are one second of video. The ESP32 tracks playback through I2S and requests the matching JPEG; a slow frame never piles up delay. The author reports about 15 frames per second at 280 by 240."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "ESP32 boards including TinyS3 and supported S3 development configurations",
-        "TFT_eSPI-compatible display and recommended MAX98357A amplifier"
+        "ESP32 boards including TinyS3 and supported S3 dev configurations",
+        "TFT_eSPI-compatible display and the recommended MAX98357A amplifier"
       ],
       "prerequisites": [
         "PlatformIO for the player and Python 3 for network playback",
-        "Short local MP4 clips or appropriately converted MJPEG AVI files"
+        "Short local MP4 clips or converted MJPEG AVI files"
       ],
-      "notes": "Check the display pin map and audio selection in player/platformio.ini. Card mode also needs matching SPI pins."
+      "notes": "Check the display pin map and audio choice in player/platformio.ini. Card mode also needs matching SPI pins."
     },
     "setupAndUsage": [
-      "In the server directory create a Python virtual environment and install requirements.txt.",
-      "Place a short MP4 in movies and run python3 app.py from the activated environment.",
-      "Configure the player’s board, display, audio output and server connection in the PlatformIO project.",
-      "Upload the player and verify that channel information arrives before testing playback.",
-      "For standalone operation follow the player’s AVI conversion instructions and rebuild with USE_SDCARD and the actual card pin definitions."
+      "In the server directory, create a Python virtual environment and install requirements.txt.",
+      "Put a short MP4 in movies and run python3 app.py.",
+      "Set the player’s board, display, audio output and server address in the PlatformIO project.",
+      "Upload the player and confirm channel info arrives before testing playback.",
+      "For standalone use, follow the player’s AVI conversion steps and rebuild with USE_SDCARD and your card pins."
     ],
     "useCases": [
-      "Make a miniature television for a model room.",
-      "Demonstrate sample-based media synchronization in a class.",
-      "Compare network and local playback of a short educational clip."
+      "Build a tiny television for a model room.",
+      "Show sample-based media sync in a class.",
+      "Compare network and card playback of a short clip."
     ],
-    "alternatives": "A Raspberry Pi can run general-purpose video players and decode a wider range of files. This ESP32 approach exposes the timing and bandwidth tradeoffs of a deliberately simple streaming protocol.",
+    "alternatives": "A Raspberry Pi runs real video players and far more formats. This ESP32 build shows the timing and bandwidth tradeoffs of a very simple streaming protocol.",
     "limitations": [
-      "The server guide suggests clips of around two to three minutes maximum.",
-      "Changing video parameters requires regenerating the server cache.",
+      "The server guide suggests clips of two to three minutes at most.",
+      "Changing video parameters means regenerating the server cache.",
       "SD playback is described as work in progress and disables Wi-Fi streaming."
     ],
     "faqs": [
       {
         "q": "Can I copy the server’s MP4 straight onto the card?",
-        "a": "The card player expects an MJPEG AVI prepared for its decoder. Use the player guide’s conversion settings before testing the card."
+        "a": "No. The card player needs an MJPEG AVI made with the player guide’s conversion settings."
       },
       {
         "q": "What limits the frame rate?",
-        "a": "Wi-Fi delivery and JPEG decoding consume much of the available time. Try a smaller frame size and regenerate cached media before judging the display driver."
+        "a": "Wi-Fi delivery and JPEG decoding. Try a smaller frame size and regenerate the cache before blaming the display driver."
       },
       {
         "q": "How do I test the audio clock without watching a long movie?",
-        "a": "Use a short original clip with a visible flash and a simultaneous sound at several known times. Check the first and last events separately. An offset that grows over time suggests a different problem from a constant delay, and the player’s sample-based clock gives you a concrete reference for the comparison."
+        "a": "Use a short clip with a flash and matching sound at known times, and check the first and last. An offset that grows over time is a different problem from a constant delay."
       }
     ],
     "links": {
@@ -2758,28 +2758,28 @@
     }
   },
   "ctresb--hardware-design-toolkit": {
-    "tagline": "Hardware Design Toolkit coordinates Claude Code skills for component selection, battery sizing, KiCad layout, enclosure modeling and manufacturing review.",
+    "tagline": "Hardware Design Toolkit chains Claude Code skills for part selection, battery sizing, KiCad layout, enclosure modeling and manufacturing review.",
     "overview": [
-      "An electronics brief often hides mechanical decisions. A rechargeable device needs a real cell that fits, a connector accessible through the wall and a way to assemble the board around both. The toolkit starts with an interview and part research, then reviews the proposed design before investing in a routed board or custom enclosure.",
-      "The electrical and mechanical stages exchange constraints. Moving a mounting hole can affect copper clearance, while changing a battery supplier can invalidate the case. The project includes a final feasibility review that directs problems back to the relevant design stage, followed by a package covering fabrication, assembly, purchasing and testing."
+      "An electronics brief hides mechanical choices, like a cell that fits and a reachable connector. The toolkit interviews you, researches parts and reviews the design before you pay for a routed board or custom case.",
+      "The stages trade constraints: a moved mounting hole can affect copper clearance, and a new battery supplier can break the case. A final feasibility review routes problems back, then packages fabrication, assembly, purchasing and test files."
     ],
     "features": [
       {
         "title": "Part and power research",
-        "detail": "The workflow checks whether candidate components can be purchased and sizes a battery against the proposed use. A real part number gives the mechanical model meaningful dimensions."
+        "detail": "It checks parts can be bought and sizes a battery for the use. A real part number gives the case real dimensions."
       },
       {
         "title": "Board generation",
-        "detail": "The PCB skill creates KiCad artifacts, considers placement and keepouts and runs electrical and design-rule checks before preparing manufacturing output."
+        "detail": "The PCB skill creates KiCad files, handles placement and keepouts, and runs electrical and design-rule checks before fab output."
       },
       {
         "title": "Assembly inspection",
-        "detail": "The enclosure stage produces STEP geometry with build123d. Blender supports assembly checks, renderings and dimensioned presentation material."
+        "detail": "The enclosure stage makes STEP geometry with build123d; Blender does assembly checks, renders and dimensioned drawings."
       }
     ],
     "howItWorks": [
-      "The plugin supplies specialist instructions and scripts while installed engineering programs generate the actual files. An initial toolchain check records resolved executables in toolchain.json. Later stages can use those paths consistently across a project. The paper review precedes detailed CAD, and the assembly review brings the separate models together so an apparent success in one tool can still be questioned against the other.",
-      "For a battery-powered prototype, ask for a current budget that separates sleep, normal operation and short radio bursts. A cell can have enough nominal capacity for the intended runtime and still struggle with peak current. Compare those assumptions with the selected cell’s data and leave space for its protection circuit, lead exit and connector in the enclosure review."
+      "The plugin supplies instructions and scripts; your installed programs make the files. A toolchain check saves resolved executables in toolchain.json. A paper review precedes detailed CAD, and the assembly review checks each tool’s result against the others.",
+      "For a battery prototype, ask for a current budget covering sleep, normal operation and radio bursts, since a cell can have the capacity but not the peak current. Check its datasheet and leave room for the protection circuit, lead exit and connector."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2787,37 +2787,37 @@
         "Blender 5.x and build123d with compatible Python 3.10 through 3.13"
       ],
       "prerequisites": [
-        "Claude Code, Python and the dependencies for selected stages",
-        "Mechanical dimensions, intended duty cycle and supplier constraints for the device"
+        "Claude Code, Python and the dependencies for your chosen stages",
+        "Device dimensions, duty cycle and supplier constraints"
       ],
-      "notes": "The full workflow has more dependencies than a board-only study. Check toolchain discovery before interpreting missing outputs as design failures."
+      "notes": "The full workflow needs more dependencies than a board-only study. Check toolchain discovery before blaming the design for missing outputs."
     },
     "setupAndUsage": [
       "Register ctresb/hardware-design-toolkit in the Claude Code plugin marketplace and install hardware-design@hardware-design-toolkit.",
-      "Run toolchain-setup and review the proposed installations and detected paths.",
-      "Describe the operating environment, battery target, interfaces and size limits during the interview.",
-      "Review selected part numbers and current estimates before generating the PCB and enclosure.",
-      "Inspect the KiCad checks, STEP fit and assembly findings before accepting a build package."
+      "Run toolchain-setup and review the proposed installs and detected paths.",
+      "In the interview, give the environment, battery target, interfaces and size limits.",
+      "Review part numbers and current estimates before generating the PCB and enclosure.",
+      "Check the KiCad results, STEP fit and assembly findings before accepting a build package."
     ],
     "useCases": [
-      "Check whether a proposed sensor node fits a stocked battery.",
-      "Prepare a first prototype board and matching printed enclosure.",
-      "Estimate purchasing costs and identify certification questions before placing an order."
+      "Check whether a sensor node fits a stocked battery.",
+      "Make a first prototype board and matching printed case.",
+      "Estimate costs and spot certification questions before ordering."
     ],
-    "alternatives": "A standalone KiCad assistant focuses on the circuit editor. This toolkit spans mechanical packaging, sourcing and feasibility, while still relying on specialist tools and engineering judgment for the underlying work.",
+    "alternatives": "A standalone KiCad assistant stays in the circuit editor. This toolkit adds packaging, sourcing and feasibility, but still relies on specialist tools and your judgment.",
     "limitations": [
-      "Supplier availability and prices can change after research.",
+      "Supplier stock and prices can change after research.",
       "A collision check cannot establish thermal or electrical safety.",
       "Certification planning does not constitute regulatory approval."
     ],
     "faqs": [
       {
         "q": "Can the toolkit deliver files I can edit outside Claude Code?",
-        "a": "The PCB stages produce KiCad designs and the mechanical stage exports STEP. Keep the original parametric inputs alongside exchange files for future revisions."
+        "a": "Yes. The PCB stages produce KiCad designs and the mechanical stage exports STEP. Keep the parametric inputs with them for later revisions."
       },
       {
         "q": "Is a passing review enough to order a large batch?",
-        "a": "Review footprints, safety constraints and assembly tolerances independently. Build and test a prototype first, particularly around batteries or hazardous voltages."
+        "a": "No. Check footprints, safety constraints and assembly tolerances yourself. Build and test a prototype first, especially around batteries or hazardous voltages."
       }
     ],
     "links": {
@@ -2962,27 +2962,27 @@
     }
   },
   "doridian--openbambuapi": {
-    "tagline": "OpenBambuAPI documents how Bambu Lab printer status, file transfer and camera streams travel across local and cloud interfaces.",
+    "tagline": "OpenBambuAPI documents how Bambu Lab printer status, file transfer and camera streams move over local and cloud interfaces.",
     "overview": [
-      "A printer dashboard may need several connections even when it displays everything on one page. Status reports arrive through MQTT, file operations use a separate transfer protocol and camera access varies by model. The repository organizes those services into individual technical notes with examples in Python and JavaScript.",
-      "One distinction prevents a common integration mistake. The documented local REST endpoints belong to community management software such as bambu-printer-manager. That software connects to a printer and exposes a web interface of its own. Sending the same HTTP request directly to the printer assumes a server that may exist only on the management host."
+      "A printer dashboard may need several connections: status over MQTT, files over a separate protocol, and camera access that varies by model. Each gets its own note with Python and JavaScript examples.",
+      "A common mistake: the documented local REST endpoints belong to community software such as bambu-printer-manager, which serves its own web interface. The printer itself may not answer them."
     ],
     "features": [
       {
         "title": "MQTT direction",
-        "detail": "The device-specific report topic carries telemetry and responses. A separate request topic handles commands, making it possible to build a read-only display around reports alone."
+        "detail": "The device-specific report topic carries telemetry and responses; a separate request topic takes commands. A read-only display needs only reports."
       },
       {
         "title": "Video compatibility",
-        "detail": "The notes describe encrypted RTSP on X1 and P2S printers and firmware-dependent live-view settings on H2 models."
+        "detail": "The notes cover encrypted RTSP on X1 and P2S printers and firmware-dependent live view on H2 models."
       },
       {
         "title": "Certificate guidance",
-        "detail": "The examples and TLS notes distinguish the local printer certificate authority from the trust configuration used for cloud services."
+        "detail": "The examples and TLS notes separate the local printer certificate authority from cloud trust settings."
       }
     ],
     "howItWorks": [
-      "A local client authenticates to the printer’s MQTT service over TLS on port 8883 and receives JSON messages. A management daemon can cache those messages and return a serialized printer object over HTTP. Its health check reflects whether live state is available. This extra layer explains how an HTTP server can answer a request even when the underlying printer connection has stopped delivering new measurements."
+      "A local client authenticates to the printer’s MQTT service over TLS on port 8883 and receives JSON messages. A management daemon can cache them and serve a serialized printer object over HTTP. It keeps answering after readings stop, so check its health endpoint for live state."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2990,24 +2990,24 @@
         "Python or Node.js host for example clients"
       ],
       "prerequisites": [
-        "Owner-authorized printer access, device identifier and local network connectivity",
-        "Appropriate certificate trust and securely stored LAN credentials"
+        "Owner-authorized printer access, device ID and local network access",
+        "Certificate trust set up and LAN credentials stored securely"
       ],
-      "notes": "Check the model and firmware against the individual protocol page. A working telemetry connection does not establish support for local video or file transfer."
+      "notes": "Check your model and firmware on each protocol page. Working telemetry doesn’t mean local video or file transfer works."
     },
     "setupAndUsage": [
-      "Identify the printer model, firmware and enabled LAN features in the printer settings.",
-      "Read mqtt.md and tls.md together and choose the matching client example from examples.",
-      "Configure trusted certificates and local credentials privately, then subscribe only to the authorized printer’s report stream.",
-      "Compare temperatures and job state against the front panel and track when the last report arrived.",
-      "If using a REST wrapper, verify its health endpoint separately before treating cached readings as current."
+      "Find the printer model, firmware and enabled LAN features in its settings.",
+      "Read mqtt.md with tls.md and pick the matching client from examples.",
+      "Set up certificates and local credentials privately, then subscribe only to the authorized printer’s report stream.",
+      "Compare temperatures and job state with the front panel and track the last report time.",
+      "With a REST wrapper, check its health endpoint before trusting cached readings."
     ],
     "useCases": [
       "Build a local print-progress display.",
       "Diagnose stale data in a community printer manager.",
-      "Determine whether a particular printer can supply an encrypted local camera stream."
+      "Check whether a printer can supply an encrypted local camera stream."
     ],
-    "alternatives": "A ready-made Home Assistant integration handles much of the connection lifecycle. OpenBambuAPI is useful when developing a custom client or understanding why one service works and another does not.",
+    "alternatives": "A Home Assistant integration handles most connection work. OpenBambuAPI helps when you write your own client or need to know why one service works and another doesn’t.",
     "limitations": [
       "This is community documentation and behavior can change with firmware.",
       "Cloud and LAN credentials are different.",
@@ -3016,15 +3016,15 @@
     "faqs": [
       {
         "q": "Why does /api/printer fail on the printer’s IP address?",
-        "a": "That endpoint is documented for a separate management server. Use its configured host and port or consume the printer’s MQTT reports directly."
+        "a": "That endpoint belongs to a separate management server. Use its host and port, or read the printer’s MQTT reports directly."
       },
       {
         "q": "Does successful MQTT authentication enable file downloads?",
-        "a": "File transfer is a separate implicit FTPS service documented on port 990. Check its availability and certificate setup independently."
+        "a": "No. File transfer is a separate implicit FTPS service documented on port 990. Check it and its certificates separately."
       },
       {
         "q": "How should a dashboard distinguish a live reading from a disconnected printer?",
-        "a": "The documented community server returns HTTP 500 from its health check when live data is unavailable, even though the response can still include printer state. Its printer endpoint can also return 304. Preserve a last-update timestamp and show stale values distinctly so an old temperature cannot be mistaken for a current measurement."
+        "a": "The community server’s health check returns HTTP 500 when live data is unavailable, though the response can still include printer state. Its printer endpoint can return 304. Store a last-update timestamp and mark stale values clearly."
       }
     ],
     "links": {
@@ -3169,28 +3169,28 @@
     }
   },
   "carrot-collective--ercf_v2": {
-    "tagline": "ERCF v2 automates filament changes on a Klipper printer using a modular bank of inputs, a selector and a monitored path to one toolhead.",
+    "tagline": "ERCF v2 automates filament changes on a Klipper printer with a modular bank of inputs, a selector and a monitored path to one toolhead.",
     "overview": [
-      "A color change through a single nozzle is a sequence of mechanical handoffs. The filament has to leave the melt zone with a tip that will travel back through the tubing, return to its original input and make room for the next strand. The second community revision addresses those handoffs with a stiffer structure, reinforced gearbox and revised filament retention.",
-      "The project separates the core feeder from optional systems. The Cotton Tail buffer stores slack during unloading. Filametrix cuts filament to make the returning tip more predictable. Recommended toolhead sensor modifications give the controller additional information about the far end of the path. Each choice changes the printed parts and assembly sequence."
+      "A one-nozzle color change is a chain of handoffs: the strand leaves the melt zone with a tip that can travel back, returns to its input and clears the path. Revision two adds a stiffer frame, reinforced gearbox and new filament retention.",
+      "Options sit apart from the core feeder. The Cotton Tail buffer stores unload slack, Filametrix cuts filament for a cleaner tip, and recommended toolhead sensor mods watch the far end. Each changes the printed parts and assembly order."
     ],
     "features": [
       {
         "title": "Revised input blocks",
-        "detail": "A filament trap replaces the older magnetic gate arrangement, and a sprung servo mechanism replaces adjustable top hats."
+        "detail": "A filament trap replaces the old magnetic gates; a sprung servo mechanism replaces adjustable top hats."
       },
       {
         "title": "Movement feedback",
-        "detail": "The custom encoder reports actual filament travel. Happy Hare can use measured movement when coordinating loads and unloads."
+        "detail": "The custom encoder measures real filament travel, which Happy Hare uses for loads and unloads."
       },
       {
         "title": "Gate indication",
-        "detail": "The optional Cotton Tail assembly incorporates pre-gate sensing and individually controlled NeoPixel feedback, useful for spool management."
+        "detail": "The optional Cotton Tail adds pre-gate sensing and per-gate NeoPixel feedback for spool management."
       }
     ],
     "howItWorks": [
-      "Happy Hare coordinates the feeder with Klipper and the printer’s extruder. The selector aligns with a gate and the drive advances the selected strand into the shared path. During unloading, the hotend or cutter prepares the tip and the buffer takes up returning material. A mismatch between requested and observed travel can originate at the spool, drive, tubing or toolhead, so test those sections independently.",
-      "The formal bypass is useful during commissioning. With the feeder out of the active path, confirm that the printer can extrude the intended material consistently. Then compare the same filament through one gate. A problem that appears only through the longer route narrows the investigation to added friction, alignment or feeding behavior."
+      "Happy Hare ties the feeder to Klipper and the extruder. The selector lines up a gate, the drive pushes that strand into the shared path, and on unload the hotend or cutter shapes the tip while the buffer takes slack. A travel mismatch can start at the spool, drive, tubing or toolhead.",
+      "While commissioning, use the formal bypass to confirm the printer extrudes your material, then feed it through one gate. A fault only on the longer route points to friction, alignment or feeding."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3198,37 +3198,37 @@
         "ERCF v2 feeder, selector, servo, encoder and optional ERCT or ERF assemblies"
       ],
       "prerequisites": [
-        "Happy Hare firmware, compatible controller electronics and printed parts",
+        "Happy Hare firmware, compatible controller and printed parts",
         "Release-matched BOM, illustrated manual and printed parts tracker"
       ],
-      "notes": "Choose the gate count and optional modules before ordering. The project aims to reuse much of the earlier BOM while changing several mechanical details."
+      "notes": "Pick the gate count and modules before ordering. Much of the earlier BOM carries over, with several mechanical changes."
     },
     "setupAndUsage": [
-      "Select the release and mark the desired modules in the BOM and printed parts tracker.",
-      "Use the organized CAD assembly to identify repeated gate parts and check the feeder backbone for alignment.",
-      "Build the selector, drive and encoder and verify that each strand moves freely by hand.",
-      "Install Happy Hare and follow its calibration workflow for gate positions, encoder and filament path length.",
-      "Repeat supervised loads and unloads from every gate before slicing a short two-color test."
+      "Pick the release and mark your modules in the BOM and printed parts tracker.",
+      "Find repeated gate parts in the CAD assembly and check the feeder backbone alignment.",
+      "Build the selector, drive and encoder, and check each strand moves freely by hand.",
+      "Install Happy Hare and calibrate gate positions, encoder and path length.",
+      "Run supervised loads and unloads from every gate before a short two-color test."
     ],
     "useCases": [
       "Print labels in a contrasting color through one nozzle.",
-      "Arrange spare spools for supported endless-spool operation.",
-      "Compare formed and cut filament tips across different materials."
+      "Queue spare spools for supported endless-spool printing.",
+      "Compare formed and cut tips across materials."
     ],
-    "alternatives": "A physical toolchanger switches complete hotends and avoids pulling every strand through one melt zone. ERCF keeps a single toolhead and places the extra mechanics beside the printer.",
+    "alternatives": "A toolchanger swaps whole hotends instead of sharing one melt zone. ERCF keeps one toolhead and puts the extra mechanics beside the printer.",
     "limitations": [
       "The repository identifies this design as an RC1 release.",
       "Tip formation varies with material, temperature and hotend.",
-      "Shared-nozzle changes need time and material for purging."
+      "Shared-nozzle changes cost time and purge material."
     ],
     "faqs": [
       {
         "q": "Do I need the cutter for every build?",
-        "a": "Filametrix is optional. Reliable conventional tip forming can work, though it requires tuning for the filament and hotend."
+        "a": "No. Filametrix is optional. Conventional tip forming works if you tune it for the filament and hotend."
       },
       {
         "q": "Why does filament tangle near the spool after unloading?",
-        "a": "A long strand returns from the shared path during a change. Check buffer travel and routing so the slack has somewhere controlled to go."
+        "a": "A long strand comes back on each change. Check buffer travel and routing so the slack has a controlled place to go."
       }
     ],
     "links": {
@@ -3307,28 +3307,28 @@
     }
   },
   "supermerill--superslicer": {
-    "tagline": "SuperSlicer is a PrusaSlicer fork with detailed control over hole dimensions, perimeter behavior, top surfaces and the small test prints used to tune them.",
+    "tagline": "SuperSlicer is a PrusaSlicer fork with fine control over hole sizes, perimeters, top surfaces and the test prints you tune them with.",
     "overview": [
-      "A printed enclosure can measure correctly on the outside while every screw hole comes out tight. Scaling the whole model would also move mounting centers and change the fit of the lid. SuperSlicer offers specific hole geometry adjustments, giving the designer an opportunity to correct one class of feature while keeping the rest of the design stable.",
-      "The built-in calibration prints help isolate a change before committing to a large part. A useful sequence is to establish extrusion behavior, test a representative feature and inspect the actual toolpaths. A measurement from one filament or nozzle combination may not carry over to another, so preserve the associated printer and material settings with the result."
+      "An enclosure can measure right outside while every screw hole prints tight, and scaling the model would move mounting centers. SuperSlicer’s hole geometry settings fix just that feature.",
+      "Built-in calibration prints test a change before a big part: set extrusion, test one feature, check the toolpaths. A result from one filament and nozzle may not carry over, so save it with those settings."
     ],
     "features": [
       {
         "title": "Top-layer support",
-        "detail": "Denser infill beneath solid top layers can shorten unsupported spans near the roof without filling the entire model at the same density."
+        "detail": "Denser infill just under solid top layers shortens unsupported roof spans without densifying the whole model."
       },
       {
         "title": "Localized adhesion",
-        "detail": "Brim choices include inside, outside, individual objects and ears. This lets a builder concentrate extra adhesion near corners that tend to lift."
+        "detail": "Brims can go inside, outside, per object or as ears, so you add adhesion only where corners lift."
       },
       {
         "title": "Perimeter controls",
-        "detail": "Thin-wall anchoring, additional overhang perimeters and seam options influence how short extrusion paths connect to the surrounding shell."
+        "detail": "Thin-wall anchoring, extra overhang perimeters and seam options change how short paths join the shell."
       }
     ],
     "howItWorks": [
-      "SuperSlicer intersects the model with successive layers and plans extrusion paths for walls, fill and support. Many of its additional settings change how those paths meet. Joining perimeters can remove travel moves, while limiting the top to one perimeter changes the area available for solid fill. Previewing the affected layers reveals tradeoffs that may be invisible in the original solid model.",
-      "When tuning seams, compare two copies of a small curved housing with identical extrusion settings. Inspect the preview for where each perimeter begins and ends, then examine the outside wall under side lighting. A change that hides a vertical mark on the front may simply move it to a corner needed for a close mechanical fit."
+      "SuperSlicer slices the model into layers and plans paths for walls, fill and support; many extra settings change how those paths meet. Joining perimeters removes travel moves, and a one-perimeter top leaves more room for solid fill. Preview the affected layers to see the tradeoffs.",
+      "To tune seams, slice two copies of a small curved housing with the same extrusion settings. Check where each perimeter starts in preview, then look at the wall under side light. Hiding a front mark may just move it to a corner that needs a close fit."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3339,34 +3339,34 @@
         "Correct build volume, nozzle diameter, firmware flavor and machine start and end code",
         "Known filament and measuring tools for calibration"
       ],
-      "notes": "Retain a copy of the working printer profile when experimenting with nightlies or importing settings from related slicers."
+      "notes": "Back up your working printer profile before trying nightlies or importing settings from related slicers."
     },
     "setupAndUsage": [
-      "Download the appropriate release build and select or create a profile matching the printer.",
-      "Check machine limits and start and end commands before generating any motion.",
-      "Run a built-in calibration print with the intended nozzle and filament.",
-      "Slice a representative part and inspect thin walls, seams, roof support and hole paths in preview.",
-      "Change one parameter, print a small comparison piece and save the measured result with the profile."
+      "Download the right release and pick or create your printer’s profile.",
+      "Check machine limits and start and end code before generating motion.",
+      "Run a built-in calibration print with your nozzle and filament.",
+      "Slice a representative part and check thin walls, seams, roof support and hole paths in preview.",
+      "Change one setting, print a small test piece and save the measurement with the profile."
     ],
     "useCases": [
-      "Tune screw clearance without changing mounting spacing.",
-      "Improve a broad enclosure roof over sparse infill.",
-      "Reduce corner lifting on a long part with localized brim ears."
+      "Tune screw clearance without moving mounting holes.",
+      "Improve a wide enclosure roof over sparse infill.",
+      "Stop corner lift on a long part with brim ears."
     ],
-    "alternatives": "PrusaSlicer supplies the upstream foundation. SuperSlicer is particularly attractive when a print needs finer control over perimeter and compensation choices. OrcaSlicer offers another workflow with its own calibration and printer integration tools.",
+    "alternatives": "PrusaSlicer is the upstream base. SuperSlicer adds finer perimeter and compensation control. OrcaSlicer has its own calibration and printer integration tools.",
     "limitations": [
-      "Nightly artifacts can behave differently from stable releases.",
-      "Overlapping geometry adjustments can make a problem harder to isolate.",
-      "A saved machine profile still needs verification against the physical printer."
+      "Nightly builds can behave differently from stable releases.",
+      "Stacked geometry adjustments make problems harder to isolate.",
+      "A saved machine profile still needs checking on the real printer."
     ],
     "faqs": [
       {
         "q": "Should I increase all infill to fix a rough top?",
-        "a": "Inspect the unsupported distance below the roof first. Denser fill immediately under solid layers may address the problem with less extra material."
+        "a": "Check the unsupported span under the roof first. Denser fill just below the solid layers may fix it with less material."
       },
       {
         "q": "Can I fix undersized holes without editing CAD?",
-        "a": "Test the hole compensation options on a small coupon. Measure several diameters before applying one correction to an entire assembly."
+        "a": "Yes. Test hole compensation on a small coupon and measure several diameters before correcting a whole assembly."
       }
     ],
     "links": {
@@ -3512,27 +3512,27 @@
     }
   },
   "octoprint--octoprint": {
-    "tagline": "OctoPrint gives a USB-connected 3D printer a browser interface for uploading G-code, following temperatures and managing print jobs from another device.",
+    "tagline": "OctoPrint gives a USB-connected 3D printer a browser interface for uploading G-code, watching temperatures and managing jobs.",
     "overview": [
-      "A workshop printer can stay connected to a small computer while the laptop used for design and slicing moves elsewhere. OctoPrint runs on that nearby host and serves the interface over the local network. A browser on a tablet or phone can reach the same installation, which is useful when checking a first layer beside the machine.",
-      "The project offers two common installation routes. OctoPi provides a Raspberry Pi disk image with OctoPrint and its dependencies. A Python installation gives more control over the host and can reuse an existing Linux, Windows or macOS computer. In either case the host must remain awake and connected throughout a job it is streaming."
+      "OctoPrint runs on a small computer beside the printer and serves its interface on your local network. Your laptop can be elsewhere, and a phone can check the first layer at the machine.",
+      "OctoPi is a Raspberry Pi image with everything included. A Python install gives more control and can reuse a Linux, Windows or macOS computer. Either way, the host must stay awake and connected for any job it streams."
     ],
     "features": [
       {
         "title": "Slicer uploads",
-        "detail": "Many desktop slicers support sending prepared models directly to OctoPrint. This removes a removable-media transfer while preserving the slicer’s printer and filament profiles."
+        "detail": "Many slicers send files straight to OctoPrint, so you skip the SD card and keep your slicer profiles."
       },
       {
         "title": "Browser monitoring",
-        "detail": "A common interface brings job progress, reported temperatures and printer controls together. A configured camera can add a visual check of the build area."
+        "detail": "One page shows job progress, temperatures and printer controls, plus an optional camera view of the bed."
       },
       {
         "title": "Plugin ecosystem",
-        "detail": "The maintained plugin directory provides extensions for specialized workflows. Testing a clean installation first makes later plugin conflicts easier to isolate."
+        "detail": "The maintained plugin directory adds specialized workflows. Test a clean install first so plugin conflicts are easier to isolate."
       }
     ],
     "howItWorks": [
-      "The server accepts a prepared file and coordinates communication with the printer firmware through its configured connection. In a typical host-streamed print, commands move from the stored G-code to the controller while acknowledgements and status travel back. The web browser displays that state and sends operator actions. Closing the browser leaves the server running. Interrupting the host or its USB connection can stop the command stream, which is why these failures have very different consequences."
+      "The server streams a stored G-code file to the printer firmware over its configured connection and reads acknowledgements and status back. The browser only shows state and sends your actions, so closing it leaves the job running. Interrupting the host or its USB link can stop the print."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3543,34 +3543,34 @@
         "Reliable USB data connection, stable power and local network access",
         "A supported Python release and virtual environment for manual installation"
       ],
-      "notes": "Check host and printer compatibility before purchasing a single-board computer. Network reachability and a working printer connection should be verified separately."
+      "notes": "Check host and printer compatibility before buying a single-board computer. Test network access and the printer link separately."
     },
     "setupAndUsage": [
-      "Prepare an OctoPi card or create a user-owned virtual environment with virtualenv venv on the selected computer.",
-      "For manual installation run ./venv/bin/pip install OctoPrint on a Unix-like host and launch the environment’s octoprint serve command.",
-      "Open the local web interface and complete the first-run wizard, including access control.",
-      "Set the printer profile, connect the USB data cable and confirm that reported temperatures agree with the machine display.",
-      "Upload a short known-good G-code file and supervise the first run before connecting the slicer for direct uploads."
+      "Flash an OctoPi card, or create a user-owned environment with virtualenv venv on your computer.",
+      "For a manual install, run ./venv/bin/pip install OctoPrint on a Unix-like host and start the environment’s octoprint serve.",
+      "Open the local web interface and finish the first-run wizard, including access control.",
+      "Set the printer profile, connect the USB data cable and check temperatures match the machine display.",
+      "Print a short known-good G-code file under supervision before enabling slicer uploads."
     ],
     "useCases": [
-      "Share a workshop printer between design computers without passing an SD card around.",
-      "Follow a temperature graph while diagnosing heater instability.",
-      "Test an extension on a spare host before adding it to an established printer station."
+      "Share a workshop printer between computers without passing an SD card around.",
+      "Watch a temperature graph while diagnosing heater instability.",
+      "Test a plugin on a spare host before adding it to a working printer."
     ],
-    "alternatives": "Mainsail and Fluidd are common choices on a Klipper and Moonraker installation. OctoPrint is useful when a compatible printer already runs its own firmware and needs a separate networked job manager.",
+    "alternatives": "Mainsail and Fluidd are common on Klipper and Moonraker setups. OctoPrint suits a printer running its own firmware that needs a networked job manager.",
     "limitations": [
-      "A sleeping laptop or unreliable USB cable can interrupt a streamed job.",
-      "Plugins have their own maintenance and compatibility requirements.",
+      "A sleeping laptop or flaky USB cable can interrupt a streamed job.",
+      "Plugins have their own maintenance and compatibility needs.",
       "A camera view cannot establish that unattended heating is safe."
     ],
     "faqs": [
       {
         "q": "Do I need to keep the browser tab open?",
-        "a": "The OctoPrint server manages the job independently. Keep the server computer powered and prevent automatic sleep during printing."
+        "a": "No. The server runs the job. Keep its computer powered and stop it from sleeping while printing."
       },
       {
         "q": "Can I install OctoPrint without a Raspberry Pi?",
-        "a": "The official setup guide also describes a Python installation on a compatible computer. A local display is optional once the host is reachable over the network."
+        "a": "Yes. The official guide also covers a Python install on a compatible computer, and no local display is needed once it is on the network."
       }
     ],
     "links": {
@@ -3578,27 +3578,27 @@
     }
   },
   "diodeinc--pcb": {
-    "tagline": "Diode’s pcb toolchain compiles Zener circuit descriptions into a board design and generates KiCad layout files from human-readable source.",
+    "tagline": "Diode’s pcb toolchain compiles Zener circuit descriptions into a board design and generates KiCad layout files from readable source.",
     "overview": [
-      "A schematic connects component pins through named electrical nets. Zener represents those relationships as code using a language based on Starlark. A resistor, an LED and their shared junction can be reviewed as a small set of declarations. That makes it easier to see whether a revision changed an electrical connection, a package or just a component value.",
-      "The command-line launcher manages the toolchain requested by each project. A workspace can select a version alongside its circuit source, and reusable parts can come from declared module dependencies. This arrangement is useful when several boards share a power stage or sensor interface and the team wants to review changes to that block in one place."
+      "Zener writes a schematic’s pin-to-net links as code in a language based on Starlark, so a resistor, an LED and their junction are a few declarations. A diff shows whether a revision changed a connection, a package or just a value.",
+      "The command-line launcher fetches the toolchain version each workspace pins, and reusable parts come from declared module dependencies. That helps when several boards share a power stage or sensor block you want to review in one place."
     ],
     "features": [
       {
         "title": "Explicit connections",
-        "detail": "The blinky example creates VCC, ground and an LED_ANODE net. Assigning the resistor and LED pins to those objects establishes the circuit without drawing wires."
+        "detail": "The blinky example creates VCC, ground and an LED_ANODE net, then assigns resistor and LED pins to them. No wires are drawn."
       },
       {
         "title": "Reusable modules",
-        "detail": "The standard library supplies generic resistor and LED definitions. Each instance carries its own reference, package and electrical parameters."
+        "detail": "The standard library has generic resistor and LED modules. Each instance has its own reference, package and values."
       },
       {
         "title": "Separate layout generation",
-        "detail": "The build command evaluates the design independently of KiCad. A subsequent layout command prepares the physical board project for a compatible KiCad installation."
+        "detail": "The build command evaluates the design without KiCad. A separate layout command prepares the KiCad board project."
       }
     ],
     "howItWorks": [
-      "The example begins with a workspace declaration selecting pcb version 0.4. It imports the two generic modules, creates the supply and signal nets and instantiates a 1 kOhm 0402 resistor in series with a red 0402 LED. A Board declaration specifies four layers and a layout directory. These details illustrate the boundary between connectivity and manufacturing. The source identifies the package and layer count, but a designer still has to inspect placement, current paths and the finished routing. The example’s name should not be taken as evidence of a blinking circuit because the listed parts contain no timing source."
+      "The example selects pcb version 0.4, creates supply and signal nets, and puts a 1 kOhm 0402 resistor in series with a red 0402 LED on a four-layer Board. The source fixes package and layer count; you still check placement, current paths and routing. Despite its name, it doesn’t blink, since no part provides timing."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3606,37 +3606,37 @@
         "KiCad 10.x for layout generation and review"
       ],
       "prerequisites": [
-        "The pcb launcher and access to the toolchain and module dependencies selected by the project",
+        "The pcb launcher and access to the toolchain and modules the project selects",
         "Rust when developing the toolchain itself"
       ],
-      "notes": "A source-only build can run without KiCad. Plan a separate layout-capable environment when preparing a board for fabrication."
+      "notes": "A source-only build runs without KiCad. Fabrication prep needs an environment with KiCad."
     },
     "setupAndUsage": [
-      "Install the launcher using the documented route for the operating system and confirm pcb help runs.",
+      "Install the launcher the documented way for your OS and check pcb help runs.",
       "Copy examples/blinky.zen with its workspace header into a test project.",
-      "Run pcb build blinky.zen and resolve module or version errors before starting layout.",
-      "Run pcb layout blinky.zen with KiCad 10.x installed and open the generated layout/blinky project.",
-      "Check the footprints, LED polarity, connections and physical constraints, then review changes after editing one resistor value."
+      "Run pcb build blinky.zen and fix module or version errors before layout.",
+      "With KiCad 10.x installed, run pcb layout blinky.zen and open the generated layout/blinky project.",
+      "Check footprints, LED polarity, connections and physical constraints, then change one resistor value and review the result."
     ],
     "useCases": [
-      "Review circuit connectivity through ordinary source diffs.",
-      "Generate related boards from a shared collection of module definitions.",
-      "Check electrical source changes in continuous integration before opening the board editor."
+      "Review circuit connectivity in ordinary source diffs.",
+      "Generate related boards from a shared set of modules.",
+      "Check electrical changes in CI before opening the board editor."
     ],
-    "alternatives": "Atopile and tscircuit also describe electronics in code. Diode’s workflow combines Starlark-derived Zener modules with a version-selecting launcher and a KiCad physical layout stage.",
+    "alternatives": "Atopile and tscircuit also describe electronics in code. Diode pairs Starlark-based Zener modules with a version-selecting launcher and a KiCad layout stage.",
     "limitations": [
       "Native Windows support is experimental.",
       "A successful source build does not establish signal integrity or manufacturability.",
-      "Toolchain and dependency downloads must be available to a fresh workspace."
+      "A fresh workspace must be able to download the toolchain and dependencies."
     ],
     "faqs": [
       {
         "q": "Do I need KiCad on every build runner?",
-        "a": "The documented Zener build runs independently of KiCad. Install KiCad 10.x on workers that generate layouts."
+        "a": "No. The Zener build runs without KiCad. Install KiCad 10.x only on workers that generate layouts."
       },
       {
         "q": "Does the example’s four-layer declaration mean an LED needs four layers?",
-        "a": "It specifies the example board configuration. Layer count for a real design depends on routing, return paths and the manufacturing process."
+        "a": "No, it is the example board’s setting. Real layer count depends on routing, return paths and the manufacturing process."
       }
     ],
     "links": {
@@ -3644,27 +3644,27 @@
     }
   },
   "claynicholson--copper-kicad-mcp": {
-    "tagline": "Copper connects an AI client to KiCad 10 and component catalogs so a board design can move from named circuit connections to checked fabrication and assembly files.",
+    "tagline": "Copper connects an AI client to KiCad 10 and part catalogs, taking a board from named circuit connections to checked fabrication and assembly files.",
     "overview": [
-      "A useful board request includes dimensions, interfaces and purchasing constraints. Copper’s examples include a compact ESP32-C3 device and an RP2040 macropad with hot-swap keys. For a keypad, the switch centers and enclosure outline may matter more than an attractive initial rendering. Give the assistant those fixed coordinates before allowing automatic placement of the surrounding electronics.",
-      "The server runs locally and provides engineering operations to the model in the connected client. It can look up stocked parts, import symbols and footprints, generate a schematic and return visualizations for inspection. The project also distinguishes the local server from a separate chat component. Installing the server does not by itself provide a language model."
+      "Give Copper dimensions, interfaces and purchasing limits. Its examples include a compact ESP32-C3 device and an RP2040 macropad with hot-swap keys. For a keypad, fix switch centers and the outline before auto-placing the rest.",
+      "The local server gives your client’s model engineering tools: stocked part lookup, symbol and footprint import, schematic generation and rendered views. It is separate from any chat component and includes no language model."
     ],
     "features": [
       {
         "title": "Named electrical nets",
-        "detail": "Connections refer to component pins and named nets. This keeps the intended electrical relationship explicit even when a symbol moves across the schematic."
+        "detail": "Connections name component pins and nets, so the intended link stays explicit when a symbol moves on the schematic."
       },
       {
         "title": "Supplier-backed parts",
-        "detail": "The lookup workflow prioritizes JLCPCB Basic options and retrieves available EasyEDA models. Matching the exact package remains important when several products share a family name."
+        "detail": "Lookup prefers JLCPCB Basic parts and fetches EasyEDA models. Match the exact package when products share a family name."
       },
       {
         "title": "Routing and inspection",
-        "detail": "The staged routing workflow supports width classes, differential pairs, length matching, pours and Freerouting. KiCad supplies the electrical and board rule checks."
+        "detail": "Staged routing supports width classes, differential pairs, length matching, pours and Freerouting. KiCad runs the electrical and board rule checks."
       }
     ],
     "howItWorks": [
-      "An MCP client sends a structured request to Copper, which works with the KiCad project and local tools. Part discovery can contact LCSC, JLCPCB and EasyEDA. Layout work uses the selected footprints and routing constraints, then produces schematic, layer and ray-traced views for review. Manufacturing output bundles Gerbers and drills with BOM and placement files. Compare reference designators across all four outputs because an electrically valid layout can still be assembled with the wrong package or rotation."
+      "Your MCP client sends Copper a request, and it edits the KiCad project with local tools, searching parts on LCSC, JLCPCB and EasyEDA. It renders schematic, layer and ray-traced views, then outputs Gerbers, drills, BOM and placement files. Compare reference designators across all four for wrong packages or rotations."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3673,36 +3673,36 @@
       ],
       "prerequisites": [
         "Node.js 18 or newer for the npx setup path",
-        "Supplier connectivity for live component research and an independent design review"
+        "Supplier access for live part research, plus an independent design review"
       ],
-      "notes": "Windows has the documented end-to-end coverage. Test the newer platform routes with a disposable project before relying on them for an existing board."
+      "notes": "Windows has documented end-to-end coverage. Try the newer platform routes on a throwaway project first."
     },
     "setupAndUsage": [
-      "Install KiCad 10 and run npx -y copper-kicad setup --demo to inspect the setup flow in a temporary folder.",
-      "Configure the chosen client with npx -y copper-kicad setup and use copper-kicad doctor through npx if discovery fails.",
-      "Specify the outline, fixed connectors, supply rails and component restrictions for a small trial board.",
-      "Review the proposed manufacturer part numbers, footprints and net assignments before routing.",
-      "Run KiCad ERC and DRC, inspect the layer renders and compare the placement export with the assembly drawing before ordering."
+      "Install KiCad 10 and run npx -y copper-kicad setup --demo to try setup in a temporary folder.",
+      "Configure your client with npx -y copper-kicad setup, and run copper-kicad doctor through npx if discovery fails.",
+      "Give the outline, fixed connectors, supply rails and part limits for a small trial board.",
+      "Review proposed part numbers, footprints and net assignments before routing.",
+      "Run KiCad ERC and DRC, check layer renders and compare the placement export with the assembly drawing before ordering."
     ],
     "useCases": [
-      "Develop a compact USB-powered sensor prototype.",
-      "Check component availability while laying out a small keypad.",
+      "Build a compact USB-powered sensor prototype.",
+      "Check part availability while laying out a small keypad.",
       "Prepare a reviewable package for a JLCPCB or PCBWay assembly quote."
     ],
-    "alternatives": "Diode’s pcb starts with a reusable circuit language. Copper is oriented toward an interactive KiCad workflow where an assistant calls specialized tools for catalog research, drawing, layout and export.",
+    "alternatives": "Diode’s pcb starts from a circuit language. Copper is built for interactive KiCad work, with an assistant calling tools for part research, drawing, layout and export.",
     "limitations": [
-      "A supplier model may be absent or inaccurate.",
-      "Live stock can change between layout and order.",
+      "A supplier model may be missing or wrong.",
+      "Stock can change between layout and order.",
       "The connected AI client has its own privacy and data-handling behavior."
     ],
     "faqs": [
       {
         "q": "Does Copper send my circuit to its own AI model?",
-        "a": "The MCP server and CLI do not call a language model. Review the connected client’s policy because it handles the conversation and tool results."
+        "a": "No. The MCP server and CLI call no language model. Your client handles the conversation and tool results, so check its policy."
       },
       {
         "q": "Does a clean DRC mean the assembled board will work?",
-        "a": "DRC checks configured layout rules. Verify pinouts, operating conditions, connector orientation and thermal margins independently."
+        "a": "No. DRC checks your configured layout rules. Check pinouts, operating conditions, connector orientation and thermal margins yourself."
       }
     ],
     "links": {
@@ -3710,66 +3710,66 @@
     }
   },
   "freerouting--freerouting": {
-    "tagline": "Freerouting takes a placed PCB through automatic trace routing and returns a Specctra session file for inspection in the original board editor.",
+    "tagline": "Freerouting autoroutes a placed PCB and returns a Specctra session file you inspect back in your board editor.",
     "overview": [
-      "A board editor already knows the outline, component positions and which pads belong together. Freerouting uses an exported design file to work on the remaining interconnections. That separation makes it possible to compare several routing attempts without giving up the original CAD project or its mechanical constraints.",
-      "The most useful preparation often happens before export. Place connectors and mechanical holes accurately, group related components and consider which signals need a deliberate current return path. A designer may prefer to handle a switching regulator loop or sensitive analog input manually and let the router tackle ordinary digital connections around them."
+      "Your board editor knows the outline, part positions and which pads connect. Freerouting routes the rest from an exported design, so you can compare attempts without touching the CAD project.",
+      "Prep before export: place connectors and holes accurately, group related parts and plan return paths. Hand-route a switching regulator loop or sensitive analog input and let the router do ordinary digital nets."
     ],
     "features": [
       {
         "title": "DSN and SES exchange",
-        "detail": "A Specctra or Electra DSN file carries the input design. The resulting SES session brings routing work back into a compatible EDA application."
+        "detail": "A Specctra or Electra DSN file carries the design in; the SES session brings routing back into a compatible EDA tool."
       },
       {
         "title": "Progress display",
-        "detail": "The desktop board view shows changes during successive passes, while the footer provides numerical progress. These views help identify areas that remain crowded."
+        "detail": "The board view shows each pass live and the footer shows numeric progress, so crowded areas stand out."
       },
       {
         "title": "Command-line control",
-        "detail": "The -de and -do arguments select input and output files. The router also accepts exclusions for specified net classes, useful in repeated comparison runs."
+        "detail": "The -de and -do arguments set input and output files. You can also exclude named net classes, handy for repeated comparison runs."
       }
     ],
     "howItWorks": [
-      "The router searches for paths between connected pads within the available board geometry and routing rules. Successive passes can revise earlier choices to make space for remaining connections. The result is a set of physical traces and vias for the original layout. The destination CAD system still owns the design, so review the imported session there with its original design rules, refilled copper zones and connectivity checks. A route that connects every pad can still create an undesirable loop or excessive via count."
+      "The router finds paths between connected pads within the board rules, and later passes rip up earlier choices to make room. Import the traces and vias and review them in your CAD tool with its own rules, refilled zones and connectivity checks. A fully connected board can still have bad loops or too many vias."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Windows, Linux or macOS desktop installer",
-        "KiCad or another PCB editor with compatible DSN export and SES import"
+        "KiCad or another PCB editor with DSN export and SES import"
       ],
       "prerequisites": [
-        "A placed board with defined layer stack, trace widths and clearances",
-        "Compatible Java runtime when launching the JAR directly"
+        "A placed board with layer stack, trace widths and clearances set",
+        "Compatible Java runtime to launch the JAR directly"
       ],
-      "notes": "Check that important constraints survive the exchange. Keep the exported board revision unchanged until the corresponding session has been imported."
+      "notes": "Check that important constraints survive the export. Don’t change the exported board revision until you’ve imported its session."
     },
     "setupAndUsage": [
-      "Save a working copy of the placed PCB and address obvious clearance or connectivity errors.",
-      "Export the board as a Specctra DSN and open it through File and Open in Freerouting.",
-      "Review the visible geometry and use the Magic Wand control to start routing.",
-      "Watch the remaining connections and let the selected passes finish before saving a .ses file.",
+      "Save a working copy of the placed PCB and fix obvious clearance or connectivity errors.",
+      "Export the board as a Specctra DSN and open it with File and Open in Freerouting.",
+      "Check the geometry and press the Magic Wand control to start routing.",
+      "Let the selected passes finish before saving a .ses file.",
       "Import the session into the matching board revision, refill pours and run native design-rule checks.",
-      "Inspect critical current paths, vias and remaining unrouted nets before accepting the result."
+      "Inspect critical current paths, vias and unrouted nets before accepting the result."
     ],
     "useCases": [
-      "Route general signal nets on a densely populated controller board.",
-      "Compare the routing consequences of two connector placements.",
-      "Run repeatable autorouting experiments from a local command line."
+      "Route general signal nets on a dense controller board.",
+      "Compare how two connector placements affect routing.",
+      "Run repeatable autorouting experiments from the command line."
     ],
-    "alternatives": "Interactive routing in KiCad gives a designer control over every bend. Freerouting is particularly useful for evaluating placement congestion or completing groups of ordinary connections after sensitive paths have been reserved.",
+    "alternatives": "Interactive KiCad routing gives you every bend. Freerouting helps you gauge placement congestion or finish ordinary nets after reserving the sensitive paths.",
     "limitations": [
       "Complex jobs can take minutes or hours.",
       "Completion alone cannot validate signal integrity or power delivery.",
-      "Basic diagnostic telemetry is documented as enabled by default and can be disabled through configuration."
+      "Basic diagnostic telemetry is documented as on by default and can be turned off in configuration."
     ],
     "faqs": [
       {
         "q": "Can I leave power traces for manual routing?",
-        "a": "Define suitable net classes and exclude them using the router’s ignore_net_classes option. Verify the class names in the exported design because a net name and a class name can differ."
+        "a": "Yes. Put them in net classes and exclude those with the router’s ignore_net_classes option. Check class names in the exported design, since they can differ from net names."
       },
       {
         "q": "Why does the imported result still need checking in KiCad?",
-        "a": "The exchange format and native rule engine can represent constraints differently. Recheck zone fills, clearances and unconnected items in the editor used for manufacturing."
+        "a": "The exchange format and KiCad’s rule engine can represent constraints differently. Recheck zone fills, clearances and unconnected items in the editor you manufacture from."
       }
     ],
     "links": {
@@ -3777,27 +3777,27 @@
     }
   },
   "wavenumber-eng--kicad_monkey": {
-    "tagline": "KiCad Monkey reads, edits and renders KiCad projects without an open editor, with a companion kcr command for fabrication files and 3D assemblies.",
+    "tagline": "KiCad Monkey reads, edits and renders KiCad projects without the editor open, with a companion kcr command for fabrication files and 3D assemblies.",
     "overview": [
-      "A board release often needs several views of the same source. A fabrication house wants copper and drill data, an assembler needs placements and a parts list, and a mechanical designer wants a solid that shows where the connectors sit. KiCad Monkey provides a Python library and command-line tools that can prepare these outputs from a recorded board revision.",
-      "A particularly useful feature is the ability to derive documentation layers from design information. Pin-one marks, diode orientation and board cutouts can be brought into a review drawing without manually maintaining every mark in the original file. The tooling can bake selected layers into a new board or process a footprint library for repeated use."
+      "A board release needs copper and drill data for the fab, placements and a parts list for the assembler, and a solid model for the mechanical designer. KiCad Monkey’s Python library and CLI build them from a recorded revision.",
+      "It derives documentation layers from design data, putting pin-one marks, diode orientation and cutouts on a review drawing automatically. You can bake chosen layers into a new board or process a footprint library."
     ],
     "features": [
       {
         "title": "Manufacturing exports",
-        "detail": "The fabrication path supports Gerber X1 and X2, Excellon drill data, IPC-2581B, pick-and-place and BOM output. This gives a release pipeline choices to match a supplier’s intake process."
+        "detail": "Output covers Gerber X1 and X2, Excellon drill data, IPC-2581B, pick-and-place and BOM, to match a supplier’s intake."
       },
       {
         "title": "Assembly geometry",
-        "detail": "The step and glb commands generate whole-board assemblies. A mechanical team can inspect an enclosure in CAD while another reviewer opens a lighter visualization."
+        "detail": "The step and glb commands build whole-board assemblies: solid CAD for the enclosure team, a lighter view for others."
       },
       {
         "title": "Virtual fabrication layers",
-        "detail": "Seventeen derived layers are documented, with vdoc examples for cutouts, top-side pin-one markings and diode information."
+        "detail": "Seventeen derived layers are documented, with vdoc examples for cutouts, top-side pin-one marks and diode information."
       }
     ],
     "howItWorks": [
-      "The Python and Rust implementation separates the analytical board representation from the plotting path. KiCadFabView normalizes board geometry to whole nanometers with positive Y pointing upward. Manufacturing and board rendering share that view. The separate plotter intermediate representation targets KiCad’s drawing rules for symbols, schematics and footprint previews. Comparing a plot with kicad-cli and checking a manufacturing export therefore test different parts of the toolkit."
+      "The Python and Rust code keeps the board model apart from plotting. KiCadFabView normalizes geometry to whole nanometers with positive Y up, for both manufacturing and board rendering. A separate plotter follows KiCad’s drawing rules for symbols, schematics and footprints, so plot checks and fab checks test different code."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3805,37 +3805,37 @@
         "Python 3.11 through 3.14 and the kicad-cruncher CLI"
       ],
       "prerequisites": [
-        "A complete board project with accessible footprint and STEP model references",
-        "A known reference export for validating a new automated release workflow"
+        "A complete board project with reachable footprint and STEP model references",
+        "A known-good reference export to validate a new automated release"
       ],
-      "notes": "Pin a tested package version in production. Review the compatibility notes for newer KiCad formats before rewriting source files."
+      "notes": "Pin a tested package version in production. Read the compatibility notes for newer KiCad formats before rewriting source files."
     },
     "setupAndUsage": [
-      "Install kicad-monkey with pip or uv and install the CLI using uv tool install kicad-cruncher.",
-      "Run kcr pcb embed-models board.kicad_pcb --dry-run to inspect model handling without changing the board.",
-      "Generate a review view with kcr pcb-svg board.kicad_pcb -o out/pcb-svg.",
-      "Run kcr fab board.kicad_pcb --ipc2581 --micro-step -o out/fab and inspect the selected outputs.",
-      "Generate a whole-board STEP using kcr step and compare connector positions and board dimensions against the original CAD design."
+      "Install kicad-monkey with pip or uv, and the CLI with uv tool install kicad-cruncher.",
+      "Run kcr pcb embed-models board.kicad_pcb --dry-run to preview model handling without changing the board.",
+      "Make a review view with kcr pcb-svg board.kicad_pcb -o out/pcb-svg.",
+      "Run kcr fab board.kicad_pcb --ipc2581 --micro-step -o out/fab and inspect the outputs.",
+      "Build a whole-board STEP with kcr step and check connector positions and board size against the CAD."
     ],
     "useCases": [
-      "Produce a repeatable manufacturing archive in continuous integration.",
+      "Produce a repeatable manufacturing archive in CI.",
       "Bake polarity and pin-one marks into an assembly review board.",
-      "Create a 3D clearance model for an enclosure designer."
+      "Give an enclosure designer a 3D clearance model."
     ],
-    "alternatives": "The official kicad-cli is an important reference for KiCad-native plots and checks. KiCad Monkey adds programmable file handling, derived documentation layers and a shared geometry model for custom manufacturing automation.",
+    "alternatives": "The official kicad-cli is the reference for KiCad-native plots and checks. KiCad Monkey adds scriptable file handling, derived documentation layers and shared geometry for fab automation.",
     "limitations": [
-      "Version coverage does not imply exact support for every recent format feature.",
-      "Missing component models can leave an apparently complete assembly with empty spaces.",
-      "Plot fidelity and fabrication geometry require separate validation."
+      "Version coverage does not mean exact support for every new format feature.",
+      "Missing part models can leave gaps in an assembly that looks complete.",
+      "Plot fidelity and fabrication geometry need separate validation."
     ],
     "faqs": [
       {
         "q": "Do I need a running KiCad window on a build server?",
-        "a": "The core toolkit works on project files independently of a desktop session. Keep an independent KiCad comparison available when qualifying a new export pipeline."
+        "a": "No. The core toolkit works on project files without a desktop session. Keep a KiCad comparison when qualifying a new export pipeline."
       },
       {
         "q": "Should I use GLB or STEP for a mechanical review?",
-        "a": "Use STEP for solid geometry and downstream CAD work. GLB is convenient for navigating a visual assembly when no further solid modeling is required."
+        "a": "STEP for solid geometry and further CAD work. GLB for browsing a visual assembly when no more solid modeling is needed."
       }
     ],
     "links": {
@@ -3843,27 +3843,27 @@
     }
   },
   "kittycad--modeling-app": {
-    "tagline": "Zoo Design Studio combines point-and-click CAD with editable KCL source, so a mechanical part can be modeled visually and reviewed as text in Git.",
+    "tagline": "Zoo Design Studio pairs point-and-click CAD with editable KCL source, so you can model a part visually and review it as text in Git.",
     "overview": [
-      "A bracket often begins with a rough sketch and ends with a handful of dimensions that need careful maintenance. Design Studio lets the designer work in the viewport and inspect the corresponding KittyCAD Language operations. Repeated dimensions can then be expressed through the source, making the relationship between a mounting pattern and an enclosure easier to review.",
-      "The application separates the interactive editor from a hosted geometry engine. Complex geometric work and the main three-dimensional view are handled remotely. That can make the desktop application practical on a machine with modest graphics hardware, although network responsiveness becomes part of the modeling experience. Test it on the connection you actually use in the workshop."
+      "Work in the viewport and Design Studio shows the matching KittyCAD Language operations. A bracket’s critical dimensions can live in the source, so the link between a mounting pattern and its enclosure is reviewable.",
+      "A hosted engine does the heavy geometry and renders the main 3D view. That helps on modest graphics hardware, but network speed becomes part of modeling, so test it on your real workshop connection."
     ],
     "features": [
       {
         "title": "Readable model history",
-        "detail": "KCL files can be stored in Git beside firmware, PCB documentation and other source files. A dimension change can be reviewed and rolled back without maintaining a separate sequence of opaque model copies."
+        "detail": "KCL files live in Git next to firmware and PCB files, so a dimension change can be reviewed and rolled back like code."
       },
       {
         "title": "Linked editing modes",
-        "detail": "Visual operations and written KCL describe the same part. A designer can begin with a sketch and continue by editing the generated expressions."
+        "detail": "Visual operations and written KCL describe the same part. Start with a sketch, then edit the generated expressions."
       },
       {
         "title": "Language tooling",
-        "detail": "The application embeds CodeMirror and a WebAssembly language server for KCL, bringing code editing assistance into the modeling environment."
+        "detail": "The app embeds CodeMirror and a WebAssembly KCL language server for code editing help in the modeler."
       }
     ],
     "howItWorks": [
-      "The desktop client uses React for its interface and XState for application behavior. Modeling commands travel through a WebSocket connection to the hosted engine. The engine performs geometry work and returns a stream of rendered frames for the viewport. The source remains the design description, while the frames show its current evaluation. This distinction matters when debugging a model change. A responsive text editor and an unresponsive viewport may indicate a connection problem even if the file itself is intact."
+      "The client uses React for its interface and XState for app behavior. Commands go over a WebSocket to the hosted engine, which computes geometry and streams rendered frames back. The source is the design; frames only show its result. If the editor responds but the viewport freezes, suspect the connection."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3872,36 +3872,36 @@
       ],
       "prerequisites": [
         "Network access to Zoo’s hosted geometry service",
-        "Git or another text version-control system for collaborative revision tracking"
+        "Git or another version-control system for shared revision tracking"
       ],
-      "notes": "Review service and data policies before using the hosted engine for confidential mechanical drawings. A local source file does not make geometry evaluation offline."
+      "notes": "Check service and data policies before sending confidential drawings to the hosted engine. A local source file does not make geometry evaluation offline."
     },
     "setupAndUsage": [
-      "Download the platform and processor-specific Design Studio release using the installation guide.",
-      "Install the Windows executable, move the Mac application from its disk image or prepare the Linux AppImage.",
-      "Open a new part and verify that the remote viewport responds to a simple sketch.",
-      "Create a solid visually, then identify its corresponding dimensions and operations in KCL.",
-      "Save a baseline revision, change one dimension in the source and compare both the text diff and regenerated geometry."
+      "Download the Design Studio release for your platform and processor from the installation guide.",
+      "Run the Windows installer, move the Mac app out of its disk image or set up the Linux AppImage.",
+      "Open a new part and check the remote viewport responds to a simple sketch.",
+      "Make a solid visually, then find its dimensions and operations in KCL.",
+      "Save a baseline, change one dimension in the source and compare the text diff with the new geometry."
     ],
     "useCases": [
-      "Maintain enclosure cutouts alongside the PCB revision they fit.",
-      "Teach parametric design by connecting visible operations to code.",
-      "Review a family of mounting brackets that share a common bolt pattern."
+      "Keep enclosure cutouts next to the PCB revision they fit.",
+      "Teach parametric design by linking visible operations to code.",
+      "Review a family of brackets that share one bolt pattern."
     ],
-    "alternatives": "OpenSCAD also treats a model as text and can evaluate it locally. Zoo combines source-level changes with a graphical workflow and hosted geometry processing. FreeCAD is another option when local desktop computation is essential.",
+    "alternatives": "OpenSCAD also treats a model as text and evaluates it locally. Zoo adds a graphical workflow and hosted geometry. FreeCAD suits work that must compute on your desktop.",
     "limitations": [
       "Viewport interaction depends on network access and service availability.",
       "A clean text merge can still produce an invalid or unintended solid.",
-      "The repository describes assembly interaction as evolving, so check the required operations in the chosen release."
+      "The repository calls assembly interaction evolving, so check your release supports the operations you need."
     ],
     "faqs": [
       {
         "q": "Can I start modeling before learning KCL?",
-        "a": "Use the graphical tools to create the first features. Inspect the associated code and change one dimension at a time to learn how the operations relate."
+        "a": "Yes. Build the first features graphically, then read the generated code and change one dimension at a time."
       },
       {
         "q": "Does the local installer include the entire modeling engine?",
-        "a": "The documented architecture uses a hosted engine for the three-dimensional view. The installed application provides the interface and communicates modeling instructions to that service."
+        "a": "No. A hosted engine drives the 3D view. The installed app is the interface and sends modeling instructions to that service."
       }
     ],
     "links": {
@@ -3909,27 +3909,27 @@
     }
   },
   "cognitohazard--ltspice-mcp": {
-    "tagline": "LTspice MCP connects an assistant to local circuit simulators for schematic editing, waveform measurements and repeatable sweeps across operating conditions.",
+    "tagline": "LTspice MCP connects an assistant to local circuit simulators for schematic edits, waveform measurements and repeatable sweeps across operating conditions.",
     "overview": [
-      "A single nominal simulation can hide a design that fails at the edge of a component tolerance. This server can run a sweep, an explicit set of corners or a Monte Carlo study and keep track of the resulting jobs between sessions. A designer can begin with a known operating point and expand the study without manually reopening every waveform.",
-      "The simulator choice affects which tasks are available. LTspice supplies the native schematic functions required to edit .asc drawings. ngspice can run analysis without LTspice installed. The project also documents more limited netlist support for QSPICE and Xyce, which is useful when existing models already depend on a particular simulator."
+      "One nominal run can hide a design that fails at a tolerance edge. This server runs sweeps, corner sets or Monte Carlo studies and tracks jobs between sessions, so a study grows from a known operating point.",
+      "Your simulator sets what you can do. LTspice is needed to edit .asc schematics, ngspice runs analysis without LTspice, and QSPICE and Xyce get more limited netlist support."
     ],
     "features": [
       {
         "title": "Measurement tools",
-        "detail": "The server includes methods for step response, edge timing, distortion, noise and gain and phase margins. A numerical measurement makes differences across runs easier to compare."
+        "detail": "Methods cover step response, edge timing, distortion, noise, and gain and phase margins, as numbers you can compare across runs."
       },
       {
         "title": "Background jobs",
-        "detail": "Longer simulation groups can continue outside a single request. Tracked jobs preserve a way to revisit the results in a later client session."
+        "detail": "Long simulation groups run outside a single request, and tracked jobs can be revisited in a later session."
       },
       {
         "title": "Interactive review",
-        "detail": "Compatible clients can display waveform charts in the conversation. Supported Windows installations can also share an LTspice window with a human designer."
+        "detail": "Compatible clients show waveform charts in the chat. Supported Windows installs can share an LTspice window with a human designer."
       }
     ],
     "howItWorks": [
-      "The MCP client requests a simulation or edit from a local Python service. The service prepares the circuit inputs, invokes an installed simulator and provides tools for evaluating the results. For a transient test, the choice of input edge, observation interval and settling criterion determines the reported outcome. A chart remains useful alongside the number because clipping or an unexpected startup condition can make a formally valid measurement misleading."
+      "The MCP client asks a local Python service for a simulation or edit; it prepares inputs, runs your simulator and evaluates results. In a transient test, the input edge, observation window and settling criterion decide the number. Keep the chart, since clipping or an odd startup can make a valid measurement misleading."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3938,24 +3938,24 @@
       ],
       "prerequisites": [
         "Python 3.11 or newer and an MCP client",
-        "Local simulator installation and any required component model files"
+        "A local simulator install and any needed component model files"
       ],
-      "notes": "Choose a released server version for a repeatable study. Development installations tracking master can change when the client restarts."
+      "notes": "Use a released server version for a repeatable study. Development installs tracking master can change when the client restarts."
     },
     "setupAndUsage": [
-      "Install the chosen simulator and confirm that a small known circuit runs with its model libraries.",
+      "Install your simulator and check a small known circuit runs with its model libraries.",
       "Install the server with uv tool install ltspice-mcp or pipx install ltspice-mcp.",
-      "Register the executable in the MCP client and specify its full path if the client cannot locate it.",
+      "Register the executable in your MCP client, with its full path if the client can’t find it.",
       "Limit file access to a dedicated working directory and open a copy of the circuit.",
-      "Run a nominal analysis, compare the reported operating point with expectations and only then start a tolerance sweep.",
-      "Review representative waveforms from the best and worst cases before accepting a numerical summary."
+      "Run a nominal analysis and check the operating point before starting a tolerance sweep.",
+      "Look at best- and worst-case waveforms before trusting a numeric summary."
     ],
     "useCases": [
-      "Check the settling time of an amplifier across load capacitance.",
+      "Check amplifier settling time across load capacitance.",
       "Compare filter cutoff frequencies over component tolerances.",
-      "Review supply startup behavior across several input ramp rates."
+      "Review supply startup across several input ramp rates."
     ],
-    "alternatives": "Direct LTspice use gives immediate manual access to every schematic and plot. A scripted ngspice batch is efficient for fixed tests. The MCP server is helpful when a study combines interactive circuit changes with repeated structured measurements.",
+    "alternatives": "LTspice alone gives direct access to every schematic and plot, and scripted ngspice suits fixed tests. The MCP server helps when you mix interactive circuit changes with repeated measurements.",
     "limitations": [
       "The project warns that interfaces may change between versions.",
       "Schematic editing requires LTspice.",
@@ -3964,11 +3964,11 @@
     "faqs": [
       {
         "q": "Can I run Monte Carlo tests without installing LTspice?",
-        "a": "Use ngspice with a compatible netlist and models. Check any vendor-specific behavioral syntax before comparing with previous LTspice results."
+        "a": "Yes, with ngspice and a compatible netlist and models. Check vendor-specific behavioral syntax before comparing with earlier LTspice results."
       },
       {
         "q": "Why is the chart missing even though the simulation succeeded?",
-        "a": "Interactive charts depend on the connected client. Inspect the stored job and numerical measurements separately to determine whether the simulation itself completed."
+        "a": "Charts depend on your client. Check the stored job and numeric measurements to see whether the simulation finished."
       }
     ],
     "links": {
@@ -3976,53 +3976,53 @@
     }
   },
   "jpmarhefka--partuno": {
-    "tagline": "Partuno compares DigiKey and Mouser component offers, checks bills of materials and keeps missing specifications visible when an assistant recommends parts.",
+    "tagline": "Partuno compares DigiKey and Mouser offers, checks bills of materials and keeps missing specs visible when an assistant recommends parts.",
     "overview": [
-      "A search for a dual amplifier that operates at 3.3 V can return several nearly identical order codes. One may have a different package, another may be available only by the reel and a third may lack explicit compliance evidence. Partuno separates engineering requirements from purchasing conditions so a low unit price cannot quietly stand in for electrical suitability.",
-      "The server uses the operator’s distributor credentials. It can compare offers at a requested quantity and consolidate repeated BOM lines before reviewing stock, lifecycle, lead time and price. This is particularly useful when several sheets of a design use the same passive component and the true order quantity crosses a price break."
+      "A search for a 3.3 V dual amplifier returns near-identical order codes: one in another package, one reel-only, one without compliance evidence. Partuno keeps engineering requirements apart from purchasing terms, so a low price never stands in for electrical fit.",
+      "Using your distributor credentials, it compares offers at your quantity and merges repeated BOM lines before checking stock, lifecycle, lead time and price, so a passive used on several sheets can reach a price break."
     ],
     "features": [
       {
         "title": "Evidence states",
-        "detail": "Requirements are recorded as meets, does_not_meet or unknown. A missing voltage or compliance field remains visible for manual research instead of being counted as a pass."
+        "detail": "Each requirement is meets, does_not_meet or unknown. A missing voltage or compliance field stays flagged instead of counting as a pass."
       },
       {
         "title": "Quantity-aware comparison",
-        "detail": "Offers include price breaks, order multiples and availability. The cheapest listed unit price can require buying more parts than the project needs."
+        "detail": "Offers show price breaks, order multiples and stock. The cheapest unit price can mean buying more than you need."
       },
       {
         "title": "Bounded account workflows",
-        "detail": "Supported operations include order history and previews for lists or quotes. The project explicitly excludes autonomous submission of distributor orders."
+        "detail": "It reads order history and previews lists or quotes. The project explicitly excludes submitting distributor orders itself."
       }
     ],
     "howItWorks": [
-      "An MCP client sends a component or BOM question to the local server. Provider-specific adapters retrieve information using configured accounts and preserve the origin of each result. The comparison can remain useful when one distributor fails, provided the partial status is carried into the decision. A sourcing recommendation should distinguish the manufacturer’s exact part number from a distributor SKU, especially when cut tape and full reels refer to the same underlying device."
+      "Your MCP client sends a part or BOM question to the local server, whose per-distributor adapters query your accounts and tag each result’s source. If one distributor fails, carry that partial status into the decision. Keep manufacturer part numbers apart from distributor SKUs, since cut tape and reels can be the same device."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Local MCP client supporting a command-based server",
-        "Python environment with uvx or pip and access to the chosen distributor APIs"
+        "Python with uvx or pip and access to your distributor APIs"
       ],
       "prerequisites": [
         "Operator-managed DigiKey and Mouser credentials for the respective providers",
-        "Part numbers, required quantities and explicit engineering acceptance criteria"
+        "Part numbers, quantities and explicit engineering acceptance criteria"
       ],
-      "notes": "Keep credentials in the client’s private environment. Provider permissions, quotas and account-specific offers still apply when the server runs locally."
+      "notes": "Keep credentials in the client’s private environment. Provider permissions, quotas and account pricing still apply locally."
     },
     "setupAndUsage": [
-      "Review the native setup guide and use .env.example to identify the variables needed for the selected providers.",
+      "Read the native setup guide and check .env.example for the variables your providers need.",
       "Configure the client to launch uvx --from partuno partuno-mcp, pinning a release when repeatability matters.",
-      "Supply credentials through the local environment and verify each provider with one known manufacturer part number.",
-      "Compare offers at the actual build quantity and check packaging and order multiples before ranking them.",
-      "Import a small BOM, review consolidated quantities and investigate unknown requirements or failed provider lookups.",
-      "Verify proposed substitutes against the manufacturer datasheet and footprint before approving a purchasing list."
+      "Set credentials in the local environment and test each provider with one known manufacturer part number.",
+      "Compare offers at your real build quantity, checking packaging and order multiples before ranking.",
+      "Import a small BOM, review merged quantities and chase unknown requirements or failed lookups.",
+      "Check substitutes against the manufacturer datasheet and footprint before approving a purchase list."
     ],
     "useCases": [
       "Compare ten-piece prototype pricing for a low-voltage dual amplifier.",
-      "Find duplicate resistor entries that should share one order quantity.",
+      "Find duplicate resistor lines that should share one order quantity.",
       "Flag lifecycle risks and missing compliance evidence before a production quote."
     ],
-    "alternatives": "Individual distributor sites remain useful for account-specific purchasing and detailed product pages. Partuno brings both sets of evidence into a common review, while a KiCad sourcing extension may be more convenient when the immediate task is importing a footprint.",
+    "alternatives": "Distributor sites are still best for account-specific buying and full product pages. Partuno puts both distributors’ evidence in one review; a KiCad sourcing extension may suit simple footprint imports.",
     "limitations": [
       "The server does not provide distributor credentials.",
       "Stock and lead times can change after a query.",
@@ -4031,11 +4031,11 @@
     "faqs": [
       {
         "q": "Does an unknown requirement disqualify a part?",
-        "a": "It means the retrieved evidence could not establish the answer. For a mandatory rating, keep the part pending until an authoritative source confirms it."
+        "a": "No. The retrieved data couldn’t answer it. For a mandatory rating, keep the part pending until an authoritative source confirms it."
       },
       {
         "q": "Can Partuno place an order automatically?",
-        "a": "It does not submit distributor orders. Review the prepared quantities and account information before purchasing through the distributor."
+        "a": "No. It does not submit distributor orders. Review the prepared quantities, then buy through the distributor."
       }
     ],
     "links": {

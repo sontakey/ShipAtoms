@@ -132,67 +132,67 @@
     }
   },
   "peng-zhihui--l-ink_card": {
-    "tagline": "L-ink Card pairs a phone-customizable e-paper face with an STM32L051 and an ST25DV dynamic NFC tag. The design includes the board, display carrier, enclosure and Android app.",
+    "tagline": "L-ink Card pairs a phone-updatable e-paper face with an STM32L051 and an ST25DV dynamic NFC tag, with board, display carrier, enclosure and Android app.",
     "overview": [
-      "The card solves a familiar problem with physical credentials. Cards that look identical in a wallet can have quite different purposes. An e-paper insert lets the owner change the visible label from a phone and keep it legible after the phone moves away. The design makes the distinction between that visible information and the underlying credential particularly clear.",
-      "There are two useful starting points for a reproduction. The release hardware contains Gerbers and a bill of materials for ordering the original board. The source hardware contains the Altium Designer schematic and layout for anyone changing parts or mechanical clearances. Check the less common ICs before ordering boards since a substitute package could also change the fit of the printed carrier."
+      "Cards that look alike in a wallet can do different jobs. The e-paper face lets you change the label from your phone, and it stays readable afterward. The label is separate from any credential.",
+      "Order the original board from the release Gerbers and BOM, or edit the Altium Designer source to change parts. Check the rarer ICs first, since a substitute package can change how the printed carrier fits."
     ],
     "features": [
       {
         "title": "Editable display mount",
-        "detail": "STEP models cover the screen support and outer shell. Printable STL versions let you check the original stack height before modifying a solid model."
+        "detail": "STEP models cover the screen support and shell, and STL versions let you print the original first."
       },
       {
         "title": "Two firmware projects",
-        "detail": "The Keil and CLion projects contain the same STM32 application. Developers can choose an environment without having to reconcile two feature sets."
+        "detail": "Keil and CLion projects hold the same STM32 application."
       },
       {
         "title": "Optional debugger design",
-        "detail": "The DAP-Link directory supplies programmer hardware, source and a prebuilt HEX image for builders who lack a suitable probe."
+        "detail": "The DAP-Link directory has programmer hardware, source and a prebuilt HEX image."
       }
     ],
     "howItWorks": [
-      "The phone communicates with the ST25DV over NFC. That chip provides energy harvesting and passes information to the low-power STM32 over I2C. The controller handles the display application. The radio interface implements ISO 15693, a crucial distinction from the ISO 14443 interface associated with common M1 cards. A successful image update therefore demonstrates the phone-to-display path alone."
+      "The phone talks to the ST25DV over NFC. The chip harvests energy and passes data over I2C to the low-power STM32, which drives the display. The radio uses ISO 15693, not the ISO 14443 of common M1 cards, so an image update proves only the phone-to-display path."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "STM32L051 microcontroller and ST25DV NFC IC",
-        "E-paper module and matching printed support",
-        "ST-Link, J-Link or the supplied DAP-Link design"
+        "STM32L051 and ST25DV NFC IC",
+        "E-paper module and printed support",
+        "ST-Link, J-Link or the supplied DAP-Link"
       ],
       "prerequisites": [
-        "Android phone with compatible NFC and the supplied APK",
-        "STM32L0 device support installed through STM32CubeMX or Keil",
-        "Altium Designer for native PCB edits"
+        "Android phone with NFC and the supplied APK",
+        "STM32L0 support from STM32CubeMX or Keil",
+        "Altium Designer for PCB edits"
       ],
-      "notes": "Use the fabrication release if the original footprint arrangement suits the build. The enclosure files are independently editable in STEP-capable CAD."
+      "notes": "Use the fabrication release if the original footprints suit you. The enclosure is editable in any STEP-capable CAD tool."
     },
     "setupAndUsage": [
-      "Compare the release BOM with available components and verify the display connector against the schematic.",
-      "Order the Gerbers and print a trial screen holder from the STL files.",
-      "Install the L0 support package and open either supplied firmware project.",
-      "Program the assembled board with a compatible debug probe before closing the case.",
-      "Install the companion Android app and try a high-contrast label with the phone held over the NFC antenna."
+      "Check the release BOM against available parts and the display connector against the schematic.",
+      "Order the Gerbers and print a trial screen holder.",
+      "Install the L0 support package and open either firmware project.",
+      "Program the board with a debug probe before closing the case.",
+      "Install the Android app and send a high-contrast label over the NFC antenna."
     ],
     "useCases": [
-      "Label visually similar cards with a recognizable graphic.",
-      "Prototype a reusable NFC-updated equipment identifier.",
-      "Study the electrical and mechanical packaging of a thin e-paper assembly."
+      "Label look-alike cards with a graphic.",
+      "Prototype an NFC-updated equipment tag.",
+      "Study how a thin e-paper assembly is packaged."
     ],
-    "alternatives": "A passive printed NFC sticker is simpler for opening a URL. A Wi-Fi e-paper badge makes remote updates easier. L-ink suits an update made deliberately at arm's length with a phone and provides the mechanical files needed to redesign the card.",
+    "alternatives": "A printed NFC sticker is simpler for opening a URL, and a Wi-Fi e-paper badge updates remotely. L-ink suits deliberate phone updates and gives you the files to redesign the card.",
     "limitations": [
       "The ST25DV cannot directly emulate an ISO 14443 M1 card.",
-      "The Android application is an early functional interface derived from an algorithm test app.",
+      "The Android app is an early interface derived from an algorithm test app.",
       "Some parts may need separate sourcing."
     ],
     "faqs": [
       {
         "q": "Do I have to build the included programmer?",
-        "a": "No. The author explicitly lists ST-Link and J-Link as alternatives. The programmer files are a separate hardware project."
+        "a": "No. The author lists ST-Link and J-Link as alternatives."
       },
       {
         "q": "Can I resize the case without redrawing it?",
-        "a": "Yes. Import the STEP shell and support into a solid modeler. Check the display opening and board seating together before exporting fresh print meshes."
+        "a": "Yes. Import the STEP shell and support into a solid modeler, then check the display opening and board seating before exporting new meshes."
       }
     ],
     "links": {
@@ -805,27 +805,27 @@
     }
   },
   "rzeldent--esp32cam-rtsp": {
-    "tagline": "ESP32CAM-RTSP gives a camera module three ways to serve pictures over Wi-Fi. A video player can request RTSP, a browser can follow a Motion JPEG stream and an automation can fetch a single frame.",
+    "tagline": "ESP32CAM-RTSP serves camera pictures over Wi-Fi three ways: RTSP for a video player, Motion JPEG for a browser and single frames for automations.",
     "overview": [
-      "The same camera can serve very different viewing habits. A printer monitor might stay open in a video player throughout a job. A dashboard might only need a fresh picture when someone opens the page. The web configuration interface makes it practical to compare image settings from the bench before committing the camera to a mount.",
-      "Pay close attention to the module photographs and board table. An AI-Thinker ESP32-CAM and an Espressif Wrover CAM can both carry an OV2640 sensor, yet the documented boards have different amounts of external RAM and different wiring. The PlatformIO environment captures those distinctions. Selecting by sensor model alone can produce a successful upload followed by camera initialization failure."
+      "A printer monitor may stay open in a video player all job, while a dashboard needs one fresh picture. The web settings page lets you tune the image on the bench before mounting.",
+      "Check the module photos and board table. An AI-Thinker ESP32-CAM and an Espressif Wrover CAM can both use an OV2640, but their external RAM and wiring differ. Pick the PlatformIO environment by board, not sensor, or the upload can succeed and the camera fail to start."
     ],
     "features": [
       {
         "title": "RTSP endpoint",
-        "detail": "A compatible player can open rtsp://DEVICE_IP:554/mjpeg/1 after substituting the camera address. The stream carries JPEG frames, an important detail when selecting recording software."
+        "detail": "Open rtsp://DEVICE_IP:554/mjpeg/1 in a compatible player. The stream carries JPEG frames, which matters when you choose recording software."
       },
       {
         "title": "Browser streaming",
-        "detail": "The HTTP /stream route supplies consecutive JPEG images. It offers a quick independent test when a dedicated RTSP client fails to display video."
+        "detail": "The HTTP /stream route sends consecutive JPEGs, a quick test when an RTSP client shows nothing."
       },
       {
         "title": "Web configuration",
-        "detail": "Camera settings can be adjusted through the network interface. This makes it easier to balance image detail and delivery rate in the actual room."
+        "detail": "Adjust camera settings over the network to balance detail and frame rate in the room."
       }
     ],
     "howItWorks": [
-      "The camera driver captures a frame into memory and the server presents the compressed image through the requested protocol. Motion JPEG sends a complete picture for every frame. A scene with fine detail can therefore demand significant bandwidth even when nothing moves. Reducing the image size is a useful first comparison when the same camera works for still images but struggles with sustained viewing."
+      "The driver captures a frame and the server sends the compressed image over the requested protocol. Motion JPEG sends a full picture every frame, so detailed scenes use a lot of bandwidth even when still. If streaming struggles, try a smaller image first."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -834,38 +834,38 @@
         "Selected ESP32-S2 and ESP32-S3 camera modules"
       ],
       "prerequisites": [
-        "PlatformIO and the environment corresponding to the board",
-        "USB serial adapter on camera modules without integrated USB",
-        "Stable board power and Wi-Fi coverage"
+        "PlatformIO with your board's environment",
+        "USB serial adapter for modules without USB",
+        "Stable power and Wi-Fi coverage"
       ],
-      "notes": "Check the branch when using recent boards. The README points to develop for newer targets including the Seeed Studio XIAO ESP32S3."
+      "notes": "For recent boards, check the branch. The README points to develop for newer targets such as the Seeed Studio XIAO ESP32S3."
     },
     "setupAndUsage": [
-      "Match the module against the board photographs and select its PlatformIO environment.",
-      "Connect the programming interface and enter download mode using the procedure for that module.",
-      "Build and upload the firmware, then return the board to normal boot and complete Wi-Fi setup.",
-      "Open the device web interface and confirm a still image before trying /stream.",
-      "Open the RTSP address in a compatible player and compare frame delivery at two image sizes."
+      "Match your module to the board photos and pick its PlatformIO environment.",
+      "Connect the programmer and enter download mode the way your module needs.",
+      "Build and upload, then reboot normally and finish Wi-Fi setup.",
+      "Open the web interface and check a still image before trying /stream.",
+      "Open the RTSP address in a player and compare frame rate at two image sizes."
     ],
     "useCases": [
-      "Monitor a 3D printer from VLC.",
-      "Show a periodically refreshed greenhouse picture on a dashboard.",
+      "Watch a 3D printer in VLC.",
+      "Show a refreshed greenhouse picture on a dashboard.",
       "Test whether a local recorder accepts MJPEG over RTSP."
     ],
-    "alternatives": "Espressif's CameraWebServer example is a useful starting point for custom HTTP controls. ESP32CAM-RTSP adds an established RTSP path. A dedicated H.264 camera is more appropriate when recorder compatibility or long-term storage efficiency dominates.",
+    "alternatives": "Espressif's CameraWebServer example is a good base for custom HTTP controls, and ESP32CAM-RTSP adds an RTSP path. Use a dedicated H.264 camera when recorder compatibility or storage efficiency matters most.",
     "limitations": [
       "MJPEG support varies among RTSP recorders.",
-      "External RAM and camera wiring vary even within one processor family.",
+      "External RAM and camera wiring vary within one chip family.",
       "New targets on develop may differ from the stable branch."
     ],
     "faqs": [
       {
         "q": "Why does the browser work while my recorder fails?",
-        "a": "Check whether the recorder accepts MJPEG over RTSP and verify the full /mjpeg/1 path. HTTP playback confirms image capture but exercises a different server route."
+        "a": "Check that the recorder accepts MJPEG over RTSP and that you used the full /mjpeg/1 path. HTTP playback uses a different server route."
       },
       {
         "q": "Can I use the same binary on two OV2640 boards?",
-        "a": "Only if the board configurations agree. Compare pin assignments and memory support before reusing the image."
+        "a": "Only if their board configurations match. Compare pins and memory first."
       }
     ],
     "links": {
@@ -1349,66 +1349,66 @@
     }
   },
   "second-state--echokit_server": {
-    "tagline": "EchoKit Server is a Rust service between an ESP32 voice terminal and speech or language models. A TOML configuration controls turn detection, transcription, model prompts, speech output and optional tools.",
+    "tagline": "EchoKit Server is a Rust service between an ESP32 voice terminal and speech or language models. One TOML file sets turn detection, transcription, prompts, speech output and optional tools.",
     "overview": [
-      "The server gives a small audio device access to a much larger choice of models than it could run locally. One installation might send speech to a hosted recognizer and use a local language model. Another might use Gemini Live for most of the exchange. The physical terminal can stay on the desk while the developer compares response timing and voice quality.",
-      "It helps to treat a conversation as several measurable intervals. How long does the server wait after the speaker stops? When does a transcript become available? How quickly does the first spoken answer begin? Changing the voice alone will do little for a long pause caused by endpoint detection. The separate configuration sections make that diagnosis practical."
+      "The server lets a small audio device use far bigger models than it could run. Pair a hosted recognizer with a local language model, or use Gemini Live, and compare timing and voice from the same terminal.",
+      "Time each stage: the wait after you stop speaking, the transcript, the first spoken reply. A new voice won't fix a pause caused by endpoint detection, and the separate config sections show the slow stage."
     ],
     "features": [
       {
         "title": "Independent speech services",
-        "detail": "The server accepts OpenAI-compatible recognition, language and voice endpoints. The examples also cover streaming speech output through ElevenLabs."
+        "detail": "Use OpenAI-compatible recognition, language and voice endpoints. Examples also cover streaming speech through ElevenLabs."
       },
       {
         "title": "Combined live sessions",
-        "detail": "Gemini Live can cover voice activity detection, recognition and reasoning, with speech synthesis optionally included. This changes which intermediate stages are visible to the operator."
+        "detail": "Gemini Live can handle voice detection, recognition and reasoning, optionally with speech synthesis, but hides the intermediate stages."
       },
       {
         "title": "Tool integration",
-        "detail": "The MCP example shows how a conversation can reach configured Model Context Protocol servers. Start with a narrowly scoped read-only tool to verify the exchange."
+        "detail": "The MCP example connects conversations to Model Context Protocol servers. Start with a narrow read-only tool."
       }
     ],
     "howItWorks": [
-      "A device sends audio over a WebSocket connection. Voice activity detection identifies the spoken turn, automatic speech recognition converts it to text and a language model supplies the answer. Text-to-speech returns audio for playback. A combined live provider can perform several of these jobs within one session. The Rust process coordinates the device connection and the relevant provider requests."
+      "The device sends audio over a WebSocket. Voice activity detection finds the turn, speech recognition makes text, a language model answers and text-to-speech returns audio. A live provider can do several stages at once. The Rust process coordinates it all."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "EchoKit voice device or compatible custom ESP32 terminal",
-        "Computer capable of running the Rust service, including documented ARM64 targets"
+        "EchoKit voice device or a custom ESP32 terminal",
+        "Computer that runs the Rust service, including documented ARM64 targets"
       ],
       "prerequisites": [
         "Rust and Cargo for a source build",
-        "Reachable model endpoints and credentials where required",
-        "Network access between the terminal and server"
+        "Reachable model endpoints and any credentials",
+        "Network access between terminal and server"
       ],
-      "notes": "Running the coordinator locally does not establish where inference happens. Each configured endpoint determines where that stage sends its data."
+      "notes": "Running the coordinator locally does not mean inference is local. Each endpoint decides where that stage sends its data."
     },
     "setupAndUsage": [
-      "Clone echokit_server and select a configuration example close to the intended provider combination.",
-      "Create config.toml with the service endpoints, model identifiers, prompt and required credentials.",
-      "Run cargo build --release and check the ARM64 feature note if compiling on that architecture.",
-      "Launch target/release/echokit_server and direct the terminal to the server's WebSocket endpoint.",
-      "Ask a short question and compare recognition, model response and audio playback before enabling tools."
+      "Clone echokit_server and pick the config example closest to your providers.",
+      "Create config.toml with endpoints, model identifiers, prompt and credentials.",
+      "Run cargo build --release, and read the ARM64 feature note if building on ARM64.",
+      "Launch target/release/echokit_server and point the terminal at its WebSocket endpoint.",
+      "Ask a short question and check recognition, response and playback before enabling tools."
     ],
     "useCases": [
-      "Compare local and hosted reasoning behind the same microphone.",
+      "Compare local and hosted reasoning behind one microphone.",
       "Tune how a kitchen voice terminal handles pauses.",
-      "Give a spoken assistant access to a read-only information service."
+      "Give a spoken assistant a read-only information service."
     ],
-    "alternatives": "ElatoAI includes character management and a web conversation experience. EchoKit Server concentrates on the coordinator that sits behind a physical terminal. Home Assistant Assist is a natural alternative when household entity control is the main requirement.",
+    "alternatives": "ElatoAI adds character management and a web chat, while EchoKit Server focuses on the coordinator behind a physical terminal. Home Assistant Assist fits better when household device control is the main goal.",
     "limitations": [
-      "Native ARM64 builds may require the documented fp16 target feature.",
-      "An API-compatible endpoint still needs to support the selected operation and model.",
-      "Cloud services introduce network latency and potential usage charges."
+      "Native ARM64 builds may need the documented fp16 target feature.",
+      "An API-compatible endpoint must still support the chosen operation and model.",
+      "Cloud services add network latency and possible usage charges."
     ],
     "faqs": [
       {
         "q": "Can I change the voice without replacing the language model?",
-        "a": "Yes, when using independent stages. Change the speech synthesis configuration and repeat the same prompt to compare results."
+        "a": "Yes, with independent stages. Change the speech synthesis config and repeat the same prompt."
       },
       {
         "q": "Why does the device respond on a preset server but stay silent locally?",
-        "a": "Verify the address is reachable from the device and the WebSocket path matches. Then enable the project's debug logging to see whether the request reaches a model service."
+        "a": "Check the device can reach the address and the WebSocket path matches. Then turn on debug logging to see whether requests reach a model service."
       }
     ],
     "links": {
@@ -1687,67 +1687,67 @@
     }
   },
   "ottodiy--ottoninja": {
-    "tagline": "OttoNinja collects Arduino libraries and working ESP8266 sketches for an Otto Ninja robot. Examples cover phone control, humanoid movement, animated eyes and a sensor-driven theremin.",
+    "tagline": "OttoNinja collects Arduino libraries and ESP8266 sketches for the Otto Ninja robot, covering phone control, humanoid movement, animated eyes and a sensor theremin.",
     "overview": [
-      "The example folders are a practical map of the hardware choices. A basic robot can begin with the RemoteXY application sketch. A machine with an OLED or an LED matrix has its own version of that sketch. Choosing the closest configuration first avoids debugging a missing display library while trying to establish whether the controller and phone can communicate.",
-      "The collection also works as a sequence of classroom exercises. An eye animation makes a pixel change immediately visible. The sound-level and theremin examples connect a changing input to an audible or visible response. The humanoid demonstration and avoidance examples bring movement into the same programming environment once the individual subsystems are familiar."
+      "Pick the example that matches your hardware. A basic robot starts with the RemoteXY app sketch, and OLED or LED matrix builds have their own versions, so a missing display library won't confuse your phone-link test.",
+      "The examples also work as classroom steps. Eye animations show pixel changes at once, the sound-level and theremin sketches tie an input to a response, and the humanoid and avoidance sketches add movement."
     ],
     "features": [
       {
         "title": "RemoteXY control",
-        "detail": "The project supplies the application sketch and RemoteXY support headers. A phone can provide the control surface while the ESP8266 remains responsible for the robot hardware."
+        "detail": "The app sketch and RemoteXY headers let a phone act as the controls while the ESP8266 runs the robot."
       },
       {
         "title": "Display-specific sketches",
-        "detail": "An OLED build uses U8g2. The LED matrix examples use Adafruit LED Backpack and its dependencies, including examples for rolling eyes and an 8 by 8 game board."
+        "detail": "OLED builds use U8g2. LED matrix examples use Adafruit LED Backpack, including rolling eyes and an 8 by 8 game board."
       },
       {
         "title": "Separate behavior examples",
-        "detail": "The humanoid folder offers a demonstration and an avoidance sketch. Their separation makes it easier to compare scripted movement with behavior driven by a sensor."
+        "detail": "The humanoid folder has a demonstration and an avoidance sketch, so you can compare scripted and sensor-driven movement."
       }
     ],
     "howItWorks": [
-      "Arduino compiles one selected sketch with the OttoNinja library and any display drivers it includes. The RemoteXY variant defines how phone controls map to program state. The robot code reads those values and updates the actuators or face. A standalone animation takes the phone connection out of that loop, making it a useful test when a display stays blank during remote operation."
+      "Arduino compiles one sketch with the OttoNinja library and any display drivers. The RemoteXY version maps phone controls to program state, and the robot code drives the actuators or face. A standalone animation removes the phone, a good test when the display stays blank."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Otto Ninja with ESP8266 controller",
-        "NodeMCU 1.0 target for the documented remote example",
+        "NodeMCU 1.0 target for the remote example",
         "Optional LED backpack matrix or U8g2-compatible OLED"
       ],
       "prerequisites": [
         "Arduino IDE with ESP8266 board support",
-        "OttoNinja ZIP library and dependencies for the installed display",
-        "RemoteXY mobile application and robot battery for remote testing"
+        "OttoNinja ZIP library and your display's dependencies",
+        "RemoteXY app and robot battery for remote tests"
       ],
-      "notes": "The maintainer describes adaptation to other microcontrollers as possible. The supplied board selection and connection instructions specifically cover ESP8266."
+      "notes": "The maintainer says other microcontrollers could work, but the instructions cover only ESP8266."
     },
     "setupAndUsage": [
-      "Install ESP8266 board support and add the downloaded OttoNinja ZIP through Sketch and Include Library.",
-      "Confirm OttoNinja appears under File and Examples and install the driver for any attached display.",
-      "Select NodeMCU 1.0 and open the App example that matches the robot's face hardware.",
-      "Connect USB, maintain the recommended battery power and upload with the robot supported clear of obstacles.",
-      "Add a device in RemoteXY, join the robot's Wi-Fi connection and test a single control before a full movement sequence."
+      "Install ESP8266 board support and add the OttoNinja ZIP through Sketch and Include Library.",
+      "Check OttoNinja appears under File and Examples, and install your display's driver.",
+      "Select NodeMCU 1.0 and open the App example for your robot's face hardware.",
+      "Connect USB, keep the recommended battery power on and upload with the robot propped clear.",
+      "Add a device in RemoteXY, join the robot's Wi-Fi and test one control before a full movement."
     ],
     "useCases": [
       "Give a classroom robot animated eyes.",
       "Compare a scripted humanoid routine with obstacle avoidance.",
-      "Turn a sensor reading into sound using the starter theremin."
+      "Turn a sensor reading into sound with the starter theremin."
     ],
-    "alternatives": "Sesame focuses on a four-legged mechanism and a desktop animation editor. OttoNinja fits an existing Otto build and a teaching workflow based on short Arduino sketches. A standalone RemoteXY project is sufficient when only the phone interface is needed.",
+    "alternatives": "Sesame focuses on a four-legged robot and a desktop animation editor. OttoNinja suits an existing Otto build and short Arduino lessons. A plain RemoteXY project is enough if you only need the phone interface.",
     "limitations": [
-      "OLED and LED matrix builds require different dependencies.",
-      "The documented phone setup can be interrupted if the phone rejoins another network.",
-      "Other processor families may require pin and library changes."
+      "OLED and LED matrix builds need different dependencies.",
+      "Phone control can drop if the phone rejoins another network.",
+      "Other processors may need pin and library changes."
     ],
     "faqs": [
       {
         "q": "Why does the basic app compile but the face version fail?",
-        "a": "Check which display variant you selected. Install U8g2 for OLED or Adafruit LED Backpack with its dependencies for the matrix."
+        "a": "Check the display variant. Install U8g2 for OLED, or Adafruit LED Backpack and its dependencies for the matrix."
       },
       {
         "q": "Can I test without a phone?",
-        "a": "Yes. Select a standalone eye animation or the humanoid demonstration. Those give a useful hardware check before adding RemoteXY."
+        "a": "Yes. Run a standalone eye animation or the humanoid demonstration to check the hardware before adding RemoteXY."
       }
     ],
     "links": {
@@ -2569,27 +2569,27 @@
     }
   },
   "andymai--gridfinity-layout-tool": {
-    "tagline": "Gridfinity Layout Tool plans a drawer in the browser, generates printable bins and splits oversized baseplates to fit a printer. It also estimates the material, time and cost of the resulting print list.",
+    "tagline": "Gridfinity Layout Tool plans a drawer in the browser, generates printable bins and splits oversized baseplates to fit your printer. It also estimates material, time and cost for the print list.",
     "overview": [
-      "A drawer can look perfectly organized in plan view and still refuse to close. The planner combines a measured footprint with stacked layers and an isometric preview, so tall bins and trays can be considered together. Color-coded categories make it easier to see whether the tools used together actually occupy neighboring compartments.",
-      "The workflow extends from arrangement to fabrication. A bin can be designed parametrically and exported as an STL. The baseplate generator offers STL, STEP and 3MF and automatically divides a large footprint into printable pieces. The project's illustrated example shows a 15 by 11 baseplate divided into nine pieces for a 256 mm bed. That example is a useful reminder to enter the printer's capacity as well as the drawer size."
+      "A drawer can look tidy in plan view and still not close. The planner pairs your measured footprint with stacked layers and an isometric preview, and color-coded categories show whether related tools sit together.",
+      "Export bins as STL and baseplates as STL, STEP or 3MF, split to fit your bed. The example splits a 15 by 11 baseplate into nine pieces for a 256 mm bed, so enter your printer size too."
     ],
     "features": [
       {
         "title": "Layered planning",
-        "detail": "Drag bins into place and assign categories before making any plastic. An isometric view helps check which compartments an upper tray will cover."
+        "detail": "Drag bins into place and assign categories before printing. The isometric view shows what an upper tray will cover."
       },
       {
         "title": "Bin customization",
-        "detail": "The designer shows options such as honeycomb walls, a front funnel cutout and a lid. A preview helps compare access and containment for different contents."
+        "detail": "Options include honeycomb walls, a front funnel cutout and a lid, with a preview to compare them."
       },
       {
         "title": "Optional collaboration",
-        "detail": "Local browser storage is the default. Link sharing, real-time collaboration and account-based synchronization are optional, and the installable web app supports offline work."
+        "detail": "Designs save in the browser by default. Link sharing, real-time collaboration and account sync are optional, and the installable web app works offline."
       }
     ],
     "howItWorks": [
-      "The planner describes positions in Gridfinity units while the generators turn selected dimensions into physical geometry. A baseplate spans the drawer footprint, so it may need several exports even when each individual bin fits a small printer. The print list estimates the combined workload. A slicer still has to calculate actual toolpaths using the selected material, nozzle and layer settings."
+      "The planner places bins in Gridfinity units and the generators turn them into geometry. A baseplate spans the drawer, so it may need several exports even when each bin fits. Your slicer still calculates the real toolpaths."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2598,38 +2598,38 @@
         "FDM printer with a known usable bed area"
       ],
       "prerequisites": [
-        "Internal drawer measurements including closing clearance",
+        "Inside drawer measurements, including closing clearance",
         "Slicer such as Bambu Studio, OrcaSlicer or PrusaSlicer",
-        "Optional Google or GitHub sign-in for cloud synchronization"
+        "Optional Google or GitHub sign-in for cloud sync"
       ],
-      "notes": "Measure the narrowest usable drawer opening and account for runners or overhanging lips. The available interior height may be greater than the height a bin can clear during removal."
+      "notes": "Measure the narrowest usable opening and allow for runners or lips. A bin that fits the inside height can still catch on the way out."
     },
     "setupAndUsage": [
-      "Measure the drawer and enter the available footprint in the planner.",
-      "Place frequently used bins first, then assign categories and add stacked layers where access permits.",
-      "Inspect the isometric layout and customize a representative bin in the designer.",
-      "Enter the printer bed size and review the generated baseplate divisions.",
-      "Export one bin and a matching plate section, slice and test their fit before committing to the complete print list."
+      "Measure the drawer and enter the footprint.",
+      "Place the bins you use most first, then assign categories and add stacked layers where access allows.",
+      "Check the isometric view and customize a sample bin in the designer.",
+      "Enter your bed size and review the baseplate splits.",
+      "Print one bin and a matching plate section and test the fit before printing everything."
     ],
     "useCases": [
       "Plan a shallow IKEA Alex drawer for electronics parts.",
       "Estimate filament for a shared makerspace tool cabinet.",
-      "Compare layered storage layouts before printing a removable tray."
+      "Compare layered layouts before printing a removable tray."
     ],
-    "alternatives": "An OpenSCAD Gridfinity generator is convenient for scripted variations of one part. This browser tool adds drawer-level planning and workload estimates. General CAD remains appropriate for custom shapes outside the Gridfinity system.",
+    "alternatives": "An OpenSCAD Gridfinity generator is handy for scripted variants of one part. This tool adds drawer-level planning and print estimates. Use general CAD for custom shapes outside Gridfinity.",
     "limitations": [
       "The planner does not generate printer G-code.",
-      "Browser-local designs need an explicit backup or sync strategy when changing devices.",
-      "Print estimates can differ from the final slicer calculation."
+      "Browser-local designs need a backup or sync if you switch devices.",
+      "Print estimates can differ from your slicer's numbers."
     ],
     "faqs": [
       {
         "q": "Can I export a baseplate larger than my printer?",
-        "a": "Yes. The generator divides it into sections based on the available bed size. Review the seams in the drawer before printing every piece."
+        "a": "Yes. The generator splits it to fit your bed. Check the seams in the drawer before printing every piece."
       },
       {
         "q": "Can I edit a generated plate in CAD?",
-        "a": "Choose STEP for the baseplate and import it into a compatible solid modeler. The documented bin export is STL."
+        "a": "Yes. Export the baseplate as STEP and import it into a solid modeler. Bins export as STL."
       }
     ],
     "links": {
@@ -2841,67 +2841,67 @@
     }
   },
   "positron3d--positron": {
-    "tagline": "Positron V3.2.2 is a portable, inverted 3D printer developed by the Positron team and LDO. Its release includes mechanical assemblies, printable components and calibration projects for a machine designed to travel.",
+    "tagline": "Positron V3.2.2 is a portable, inverted 3D printer from the Positron team and LDO, released with mechanical assemblies, printable parts and calibration projects.",
     "overview": [
-      "The founders wanted to take a familiar printer between university accommodation and workshops. Turning that personal V3 design into a repeatable kit took roughly two years of work with LDO. The V3.2 series reflects that manufacturing effort. When replacing a component, match the released assembly to the kit revision before using a file from an earlier build video.",
-      "The orientation of the printing mechanism leaves a very different packaging problem from a conventional desktop printer. The nozzle works from below the build surface, and the machine must also pack down for transport. A cable guide or spool holder that works beautifully in printing position may block that second configuration. The repository includes both a complete assembly and separate modifications for investigating these details."
+      "The founders wanted a printer they could carry between university housing and workshops. Turning their V3 into a kit took about two years with LDO. Match replacement parts to your kit revision, not an older build video.",
+      "The nozzle prints from below the bed, and the machine packs down for travel. A cable guide or spool holder that works while printing can block the packed position, so the repo includes separate modifications for this."
     ],
     "features": [
       {
         "title": "Editable assemblies",
-        "detail": "The release contains a Fusion F3D assembly for V3.2.2 and separate extruder models in F3D and STEP. These allow a small coupler change to be studied without editing the entire printer."
+        "detail": "A Fusion F3D assembly for V3.2.2 and separate extruder models in F3D and STEP let you change a coupler without editing the whole printer."
       },
       {
         "title": "Print preparation",
-        "detail": "Current and experimental parts have separate directories. Example 3MF plates include material and printer names such as Prusa MK4 ASA accent parts and PETG tools."
+        "detail": "Current and experimental parts have separate folders. Example 3MF plates name printer and material, such as Prusa MK4 ASA accent parts and PETG tools."
       },
       {
         "title": "Calibration projects",
-        "detail": "The software directory includes a PosiXY cube and an Orca bed-level project. These test the assembled machine separately from dimensional checks on the printer used to make its parts."
+        "detail": "A PosiXY cube and an Orca bed-level project test the finished machine."
       }
     ],
     "howItWorks": [
-      "Mechanical geometry, electrical pin assignments and motion configuration have different source locations. The main repository describes the printer and its printed parts. LDO's PositronHardware repository supplies mainboard and daughterboard schematics. The PositronConfig repository carries current Klipper settings. Trace a changed connector through those references before applying a configuration intended for another revision."
+      "The main repo covers the printer and printed parts. LDO's PositronHardware repo has the mainboard and daughterboard schematics, and PositronConfig has current Klipper settings. Trace any changed connector through all three before using another revision's config."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Positron V3.2 series hardware and corresponding LDO electronics",
-        "Fusion-compatible assembly files and STEP extruder components",
+        "Positron V3.2 series hardware and matching LDO electronics",
+        "Fusion-compatible assembly files and STEP extruder parts",
         "Klipper host and matching controller setup"
       ],
       "prerequisites": [
-        "Printer capable of making the specified structural parts",
-        "Slicer with the appropriate machine and material profiles",
-        "Measurement tools for the supplied shrinkage test"
+        "Printer that can make the specified structural parts",
+        "Slicer with suitable machine and material profiles",
+        "Measuring tools for the shrinkage test"
       ],
-      "notes": "ABS and similar plastics can shrink enough to shift screw holes. The printed-parts guide recommends checking a calibration piece before committing to a full set."
+      "notes": "ABS and similar plastics can shrink enough to shift screw holes. The printed-parts guide says to check a calibration piece before printing a full set."
     },
     "setupAndUsage": [
-      "Identify the kit revision and locate Current Release Printed Parts alongside the matching CAD assembly.",
-      "Print the dimensional calibration piece in the intended material and measure it before producing mating parts.",
-      "Review the assembly and verify cable routing in working and transport positions.",
-      "Check wiring against LDO's hardware drawings and obtain current settings from PositronConfig.",
-      "Run the bed-level project and PosiXY cube after commissioning, then repeat a small check after transport."
+      "Identify your kit revision and find Current Release Printed Parts and the matching CAD assembly.",
+      "Print the calibration piece in your material and measure it before printing mating parts.",
+      "Check cable routing in both working and transport positions.",
+      "Check wiring against LDO's hardware drawings and get current settings from PositronConfig.",
+      "Run the bed-level project and PosiXY cube after setup, and a small check after each trip."
     ],
     "useCases": [
       "Carry a known printer to a remote workshop.",
-      "Prepare replacement extruder parts from the released solids.",
-      "Evaluate a swiveling cable-chain modification through the packing motion."
+      "Print replacement extruder parts from the released solids.",
+      "Test a swiveling cable-chain mod through the packing motion."
     ],
-    "alternatives": "A Voron Trident prioritizes a rigid stationary frame and larger build area. Positron suits a builder who repeatedly moves between locations and is prepared to maintain a more compact inverted mechanism.",
+    "alternatives": "A Voron Trident favors a rigid fixed frame and bigger build area. Positron suits builders who move often and will maintain a compact inverted mechanism.",
     "limitations": [
       "Experimental parts may differ from the released assembly.",
-      "Prearranged plates require review for the actual printer and filament.",
-      "Travel experiences reported by the team cannot guarantee transport approval."
+      "Check prearranged plates against your printer and filament.",
+      "The team's travel experience cannot guarantee transport approval."
     ],
     "faqs": [
       {
         "q": "Which Klipper files should I use for a current build?",
-        "a": "The main README directs builders to PositronConfig. Compare the selected revision with LDO's board schematics before powering hardware."
+        "a": "Use PositronConfig, as the main README says. Compare your revision with LDO's board schematics before powering up."
       },
       {
         "q": "Why print a calibration part before assembly?",
-        "a": "Material shrinkage can move mounting holes and cause interference. A small sample reveals that problem before an entire set of structural parts is printed."
+        "a": "Shrinkage can move mounting holes and cause interference. A small sample shows it before you print every structural part."
       }
     ],
     "links": {
@@ -2909,67 +2909,67 @@
     }
   },
   "greghesp--ha-bambulab": {
-    "tagline": "ha-bambulab brings Bambu Lab printer state, filament information, camera views and controls into Home Assistant. It can connect over the local network or combine direct sensor updates with Bambu Cloud history.",
+    "tagline": "ha-bambulab brings Bambu Lab printer state, filament data, camera views and controls into Home Assistant, over the local network or with Bambu Cloud history added.",
     "overview": [
-      "A useful print notification needs more than a progress percentage. The printer may be preparing the bed, paused for intervention, actively printing or finished. The integration exposes both overall status and the current stage, along with layer count, remaining time and fault information. An automation can therefore distinguish a routine startup delay from a job that needs attention.",
-      "The connection choice determines which information is available. LAN Mode uses a serial number, printer IP and access code and works with LAN Only Mode. A cloud account adds information from print history and MakerWorld. Supplying a printer IP alongside cloud credentials lets sensor traffic travel directly over the local network while retaining access to cloud records."
+      "A useful print alert needs more than a percentage. The integration reports status and stage (preparing, paused, printing or finished), plus layers, time left and faults, so automations can tell a normal startup from a job that needs you.",
+      "LAN Mode needs the serial number, printer IP and access code, and works with LAN Only Mode. A cloud account adds print history and MakerWorld data. Give both to keep sensor traffic local and still see cloud records."
     ],
     "features": [
       {
         "title": "Filament tracking",
-        "detail": "Entities cover several generations of AMS hardware and the external spool holder. Task attributes include how slicer filament assignments map to the material system."
+        "detail": "Entities cover several AMS generations and the external spool, and show how slicer filament slots map to the AMS."
       },
       {
         "title": "Job context",
-        "detail": "Current and total layers, elapsed time, predicted end time and the active preparation stage provide distinct views of progress. Elapsed time freezes when the job ends."
+        "detail": "Layers, elapsed time, predicted end time and preparation stage each track progress. Elapsed time freezes when the job ends."
       },
       {
         "title": "Dashboard resources",
-        "detail": "Bundled cards present printer and material information. Model-dependent camera, preview and object data can make a dashboard useful when deciding whether to inspect the machine."
+        "detail": "Bundled cards show printer and material data, plus camera, preview and object data where your model has them."
       }
     ],
     "howItWorks": [
-      "Bambu printers publish state over MQTT. The integration subscribes to the feed and pushes changes into Home Assistant as they arrive. That allows an automation to react to a transition into a paused or failed state. For a completion alert, check the prior state as well so that a reconnect showing a previously finished job does not look like a fresh completion."
+      "Bambu printers publish state over MQTT, and the integration pushes each change into Home Assistant so automations can react to a pause or failure. For completion alerts, check the previous state so a reconnect doesn't re-fire an old finish."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Supported A1, A1 Mini, P1P, P1S, X1 Carbon and H-series printers among others",
+        "A1, A1 Mini, P1P, P1S, X1 Carbon and H-series printers, among others",
         "AMS, AMS Lite, AMS 2 Pro, AMS HT and supported newer units",
         "R1 engraver in read-only mode"
       ],
       "prerequisites": [
-        "Home Assistant with Marketplace or compatible HACS installation",
-        "Local printer connection details or Bambu account access",
-        "Network reachability for direct sensor updates"
+        "Home Assistant with Marketplace or a compatible HACS install",
+        "Local printer details or Bambu account access",
+        "Network access to the printer for direct updates"
       ],
-      "notes": "Entity coverage varies by model and installed accessories. Check the entity reference before designing a dashboard around a particular camera or spool measurement."
+      "notes": "Entities vary by model and accessories, so check the entity reference before building a dashboard."
     },
     "setupAndUsage": [
-      "Install Bambu Lab from Marketplace on Home Assistant 2026.11 or newer, or use the documented HACS route on earlier versions.",
-      "Complete the installation prompts and add the integration under Devices and Services.",
-      "Choose cloud or LAN access and enter the corresponding credentials and printer details.",
-      "Verify idle temperatures and available spool entities before starting a familiar test job.",
-      "Watch the preparation and running stages and test a single completion alert before adding control actions."
+      "Install Bambu Lab from Marketplace on Home Assistant 2026.11 or newer, or use the documented HACS route on older versions.",
+      "Add the integration under Devices and Services.",
+      "Choose cloud or LAN access and enter the matching credentials and printer details.",
+      "Check idle temperatures and spool entities, then run a familiar test job.",
+      "Watch the preparation and running stages, then test one completion alert before adding controls."
     ],
     "useCases": [
-      "Notify a phone when a print pauses for assistance.",
+      "Alert your phone when a print pauses for help.",
       "Show active spool and chamber status on a workshop dashboard.",
-      "Record actual job duration alongside household power measurements."
+      "Log job duration next to household power readings."
     ],
-    "alternatives": "Bambu Handy and Bambu Studio remain useful for native job preparation and control. ha-bambulab is most useful when printer state needs to interact with lighting, occupancy or notifications already managed by Home Assistant.",
+    "alternatives": "Use Bambu Handy and Bambu Studio to prepare and control jobs. Use ha-bambulab when printer state should drive lights, occupancy or notifications in Home Assistant.",
     "limitations": [
-      "Cloud history is unavailable to a purely local connection.",
-      "Some entities require particular hardware or firmware.",
+      "Cloud history is unavailable over a purely local connection.",
+      "Some entities need specific hardware or firmware.",
       "The R1 integration is read-only."
     ],
     "faqs": [
       {
         "q": "Can I disconnect the printer from the internet?",
-        "a": "Yes, LAN Mode works with a locally reachable printer and its access code. Cloud-only records will be unavailable."
+        "a": "Yes. LAN Mode works with a locally reachable printer and its access code, but cloud-only records are unavailable."
       },
       {
         "q": "Why can I see progress but no AMS tray information?",
-        "a": "Check the connected material system and model-specific entity list. Progress comes from the job feed and can work independently of an AMS."
+        "a": "Check your AMS and your model's entity list. Progress comes from the job feed and needs no AMS."
       }
     ],
     "links": {
@@ -3725,27 +3725,27 @@
     }
   },
   "wavenumber-eng--altium_monkey": {
-    "tagline": "altium-monkey is a Python toolkit for working with Altium Designer files without opening the desktop editor. Its companion command line can produce fabrication packages, assembly illustrations and grouped bills of materials from existing projects.",
+    "tagline": "altium-monkey is a Python toolkit for Altium Designer files that runs without the desktop editor. Its CLI makes fabrication packages, assembly illustrations and grouped bills of materials from existing projects.",
     "overview": [
-      "A hardware release often needs several views of one board. The fabricator needs copper and drill information, an assembler needs component locations and purchasing needs grouped quantities. The toolkit exposes those operations through a common document model. A release engineer can regenerate outputs from a specific revision and compare them with a known manufacturing package before distributing anything.",
-      "The project covers schematic and PCB documents, their libraries, project files, integrated libraries and output jobs. The published scope also distinguishes experimental Draftsman and Multi-Board functionality. A practical evaluation begins with a familiar two-layer design containing a routed cutout, a polarized component and a few known drill sizes. These details give a reviewer concrete features to inspect in every exported representation."
+      "A release needs copper and drills for the fab, part locations for assembly and grouped quantities for purchasing. The toolkit builds all of them from one document model, so you can regenerate outputs from a revision and compare with a known package.",
+      "It covers schematic and PCB documents, libraries, project files, integrated libraries and output jobs, with Draftsman and Multi-Board marked experimental. Test it on a familiar two-layer board with a routed cutout, a polarized part and a few known drill sizes."
     ],
     "features": [
       {
         "title": "Fabrication interfaces",
-        "detail": "Fab and FabView expose Gerber X1 and X2, NC Drill, IPC-2581B and ODB++ outputs. Pick-and-place and BOM exports provide assembly information alongside manufacturing geometry."
+        "detail": "Fab and FabView export Gerber X1 and X2, NC Drill, IPC-2581B and ODB++, plus pick-and-place and BOM files."
       },
       {
         "title": "Virtual documentation layers",
-        "detail": "The toolkit describes 17 virtual fabrication layers. The vdoc command can place items such as pin-one markers, polarity, reference designators and STEP-derived outlines onto mechanical layers."
+        "detail": "There are 17 virtual fabrication layers. The vdoc command places pin-one markers, polarity, reference designators and STEP-derived outlines on mechanical layers."
       },
       {
         "title": "Headless inspection",
-        "detail": "The companion CLI includes experimental design-rule and three-dimensional stack timing checks. The timing workflow accounts for via stubs, which a simple measurement along surface traces misses."
+        "detail": "The CLI has experimental design-rule and 3D stack timing checks. Timing includes via stubs, which surface-trace measurements miss."
       }
     ],
     "howItWorks": [
-      "The Python API reads a PcbDoc into an AltiumPcbDoc object and exposes a fabrication view from which Gerber writers can be selected. Project-level commands also use the relationships between documents to produce grouped reports. Polygon repouring is an explicit option. Keep the original copper state and any newly calculated pour distinguishable when investigating differences between two fabrication exports."
+      "The Python API reads a PcbDoc into an AltiumPcbDoc object with a fabrication view for choosing Gerber writers. Project commands build grouped reports. Polygon repouring is opt-in, so keep original and repoured copper apart when comparing exports."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3754,38 +3754,38 @@
         "Altium SchDoc, PcbDoc, PrjPcb, SchLib and PcbLib inputs"
       ],
       "prerequisites": [
-        "Install altium-monkey for Python use or altium-cruncher for the acr CLI",
+        "altium-monkey for Python, or altium-cruncher for the acr CLI",
         "Optional examples dependencies for CadQuery STEP synthesis",
-        "Trusted reference fabrication outputs and an independent viewer"
+        "Trusted reference outputs and a separate viewer"
       ],
-      "notes": "The two Python packages release together. Record their versions alongside generated manufacturing data so discrepancies can be reproduced later."
+      "notes": "The two packages release together. Record their versions with your manufacturing data so you can reproduce differences."
     },
     "setupAndUsage": [
-      "Install the chosen package and verify the CLI installation with acr version.",
-      "Work from a copy of a known project with its associated documents and libraries available.",
-      "Run acr bom on the PrjPcb and compare grouped references and quantities against the assembly list.",
-      "Use acr fab for the fabrication set or acr toon for a top and bottom illustration.",
-      "Inspect outlines, drill slots, polarity and copper pours independently before relying on the generated package."
+      "Install a package and check the CLI with acr version.",
+      "Work on a copy of a known project with its documents and libraries.",
+      "Run acr bom on the PrjPcb and compare references and quantities with your assembly list.",
+      "Use acr fab for the fabrication set, or acr toon for a top and bottom illustration.",
+      "Check outlines, drill slots, polarity and pours yourself before trusting the package."
     ],
     "useCases": [
       "Regenerate a purchase BOM in a release pipeline.",
-      "Create assembly drawings for a contract manufacturer's review.",
-      "Compare via-stub estimates between board revisions."
+      "Make assembly drawings for a contract manufacturer.",
+      "Compare via-stub estimates between revisions."
     ],
-    "alternatives": "Altium Designer's native output jobs remain a useful reference for a design authored there. altium-monkey is particularly useful for repeatable processing on Linux or macOS. KiCad's command line suits projects already maintained in KiCad formats.",
+    "alternatives": "Altium Designer's own output jobs are the reference for designs made there. altium-monkey shines for repeatable runs on Linux or macOS. KiCad's CLI suits projects already in KiCad.",
     "limitations": [
       "The 15-rule PCB check is experimental.",
       "Draftsman and Multi-Board coverage is still developing.",
-      "Optional polygon repouring can change the resulting copper geometry."
+      "Optional polygon repouring can change copper geometry."
     ],
     "faqs": [
       {
         "q": "Do I need Python to run every companion utility?",
-        "a": "The project also describes standalone Windows x3 and geometer executables. Check the listed command coverage before substituting them for the Python package."
+        "a": "No. Standalone Windows x3 and geometer executables exist. Check their command coverage first."
       },
       {
         "q": "Can I generate just an ODB++ package?",
-        "a": "Yes. The documented acr odbpp command accepts a board document. Use the broader fab command when several fabrication formats are required together."
+        "a": "Yes. Run acr odbpp on a board document, or acr fab when you need several formats."
       }
     ],
     "links": {

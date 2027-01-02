@@ -3524,68 +3524,68 @@
     }
   },
   "tscircuit--tscircuit": {
-    "tagline": "tscircuit describes electronics in TypeScript and React, then renders schematics, PCB layouts and 3D previews from the same source before manufacturing export.",
+    "tagline": "tscircuit lets you describe electronics in TypeScript and React, then render schematics, PCB layouts and 3D previews from one source before manufacturing export.",
     "overview": [
-      "A repeated sensor channel can be expressed as a reusable component with a connector, filter and named connections. Instantiate it several times and change the shared definition when the filter value changes. This is the appeal of electronics as code for teams that already review text changes and want to see whether a revision affects one channel or every instance.",
-      "The visual views remain essential. A schematic can show a correct electrical connection while the PCB view reveals an impractical route across the board. A 3D view can expose connectors facing into an enclosure wall or adjacent parts competing for space. Treat the three representations as complementary checks and keep at least one physical datasheet drawing beside the editor when defining a new footprint."
+      "Write a repeated sensor channel once as a component with a connector, filter and named connections, then reuse it. Change the filter once and every copy updates, and a code review shows what changed.",
+      "You still need the views. A correct schematic can hide an impractical PCB route, and the 3D view catches a connector facing the enclosure wall. Keep the datasheet drawing open when you define a new footprint."
     ],
     "features": [
       {
         "title": "Live development",
-        "detail": "The tsci dev workflow lets the designer edit TypeScript and inspect the resulting views. Community examples include an RP2040 motor controller that can be examined from source through layout."
+        "detail": "Run tsci dev, edit TypeScript and watch the views update. Community examples include an RP2040 motor controller."
       },
       {
         "title": "Reusable packages",
-        "detail": "The CLI can add registry packages with tsci add. A team can keep related circuits in smaller components and publish reusable subpackages when appropriate."
+        "detail": "Add registry packages with tsci add, and publish your own reusable subpackages."
       },
       {
         "title": "Manufacturing exports",
-        "detail": "Gerbers, pick-and-place data and a bill of materials support board fabrication and assembly planning. They represent different aspects of the same design revision."
+        "detail": "Export Gerbers, pick-and-place data and a bill of materials from the same design revision."
       }
     ],
     "howItWorks": [
-      "The TypeScript-native core converts circuit descriptions into circuit-json, an intermediate representation used by the surrounding tools. React bindings provide a compositional way to describe the design. Component identity and connection references have to remain unambiguous across repeated blocks. If two channels are intended to be independent, inspect the resulting nets and references before spending time refining the placement."
+      "The TypeScript-native core turns circuit descriptions into circuit-json, an intermediate format the other tools read. React bindings let you compose the design. In repeated blocks, check the nets and references before refining placement, so channels meant to be independent really are."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Computer with a current Node.js and npm environment or the browser editor",
+        "Computer with current Node.js and npm, or the browser editor",
         "TypeScript or React development environment",
-        "PCB viewer and manufacturer design rules for production review"
+        "PCB viewer and your manufacturer's design rules"
       ],
       "prerequisites": [
         "tscircuit CLI for local development",
-        "Datasheets, package dimensions and pin assignments for actual parts",
+        "Datasheets, package dimensions and pin assignments for your parts",
         "A fabrication service that accepts the exported formats"
       ],
-      "notes": "A registry component is a starting point. Verify package suffixes and polarity markings against the exact orderable part, especially for connectors and exposed-pad ICs."
+      "notes": "A registry component is a starting point. Check package suffixes and polarity marks against the exact part, especially connectors and exposed-pad ICs."
     },
     "setupAndUsage": [
-      "Inspect a small example on the project site or install the CLI with npm install -g tscircuit.",
-      "Open the circuit project and start tsci dev to establish a working preview.",
-      "Define a board outline, a few named components and their connections before introducing repeated subcircuits.",
-      "Review connectivity in the schematic, then examine pad order, routing and edge clearances in the PCB view.",
-      "Check the 3D assembly against mechanical constraints and compare the BOM with intended component choices.",
-      "Export Gerbers and placement files and inspect them in an independent viewer before ordering a prototype."
+      "Try an example on the project site, or install the CLI with npm install -g tscircuit.",
+      "Open the project and run tsci dev.",
+      "Define a board outline and a few connected components before adding repeated subcircuits.",
+      "Check connectivity in the schematic, then pad order, routing and edge clearances in the PCB view.",
+      "Check the 3D view against your enclosure and the BOM against your intended parts.",
+      "Export Gerbers and placement files and check them in a separate viewer before ordering."
     ],
     "useCases": [
-      "Generate variants of a sensor breakout from shared parameters.",
+      "Generate sensor breakout variants from shared parameters.",
       "Review a repeated motor-driver channel in a code change.",
-      "Build a reusable connector library with visible board previews."
+      "Build a reusable connector library with board previews."
     ],
-    "alternatives": "KiCad offers a mature interactive schematic and layout environment. tscircuit favors programmatic composition and browser previews for teams comfortable expressing design intent through TypeScript.",
+    "alternatives": "KiCad is a mature interactive schematic and layout tool. tscircuit suits teams who prefer composing designs in TypeScript with browser previews.",
     "limitations": [
-      "Automatic layout development is ongoing.",
-      "A clean visual preview does not establish electrical performance.",
-      "Supplier rotations and placement conventions still require verification."
+      "Automatic layout is still in development.",
+      "A clean preview does not prove electrical performance.",
+      "Check supplier rotations and placement conventions yourself."
     ],
     "faqs": [
       {
         "q": "Do I need React for every circuit?",
-        "a": "The project also describes a TypeScript-native core. React is a convenient composition layer, particularly for repeated blocks."
+        "a": "No. There is also a TypeScript-native core. React is handy for repeated blocks."
       },
       {
         "q": "Can a fabricator use my TypeScript directly?",
-        "a": "Export the manufacturing artifacts required by the board house. Bare-board fabrication and component assembly usually require different files, so check both packages separately."
+        "a": "No. Export the files your board house asks for. Bare boards and assembly usually need different files."
       }
     ],
     "links": {
@@ -3593,68 +3593,68 @@
     }
   },
   "hminhphi--kicad-pcb-workflow": {
-    "tagline": "kicad-pcb-workflow packages an agent-assisted KiCad design process around a real ESP32-S3 robot controller, from requirements and power routing through checks and Gerber review.",
+    "tagline": "kicad-pcb-workflow packages an agent-assisted KiCad design process around a real ESP32-S3 robot controller, from requirements and power routing to checks and Gerber review.",
     "overview": [
-      "The reference design is a 95 by 60 mm two-layer controller with twelve servo headers, an IMU, a 5 V buck converter and two fused 15 A servo rails. That combination forces placement decisions with electrical consequences. Battery current needs a wide route, servo plugs need clearance and a compact controller module can leave little copper between its header rows.",
-      "The project records 72 mistakes and the rules derived from them. One of the most instructive examples is a battery pour that narrowed to 1.8 mm despite looking generous at ordinary zoom. Both the earlier and revised layouts could pass design-rule checks. Examining the current path and moving components exposed an opportunity that simply rerunning the router could not address."
+      "The reference design is a 95 by 60 mm two-layer controller with twelve servo headers, an IMU, a 5 V buck converter and two fused 15 A servo rails. Battery current needs wide copper and servo plugs need clearance.",
+      "The project logs 72 mistakes and the rules they produced. In one, a battery pour narrowed to 1.8 mm yet looked fine at normal zoom, and both layouts passed DRC. Moving parts along the current path fixed what rerouting could not."
     ],
     "features": [
       {
         "title": "Staged routing",
-        "detail": "The example places and locks important structural routes before asking an automated router to finish remaining connections. This reserves scarce space for paths that must carry current."
+        "detail": "Lock the key power routes first, then let the autorouter finish the rest."
       },
       {
         "title": "Current-density analysis",
-        "detail": "Computed DC maps highlight narrow regions in supply and return copper. The authors distinguish these calculations from measurements on a powered board."
+        "detail": "Computed DC maps show narrow spots in supply and return copper. They are calculations, not measurements on a powered board."
       },
       {
         "title": "Reproducible example",
-        "detail": "The sm3_hat directory includes generator material and design data. The documented revision reduced via count from 102 to 80 while retaining zero reported DRC errors and unrouted connections."
+        "detail": "The sm3_hat directory has the design data. Its documented revision cut vias from 102 to 80 with zero reported DRC errors and no unrouted connections."
       }
     ],
     "howItWorks": [
-      "The skills organize the agent’s work around KiCad operations, scripts and explicit review points. The separate KiCad MCP server provides the interface to design tools. Freerouting is an optional routing stage. A layout change can alter the return path even when every schematic net remains identical, so repeat zone filling, connectivity checks and current-path review together after moving a high-current connector."
+      "The skills organize the agent's work around KiCad operations, scripts and review points. A separate KiCad MCP server connects to the tools, and Freerouting is optional. Moving a high-current connector can change the return path with identical nets, so refill zones and recheck current paths."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Reference workflow developed with KiCad 10 and KiCAD-MCP-Server 2.9",
-        "Compatible coding agents including Claude Code, Codex and OpenCode",
-        "Optional Java environment for Freerouting"
+        "Built with KiCad 10 and KiCAD-MCP-Server 2.9",
+        "Claude Code, Codex or OpenCode",
+        "Optional Java for Freerouting"
       ],
       "prerequisites": [
-        "Python for the skill installer and Node.js for the separate MCP server",
-        "Verified component data, board outline and fabrication rules",
-        "An explicit load budget and connector ratings"
+        "Python for the installer, Node.js for the MCP server",
+        "Verified parts data, board outline and fab rules",
+        "A load budget and connector ratings"
       ],
-      "notes": "The reference board’s current figures describe its design case. Copper thickness, allowable temperature rise, connector resistance and simultaneous servo demand need their own assessment on a derivative."
+      "notes": "The current figures fit the reference board only. For your design, assess copper thickness, temperature rise, connector resistance and simultaneous servo load."
     },
     "setupAndUsage": [
-      "Clone the workflow and inspect examples/sm3_hat and its documented design decisions.",
-      "Install the skills with install.py, using the project option to limit them to a specific checkout when appropriate.",
-      "Install and register the required KiCad MCP server separately and verify it can inspect a test project.",
-      "Write the electrical and mechanical requirements, then review placement against real wire access and power paths.",
-      "Reserve critical copper before routing signals and inspect both supply and return current maps.",
-      "Run KiCad checks, inspect fabrication outputs and plan measured load tests before accepting the design."
+      "Clone the repo and read examples/sm3_hat and its design notes.",
+      "Install the skills with install.py, optionally scoped to one project.",
+      "Install and register the KiCad MCP server separately and test it on a sample project.",
+      "Write the electrical and mechanical requirements, then check placement against wire access and power paths.",
+      "Reserve critical copper before routing signals, and check supply and return current maps.",
+      "Run KiCad checks, review fab outputs and plan measured load tests before accepting the design."
     ],
     "useCases": [
-      "Review a servo carrier for hidden copper bottlenecks.",
-      "Compare manual power routing with an automatically completed signal layout.",
-      "Turn lessons from a prototype review into repeatable engineering checks."
+      "Find hidden copper bottlenecks on a servo carrier.",
+      "Compare manual power routing with autorouted signals.",
+      "Turn prototype lessons into repeatable checks."
     ],
-    "alternatives": "A standalone autorouter works on the routing problem it receives. This workflow also addresses placement, current paths and owner review, which can change that problem before routing starts.",
+    "alternatives": "An autorouter only solves the routing problem it is given. This workflow also covers placement, current paths and owner review, which can change that problem first.",
     "limitations": [
-      "The DC analysis is computed rather than measured.",
-      "Some example modules lack complete 3D models.",
-      "A smaller via count alone does not prove better signal integrity."
+      "The DC analysis is computed, not measured.",
+      "Some example modules lack full 3D models.",
+      "Fewer vias alone do not prove better signal integrity."
     ],
     "faqs": [
       {
         "q": "Why can a board pass DRC yet have poor power routing?",
-        "a": "DRC checks encoded constraints. A local narrowing may meet minimum clearance and width rules while carrying more current than the design can tolerate."
+        "a": "DRC checks only the rules you set. A narrow spot can meet minimum width and still carry more current than the design can handle."
       },
       {
         "q": "Does installing the skills install KiCad automation too?",
-        "a": "The KiCad MCP server has its own build and registration process. Complete that setup before expecting an agent to inspect the board."
+        "a": "No. The KiCad MCP server has its own build and registration steps. Finish those first."
       }
     ],
     "links": {}
