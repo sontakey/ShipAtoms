@@ -5,6 +5,7 @@ import { SaveProject, Workbench } from "./Workbench";
 import { pageDates } from "@/lib/pageDates";
 import { pillars } from "@/lib/pillars";
 import { RelatedPillars, PillarHero, PillarDiagram, PillarClusterDirectory } from "./Pillar";
+import { PrintCost } from "./PrintCost";
 import { Divider } from "./Divider";
 import Engineering, { OhmCalculator } from "./Engineering";
 import LengthConverter from "./LengthConverter";
@@ -100,8 +101,9 @@ export function CollectionPage({
         <Intro path={path} detail={path.startsWith("/lessons/")} />
         {path === "/directory/body" && <SectionNav label="Component models"><a href="/software/electronic-parts-3d">Electronic Parts 3D</a></SectionNav>}
         {path === "/tools" && (
-          <SectionNav label="Electronics calculators" wrap>
+          <SectionNav label="Hardware calculators">
             <a href="/tools/pcb-art-studio">PCB Art Studio</a>
+            <a href="/tools/3d-print-cost-calculator#convert">3D print cost</a>
             <a href="/tools/ohm-law-calculator#convert">Ohm’s law</a>
             <a href="/tools/pcb-trace-width-calculator#convert">IPC-2221 trace width</a>
             <a href="/tools/voltage-divider-calculator#convert">Voltage divider</a>
@@ -214,7 +216,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
   };
   const schema: object[] = [main, faq];
   const converter = r.slug === "mm-to-mil-converter";
-  const calculator = tool && r.slug.endsWith("-calculator") && ["voltage-divider-calculator","ohm-law-calculator","pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
+  const calculator = tool && r.slug.endsWith("-calculator") && ["3d-print-cost-calculator","voltage-divider-calculator","ohm-law-calculator","pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
   const simulation = r.slug === "esp32-simulator";
   const sourceDate = r.checkedOn === undefined ? checked : r.checkedOn;
   if(converter || calculator) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
@@ -299,7 +301,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
       {pillar && <EditorialDates path={path} />}
       <ReadingLayout items={sections}>
         {converter && <LengthConverter />}
-        {r.slug === "voltage-divider-calculator" ? <Divider /> : ohm ? <OhmCalculator /> : calculator && <Engineering id={r.slug} />}
+        {r.slug === "3d-print-cost-calculator" ? <PrintCost /> : r.slug === "voltage-divider-calculator" ? <Divider /> : ohm ? <OhmCalculator /> : calculator && <Engineering id={r.slug} />}
         {lessons ? <BuildReports /> : pillar ? (
           <>
             {badge}
@@ -516,7 +518,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
                   if (!s) return false;
                   return converter || r.slug === "pcb-trace-width-calculator" || r.slug === "fab-estimator"
                     ? !!s.files.Gerber
-                    : calculator || simulation || r.slug === "esp32-pinout"
+                    : (calculator && r.slug !== "3d-print-cost-calculator") || simulation || r.slug === "esp32-pinout"
                       ? p.chips.some((c) => c === "ESP32") &&
                         !!s.files.PlatformIO
                       : !!s.files.STL &&
@@ -530,10 +532,10 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
                     converter || r.slug === "pcb-trace-width-calculator" || r.slug === "fab-estimator"
                       ? "Compare the board limits before quoting " +
                         sources[p.slug].files.Gerber
-                      : calculator || simulation || r.slug === "esp32-pinout"
+                      : (calculator && r.slug !== "3d-print-cost-calculator") || simulation || r.slug === "esp32-pinout"
                         ? "Check the ESP32 header against " +
                           sources[p.slug].files.PlatformIO
-                        : "Check boss clearance in " +
+                        : r.slug === "3d-print-cost-calculator" ? "Slice " + sources[p.slug].files.STL + " to estimate filament use." : "Check boss clearance in " +
                           sources[p.slug].files.STL,
                 }))}
             />

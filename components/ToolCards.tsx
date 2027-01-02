@@ -130,6 +130,14 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
       </text>
     </>,
   ],
+  "/tools/3d-print-cost-calculator": [
+    "Estimate filament and power per part.",
+    <>
+      <ellipse cx="42" cy="49" rx="26" ry="35" />
+      <ellipse cx="42" cy="49" rx="8" ry="11" />
+      <path d="M42 14h24a26 35 0 0 1 0 70H42M54 18a26 35 0 0 1 0 62M65 20a26 35 0 0 1 0 58M79 61v28h22" />
+    </>,
+  ],
   "/tools/voltage-divider-calculator": [
     "Scale a sensor signal and check loading.",
     <>

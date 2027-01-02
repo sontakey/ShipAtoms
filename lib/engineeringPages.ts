@@ -16,6 +16,35 @@ const sheets: Source[] = ["esp32", "esp32-s3", "esp32-c3", "esp32-c6"].map(
 export const engineeringPages: Resource[] = [
   {
     section: "tools",
+    slug: "3d-print-cost-calculator",
+    title: "3D print cost calculator",
+    art: "layers",
+    checkedOn: "2027-01-02",
+    answer: "Enter filament weight and print time from your slicer. See what a finished part costs after electricity and failed prints.",
+    referenceTitle: "Example costs at $20 per kilogram and $0.20 per kWh",
+    headers: ["Plate", "Filament", "Time at 125 W", "One attempt"],
+    rows: [
+      ["Bracket", "50 g", "4 hours", "$1.10"],
+      ["Case", "100 g", "8 hours", "$2.20"],
+    ],
+    notes: [
+      ["Start with the whole plate", "Include supports, brims and purge material. Divide the spool price by its net filament weight, then multiply by the grams used. A 50 g bracket uses $1 of a $20, 1,000 g spool."],
+      ["Measure average power", "Use a plug meter over a typical print. A printer averaging 125 W for four hours uses 0.5 kWh. At $0.20 per kWh that adds ten cents. The power supply rating gives a limit, not an average."],
+      ["Allow for retries", "Divide the cost of one attempt by the chance of success. At a 10% failure rate, $1.10 becomes about $1.22 per successful plate. This assumes every failure uses a full plate of material and power. Early stops cost less."],
+    ],
+    faq: [
+      ["How do I price several identical parts?", "Slice them together. Enter totals for the plate and the number of good parts on a successful plate. Each part gets an equal share."],
+      ["What does the estimate leave out?", "Labor, machine wear, finishing and hardware. Before printing a full enclosure, check the [3D print tolerance chart](/charts/3d-print-tolerance-chart) and test a small section."],
+    ],
+    sources: [
+      ["Prusa 3D printing price calculator", "https://blog.prusa3d.com/3d-printing-price-calculator_38905/"],
+      ["US Energy Information Administration, measuring electricity", "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"],
+    ],
+    link: "/charts/3d-print-tolerance-chart",
+    related: ["/tools/heat-set-insert-calculator", "/charts/heat-set-insert-dimensions"],
+  },
+  {
+    section: "tools",
     slug: "voltage-divider-calculator",
     title: "Voltage divider calculator",
     art: "layers",

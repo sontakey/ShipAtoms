@@ -265,7 +265,7 @@ function checkPage(path, html, tags) {
     const type = n["@type"];
     const freeConverter = ((type === "SoftwareApplication" && path === "/tools/pcb-art-studio") ||
       (type === "WebApplication" &&
-      ["/tools/voltage-divider-calculator", "/tools/ohm-law-calculator", "/tools/mm-to-mil-converter", "/tools/pcb-trace-width-calculator", "/tools/led-resistor-calculator", "/tools/battery-life-calculator"].includes(path))) && n.url === origin + path &&
+      ["/tools/3d-print-cost-calculator", "/tools/voltage-divider-calculator", "/tools/ohm-law-calculator", "/tools/mm-to-mil-converter", "/tools/pcb-trace-width-calculator", "/tools/led-resistor-calculator", "/tools/battery-life-calculator"].includes(path))) && n.url === origin + path &&
       n.applicationCategory === "UtilitiesApplication" &&
       n.isAccessibleForFree === true && !("offers" in n);
     if (!freeConverter && ["Product", "SoftwareApplication", "WebApplication"].includes(type))

@@ -260,6 +260,7 @@ for (const [i, title] of types.entries()) {
     ...base,
     section: "charts",
     slug: chartSlugs[i],
+    ...(i === 3 ? { related: ["/tools/3d-print-cost-calculator"] } : {}),
     title,
     notes: [
       ["How to read this chart", explain[i]],

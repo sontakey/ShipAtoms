@@ -163,3 +163,18 @@ test("divider accepts resistance suffixes and preserves numeric setups", () => {
   assert.equal(divider(["5k","1","1","",""]), null);
   assert.equal(divider(["5","1","1","","1M"]), null);
 });
+
+import { printCost } from "../lib/engineering";
+test("print costs include full retries and split a plate across parts", () => {
+  const input = ["50","20","1000","4","125","0.20","50","2"];
+  const result = printCost(input)!;
+  assert.equal(result.material, 1);
+  assert.equal(result.energy, 0.5);
+  assert.equal(result.power, 0.1);
+  assert.equal(result.total, 2.2);
+  assert.equal(result.each, 1.1);
+  assert.equal(printCost(input.with(6,"0"))!.retries, 0);
+  assert.equal(printCost(input.with(2,"500"))!.material, 2);
+  for (const [i,s] of [[0,""],[1,"-1"],[2,"0"],[3,"NaN"],[4,"1e309"],[5," "],[6,"100"],[7,"1.5"],[7,"0"]] as const)
+    assert.equal(printCost(input.with(i,s)), null);
+});

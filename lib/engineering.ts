@@ -192,3 +192,18 @@ export function dividerPair(
     }
   return best!;
 }
+
+// A failed attempt consumes a full plate in this conservative estimate.
+export function printCost(values: string[]) {
+  if (values.length !== 8 || values.some(s => !/^(?:\d+\.?\d*|\.\d+)$/.test(s.trim()))) return null;
+  const [grams, price, spool, hours, watts, rate, failure, parts] = values.map(Number);
+  if (values.some(s => Number(s) > 1e7) || !grams || !spool || !hours ||
+      failure >= 100 || !parts || !Number.isInteger(parts)) return null;
+  const material = grams / spool * price;
+  const energy = watts * hours / 1000;
+  const power = energy * rate;
+  const attempt = material + power;
+  const total = attempt / (1 - failure / 100);
+  if (!Number.isFinite(total)) return null;
+  return { material, energy, power, attempt, retries: total - attempt, total, each: total / parts };
+}
