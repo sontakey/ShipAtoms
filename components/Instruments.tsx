@@ -1,4 +1,5 @@
 "use client";
+import { SavedSetups } from "./SavedSetups";
 import { ChoiceStrip, ActionButton } from "@/components/ShellKit";
 import { SearchField } from "./PageKit";
 import { Logo } from "@/components/Logo";
@@ -211,6 +212,9 @@ function Insert() {
           )}
         </div>
       </div>
+      <SavedSetups tool="insert" values={[String(a),String(b),offset]} title={type+" · "+method+" · "+offset+" mm"}
+        valid={v=>!!insertRows[+v[0]] && !!processes[+v[1]]}
+        restore={v=>{choose(+v[0]);process(+v[1]);set(v[2])}} />
       <Allowance method={b} />
     </>
   );
@@ -293,6 +297,7 @@ function Fab() {
   const [trace, width] = useState("0.15"),
     [gap, space] = useState("0.15");
   return (
+    <>
     <div className="fab calculator">
       <div className="inputs">
         {[
@@ -361,6 +366,9 @@ function Fab() {
         ))}
       </div>
     </div>
+    <SavedSetups tool="fab" values={[trace,gap]} title={trace+" mm trace · "+gap+" mm gap"}
+      restore={v=>{width(v[0]);space(v[1])}} />
+    </>
   );
 }
 export default function Instruments({ id }: { id: string }) {

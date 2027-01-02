@@ -93,3 +93,32 @@ test("invalid wire inputs yield no estimate", () => {
     [18,12,1,0,20],[18,12,1,1,106],[18,12,NaN,1,20],[18,12,1,Infinity,20]] as const)
     assert.equal(wireDrop(args[0], args[1], args[2], args[3], args[4]), null);
 });
+
+import { loadSetups, persistSetups, recent, setupKey, type Setup } from "../lib/setups";
+
+test("device setups keep the latest eight and isolate calculators", () => {
+  const data = new Map<string, string>();
+  const store = () => ({
+    getItem: (k: string) => data.get(k) ?? null,
+    setItem: (k: string, value: string) => data.set(k, value),
+    removeItem: (k: string) => data.delete(k),
+  } as unknown as Storage);
+  const key = setupKey("led");
+  let rows: Setup[] = [];
+  for (let i = 0; i < 10; i++) rows = recent(rows, { name: String(i), values: ["5"] });
+  assert.deepEqual(rows.map(r => r.name), "98765432".split(""));
+  assert.ok(persistSetups(key, rows, store));
+  assert.deepEqual(loadSetups(key, 1, () => true, store), rows);
+  assert.deepEqual(loadSetups(setupKey("battery"), 1, () => true, store), []);
+  assert.deepEqual(loadSetups(key, 1, () => false, store), []);
+  data.set(key, '[null,{"name":"bad","values":[1]}]');
+  assert.deepEqual(loadSetups(key, 1, () => true, store), []);
+  assert.ok(persistSetups(key, [], store));
+  assert.equal(data.size, 0);
+});
+
+test("blocked storage leaves the caller in memory-only mode", () => {
+  const blocked = (): Storage => { throw new Error("denied"); };
+  assert.equal(loadSetups("key", 1, () => true, blocked), null);
+  assert.equal(persistSetups("key", [], blocked), false);
+});

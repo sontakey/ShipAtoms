@@ -1,4 +1,5 @@
 "use client";
+import { SavedSetups } from "./SavedSetups";
 import { useEffect, useState } from "react";
 import { ChoiceStrip, ActionButton } from "./ShellKit";
 import { Copy } from "./Copy";
@@ -44,9 +45,8 @@ export default function Engineering({ id }: { id: string }) {
     [unit, setUnit] = useState(0);
   const [base, setBase] = useState("");
   const [preset, setPreset] = useState<(typeof leds)[number] | undefined>(leds[0]);
-  useEffect(() => {
-    setBase(location.origin + location.pathname);
-    const setup = readSetup(id, location.search);
+  function applySetup(search: string) {
+    const setup = readSetup(id, search);
     if (setup) {
       set(setup.raw);
       setUnit(setup.unit);
@@ -54,14 +54,19 @@ export default function Engineering({ id }: { id: string }) {
       setWeight(setup.weight);
       if (led) {
         // Forward voltage alone cannot distinguish blue from white.
-        const color = new URLSearchParams(location.search).get("color");
+        const color = new URLSearchParams(search).get("color");
         setPreset(leds.find(([name, voltage]) =>
           name === color && Number(voltage) === Number(setup.raw[1])));
       }
     }
+  }
+  useEffect(() => {
+    setBase(location.origin + location.pathname);
+    applySetup(location.search);
   }, [id, led]);
-  const link = base + "?" + setupQuery(id, raw, unit, layer, weight)
-    + (led && preset ? "&color=" + preset[0] : "") + "#convert";
+  const query = setupQuery(id, raw, unit, layer, weight)
+    + (led && preset ? "&color=" + preset[0] : "");
+  const link = base + "?" + query + "#convert";
   const labels = pcb
     ? [
         "Current (A)",
@@ -322,6 +327,13 @@ export default function Engineering({ id }: { id: string }) {
             ? "Ratings allow twice the calculated dissipation. Verify tolerance and temperature derating before assembly."
             : "One cycle includes active time plus sleep. The voltage sets energy, while capacity and current set runtime."}
       </p>
+      <SavedSetups tool={id} values={[query]}
+        title={pcb ? raw[0]+" A · "+weights[weight]+" oz · "+(layer?"Internal":"External") : led ? raw[0]+" V · "+(preset?.[0] ?? raw[1]+" V")+" · "+raw[2]+" mA" : raw[0]+" mAh · "+raw[2]+" mA · "+raw[5]+(unit?" min":" s")}
+        valid={([query]) => !!readSetup(id,query)}
+        restore={([query]) => {
+          applySetup(query);
+          history.replaceState(history.state,"","?"+query+"#convert");
+        }} />
     </section>
   );
 }
@@ -454,6 +466,14 @@ export function OhmCalculator() {
         Use DC magnitudes across the same resistor. Each quantity keeps its last
         input when you switch pairs.
       </small>
+      <SavedSetups tool="ohm-law" values={[String(mode),...keys.map(k=>raw[k]),...keys.map(k=>String(units[k]))]}
+        title={known.map(k=>raw[k]+" "+quantities[k][1][units[k]]).join(" · ")}
+        valid={v=>!!ohmPairs[+v[0]] && keys.every((k,i)=>!!quantities[k][1][+v[i+5]])}
+        restore={v=>{
+          setMode(+v[0]);
+          setRaw({V:v[1],I:v[2],R:v[3],P:v[4]});
+          setUnits({V:+v[5],I:+v[6],R:+v[7],P:+v[8]});
+        }} />
     </section>
   );
 }

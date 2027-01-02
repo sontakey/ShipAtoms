@@ -1,0 +1,95 @@
+.setups {
+  min-width: 0;
+  margin-block: 12px;
+  padding: 14px;
+  border: 1px solid var(--rim);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  font: 500 16px/1.45 var(--sans);
+  overflow-wrap: anywhere;
+}
+.setups .setupRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.setups .setupHint {
+  color: var(--dim);
+  font-size: 14px;
+}
+.setups form {
+  margin: 10px 0 0;
+}
+.setups [role="status"]:not(:empty) {
+  margin-top: 8px;
+}
+.setups .setupRow input {
+  margin: 0;
+  flex: 1 1 135px;
+  min-width: 0;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--ui);
+  border-radius: 7px;
+  background: var(--void);
+  color: var(--text);
+  font: 400 16px/1.4 var(--sans);
+}
+.setups input::placeholder {
+  color: var(--dim);
+  opacity: 1;
+}
+.setups .setupRow button,
+.setups [role="status"] button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-height: 42px;
+  color: var(--green);
+  font: 600 15px/1.4 var(--sans);
+  cursor: pointer;
+}
+.setups button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.setups .setupRow .setupSave {
+  background: var(--accent-fill);
+  color: var(--accent-text);
+  padding: 8px 14px;
+  border-radius: 7px;
+}
+.setups .setupItem {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 6px;
+}
+.setups .setupOpen {
+  flex: 1 1 85px;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.setups .setupRow .setupOpen[aria-current] {
+  border-left: 3px solid var(--green);
+  border-radius: 0;
+  padding-left: 10px;
+  font-weight: 700;
+  color: var(--text);
+}
+.setups :focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .setups .setupRow button,
+  .setups [role="status"] button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transition: color 0.12s;
+  }
+}

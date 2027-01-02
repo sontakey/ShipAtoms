@@ -1,5 +1,6 @@
 "use client";
 
+import { SavedSetups } from "./SavedSetups";
 import { useState } from "react";
 import { chassisAmps, wireDrop } from "@/lib/wire";
 import { FilterSelect } from "./Filters";
@@ -68,6 +69,8 @@ export function WireDrop() {
         </div>
         <small>Electrical estimate only. Assumes steady DC and two identical copper leads. Excludes contacts, source sag and self-heating feedback. Check thermal limits separately.</small>
       </div>
+      <SavedSetups tool="wire-drop" values={[awg,...raw]} title={awg+" AWG · "+raw[1]+" A · "+raw[2]+" m"}
+        valid={v=>chassisAmps.has(+v[0])} restore={([gauge,...fields])=>{setAwg(gauge);setRaw(fields)}} />
     </section>
   );
 }
