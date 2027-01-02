@@ -139,7 +139,7 @@ export default function Wearables() {
     design.task,
     ...steps.map(
       ([title, body, check], i) =>
-        i + 1 + ". " + title + " — " + body + " Check: " + check,
+        i + 1 + ". " + title + ": " + body + " Check: " + check,
     ),
   ].join("\n\n");
   return (

@@ -2,39 +2,17 @@
  "app/build-finder/Finder.tsx": {
   "long-paragraph": 1
  },
- "app/collections/Wearables.tsx": {
-  "em-dash": 1
- },
  "app/leaders/page.tsx": {
   "long-paragraph": 1
- },
- "app/physical-ai/learn/page.tsx": {
-  "long-paragraph": 2,
-  "em-dash": 1
  },
  "app/privacy/page.tsx": {
   "long-paragraph": 2
  },
- "app/products/iterx-a1/page.tsx": {
-  "long-paragraph": 1
- },
  "app/trends/daily/[date]/page.tsx": {
   "long-paragraph": 1
  },
- "app/trends/daily/feed.xml/route.ts": {
-  "em-dash": 1
- },
  "app/trends/Feed.tsx": {
   "long-paragraph": 1
- },
- "components/FabPlaneGuide.tsx": {
-  "long-paragraph": 1
- },
- "components/KouRouteGuide.tsx": {
-  "long-paragraph": 7
- },
- "components/ScultaGuide.tsx": {
-  "long-paragraph": 2
  },
  "data/3d-models-registry.json": {
   "long-paragraph": 2
@@ -78,40 +56,7 @@
  "data/vibe-platforms.json": {
   "long-paragraph": 1
  },
- "lib/ai-categories.ts": {
-  "long-paragraph": 2
- },
- "lib/build-logs.ts": {
-  "long-paragraph": 4
- },
- "lib/buildPacks.ts": {
-  "em-dash": 1
- },
- "lib/engineeringPages.ts": {
-  "long-paragraph": 10
- },
- "lib/exports.ts": {
-  "em-dash": 3
- },
- "lib/hacker.ts": {
-  "em-dash": 1
- },
- "lib/index.ts": {
-  "em-dash": 1
- },
  "lib/newsletter/issues.ts": {
   "long-paragraph": 7
- },
- "lib/newsletter/mail.mjs": {
-  "em-dash": 1
- },
- "lib/resources.ts": {
-  "long-paragraph": 2
- },
- "lib/wirePage.ts": {
-  "long-paragraph": 5
- },
- "lib/workshop.ts": {
-  "long-paragraph": 5
  }
 }

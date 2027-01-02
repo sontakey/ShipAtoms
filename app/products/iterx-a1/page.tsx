@@ -13,16 +13,15 @@ export default function Page() {
           "A1 specifications",
           <>
             <p>
-              IterxAI calls the A1 a PCB printer. It uses computer numerical
-              control (CNC) to guide a rotating cutter over a copper-clad blank.
-              It suits short runs where you want to change a connector or try a
-              layout without waiting for shipping.
+              IterxAI calls the A1 a PCB printer. It is a computer numerical
+              control (CNC) mill that cuts copper-clad blanks, for short runs you
+              want today.
             </p>
             <Specs
               rows={[
                 [
                   "Process",
-                  "Mechanical copper removal without chemical etching",
+                  "Mills copper away, no chemical etching",
                 ],
                 [
                   "Board layers",
@@ -48,16 +47,14 @@ export default function Page() {
           "How the A1 makes a trace",
           <>
             <p>
-              The cutter clears narrow gaps around each electrical path. Copper
-              left between the gaps carries current. A shallow cut can leave a
-              bridge that shorts two paths together, so inspect the gaps before
-              soldering.
+              The cutter clears a gap around each trace. A shallow cut can leave
+              a copper bridge that shorts two traces, so inspect the gaps before
+              you solder.
             </p>
             <p>
-              For a double-sided prototype, a fixture turns the board 180
-              degrees automatically. That helps align the two faces. It does not
-              establish an electrical connection between them. Plan how to join
-              layers and check continuity with power disconnected.
+              A fixture flips two-sided blanks 180 degrees to align the faces,
+              but doesn’t connect them. Plan how to join layers and check
+              continuity with power disconnected.
             </p>
           </>,
         ],
@@ -65,13 +62,12 @@ export default function Page() {
           "bench",
           "Before the first cut",
           <p>
-            The outside dimensions do not tell you how large a blank will fit.
-            Confirm the usable area and cutter limits before drawing the
-            outline. Milling produces copper chips and dust. Secure the blank,
-            check the toolpath, use the enclosure and follow the manufacturer’s
-            protection and cleanup instructions. Wait for moving parts to stop
-            before opening the machine. In a classroom, put a trained adult in
-            charge of setup and cleanup.
+            The outside size doesn’t give the largest blank, so confirm the
+            usable area and cutter limits. Milling throws copper chips and
+            dust. Secure the blank, check the toolpath, use the enclosure and
+            follow IterxAI’s protection and cleanup steps. Wait for moving
+            parts to stop before opening it. In a classroom, a trained adult
+            runs setup and cleanup.
           </p>,
         ],
         [
@@ -88,39 +84,36 @@ export default function Page() {
               rows={[
                 [
                   "First revision",
-                  "Cut a blank locally and try the connector fit.",
-                  "Upload the layer and drill files, review the preview and wait for delivery.",
+                  "Cut a blank and test the connector fit.",
+                  "Upload layer and drill files, check the preview, wait for delivery.",
                 ],
                 [
                   "Two-sided boards",
-                  "Align both faces and plan each connection through the board.",
-                  "Specify plated holes and check the factory’s drill limits.",
+                  "Align both faces and plan each through-board connection.",
+                  "Order plated holes and check the drill limits.",
                 ],
                 [
                   "Cost",
-                  "Count machine time, cutters, blanks, failed cuts and cleanup.",
-                  "Compare the delivered batch price, including freight and taxes.",
+                  "Machine time, cutters, blanks, failed cuts and cleanup.",
+                  "Delivered batch price with freight and taxes.",
                 ],
                 [
                   "Best fit",
                   "A quick change to a simple carrier.",
-                  "Repeatable boards with a protective coating and printed labels.",
+                  "Repeat boards with solder mask and labels.",
                 ],
               ]}
             />
             <p>
-              For a one-off connector check, compare the A1 with a Bantam,
-              Carvera or LPKF mill you can access. Ask how each setup registers
-              the second side, which cutters you need and how long a failed cut
-              takes to repeat. Include copper blanks, bit wear and operator time
-              in the cost.
+              For a one-off connector check, compare any Bantam, Carvera or LPKF
+              mill you can use. Ask how it aligns the second side, which cutters
+              it needs and how long a failed cut takes. Count blanks, bit wear
+              and operator time.
             </p>
             <p>
-              The A1 workflow stops at a bare prototype. It does not apply
-              solder mask, the protective coating over copper, or silkscreen,
-              the printed labels. For those finishes, plated holes, more than
-              two layers or matching copies, compare a JLCPCB quote including
-              shipping. Inspect the{" "}
+              The A1 makes bare boards, with no solder mask (the coating over
+              copper) or silkscreen (labels). For those, plated holes, over two
+              layers or matching copies, get a JLCPCB quote. Read the{" "}
               <a href="/guides/prototype-to-manufacturing">factory handoff</a>{" "}
               before ordering.
             </p>
@@ -131,21 +124,19 @@ export default function Page() {
           "Availability and certification",
           <>
             <p>
-              Preorder only. IterxAI has not published inventory or
-              certifications. Confirm the documentation your lab requires before
-              planning access.
+              IterxAI hasn’t published inventory or certifications. Check what
+              paperwork your lab needs.
             </p>
             <p>
-              IterxAI lists its Super Early Bird preorder at{" "}
+              The Super Early Bird preorder is{" "}
               <strong>US$539</strong> outside mainland China and{" "}
-              <strong>CNY 3,599</strong> in mainland China. Full payment is due
-              at checkout. Import duties and taxes are excluded.
+              <strong>CNY 3,599</strong> inside it, paid in full at checkout.
+              Import duties and taxes are extra.
             </p>
             <p>
-              The manufacturer estimates shipment in three to six months for
-              mainland China and within twelve months of purchase elsewhere.
-              Allow extra time for delivery. These estimates do not guarantee a
-              board will be ready for a scheduled lab session.
+              IterxAI estimates shipping in three to six months in mainland
+              China and within twelve months elsewhere. Don’t plan a lab session
+              around these dates.
             </p>
           </>,
         ],

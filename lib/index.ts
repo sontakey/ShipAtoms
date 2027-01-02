@@ -566,7 +566,7 @@ href:"/newsletter",name:"ShipAtoms Field Notes",summary:"Weekly hardware project
   ...all.map((r) => ({
     ...r,
     summary:
-      r.meta + " — " + (profiles[r.href.slice(10)]?.tagline || r.summary),
+      r.meta + ": " + (profiles[r.href.slice(10)]?.tagline || r.summary),
     section: "projects",
   })),
 ];

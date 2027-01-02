@@ -313,7 +313,7 @@ export function projectContext(slug: string) {
   const list = (label: string, items: string[] = []) =>
     items.length ? [label, ...items.map((x) => "- " + x)] : [];
   return [
-    "# Build pack — " + p.repo,
+    "# Build pack: " + p.repo,
     citeMarkdown(projectSource(slug)),
     "Catalog license: " + p.license + ". Confirm file-specific terms upstream.",
     g

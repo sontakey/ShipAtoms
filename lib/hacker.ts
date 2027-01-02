@@ -54,7 +54,7 @@ export function context(slug: string) {
   const p = spec(slug);
   if (!p) return;
   return [
-    `# AGENTS.md — ${p.brand} ${p.name}`,
+    `# AGENTS.md: ${p.brand} ${p.name}`,
     p.docsUrl,
     citeMarkdown(p),
     "",

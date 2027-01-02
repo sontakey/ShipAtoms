@@ -29,9 +29,9 @@ export const engineeringPages: Resource[] = [
     ],
     notes: [
       ["How the voltage divides", "Connect R1 from the source to OUT and R2 from OUT to ground. With no load, Vout = Vin × R2 / (R1 + R2). For the first example, 5 V across 20 kΩ gives 0.25 mA. Each resistor drops 2.5 V and dissipates 2.5 V × 0.25 mA = 0.625 mW."],
-      ["What changes under load?", "A resistive load from OUT to ground sits in parallel with R2. Replace R2 in the formula with R2 × Rload / (R2 + Rload). In the second example the lower branch becomes 5 kΩ, so OUT falls to 5 × 5 / 15 = 1.67 V. Current through R1 splits at OUT. Calculate each resistor’s heat from the square of its own voltage drop divided by its resistance."],
-      ["Illustrative design for a 3.3 V analog input", "For a sensor reaching 5 V, try 10 kΩ above 18 kΩ. The unloaded peak is 3.214 V. At 5.25 V it reaches 3.375 V even before resistor tolerances. Check maximum sensor voltage, minimum R1 and maximum R2 against both the measurement range and pin limits of the analog-to-digital converter (ADC). Leave margin and connect the grounds."],
-      ["Check the sampling time", "Larger resistors draw less current but take longer to charge an ADC sampling capacitor. For an ideal source the ADC sees R1 and R2 in parallel, about 6.43 kΩ in this design. Compare that with the data sheet’s source impedance guidance. A fixed load models DC leakage only approximately. For a board project such as the [Cardputer demo](/projects/m5stack--m5cardputer-userdemo), check the schematic for existing dividers before adding another."],
+      ["What changes under load?", "A resistive load from OUT to ground sits in parallel with R2, so replace R2 with R2 × Rload / (R2 + Rload). In the second example the lower branch becomes 5 kΩ and OUT falls to 5 × 5 / 15 = 1.67 V. R1’s current splits at OUT, so find each resistor’s heat from its own drop: V² / R."],
+      ["Illustrative design for a 3.3 V analog input", "For a sensor that reaches 5 V, try 10 kΩ above 18 kΩ. The unloaded peak is 3.214 V, and 5.25 V gives 3.375 V before resistor tolerance. Check the highest sensor voltage, lowest R1 and highest R2 against the range and pin limits of the analog-to-digital converter (ADC). Leave margin and connect the grounds."],
+      ["Check the sampling time", "Larger resistors draw less current but charge the ADC sampling capacitor more slowly. An ideal source makes the ADC see R1 and R2 in parallel, about 6.43 kΩ here. Compare that with the data sheet’s source impedance guidance. A fixed load only approximates DC leakage. On a board like the [Cardputer demo](/projects/m5stack--m5cardputer-userdemo), look for an existing divider first."],
     ],
     faq: [
       ["Can a divider power a 3.3 V board?", "Use a regulator for a power rail. As the board wakes or transmits, its current changes and the divider voltage moves. A high impedance signal input draws much less current."],
@@ -67,7 +67,7 @@ export const engineeringPages: Resource[] = [
     notes: [
       [
         "Read the units first",
-        "Use volts (V), amperes (A), ohms (Ω) and watts (W) in the table. The letter I means current. A milliamp is 0.001 A and a microamp is 0.000001 A. A kilohm is 1,000 Ω. Try 3.3 V across 4.7 kΩ with a pull-up held low. Divide 3.3 by 4,700 to get 0.702 mA. Multiply by 3.3 V to get 2.32 mW.",
+        "The table uses volts (V), amperes (A), ohms (Ω) and watts (W). I means current. A milliamp is 0.001 A, a microamp is 0.000001 A and a kilohm is 1,000 Ω. Example: a 4.7 kΩ pull-up held low on 3.3 V. 3.3 / 4,700 = 0.702 mA, and 0.702 mA × 3.3 V = 2.32 mW.",
       ],
       [
         "How hot will a load resistor run?",
@@ -75,23 +75,23 @@ export const engineeringPages: Resource[] = [
       ],
       [
         "Check the actual part",
-        "Vishay rates the D12/CRCW0805 e3 at 0.125 W in standard operation at 70 °C. Even the nominal load above exceeds that limit. Read the standard derating graph on page 6 at the hottest local ambient temperature. Above 70 °C the allowable power falls. Choose a part with margin at that temperature, then check its working voltage, board cooling and pulse limits. Watts alone cannot predict surface temperature.",
+        "Vishay rates the D12/CRCW0805 e3 at 0.125 W in standard operation at 70 °C, so even the nominal load above is too much. Above 70 °C the limit falls: read the derating graph on page 6 at your hottest ambient. Leave margin there, then check working voltage, board cooling and pulse limits. Watts alone can’t predict surface temperature.",
       ],
       [
         "Two resistors on a 6 V rail",
-        "In series, 100 Ω and 200 Ω add to 300 Ω. Both carry 20 mA, so the drops are 2 V and 4 V. In parallel, use R1 × R2 / (R1 + R2) = 66.7 Ω. Both see 6 V. Their currents add to 60 + 30 = 90 mA. Check each branch separately. The 100 Ω part now dissipates 0.36 W, nine times its series loss.",
+        "In series, 100 Ω and 200 Ω make 300 Ω. Both carry 20 mA, so they drop 2 V and 4 V. In parallel, R1 × R2 / (R1 + R2) = 66.7 Ω and both see 6 V. The currents add: 60 + 30 = 90 mA. Check each branch. The 100 Ω part now dissipates 0.36 W, nine times its series loss.",
       ],
       [
         "LEDs and other nonlinear loads",
-        "For two resistors in series, use the [voltage divider calculator](/tools/voltage-divider-calculator) to check the midpoint under load. An LED’s current changes steeply with voltage. Apply Ohm’s law to its series resistor. With a 5 V supply and an assumed 2 V forward drop at 10 mA, enter 3 V and 10 mA to get 300 Ω and 30 mW. Use the [LED resistor calculator](/tools/led-resistor-calculator) to compare standard values. For a motor at startup or a switching regulator, a single V / I reading describes only one operating point.",
+        "LED current rises steeply with voltage, so apply Ohm’s law to its series resistor. For 5 V and a 2 V forward drop, enter 3 V and 10 mA: 300 Ω, 30 mW. Pick a standard value with the [LED resistor calculator](/tools/led-resistor-calculator). For a loaded two-resistor midpoint, use the [voltage divider calculator](/tools/voltage-divider-calculator). Motors and switching regulators need several readings.",
       ],
       [
         "Check a surprising meter reading",
-        "Measure voltage across the resistor. To measure current, turn off the supply, select the correct fused current jack and range, then break the branch and insert the meter in series. Connecting a current input straight across a supply can short it. Return the lead to the voltage jack afterward. Disconnect power and discharge capacitors before measuring resistance. If the reading is low, lift one resistor lead to exclude parallel paths.",
+        "Measure voltage across the resistor. For current, power off, select the fused current jack and range, break the branch and insert the meter in series. A current input across a supply can short it, so return the lead to the voltage jack after. Before measuring resistance, disconnect power and discharge capacitors. Low? Lift one lead to exclude parallel paths.",
       ],
       [
         "Find a wiring loss",
-        "Suppose a 2 A load sees 4.8 V from a 5 V source. Enter the missing 200 mV and 2 A. The loop accounts for 0.1 Ω and 0.4 W. Probe each connector and both conductors under load to locate the drop. Estimate the cable loss with the [wire gauge amp chart](/charts/wire-gauge-amp-chart). Use the [PCB trace calculator](/tools/pcb-trace-width-calculator) to estimate the copper contribution.",
+        "A 2 A load sees 4.8 V from a 5 V source. Enter the missing 200 mV and 2 A: the loop has 0.1 Ω and loses 0.4 W. Probe each connector and both conductors under load to find the drop. Estimate cable loss with the [wire gauge amp chart](/charts/wire-gauge-amp-chart) and copper loss with the [PCB trace calculator](/tools/pcb-trace-width-calculator).",
       ],
     ],
     noteSources: [[0, 1], [1], [2], [3], [4], [5], [1]],
@@ -165,7 +165,7 @@ export const engineeringPages: Resource[] = [
       ],
       [
         "Check the voltage budget",
-        "R = resistivity x length / area in SI units. Copper resistivity is modeled as 1.724e-8 ohm m at 20 C times (1 + 0.00393 x rise). Use the [Ohm’s law calculator](/tools/ohm-law-calculator) with current and trace resistance. Drop is IR and loss is I squared times R. A 50 mV budget at 2 A allows only 25 milliohms across the entire loop. Include connectors and vias.",
+        "R = resistivity x length / area in SI units, with copper at 1.724e-8 ohm m at 20 C times (1 + 0.00393 x rise). Drop is IR and loss is I squared times R: enter current and trace resistance in the [Ohm’s law calculator](/tools/ohm-law-calculator). A 50 mV budget at 2 A allows 25 milliohms for the whole loop, connectors and vias included.",
       ],
     ],
     faq: [
@@ -206,7 +206,7 @@ export const engineeringPages: Resource[] = [
     notes: [
       [
         "Start with the voltage left over",
-        "An LED changes the midpoint voltage of a divider as it draws current. Use the [voltage divider calculator](/tools/voltage-divider-calculator) for resistive loads. Check resistor power in the [Ohm’s law calculator](/tools/ohm-law-calculator). Subtract count times forward voltage from the supply. Divide by current in amperes for ohms. At 12 V with one 2 V LED and 20 mA, E12 gives 560 ohm and E24 gives 510 ohm. Divide 10 V by each value for actual nominal current.",
+        "Subtract count times forward voltage from the supply and divide by current in amperes. At 12 V with one 2 V LED and 20 mA, E12 gives 560 ohm and E24 gives 510 ohm. Divide 10 V by each for the nominal current. Check resistor power in the [Ohm’s law calculator](/tools/ohm-law-calculator). The [voltage divider calculator](/tools/voltage-divider-calculator) suits resistive loads, not LEDs.",
       ],
       [
         "Check the hottest corner",

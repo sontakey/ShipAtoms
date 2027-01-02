@@ -8,22 +8,22 @@ export const fabPlaneHardware: Record<string, { href: string; title: string; des
   "fabplane--vaio-p-boards": {
     href: "/platforms/raspberry-pi",
     title: "Raspberry Pi platform",
-    description: "The carrier holds a Raspberry Pi Compute Module 5. Compare the Raspberry Pi computers and Pico boards listed on ShipAtoms.",
+    description: "The carrier holds a Compute Module 5. Compare other Raspberry Pi and Pico boards.",
   },
   "fabplane--open-stream-pad": {
     href: "/products/seeed-studio-xiao-nrf52840-sense",
     title: "Seeed Studio XIAO nRF52840 Sense",
-    description: "Same nRF52840 XIAO family. The shortcut pad specifies the standard XIAO nRF52840, so check differences before substituting the Sense version.",
+    description: "Same family. The pad uses the standard XIAO nRF52840, so check the differences first.",
   },
   "fabplane--ps1-memory-card-usb": {
     href: "/products/raspberry-pi-pico",
     title: "Raspberry Pi Pico",
-    description: "An RP2040 development board for trying the same chip. The memory card puts its own RP2040 directly on a custom board.",
+    description: "Try the same RP2040 chip the memory card puts on its custom board.",
   },
   "fabplane--playbridge-ps1-wireless-adapter": {
     href: "/chips/esp32",
     title: "ESP32 projects",
-    description: "More projects built around the ESP32 family used by this wireless adapter.",
+    description: "More projects on the ESP32 family this adapter uses.",
   },
 };
 
@@ -42,36 +42,31 @@ export function FabPlaneGuide() {
           style={{ width: 191, maxWidth: "100%", height: "auto", borderRadius: 8 }}
         />
         <p>
-          KiCad is a free program for drawing circuits and laying out printed
-          circuit boards. fabPlane, previously called Fabdesk, packages its own
-          build of KiCad and connects it to a coding agent such as Claude Code
-          or Codex. The agent reads and changes the circuit through named
-          tools, and can also run KiCad’s command-line checks.
+          fabPlane (formerly Fabdesk) ships its own build of KiCad, the free
+          circuit and board editor, and hooks it to a coding agent such as
+          Claude Code or Codex. The agent edits the design through named tools
+          and runs KiCad’s command-line checks.
         </p>
         <ol>
           <li>
-            <strong>Describe the board.</strong> Give the agent a sketch or a
-            written brief with the supply voltage, main chips, connectors and
-            board size. To change an existing board, open a copy of its
-            .kicad_pro project.
+            <strong>Describe the board.</strong> Give a sketch or brief with
+            voltage, main chips, connectors and size, or open a copy of an
+            existing .kicad_pro project.
           </li>
           <li>
-            <strong>Review the proposed changes.</strong> Compare the parts,
-            connections and copper before and after the edit. In supervised
-            mode the agent asks before writing; full mode lets it write without
-            stopping.
+            <strong>Review the proposed changes.</strong> Compare parts,
+            nets and copper before and after. Supervised mode asks before
+            writing; full mode doesn’t.
           </li>
           <li>
-            <strong>Route and check.</strong> An autorouter draws the copper
-            connections. fabPlane offers Freerouting and its own fab_router,
-            among others. Run electrical rules checks (ERC) for wiring problems
-            and design rules checks (DRC) for spacing, unconnected copper and
-            manufacturing limits.
+            <strong>Route and check.</strong> Route with Freerouting,
+            fabPlane’s fab_router or another autorouter. Run ERC (electrical
+            rules) for wiring and DRC (design rules) for spacing, unconnected
+            copper and fab limits.
           </li>
           <li>
-            <strong>Prepare the case and files.</strong> Use FreeCAD to fit an
-            enclosure, then inspect the exported fabrication files and bill of
-            materials yourself.
+            <strong>Prepare the case and files.</strong> Fit a case in FreeCAD.
+            Check the fab files and bill of materials yourself.
           </li>
         </ol>
         <figure style={{ margin: "20px 0 0" }}>
@@ -92,33 +87,30 @@ export function FabPlaneGuide() {
 
       <Panel id="fabplane-tools" title="Desktop app, design MCP server and CLI">
         <p>
-          fabPlane has two different Model Context Protocol (MCP) servers, the
-          connections that let an AI assistant call outside tools. Use the one
-          that matches the job.
+          fabPlane has two Model Context Protocol (MCP) servers, which let an
+          AI assistant call tools. Each does a different job.
         </p>
         <Specs
           rows={[
             ["Delivery", tool.delivery.join(", ")],
             ["Platforms", "macOS on Apple Silicon, Windows x64 and Linux x64"],
             ["Latest release", tool.maintenance],
-            ["Desktop design server", "fabplane-mcp comes with the desktop release. It can inspect, create, edit, route and check boards, including with the desktop window closed."],
-            ["Read-only inspection", "Start fabplane-mcp with --mode review to let an assistant inspect a saved board without editing it."],
-            ["Parts and inventory CLI", "Install @fabplane/cli with npm. This separate command manages parts lists, carts and inventory on fabplane.com and requires sign-in for those account features."],
+            ["Desktop design server", "fabplane-mcp ships with the desktop app. It inspects, creates, edits, routes and checks boards, window open or not."],
+            ["Read-only inspection", "fabplane-mcp --mode review lets an assistant inspect a saved board without editing."],
+            ["Parts and inventory CLI", "@fabplane/cli on npm manages parts lists, carts and inventory on fabplane.com (sign-in required)."],
             ["Browser catalog", <a key="catalog" href="https://fabplane.com/explore/">Explore public boards</a>],
           ]}
         />
         <p>
-          With Node.js 20 or newer, install the separate command-line tool and
-          check its version:
+          With Node.js 20 or newer, install the CLI and check it:
         </p>
         <pre style={{ overflowX: "auto", whiteSpace: "pre-wrap", fontSize: 13, lineHeight: 1.55 }}>
           <code>{"npm i -g @fabplane/cli\nfabplane version"}</code>
         </pre>
         <p>
-          Version 0.3.0 of that package offers 15 MCP tools for organizations,
-          purchase destinations, parts carts and inventory. The{" "}
-          <code>--desktop</code> option adds three tools that connect to a
-          running desktop app. See the{" "}
+          Version 0.3.0 has 15 MCP tools for organizations, purchase
+          destinations, carts and inventory. <code>--desktop</code> adds three
+          for a running desktop app. See the{" "}
           <a href="https://fabplane.com/docs/cli/">CLI documentation</a>.
         </p>
       </Panel>
@@ -126,9 +118,8 @@ export function FabPlaneGuide() {
       <section id="fabplane-builds">
         <SectionHeading>Open hardware built with fabPlane</SectionHeading>
         <p>
-          Start with the shortcut pad to see a complete small device, including
-          its case and firmware. The VAIO P boards show how a larger computer
-          can be split across several circuit boards.
+          The shortcut pad is a full small device with case and firmware. The
+          VAIO P boards split a laptop across several boards.
         </p>
         <CardGrid
           items={builds.map((p) => ({
@@ -141,52 +132,46 @@ export function FabPlaneGuide() {
         <p>
           fabPlane also shows{" "}
           <a href="https://fabplane.com/team/retromidi-55/">RetroMIDI 55</a>, a
-          Compute Module 5 sound module whose enclosure was printed before its
-          boards were fabricated. Its linked GitHub repository was not publicly
-          available when this page was checked.
+          Compute Module 5 sound module whose case was printed before the
+          boards were made. Its GitHub repository was not public when we checked.
         </p>
       </section>
 
       <Panel id="fabplane-licenses" title="What is open source, and what to check">
         <p>
-          The desktop app is free to download. Its original source is
-          Apache-2.0, and the separate parts CLI is MIT. fab_router is available
-          under GPL-3.0 or a commercial license. The public PCB and CAD bridge
-          repositories, fab_pcb and fab_cad, have no overall license declared,
-          and fabPlane’s third-party notices record this as an open licensing
-          gap. The hosted website and accounts have their own terms.
+          The desktop app is free and its own source is Apache-2.0. The parts
+          CLI is MIT. fab_router is GPL-3.0 or commercial. The fab_pcb and
+          fab_cad bridges have no overall license, which fabPlane’s notices
+          list as an open gap. The website and accounts have their own terms.
         </p>
         <ul>
           <li>
-            The homepage says every change waits for acceptance. The repository
-            documents both full and supervised threads, and says supervised
-            threads currently work with Claude Code. Check the mode before
-            editing, and keep the project in Git.
+            The homepage says every change waits for approval, but the repo
+            also has full threads, and supervised ones need Claude Code for
+            now. Check the mode and keep the project in Git.
           </li>
           <li>
-            Several published fabPlane boards have passed software checks but
-            have not been built. A clean DRC report does not prove that a
-            circuit works.
+            Several published boards pass checks but were never built. A clean
+            DRC does not prove a circuit works.
           </li>
           <li>
-            The project is early and releases frequently. The mobile companion
-            is experimental.
+            The project is early and releases often. The mobile app is
+            experimental.
           </li>
           <li>
-            ShipAtoms checked the released files and documentation and listed
-            the CLI’s MCP tools. The desktop design workflow has not been
-            hands-on tested here.
+            We checked the release files and docs and listed the CLI’s MCP
+            tools. We have not tested the desktop design workflow by hand.
           </li>
         </ul>
         <Table
           stackOnMobile
           headers={["Alternative", "How it differs"]}
           rows={[
-            ["Flux", "A hosted, collaborative circuit editor with an AI assistant."],
-            ["Quilter", "Focuses on placing and routing a board from an existing circuit."],
-            ["KouRoute", "A free command-line autorouter for placed KiCad boards, with optional part placement."],
-            ["atopile", "Describes reusable circuits as code and compiles them toward KiCad."],
-            ["JITX", "A commercial code-first tool for parametric and high-speed board design."],
+            ["Flux", "Hosted team circuit editor with AI."],
+            ["Quilter", "Places and routes a board from an existing circuit."],
+            ["KouRoute", "Free CLI autorouter for placed KiCad boards, optional placement."],
+            ["atopile", "Reusable circuits as code, compiled toward KiCad."],
+            ["JITX", "Commercial code-first tool for parametric and high-speed boards."],
           ]}
         />
         <p>
@@ -219,8 +204,7 @@ export function FabPlanePlatformNote({ slug }: { slug: string }) {
   if (slug === "raspberry-pi")
     return (
       <p>
-        To see how a carrier board supports a Raspberry Pi Compute Module 5,
-        study the <a href="/projects/fabplane--vaio-p-boards">VAIO P replacement boards</a>.
+        For a Raspberry Pi Compute Module 5 carrier, see the <a href="/projects/fabplane--vaio-p-boards">VAIO P replacement boards</a>.
         The <a href="/projects/fabplane--ps1-memory-card-usb">PS1 Memory Card USB</a>{" "}
         uses the same RP2040 chip as the Raspberry Pi Pico.
       </p>
@@ -228,8 +212,8 @@ export function FabPlanePlatformNote({ slug }: { slug: string }) {
   return (
     <p>
       The <a href="/projects/fabplane--open-stream-pad">Open Stream Pad</a>{" "}
-      shows how to put a XIAO nRF52840 on a custom carrier with keys, a display
-      and a rotary dial.
+      puts a XIAO nRF52840 on a custom carrier with keys, a display and a
+      rotary dial.
     </p>
   );
 }

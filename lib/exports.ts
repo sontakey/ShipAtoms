@@ -82,11 +82,11 @@ export function digest(full: boolean) {
     "- JSON and CSV downloads with SHA-256 checksums: " + base + "/data",
     "- [Author Map](" +
       base +
-      "/authors) — Repository owners, related builds, revision links and manufacturing files.",
+      "/authors): Repository owners, related builds, revision links and manufacturing files.",
 
     "- [Full catalog](" +
       base +
-      "/llms-full.txt) — Expanded tables and project records.",
+      "/llms-full.txt): Expanded tables and project records.",
   ];
   for (const k of mapSections) {
     if (k !== "static") lines.push("", "## " + k[0].toUpperCase() + k.slice(1));
@@ -267,7 +267,7 @@ export function digest(full: boolean) {
       if (profile)
         lines.push(
           ...profile.overview,
-          ...profile.features.map((f) => f.title + " — " + f.detail),
+          ...profile.features.map((f) => f.title + ": " + f.detail),
           ...profile.howItWorks,
           ...profile.hardwareAndRequirements.supportedHardware,
           ...profile.hardwareAndRequirements.prerequisites,

@@ -13,7 +13,7 @@ export function GET() {
       .slice(0, 30)
       .map(
         ({ date, items, cutoff }) =>
-          `<item><title>Daily five · ${date} · ${escape(items[0].name)}</title><link>${url}/${date}</link><guid>${url}/${date}</guid><pubDate>${new Date(cutoff).toUTCString()}</pubDate><description>${escape(items.map((i) => i.name + " — " + i.what).join(" "))}</description></item>`,
+          `<item><title>Daily five · ${date} · ${escape(items[0].name)}</title><link>${url}/${date}</link><guid>${url}/${date}</guid><pubDate>${new Date(cutoff).toUTCString()}</pubDate><description>${escape(items.map((i) => i.name + ": " + i.what).join(" "))}</description></item>`,
       )
       .join("")}</channel></rss>`,
     { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } },

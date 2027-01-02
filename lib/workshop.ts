@@ -266,7 +266,7 @@ export const workshop: Resource[] = [
     title: "Snap-fit design for 3D printing a removable lid",
     art: "insert",
     answer:
-      "Size the cantilever for the travel needed to pass the lip. Print the arm flat, round its root and test a short section of the mating wall before committing to a full enclosure.",
+      "Size a snap-fit cantilever for the travel it needs to pass the lip. Print the arm flat, round its root and test a short piece of the mating wall before printing the full enclosure.",
     headers: ["Coupon", "Per-side gap", "Hook overlap", "What to inspect"],
     rows: [
       ["Close fit", "0.15 mm", "0.40 mm", "First-layer rub"],
@@ -276,29 +276,29 @@ export const workshop: Resource[] = [
     notes: [
       [
         "Estimate root strain before printing",
-        "For a uniform rectangular beam with an end load and small deflection, peak surface strain is approximately 1.5 times thickness times tip travel divided by free length squared. A 1.6 mm thick arm deflecting 0.8 mm over 16 mm sees about 0.75%. Shorten it to 12 mm and strain rises to 1.33%. Include misalignment and dimensional error in travel. Width changes force more than strain.",
+        "For a uniform rectangular beam with an end load and small deflection, peak root strain is about 1.5 × thickness × tip travel ÷ free length². A 1.6 mm arm bending 0.8 mm over 16 mm sees about 0.75%. At 12 mm it sees 1.33%. Count misalignment and dimensional error as travel. Width changes force more than strain.",
       ],
       [
         "Choose a strain limit from a printed sample",
-        "PLA tends to crack abruptly. Start with long arms for occasional assembly. PETG often tolerates more bending but can creep under preload. ABS can take repeated flex when layer bonding is sound. For each spool print 16 mm long, 1.6 mm thick coupons and deflect them by 0.4, 0.8 and 1.2 mm (0.38%, 0.75%, 1.13%). These are test levels, not allowable material limits. Cycle at service temperature and reject whitening, cracks or permanent set. Derate the lowest failure strain and retest.",
+        "PLA tends to crack suddenly, so give it long arms and occasional use. PETG often bends further but can creep under preload. ABS handles repeated flex if layers bond well.\n\nFrom each spool, print 16 mm long, 1.6 mm thick coupons and deflect them 0.4, 0.8 and 1.2 mm (0.38%, 0.75%, 1.13%). These are test levels, not material limits.\n\nCycle at service temperature and reject whitening, cracks or permanent set. Derate the lowest failure strain and retest.",
       ],
       [
         "Route the filament along the beam",
-        "Lay the arm on its side with continuous perimeters running from wall to hook. An upright tower puts bending tension across layer interfaces. Start with a root radius around half the thickness. Try tapering from 1.6 mm to 0.8 mm at the tip with a 0.4 mm nozzle. Check the slicer for missing roads and retest because the uniform beam formula no longer applies.",
+        "Print the arm on its side so perimeters run unbroken from wall to hook. Printed upright, bending pulls the layers apart. Start with a root radius of half the thickness.\n\nA taper from 1.6 mm to 0.8 mm at the tip with a 0.4 mm nozzle breaks the uniform beam formula. Check the slicer for missing roads and retest.",
       ],
       [
         "Separate clearance from retention",
-        "Print three gap samples at fixed overlap first. Then vary the hook on the best-fitting sample. Add a shallow lead-in ramp and a release slot for a fingertip. Let the arm relax fully when closed. A persistent bend can lose holding force over time.",
+        "Fix the overlap and print three gap samples, then vary the hook on the best fit. Add a shallow lead-in ramp and a fingertip release slot. Let the arm relax when closed, since a held bend can lose grip over time.",
       ],
     ],
     faq: [
       [
         "Why did the hook break on removal?",
-        "A square retaining face can lock against the wall. Provide access to depress the arm before pulling the lid.",
+        "A square retaining face can lock against the wall. Leave access to press the arm in before you pull the lid.",
       ],
       [
         "How can I reduce insertion force?",
-        "Lengthen the arm or reduce its width, then check retention. Keep enough wall lines at the root for a continuous path.",
+        "Lengthen the arm or narrow it, then check retention. Keep enough wall lines at the root for a continuous path.",
       ],
     ],
     sources: [
@@ -324,7 +324,7 @@ export const workshop: Resource[] = [
     title: "build123d vs CadQuery for Python enclosures",
     art: "insert",
     answer:
-      "Use build123d for explicit solids and operations or CadQuery for chains of workplanes and selectors. Both can turn a board drawing into repeatable STEP models. Start by agreeing on the mounting datum.",
+      "Use build123d for explicit solids and operations, or CadQuery for chained workplanes and selectors. Both turn a board drawing into repeatable STEP models. Agree on the mounting datum first.",
     headers: ["Task", "build123d", "CadQuery"],
     rows: [
       ["Construct", "Algebra or builder contexts", "Fluent Workplane chain"],
@@ -335,19 +335,19 @@ export const workshop: Resource[] = [
     notes: [
       [
         "Define the fit from the board center",
-        "Assume a 64 by 40 mm PCB with four 2.7 mm holes on a 56 by 32 mm pattern. The 68 by 44 mm cavity leaves 2 mm per side. The floor ends at Z=2 and bosses end at Z=6. A 1.6 mm board leaves 12.4 mm above it under the flat cover. Reserve extra space for solder joints and connector insertion.",
+        "A 64 by 40 mm PCB has four 2.7 mm holes on a 56 by 32 mm pattern. The 68 by 44 mm cavity leaves 2 mm per side.\n\nThe floor ends at Z=2 and bosses at Z=6. A 1.6 mm board gets 12.4 mm of headroom under the flat cover. Leave room for solder joints and connector insertion.",
       ],
       [
         "build123d in algebra mode",
-        "All boxes are centered. Move the cutter up so it clears the rim. Each boss has a 2 mm pilot for a test screw. Print a boss coupon and size the pilot to the actual fastener.",
+        "Boxes are centered, so lift the cutter to clear the rim. Each boss has a 2 mm pilot for a test screw. Print a boss coupon and size the pilot to your fastener.",
       ],
       [
         "CadQuery with the same dimensions",
-        "Build the annular bosses on a workplane at the top of the floor. Export the lid separately in both examples. The flat lid is a blank for clips or external fasteners. The four bosses hold the PCB.",
+        "The annular bosses sit on a workplane at the top of the floor and hold the PCB. Both examples export the flat lid separately, as a blank for clips or external fasteners.",
       ],
       [
         "Check a generated change",
-        "Ask an LLM to widen the board by 4 mm while preserving the hole pattern. The outer width and lid should grow to 76 mm, the cavity to 72 mm and the hole centers should stay at plus or minus 28 mm. Diff the parameters and inspect a section through two bosses. A valid solid can still cover a USB port. In a vibe manufacturing workflow, save these dimension checks beside the prompt.",
+        "Ask an LLM to widen the board by 4 mm and keep the hole pattern. Outer width and lid should become 76 mm, the cavity 72 mm, and holes should stay at plus or minus 28 mm.\n\nDiff the parameters and section two bosses, since a valid solid can still block a USB port. For vibe manufacturing, save these checks beside the prompt.",
       ],
     ],
     code: {
@@ -381,11 +381,11 @@ cq.exporters.export(lid, "lid.step")`,
     faq: [
       [
         "Can I switch between the libraries?",
-        "STEP transfers the solid geometry. Rebuild selectors, dimensions and design intent in the destination script.",
+        "STEP carries the solid geometry. Rebuild selectors, dimensions and design intent in the new script.",
       ],
       [
         "Which example should I modify first?",
-        "Try changing the boss height in each. In the centered cylinder version adjust both height and center. In the extrusion version keep the starting plane fixed and change the distance.",
+        "Change the boss height in each. In the centered cylinder version, adjust height and center. In the extrusion version, keep the start plane and change the distance.",
       ],
     ],
     sources: [

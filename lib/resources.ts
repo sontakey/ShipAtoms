@@ -190,11 +190,11 @@ const sources: Source[][] = [
   [ref.trace],
 ];
 const explain = [
-  "All dimensions are millimeters. Add 1 mm to insert length for minimum blind depth. Add twice the wall thickness to the bore for minimum boss diameter. The calculator adds your measured undersize to the nominal bore. Use the separate clearance check for a sliding shaft. Its tolerance is the larger of the process floor and the percentage of the nominal size.",
+  "All dimensions are in mm. Minimum blind depth is the insert length plus 1 mm. Minimum boss diameter is the bore plus twice the wall thickness. The calculator adds your measured undersize to the nominal bore. For a sliding shaft, use the clearance check. Its tolerance is the larger of the process floor and the percentage of nominal size.",
   "Each row comes from an Espressif header table. Count every connector position once, including repeated grounds. The ADC column counts positions labeled with an analog-to-digital channel. It says nothing about whether that channel is available while other peripherals run. Check the [wiring examples for displays and microphones](/pinouts) before assigning those pins.",
   "One mil is 0.0254 mm. Published metric minima take precedence where the vendor rounds its mil equivalent. Both width and gap must clear their own minima. Seeed lists a separate 6 mil rule for RF coils.",
   "Multiply the dimension by the rate and use the larger of that value and the floor. These figures cover desktop FDM and SLA, and SLS. For mating parts, subtract the largest likely shaft from the smallest likely hole.",
-  "For a 10 °C rise, multiply k by 10 raised to 0.44 and by the cross section in square mils raised to 0.725. Use k = 0.048 outside or 0.024 inside. For 1 oz copper, area is width in mils times 1.378. AdvancedPCB notes that the original curves stop at 35 A and 400 mil. The calculator omits estimates beyond those limits.",
+  "For a 10 °C rise, current is k × 10^0.44 × A^0.725, where A is the cross section in square mils and k is 0.048 outside or 0.024 inside. For 1 oz copper, A is the width in mils times 1.378. AdvancedPCB notes the original curves stop at 35 A and 400 mil, so the calculator gives no estimate past them.",
 ];
 const questions: Pair[] = [
   [

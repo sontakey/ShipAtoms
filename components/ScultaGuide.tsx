@@ -6,9 +6,8 @@ export function ScultaGuide() {
     <>
       <Panel id="first-part" title="Make a first part in one command">
         <p>
-          Sculta turns a short text script into a checked solid. You do not need
-          Blender, a GPU or a desktop app. With Node.js 18 or newer, save this
-          as a script or paste it after the command:
+          Sculta turns a short script into a checked solid. You need Node.js 18
+          or newer, and no Blender or GPU:
         </p>
         <pre style={{ overflowX: "auto", whiteSpace: "pre-wrap", fontSize: 12, lineHeight: 1.55 }}>
           <code style={{ overflowWrap: "break-word", wordBreak: "normal" }}>{String.raw`npx -y sculta-3d eval --render flange.png <<'EOF'
@@ -27,33 +26,30 @@ flange = box(4, 2, 0.4)
 EOF`}</code>
         </pre>
         <p>
-          Add <code>--out</code> with a GLB filename to save the model. We ran the README version of this example with sculta-3d 0.6.0 on
-          December 29, 2026. It reported a watertight solid with no broken
-          edges, five holes, and a size of 4 by 2 by 0.4, in about 64 ms. The
-          same script also exported STEP, 3MF and STL with{" "}
+          Add <code>--out</code> and a GLB name to save it. On December 29,
+          2026, sculta-3d 0.6.0 built this README example as a watertight 4 by 2 by 0.4 solid
+          with five holes in about 64 ms, and exported STEP, 3MF and STL with{" "}
           <code>eval --out</code>.
         </p>
         <p>
-          Add <code>units("mm")</code> before printing. Sculta treats plain
-          numbers as meters by default, so a 4-unit plate would otherwise
-          become 4 meters wide in a slicer.
+          Keep <code>units("mm")</code>. Without it, numbers are meters and
+          this plate is 4 meters wide.
         </p>
       </Panel>
       <Panel id="ideas" title="B-rep, mesh, STEP and STL in plain words">
         <Specs
           rows={[
-            ["B-rep versus mesh", "A boundary representation (B-rep) describes a solid by its faces, edges and surfaces, while a mesh describes only the triangles on its skin."],
-            ["How Sculta stores shapes", "Sculta works on precise flat-faced solids that it keeps watertight, and its STEP export turns tagged round features, such as the holes in the flange, back into true curved surfaces."],
-            ["STEP versus STL", "STEP is the CAD exchange file that keeps exact faces and units for other CAD tools and machine shops, while STL is a triangle mesh that slicers use for 3D printing."],
-            ["3MF", "A newer print file that can also store units, colors and several parts, and that many slicers now prefer over STL."],
+            ["B-rep versus mesh", "A boundary representation (B-rep) stores exact faces and edges. A mesh stores only surface triangles."],
+            ["How Sculta stores shapes", "Watertight flat-faced solids. STEP export turns tagged round features, like the holes, into true curves."],
+            ["STEP versus STL", "STEP keeps exact faces and units for CAD and machine shops. STL is a triangle mesh for slicers."],
+            ["3MF", "A newer print file with units, colors and several parts. Many slicers prefer it."],
           ]}
         />
       </Panel>
       <Panel id="agent" title="Connect Claude Code or Cursor">
         <p>
-          Sculta includes an MCP server, a small local service that lets an AI
-          assistant build, measure, undo and export models. In Claude Code, run
-          this from your project folder:
+          Sculta's MCP server lets an AI assistant build, measure, undo and
+          export models. In Claude Code, run this in your project folder:
         </p>
         <pre style={{ overflowX: "auto", whiteSpace: "pre-wrap", fontSize: 12, lineHeight: 1.55 }}>
           <code style={{ overflowWrap: "break-word", wordBreak: "normal" }}>{String.raw`claude mcp add sculta -- \
@@ -61,22 +57,20 @@ EOF`}</code>
   sculta-mcp --root .`}</code>
         </pre>
         <p>
-          In Cursor, open Cursor Settings, search for MCP, and add a new
-          server with the name <code>sculta</code>, the command <code>npx</code>
-          and the arguments <code>-y -p sculta-3d sculta-mcp --root</code>
-          followed by your project folder. You can also paste the JSON block
-          from the{" "}
+          In Cursor Settings, search for MCP and add a server named{" "}
+          <code>sculta</code> with command <code>npx</code> and arguments{" "}
+          <code>-y -p sculta-3d sculta-mcp --root</code> plus your project
+          folder, or paste the JSON from the{" "}
           <a href="https://github.com/wrong-nebula/sculta/blob/main/docs/how-to/connect-ai-agents.md">Sculta agent guide</a>{" "}
           into <code>.mcp.json</code> or <code>.cursor/mcp.json</code>.
         </p>
         <p>
-          <code>--root</code> keeps the agent's file reads and writes inside
-          that folder. The server offers four tools: <code>eval</code>,{" "}
-          <code>inspect</code>, <code>tx</code> and <code>export</code>. Ask the
-          agent to render a preview and report the size and volume before it
-          exports a print file. There is also an agent skill,{" "}
-          <code>npx skills add wrong-nebula/sculta</code>, and a JavaScript
-          library with no dependencies.
+          <code>--root</code> keeps the agent inside that folder. Tools:{" "}
+          <code>eval</code>, <code>inspect</code>, <code>tx</code> and{" "}
+          <code>export</code>. Ask for a preview with size and volume before
+          export. There is also a skill,{" "}
+          <code>npx skills add wrong-nebula/sculta</code>, and a
+          zero-dependency JavaScript library.
         </p>
       </Panel>
       <Panel id="choose" title="Sculta or another CAD tool?">
@@ -84,47 +78,44 @@ EOF`}</code>
           stackOnMobile
           headers={["Tool", "Best for", "Watch out for"]}
           rows={[
-            ["Sculta", "An agent quickly drafting and checking a single part or small scene, with no install.", "STEP files can be written but not read without the separate sculta-cad tool. Not built around assemblies or sketch constraints."],
-            ["build123d", "Python mechanical CAD with exact solids, STEP import and export.", "Needs Python and OpenCascade installed."],
-            ["CadQuery", "Python parametric CAD with a large set of examples.", "Needs Python and OpenCascade installed."],
-            ["OpenSCAD", "Simple scripted shapes for printing.", "Mesh output, weaker for STEP-based mechanical work."],
-            ["SolidCraft", "Sketching by hand, then letting an agent edit the same parametric design.", "A full CAD app rather than a tiny engine."],
+            ["Sculta", "An agent drafting one part or small scene, no install.", "Reads STEP only with the separate sculta-cad tool. No assemblies or sketch constraints."],
+            ["build123d", "Python CAD with exact solids, STEP in and out.", "Needs Python and OpenCascade installed."],
+            ["CadQuery", "Python parametric CAD, many examples.", "Needs Python and OpenCascade installed."],
+            ["OpenSCAD", "Simple scripted shapes to print.", "Mesh output, weak for STEP mechanical work."],
+            ["SolidCraft", "Sketch by hand, then have an agent edit it.", "A full CAD app."],
           ]}
         />
         <p>
-          Start with Sculta when an agent should make a bracket, flange, spacer
-          or simple case and show you a preview. Move to build123d, CadQuery or
-          SolidCraft when the part must fit a board imported from a STEP file.
+          Use Sculta for a quick bracket, flange, spacer or case. Use build123d,
+          CadQuery or SolidCraft when the part must fit a STEP board.
         </p>
       </Panel>
       <Panel id="limits" title="Checks before you trust a result">
         <p>
-          <strong>Download source.</strong> Only download Sculta from GitHub
-          Releases, npm or the repository. The README warns that other sites,
-          such as sculta.cc, are not theirs.
+          <strong>Download source.</strong> Use GitHub Releases, npm or the
+          repository. The README says sites like sculta.cc are not theirs.
         </p>
         <p>
-          <strong>Benchmark.</strong> The README reports that in the
-          maintainers' own tests of an earlier version, across 12 AI models,
-          Sculta scripts passed 95.5% of tasks within three tries, against 79.1%
-          for Blender's Python API, with 3.5 times fewer tokens. The{" "}
+          <strong>Benchmark.</strong> In the maintainers' tests across 12 AI
+          models, Sculta passed 95.5% of tasks within three tries versus 79.1%
+          for Blender's Python API, using 3.5 times fewer tokens.
+        </p>
+        <p>
+          The{" "}
           <a href="https://github.com/wrong-nebula/sculta/blob/main/docs/BENCHMARKS.md">benchmark notes</a>{" "}
-          say these results cover versions up to v0.5.0, were not rerun for
-          v0.6.0, and used a script language tuned after a first run. Treat them
-          as a vendor benchmark.
+          say it covers up to v0.5.0, wasn't rerun for v0.6.0 and used a
+          language tuned after a first run. It is a vendor benchmark.
         </p>
         <p>
           <strong>Earlier versions.</strong>{" "}
           <a href="/projects/mfranzon--print3d">print3d</a> accepts only Sculta
-          0.5.1 as an optional engine and notes that version could return a
-          wrong size without an error on some shapes. Measure exported parts
-          before printing.
+          0.5.1 as an optional engine and notes it could silently return wrong sizes. Measure
+          exports before printing.
         </p>
         <p>
-          Related tools from the same organization: Clipen (2D vector CAD),
-          Hullyeah (mesh cleanup), BoneDry (rigging and animation), Jolteon
-          (rendering) and Planner, which runs them together. Pull requests are
-          turned off; bugs go to GitHub Issues.
+          Sibling tools: Clipen (2D vector CAD), Hullyeah (mesh cleanup),
+          BoneDry (rigging and animation), Jolteon (rendering) and Planner, which runs them
+          together. Pull requests are off; report bugs in GitHub Issues.
         </p>
         <CardGrid
           compact
