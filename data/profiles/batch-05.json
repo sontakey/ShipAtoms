@@ -1417,27 +1417,27 @@
     }
   },
   "xinyuan-lilygo--lilygo-t-call-sim800": {
-    "tagline": "LILYGO's T-Call SIM800 examples cover the path from a first modem response to SMS, calls and MQTT on a combined ESP32 and GSM board. The power-management revision is the first detail to identify.",
+    "tagline": "LILYGO's T-Call SIM800 examples take an ESP32 and GSM board from a first modem reply to SMS, calls and MQTT. Identify the power-management revision first.",
     "overview": [
-      "A T-Call contains two programmable systems with different jobs. The ESP32 runs the user sketch while the SIM800 handles the cellular network. A successful sketch upload proves that the computer can talk to the ESP32. The separate AT debug example establishes whether the ESP32 can power and communicate with the modem before a SIM, carrier or cloud service enters the diagnosis.",
-      "The hardware references deserve as much attention as the sketches. LILYGO documents boards using IP5306 and AXP192 power management, supplies modem datasheets and includes a T-Call V1.4 drawing alongside printable parts. A case designed around a particular board should leave access to the power button and enough room for the antenna and battery connections."
+      "The ESP32 runs your sketch and the SIM800 handles the cellular network. A sketch upload only proves USB reaches the ESP32. Run the AT debug example to confirm the ESP32 can power and talk to the modem before you blame the SIM, carrier or cloud service.",
+      "LILYGO documents IP5306 and AXP192 power-management boards and ships modem datasheets, a T-Call V1.4 drawing and printable parts. A case should leave room for the power button, antenna and battery."
     ],
     "features": [
       {
         "title": "Modem bring-up",
-        "detail": "Arduino_AT_Debug and Arduino_ResetModem isolate basic communication and restart behavior. The SIM800 AT command manual gives context for the responses seen in a serial terminal."
+        "detail": "Arduino_AT_Debug and Arduino_ResetModem test communication and restarts. The SIM800 AT command manual explains the serial replies."
       },
       {
         "title": "Application examples",
-        "detail": "Separate sketches cover calls, SMS, TinyGSM, MQTT, Blynk and an HTTPS client. Trying one at a time keeps application settings separate from basic registration."
+        "detail": "Sketches cover calls, SMS, TinyGSM, MQTT, Blynk and an HTTPS client. Try one at a time, after network registration works."
       },
       {
         "title": "Power experiments",
-        "detail": "BoostKeepOn and KeepActive address power behavior that matters when a device spends long periods waiting between messages."
+        "detail": "BoostKeepOn and KeepActive handle power for devices that wait long between messages."
       }
     ],
     "howItWorks": [
-      "The ESP32 controls the modem through its board-specific power and serial connections. After startup the modem responds to AT commands and handles network registration. Higher-level examples use that connection to carry application traffic. During radio transmissions the current demand can rise abruptly. A board that responds at idle and restarts as it joins the network merits a power check before a rewrite of the MQTT code."
+      "The ESP32 drives the modem through board-specific power and serial pins. The modem answers AT commands, registers on the network and carries the examples' traffic. Current jumps during transmission, so if the board works at idle but restarts while joining the network, check power before rewriting MQTT code."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1445,38 +1445,38 @@
         "Documented IP5306 and AXP192 power-management variants"
       ],
       "prerequisites": [
-        "Compatible antenna and SIM with available 2G GSM service",
+        "Antenna and SIM with 2G GSM service",
         "PlatformIO in VS Code or Arduino IDE with the documented ESP32 settings",
-        "Suitable USB supply and compatible battery where required"
+        "Good USB supply and compatible battery where required"
       ],
-      "notes": "The 5 V pin behavior differs between power chips. Consult the matching schematic before attaching an external supply, especially when USB is connected."
+      "notes": "The 5 V pin behaves differently on each power chip. Check the matching schematic before attaching an external supply, especially with USB connected."
     },
     "setupAndUsage": [
-      "Read the board markings and match the power-management IC to the supplied schematic.",
-      "Open the project in PlatformIO and leave exactly one example src_dir active in platformio.ini.",
-      "Begin with Arduino_AT_Debug, upload and check modem responses on the serial port.",
-      "For the AXP192 version follow the power-button instructions and confirm network registration with a supported SIM.",
-      "Move to the SMS or TinyGSM example before adding broker settings to the MQTT sketch."
+      "Match the board's power-management IC to its schematic.",
+      "Open the project in PlatformIO with exactly one example src_dir active in platformio.ini.",
+      "Upload Arduino_AT_Debug and check modem replies on the serial port.",
+      "On the AXP192 version, follow the power-button steps and confirm registration with a supported SIM.",
+      "Try SMS or TinyGSM before adding broker settings to the MQTT sketch."
     ],
     "useCases": [
-      "Evaluate a remote alarm where GSM service remains available.",
-      "Characterize modem startup on a battery supply.",
-      "Design a printed housing using the V1.4 mechanical drawing."
+      "Test a remote alarm where GSM still runs.",
+      "Measure modem startup on battery.",
+      "Design a printed case from the V1.4 drawing."
     ],
-    "alternatives": "A separate SIM800L breakout exposes more wiring choices. T-Call integrates the controller and modem on one board. In regions that have retired GSM, an LTE-capable board such as a SIM7600-based design is a more suitable starting point.",
+    "alternatives": "A SIM800L breakout gives more wiring options; T-Call puts both on one board. Where GSM is shut down, start with an LTE board such as a SIM7600-based design.",
     "limitations": [
-      "SIM800 requires an available 2G network.",
-      "Weak USB supplies can cause modem startup failures.",
-      "Power instructions cannot be transferred blindly between revisions."
+      "SIM800 needs a working 2G network.",
+      "Weak USB supplies can stop the modem starting.",
+      "Power steps differ between revisions."
     ],
     "faqs": [
       {
         "q": "Will a modern 4G SIM guarantee a connection?",
-        "a": "No. The modem still needs compatible GSM coverage and a subscription allowed on that network. Check both with the carrier."
+        "a": "No. The modem needs GSM coverage and a plan allowed on it. Check both with the carrier."
       },
       {
         "q": "Why is the ESP32 visible over USB but the modem silent?",
-        "a": "The two chips have separate startup requirements. Verify the power variant, enable sequence and supply before testing a network client."
+        "a": "The chips start separately. Check the power variant, enable sequence and supply before testing a network client."
       }
     ],
     "links": {
@@ -1755,27 +1755,27 @@
     }
   },
   "josephhewitt--wardriver_rev3": {
-    "tagline": "Wardriver.uk Rev3 is a dual-ESP32 portable radio logger with GPS, removable storage and an optional instrument display. Its two separate Arduino programs make it a useful case study in maintaining a multi-controller device.",
+    "tagline": "Wardriver.uk Rev3 is a portable radio logger on two ESP32s, with GPS, removable storage and an optional display. Its two Arduino programs show how to maintain a multi-controller device.",
     "overview": [
-      "The fully populated hardware list reads like a small field instrument. Alongside two ESP32 boards are a GPS receiver, a SIM800L GSM module, a DS18B20 temperature sensor, an I2C LCD and an SPI microSD interface. These components have different power, timing and environmental requirements. An enclosure that makes the screen easy to read can still trap heat around a temperature sensor.",
-      "The software is split between directories A and B. This gives a maintainer a concrete reason to label both physical boards and record their revisions together. A single version number scribbled on the outside of a case leaves an important question unanswered when one processor has been replaced or a used unit arrives with an unknown service history."
+      "The full build has two ESP32 boards, a GPS receiver, a SIM800L GSM module, a DS18B20 temperature sensor, an I2C LCD and an SPI microSD interface. Their power, timing and environment needs differ: a case that shows the screen well can still trap heat at the sensor.",
+      "The code lives in directories A and B, so label both boards and record their revisions together. One version number on the case can't show which processor was replaced."
     ],
     "features": [
       {
         "title": "Separate controller histories",
-        "detail": "A.ino and B.ino represent the two roles in the enclosure. A service record can associate each physical board with its own program and the common release it belongs to."
+        "detail": "A.ino and B.ino are the two roles. A service record ties each board to its program and the shared release."
       },
       {
         "title": "Removable data",
-        "detail": "The project uses CSV records and a separate configuration file on microSD. Geographic observations and persistent device identifiers make the card sensitive even when the logger is switched off."
+        "detail": "CSV records and a config file live on microSD. Location data and persistent device IDs make the card sensitive even with the logger off."
       },
       {
         "title": "Release dependency records",
-        "detail": "The repository keeps board-package and library information in boards.txt and libraries.txt. These help establish which development environment accompanied a historical release."
+        "detail": "boards.txt and libraries.txt record the board packages and libraries for each release."
       }
     ],
     "howItWorks": [
-      "The assembled instrument combines observations from wireless interfaces with location information and stores records in a portable table. The LCD and temperature sensor provide local instrumentation, while storage preserves information after shutdown. For a privacy review, distinguish what appears briefly on the display from what remains on a removable card. A table combining time, location and identifiers can reveal more than any of the individual fields suggests."
+      "The device pairs wireless observations with location and stores them as table rows, kept after shutdown. The LCD and temperature sensor report locally. For a privacy review, separate what shows briefly on screen from what stays on the card. Time, location and identifiers together reveal more than any one field."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1787,34 +1787,34 @@
         "Official Rev3 hardware reference and release records",
         "Permission to inspect the equipment and an appropriate data-handling plan"
       ],
-      "notes": "The Rev3 documentation concerns a specific two-board assembly. Do not assume that a similar single-board enclosure uses the same parts or software organization."
+      "notes": "The Rev3 docs cover one two-board build. A similar single-board case may differ."
     },
     "setupAndUsage": [
-      "For a maintenance review, disconnect power and compare the enclosure and board markings with the official Rev3 hardware reference.",
-      "Record the two controller identities separately and note which optional peripherals are present.",
-      "Compare the recorded version with the release history and identify any alpha software in the service record.",
-      "Use synthetic CSV rows to check a proposed retention or redaction policy without handling real location histories.",
-      "Inventory removable storage and document who controls it before transferring or retiring the hardware."
+      "For a maintenance review, disconnect power and compare the case and board markings with the official Rev3 hardware reference.",
+      "Record each controller separately and note which optional parts are fitted.",
+      "Check the version against the release history and note any alpha software.",
+      "Test a retention or redaction policy on synthetic CSV rows, not real location histories.",
+      "List the removable storage and who controls it before passing on or retiring the hardware."
     ],
     "useCases": [
-      "Audit a secondhand instrument before reuse.",
-      "Teach the maintenance implications of two processors sharing an enclosure.",
-      "Review how location-linked records should be handled in a consented research program."
+      "Audit a secondhand unit before reuse.",
+      "Teach how two processors in one case affect maintenance.",
+      "Review handling of location-linked records in a consented research program."
     ],
-    "alternatives": "A conventional GPS track logger is a simpler choice when route history is the only requirement. TinyGS addresses satellite telemetry with a different radio and reporting model. Rev3 is distinctive for its combination of two ESP32s, radio observations and local removable storage.",
+    "alternatives": "A GPS track logger is simpler if you only need routes. TinyGS handles satellite telemetry with a different radio and reporting model. Rev3 combines two ESP32s, radio observations and removable storage.",
     "limitations": [
-      "The main branch is identified as alpha testing code.",
-      "SIM800L depends on remaining GSM service.",
-      "Wireless observations and location data can implicate third-party privacy."
+      "The main branch is labeled alpha testing code.",
+      "SIM800L needs GSM service that still runs.",
+      "Wireless and location data can affect other people's privacy."
     ],
     "faqs": [
       {
         "q": "Why are there two Arduino programs?",
-        "a": "The assembled Rev3 contains two ESP32 boards with distinct roles. Retain the program identity of each in the hardware record."
+        "a": "Rev3 has two ESP32 boards with different roles. Record which program each runs."
       },
       {
         "q": "Is a CSV safe to share after removing names?",
-        "a": "Location, timestamps and persistent identifiers can remain identifying. Use synthetic records for demonstrations and review real data against the applicable permissions."
+        "a": "No. Location, timestamps and persistent IDs can still identify people. Use synthetic records for demos and check real data against your permissions."
       }
     ],
     "links": {
@@ -2639,27 +2639,27 @@
     }
   },
   "classicoldsong--opengrid-studio": {
-    "tagline": "openGrid Studio turns a two-dimensional mask into a printable openGrid mounting board. Edit the occupied tiles, fastener holes and edge details while watching the three-dimensional result change in the browser.",
+    "tagline": "openGrid Studio turns a flat mask into a printable openGrid mounting board. Edit tiles, screw holes and edges and watch the 3D result update in the browser.",
     "overview": [
-      "A rectangular wall panel is easy to describe by width and height. A real installation may have a bracket in one corner, a cable passing through the middle and mounting screws that can only land in certain places. The mask editor exposes these choices on a flat grid where their relationship is easy to inspect before committing to a long print.",
-      "The export path is particularly useful for occasional CAD users. The browser generates binary STL, ASCII STL or 3MF directly. A separate Copy SCAD action produces editable OpenSCAD source for people who want to incorporate the geometry into a larger scripted design. The dependencies differ between these two routes, an important detail when setting up a shared workshop computer."
+      "A real wall panel may need to clear a bracket in one corner, pass a cable through the middle and put screws only where they can land. The mask editor lays these out on a flat grid, so you can check them before a long print.",
+      "The browser exports binary STL, ASCII STL or 3MF directly. Copy SCAD gives editable OpenSCAD source for larger scripted designs. The two routes need different dependencies, which matters on a shared workshop computer."
     ],
     "features": [
       {
         "title": "Local geometry",
-        "detail": "Manifold calculates the solid, preview mesh and downloadable geometry in the browser. Ordinary mesh generation requires no local OpenSCAD installation."
+        "detail": "Manifold builds the solid, preview and downloads in the browser. You don't need OpenSCAD installed for normal meshes."
       },
       {
         "title": "Feature masks",
-        "detail": "Tiles, screw holes, connector cutouts and chamfers can be edited in the planar view. Switching to the solid preview makes the effect on the edge profile easier to judge."
+        "detail": "Edit tiles, screw holes, connector cutouts and chamfers in the flat view, then check the edge profile in the solid preview."
       },
       {
         "title": "Traceable filenames",
-        "detail": "Downloads include board type, dimensions, stack count and a short configuration hash. Two boards with identical outside dimensions can still be distinguished after changing a cutout."
+        "detail": "Downloads include board type, dimensions, stack count and a short config hash, so two same-size boards with different cutouts stay distinct."
       }
     ],
     "howItWorks": [
-      "The interface separates the configuration panel from the preview pane and maintains settings for the selected part. A change to the mask updates the input used for geometry generation. The application also keeps the selected export format in local storage. When several revisions are being compared, retain the downloaded filenames so the short hash stays associated with the physical test piece."
+      "The config panel sits beside the preview and keeps settings for the selected part. Editing the mask updates the geometry input. The app saves your export format in local storage. When comparing revisions, keep the downloaded filenames so each hash stays matched to its test print."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2668,37 +2668,37 @@
         "OpenSCAD with BOSL2 and the openGrid generator for the optional script route"
       ],
       "prerequisites": [
-        "Measured mounting area, fastening positions and required clearance",
+        "Measured mounting area, screw positions and clearance",
         "Node.js and pnpm for local development"
       ],
-      "notes": "The browser's native export and the generated SCAD script are separate paths. Installing only OpenSCAD leaves two external includes unresolved for the script."
+      "notes": "Browser export and the SCAD script are separate paths. With only OpenSCAD installed, the script's two external includes stay missing."
     },
     "setupAndUsage": [
-      "Open the application or clone the project and run pnpm install followed by pnpm dev.",
-      "Choose the board type, dimensions and stack count for the mounting location.",
-      "Use the mask editor to remove obstructed tiles and position holes, connector openings and chamfers.",
-      "Rotate the preview and inspect the remaining material around each fastening point.",
-      "Use the title-bar split button to select an export format and open the result in a slicer for a dimensional check."
+      "Open the app, or clone the project and run pnpm install then pnpm dev.",
+      "Choose the board type, dimensions and stack count.",
+      "In the mask editor, remove blocked tiles and place holes, connector openings and chamfers.",
+      "Rotate the preview and check the material left around each screw point.",
+      "Pick an export format from the title-bar split button and check dimensions in a slicer."
     ],
     "useCases": [
-      "Fit a tool board around an existing wall bracket.",
-      "Make a panel with a deliberate cable opening.",
-      "Compare several mounting-hole patterns using the generated filenames."
+      "Fit a tool board around a wall bracket.",
+      "Make a panel with a cable opening.",
+      "Compare mounting-hole patterns by filename."
     ],
-    "alternatives": "A standalone OpenSCAD generator is convenient for repeatable parameter sweeps. openGrid Studio provides immediate visual mask editing. Gridfinity Layout Tool addresses a related storage problem centered on drawer bins and baseplates.",
+    "alternatives": "A standalone OpenSCAD generator suits repeatable parameter sweeps; openGrid Studio gives instant visual mask editing. Gridfinity Layout Tool solves a related problem for drawer bins and baseplates.",
     "limitations": [
-      "Local storage belongs to the current browser profile.",
+      "Local storage is tied to the current browser profile.",
       "Copy SCAD expects BOSL2/std.scad and opengrid_generator.scad.",
-      "The project, generator and logo have distinct licenses."
+      "The project, generator and logo have separate licenses."
     ],
     "faqs": [
       {
         "q": "Why does the copied script fail when the STL downloads correctly?",
-        "a": "The STL comes from Manifold inside the browser. The script needs the two external OpenSCAD dependencies available on the local search path."
+        "a": "The STL comes from Manifold in the browser. The script needs the two external OpenSCAD dependencies on your local search path."
       },
       {
         "q": "How do I get a 3MF instead of STL?",
-        "a": "Open the split download control and change the format. The application remembers the choice locally for subsequent exports."
+        "a": "Change the format in the split download control. The app remembers it for later exports."
       }
     ],
     "links": {
@@ -2706,66 +2706,66 @@
     }
   },
   "sbambach--marksenclosurehelper": {
-    "tagline": "Mark's Enclosure Helper generates a two-piece hinged case from OpenSCAD variables. Rounded corners, interlocking rims, face cutouts and a choice of catches, magnets or screws let the same design serve very different contents.",
+    "tagline": "Mark's Enclosure Helper builds a two-piece hinged case from OpenSCAD variables, with rounded corners, interlocking rims, face cutouts and catches, magnets or screws.",
     "overview": [
-      "The benefit of a parametric case becomes clear after the first physical fit test. A connector may need another millimeter of clearance or the contents may sit higher than expected. Keeping the box dimensions, wall features and closure in one script makes it possible to revise the shell and lid together without reconstructing every edge of a hand-modeled solid.",
-      "The supplied examples address practical design problems. A mini mint tin compares magnet and catch closures. An eyeglass belt case adds a carrying feature, while a needle keeper incorporates a sizing gauge. The interlocking parts boxes and four-spool thread keeper show how a common shell can support different internal arrangements. The Bee Box tutorial introduces the same approach from a simpler starting point."
+      "A parametric case pays off after the first fit test, when a connector needs another millimeter or the contents sit high. With box size, wall features and closure in one script, you revise shell and lid together instead of remodeling every edge.",
+      "The examples solve real problems. A mini mint tin compares magnet and catch closures, an eyeglass belt case adds a carry feature and a needle keeper has a sizing gauge. Interlocking parts boxes and a four-spool thread keeper reuse one shell with different interiors. The Bee Box tutorial is the simple starting point."
     ],
     "features": [
       {
         "title": "Closure selection",
-        "detail": "Snap fits, magnetic closures and screws are optional. Their different space requirements affect where a board, connector or internal divider can sit."
+        "detail": "Snap fits, magnets and screws are optional. Each needs different space, which affects where a board, connector or divider fits."
       },
       {
         "title": "Face-specific geometry",
-        "detail": "The helper provides places to add material or subtract openings on individual faces. That makes it practical to keep a cable aperture and its surrounding reinforcement together."
+        "detail": "Add material or cut openings on individual faces, so a cable hole and its reinforcement stay together."
       },
       {
         "title": "Decoration and ventilation",
-        "detail": "Utility functions create perforations, text and image details. Repeated openings can be generated consistently without drawing every hole by hand."
+        "detail": "Utility functions make perforations, text and image details, so repeated openings come out consistent without drawing each hole."
       }
     ],
     "howItWorks": [
-      "The main hingebox_code.scad file supplies reusable OpenSCAD geometry. A project script supplies dimensions and selected options, then adds its own features using the reference's face conventions. Think of the closed box and the open lid as separate clearance checks. A connector may fit comfortably inside the closed case yet collide with a rotating lid, and a divider can obstruct the mating rim near the top."
+      "hingebox_code.scad holds the reusable geometry. Your project script sets dimensions and options, then adds features using the helper's face conventions. Check clearance closed and open: a connector can fit the closed case but hit the swinging lid, and a divider can block the mating rim."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "OpenSCAD and the supplied hingebox_code.scad helper",
-        "FDM printer or other fabrication workflow accepting exported meshes",
-        "Optional magnets, screws or other hardware sized for the selected example"
+        "FDM printer or other workflow that accepts exported meshes",
+        "Optional magnets, screws or hardware sized for the example"
       ],
       "prerequisites": [
-        "Measurements of the object, projections and required removal clearance",
-        "Slicer and a small quantity of the intended print material"
+        "Measurements of the object, projections and removal clearance",
+        "Slicer and a little of the intended print material"
       ],
-      "notes": "The reference defines dimensions and offsets according to its own coordinate conventions. Verify outside size and usable inside space separately before choosing a tight fit."
+      "notes": "The helper uses its own coordinate conventions for dimensions and offsets. Check outside size and usable inside space separately before a tight fit."
     },
     "setupAndUsage": [
-      "Open the Bee Box tutorial and render its supplied example with the helper file in reach.",
-      "Copy the example closest to the intended closure and set the basic box dimensions.",
-      "Select rim and hinge options, then add the required face openings and internal features.",
-      "Inspect the lid, hinge travel and catch area in preview before rendering the printable parts.",
-      "Print a fit sample and check the assembly instructions, especially the magnet insertion sequence, before completing the case."
+      "Open the Bee Box tutorial and render its example with the helper file alongside.",
+      "Copy the example closest to your closure and set the box dimensions.",
+      "Pick rim and hinge options, then add face openings and internal features.",
+      "Check the lid, hinge travel and catch area in preview before rendering printable parts.",
+      "Print a fit sample and read the assembly steps, especially the magnet insertion order, before finishing the case."
     ],
     "useCases": [
-      "Make a hinged electronics enclosure with labeled connector openings.",
-      "Produce interlocking workshop boxes with internal dividers.",
-      "Design a craft-tool case with a built-in sizing gauge."
+      "Make a hinged electronics case with labeled connector openings.",
+      "Print interlocking workshop boxes with dividers.",
+      "Design a craft-tool case with a sizing gauge."
     ],
-    "alternatives": "A general solid modeler such as FreeCAD offers direct sketch editing for unusual shapes. This helper is faster when the underlying object remains a rounded hinged box and most revisions involve dimensions, closures and repeated face features.",
+    "alternatives": "A general modeler such as FreeCAD handles unusual shapes with direct sketching. This helper is faster when the object stays a rounded hinged box and revisions are mostly dimensions, closures and repeated face features.",
     "limitations": [
-      "Snap fit depends on printer tolerance and material flexibility.",
-      "Magnets require correct orientation and insertion planning.",
-      "Complex perforations can increase final rendering time."
+      "Snap fit depends on printer tolerance and material flex.",
+      "Magnets need the right orientation and insertion order.",
+      "Complex perforations slow the final render."
     ],
     "faqs": [
       {
         "q": "Where should a first-time OpenSCAD user begin?",
-        "a": "Follow the Bee Box walkthrough and change one dimension at a time. The reference becomes more useful once the basic assembly is visible."
+        "a": "Follow the Bee Box walkthrough and change one dimension at a time."
       },
       {
         "q": "Can I compare a catch and a magnetic lid without starting over?",
-        "a": "Yes. The mini mint tin example demonstrates both approaches. Check the space reserved for each closure before reusing the same interior layout."
+        "a": "Yes. The mini mint tin example shows both. Check the space each closure reserves before reusing the interior layout."
       }
     ],
     "links": {
@@ -3112,27 +3112,27 @@
     }
   },
   "ettegit--enragedrabbitproject": {
-    "tagline": "Enraged Rabbit adds automatic filament selection to a direct-drive printer with one hotend. Its Carrot Feeder changes the active strand and the Carrot Patch manages the slack created during unloading.",
+    "tagline": "Enraged Rabbit adds automatic filament selection to a single-hotend direct-drive printer. The Carrot Feeder switches strands and the Carrot Patch stores the unloaded slack.",
     "overview": [
-      "A color change has two distinct mechanical problems. The outgoing strand must leave the shared path far enough for the selector to move. That same length of filament must go somewhere without tangling around a spool. The project gives these tasks separate assemblies, making it possible to diagnose a selection problem independently from a buffer that binds or lets loops escape.",
-      "The original V1.1 release provides printed parts, a STEP model, assembly instructions and Klipper macros with a Python module. It also describes a sensor below the extruder gears to confirm that filament actually reached or cleared the toolhead. A motor finishing its commanded travel is weaker evidence than a sensor at the far end of a long tube."
+      "A color change must back the old strand out far enough for the selector to move, and store that filament without tangling. Separate assemblies do each job, so you can debug selection apart from a buffer that binds or drops loops.",
+      "The original V1.1 release has printed parts, a STEP model, assembly instructions and Klipper macros with a Python module. A sensor below the extruder gears confirms filament reached or left the toolhead, which proves more than a motor finishing its move."
     ],
     "features": [
       {
         "title": "Carrot Feeder",
-        "detail": "The filament drive takes inspiration from the Voron M4 extruder. Multiple inputs share a single route to the direct-drive toolhead, with one selected strand advancing at a time."
+        "detail": "Inspired by the Voron M4 extruder. Several inputs share one route to the toolhead, and one strand advances at a time."
       },
       {
         "title": "Carrot Patch",
-        "detail": "This combines a light spool holder with a buffer wheel and guided PTFE paths. The V1.1 changes reinforce mounting areas and refine the fit of the wheel between its side walls."
+        "detail": "A light spool holder with a buffer wheel and guided PTFE paths. V1.1 strengthens the mounts and improves the wheel's fit."
       },
       {
         "title": "Toolhead sensing",
-        "detail": "A detector below the drive gears checks loading and unloading where the material enters the hotend path. It can expose a feed failure that an upstream selector cannot see."
+        "detail": "A detector below the drive gears checks loading and unloading at the hotend path, catching feed failures the selector can't see."
       }
     ],
     "howItWorks": [
-      "A change sequence retracts the outgoing filament, allows the buffer to take up the returned length, positions the selector and advances the new strand through the common tube. The direct-drive extruder then takes over. Purging remains a separate requirement because molten material from the previous color stays inside the nozzle. The proposed King's Seat addresses that residue, but the repository describes it as unreleased."
+      "A change retracts the old filament into the buffer, moves the selector and pushes the new strand through the shared tube to the extruder. You still need to purge the old color from the nozzle. The proposed King's Seat handles that, but the repository says it is unreleased."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3141,37 +3141,37 @@
         "PTFE routing and optional toolhead filament sensor"
       ],
       "prerequisites": [
-        "Revision-matched bill of materials, printed components and assembly manual",
-        "Klipper host with the corresponding macros and Python module"
+        "Revision-matched bill of materials, printed parts and assembly manual",
+        "Klipper host with the matching macros and Python module"
       ],
-      "notes": "Check the feeder and buffer revisions together. The documented wheel should lightly touch both sides and rotate with some resistance, so free spinning is a poor acceptance test."
+      "notes": "Match feeder and buffer revisions. The wheel should lightly touch both sides and turn with some resistance; free spinning is a bad sign."
     },
     "setupAndUsage": [
-      "Choose the number of filament paths and collect the matching V1.1 parts and instructions.",
-      "Assemble the feeder and verify that its selector moves between intended positions without filament loaded.",
-      "Fit the buffer and route each PTFE path without tight bends or crossing strands.",
-      "Install the documented Klipper files and verify sensor states and motor directions.",
-      "Test repeated load and unload cycles on two inputs before slicing a small two-color object with a purge plan."
+      "Pick the number of filament paths and collect the matching V1.1 parts and instructions.",
+      "Build the feeder and check the selector reaches each position unloaded.",
+      "Fit the buffer and route each PTFE path without tight bends or crossings.",
+      "Install the Klipper files and check sensor states and motor directions.",
+      "Run load and unload cycles on two inputs, then slice a small two-color object with a purge plan."
     ],
     "useCases": [
-      "Add lettering in a second color through one nozzle.",
-      "Organize returned filament above a Voron frame.",
-      "Investigate intermittent loading with a sensor near the extruder gears."
+      "Add second-color lettering through one nozzle.",
+      "Store returned filament above a Voron frame.",
+      "Find intermittent loading faults with a sensor near the gears."
     ],
-    "alternatives": "Prusa MMU2 and SMuFF influenced this design. Tapchanger instead exchanges complete hotends, which reduces shared-nozzle carryover but requires space for several tools. Enraged Rabbit keeps a single moving extruder assembly.",
+    "alternatives": "Prusa MMU2 and SMuFF influenced the design. Tapchanger swaps whole hotends, cutting color carryover but needing room for several tools. Enraged Rabbit keeps one extruder.",
     "limitations": [
-      "The King's Seat is described as pending release and intended for Voron V2.",
-      "RepRapFirmware support is presented as a possibility.",
+      "The King's Seat is pending release and meant for Voron V2.",
+      "RepRapFirmware support is only described as possible.",
       "A shared melt path still needs purging."
     ],
     "faqs": [
       {
         "q": "Does the buffer rewind the spool?",
-        "a": "It stores the returned filament in a controlled path. The spool itself does not need to take back every retracted length."
+        "a": "No. It holds returned filament in a guided path instead."
       },
       {
         "q": "Why does a successful feeder move still leave the nozzle empty?",
-        "a": "The strand can slip or catch farther down the tube. Verify the toolhead sensor and inspect the returned tip before increasing travel."
+        "a": "The strand can slip or snag lower in the tube. Check the toolhead sensor and the returned tip before adding travel."
       }
     ],
     "links": {
@@ -3314,27 +3314,27 @@
     }
   },
   "maxellis--orcaslicer": {
-    "tagline": "Max Ellis's OrcaSlicer MCP build adds a local assistant interface and a reversible change panel to OrcaSlicer 2.5.0. It lets a user compare actual slices after asking for a different orientation or process setting.",
+    "tagline": "Max Ellis's OrcaSlicer MCP build adds a local assistant interface and an undoable change panel to OrcaSlicer 2.5.0, so you can compare real slices after each requested change.",
     "overview": [
-      "Consider a bracket that must carry a load across its arm. An assistant might rotate the bracket to change how the layers cross that arm, increase wall count and adjust temperature. The useful part of this fork is that each edit appears beside the 3D view. The operator can keep the orientation, reject the temperature change and slice again with the existing printer preset.",
-      "The README illustrates why comparing slices matters. In its bracket example the revised arrangement uses more material yet finishes sooner because changing orientation saves more time than the added walls cost. Those numbers belong to the sample model. A real strength claim would still need a physical test in the intended loading direction."
+      "For a bracket loaded across its arm, an assistant might rotate it, add walls and adjust temperature. Each edit appears beside the 3D view, so you can keep the orientation, reject the temperature and reslice with your preset.",
+      "In the README's bracket example, the new layout uses more material but prints faster, because the orientation saves more time than the extra walls cost. Those numbers are for the sample model; a strength claim still needs a physical test in the load direction."
     ],
     "features": [
       {
         "title": "Project change history",
-        "detail": "The MCP panel records changes and offers individual reversals. Its timeline stays with the project after restart, providing context when revisiting an earlier experiment."
+        "detail": "The MCP panel logs changes and reverts each one. The timeline survives restarts."
       },
       {
         "title": "Separate connector",
-        "detail": "The orcaslicer-mcp server connects the user's assistant application to the local API. The desktop slicer continues to own the scene, presets and slicing engine."
+        "detail": "The orcaslicer-mcp server links your assistant to the local API. The slicer keeps the scene, presets and engine."
       },
       {
         "title": "Permission controls",
-        "detail": "The API starts disabled and defaults to this computer. LAN access, sensitive script and connection edits, and destructive project-file operations have separate controls."
+        "detail": "The API starts disabled and local-only. LAN access, sensitive script and connection edits, and destructive project-file operations each have a control."
       }
     ],
     "howItWorks": [
-      "A request travels from the assistant through Model Context Protocol to the connector and then to the running slicer. The API can load a model, apply a setting, request slicing and return results. The panel exposes the edits in the same window where the operator inspects the plate. Manual setting changes are also reported back to the assistant on its next reply."
+      "Requests go from the assistant over Model Context Protocol to the connector, then the running slicer. The API can load a model, change a setting, slice and return results. The panel shows each edit next to the plate, and your manual changes reach the assistant on its next reply."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3344,37 +3344,37 @@
       ],
       "prerequisites": [
         "Compatible assistant client and orcaslicer-mcp connector",
-        "Existing printer and filament presets or a newly configured machine",
-        "Private API token generated by the desktop application"
+        "Existing printer and filament presets or a newly set up machine",
+        "Private API token from the desktop app"
       ],
-      "notes": "The standard installer and Mac application take the place of the usual OrcaSlicer installation and share its profiles. Windows portable and Linux AppImage builds offer side-by-side alternatives."
+      "notes": "The standard installer and Mac app replace stock OrcaSlicer and share its profiles. Windows portable and Linux AppImage builds run side by side."
     },
     "setupAndUsage": [
-      "Back up profiles and choose whether the fork should coexist with an existing installation.",
-      "Install the appropriate release and open a copy of a known project.",
-      "Enable Remote API in Preferences and configure the connector with the private token.",
-      "Ask for one orientation or wall change and review the entry in the MCP panel.",
-      "Compare both slices for time, material, supports and loading direction, then revert unwanted settings from the panel."
+      "Back up profiles and decide whether to run the fork beside your existing install.",
+      "Install the right release and open a copy of a known project.",
+      "Enable Remote API in Preferences and give the connector the private token.",
+      "Ask for one orientation or wall change and review it in the MCP panel.",
+      "Compare both slices for time, material, supports and load direction, and revert what you don't want."
     ],
     "useCases": [
-      "Compare a functional bracket in two build orientations.",
-      "Review proposed settings with a less experienced printer operator.",
-      "Preserve a record of assistant changes during a material trial."
+      "Compare a bracket in two orientations.",
+      "Review proposed settings with a newer operator.",
+      "Log assistant changes during a material trial."
     ],
-    "alternatives": "The companion plugin covers settings and presets in stock OrcaSlicer. This fork adds direct scene and slicing access. Its maintainer describes it as fixes-only and recommends moving to upstream 2.6.0 when the integrated MCP feature is available.",
+    "alternatives": "The companion plugin handles settings and presets in stock OrcaSlicer; this fork adds scene and slicing access. Its maintainer calls it fixes-only and suggests moving to upstream 2.6.0 once built-in MCP ships.",
     "limitations": [
-      "Ordinary undo handles model edits differently from settings.",
+      "Normal undo treats model edits differently from settings.",
       "Installing over stock OrcaSlicer shares the profile directory.",
       "The local connector needs its own setup."
     ],
     "faqs": [
       {
         "q": "How do I undo only a temperature change?",
-        "a": "Use Revert on that setting in the MCP panel. The normal model undo shortcut does not cover the same history."
+        "a": "Click Revert on that setting in the MCP panel. Normal undo doesn't cover this history."
       },
       {
         "q": "Can I disconnect all assistant clients at once?",
-        "a": "Yes. Regenerate the API token or disable the API. The old token will no longer authorize requests."
+        "a": "Yes. Regenerate the API token or disable the API."
       }
     ],
     "links": {
@@ -3382,27 +3382,27 @@
     }
   },
   "zimengxiong--pancakeslicer": {
-    "tagline": "PancakeSlicer puts an OrcaSlicer-derived C++ engine behind a native web interface and desktop apps. Its experimental non-planar modes let the nozzle follow curved surfaces when the toolhead has sufficient clearance.",
+    "tagline": "PancakeSlicer runs an OrcaSlicer-derived C++ engine behind a web interface and desktop apps. Experimental non-planar modes let the nozzle follow curves when the toolhead has room.",
     "overview": [
-      "A shallow dome sliced into horizontal layers often shows conspicuous rings near the top. Curved-top slicing changes the height of the nozzle as it travels across that surface. The potential benefit is a smoother contour, but the geometry around the nozzle becomes critical. A fan duct, probe or second nozzle can hit previously deposited plastic even when the active nozzle follows a valid path.",
-      "The other major use is a shared slicer for several computers. One Docker deployment can hold machine and filament profiles for a makerspace. A laptop or iPad opens the web interface directly while the server performs slicing. The public demo displays a pre-sliced sample, so evaluating a new model requires a desktop installation or a running backend."
+      "A shallow dome sliced flat shows rings near the top. Curved-top slicing moves the nozzle up and down for a smoother contour, but a fan duct, probe or second nozzle can then hit printed plastic.",
+      "One Docker deployment can also hold a makerspace's machine and filament profiles, with laptops or iPads using the web interface while the server slices. The public demo only shows a pre-sliced sample; your own models need a desktop install or running backend."
     ],
     "features": [
       {
         "title": "Several layer strategies",
-        "detail": "Flat layers, Curved tops, Smooth morph and Auto sit alongside experimental Slant and Conformal modes. Z contour and non-planar waves offer additional ways to investigate changing layer geometry."
+        "detail": "Flat layers, Curved tops, Smooth morph and Auto sit beside experimental Slant and Conformal modes, plus Z contour and non-planar waves."
       },
       {
         "title": "Head clearance models",
-        "detail": "The project lists 54 bundled head models across 32 printer families, nozzle variants and test heads. An eight-cone calibration print helps characterize a custom assembly."
+        "detail": "The project lists 54 bundled head models across 32 printer families, nozzle variants and test heads. An eight-cone calibration print measures a custom head."
       },
       {
         "title": "Printer delivery",
-        "detail": "Direct connections include Bambu LAN, Klipper through Moonraker, OctoPrint, PrusaLink, Duet and Repetier Server, among other supported systems."
+        "detail": "Direct connections include Bambu LAN, Klipper through Moonraker, OctoPrint, PrusaLink, Duet and Repetier Server, among others."
       }
     ],
     "howItWorks": [
-      "The engine imports STL, OBJ, 3MF or STEP geometry and generates paths using the selected process and printer settings. For non-planar travel it checks the path against a representation of the printhead. An unknown machine receives an oversized generic model that restricts permissible angles. A custom duct or changed probe position can invalidate the assumptions of an otherwise correct stock profile."
+      "The engine imports STL, OBJ, 3MF or STEP and plans paths from your settings. Non-planar moves are checked against a printhead model; unknown machines get an oversized generic one that limits angles. A custom duct or moved probe can invalidate a stock profile."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3412,37 +3412,37 @@
       ],
       "prerequisites": [
         "Accurate nozzle and printhead geometry",
-        "Sufficient access to inspect and supervise the printer",
+        "Enough access to watch and supervise the printer",
         "A running slicing backend for custom web jobs"
       ],
-      "notes": "Dual-nozzle Bambu models and several Prusa machines with low probes have restricted clearance. Check the compatibility table for the exact head arrangement."
+      "notes": "Dual-nozzle Bambu models and several low-probe Prusa machines have limited clearance. Check the compatibility table for your head."
     },
     "setupAndUsage": [
-      "Install a desktop release or start the documented Docker Compose deployment.",
-      "Select the printer and nozzle and compare the installed hardware with the supplied head model.",
-      "For custom hardware review the Head clearance calibration under Non-planar before attempting curved moves.",
-      "Slice a shallow test shape flat, then compare Curved tops and inspect the full G-code preview.",
-      "Export the appropriate print file and supervise the first trial with a clear view of the head."
+      "Install a desktop release or start the Docker Compose deployment.",
+      "Pick the printer and nozzle and compare your hardware with the head model.",
+      "For custom hardware, run the Head clearance calibration under Non-planar first.",
+      "Slice a shallow test shape flat, then with Curved tops, and check the G-code preview.",
+      "Export and supervise the first trial with a clear view of the head."
     ],
     "useCases": [
       "Reduce stair stepping on a shallow curved cover.",
-      "Maintain shared profiles for a makerspace printer room.",
-      "Compare a replacement fan duct's clearance with the stock geometry."
+      "Share profiles across a makerspace printer room.",
+      "Check a replacement fan duct's clearance against stock geometry."
     ],
-    "alternatives": "Desktop OrcaSlicer is a familiar baseline for conventional layers. Bricklayers modifies already generated G-code. PancakeSlicer integrates curved-path decisions with head geometry and offers a shared browser interface.",
+    "alternatives": "OrcaSlicer is the baseline for flat layers, and Bricklayers edits G-code after slicing. PancakeSlicer ties curved paths to head geometry and adds a shared browser interface.",
     "limitations": [
-      "Non-planar printing remains experimental.",
-      "The public demo lacks a live slicing engine.",
-      "Five-axis support is described as work in progress."
+      "Non-planar printing is still experimental.",
+      "The public demo has no live slicing engine.",
+      "Five-axis support is a work in progress."
     ],
     "faqs": [
       {
         "q": "Can I slice for an unlisted printer?",
-        "a": "Yes, with a conservative generic head model or a calibrated custom one. Review the resulting restrictions before assuming the machine can follow steep curves."
+        "a": "Yes, with a conservative generic head model or a calibrated custom one. Check the limits before trusting steep curves."
       },
       {
         "q": "Does the web version stream a remote desktop?",
-        "a": "No. It serves a native browser interface. The server runs the slicing engine and retains the shared setup."
+        "a": "No. It serves a native browser interface; the server runs the engine and keeps the shared setup."
       }
     ],
     "links": {
@@ -3452,67 +3452,67 @@
     }
   },
   "tengertechnologies--bricklayers": {
-    "tagline": "Bricklayers modifies PrusaSlicer or OrcaSlicer G-code so selected internal wall paths print at shifted heights. Separate Python scripts extend the experiment to wavy infill and interlocking non-planar walls.",
+    "tagline": "Bricklayers edits PrusaSlicer or OrcaSlicer G-code so selected internal walls print at shifted heights. Separate Python scripts add wavy infill and interlocking non-planar walls.",
     "overview": [
-      "Ordinary wall loops tend to share a layer boundary. Bricklayers explores what happens when neighboring extrusion paths meet at different heights, resembling staggered masonry in cross section. The base script works after slicing, so the original CAD model and the slicer's normal path planning remain available as a control for comparison.",
-      "The most informative first print is a small coupon with several perimeters and a constant layer height. Save an unmodified export, process a second copy and compare their actual Z moves before using the printer. The project suggests that changing extrusion on shifted paths might affect strength, but explicitly leaves that claim untested. Surface quality, dimensional error and failure load should be recorded separately."
+      "Bricklayers makes neighboring wall paths meet at different heights, like staggered brickwork, instead of sharing layer boundaries. It runs after slicing, so your normal slice stays as a control.",
+      "Start with a small multi-perimeter coupon at constant layer height. Compare the Z moves of an unmodified and a processed export before printing. The project suggests extra extrusion might add strength but says this is untested, so record surface quality, dimensional error and failure load separately."
     ],
     "features": [
       {
         "title": "Alternating perimeter blocks",
-        "detail": "The basic script recognizes internal and external wall comments and groups eligible extrusion moves. Odd-numbered internal blocks receive a Z adjustment while the external perimeter is identified separately."
+        "detail": "The base script reads wall comments and groups eligible moves. Odd-numbered internal blocks get a Z shift; the external perimeter is handled separately."
       },
       {
         "title": "Non-planar infill option",
-        "detail": "bricklayersNonPlanarInfill.py adds wall reordering and switches for sinusoidal infill. Amplitude and frequency control different aspects of that wave."
+        "detail": "bricklayersNonPlanarInfill.py adds wall reordering and sinusoidal infill switches. Amplitude and frequency shape the wave."
       },
       {
         "title": "Interlocking walls",
-        "detail": "NonPlanarInterlockingWalls.py separates wall and infill directions and permits alternating loops. Periodic functions include sine, triangular, trapezoidal and sawtooth forms."
+        "detail": "NonPlanarInterlockingWalls.py separates wall and infill directions and allows alternating loops, with sine, triangular, trapezoidal or sawtooth waves."
       }
     ],
     "howItWorks": [
-      "The processor reads text G-code and uses slicer comments to identify the role of subsequent moves. The inspected base script looks for G1 lines containing X, Y and extrusion values inside an internal perimeter block. This explains why output dialect matters. An export that replaces straight moves with fitted arcs, strips identifying comments or packages commands in binary form can change what a text processor recognizes."
+      "The processor reads text G-code, using slicer comments to identify moves. The base script looks for G1 lines with X, Y and extrusion inside internal perimeter blocks, so arc fitting, stripped comments or binary G-code can hide moves from it."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "PrusaSlicer and OrcaSlicer for the base workflow",
         "Python interpreter on the slicing computer",
-        "Printer compatible with the resulting text G-code"
+        "Printer that accepts the resulting text G-code"
       ],
       "prerequisites": [
         "Known constant layer height and a working baseline printer profile",
-        "G-code viewer for inspecting the processed output",
-        "Supervised test print with adequate nozzle clearance"
+        "G-code viewer to inspect the processed output",
+        "Supervised test print with enough nozzle clearance"
       ],
-      "notes": "The author reports incompatibility with Bambu printers. The combined non-planar infill variant is described as tested only in PrusaSlicer."
+      "notes": "The author reports it doesn't work with Bambu printers. The combined non-planar infill variant is tested only in PrusaSlicer."
     },
     "setupAndUsage": [
-      "Install Python and download the desired script, beginning with bricklayers.py.",
-      "In PrusaSlicer open Print Settings, Output options and Post-processing scripts.",
-      "Enter the quoted interpreter and script paths and set -layerHeight to the slicer's actual value.",
-      "Export a small multi-wall sample and inspect the modified Z commands in the final file.",
-      "Print a supervised comparison coupon before varying -extrusionMultiplier or moving to the non-planar scripts."
+      "Install Python and download a script, starting with bricklayers.py.",
+      "In PrusaSlicer, open Print Settings, Output options and Post-processing scripts.",
+      "Enter the quoted interpreter and script paths and set -layerHeight to your real layer height.",
+      "Export a small multi-wall sample and check the changed Z commands.",
+      "Print a supervised comparison coupon before changing -extrusionMultiplier or trying the non-planar scripts."
     ],
     "useCases": [
-      "Compare fracture behavior of staggered and ordinary perimeter coupons.",
-      "Inspect how slicer wall ordering affects a postprocessor.",
-      "Study the dimensional effect of sinusoidal infill on a test block."
+      "Compare how staggered and normal perimeter coupons break.",
+      "See how wall order affects a postprocessor.",
+      "Measure how sinusoidal infill changes a test block's dimensions."
     ],
-    "alternatives": "PancakeSlicer generates non-planar paths inside a dedicated slicing engine. Bricklayers is a smaller experiment for users who want to keep an existing slicer and inspect a Python transformation directly. Standard planar slicing remains the baseline for comparison.",
+    "alternatives": "PancakeSlicer builds non-planar paths in its own engine. Bricklayers is a smaller experiment that keeps your slicer and lets you read the Python. Planar slicing is the baseline.",
     "limitations": [
       "The default layer height is 0.2 mm and must match the slice.",
-      "The interlocking script requires arc fitting and binary G-code to be disabled.",
-      "Strength gains from extra extrusion remain unverified."
+      "The interlocking script needs arc fitting and binary G-code turned off.",
+      "Strength gains from extra extrusion are unverified."
     ],
     "faqs": [
       {
         "q": "Why is the original slicer preview unchanged?",
-        "a": "The script runs during postprocessing. Open the exported file in a viewer to inspect the altered commands."
+        "a": "The script runs in postprocessing. Open the exported file in a viewer to see the changes."
       },
       {
         "q": "Should I use the example extrusion multiplier of 1.3?",
-        "a": "That value illustrates the parameter syntax. Establish a baseline and inspect deposition and clearance before increasing flow."
+        "a": "No, it only shows the syntax. Set a baseline and check deposition and clearance before raising flow."
       }
     ],
     "links": {
@@ -3521,66 +3521,66 @@
     }
   },
   "tscircuit--tscircuit-autorouter": {
-    "tagline": "The tscircuit capacity autorouter takes a board description, obstacles and electrical connections and computes PCB traces. Its TypeScript interface lets a layout application advance the solver incrementally and inspect the resulting geometry.",
+    "tagline": "The tscircuit capacity autorouter computes PCB traces from a board description, obstacles and connections. Its TypeScript interface lets a layout app step the solver and inspect the geometry.",
     "overview": [
-      "A crowded board has a routing problem before the first track is drawn. Several nets may need the same narrow opening between packages, and giving the first net an easy path can leave no acceptable path for the others. This project uses a pipeline of successive approximations and hypergraph methods to reason about the demands together. It is the built-in routing engine for tscircuit.",
-      "The standalone package is also useful outside an interactive board editor. A developer can capture the SimpleRouteJson for a problematic layout, reproduce the failure on a smaller input and compare alternative pipeline behavior. The hosted playground, bug-report utilities and regression fixtures give that investigation a concrete starting point without needing to redraw the entire circuit."
+      "On a crowded board, several nets may need the same gap, and an easy path for the first can block the rest. This router plans them together with successive approximations and hypergraph methods. It is tscircuit's built-in routing engine.",
+      "Outside an editor, capture the SimpleRouteJson of a failing layout, shrink it to a small repro and compare pipeline behavior. The hosted playground, bug-report tools and regression fixtures help without redrawing the circuit."
     ],
     "features": [
       {
         "title": "Layer-aware endpoints",
-        "detail": "A point can belong to one layer or specify several allowable layers. That distinction captures the routing difference between a surface pad and a connection accessible from either side."
+        "detail": "A point can sit on one layer or allow several, which separates a surface pad from a connection reachable from either side."
       },
       {
         "title": "Explicit obstacles",
-        "detail": "Rectangles describe position, size, layers, rotation and electrical associations. The format also carries information about copper pours and connections completed outside the board."
+        "detail": "Rectangles give position, size, layers, rotation and electrical links. The format also covers copper pours and off-board connections."
       },
       {
         "title": "Cleanup-only pipeline",
-        "detail": "AutoroutingPipelineSolver11_Simplification works on existing routes. It simplifies constant-width paths while retaining the exact geometry and copper widths of variable-width traces."
+        "detail": "AutoroutingPipelineSolver11_Simplification simplifies existing constant-width routes and keeps variable-width traces' exact geometry and copper widths."
       }
     ],
     "howItWorks": [
-      "The application constructs an AutoroutingPipelineSolver from SimpleRouteJson and calls step until the solver declares success or failure. This structure gives a browser or test harness a place to record progress. On success getOutputSimpleRouteJson returns the board description with routed traces. On failure the solver's error and original input form a reproducible case. A trace count alone cannot establish electrical correctness or fabrication clearance."
+      "Build an AutoroutingPipelineSolver from SimpleRouteJson and call step until it reports success or failure. On success, getOutputSimpleRouteJson returns the routed board; on failure, the error and input make a reproducible case. A trace count doesn't prove electrical correctness or fabrication clearance."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "TypeScript or JavaScript application using @tscircuit/capacity-autorouter",
-        "tscircuit projects or other tools capable of producing SimpleRouteJson"
+        "tscircuit projects or other tools that produce SimpleRouteJson"
       ],
       "prerequisites": [
-        "Bun for the documented installation and reproduction commands",
+        "Bun for the documented install and repro commands",
         "Board bounds, layer definitions, obstacle geometry and named connections",
-        "Independent PCB design-rule checks before fabrication"
+        "Separate PCB design-rule checks before fabrication"
       ],
-      "notes": "Use the full pipeline when connections are missing. The simplifier intentionally leaves unrouted connections for another stage."
+      "notes": "Use the full pipeline when connections are missing. The simplifier leaves unrouted connections for another stage on purpose."
     },
     "setupAndUsage": [
-      "Install the package with bun add @tscircuit/capacity-autorouter and prepare a small input board.",
-      "Describe the board bounds and obstacles, including which copper layers each occupies.",
-      "Assign named connection points and verify that their coordinates and layer names match the intended pads.",
-      "Step the solver until either terminal state and inspect errors before reading output.",
-      "Review the traces visually, run the destination editor's checks and retain difficult input cases as tests."
+      "Install with bun add @tscircuit/capacity-autorouter and prepare a small input board.",
+      "Describe the board bounds and obstacles, including each one's copper layers.",
+      "Add named connection points and check their coordinates and layers match the pads.",
+      "Step the solver to either end state and check errors before reading output.",
+      "Review the traces, run your editor's checks and keep hard inputs as tests."
     ],
     "useCases": [
       "Route a board generated from a reusable tscircuit component.",
-      "Create a regression fixture for a tight connector escape.",
-      "Clean up constant-width traces while retaining deliberately tapered copper."
+      "Build a regression fixture for a tight connector escape.",
+      "Clean up constant-width traces while keeping tapered copper."
     ],
-    "alternatives": "FreeRouting offers a separate PCB routing application with its own interchange workflow. The tscircuit package is especially convenient when the surrounding design tool already represents geometry in JavaScript and needs programmatic solver control.",
+    "alternatives": "FreeRouting is a separate routing app with its own interchange workflow. The tscircuit package suits JavaScript design tools that need programmatic solver control.",
     "limitations": [
-      "Incorrect obstacle geometry can produce misleading results.",
-      "The simplification pipeline cannot fill missing connections.",
-      "A completed path still needs electrical and manufacturing review."
+      "Wrong obstacle geometry gives misleading results.",
+      "The simplification pipeline can't fill missing connections.",
+      "A finished path still needs electrical and manufacturing review."
     ],
     "faqs": [
       {
         "q": "Can I run only the cleanup stage?",
-        "a": "Yes. Supply already routed traces to the dedicated simplification solver. Variable-width copper is preserved because changing its shape could change the intended electrical behavior."
+        "a": "Yes. Pass routed traces to the simplification solver. It leaves variable-width copper alone, since reshaping it could change electrical behavior."
       },
       {
         "q": "Why does my integration keep stepping forever after an error?",
-        "a": "Check both solved and failed in the loop condition. Failure is also a terminal outcome and exposes an error for diagnosis."
+        "a": "Check both solved and failed in the loop condition. Failure is also an end state and exposes an error."
       }
     ],
     "links": {

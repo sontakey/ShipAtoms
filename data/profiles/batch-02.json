@@ -3409,23 +3409,23 @@
     }
   },
   "oliverbravery--printguard": {
-    "tagline": "PrintGuard watches 3D printer cameras on a computer you control, scoring visible failures and sending a snapshot or pausing a job when a defect persists.",
+    "tagline": "PrintGuard watches 3D printer cameras on your own computer, scores visible failures and sends a snapshot or pauses the job when a defect persists.",
     "overview": [
-      "A loose strand passing through a camera frame is different from a growing nest of filament around a detached part. PrintGuard lets an operator decide how strong the visual evidence must be and how long it must persist before anything happens. Each camera can have its own settings, which matters when one printer is brightly lit and another sits behind a reflective door.",
-      "The software runs as a hub that stays active after the dashboard closes. The desktop application and Docker deployment use the same underlying service. An operator can review the live image from a phone while the computer beside the printers continues processing frames and recording alert history."
+      "A stray strand is not a growing nest around a detached part. PrintGuard lets you set how strong and how lasting the visual evidence must be before it acts. Each camera has its own settings, for a brightly lit printer or one behind a reflective door.",
+      "It runs as a hub that keeps going after you close the dashboard; the desktop app and Docker share that service. Watch from a phone while the computer by the printers scores frames and logs alerts."
     ],
     "features": [
       {
         "title": "Persistence and cooldown",
-        "detail": "A defect score threshold and a consecutive-frame requirement determine when an event qualifies. A separate cooldown reduces repeated notifications about the same continuing problem."
+        "detail": "A defect score threshold and consecutive-frame count decide when an event qualifies. A cooldown cuts repeat alerts about one ongoing problem."
       },
       {
         "title": "Evidence history",
-        "detail": "The dashboard pairs alert snapshots with risk scores over the last hour, six hours, day or full retained period. Those records make it easier to tune around recurring reflections or toolhead occlusion."
+        "detail": "Alert snapshots sit beside risk scores for the last hour, six hours, day or full retained period, so you can tune around reflections or toolhead occlusion."
       }
     ],
     "howItWorks": [
-      "The hub receives a camera stream and evaluates frames with a local vision model. A qualifying event can trigger an alert, pause or cancellation according to the monitor policy. Printer actions go through the configured printer connection. A camera feed can therefore work while the pause command fails, and an external notification service can fail independently of both. Test each path before relying on automatic intervention."
+      "The hub scores camera frames with a local vision model. Per the monitor policy, a qualifying event triggers an alert, pause or cancel through the printer connection. The camera can work while the pause command fails, and notifications can fail separately. Test each path before relying on automatic intervention."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3434,23 +3434,23 @@
       ],
       "prerequisites": [
         "Windows or Apple Silicon macOS desktop application, or a suitable Docker host",
-        "A network route to each printer and an optional alert service such as ntfy or Pushover"
+        "A network route to each printer and optional alerts via ntfy or Pushover"
       ],
-      "notes": "Keep the monitoring computer awake during jobs. Closing the desktop window leaves the service active, but suspending the host interrupts analysis."
+      "notes": "Keep the monitoring computer awake during jobs. Closing the window leaves the service running, but sleep stops analysis."
     },
     "setupAndUsage": [
-      "Install the desktop application or deploy the Docker hub on a machine that stays available during printing.",
-      "Open the local dashboard on port 8000, add the printer using its documented connection and verify reported status.",
-      "Choose a camera source and frame the build area so the nozzle and part remain visible through most of the job.",
-      "Begin with alerts only. Use the Tune tab to set a threshold, persistence count and cooldown for each monitor.",
-      "Review snapshots from normal jobs and verify notification delivery and printer response under supervision before enabling automatic pauses."
+      "Install the desktop app or Docker hub on a machine that stays up during printing.",
+      "Open the local dashboard on port 8000, add the printer and check its reported status.",
+      "Pick a camera and frame the build area so the nozzle and part stay visible.",
+      "Start with alerts only. Set a threshold, persistence count and cooldown per monitor in the Tune tab.",
+      "Review snapshots from normal jobs and test notifications and printer response under supervision before enabling automatic pauses."
     ],
     "useCases": [
-      "Detect loose filament accumulating above a failed part.",
-      "Monitor several enclosed printers with different lighting.",
-      "Review recurring false alerts around a moving bed or reflective build plate."
+      "Detect loose filament piling up above a failed part.",
+      "Monitor enclosed printers with different lighting.",
+      "Review false alerts around a moving bed or reflective plate."
     ],
-    "alternatives": "A Mainsail webcam gives a person a live view. PrintGuard adds continuous local scoring and a configurable response even when nobody has the dashboard open.",
+    "alternatives": "A Mainsail webcam gives a person a live view. PrintGuard adds continuous local scoring and a set response when nobody is watching.",
     "limitations": [
       "Occlusion and lighting can produce missed defects or false alarms.",
       "Third-party snapshot alerts can transmit images outside the local network even though inference runs locally."
@@ -3458,15 +3458,15 @@
     "faqs": [
       {
         "q": "Does PrintGuard stop if I close the browser?",
-        "a": "No. The hub continues running independently of browser tabs. Confirm that the desktop service or container remains active and the host stays awake."
+        "a": "No. The hub runs independently of browser tabs, as long as the service or container stays active and the host stays awake."
       },
       {
         "q": "Should I enable automatic cancellation immediately?",
-        "a": "Start with alert-only monitoring and examine representative jobs. A pause is easier to recover from than cancellation if the model mistakes an unusual print feature for a failure."
+        "a": "No. Start with alerts and review typical jobs. A pause is easier to recover from than a cancel if the model misreads an unusual feature."
       },
       {
         "q": "How can I reduce repeated alerts about one problem?",
-        "a": "Review the alert snapshots first. Increase the cooldown when multiple alerts describe the same persistent defect, and adjust consecutive frames when short-lived visual changes are the cause."
+        "a": "Check the snapshots. Raise the cooldown when alerts show one lasting defect; adjust consecutive frames when brief changes cause them."
       }
     ],
     "links": {

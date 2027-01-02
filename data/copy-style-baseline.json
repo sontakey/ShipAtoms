@@ -3,21 +3,18 @@
   "long-paragraph": 1
  },
  "data/profiles/batch-02.json": {
-  "long-paragraph": 25
+  "long-paragraph": 23
  },
  "data/profiles/batch-03.json": {
   "long-paragraph": 14
  },
  "data/profiles/batch-04.json": {
-  "long-paragraph": 36
+  "long-paragraph": 7
  },
  "data/profiles/batch-05.json": {
-  "long-paragraph": 34
+  "long-paragraph": 16
  },
  "data/profiles/batch-06.json": {
-  "long-paragraph": 27
- },
- "data/profiles/batch-09.json": {
-  "long-paragraph": 3
+  "long-paragraph": 24
  }
 }

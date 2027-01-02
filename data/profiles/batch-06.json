@@ -3445,27 +3445,27 @@
     }
   },
   "jyjblrd--s4_slicer": {
-    "tagline": "S4 Slicer reshapes a model for conventional slicing in Cura, then transforms the resulting G-code into nonplanar motion for an experimental multi-axis printer.",
+    "tagline": "S4 Slicer deforms a model for ordinary slicing in Cura, then maps the G-code back into nonplanar motion for an experimental multi-axis printer.",
     "overview": [
-      "A horizontal layer can leave a new extrusion hanging beyond the plastic below it. S4 tackles that problem by changing the direction of the layers through the part. The notebook estimates where the model needs extra support and searches for a deformation that makes difficult regions easier to slice. When the generated paths are mapped back, the layers can follow a curved route through the original shape.",
-      "The project is organized as a research notebook with intermediate files. That gives builders opportunities to inspect the starting mesh, the deformed version, the ordinary Cura paths and the final transformed moves. It also means those files must describe the same run. Changing the deformation after slicing and reusing an older G-code file can break the relationship between the paths and the geometry."
+      "Flat layers can leave new plastic hanging past the layer below, so S4 tilts the layers. The notebook estimates where the model needs support and searches for a deformation that makes those regions easier to slice. Mapped back, the layers curve through the original shape.",
+      "As a research notebook, it lets you inspect the starting mesh, deformed mesh, Cura paths and final moves. All of those files must come from the same run: reusing old G-code after changing the deformation breaks the match between paths and geometry."
     ],
     "features": [
       {
         "title": "Volumetric mesh",
-        "detail": "TetGen divides the interior into tetrahedra. These small volume elements provide a way to track how points inside the object move during deformation."
+        "detail": "TetGen fills the interior with tetrahedra that track how inside points move during deformation."
       },
       {
         "title": "Rotation smoothing",
-        "detail": "The optimization includes a neighbor loss weight. Increasing it encourages adjacent regions to adopt more similar orientations, trading local correction against gradual transitions."
+        "detail": "Raise the optimization’s neighbor loss weight and adjacent regions take similar orientations, trading local correction for gentler transitions."
       },
       {
         "title": "Toolpath inspection",
-        "detail": "The final notebook cells plot transformed coordinates with PyVista and Matplotlib, allowing a visual check before considering physical motion."
+        "detail": "The last cells plot transformed coordinates with PyVista and Matplotlib for a visual check before any physical motion."
       }
     ],
     "howItWorks": [
-      "The first stage estimates a field of desired rotations using overhang information. An optimization changes the mesh while balancing those rotations with consistency between neighboring elements. The notebook saves a deformed STL and a serialized copy of the volume data. Cura slices the STL with a centered origin. Back in Python, the program parses G-code, divides motion into shorter segments and uses the saved geometry to recover positions in the original shape. The output stage includes radial and angular motion calculations associated with the author’s four-axis Core R-Theta machine."
+      "S4 estimates desired rotations from overhangs and deforms the mesh while keeping neighbors consistent, saving a deformed STL and serialized volume data. Cura slices the STL with a centered origin. Python parses the G-code, splits moves into short segments and maps them back to the original shape, with radial and angular output for the author’s four-axis Core R-Theta machine."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3476,21 +3476,21 @@
         "Sufficient memory for volumetric meshing and optimization",
         "Model geometry suitable for tetrahedralization and a known machine coordinate convention"
       ],
-      "notes": "The notebook includes example segment lengths and rotary limits. These are machine assumptions that require verification against nozzle geometry and actual travel."
+      "notes": "The example segment lengths and rotary limits are machine assumptions. Check them against your nozzle geometry and real travel."
     },
     "setupAndUsage": [
-      "Open main.ipynb locally or through the linked Colab project and start with a simple supplied model.",
-      "Run dependency and mesh preparation cells, then inspect the initial rotation field before iterating.",
+      "Open main.ipynb locally or in the linked Colab project and start with a simple supplied model.",
+      "Run the dependency and mesh cells, then inspect the initial rotation field before iterating.",
       "Save the deformed STL and matching serialized mesh from the same iteration.",
-      "In Cura use the supplied configuration as a reference, center the build origin and model with Arrange All Models, and omit Z hop and pre- or postprocessing scripts.",
-      "Return the sliced G-code to the notebook, run the transformation and inspect the resulting plots and axis limits before any machine trial."
+      "In Cura, follow the supplied configuration, center the build origin and model with Arrange All Models, and leave out Z hop and pre- or postprocessing scripts.",
+      "Load the G-code back into the notebook, run the transformation and check the plots and axis limits before any machine trial."
     ],
     "useCases": [
       "Compare support demand on a curved test part with a planar slice.",
-      "Study how smoothing changes the orientation of neighboring layers.",
-      "Evaluate a four-axis extrusion concept in software before making hardware changes."
+      "Study how smoothing changes neighboring layer orientation.",
+      "Test a four-axis extrusion concept in software before changing hardware."
     ],
-    "alternatives": "Cura or OrcaSlicer alone is simpler for conventional Cartesian printers. S4 retains a familiar planar slicer in the middle of a custom geometry pipeline for studying deposition directions beyond horizontal layers.",
+    "alternatives": "Cura or OrcaSlicer alone is simpler for Cartesian printers. S4 keeps a familiar planar slicer inside a custom pipeline for non-horizontal deposition.",
     "limitations": [
       "The free Colab tier is recommended only for very simple models.",
       "A valid mathematical deformation cannot establish physical nozzle clearance.",
@@ -3499,11 +3499,11 @@
     "faqs": [
       {
         "q": "Why does S4 still require Cura?",
-        "a": "Cura creates ordinary extrusion paths through the deformed solid. S4 then converts those paths back through the stored deformation and into the intended machine coordinates."
+        "a": "Cura makes the extrusion paths through the deformed solid. S4 maps them back through the stored deformation into machine coordinates."
       },
       {
         "q": "Does nonplanar slicing eliminate every support?",
-        "a": "The approach aims to reduce unsupported regions. Reach limits, steep surfaces, collisions and material behavior still determine whether an individual part can be made."
+        "a": "No, it reduces unsupported regions. Reach limits, steep surfaces, collisions and material behavior still decide whether a part works."
       }
     ],
     "links": {

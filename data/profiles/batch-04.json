@@ -1960,26 +1960,26 @@
   "sqfmi--badgy": {
     "tagline": "Badgy is a programmable ESP8266 e-paper badge with revision-specific display, battery and wireless update options.",
     "overview": [
-      "A badge is a natural place for an e-paper display. A name, contact card or schedule stays visible while the electronics spend little time updating it. Badgy pairs that display with Wi-Fi and physical controls, allowing a sketch to change what appears without requiring the wearer to keep a phone screen awake.",
-      "Start by turning the badge over. Revision 2C has a closed solder jumper marked with an asterisk and introduced a panel with black, dark gray, light gray and white. Revision 2B has a small green board at the lower left and fixed an earlier battery problem. Identifying these details can save hours of debugging a sketch against the wrong display or power circuit."
+      "E-paper suits a badge: a name, contact card or schedule stays visible with rare updates. Badgy adds Wi-Fi and buttons, so a sketch can change the display without a phone screen.",
+      "Turn the badge over first. Revision 2C has a closed solder jumper marked with an asterisk and a black, dark gray, light gray and white panel. Revision 2B has a small green board at lower left and fixed an earlier battery problem. Knowing your revision saves hours of debugging."
     ],
     "features": [
       {
         "title": "Four-tone graphics",
-        "detail": "The 2C panel supports two bits per pixel. A four-step test pattern is a practical way to confirm the selected driver before preparing artwork."
+        "detail": "The 2C panel supports two bits per pixel. Draw a four-step test pattern to confirm the driver before preparing artwork."
       },
       {
         "title": "USB programming",
-        "detail": "Revision 2A introduced a CH340 USB-to-UART interface. The original board instead uses wireless updates or an external adapter on its programming pads."
+        "detail": "Revision 2A added a CH340 USB-to-UART interface. The original board uses wireless updates or an external adapter on its pads."
       },
       {
         "title": "On-device provisioning",
-        "detail": "Firmware with the documented startup gesture opens a Badgy AP network. Older firmware may already offer wireless updates without the gesture."
+        "detail": "Firmware with the documented startup gesture opens a Badgy AP network. Older firmware may offer wireless updates without it."
       }
     ],
     "howItWorks": [
-      "A sketch draws text and shapes using graphics routines and passes the image to the e-paper driver. The physical refresh takes place on the panel, which then retains the picture. Firmware updates are a separate process over USB or Wi-Fi. Seeing an old welcome screen after power is removed is normal and tells you little about whether the processor is presently running.",
-      "A simple revision check for the newer display is to draw four adjacent rectangles using the intended gray levels. Refresh the entire panel and view it under steady light. If only two tones appear, verify the panel revision and graphics mode before converting a more complex photograph."
+      "A sketch draws text and shapes and sends the image to the e-paper driver; the panel refreshes, then holds it. Firmware updates go separately over USB or Wi-Fi. An old welcome screen after power-off is normal and doesn’t mean the processor runs.",
+      "To check the newer display, draw four rectangles in the target grays, fully refresh and view in steady light. Two tones only? Check panel revision and graphics mode before converting a photo."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1994,18 +1994,18 @@
       "notes": "Never substitute a non-rechargeable CR2450 in the charging circuit. Similar dimensions do not make the cells electrically interchangeable."
     },
     "setupAndUsage": [
-      "Identify the board revision from the rear markings and compare it with the project photographs.",
-      "Install the ESP8266 environment and libraries required by the selected example.",
-      "Choose a simple graphics sketch matching the panel and change the displayed text.",
-      "Use USB on a supported revision or hold the center button while powering on to enter the documented wireless setup.",
-      "Verify a complete refresh and manually cycle power if the board fails to reset after upload. Test battery operation separately."
+      "Identify the revision from the rear markings and the project photos.",
+      "Install the ESP8266 environment and the libraries your example needs.",
+      "Pick a simple graphics sketch for your panel and change the text.",
+      "Use USB on a supported revision, or hold the center button at power-on for the documented wireless setup.",
+      "Check for a full refresh, and cycle power by hand if the board doesn’t reset after upload. Test battery use separately."
     ],
     "useCases": [
-      "Print a conference name badge that can change between sessions.",
+      "Print a conference name badge that changes between sessions.",
       "Show a periodically refreshed room assignment.",
-      "Compare monochrome artwork with a four-tone version on revision 2C."
+      "Compare monochrome and four-tone artwork on revision 2C."
     ],
-    "alternatives": "A generic ESP8266 with a separate e-paper breakout offers more panel sizes. Badgy integrates the controls, portable power and display in a wearable format.",
+    "alternatives": "A generic ESP8266 with an e-paper breakout offers more panel sizes. Badgy puts controls, portable power and display on one wearable board.",
     "limitations": [
       "Revision 2A has a documented battery fault.",
       "Some ESP8266 core versions fail to reset automatically after upload.",
@@ -2014,11 +2014,11 @@
     "faqs": [
       {
         "q": "Why does my badge work only on USB?",
-        "a": "Check for revision 2A and review issue 20 before replacing the battery. Revision 2B addressed the hardware problem."
+        "a": "Check if it is revision 2A and read issue 20 before replacing the battery. Revision 2B fixed the hardware problem."
       },
       {
         "q": "Can a first-generation badge be programmed without built-in USB?",
-        "a": "Yes. The original design supports Wi-Fi updates and exposes pads for an appropriate external serial adapter."
+        "a": "Yes. It supports Wi-Fi updates and has pads for an external serial adapter."
       }
     ],
     "links": {}
@@ -2093,27 +2093,27 @@
     }
   },
   "unexpectedmaker--esp32s3": {
-    "tagline": "Unexpected Maker’s ESP32-S3 design collection supplies KiCad symbols, footprints, STEP models and pin references for integrating five development boards into custom hardware.",
+    "tagline": "Unexpected Maker’s ESP32-S3 design collection gives you KiCad symbols, footprints, STEP models and pin references for five development boards.",
     "overview": [
-      "A carrier board can pass every electrical check and still be unusable if the USB plug hits a wall or a module is mounted upside down. This collection gives the electrical and mechanical sides of a design a common reference. The schematic symbol describes the available connections, the footprint locates them on copper and the STEP model shows the volume occupied above the carrier.",
-      "The board names matter. OMGS3, NanoS3, TinyS3, ProS3 and FeatherS3 all use the ESP32-S3 family, yet their mounting patterns, connectors and available signals differ. The high-resolution pin cards are convenient during breadboarding. When committing a connection to a PCB, follow it through the board’s PDF schematic as well, especially for pins that may already serve onboard circuitry."
+      "A carrier board can pass every electrical check and still fail if the USB plug hits a wall or a module sits upside down. The symbol lists connections, the footprint places them on copper and the STEP model shows the space the board fills.",
+      "OMGS3, NanoS3, TinyS3, ProS3 and FeatherS3 all use the ESP32-S3 family, but mounting, connectors and signals differ. Pin cards help on a breadboard. Before a PCB, trace each connection through the PDF schematic, especially pins onboard circuits may use."
     ],
     "features": [
       {
         "title": "Mounting alternatives",
-        "detail": "The ProS3 has surface-mount and through-hole footprint options. Choose according to the intended assembly process and whether the module needs to be removable."
+        "detail": "The ProS3 has surface-mount and through-hole footprints. Choose by assembly process and whether the module must come out."
       },
       {
         "title": "Versioned KiCad assets",
-        "detail": "Most of the documented library begins at KiCad 6. NanoS3 requires version 7 or newer and OMGS3 requires version 8 or newer for both symbol and footprint."
+        "detail": "Most of the library starts at KiCad 6. NanoS3 needs version 7 or newer and OMGS3 needs version 8 or newer for both symbol and footprint."
       },
       {
         "title": "Mechanical models",
-        "detail": "STEP files let a designer place the actual board envelope inside an enclosure assembly and plan access to connectors before printing."
+        "detail": "STEP files put the real board envelope in your enclosure assembly so you can plan connector access before printing."
       }
     ],
     "howItWorks": [
-      "KiCad associates each symbol pin number with a physical pad number. The footprint determines where those pads land, while a linked 3D model adds a visual representation with its own origin and orientation. These relationships deserve independent checks. A correctly aligned model can conceal a swapped pad assignment, and an electrically correct footprint can carry a rotated model that misleads an enclosure designer."
+      "KiCad maps each symbol pin to a pad, the footprint places the pads, and a linked 3D model has its own origin and orientation. Check each link: a well-aligned model can hide a swapped pad, and a correct footprint can carry a rotated model."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2125,21 +2125,21 @@
         "Local library paths for symbols, footprints and models",
         "A physical sample for final fit verification"
       ],
-      "notes": "Choose the library format before importing files into a shared design. A teammate on an older KiCad version may be unable to open a newer board asset."
+      "notes": "Pick the library format before importing into a shared design. A teammate on older KiCad may not open a newer asset."
     },
     "setupAndUsage": [
-      "Match the purchased board to its pin card and schematic, recording connector orientation.",
-      "Add the appropriate symbol and footprint libraries to the KiCad project.",
-      "Place the board symbol and assign its matching footprint, selecting the intended ProS3 mounting style where applicable.",
-      "Cross-check supply, ground and several asymmetric GPIO positions against the pin card.",
-      "Load the STEP model and inspect USB access, headers and adjacent components. Print a full-size placement drawing before ordering the carrier."
+      "Match your board to its pin card and schematic, noting connector orientation.",
+      "Add the symbol and footprint libraries to the KiCad project.",
+      "Place the symbol and assign its footprint, choosing the ProS3 mounting style where it applies.",
+      "Cross-check supply, ground and a few asymmetric GPIO positions against the pin card.",
+      "Load the STEP model and check USB access, headers and nearby parts. Print a full-size placement drawing before ordering."
     ],
     "useCases": [
       "Design a removable FeatherS3 instrument carrier.",
-      "Check a NanoS3 enclosure against an existing panel cutout.",
+      "Check a NanoS3 enclosure against a panel cutout.",
       "Prepare a ProS3 surface-mount assembly for a compact controller."
     ],
-    "alternatives": "A bare Espressif module footprint suits a board that supplies its own support circuitry. These assets represent complete Unexpected Maker products and save redrawing their particular physical interfaces.",
+    "alternatives": "A bare Espressif module footprint suits a board with its own support circuits. These assets model complete Unexpected Maker products, so you skip redrawing them.",
     "limitations": [
       "The files do not establish interchangeability between board families.",
       "Library minimum versions differ by model.",
@@ -2148,11 +2148,11 @@
     "faqs": [
       {
         "q": "Which ProS3 footprint should I choose?",
-        "a": "Use the through-hole pattern for the corresponding pin arrangement or the SMD pattern for direct pad mounting. Check the planned assembly height before designing the lid."
+        "a": "Through-hole for pin headers, SMD for direct pad mounting. Check the assembly height before designing the lid."
       },
       {
         "q": "Can I fabricate the full development board from the STEP file?",
-        "a": "A STEP model describes shape. Use the footprint for a carrier and the PDF schematic to understand the module connections."
+        "a": "No. A STEP model only describes shape. Use the footprint for a carrier and the PDF schematic for module connections."
       }
     ],
     "links": {
@@ -2162,26 +2162,26 @@
   "sukesh-ak--esp32-tux": {
     "tagline": "ESP32-TUX combines LVGL 8, LovyanGFX and ESP-IDF in a working touchscreen template for four 3.5-inch ESP32 display configurations.",
     "overview": [
-      "A controller name alone does not tell you how a display is wired. Makerfabs sells ESP32-S3 boards with ILI9488 panels attached over SPI and a 16-bit parallel bus. The original WT32-SC01 and its Plus sibling also differ in processor and interface. TUX provides examples of those combinations behind a common graphical application, so the first screen can double as a hardware check.",
-      "The sample includes a remote-control page intended for replacement, along with configuration, device information and over-the-air update work. Retaining those supporting pages while replacing the sample controls gives a prototype a useful maintenance interface. It also leaves a known working screen available when a new widget or data source causes trouble."
+      "A controller name doesn’t say how a display is wired. Makerfabs sells ESP32-S3 boards with ILI9488 panels on SPI or a 16-bit parallel bus, and the WT32-SC01 and its Plus differ in processor and interface. TUX runs one app across these, so its first screen doubles as a hardware check.",
+      "Replace the sample remote-control page, but keep the configuration, device info and over-the-air update pages. They give a prototype a maintenance interface and a known working screen when a new widget or data source breaks."
     ],
     "features": [
       {
         "title": "Graphics and touch drivers",
-        "detail": "LovyanGFX handles the panel and touch integration. LVGL supplies widgets, layout and events above that hardware layer."
+        "detail": "LovyanGFX drives the panel and touch. LVGL adds widgets, layout and events on top."
       },
       {
         "title": "Filesystem images",
-        "detail": "The weather panel demonstrates loading a PNG through an F:/ path. It provides a reference for changing icons without embedding every pixel array in application code."
+        "detail": "The weather panel loads a PNG through an F:/ path, a model for changing icons without embedding pixel arrays in code."
       },
       {
         "title": "Separate build outputs",
-        "detail": "The build setup distinguishes ESP32 and ESP32-S3 configurations. This reduces accidental reuse of generated settings when moving between boards."
+        "detail": "ESP32 and ESP32-S3 builds stay apart, so generated settings don’t leak between boards."
       }
     ],
     "howItWorks": [
-      "A touch sample must be translated into the same coordinate system used by the active LVGL screen. LVGL updates affected widgets and hands rendered areas to the display driver. Switching from portrait to landscape therefore involves both the picture and the input mapping. Test all four corners after rotating, since a center button can appear to work even when an axis is reversed.",
-      "If labels and controls appear but a weather icon is missing, inspect the filesystem mount and exact PNG path first. Text rendering exercises the widget and panel layers without proving that image data was packaged or that the application can open the file on the device."
+      "Touch samples map into the active LVGL screen’s coordinates, and LVGL hands redrawn areas to the display driver. Rotating changes both the picture and the input mapping, so test all four corners: a center button can work with an axis reversed.",
+      "If text shows but a weather icon is missing, check the filesystem mount and exact PNG path. Working text doesn’t prove the image was packaged or that the app can open it."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2194,21 +2194,21 @@
         "LVGL 8.x and LovyanGFX as configured by the project",
         "USB data cable and the actual panel specification"
       ],
-      "notes": "The project describes LVGL 9 as a future direction. Keep the supplied LVGL 8 configuration when reproducing the examples."
+      "notes": "The project lists LVGL 9 as a future direction. Keep the supplied LVGL 8 setup to reproduce the examples."
     },
     "setupAndUsage": [
-      "Identify the processor, panel controller and bus width from the board documentation.",
-      "Clone the project and select the matching ESP-IDF target and device configuration, using separate build directories for different chips.",
-      "Build and flash the unmodified example with its required filesystem assets.",
+      "Find the processor, panel controller and bus width in the board docs.",
+      "Clone the project and select the matching ESP-IDF target and device configuration, with separate build directories per chip.",
+      "Build and flash the unmodified example with its filesystem assets.",
       "Check touch coordinates, orientation and a filesystem image before editing main/gui.hpp.",
-      "Replace the remote sample with one control and connect its event to a visible state change. Test local update behavior separately."
+      "Replace the remote sample with one control wired to a visible state change. Test local updates separately."
     ],
     "useCases": [
       "Prototype a touchscreen appliance controller.",
-      "Compare redraw behavior between SPI and parallel ILI9488 boards.",
+      "Compare redraw speed on SPI and parallel ILI9488 boards.",
       "Build a weather panel with replaceable filesystem icons."
     ],
-    "alternatives": "LVGL’s generic examples demonstrate widgets in isolation. TUX is convenient when a supported physical display, storage and update interface must all work together under ESP-IDF.",
+    "alternatives": "LVGL’s generic examples show widgets in isolation. TUX helps when display, storage and updates must work together under ESP-IDF.",
     "limitations": [
       "Similar product names conceal different bus wiring.",
       "LVGL 9 code may require porting.",
@@ -2217,11 +2217,11 @@
     "faqs": [
       {
         "q": "Why is the display blank even though the ILI9488 driver is selected?",
-        "a": "Check whether the module uses SPI or the 16-bit parallel interface. The same panel controller appears on both Makerfabs versions."
+        "a": "Check whether the module uses SPI or 16-bit parallel. Both Makerfabs versions use the same panel controller."
       },
       {
         "q": "Where should I start replacing the demo?",
-        "a": "The remote screen is the designated sample application. Keep the working configuration pages while changing its controls so you can distinguish a layout error from a driver issue."
+        "a": "Replace the remote screen. Keep the working configuration pages so you can tell a layout error from a driver issue."
       }
     ],
     "links": {
@@ -2366,26 +2366,26 @@
   "oleost--visionstate": {
     "tagline": "VisionState turns existing camera views and microphone audio into local Home Assistant sensors for equipment states, objects, meter readings and sounds.",
     "overview": [
-      "Sometimes the easiest way to tell whether a garage door is halfway open is to look at it. VisionState lets you label examples from an existing camera and learn the difference between familiar views. A single installation can also recognize objects, read a utility meter or listen for a distinctive sound. Each result becomes a sensor that ordinary Home Assistant automations can consume.",
-      "Meter reading illustrates why framing matters as much as model choice. A camera mounted above a mechanical counter may see the digits at an angle. Set the corners of the reading region around the display so the software can straighten it. For a water meter with small pointer dials, a tighter view and stable lighting may reveal usage that the main number wheels have yet to register."
+      "Sometimes the easiest way to tell if a garage door is half open is to look. VisionState learns states from examples you label on an existing camera, and can recognize objects, read a utility meter or detect a sound. Each result becomes a Home Assistant sensor.",
+      "For meters, framing matters as much as the model. Set the reading region’s corners around an angled counter and the software straightens it. On a water meter with small pointer dials, a tight view and steady light can show usage before the number wheels move."
     ],
     "features": [
       {
         "title": "Example-based states",
-        "detail": "Supply several views of each state, including intermediate positions. A garage door can have a meaningful halfway state instead of being forced into a binary answer."
+        "detail": "Label several views per state, including in-between positions, so a garage door can be halfway instead of forced to open or closed."
       },
       {
         "title": "Counter checks",
-        "detail": "The meter path screens decreases and implausible jumps before publication. It can expose a cumulative total and a derived rate for an energy or utility dashboard."
+        "detail": "The meter path rejects decreases and implausible jumps, then publishes a cumulative total and derived rate for an energy dashboard."
       },
       {
         "title": "Local audio analysis",
-        "detail": "A camera microphone or separate audio source can supply sound events. The project identifies CED-Tiny as its audio model."
+        "detail": "A camera microphone or separate audio source supplies sound events. The project names CED-Tiny as its audio model."
       }
     ],
     "howItWorks": [
-      "The Home Assistant app reads camera snapshots or audio, runs inference locally on the host CPU and publishes results through MQTT discovery. An ESP32-CAM can provide the images while the heavier analysis stays on a Raspberry Pi or computer. Processing a new snapshot and receiving a new sensor state are separate events because validation may reject an uncertain meter value.",
-      "A useful test set includes difficult examples as well as obvious ones. For a garage, capture the closed door at night with headlights shining on it and the open doorway during bright daylight. Reserve a few images for checking the learned states after labeling the others."
+      "The Home Assistant app reads snapshots or audio, runs inference on the host CPU and publishes through MQTT discovery. An ESP32-CAM can supply images to a Raspberry Pi or computer. Validation may reject an uncertain meter value, so a new snapshot doesn’t always change the sensor.",
+      "Test with hard examples: the closed door at night with headlights on it, the open doorway in bright daylight. Hold back a few images to check the learned states."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2397,21 +2397,21 @@
         "Mosquitto broker app and Home Assistant MQTT integration",
         "VisionState app repository and access to the selected media source"
       ],
-      "notes": "Stable mounting is especially important for regions drawn around digits. A small camera movement can shift the crop onto a neighboring dial."
+      "notes": "Mount the camera firmly, especially for digit regions. A small shift can move the crop onto a neighboring dial."
     },
     "setupAndUsage": [
-      "Install Mosquitto and configure MQTT discovery in Home Assistant.",
-      "Add the VisionState repository, install the app and open its sidebar interface.",
+      "Install Mosquitto and set up MQTT discovery in Home Assistant.",
+      "Add the VisionState repository, install the app and open its sidebar.",
       "Connect a camera snapshot URL or follow the included ESPHome camera guide.",
-      "Choose a state sensor and label several conditions, or align the corners of a meter region and verify its units.",
-      "Compare the discovered entity with real observations in daylight and darkness before using it in an automation."
+      "Label several conditions for a state sensor, or align a meter region’s corners and check its units.",
+      "Compare the entity with what you see in daylight and darkness before automating on it."
     ],
     "useCases": [
-      "Read a mechanical water meter without modifying the plumbing.",
+      "Read a mechanical water meter without touching the plumbing.",
       "Detect a partly open garage door.",
-      "Receive a secondary notification when familiar equipment emits an alarm."
+      "Get a backup notification when familiar equipment sounds an alarm."
     ],
-    "alternatives": "A magnetic contact is simpler for a single closed position. VisionState becomes useful when one view contains several meaningful conditions or an existing instrument has no electronic output.",
+    "alternatives": "A magnetic contact is simpler for one closed position. VisionState helps when one view holds several states or an instrument has no electronic output.",
     "limitations": [
       "Lighting and viewpoint changes can affect results.",
       "Initial model acquisition may need connectivity.",
@@ -2420,11 +2420,11 @@
     "faqs": [
       {
         "q": "Does my ESP32-CAM need to run the model?",
-        "a": "No. It can supply snapshots while the Home Assistant host performs local inference. This also permits other cameras with accessible snapshot URLs."
+        "a": "No. It supplies snapshots and the Home Assistant host runs inference. Any camera with an accessible snapshot URL works."
       },
       {
         "q": "Why did a meter reading stay unchanged?",
-        "a": "Validation can reject a decrease or implausible jump. Inspect glare, wheel transitions and crop alignment before adjusting the automation."
+        "a": "Validation can reject a decrease or implausible jump. Check glare, wheel transitions and crop alignment first."
       }
     ],
     "links": {}
@@ -2906,27 +2906,27 @@
     }
   },
   "maziggy--bambuddy": {
-    "tagline": "Bambuddy runs a local Bambu Lab printer dashboard with queues, camera views, job archives and access controls for a single machine or a shared farm.",
+    "tagline": "Bambuddy runs a local Bambu Lab printer dashboard with queues, camera views, job archives and access controls for one machine or a shared farm.",
     "overview": [
-      "A print history becomes much more useful when it contains the sliced file, a thumbnail and the material consumed. Bambuddy combines live printer state with longer-lived records so an operator can look back at what ran, on which machine and at what cost. A small shop can also separate access by location instead of maintaining a separate dashboard for every group.",
-      "The route a file takes to the printer matters. On H2-series and P2S machines, the project warns that Bambu Studio’s ordinary Print action can place the sliced job in internal storage that Bambuddy cannot read. A job can appear in history with a name and duration while lacking filament totals and a thumbnail. Check this behavior with one small print before treating archive statistics as accounting data."
+      "Bambuddy pairs live printer state with lasting job records (sliced file, thumbnail, material used), so you can see what ran, where and at what cost. A small shop can split access by location instead of running a dashboard per group.",
+      "On H2-series and P2S machines, the project warns that Bambu Studio’s normal Print action can put the job in internal storage Bambuddy can’t read. The job then shows a name and duration but no filament totals or thumbnail. Test one small print before treating archive numbers as accounting data."
     ],
     "features": [
       {
         "title": "Printer groups",
-        "detail": "Access can be assigned to an individual printer or a whole location. Location permissions also cover printers added there later, which is useful when a lab expands."
+        "detail": "Grant access to one printer or a whole location. Location permissions also cover printers added there later."
       },
       {
         "title": "Virtual printer workflow",
-        "detail": "A slicer-facing virtual printer provides a route to send work through Bambuddy. This gives the service access to a file before it reaches the physical machine."
+        "detail": "A slicer-facing virtual printer routes work through Bambuddy, so it sees the file before the physical machine does."
       },
       {
         "title": "Local operations",
-        "detail": "Printer status, camera views, queue management and maintenance information share one interface. Operators can investigate a stalled machine without switching between several device screens."
+        "detail": "Status, cameras, queues and maintenance share one interface, so you can check a stalled machine without switching screens."
       }
     ],
     "howItWorks": [
-      "A self-hosted service communicates with printers over the local network and keeps application data on the host. Live status and archive contents come from different sources. Timing can be observed from printer state, while a material estimate may depend on reading metadata from the sliced job. A missing file therefore affects historical analysis even when live monitoring works normally."
+      "A self-hosted service talks to printers over the local network and keeps its data on the host. Timing comes from live printer state, but material estimates may need the sliced job’s metadata. A missing file hurts history even when live monitoring works."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2938,22 +2938,22 @@
         "Printer network details and access code",
         "Persistent storage for application data and archived jobs"
       ],
-      "notes": "Check the printer model and firmware against current setup instructions. Keep access codes private and restrict the service to intended users."
+      "notes": "Check your printer model and firmware against current setup instructions. Keep access codes private and limit the service to intended users."
     },
     "setupAndUsage": [
-      "Install Bambuddy using a documented host method and configure persistent application storage.",
-      "Add one printer with its network information and access code and confirm live state.",
-      "Create locations and user groups before granting access to a shared fleet.",
-      "Send a small known job through the intended slicer route and inspect the resulting archive record.",
-      "Where internal storage prevents file capture, test the documented virtual printer workflow and compare the available metadata.",
-      "Verify backups and group visibility before adding the remaining machines."
+      "Install Bambuddy with a documented host method and persistent storage.",
+      "Add one printer with its network details and access code and confirm live state.",
+      "Create locations and user groups before sharing a fleet.",
+      "Send a small known job through your usual slicer route and inspect its archive record.",
+      "If internal storage blocks file capture, try the documented virtual printer workflow and compare the metadata.",
+      "Check backups and group visibility before adding the other machines."
     ],
     "useCases": [
-      "Coordinate a school lab with separate printer groups.",
+      "Run a school lab with separate printer groups.",
       "Review material use across repeat production jobs.",
       "Track maintenance and completed prints from a local workstation."
     ],
-    "alternatives": "Bambu Studio remains the slicer and direct submission tool. Bambuddy adds a shared operational view, persistent archives and access management across printers.",
+    "alternatives": "Bambu Studio stays the slicer and direct submission tool. Bambuddy adds a shared operations view, lasting archives and access control.",
     "limitations": [
       "Internal printer storage can prevent complete archives.",
       "Adding a printer to a location can expand existing group access.",
@@ -2962,11 +2962,11 @@
     "faqs": [
       {
         "q": "Why is a completed print missing its cost and thumbnail?",
-        "a": "Bambuddy may have observed the job without receiving its sliced file. Check the submission path, especially on H2-series and P2S printers."
+        "a": "Bambuddy may have seen the job without its sliced file. Check the submission path, especially on H2-series and P2S printers."
       },
       {
         "q": "Will enabling external storage fix every archive?",
-        "a": "The maintainers measured H2C and H2D cases where that preference did not change the ordinary Print path. Verify a test archive before relying on the setting."
+        "a": "No. The maintainers measured H2C and H2D cases where it didn’t change the normal Print path. Check a test archive first."
       }
     ],
     "links": {
@@ -3045,28 +3045,28 @@
     }
   },
   "frix-x--klippain-shaketune": {
-    "tagline": "Klippain Shake&Tune turns Klipper accelerometer recordings into plots for choosing input shapers, comparing belt responses and investigating vibration at particular speeds.",
+    "tagline": "Klippain Shake&Tune turns Klipper accelerometer recordings into plots for choosing input shapers, comparing belts and tracking vibration at specific speeds.",
     "overview": [
-      "Ringing on a printed corner can come from more than one mechanical source. A loose accelerometer mount, unequal belt paths and a flexible toolhead can each change the measured response. Shake&Tune gives those questions separate tests. Start by confirming how the accelerometer is oriented, then collect a repeatable baseline before deciding whether to change hardware or software.",
-      "The plugin works on a Klipper installation without the rest of Klippain. That makes it useful during a toolhead conversion or after servicing a machine. Save a baseline with the old assembly, repeat the same test after the change and compare the location and shape of the peaks. A change in fan state or sensor mounting between runs can be as important as the new part."
+      "Ringing on a printed corner can come from a loose accelerometer mount, unequal belt paths or a flexible toolhead. Shake&Tune has a test for each. Confirm the accelerometer’s orientation, then record a repeatable baseline before changing hardware or software.",
+      "The plugin runs on any Klipper install without the rest of Klippain. Record a baseline before a toolhead swap or service, repeat after and compare peak positions and shapes. A different fan state or sensor mount between runs can matter as much as the new part."
     ],
     "features": [
       {
         "title": "Axes mapping",
-        "detail": "The calibration command helps establish how the sensor’s physical axes correspond to printer motion. Check this relationship before assigning a peak to X or Y."
+        "detail": "The calibration command shows how sensor axes line up with printer motion. Check it before assigning a peak to X or Y."
       },
       {
         "title": "Belt comparison",
-        "detail": "The belt-response command can reveal differences between the two motion paths on a suitable machine. Similarity is evidence to interpret alongside mechanical inspection."
+        "detail": "The belt-response command can show differences between the two motion paths on a suitable machine. Pair it with a mechanical inspection."
       },
       {
         "title": "Vibration profiling",
-        "detail": "Speed-dependent analysis and excitation at a selected frequency help narrow down where a noise or vibration occurs. The separate axes calibration supports input-shaper selection."
+        "detail": "Speed-dependent analysis and excitation at a chosen frequency locate a noise. The separate axes calibration supports input-shaper selection."
       }
     ],
     "howItWorks": [
-      "Klipper commands a controlled movement while an accelerometer records how the machine responds. Shake&Tune processes those samples into plots on the host. A large peak indicates a frequency where the measured assembly responds strongly. An input shaper changes motion commands to reduce excitation around such frequencies, with a tradeoff in smoothing. It cannot tighten a loose fastener or correct a binding rail.",
-      "A useful record includes acceleration settings, toolhead mass, installed nozzle assembly and the exact test location. Save the raw recording when investigating unusual results. Otherwise the default retention policy may leave only the plotted interpretation after the machine has been altered."
+      "Klipper runs a controlled move while the accelerometer records, and Shake&Tune plots the samples on the host. A large peak marks a strong response. An input shaper excites it less at some cost in smoothing, but can’t tighten a loose fastener or fix a binding rail.",
+      "Note acceleration settings, toolhead mass, nozzle assembly and exact test location. Save raw recordings for odd results, or default retention may leave only the plot once the machine changes."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3079,22 +3079,22 @@
         "Secure sensor mounting and clear test travel",
         "Access to printer.cfg"
       ],
-      "notes": "Keep the sensor on the same rigid mounting point for before-and-after comparisons. A changed mount can introduce its own resonance."
+      "notes": "Keep the sensor on the same rigid mount for before-and-after runs. A new mount adds its own resonance."
     },
     "setupAndUsage": [
-      "Confirm that Klipper can query the accelerometer and that the resonance test position is reachable.",
+      "Confirm Klipper can query the accelerometer and reach the resonance test position.",
       "Review and run the repository’s install.sh on the printer host.",
-      "Add the shaketune section to printer.cfg, choose retention settings and restart Klipper.",
-      "Check the axes map and run the relevant shaper or belt comparison command with the motion area clear.",
-      "Inspect ShakeTune_results and record the hardware state alongside the graph.",
-      "Repeat after one mechanical change and validate the selected shaper with a physical print."
+      "Add the shaketune section to printer.cfg, set retention and restart Klipper.",
+      "Check the axes map, clear the motion area and run the shaper or belt command you need.",
+      "Inspect ShakeTune_results and note the hardware state with each graph.",
+      "Repeat after one mechanical change and confirm the shaper with a physical print."
     ],
     "useCases": [
       "Compare a lightweight toolhead with its predecessor.",
-      "Investigate a repeatable buzz during travel moves.",
+      "Track down a repeatable buzz during travel moves.",
       "Document changes after replacing a CoreXY belt."
     ],
-    "alternatives": "Klipper’s standard resonance tools provide the basic measurement path. Shake&Tune adds guided tests and plots for comparing mechanical behavior beyond a single recommended filter.",
+    "alternatives": "Klipper’s standard resonance tools cover basic measurement. Shake&Tune adds guided tests and comparison plots beyond one recommended filter.",
     "limitations": [
       "Raw .stdata retention is off by default.",
       "The example keeps ten results before rotating older files.",
@@ -3103,38 +3103,38 @@
     "faqs": [
       {
         "q": "Do I need to convert my printer to Klippain?",
-        "a": "No. The plugin installs independently on Klipper with a configured accelerometer and resonance tester."
+        "a": "No. It installs on its own on Klipper with a configured accelerometer and resonance tester."
       },
       {
         "q": "Should I tighten a belt until two plots match?",
-        "a": "First inspect routing, pulley security and the sensor mount. A difference in response can have several causes, and a plot alone does not specify safe belt tension."
+        "a": "No. Check routing, pulley security and the sensor mount first. Differences have several causes, and a plot alone doesn’t give a safe belt tension."
       }
     ],
     "links": {}
   },
   "mikehatch--klippermcp": {
-    "tagline": "KlipperMCP connects a desktop assistant to Moonraker so it can inspect Klipper configuration, evaluate macros and report live printer state across named machines.",
+    "tagline": "KlipperMCP lets a desktop assistant read Klipper configuration, evaluate macros and report live state on named printers through Moonraker.",
     "overview": [
-      "A Klipper printer may have a short printer.cfg that includes many hardware and macro files. Finding the source of a pressure advance value or understanding which macro handles a pause can take more time than changing the setting. KlipperMCP exposes the configuration tree to a Model Context Protocol client so a question can start with the setting name instead of the filename.",
-      "Live context makes the integration especially useful for Jinja2 templates. A macro that appears correct in a text editor may take an unexpected branch when the printer is unhomed or a temperature condition is false. Inspect the relevant object state and evaluate the expression before considering an edit. A rendered template still deserves review because its output may contain commands that move the machine."
+      "A short printer.cfg can include many hardware and macro files. KlipperMCP exposes the whole configuration tree to a Model Context Protocol client, so you can ask where a pressure advance value or pause macro lives by setting name, not filename.",
+      "Live state helps with Jinja2 macros, which can take another branch when the printer is unhomed or a temperature check fails. Check the object state and evaluate the expression before editing. Review rendered output too, since it may contain commands that move the machine."
     ],
     "features": [
       {
         "title": "Named printers",
-        "detail": "PRINTER_ variables associate each Moonraker URL with a readable name. Separate API key variables support installations that require authentication."
+        "detail": "PRINTER_ variables name each Moonraker URL. Separate API key variables cover installs that need authentication."
       },
       {
         "title": "Configuration backups",
-        "detail": "The server creates .bkp copies before changes. Keep a separate known-good backup as well when several related files must change together."
+        "detail": "The server writes .bkp copies before changes. Keep your own known-good backup when several files change together."
       },
       {
         "title": "Job context",
-        "detail": "Temperature, progress, history and embedded G-code thumbnails help identify the active job. Host CPU and memory information can help distinguish a printer issue from host load."
+        "detail": "Temperature, progress, history and G-code thumbnails identify the active job. Host CPU and memory data separate a printer fault from host load."
       }
     ],
     "howItWorks": [
-      "A local TypeScript server implements tools for the assistant and communicates with the printer through Moonraker. Klipper remains responsible for executing firmware commands. Reading a configuration file, evaluating a template and executing its resulting G-code have very different consequences. The project requires confirmation for several disruptive actions, including service restarts and job cancellation. Keep physical controls accessible whenever commands are possible.",
-      "For a multi-printer check, compare a distinctive fact such as the configured build volume against each returned name. Two idle printers may report nearly identical room temperatures. A machine-specific configuration value gives a better indication that the named endpoint actually corresponds to the intended controller."
+      "A local TypeScript server gives the assistant tools and talks to Moonraker; Klipper runs the firmware commands. Reading a file, evaluating a template and running its G-code carry very different risks, so the project asks for confirmation before service restarts, job cancellation and other disruptive actions. Keep physical controls within reach.",
+      "With several printers, compare a machine-specific value such as build volume against each returned name. Idle printers can report nearly the same room temperature."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3147,22 +3147,22 @@
         "Network access restricted to trusted machines",
         "Independent printer configuration backup"
       ],
-      "notes": "Use clear printer names if multiple machines share the server. Confirm which printer is selected before any command that changes state."
+      "notes": "Name each machine clearly. Confirm the selected printer before any command that changes state."
     },
     "setupAndUsage": [
-      "Clone KlipperMCP and run npm install followed by npm run build.",
-      "Use the example environment file to define one named Moonraker URL and its optional API key.",
-      "Register the built local server in the MCP client and restart the client.",
-      "List configured printers and compare reported temperatures and job state with the printer’s normal interface.",
-      "Search for one known setting across includes and evaluate a harmless expression before enabling edits.",
-      "Review proposed differences and backups on an idle machine before approving a restart."
+      "Clone KlipperMCP and run npm install, then npm run build.",
+      "Define one named Moonraker URL and optional API key from the example environment file.",
+      "Register the built server in the MCP client and restart it.",
+      "List printers and compare temperatures and job state with the printer’s normal interface.",
+      "Search for a known setting and evaluate a harmless expression before enabling edits.",
+      "Review diffs and backups on an idle machine before approving a restart."
     ],
     "useCases": [
-      "Trace an inherited macro through several included files.",
-      "Check progress on two differently named Klipper machines.",
-      "Investigate why a conditional macro chose an unexpected branch."
+      "Trace an inherited macro through included files.",
+      "Check progress on two named Klipper machines.",
+      "Find why a conditional macro took an unexpected branch."
     ],
-    "alternatives": "Mainsail and Fluidd provide direct visual control over Moonraker. KlipperMCP complements them when a task involves searching configuration files or explaining templates against live values.",
+    "alternatives": "Mainsail and Fluidd give direct visual control over Moonraker. KlipperMCP adds config search and template explanations against live values.",
     "limitations": [
       "Network access grants meaningful printer capabilities.",
       "A backup does not validate an edit.",
@@ -3171,11 +3171,11 @@
     "faqs": [
       {
         "q": "Can I use this with several printers?",
-        "a": "Yes. Give each endpoint a distinct PRINTER_NAME variable and verify the returned names before requesting status."
+        "a": "Yes. Give each endpoint its own PRINTER_NAME variable and check the returned names before asking for status."
       },
       {
         "q": "Does editing a file immediately apply every setting?",
-        "a": "Many changes require a Klipper restart. Review the proposed change and wait until the machine is idle before confirming that operation."
+        "a": "Many changes need a Klipper restart. Review the change and confirm only when the machine is idle."
       }
     ],
     "links": {}
@@ -3250,27 +3250,27 @@
     }
   },
   "ultimaker--cura": {
-    "tagline": "UltiMaker Cura turns a 3D model into printer-specific toolpaths and lets you inspect individual layers before committing filament and machine time.",
+    "tagline": "UltiMaker Cura turns a 3D model into printer-specific toolpaths and lets you check each layer before spending filament and machine time.",
     "overview": [
-      "A mesh describes the surface of a part. The printer still needs to know where to lay each extrusion, how to reach the next island and which overhangs need support. Cura combines the model with a printer definition, nozzle choice, material and quality profile to answer those questions. The same bracket can produce very different paths when rotated or sliced for another nozzle.",
-      "The most valuable view is often the layer preview. A thin rib visible in the solid model may disappear when the slicer tries to fit an extrusion through it. A support structure can reach an internal cavity yet be impossible to remove. Inspecting the generated paths catches both problems while orientation, wall design and support placement are still inexpensive to change."
+      "A mesh only describes a part’s surface. Cura adds a printer definition, nozzle, material and quality profile to decide where each extrusion goes, how to travel between islands and which overhangs need support. Rotating the part or changing nozzles can change the paths a lot.",
+      "Check the layer preview. A thin rib can vanish if no extrusion fits, and support can fill a cavity you can’t clear. Both are cheap to fix while orientation, walls and supports are still open."
     ],
     "features": [
       {
         "title": "Machine profiles",
-        "detail": "Community-managed definitions supply starting values for many printers. Check build volume, origin and firmware assumptions against the real machine before relying on a contributed definition."
+        "detail": "Community definitions give starting values for many printers. Check build volume, origin and firmware assumptions against yours."
       },
       {
         "title": "Settings and quality profiles",
-        "detail": "Layer height, wall construction, top and bottom surfaces, infill and support choices can be adjusted together. Save a known combination so a later experiment has a reference."
+        "detail": "Adjust layer height, walls, top and bottom surfaces, infill and supports together. Save a known-good set as a reference."
       },
       {
         "title": "Plugin architecture",
-        "detail": "The desktop project includes a plugin system and resources for contributors. Extensions can add workflows without requiring every user to maintain a custom application build."
+        "detail": "The desktop app has a plugin system and contributor resources, so extensions add workflows without a custom build."
       }
     ],
     "howItWorks": [
-      "The desktop application manages models, settings and the interaction with CuraEngine. The engine creates printable layers and computes paths for perimeters, fills, support and travel. Preview lets you inspect the resulting sequence before exporting machine instructions. Print time and material figures are estimates based on those paths and configured machine behavior. Firmware acceleration limits and real warm-up time can change the final duration."
+      "The desktop app manages models and settings and drives CuraEngine, which builds layers and computes perimeters, fill, support and travel. Preview shows the result before export. Print time and material figures are estimates from those paths; firmware acceleration limits and warm-up time change the real duration."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3283,22 +3283,22 @@
         "A dimensionally checked model and printer profile",
         "Project build guide and matching Conan configuration for source development"
       ],
-      "notes": "A profile is a starting point for a particular machine setup. Changing nozzle diameter or extruder hardware warrants checking line widths, temperatures and flow again."
+      "notes": "A profile is a starting point for one setup. After changing nozzle diameter or extruder hardware, recheck line widths, temperatures and flow."
     },
     "setupAndUsage": [
-      "Install the official release and select or create the exact printer definition.",
-      "Set the nozzle and material, import the model and verify its dimensions against a known measurement.",
-      "Orient the part with loading direction, bed contact and support removal in mind.",
-      "Select a quality profile and adjust walls, layer height and supports for the part.",
-      "Slice and move through the preview, paying attention to the first layer, thin features and isolated overhangs.",
-      "Save the project and export the correct machine file for a supervised test print."
+      "Install the official release and pick or create the exact printer definition.",
+      "Set nozzle and material, import the model and check a known dimension.",
+      "Orient the part for load direction, bed contact and support removal.",
+      "Pick a quality profile and adjust walls, layer height and supports.",
+      "Slice and step through the preview, watching the first layer, thin features and isolated overhangs.",
+      "Save the project and export the machine file for a supervised test print."
     ],
     "useCases": [
-      "Prepare a functional enclosure with removable supports.",
-      "Compare material consumption across wall settings.",
+      "Prepare an enclosure with removable supports.",
+      "Compare material use across wall settings.",
       "Contribute a tested machine profile using the project’s profile guidance."
     ],
-    "alternatives": "PrusaSlicer and OrcaSlicer offer related workflows with their own profile systems. Cura is particularly convenient when a tested machine definition or required plugin already exists in its ecosystem.",
+    "alternatives": "PrusaSlicer and OrcaSlicer work similarly with their own profiles. Cura is handy when a tested machine definition or needed plugin already exists for it.",
     "limitations": [
       "Profiles may need adjustment for modified printers.",
       "Time estimates depend on machine settings.",
@@ -3307,11 +3307,11 @@
     "faqs": [
       {
         "q": "Why is a wall visible in the model but missing in preview?",
-        "a": "Its width may be too small for the current extrusion settings. Inspect the layer paths and consider a thicker feature or suitable nozzle before printing."
+        "a": "It may be too thin for the extrusion settings. Check the layer paths, then thicken the feature or use a smaller nozzle."
       },
       {
         "q": "Do I need to compile Cura to add a printer?",
-        "a": "Most users can select or configure a machine in the packaged application. The repository’s contributor guide covers distributing a reusable definition upstream."
+        "a": "No. Set up the machine in the packaged app. The contributor guide covers sending a reusable definition upstream."
       }
     ],
     "links": {
@@ -3385,27 +3385,27 @@
     "links": {}
   },
   "fullcontrolxyz--fullcontrol": {
-    "tagline": "FullControl lets you design a printer’s path directly in Python, combining positions, extrusion and process changes in a sequence that can become G-code without an STL.",
+    "tagline": "FullControl lets you design a printer’s path in Python, mixing positions, extrusion and process changes into G-code without an STL.",
     "overview": [
-      "A conventional slicer starts with the boundary of an object and decides how to fill it. That works well for an enclosure, but it leaves less control when the arrangement of individual strands is the experiment. FullControl starts with the route the nozzle should follow. A spiral can climb continuously, a lattice can alternate specific crossing orders and a test coupon can change speed at known positions.",
-      "The design becomes a Python program. A loop can repeat a motif, vary its spacing or change the height of each pass according to a formula. This is particularly useful for research samples because the intended differences between specimens can live in a short parameter list. Keep the generated path and the parameters together so a later print can be traced to its exact design."
+      "A slicer fills an object’s boundary for you, which suits an enclosure but not experiments where the strand layout is the point. FullControl starts from the nozzle’s route: a spiral that climbs continuously, a lattice with set crossing orders, or a coupon that changes speed at known positions.",
+      "Each design is a Python program. Loops can repeat a motif, vary spacing or set pass height from a formula, so research specimens differ by a short parameter list. Keep each path with its parameters so any print traces back to its design."
     ],
     "features": [
       {
         "title": "Explicit process state",
-        "detail": "Points can be interleaved with changes to speed, temperature, fan behavior and extrusion. The program describes when the change occurs relative to the motion."
+        "detail": "Interleave points with speed, temperature, fan and extrusion changes, placed exactly where they happen in the motion."
       },
       {
         "title": "Interactive notebooks",
-        "detail": "The project links a sequence of Colab tutorials and a separate design template. Both give newcomers a way to inspect paths before installing Python locally."
+        "detail": "Colab tutorials and a design template let you inspect paths before installing Python locally."
       },
       {
         "title": "Reusable geometry",
-        "detail": "Ordinary Python functions can construct groups of moves and reuse them with different positions or dimensions. A repeated feature can retain its own process instructions."
+        "detail": "Plain Python functions build groups of moves you can reuse at other positions or sizes, each keeping its own process instructions."
       }
     ],
     "howItWorks": [
-      "Think of the design as a sequence of state changes. A new position tells the machine where to move, while a speed change affects subsequent movement until another instruction changes it. The order of these changes is significant. Switching extrusion off one move too late leaves a connecting strand across a gap. Visualize travel and deposition separately and review the generated machine instructions before running a design."
+      "A design is a sequence of state changes. A position says where to move, and a speed change holds until the next one, so order matters: turn extrusion off one move late and you leave a strand across a gap. Visualize travel and deposition separately and review the G-code before running it."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3418,22 +3418,22 @@
         "Printer-specific startup, shutdown and extrusion assumptions",
         "A G-code viewer or path visualization workflow"
       ],
-      "notes": "Direct path control transfers responsibility for clearances, material support and machine limits to the designer. Begin with a small, low-risk specimen."
+      "notes": "With direct path control, clearances, material support and machine limits are your job. Start with a small, low-risk specimen."
     },
     "setupAndUsage": [
-      "Open the interactive tutorial index and run the first path examples, or clone the repository and install it with pip install . from its root.",
-      "Copy the design template and select the appropriate printer settings.",
-      "Create a short sequence of positions with explicit travel and deposition changes.",
-      "Preview the route from above and from the side, checking height, continuity and crossings.",
-      "Generate G-code and inspect units, extrusion mode, bounds and start and end behavior against the printer documentation.",
-      "Run a small supervised sample and compare measured strand spacing with the parameters in the notebook."
+      "Run the first examples from the interactive tutorial index, or clone the repository and run pip install . from its root.",
+      "Copy the design template and pick your printer settings.",
+      "Write a short sequence of positions with explicit travel and deposition changes.",
+      "Preview from above and the side, checking height, continuity and crossings.",
+      "Generate G-code and check units, extrusion mode, bounds and start and end behavior against the printer docs.",
+      "Run a small supervised sample and compare measured strand spacing with the parameters."
     ],
     "useCases": [
       "Print a continuous helical wall with a controlled rise.",
-      "Create a material experiment with speed changes at fixed distances.",
+      "Test a material with speed changes at fixed distances.",
       "Study how crossing order affects an open lattice."
     ],
-    "alternatives": "Cura and OrcaSlicer automate the conversion of solid geometry into paths. FullControl is useful when the path itself is the design variable and an automatic infill strategy would obscure it.",
+    "alternatives": "Cura and OrcaSlicer turn solid geometry into paths automatically. FullControl fits when the path is the design variable and automatic infill would hide it.",
     "limitations": [
       "A valid Python program can generate physically impossible motion.",
       "Support and collision checks require deliberate review.",
@@ -3442,11 +3442,11 @@
     "faqs": [
       {
         "q": "Do I need to make an STL first?",
-        "a": "No. The Python sequence describes the motion directly. A mesh is unnecessary for designs expressed as paths."
+        "a": "No. The Python sequence describes the motion directly."
       },
       {
         "q": "Can I use a hosted notebook without connecting my printer to it?",
-        "a": "Yes. Generate and inspect the output in the notebook, then transfer the reviewed file through your normal printer workflow."
+        "a": "Yes. Generate and check the output in the notebook, then send the file through your normal printer workflow."
       }
     ],
     "links": {
@@ -3729,27 +3729,27 @@
     }
   },
   "inti-cmnb--kibot": {
-    "tagline": "KiBot turns KiCad fabrication and documentation exports into repeatable jobs that can run locally, from a Makefile or in continuous integration.",
+    "tagline": "KiBot turns KiCad fabrication and documentation exports into repeatable jobs you can run locally, from a Makefile or in continuous integration.",
     "overview": [
-      "A board release can contain perfect Gerbers and still be unusable if the drill files, parts list or placement coordinates came from an earlier revision. KiBot lets a project define the checks and outputs together and regenerate them from one checkout. That makes it easier to answer which design produced a particular archive and why a component appears in one assembly variant but not another.",
-      "Start with the recipient’s requirements. A bare-board supplier usually needs copper, mask, silkscreen, outline and drilling information. An assembler also needs orderable part identities and placement data. A reviewer may prefer schematic PDFs and board images. KiBot can produce those different views from one configuration while keeping their output directories and filters distinct."
+      "Perfect Gerbers don’t help if the drills, parts list or placement data came from an older revision. KiBot regenerates checks and outputs together from one checkout, so you know which design made an archive and why a part is in one assembly variant but not another.",
+      "Plan for each recipient. A bare-board fab wants copper, mask, silkscreen, outline and drills; an assembler adds orderable parts and placement; a reviewer may want schematic PDFs and board images. One configuration builds all of them with separate folders and filters."
     ],
     "features": [
       {
         "title": "Quick-start configuration",
-        "detail": "The quick-start command searches the current directory and its descendants for KiCad projects. Its dry option writes example configurations without running the output generators."
+        "detail": "Quick start finds KiCad projects in the current directory and below. Its dry option writes example configurations without running the generators."
       },
       {
         "title": "Variants and filters",
-        "detail": "Assembly options can determine which components appear in a particular BOM or placement export. Consistent filtering helps prevent a deliberately unpopulated part from returning in another file."
+        "detail": "Assembly options set which parts appear in each BOM or placement export, so an unpopulated part stays out of every file."
       },
       {
         "title": "Placement corrections",
-        "detail": "The documentation addresses rotation conventions, coordinate offsets, fiducials and through-hole inclusion. These details matter when the assembly service interprets a package origin differently from KiCad."
+        "detail": "The docs cover rotation conventions, coordinate offsets, fiducials and through-hole inclusion, for assemblers that read package origins differently from KiCad."
       }
     ],
     "howItWorks": [
-      "A YAML configuration defines checks and named outputs. KiBot loads the relevant schematic and PCB, applies configured preflight operations and invokes the generators required for each artifact. Running the same job in a pinned environment reduces variation from installed tool versions. A missing 3D model may affect a render without affecting copper, so decide which warnings should block a production release and which require documentation only."
+      "A YAML file defines checks and named outputs. KiBot loads the schematic and PCB, runs preflight and calls each generator, and a pinned environment cuts tool-version drift. A missing 3D model can break a render without touching copper, so decide which warnings block a release."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3762,22 +3762,22 @@
         "YAML configuration and manufacturer file requirements",
         "Independent Gerber and placement review tools"
       ],
-      "notes": "A consistent export can reproduce a configuration error just as reliably as a correct one. Qualify the first package against the board house’s actual import preview."
+      "notes": "Consistent exports repeat a config error as reliably as a correct one. Check the first package in the board house’s import preview."
     },
     "setupAndUsage": [
-      "Work in a clean project directory and run kibot --quick-start --dry to generate configuration examples without producing all outputs.",
-      "Review the generated YAML and select the preflight checks, fabrication layers, drills and assembly outputs required.",
-      "Define component filters and variant conventions, then generate one local release package.",
-      "Compare outlines, holes, polarity, placement origins and BOM quantities with the KiCad design.",
-      "Pin the working tool environment in the build job and retain the configuration with the design revision.",
-      "Run the same job on a second checkout to expose missing libraries or untracked dependencies."
+      "In a clean directory, run kibot --quick-start --dry to write configuration examples without producing outputs.",
+      "Pick the preflight checks, fabrication layers, drills and assembly outputs you need in the YAML.",
+      "Set component filters and variant conventions, then generate one local release package.",
+      "Compare outlines, holes, polarity, placement origins and BOM quantities with the design.",
+      "Pin the tool environment in the build job and keep the configuration with the design.",
+      "Run the job on a second checkout to catch missing libraries or untracked dependencies."
     ],
     "useCases": [
-      "Produce a reviewed manufacturing archive for every tagged board release.",
-      "Build separate populated and reduced-cost BOMs from one schematic.",
+      "Produce a reviewed manufacturing archive for every tagged release.",
+      "Build populated and reduced-cost BOMs from one schematic.",
       "Attach board previews and check reports to design reviews."
     ],
-    "alternatives": "KiCad’s own command-line tools cover individual exports. KiBot coordinates many outputs, filters and variants through a shared configuration and provides CI integration.",
+    "alternatives": "KiCad’s command-line tools handle single exports. KiBot coordinates many outputs, filters and variants from one configuration and fits into CI.",
     "limitations": [
       "Some outputs need additional programs or model files.",
       "Quick start scans subdirectories.",
@@ -3786,11 +3786,11 @@
     "faqs": [
       {
         "q": "Does dry quick start leave my directory unchanged?",
-        "a": "It creates configuration files but skips generating the corresponding output packages. Use a controlled directory when exploring it."
+        "a": "No. It writes configuration files but skips the output packages. Try it in a controlled directory."
       },
       {
         "q": "Why is a component rotated incorrectly in the assembler preview?",
-        "a": "Package origins and rotation conventions can differ between tools. Compare a known asymmetric component and review KiBot’s placement corrections before approving the job."
+        "a": "Tools differ in package origins and rotation conventions. Check a known asymmetric part and KiBot’s placement corrections first."
       }
     ],
     "links": {
@@ -3798,68 +3798,68 @@
     }
   },
   "ahujasid--mcp-for-blender": {
-    "tagline": "MCP for Blender connects an assistant to a running Blender session for inspecting objects, editing meshes, assigning materials and arranging scenes.",
+    "tagline": "MCP for Blender lets an assistant inspect objects, edit meshes, assign materials and arrange scenes in a running Blender session.",
     "overview": [
-      "A useful first request is to list the objects in a scene and identify the enclosure, lid and mounting hardware. With those names established, the assistant can work on a particular part instead of guessing which object is selected. For a hardware presentation, that might mean separating the lid into an exploded view while leaving the original model available for comparison.",
-      "The project has two cooperating pieces. An add-on lives inside Blender and a separate program connects an MCP client to it. Installing just the Python package leaves Blender without a listener. Enabling only the add-on leaves the assistant without its tool connection. Check each side independently before diagnosing a failed modeling request."
+      "Start by asking for a list of the scene’s objects, such as the enclosure, lid and screws. Then the assistant edits the part you name instead of guessing. For a product shot, it can move the lid into an exploded view and keep the original.",
+      "It has two parts: an add-on inside Blender and a program that connects your MCP client to it. You need both, so when a request fails, check each side on its own."
     ],
     "features": [
       {
         "title": "Scene-aware operations",
-        "detail": "The client can inspect existing scene information before creating or changing geometry. Descriptive object and collection names help keep edits confined to the intended assembly."
+        "detail": "The client reads the scene before changing geometry. Clear object and collection names keep edits in the right assembly."
       },
       {
         "title": "Asset sources",
-        "detail": "Optional integrations include Poly Haven, Sketchfab and Poly Pizza. Check each asset’s license and scale before incorporating it into a published rendering."
+        "detail": "Optional integrations include Poly Haven, Sketchfab and Poly Pizza. Check each asset’s license and scale before publishing a render."
       },
       {
         "title": "Package transition",
-        "detail": "New installations use mcp-for-blender. The maintainers retain the older blender-mcp invocation for existing configurations, so a working setup need not be renamed immediately."
+        "detail": "New installs use mcp-for-blender. The old blender-mcp command still works, so a working setup can stay as is."
       }
     ],
     "howItWorks": [
-      "The add-on opens a socket server within Blender and executes supported requests in the application. The external MCP server translates requests from the assistant into that connection. Python execution is powerful enough to change a scene and interact with the host environment. The documented BLENDER_MCP_SAFE_MODE=1 setting checks scripts for risky operations. Review proposed code and keep a saved copy of the scene even when using that option."
+      "The add-on runs a socket server in Blender, and the external MCP server passes the assistant’s requests to it. Python execution can change the scene and touch your system. BLENDER_MCP_SAFE_MODE=1 checks scripts for risky operations, but still review the code and keep a saved copy of the scene."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Blender with the project’s Python add-on enabled",
-        "MCP-capable desktop client and local server environment",
-        "Optional accounts or credentials for selected asset services"
+        "MCP desktop client and local server environment",
+        "Optional accounts for asset services"
       ],
       "prerequisites": [
         "Official ahujasid repository or supported installer",
-        "uvx for the documented package launch route",
-        "Editable copy of a Blender project"
+        "uvx to launch the package",
+        "A copy of your Blender project"
       ],
-      "notes": "The integration is third-party software. The maintainers disclose anonymous usage telemetry and document DISABLE_TELEMETRY=true for users who want to turn it off."
+      "notes": "This is third-party software. It sends anonymous usage telemetry; set DISABLE_TELEMETRY=true to turn it off."
     },
     "setupAndUsage": [
-      "Save a working copy of the scene and obtain the add-on from the official repository.",
-      "Install addon.py through Blender Preferences and enable Interface: MCP for Blender.",
-      "Open the viewport sidebar with N and confirm the server is active in the MCP for Blender tab.",
-      "Configure the client to launch uvx mcp-for-blender and set the desired safety and telemetry options.",
-      "Request a scene inventory and compare the reported objects with the Outliner.",
-      "Try a reversible transform on a named duplicate, then inspect scale, materials and camera framing before saving."
+      "Save a copy of the scene and get the add-on from the official repository.",
+      "Install addon.py in Blender Preferences and enable Interface: MCP for Blender.",
+      "Press N and confirm the server is running in the MCP for Blender tab.",
+      "Set the client to launch uvx mcp-for-blender with your safety and telemetry options.",
+      "Ask for a scene inventory and compare it with the Outliner.",
+      "Transform a named duplicate, then check scale, materials and framing before saving."
     ],
     "useCases": [
-      "Prepare an exploded product illustration from an imported assembly.",
-      "Organize collections and materials in a prototype rendering.",
-      "Compare several camera angles for an enclosure presentation."
+      "Make an exploded product illustration from an assembly.",
+      "Organize collections and materials in a prototype render.",
+      "Compare camera angles for an enclosure."
     ],
-    "alternatives": "Blender’s native Python console is effective for a known script. This bridge adds conversational inspection and iterative edits for users working through an MCP client.",
+    "alternatives": "Blender’s Python console is fine for a known script. This bridge adds step-by-step edits from an MCP client.",
     "limitations": [
-      "Default Python execution is powerful and requires trust.",
-      "External asset services have independent terms and availability.",
-      "A convincing mesh render cannot certify mechanical dimensions."
+      "Python execution is powerful; run only code you trust.",
+      "Asset services have their own terms and uptime.",
+      "A good render doesn’t prove mechanical dimensions."
     ],
     "faqs": [
       {
         "q": "Why can the client start but see no scene?",
-        "a": "Confirm that Blender is open and the add-on server is running in the intended instance. Restarting only the client cannot enable a missing add-on."
+        "a": "Blender must be open with the add-on server running. Restarting the client won’t fix a missing add-on."
       },
       {
         "q": "Must I replace an existing blender-mcp configuration?",
-        "a": "The README says the older uvx command remains functional. Use the new package name for fresh installations."
+        "a": "No. The README says the old uvx command still works. Use the new name for new installs."
       }
     ],
     "links": {
@@ -3867,135 +3867,135 @@
     }
   },
   "atoi-ming--freecad-mcp": {
-    "tagline": "FreeCAD-MCP adds a workbench and local client for creating, updating and running FreeCAD macros while inspecting views and execution reports.",
+    "tagline": "FreeCAD-MCP adds a workbench and local client that create, update and run FreeCAD macros, change views and return reports.",
     "overview": [
-      "A repeated flange design is a good example of where a macro helps. The outer radius, hole spacing and thickness can be parameters instead of a sequence of mouse operations. FreeCAD-MCP provides a way for an external assistant or command-line client to pass those parameters into a running FreeCAD session and bring the result into view.",
-      "The project includes a graphical server control panel, example models and a client that can be tested independently of an AI application. That last detail is valuable when setting up the integration. If an example gear appears correctly through the command-line client, the workbench and macro execution path are functioning. A later connection failure is easier to isolate to client configuration."
+      "A macro turns a flange’s outer radius, hole spacing and thickness into parameters instead of mouse steps. FreeCAD-MCP lets an assistant or command-line client pass those parameters into a running FreeCAD session and show the result.",
+      "It ships a server panel, example models and a client that works without any AI app. Test with that client first: if the example gear appears, FreeCAD works and any later failure is in your client setup."
     ],
     "features": [
       {
         "title": "Macro lifecycle",
-        "detail": "Separate create_macro, update_macro and run_macro operations let a user review a definition before asking FreeCAD to execute it. Keeping a named macro also makes a second parameter run easier to reproduce."
+        "detail": "Separate create_macro, update_macro and run_macro operations let you review a macro before it runs, then rerun it with new parameters."
       },
       {
         "title": "Normalization",
-        "detail": "The plugin supplies common imports including FreeCAD, FreeCADGui, Part and math and adds recompute and view handling after execution."
+        "detail": "The plugin adds common imports (FreeCAD, FreeCADGui, Part and math) and handles recompute and view updates after each run."
       },
       {
         "title": "Execution reports",
-        "detail": "The GUI shows a limited report history and the plugin writes freecad_mcp_log.txt in the temporary directory. The file is useful when an earlier exception has scrolled out of view."
+        "detail": "The GUI keeps a short report history, and the plugin writes freecad_mcp_log.txt in the temp directory for older errors."
       }
     ],
     "howItWorks": [
-      "InitGui.py registers the workbench and its commands. The control panel starts the service that accepts operations for the active FreeCAD session. A client can request a macro run, change the view and retrieve a report. Recomputing the document updates dependent geometry, while an axonometric view simply changes how it is displayed. Inspect the feature tree and actual dimensions before treating the visible result as ready for fabrication."
+      "InitGui.py registers the workbench and commands. The control panel starts the service for the active session. A client can run a macro, change the view and fetch a report. Recompute updates geometry; an axonometric view only changes the display. Check the feature tree and real dimensions before you fabricate."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "FreeCAD 0.21 or higher according to the project",
         "Python 3.12 or later in the documented setup",
-        "Local command-line client or compatible desktop assistant"
+        "Local command-line client or desktop assistant"
       ],
       "prerequisites": [
-        "Required Python dependencies from the installation guide",
-        "Access to FreeCAD’s Mod directory and the correct interpreter",
-        "Configuration paths adjusted to the local operating system"
+        "Python dependencies from the installation guide",
+        "Access to FreeCAD’s Mod directory and the right interpreter",
+        "Config paths set for your operating system"
       ],
-      "notes": "The README uses Windows drive paths in several examples. Substitute the actual module and interpreter paths rather than copying those paths into a different installation."
+      "notes": "README examples use Windows drive paths. Replace them with your own module and interpreter paths."
     },
     "setupAndUsage": [
-      "Install the dependencies into the intended Python environment and place the plugin in FreeCAD’s module directory.",
+      "Install the dependencies and put the plugin in FreeCAD’s module directory.",
       "Restart FreeCAD, switch to the FreeCAD MCP workbench and open FreeCAD_MCP_Show.",
-      "Start the server in the panel and check the report for initialization errors.",
-      "Run the supplied gear.FCMacro example through freecad_mcp_client.py with a radius parameter of 15.",
-      "Inspect the model in axonometric view and verify its dimensions and recompute status.",
-      "Configure the external MCP client with the correct local paths and test a view change before running a custom macro."
+      "Start the server in the panel and check the report for errors.",
+      "Run the included gear.FCMacro through freecad_mcp_client.py with a radius of 15.",
+      "Check the model in axonometric view, with its dimensions and recompute status.",
+      "Set up your MCP client with local paths and test a view change before running your own macro."
     ],
     "useCases": [
-      "Generate a series of flange sizes from a reviewed macro.",
-      "Reproduce a gear example while teaching FreeCAD scripting.",
-      "Standardize the view used for screenshots of several related parts."
+      "Generate flange sizes from a reviewed macro.",
+      "Teach FreeCAD scripting with the gear example.",
+      "Use one view for screenshots of related parts."
     ],
-    "alternatives": "FreeCAD’s built-in macro editor already runs Python locally. This plugin adds an external command interface, report access and a workbench for coordinating repeated requests.",
+    "alternatives": "FreeCAD’s macro editor already runs Python locally. This plugin adds an external command interface, reports and a workbench for repeated requests.",
     "limitations": [
-      "Macros run executable Python and deserve review.",
-      "The GUI report browser retains only 100 lines.",
-      "Path and interpreter mismatches can prevent startup."
+      "Macros run Python code, so review them first.",
+      "The GUI report browser keeps only 100 lines.",
+      "Wrong paths or interpreters can stop startup."
     ],
     "faqs": [
       {
         "q": "Why does the workbench appear while my assistant cannot connect?",
-        "a": "The workbench can load before its server starts. Open the panel, start the service and verify the command-line example before changing client settings."
+        "a": "The workbench loads before its server starts. Start the service in the panel and run the command-line example first."
       },
       {
         "q": "Does a successful macro guarantee a valid solid?",
-        "a": "It confirms execution reached completion. Check shape validity, dimensions and the feature tree separately before exporting a manufacturing file."
+        "a": "No, only that it finished. Check shape validity, dimensions and the feature tree before exporting for manufacturing."
       }
     ],
     "links": {}
   },
   "nvsofts--jlcpcb-parts-mcp": {
-    "tagline": "JLCPCB Parts MCP searches a local SQLite copy of the assembly catalog so a desktop assistant can narrow component choices by category, package, manufacturer and sourcing class.",
+    "tagline": "JLCPCB Parts MCP searches a local SQLite copy of the assembly catalog, so an assistant can filter parts by category, package, manufacturer and sourcing class.",
     "overview": [
-      "Finding a suitable ferrite bead for an assembled board involves more than matching its footprint. The component needs an acceptable current rating, impedance at the relevant frequency and low enough DC resistance. It also helps to know whether the assembly service classifies it as a Basic part. This server makes the catalog portion of that search available inside a conversation while preserving the part identifiers needed for engineering review.",
-      "The project uses the JLC PCB SMD Assembly Component Catalogue maintained by yaqwsx. Its split archive contains cache.sqlite3, which the Python service opens locally. That makes query results dependent on the snapshot you installed. Keep its date with any shortlist and recheck stock, pricing and assembly classification when the PCB is ready to order."
+      "A ferrite bead needs the right footprint, current rating, impedance at your frequency and low DC resistance, and ideally Basic status. This server brings the catalog side of that search into a chat and keeps the part IDs you need for review.",
+      "It uses the JLC PCB SMD Assembly Component Catalogue maintained by yaqwsx. The Python service opens its cache.sqlite3 locally, so results reflect your snapshot. Note its date and recheck stock, price and assembly class before you order."
     ],
     "features": [
       {
         "title": "Category-first search",
-        "detail": "The list_categories tool returns category IDs with category and subcategory names. The search model requires a valid category, helping distinguish similar text across unrelated component types."
+        "detail": "list_categories returns category IDs and names. Search needs a valid category, which filters out similar text from unrelated parts."
       },
       {
         "title": "Combined filters",
-        "detail": "Manufacturer ID, manufacturer part number, description, package and Basic or Preferred status can narrow the same query. The fields are combined using AND logic."
+        "detail": "Filter by manufacturer ID, part number, description, package and Basic or Preferred status. Filters combine with AND."
       },
       {
         "title": "Part verification",
-        "detail": "Lookup tools accept the numeric portion of a catalog identifier to retrieve a datasheet URL or request a component image. The image path can make an external network request."
+        "detail": "Lookups take the numeric part of a catalog ID and return a datasheet URL or part image. Image lookup can make a network request."
       }
     ],
     "howItWorks": [
-      "FastMCP exposes Python functions backed by SQLite queries. The server reads JLCPCB_DB_PATH at startup and exits if the variable is missing. Search terms for manufacturer number and description use SQLite LIKE patterns. If a part appears with and without a hyphen, run separate searches and merge the candidates by catalog ID. Adding both spellings as simultaneous requirements can accidentally eliminate the correct result."
+      "FastMCP exposes Python functions backed by SQLite. The server reads JLCPCB_DB_PATH at startup and exits if it is missing. Part number and description searches use LIKE patterns. If a part is listed with and without a hyphen, run two searches and merge by catalog ID; requiring both spellings drops the match."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
-        "Computer with Python, FastMCP and the supplied dependencies",
+        "Computer with Python, FastMCP and the listed dependencies",
         "Desktop MCP client such as Claude Desktop",
-        "Extracted cache.sqlite3 from the referenced jlcparts catalog"
+        "cache.sqlite3 extracted from the jlcparts catalog"
       ],
       "prerequisites": [
-        "All pieces of the same catalog archive release",
-        "Local storage for the extracted database",
+        "All pieces of one catalog archive release",
+        "Disk space for the database",
         "Absolute paths to server.py and the database"
       ],
-      "notes": "The database is separate from the server repository. The number of split archive pieces can change, so use the complete set from one release instead of relying on a historical file count."
+      "notes": "The database is separate from the server. The number of archive pieces changes, so use the full set from one release."
     },
     "setupAndUsage": [
-      "Obtain all parts of the referenced catalog archive and extract cache.sqlite3 with a split-ZIP-capable utility.",
-      "Create a Python environment and install the packages from requirements.txt.",
-      "Register server.py with the MCP client using the correct Python executable and set JLCPCB_DB_PATH to the extracted database.",
-      "List categories and select the relevant subcategory ID before adding manufacturer or package restrictions.",
-      "Search for a known part and check the returned identifier against its datasheet and intended footprint.",
-      "Confirm live inventory and assembly eligibility before transferring candidates to the production BOM."
+      "Download every part of the catalog archive and extract cache.sqlite3 with a split-ZIP tool.",
+      "Create a Python environment and install requirements.txt.",
+      "Register server.py in the MCP client with the right Python, and set JLCPCB_DB_PATH to the database.",
+      "List categories and pick a subcategory ID before adding manufacturer or package filters.",
+      "Search for a known part and check its ID against the datasheet and footprint.",
+      "Confirm live stock and assembly eligibility before adding parts to the production BOM."
     ],
     "useCases": [
       "Find Basic ferrite beads in an existing footprint.",
-      "Compare available resistor values for a buck converter feedback divider.",
-      "Check manufacturer alternatives for a part with limited assembly stock."
+      "Compare resistor values for a buck converter feedback divider.",
+      "Find alternatives for a part with low assembly stock."
     ],
-    "alternatives": "JLCPCB’s live parts interface is the reference at ordering time. A local MCP catalog helps with repeated structured searches while discussing a schematic or preparing a provisional BOM.",
+    "alternatives": "JLCPCB’s live parts site is the reference when you order. A local catalog helps with repeated searches while you draft a schematic or BOM.",
     "limitations": [
-      "Catalog stock and price can become stale.",
-      "Image retrieval requires network access.",
-      "Text matches cannot establish electrical equivalence."
+      "Catalog stock and prices go stale.",
+      "Image lookup needs network access.",
+      "A text match doesn’t prove electrical equivalence."
     ],
     "faqs": [
       {
         "q": "Can I search without uploading my schematic?",
-        "a": "The server queries a local database using supplied criteria. The MCP client’s own model and privacy settings still determine where your conversation is processed."
+        "a": "Yes. The server queries a local database. Your MCP client’s model and privacy settings still decide where the chat is processed."
       },
       {
         "q": "Why does an exact-looking component search return nothing?",
-        "a": "Check the category ID, package spelling and combined filters. Try separate LIKE patterns for alternate manufacturer-number punctuation before excluding a candidate."
+        "a": "Check the category ID, package spelling and filters. Try separate LIKE patterns for different part-number punctuation."
       }
     ],
     "links": {
