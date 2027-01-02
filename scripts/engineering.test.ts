@@ -153,3 +153,13 @@ test("both preferred series can hit a loaded 2 V target", () => {
     assert.deepEqual([p.top, p.bottom, p.out], [10000, 10000, 2]);
   }
 });
+
+test("divider accepts resistance suffixes and preserves numeric setups", () => {
+  assert.deepEqual(divider(["5","10k","4.7k","1M","3"]), divider(["5","10000","4700","1000000","3"]));
+  assert.equal(divider(["5","1e3","1K","",""])?.out, 2.5);
+  for (const bad of ["1m","2kk","1e2k","-1M","0k","1MΩ"]) {
+    assert.equal(divider(["5",bad,"1","",""]), null);
+  }
+  assert.equal(divider(["5k","1","1","",""]), null);
+  assert.equal(divider(["5","1","1","","1M"]), null);
+});

@@ -130,17 +130,19 @@ export function solveOhm(pair: OhmPair, a: number, b: number) {
 }
 
 export function divider(values: string[]) {
-  if (
-    values.length !== 5 ||
-    values.some(
-      (s, i) =>
-        !(i >= 3 && s === "") &&
-        (!/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s) ||
-          !(+s >= 1e-12 && +s <= 1e12)),
-    )
-  )
-    return null;
-  const [vin, top, bottom, load, target] = values.map(Number);
+  if (values.length !== 5) return null;
+  const numbers = values.map((raw, i) => {
+    if (i >= 3 && raw === "") return 0;
+    const match = raw.trim().match(/^(\d+\.?\d*|\.\d+)([eE][+-]?\d+|[kKM])?$/);
+    if (!match) return NaN;
+    const suffix = match[2];
+    const scale = suffix === "M" ? 1e6 : /^[kK]$/.test(suffix) ? 1e3 : 1;
+    if (scale !== 1 && (i === 0 || i === 4)) return NaN;
+    const n = scale === 1 ? Number(raw) : Number(match[1]) * scale;
+    return n >= 1e-12 && n <= 1e12 ? n : NaN;
+  });
+  if (!numbers.every(Number.isFinite)) return null;
+  const [vin, top, bottom, load, target] = numbers;
   if (target >= vin) return null;
   const lower = load ? 1 / (1 / bottom + 1 / load) : bottom;
   const current = vin / (top + lower);

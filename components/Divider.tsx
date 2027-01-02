@@ -6,6 +6,8 @@ import { SetupLink } from "./Engineering";
 import { Copy } from "./Copy";
 import { ActionButton } from "./ShellKit";
 
+import styles from "./Divider.module.css";
+
 const fields = [
   "Input (V)",
   "Upper R1 (Ω)",
@@ -14,11 +16,41 @@ const fields = [
   "Target (V, optional)",
 ];
 const keys = ["vin", "r1", "r2", "load", "target"];
-const fmt = (n: number) => String(Number(n.toPrecision(5)));
+function fmt(n: number) {
+  const rounded = Number(n.toPrecision(5));
+  return rounded >= 1e8 || (rounded > 0 && rounded < 0.0001)
+    ? rounded.toExponential()
+    : String(rounded);
+}
+function resistance(n: number) {
+  const [scale, unit] =
+    n >= 1e6
+      ? ([1e6, "MΩ"] as const)
+      : n >= 1000
+        ? ([1000, "kΩ"] as const)
+        : ([1, "Ω"] as const);
+  return fmt(n / scale) + " " + unit;
+}
+
+function inputResistance(n: number) {
+  return n >= 1000 ? n / 1000 + "k" : String(n);
+}
+
+function errorLabel(out: number, target: number) {
+  const percent = ((out - target) / target) * 100;
+  if (Math.abs(percent) < 1e-10) return "0%";
+  const magnitude = Math.abs(percent);
+  return (
+    (percent > 0 ? "+" : "−") +
+    (magnitude < 0.01 ? "<0.01" : String(Number(magnitude.toFixed(2)))) +
+    "%"
+  );
+}
+
 const valid = (v: string[]) => !!divider(v);
 
 export function Divider() {
-  const [v, set] = useState(["5", "10000", "18000", "", "3.2"]);
+  const [v, set] = useState(["5", "10k", "18k", "", "3.2"]);
   const [base, url] = useState("");
   useEffect(() => {
     url(location.origin + location.pathname);
@@ -36,6 +68,7 @@ export function Divider() {
     ? [
         ["Output", fmt(d.out) + " V"],
         ["Unloaded", fmt(d.open) + " V"],
+        ["Voltage ratio", fmt((d.out / d.vin) * 100) + "%"],
         ["Input current", fmt(d.current * 1000) + " mA"],
         ["Load current", fmt(d.load ? (d.out / d.load) * 1000 : 0) + " mA"],
         ["R1 power", fmt(d.p1 * 1000) + " mW"],
@@ -43,129 +76,168 @@ export function Divider() {
       ]
     : [];
   return (
-    <section id="convert" className="grid gap-4">
-      <h2>Scale a signal</h2>
-      <div className="grid gap-3 grid-cols-2 sm:grid-cols-3">
-        {fields.map((label, i) => (
-          <label key={label} className="text-sm">
-            {label}
-            <input
-              className="block w-full min-w-0 mt-1 rounded-lg border border-[var(--ui)] p-2 font-mono text-base"
-              type="text"
-              inputMode="decimal"
-              maxLength={32}
-              placeholder={i === 3 ? "Open" : i === 4 ? "None" : ""}
-              value={v[i]}
-              onChange={(e) =>
-                set(v.map((s, j) => (j === i ? e.target.value : s)))
-              }
-            />
-          </label>
-        ))}
-      </div>
-      <div
-        role="status"
-        className="ohm-results rounded-xl p-4 grid gap-3 grid-cols-2 sm:grid-cols-3"
-      >
-        {d ? (
-          results.map(([label, value]) => (
-            <div key={label} className="text-sm">
+    <section id="convert" className={styles.instrument}>
+      <h2>Calculate your voltage divider</h2>
+      <div className={styles.layout}>
+        <div className={styles.fields}>
+          {fields.map((label, i) => (
+            <label key={label} className="text-sm">
               {label}
-              <strong className="block font-mono wrap-anywhere">{value}</strong>
-            </div>
-          ))
-        ) : (
-          <span className="col-span-full">
-            Enter positive numbers for the input and both resistors. Leave
-            unused fields blank. A load must be positive and the target must be
-            below the input. Use values from 1e-12 to 1e12.
-          </span>
+              <input
+                className="block w-full min-w-0 mt-1 rounded-lg border border-[var(--ui)] p-2 font-mono text-base"
+                type="text"
+                inputMode={i > 0 && i < 4 ? "text" : "decimal"}
+                maxLength={32}
+                placeholder={i === 3 ? "Open" : i === 4 ? "None" : ""}
+                value={v[i]}
+                onChange={(e) =>
+                  set(v.map((s, j) => (j === i ? e.target.value : s)))
+                }
+              />
+            </label>
+          ))}
+          <div className={styles.hint}>
+            Enter ohms or use <b>10k</b>, <b>4.7k</b> or <b>1M</b>.
+          </div>
+        </div>
+        <div className={styles.panel}>
+          <div role="status" className={styles.results}>
+            {d ? (
+              results.map(([label, value]) => (
+                <div key={label} className="text-sm">
+                  {label}
+                  <strong className="block font-mono wrap-anywhere">
+                    {value}
+                  </strong>
+                </div>
+              ))
+            ) : (
+              <span className="col-span-full">
+                Enter positive numbers for the input and both resistors. Leave
+                unused fields blank. A load must be positive and the target must
+                be below the input. Use values from 1e-12 to 1e12.
+              </span>
+            )}
+          </div>
+          {d && (
+            <svg
+              viewBox="0 0 360 244"
+              role="img"
+              aria-label={`Input ${fmt(d.vin)} V through R1 ${resistance(d.top)} to output ${fmt(d.out)} V. R2 ${resistance(d.bottom)} ${d.load ? "and parallel load " + resistance(d.load) : ""} to common ground.`}
+            >
+              <g fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M130 22V212m-15 0h30m-25 6h20m-15 6h10" />
+                {d.load > 0 && <path d="M228 108v88h-98" />}
+                {[[130, 46], [130, 135], ...(d.load ? [[228, 135]] : [])].map(
+                  ([x, y]) => (
+                    <rect
+                      key={x + "-" + y}
+                      x={x - 9}
+                      y={y}
+                      width="18"
+                      height="38"
+                      rx="3"
+                      fill="var(--resistor)"
+                    />
+                  ),
+                )}
+              </g>
+              <g fill="currentColor">
+                <circle cx="130" cy="22" r="4" />
+                <text x="112" y="27" textAnchor="end">
+                  {fmt(d.vin)} V
+                </text>
+                <text x="110" y="60" textAnchor="end">
+                  R1
+                  <tspan x="110" dy="19">
+                    {resistance(d.top)}
+                  </tspan>
+                </text>
+                <text x="110" y="149" textAnchor="end">
+                  R2
+                  <tspan x="110" dy="19">
+                    {resistance(d.bottom)}
+                  </tspan>
+                </text>
+                {d.load > 0 && (
+                  <>
+                    <circle cx="130" cy="196" r="3.5" />
+                    <text x="248" y="149">
+                      Load
+                      <tspan x="248" dy="19">
+                        {resistance(d.load)}
+                      </tspan>
+                    </text>
+                  </>
+                )}
+                <text x="158" y="222">
+                  GND · 0 V
+                </text>
+              </g>
+              <g fill="var(--green)">
+                <path d="M130 108H228" stroke="var(--green)" strokeWidth="3" />
+                <circle cx="130" cy="108" r="5" />
+                <circle cx="228" cy="108" r="5" />
+                <text x="228" y="72" textAnchor="middle" fontWeight="600">
+                  OUT
+                  <tspan x="228" dy="20">
+                    {fmt(d.out)} V
+                  </tspan>
+                </text>
+              </g>
+            </svg>
+          )}
+        </div>
+        {d && (
+          <>
+            {d.target > 0 && (
+              <div className={styles.pairs}>
+                <h3>Closest pairs for {fmt(d.target)} V</h3>
+                <div className={styles.hint}>
+                  R1 and R2 range from 100 Ω to 100 kΩ.{" "}
+                  {d.load
+                    ? "Estimates include your " + resistance(d.load) + " load."
+                    : "Estimates assume no load."}
+                </div>
+                {([12, 24] as const).map((series) => {
+                  const p = dividerPair(d.vin, d.target, d.load, series, d.top);
+                  return (
+                    <div key={series} className={styles.pair}>
+                      <div>
+                        <strong>{fmt(p.out)} V</strong>{" "}
+                        <span>{errorLabel(p.out, d.target)}</span>
+                        <div>
+                          R1 {resistance(p.top)} · R2 {resistance(p.bottom)}
+                        </div>
+                      </div>
+                      <ActionButton
+                        onClick={() =>
+                          set([
+                            v[0],
+                            inputResistance(p.top),
+                            inputResistance(p.bottom),
+                            v[3],
+                            v[4],
+                          ])
+                        }
+                      >
+                        Use E{series}
+                      </ActionButton>
+                    </div>
+                  );
+                })}
+                <div className={styles.hint}>
+                  A positive error means the output exceeds your target. Check
+                  the pin limit.
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
       {d && (
         <>
-          <svg
-            viewBox="0 0 340 206"
-            role="img"
-            aria-label={`Input ${v[0]} V through R1 ${v[1]} ohms to output ${fmt(d.out)} V. R2 ${v[2]} ohms ${d.load ? "and parallel load " + v[3] + " ohms " : ""}to common ground.`}
-            className="w-full max-w-md mx-auto font-mono text-sm"
-          >
-            <g fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M118 15v23h-8v34h16V38h-8 M118 72v43h-8v34h16v-34h-8 M118 149v32m-14 0h28m-23 5h18m-13 5h8 M118 94h108" />
-              {d.load > 0 && (
-                <path d="M226 94v21h-8v34h16v-34h-8 M226 149v19H118" />
-              )}
-            </g>
-            <g fill="currentColor">
-              <circle cx="118" cy="15" r="4" />
-              <circle cx="118" cy="94" r="4" />
-              <circle cx="226" cy="94" r="4" />
-              <text x="104" y="20" textAnchor="end">
-                {fmt(d.vin)} V
-              </text>
-              <text x="96" y="50" textAnchor="end">
-                R1
-                <tspan x="96" dy="18">
-                  {fmt(d.top)} Ω
-                </tspan>
-              </text>
-              <text x="96" y="127" textAnchor="end">
-                R2
-                <tspan x="96" dy="18">
-                  {fmt(d.bottom)} Ω
-                </tspan>
-              </text>
-              <text x="226" y="81" textAnchor="middle">
-                OUT {fmt(d.out)} V
-              </text>
-              {d.load > 0 && (
-                <text x="244" y="127">
-                  Load
-                  <tspan x="244" dy="18">
-                    {fmt(d.load)} Ω
-                  </tspan>
-                </text>
-              )}
-              <text x="146" y="194">
-                GND 0 V
-              </text>
-            </g>
-          </svg>
-          {d.target > 0 && (
-            <>
-              <h3>Closest pairs for {fmt(d.target)} V</h3>
-              <small>
-                100 Ω to 100 kΩ per resistor, including your load. Check
-                positive errors against the input limit before wiring.
-              </small>
-              {([12, 24] as const).map((series) => {
-                const p = dividerPair(d.vin, d.target, d.load, series, d.top);
-                return (
-                  <div
-                    key={series}
-                    className="flex flex-wrap gap-2 justify-between items-center"
-                  >
-                    <div>
-                      <strong>
-                        E{series} · {fmt(p.out)} V
-                      </strong>{" "}
-                      ({fmt(((p.out - d.target) / d.target) * 100)}%)
-                      <br />
-                      R1 {p.top} Ω · R2 {p.bottom} Ω
-                    </div>
-                    <ActionButton
-                      onClick={() =>
-                        set([v[0], String(p.top), String(p.bottom), v[3], v[4]])
-                      }
-                    >
-                      Use E{series}
-                    </ActionButton>
-                  </div>
-                );
-              })}
-            </>
-          )}
-          <div className="flex gap-2 flex-wrap">
+          <div className={styles.actions}>
             <Copy
               label="Copy results"
               value={[
@@ -181,13 +253,9 @@ export function Divider() {
         tool="voltage-divider"
         values={v}
         title={
-          v[0] +
-          " V · " +
-          v[1] +
-          " Ω / " +
-          v[2] +
-          " Ω" +
-          (v[3] ? " · load " + v[3] + " Ω" : "")
+          d
+            ? `${fmt(d.vin)} V · ${resistance(d.top)} / ${resistance(d.bottom)}${d.load ? " · load " + resistance(d.load) : ""}`
+            : ""
         }
         restore={set}
         valid={valid}

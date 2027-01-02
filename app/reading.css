@@ -382,6 +382,7 @@ main .reading-nav > button {
   gap: 2px 12px;
 }
 .reading-facts dt {
+  text-wrap: balance;
   flex: 0 0 8rem;
   color: var(--green);
   font-size: 13px;
