@@ -177,6 +177,7 @@ export const workshop: Resource[] = [
       "/pcb-tools",
       "/discoveries/nevenfo--kicad-agentic-mcp",
       "/software/tscircuit-pcb-viewer",
+      "/software/kouhei1970--kouroute",
     ],
     notes: [
       [

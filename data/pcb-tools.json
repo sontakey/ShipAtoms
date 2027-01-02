@@ -4702,5 +4702,37 @@
     "activityFlag": "",
     "input": "Allegro, Altium, ODB++, PADS, KiCad or HFSS EDB board files",
     "output": "2D and 3D measurements, PNG or SVG views and CSV length comparisons"
+  },
+  {
+    "name": "KouRoute",
+    "slug": "kouhei1970--kouroute",
+    "href": "/software/kouhei1970--kouroute",
+    "existing": true,
+    "category": "Libraries and automation",
+    "officialUrl": "https://github.com/kouhei1970/KouRoute",
+    "repoUrl": "https://github.com/kouhei1970/KouRoute",
+    "license": "MIT",
+    "source": "Open source",
+    "delivery": [
+      "CLI"
+    ],
+    "pricing": "Free",
+    "filePrivacy": "Local",
+    "formats": [
+      "KiCad"
+    ],
+    "maintenance": "v0.7.0 released 2026-12-31 UTC",
+    "summary": "KouRoute is a KiCad autorouter. It routes a placed board, runs KiCad’s design rules check and can optionally place parts first.",
+    "limitations": "No differential pairs or length matching, through vias only, and no current, noise or heat calculations. It can use many vias in pads. None of the documented boards has been built.",
+    "verificationSources": [
+      "https://github.com/kouhei1970/KouRoute",
+      "https://github.com/kouhei1970/KouRoute/blob/main/README.en.md",
+      "https://github.com/kouhei1970/KouRoute/releases/tag/v0.7.0"
+    ],
+    "start": "Run the bundled demo with uvx, then open the routed demo board in KiCad and compare it with the unrouted one.",
+    "privacyNote": "Routing runs on your computer. If you ask a coding agent to run it, that agent can send board details to its model provider.",
+    "activityFlag": "",
+    "input": "Placed KiCad board (.kicad_pcb with its .kicad_pro)",
+    "output": "Separate routed .kicad_pcb, DRC report and result summary"
   }
 ]

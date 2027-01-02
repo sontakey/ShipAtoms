@@ -27,6 +27,8 @@ In PCB Editor use Update PCB from Schematic. Draw one closed perimeter on Edge.C
 
 Place the connector at the accessible edge and the LED where it will be visible. Route the supply and its return. Mark polarity on silkscreen away from exposed pads. Refill zones after moving tracks. Run Design Rules Checker (DRC) with schematic parity enabled. Resolve unconnected items, clearance errors and outline gaps. Inspect the actual copper under any warning you exclude.
 
+To see what an autorouter does with a placed board, try [KouRoute](/software/kouhei1970--kouroute) on its bundled four-layer demo. It writes a separate routed copy and leaves your file untouched. Draw power and fast-signal tracks yourself first, then run DRC again on the routed copy.
+
 ## release | Inspect the files the factory will receive
 
 Plot Gerbers for all used copper layers, both solder masks, required silkscreens and Edge.Cuts. Include paste layers when ordering a stencil. Generate Excellon drills using a consistent origin and the fabricator's plated and non-plated hole convention. Unpack the final ZIP in an empty directory and load those files into Gerber Viewer.

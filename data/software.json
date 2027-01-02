@@ -7786,5 +7786,32 @@
    "How to use"
   ],
   "compatibilityNote": "Use inferred shapes to understand layout. Check the original drawings or measure the hardware before cutting an opening or placing a mounting hole."
+ },
+ {
+  "slug": "kouhei1970--kouroute",
+  "repo": "kouhei1970/KouRoute",
+  "category": "Design and simulation",
+  "url": "https://github.com/kouhei1970/KouRoute",
+  "projectSlug": null,
+  "stars": 37,
+  "forks": 3,
+  "license": "MIT",
+  "language": "Python",
+  "pushedAt": "2027-01-01T16:06:27Z",
+  "description": "Route the copper on a placed KiCad board from one command, then check the copy in KiCad. KouRoute is a young MIT autorouter by Kouhei: a Python command that drives a C router and KiCad’s own design rules check, with optional part placement.",
+  "topics": [
+   "KiCad",
+   "PCB",
+   "autorouter",
+   "placement",
+   "DRC"
+  ],
+  "homepage": "",
+  "archived": false,
+  "verifiedDate": "2027-01-01",
+  "usage": "Try the bundled demo board first. For your own board, place the parts and draw the outline in KiCad, save, and route a copy. KouRoute writes a new _routed.kicad_pcb file and leaves your board untouched.",
+  "compatibleHardware": [],
+  "guideSections": [],
+  "compatibilityNote": "Needs KiCad 7 or newer and uv. ShipAtoms ran the v0.7.0 demo on Linux with KiCad 9.0.2. The board was not fabricated."
  }
 ]

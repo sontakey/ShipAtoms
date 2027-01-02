@@ -73,6 +73,8 @@ On this simple two-layer design, try routing the supply and signal on top while 
 
 If you later move USB onto the carrier, revisit the layout rules. USB data lines form a differential pair. Their impedance depends on the copper geometry and the insulating layers in the factory’s board stack. Copying a pair of trace widths from an unrelated board gives no assurance that your stack produces the same result.
 
+To try autorouting on a placed KiCad board, [KouRoute](/software/kouhei1970--kouroute) is a free MIT command-line router with a bundled demo. It does not route differential pairs or calculate current, so draw those tracks by hand first and keep them with its --keep-tracks option.
+
 ## checks | Step 5. Run electrical, layout and mechanical checks
 
 Update the PCB from the reviewed schematic. Run DRC with schematic parity checking enabled where available. Resolve unconnected pads, clearance errors, overlapping holes and outline problems. Open the exclusions list and read every exception. Save the reports with the board revision. [KiCad’s command-line manual](@cli) covers repeatable checks when you are ready to automate them.
