@@ -94,9 +94,12 @@ test("escaped em dashes count as em dashes", () => {
 });
 
 test("only listed verbatim fields in listed files skip the rules", () => {
-  const quote = "Building a robot lamp — a stunning year-end project!";
-  // Exempt: the exact X post excerpt in x-demos.json.
-  assert.deepEqual(check("data/x-demos.json", JSON.stringify([{ summary: quote, title: quote }])).counts, { "ai-tell": 0, "long-paragraph": 0, "em-dash": 0 });
+  const quote = "Building a robot lamp — a stunning year-end project and more...";
+  // Exempt: an imported X post excerpt, which the importer truncates with an ellipsis.
+  assert.deepEqual(check("data/x-demos.json", JSON.stringify([{ summary: quote }])).counts, { "ai-tell": 0, "long-paragraph": 0, "em-dash": 0 });
+  // Not exempt: a summary ShipAtoms wrote (no ellipsis), or the same text as a title.
+  assert.equal(check("data/x-demos.json", JSON.stringify([{ summary: "A robot lamp — built in a week." }])).counts["em-dash"], 1);
+  assert.equal(check("data/x-demos.json", JSON.stringify([{ title: quote }])).counts["em-dash"], 1);
   // Not exempt: the same key in another file, or an editorial key in the same file.
   assert.equal(check("data/software.json", JSON.stringify([{ summary: quote }])).counts["em-dash"], 1);
   assert.equal(check("data/x-demos.json", JSON.stringify([{ summary: quote, note: "Our note — with a dash." }])).counts["em-dash"], 1);
@@ -107,6 +110,6 @@ test("only listed verbatim fields in listed files skip the rules", () => {
   // The list stays narrow: data files only, a few keys each.
   for (const [file, keys] of Object.entries(VERBATIM)) {
     assert.match(file, /^data\/[\w-]+\.json$/);
-    assert.ok(keys.length <= 2 && keys.every((k) => ["title", "summary", "bio"].includes(k)), file);
+    assert.ok(Object.keys(keys).length === 1 && ["title", "summary", "bio"].includes(Object.keys(keys)[0]), file);
   }
 });

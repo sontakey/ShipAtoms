@@ -24,13 +24,17 @@ export const RULES = ["ai-tell", "long-paragraph", "em-dash"];
 
 // Verbatim third-party text that import routines copy exactly: X post excerpts,
 // captured page titles, GitHub bios and paper titles. Only these JSON keys in
-// these files are exempt. Other strings in the same object are still checked,
-// with the exact verbatim text removed, so ShipAtoms' own copy never escapes.
+// these files are exempt, and only when the value passes its test. Other strings
+// in the same object are still checked, with the exact verbatim text removed, so
+// ShipAtoms' own copy never escapes.
+const always = () => true;
+// Imported X excerpts are truncated with an ellipsis. Summaries ShipAtoms writes are not.
+const excerpt = (v) => /(\.\.\.|\u2026)$/.test(v.trim());
 export const VERBATIM = {
-  "data/x-demos.json": ["title", "summary"],
-  "data/captures.json": ["title"],
-  "data/authors.json": ["bio"],
-  "data/research.json": ["title"],
+  "data/x-demos.json": { summary: excerpt },
+  "data/captures.json": { title: always },
+  "data/authors.json": { bio: always },
+  "data/research.json": { title: always },
 };
 // U+2014 and its HTML entity forms, which data strings can carry into rendered HTML.
 const EM_DASH = /\u2014|&mdash;|&#8212;|&#x2014;/gi;
@@ -96,10 +100,11 @@ export function units(file, source) {
   if (file.endsWith(".json")) {
     const lines = source.split("\n");
     let i = 0;
-    const verbatim = new Set(VERBATIM[file] ?? []);
+    const rules = VERBATIM[file] ?? {};
+    const isVerbatim = (k, x) => typeof x === "string" && Object.hasOwn(rules, k) && rules[k](x);
     const walk = (v, key, siblings) => {
       if (typeof v === "string") {
-        if (verbatim.has(key)) return;
+        if (isVerbatim(key, v)) return;
         // Remove verbatim sibling text, such as a bio quoted inside a description.
         for (const q of siblings) if (q.length >= 12) v = v.split(q).join(" ");
         // Find the value's line cheaply; exact lines only matter for messages.
@@ -109,7 +114,7 @@ export function units(file, source) {
         if (i >= lines.length) i = 0;
       } else if (Array.isArray(v)) v.forEach((x) => walk(x, key, []));
       else if (v && typeof v === "object") {
-        const quotes = Object.entries(v).filter(([k, x]) => verbatim.has(k) && typeof x === "string").map(([, x]) => x);
+        const quotes = Object.entries(v).filter(([k, x]) => isVerbatim(k, x)).map(([, x]) => x);
         for (const [k, x] of Object.entries(v)) walk(x, k, quotes);
       }
     };

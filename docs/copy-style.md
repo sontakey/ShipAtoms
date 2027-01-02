@@ -67,13 +67,13 @@ Existing violations are capped per file and per rule in `data/copy-style-baselin
 
 ### Verbatim third-party text
 
-Import routines copy some text exactly, and we don't rewrite quotes. Only these JSON keys are exempt, and only in these files (`VERBATIM` in `scripts/copy-style.mjs`):
+Import routines copy some text exactly, and we don't rewrite quotes. Only these JSON keys are exempt, only in these files and only when the value passes its test (`VERBATIM` in `scripts/copy-style.mjs`):
 
 | File | Keys | Source |
 |---|---|---|
-| `data/x-demos.json` | `title`, `summary` | X post excerpts |
+| `data/x-demos.json` | `summary`, only when it ends in an ellipsis | X post excerpts, which the importer truncates |
 | `data/captures.json` | `title` | A captured page's own title |
 | `data/authors.json` | `bio` | GitHub bio |
 | `data/research.json` | `title` | Paper title |
 
-Every other field is checked, including editorial fields in the same files. If a field quotes a verbatim sibling, such as a description that ends with the bio, the quoted text is removed and the rest is still checked. Don't add an exemption for ShipAtoms' own writing. If a routine starts importing new verbatim text, add only that key and a test.
+Every other field is checked, including editorial fields in the same files. A summary ShipAtoms writes in `x-demos.json` has no ellipsis, so it is checked. If a field quotes a verbatim sibling, such as a description that ends with the bio, the quoted text is removed and the rest is still checked. Don't add an exemption for ShipAtoms' own writing. If a routine starts importing new verbatim text, add only that key and a test.
