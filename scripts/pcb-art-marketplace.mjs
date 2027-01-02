@@ -81,7 +81,7 @@ async function setup(width, height, theme = "light", motion = "reduce") {
   return page;
 }
 async function visit(page, path) {
-  const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+  const response = await page.goto(path, { waitUntil: "load" });
   assert.equal(response.status(), 200, path);
   const size = (await response.body()).length;
   assert.ok(
@@ -91,6 +91,19 @@ async function visit(page, path) {
   report.pages[path] = size;
   await page.evaluate(() => document.fonts.ready);
   if (path.startsWith(marketPath)) {
+    if (path !== marketPath) {
+      const actions = page.locator(".lead-actions");
+      for (const name of ["Order this board", "Personalize"]) {
+        const link = actions.getByRole("link", { name, exact: true });
+        const rect = await link.boundingBox();
+        assert.ok(
+          rect &&
+            rect.y >= 0 &&
+            rect.y + rect.height <= page.viewportSize().height,
+          path + " " + name + " below fold",
+        );
+      }
+    }
     const schema = await page
       .locator('script[type="application/ld+json"]')
       .evaluateAll((scripts) =>
@@ -344,7 +357,9 @@ async function detail(page, item, index) {
     await shot(page, "desktop-live");
     await audit(page, "desktop-live");
   }
-  await page.getByRole("link", { name: "Get it made", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Order this board", exact: true })
+    .click();
   await ready(page);
   await btn(page, "10 boards").click();
   await ready(page);
@@ -394,7 +409,9 @@ async function originalSafety(page) {
     return route.continue();
   });
   await visit(page, originalPath(texas));
-  await page.getByRole("link", { name: "Get it made", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Order this board", exact: true })
+    .click();
   await btn(page, "Retry checks").waitFor();
   assert.equal(await page.locator(".pcbFab a").count(), 0);
   assert.ok(await btn(page, "Download Gerber ZIP").isDisabled());
@@ -483,7 +500,9 @@ async function layout(width, height, theme = "light") {
     .first()
     .evaluate((el) => el.decode());
   await shot(page, prefix + "-detail");
-  await page.getByRole("link", { name: "Get it made", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Order this board", exact: true })
+    .click();
   await ready(page);
   await shot(page, prefix + "-order");
   if (width === 390 && theme === "light") await mobileHandoffs(page, fuji);
@@ -559,7 +578,9 @@ try {
     const page = await setup(390, 844);
     const fuji = originals[1];
     await visit(page, originalPath(fuji));
-    await page.getByRole("link", { name: "Get it made", exact: true }).tap();
+    await page
+      .getByRole("link", { name: "Order this board", exact: true })
+      .tap();
     await ready(page);
     await mobileHandoffs(page, fuji);
     await page.context().close();

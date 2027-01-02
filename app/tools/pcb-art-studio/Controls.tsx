@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PcbIcon } from "@/components/PcbIcon";
 
-const points = [44, 0.51, 0.71];
+const points = [56, 0.54, 0.71];
 const positions = ["peek", "half", "full"] as const;
 export type Snap = (typeof positions)[number];
 type Sheet = typeof import("@base-ui/react/drawer").Drawer;
@@ -30,18 +30,20 @@ function followDrawer(popup: HTMLDivElement | null) {
   };
 }
 
-// The nonmodal drawer ends above the tabs. Use that same box for Base UI's
-// measurements and the preview, including after rotation or a browser bar resize.
+// Base UI and the preview measure the same space above the safe inset.
+// The step bar sits over the dock. Only Order stays visible at the peek.
 export default function Controls({
   snap,
   setSnap,
   title,
+  design,
   status,
   children,
 }: {
   snap: Snap;
   setSnap: (snap: Snap) => void;
   title: string;
+  design: string;
   status: string;
   children: ReactNode;
 }) {
@@ -82,7 +84,7 @@ export default function Controls({
       >
         <PcbIcon name="down" />
       </button>
-      <strong>{title}</strong>
+      <strong>{portrait && snap === "peek" ? design : title}</strong>
       <div className="pcbGrip" />
       <span className="pcbSaved" title={status}>
         {status === "Saved on device" ? (
@@ -111,6 +113,9 @@ export default function Controls({
     <div
       className="pcbScroll"
       id="pcb-controls"
+      role="region"
+      aria-label={title}
+      tabIndex={-1}
       data-base-ui-swipe-ignore=""
       inert={portrait && snap === "peek"}
     >

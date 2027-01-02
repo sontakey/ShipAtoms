@@ -13,9 +13,15 @@ const output = folder + "/" + (before ? "before" : safari ? "webkit" : "after");
 const path = "/tools/pcb-art-studio";
 const sizes = {
   desktop: [1440, 900],
+  "small-portrait": [320, 568],
+  "compact-portrait": [375, 844],
   "iphone-portrait": [390, 844],
+  "max-portrait": [430, 932],
   "android-portrait": [360, 780],
+  "small-landscape": [568, 320],
+  "compact-landscape": [844, 375],
   "iphone-landscape": [844, 390],
+  "max-landscape": [932, 430],
   "android-landscape": [780, 360],
 };
 const steps = before
@@ -31,6 +37,13 @@ const browser = safari
 const results = {};
 const errors = [];
 const button = (page, name) => page.getByRole("button", { name, exact: true });
+async function tool(page, name) {
+  // Base UI releases the popup after restoring focus to its trigger.
+  await page.locator(".pcbMoreMenu").waitFor({ state: "detached" });
+  if (!(await button(page, name).isVisible())) await button(page, "More").tap();
+  await button(page, name).tap();
+  await page.locator(".pcbMoreMenu").waitFor({ state: "detached" });
+}
 const select = (page, index) =>
   page.locator(".pcbSteps button").nth(index).click();
 
@@ -86,6 +99,12 @@ async function capture(page, key) {
         ".pcbApp :is(button, summary, a, input, select, textarea, .pcbGrip)",
       ),
     ].filter((el) => el.getClientRects().length && !el.closest("[inert]"));
+    // A translated drawer can report 43.999969px for a 44px target. Keep
+    // subpixel regressions visible while removing transform roundoff.
+    const targetSize = (el) => {
+      const { width, height } = el.getBoundingClientRect();
+      return Math.round(Math.min(width, height) * 1000) / 1000;
+    };
     const inputs = targets.filter((el) => el.matches("input,select,textarea"));
     const scroll = document.querySelector(".pcbScroll");
     const viewer = document.querySelector(".pcbLive .pcb3dRoot");
@@ -93,6 +112,8 @@ async function capture(page, key) {
       scroll: scrollY,
       overflow: document.documentElement.scrollWidth - innerWidth,
       stage: box(".pcbStage"),
+      order: box(".pcbSteps button:last-child"),
+      rail: box(".pcbRail"),
       art: box(".pcbViewport"),
       steps: box(".pcbSteps"),
       panel: box(".pcbPanel"),
@@ -109,11 +130,9 @@ async function capture(page, key) {
             ...inputs.map((el) => parseFloat(getComputedStyle(el).fontSize)),
           )
         : null,
-      shortest: Math.min(
-        ...targets.map((el) => Math.min(el.offsetHeight, el.offsetWidth)),
-      ),
+      shortest: Math.min(...targets.map(targetSize)),
       short: targets
-        .filter((el) => Math.min(el.offsetWidth, el.offsetHeight) < 44)
+        .filter((el) => targetSize(el) < 44)
         .map((el) => [
           el.outerHTML.slice(0, 135),
           el.offsetWidth,
@@ -131,13 +150,14 @@ async function capture(page, key) {
     animations: "disabled",
     scale: "css",
   });
-  if (before || key.startsWith("desktop")) return;
+  if (before) return;
+  assert.deepEqual(metrics.short, [], key);
+  if (key.startsWith("desktop")) return;
   const { width, height } = page.viewportSize();
   const { stage, body, steps, grip, header, art } = metrics;
   assert.equal(metrics.scroll, 0, key);
   assert.equal(metrics.overflow, 0, key);
   assert.equal(metrics.nestedOverflow, 0, key);
-  assert.deepEqual(metrics.short, [], key);
   assert.ok(
     metrics.tabSize >= 12 &&
       (metrics.inputSize === null || metrics.inputSize >= 16),
@@ -169,7 +189,13 @@ async function capture(page, key) {
     );
   }
   assert.ok(Math.abs(steps[1] + steps[3] - height) <= 1, key);
-  assert.ok(Math.abs(body[1] + body[3] - steps[1]) <= 1, key);
+  const [x, y, w, h] = metrics.order;
+  assert.ok(x + w <= width && y >= steps[1] && y + h <= height, key);
+  if (width < height && metrics.snap === "peek") {
+    assert.equal(body[3], 0, key);
+    assert.equal(grip[3], 56, key);
+    assert.ok(Math.abs(grip[1] - steps[1]) <= 1, key);
+  } else assert.ok(Math.abs(body[1] + body[3] - steps[1]) <= 1, key);
   if (width < height)
     assert.ok(Math.abs(stage[1] + stage[3] - grip[1]) <= 1, key);
   else assert.ok(Math.abs(stage[0] + stage[2] - grip[0]) <= 1, key);
@@ -180,7 +206,14 @@ async function layouts(page, name) {
   const mobile = name !== "desktop";
   if (mobile && !before) {
     assert.equal(await button(page, "Share").count(), 0);
-    assert.equal(await button(page, "Layers").count(), 1);
+    assert.equal(await button(page, "More").count(), 1);
+    assert.equal(await button(page, "Order").count(), 1);
+    assert.equal(
+      await page
+        .locator(".pcbActions:visible, .pcbDesktopCamera:visible")
+        .count(),
+      0,
+    );
     assert.equal(await page.locator(".pcbSteps button:visible").count(), 6);
     assert.equal(
       await page.locator('input[type="file"]').getAttribute("accept"),
@@ -188,10 +221,20 @@ async function layouts(page, name) {
     );
   }
   for (const [i, step] of steps.entries()) {
-    if (i) await select(page, i);
+    if (i === 5 && !before) await button(page, "Order").click();
+    else if (i) await select(page, i);
     const key = name + "-" + step;
-    if (i === 5 && !before)
+    if (i === 5 && !before) {
       await page.waitForSelector('.pcbProof[data-ready="yes"]');
+      assert.ok(await button(page, "Download Gerber ZIP").isEnabled());
+      if (portrait) {
+        assert.equal(
+          await page.locator(".pcbGrid").getAttribute("data-snap"),
+          "full",
+        );
+        await button(page, "Collapse controls").tap();
+      }
+    }
     await page.waitForTimeout(220);
     if (before || !mobile) {
       await capture(page, key);
@@ -212,7 +255,7 @@ async function layouts(page, name) {
       assert.ok(
         results[key + "-half"].body[3] < results[key + "-full"].body[3],
       );
-      await select(page, i);
+      await button(page, "Expand controls").tap();
     }
     if (i === 3) {
       await page.locator(".pcbScroll").evaluate((el) => {
@@ -227,17 +270,17 @@ async function layouts(page, name) {
         await page.locator(".pcbMetal").last().getAttribute("aria-pressed"),
         "true",
       );
-      await button(page, "Undo").tap();
+      await tool(page, "Undo");
       await page.waitForSelector('.pcbStage[aria-busy="false"]');
     }
   }
   if (before || !mobile) return;
-  await button(page, "Layers").tap();
+  await tool(page, "Layers");
   await button(page, "Copper").tap();
   await capture(page, name + "-layers");
   await button(page, "Show back layers").tap();
   await page.locator('.pcbFlat canvas[aria-label^="Back"]').waitFor();
-  await button(page, "3D").tap();
+  await tool(page, "3D");
   await button(page, "Cinematic preview").tap();
   await page.waitForSelector('.pcbLive [data-motion="paused"]');
   await capture(page, name + "-cinematic");
@@ -313,14 +356,14 @@ async function gestures(page, name) {
     const frame = await page.locator(".pcbDrawerArea").boundingBox();
     for (const [target, fraction] of [
       ["full", 0.71],
-      ["half", 0.51],
+      ["half", 0.54],
       ["peek", 0],
-      ["half", 0.51],
+      ["half", 0.54],
     ]) {
       const b = await page.locator(".pcbGrip").boundingBox(),
         x = b.x + b.width / 2;
       const y =
-        frame.y + frame.height - Math.max(44, frame.height * fraction) + 22;
+        frame.y + frame.height - Math.max(56, frame.height * fraction) + 22;
       await swipe([[x, b.y + 22]], [[x, y]], true);
       assert.equal(
         await page.locator(".pcbGrid").getAttribute("data-snap"),
@@ -359,7 +402,7 @@ async function gestures(page, name) {
       "camera moved after snap",
     );
   }
-  await button(page, "Reset view").tap();
+  await tool(page, "Reset view");
   await swipe(
     [
       [x - 55, y],
@@ -372,6 +415,9 @@ async function gestures(page, name) {
   );
   const pinch = await silhouette(page);
   assert.ok(pinch.pixels > start.pixels * 1.15, "pinch");
+  // Measure pan at the fitted scale. A pinched board can cover both
+  // edges of the frame, hiding movement from the silhouette centroid.
+  await tool(page, "Reset view");
   await swipe(
     [
       [x - 45, y],
@@ -383,8 +429,8 @@ async function gestures(page, name) {
     ],
   );
   const pan = await silhouette(page);
-  assert.ok(pan.x > pinch.x + 16, "pan");
-  await button(page, "Reset view").tap();
+  assert.ok(pan.x > start.x + 16, "pan");
+  await tool(page, "Reset view");
   const reset = await silhouette(page);
   assert.ok(
     Math.abs(start.pixels - reset.pixels) < start.pixels * 0.01,
@@ -410,7 +456,7 @@ async function rotate(page) {
     await capture(page, key);
     const { steps, stage, header } = results[key];
     assert.ok(stage[0] >= left && steps[0] + steps[2] <= width - right);
-    assert.ok(header[3] >= top + 66);
+    assert.equal(header[3], top + 53);
     const button = await page.locator(".pcbSteps button").first().boundingBox();
     assert.ok(button.y + button.height <= height - bottom);
     assert.ok(
@@ -433,9 +479,9 @@ async function rotate(page) {
     "SUNDOWN",
   );
   await select(page, 3);
-  await button(page, "Layers").tap();
+  await tool(page, "Layers");
   await resize(568, 320, 0, 0, 0, 0, "compact-landscape-layers");
-  await button(page, "3D").tap();
+  await tool(page, "3D");
   await button(page, "Cinematic preview").tap();
   await page.waitForSelector('.pcbLive [data-motion="paused"]');
   await capture(page, "compact-landscape-cinematic");
@@ -448,6 +494,80 @@ async function rotate(page) {
   await page.waitForFunction(() => scrollY === 0);
 }
 
+// The same target must open ordering from peek, the editing sheet and a
+// scrolled panel. A blank upload can never hand off the previous board.
+async function orderAndRail(page) {
+  const order = button(page, "Order");
+  const rail = page.locator(".pcbRail");
+  const more = button(page, "More");
+  const opacity = () =>
+    rail.evaluate((el) => Number(getComputedStyle(el).opacity));
+  await select(page, 0);
+  await page.locator(".pcbLive .pcb3dRoot").tap();
+  await page.waitForTimeout(3250);
+  assert.equal(await opacity(), 0.28);
+  await capture(page, "idle-rail");
+  await more.focus();
+  assert.equal(await opacity(), 1);
+  await page.keyboard.press("Enter");
+  await page.locator(".pcbMoreMenu").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator(".pcbMoreMenu").waitFor({ state: "detached" });
+  assert.ok(await more.evaluate((el) => document.activeElement === el));
+  await button(page, "Collapse controls").tap();
+  await capture(page, "collapsed");
+  const peek = await order.boundingBox();
+  await order.tap();
+  await page.waitForSelector('.pcbProof[data-ready="yes"]');
+  await capture(page, "from-peek");
+  const expanded = await order.boundingBox();
+  assert.ok(
+    Math.abs(peek.x - expanded.x) < 1 && Math.abs(peek.y - expanded.y) < 3,
+  );
+  await more.tap();
+  const menu = page.locator(".pcbMoreMenu");
+  await menu.getByRole("button", { name: "View back" }).tap({ trial: true });
+  assert.ok(await menu.evaluate((el) => el.scrollHeight <= el.clientHeight));
+  const box = await menu.boundingBox(),
+    stage = await page.locator(".pcbStage").boundingBox();
+  assert.ok(box.y >= stage.y && box.y + box.height <= stage.y + stage.height);
+  await capture(page, "more");
+  await button(page, "View back").tap();
+  await tool(page, "View front");
+  await tool(page, "Zoom in");
+  await tool(page, "Zoom out");
+  await tool(page, "Reset view");
+  await button(page, "10 boards").tap();
+  await page.waitForSelector('.pcbProof[data-ready="yes"]');
+  const scroller = page.locator(".pcbScroll");
+  await scroller.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await order.tap();
+  assert.equal(await scroller.evaluate((el) => el.scrollTop), 0);
+  assert.equal(
+    await button(page, "10 boards").getAttribute("aria-pressed"),
+    "true",
+  );
+  await select(page, 0);
+  await page.locator("input[type=file]").setInputFiles({
+    name: "empty.svg",
+    mimeType: "image/svg+xml",
+    buffer: Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"/>',
+    ),
+  });
+  await page.getByText(/No artwork remains/).waitFor();
+  await order.tap();
+  await page.getByText("Add artwork or pick a starter first.").waitFor();
+  await capture(page, "no-art");
+  assert.equal(await page.locator(".pcbFab a").count(), 0);
+  assert.equal(await button(page, "Download Gerber ZIP").count(), 0);
+  await button(page, "Choose artwork").tap();
+  await page.locator(".pcbPreset").first().tap();
+  await order.tap();
+  await page.waitForSelector('.pcbProof[data-ready="yes"]');
+  assert.ok(await button(page, "Download Gerber ZIP").isEnabled());
+}
+
 try {
   for (const name of Object.keys(sizes)) {
     if (process.env.DEVICE && name !== process.env.DEVICE) continue;
@@ -456,6 +576,7 @@ try {
     await layouts(page, name);
     if (!safari && !before && name !== "desktop") await gestures(page, name);
     if (!safari && !before && name === "iphone-portrait") await rotate(page);
+    if (!before && name === "compact-portrait") await orderAndRail(page);
     await page.close();
   }
   assert.deepEqual(errors, []);

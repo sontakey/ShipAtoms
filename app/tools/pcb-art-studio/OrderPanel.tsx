@@ -1,5 +1,11 @@
 "use client";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { originalZip, type Original } from "@/lib/pcb-art-studio/originals";
 import { reviewOriginal } from "@/lib/pcb-art-studio/originalReview";
 import { MerchantLink } from "@/components/MerchantLink";
@@ -35,6 +41,7 @@ type Props = {
   original?: Original;
   stale: boolean;
   change?: Change;
+  onAddArt?: () => void;
   batch: Batch;
   setBatch: (batch: Batch) => void;
   notify: (message: string) => void;
@@ -294,28 +301,9 @@ function Estimates({
         })}
       </div>
       <p className="pcbNote">
-        USD estimates from published prototype pricing.{" "}
-        {b.d.finish === "ENIG Gold"
-          ? "Gold and custom masks can cost more."
-          : "Custom masks can cost more."}{" "}
-        The fab confirms pricing and shipping.
+        USD estimates from published prototype pricing. Finish and shipping can
+        cost extra.
       </p>
-      <details className="pcbAssumptions">
-        <summary>How we estimate</summary>
-        <p>
-          Jan 2027 rates for standard two-layer boards. PCBWay starts at $5 for
-          ten, even when you need five. Elecrow starts at $1 for five, JLCPCB at
-          $2. We double five-board rates for ten.
-        </p>
-        <p>
-          OSH Park charges $5 per square inch for three purple ENIG boards. We
-          round up to full sets of three and use the outer dimensions.
-        </p>
-        <p>
-          Matte mask, ENIG and large gold areas can cost more. Lead times
-          exclude shipping. Confirm the final price and date with the shop.
-        </p>
-      </details>
       {Math.max(b.w, b.h) > 100 && (
         <p className="pcbNote">
           Over 100 mm. We scale the base by area above 100 cm². Ask for a
@@ -332,8 +320,10 @@ function Handoff({
   batch,
   onOrder,
   original,
+  children,
 }: {
   b: Board;
+  children: ReactNode;
   fab: Fab;
   batch: Batch;
   onOrder: (event: MouseEvent<HTMLAnchorElement>) => void;
@@ -347,9 +337,11 @@ function Handoff({
   useEffect(() => setCopied(""), [job]);
   return (
     <div className="pcbHandoff">
-      <h3>
-        {fab} · {price.copies} boards
-      </h3>
+      {!href && (
+        <h3>
+          {fab} · {price.copies} boards
+        </h3>
+      )}
       {original?.archive?.mask === "Blue" && (
         <p className="pcbColorNote">
           The render and KiCad file use blue. Ask the fab to change the mask to
@@ -369,8 +361,10 @@ function Handoff({
           </MerchantLink>
         </div>
       )}
+      {children}
       <p className="pcbNote">
-        {href && "Downloads the ZIP and opens " + fab + ". "}
+        {href &&
+          "Ordering downloads the ZIP and opens " + fab + " for a quote. "}
         {price.upload} Confirm these settings before paying.
       </p>
       <p className="pcbJob">{job}</p>
@@ -424,13 +418,15 @@ export default function OrderPanel({
   select,
   stale,
   change,
+  onAddArt,
   original,
   batch,
   setBatch,
   notify,
 }: Props) {
+  const hasArtwork = b?.counts.slice(1).some(Boolean);
   const { current, retry } = useReview(
-    stale ? undefined : b,
+    stale || !hasArtwork ? undefined : b,
     fab,
     batch,
     original,
@@ -487,12 +483,37 @@ export default function OrderPanel({
       setSaving(false);
     }
   }
-  if (!b || stale) return <p role="status">Preparing your board...</p>;
+  if (!b || stale || !hasArtwork)
+    return (
+      <>
+        <h2>Order from a fab</h2>
+        <p role="status" className="pcbNote">
+          {(!b && onAddArt) || (!stale && !hasArtwork)
+            ? "Add artwork or pick a starter first."
+            : "Preparing your board..."}
+        </p>
+        {onAddArt && !stale && (
+          <ActionButton className="pcbWide" onClick={onAddArt}>
+            <Icon name="art" /> Choose artwork
+          </ActionButton>
+        )}
+      </>
+    );
+  const downloadButton = (
+    <ActionButton
+      className="pcbWide"
+      disabled={!zip || saving}
+      onClick={() => void download()}
+    >
+      <Icon name="download" />
+      {saving ? "Saving export..." : "Download Gerber ZIP"}
+    </ActionButton>
+  );
   const failures = checks.filter((c) => c.status === "failed");
   const warnings = checks.filter((c) => c.status === "warning");
   return (
     <>
-      <h2>Get it made</h2>
+      <h2>Order from a fab</h2>
       <Estimates
         b={b}
         fab={fab}
@@ -510,7 +531,9 @@ export default function OrderPanel({
           batch={batch}
           original={original}
           onOrder={download}
-        />
+        >
+          {downloadButton}
+        </Handoff>
       )}
       <div
         className="pcbProof"
@@ -604,14 +627,23 @@ export default function OrderPanel({
         )}
         {!!checks.length && <Report checks={checks} />}
       </div>
-      <ActionButton
-        className="pcbWide"
-        disabled={!zip || saving}
-        onClick={() => void download()}
-      >
-        <Icon name="download" />
-        {saving ? "Saving export..." : "Download Gerber ZIP"}
-      </ActionButton>
+      {!zip && downloadButton}
+      <details className="pcbAssumptions">
+        <summary>How we estimate</summary>
+        <p>
+          Jan 2027 rates for standard two-layer boards. PCBWay starts at $5 for
+          ten, even when you need five. Elecrow starts at $1 for five, JLCPCB at
+          $2. We double five-board rates for ten.
+        </p>
+        <p>
+          OSH Park charges $5 per square inch for three purple ENIG boards. We
+          round up to full sets of three and use the outer dimensions.
+        </p>
+        <p>
+          Matte mask, ENIG and large gold areas can cost more. Lead times
+          exclude shipping. Confirm the final price and date with the shop.
+        </p>
+      </details>
       {unsaved && (
         <div className="pcbUnsaved">
           <p role="alert">

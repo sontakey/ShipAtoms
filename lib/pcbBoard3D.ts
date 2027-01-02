@@ -685,8 +685,10 @@ export async function createPcbViewer(
       void startTrace(ticket);
     }, 850);
   }
+  const defaultFill = mobile || card ? 0.86 : 0.87;
   let homeZoom = 1,
-    fitAspect = 1;
+    fitAspect = 1,
+    fill = defaultFill;
   function polarize(amount: number) {
     for (const face of model.faces) face.polarizer.value = amount;
   }
@@ -734,9 +736,7 @@ export async function createPcbViewer(
     controls.update();
     controls.enableDamping = !reduced;
     camera.zoom = 1;
-    camera.zoom =
-      (card ? 0.86 : studio ? (mobile ? 0.86 : 0.87) : 0.9) /
-      projectedExtent(true);
+    camera.zoom = (studio || card ? fill : 0.9) / projectedExtent(true);
     if (studio) homeZoom = camera.zoom;
     camera.updateProjectionMatrix();
     sceneDirty = true;
@@ -811,7 +811,7 @@ export async function createPcbViewer(
     controls.update();
     if (fit) {
       const size = projectedExtent();
-      const limit = mobile && !card ? 0.88 : 0.94;
+      const limit = mobile && !card ? Math.max(fill, 0.88) : 0.94;
       if (size > limit) camera.zoom *= limit / size;
     }
     camera.updateProjectionMatrix();
@@ -823,17 +823,24 @@ export async function createPcbViewer(
     if (width === w && height === h) return;
     cancelTrace();
     const previousAspect = w && h ? w / h : 0;
+    const previousFill = fill;
+    // The editor shares its mobile framing with the instant WebP poster.
+    // Cards and stand-alone viewers retain their original composition.
+    if (!card)
+      fill =
+        Number(getComputedStyle(canvas).getPropertyValue("--pcb-fill")) ||
+        defaultFill;
     w = width;
     h = height;
     camera.aspect = w / h;
     if (mobile) controls.rotateSpeed = 0.66 * Math.min(1, h / 300);
     renderer.setSize(w, h, false);
-    if (previousAspect && mobile && !card) {
+    if (previousAspect && !card && (mobile || fill !== defaultFill)) {
       // A drawer snap or rotation changes only the available framing. Retain
       // the user's orbit, zoom and two-finger pan, including a flipped board.
       const ratio =
-        Math.min(camera.aspect, fitAspect) /
-        Math.min(previousAspect, fitAspect);
+        (fill * Math.min(camera.aspect, fitAspect)) /
+        (previousFill * Math.min(previousAspect, fitAspect));
       homeZoom *= ratio;
       camera.zoom *= ratio;
       camera.updateProjectionMatrix();

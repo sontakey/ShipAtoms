@@ -2,6 +2,8 @@
 
 The studio, marketplace and shared boards use the same designs and 3D renderer. The six steps are Start, Art, Style, Board & finish, Preview in 3D and Get it made. The mobile editor keeps the canvas above a Base UI drawer. Pick any step directly. Preview includes the light sweep, film and sharing controls.
 
+Order opens the fab comparison from the desktop heading or the bottom right of the editor on phones. The collapsed drawer keeps that target next to the design name and save status. More holds layer inspection, board flip and reset. When space is tight it also holds zoom and history. Pinch and drag still work across the preview.
+
 ## Marketplace
 
 `lib/pcb-art-studio/originals.ts` lists eight ShipAtoms Originals. The five illustrations come from `engravings.ts` and the three landmarks from `landmarks.ts`. The guide and its guest artists have no role in this inventory. `prints.ts` reads the physical specs from the editor presets. Each detail page links to `/tools/pcb-art-studio?starter=<slug>`. Opening a remix puts the previous local draft one Undo away.
@@ -78,12 +80,15 @@ npm run build
 npm run start -- --hostname 127.0.0.1 --port 3598
 ```
 
+For a before and after comparison, run the coverage script against each build with a different `PCB_EVIDENCE` directory. At 375 × 844 it samples pixel centers on the live canvas with motion off. It counts alpha values of at least 240 and excludes points covered by a control. Each result includes the viewport area and visible percentage.
+
 In a second shell, run the checks below. The browser checks write evidence under `verification/pcb-art-v2/` or, for the motion checks, `verification/pcb-art-motion/`. The FPS probes count distinct frames with real WebGL draws on the main canvas. Use `--fps` for a five-second manual orbit after warmup, `--motion` for input, suspension and PNG checks, and `--motion-fps` for the automatic intro and at least one complete loop. Mobile uses Chromium touch emulation and fourfold CPU throttling.
 
 ```sh
 node --import tsx scripts/pcb-art-marketplace.mjs
 node --import tsx scripts/pcb-art-marketplace.mjs --webkit-handoffs
 node scripts/pcb-art-mobile.mjs
+node scripts/pcb-art-coverage.mjs
 node --import tsx scripts/pcb-art-browser.mjs --gallery
 node --import tsx scripts/pcb-art-browser.mjs --materials
 node --import tsx scripts/pcb-art-browser.mjs --responsive

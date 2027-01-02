@@ -35,13 +35,13 @@ export default function Order({ work }: { work: Print }) {
       className="pcbOrder pcbApp"
       ref={root}
       id="make"
-      aria-label="Get it made"
+      aria-label="Order from a fab"
     >
       {near ? (
         <OriginalOrder work={work} />
       ) : (
         <>
-          <h2>Get it made</h2>
+          <h2>Order from a fab</h2>
           <ActionLink href={remixPath(work.item)}>
             Open in studio <PcbIcon name="arrow" />
           </ActionLink>

@@ -26,12 +26,6 @@ export default function Page() {
       <div className="wrap pcbStudio">
         <Schema path={path} />
         <Breadcrumb parent={["/pcb-tools", "PCB tools"]}>Art studio</Breadcrumb>
-        <PageHero
-          art="featured-software"
-          summary="Turn your artwork into copper, ink and light."
-        >
-          PCB Art Studio
-        </PageHero>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -52,7 +46,14 @@ export default function Page() {
             ]),
           }}
         />
-        <Studio />
+        <Studio>
+          <PageHero
+            art="featured-software"
+            summary="Turn your artwork into copper, ink and light."
+          >
+            PCB Art Studio
+          </PageHero>
+        </Studio>
         <section id="layers" className="pcbLearn">
           <a className="pcbGuideJump" href="#studio">
             Back to the studio

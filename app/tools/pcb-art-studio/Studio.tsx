@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import PcbBoard3D, {
   autoPreviewDelay,
@@ -55,6 +56,7 @@ import {
   StartPanel,
   type Change,
 } from "./Inspector";
+import CameraRail, { Tool, type Command } from "./CameraRail";
 import Controls, { type Snap } from "./Controls";
 import OrderPanel from "./OrderPanel";
 import { findOriginal } from "@/lib/pcb-art-studio/originals";
@@ -160,33 +162,6 @@ function FilmLegend({
     </div>
   );
 }
-function Tool({
-  icon,
-  label,
-  run,
-  pressed,
-  disabled,
-}: {
-  icon: IconName;
-  label: string;
-  run: () => void;
-  pressed?: boolean;
-  disabled?: boolean;
-}) {
-  return (
-    <button
-      className="pcbTool"
-      type="button"
-      title={label}
-      aria-label={label}
-      disabled={disabled}
-      onClick={run}
-      aria-pressed={pressed}
-    >
-      <Icon name={icon} />
-    </button>
-  );
-}
 function localDraft(): Draft | undefined {
   const query = new URLSearchParams(location.search).get("design");
   if (query) {
@@ -223,9 +198,11 @@ function localDraft(): Draft | undefined {
 }
 
 export default function Studio({
+  children,
   initialCode,
   initialDesign = presets[0],
 }: {
+  children: ReactNode;
   initialCode?: string;
   initialDesign?: Design;
 }) {
@@ -249,7 +226,6 @@ export default function Studio({
   const cinema = playing || motion === "paused";
   const slider = useRef<HTMLInputElement>(null);
   const readout = useRef<HTMLTimeElement>(null);
-  const cinemaButton = useRef<HTMLButtonElement>(null);
   const latestMotion = useRef<Motion>("still");
   const [message, say] = useState(""),
     [saveStatus, setSaveStatus] = useState<"pending" | "saved" | "failed">(
@@ -451,10 +427,13 @@ export default function Studio({
       setFlat(false);
       if (snap === "full") setSnap("half");
     }
-    if (snap === "peek") setSnap("half");
+    if (index === 5) setSnap("full");
+    else if (snap === "peek") setSnap("half");
     const grid = stage.current?.querySelector(".pcbGrid");
     if (!grid) return;
-    const panel = grid.querySelector(".pcbScroll");
+    const panel = grid.querySelector<HTMLElement>(".pcbScroll");
+    if (index === 5)
+      requestAnimationFrame(() => panel?.focus({ preventScroll: true }));
     if (panel?.clientHeight || snap === "peek") panel?.scrollTo(0, 0);
     else if (grid.getBoundingClientRect().top < 0)
       grid.scrollIntoView({ block: "start", behavior: "instant" });
@@ -533,9 +512,13 @@ export default function Studio({
   }
   function exitCinema() {
     viewer.current?.cinematic("exit");
-    requestAnimationFrame(() =>
-      cinemaButton.current?.focus({ preventScroll: true }),
-    );
+    requestAnimationFrame(() => {
+      const buttons = stage.current?.querySelectorAll<HTMLButtonElement>(
+        'button[aria-label="Cinematic preview"]',
+      );
+      for (const button of buttons ?? [])
+        if (button.offsetWidth) button.focus({ preventScroll: true });
+    });
   }
   useEffect(() => {
     if (!cinema || share) return;
@@ -567,6 +550,69 @@ export default function Studio({
     });
   }
 
+  function layers() {
+    if (!flat) showRear(back);
+    setFlat(true);
+    viewer.current?.interrupt();
+  }
+  function view3D() {
+    activate(true);
+    setFlat(false);
+    if (unavailable) viewer.current?.retry();
+  }
+  const historyTools: Command[] = [
+    {
+      icon: "undo",
+      label: "Undo",
+      disabled: !past.length,
+      run: () => {
+        dispatch({ type: "undo" });
+        say("");
+      },
+    },
+    {
+      icon: "redo",
+      label: "Redo",
+      disabled: !future.length,
+      run: () => {
+        dispatch({ type: "redo" });
+        say("");
+      },
+    },
+  ];
+  const zoomIn: Command = {
+    icon: "zoomIn",
+    label: "Zoom in",
+    disabled: stale,
+    run: () => stageTool((v) => v.zoom(1.22)),
+  };
+  const zoomOut: Command = {
+    icon: "zoomOut",
+    label: "Zoom out",
+    disabled: stale,
+    run: () => stageTool((v) => v.zoom(0.82)),
+  };
+  const turn: Command = {
+    icon: "flip",
+    label: back ? "View front" : "View back",
+    disabled: stale,
+    run: () =>
+      stageTool((v) => {
+        v.resetView(back ? "front" : "back");
+        flip(!back);
+      }),
+  };
+  const reset: Command = {
+    icon: "reset",
+    label: "Reset view",
+    disabled: stale,
+    run: () =>
+      stageTool((v) => {
+        v.resetView();
+        flip(false);
+      }),
+  };
+  const inspect: Command = { icon: "layers", label: "Layers", run: layers };
   const status = loading
     ? "Loading..."
     : shared
@@ -580,6 +626,16 @@ export default function Studio({
             : "Saving...";
   return (
     <div id="studio" className="pcbApp" ref={stage}>
+      <div className="pcbHeading">
+        {children}
+        <ActionButton
+          primary
+          aria-controls="pcb-controls"
+          onClick={() => go(5)}
+        >
+          <Icon name="box" /> Order
+        </ActionButton>
+      </div>
       {shared && (
         <div className="pcbRemix">
           <div>
@@ -611,56 +667,43 @@ export default function Studio({
         >
           <div className="pcbRow pcbActions">
             <div className="pcbPill">
-              <button
-                type="button"
-                aria-pressed={!flat}
-                onClick={() => {
-                  activate(true);
-                  setFlat(false);
-                  if (unavailable) viewer.current?.retry();
-                }}
-              >
+              <button type="button" aria-pressed={!flat} onClick={view3D}>
                 <Icon name="cube" size={17} />
                 3D
               </button>
-              <button
-                type="button"
-                aria-pressed={flat}
-                onClick={() => {
-                  if (!flat) showRear(back);
-                  setFlat(true);
-                  viewer.current?.interrupt();
-                }}
-              >
+              <button type="button" aria-pressed={flat} onClick={layers}>
                 <Icon name="layers" size={17} />
                 Layers
               </button>
             </div>
             <div className="pcbHistory">
-              <Tool
-                icon="undo"
-                label="Undo"
-                disabled={!past.length}
-                run={() => {
-                  dispatch({ type: "undo" });
-                  say("");
-                }}
-              />
-              <Tool
-                icon="redo"
-                label="Redo"
-                disabled={!future.length}
-                run={() => {
-                  dispatch({ type: "redo" });
-                  say("");
-                }}
-              />
+              {historyTools.map((tool) => (
+                <Tool key={tool.icon} {...tool} />
+              ))}
               <ActionButton primary onClick={showShare} disabled={stale}>
                 <Icon name="share" size={17} />
                 Share
               </ActionButton>
             </div>
           </div>
+          <CameraRail
+            history={historyTools}
+            zoom={[zoomIn, zoomOut]}
+            play={{
+              icon: "tilt",
+              label: "Cinematic preview",
+              run: playCinema,
+              disabled: stale,
+            }}
+            more={[inspect, turn, reset]}
+            single={
+              flat
+                ? { icon: "cube", label: "3D", run: view3D }
+                : unavailable || cinema
+                  ? inspect
+                  : undefined
+            }
+          />
           <div className="pcbViewport">
             <div
               className="pcbLive"
@@ -776,38 +819,17 @@ export default function Studio({
               </div>
             ) : (
               <div
-                className="pcbPill pcbCamera"
+                className="pcbPill pcbCamera pcbDesktopCamera"
                 role="group"
                 aria-label="Camera"
               >
-                <Tool
-                  icon="zoomOut"
-                  label="Zoom out"
-                  disabled={stale}
-                  run={() => stageTool((v) => v.zoom(0.82))}
-                />
-                <Tool
-                  icon="zoomIn"
-                  label="Zoom in"
-                  disabled={stale}
-                  run={() => stageTool((v) => v.zoom(1.22))}
-                />
+                <Tool {...zoomOut} />
+                <Tool {...zoomIn} />
                 <span />
-                <Tool
-                  icon="flip"
-                  label={back ? "View front" : "View back"}
-                  disabled={stale}
-                  run={() =>
-                    stageTool((v) => {
-                      v.resetView(back ? "front" : "back");
-                      flip(!back);
-                    })
-                  }
-                />
+                <Tool {...turn} />
                 <button
                   type="button"
                   className="pcbCinema"
-                  ref={cinemaButton}
                   title="Preview the board in four shots over 12 seconds"
                   aria-label="Cinematic preview"
                   disabled={stale}
@@ -816,17 +838,7 @@ export default function Studio({
                   <Icon name="tilt" size={16} />
                   Cinematic
                 </button>
-                <Tool
-                  icon="reset"
-                  label="Reset view"
-                  disabled={stale}
-                  run={() =>
-                    stageTool((v) => {
-                      v.resetView();
-                      flip(false);
-                    })
-                  }
-                />
+                <Tool {...reset} />
               </div>
             )}
             {flat && b ? (
@@ -878,7 +890,8 @@ export default function Studio({
               <button
                 type="button"
                 key={name}
-                title={name}
+                title={i === 5 ? "Order from a fab" : name}
+                aria-controls="pcb-controls"
                 aria-current={step === i ? "step" : undefined}
                 onClick={() => go(i)}
               >
@@ -896,7 +909,8 @@ export default function Studio({
           <Controls
             snap={snap}
             setSnap={setSnap}
-            title={snap === "peek" ? title : steps[step]}
+            design={title}
+            title={step === 5 ? "Order from a fab" : steps[step]}
             status={status}
           >
             <fieldset disabled={loading || reading} className="pcbPanel">
@@ -982,7 +996,8 @@ export default function Studio({
                   setBatch={setBatch}
                   change={change}
                   notify={say}
-                  stale={stale}
+                  stale={stale || reading}
+                  onAddArt={() => go(0)}
                 />
               )}
               {b && b.errors.length > 0 && step !== 5 && (

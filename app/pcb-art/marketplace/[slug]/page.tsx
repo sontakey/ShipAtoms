@@ -57,15 +57,15 @@ export default async function OriginalPage({ params }: Props) {
         summary={item.summary}
         media={<Viewer work={work} />}
       >
-        <p className="artSpec">{work.label}</p>
         <div className="lead-actions">
           <ActionLink primary href="#make">
-            Get it made <PcbIcon name="down" size={16} />
+            Order this board <PcbIcon name="down" size={16} />
           </ActionLink>
           <ActionLink href={remixPath(item)}>
-            Open in studio to remix <PcbIcon name="arrow" size={16} />
+            Personalize <PcbIcon name="arrow" size={16} />
           </ActionLink>
         </div>
+        <p className="artSpec">{work.label}</p>
         {item.archive?.mask === "Blue" && (
           <p className="artColor">
             Blue shown. The 3D preview and order settings use matte black.

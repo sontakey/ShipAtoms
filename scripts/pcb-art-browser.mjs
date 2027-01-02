@@ -124,6 +124,13 @@ const capture = async (page, name) => {
   return metrics;
 };
 const byName = (page, name) => page.getByRole("button", { name, exact: true });
+async function cameraAction(page, name) {
+  const mobile = page.viewportSize().width <= 850;
+  const action = byName(page, name);
+  if (mobile && !(await action.isVisible())) await byName(page, "More").tap();
+  if (mobile) await action.tap();
+  else await action.click();
+}
 const step = (page, index) =>
   page.locator(".pcbSteps button").nth(index).click();
 const share = async (page) => {
@@ -597,7 +604,7 @@ async function workflow() {
   await page.getByLabel("Invert brightness").check();
   await page.getByLabel("Invert brightness").uncheck();
   await page.getByRole("slider", { name: "Mask cutoff" }).press("ArrowRight");
-  await byName(page, "Layers").click();
+  await cameraAction(page, "Layers");
   await page.locator(".pcbFlat canvas").waitFor();
   assert.match(
     await page.locator(".pcbBottom .pcbBalance").innerText(),
@@ -1184,7 +1191,7 @@ async function responsive() {
           });
         }
       }
-      await byName(page, "Layers").click();
+      await cameraAction(page, "Layers");
       await page.locator(".pcbFilms").waitFor();
       await byName(page, "Mask").click();
       await byName(page, "Show back layers").click();
@@ -1858,11 +1865,7 @@ async function checkMotion() {
     const root = page.locator(".pcbLive .pcb3dRoot");
     const canvas = root.locator("canvas").first();
     const timeline = page.getByRole("slider", { name: "Cinematic timeline" });
-    const invoke = async (label) => {
-      const button = byName(page, label);
-      if (mobile) await button.tap();
-      else await button.click();
-    };
+    const invoke = (label) => cameraAction(page, label);
     const mode = (m) =>
       page.locator('.pcbLive [data-motion="' + m + '"]').waitFor();
     const time = async () => Number(await timeline.inputValue());
@@ -1986,8 +1989,10 @@ async function checkMotion() {
     await invoke("Cinematic preview");
     await page.keyboard.press("Escape");
     await mode("still");
-    await page.waitForFunction(() =>
-      document.activeElement?.classList.contains("pcbCinema"),
+    await page.waitForFunction(
+      () =>
+        document.activeElement?.getAttribute("aria-label") ===
+        "Cinematic preview",
     );
     await invoke("Cinematic preview");
     if (mobile) await step(page, 0);

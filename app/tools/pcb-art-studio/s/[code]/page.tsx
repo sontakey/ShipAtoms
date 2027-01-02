@@ -29,13 +29,14 @@ export default async function SharedBoardPage({ params }: Props) {
         <Breadcrumb parent={[studioPath, "PCB Art Studio"]}>
           Shared board
         </Breadcrumb>
-        <PageHero
-          art="featured-software"
-          summary="Turn the board in 3D or remix a copy."
-        >
-          PCB Art Studio
-        </PageHero>
-        <Studio key={code} initialCode={code} initialDesign={design} />
+        <Studio key={code} initialCode={code} initialDesign={design}>
+          <PageHero
+            art="featured-software"
+            summary="Turn the board in 3D or remix a copy."
+          >
+            PCB Art Studio
+          </PageHero>
+        </Studio>
       </div>
       <PillarBacklink path={studioPath} />
     </>
