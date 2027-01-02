@@ -82,7 +82,7 @@ export const guide: Resource = {
     ],
     [
       "2. Scale a voltage for an input",
-      "A voltage divider uses two resistors in series. Connect the upper resistor to the voltage you want to read and the lower one to ground. Measure the junction relative to ground. With almost no current flowing into the measuring input, Vout = Vin × Rlower / (Rupper + Rlower). Two 10 kilohm resistors turn 4.2 V into 2.1 V. Before connecting a processor, check both its safe pin voltage and the smaller range over which its analog input can make a useful measurement. Those limits can differ."
+      "A voltage divider uses two resistors in series. Connect the upper resistor to the voltage you want to read and the lower one to ground. Measure the junction relative to ground. With almost no current flowing into the measuring input, Vout = Vin × Rlower / (Rupper + Rlower). Two 10 kilohm resistors turn 4.2 V into 2.1 V. Before connecting a processor, check both its safe pin voltage and the smaller range over which its analog input can make a useful measurement. Those limits can differ. Add a 10 kilohm load in the [voltage divider calculator](/tools/voltage-divider-calculator) to see why the reading falls to 1.4 V."
     ],
     [
       "### Why a divider cannot power your display",

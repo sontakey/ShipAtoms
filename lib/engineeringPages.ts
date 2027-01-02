@@ -16,6 +16,38 @@ const sheets: Source[] = ["esp32", "esp32-s3", "esp32-c3", "esp32-c6"].map(
 export const engineeringPages: Resource[] = [
   {
     section: "tools",
+    slug: "voltage-divider-calculator",
+    title: "Voltage divider calculator",
+    art: "layers",
+    checkedOn: "2027-01-01",
+    answer: "Find output voltage, current and resistor power. Add a load to see the voltage drop or enter a target to compare E12 and E24 resistor pairs.",
+    referenceTitle: "Illustrative examples with a 5 V input",
+    headers: ["Divider", "Load", "Output", "Input current"],
+    rows: [
+      ["Two 10 kΩ resistors", "Open", "2.5 V", "0.25 mA"],
+      ["Equal 10 kΩ arms", "10 kΩ", "1.67 V", "0.333 mA"],
+    ],
+    notes: [
+      ["How the voltage divides", "Connect R1 from the source to OUT and R2 from OUT to ground. With no load, Vout = Vin × R2 / (R1 + R2). For the first example, 5 V across 20 kΩ gives 0.25 mA. Each resistor drops 2.5 V and dissipates 2.5 V × 0.25 mA = 0.625 mW."],
+      ["What changes under load?", "A resistive load from OUT to ground sits in parallel with R2. Replace R2 in the formula with R2 × Rload / (R2 + Rload). In the second example the lower branch becomes 5 kΩ, so OUT falls to 5 × 5 / 15 = 1.67 V. Current through R1 splits at OUT. Calculate each resistor’s heat from the square of its own voltage drop divided by its resistance."],
+      ["Illustrative design for a 3.3 V analog input", "For a sensor reaching 5 V, try 10 kΩ above 18 kΩ. The unloaded peak is 3.214 V. At 5.25 V it reaches 3.375 V even before resistor tolerances. Check maximum sensor voltage, minimum R1 and maximum R2 against both the measurement range and pin limits of the analog-to-digital converter (ADC). Leave margin and connect the grounds."],
+      ["Check the sampling time", "Larger resistors draw less current but take longer to charge an ADC sampling capacitor. For an ideal source the ADC sees R1 and R2 in parallel, about 6.43 kΩ in this design. Compare that with the data sheet’s source impedance guidance. A fixed load models DC leakage only approximately. For a board project such as the [Cardputer demo](/projects/m5stack--m5cardputer-userdemo), check the schematic for existing dividers before adding another."],
+    ],
+    faq: [
+      ["Can a divider power a 3.3 V board?", "Use a regulator for a power rail. As the board wakes or transmits, its current changes and the divider voltage moves. A high impedance signal input draws much less current."],
+      ["How are E12 and E24 pairs chosen?", "The calculator compares nominal values from 100 Ω through 100 kΩ, with 12 or 24 values per decade. It minimizes absolute voltage error with the specified load. The percentage is 100 × (output − target) / target. A positive result exceeds the target."],
+      ["What does a blank load mean?", "An open circuit draws no load current. Zero ohms would short the output to ground. This calculator accepts only positive resistances."],
+    ],
+    sources: [
+      ["Analog Devices MT-090, Sample-and-Hold Amplifiers", "https://www.analog.com/media/en/training-seminars/tutorials/MT-090.pdf"],
+      ["Vishay standard resistor values", "https://www.vishay.com/docs/28372/e-series.pdf"],
+      ["OpenStax University Physics, Resistors in Series and Parallel", "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"],
+    ],
+    link: "/guides/electronics-fundamentals-and-calculators",
+    related: ["/tools/ohm-law-calculator", "/tools/led-resistor-calculator", pin, project],
+  },
+  {
+    section: "tools",
     slug: "ohm-law-calculator",
     title: "Ohm’s law calculator",
     art: "layers",
@@ -51,7 +83,7 @@ export const engineeringPages: Resource[] = [
       ],
       [
         "LEDs and other nonlinear loads",
-        "An LED’s current changes steeply with voltage. Apply Ohm’s law to its series resistor. With a 5 V supply and an assumed 2 V forward drop at 10 mA, enter 3 V and 10 mA to get 300 Ω and 30 mW. Use the [LED resistor calculator](/tools/led-resistor-calculator) to compare standard values. For a motor at startup or a switching regulator, a single V / I reading describes only one operating point.",
+        "For two resistors in series, use the [voltage divider calculator](/tools/voltage-divider-calculator) to check the midpoint under load. An LED’s current changes steeply with voltage. Apply Ohm’s law to its series resistor. With a 5 V supply and an assumed 2 V forward drop at 10 mA, enter 3 V and 10 mA to get 300 Ω and 30 mW. Use the [LED resistor calculator](/tools/led-resistor-calculator) to compare standard values. For a motor at startup or a switching regulator, a single V / I reading describes only one operating point.",
       ],
       [
         "Check a surprising meter reading",
@@ -174,7 +206,7 @@ export const engineeringPages: Resource[] = [
     notes: [
       [
         "Start with the voltage left over",
-        "Check resistor power in the [Ohm’s law calculator](/tools/ohm-law-calculator). Subtract count times forward voltage from the supply. Divide by current in amperes for ohms. At 12 V with one 2 V LED and 20 mA, E12 gives 560 ohm and E24 gives 510 ohm. Divide 10 V by each value for actual nominal current.",
+        "An LED changes the midpoint voltage of a divider as it draws current. Use the [voltage divider calculator](/tools/voltage-divider-calculator) for resistive loads. Check resistor power in the [Ohm’s law calculator](/tools/ohm-law-calculator). Subtract count times forward voltage from the supply. Divide by current in amperes for ohms. At 12 V with one 2 V LED and 20 mA, E12 gives 560 ohm and E24 gives 510 ohm. Divide 10 V by each value for actual nominal current.",
       ],
       [
         "Check the hottest corner",

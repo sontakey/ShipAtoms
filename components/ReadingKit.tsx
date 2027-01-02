@@ -74,6 +74,10 @@ export function ReadingLinks({
   );
 }
 
+function keepUnits(label: string) {
+  return label.replace(/(\d) (?=[kMmunµ]?[VAWΩ](?![a-zA-Z]))/g, "$1\u00a0");
+}
+
 export function KeyFacts({
   rows,
   headers,
@@ -87,17 +91,16 @@ export function KeyFacts({
     <div className="reading-facts">
       {rows.map(([name, ...values]) => (
         <div key={name}>
-          <strong>{name}</strong>
+          <strong>{keepUnits(name)}</strong>
           {values.length === 1 ? (
-            <span>{values[0]}</span>
+            <span>{keepUnits(values[0])}</span>
           ) : (
             <dl>
               {values.slice(0, 3).map((value, i) => (
                 <div className="reference-pair" key={i}>
-                  <dt>{headers[i + 1]}</dt>
+                  <dt>{keepUnits(headers[i + 1] ?? "")}</dt>
                   <dd>
-                    {value}
-                    {unit}
+                    {keepUnits(value + unit)}
                   </dd>
                 </div>
               ))}

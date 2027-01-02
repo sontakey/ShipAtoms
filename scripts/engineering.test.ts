@@ -122,3 +122,34 @@ test("blocked storage leaves the caller in memory-only mode", () => {
   assert.equal(loadSetups("key", 1, () => true, blocked), null);
   assert.equal(persistSetups("key", [], blocked), false);
 });
+
+import { divider, dividerPair } from "../lib/engineering";
+
+test("divider splits current and calculates individual losses", () => {
+  const d = divider(["5", "10000", "10000", "10000", ""])!;
+  assert.equal(d.open, 2.5);
+  assert.ok(Math.abs(d.out - 5 / 3) < 1e-12);
+  assert.equal(d.current, d.out / 5000);
+  assert.ok(Math.abs(d.p1 - 4 * d.p2) < 1e-14);
+  const open = divider(["5", "10000", "10000", "", ""])!;
+  assert.equal(open.out, open.open);
+  assert.equal(open.p1, 0.000625);
+});
+
+test("divider validates required, optional and out-of-range inputs", () => {
+  for (let i = 0; i < 5; i++) {
+    for (const bad of ["0", "-1", " ", "NaN", "1e999", "0x2", ...(i < 3 ? [""] : [])]) {
+      const fields = ["5", "1", "1", "", ""];
+      fields[i] = bad;
+      assert.equal(divider(fields), null);
+    }
+  }
+  assert.equal(divider(["5","1","1","","5"]), null);
+});
+
+test("both preferred series can hit a loaded 2 V target", () => {
+  for (const series of [12, 24] as const) {
+    const p = dividerPair(6, 2, 10000, series, 10000);
+    assert.deepEqual([p.top, p.bottom, p.out], [10000, 10000, 2]);
+  }
+});

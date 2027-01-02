@@ -130,6 +130,16 @@ const previews: Partial<Record<string, [string, React.ReactNode]>> = {
       </text>
     </>,
   ],
+  "/tools/voltage-divider-calculator": [
+    "Scale a sensor signal and check loading.",
+    <>
+      <path d="M46 8v14m0 18v20m0 18v9m-10 0h20m-16 4h12m-8 4h4m0-45h41" />
+      <rect x="40" y="22" width="12" height="18" />
+      <rect x="40" y="60" width="12" height="18" />
+      <circle cx="46" cy="50" r="3" fill="currentColor" />
+      <text x="81" y="41">OUT</text>
+    </>,
+  ],
   "/tools/led-resistor-calculator": [
     "Choose a series resistor for your LED.",
     <>

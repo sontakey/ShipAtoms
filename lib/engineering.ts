@@ -128,3 +128,65 @@ export function solveOhm(pair: OhmPair, a: number, b: number) {
   if (a > 0 && b > 0 && Object.values(values).includes(0)) return null;
   return values;
 }
+
+export function divider(values: string[]) {
+  if (
+    values.length !== 5 ||
+    values.some(
+      (s, i) =>
+        !(i >= 3 && s === "") &&
+        (!/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s) ||
+          !(+s >= 1e-12 && +s <= 1e12)),
+    )
+  )
+    return null;
+  const [vin, top, bottom, load, target] = values.map(Number);
+  if (target >= vin) return null;
+  const lower = load ? 1 / (1 / bottom + 1 / load) : bottom;
+  const current = vin / (top + lower);
+  const out = current * lower;
+  const open = (vin / (top + bottom)) * bottom;
+  const p1 = current * current * top,
+    p2 = (out * out) / bottom;
+  if (![current, out, open, p1, p2].every((n) => Number.isFinite(n) && n > 0))
+    return null;
+  return { vin, top, bottom, load, target, current, out, open, p1, p2 };
+}
+
+// Search three resistor decades, breaking equal-error ties by proximity to R1.
+export function dividerPair(
+  vin: number,
+  target: number,
+  load: number,
+  series: 12 | 24,
+  anchor: number,
+) {
+  const parts = [10, 100, 1000]
+    .flatMap((scale) =>
+      e24.filter((_, i) => series === 24 || i % 2 === 0).map((n) => n * scale),
+    )
+    .concat(100000);
+  let best:
+    | {
+        top: number;
+        bottom: number;
+        out: number;
+        error: number;
+        distance: number;
+      }
+    | undefined;
+  for (const top of parts)
+    for (const bottom of parts) {
+      const lower = load ? 1 / (1 / bottom + 1 / load) : bottom;
+      const out = (vin / (top + lower)) * lower;
+      const error = Math.abs(out - target);
+      const distance = Math.abs(Math.log(top) - Math.log(anchor));
+      if (
+        !best ||
+        error < best.error ||
+        (error === best.error && distance < best.distance)
+      )
+        best = { top, bottom, out, error, distance };
+    }
+  return best!;
+}

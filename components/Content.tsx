@@ -5,6 +5,7 @@ import { SaveProject, Workbench } from "./Workbench";
 import { pageDates } from "@/lib/pageDates";
 import { pillars } from "@/lib/pillars";
 import { RelatedPillars, PillarHero, PillarDiagram, PillarClusterDirectory } from "./Pillar";
+import { Divider } from "./Divider";
 import Engineering, { OhmCalculator } from "./Engineering";
 import LengthConverter from "./LengthConverter";
 import { CodeBlock } from "./CodeBlock";
@@ -103,6 +104,7 @@ export function CollectionPage({
             <a href="/tools/pcb-art-studio">PCB Art Studio</a>
             <a href="/tools/ohm-law-calculator#convert">Ohm’s law</a>
             <a href="/tools/pcb-trace-width-calculator#convert">IPC-2221 trace width</a>
+            <a href="/tools/voltage-divider-calculator#convert">Voltage divider</a>
             <a href="/tools/led-resistor-calculator#convert">LED resistor</a>
             <a href="/charts/wire-gauge-amp-chart#convert">Wire voltage drop</a>
             <a href="/tools/battery-life-calculator#convert">Battery life</a>
@@ -212,7 +214,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
   };
   const schema: object[] = [main, faq];
   const converter = r.slug === "mm-to-mil-converter";
-  const calculator = tool && r.slug.endsWith("-calculator") && ["ohm-law-calculator","pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
+  const calculator = tool && r.slug.endsWith("-calculator") && ["voltage-divider-calculator","ohm-law-calculator","pcb-trace-width-calculator","led-resistor-calculator","battery-life-calculator"].includes(r.slug);
   const simulation = r.slug === "esp32-simulator";
   const sourceDate = r.checkedOn === undefined ? checked : r.checkedOn;
   if(converter || calculator) schema.push({"@type":"WebApplication",name:r.title,url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",isAccessibleForFree:true});
@@ -297,7 +299,7 @@ export function Article({ r, badge, afterNote }: { r: Resource; badge?: React.Re
       {pillar && <EditorialDates path={path} />}
       <ReadingLayout items={sections}>
         {converter && <LengthConverter />}
-        {ohm ? <OhmCalculator /> : calculator && <Engineering id={r.slug} />}
+        {r.slug === "voltage-divider-calculator" ? <Divider /> : ohm ? <OhmCalculator /> : calculator && <Engineering id={r.slug} />}
         {lessons ? <BuildReports /> : pillar ? (
           <>
             {badge}

@@ -24,7 +24,7 @@ test("all pillar routes and every mapped cluster are live and unique", async () 
   assert.deepEqual(new Set(pillars.map(p => p.href)), new Set(Object.keys(clusters)));
   assert.equal(new Set(pillars.map(p => p.keyword.trim().toLowerCase())).size, 14);
   const paths = pillars.flatMap(p => p.paths);
-  assert.equal(paths.length, 332);
+  assert.equal(paths.length, 333);
   assert.equal(new Set(paths).size, paths.length);
   const llms = await digest(false).text();
   for (const section of ["blog", "guides"]) {

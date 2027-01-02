@@ -338,7 +338,7 @@ export default function Engineering({ id }: { id: string }) {
   );
 }
 
-function SetupLink({ link }: { link: string }) {
+export function SetupLink({ link }: { link: string }) {
   const [manual, setManual] = useState(false);
   return (
     <>

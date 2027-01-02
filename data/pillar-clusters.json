@@ -1450,6 +1450,12 @@
       "vol": 14800
     },
     {
+      "href": "/tools/voltage-divider-calculator",
+      "cluster": "Voltage divider calculator",
+      "topKw": "voltage divider calculator",
+      "vol": 5400
+    },
+    {
       "href": "/tools/led-resistor-calculator",
       "cluster": "LED resistor calculator",
       "topKw": "led resistor calculator",
