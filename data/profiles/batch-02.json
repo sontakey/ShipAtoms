@@ -265,23 +265,23 @@
     }
   },
   "cifertech--esp32-div": {
-    "tagline": "ESP32-DIV puts a touchscreen, GPS, removable storage and several distinct radio modules on one handheld PCB, with schematics available for builders tracing the connections.",
+    "tagline": "ESP32-DIV puts a touchscreen, GPS, an SD card and several radio modules on one handheld PCB, with schematics you can trace.",
     "overview": [
-      "The hardware is an instructive example of how quickly a handheld instrument outgrows a single development board. A 2.8-inch display needs a touch controller, a portable supply needs charging and protection, and even a small addition such as a buzzer can compete with a measurement circuit for a pin.",
-      "The design files make those constraints visible. You can follow a connection from the schematic to its physical location on the board and compare it with the libraries bundled alongside the application. That is especially useful when a partially assembled device boots successfully but its touch coordinates or battery indication look wrong."
+      "The board shows how fast a handheld outgrows a dev board. A 2.8-inch display needs a touch controller, a battery needs charging and protection, and even a buzzer can take a pin from a measurement circuit.",
+      "Trace any connection from schematic to board. That helps when a half-built unit boots but its touch or battery reading looks wrong."
     ],
     "features": [
       {
         "title": "Four-corner calibration",
-        "detail": "The XPT2046 touch controller has a calibration routine that relates raw touch positions to the visible ILI9341 screen. Check the edges as well as the center after assembly."
+        "detail": "Maps raw XPT2046 touch positions to the ILI9341 screen. Check the edges as well as the center."
       },
       {
         "title": "Local file management",
-        "detail": "A built-in browser gives access to the SD card from the handheld. It provides a practical check that the enclosure still allows reliable card insertion."
+        "detail": "A built-in SD card browser. It also shows whether the enclosure still lets the card in."
       }
     ],
     "howItWorks": [
-      "The ESP32-S3 coordinates the graphical interface and peripherals. The design includes three NRF24 modules and a CC1101 alongside the controller’s own wireless facilities, plus separate provisions for infrared and GPS. A CP2102 provides the USB serial connection. The IP5306 handles lithium battery charging and protection. Because the buzzer shares a GPIO with the battery voltage divider, the sound circuit belongs on the troubleshooting list when investigating unexpected voltage readings."
+      "The ESP32-S3 runs the interface. The board adds three NRF24 modules, a CC1101, infrared and GPS. A CP2102 handles USB serial; an IP5306 handles lithium charging and protection. The buzzer shares a GPIO with the battery voltage divider, so suspect it when voltage readings look odd."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -289,40 +289,40 @@
         "CP2102 serial interface, IP5306 power circuitry and SD slot"
       ],
       "prerequisites": [
-        "Project PCB and schematic for the assembly revision",
-        "Compatible display, removable card and suitable protected power arrangement"
+        "Project PCB and schematic for your revision",
+        "Compatible display, SD card and protected power"
       ],
-      "notes": "Check module footprints and connector orientation against the board artwork before ordering. The screen diagonal alone cannot establish pin compatibility."
+      "notes": "Check footprints and connector orientation before ordering. Screen size doesn't tell you the pinout matches."
     },
     "setupAndUsage": [
-      "Compare the PCB files with the schematic and identify the power, display and removable storage connections.",
-      "With power disconnected, inspect the display connector, battery polarity and solder joints around the charging circuit.",
-      "On an assembled unit running the project firmware, confirm that the display starts and the menus remain legible.",
-      "Run Touch Calibrate and follow all four corner prompts. Check selection accuracy near each screen edge.",
-      "Open the SD file manager with a known card and compare the battery indication with an independent measurement."
+      "Find the power, display and SD connections in the PCB files and schematic.",
+      "With power disconnected, check the display connector, battery polarity and charger solder joints.",
+      "Flash the project firmware and check the display and menus.",
+      "Run Touch Calibrate through all four corners, then test selection near each edge.",
+      "Open the SD file manager and check the battery reading against a meter."
     ],
     "useCases": [
       "Study pin allocation on a crowded ESP32-S3 carrier.",
-      "Evaluate a replacement resistive touchscreen before closing the enclosure.",
-      "Diagnose a handheld whose reported battery voltage changes during audible feedback."
+      "Test a replacement resistive touchscreen before closing the case.",
+      "Diagnose a battery reading that changes when the unit beeps."
     ],
-    "alternatives": "An ESP32 development board and a standalone TFT breakout give easier access to individual signals during interface experiments. DIV makes more sense for studying how those same connections fit into a battery-powered enclosure.",
+    "alternatives": "A dev board plus a TFT breakout is easier to probe while you experiment. DIV shows how those parts fit into a battery-powered enclosure.",
     "limitations": [
-      "The shared buzzer and voltage-sense pin complicates independent use of both functions.",
+      "The shared buzzer and voltage-sense pin makes it hard to use both at once.",
       "Several radio features are subject to legal restrictions. Keep evaluation to authorized equipment and permitted activities."
     ],
     "faqs": [
       {
         "q": "Why does the menu highlight a different item from the one I touched?",
-        "a": "The screen and touch layer have separate controllers. Run the four-corner calibration before assuming the TFT is defective, then check the touch connections if the offset remains."
+        "a": "The screen and touch layer have separate controllers. Run the four-corner calibration first, then check the touch wiring."
       },
       {
         "q": "Can I substitute any 2.8-inch TFT?",
-        "a": "Check both controller identifiers and the connector layout. A panel can display graphics correctly while its touch layer uses an incompatible controller or wiring."
+        "a": "Check both controller IDs and the connector. A panel can draw fine while its touch layer uses a different controller."
       },
       {
         "q": "Does the CP2102 handle battery charging?",
-        "a": "The CP2102 handles USB serial communication. The IP5306 is responsible for the lithium battery power functions in this design. A working serial port therefore gives little information about battery condition or the charging circuit."
+        "a": "No. It handles USB serial; the IP5306 handles the battery. A working serial port says nothing about the charger."
       }
     ],
     "links": {
@@ -658,23 +658,23 @@
     }
   },
   "espressif--esp-sr": {
-    "tagline": "ESP-SR gives Espressif boards a local speech pipeline for detecting a wake phrase, cleaning up microphone audio and recognizing a defined set of spoken commands.",
+    "tagline": "ESP-SR gives Espressif boards a local speech pipeline: detect a wake phrase, clean up microphone audio and recognize a fixed set of spoken commands.",
     "overview": [
-      "A kitchen timer needs to distinguish “stop” from “start” while a fan is running and its own alarm is sounding. That problem involves more than choosing a voice model. The microphone hears the room, the person and the product’s speaker all at once. ESP-SR provides separate components for dealing with those sources before deciding what was said.",
-      "The distinction between WakeNet and MultiNet helps keep a design manageable. WakeNet listens for an activation phrase. MultiNet recognizes commands from a vocabulary selected for the application, with documented support for up to 300 Chinese or English commands. A product can therefore reserve its longer list of actions for the period after activation."
+      "A kitchen timer must tell “stop” from “start” over a fan and its own alarm. The microphone hears the room, the person and the device’s speaker at once, and ESP-SR handles each before deciding what was said.",
+      "WakeNet listens for the activation phrase. MultiNet then recognizes commands from your chosen vocabulary, documented at up to 300 Chinese or English commands. Keep the long command list for after activation."
     ],
     "features": [
       {
         "title": "Echo cancellation",
-        "detail": "AEC and AECNet address sound produced by the device itself. Evaluate them with the actual enclosure and playback volume because the speaker-to-microphone path changes with packaging."
+        "detail": "AEC and AECNet remove the device’s own sound. Test them in the real enclosure at real volume, since packaging changes the speaker-to-microphone path."
       },
       {
         "title": "Directional audio",
-        "detail": "Fixed and neural beamforming options use microphone signals to emphasize speech from a direction. Their usefulness depends on the microphone arrangement and target support."
+        "detail": "Fixed and neural beamforming emphasize speech from one direction. Results depend on the microphone layout and target support."
       }
     ],
     "howItWorks": [
-      "The audio front end receives samples from the board’s capture driver and applies the processing selected for that installation. Noise suppression addresses background sound, while echo cancellation uses a playback reference to distinguish the device’s output. A wake event can open a command window. Application code then maps a recognized command to an operation and decides how to acknowledge it, for example by changing a display or playing feedback."
+      "The audio front end takes samples from the capture driver. Noise suppression handles background sound; echo cancellation uses a playback reference to remove the device’s output. A wake event opens a command window, and your code maps each command to an action and feedback, such as a display change or a sound."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -685,21 +685,21 @@
         "ESP-IDF project with the ESP-SR component",
         "Supported wake model and command model for the selected language and silicon"
       ],
-      "notes": "Check each model’s target table independently. Availability of a wake model on a processor does not establish support for every command or beamforming model."
+      "notes": "Check each model’s target table. A wake model on a chip doesn’t mean every command or beamforming model runs there."
     },
     "setupAndUsage": [
-      "Choose a target and compare the wakeword_list.md entries with the command recognition documentation.",
-      "Add ESP-SR to the application and select the required models and front-end processing options.",
-      "Verify the microphone channel order and captured sample format before enabling recognition.",
-      "Define a small set of distinct commands and map each result to visible feedback in a test application.",
-      "Repeat the test in quiet conditions, during speaker playback and with realistic background noise. Record missed and unintended activations separately."
+      "Choose a target and compare the wakeword_list.md entries with the command recognition docs.",
+      "Add ESP-SR to the app and select the models and front-end processing.",
+      "Check the microphone channel order and sample format before enabling recognition.",
+      "Define a few distinct commands and map each to visible feedback in a test app.",
+      "Test in quiet, during speaker playback and with realistic background noise. Log missed and false activations separately."
     ],
     "useCases": [
-      "Operate a timer without touching it while cooking.",
+      "Run a timer hands-free while cooking.",
       "Add offline light and fan commands to a wall panel.",
-      "Compare microphone placement in two versions of a speaker enclosure."
+      "Compare microphone placement in two speaker enclosure versions."
     ],
-    "alternatives": "Willow can send speech to a separate inference host for broader language processing. ESP-SR fits products where the useful actions can be enumerated and the response needs to work locally.",
+    "alternatives": "Willow sends speech to a separate inference host for broader language processing. ESP-SR fits products with a fixed list of actions that must work locally.",
     "limitations": [
       "A defined command vocabulary cannot transcribe arbitrary dictation.",
       "Multiple microphones and a suitable signal path are needed for meaningful spatial processing."
@@ -707,15 +707,15 @@
     "faqs": [
       {
         "q": "Can an ESP32 recognize commands without an internet connection?",
-        "a": "Yes, on a supported target with the appropriate local models installed. The application still needs to implement each command’s effect, which might itself require a network."
+        "a": "Yes, on a supported target with the local models installed. Your app still implements each command, which might itself need a network."
       },
       {
         "q": "Why does recognition fail only while the speaker is playing?",
-        "a": "Check that the front end receives the correct playback reference and microphone channels. Test at a lower volume as well, since a saturated microphone loses information before cancellation begins."
+        "a": "Check the playback reference and microphone channels. Test at lower volume too: a saturated microphone loses information before cancellation starts."
       },
       {
         "q": "Should every command have its own wake word?",
-        "a": "A single activation phrase can lead into a vocabulary of commands. Choose a supported WakeNet model for activation and configure the actions in MultiNet. This keeps the application free to change its command list without redesigning the initial listening stage."
+        "a": "No. One WakeNet phrase can lead into a MultiNet command vocabulary, so you can change the commands without redesigning the listening stage."
       }
     ],
     "links": {
@@ -789,48 +789,48 @@
     }
   },
   "espressif--esp-dl": {
-    "tagline": "ESP-DL runs quantized neural networks on Espressif chips and gives developers tools to check operator support, allocate scarce RAM and reduce firmware size.",
+    "tagline": "ESP-DL runs quantized neural networks on Espressif chips, with tools to check operator support, plan scarce RAM and shrink firmware.",
     "overview": [
-      "A model that fits in a desktop notebook can fail on a microcontroller for several independent reasons. One layer may lack a supported implementation, temporary tensors may exceed available memory, or the executable may include more kernels than the flash partition can hold. ESP-DL exposes each of those decisions in its deployment workflow.",
-      "The examples cover tasks as different as classifying an image with MobileNetV2, finding hands and detecting motion. Starting with a related example gives you a reference for input preparation and output interpretation. Those details can explain apparently bad predictions even when the network itself converted correctly."
+      "A model that runs on a laptop can fail on a microcontroller three ways: a layer has no supported implementation, temporary tensors overflow memory, or the kernels overflow flash. ESP-DL exposes each choice in its deployment workflow.",
+      "Examples cover MobileNetV2 image classification, hand detection and motion detection. Start from the closest one: its input preparation and output handling often explain bad predictions from a correctly converted network."
     ],
     "features": [
       {
         "title": "Static memory planning",
-        "detail": "The planner uses a specified internal RAM allowance to decide where layers should run. Adjusting that allowance lets an application reserve space for camera buffers or other work."
+        "detail": "The planner places layers within an internal RAM allowance you set. Lower it to leave room for camera buffers or other work."
       },
       {
         "title": "Kernel stripping",
-        "detail": "CMake can derive the required operator kernels from included models or use a manual selection. Removing unused kernels can shrink the flash image."
+        "detail": "CMake picks the needed operator kernels from your models, or you list them. Dropping unused kernels shrinks the flash image."
       }
     ],
     "howItWorks": [
-      "ESP-PPQ quantizes networks originating in ONNX, PyTorch or TensorFlow workflows. The exported .espdl file represents the graph using FlatBuffers, which allows the runtime to read its structure without reconstructing a second full copy. Intermediate results still need working memory. The application loads the model, supplies a tensor in the expected layout and converts the outputs into a useful result such as a class score or a detection rectangle."
+      "ESP-PPQ quantizes networks from ONNX, PyTorch or TensorFlow. The .espdl file stores the graph as FlatBuffers, so the runtime reads it without a second copy, though intermediate results still need RAM. Your app feeds a tensor in the expected layout and turns outputs into a class score or detection box."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
         "Espressif inference targets such as ESP32-S3 and ESP32-P4, subject to model support",
-        "Camera or stored test images appropriate to the chosen vision example"
+        "Camera or stored test images for the chosen vision example"
       ],
       "prerequisites": [
-        "ESP-IDF application with ESP-DL and a host installation of ESP-PPQ",
+        "ESP-IDF application with ESP-DL and a host install of ESP-PPQ",
         "Representative inputs for quantization and comparison with the original network"
       ],
-      "notes": "Check operator coverage for the actual exported graph. Two implementations of the same network architecture can produce different operators during export."
+      "notes": "Check operator coverage for your actual exported graph. Two implementations of the same architecture can export different operators."
     },
     "setupAndUsage": [
-      "Run a supplied example that resembles the intended task and record its memory use on the target board.",
-      "Inspect the proposed network against operator_support_state.md before investing in conversion.",
-      "Use ESP-PPQ with representative data to quantize and export the network in .espdl format.",
-      "Load the model in the application and reproduce the training pipeline’s resizing, channel order and normalization.",
-      "Compare outputs for identical inputs on host and device, then adjust the RAM allowance and kernel selection while measuring latency."
+      "Run the closest supplied example and record its memory use on your board.",
+      "Check your network against operator_support_state.md before converting.",
+      "Quantize and export to .espdl with ESP-PPQ and representative data.",
+      "Load the model and match the training pipeline’s resizing, channel order and normalization.",
+      "Compare host and device outputs for the same inputs, then tune the RAM allowance and kernel selection while measuring latency."
     ],
     "useCases": [
       "Detect a hand near an appliance without uploading images.",
       "Classify parts from a fixed bench camera.",
-      "Measure whether two small vision models can share a controller with a display."
+      "Test whether two small vision models fit on one controller with a display."
     ],
-    "alternatives": "TensorFlow Lite Micro offers a broader cross-vendor deployment route. ESP-DL is particularly useful when the final target is already Espressif silicon and the team wants its model converter and memory planner.",
+    "alternatives": "TensorFlow Lite Micro covers more vendors. ESP-DL fits when you already target Espressif silicon and want its converter and memory planner.",
     "limitations": [
       "Unsupported operations may require changing the network or implementing a new module.",
       "Quantization can change predictions and requires evaluation on representative examples."
@@ -838,15 +838,15 @@
     "faqs": [
       {
         "q": "Can I copy an ONNX file directly to the board?",
-        "a": "The documented runtime format is .espdl. Use ESP-PPQ to prepare the model and verify the converted graph before embedding it."
+        "a": "No. The runtime format is .espdl. Convert with ESP-PPQ and check the converted graph before embedding it."
       },
       {
         "q": "Why does the application run out of RAM when the model fits in flash?",
-        "a": "Weights occupy only part of the total budget. Intermediate tensors, input buffers and other application tasks also need memory. Inspect the planner settings alongside the rest of the application."
+        "a": "Weights are only part of it. Intermediate tensors, input buffers and other tasks need memory too. Check planner settings against the whole app."
       },
       {
         "q": "How do I tell a conversion problem from incorrect camera preprocessing?",
-        "a": "Save a single representative image and feed equivalent input tensors to both implementations. Compare the values after resizing and normalization. If those already differ, correct the application’s input preparation before spending more time adjusting quantization or operator settings."
+        "a": "Feed the same saved image to both implementations and compare the tensors after resizing and normalization. If they already differ, fix the app’s input preparation before touching quantization or operator settings."
       }
     ],
     "links": {
@@ -2102,23 +2102,23 @@
     }
   },
   "openevse--openevse_esp32_firmware": {
-    "tagline": "OpenEVSE’s ESP32 gateway adds a locally served charging dashboard, solar-aware scheduling and network integrations to an existing OpenEVSE vehicle charging controller.",
+    "tagline": "OpenEVSE’s ESP32 gateway adds a local charging dashboard, solar-aware charging and network integrations to an OpenEVSE charging controller.",
     "overview": [
-      "An EV charging station has two different kinds of work to do. The charging controller deals with the vehicle and the electrical installation. The gateway gives the owner a way to observe a session, select a schedule or coordinate charging with rooftop solar production. Keeping their firmware versions straight is essential when diagnosing a missing feature.",
-      "The dashboard runs on the ESP32 and can be installed as a mobile web application. A household can use it directly, while an automation system exchanges measurements and commands over MQTT or HTTP. Operators with a charge-point management system can instead investigate the documented OCPP 1.6-J integration."
+      "The controller handles the vehicle and the electrical side. The gateway lets you watch a session, set a schedule or charge from solar. When a feature is missing, check both firmware versions.",
+      "The dashboard runs on the ESP32 and installs as a mobile web app. Automation talks to it over MQTT or HTTP, and there is a documented OCPP 1.6-J integration."
     ],
     "features": [
       {
         "title": "Solar Divert",
-        "detail": "Eco mode uses an external feed of excess solar power or grid export to start, stop and adjust charging. The project accepts that measurement through MQTT or HTTP."
+        "detail": "Eco mode starts, stops and adjusts charging from a reading of excess solar or grid export, sent over MQTT or HTTP."
       },
       {
         "title": "Local interface",
-        "detail": "The responsive dashboard includes dark and light themes, charging history and language options for English, Spanish, French and Hungarian."
+        "detail": "Dark and light themes, charging history, and English, Spanish, French and Hungarian."
       }
     ],
     "howItWorks": [
-      "The ESP32 communicates with the OpenEVSE controller over the serial RAPI interface. A change requested through the browser therefore depends on both the network connection to the gateway and the serial conversation behind it. Solar charging adds another input from a meter or automation service. A working dashboard can still show unexpected charging behavior if the external reading uses the wrong sign or describes total generation instead of available surplus."
+      "The ESP32 talks to the controller over serial RAPI, so a browser command needs both the network and the serial link. If the solar reading has the wrong sign or reports total generation instead of surplus, charging misbehaves while the dashboard looks fine."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2127,23 +2127,23 @@
       ],
       "prerequisites": [
         "OpenEVSE controller firmware 7.1.3 minimum, with 9.0.0 recommended by this release",
-        "Local network and a suitable meter feed for surplus charging"
+        "Local network and a meter feed for surplus charging"
       ],
-      "notes": "Older ESP8266 WiFi V2 hardware has a separate firmware repository. Identify the gateway independently of the main controller before updating."
+      "notes": "Older ESP8266 WiFi V2 hardware has its own firmware repository. Identify the gateway and controller separately before updating."
     },
     "setupAndUsage": [
-      "Check both firmware versions in the installed system and consult the compatibility guidance before choosing an update.",
-      "With the charging equipment safely installed, follow the first-run network wizard and open the local dashboard.",
-      "Verify that controller status reaches the dashboard through RAPI before enabling third-party integrations.",
-      "For Eco mode, supply the documented MQTT or HTTP measurement and compare its sign and magnitude with the site meter.",
-      "Observe a supervised charging session as household demand changes and review the resulting history."
+      "Check both firmware versions against the compatibility guidance before updating.",
+      "With the charging equipment safely installed, run the network wizard and open the dashboard.",
+      "Confirm controller status arrives over RAPI before adding integrations.",
+      "For Eco mode, send the MQTT or HTTP reading and check its sign and size against the site meter.",
+      "Supervise a charging session as household demand changes, then review the history."
     ],
     "useCases": [
-      "Charge a car from surplus rooftop generation.",
-      "Display charging status on a household tablet.",
+      "Charge a car from surplus rooftop solar.",
+      "Show charging status on a household tablet.",
       "Link a compatible station to an OCPP management service."
     ],
-    "alternatives": "A Home Assistant automation can coordinate charging from outside the station. OpenEVSE places the dashboard and Solar Divert behavior on the gateway while still accepting measurements from that automation system.",
+    "alternatives": "Home Assistant can manage charging from outside the station. OpenEVSE keeps the dashboard and Solar Divert on the gateway and still accepts its readings.",
     "limitations": [
       "Older controller firmware can affect Solar Divert and push-button menus.",
       "Electrical installation and servicing require suitable qualifications and adherence to charging equipment safety requirements."
@@ -2151,15 +2151,15 @@
     "faqs": [
       {
         "q": "Does the ESP32 replace the charging controller?",
-        "a": "No. It exchanges commands and measurements with the separate controller over serial RAPI. Updating the gateway does not automatically update that controller."
+        "a": "No. It talks to the controller over serial RAPI. Updating the gateway doesn't update the controller."
       },
       {
         "q": "Is a solar inverter’s output reading enough for Eco mode?",
-        "a": "Total production alone omits household consumption. Use an appropriate surplus or export measurement so the gateway can respond to the power actually available for charging."
+        "a": "No. Total production ignores household use. Send a surplus or export reading."
       },
       {
         "q": "What should I check if the web page loads but charging state never changes?",
-        "a": "Start with the controller firmware version and the status of the serial RAPI connection. A working web page establishes that the gateway is reachable. The gateway still needs valid responses from the controller before it can show a current charging state."
+        "a": "The controller firmware version and the RAPI link. The page only proves the gateway is reachable; it still needs replies from the controller."
       }
     ],
     "links": {
@@ -2953,23 +2953,23 @@
     }
   },
   "mainsail-crew--mainsail": {
-    "tagline": "Mainsail gives Klipper printers a responsive browser dashboard for managing jobs, viewing bed meshes, editing configuration and following several machines from one place.",
+    "tagline": "Mainsail is a browser dashboard for Klipper printers: manage jobs, view bed meshes, edit config and follow several machines from one place.",
     "overview": [
-      "A printer operator moves between very different questions during a job. Is the right file on the right machine? Has the bed reached temperature? Did the first layer settle correctly? Mainsail puts files, temperature readings and camera views in a layout that can be rearranged for the screen available beside the printer.",
-      "The interface is also useful after the machine cools. Print history records outcomes, and statistics summarize operating time and successful or failed jobs. A three-dimensional mesh view helps relate recurring first-layer problems to measured bed shape. Together these tools support a more deliberate diagnosis than changing a slicer setting after every failed part."
+      "During a job you check the file, the machine, the bed temperature and the first layer. Mainsail puts files, temperatures and camera views in a layout you can rearrange for the screen beside the printer.",
+      "After the print, History records outcomes and statistics total run time and failures. The 3D mesh view ties recurring first-layer problems to bed shape, so you can diagnose instead of tweaking the slicer after each failure."
     ],
     "features": [
       {
         "title": "Browser file editor",
-        "detail": "Configuration, G-code and Markdown files can be opened with syntax highlighting. Keeping setup notes beside the relevant configuration makes maintenance easier across several machines."
+        "detail": "Edit config, G-code and Markdown with syntax highlighting. Keep setup notes next to each machine’s config."
       },
       {
         "title": "Job queue",
-        "detail": "Jobs can be added from a slicer and organized for later use. A queued file still needs a clear build surface and the appropriate material before it starts."
+        "detail": "Queue jobs from a slicer. Each still needs a clear bed and the right material before it starts."
       }
     ],
     "howItWorks": [
-      "Mainsail runs in a browser and communicates with the printer through Moonraker, the service that exposes Klipper status and operations. Klipper handles machine motion and control. The browser can render an uploaded toolpath or show a measured bed mesh without generating either the sliced file or the probe data itself. Optional webcam feeds and moonraker-timelapse add independent visual evidence of what happened during execution."
+      "Mainsail runs in a browser and talks to Moonraker, the service that exposes Klipper status and controls. Klipper handles motion. The browser shows an uploaded toolpath or a measured mesh but creates neither. Webcams and moonraker-timelapse add a visual record of the print."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2977,24 +2977,24 @@
         "Desktop, tablet or phone browser and optional configured webcams"
       ],
       "prerequisites": [
-        "Working printer configuration and a Mainsail installation or accessible remote interface",
-        "A slicer with the correct machine profile for creating G-code"
+        "Working printer config and a Mainsail install or remote interface",
+        "A slicer with the correct machine profile"
       ],
-      "notes": "Verify which machine is selected before editing files or starting a job in a farm. Similar dashboards can obscure different build areas, nozzles and material limits."
+      "notes": "In a farm, check which machine is selected before editing files or starting a job. Similar dashboards can hide different beds, nozzles and material limits."
     },
     "setupAndUsage": [
-      "Follow the Mainsail setup guide for the printer host and confirm that Moonraker reports a connected Klipper instance.",
-      "Open the dashboard and identify the machine by checking its configuration and current temperatures.",
-      "Arrange file, status and webcam panels for the device used at the printer. Add suitable temperature presets.",
-      "Upload a known sliced file and inspect the G-code preview and chosen machine before beginning a supervised print.",
-      "Review the job in History and compare any first-layer issue with the current bed mesh and camera footage."
+      "Follow the Mainsail setup guide and confirm Moonraker reports a connected Klipper instance.",
+      "Open the dashboard and identify the machine by its config and temperatures.",
+      "Arrange file, status and webcam panels for your screen; add temperature presets.",
+      "Upload a known sliced file, check the G-code preview and selected machine, then start a supervised print.",
+      "Review the job in History and compare any first-layer issue with the bed mesh and camera footage."
     ],
     "useCases": [
       "Manage a small Klipper farm from a shared tablet.",
-      "Check mesh shape after mechanical bed adjustments.",
-      "Review failed jobs using history and optional timelapse recordings."
+      "Check mesh shape after adjusting the bed.",
+      "Review failed jobs with history and timelapse."
     ],
-    "alternatives": "Fluidd is another web interface for Klipper and Moonraker. Mainsail is particularly worth trying for its configurable dashboard, multi-printer navigation and integrated file editing.",
+    "alternatives": "Fluidd is another Klipper and Moonraker web interface. Try Mainsail for its configurable dashboard, multi-printer navigation and built-in file editor.",
     "limitations": [
       "Camera coverage depends on separately configured streams.",
       "A queued job cannot establish that the previous object has been removed from the bed."
@@ -3002,15 +3002,15 @@
     "faqs": [
       {
         "q": "Can Mainsail slice an STL for me?",
-        "a": "Its viewer displays prepared G-code. Slice the model in a program such as OrcaSlicer and upload the result for the selected machine."
+        "a": "No. It shows prepared G-code. Slice in a program such as OrcaSlicer and upload the result."
       },
       {
         "q": "Why does the dashboard work but timelapse recording does not?",
-        "a": "Timelapse uses the separate moonraker-timelapse integration. Verify that component and the camera feed independently before changing dashboard settings."
+        "a": "Timelapse uses the separate moonraker-timelapse plugin. Check it and the camera feed before changing dashboard settings."
       },
       {
         "q": "Is the bed mesh a live picture of the build plate?",
-        "a": "It is a visualization of sampled probe data. Check when the mesh was generated and under what thermal conditions before comparing it with a current first layer. A webcam answers a different question about what is physically on the plate now."
+        "a": "No. It plots sampled probe data. Check when and at what temperature it was taken before comparing it with a first layer. A webcam shows what is on the plate now."
       }
     ],
     "links": {

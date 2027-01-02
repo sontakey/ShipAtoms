@@ -265,15 +265,15 @@
     "links": {}
   },
   "1technophile--openmqttgateway": {
-    "tagline": "OpenMQTTGateway turns nearby sensor broadcasts and infrared signals into MQTT messages that home automation software can share.",
+    "tagline": "OpenMQTTGateway turns nearby sensor broadcasts and infrared signals into MQTT messages your home automation software can use.",
     "overview": [
-      "A greenhouse thermometer, a Bluetooth scale and an older radio sensor may all report useful measurements without speaking the network protocol your automation system expects. OpenMQTTGateway puts the decoding work near the devices. The gateway listens through its fitted receivers and publishes readings to a broker, where dashboards, loggers and automation rules can subscribe independently.",
-      "Choosing a build starts with the sensor model. A Bluetooth Low Energy advertisement may be visible on a phone yet use an encoding the gateway cannot interpret. Similarly, a 433 MHz label describes a frequency, leaving the message format unspecified. Check the supported-device lists and the firmware environment together before buying a receiver. The project’s reference sheet connects the software options to physical pin assignments."
+      "Thermometers, Bluetooth scales and old radio sensors often report in formats your automation system can’t read. OpenMQTTGateway decodes them and publishes values to a broker for dashboards, loggers and rules.",
+      "Start with the sensor model. A phone may see a Bluetooth Low Energy advertisement the gateway can’t decode, and 433 MHz names a frequency, not a message format. Check the device lists and firmware environment before buying a receiver; the reference sheet maps options to pins."
     ],
     "features": [
       {
         "title": "Bluetooth decoding",
-        "detail": "Theengs device support covers categories including thermometers, plant probes, scales and beacons. Decoded fields make useful MQTT payloads without a separate phone application for each brand."
+        "detail": "Theengs support covers thermometers, plant probes, scales, beacons and more, with no phone app per brand."
       },
       {
         "title": "Radio reception",
@@ -281,12 +281,12 @@
       },
       {
         "title": "Browser installation",
-        "detail": "The upload page offers prepared images, while PlatformIO exposes module choices and pin assignments for custom assemblies."
+        "detail": "Flash prebuilt images from the upload page, or use PlatformIO for custom modules and pins."
       }
     ],
     "howItWorks": [
-      "An input module captures a message and a decoder identifies the device and extracts values. The MQTT client publishes the result under the gateway’s configured topic structure. This design separates radio coverage from the location of the broker. You can place a receiver near a distant room while keeping the automation server in a wiring closet.",
-      "A practical acceptance test is to record several messages while changing one measurable condition. Warm a thermometer slightly in your hand, then let it cool. The changing field helps identify the temperature reading, while the stable device identifier tells you which topic or payload value to use for a permanent rule."
+      "An input module captures a message, a decoder extracts the values and the MQTT client publishes them under your topics. You can put a receiver in a far room and keep the server in a wiring closet.",
+      "To test, warm a thermometer in your hand, then let it cool. The changing field is the temperature; the stable device ID tells you which topic or value to use in a rule."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -297,36 +297,36 @@
       "prerequisites": [
         "Reachable MQTT broker and subscriber",
         "USB data cable and supported browser or PlatformIO",
-        "Receiver or infrared components for the selected module"
+        "Receiver or infrared parts for the chosen module"
       ],
-      "notes": "An ESP8266 has no native Bluetooth Low Energy radio. Choose an ESP32-based option when BLE reception is the main requirement."
+      "notes": "An ESP8266 has no built-in Bluetooth Low Energy radio. Choose an ESP32 if you need BLE."
     },
     "setupAndUsage": [
-      "Look up the exact sensor and identify the required decoder and receiver.",
-      "Choose a matching image on the upload page or select the appropriate PlatformIO environment.",
-      "With power disconnected, wire any external module according to that environment’s pinout.",
-      "Flash the board and supply network settings, broker address and credentials.",
-      "Subscribe to the gateway’s topic tree and trigger a known reading. Check the device identifier, measured value and units before writing a rule."
+      "Look up the exact sensor and the decoder and receiver it needs.",
+      "Pick a matching image on the upload page or PlatformIO environment.",
+      "With power disconnected, wire any external module to that environment’s pinout.",
+      "Flash the board and enter network settings, broker address and credentials.",
+      "Subscribe, trigger a known reading and check device ID, value and units before writing a rule."
     ],
     "useCases": [
       "Log soil moisture from supported Bluetooth plant sensors.",
-      "Bring a compatible outdoor weather transmitter into a local dashboard.",
-      "Place an Ethernet-connected BLE receiver where the automation server has poor radio coverage."
+      "Bring an outdoor weather transmitter into a local dashboard.",
+      "Put an Ethernet BLE receiver where the server has poor radio coverage."
     ],
-    "alternatives": "Theengs Gateway runs BLE decoding on a Raspberry Pi or computer. OpenMQTTGateway is useful when the receiver should be a small dedicated board or needs additional radio and infrared interfaces.",
+    "alternatives": "Theengs Gateway runs BLE decoding on a Raspberry Pi or computer. OpenMQTTGateway suits a small dedicated board, or one that also needs radio and infrared.",
     "limitations": [
-      "A prepared image includes a particular set of modules.",
-      "Encrypted or unknown payloads may remain undecoded.",
-      "Multiple receivers can report the same nearby sensor."
+      "Each prebuilt image has a fixed set of modules.",
+      "Encrypted or unknown payloads may stay undecoded.",
+      "Several receivers can report the same sensor."
     ],
     "faqs": [
       {
         "q": "Can I use MQTT without Home Assistant?",
-        "a": "Yes. A broker and an MQTT subscriber are enough to inspect the output. Verify the messages there before adding a dashboard."
+        "a": "Yes. A broker and an MQTT subscriber are enough. Check the messages there before building a dashboard."
       },
       {
         "q": "Why can I see a Bluetooth sensor but no temperature?",
-        "a": "Discovery can succeed even when the payload format is unsupported. Compare the precise model and advertisement type with the decoder list and check that the chosen build includes BLE support."
+        "a": "Discovery works even for unsupported payloads. Compare the exact model and advertisement type with the decoder list, and make sure your build includes BLE."
       }
     ],
     "links": {
@@ -1753,28 +1753,28 @@
     }
   },
   "fredlcore--bsb-lan": {
-    "tagline": "BSB-LAN connects compatible Siemens heating controllers to a local network for parameter readings, logging and carefully controlled changes through HTTP, JSON or MQTT.",
+    "tagline": "BSB-LAN connects compatible Siemens heating controllers to your network for reading parameters, logging and carefully controlled changes over HTTP, JSON or MQTT.",
     "overview": [
-      "The brand printed on a boiler is only the first clue to compatibility. Atlantic, Brötje, Elco and other manufacturers have used Siemens controllers with different communication interfaces. The controller designation and accessible bus determine whether BSB-LAN can exchange useful information. Record those details before choosing an adapter or assuming that a wall unit’s wiring is suitable.",
-      "The project covers Boiler System Bus, Local Process Bus and the PPS point-to-point interface. Their parameter sets differ. A useful first project is to log an outdoor temperature, a requested heating temperature and the corresponding measured value over a day. Seeing those traces together can explain system behavior without changing the settings that keep a building warm."
+      "The boiler brand is only a first clue. Atlantic, Brötje, Elco and others have used Siemens controllers with different interfaces. Record the controller designation and bus before choosing an adapter.",
+      "BSB-LAN covers Boiler System Bus, Local Process Bus and the PPS point-to-point interface, each with its own parameters. Start by logging outdoor, requested and measured heating temperatures for a day, changing nothing."
     ],
     "features": [
       {
         "title": "Controller references",
-        "detail": "The compatibility list includes families such as LMS14, RVS46 and several RVD controllers. Check the complete designation and any exceptions in the manual."
+        "detail": "The compatibility list includes families such as LMS14, RVS46 and several RVD controllers. Check the full designation and any exceptions in the manual."
       },
       {
         "title": "Network integration",
-        "detail": "Home Assistant, openHAB, Node-RED and other systems can consume readings using the documented network interfaces. The repository also includes an OpenAPI description."
+        "detail": "Home Assistant, openHAB, Node-RED and others read values through the documented interfaces. An OpenAPI description is included."
       },
       {
         "title": "Multiple adapter hosts",
-        "detail": "ESP32 boards offer several networking arrangements, while an Arduino Due with an Ethernet shield provides another supported route."
+        "detail": "ESP32 boards offer several network options. An Arduino Due with an Ethernet shield also works."
       }
     ],
     "howItWorks": [
-      "A dedicated interface board connects the heating bus to a microcontroller. Firmware translates a parameter request into the appropriate bus exchange and presents the returned value to a network client. A logger can poll selected parameters or consume published updates. Keep a distinction between a measured value and a setpoint. They may have identical units while describing completely different parts of the control loop.",
-      "When checking a heating trace, record the operating mode as well as the temperatures. A circuit following a reduced overnight schedule may legitimately track a lower target. Compare the reported setpoint with the controller’s local schedule before interpreting a cooler radiator as a communication fault."
+      "An interface board links the heating bus to a microcontroller. The firmware turns a parameter request into a bus exchange and returns the value to a network client. A measured value and a setpoint can share units yet mean different things, so keep them apart.",
+      "Log the operating mode too. A circuit on a reduced overnight schedule tracks a lower target, so check the schedule before blaming communication for a cool radiator."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1787,21 +1787,21 @@
         "BSB-LAN manual and matching interface hardware",
         "Local network and optional MQTT broker"
       ],
-      "notes": "An electrical bus adapter is essential. A pair of accessible heating terminals does not establish either protocol compatibility or safe GPIO levels."
+      "notes": "You need an electrical bus adapter. Accessible heating terminals prove neither protocol compatibility nor safe GPIO levels."
     },
     "setupAndUsage": [
-      "Identify the installed controller and confirm its bus type against the compatibility notes.",
-      "Select the corresponding interface and have the connection made according to the heating equipment and adapter manuals.",
-      "Configure the firmware for that hardware, network connection and bus.",
-      "Read a familiar temperature locally and compare its value and units with the controller display.",
-      "Add a small set of read-only parameters to a logger before considering any documented writable setpoints."
+      "Identify the installed controller and confirm its bus type in the compatibility notes.",
+      "Pick the matching interface and have it connected according to the heating equipment and adapter manuals.",
+      "Configure the firmware for that hardware, network and bus.",
+      "Read a familiar temperature and compare its value and units with the controller display.",
+      "Log a few read-only parameters before considering any documented writable setpoints."
     ],
     "useCases": [
       "Compare heating circuit demand with actual flow temperature.",
-      "Bring boiler operating data into a Home Assistant dashboard.",
-      "Record seasonal behavior before a heating service appointment."
+      "Show boiler data on a Home Assistant dashboard.",
+      "Record seasonal behavior before a heating service visit."
     ],
-    "alternatives": "A smart thermostat can request heat without exposing the controller’s internal measurements. BSB-LAN is useful when supported equipment offers richer parameter access through its service bus.",
+    "alternatives": "A smart thermostat can call for heat but doesn’t expose the controller’s internal readings. BSB-LAN gives richer access when supported equipment has a service bus.",
     "limitations": [
       "Some similarly branded systems have incompatible controllers.",
       "Available parameters vary by bus and installation.",
@@ -1810,11 +1810,11 @@
     "faqs": [
       {
         "q": "Can I determine compatibility from the boiler brand?",
-        "a": "Look up the Siemens controller number and interface as well. Several products from one manufacturer may use different control electronics."
+        "a": "No. Look up the Siemens controller number and interface. One manufacturer’s products may use different control electronics."
       },
       {
         "q": "Do I need Home Assistant to read values?",
-        "a": "No. The local HTTP and JSON interfaces provide a direct way to verify a reading before configuring a larger automation system."
+        "a": "No. The local HTTP and JSON interfaces let you check a reading directly."
       }
     ],
     "links": {
@@ -2296,28 +2296,28 @@
     }
   },
   "slipx06--sunsynk-home-assistant-dash": {
-    "tagline": "This Home Assistant dashboard brings Sunsynk and Deye inverter readings into power-flow diagrams and history charts, with ESPHome examples for local RS485 collection.",
+    "tagline": "This Home Assistant dashboard shows Sunsynk and Deye inverter readings as power-flow diagrams and history charts, with ESPHome examples for local RS485 collection.",
     "overview": [
-      "A solar installation can be producing power, charging a battery and drawing from the grid at different moments in the same hour. A useful dashboard shows the direction of power now and the history that explains how the battery reached its present state. The project combines specialized cards with a supplied Dashboard.yaml so you can see how those views fit together.",
-      "There are two distinct integration jobs. First, get reliable measurements into Home Assistant. The author uses an ESP32 and an RS485 converter, although an existing integration can supply equivalent entities. Second, align the dashboard with your entity names, units and sign conventions. A beautiful diagram with the battery arrow reversed is more misleading than a missing reading."
+      "Custom cards and a ready Dashboard.yaml show where your solar, battery and grid power flows now, and the history behind the battery’s state.",
+      "First get readings into Home Assistant: the author uses an ESP32 and an RS485 converter, but an existing integration works too. Then match the dashboard to your entity names, units and signs. A reversed battery arrow misleads more than a missing reading."
     ],
     "features": [
       {
         "title": "Power-flow visualization",
-        "detail": "The Sunsynk Power Flow Card connects solar generation, battery, household loads and grid exchange in one view. Verify each arrow against the inverter’s own display."
+        "detail": "The Sunsynk Power Flow Card links solar, battery, load and grid in one view. Check each arrow against the inverter’s display."
       },
       {
         "title": "Historical context",
-        "detail": "Plotly Graph Card supplies time-series views, while Layout Card and Flexible Horseshoe Card arrange and summarize measurements."
+        "detail": "Plotly Graph Card draws time-series charts. Layout Card and Flexible Horseshoe Card arrange and summarize readings."
       },
       {
         "title": "Optional context",
-        "detail": "The reference setup includes load-shedding and solar forecast integrations. Retain those panels only where local services and entities support them."
+        "detail": "Keep the load-shedding and solar forecast panels only if your local services support them."
       }
     ],
     "howItWorks": [
-      "The ESPHome configuration defines how a controller reads inverter data through a serial interface. A transceiver converts between microcontroller logic levels and the differential RS485 pair. Home Assistant receives named sensor values and the dashboard references those entities. The physical connector may resemble Ethernet, but its pin assignments and possible supply contacts come from the inverter manual.",
-      "Validate cumulative energy separately from instantaneous power. A reading of 2 kW sustained for half an hour corresponds to approximately 1 kWh. Comparing that simple estimate with the energy history can reveal a watts-to-kilowatts conversion error that still produces a plausible-looking chart shape."
+      "ESPHome reads the inverter over serial through a transceiver that converts logic levels to differential RS485. The port may look like Ethernet, but take its pinout and any supply contacts from the inverter manual.",
+      "Check energy totals separately from live power: 2 kW for half an hour is about 1 kWh. This catches a watts-to-kilowatts error that still draws a plausible chart."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2330,35 +2330,35 @@
         "Suitable isolated or manufacturer-approved power and communications arrangement",
         "Home Assistant entity access"
       ],
-      "notes": "A cable’s wire colors identify connector positions only. Confirm A, B, ground and any voltage contacts from the precise inverter documentation before connecting a converter."
+      "notes": "Wire colors only identify connector positions. Confirm A, B, ground and any voltage contacts in your exact inverter’s documentation before connecting a converter."
     },
     "setupAndUsage": [
-      "Identify the inverter model, phase configuration and available communications port.",
-      "Review the corresponding ESPHome example and have the low-voltage connection checked against the manufacturer pinout.",
-      "Flash the ESP32 and verify individual sensor values in Home Assistant, or inventory equivalent existing entities.",
+      "Note the inverter model, phase setup and communications port.",
+      "Review the matching ESPHome example and have the low-voltage connection checked against the manufacturer pinout.",
+      "Flash the ESP32 and check each sensor in Home Assistant, or list equivalent existing entities.",
       "Install the referenced cards and import Dashboard.yaml into a separate dashboard.",
-      "Replace example entity IDs and compare live grid direction, battery percentage and units with the inverter under known conditions.",
-      "Remove unavailable forecast or regional panels and verify history after a complete charge cycle."
+      "Replace example entity IDs, then compare grid direction, battery percentage and units with the inverter under known conditions.",
+      "Remove unusable forecast or regional panels and check history after a full charge cycle."
     ],
     "useCases": [
-      "Track when household demand exceeds current solar generation.",
+      "Track when demand exceeds solar output.",
       "Compare planned battery use with an outage schedule.",
-      "Check forecast production against actual daily output."
+      "Check forecast against actual daily output."
     ],
-    "alternatives": "A vendor cloud portal provides a ready-made view. This dashboard suits households that already combine local energy entities with other Home Assistant measurements and want control over presentation.",
+    "alternatives": "A vendor cloud portal is ready-made. This dashboard suits homes mixing local energy data with other Home Assistant data.",
     "limitations": [
-      "Entity names require adjustment.",
-      "Different inverter variants may use different registers.",
+      "Entity names need adjusting.",
+      "Inverter variants may use different registers.",
       "Regional integrations and custom cards have their own dependencies."
     ],
     "faqs": [
       {
         "q": "Can I use the dashboard without another ESP32?",
-        "a": "Yes, provided an existing integration supplies equivalent values. Remap the entities and check units and signs before trusting derived displays."
+        "a": "Yes, if an existing integration supplies the same values. Remap entities and check units and signs first."
       },
       {
         "q": "Is the inverter’s RJ45 socket Ethernet?",
-        "a": "The documented connection carries RS485 and may expose power. Confirm its purpose in the inverter manual and keep it away from ordinary network equipment."
+        "a": "No. It carries RS485 and may expose power. Confirm its purpose in the inverter manual and keep it away from network equipment."
       }
     ],
     "links": {}
@@ -3660,27 +3660,27 @@
     "links": {}
   },
   "circuit-synth--circuit-synth": {
-    "tagline": "Circuit-synth turns Python circuit definitions into KiCad projects, with reusable subcircuits and an option to write assigned component references back into the source.",
+    "tagline": "Circuit-synth turns Python circuit definitions into KiCad projects, with reusable subcircuits and an option to write assigned references back into the source.",
     "overview": [
-      "A design with eight identical input stages is easy to draw once and surprisingly difficult to keep consistent through several revisions. Circuit-synth lets a Python function describe the stage, including its parts and electrical connections. Calling that function with different parameters can produce several variants while preserving the decisions that should be common to all of them.",
-      "The generated KiCad project gives the design a familiar visual review environment. Open the schematic to inspect power connections and pin assignments, then examine footprints and routing requirements on the board. The Python source is particularly useful for reviewing systematic changes. A new resistor value in a shared function can affect every channel, which is exactly the kind of change worth identifying before ordering an assembly."
+      "Eight identical input stages are easy to draw once and hard to keep consistent across revisions. In circuit-synth a Python function describes the stage’s parts and connections. Call it with different parameters for variants that share the same decisions.",
+      "Review power and pins in the generated KiCad schematic, then footprints and routing. The Python diff shows systematic changes, like a shared resistor value that hits every channel, before you order."
     ],
     "features": [
       {
         "title": "Decorated circuit functions",
-        "detail": "The circuit decorator gives a Python function a circuit identity. Smaller functions can describe a power supply or sensor block and be composed into a larger design."
+        "detail": "The circuit decorator marks a function as a circuit. Small blocks, like a power supply or sensor, combine into larger designs."
       },
       {
         "title": "Reference assignment",
-        "detail": "Components declared with prefixes such as R or C can receive numbered references during generation. The project can update those references in the Python file while preserving surrounding comments and formatting."
+        "detail": "Parts with prefixes such as R or C get numbered references at generation, which can be written back into the Python file with comments and formatting intact."
       },
       {
         "title": "Optional part services",
-        "detail": "Setup tools exist for SnapEDA and DigiKey access. These are separate from the basic local Python and KiCad workflow."
+        "detail": "Setup tools exist for SnapEDA and DigiKey. The local Python and KiCad workflow doesn’t need them."
       }
     ],
     "howItWorks": [
-      "A program constructs component instances and nets, then calls generate_kicad_project on the resulting circuit. Generation can affect both the output directory and the input program. The update_source_refs option controls the latter explicitly. Stable references help match a schematic symbol to a BOM row and an assembled board, so review renumbering carefully on a design that already has test reports or physical labels."
+      "A program builds parts and nets, then calls generate_kicad_project. Generation writes the output directory and, if update_source_refs allows, edits the input program. Stable references tie a symbol to a BOM row and a built board, so review renumbering on designs with test reports or labels."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3690,38 +3690,38 @@
       ],
       "prerequisites": [
         "pip or uv and a version-controlled working directory",
-        "Datasheets and verified library identifiers for the intended parts",
+        "Datasheets and verified library identifiers for the parts",
         "Provider credentials only for optional external services"
       ],
-      "notes": "Decide where authoritative edits belong before alternating between Python generation and manual KiCad work. Preserve a copy of an existing layout when evaluating regeneration behavior."
+      "notes": "Decide where authoritative edits live before mixing Python generation with manual KiCad work. Keep a copy of any existing layout while testing regeneration."
     },
     "setupAndUsage": [
-      "Install KiCad and verify that the required libraries resolve on the design computer.",
+      "Install KiCad and check that the libraries resolve.",
       "Install circuit-synth with pip or uv and open the example project.",
-      "Create a small decorated circuit with explicit power and ground nets and a few components.",
-      "Generate a KiCad project, choosing update_source_refs explicitly if source modification matters.",
-      "Review the Python diff and open the resulting schematic to check reference numbers and pin connectivity.",
-      "Validate footprints, component spacing and electrical checks before developing or revising the board layout."
+      "Create a small decorated circuit with explicit power and ground nets.",
+      "Generate a KiCad project, setting update_source_refs explicitly if source changes matter.",
+      "Review the Python diff and check reference numbers and pin connections in the schematic.",
+      "Check footprints, spacing and electrical rules before laying out the board."
     ],
     "useCases": [
-      "Generate several connector-count versions of a sensor interface.",
-      "Maintain a common power block across related instruments.",
-      "Review a family-wide component substitution through a Python diff."
+      "Generate sensor interfaces with different connector counts.",
+      "Share one power block across related instruments.",
+      "Review a family-wide part substitution through a Python diff."
     ],
-    "alternatives": "SKiDL also expresses connectivity in Python. Circuit-synth is particularly relevant when the deliverable is a KiCad project and the team wants assigned designators reflected back into the source program.",
+    "alternatives": "SKiDL also describes connectivity in Python. Circuit-synth fits when you deliver a KiCad project and want designators written back into the source.",
     "limitations": [
       "Automatic numbering can modify tracked source files.",
-      "A generated design still requires library and PCB review.",
-      "External part services introduce separate account and availability dependencies."
+      "Generated designs still need library and PCB review.",
+      "External part services add account and availability dependencies."
     ],
     "faqs": [
       {
         "q": "Why did generating a board change my Python file?",
-        "a": "Reference synchronization can replace generic prefixes with assigned identifiers. Pass update_source_refs=False when you need the source to remain untouched."
+        "a": "Reference sync replaces generic prefixes with assigned IDs. Pass update_source_refs=False to leave the source untouched."
       },
       {
         "q": "Do I need an AI subscription to describe a circuit?",
-        "a": "The core workflow uses Python definitions and a KiCad installation. Assistant integrations and supplier APIs are separate conveniences."
+        "a": "No. The core workflow needs Python and KiCad. Assistant integrations and supplier APIs are optional."
       }
     ],
     "links": {

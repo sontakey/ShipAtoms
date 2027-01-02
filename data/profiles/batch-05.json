@@ -738,27 +738,27 @@
     }
   },
   "ghostesp-revival--ghostesp": {
-    "tagline": "GhostESP is an ESP-IDF firmware platform for ESP32 wireless research devices. Its display builds combine a configurable handheld interface, removable storage, an application runtime and a virtual companion.",
+    "tagline": "GhostESP is ESP-IDF firmware for ESP32 wireless research devices. Display builds add a configurable handheld interface, SD storage, an app runtime and a virtual companion.",
     "overview": [
-      "The project spans boards with very different capabilities. At one end a small development module has a serial connection and little room for visual feedback. At the other a handheld has a keyboard, display, storage and sometimes audio. The release target determines which parts of the interface make sense on that hardware. A shared processor name is only the first compatibility check.",
-      "For an embedded developer the user interface is a substantial project in its own right. Status information has to remain legible on small panels, settings have to accommodate different input devices and optional artwork must fit within the board's memory budget. The release describes 21 color themes, adjustable row height and several clock presentations. These are useful points of comparison when adapting a handheld for different lighting conditions."
+      "Boards range from a bare dev module with only serial output to handhelds with keyboard, display, storage and sometimes audio. The release target decides which interface parts apply; a matching processor name is only the first check.",
+      "The UI has to stay legible on small panels, fit different inputs and keep artwork within memory. The release has 21 color themes, adjustable row height and several clock styles for tuning a handheld to different light."
     ],
     "features": [
       {
         "title": "Removable artwork",
-        "detail": "SD asset packs can change backgrounds, icons and colors. Keeping those assets separate makes it possible to compare visual treatments without rebuilding the application code."
+        "detail": "SD asset packs change backgrounds, icons and colors, so you can compare looks without rebuilding the firmware."
       },
       {
         "title": "Companion display",
-        "detail": "Ghostchi has a 50-level progression system, a mood, a lock screen presence and a status badge. It gives persistent state a visible place in a constrained interface."
+        "detail": "Ghostchi has a 50-level progression system, a mood, a lock screen presence and a status badge: persistent state with a visible home."
       },
       {
         "title": "Board-specific extras",
-        "detail": "The project lists T-Deck audio and USB access to SD storage on equipped ESP32-S3 devices. Each depends on physical peripherals as well as software support."
+        "detail": "T-Deck audio, and USB access to SD storage on equipped ESP32-S3 devices. Both need the hardware too."
       }
     ],
     "howItWorks": [
-      "The project uses Espressif's ESP-IDF directly. Native applications and a sandboxed Lua 5.4 environment offer different ways to extend a running device. The distinction is important when reviewing a proposed extension. An icon pack changes presentation, a script executes logic within its runtime and a native application has its own permission requirements. Review the origin and requested access of each separately."
+      "GhostESP uses Espressif's ESP-IDF directly and runs native apps or a sandboxed Lua 5.4 environment. An icon pack changes looks, a script runs logic in its runtime, and a native app has its own permissions. Check each extension's origin and requested access."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -770,21 +770,21 @@
         "Exact board and display revision for compatibility review",
         "Personal test device and non-sensitive sample assets"
       ],
-      "notes": "The project's capability table distinguishes display, memory and storage requirements. Match all three before assuming a feature will be present."
+      "notes": "The capability table lists display, memory and storage needs. Match all three before expecting a feature."
     },
     "setupAndUsage": [
-      "Identify the handheld model, display type and available controls from its hardware documentation.",
-      "Compare that inventory with the official release description and check the project's warning about unofficial binaries.",
-      "On an existing display installation, compare row heights using the longest menu labels.",
-      "Try the analog and seven-segment clock presentations and check whether the status area remains readable.",
-      "Review custom artwork on a spare card and keep a copy of the original theme for comparison."
+      "Find the handheld's model, display type and controls in its hardware docs.",
+      "Compare them with the official release notes and read the project's warning about unofficial binaries.",
+      "On a display build, compare row heights using the longest menu labels.",
+      "Try the analog and seven-segment clocks and check the status area stays readable.",
+      "Test custom artwork on a spare card and keep the original theme for comparison."
     ],
     "useCases": [
-      "Evaluate color contrast on a small outdoor display.",
-      "Study how an embedded companion communicates persistent state.",
-      "Compare removable artwork with firmware-resident resources for a handheld interface."
+      "Check color contrast on a small outdoor display.",
+      "Study how an embedded companion shows persistent state.",
+      "Compare SD artwork with firmware-resident resources."
     ],
-    "alternatives": "M5Stack's UiFlow2 provides a general visual programming environment for supported devices. GhostESP offers a specialized handheld application environment. For a standalone clock or a simple status panel, an ESPHome display configuration usually requires fewer unrelated features.",
+    "alternatives": "M5Stack's UiFlow2 is a general visual programming tool. GhostESP is a specialized handheld app environment. For a clock or status panel, an ESPHome display config is leaner.",
     "limitations": [
       "Display options disappear on hardware without a panel.",
       "SD passthrough requires both suitable USB hardware and a card slot.",
@@ -793,11 +793,11 @@
     "faqs": [
       {
         "q": "Will every ESP32-S3 show the same menus?",
-        "a": "No. Screen, input and storage hardware vary across boards. Check the relevant display build before relying on a screenshot."
+        "a": "No. Screen, input and storage vary by board. Check the matching display build before trusting a screenshot."
       },
       {
         "q": "Can the clock style change without redrawing a theme?",
-        "a": "Yes. The status clock has separate display settings. Try the built-in clock faces first and reserve asset changes for the surrounding artwork."
+        "a": "Yes. The status clock has its own settings. Try the built-in faces first and use asset changes for the surrounding artwork."
       }
     ],
     "links": {
@@ -1145,27 +1145,27 @@
     }
   },
   "circuitsetup--expandable-6-channel-esp32-energy-meter": {
-    "tagline": "CircuitSetup's expandable ESP32 energy meter reads six current transformers on its main board and up to 42 across a full stack. It can report individual circuits and whole-building consumption to Home Assistant.",
+    "tagline": "CircuitSetup's expandable ESP32 energy meter reads six current transformers on its main board and up to 42 across a full stack, reporting single circuits and whole-building use to Home Assistant.",
     "overview": [
-      "A household total can hide the difference between a heat pump starting, an electric vehicle charging and solar generation changing. The six inputs let an installer allocate channels to the service and selected branches, then add more boards when a particular load needs its own history. Planning those channels before buying clamps helps avoid counting a subpanel twice.",
-      "Each current transformer, or CT, measures current through a conductor. The first AC-to-AC adapter also provides the board's power and primary voltage reference. The meter uses that alternating waveform to relate current to voltage. Additional voltage measurements are possible for installations where one reference does not adequately describe every monitored circuit."
+      "A household total hides a heat pump starting, an EV charging or solar output changing. Assign the six inputs to the service and key branches, and add boards as loads need their own history. Plan channels before buying clamps so you don't count a subpanel twice.",
+      "Each current transformer (CT) measures one conductor. The first AC-to-AC adapter powers the board and provides the voltage reference. Add more voltage references when one doesn't fit every circuit."
     ],
     "features": [
       {
         "title": "Two metering chips",
-        "detail": "A pair of ATM90E32AS devices handles six current inputs on the main board. The ESP32 provides configuration and network reporting."
+        "detail": "Two ATM90E32AS chips handle the six main-board inputs. The ESP32 does configuration and network reporting."
       },
       {
         "title": "Stackable measurement",
-        "detail": "Up to six add-on boards contribute another six channels each. Assigning circuit names and board positions together keeps the resulting entity list understandable."
+        "detail": "Up to six add-on boards add six channels each. Name circuits with board positions to keep entities readable."
       },
       {
         "title": "Provisioning before adoption",
-        "detail": "The Wi-Fi configurations include a captive portal, ESP32 Improv and serial Improv. Home Assistant adoption can follow an initial bench setup."
+        "detail": "Set up Wi-Fi by captive portal, ESP32 Improv or serial Improv, then adopt into Home Assistant."
       }
     ],
     "howItWorks": [
-      "The metering ICs sample the current signals against the voltage reference. Real power depends on the timing between those waveforms as well as their magnitudes. That is why a clamp can show plausible amperage while the associated power has the wrong sign. The ESPHome configuration associates channels with calibration values and publishes measurements that can be checked against a known load before building energy totals."
+      "The metering chips sample current against the voltage reference. Real power depends on the timing between the waveforms, so a clamp can show sensible amps with the wrong power sign. Check each channel's ESPHome calibration against a known load before trusting totals."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1178,21 +1178,21 @@
         "USB connection for web installation and Wi-Fi for reporting",
         "Qualified electrical installation for panel work"
       ],
-      "notes": "A DC supply cannot reproduce the required AC voltage waveform. Check the CT output specification as well as its maximum primary current."
+      "notes": "A DC supply can't provide the AC voltage waveform the meter needs. Check the CT output rating as well as its maximum primary current."
     },
     "setupAndUsage": [
-      "Draw a channel schedule separating service totals, generation and downstream loads.",
-      "Flash the matching ESPHome configuration with the CircuitSetup web installer on the bench.",
-      "Provision Wi-Fi and confirm the meter appears in Home Assistant.",
-      "Have a qualified installer fit the selected transformers and references following the board revision's diagrams.",
-      "Check a known load for direction and scale, then adopt the device into ESPHome Device Builder for custom names and calibration."
+      "Plan channels for service totals, generation and downstream loads.",
+      "On the bench, flash the ESPHome config with the CircuitSetup web installer.",
+      "Set up Wi-Fi and confirm the meter appears in Home Assistant.",
+      "Have a qualified installer fit the transformers and references following the board revision's diagrams.",
+      "Check a known load for direction and scale, then adopt the device in ESPHome Device Builder for names and calibration."
     ],
     "useCases": [
       "Separate EV charging from the rest of a home's demand.",
       "Compare solar production with grid exchange.",
-      "Expand a subpanel survey as additional circuits become important."
+      "Expand a subpanel survey as more circuits matter."
     ],
-    "alternatives": "CircuitSetup's split single-phase meter is more compact for a two-leg service total. Individual smart plugs can isolate plug-in appliances. The expandable board is suited to several hardwired circuits sharing one reporting device.",
+    "alternatives": "CircuitSetup's split single-phase meter is smaller for a two-leg service total, and smart plugs cover plug-in appliances. This board suits several hardwired circuits.",
     "limitations": [
       "Panel installation presents hazardous voltages.",
       "Six current inputs do not imply six independent voltage references.",
@@ -1201,11 +1201,11 @@
     "faqs": [
       {
         "q": "Why does a consuming circuit show negative watts?",
-        "a": "Check clamp orientation and the voltage reference associated with that circuit. Have the installer confirm both before applying a software sign change."
+        "a": "Check clamp orientation and that circuit's voltage reference. Have the installer confirm both before flipping the sign in software."
       },
       {
         "q": "Must I install Device Builder before connecting Wi-Fi?",
-        "a": "No. The supplied configurations support provisioning immediately after flashing. Device Builder becomes useful for editing names, YAML and future updates."
+        "a": "No. The supplied configs support Wi-Fi setup right after flashing. Use Device Builder later for names, YAML and updates."
       }
     ],
     "links": {
@@ -1619,27 +1619,27 @@
     }
   },
   "bitluni--esp32compositevideo": {
-    "tagline": "ESP32CompositeVideo generates an analog television picture from GPIO25 on a classic ESP32. Two Arduino sketches progress from simple drawing operations to a rotating three-dimensional mesh.",
+    "tagline": "ESP32CompositeVideo draws an analog TV picture from GPIO25 on a classic ESP32. Two Arduino sketches go from simple drawing to a rotating 3D mesh.",
     "overview": [
-      "A television with a yellow composite input provides a remarkably direct way to inspect a graphics program. The original circuit connects the ESP32's analog output to the center contact of the video connector and its ground to the outer contact. The sketch must supply the timing a television expects as well as the changing brightness that makes up the picture.",
-      "The examples deliberately separate a first signal test from the more involved graphics demonstration. CompositeVideoSimple exercises the drawing functions. CompositeVideo adds matrix operations, a mesh representation and triangle handling. If the simple picture locks reliably but a modified model disappears, the analog connection has already passed a useful test and attention can move to the asset and camera transform."
+      "Wire the ESP32's analog output to the center contact of a yellow composite jack and ground to the outer contact. The sketch supplies the sync timing a TV expects and the brightness that forms the picture.",
+      "CompositeVideoSimple tests the signal and drawing. CompositeVideo adds matrix math, a mesh and triangles. If the simple picture locks but your model vanishes, the wiring is fine: check the asset and camera transform."
     ],
     "features": [
       {
         "title": "Selectable models",
-        "detail": "The main sketch includes headers for a skull, a logo, Venus and a dragon. Compile-time selection makes it easy to compare the supplied meshes using the same rendering code."
+        "detail": "Headers for a skull, a logo, Venus and a dragon. Pick one at compile time."
       },
       {
         "title": "Offline asset preparation",
-        "detail": "Image2Header prepares bitmap resources for inclusion in C++ code. The STL converter and paired model files illustrate the corresponding path for geometry."
+        "detail": "Image2Header turns bitmaps into C++ headers. An STL converter does the same for geometry."
       },
       {
         "title": "Small text resources",
-        "detail": "The repository includes a 6 by 8 font image and header. A short fixed message makes a useful reference for checking framing and legibility on a television."
+        "detail": "A 6 by 8 font image and header. A short message is a quick framing and legibility check."
       }
     ],
     "howItWorks": [
-      "CompositeOutput handles the signal side while CompositeGraphics supplies drawing operations. In the mesh example the program transforms model coordinates into a view that can be drawn as triangles. The frame data then has to reach the analog output at a regular cadence. A stable raster with a poorly placed object points to a different problem from a picture that rolls or never synchronizes."
+      "CompositeOutput makes the signal and CompositeGraphics draws. The mesh example turns model coordinates into triangles, and frames must reach the DAC at a steady rate. A stable picture with a misplaced object is a different fault from one that rolls or never syncs."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1648,24 +1648,24 @@
         "RCA video lead with accessible signal and ground"
       ],
       "prerequisites": [
-        "Arduino development environment for the compatible ESP32 target",
+        "Arduino IDE for the compatible ESP32 target",
         "A computer for converting custom images or STL geometry"
       ],
-      "notes": "Verify the actual analog output hardware. A newer ESP32-family board can have a pin numbered 25 without providing the DAC used by this sketch."
+      "notes": "Newer ESP32-family boards can have a pin 25 without the DAC this sketch needs."
     },
     "setupAndUsage": [
       "Open CompositeVideoSimple and select the original ESP32 target.",
-      "With power disconnected, connect GPIO25 to the yellow RCA center contact and board ground to the shield.",
-      "Select composite input on the display, upload the simple sketch and verify a stable picture.",
-      "Open CompositeVideo and build the supplied Venus selection before changing model definitions.",
-      "Convert a small custom asset, include its header and compare its position with the working example."
+      "With power disconnected, connect GPIO25 to the RCA center contact and ground to the shield.",
+      "Select composite input, upload the simple sketch and check for a stable picture.",
+      "Build CompositeVideo with the supplied Venus model before changing anything.",
+      "Convert a small custom asset, include its header and compare it with the working example."
     ],
     "useCases": [
       "Drive a monochrome status display on a surplus CRT.",
-      "Demonstrate matrix transformations without a separate graphics processor.",
-      "Check the readability of a tiny bitmap font on analog video."
+      "Demonstrate matrix transformations without a graphics chip.",
+      "Check how readable a tiny bitmap font is on analog video."
     ],
-    "alternatives": "A small SPI LCD is simpler for portable color controls. VGA projects use separate signal connections and a different monitor input. This example is especially economical when the available display already accepts composite video.",
+    "alternatives": "A small SPI LCD is simpler for portable color controls. VGA needs separate signal wires and a VGA monitor. This is cheapest when your display already takes composite.",
     "limitations": [
       "The wiring assumes a classic ESP32 DAC.",
       "The simple sketch excludes the 3D demonstration.",
@@ -1674,11 +1674,11 @@
     "faqs": [
       {
         "q": "Can the yellow lead go straight into HDMI?",
-        "a": "No. Composite is an analog signal and HDMI expects digital video. Use a display with composite input or an active converter."
+        "a": "No. Composite is analog and HDMI is digital. Use a composite display or an active converter."
       },
       {
         "q": "Why start with the simple sketch?",
-        "a": "It checks output timing and wiring without mesh processing. Once the screen is stable, a custom model becomes a much smaller debugging problem."
+        "a": "It tests timing and wiring without mesh code. Once the screen is stable, a custom model is easy to debug."
       }
     ],
     "links": {
@@ -2977,27 +2977,27 @@
     }
   },
   "klipper3d--klipper": {
-    "tagline": "Klipper divides 3D printer control between a Linux computer and one or more microcontrollers. The host plans motion while the controller boards execute precisely timed operations at the printer.",
+    "tagline": "Klipper splits 3D printer control between a Linux computer that plans motion and one or more microcontrollers that carry out precisely timed steps.",
     "overview": [
-      "This division is particularly useful when a machine grows beyond the connectors on its original mainboard. A toolhead controller can handle nearby sensors and outputs while the main controller continues driving the axes. The host coordinates them through a common configuration. Even a single-board printer benefits from keeping machine dimensions, motor settings and macros in a readable file.",
-      "The installation guide starts with a Linux host and a compatible front end, commonly on a Raspberry Pi or another Debian-based system. The microcontroller still needs its own firmware compiled for the exact processor, bootloader and communication interface. An existing printer configuration can be a valuable reference, but its wiring assumptions need to match the board actually installed."
+      "The split helps when a printer outgrows its mainboard. A toolhead board runs nearby sensors and outputs while the mainboard drives the axes, all from one config. Even a single-board printer gets a readable file for dimensions, motors and macros.",
+      "Install a Linux host and front end first, often on a Raspberry Pi or other Debian system. Each microcontroller needs firmware built for its processor, bootloader and interface. Borrow an existing printer config only if its wiring matches your board."
     ],
     "features": [
       {
         "title": "Motion control",
-        "detail": "Klipper computes step timing on the host and schedules execution on the microcontroller. This lets a general-purpose computer do the planning while dedicated electronics handle pin timing."
+        "detail": "The host computes step timing; the microcontroller executes it on its pins."
       },
       {
         "title": "Configuration examples",
-        "detail": "The config directory includes printer-specific and generic board files alongside examples for Cartesian, CoreXY, delta and other kinematics. File comments often contain the relevant build and flashing instructions."
+        "detail": "Printer and generic board files, plus Cartesian, CoreXY, delta and other kinematics. Comments often include build and flashing steps."
       },
       {
         "title": "Tuning tools",
-        "detail": "Pressure advance addresses changes in nozzle pressure during acceleration. Input shaping addresses mechanical resonance, giving the operator distinct adjustments for corner extrusion and ringing."
+        "detail": "Pressure advance fixes corner extrusion by correcting nozzle pressure during acceleration. Input shaping reduces ringing from mechanical resonance."
       }
     ],
     "howItWorks": [
-      "A slicer generates G-code describing the intended moves. The Klipper host interprets those commands in light of the configured kinematics, limits and extrusion settings. It schedules commands ahead of time for connected controllers, which act on their local clocks. The Linux computer therefore remains part of the running printer throughout a job. A browser used to view the front end can disconnect independently of that host."
+      "The slicer writes G-code. The host applies your kinematics, limits and extrusion settings and schedules commands ahead for each controller, which runs them on its own clock. The host stays part of the printer for the whole job; the browser can disconnect."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3010,21 +3010,21 @@
         "Board documentation, connection cable and a matching configuration example",
         "Physical access to power isolation during commissioning"
       ],
-      "notes": "Identify the board revision inside the printer. Product names can span several electronics revisions with different firmware build options and pin assignments."
+      "notes": "Check the board revision inside the printer. One product name can cover several revisions with different build options and pinouts."
     },
     "setupAndUsage": [
-      "Set up the Linux host and front end following the official installation guide.",
-      "Find the closest printer or generic board file and read its opening comments for processor and bootloader settings.",
-      "Run make menuconfig, build the microcontroller firmware and use the board-specific flashing method.",
-      "Set the controller connection in printer.cfg and verify that the host can communicate with it.",
-      "Follow the configuration checks for temperatures, endstops, motors and heaters before homing or tuning a print."
+      "Set up the Linux host and front end with the official installation guide.",
+      "Open the closest printer or generic board file and read its header for processor and bootloader settings.",
+      "Run make menuconfig, build the firmware and flash it the way your board requires.",
+      "Set the controller connection in printer.cfg and check that the host can talk to it.",
+      "Run the config checks for temperatures, endstops, motors and heaters before homing or tuning."
     ],
     "useCases": [
       "Convert a supported Cartesian printer to host-planned motion.",
-      "Coordinate a CoreXY mainboard and a separate toolhead board.",
-      "Tune ringing and corner extrusion with controlled test prints."
+      "Run a CoreXY mainboard and a separate toolhead board together.",
+      "Tune ringing and corner extrusion with test prints."
     ],
-    "alternatives": "Marlin commonly runs the main printer logic directly on the controller. Klipper adds a continuously connected host and a configuration-centered workflow. RepRapFirmware is another option for builders who value editable machine settings on compatible electronics.",
+    "alternatives": "Marlin runs the printer logic on the controller. Klipper adds an always-on host and a config-file workflow. RepRapFirmware also has editable settings on compatible electronics.",
     "limitations": [
       "The host must remain powered and connected during printing.",
       "Incorrect pin assignments can drive the wrong output.",
@@ -3033,11 +3033,11 @@
     "faqs": [
       {
         "q": "Do I need to reflash after changing steps or travel limits?",
-        "a": "Most machine parameters live in printer.cfg and take effect after the appropriate restart. Changes to the controller build target or communications interface can require a new firmware image."
+        "a": "Usually not. Most settings live in printer.cfg and apply after a restart. Changing the build target or communication interface needs new firmware."
       },
       {
         "q": "Can I close the browser during a print?",
-        "a": "Yes, when the job is running on the host. Keep the Linux host and controllers operating even after closing the monitoring page."
+        "a": "Yes. The job runs on the host. Keep the Linux host and controllers running."
       }
     ],
     "links": {
@@ -3179,27 +3179,27 @@
     }
   },
   "viesturz--tapchanger": {
-    "tagline": "Tapchanger combines nozzle probing and automatic tool exchange on a Voron 2. Its self-aligning shuttle picks up complete toolheads without a servo or electrical wiring on the shuttle itself.",
+    "tagline": "Tapchanger adds nozzle probing and automatic tool changes to a Voron 2. Its self-aligning shuttle picks up whole toolheads with no servo or wiring on the shuttle.",
     "overview": [
-      "A shared nozzle has to clear the previous filament at every material change. Tapchanger lets each tool retain its own extrusion path and nozzle. The trade is physical space for docks, additional wiring to the parked tools and a need to know exactly where each nozzle sits relative to the carriage. The project reports room for six Dragon Burner hotends in a 350 frame.",
-      "The recommended build sequence begins with one working hotend. That first assembly establishes the fit of the shuttle, the behavior of the OptoTap sensor and the rigidity of the mounted tool. Adding more heads before that reference works multiplies the number of possible causes when a tool fails to seat or a probe reading varies."
+      "Instead of purging a shared nozzle at each material change, each Tapchanger tool keeps its own extruder and nozzle, at the cost of dock space, wiring and precise offsets. The project reports room for six Dragon Burner hotends in a 350 frame.",
+      "Get one hotend working first to prove shuttle fit, OptoTap and rigidity. More heads before that means more suspects when a tool won’t seat or probing varies."
     ],
     "features": [
       {
         "title": "Short-travel guide",
-        "detail": "Bearings ride on rods in a mechanism the designer compares to an oversized linear rail with about 4 mm of motion. This controlled travel enables nozzle-based Z probing."
+        "detail": "Bearings on rods act like an oversized linear rail with about 4 mm of travel, enabling nozzle-based Z probing."
       },
       {
         "title": "Self-aligning mount",
-        "detail": "The kinematic interface locates the tool as it seats. Repeatable seating matters because the printer reuses stored offsets after every exchange."
+        "detail": "The kinematic interface locates the tool as it seats, so stored offsets stay valid after every change."
       },
       {
         "title": "Serviceable Dragon Burner plate",
-        "detail": "Revision 4.3 splits the mount plate into two pieces to reduce supports and improve access to heat-set inserts. The matching cowling also changed."
+        "detail": "Revision 4.3 splits the mount plate in two, cutting supports and easing access to heat-set inserts. The cowling changed too."
       }
     ],
     "howItWorks": [
-      "The moving shuttle engages a tool held in a dock and carries it into the print area. Nozzle contact produces the small relative motion detected by OptoTap. Each tool still needs power and signals for heaters, sensors and extrusion. A CAN bus toolhead board can reduce the wire count in each umbilical. Cable routing must allow the active tool to cross the bed without disturbing its parked neighbors."
+      "The shuttle carries a docked tool over the bed; nozzle contact causes the small movement OptoTap detects. Each tool needs power and signals for heater, sensors and extruder; a CAN bus toolhead board cuts the wires. Route cables to clear parked tools."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3211,34 +3211,34 @@
         "Revision-matched printed parts and bill of materials",
         "Klipper configuration, docks, umbilicals and top-hat clearance for multiple tools"
       ],
-      "notes": "Stealthburner and MiniStealthburner have more limited support. The six-tool example depends on the compact Dragon Burner arrangement and available frame width."
+      "notes": "Stealthburner and MiniStealthburner support is limited. The six-tool example relies on the compact Dragon Burner and the frame width."
     },
     "setupAndUsage": [
       "Review the shuttle BOM and print guide, keeping plate and cowling revisions together.",
-      "Assemble one tool and verify that it seats consistently and triggers the probe correctly.",
-      "Install the umbilical and check its full travel before positioning docks.",
-      "Fit the docks and top hat, then configure the tool-changing routines in Klipper.",
-      "Test slow, supervised exchanges with cold tools and calibrate each nozzle's offsets before a multi-tool print."
+      "Build one tool and check that it seats consistently and triggers the probe.",
+      "Install the umbilical and check full travel before placing docks.",
+      "Fit docks and top hat, then set up tool-change routines in Klipper.",
+      "Run slow, supervised changes with cold tools and calibrate each nozzle's offsets before a multi-tool print."
     ],
     "useCases": [
       "Keep separate nozzles for model and support material.",
-      "Switch between fine and high-flow extrusion hardware.",
+      "Switch between fine and high-flow hardware.",
       "Study how repeated docking affects nozzle position."
     ],
-    "alternatives": "Enraged Rabbit switches filament upstream of a common hotend. Tapchanger changes the whole extrusion tool. A fixed dual-nozzle carriage avoids docking movements but carries both nozzles throughout the print and needs its own clearance strategy.",
+    "alternatives": "Enraged Rabbit switches filament into one hotend; Tapchanger swaps the whole tool. A fixed dual-nozzle carriage skips docking but carries both nozzles and needs its own clearance plan.",
     "limitations": [
-      "The top hat changes the external height.",
-      "Experimental toolhead options have less validation.",
-      "Every additional tool adds offset calibration and cable management."
+      "The top hat adds external height.",
+      "Experimental toolhead options are less tested.",
+      "Every extra tool adds offset calibration and cable management."
     ],
     "faqs": [
       {
         "q": "Does a wireless shuttle mean wireless hotends?",
-        "a": "No. The shuttle itself needs no wiring, but the toolheads still require power and communication. The guide recommends CAN to simplify the umbilicals."
+        "a": "No. Only the shuttle is unwired; toolheads still need power and communication. The guide recommends CAN for simpler umbilicals."
       },
       {
         "q": "Can I reuse a previous Dragon Burner cowling with the V4.3 plate?",
-        "a": "The revision notes call for reprinting the cowling. Keep both parts from the same release to preserve fit."
+        "a": "No. The revision notes say to reprint it. Keep both parts from the same release."
       }
     ],
     "links": {
@@ -3657,27 +3657,27 @@
     }
   },
   "devbisme--skidl": {
-    "tagline": "SKiDL describes electronic circuits in Python and generates connectivity for PCB layout. Repeated channels, component values and circuit variants become functions and data that can be reviewed in version control.",
+    "tagline": "SKiDL describes electronic circuits in Python and generates connectivity for PCB layout. Repeated channels, part values and variants become functions and data you can review in version control.",
     "overview": [
-      "A voltage divider illustrates the programming model. Create nets for input, output and ground, instantiate two resistor symbols and assign their values and footprints. Connect the upper resistor between input and output and the lower one between output and ground. The repository's example uses 1 kilohm and 500 ohms, giving an ideal unloaded output of one third of the input.",
-      "The payoff becomes clearer when that divider appears sixteen times with different input ranges. A function can accept values, channel names and package choices and return the output net. A loop can then construct the bank from a table. Reviewing a changed row or one shared function is often easier than finding a single modified resistor among many nearly identical schematic sheets."
+      "Take a voltage divider: create input, output and ground nets, add two resistors with values and footprints, and connect one from input to output and one from output to ground. The repo example uses 1 kilohm and 500 ohms, giving an ideal unloaded output of one third of the input.",
+      "Need sixteen with different ranges? A function takes values, names and packages and returns the output net; a loop builds the bank from a table. One changed row beats hunting one edited resistor across many sheets."
     ],
     "features": [
       {
         "title": "Electrical rules checking",
-        "detail": "ERC can identify unconnected pins, incompatible drivers and some power connection mistakes before layout. The result depends on the electrical types assigned in the symbols."
+        "detail": "ERC catches unconnected pins, conflicting drivers and some power mistakes before layout, based on the electrical types in the symbols."
       },
       {
         "title": "Hierarchical design",
-        "detail": "Subcircuits can be nested and reused across projects. The hierarchy can carry into linked SVG documentation so a reviewer can follow a block into its detailed circuit."
+        "detail": "Subcircuits nest and can be reused. The hierarchy carries into linked SVG docs, so reviewers can click from a block into its circuit."
       },
       {
         "title": "Multiple outputs",
-        "detail": "The project describes netlists, XML bills of materials, DOT graphs, editable KiCad schematics and static SVG views. A common Python description keeps these outputs tied to the same revision."
+        "detail": "Outputs include netlists, XML bills of materials, DOT graphs, editable KiCad schematics and static SVG views, all from one Python revision."
       }
     ],
     "howItWorks": [
-      "Part objects represent components and expose numbered or named pins. Net objects collect the pins that share an electrical connection. The overloaded connection operators let a simple chain read in signal order, while explicit pin assignments make ambiguous multi-pin devices clearer. Running the script constructs the circuit graph, checks it and emits the requested representation. Copper layout remains a separate engineering step."
+      "Part objects have numbered or named pins; Net objects group connected pins. Overloaded operators let a simple chain read in signal order, and explicit pin assignments clarify multi-pin parts. The script builds the circuit graph, checks it and writes the output. Copper layout is a separate step."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -3687,37 +3687,37 @@
       ],
       "prerequisites": [
         "Install the package with pip install skidl",
-        "Set KICAD_SYMBOL_DIR to the local symbol library location where needed",
-        "Select footprints that match the actual purchased packages"
+        "Set KICAD_SYMBOL_DIR to the local symbol library where needed",
+        "Footprints matching the packages you buy"
       ],
-      "notes": "A symbol describes electrical behavior, while a footprint describes physical pads. Verify both identities when generating interchangeable variants from a parameter table."
+      "notes": "A symbol defines electrical behavior; a footprint defines pads. Check both when generating variants from a table."
     },
     "setupAndUsage": [
-      "Install SKiDL and confirm the Device library resolves on the development machine.",
-      "Create the three named nets and two resistor instances from the divider example.",
-      "Set values and 0805 footprints, then connect the parts using either the chain operator or explicit pin numbers.",
-      "Run ERC and investigate warnings before generating the netlist for the intended KiCad version.",
-      "Inspect the output connectivity and component list before turning the divider into a reusable channel function."
+      "Install SKiDL and confirm the Device library resolves.",
+      "Create the three nets and two resistors from the divider example.",
+      "Set values and 0805 footprints, then connect with the chain operator or explicit pin numbers.",
+      "Run ERC and fix warnings before generating the netlist for your KiCad version.",
+      "Check connections and part list before turning the divider into a reusable channel function."
     ],
     "useCases": [
       "Generate a bank of analog input dividers.",
-      "Maintain several connector variants from one circuit description.",
-      "Produce linked schematic documentation alongside a Python-controlled BOM."
+      "Maintain connector variants from one description.",
+      "Produce linked schematic docs with a Python-controlled BOM."
     ],
-    "alternatives": "KiCad's graphical editor is convenient for manually arranging a small schematic. SKiDL is attractive when variants, repetition and software review dominate the work. tscircuit provides another code-driven approach in a TypeScript ecosystem.",
+    "alternatives": "KiCad’s editor suits small hand-drawn schematics; SKiDL suits variants and repetition. tscircuit is a TypeScript option.",
     "limitations": [
-      "A successful Python run cannot verify physical pin numbering.",
-      "Library paths vary across operating systems.",
-      "Electrical rules checks cannot establish analog performance under load."
+      "A successful Python run can’t verify physical pin numbering.",
+      "Library paths differ across operating systems.",
+      "ERC can’t prove analog performance under load."
     ],
     "faqs": [
       {
         "q": "Can colleagues review my design without reading Python?",
-        "a": "Yes. Generate an editable KiCad schematic or linked SVG pages from the circuit. Keep the source revision with the exported files."
+        "a": "Yes. Export an editable KiCad schematic or linked SVG pages, kept with the source revision."
       },
       {
         "q": "Does a correct divider netlist guarantee the expected voltage?",
-        "a": "No. The ideal ratio assumes negligible loading. Include the receiving circuit's input impedance and resistor tolerances in the design check."
+        "a": "No. The ideal ratio assumes negligible loading. Include the receiving circuit's input impedance and resistor tolerances."
       }
     ],
     "links": {

@@ -506,24 +506,24 @@
     }
   },
   "tuya--tuyaopen": {
-    "tagline": "TuyaOpen is a C/C++ development kit for connecting embedded audio, vision and sensor hardware to Tuya Cloud’s AI agent workflows.",
+    "tagline": "TuyaOpen is a C/C++ kit for connecting embedded audio, vision and sensor hardware to Tuya Cloud’s AI agent workflows.",
     "overview": [
-      "A voice device needs to do several things well before an interesting conversation can happen. It must capture usable speech, communicate with a service and play a response through a speaker. TuyaOpen groups board support and example applications with a cloud workflow that can connect speech recognition, language models and speech synthesis. That gives a prototype team distinct places to investigate a poor result.",
-      "The hardware choice determines how much work comes before the first conversation. A T5 AI development board offers a documented reference for the multimedia examples. A small ESP32-C3 may be a sensible target for a connected sensor, but seeing it in the platform table does not establish that it has the memory, microphone or display expected by a particular assistant."
+      "A voice device must capture clear speech, reach a service and play a reply. TuyaOpen bundles board support, example apps and a cloud workflow linking speech recognition, language models and speech synthesis, so you can tell which stage causes a poor result.",
+      "The T5 AI board is the documented reference for the multimedia examples. An ESP32-C3 suits a connected sensor, but its listing doesn’t mean it has the memory, microphone or display your assistant needs."
     ],
     "features": [
       {
         "title": "Selectable cloud models",
-        "detail": "The project describes integrations including Gemini, Qwen, ChatGPT and Doubao. A cloud workflow can change how an utterance is handled while the physical microphone and playback path remain fixed."
+        "detail": "Integrations include Gemini, Qwen, ChatGPT and Doubao. Change the cloud handling without touching the audio hardware."
       },
       {
         "title": "Cross-platform examples",
-        "detail": "Applications and board definitions live in separate directories. The examples provide a smaller starting point for checking a peripheral before combining it with a networked application."
+        "detail": "Apps and board definitions live in separate directories. Test a peripheral with a small example before adding it to a networked app."
       }
     ],
     "howItWorks": [
-      "The embedded program handles the device’s inputs, outputs and service connection. In a speech application, recognition turns captured audio into a request, the configured agent decides how to respond and synthesis produces speech for playback. Vision or sensor readings can provide additional context where the chosen application supports them.",
-      "The repository supplies environment setup scripts for different command shells and a CMake-based build. The selected target determines the board configuration and serial diagnostics. Tuya lists UART1 at 460800 for T3 and T5 modules and UART0 at 115200 for the ESP32 family."
+      "The embedded program handles inputs, outputs and the service connection. Recognition turns audio into a request, the agent picks a response and synthesis speaks it. Some apps add vision or sensor context.",
+      "The repo has setup scripts for several shells and a CMake build. The target sets the board config and serial port: UART1 at 460800 for T3 and T5 modules, UART0 at 115200 for the ESP32 family."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -532,37 +532,37 @@
         "Supported Raspberry Pi configurations"
       ],
       "prerequisites": [
-        "TuyaOpen development environment for the host operating system",
+        "TuyaOpen environment for your host OS",
         "Tuya developer access and device authorization for cloud workflows",
-        "Audio peripherals required by the chosen example"
+        "Audio peripherals the example needs"
       ],
-      "notes": "Verify the application’s board list before buying microphones or displays. SDK platform support covers a wider range than individual demonstrations."
+      "notes": "Check the app’s board list before buying microphones or displays. The SDK supports more platforms than each demo."
     },
     "setupAndUsage": [
-      "Clone TuyaOpen and follow the environment setup guide for the host shell.",
-      "Choose an application and compare its required peripherals against the board documentation.",
-      "Configure the target, build the example and flash using the board’s documented programming connection.",
-      "Check serial output at the target’s specified rate and verify device authorization and network connectivity.",
-      "Create or select the cloud agent, then test a short voice request and listen for a complete reply."
+      "Clone TuyaOpen and follow the setup guide for your shell.",
+      "Pick an app and check its peripherals against the board docs.",
+      "Configure the target, build and flash over the documented programming port.",
+      "Watch serial output at the target’s baud rate and confirm authorization and network access.",
+      "Create or select the cloud agent, ask a short voice question and listen for a full reply."
     ],
     "useCases": [
-      "Prototype a spoken appliance interface on a T5 development kit.",
-      "Compare the response time of two agent workflows using the same audio hardware.",
-      "Add environmental context to a connected desk assistant."
+      "Prototype a voice-controlled appliance on a T5 dev kit.",
+      "Compare two agent workflows’ response times on the same audio hardware.",
+      "Add room readings to a desk assistant."
     ],
-    "alternatives": "ESP-IDF is a direct route to Espressif-specific peripherals. TuyaOpen is especially relevant when the product also needs Tuya device management, several processor families and a configurable cloud conversation service.",
+    "alternatives": "ESP-IDF gives direct access to Espressif peripherals. TuyaOpen fits when you also need Tuya device management, several chip families and a configurable cloud voice service.",
     "limitations": [
-      "Cloud recognition and model calls introduce service and network dependencies.",
-      "UART assignments and baud rates vary between platform families."
+      "Cloud recognition and model calls depend on the network and service.",
+      "UART assignments and baud rates differ between platform families."
     ],
     "faqs": [
       {
         "q": "Does the board run the whole language model locally?",
-        "a": "The described multimodal workflow uses Tuya Cloud and connected models. Treat connectivity and service access as part of that design when planning offline behavior."
+        "a": "No. The multimodal workflow runs on Tuya Cloud and connected models. Plan for connectivity if you need offline behavior."
       },
       {
         "q": "Why is the serial output unreadable after switching boards?",
-        "a": "Check both the UART and baud rate in the platform table. The documented ESP32 settings differ from the T5 reference settings."
+        "a": "Check the UART and baud rate in the platform table. ESP32 settings differ from T5."
       }
     ],
     "links": {
@@ -696,24 +696,24 @@
     }
   },
   "n0xa--m5stick-nemo": {
-    "tagline": "M5Stick-NEMO is an Arduino-era M5Stack firmware project that pairs handheld security demonstrations with defensive tools for recognizing suspicious USB and wireless behavior.",
+    "tagline": "M5Stick-NEMO is Arduino-era M5Stack firmware that pairs handheld security demos with defensive tools for spotting suspicious USB and wireless behavior.",
     "overview": [
-      "One of the more useful classroom questions in NEMO is what a USB device actually claims to be. A peripheral that looks like storage may also present a keyboard interface. The Cardputer’s USB inspection feature gives students a reason to compare the description on the case with the classes reported electronically. That difference calls for investigation, and a class name by itself says little about intent.",
-      "The author started with ESP32 programming exercises and developed a collection of demonstrations and defensive indicators. Read the individual feature notes before preparing a lesson. The repository also contains disruptive functions and examples that handle sensitive data. A defensive lesson can stay entirely with published examples, known peripherals and the interpretation of warnings."
+      "What does a USB device claim to be? A stick that looks like storage may also present a keyboard. The Cardputer’s USB inspection lets students compare the case label with the reported classes. A mismatch is worth a look, but a class name alone doesn’t show intent.",
+      "The author grew ESP32 exercises into these demos. The repository also holds disruptive functions and examples that handle sensitive data. Read each feature’s notes first. A defensive lesson can stick to published examples, known peripherals and reading the warnings."
     ],
     "features": [
       {
         "title": "USB device classification",
-        "detail": "The Cardputer documentation describes identifying human interface device capabilities. A genuine keyboard, mouse or wireless receiver can legitimately report those same capabilities."
+        "detail": "Identifies human interface device capabilities. A real keyboard, mouse or wireless receiver reports the same ones."
       },
       {
         "title": "Dedicated background notes",
-        "detail": "BUHunter.md and PineHunter.md give separate contexts for the USB and wireless warnings. They are useful for discussing how a heuristic can produce a false alarm."
+        "detail": "BUHunter.md and PineHunter.md explain the USB and wireless warnings. Use them to discuss false alarms."
       }
     ],
     "howItWorks": [
-      "A small handheld must fit its analysis and controls into limited memory and a compact display. NEMO’s wireless detector documentation describes a bounded in-memory collection of network identifiers. A summary on the screen represents a limited observation window, so a warning should be considered alongside the known equipment in the room.",
-      "The storage arrangement differs between devices. A Cardputer includes a card reader, while a Stick typically needs additional reader hardware. For teaching, keep removable media empty and use synthetic records so no personal information travels home with a shared device."
+      "The wireless detector keeps a bounded in-memory list of network identifiers, so its summary covers a limited window. Weigh any warning against the known equipment in the room.",
+      "A Cardputer has a card reader; a Stick usually needs extra hardware. For teaching, keep media empty and use synthetic records so no personal data leaves on a shared device."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -725,21 +725,21 @@
         "Known benign keyboard, mouse or receiver descriptions for comparison",
         "A controlled teaching environment with permission to examine the equipment"
       ],
-      "notes": "USB capabilities, power management and built-in storage differ between the Stick and Cardputer. Check the feature-specific notes before assigning a lab."
+      "notes": "USB, power and storage differ between the Stick and Cardputer. Check the feature notes before assigning a lab."
     },
     "setupAndUsage": [
-      "Read the USB Hunter notes and identify the device classes that the warning is intended to flag.",
-      "Prepare a list of expected interfaces for known classroom peripherals using their vendor documentation.",
-      "Compare the project’s example warnings with those expectations and mark legitimate composite devices.",
-      "Review the wireless detector’s documented memory limit and discuss how an incomplete sample affects interpretation.",
-      "Record the evidence that would justify escalating a warning to the equipment owner and clear any personal material from shared media."
+      "Read the USB Hunter notes and list the classes the warning flags.",
+      "List the expected interfaces of known classroom peripherals from vendor docs.",
+      "Compare the example warnings with that list and mark legitimate composite devices.",
+      "Discuss how the wireless detector’s memory limit affects what a warning means.",
+      "Decide what evidence justifies telling the owner, and clear personal material from shared media."
     ],
     "useCases": [
-      "Teach why a wireless keyboard receiver can resemble an unexpected input device.",
-      "Evaluate a proposed USB device acceptance checklist for a makerspace.",
+      "Teach why a wireless keyboard receiver can look like an unexpected input device.",
+      "Review a USB device acceptance checklist for a makerspace.",
       "Discuss false alarms and limited samples in an embedded security class."
     ],
-    "alternatives": "The standard M5Stack factory examples are better for checking buttons, power and screen hardware. NEMO adds examples of interpreting security signals, with a correspondingly greater need to control the teaching environment.",
+    "alternatives": "M5Stack’s factory examples are better for testing buttons, power and screen. NEMO adds security signals, so control the room more tightly.",
     "limitations": [
       "A warning cannot establish malicious intent or certify a device as safe.",
       "Some included demonstrations can disrupt other equipment or collect sensitive information. They are unsuitable for unsupervised use."
@@ -747,11 +747,11 @@
     "faqs": [
       {
         "q": "Does an HID warning mean a keyboard is dangerous?",
-        "a": "No. HID is the normal USB class for many input devices. Compare the reported function with the peripheral’s expected behavior and provenance."
+        "a": "No. HID is the normal USB class for input devices. Compare the reported function with what the device should do and where it came from."
       },
       {
         "q": "Does every M5Stick have the same storage as a Cardputer?",
-        "a": "No. The project enables SD support by default on the Cardputer. A Stick requires a compatible external reader for that facility."
+        "a": "No. SD support is on by default on the Cardputer. A Stick needs an external reader."
       }
     ],
     "links": {

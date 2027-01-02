@@ -1,26 +1,26 @@
 {
   "peng-zhihui--dummy-robot": {
-    "tagline": "Dummy-Robot packs six powered joints into a desktop arm with closed-loop stepper drives and a programmable STM32 controller.",
+    "tagline": "Dummy-Robot is a six-joint desktop arm with closed-loop stepper drives and a programmable STM32 controller.",
     "overview": [
-      "The hardest part of reproducing this arm may be deciding which mechanical version to build. The demonstration used compact Harmonic reduction modules. The author also designed a small cycloidal reducer to bring down the cost of six joints. Study the output bearings, mounting faces and space available for wiring before ordering a set.",
-      "The design gives you access to several levels of control. You can work on a single Ctrl-Step drive with a serial adapter, assemble a network of joints on CAN or send arm movements from a computer. Separate designs cover the gripper, light ring and wireless spatial controller, so the end effector can wait until the basic arm moves reliably."
+      "First pick the mechanical version. The demo used compact Harmonic reducers; the author also designed a cheaper cycloidal reducer for the six joints. Check output bearings, mounting faces and wiring space before ordering.",
+      "Drive one Ctrl-Step board over serial, network the joints on CAN or send moves from a computer. The gripper, light ring and wireless spatial controller are separate designs; add them once the arm moves reliably."
     ],
     "features": [
       {
         "title": "Joint configuration",
-        "detail": "Each axis carries a CAN address, direction, reduction ratio and travel limits. Those settings connect motor rotation to the coordinate system used by the arm."
+        "detail": "Each axis has a CAN address, direction, reduction ratio and travel limits, which tie motor rotation to the arm’s coordinates."
       },
       {
         "title": "Local diagnostics",
-        "detail": "An OLED driven through software I2C displays debugging information. The display implementation adapts U8g2 to the controller."
+        "detail": "An OLED on software I2C shows debug info, using U8g2 adapted to the controller."
       },
       {
         "title": "Reusable drive interface",
-        "detail": "The UserApp CAN and UART handlers document how to command a drive from either bus."
+        "detail": "The UserApp CAN and UART handlers show how to command a drive from either bus."
       }
     ],
     "howItWorks": [
-      "A single-turn absolute encoder knows where the motor sits within one revolution. With a 30 to 1 reducer, the same reading can correspond to output positions 12 degrees apart. At startup the controller moves gently toward a mechanical stop to identify the approximate position, then uses encoder angle to refine that reference. This saves space at the joint while making the stop part of the measurement system."
+      "A single-turn absolute encoder knows the motor angle within one turn. Through a 30 to 1 reducer, that reading repeats every 12 degrees at the output. At startup the controller eases to a mechanical stop for a rough position, then refines it with the encoder, so the stop is part of the measurement."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -28,24 +28,24 @@
         "Stepper motors with encoders and matching gearboxes"
       ],
       "prerequisites": [
-        "STM32 HAL development environment and programmer",
-        "Machined or printed arm parts and a suitable motor supply"
+        "STM32 HAL toolchain and programmer",
+        "Machined or printed arm parts and a motor supply"
       ],
-      "notes": "Choose the transmission before finalizing the motor settings. A changed ratio affects both commanded angles and travel limits."
+      "notes": "Pick the transmission before setting motor parameters. The ratio changes both commanded angles and travel limits."
     },
     "setupAndUsage": [
       "Fetch the submodules and compare the assembly in 4.Model with the boards in 1.Hardware.",
-      "Build the matching drive firmware in 2.Firmware and flash one unloaded axis.",
-      "Allow first-power encoder calibration to finish, then power up again and use button 1 to engage closed-loop operation.",
-      "Test small moves over UART before assigning unique CAN addresses and configuring joint limits.",
-      "Support the arm during initial homing and confirm that each joint approaches the intended stop at low torque."
+      "Build the drive firmware in 2.Firmware and flash one unloaded axis.",
+      "Let first-power encoder calibration finish, power up again and press button 1 for closed-loop mode.",
+      "Test small moves over UART, then set unique CAN addresses and joint limits.",
+      "Support the arm during first homing and check each joint reaches its stop at low torque."
     ],
     "useCases": [
-      "Characterize backlash on a single reducer before making six.",
-      "Practice inverse kinematics with a physical desktop manipulator.",
-      "Prototype a small gripper and coordinate its lighting with arm movements."
+      "Measure backlash on one reducer before making six.",
+      "Practice inverse kinematics on a real desktop arm.",
+      "Prototype a small gripper with lighting synced to arm moves."
     ],
-    "alternatives": "A hobby servo arm simplifies wiring and assembly. Dummy makes more sense when the drive electronics and joint feedback are part of the experiment. RoboDK can model motion separately from the physical drive system.",
+    "alternatives": "A hobby servo arm is simpler to build. Dummy suits experiments on drive electronics and joint feedback. RoboDK can model motion separately.",
     "limitations": [
       "The cheaper reducer was still under validation in the design notes.",
       "The demonstration used a customized RoboDK connection and commercial software."
@@ -53,15 +53,15 @@
     "faqs": [
       {
         "q": "Can Dummy find home without limit switches?",
-        "a": "It uses the mechanical stops and motor encoders together. A loose stop or reversed motor can invalidate the coarse position, so verify direction with the mechanism supported."
+        "a": "Yes, using mechanical stops and motor encoders. A loose stop or reversed motor breaks the rough position, so check direction with the arm supported."
       },
       {
         "q": "How do I repeat encoder calibration?",
-        "a": "Hold both drive buttons while powering up to request calibration again. Check the result on that drive before reconnecting it to a coordinated move."
+        "a": "Hold both drive buttons while powering up. Check that drive before reconnecting it to coordinated moves."
       },
       {
         "q": "Can I reuse the inverse kinematics for an arm with different link lengths?",
-        "a": "The author describes adapting the Denavit–Hartenberg parameters, which encode the geometry between successive joint axes. Check the axis arrangement first. The analytical solution assumes a compatible structure such as three consecutive axes intersecting at one point or running parallel. Changing link lengths is a much smaller departure than changing that arrangement."
+        "a": "The author describes adapting the Denavit–Hartenberg parameters (the geometry between joint axes). The analytical solution assumes a compatible layout, such as three consecutive axes meeting at one point or running parallel. New link lengths are fine; a new axis layout is not."
       }
     ],
     "links": {
@@ -136,27 +136,27 @@
     }
   },
   "peng-zhihui--holocubic": {
-    "tagline": "HoloCubic reflects a tiny color display through a glass cube to make weather, images and live counters appear suspended above a desk.",
+    "tagline": "HoloCubic reflects a tiny color display through a glass cube so weather, images and live counters seem to float above your desk.",
     "overview": [
-      "The optical trick starts with a 1.3-inch ST7789 panel under a 25.4 mm beam-splitting prism. The viewer sees a reflected image against the scene behind the cube. A bright symbol on a dark background makes particularly good use of the effect. The image still has a single display plane, so changing the viewing angle will not reveal another side of a model.",
-      "Inside the base, an ESP32-PICO-D4 combines wireless connectivity with a small board footprint. The original applications include weather and a follower counter. A motion sensor lets the user navigate by moving the enclosure, leaving the visible faces free of a large knob or button panel."
+      "A 1.3-inch ST7789 panel sits under a 25.4 mm beam-splitting prism, and you see its reflection against the room. Bright symbols on black work best. It is one flat image, so a new angle won't show another side.",
+      "The base holds an ESP32-PICO-D4 for Wi-Fi. Stock apps include weather and a follower counter. You navigate by tilting the cube, so the faces stay free of buttons."
     ],
     "features": [
       {
         "title": "Tilt navigation",
-        "detail": "An MPU6050 supplies input that the LVGL interface treats like encoder actions. Existing menu widgets can therefore react to movement."
+        "detail": "An MPU6050 feeds LVGL as if it were an encoder, so standard menu widgets respond to movement."
       },
       {
         "title": "Removable artwork",
-        "detail": "LVGL reads converted image resources from a FAT filesystem on SD, leaving more onboard flash for application code."
+        "detail": "LVGL reads converted images from a FAT filesystem on SD, leaving flash for code."
       },
       {
         "title": "Desktop layout testing",
-        "detail": "The Visual Studio simulator lets you check spacing and transitions before recompiling the Arduino firmware."
+        "detail": "A Visual Studio simulator checks spacing and transitions before you recompile the Arduino firmware."
       }
     ],
     "howItWorks": [
-      "The firmware connects a 240 by 240 pixel display driver and a motion input driver to LVGL. An application updates labels and images in that square canvas while the optical assembly determines how they appear to a viewer. The ImageToHolo utility prepares binary resources for the embedded image reader. This separates asset conversion from rendering, which matters when cycling through many pictures."
+      "The firmware hooks a 240 by 240 pixel display driver and a motion driver into LVGL. ImageToHolo converts images ahead of time into binary resources, keeping conversion out of the render loop when you cycle many pictures."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -164,24 +164,24 @@
         "ST7789 square TFT, MPU6050 and one-inch beam splitter"
       ],
       "prerequisites": [
-        "Arduino libraries supplied with the firmware or the PlatformIO project",
-        "Optically clear adhesive film and an SD card for larger image collections"
+        "Arduino libraries supplied with the firmware, or the PlatformIO project",
+        "Optically clear adhesive film and an SD card for larger image sets"
       ],
-      "notes": "Match the PCB to its enclosure revision. The machined collaboration case involves additional finishing operations."
+      "notes": "Match the PCB to its enclosure revision. The machined collaboration case needs extra finishing."
     },
     "setupAndUsage": [
-      "Compare the hardware drawings and case model before ordering the board and prism.",
-      "Build HoloCubic-fw with the pico32 target and check the bare display first.",
-      "Run a menu and verify tilt direction before closing the base.",
-      "Convert a PNG or JPEG with ImageToHolo and test the resulting binary resource from SD.",
+      "Compare the hardware drawings and case model before ordering board and prism.",
+      "Build HoloCubic-fw with the pico32 target and test the bare display first.",
+      "Run a menu and check tilt direction before closing the base.",
+      "Convert a PNG or JPEG with ImageToHolo and load it from SD.",
       "Dry-fit the cube with a bright test image, then apply the recommended OCA film carefully to avoid trapped air."
     ],
     "useCases": [
-      "Display current weather on a small desk stand.",
+      "Show current weather on a small desk stand.",
       "Make a physical counter for a public channel.",
       "Prototype tilt-controlled LVGL menus in the desktop simulator."
     ],
-    "alternatives": "A conventional ESP32 TFT dashboard offers a wider viewing range and more usable text area. HoloCubic trades those advantages for a transparent optical presentation and a compact gesture interface.",
+    "alternatives": "A regular ESP32 TFT dashboard has wider viewing angles and more text room. HoloCubic trades them for the floating look and tilt control.",
     "limitations": [
       "Liquid glue can seep into the panel and leave visible marks.",
       "The adhesive film is difficult to reposition once pressed down."
@@ -189,15 +189,15 @@
     "faqs": [
       {
         "q": "Can I load ordinary photos directly onto the card?",
-        "a": "The supplied workflow converts them to LVGL-compatible binary images first. Try one image and check color and orientation through the prism before converting a collection."
+        "a": "Convert them to LVGL binary images first, and check one through the prism before converting a batch."
       },
       {
         "q": "Is the cube a real hologram?",
-        "a": "It is a beam splitter reflecting a flat panel. The apparent floating depth comes from the optical path through the cube."
+        "a": "No. A beam splitter reflects a flat panel. The floating depth comes from the light path through the cube."
       },
       {
         "q": "Why can adding the SD card prevent the original board from booting?",
-        "a": "The build notes for Arduino ESP32 core 1.0.4 explain that the display and card use separate SPI buses. The default HSPI input on GPIO12 also influences the flash voltage at startup. The original design moves that input to GPIO26. On a newer core, verify the actual bus mapping before applying any historical library patch."
+        "a": "Under Arduino ESP32 core 1.0.4 the display and card use separate SPI buses, and the default HSPI input on GPIO12 sets the flash voltage at startup. The design moves it to GPIO26. On a newer core, check the bus mapping before applying old patches."
       }
     ],
     "links": {
@@ -208,26 +208,26 @@
   "openinterpreter--01": {
     "tagline": "Open Interpreter 01 pairs a voice client on a phone, desktop or ESP32 with a computer that can run code and operate applications.",
     "overview": [
-      "The small device is the part you speak to. The computer behind it supplies the tools that make a request useful, such as reading a working directory, opening a browser or running a program. That distinction matters when choosing hardware. You can try a complete conversation from a desktop before buying a microphone, speaker or enclosure.",
-      "The project includes designs for the handheld 01 Light and several software clients. A Light server targets constrained endpoints. The LiveKit route supports richer sessions, including an example using OpenAI Realtime. Choosing a server determines how you connect the client and which model services you need to configure."
+      "You talk to the small device; the computer behind it reads folders, opens a browser or runs programs. So you can try a full conversation from a desktop before buying a microphone, speaker or case.",
+      "The project includes the handheld 01 Light designs and several clients. The Light server targets small devices; LiveKit supports richer sessions, including an OpenAI Realtime example. The server sets how clients connect and which model services you need."
     ],
     "features": [
       {
         "title": "Portable voice terminal",
-        "detail": "The ESP32 implementation puts the audio interface within reach while the host handles computer tasks."
+        "detail": "The ESP32 client keeps audio in your hand while the host does the computer work."
       },
       {
         "title": "Server profiles",
-        "detail": "Editable profiles set the language model, system instructions and behavior for a particular workstation."
+        "detail": "Editable profiles set the model, system instructions and behavior per workstation."
       },
       {
         "title": "Phone pairing",
-        "detail": "The LiveKit example can display a QR code for connecting a mobile client during development."
+        "detail": "The LiveKit example can show a QR code to connect a phone during development."
       }
     ],
     "howItWorks": [
-      "Audio travels from a client to the configured server. The server associates the conversation with an interpreter profile and can translate spoken intent into actions available to the host process. Results feed back into the conversation. A request to summarize a file therefore depends on which files the server can read, even when the microphone belongs to a separate handheld device.",
-      "The handheld documentation also separates manufacturing information from the body designs. For a physical prototype, compare the versioned shell files with the electronics report before ordering parts. Leave access to programming and charging connections during initial audio tests. This makes it easier to distinguish a poor microphone position inside a case from a server or client problem."
+      "The server ties audio to a profile and turns requests into host actions, so “summarize this file” depends on what the server can read.",
+      "Compare the versioned shell files with the electronics report before ordering parts. Keep programming and charging ports reachable in early audio tests to tell a badly placed microphone from a software fault."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -238,34 +238,34 @@
         "Python server environment with Poetry",
         "Credentials for the selected model service where required"
       ],
-      "notes": "An isolated test computer with disposable files is the safest starting point given the broad capabilities of the interpreter."
+      "notes": "The interpreter can do a lot on its host, so start on an isolated test computer with disposable files."
     },
     "setupAndUsage": [
-      "Follow the installation guide to prepare the server environment on a restricted test machine.",
-      "Review the profiles in software/source/server/profiles and select the intended model and instructions.",
-      "Choose Light for the embedded client or start a LiveKit session with the documented QR option for mobile testing.",
-      "For the ESP32 route, open software/source/clients/esp32/src/client/client.ino in Arduino IDE and follow the client guide to flash and connect it to Light.",
-      "Connect the matching client and verify that a simple spoken question produces audible output.",
-      "Ask about a disposable text file, then check the host directly to confirm what the interpreter actually did."
+      "Set up the server on a restricted test machine using the installation guide.",
+      "Review the profiles in software/source/server/profiles and pick the model and instructions.",
+      "Choose Light for the embedded client, or start LiveKit with the documented QR option for phones.",
+      "For the ESP32, open software/source/clients/esp32/src/client/client.ino in Arduino IDE and follow the client guide to flash it and connect to Light.",
+      "Connect the client and check that a spoken question gets an audible answer.",
+      "Ask about a disposable file, then check what the interpreter actually did."
     ],
     "useCases": [
-      "Operate a test workstation hands-free while soldering.",
-      "Prototype a handheld voice terminal using the Light body designs.",
-      "Compare conversational behavior across two server profiles with the same microphone."
+      "Run a test workstation hands-free while soldering.",
+      "Prototype a handheld from the Light case designs.",
+      "Compare two server profiles on one microphone."
     ],
-    "alternatives": "An ESPHome voice satellite fits a Home Assistant deployment focused on household entities. The appeal of 01 is access to general desktop programs and code execution, which also makes host isolation more important.",
+    "alternatives": "An ESPHome voice satellite fits a Home Assistant setup. 01 reaches desktop programs and code execution, which makes isolating the host more important.",
     "limitations": [
       "The project warns against use with sensitive information or access to paid services before a stable release.",
-      "Remote exposure changes who can reach the server and deserves separate review."
+      "Exposing the server remotely changes who can reach it and needs its own review."
     ],
     "faqs": [
       {
         "q": "Can the ESP32 run the entire desktop assistant by itself?",
-        "a": "The documented ESP32 implementation is a client. Keep the corresponding server available for the interpreter and its computer tools."
+        "a": "No. The ESP32 is a client. Keep its server running for the interpreter and tools."
       },
       {
         "q": "Do I need the custom handheld to try realtime voice?",
-        "a": "A phone can connect to the LiveKit server. The example enables multimodal sessions with the --multimodal flag and requires the appropriate provider configuration."
+        "a": "No. A phone can connect to the LiveKit server. The example enables multimodal sessions with --multimodal and needs the right provider configuration."
       }
     ],
     "links": {
@@ -417,13 +417,13 @@
   "martin-ger--esp32_nat_router": {
     "tagline": "ESP32 NAT Router gives a microcontroller its own Wi-Fi subnet with an upstream connection over Wi-Fi, Ethernet or a WireGuard tunnel.",
     "overview": [
-      "A useful bench network often needs a predictable local address range even when the building network changes. This firmware advertises a separate access point for your devices and forwards their traffic through an uplink. A group of prototypes can keep the same saved credentials while you change the upstream connection in one place.",
-      "The board can be configured through a browser or a serial console. The web interface covers network setup and firmware updates, while the console provides a recovery route when an address or wireless setting is wrong. Firewall controls and port mappings let you decide which connections should cross the subnet boundary."
+      "This firmware gives your bench devices their own access point and address range, forwarded through an uplink. Prototypes keep their credentials while you change the uplink in one place.",
+      "Set it up in a browser, including firmware updates; the serial console gets you back in after a bad setting. Firewall rules and port mappings control what crosses the subnet boundary."
     ],
     "features": [
       {
         "title": "Wired uplink",
-        "detail": "The WT32-ETH01 variant uses a LAN8720 Ethernet PHY so the access point can serve wireless clients from a wired connection."
+        "detail": "The WT32-ETH01 variant uses a LAN8720 Ethernet PHY to serve wireless clients from a wired connection."
       },
       {
         "title": "Band selection",
@@ -431,12 +431,12 @@
       },
       {
         "title": "Remote administration",
-        "detail": "An SSH console provides command access once network management is configured."
+        "detail": "An SSH console gives command access once network management is set up."
       }
     ],
     "howItWorks": [
-      "The access point faces the client devices. A station interface joins an existing wireless network, or the Ethernet variant uses its wired interface. Network address translation tracks outbound connections so replies arriving at the uplink can be delivered to the correct client. A service that must accept incoming connections needs deliberate routing and firewall configuration. Local broadcast discovery may behave differently across this boundary.",
-      "The repository also describes a separate development branch named esp32_wifi_repeater. It forwards frames at layer two so devices can share a broadcast domain and obtain addressing from the upstream network. That is a useful distinction for a printer or speaker discovered by local broadcasts. Decide whether the installation needs shared discovery or separate addressing before choosing between the two firmware branches."
+      "The uplink is existing Wi-Fi or, on the Ethernet variant, its port. NAT routes replies to the right client. Incoming services need deliberate routing and firewall setup, and broadcast discovery may not cross the boundary.",
+      "A separate development branch, esp32_wifi_repeater, forwards frames at layer two, so devices share a broadcast domain and get upstream addresses. That matters for printers or speakers found by broadcast. Choose shared discovery or separate addressing before picking a branch."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -447,34 +447,34 @@
         "USB serial connection and matching prebuilt image or ESP-IDF",
         "Upstream network credentials and a private password for the new access point"
       ],
-      "notes": "Select the firmware directory for the exact target. Ethernet support depends on the board and PHY wiring."
+      "notes": "Use the firmware directory for your exact target. Ethernet depends on the board and PHY wiring."
     },
     "setupAndUsage": [
       "Use the linked browser flasher or write the matching prebuilt images with esptool.",
       "Join the initial ESP32_NAT_Router access point in a controlled location.",
       "Open http://192.168.4.1 and set management protection and a private wireless password.",
       "Configure the uplink and choose a client subnet distinct from the upstream network.",
-      "Reconnect a test device and verify both internet access and intended local access restrictions."
+      "Reconnect a test device and check internet access and your local access limits."
     ],
     "useCases": [
-      "Keep demonstration hardware on a consistent SSID while traveling.",
+      "Keep demo hardware on one SSID while traveling.",
       "Connect a wireless instrument to a wired workshop network.",
-      "Separate a group of IoT prototypes from everyday devices with explicit firewall rules."
+      "Separate IoT prototypes from everyday devices with firewall rules."
     ],
-    "alternatives": "OpenWrt on a travel router offers more processing power and interfaces. The ESP32 version suits a small dedicated network where cost, power and integration with a custom enclosure matter more than throughput.",
+    "alternatives": "OpenWrt on a travel router has more power and ports. The ESP32 suits small networks where cost, power and enclosure fit beat throughput.",
     "limitations": [
       "The initial setup access point is open.",
-      "Measured performance varies with signal strength and congestion.",
-      "A routed subnet can interrupt discovery protocols that expect a single local link."
+      "Performance varies with signal strength and congestion.",
+      "A routed subnet can break discovery protocols that expect one local link."
     ],
     "faqs": [
       {
         "q": "Does this extend the same LAN like a transparent repeater?",
-        "a": "Clients sit behind a separate routed interface. Plan for distinct addressing and test any discovery-dependent applications."
+        "a": "No. Clients sit behind a separate routed interface. Plan distinct addressing and test discovery-dependent apps."
       },
       {
         "q": "Can I recover if the web page disappears after a network change?",
-        "a": "Reconnect to the configured access point and check its gateway address. The serial console remains an alternative when browser access fails."
+        "a": "Yes. Reconnect to the access point and check its gateway address, or use the serial console."
       }
     ],
     "links": {
@@ -967,28 +967,28 @@
     }
   },
   "bitaxeorg--esp-miner": {
-    "tagline": "ESP-Miner runs the ESP32 side of a Bitaxe Bitcoin miner, connecting a dedicated mining ASIC to a pool and the AxeOS management interface.",
+    "tagline": "ESP-Miner runs the ESP32 side of a Bitaxe Bitcoin miner, linking its mining ASIC to a pool and the AxeOS management interface.",
     "overview": [
-      "The board revision matters from the first flash. A factory image includes settings for a specific Bitaxe hardware version, and the flashing utility can apply a separate CSV configuration at the same time. A saved configuration is worth reviewing before reuse because its values override defaults supplied by the image.",
-      "Once connected, the device can be managed through AxeOS or queried over the local network. A useful commissioning check separates three questions. Can the controller join Wi-Fi, can it reach the configured Stratum host and port, and does the hardware report the expected operating state? A dashboard that loads successfully answers only the first part."
+      "Match the board revision from the first flash. Each factory image carries settings for one Bitaxe hardware version, and the flasher can apply a CSV config too. Review saved configs before reuse: their values override image defaults.",
+      "When commissioning, check that it joins Wi-Fi, reaches the Stratum host and port, and reports the expected hardware state. A loading AxeOS dashboard proves only the first."
     ],
     "features": [
       {
         "title": "Local discovery",
-        "detail": "The mDNS hostname follows changes made in the web interface. The firmware normalizes a supplied .local suffix to avoid duplicate endings."
+        "detail": "The mDNS hostname follows web interface changes, and an extra .local suffix is stripped."
       },
       {
         "title": "Machine-readable status",
-        "detail": "The REST interface exposes system information and ASIC settings for local monitoring tools."
+        "detail": "The REST interface exposes system information and ASIC settings for local monitoring."
       },
       {
         "title": "Recoverable interface",
-        "detail": "A separate custom web partition allows interface changes while retaining a route back to embedded AxeOS."
+        "detail": "A separate custom web partition lets you change the interface and still fall back to embedded AxeOS."
       }
     ],
     "howItWorks": [
-      "The ESP32 manages networking, board settings and communication with the specialized processor. Stratum carries work between the configured pool and miner. The ASIC performs the mining computation while the controller reports results and operating conditions. Firmware and web content can be updated separately, which helps isolate a display problem from a board or pool connection problem.",
-      "The local discovery features become more useful when a workbench holds several boards. Give each a recognizable hostname and record the corresponding hardware revision before testing an update. A device reached through Bonjour or Avahi can keep the same human-readable name after a DHCP address change. If discovery fails across a subnet boundary, compare access by the known address with access by name before assuming the controller has stopped."
+      "The ESP32 handles networking, board settings and the ASIC link. Stratum carries work between pool and miner; the ASIC hashes and the controller reports results. Firmware and web content update separately, so you can tell a display fault from a board or pool fault.",
+      "Give each board a clear hostname and note its revision before testing updates. Over Bonjour or Avahi the name survives a DHCP change. If discovery fails across subnets, try the known IP first."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -997,36 +997,36 @@
       ],
       "prerequisites": [
         "Release image for the exact hardware revision and bitaxetool for factory flashing",
-        "Wi-Fi and pool connection information"
+        "Wi-Fi and pool details"
       ],
-      "notes": "The documented 401 command illustrates version matching. Substitute the image for the revision actually printed on your board."
+      "notes": "The documented 401 command shows version matching. Use the image for the revision printed on your board."
     },
     "setupAndUsage": [
-      "Identify the board revision and record existing network and pool settings.",
-      "Download the corresponding factory image and inspect any CSV overrides before applying them.",
-      "Connect the controller and write the selected image with bitaxetool --firmware followed by its path.",
-      "Configure Wi-Fi and the pool’s Stratum host and port through AxeOS.",
-      "Check reported ASIC information, cooling and accepted work before leaving the device running."
+      "Identify the board revision and note current network and pool settings.",
+      "Download the matching factory image and check any CSV overrides.",
+      "Flash it with bitaxetool --firmware followed by its path.",
+      "Set Wi-Fi and the pool’s Stratum host and port in AxeOS.",
+      "Check ASIC information, cooling and accepted work before leaving it running."
     ],
     "useCases": [
-      "Restore a controller after a failed configuration experiment.",
-      "Add Bitaxe operating data to a workshop monitoring display.",
-      "Develop a local AxeOS interface while retaining the embedded recovery option."
+      "Restore a controller after a failed config experiment.",
+      "Add Bitaxe data to a workshop monitoring display.",
+      "Develop a local AxeOS interface with the embedded recovery option."
     ],
-    "alternatives": "A Linux mining host with external USB equipment provides a different hardware arrangement. ESP-Miner integrates control directly on supported Bitaxe boards and includes a browser interface tailored to them.",
+    "alternatives": "A Linux host with USB miners is another route. ESP-Miner runs on supported Bitaxe boards with a browser interface built for them.",
     "limitations": [
       "Factory flashing resets settings.",
-      "Router filtering can allow local management while blocking pool connections.",
-      "A generic ESP32 development board lacks the mining ASIC."
+      "Router filtering can allow local management but block pool connections.",
+      "A generic ESP32 dev board has no mining ASIC."
     ],
     "faqs": [
       {
         "q": "Can the ESP32 mine by itself with this firmware?",
-        "a": "The intended system includes a dedicated ASIC. The microcontroller handles communications and board management."
+        "a": "No. It needs the dedicated ASIC. The microcontroller handles communications and board management."
       },
       {
         "q": "How do I recover from a broken custom dashboard?",
-        "a": "Use the documented recovery page to disable custom web content. Embedded AxeOS can then serve the management interface without a complete factory reset."
+        "a": "Turn off custom web content on the documented recovery page. Embedded AxeOS then serves the interface, no factory reset needed."
       }
     ],
     "links": {
@@ -1036,26 +1036,26 @@
   "stevee87--arduino-esp32-radarproject": {
     "tagline": "A 24 GHz RD-03D radar sends moving-target positions from a XIAO ESP32-S3 to a separate Arduino GIGA touchscreen over Wi-Fi.",
     "overview": [
-      "Separating the radar from the display lets you position the sensor where it has a clear view of a doorway while keeping the screen at a workbench. The compact node reads up to three moving targets. The larger unit displays their positions and provides audible feedback about the closest one.",
-      "Both ends have battery-powered enclosure designs, with separate printable bodies and lids. The display side uses a larger cell than the radar node. Before printing the housings, check the dimensions of the actual battery, charging module, switch and converter. The build photographs predate some additions, including the buzzer and battery indication."
+      "Aim the radar at a doorway and keep the screen on your bench. The small node reads up to three moving targets; the display shows their positions and beeps for the closest.",
+      "Both ends have battery-powered printable cases. Measure your battery, charger, switch and converter before printing. The photos predate some additions, including the buzzer and battery indicator."
     ],
     "features": [
       {
         "title": "Wireless target display",
-        "detail": "The GIGA hosts RadarNet and receives UDP packets on port 4210. The portable sensor can move independently of the display."
+        "detail": "The GIGA hosts RadarNet and receives UDP packets on port 4210, so the sensor can move freely."
       },
       {
         "title": "Distance cues",
-        "detail": "A passive piezo produces short rising pings that change pitch and repetition rate with distance. A touchscreen control silences them without stopping the display."
+        "detail": "A passive piezo plays rising pings whose pitch and rate change with distance. A touchscreen button mutes them."
       },
       {
         "title": "Serial acquisition",
-        "detail": "UART1 receives the sensor stream at 256000 baud while the USB serial connection remains available for debugging."
+        "detail": "UART1 reads the sensor at 256000 baud, leaving USB serial free for debugging."
       }
     ],
     "howItWorks": [
-      "The RD-03D processes the radar returns and reports target coordinates and speed. The XIAO relays those measurements over Wi-Fi, so the GIGA draws target symbols from compact records instead of processing raw microwave samples. A stationary subject can disappear when movement ceases. A missing symbol therefore has several possible explanations, including stillness and lost network packets.",
-      "The reference power design uses a 5000 mAh cell at the display and a 1300 mAh cell at the sender. Both paths include charging and conversion hardware. Those capacity figures cannot be compared directly as runtimes because the GIGA screen and sensor node draw different loads. Check the voltage after conversion at each end with its normal peripherals connected before diagnosing a reboot as a wireless fault."
+      "The RD-03D reports target coordinates and speed, the XIAO relays them over Wi-Fi and the GIGA draws the targets. A person who stops moving can vanish, so a missing target may mean stillness or lost packets.",
+      "The display uses a 5000 mAh cell and the sender a 1300 mAh cell, each with charging and conversion hardware. Their loads differ, so don’t compare runtimes. Before blaming Wi-Fi for a reboot, check each converter’s output with its peripherals connected."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1070,17 +1070,17 @@
     },
     "setupAndUsage": [
       "Connect radar TX to XIAO D0 and RX to D1, keeping D6 and D7 free for USB serial.",
-      "Load each board’s matching sketch from Firmware 1.1 and verify the network settings agree.",
-      "Start the GIGA first and wait for RadarNet to initialize before powering the XIAO.",
-      "Walk across the sensing area and check position, speed and nearest-target sound.",
-      "Test the mute control and check fit before securing the printed lids."
+      "Load each board’s sketch from Firmware 1.1 and match the network settings.",
+      "Start the GIGA and wait for RadarNet before powering the XIAO.",
+      "Walk across the area and check position, speed and the nearest-target sound.",
+      "Test mute and check fit before securing the printed lids."
     ],
     "useCases": [
       "Demonstrate Doppler movement detection in a classroom.",
       "Compare approach paths on a remote screen.",
-      "Test audible distance cues without watching a display."
+      "Test audible distance cues without a display."
     ],
-    "alternatives": "An integrated ESP32 display removes the second processor and wireless link. The GIGA arrangement makes sense when the viewing position and sensing position need to be independent.",
+    "alternatives": "An ESP32 with a built-in display drops the second board and link. The GIGA setup suits sensing and viewing from different places.",
     "limitations": [
       "Still people can disappear from tracking.",
       "Starting the node before the display can prevent connection.",
@@ -1089,11 +1089,11 @@
     "faqs": [
       {
         "q": "Why does the buzzer click without changing pitch?",
-        "a": "An active buzzer has its own oscillator. Fit a passive piezo so the programmed frequency sweep controls the sound."
+        "a": "An active buzzer has its own oscillator. Fit a passive piezo so the programmed sweep controls the sound."
       },
       {
         "q": "Can I use this to count everyone in a room?",
-        "a": "It tracks up to three moving returns. People who stop moving can vanish from the display, making it unsuitable for a reliable occupancy total."
+        "a": "No. It tracks up to three moving targets, and people who stop can vanish, so it can’t give a reliable headcount."
       }
     ],
     "links": {
@@ -1103,25 +1103,25 @@
   "lukeswitz--antihunter": {
     "tagline": "AntiHunter combines local equipment alerts, physical tamper sensing and optional LoRa messaging in an ESP32 perimeter monitor.",
     "overview": [
-      "A storage shed or equipment case may need to report a disturbance even when the building’s internet connection is unavailable. AntiHunter provides an onboard Wi-Fi access point for local management and supports alert delivery through compatible Meshtastic or MeshCore equipment. The distinction between local management and remote delivery matters when choosing the radio hardware.",
-      "The project separates established releases from beta experiments. Physical movement of a fitted node is a useful event to test directly. Experimental channel-state sensing draws conclusions from changes in radio propagation, which can have several causes. Treat those signals separately when deciding whether an alert warrants a physical inspection."
+      "AntiHunter reports disturbances at a shed or equipment case even when the internet is down. It runs its own Wi-Fi access point for local management and can send alerts through compatible Meshtastic or MeshCore gear. Pick radio hardware knowing these two paths are separate.",
+      "Stable releases are kept apart from beta experiments. Node movement is easy to test. Experimental channel-state sensing infers events from radio propagation changes, which have several causes, so weigh it separately."
     ],
     "features": [
       {
         "title": "Tamper indication",
-        "detail": "The firmware supports detecting movement of the node itself. A controlled handling test helps establish what the installed sensor actually reports."
+        "detail": "The firmware detects movement of the node. A controlled handling test shows what your sensor reports."
       },
       {
         "title": "Local management",
-        "detail": "The onboard access point provides a way to reach the unit at a site without a conventional network."
+        "detail": "The onboard access point reaches the unit at sites with no regular network."
       },
       {
         "title": "Scheduled operation",
-        "detail": "The project documents scheduling and management across multiple nodes, useful for coordinating maintenance windows on owned equipment."
+        "detail": "Multi-node scheduling coordinates maintenance windows on owned equipment."
       }
     ],
     "howItWorks": [
-      "A node combines sensor events with local firmware decisions about when to notify an operator. The web interface supplies a nearby control path. A connected LoRa system provides an alternative way to carry alerts to a receiver. The two links have separate failure modes. A working local page confirms that the controller is running but says little about whether a remote operator received an alarm."
+      "Firmware rules decide when a sensor event alerts you, over the local web page or LoRa. They fail differently: a working page shows the controller runs, not that a remote alarm arrived."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1132,38 +1132,38 @@
         "Matching stable firmware and USB data connection",
         "An authorized installation site and a receiver for remote alert testing"
       ],
-      "notes": "Confirm the board profile includes the fitted sensor. A bare development board cannot supply every function advertised for assembled units."
+      "notes": "Confirm the board profile includes your sensor. A bare dev board can’t do everything listed for assembled units."
     },
     "setupAndUsage": [
-      "Review the hardware list and select a stable build for the exact controller.",
+      "Pick a stable build for your exact controller from the hardware list.",
       "Use the official web flasher over USB and complete the first-setup guide on an isolated bench.",
-      "Configure local management and limit the trial to physical tamper events on your own hardware.",
-      "With the node secured, gently move its enclosure and confirm the expected local indication.",
+      "Set up local management and limit the trial to physical tamper events on your own hardware.",
+      "With the node secured, gently move its enclosure and confirm the local indication.",
       "Check delivery to your own receiver and repeat after a power cycle before relying on remote notifications."
     ],
     "useCases": [
-      "Check whether a workshop equipment case has been disturbed.",
-      "Evaluate a local alarm during an internet outage.",
-      "Compare local and remote delivery of a maintenance test notification."
+      "Check whether a workshop equipment case was disturbed.",
+      "Test a local alarm during an internet outage.",
+      "Compare local and remote delivery of a maintenance test alert."
     ],
-    "alternatives": "A simple contact switch connected to ESPHome is easier to maintain for one cabinet door. AntiHunter offers additional local management and off-grid alert options when a permanent home automation network is unavailable.",
+    "alternatives": "An ESPHome contact switch is simpler for one door. AntiHunter adds local management and off-grid alerts.",
     "limitations": [
       "LoRa delivery depends on compatible equipment and coverage.",
-      "Experimental motion features may respond to unrelated environmental changes.",
+      "Experimental motion features may react to unrelated environmental changes.",
       "The PolyForm Shield firmware license restricts competing uses and the hardware has separate rights."
     ],
     "faqs": [
       {
         "q": "Does a node need cellular service?",
-        "a": "Local access uses the device’s own Wi-Fi. Remote LoRa notifications still require a working radio path to a compatible receiver."
+        "a": "No. Local access uses its own Wi-Fi. Remote LoRa alerts need a radio path to a compatible receiver."
       },
       {
         "q": "Does a tamper event prove someone opened a case?",
-        "a": "It establishes that a sensor condition was met. Vibration from ordinary handling can produce a similar event, so verify it independently."
+        "a": "No. It shows a sensor condition was met. Handling vibration can cause the same event, so verify independently."
       },
       {
         "q": "What should a maintenance test record?",
-        "a": "Record the firmware channel, fitted hardware, event time and whether the local display and remote receiver agreed. Repeat the same controlled enclosure movement after a restart. This separates a failure to preserve settings from a missed notification and provides a useful acceptance record without retaining unrelated observations about nearby people or their equipment."
+        "a": "Log firmware channel, hardware, event time and whether local and remote agreed. Repeat after a restart to tell lost settings from a missed alert. Don’t keep unrelated observations about nearby people or their equipment."
       }
     ],
     "links": {
@@ -1792,27 +1792,27 @@
     }
   },
   "yoziru--esphome-tesla-ble": {
-    "tagline": "ESPHome Tesla BLE places a dedicated Bluetooth controller near a vehicle so Home Assistant can read its status and manage supported functions locally.",
+    "tagline": "ESPHome Tesla BLE puts a Bluetooth controller near your car so Home Assistant can read its status and run supported functions locally.",
     "overview": [
-      "The ESP32 maintains the short-range link to the car and exports controls through ESPHome. This can suit a garage where the Home Assistant server is several walls away. A successful Wi-Fi connection only proves the house can reach the board. The board still needs a dependable Bluetooth path to the parked vehicle.",
-      "Pairing creates a vehicle key with a defined role. A charging installation can use the more restricted charging role, while broader driver functions require the corresponding permission. The owner confirms the new key inside the car with a physical NFC card. Plan the role before pairing because changing it requires repeating enrollment."
+      "The ESP32 holds the Bluetooth link to the car and exposes controls through ESPHome, handy when the server is far from the garage. Working Wi-Fi doesn’t prove a solid Bluetooth path to the car.",
+      "Pairing creates a key with a role: charging only, or broader driver permissions. The owner confirms it in the car with a physical NFC card. Pick the role first, because changing it means pairing again."
     ],
     "features": [
       {
         "title": "Sleep-aware updates",
-        "detail": "Automatic infotainment polling backs off when activity stops. Fresh charging or sentry observations can permit faster updates without continually waking an idle car."
+        "detail": "Polling backs off when activity stops; fresh charging or sentry readings allow faster updates without waking the car."
       },
       {
         "title": "Security state",
-        "detail": "Low-power VCSEC polling provides vehicle security information separately from richer infotainment readings."
+        "detail": "Low-power VCSEC polling reports security state apart from infotainment readings."
       },
       {
         "title": "Matched component versions",
-        "detail": "The tesla_ble_ref setting selects the dashboard package and custom C++ components together for a consistent build."
+        "detail": "The tesla_ble_ref setting picks the dashboard package and custom C++ components together."
       }
     ],
     "howItWorks": [
-      "ESPHome compiles a board configuration with the custom Bluetooth component. It connects to the configured vehicle and uses its enrolled key for permitted actions. The firmware tracks which observations are fresh and limits how long an awake report can sustain rapid updates. Reconnecting repeatedly cannot continually renew the fast polling window. Some entities can therefore show older information while a parked vehicle sleeps."
+      "The custom Bluetooth component uses the enrolled key for permitted actions. It tracks reading freshness and caps how long an awake report keeps fast polling, even across reconnects. Some entities show old data while the car sleeps."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1824,38 +1824,38 @@
         "ESPHome Device Builder, Home Assistant and secure local configuration",
         "Vehicle VIN and verified Bluetooth address for the authorized car"
       ],
-      "notes": "The generic esp32dev package is intended for the original ESP32. Choose a matching definition for C3 or S3 hardware."
+      "notes": "The generic esp32dev package is for the original ESP32. Use a matching definition for C3 or S3."
     },
     "setupAndUsage": [
-      "Create an ESPHome device and retain the generated API, Wi-Fi and esphome sections.",
-      "Replace duplicate board, logger, OTA and captive portal sections with the selected project package.",
-      "Store the verified vehicle details in secrets.yaml, choose the key role and flash the board.",
+      "Create an ESPHome device, keeping the generated API, Wi-Fi and esphome sections.",
+      "Replace duplicate board, logger, OTA and captive portal sections with the project package.",
+      "Store verified vehicle details in secrets.yaml, choose the key role and flash.",
       "With the vehicle owner present, select Pair BLE key, immediately present the NFC card and confirm on the car screen.",
-      "Check the new key under Controls and Locks, name it clearly and verify a permitted status reading."
+      "Find the key under Controls and Locks, name it clearly and check a permitted reading."
     ],
     "useCases": [
-      "Display charging state beside a garage door.",
-      "Coordinate permitted charging controls with household energy automation.",
-      "Observe whether a parked vehicle returns to sleep after a charge."
+      "Show charging state by the garage door.",
+      "Tie permitted charging controls into home energy automation.",
+      "See whether the car sleeps again after charging."
     ],
-    "alternatives": "Tesla BLE for Home Assistant can use a local Bluetooth adapter or stock active ESPHome proxy. This project instead places the specialized client and polling behavior on the ESP32.",
+    "alternatives": "Tesla BLE for Home Assistant can use a local Bluetooth adapter or stock active ESPHome proxy; this project runs the client on the ESP32.",
     "limitations": [
       "Range depends on parking position and building materials.",
-      "Some readings start unknown or become stale during sleep.",
+      "Some readings start unknown or go stale during sleep.",
       "Changing the key role requires pairing again."
     ],
     "faqs": [
       {
         "q": "Will frequent status updates keep the car awake?",
-        "a": "Automatic polling is designed to avoid waking the car and slows after activity ends. Check the sleeping log messages before treating slower updates as an error."
+        "a": "No. Polling avoids waking the car and slows after activity ends. Check the log’s sleep messages first."
       },
       {
         "q": "Why does ESPHome reject my OTA configuration?",
-        "a": "The dashboard package already supplies encrypted OTA settings. A leftover generated password section can conflict with that configuration."
+        "a": "The package already supplies encrypted OTA settings. A leftover generated password section conflicts with it."
       },
       {
         "q": "Which key role fits a solar charging automation?",
-        "a": "CHARGING_MANAGER covers starting and stopping charging, changing current and charge limits, opening the charge port and reading basic information. Those capabilities cover many energy-management tasks without granting general driver functions. Verify which entities the automation actually uses before enrolling the device and label the key clearly in the car."
+        "a": "CHARGING_MANAGER covers starting and stopping charging, changing current and charge limits, opening the charge port and reading basic information, without general driver functions. Check your automation’s entities first and label the key."
       }
     ],
     "links": {
