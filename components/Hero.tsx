@@ -14,8 +14,8 @@ export default function Hero() {
             </span>
           </h1>
           <p>
-            Explore open hardware, design tools and fab services for your next
-            build.
+            Learn to build hardware with open projects, design tools and fab
+            guides.
           </p>
           <ActionLink primary href="/directory" className="hero-explore">
             Explore projects

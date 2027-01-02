@@ -113,7 +113,7 @@ export const workshop: Resource[] = [
     notes: [
       [
         "Will 0.15 mm pass a 6 mil rule?",
-        "No. Six mil is 0.1524 mm. Even 0.152 mm falls short. If the editor only accepts hundredths, set the minimum to 0.16 mm. A 3.5 mil gap rounds to 0.089 mm at three decimal places. Check the fab capability for your layer and copper weight before routing.",
+        "No. Six mil is 0.1524 mm, so even 0.152 mm falls short. If the editor only takes hundredths, set 0.16 mm. A 3.5 mil gap rounds to 0.089 mm. Check the fab limit for your layer and copper weight before routing.",
       ],
       [
         "How much annular ring remains?",

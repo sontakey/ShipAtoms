@@ -87,7 +87,7 @@ export default function Home() {
         <section className="shelf">
           <a href="/showcase" className="sa-callout">
             <div>
-              <small className="mono">HARDWARE STUDIO / 01 — {exhibits.length}</small>
+              <small className="mono">HARDWARE STUDIO / 01 · {exhibits.length} DEVICES</small>
               <h2>
                 Meet StackChan <Arrow />
               </h2>

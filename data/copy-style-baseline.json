@@ -5,14 +5,8 @@
  "app/collections/Wearables.tsx": {
   "em-dash": 1
  },
- "app/compare/ai-schematic-generators/page.tsx": {
-  "long-paragraph": 1
- },
  "app/leaders/page.tsx": {
   "long-paragraph": 1
- },
- "app/page.tsx": {
-  "em-dash": 1
  },
  "app/physical-ai/learn/page.tsx": {
   "long-paragraph": 2,
@@ -37,7 +31,7 @@
   "long-paragraph": 1
  },
  "components/KouRouteGuide.tsx": {
-  "long-paragraph": 8
+  "long-paragraph": 7
  },
  "components/ScultaGuide.tsx": {
   "long-paragraph": 2
@@ -52,9 +46,6 @@
   "long-paragraph": 1
  },
  "data/flash-hub.json": {
-  "long-paragraph": 1
- },
- "data/leaders-wiki.md": {
   "long-paragraph": 1
  },
  "data/profiles/batch-01.json": {
@@ -91,67 +82,49 @@
   "long-paragraph": 2
  },
  "lib/blog/agent.ts": {
-  "long-paragraph": 12
- },
- "lib/blog/ai.ts": {
-  "long-paragraph": 18
+  "long-paragraph": 7
  },
  "lib/blog/benchmarks.ts": {
-  "long-paragraph": 12
- },
- "lib/blog/cad.ts": {
-  "long-paragraph": 15
- },
- "lib/blog/deck.ts": {
-  "long-paragraph": 28
- },
- "lib/blog/demand.ts": {
-  "long-paragraph": 6
- },
- "lib/blog/device.ts": {
-  "long-paragraph": 5
- },
- "lib/blog/dfm.ts": {
-  "long-paragraph": 3
- },
- "lib/blog/espboard.ts": {
-  "long-paragraph": 6
- },
- "lib/blog/first.ts": {
-  "long-paragraph": 26
- },
- "lib/blog/fixture.ts": {
-  "long-paragraph": 6
- },
- "lib/blog/home.ts": {
-  "long-paragraph": 22
- },
- "lib/blog/idea.ts": {
-  "long-paragraph": 15
- },
- "lib/blog/order.ts": {
-  "long-paragraph": 6
- },
- "lib/blog/picase.ts": {
-  "long-paragraph": 3
- },
- "lib/blog/practice.ts": {
-  "long-paragraph": 3
- },
- "lib/blog/print.ts": {
-  "long-paragraph": 22
- },
- "lib/blog/proof.ts": {
-  "long-paragraph": 4
- },
- "lib/blog/release.ts": {
-  "long-paragraph": 5
- },
- "lib/blog/repair.ts": {
   "long-paragraph": 11
  },
+ "lib/blog/cad.ts": {
+  "long-paragraph": 13
+ },
+ "lib/blog/deck.ts": {
+  "long-paragraph": 25
+ },
+ "lib/blog/demand.ts": {
+  "long-paragraph": 4
+ },
+ "lib/blog/device.ts": {
+  "long-paragraph": 3
+ },
+ "lib/blog/dfm.ts": {
+  "long-paragraph": 2
+ },
+ "lib/blog/espboard.ts": {
+  "long-paragraph": 2
+ },
+ "lib/blog/home.ts": {
+  "long-paragraph": 20
+ },
+ "lib/blog/idea.ts": {
+  "long-paragraph": 13
+ },
+ "lib/blog/picase.ts": {
+  "long-paragraph": 2
+ },
+ "lib/blog/proof.ts": {
+  "long-paragraph": 1
+ },
+ "lib/blog/release.ts": {
+  "long-paragraph": 4
+ },
+ "lib/blog/repair.ts": {
+  "long-paragraph": 9
+ },
  "lib/blog/shell.ts": {
-  "long-paragraph": 10
+  "long-paragraph": 9
  },
  "lib/build-logs.ts": {
   "long-paragraph": 4
@@ -205,7 +178,7 @@
   "long-paragraph": 10
  },
  "lib/resources.ts": {
-  "long-paragraph": 3
+  "long-paragraph": 2
  },
  "lib/wirePage.ts": {
   "long-paragraph": 5

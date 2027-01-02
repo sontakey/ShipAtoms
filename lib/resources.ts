@@ -677,7 +677,7 @@ editors.sources.push(
 );
 editors.notes.unshift([
   "KiCad vs Altium Designer for a new board",
-  "Both editors cover schematic capture through layout. Try the same revision in each. Change a connector, update the board and run the same [electrical and design rule checks](/glossary/erc-drc) in each editor. Have another person reopen the project with the intended libraries. If the team maintains native Altium projects, test a copy before committing to a conversion. The table compares KiCad with the separate Altium Monkey toolkit for file review.",
+  "Both editors cover schematic capture through layout. Test one revision in each: change a connector, update the board and run the same [electrical and design rule checks](/glossary/erc-drc). If your team keeps native Altium projects, convert a copy first. The table below compares KiCad with Altium Monkey, a separate toolkit for reviewing Altium files.",
 ]);
 editors.faq.push([
   "What is better, KiCad or Altium?",

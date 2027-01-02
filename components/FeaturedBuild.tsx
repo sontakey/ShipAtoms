@@ -16,11 +16,10 @@ export function FeaturedBuild() {
           ESP32 iPhone Agent: let an AI control a real iPhone
         </h2>
         <p>
-          Manina AI pairs a stock iPhone with a Seeed Studio XIAO ESP32S3 of
-          about $7. The board sees the screen through AirPlay mirroring and
-          taps, swipes and types as a USB or Bluetooth mouse and keyboard, so
-          Claude Code, Codex or the phone app can operate the iPhone with no
-          jailbreak and no Mac.
+          Manina AI pairs a stock iPhone with a $7 Seeed Studio XIAO ESP32S3.
+          The board watches the screen over AirPlay and acts as a USB or
+          Bluetooth mouse and keyboard. Claude Code, Codex or the phone app can
+          then run the iPhone, with no jailbreak and no Mac.
         </p>
         <ul className={f.facts}>
           <li>
