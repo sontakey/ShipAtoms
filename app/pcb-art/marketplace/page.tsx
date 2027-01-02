@@ -20,6 +20,7 @@ import Gallery from "./Gallery";
 import { checkoutEnabled } from "@/lib/checkout/flags";
 import Bundles from "@/app/pcb-art/checkout/Bundles";
 import "./marketplace.css";
+import "@/app/pcb-art/checkout/checkout.css";
 
 export const metadata = pageInfo(marketPath);
 function SeasonalDrop() {

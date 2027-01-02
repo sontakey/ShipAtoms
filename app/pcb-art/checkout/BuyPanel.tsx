@@ -51,7 +51,7 @@ export default function BuyPanel({ slug }: { slug: string }) {
         <strong>{money(design.cents)}</strong> {customerLabel.toLowerCase()}
       </p>
       <p className="buyEdition">
-        {editionNote}, numbered out of {EDITION_SIZE}.
+        {editionNote}. Edition of {EDITION_SIZE}.
       </p>
       <dl className="buyCompare">
         <div>

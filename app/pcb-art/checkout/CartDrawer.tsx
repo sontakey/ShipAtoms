@@ -12,7 +12,6 @@ import {
 } from "@/lib/checkout/catalog";
 import { badgePath } from "@/lib/pcb-art-studio/originals";
 import { cart, cartCount, subtotal, useCart } from "./cart";
-import "./checkout.css";
 
 function imageFor(sku: string) {
   const product = productFor(sku);

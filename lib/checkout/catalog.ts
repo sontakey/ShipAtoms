@@ -1,4 +1,4 @@
-// Direct checkout catalog: bare ENIG gold boards, bundles and add-ons.
+// Direct checkout catalog: gold-finished (ENIG) boards, bundles and add-ons.
 // Prices are in US cents. The server prices every cart from this file and
 // never trusts a client amount. Shared by server routes and the cart UI.
 import audit from "../../data/pcb-art-gerber-audit.json";

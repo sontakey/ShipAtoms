@@ -22,6 +22,7 @@ import Viewer from "./Viewer";
 import Order from "./Order";
 import "@/app/tools/pcb-art-studio/studio.css";
 import "../marketplace.css";
+import "@/app/pcb-art/checkout/checkout.css";
 
 export const dynamicParams = false;
 type Props = { params: Promise<{ slug: string }> };
